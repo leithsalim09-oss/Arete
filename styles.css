@@ -299,3 +299,23 @@ table.rkt tr.you td { color: var(--glow2); background: rgba(240, 168, 159, 0.08)
 @keyframes fxshake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-12px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
 @keyframes fxfall { 0% { transform: translateY(0); } 100% { transform: translateY(78px); border-color: var(--down); color: var(--down); background: rgba(240, 138, 138, 0.1); } } @keyframes fxclimb { 0% { transform: translateY(0); } 100% { transform: translateY(-78px); } }
 @media (prefers-reduced-motion: reduce) { .fx, .fx::before, .polebig, .polebig span, .ptime, .fx .sub, .fx .btn, .outbig, .mr.you, .mr.pass { animation: none !important; } .mr.you { transform: translateY(78px); border-color: var(--down); color: var(--down); } .mr.pass { transform: translateY(-78px); } }
+
+/* ---------- drivers and season ---------- */
+.dgrid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; } .dgrid > * { min-width: 0; } @media (max-width: 980px) { .dgrid { grid-template-columns: 1fr; } }
+.dcol { display: flex; flex-direction: column; gap: 18px; } .dside { position: sticky; top: 14px; } @media (max-width: 980px) { .dside { position: static; } }
+table.dtab { width: 100%; border-collapse: collapse; font-size: 15px; } table.dtab th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: 0 10px 10px 0; } table.dtab th.r, table.dtab td.r { text-align: right; padding-right: 0; }
+table.dtab td { padding: 10px 10px 10px 0; border-top: 1px solid var(--line); vertical-align: middle; } table.dtab .pos { font-family: var(--mono); color: var(--muted); width: 34px; }
+tr.drow { cursor: pointer; } tr.drow:hover td { background: rgba(255, 255, 255, 0.04); } tr.drow.sel td { background: rgba(240, 168, 159, 0.1); } tr.drow.mine td:first-child { box-shadow: inset 2px 0 0 var(--glow2); }
+.dmon { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 500; color: #03080B; flex: 0 0 28px; }
+.who { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; } .who b { font-weight: 500; display: block; line-height: 1.2; } .who small { display: block; color: var(--muted); font-size: 12px; font-family: var(--mono); letter-spacing: 0.04em; }
+.dbar { height: 6px; border-radius: 9px; background: rgba(255, 255, 255, 0.08); overflow: hidden; } .dbar i { display: block; height: 100%; border-radius: 9px; background: var(--accent); }
+.tag2.vi { border-color: rgba(185, 173, 255, 0.4); color: var(--lilac); }
+.dstart { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: 6px; background: rgba(240, 168, 159, 0.06); }
+.dbig { font-family: var(--serif); font-size: 40px; line-height: 1; } .davatar { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 28px; color: #03080B; flex: 0 0 60px; }
+.dstat { display: grid; grid-template-columns: 96px 1fr 28px; gap: 10px; align-items: center; font-size: 14px; margin-top: 4px; } .dstat .n { font-family: var(--mono); text-align: right; font-size: 13px; }
+.dsub { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; } input[type=range] { width: 100%; min-height: 0; padding: 0; accent-color: #F0A89F; }
+.dteams { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 10px; }
+.dteam { border: 1px solid var(--line); border-radius: 6px; padding: 16px; background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; gap: 8px; } .dstripe { height: 3px; border-radius: 9px; } .dhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.steps { display: flex; flex-direction: column; } .step { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; } .step:first-of-type { border-top: 0; }
+.step .tick { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; flex: 0 0 22px; font-size: 12px; color: #03080B; } .step.done .tick { background: var(--up); border-color: var(--up); } .step.done .t { color: var(--muted); text-decoration: line-through; }
+.step .go { margin-left: auto; color: var(--accent); font-size: 14px; }

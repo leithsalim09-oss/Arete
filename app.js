@@ -24,7 +24,7 @@
     const view = A.routes[r.key];
     const y = window.scrollY;
     const inner = view.render(r.q, r.args);
-    document.getElementById('app').innerHTML = A.shell({ log: 'book', live: 'book', result: 'book', study: 'book', questions: 'quali', cards: 'quali', topics: 'brain', settings: '' }[r.nav] || r.nav, inner);
+    document.getElementById('app').innerHTML = A.shell({ log: 'book', live: 'book', result: 'book', study: 'book', questions: 'quali', cards: 'quali', topics: 'brain', standings: 'drivers', settings: '' }[r.nav] || r.nav, inner);
     A.applyTheme();
     if (view.mount) view.mount(r.q, r.args);
     const sig = location.hash;
