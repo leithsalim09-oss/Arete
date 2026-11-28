@@ -13,24 +13,9 @@
     ['Forest', '#060C09', '#0B1510', '#101D16', '#182A20', '#2A4235', '#15241B', '#EDF6F0', '#86A092', '#BED0C5'],
     ['Wine', '#0D0709', '#160D10', '#1D1216', '#281A1F', '#40262E', '#211419', '#F8EEF0', '#A38890', '#D3BFC4']
   ];
-  // The three looks. Each has its own sky gradient, accent colour and icon.
-  A.THEMES = {
-    column: { id: 'column', name: 'Column', blurb: 'Deep violet night sky with the Greek column.', sky: 'linear-gradient(160deg, #050811, #130B2E)', page: '#050811', meta: '#050811', accent: '#A99BFF', favicon: 'icon-192.png', apple: 'apple-touch-icon.png', logo: 'svg',
-      vars: { '--bg': '#09091A', '--panel': 'rgba(6, 9, 20, 0.6)', '--panel2': 'rgba(9, 8, 26, 0.9)', '--line': 'rgba(255, 255, 255, 0.09)', '--line2': 'rgba(255, 255, 255, 0.17)', '--hover': 'rgba(255, 255, 255, 0.07)', '--text': '#F2F4F8', '--muted': '#A9A5C9', '--soft': '#D2CEEC', '--accent': '#A99BFF', '--onaccent': '#07080B' } },
-    tank: { id: 'tank', name: 'Tank', blurb: 'Dark green sky with the green tank artwork.', sky: 'linear-gradient(160deg, #05110B, #0B2E27)', page: '#05110B', meta: '#05110B', accent: '#58E4C1', favicon: 'icon-tank-192.png', apple: 'icon-tank-180.png', logo: 'logo-tank.png',
-      vars: { '--bg': '#081A11', '--panel': 'rgba(6, 20, 13, 0.6)', '--panel2': 'rgba(7, 26, 18, 0.9)', '--line': 'rgba(255, 255, 255, 0.09)', '--line2': 'rgba(255, 255, 255, 0.17)', '--hover': 'rgba(255, 255, 255, 0.07)', '--text': '#F2F4F8', '--muted': '#A2C3BD', '--soft': '#C9E8E2', '--accent': '#58E4C1', '--onaccent': '#07080B' } },
-    blade: { id: 'blade', name: 'Blade', blurb: 'Black and silver with the sword artwork.', sky: 'linear-gradient(160deg, #050505, #131313)', page: '#050505', meta: '#050505', accent: '#E8E8E8', favicon: 'icon-blade-192.png', apple: 'icon-blade-180.png', logo: 'logo-blade.png',
-      vars: { '--bg': '#0C0C0C', '--panel': 'rgba(8, 8, 8, 0.62)', '--panel2': 'rgba(14, 14, 14, 0.92)', '--line': 'rgba(255, 255, 255, 0.09)', '--line2': 'rgba(255, 255, 255, 0.17)', '--hover': 'rgba(255, 255, 255, 0.07)', '--text': '#F2F4F8', '--muted': '#9A9A9A', '--soft': '#CFCFCF', '--accent': '#E8E8E8', '--onaccent': '#07080B' } }
-  };
-  A.look = () => (A.state && A.THEMES[A.state.look] ? A.state.look : 'column');
-  A.applyTheme = () => {
-    const t = A.THEMES[A.look()], root = document.documentElement;
-    Object.keys(t.vars).forEach((k) => root.style.setProperty(k, t.vars[k]));
-    root.style.setProperty('--sky', t.sky); root.style.setProperty('--page', t.page);
-    const set = (sel, attr, v) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, v); };
-    set('meta[name=theme-color]', 'content', t.meta); set('link[rel=icon]', 'href', t.favicon); set('link[rel=apple-touch-icon]', 'href', t.apple);
-  };
-  A.logoHtml = () => { const t = A.THEMES[A.look()]; return t.logo === 'svg' ? A.icons.logo : '<span class="logo-tile"><img src="' + t.logo + '" alt="" width="34" height="34"></span>'; };
+  // One look now. This only keeps the browser bar colour in step with the page.
+  A.applyTheme = () => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', '#03080B'); };
+  A.logoHtml = () => A.icons.logo;
   A.dockHtml = () => {
     const t = A.state.theme || { acc: 0, surf: 0 };
     const S = A.SURF[t.surf] || A.SURF[0];
@@ -47,25 +32,14 @@
   };
 
   /* ---------- shell ---------- */
-  const NAV = [['home', 'Home', '#/'], ['book', 'Sessions', '#/book'], ['quali', 'Qualifying', '#/quali'], ['standings', 'Standings', '#/standings'], ['cards', 'Cards', '#/cards'], ['brain', 'Brain', '#/brain'], ['topics', 'Topics', '#/topics']];
-  const TAB_ICONS = {
-    home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
-    book: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
-    quali: 'M5 3v18M5 4h13l-2 4 2 4H5',
-    standings: 'M6 20V10M12 20V4M18 20v-7',
-    cards: 'M6 7h13v12H6zM9 4h10M4 10v9',
-    brain: 'M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM19 14.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6.6 8.6l3.7 3.4M13.9 13.2l3.8 1.7',
-    topics: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-    settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4'
-  };
+  const NAV = [['home', 'Home', '#/'], ['claude', 'Claude', '#/claude'], ['book', 'Sessions', '#/book'], ['quali', 'Qualifying', '#/quali'], ['standings', 'Standings', '#/standings'], ['lyceum', 'Lyceum', '#/lyceum'], ['brain', 'Brain', '#/brain'], ['telos', 'Telos', '#/telos'], ['paddock', 'Paddock', '#/paddock']];
   A.shell = (name, inner) => {
     const st = A.streak();
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');
-    const tabs = NAV.filter((n) => ['home', 'book', 'quali', 'cards', 'brain'].indexOf(n[0]) >= 0).concat([['settings', 'Settings', '#/settings']]).map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[n[0]]}"/></svg>${n[1] === 'Qualifying' ? 'Quali' : n[1]}</a>`).join('');
-    return `<header class="top"><a class="brand" href="#/">${A.logoHtml()}<span>ARETÉ</span></a>
+    return `<header class="top"><div class="topin"><a class="brand" href="#/">${A.logoHtml()}<span>Areté</span></a>
       <nav class="nav" aria-label="Main">${nav}</nav>
-      <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${A.icons.flame}${st} DAY STREAK</span><a class="icon-btn" href="#/telos" aria-label="Telos: your countdown to exams and results">${A.icons.hourglass}</a><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></header>
-      <main class="wrap">${inner}</main><nav class="tabs" aria-label="Tabs">${tabs}</nav>`;
+      <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${st} day streak</span><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></div></header>
+      <main class="wrap">${inner}</main>`;
   };
 
   A.toast = (msg) => {

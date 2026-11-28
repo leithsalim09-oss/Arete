@@ -31,80 +31,51 @@
   A.matchRow = matchRow;
 
   /* ---------- HOME ---------- */
+  const QUOTE = '“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”';
   A.routes.home = {
     render() {
-      if (!A.hasData()) return welcome();
-      const ov = A.overall(), rk = A.rank(ov);
-      const week = A.valueAgo('all', 7);
-      const dWeek = week != null ? ov - week : null;
-      const ser = A.series('all');
-      const peak = Math.max(ov, ...ser.map((p) => p.v));
-      const spark = A.spark(A.down(ser.map((p) => p.v).concat([ov]), 30), 'var(--accent)', 'Overall rating over time');
-      // projected grade for the subject with the nearest exam, else the first subject
-      const withExam = A.state.subjects.filter((s) => A.examDateOf(s)).sort((a, b) => A.exam(a) - A.exam(b))[0] || A.state.subjects[0];
-      const proj = A.projected(withExam);
-      const sug = A.suggest();
-      const lastQ = A.state.qualis.filter((q) => q.mode === 'topic').sort((a, b) => b.ts - a.ts)[0];
-      let qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:26px">Set your first lap</span><span class="note">Time yourself on a topic and race your own pole time.</span>`;
-      if (lastQ) {
-        const grid = A.qualiGrid(A.qualiKey(lastQ)), pole = grid[0];
-        const gap = lastQ.total - pole.total;
-        qHtml = `<span class="label">Qualifying</span><span class="mono" style="font-size:30px;font-weight:700;letter-spacing:-0.02em">${A.time(lastQ.total)} <span style="font-size:16px;color:${gap > 0 ? 'var(--yellow)' : 'var(--up)'}">${gap > 0 ? '+' + (gap / 1000).toFixed(3) : 'POLE'}</span></span><span class="note">${gap > 0 ? 'Behind your pole time. Beat it this week.' : 'Your fastest lap on this topic.'}</span>`;
-      }
-      const due = A.dueCards().length;
-      const lanes = A.state.subjects.map((s) => {
-        const r = A.subjectRating(s), sr = A.series(s.id).map((p) => p.v);
-        const w = A.valueAgo(s.id, 7), d = r != null && w != null ? r - w : null;
-        return `<a class="panel sm lane col" href="#/topics?s=${s.id}" style="text-decoration:none;gap:12px"><div style="display:flex;justify-content:space-between"><span class="label" style="color:${s.color}">${A.esc(s.name)}</span><span class="mono muted" style="font-size:12px">${A.esc(s.board).toUpperCase()}</span></div>
-          <div class="num">${r != null ? A.fmt(r) : '--'}</div>
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-size:16px;font-weight:600">${r != null ? A.rank(r).name : 'Unrated'}</span><span style="display:flex;gap:10px;flex-wrap:wrap">${A.subjectRust(s) >= 1 ? `<span class="mono warn" style="font-size:13px;font-weight:700" title="Rating points lost because you have not revised for a while">&minus;${Math.round(A.subjectRust(s))} RUST</span>` : ''}${d != null ? `<span class="mono ${d >= 0 ? 'up' : 'down'}" style="font-size:13px;font-weight:700">${A.signed(d)} WEEK</span>` : ''}</span></div>
-          ${A.spark(A.down(sr.concat(r != null ? [r] : []), 24), s.color, s.name + ' rating over time')}</a>`;
+      const now = Date.now(), subs = A.state.subjects, has = A.hasData(), ov = has ? A.overall() : null;
+      const exams = subs.map((s) => ({ s, d: A.exam(s) })).filter((x) => x.d != null && x.d >= 0).sort((x, y) => x.d - y.d), nxt = exams[0];
+      let rusty = 0; subs.forEach((s) => s.topics.forEach((t) => { const st = A.tstate(t.id); if (st.n > 0 && A.eff(st, now).rd > 140) rusty++; }));
+      const sug = A.suggest(), due = A.dueCards().length, notes = A.state.notes || [];
+      const orphans = A.brain ? notes.filter((n) => !A.brain.linksOf(n).length && !A.brain.backlinksOf(n).length).length : 0;
+      const dateLine = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+      const hero = `<section class="hero"><div class="heroin"><div><span class="mono">${dateLine}</span>
+          <h1 class="h1" style="margin-top:16px">Welcome<em>.</em></h1>
+          <p class="quote">${QUOTE}</p><span class="mono" style="display:block;margin-top:12px">Will Durant, on Aristotle</span>
+          <p class="soft" style="font-size:18px;line-height:1.6;max-width:480px;margin-top:22px">${has ? 'Two tracks, one rating each. Exams for the grade, and Mind for the person you are becoming.' : 'Areté rates you on every topic like a chess player. Answer questions, watch your rating move, and see which topics are going rusty.'}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">${has ? '<a class="btn" href="#/quali">Start qualifying</a><a class="btn ghost" href="#/claude">Open Claude</a>' : '<a class="btn" href="#/log">Log my first session</a><button class="btn ghost" data-act="demo">Load sample data</button>'}</div></div>
+        <div class="photo"><img src="hero.jpg" alt="A person working alone at a computer in a dark hall, lit by one spotlight" width="900" height="720"><span class="mono">Late session</span></div></div></section>`;
+      const kpis = `<section class="kpis" aria-label="At a glance">
+        <div><span class="mono">Exams rating</span><b>${ov != null ? A.fmt(ov) : '--'}</b></div>
+        <div><span class="mono">Mind rating</span><b class="muted">--</b></div>
+        <div><span class="mono">${nxt ? 'Days to ' + A.esc(nxt.s.name) : 'Days to first exam'}</span><b>${nxt ? nxt.d : '--'}</b></div>
+        <div><span class="mono">Rusty topics</span><b class="${rusty ? 'rustc' : ''}">${rusty}</b></div></section>`;
+      const rows = subs.map((s) => {
+        const r = A.subjectRating(s), p = A.projected(s), rs = A.subjectRust(s) >= 1;
+        return `<a class="line hrow" href="#/topics?s=${s.id}"><span style="flex:1 1 160px;font-size:16px">${A.esc(s.name)} <span class="mono muted" style="font-size:11px">${A.esc(s.board).toUpperCase()}</span></span><span class="num">${r != null ? A.fmt(r) : '--'}</span><span class="tag2 ${rs ? 'rust' : p ? 'ok' : ''}">${rs ? 'rusty' : p ? 'on track ' + p.grade : 'not rated'}</span></a>`;
       }).join('');
-      const recent = A.state.matches.slice().sort((a, b) => b.ts - a.ts).slice(0, 4).map(matchRow).join('');
-      const wins = A.state.matches.filter((m) => resultOf(m) === 'WIN').length, losses = A.state.matches.filter((m) => resultOf(m) === 'LOSS').length, draws = A.state.matches.length - wins - losses;
-      const stand = A.standings('all');
-      const tip = sug && sug.e ? `Your weakest or rustiest topic right now is <b>${A.esc(sug.topic.name)}</b> (${A.esc(sug.subject.name)}), rated ${A.fmt(sug.e.r)}${sug.e.days > 14 ? ', untouched for ' + Math.round(sug.e.days) + ' days' : ''}.` : 'Log a session to get a recommendation.';
-      return `${syncBanner()}
-      <section class="row">
-        <div class="panel col" style="flex:3 1 560px;padding:36px" aria-label="Overall rating">
-          <div class="label" style="letter-spacing:0.2em">Overall rating</div>
-          <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px"><span class="big">${A.fmt(ov)}</span>${dWeek != null ? `<span class="mono ${dWeek >= 0 ? 'up' : 'down'}" style="font-size:15px;font-weight:700">${A.signed(dWeek)} WEEK</span>` : ''}</div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><span style="font-size:24px;font-weight:600">${rk.name}</span><span class="mono muted" style="font-size:12px;text-transform:uppercase">${rk.next ? A.fmt(rk.next.min - ov) + ' to ' + rk.next.name + '. ' : ''}Peak ${A.fmt(peak)}. ${A.hours(A.studyMs(7))} h focus this week</span></div>
-          ${spark}
-        </div>
-        <div class="col" style="flex:1 1 280px;display:flex;flex-direction:column;gap:20px">
-          <div class="panel" style="flex:1" aria-label="Projected grade"><div class="label">Projected grade. ${A.esc(withExam.name)}</div>
-            <div style="display:flex;align-items:baseline;gap:14px"><span class="num" style="font-size:96px;line-height:0.9;color:var(--accent)">${proj ? proj.grade : '--'}</span><span class="soft" style="font-size:15px">${A.exam(withExam) != null ? 'by exam day' : 'in 90 days'}</span></div>
-            <div class="note">${A.examDateOf(withExam) ? `Target ${withExam.target}. ${proj && proj.rating < A.gradeMin(withExam.target) ? 'You need about +' + A.fmt(A.gradeMin(withExam.target) - proj.rating) + ' more than your current trend.' : 'You are on pace for your target.'}` : 'Set an exam date in Settings for a proper projection.'}</div></div>
-          <a class="btn" href="#/book" style="min-height:60px;font-size:17px;border-radius:16px">Start session</a>
-        </div>
-      </section>
-      <section class="row" aria-label="Today">
-        <a class="cardlink" href="#/book?topic=${sug ? sug.topic.id : ''}"><span class="label" style="color:${sug ? sug.subject.color : 'inherit'}">Next up. ${sug ? A.esc(sug.subject.name) : ''}</span><span class="num" style="font-size:26px;letter-spacing:-0.02em">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">45 min. 12 questions. Book a ticket to start.</span></a>
-        <a class="cardlink" href="#/quali">${qHtml}</a>
-        <a class="cardlink" href="#/cards"><span class="label">Cards due</span><span class="num" style="font-size:26px;letter-spacing:-0.02em">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? 'About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
-      </section>
-      <section class="row" aria-label="Subjects">${lanes}</section>
-      <section class="row">
-        <div class="panel col" style="flex:3 1 560px" aria-label="Recent matches"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><h2 class="label">Recent matches</h2><span class="mono muted" style="font-size:12px">RECORD ${wins} W / ${draws} D / ${losses} L</span></div>${recent || '<p class="note">No matches yet.</p>'}<p class="note" style="color:var(--muted)">Win, draw or loss compares your score with what your rating predicted for those questions.</p></div>
-        <div class="panel out col" style="flex:2 1 340px" aria-label="Next best move"><h2 class="label">Next best move</h2><p style="font-size:19px;line-height:1.5;font-weight:500">${tip}</p>
-          <div class="mono muted" style="font-size:12px">WORKED OUT FROM YOUR RATINGS</div></div>
-      </section>
-      <a class="cardlink" href="#/standings" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:18px 24px;border-radius:20px"><span class="label">Driver standings</span><span class="soft" style="font-size:15px">You are P${stand.you} of ${stand.rows.length} against past versions of you.${stand.peak > stand.cur + 0.5 ? ' Beat Peak You with +' + Math.ceil(stand.peak - stand.cur) + ' rating.' : ''}</span><span style="font-size:14px;font-weight:600;color:var(--accent)">Open</span></a>`;
+      const grid = `<section class="row" style="align-items:stretch">
+        <div class="panel col" style="flex:2 1 460px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><span class="label">Exams track</span><h2 class="h3">Subjects</h2></div><a class="btn ghost sm" href="#/standings">Standings</a></div>${rows}</div>
+        <div class="panel col" style="flex:1 1 300px"><span class="label">Mind track</span><h2 class="h3">The Lyceum</h2><p class="note" style="margin:0">One real topic a week, taught by Claude, with a rating for how well you think.</p><a class="btn" href="#/lyceum" style="align-self:flex-start;margin-top:auto">Open the Lyceum</a></div></section>
+      <section class="row" style="align-items:stretch">
+        <a class="cardlink" href="#/book?topic=${sug ? sug.topic.id : ''}"><span class="label">Next lap</span><span class="h3">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">${sug && sug.e ? 'Rated ' + A.fmt(sug.e.r) + (sug.e.days > 14 ? ', untouched for ' + Math.round(sug.e.days) + ' days.' : '.') : 'Log a session to get a recommendation.'}</span></a>
+        <a class="cardlink" href="#/cards"><span class="label">Cards due</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? 'About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
+        <a class="cardlink" href="#/brain"><span class="label">From the Brain</span><span class="h3">${notes.length ? notes.length + (notes.length === 1 ? ' note' : ' notes') : 'Start your Brain'}</span><span class="note">${notes.length ? (orphans ? orphans + ' not linked to anything yet.' : 'Everything is linked.') : 'Add the starter notes so Claude has a guide.'}</span></a></section>`;
+      let below = '';
+      if (has) {
+        const recent = A.state.matches.slice().sort((a, b) => b.ts - a.ts).slice(0, 4).map(matchRow).join('');
+        const wins = A.state.matches.filter((m) => resultOf(m) === 'WIN').length, losses = A.state.matches.filter((m) => resultOf(m) === 'LOSS').length, draws = A.state.matches.length - wins - losses;
+        below = `<section class="panel" aria-label="Recent matches"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><h2 class="label">Recent matches</h2><span class="mono muted" style="font-size:12px">RECORD ${wins} W / ${draws} D / ${losses} L</span></div>${recent || '<p class="note">No matches yet.</p>'}</section>`;
+      }
+      return `${syncBanner()}${hero}${kpis}${grid}${below}`;
     }
   };
 
   function syncBanner() {
     if (!A.sync || A.sync.signedIn()) return '';
-    return `<a class="cardlink" href="#/settings?sync=1" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-radius:20px;border-color:var(--accent)"><span style="font-size:15px;font-weight:600">Sign in to keep your data safe and in step across your devices</span><span style="font-size:14px;font-weight:700;color:var(--accent)">Sign in</span></a>`;
+    return `<a class="cardlink" href="#/settings?sync=1" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-radius:6px;border-color:var(--accent)"><span style="font-size:15px;font-weight:600">Sign in to keep your data safe and in step across your devices</span><span style="font-size:14px;font-weight:700;color:var(--accent)">Sign in</span></a>`;
   }
-  function welcome() {
-    return `${syncBanner()}<section class="panel" style="padding:40px;gap:18px;max-width:760px"><div class="label">Welcome</div><h1 class="h1">Race your past self</h1>
-      <p class="soft" style="font-size:18px;line-height:1.6">Areté rates you on every topic like a chess player. You answer questions, your rating moves, and you climb from Beginner to Magnus. Your rating also shows how sure it is, so topics you have not touched for a while show up as rusty.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/log">Log my first session</a><button class="btn ghost" data-act="demo">Load sample data</button></div>
-      <p class="note">Sample data fills the app with 12 weeks of made-up history so you can see every screen. You can wipe it in Settings any time.</p></section>`;
-  }
-
   /* ---------- TOPICS ---------- */
   A.routes.topics = {
     render(q) {

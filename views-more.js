@@ -17,7 +17,7 @@
     else if (gap != null) { delta = gap > 0 ? '+' + (gap / 1000).toFixed(3) : 'POLE'; dcol = gap > 0 ? 'var(--yellow)' : 'var(--up)'; }
     return `<div class="panel col" style="flex:1 1 320px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="font-size:24px;font-weight:700;letter-spacing:-0.02em">${o.name}</h2><span class="mono" style="font-size:12px;font-weight:700;letter-spacing:0.12em;color:${o.color}">${o.tag}</span></div>
       <p class="note" style="font-size:15px">${o.desc}</p>
-      <div class="fr" style="gap:12px">${[[poleLbl, poleVal], ['LAST', f(last)], ['DELTA', delta]].map((x, i) => `<div style="flex:1 1 120px;padding:12px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);${i === 2 ? 'border-bottom:4px solid ' + dcol : ''}"><div class="label" style="font-size:11px;letter-spacing:0.14em">${x[0]}</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:2px;${i === 2 ? 'color:' + dcol : ''}">${x[1]}</div></div>`).join('')}</div>
+      <div class="fr" style="gap:12px">${[[poleLbl, poleVal], ['LAST', f(last)], ['DELTA', delta]].map((x, i) => `<div style="flex:1 1 120px;padding:12px 16px;border-radius:6px;background:var(--bg);border:1px solid var(--line);${i === 2 ? 'border-bottom:4px solid ' + dcol : ''}"><div class="label" style="font-size:11px;letter-spacing:0.14em">${x[0]}</div><div class="mono" style="font-size:20px;font-weight:700;margin-top:2px;${i === 2 ? 'color:' + dcol : ''}">${x[1]}</div></div>`).join('')}</div>
       <div><a class="btn" ${o.act ? `href="#" data-act="${o.act}"` : `href="#/quali/run?mode=${o.mode}"`}>${o.cta}</a></div></div>`;
   }
 
@@ -278,7 +278,6 @@
         <label class="f">Target grade<select data-act="setTarget" data-id="${s.id}">${A.GRADE_ORDER.map((g) => `<option ${g === s.target ? 'selected' : ''}>${g}</option>`).join('')}</select></label></div>`).join('');
       return `<section><div class="label">Settings</div><h1 class="h1" style="margin-top:6px">Settings</h1></section>
         <div id="syncanchor">${A.syncPanel ? A.syncPanel() : ''}</div>
-        <section class="panel"><h2 class="label">Appearance</h2><p class="note">Three looks: Column, Tank and Blade, each with its own colours and icon.</p><div><a class="btn ghost sm" href="#/appearance">Choose a look</a></div></section>
         <section class="panel"><h2 class="label">You</h2><label class="f" style="max-width:360px">Driver name on your tickets<input data-act="setName" value="${A.esc(A.state.name || '')}" maxlength="24"></label></section>
         <section class="panel"><h2 class="label">Exams and targets</h2><p class="note">Exam dates power your Pace Car and projected grade. Targets decide what rating you need. Add every paper, and your results day, on the Telos page (the hourglass at the top).</p>${subs}</section>
         <section class="panel"><h2 class="label">Your data</h2><p class="note">Your data is saved on this device first. If you are signed in to cloud sync above, it is also copied to your Supabase database. Export a backup now and then as a safety net.</p>
