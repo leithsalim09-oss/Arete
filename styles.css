@@ -6,9 +6,10 @@
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: #050811; color: var(--text); font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--page, #050811); color: var(--text); font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-text-size-adjust: 100%; }
 body { min-height: 100vh; }
-body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(160deg, #050811, #130B2E); }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--sky, linear-gradient(160deg, #050811, #130B2E)); }
+.logo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .logo-tile { width: 34px; height: 34px; border-radius: 22.37%; overflow: hidden; background: linear-gradient(160deg, #050811, #130B2E); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); display: block; flex: 0 0 34px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -158,3 +159,10 @@ input[type=checkbox] { width: 22px; height: 22px; min-height: 0; accent-color: v
   .ticket .perf { display: none; }
   .ticket .notch { display: none; }
 }
+
+/* appearance page */
+.look { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: 24px; background: var(--panel); border: 2px solid var(--line); text-align: left; flex: 1 1 280px; min-width: 0; color: var(--text); }
+.look.on { border-color: var(--accent); }
+.look .tile { width: 120px; height: 120px; border-radius: 22.37%; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5); flex: 0 0 120px; }
+.look .tile img, .look .tile svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+.look .mini { border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }

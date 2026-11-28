@@ -7,7 +7,7 @@
   A.blank = () => ({
     v: 1, created: Date.now(), name: 'You', onboarded: false, theme: { acc: 0, surf: 0 },
     subjects: A.defaultSubjects(), ratings: {}, matches: [], qualis: [], cards: [], snaps: [], activity: [], questions: [], studies: [],
-    active: null, activeQ: null, exams: [], resultsDate: ''
+    active: null, activeQ: null, exams: [], resultsDate: '', look: 'column'
   });
 
   A.load = () => {

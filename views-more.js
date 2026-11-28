@@ -278,6 +278,7 @@
         <label class="f">Target grade<select data-act="setTarget" data-id="${s.id}">${A.GRADE_ORDER.map((g) => `<option ${g === s.target ? 'selected' : ''}>${g}</option>`).join('')}</select></label></div>`).join('');
       return `<section><div class="label">Settings</div><h1 class="h1" style="margin-top:6px">Settings</h1></section>
         <div id="syncanchor">${A.syncPanel ? A.syncPanel() : ''}</div>
+        <section class="panel"><h2 class="label">Appearance</h2><p class="note">Three looks: Column, Tank and Blade, each with its own colours and icon.</p><div><a class="btn ghost sm" href="#/appearance">Choose a look</a></div></section>
         <section class="panel"><h2 class="label">You</h2><label class="f" style="max-width:360px">Driver name on your tickets<input data-act="setName" value="${A.esc(A.state.name || '')}" maxlength="24"></label></section>
         <section class="panel"><h2 class="label">Exams and targets</h2><p class="note">Exam dates power your Pace Car and projected grade. Targets decide what rating you need. Add every paper, and your results day, on the Telos page (the hourglass at the top).</p>${subs}</section>
         <section class="panel"><h2 class="label">Your data</h2><p class="note">Your data is saved on this device first. If you are signed in to cloud sync above, it is also copied to your Supabase database. Export a backup now and then as a safety net.</p>

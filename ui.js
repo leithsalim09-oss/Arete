@@ -13,10 +13,24 @@
     ['Forest', '#060C09', '#0B1510', '#101D16', '#182A20', '#2A4235', '#15241B', '#EDF6F0', '#86A092', '#BED0C5'],
     ['Wine', '#0D0709', '#160D10', '#1D1216', '#281A1F', '#40262E', '#211419', '#F8EEF0', '#A38890', '#D3BFC4']
   ];
-  A.applyTheme = () => {
-    const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.setAttribute('content', '#050811');
+  // The three looks. Each has its own sky gradient, accent colour and icon.
+  A.THEMES = {
+    column: { id: 'column', name: 'Column', blurb: 'Deep violet night sky with the Greek column.', sky: 'linear-gradient(160deg, #050811, #130B2E)', page: '#050811', meta: '#050811', accent: '#A99BFF', favicon: 'icon-192.png', apple: 'apple-touch-icon.png', logo: 'svg',
+      vars: { '--bg': '#09091A', '--panel': 'rgba(6, 9, 20, 0.6)', '--panel2': 'rgba(9, 8, 26, 0.9)', '--line': 'rgba(255, 255, 255, 0.09)', '--line2': 'rgba(255, 255, 255, 0.17)', '--hover': 'rgba(255, 255, 255, 0.07)', '--text': '#F2F4F8', '--muted': '#A9A5C9', '--soft': '#D2CEEC', '--accent': '#A99BFF', '--onaccent': '#07080B' } },
+    tank: { id: 'tank', name: 'Tank', blurb: 'Dark green sky with the green tank artwork.', sky: 'linear-gradient(160deg, #05110B, #0B2E27)', page: '#05110B', meta: '#05110B', accent: '#58E4C1', favicon: 'icon-tank-192.png', apple: 'icon-tank-180.png', logo: 'logo-tank.png',
+      vars: { '--bg': '#081A11', '--panel': 'rgba(6, 20, 13, 0.6)', '--panel2': 'rgba(7, 26, 18, 0.9)', '--line': 'rgba(255, 255, 255, 0.09)', '--line2': 'rgba(255, 255, 255, 0.17)', '--hover': 'rgba(255, 255, 255, 0.07)', '--text': '#F2F4F8', '--muted': '#A2C3BD', '--soft': '#C9E8E2', '--accent': '#58E4C1', '--onaccent': '#07080B' } },
+    blade: { id: 'blade', name: 'Blade', blurb: 'Black and silver with the sword artwork.', sky: 'linear-gradient(160deg, #050505, #131313)', page: '#050505', meta: '#050505', accent: '#E8E8E8', favicon: 'icon-blade-192.png', apple: 'icon-blade-180.png', logo: 'logo-blade.png',
+      vars: { '--bg': '#0C0C0C', '--panel': 'rgba(8, 8, 8, 0.62)', '--panel2': 'rgba(14, 14, 14, 0.92)', '--line': 'rgba(255, 255, 255, 0.09)', '--line2': 'rgba(255, 255, 255, 0.17)', '--hover': 'rgba(255, 255, 255, 0.07)', '--text': '#F2F4F8', '--muted': '#9A9A9A', '--soft': '#CFCFCF', '--accent': '#E8E8E8', '--onaccent': '#07080B' } }
   };
+  A.look = () => (A.state && A.THEMES[A.state.look] ? A.state.look : 'column');
+  A.applyTheme = () => {
+    const t = A.THEMES[A.look()], root = document.documentElement;
+    Object.keys(t.vars).forEach((k) => root.style.setProperty(k, t.vars[k]));
+    root.style.setProperty('--sky', t.sky); root.style.setProperty('--page', t.page);
+    const set = (sel, attr, v) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, v); };
+    set('meta[name=theme-color]', 'content', t.meta); set('link[rel=icon]', 'href', t.favicon); set('link[rel=apple-touch-icon]', 'href', t.apple);
+  };
+  A.logoHtml = () => { const t = A.THEMES[A.look()]; return t.logo === 'svg' ? A.icons.logo : '<span class="logo-tile"><img src="' + t.logo + '" alt="" width="34" height="34"></span>'; };
   A.dockHtml = () => {
     const t = A.state.theme || { acc: 0, surf: 0 };
     const S = A.SURF[t.surf] || A.SURF[0];
@@ -47,7 +61,7 @@
     const st = A.streak();
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');
     const tabs = NAV.slice(0, 5).concat([['settings', 'Settings', '#/settings']]).map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[n[0]]}"/></svg>${n[1] === 'Qualifying' ? 'Quali' : n[1]}</a>`).join('');
-    return `<header class="top"><a class="brand" href="#/">${A.icons.logo}<span>ARETÉ</span></a>
+    return `<header class="top"><a class="brand" href="#/">${A.logoHtml()}<span>ARETÉ</span></a>
       <nav class="nav" aria-label="Main">${nav}</nav>
       <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${A.icons.flame}${st} DAY STREAK</span><a class="icon-btn" href="#/telos" aria-label="Telos: your countdown to exams and results">${A.icons.hourglass}</a><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></header>
       <main class="wrap">${inner}</main><nav class="tabs" aria-label="Tabs">${tabs}</nav>`;
