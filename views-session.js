@@ -123,6 +123,13 @@
     const since = Date.now() - days * A.DAY;
     return A.state.studies.filter((s) => s.ts >= since && (!subjectId || s.subjectId === subjectId)).reduce((a, s) => a + s.ms, 0);
   };
+  // "12 min" under an hour, "1.4 h" above
+  A.focusText = (ms) => (ms < 60000 ? Math.round(ms / 1000) + ' s' : ms < 3600000 ? Math.round(ms / 60000) + ' min' : A.hours(ms) + ' h');
+  // the newest sessions, as rows
+  A.sessionRows = (n) => A.state.studies.slice().sort((a, b) => b.ts - a.ts).slice(0, n).map((s) => {
+    const tp = A.topic(s.topicId);
+    return `<a class="line hrow" href="#/study/${s.id}"><span style="width:10px;height:10px;border-radius:3px;background:${tp ? tp.subject.color : 'var(--muted)'};flex:0 0 10px"></span><span style="flex:1 1 220px;min-width:0"><span style="font-size:16px">${A.esc(tp ? tp.topic.name : 'Session')}</span><span class="mono muted" style="display:block;font-size:11px;margin-top:2px">${A.esc(tp ? tp.subject.name.toUpperCase() : '')}. ${A.ago(s.ts).toUpperCase()}${s.laps ? '. ' + s.laps + ' LAPS' : ''}</span></span><span class="num" style="font-size:16px">${A.focusText(s.ms)}</span></a>`;
+  }).join('');
   A.hours = (ms) => { const h = ms / 3600000; return h < 10 ? h.toFixed(1) : String(Math.round(h)); };
 
   A.routes.study = {
@@ -132,7 +139,7 @@
       const tp = A.topic(s.topicId);
       return `<section><div class="label" style="color:${tp ? tp.subject.color : 'inherit'}">${A.esc(tp ? tp.subject.name + '. ' + tp.topic.name : '')}</div><h1 class="h1" style="margin-top:6px">Chequered flag</h1></section>
         <section class="row"><div class="panel col" style="flex:2 1 360px"><div class="label">Focus time</div><div class="timer" style="font-size:clamp(56px,10vw,104px)">${A.clock(s.ms)}</div><div class="note">${A.plural(s.laps, 'lap')} completed${s.fastest ? '. Fastest lap ' + A.time(s.fastest * 1000) : ''}.</div></div>
-        <div class="panel col" style="flex:1 1 280px"><div class="label">This week</div><div class="num" style="font-size:56px">${A.hours(A.studyMs(7))}<span style="font-size:24px"> h</span></div><div class="note">Total focus time over the last 7 days.</div></div></section>
+        <div class="panel col" style="flex:1 1 280px"><div class="label">This week</div><div class="num" style="font-size:56px">${A.focusText(A.studyMs(7))}</div><div class="note">Total focus time over the last 7 days.</div></div></section>
         <section class="panel out"><h2 class="label">Now prove it</h2><p class="note" style="font-size:16px">Focus time does not change your rating. Test yourself to see what stuck.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#/quali/run?mode=topic&topic=${s.topicId}">Qualify on this topic</a><a class="btn ghost" href="#/log">Log results from elsewhere</a><a class="btn ghost" href="#/book">Book another</a></div></section>`;
     }
   };

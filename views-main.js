@@ -36,12 +36,18 @@
   A.routes.home = {
     render() {
       const now = Date.now(), subs = A.state.subjects, has = A.hasData();
+      const sessions = A.state.studies.length;
       const dateLine = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
       const hero = `<section class="hero sm"><div class="heroin"><div><span class="mono">${dateLine}</span>
           <h1 class="h1" style="margin-top:12px">Welcome<em>.</em></h1>
           <p class="quote">${QUOTE}</p><span class="mono" style="display:block;margin-top:10px">${QUOTE_BY}</span>
-          ${has ? '' : '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/log">Log my first session</a><button class="btn ghost" data-act="demo">Load sample data</button></div>'}</div>
+          ${has ? '' : sessions ? '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/quali">Qualify on a topic</a><a class="btn ghost" href="#/book">Book a session</a></div>' : '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/book">Start a session</a><button class="btn ghost" data-act="demo">Load sample data</button></div>'}</div>
         <div class="photo short"><img src="hero.jpg" alt="A person working alone at a computer in a dark hall, lit by one spotlight" width="900" height="720"><span class="mono">Late session</span></div></div></section>`;
+      if (!has && sessions) {
+        const wk = A.studyMs(7), td = A.studyMs(1);
+        return `${syncBanner()}${hero}<section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 420px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Recent sessions</h2><a class="mono muted" href="#/book" style="font-size:12px">ALL SESSIONS</a></div>${A.sessionRows(5)}</div>
+          <div class="panel col" style="flex:1 1 260px"><h2 class="label">Focus time</h2><div class="line" style="border-top:0"><span style="flex:1">Today</span><span class="num">${A.focusText(td)}</span></div><div class="line"><span style="flex:1">Last 7 days</span><span class="num">${A.focusText(wk)}</span></div><div class="line"><span style="flex:1">Sessions</span><span class="num">${sessions}</span></div><p class="note">Sessions measure time. Qualifying measures ability, and it sets your first rating.</p><a class="btn" href="#/quali" style="align-self:flex-start">Qualify on a topic</a></div></section>`;
+      }
       if (!has) {
         return `${syncBanner()}${hero}<section class="panel"><h2 class="label">How it works</h2><p class="soft" style="font-size:17px;line-height:1.6;max-width:680px">Areté rates you on every topic like a chess player. You answer questions, your rating moves, and topics you have not touched for a while show up as rusty. Log a session or load the sample data to see every screen. You can wipe the sample data in Settings any time.</p></section>`;
       }
@@ -90,6 +96,7 @@
       <section class="row" aria-label="Today">
         <a class="cardlink" href="#/book?topic=${sug ? sug.topic.id : ''}"><span class="label" style="color:${sug ? sug.subject.color : 'inherit'}">Next lap. ${sug ? A.esc(sug.subject.name) : ''}</span><span class="h3">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">45 min. 12 questions. Book a ticket to start.</span></a>
         <a class="cardlink" href="#/quali">${qHtml}</a>
+        <a class="cardlink" href="#/book"><span class="label">Focus this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${sessions ? sessions + (sessions === 1 ? ' session' : ' sessions') + ' saved. ' + A.focusText(A.studyMs(1)) + ' today.' : 'No sessions yet. Book one to start the clock.'}</span></a>
         <a class="cardlink" href="#/cards"><span class="label">Cards due</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? 'About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
       </section>
       <section class="row" aria-label="Subjects">${lanes}</section>
@@ -197,7 +204,9 @@
           <div class="label">Tyre. Sets the length</div><div style="display:flex;flex-wrap:wrap;gap:10px">${tyres}</div></section>
         ${ticketHtml({ id: b.subjectId + b.topicId + b.tyre, subjectId: b.subjectId, topicId: b.topicId, tyre: b.tyre })}
         <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" data-act="startLive">Lights out. Start session</button><a class="btn ghost" href="#/log">Log results from elsewhere</a></div>
-        <p class="note">Start the clock and revise. The car runs laps while you work, and your focus time is logged. Your rating changes in Qualifying, and when you log results from revision you did elsewhere.</p>`;
+        <p class="note">Start the clock and revise. The car runs laps while you work, and your focus time is logged. Your rating changes in Qualifying, and when you log results from revision you did elsewhere.</p>
+        <section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 420px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Session log</h2><span class="mono muted" style="font-size:12px">${A.state.studies.length} SESSIONS SAVED</span></div>${A.sessionRows(10) || '<p class="note">No sessions yet. Your first one will appear here the moment you finish it.</p>'}</div>
+          <div class="panel col" style="flex:1 1 260px"><h2 class="label">Focus time</h2><div class="line" style="border-top:0"><span style="flex:1">Today</span><span class="num">${A.focusText(A.studyMs(1))}</span></div><div class="line"><span style="flex:1">Last 7 days</span><span class="num">${A.focusText(A.studyMs(7))}</span></div><div class="line"><span style="flex:1">Last 30 days</span><span class="num">${A.focusText(A.studyMs(30))}</span></div>${A.state.subjects.map((s) => `<div class="line"><span style="flex:1;color:${s.color}">${A.esc(s.name)}</span><span class="num muted">${A.focusText(A.studyMs(7, s.id))}</span></div>`).join('')}<p class="note">Subjects show the last 7 days.</p></div></section>`;
     }
   };
   A.acts.bookSet = (el) => { A.ui.book[el.dataset.k] = el.dataset.v; if (el.dataset.k === 'subjectId') A.ui.book.topicId = ''; A.render(); };
