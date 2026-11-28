@@ -12,7 +12,7 @@
   const unitsOf = (r, s) => (r.fmt === 'exam' ? r.segs[s].marks : r.segs[s].qs.length);
 
   A.startRanked = () => {
-    const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt);
+    const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize);
     if (plan.error) { A.toast(plan.error); return; }
     A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, segs: plan.segs, seg: 0, phase: 'lap', ai: Array.from({ length: 19 }, (_, i) => i), elim: [], res: [], answers: [[], [], []], run: null, done: false, rating: null };
     beginSeg();

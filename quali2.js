@@ -32,7 +32,7 @@
   const sel = () => {
     if (!A.ui.qsel) {
       const sug = A.suggest(), s = A.subject('maths') || A.state.subjects[0];
-      A.ui.qsel = { mode: 'normal', subject: s.id, topic: mostQuestions(s), sub: '', fmt: 'exam', n: 5 };
+      A.ui.qsel = { mode: 'normal', subject: s.id, topic: mostQuestions(s), sub: '', fmt: 'exam', n: 5, rsize: 'standard' };
       if (sug && A.state.questions.some((q) => q.topicId === sug.topic.id)) { A.ui.qsel.subject = sug.subject.id; A.ui.qsel.topic = sug.topic.id; }
     }
     const x = A.ui.qsel, s = A.subject(x.subject) || A.state.subjects[0];
@@ -50,7 +50,7 @@
   };
 
   /* ---------- the ranked plan, shown on the page and used by ranked.js ---------- */
-  A.rankedPlan = (pool, fmt) => {
+  A.rankedPlan = (pool, fmt, size) => {
     const sorted = pool.slice().sort((a, b) => A.qRating(a) - A.qRating(b) || a.id.localeCompare(b.id));
     if (!sorted.length) return { error: 'No questions match this pick yet.' };
     const third = Math.ceil(sorted.length / 3), bands = [sorted.slice(0, third), sorted.slice(third, 2 * third), sorted.slice(2 * third)];
@@ -61,7 +61,10 @@
       return out;
     };
     let segs;
-    if (fmt === 'exam') {
+    if (size === 'quick') {
+      if (sorted.length < 3) return { error: 'A quick weekend needs at least 3 questions here. You have ' + sorted.length + '.' };
+      segs = [take(0, 1, false), take(1, 1, false), take(2, 1, false)];
+    } else if (fmt === 'exam') {
       if (sorted.length < 3) return { error: 'Ranked needs at least 3 exam questions here. You have ' + sorted.length + '.' };
       segs = [take(0, 6, true), take(1, 8, true), take(2, 10, true)];
     } else {
@@ -91,7 +94,7 @@
       if (x.fmt === 'cards') avail = `${A.dueCards().length} cards are due. A card sprint clears them against the clock.`;
       else if (!have) avail = 'No questions for this pick yet. Ask your Claude for some, then add them in Settings, under Question bank.';
       else avail = `${have} ${have === 1 ? 'question' : 'questions'} in your bank for this pick.`;
-      if (ranked && have) { plan = A.rankedPlan(pool, x.fmt); if (plan.error) avail = plan.error; }
+      if (ranked && have) { plan = A.rankedPlan(pool, x.fmt, x.rsize); if (plan.error) avail = plan.error; }
       const f = factor(), ex = Number(PREF().extra) || 0;
       let right;
       if (ranked) {
@@ -114,6 +117,7 @@
           <div class="fr"><label class="f" style="flex:2 1 300px">Topic<select data-act="qSel" data-k="topic">${A.topicOptions(x.subject, x.topic)}</select></label>
             <label class="f" style="flex:1 1 220px">Sub-topic<select data-act="qSel" data-k="sub"><option value="">Any sub-topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label></div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Format</span>${seg('fmt', fmts, x.fmt)}</div>
+          ${ranked ? `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Weekend</span>${seg('rsize', [['standard', 'Standard'], ['quick', 'Quick. 1 question per segment']], x.rsize)}</div>` : ''}
           <p class="note" style="margin:0">${avail}</p></section>
         <section class="row" style="align-items:stretch">${right}</section>
         <section class="row"><div style="flex:1 1 300px"><button class="btn" style="min-height:56px;font-size:17px" data-act="qGo" ${(x.fmt !== 'cards' && (!have || (ranked && (!plan || plan.error)))) ? 'disabled' : ''}>${ranked ? 'Enter Q1' : x.fmt === 'cards' ? 'Start card sprint' : 'Lights out'}</button></div></section>
