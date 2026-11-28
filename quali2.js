@@ -74,7 +74,7 @@
     return {
       segs: segs.map((qs, i) => {
         const par = qs.reduce((a, q) => a + parOf(q), 0), marks = qs.reduce((a, q) => a + A.qMarks(q), 0);
-        return { qs, par, marks, limit: par * (fmt === 'exam' ? 1 : 1.4) * f, cut: [15, 10, 0][i], cars: [20, 15, 10][i] };
+        return { qs, par, marks, limit: par * 2.5 * f, cut: [15, 10, 0][i], cars: [20, 15, 10][i] };
       })
     };
   };
@@ -96,9 +96,9 @@
       let right;
       if (ranked) {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">The weekend</span>${plan && plan.segs ? plan.segs.map((g, i) => `<div class="line"><span style="flex:1"><b style="font-weight:500">Q${i + 1}</b> &nbsp;${x.fmt === 'exam' ? g.marks + ' marks' : g.qs.length + ' questions'}</span><span class="num">${fmtT(g.limit).replace(/\.\d$/, '')}</span><span class="tag2">${g.cut ? 'top ' + g.cut : 'pole fight'}</span></div>`).join('') : '<p class="note">Pick a topic with enough questions to see the three segments.</p>'}
-          <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} Q1 cuts to 15 cars, Q2 to 10, then Q3 decides pole. The 19 rivals are simulated benchmarks.</p></div>`;
+          <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} Q1 cuts to 15 cars, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed, not whether you can answer. The 19 rivals are simulated benchmarks.</p></div>`;
       } else {
-        right = `<div class="panel col" style="flex:1 1 320px"><span class="label">Normal lap</span><label class="f" style="max-width:260px">Questions in the lap<select data-act="qSel" data-k="n">${[3, 5, 8, 10].map((n) => `<option ${n === x.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        right = `<div class="panel col" style="flex:1 1 320px"><span class="label">Normal lap</span><label class="f" style="max-width:260px">Questions in the lap<select data-act="qSel" data-k="n">${[1, 2, 3, 5, 8, 10].map((n) => `<option ${n === x.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
           <p class="note">No knockouts. Your time sets a position from P1 to P20 on a grid of benchmark drivers, and on your own grid of past laps. Wrong multiple choice answers add 5 seconds. Each mark you miss in an exam question adds ${PREF().pen} seconds.</p></div>`;
       }
       let banner = '';
