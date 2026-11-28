@@ -11,13 +11,13 @@
   // so the same session always shows the same laps. Purple means a best sector so far this session.
   A.lapInfo = (id, count) => {
     const rnd = A.rng(hash(id));
-    const base = [27.5, 31, 25];
-    const best = [base[0] + 1.2, base[1] + 1.2, base[2] + 1.2];
+    const base = [12.4, 14.1, 11.6];
+    const best = [base[0] + 0.7, base[1] + 0.7, base[2] + 0.7];
     const laps = [];
     for (let k = 0; k < count; k++) {
       const prev = laps[k - 1], secs = [];
       for (let s = 0; s < 3; s++) {
-        const t = Math.round((base[s] + (rnd() - 0.5) * 3.4 - Math.min(k, 8) * 0.05) * 1000) / 1000;
+        const t = Math.round((base[s] + (rnd() - 0.5) * 2.2 - Math.min(k, 8) * 0.03) * 1000) / 1000;
         let c = Y;
         if (t < best[s]) { c = P; best[s] = t; }
         else if (prev ? t < prev.secs[s].t : t < base[s]) c = G;
@@ -37,11 +37,21 @@
     A.save(); location.hash = '#/live';
   };
 
+  // One lap takes about 38 seconds of real time, and the lap time shown is that real time.
   function state(a) {
-    const now = Date.now(), el = A.liveElapsed(a, now), lapMs = a.planned / a.plannedLaps;
-    const lapIdx = Math.floor(el / lapMs), within = (el % lapMs) / lapMs;
-    const sectorsDone = Math.min(3, Math.floor(within * 3));
-    return { el, lapMs, lapIdx, within, sectorsDone };
+    const now = Date.now(), el = A.liveElapsed(a, now);
+    const info = A.lapInfo(a.id, Math.floor(el / 33000) + 2);
+    let t = 0, lapIdx = 0, within = 0;
+    for (let k = 0; k < info.length; k++) {
+      const dur = info[k].total * 1000;
+      if (el < t + dur || k === info.length - 1) { lapIdx = k; within = A.clamp((el - t) / dur, 0, 1); break; }
+      t += dur;
+    }
+    const secs = info[lapIdx].secs, tot = info[lapIdx].total, at = within * tot;
+    const sectorsDone = at >= secs[0].t + secs[1].t ? 2 : at >= secs[0].t ? 1 : 0;
+    const start = sectorsDone === 0 ? 0 : sectorsDone === 1 ? secs[0].t : secs[0].t + secs[1].t;
+    const prog = (sectorsDone + A.clamp((at - start) / secs[sectorsDone].t, 0, 1)) / 3;
+    return { el, lapIdx, within, sectorsDone, prog, info };
   }
 
   A.routes.live = {
@@ -49,7 +59,7 @@
       const a = A.state.active;
       if (!a) return `<section class="panel"><h1 class="h1">No session running</h1><div><a class="btn" href="#/book">Book a session</a></div></section>`;
       const sub = A.subject(a.subjectId), tp = sub.topics.find((t) => t.id === a.topicId);
-      const st = state(a), info = A.lapInfo(a.id, st.lapIdx + 1), cur = info[st.lapIdx];
+      const st = state(a), info = st.info, cur = info[st.lapIdx];
       const segs = [0, 1, 2].map((i) => `<path pathLength="300" d="${A.TRACK}" fill="none" stroke="${i < st.sectorsDone ? cur.secs[i].c : 'transparent'}" stroke-width="9" stroke-dasharray="98 202" stroke-dashoffset="${-100 * i}" style="transition:stroke 0.4s"/>`).join('');
       const done = info.slice(0, st.lapIdx);
       const fastest = done.length ? Math.min.apply(null, done.map((l) => l.total)) : null;
@@ -79,13 +89,13 @@
       const tick = () => {
         const s = state(a);
         if (s.lapIdx !== first.lapIdx || s.sectorsDone !== first.sectorsDone) { A.render(); return; }
-        const pt = trk.getPointAtLength(s.within * L * 0.999);
+        const pt = trk.getPointAtLength(s.prog * L * 0.999);
         car.setAttribute('cx', pt.x); car.setAttribute('cy', pt.y);
         document.getElementById('lv-time').textContent = A.clock(s.el);
         document.getElementById('lv-bar').style.width = A.clamp((s.el / a.planned) * 100, 0, 100) + '%';
       };
       tick();
-      A.ui.intervals.push(setInterval(tick, 250));
+      A.ui.intervals.push(setInterval(tick, 50));
     }
   };
 
@@ -99,7 +109,7 @@
     const a = A.state.active; if (!a) return;
     const ms = A.liveElapsed(a, Date.now());
     if (ms < 10000) { A.toast('Study for at least 10 seconds first'); return; }
-    const st = state(a), info = A.lapInfo(a.id, Math.max(1, st.lapIdx)).slice(0, st.lapIdx);
+    const st = state(a), info = st.info.slice(0, st.lapIdx);
     const rec = { id: a.id, ts: Date.now(), subjectId: a.subjectId, topicId: a.topicId, tyre: a.tyre, ms, laps: st.lapIdx, fastest: info.length ? Math.min.apply(null, info.map((l) => l.total)) : null };
     A.state.studies.push(rec);
     A.state.active = null;

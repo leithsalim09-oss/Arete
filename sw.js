@@ -1,5 +1,5 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v8';
+const VERSION = 'arete-v9';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192.png',
   'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'sync.js', 'app.js'];
 
