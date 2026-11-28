@@ -68,7 +68,7 @@
   const meaningful = (s) => {
     if (!s) return false;
     const def = {}; A.defaultSubjects().forEach((x) => { def[x.id] = x.target; });
-    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).length || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).length || (s.exams || []).length || s.resultsDate || (s.look && s.look !== 'column') || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
+    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).length || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).length || (s.exams || []).length || (s.notes || []).length || s.resultsDate || (s.look && s.look !== 'column') || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
       (s.subjects || []).some((x) => x.examDate || (def[x.id] && x.target !== def[x.id]) || (x.topics || []).some((t) => t.custom)));
   };
   const hasAnything = () => meaningful(A.state);

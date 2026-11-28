@@ -47,20 +47,21 @@
   };
 
   /* ---------- shell ---------- */
-  const NAV = [['home', 'Home', '#/'], ['book', 'Sessions', '#/book'], ['quali', 'Qualifying', '#/quali'], ['standings', 'Standings', '#/standings'], ['cards', 'Cards', '#/cards'], ['topics', 'Topics', '#/topics']];
+  const NAV = [['home', 'Home', '#/'], ['book', 'Sessions', '#/book'], ['quali', 'Qualifying', '#/quali'], ['standings', 'Standings', '#/standings'], ['cards', 'Cards', '#/cards'], ['brain', 'Brain', '#/brain'], ['topics', 'Topics', '#/topics']];
   const TAB_ICONS = {
     home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
     book: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
     quali: 'M5 3v18M5 4h13l-2 4 2 4H5',
     standings: 'M6 20V10M12 20V4M18 20v-7',
     cards: 'M6 7h13v12H6zM9 4h10M4 10v9',
+    brain: 'M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM5 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM19 14.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6.6 8.6l3.7 3.4M13.9 13.2l3.8 1.7',
     topics: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4'
   };
   A.shell = (name, inner) => {
     const st = A.streak();
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');
-    const tabs = NAV.slice(0, 5).concat([['settings', 'Settings', '#/settings']]).map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[n[0]]}"/></svg>${n[1] === 'Qualifying' ? 'Quali' : n[1]}</a>`).join('');
+    const tabs = NAV.filter((n) => ['home', 'book', 'quali', 'cards', 'brain'].indexOf(n[0]) >= 0).concat([['settings', 'Settings', '#/settings']]).map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[n[0]]}"/></svg>${n[1] === 'Qualifying' ? 'Quali' : n[1]}</a>`).join('');
     return `<header class="top"><a class="brand" href="#/">${A.logoHtml()}<span>ARETÉ</span></a>
       <nav class="nav" aria-label="Main">${nav}</nav>
       <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${A.icons.flame}${st} DAY STREAK</span><a class="icon-btn" href="#/telos" aria-label="Telos: your countdown to exams and results">${A.icons.hourglass}</a><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></header>
