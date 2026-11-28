@@ -15,7 +15,7 @@
   ];
   // One look now. This only keeps the browser bar colour in step with the page.
   A.applyTheme = () => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', '#03080B'); };
-  A.logoHtml = () => A.icons.logo;
+  A.logoHtml = () => '<span class="logo-tile" aria-hidden="true"><img src="icon-192-v3.png" alt="" width="34" height="34"></span>';
   A.dockHtml = () => {
     const t = A.state.theme || { acc: 0, surf: 0 };
     const S = A.SURF[t.surf] || A.SURF[0];

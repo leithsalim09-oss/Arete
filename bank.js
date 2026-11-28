@@ -128,7 +128,7 @@ For code or pseudocode add "code":["line 1","line 2"]. For a trace table questio
       ? `{"type":"exam","q":"Find the exact value of x^2 ln x integrated from 1 to e. (4 marks)","marks":4,"scheme":[["M1","u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - integral of x^2/3"],["M1","substitute the limits 1 and e"],["A1","(2e^3 + 1)/9"]],"difficulty":"hard","explanation":"Short method note."}
 For a question with parts use "parts":[{"label":"a","q":"...","scheme":[["M1","..."],["A1","..."]]},{"label":"b","q":"...","scheme":[...]}] instead of "scheme". Write the mark scheme the way Edexcel does, with M1, A1, B1, dM1 and ft.`
       : `{"type":"exam","q":"Explain one cost of ... (4 marks)","marks":4,"scheme":[["1","Identifies a cost"],["1","Explains why"],["1","Applies it to the context"],["1","Develops the chain of reasoning"]],"difficulty":"hard","explanation":"Short note."}`;
-    return `I am revising ${s.name} (${s.board}) and I want practice questions for my revision app. Use my files for the content and style.
+    return `I am revising ${s.name} (${s.board}) and I want practice questions for my revision app. Use my files for the content and style, and follow any style guide I have given you for this subject.
 Write ${o.n} questions on the topic "${o.topicName}"${o.sub ? ', sub-topic "' + o.sub + '"' : ''}. Format: ${o.fmt === 'exam' ? 'exam-style written questions' : o.fmt === 'mcq' ? 'multiple choice questions' : 'a mix of multiple choice and exam-style questions'}. Aim for ${o.band} difficulty overall, with a spread.
 
 Reply with ONLY a JSON array and nothing else. Every item needs "subject":"${subj}", "topic":"${o.topicName}"${o.sub ? ', "subtopic":"' + o.sub + '"' : ', and a short "subtopic"'}, plus one of these shapes.
