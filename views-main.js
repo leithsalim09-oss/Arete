@@ -31,8 +31,8 @@
   A.matchRow = matchRow;
 
   /* ---------- HOME ---------- */
-  const QUOTE = '“We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.”';
-  const QUOTE_BY = 'Aristotle, Nicomachean Ethics';
+  const QUOTE = '\u201CI would rather be first here than second in Rome.\u201D';
+  const QUOTE_BY = 'Julius Caesar, as recorded by Plutarch';
   A.routes.home = {
     render() {
       const now = Date.now(), subs = A.state.subjects, has = A.hasData();
