@@ -50,19 +50,23 @@
     if (pool0.length < need) return { error: (size === 'quick' ? 'A quick weekend needs at least 3 questions here.' : fmt === 'exam' ? 'Ranked needs at least 3 exam questions here.' : 'Ranked multiple choice needs at least 9 questions here.') + ' You have ' + pool0.length + '.' };
     const pool = fresh(pool0, need * 2), used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
     const budget = size === 'quick' ? [1, 1, 1] : fmt === 'exam' ? [6, 8, 10] : (pool0.length >= 12 ? [3, 4, 5] : [3, 3, 3]), byMarks = size !== 'quick' && fmt === 'exam';
-    const segs = [0, 1, 2].map((s) => {
+    const pick = (s) => {
       const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
       // nearest to the target difficulty first, with a little shuffle among near ties
       shuffle(pool).sort((a, b) => Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
-      return out;
-    });
-    if (segs.some((s) => !s.length)) return { error: 'Not enough questions to fill all three segments.' };
-    const f = factor(), top = segs[2].reduce((a, z) => a + A.qRating(z), 0) / segs[2].length;
+      return { qs: out, got, want };
+    };
+    const main = [pick(0), pick(1), pick(2)];
+    if (main.some((s) => !s.qs.length)) return { error: 'Not enough questions to fill all three segments.' };
+    // a second set for Q1 and Q3, from the questions that are left, at the same difficulty
+    const alts = [pick(0), null, pick(2)].map((s) => (s && s.qs.length && (byMarks ? s.got >= s.want * 0.6 : s.qs.length >= Math.min(s.want, 3)) ? s.qs : null));
+    const f = factor(), top = main[2].qs.reduce((a, z) => a + A.qRating(z), 0) / main[2].qs.length;
     return {
       warn: top < A.SEG_Q[2] - 150 ? 'Your hardest questions here are rated about ' + Math.round(top) + '. Q3 should be around ' + A.SEG_Q[2] + ', so pole is easier than it should be. Add harder questions.' : '',
-      segs: segs.map((qs, i) => {
-        const par = qs.reduce((a, z) => a + parOf(z), 0), marks = qs.reduce((a, z) => a + A.qMarks(z), 0);
-        return { qs, par, marks, limit: par * 2.5 * f, cut: A.CUTS[i], cars: A.SEG_CARS[i] };
+      retry: { q1: !!alts[0], q3: !!alts[2] },
+      segs: main.map((m, i) => {
+        const qs = m.qs, par = qs.reduce((a, z) => a + parOf(z), 0), marks = qs.reduce((a, z) => a + A.qMarks(z), 0), alt = alts[i];
+        return { qs, par, marks, limit: par * 2.5 * f, cut: A.CUTS[i], cars: A.SEG_CARS[i], alt, altPar: alt ? alt.reduce((a, z) => a + parOf(z), 0) : 0, altMarks: alt ? alt.reduce((a, z) => a + A.qMarks(z), 0) : 0 };
       })
     };
   };
@@ -84,7 +88,7 @@
       let right;
       if (ranked) {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">The weekend</span>${plan && plan.segs ? plan.segs.map((g, i) => `<div class="line"><span style="flex:1"><b style="font-weight:500">Q${i + 1}</b> &nbsp;${x.fmt === 'exam' ? g.marks + ' marks' : g.qs.length + ' questions'}</span><span class="num">${fmtT(g.limit).replace(/\.\d$/, '')}</span><span class="tag2">${g.cut ? 'top ' + g.cut : 'pole fight'}</span></div>`).join('') : '<p class="note">Pick a topic with enough questions to see the three segments.</p>'}
-          <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} 22 cars. Q1 cuts to 16, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed. The 21 rivals and your ghost are simulated from their ratings against how hard each question is.${plan && plan.warn ? ' <b style="color:var(--amber);font-weight:500">' + esc(plan.warn) + '</b>' : ''}</p></div>`;
+          <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} 22 cars. Q1 cuts to 16, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed. The 21 rivals and your ghost are simulated from their ratings against how hard each question is.${plan && plan.warn ? ' <b style="color:var(--amber);font-weight:500">' + esc(plan.warn) + '</b>' : ''}</p>${plan && plan.segs ? `<p class="note"><b style="color:var(--text);font-weight:500">Second attempts.</b> ${plan.retry.q1 && plan.retry.q3 ? 'You get a second lap in Q1 and in Q3 if your time is not good enough, with fresh questions.' : plan.retry.q1 || plan.retry.q3 ? 'Only ' + (plan.retry.q1 ? 'Q1' : 'Q3') + ' has enough questions for a second lap.' : 'Not available for this pick yet. Add more questions here to unlock a second lap in Q1 and Q3.'}</p>` : ''}</div>`;
       } else {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">Normal lap</span><label class="f" style="max-width:260px">Questions in the lap<select data-act="qSel" data-k="n">${[1, 2, 3, 5, 8, 10].map((n) => `<option ${n === x.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
           <p class="note">No knockouts. Your time sets a position from P1 to P22 on the grid, and on your own grid of past laps. Wrong multiple choice answers add 5 seconds. Each mark you miss in an exam question adds ${PREF().pen} seconds.</p></div>`;
