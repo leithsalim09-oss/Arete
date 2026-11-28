@@ -31,8 +31,8 @@
   A.matchRow = matchRow;
 
   /* ---------- HOME ---------- */
-  const QUOTE = '\u201CI would rather be first here than second in Rome.\u201D';
-  const QUOTE_BY = 'Julius Caesar, as recorded by Plutarch';
+  const QUOTE = '\u201CIf you want to take the island, burn the boats.\u201D';
+  const QUOTE_BY = 'After Hern\u00e1n Cort\u00e9s, 1519';
   A.routes.home = {
     render() {
       const now = Date.now(), subs = A.state.subjects, has = A.hasData();
