@@ -60,8 +60,9 @@
   };
 
   A.icons = {
-    logo: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6-8 4 4 8-11"/><path d="M16 4h5v5"/></svg>',
+    logo: '<span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 512 512" width="34" height="34"><rect x="112" y="90" width="288" height="40" rx="8" fill="#D9D2FF"/><rect x="150" y="130" width="212" height="26" rx="6" fill="#D9D2FF" fill-opacity="0.72"/><rect x="176" y="156" width="160" height="236" fill="#D9D2FF"/><path d="M212 168 V386 M256 168 V386 M300 168 V386" stroke="#4B3A9A" stroke-width="10" stroke-linecap="round"/><rect x="112" y="392" width="288" height="40" rx="8" fill="#D9D2FF"/></svg></span>',
     flame: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFB020" aria-hidden="true"><path d="M12 2c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-3.8 2.5-5 .2 1.8 1 2.8 2 3C10.5 8 10.5 5 12 2z"/></svg>',
+    hourglass: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v4l5 5-5 5v4M17 3v4l-5 5 5 5v4"/></svg>',
     gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
   };
 })();

@@ -274,12 +274,12 @@
     mount(q) { if (q.sync) { const el = document.querySelector('#syncanchor input'); if (el) el.focus({ preventScroll: false }); } },
     render() {
       const subs = A.state.subjects.map((s) => `<div class="fr" style="align-items:flex-end;padding:14px 0;border-top:1px solid var(--line)"><div style="flex:1 1 140px;font-size:18px;font-weight:600;color:${s.color};align-self:center">${A.esc(s.name)}<div class="mono muted" style="font-size:11px">${A.esc(s.board)}</div></div>
-        <label class="f">Exam date<input type="date" data-act="setExam" data-id="${s.id}" value="${s.examDate || ''}"></label>
+        <label class="f">First exam date<input type="date" data-act="setExam" data-id="${s.id}" value="${s.examDate || ''}"></label>
         <label class="f">Target grade<select data-act="setTarget" data-id="${s.id}">${A.GRADE_ORDER.map((g) => `<option ${g === s.target ? 'selected' : ''}>${g}</option>`).join('')}</select></label></div>`).join('');
       return `<section><div class="label">Settings</div><h1 class="h1" style="margin-top:6px">Settings</h1></section>
         <div id="syncanchor">${A.syncPanel ? A.syncPanel() : ''}</div>
         <section class="panel"><h2 class="label">You</h2><label class="f" style="max-width:360px">Driver name on your tickets<input data-act="setName" value="${A.esc(A.state.name || '')}" maxlength="24"></label></section>
-        <section class="panel"><h2 class="label">Exams and targets</h2><p class="note">Exam dates power your Pace Car and projected grade. Targets decide what rating you need.</p>${subs}</section>
+        <section class="panel"><h2 class="label">Exams and targets</h2><p class="note">Exam dates power your Pace Car and projected grade. Targets decide what rating you need. Add every paper, and your results day, on the Telos page (the hourglass at the top).</p>${subs}</section>
         <section class="panel"><h2 class="label">Your data</h2><p class="note">Your data is saved on this device first. If you are signed in to cloud sync above, it is also copied to your Supabase database. Export a backup now and then as a safety net.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn ghost sm" data-act="export">Export backup</button><label class="btn ghost sm" style="cursor:pointer">Import backup<input type="file" accept="application/json,.json" data-act="import" style="display:none"></label><button class="btn ghost sm" data-act="demo">Load sample data</button><button class="btn ghost sm" data-act="wipe" style="color:var(--down)">Erase everything</button></div></section>`;
     }

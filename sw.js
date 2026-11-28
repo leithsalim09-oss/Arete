@@ -1,7 +1,7 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v5';
-const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icons/icon.svg',
-  'js/util.js', 'js/data.js', 'js/elo.js', 'js/store.js', 'js/demo.js', 'js/ui.js', 'js/views-main.js', 'js/views-more.js', 'js/views-session.js', 'js/questions.js', 'js/sync.js', 'js/app.js'];
+const VERSION = 'arete-v8';
+const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192.png',
+  'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'sync.js', 'app.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

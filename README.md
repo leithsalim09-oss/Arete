@@ -54,7 +54,7 @@ Your data is always saved on the device first, so the app works offline. If you 
 
 **One-time setup**
 
-1. In Supabase open **SQL Editor**, make a new query, paste in everything from `supabase/schema.sql`, and press Run. This creates one private row per user.
+1. In Supabase open **SQL Editor**, make a new query, paste in everything from `schema.sql`, and press Run. This creates one private row per user.
 2. Open **Authentication, then Users, then Add user**. Enter your email and a password, and tick **Auto confirm user**.
 3. Open **Authentication, then Sign In / Providers** and switch off **Allow new users to sign up**, so nobody else can make an account.
 4. In the app go to **Settings, Cloud sync** and sign in. Do the same on each device.
@@ -63,7 +63,7 @@ A small light next to the streak shows the state: green is synced, yellow is wai
 
 **Good to know**
 
-- The Supabase URL and publishable key in `js/sync.js` are meant to be public. Row level security (set up by the SQL) is what stops anyone else reading your data. Never put your `service_role` or secret key in this app.
+- The Supabase URL and publishable key in `sync.js` are meant to be public. Row level security (set up by the SQL) is what stops anyone else reading your data. Never put your `service_role` or secret key in this app.
 - If two devices changed the same data, you are asked which copy to keep.
 - Erasing data or loading sample data while signed in also changes the cloud copy.
 - Still export a backup now and then (Settings, Export backup) as a safety net.
@@ -87,12 +87,14 @@ The topic lists are a starting point. Maths follows the Edexcel 9MA0 topic numbe
 
 ## Files
 
+Everything sits in one flat folder, so you can upload the files straight into a GitHub repo with no sub-folders.
+
 - `index.html`, `styles.css`: the page and its look
-- `js/elo.js`: the rating engine
-- `js/store.js`: all data and the maths behind standings, projections and cards
-- `js/sync.js`: cloud sync with Supabase. `supabase/schema.sql` sets up the database
-- `js/views-main.js`, `js/views-more.js`, `js/views-session.js`, `js/questions.js`: the screens and the question bank
-- `js/demo.js`: sample data
+- `elo.js`: the rating engine
+- `store.js`: all data and the maths behind standings, projections and cards
+- `sync.js`: cloud sync with Supabase. `schema.sql` sets up the database
+- `views-main.js`, `views-more.js`, `views-session.js`, `questions.js`: the screens and the question bank
+- `demo.js`: sample data
 - `sw.js`, `manifest.webmanifest`: let it open offline and install on a phone. If you change any file, change `VERSION` in `sw.js` so devices update.
 
 ## Next steps

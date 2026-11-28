@@ -14,6 +14,9 @@
     st.subjects[1].examDate = exam(175); st.subjects[1].target = 'A';
     st.subjects[2].examDate = exam(183); st.subjects[2].target = 'B';
 
+    const mkExam = (sid, name, n) => ({ id: A.uid(), subjectId: sid, name, date: exam(n) });
+    st.exams = [mkExam('maths', 'Paper 1', 168), mkExam('maths', 'Paper 2', 172), mkExam('maths', 'Paper 3', 179), mkExam('cs', 'Paper 1', 175), mkExam('cs', 'Paper 2', 182), mkExam('econ', 'Paper 1', 183), mkExam('econ', 'Paper 2', 187), mkExam('econ', 'Paper 3', 190)];
+    st.resultsDate = exam(232);
     const [maths, cs, econ] = st.subjects;
     const plan = {
       maths: ['1.8.4', '1.7.3', '1.2.5', '1.5.5', '1.4.3', '1.6.2', '2.4.1', '1.10.2', '1.2.9', '1.3.1'].map((f) => find(maths, f)),

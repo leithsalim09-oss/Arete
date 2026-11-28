@@ -7,7 +7,7 @@
   A.blank = () => ({
     v: 1, created: Date.now(), name: 'You', onboarded: false, theme: { acc: 0, surf: 0 },
     subjects: A.defaultSubjects(), ratings: {}, matches: [], qualis: [], cards: [], snaps: [], activity: [], questions: [], studies: [],
-    active: null, activeQ: null
+    active: null, activeQ: null, exams: [], resultsDate: ''
   });
 
   A.load = () => {
@@ -97,16 +97,24 @@
     return hit ? hit.v : null;
   };
 
+  // the earliest exam you have for a subject: from the Telos exam list, or the single date in Settings
+  A.examDateOf = (subj) => {
+    const dates = (A.state.exams || []).filter((e) => e.subjectId === subj.id && e.date).map((e) => e.date);
+    if (subj.examDate) dates.push(subj.examDate);
+    return dates.length ? dates.sort()[0] : '';
+  };
   A.exam = (subj) => {
-    if (!subj.examDate) return null;
-    return Math.round((A.fromKey(subj.examDate) - Date.now()) / A.DAY);
+    const d = A.examDateOf(subj);
+    if (!d) return null;
+    return Math.round((A.fromKey(d) - Date.now()) / A.DAY);
   };
 
   // straight line from your first rating to the rating your target grade needs on exam day
   A.paceFor = (subj) => {
     const ser = A.series(subj.id);
-    if (!ser.length || !subj.examDate) return null;
-    const start = ser[0], total = A.daysBetweenKeys(start.d, subj.examDate);
+    const exd = A.examDateOf(subj);
+    if (!ser.length || !exd) return null;
+    const start = ser[0], total = A.daysBetweenKeys(start.d, exd);
     if (total <= 0) return A.gradeMin(subj.target);
     const done = A.clamp(A.daysBetweenKeys(start.d, A.dayKey()), 0, total);
     return start.v + (A.gradeMin(subj.target) - start.v) * (done / total);

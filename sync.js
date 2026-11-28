@@ -64,7 +64,14 @@
   S.signOut = () => { S.s.session = null; S.s.remoteTs = null; S.s.dirty = false; persist(); setStatus('off'); };
 
   /* ---------- the sync itself ---------- */
-  const hasAnything = () => { const s = A.state; return Object.keys(s.ratings).length || s.matches.length || s.cards.length || s.qualis.length || s.studies.length || s.questions.length; };
+  // does this copy of the data hold anything worth keeping? Settings count too.
+  const meaningful = (s) => {
+    if (!s) return false;
+    const def = {}; A.defaultSubjects().forEach((x) => { def[x.id] = x.target; });
+    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).length || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).length || (s.exams || []).length || s.resultsDate || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
+      (s.subjects || []).some((x) => x.examDate || (def[x.id] && x.target !== def[x.id]) || (x.topics || []).some((t) => t.custom)));
+  };
+  const hasAnything = () => meaningful(A.state);
   const midRun = () => (A.ui.ql && A.ui.ql.phase && A.ui.ql.phase !== 'done') || (A.ui.review && !A.ui.review.done) || /^#\/live/.test(location.hash);
 
   function applyRemote(row) {
@@ -101,7 +108,7 @@
       if (!g.ok) throw new Error(errText(g));
       const row = g.body[0];
       if (!row) {
-        if (hasAnything()) again = (await insertRow(uid)) === 'again';
+        again = (await insertRow(uid)) === 'again'; // always create the cloud copy, even if it only holds settings
       } else if (S.s.remoteTs === row.updated_at) {
         if (S.s.dirty || force) again = (await pushRow(uid)) === 'again';
       } else {
@@ -109,6 +116,8 @@
         if (!hasAnything() || (!S.s.dirty && !unseen)) {
           if (midRun()) { setStatus('pending', 'Will update when you finish'); S.busy = false; return; }
           applyRemote(row);
+        } else if (!meaningful(row.data)) {
+          S.s.remoteTs = row.updated_at; persist(); again = (await pushRow(uid)) === 'again'; // the cloud copy is empty, so ours wins
         } else {
           const useCloud = confirm('Your cloud copy and this device have both changed.\n\nOK = use the CLOUD copy (changes on this device that are not uploaded are lost).\nCancel = keep THIS DEVICE (the cloud copy is replaced).');
           if (useCloud) applyRemote(row);
@@ -145,7 +154,7 @@
   /* ---------- the Settings panel ---------- */
   A.syncPanel = () => {
     const help = `<details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">First time setup</summary><ol class="note" style="margin:6px 0 0;padding-left:20px;line-height:1.7">
-      <li>In Supabase open <b>SQL Editor</b>, create a new query, paste the contents of <span class="mono">supabase/schema.sql</span> from this app, and run it.</li>
+      <li>In Supabase open <b>SQL Editor</b>, create a new query, paste the contents of <span class="mono">schema.sql</span> from this app, and run it.</li>
       <li>Open <b>Authentication, Users, Add user</b>. Enter your email and a password and tick <b>Auto confirm user</b>.</li>
       <li>Open <b>Authentication, Sign In / Providers</b> and switch off <b>Allow new users to sign up</b>, so nobody else can make an account.</li>
       <li>Sign in below on each device.</li></ol></details>`;

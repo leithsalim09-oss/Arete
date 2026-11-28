@@ -41,7 +41,7 @@
       const peak = Math.max(ov, ...ser.map((p) => p.v));
       const spark = A.spark(A.down(ser.map((p) => p.v).concat([ov]), 30), 'var(--accent)', 'Overall rating over time');
       // projected grade for the subject with the nearest exam, else the first subject
-      const withExam = A.state.subjects.filter((s) => s.examDate).sort((a, b) => A.exam(a) - A.exam(b))[0] || A.state.subjects[0];
+      const withExam = A.state.subjects.filter((s) => A.examDateOf(s)).sort((a, b) => A.exam(a) - A.exam(b))[0] || A.state.subjects[0];
       const proj = A.projected(withExam);
       const sug = A.suggest();
       const lastQ = A.state.qualis.filter((q) => q.mode === 'topic').sort((a, b) => b.ts - a.ts)[0];
@@ -75,7 +75,7 @@
         <div class="col" style="flex:1 1 280px;display:flex;flex-direction:column;gap:20px">
           <div class="panel" style="flex:1" aria-label="Projected grade"><div class="label">Projected grade. ${A.esc(withExam.name)}</div>
             <div style="display:flex;align-items:baseline;gap:14px"><span class="num" style="font-size:96px;line-height:0.9;color:var(--accent)">${proj ? proj.grade : '--'}</span><span class="soft" style="font-size:15px">${A.exam(withExam) != null ? 'by exam day' : 'in 90 days'}</span></div>
-            <div class="note">${withExam.examDate ? `Target ${withExam.target}. ${proj && proj.rating < A.gradeMin(withExam.target) ? 'You need about +' + A.fmt(A.gradeMin(withExam.target) - proj.rating) + ' more than your current trend.' : 'You are on pace for your target.'}` : 'Set an exam date in Settings for a proper projection.'}</div></div>
+            <div class="note">${A.examDateOf(withExam) ? `Target ${withExam.target}. ${proj && proj.rating < A.gradeMin(withExam.target) ? 'You need about +' + A.fmt(A.gradeMin(withExam.target) - proj.rating) + ' more than your current trend.' : 'You are on pace for your target.'}` : 'Set an exam date in Settings for a proper projection.'}</div></div>
           <a class="btn" href="#/book" style="min-height:60px;font-size:17px;border-radius:16px">Start session</a>
         </div>
       </section>

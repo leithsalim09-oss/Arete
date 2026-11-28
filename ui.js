@@ -14,14 +14,8 @@
     ['Wine', '#0D0709', '#160D10', '#1D1216', '#281A1F', '#40262E', '#211419', '#F8EEF0', '#A38890', '#D3BFC4']
   ];
   A.applyTheme = () => {
-    const t = A.state.theme || { acc: 0, surf: 0 };
-    const S = A.SURF[t.surf] || A.SURF[0];
-    const accent = (A.ACC[t.acc] || A.ACC[0])[1] || S[7];
-    const set = (k, v) => document.documentElement.style.setProperty(k, v);
-    set('--bg', S[1]); set('--panel', S[2]); set('--panel2', S[3]); set('--line', S[4]); set('--line2', S[5]);
-    set('--hover', S[6]); set('--text', S[7]); set('--muted', S[8]); set('--soft', S[9]); set('--accent', accent);
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.setAttribute('content', S[1]);
+    if (meta) meta.setAttribute('content', '#050811');
   };
   A.dockHtml = () => {
     const t = A.state.theme || { acc: 0, surf: 0 };
@@ -46,16 +40,17 @@
     quali: 'M5 3v18M5 4h13l-2 4 2 4H5',
     standings: 'M6 20V10M12 20V4M18 20v-7',
     cards: 'M6 7h13v12H6zM9 4h10M4 10v9',
-    topics: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'
+    topics: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4'
   };
   A.shell = (name, inner) => {
     const st = A.streak();
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');
-    const tabs = NAV.slice(0, 5).map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[n[0]]}"/></svg>${n[1] === 'Qualifying' ? 'Quali' : n[1]}</a>`).join('');
+    const tabs = NAV.slice(0, 5).concat([['settings', 'Settings', '#/settings']]).map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[n[0]]}"/></svg>${n[1] === 'Qualifying' ? 'Quali' : n[1]}</a>`).join('');
     return `<header class="top"><a class="brand" href="#/">${A.icons.logo}<span>ARETÉ</span></a>
       <nav class="nav" aria-label="Main">${nav}</nav>
-      <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${A.icons.flame}${st} DAY STREAK</span><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></header>
-      <main class="wrap">${inner}</main><nav class="tabs" aria-label="Tabs">${tabs}</nav><div id="dock" class="${name === 'settings' ? '' : 'mob-hide'}">${A.dockHtml()}</div>`;
+      <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${A.icons.flame}${st} DAY STREAK</span><a class="icon-btn" href="#/telos" aria-label="Telos: your countdown to exams and results">${A.icons.hourglass}</a><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></header>
+      <main class="wrap">${inner}</main><nav class="tabs" aria-label="Tabs">${tabs}</nav>`;
   };
 
   A.toast = (msg) => {
