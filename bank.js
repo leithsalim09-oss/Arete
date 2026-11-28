@@ -83,6 +83,10 @@
     return q;
   };
 
+  // remember when a question was last answered, so Qualifying can rest it for two weeks
+  const baseMark = A.markQuestion;
+  A.markQuestion = (q, userR, score) => { baseMark(q, userR, score); q.lastSeen = Date.now(); };
+
   A.parseQuestions = (text) => {
     let arr;
     try {

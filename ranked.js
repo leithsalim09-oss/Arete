@@ -14,12 +14,13 @@
   A.startRanked = () => {
     const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize);
     if (plan.error) { A.toast(plan.error); return; }
-    A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, segs: plan.segs, seg: 0, phase: 'lap', ai: Array.from({ length: 19 }, (_, i) => i), elim: [], res: [], answers: [[], [], []], run: null, done: false, rating: null };
+    const weekend = A.rollWeekend(x.subject, A.subjectRating(A.subject(x.subject)) || 1500, 'wk' + Date.now());
+    A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, segs: plan.segs, seg: 0, phase: 'lap', weekend, ai: weekend.cars.map((c) => c.id), elim: [], res: [], answers: [[], [], []], run: null, done: false, rating: null };
     beginSeg();
     location.hash = '#/quali/ranked';
   };
   function beginSeg() { const r = R(); r.run = { t0: Date.now(), cur: 0, splits: [], ticks: [], results: [], lap: 0, pen: 0 }; r.phase = 'lap'; }
-  const aiList = (r) => r.ai.map((i) => ({ i, t: X().aiTime(i, r.seg, r.segs[r.seg].par, unitsOf(r, r.seg), unitPenOf(r)) })).sort((a, b) => a.t - b.t);
+  const aiList = (r) => A.fieldLaps(r.weekend, r.ai, r.segs[r.seg].qs, r.seg, penSec(), X().PEN_MCQ, X().parOf).sort((a, b) => a.t - b.t);
   const cutTime = (r) => { const g = r.segs[r.seg], L = aiList(r); return g.cut ? L[g.cut - 1].t : L[0].t; };
 
   /* ---------- the stepper ---------- */
@@ -101,7 +102,7 @@
     } else { r.run.results.forEach((z, i) => { got += z.ok ? 1 : 0; answers.push({ q: g.qs[i], score: z.ok ? 1 : 0, got: z.ok ? 1 : 0 }); }); missed = units - got; }
     r.answers[r.seg] = answers;
     const eff = r.run.lap / f + missed * unitPenOf(r);
-    const cars = aiList(r).map((z) => ({ name: X().namesFor(r.subjectId)[z.i], t: z.t, i: z.i })); cars.push({ name: 'You', t: eff, you: true });
+    const cars = aiList(r).map((z) => ({ name: z.name, t: z.t, id: z.id, mood: z.mood })); cars.push({ name: 'You', t: eff, you: true });
     cars.sort((a, b) => a.t - b.t);
     const pos = cars.findIndex((c) => c.you) + 1, adv = g.cut ? pos <= g.cut : true, last = r.seg === 2;
     r.res[r.seg] = { adv, pos, eff, got, tot: units }; r.cars = cars; r.phase = 'result';
@@ -133,7 +134,7 @@
     let rows = '';
     cars.forEach((c, k) => {
       const p = k + 1, danger = g.cut && p >= g.cut - 2 && p <= g.cut, cls = c.you ? 'you' : danger ? 'am' : '';
-      rows += `<tr class="${cls}"><td class="pos">${p}</td><td>${esc(c.name)}${c.you && danger && b.adv ? ' <span class="tag2 am">danger zone</span>' : ''}</td><td class="r num">${X().fmtT(c.t)}</td><td class="r num">${p === 1 ? 'Leader' : '+' + (c.t - best).toFixed(1)}</td></tr>`;
+      rows += `<tr class="${cls}"><td class="pos">${p}</td><td>${esc(c.name)}${c.mood === 'hammered' ? ' <span class="tag2 am">hammered</span>' : c.mood === 'sober' ? ' <span class="tag2 ok">sober</span>' : ''}${c.you && danger && b.adv ? ' <span class="tag2 am">danger zone</span>' : ''}</td><td class="r num">${X().fmtT(c.t)}</td><td class="r num">${p === 1 ? 'Leader' : '+' + (c.t - best).toFixed(1)}</td></tr>`;
       if (g.cut && p === g.cut) rows += '<tr class="cutrow"><td colspan="4"><div>CUT LINE. EVERYONE BELOW IS OUT</div></td></tr>';
     });
     b.elimSnap.forEach((e, k) => { rows += `<tr class="outrow"><td class="pos">${cars.length + k + 1}</td><td>${esc(e.name)} <span class="tag2">${e.q}</span></td><td class="r num">${X().fmtT(e.t)}</td><td class="r num"></td></tr>`; });
@@ -150,7 +151,7 @@
   }
   A.acts.rkNext = () => {
     const r = R(); if (!r || r.done || r.phase !== 'result') return; const b = r.board, g = b.g;
-    const surv = b.cars.slice(0, g.cut).filter((c) => !c.you).map((c) => c.i);
+    const surv = b.cars.slice(0, g.cut).filter((c) => !c.you).map((c) => c.id);
     b.cars.slice(g.cut).forEach((c) => r.elim.unshift({ name: c.name, t: c.t, q: 'Q' + (r.seg + 1) }));
     r.ai = surv; r.seg++; beginSeg(); window.scrollTo(0, 0); A.render();
   };

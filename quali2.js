@@ -10,22 +10,16 @@
   const rowMarks = (r) => (r[0] ? r[0].split(/\s+/).reduce((a, c) => { const m = c.match(/(\d+)/); return a + (m ? parseInt(m[1], 10) : 1); }, 0) : 0);
   const parOf = (q) => (A.fmtOf(q) === 'mcq' ? PAR_MCQ : A.qMarks(q) * SEC_PER_MARK);
 
-  /* ---------- the simulated field: 19 benchmark drivers per subject ---------- */
-  const NAMES = {
-    maths: ['Euler', 'Gauss', 'Noether', 'Ramanujan', 'Fermat', 'Turing', 'Lovelace', 'Hypatia', 'Pascal', 'Cauchy', 'Riemann', 'Fibonacci', 'Newton', 'Leibniz', 'Laplace', 'Fourier', 'Poincare', 'Kovalevskaya', 'Germain'],
-    cs: ['Turing', 'Lovelace', 'Hopper', 'Knuth', 'Dijkstra', 'Shannon', 'Babbage', 'Backus', 'Thompson', 'Ritchie', 'Liskov', 'Cerf', 'Berners-Lee', 'Torvalds', 'Wozniak', 'McCarthy', 'Minsky', 'Hamilton', 'Kay'],
-    econ: ['Smith', 'Keynes', 'Friedman', 'Hayek', 'Ricardo', 'Marshall', 'Pigou', 'Schumpeter', 'Samuelson', 'Krugman', 'Stiglitz', 'Sen', 'Coase', 'Nash', 'Becker', 'Fisher', 'Minsky', 'Robinson', 'Ostrom']
+  /* ---------- the field comes from roster.js: ratings against question difficulty ---------- */
+  const DAY14 = 14 * 86400000;
+  // questions you have not seen in the last two weeks, unless that would leave too few
+  const fresh = (pool, need) => { const f = pool.filter((z) => !z.lastSeen || Date.now() - z.lastSeen > DAY14); return f.length >= need ? f : pool; };
+  A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, fresh };
+  // where a finished lap would sit among the 22 cars
+  const benchPos = (subjectId, qs, eff, penExam, seedKey) => {
+    const w = A.rollWeekend(subjectId, A.subjectRating(A.subject(subjectId)) || 1500, seedKey), ids = w.cars.map((c) => c.id);
+    return { pos: 1 + A.fieldLaps(w, ids, qs, 0, penExam, PEN_MCQ, parOf).filter((z) => z.t < eff).length, cars: 22 };
   };
-  const namesFor = (sid) => NAMES[sid] || NAMES.maths;
-  // time for benchmark driver i on a lap with a par time, in seconds, counted the same way as yours
-  const aiTime = (i, s, par, units, unitPen) => {
-    const base = par * (0.5 + 0.46 * Math.pow(i / 18, 0.85) + 0.035 * s + 0.02 * Math.sin(i * 5.1 + s * 2.3));
-    const miss = Math.min(units, Math.round((i / 18) * units * 0.55 + 0.6 * Math.max(0, Math.sin(i * 3.3 + s))));
-    return base + miss * unitPen;
-  };
-  A.qx = { PREF, factor, fmtT, rowMarks, parOf, aiTime, namesFor, PEN_MCQ, PAR_MCQ };
-  // where a finished lap would sit among 20 cars
-  const benchPos = (par, units, unitPen, eff) => 1 + Array.from({ length: 19 }, (_, i) => aiTime(i, 0, par, units, unitPen)).filter((t) => t < eff).length;
 
   /* ---------- picking ---------- */
   const mostQuestions = (s) => { let best = s.topics[0].id, n = -1; s.topics.forEach((t) => { const c = A.state.questions.filter((q) => q.topicId === t.id).length; if (c > n) { n = c; best = t.id; } }); return best; };
@@ -50,34 +44,25 @@
   };
 
   /* ---------- the ranked plan, shown on the page and used by ranked.js ---------- */
-  A.rankedPlan = (pool, fmt, size) => {
-    const sorted = pool.slice().sort((a, b) => A.qRating(a) - A.qRating(b) || a.id.localeCompare(b.id));
-    if (!sorted.length) return { error: 'No questions match this pick yet.' };
-    const third = Math.ceil(sorted.length / 3), bands = [sorted.slice(0, third), sorted.slice(third, 2 * third), sorted.slice(2 * third)];
-    const used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
-    const take = (s, want, byMarks) => {
-      const order = [s, s - 1, s + 1, s - 2, s + 2].filter((i) => i >= 0 && i < 3), out = []; let got = 0;
-      order.forEach((bi) => shuffle(bands[bi]).forEach((q) => { if (used[q.id] || got >= want) return; used[q.id] = 1; out.push(q); got += byMarks ? A.qMarks(q) : 1; }));
+  // Q1, Q2 and Q3 are picked by difficulty, not by thirds of your bank: about B, A and A* level questions.
+  A.rankedPlan = (pool0, fmt, size) => {
+    const need = size === 'quick' ? 3 : fmt === 'exam' ? 3 : 9;
+    if (pool0.length < need) return { error: (size === 'quick' ? 'A quick weekend needs at least 3 questions here.' : fmt === 'exam' ? 'Ranked needs at least 3 exam questions here.' : 'Ranked multiple choice needs at least 9 questions here.') + ' You have ' + pool0.length + '.' };
+    const pool = fresh(pool0, need * 2), used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+    const budget = size === 'quick' ? [1, 1, 1] : fmt === 'exam' ? [6, 8, 10] : (pool0.length >= 12 ? [3, 4, 5] : [3, 3, 3]), byMarks = size !== 'quick' && fmt === 'exam';
+    const segs = [0, 1, 2].map((s) => {
+      const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
+      // nearest to the target difficulty first, with a little shuffle among near ties
+      shuffle(pool).sort((a, b) => Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
       return out;
-    };
-    let segs;
-    if (size === 'quick') {
-      if (sorted.length < 3) return { error: 'A quick weekend needs at least 3 questions here. You have ' + sorted.length + '.' };
-      segs = [take(0, 1, false), take(1, 1, false), take(2, 1, false)];
-    } else if (fmt === 'exam') {
-      if (sorted.length < 3) return { error: 'Ranked needs at least 3 exam questions here. You have ' + sorted.length + '.' };
-      segs = [take(0, 6, true), take(1, 8, true), take(2, 10, true)];
-    } else {
-      if (sorted.length < 9) return { error: 'Ranked multiple choice needs at least 9 questions here. You have ' + sorted.length + '.' };
-      const c = sorted.length >= 12 ? [3, 4, 5] : [3, 3, 3];
-      segs = [take(0, c[0], false), take(1, c[1], false), take(2, c[2], false)];
-    }
+    });
     if (segs.some((s) => !s.length)) return { error: 'Not enough questions to fill all three segments.' };
-    const f = factor();
+    const f = factor(), top = segs[2].reduce((a, z) => a + A.qRating(z), 0) / segs[2].length;
     return {
+      warn: top < A.SEG_Q[2] - 150 ? 'Your hardest questions here are rated about ' + Math.round(top) + '. Q3 should be around ' + A.SEG_Q[2] + ', so pole is easier than it should be. Add harder questions.' : '',
       segs: segs.map((qs, i) => {
-        const par = qs.reduce((a, q) => a + parOf(q), 0), marks = qs.reduce((a, q) => a + A.qMarks(q), 0);
-        return { qs, par, marks, limit: par * 2.5 * f, cut: [15, 10, 0][i], cars: [20, 15, 10][i] };
+        const par = qs.reduce((a, z) => a + parOf(z), 0), marks = qs.reduce((a, z) => a + A.qMarks(z), 0);
+        return { qs, par, marks, limit: par * 2.5 * f, cut: A.CUTS[i], cars: A.SEG_CARS[i] };
       })
     };
   };
@@ -99,10 +84,10 @@
       let right;
       if (ranked) {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">The weekend</span>${plan && plan.segs ? plan.segs.map((g, i) => `<div class="line"><span style="flex:1"><b style="font-weight:500">Q${i + 1}</b> &nbsp;${x.fmt === 'exam' ? g.marks + ' marks' : g.qs.length + ' questions'}</span><span class="num">${fmtT(g.limit).replace(/\.\d$/, '')}</span><span class="tag2">${g.cut ? 'top ' + g.cut : 'pole fight'}</span></div>`).join('') : '<p class="note">Pick a topic with enough questions to see the three segments.</p>'}
-          <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} Q1 cuts to 15 cars, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed, not whether you can answer. The 19 rivals are simulated benchmarks.</p></div>`;
+          <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} 22 cars. Q1 cuts to 16, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed. The 21 rivals and your ghost are simulated from their ratings against how hard each question is.${plan && plan.warn ? ' <b style="color:var(--amber);font-weight:500">' + esc(plan.warn) + '</b>' : ''}</p></div>`;
       } else {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">Normal lap</span><label class="f" style="max-width:260px">Questions in the lap<select data-act="qSel" data-k="n">${[1, 2, 3, 5, 8, 10].map((n) => `<option ${n === x.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-          <p class="note">No knockouts. Your time sets a position from P1 to P20 on a grid of benchmark drivers, and on your own grid of past laps. Wrong multiple choice answers add 5 seconds. Each mark you miss in an exam question adds ${PREF().pen} seconds.</p></div>`;
+          <p class="note">No knockouts. Your time sets a position from P1 to P22 on the grid, and on your own grid of past laps. Wrong multiple choice answers add 5 seconds. Each mark you miss in an exam question adds ${PREF().pen} seconds.</p></div>`;
       }
       let banner = '';
       const done = q.done && A.state.qualis.find((z) => z.id === q.done);
@@ -136,8 +121,9 @@
   /* ---------- Normal lap ---------- */
   const L = () => A.ui.lap;
   function startLap() {
-    const x = sel(), pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt });
-    if (!pool.length) { A.toast('No questions for this pick yet'); return; }
+    const x = sel(), all = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt });
+    if (!all.length) { A.toast('No questions for this pick yet'); return; }
+    const pool = fresh(all, x.n);
     const target = A.topicNow(x.topic).r, k = pool.map((q) => ({ q, k: Math.abs(A.qRating(q) - target) + Math.random() * 150 })).sort((a, b) => a.k - b.k).slice(0, x.n).map((z) => z.q);
     for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = k[i]; k[i] = k[j]; k[j] = t; }
     const now = Date.now();
@@ -216,10 +202,9 @@
     const correct = Math.round(r.res.reduce((a, x) => a + x.score, 0)), avgOpp = games.reduce((a, g) => a + g.opp, 0) / games.length;
     const match = { id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: avgOpp, before: res.before, after: res.after, delta: res.after - res.before, minutes: Math.max(1, Math.round(rawMs / 60000)), tyre: '', source: 'qualifying', laps: '' };
     A.state.matches.push(match);
-    const par = r.qs.reduce((a, q) => a + parOf(q), 0), isExam = r.fmt === 'exam', units = isExam ? r.qs.reduce((a, q) => a + A.qMarks(q), 0) : r.qs.length, unitPen = isExam ? (Number(PREF().pen) || 15) : PEN_MCQ;
-    const eff = rawMs / 1000 / factor() + penSec, pos = benchPos(par, units, unitPen, eff);
+    const eff = rawMs / 1000 / factor() + penSec, bp = benchPos(r.subjectId, r.qs, eff, Number(PREF().pen) || 15, 'lap' + now), pos = bp.pos;
     const marks = r.qs.reduce((a, q) => a + A.qMarks(q), 0), got = r.res.reduce((a, x) => a + x.got, 0);
-    const qual = { id: A.uid(), ts: now, mode: 'topic', subjectId: r.subjectId, topicId: r.topicId, label: t ? t.topic.name : '', n: games.length, time: rawMs, wrong: r.res.filter((x) => x.score < 0.999).length, total: totalMs, matchId: match.id, fmt: r.fmt, sub: r.sub, marks, got, pos, cars: 20, penSec,
+    const qual = { id: A.uid(), ts: now, mode: 'topic', subjectId: r.subjectId, topicId: r.topicId, label: t ? t.topic.name : '', n: games.length, time: rawMs, wrong: r.res.filter((x) => x.score < 0.999).length, total: totalMs, matchId: match.id, fmt: r.fmt, sub: r.sub, marks, got, pos, cars: 22, penSec,
       qres: r.res.map((x, i) => ({ q: r.qs[i].q, ok: x.score >= 0.999, score: x.score, got: x.got, marks: A.qMarks(r.qs[i]), ans: x.ans || '', correct: r.qs[i].type === 'exam' || r.qs[i].type === 'trace' ? '' : A.answerText(r.qs[i]) })) };
     A.state.qualis.push(qual); A.snapshot(now); A.save(); A.ui.lap = null;
     location.hash = '#/quali/result?id=' + qual.id;
@@ -232,7 +217,7 @@
       const m = A.state.matches.find((x) => x.id === z.matchId), grid = A.qualiGrid(A.qualiKey(z)), own = grid.findIndex((x) => x.id === z.id) + 1, t = A.topic(z.topicId);
       const rows = (z.qres || []).map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.ok ? 'ok' : x.score > 0 ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0"><div style="font-size:15px">${A.mathHtml(String(x.q).slice(0, 220))}</div>${x.ans ? `<div class="mono muted" style="font-size:11px;margin-top:3px">YOU: ${esc(x.ans)}${!x.ok && x.correct ? '. ANSWER: ' + esc(x.correct) : ''}</div>` : ''}</div><span class="num" style="font-size:14px">${z.fmt === 'exam' ? (x.got != null ? x.got + '/' + x.marks : '') : x.ok ? 'RIGHT' : 'WRONG'}</span></div>`).join('');
       return `<section><div class="label">Lap complete. ${esc(t ? t.topic.name : '')}${z.sub ? '. ' + esc(z.sub) : ''}</div><div class="timer" style="font-size:clamp(48px,9vw,96px);margin-top:8px">${A.time(z.total)}</div></section>
-        <section class="row"><div class="stat"><span class="label">Benchmark grid</span><span class="num" style="font-size:36px">P${z.pos || '--'} <span class="muted" style="font-size:16px">of 20</span></span><span class="note">Against 19 simulated drivers${Number(PREF().extra) ? ', with your ' + PREF().extra + '% extra time taken into account' : ''}.</span></div>
+        <section class="row"><div class="stat"><span class="label">Benchmark grid</span><span class="num" style="font-size:36px">P${z.pos || '--'} <span class="muted" style="font-size:16px">of ${z.cars || 22}</span></span><span class="note">Against the 21 simulated cars${Number(PREF().extra) ? ', with your ' + PREF().extra + '% extra time taken into account' : ''}.</span></div>
           <div class="stat"><span class="label">Your own grid</span><span class="num" style="font-size:36px">P${own} <span class="muted" style="font-size:16px">of ${grid.length}</span></span><span class="note">Against your past laps of this size.</span></div>
           <div class="stat"><span class="label">Score</span><span class="num" style="font-size:36px">${z.fmt === 'exam' ? z.got + ' / ' + z.marks : (z.n - z.wrong) + ' / ' + z.n}</span><span class="note">${z.penSec ? 'Penalties added ' + z.penSec + ' seconds.' : 'No penalties.'}</span></div>
           ${m ? `<div class="stat"><span class="label">Topic rating</span><span class="num ${m.delta >= 0 ? 'up' : 'down'}" style="font-size:36px">${A.signed(m.delta)}</span><span class="note">Now ${A.fmt(m.after)}.</span></div>` : ''}</section>
