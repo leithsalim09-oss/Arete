@@ -137,20 +137,29 @@
   /* ---------- the graph ---------- */
   const layout = (nodes, edges, W, H) => {
     const n = nodes.length; if (!n) return;
-    nodes.forEach((d, i) => { const a = (2 * Math.PI * i) / n; d.x = W / 2 + Math.cos(a) * W * 0.32; d.y = H / 2 + Math.sin(a) * H * 0.32; d.vx = 0; d.vy = 0; });
-    const k = Math.sqrt((W * H) / Math.max(n, 1)) * 0.55;
+    const deg = nodes.map(() => 0); edges.forEach((e) => { deg[e[0]]++; deg[e[1]]++; });
+    const act = nodes.filter((d, i) => deg[i] > 0), orph = nodes.filter((d, i) => deg[i] === 0);
+    act.forEach((d, i) => { const a = (2 * Math.PI * i) / act.length; d.x = W / 2 + Math.cos(a) * W * 0.25; d.y = H / 2 + Math.sin(a) * H * 0.25; d.vx = 0; d.vy = 0; });
+    const k = Math.sqrt((W * H) / Math.max(act.length, 1)) * 0.5;
     for (let it = 0; it < 320; it++) {
       const cool = 1 - it / 320;
-      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        let dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, d2 = dx * dx + dy * dy + 0.5; const f = (k * k) / d2;
-        nodes[i].vx += dx * f * 0.05; nodes[i].vy += dy * f * 0.05; nodes[j].vx -= dx * f * 0.05; nodes[j].vy -= dy * f * 0.05;
+      for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) {
+        const dx = act[i].x - act[j].x, dy = act[i].y - act[j].y, d2 = dx * dx + dy * dy + 0.5, f = (k * k) / d2;
+        act[i].vx += dx * f * 0.05; act[i].vy += dy * f * 0.05; act[j].vx -= dx * f * 0.05; act[j].vy -= dy * f * 0.05;
       }
-      edges.forEach((e) => { const a = nodes[e[0]], b = nodes[e[1]], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = (d - k) * 0.02; a.vx += (dx / d) * f * d * 0.1; a.vy += (dy / d) * f * d * 0.1; b.vx -= (dx / d) * f * d * 0.1; b.vy -= (dy / d) * f * d * 0.1; });
-      nodes.forEach((d) => { d.vx += (W / 2 - d.x) * 0.004; d.vy += (H / 2 - d.y) * 0.004; d.x += Math.max(-12, Math.min(12, d.vx)) * cool; d.y += Math.max(-12, Math.min(12, d.vy)) * cool; d.vx *= 0.6; d.vy *= 0.6; d.x = Math.max(40, Math.min(W - 40, d.x)); d.y = Math.max(34, Math.min(H - 34, d.y)); });
+      edges.forEach((e) => { const a = nodes[e[0]], b = nodes[e[1]], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01, f = (d - k) * 0.002 * d; a.vx += (dx / d) * f; a.vy += (dy / d) * f; b.vx -= (dx / d) * f; b.vy -= (dy / d) * f; });
+      act.forEach((d) => { d.vx += (W / 2 - d.x) * 0.01; d.vy += (H / 2 - d.y) * 0.01; d.x += Math.max(-12, Math.min(12, d.vx)) * cool; d.y += Math.max(-12, Math.min(12, d.vy)) * cool; d.vx *= 0.6; d.vy *= 0.6; });
     }
-    // stretch the finished layout to fill the frame
-    const xs = nodes.map((d) => d.x), ys = nodes.map((d) => d.y), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-    nodes.forEach((d) => { d.x = x1 > x0 ? 70 + ((d.x - x0) / (x1 - x0)) * (W - 140) : W / 2; d.y = y1 > y0 ? 50 + ((d.y - y0) / (y1 - y0)) * (H - 100) : H / 2; });
+    // fit the linked notes into the middle of the frame, keeping their proportions
+    let radius = 0;
+    if (act.length) {
+      const xs = act.map((d) => d.x), ys = act.map((d) => d.y), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      const room = orph.length ? 0.68 : 0.9, sc = Math.min(x1 > x0 ? (W * room - 120) / (x1 - x0) : 1, y1 > y0 ? (H * room - 80) / (y1 - y0) : 1, 2.2), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      act.forEach((d) => { d.x = W / 2 + (d.x - cx) * sc; d.y = H / 2 + (d.y - cy) * sc; radius = Math.max(radius, Math.hypot(d.x - W / 2, d.y - H / 2)); });
+    }
+    // notes with no links wait on a ring around the cluster
+    const R = act.length ? Math.min(radius + 80, Math.min(W, H) * 0.46) : Math.min(W, H) * 0.3;
+    orph.forEach((d, i) => { const a = -Math.PI / 4 + (2 * Math.PI * i) / Math.max(orph.length, 1); d.x = Math.max(70, Math.min(W - 70, W / 2 + Math.cos(a) * R * 1.45)); d.y = Math.max(40, Math.min(H - 40, H / 2 + Math.sin(a) * R)); });
   };
   const graphPage = (focusId) => {
     const list = notes(), W = 900, H = 580, nodes = list.map((n) => ({ id: n.id, title: n.title || 'Untitled', deg: 0 })), idx = {}; nodes.forEach((d, i) => { idx[d.id] = i; });
