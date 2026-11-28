@@ -67,6 +67,7 @@
   A.acts['theme-reset'] = () => { A.state.theme = { acc: 0, surf: 0 }; A.save(); A.applyTheme(); redrawDock(); };
 
   /* ---------- settings and data ---------- */
+  A.acts.setPref = (el) => { A.state.prefs = A.state.prefs || { extra: 0, pen: 15 }; A.state.prefs[el.dataset.k] = Number(el.value); A.save(); A.toast('Saved'); };
   A.acts.setExam = (el) => { A.subject(el.dataset.id).examDate = el.value; A.save(); A.toast('Exam date saved'); };
   A.acts.setTarget = (el) => { A.subject(el.dataset.id).target = el.value; A.save(); A.toast('Target saved'); };
   A.acts.setName = (el) => { A.state.name = el.value.trim() || 'You'; A.save(); A.toast('Saved'); };

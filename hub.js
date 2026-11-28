@@ -26,7 +26,7 @@
         <section class="row" style="align-items:stretch">
           <div class="panel col" style="flex:1 1 320px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="label">Connection</h2><span class="tag2">Not connected yet</span></div>
             <p class="note">The connector is the piece that lets Claude read and write Areté directly. It is not built yet. Until it is, the quickest route is to ask Claude for what you need and paste or import the result into your Brain.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn ghost" href="#/brain">Open the Brain</a></div></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn ghost" href="#/brain">Open the Brain</a><a class="btn ghost" href="#/questions">Add questions to the bank</a></div></div>
           <div class="panel col" style="flex:1 1 320px"><h2 class="label">Ready for Claude</h2>
             <div class="line"><span style="flex:1">Notes in your Brain</span><span class="num">${notes.length}</span></div>
             <div class="line"><span style="flex:1">Reference papers</span><span class="num">${refs}</span></div>

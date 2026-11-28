@@ -1,0 +1,210 @@
+/* The question bank. Questions arrive as JSON from Claude (or a file), and Qualifying serves them.
+   This file knows the question formats, reads them in safely, and has the bank page, which lives in Settings. */
+(function () {
+  const A = window.A;
+  const esc = A.esc;
+
+  A.TYPES = { mcq: 'Multiple choice', num: 'Number answer', short: 'Short answer', self: 'Written, marked by you', exam: 'Exam question', trace: 'Trace table' };
+  // the three ways you can be asked: auto-marked, exam style, or cards
+  A.fmtOf = (q) => (q.type === 'exam' || q.type === 'self' || q.type === 'trace' ? 'exam' : 'mcq');
+  const codeMarks = (c) => { const m = String(c || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 1; };
+  const rowsOf = (sc) => (Array.isArray(sc) ? sc : []).map((r) => {
+    if (Array.isArray(r)) return [String(r[0] == null ? '' : r[0]).trim(), String(r[1] == null ? '' : r[1]).trim()];
+    const s = String(r).trim(), m = s.match(/^((?:d?[MAB]\d+(?:ft)?\*?)(?:\s+(?:d?[MAB]\d+(?:ft)?\*?))*)\s+(.*)$/);
+    return m ? [m[1], m[2]] : ['', s];
+  }).filter((r) => r[0] || r[1]);
+  const sumRows = (rows) => rows.reduce((a, r) => a + (r[0] ? r[0].split(/\s+/).reduce((b, c) => b + codeMarks(c), 0) : 0), 0);
+  // how many marks a question is worth
+  A.qMarks = (q) => {
+    if (q.type === 'exam') return q.marks || 1;
+    if (q.type === 'self') return Math.max(1, (q.scheme || []).length);
+    if (q.type === 'trace') return q.marks || 1;
+    return 1;
+  };
+  A.qRows = (q) => (q.parts && q.parts.length ? q.parts.reduce((a, p) => a.concat(p.scheme.map((r) => [r[0], r[1], p.label])), []) : (q.scheme || []).map((r) => (Array.isArray(r) ? [r[0], r[1], ''] : [q.type === 'self' ? '1' : '', String(r), ''])));
+
+  const BAND_BY_NAME = {}; A.BANDS.forEach((b) => { BAND_BY_NAME[b.id] = b.opp; BAND_BY_NAME[b.name.toLowerCase()] = b.opp; });
+
+  // turns one item from a pasted list into a question, or returns a string saying what is wrong
+  A.buildQuestion = (it) => {
+    if (!it || typeof it !== 'object') return 'not an object';
+    const type = String(it.type || '').toLowerCase();
+    if (!A.TYPES[type]) return 'type must be mcq, exam, trace, num, short or self';
+    const text = String(it.q || '').trim();
+    if (!text) return 'missing "q"';
+    const sub = A.findSubject(it.subject);
+    if (!sub) return 'subject "' + it.subject + '" not found';
+    const tp = A.findTopicIn(sub, it.topic);
+    if (!tp) return 'topic "' + it.topic + '" not found in ' + sub.name;
+    const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: String(it.subtopic || '').trim().slice(0, 80), type, q: text, explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
+    const d = it.difficulty;
+    q.r = typeof d === 'number' ? A.clamp(d, 800, 2600) : (BAND_BY_NAME[String(d || '').toLowerCase()] || 1500);
+    if (it.diagram) {
+      if (typeof it.diagram !== 'object' || ['axes', 'logic', 'svg'].indexOf(it.diagram.type) < 0) return 'diagram type must be axes, logic or svg';
+      q.diagram = it.diagram;
+    }
+    if (it.code != null) { if (!Array.isArray(it.code)) return '"code" must be a list of lines'; q.code = it.code.map((l) => String(l)); }
+    if (type === 'mcq') {
+      if (!Array.isArray(it.options) || it.options.length < 2 || it.options.length > 6) return 'mcq needs 2 to 6 options';
+      const ans = Number(it.answer);
+      if (!Number.isInteger(ans) || ans < 0 || ans >= it.options.length) return 'mcq answer must be the index of the correct option (starting at 0)';
+      q.options = it.options.map((o) => String(o)); q.answer = ans;
+    } else if (type === 'num') {
+      const ans = Number(it.answer);
+      if (it.answer === '' || it.answer == null || isNaN(ans)) return 'num answer must be a number';
+      q.answer = ans; q.tol = it.tolerance != null ? Math.abs(Number(it.tolerance)) || 0.01 : 0.01;
+    } else if (type === 'short') {
+      if (!String(it.answer || '').trim()) return 'short needs an answer';
+      q.answer = String(it.answer).trim();
+    } else if (type === 'self') {
+      if (!Array.isArray(it.scheme) || !it.scheme.length) return 'self needs a "scheme" list of mark points';
+      q.scheme = it.scheme.map((p) => String(p));
+    } else if (type === 'exam') {
+      if (Array.isArray(it.parts) && it.parts.length) {
+        q.parts = it.parts.map((p, i) => ({ label: String((p && p.label) || String.fromCharCode(97 + i)), q: String((p && p.q) || '').trim(), scheme: rowsOf(p && p.scheme) }));
+        if (q.parts.some((p) => !p.q || !p.scheme.length)) return 'every part needs "q" and a "scheme"';
+        q.marks = q.parts.reduce((a, p) => a + sumRows(p.scheme), 0);
+      } else {
+        q.scheme = rowsOf(it.scheme);
+        if (!q.scheme.length) return 'exam needs a "scheme" list like [["M1","method"],["A1","answer"]]';
+        q.marks = sumRows(q.scheme);
+      }
+      if (it.marks != null && Number(it.marks) > 0 && Number(it.marks) !== q.marks) q.marks = q.marks || Number(it.marks);
+      if (!q.marks) q.marks = Number(it.marks) || 1;
+    } else if (type === 'trace') {
+      const t = it.trace;
+      if (!t || !Array.isArray(t.cols) || !Array.isArray(t.rows) || !t.rows.length) return 'trace needs "trace": {"cols":[...],"rows":[[...]]}';
+      if (!t.rows.every((r) => Array.isArray(r) && r.length === t.cols.length)) return 'every trace row needs one value per column';
+      const fill = Array.isArray(t.fill) && t.fill.length ? t.fill.map(Number) : [t.cols.length - 1];
+      if (fill.some((c) => !Number.isInteger(c) || c < 0 || c >= t.cols.length)) return 'trace "fill" must list column numbers starting at 0';
+      q.trace = { cols: t.cols.map(String), rows: t.rows.map((r) => r.map(String)), fill, print: t.print != null ? String(t.print) : '' };
+      q.marks = t.rows.length * fill.length + (q.trace.print ? 1 : 0);
+    }
+    return q;
+  };
+
+  A.parseQuestions = (text) => {
+    let arr;
+    try {
+      let t = String(text).trim();
+      const m = t.match(/[\[{][\s\S]*[\]}]/);
+      if (m) t = m[0];
+      arr = JSON.parse(t);
+      if (arr && !Array.isArray(arr) && Array.isArray(arr.questions)) arr = arr.questions;
+    } catch (e) { return { error: 'Could not read that as JSON. Paste exactly what Claude replied with, starting with [ and ending with ].' }; }
+    if (!Array.isArray(arr)) return { error: 'Expected a list. It should start with [ and end with ].' };
+    const added = [], skipped = [];
+    arr.forEach((it, i) => { const r = A.buildQuestion(it); if (typeof r === 'string') skipped.push('Item ' + (i + 1) + ': ' + r); else added.push(r); });
+    return { added, skipped };
+  };
+
+  /* ---------- which questions match a pick ---------- */
+  A.qPool = (f) => A.state.questions.filter((q) => (!f.subjectId || q.subjectId === f.subjectId) && (!f.topicId || q.topicId === f.topicId) && (!f.sub || (q.subtopic || '') === f.sub) && (!f.fmt || A.fmtOf(q) === f.fmt) && (!f.noTrace || q.type !== 'trace'));
+  A.subtopicsOf = (subjectId, topicId) => {
+    const c = {};
+    A.state.questions.filter((q) => q.subjectId === subjectId && q.topicId === topicId && q.subtopic).forEach((q) => { c[q.subtopic] = (c[q.subtopic] || 0) + 1; });
+    return Object.keys(c).sort().map((k) => [k, c[k]]);
+  };
+
+  /* ---------- the prompt that makes Claude write questions in this format ---------- */
+  A.questionPrompt = (o) => {
+    const s = A.subject(o.subjectId), subj = s.id;
+    const diagramNote = subj === 'econ'
+      ? `For any question that needs a diagram, add a "diagram" like this and I will draw it. Coordinates run from 0 to 100 on both axes.
+"diagram":{"type":"axes","alt":"Demand shifting right","xLabel":"Quantity","yLabel":"Price","curves":[{"id":"S","label":"S","pts":[[8,12],[92,86]],"color":"#7FD4B5"},{"id":"D1","label":"D1","pts":[[8,86],[92,12]],"color":"#E7EEF0"},{"id":"D2","label":"D2","pts":[[26,90],[100,25]],"color":"#B9ADFF"}],"shifts":[{"from":"D1","to":"D2"}],"points":[{"label":"E1","intersect":["S","D1"],"guides":true,"yTick":"P1","xTick":"Q1"},{"label":"E2","intersect":["S","D2"],"guides":true,"yTick":"P2","xTick":"Q2"}]}
+Curves are straight lines through two points. A vertical line (LRAS) uses two points with the same x. Only use a diagram when the question needs one.`
+      : subj === 'cs'
+        ? `For a logic circuit question add a "diagram" like this and I will draw it. Gate types are AND, OR, NOT.
+"diagram":{"type":"logic","alt":"AND, NOT and OR gates","inputs":[{"id":"A","y":40},{"id":"B","y":80},{"id":"C","y":150}],"gates":[{"id":"g1","type":"AND","x":120,"y":40,"from":["A","B"]},{"id":"g2","type":"NOT","x":120,"y":130,"from":["C"]},{"id":"g3","type":"OR","x":250,"y":85,"from":["g1","g2"]}],"output":{"from":"g3","label":"Q"}}
+For code or pseudocode add "code":["line 1","line 2"]. For a trace table question use type "trace":
+{"type":"trace","q":"Complete the trace table.","code":["total = 0","for i = 1 to 3","  total = total + i","next i"],"trace":{"cols":["i","total"],"rows":[["1","1"],["2","3"],["3","6"]],"fill":[1],"print":"6"}}
+("fill" lists the columns I should ask the student to fill in. The other columns are shown.)`
+        : 'If a question needs a figure, describe it in words inside "q". Diagrams are only drawn for Economics and Computer Science.';
+    const exam = subj === 'maths'
+      ? `{"type":"exam","q":"Find the exact value of x^2 ln x integrated from 1 to e. (4 marks)","marks":4,"scheme":[["M1","u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - integral of x^2/3"],["M1","substitute the limits 1 and e"],["A1","(2e^3 + 1)/9"]],"difficulty":"hard","explanation":"Short method note."}
+For a question with parts use "parts":[{"label":"a","q":"...","scheme":[["M1","..."],["A1","..."]]},{"label":"b","q":"...","scheme":[...]}] instead of "scheme". Write the mark scheme the way Edexcel does, with M1, A1, B1, dM1 and ft.`
+      : `{"type":"exam","q":"Explain one cost of ... (4 marks)","marks":4,"scheme":[["1","Identifies a cost"],["1","Explains why"],["1","Applies it to the context"],["1","Develops the chain of reasoning"]],"difficulty":"hard","explanation":"Short note."}`;
+    return `I am revising ${s.name} (${s.board}) and I want practice questions for my revision app. Use my files for the content and style.
+Write ${o.n} questions on the topic "${o.topicName}"${o.sub ? ', sub-topic "' + o.sub + '"' : ''}. Format: ${o.fmt === 'exam' ? 'exam-style written questions' : o.fmt === 'mcq' ? 'multiple choice questions' : 'a mix of multiple choice and exam-style questions'}. Aim for ${o.band} difficulty overall, with a spread.
+
+Reply with ONLY a JSON array and nothing else. Every item needs "subject":"${subj}", "topic":"${o.topicName}"${o.sub ? ', "subtopic":"' + o.sub + '"' : ', and a short "subtopic"'}, plus one of these shapes.
+
+Multiple choice (answer is the index of the correct option, starting at 0):
+{"type":"mcq","q":"...","options":["...","...","...","..."],"answer":0,"difficulty":"standard","explanation":"..."}
+
+Exam question, marked by me against the scheme:
+${exam}
+
+Number or short answers that the app marks itself:
+{"type":"num","q":"...","answer":2.5,"tolerance":0.01,"difficulty":"hard","explanation":"..."}
+{"type":"short","q":"...","answer":"merge sort|mergesort","difficulty":"easy","explanation":"..."}
+
+${diagramNote}
+
+difficulty must be one of: easy, standard, hard, exam, stretch. Use plain text, not LaTeX: write x^2 for powers, D_1 for subscripts, sqrt(x) for roots. Before you reply, work out every answer yourself and check each mark scheme and diagram description.`;
+  };
+
+  /* ---------- the bank page (reached from Settings) ---------- */
+  A.routes.questions = {
+    render(q) {
+      const subs = A.state.subjects, bank = A.state.questions;
+      const sid = q.s && A.subject(q.s) ? q.s : subs[0].id, tid = q.t && A.topic(q.t) ? q.t : '';
+      const counts = subs.map((s) => `<a class="chip ${s.id === sid ? 'on' : ''}" href="#/questions?s=${s.id}" style="text-decoration:none">${esc(s.name)} (${bank.filter((x) => x.subjectId === s.id).length})</a>`).join('');
+      const all = bank.filter((x) => x.subjectId === sid && (!tid || x.topicId === tid));
+      const show = all.slice().sort((a, b) => (a.topicId < b.topicId ? -1 : a.topicId > b.topicId ? 1 : (a.subtopic || '').localeCompare(b.subtopic || ''))).slice(0, 80);
+      const list = show.map((x) => {
+        const t = A.topic(x.topicId), fmt = A.fmtOf(x) === 'exam' ? 'EXAM' : 'MCQ';
+        return `<div class="line"><span class="tag2">${fmt}${A.qMarks(x) > 1 ? ' ' + A.qMarks(x) + 'M' : ''}</span><div style="flex:1 1 280px;min-width:0"><div style="font-size:15px">${esc(String(x.q).slice(0, 140))}${x.q.length > 140 ? '...' : ''}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${esc(t ? t.topic.name : '')}${x.subtopic ? '. ' + esc(x.subtopic) : ''}${x.diagram ? '. DIAGRAM' : ''}${x.code ? '. CODE' : ''}. RATED ${A.fmt(A.qRating(x))}${x.n ? '. SEEN ' + x.n : ''}</div></div><button class="btn ghost sm" data-act="delQ" data-id="${x.id}" aria-label="Delete question">Delete</button></div>`;
+      }).join('');
+      const bands = A.BANDS.map((b) => `<option value="${b.name.toLowerCase()}" ${b.id === 'standard' ? 'selected' : ''}>${b.name}</option>`).join('');
+      const s0 = A.subject(sid);
+      return `<section><div class="label">Settings</div><h1 class="h1" style="margin-top:6px">Question bank</h1><p class="soft" style="font-size:16px;line-height:1.5;margin-top:10px;max-width:640px">Qualifying serves questions from here. You do not need to look at this page often. Ask your Claude for questions, paste what it sends, and they appear in Qualifying under the right topic.</p><a class="btn ghost sm" href="#/settings" style="margin-top:10px;align-self:flex-start">Back to Settings</a></section>
+        <section class="panel" style="gap:16px"><h2 class="label">Step 1. Ask Claude for questions</h2>
+          <form data-form="promptGen" class="fr" style="align-items:flex-end"><label class="f">Subject<select name="subjectId" data-topics="#pt" data-subs="#ps">${A.subjectOptions(sid)}</select></label><label class="f" style="flex:2 1 240px">Topic<select name="topicId" id="pt">${A.topicOptions(sid, tid)}</select></label>
+          <label class="f" style="flex:1 1 200px">Sub-topic (optional)<input name="sub" id="ps" maxlength="80" placeholder="for example Implicit differentiation"></label>
+          <label class="f" style="flex:0 1 150px">Format<select name="fmt"><option value="exam">Exam questions</option><option value="mcq">Multiple choice</option><option value="mix">A mix</option></select></label>
+          <label class="f" style="flex:0 1 110px">How many<input name="n" type="number" min="3" max="30" value="8" inputmode="numeric"></label><label class="f" style="flex:0 1 160px">Difficulty<select name="band">${bands}</select></label>
+          <button class="btn sm" type="submit">Make the prompt</button></form><div id="promptOut"></div></section>
+        <section class="panel" style="gap:14px"><h2 class="label">Step 2. Bring the questions in</h2>
+          <form data-form="qImport" style="display:flex;flex-direction:column;gap:14px"><textarea name="json" rows="6" placeholder='[{"type":"mcq","subject":"maths","topic":"1.7.4","subtopic":"...","q":"...", ...}]' aria-label="Claude's reply"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn sm" type="submit">Add these questions</button><label class="btn ghost sm" style="cursor:pointer">Or choose a .json file<input type="file" accept=".json,application/json,text/plain" data-act="qFile" style="display:none"></label></div></form><div id="importOut" class="note"></div></section>
+        <section class="panel"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><h2 class="label">${esc(s0.name)} questions</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${counts}</div></div>
+          <label class="f" style="max-width:420px">Show topic<select data-act="qTopic" data-s="${sid}"><option value="">All topics</option>${A.topicOptions(sid, tid)}</select></label>
+          ${list || '<p class="note">No questions here yet.</p>'}${all.length > 80 ? `<p class="note">Showing 80 of ${all.length}. Pick a topic to narrow it down.</p>` : ''}
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><button class="btn ghost sm" data-act="qExport">Export the whole bank</button></div></section>`;
+    }
+  };
+  A.forms.promptGen = (f) => {
+    const t = A.topic(f.topicId.value);
+    if (!t) return;
+    const text = A.questionPrompt({ subjectId: f.subjectId.value, topicName: t.topic.name, sub: f.sub.value.trim(), fmt: f.fmt.value, n: parseInt(f.n.value, 10) || 8, band: f.band.value });
+    window.__prompt = text;
+    document.getElementById('promptOut').innerHTML = `<textarea readonly rows="9" id="promptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div style="margin-top:10px"><button class="btn sm" data-act="copyPromptText">Copy the prompt</button></div>`;
+  };
+  A.acts.copyPromptText = () => {
+    const el = document.getElementById('promptText'); if (!el) return;
+    const done = () => A.toast('Copied');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(done, () => { el.select(); document.execCommand('copy'); done(); });
+    else { el.select(); document.execCommand('copy'); done(); }
+  };
+  const importText = (text) => {
+    const r = A.parseQuestions(text), out = document.getElementById('importOut');
+    if (r.error) { if (out) out.innerHTML = `<span class="down">${esc(r.error)}</span>`; return; }
+    A.state.questions = A.state.questions.concat(r.added); A.save();
+    if (out) out.innerHTML = `<b class="up">${r.added.length} added.</b>${r.skipped.length ? ` <span class="down">${r.skipped.length} skipped:</span><br>${r.skipped.slice(0, 8).map(esc).join('<br>')}` : ''}`;
+    if (r.added.length) { A.toast(r.added.length + ' questions added'); setTimeout(() => A.render(), 1200); }
+  };
+  A.forms.qImport = (f) => { importText(f.json.value); };
+  A.acts.qFile = (el) => { const file = el.files && el.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { importText(String(r.result || '')); el.value = ''; }; r.readAsText(file); };
+  A.acts.delQ = (el) => { A.state.questions = A.state.questions.filter((x) => x.id !== el.dataset.id); A.save(); A.render(); };
+  A.acts.qTopic = (el) => { location.hash = '#/questions?s=' + el.dataset.s + (el.value ? '&t=' + encodeURIComponent(el.value) : ''); };
+  A.acts.qExport = () => {
+    const out = A.state.questions.map((q) => {
+      const t = A.topic(q.topicId), o = { type: q.type, subject: q.subjectId, topic: t ? t.topic.name : '', subtopic: q.subtopic || '', q: q.q, difficulty: Math.round(A.qRating(q)), explanation: q.explanation || '' };
+      ['source', 'diagram', 'code', 'options', 'answer', 'parts', 'scheme', 'trace', 'marks'].forEach((k) => { if (q[k] != null && q[k] !== '') o[k] = q[k]; });
+      if (q.tol != null) o.tolerance = q.tol;
+      return o;
+    });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'arete-question-bank.json'; document.body.appendChild(a); a.click(); a.remove();
+  };
+})();
