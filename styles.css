@@ -11,7 +11,7 @@ html, body { margin: 0; background: var(--ink); color: var(--text); font-family:
 body { min-height: 100vh; }
 body::before { content: none; }
 .logo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.logo-tile { width: 34px; height: 34px; border-radius: 22.37%; overflow: hidden; background: linear-gradient(160deg, #050811, #130B2E); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); display: block; flex: 0 0 34px; }
+.logo-tile { width: 34px; height: 34px; border-radius: 22.37%; overflow: hidden; background: linear-gradient(160deg, #03080B, #0F2C36); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); display: block; flex: 0 0 34px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
