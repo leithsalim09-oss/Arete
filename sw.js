@@ -1,5 +1,5 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v17';
+const VERSION = 'arete-v18';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
   'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'hub.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'app.js'];
 
