@@ -33,4 +33,16 @@
     } catch (e) { /* try again on the next sync */ }
     finally { I.busy = false; }
   };
+  // a manual check, with a plain reason when nothing arrives
+  I.check = async () => {
+    const S = A.sync;
+    if (!S || !S.signedIn()) return 'This device is not signed in to cloud sync. Sign in under Settings, Cloud sync, then try again.';
+    if (!navigator.onLine) return 'This device is offline.';
+    let g; try { g = await S.req('/rest/v1/ascent_inbox?select=id&limit=50'); } catch (e) { return 'Could not reach Supabase.'; }
+    if (!g.ok) return 'Could not read the inbox (error ' + g.status + '). Check the inbox SQL has been run in Supabase.';
+    if (!g.body.length) return 'The inbox is empty. Nothing from Claude is waiting.';
+    const n = g.body.length; await I.pull();
+    return n + (n === 1 ? ' item' : ' items') + ' from Claude imported. See the list below.';
+  };
+  A.acts.inboxCheck = async () => { const m = document.getElementById('inboxMsg'); if (m) m.textContent = 'Checking...'; const t = await I.check(), m2 = document.getElementById('inboxMsg'); if (m2) m2.textContent = t; A.toast(t.length > 60 ? t.slice(0, 57) + '...' : t); };
 })();

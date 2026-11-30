@@ -27,7 +27,8 @@
         <section class="row" style="align-items:stretch">
           <div class="panel col" style="flex:1 1 320px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="label">Connection</h2><span class="tag2">Set up in Claude</span></div>
             <p class="note">The connector lets Claude in claude.ai read your ratings and Brain, and leave questions and notes that arrive here by themselves. Setting it up takes a few minutes in Supabase and Claude. The steps are in <b style="color:var(--text);font-weight:500">supabase/README.md</b> in the project, and I can walk you through them.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn ghost" href="#/brain">Open the Brain</a><a class="btn ghost" href="#/questions">Add questions by hand</a></div></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn ghost" href="#/brain">Open the Brain</a><a class="btn ghost" href="#/questions">Add questions by hand</a></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn sm" data-act="inboxCheck">Check for items from Claude</button><span class="note" id="inboxMsg" style="margin:0"></span></div></div>
           <div class="panel col" style="flex:1 1 320px"><h2 class="label">Ready for Claude</h2>
             <div class="line"><span style="flex:1">Notes in your Brain</span><span class="num">${notes.length}</span></div>
             <div class="line"><span style="flex:1">Reference papers</span><span class="num">${refs}</span></div>
