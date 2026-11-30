@@ -1,11 +1,11 @@
 /* The season and the Drivers page.
-   Season 1 starts on Sunday 29 November 2026. Each round runs Sunday to Saturday. Study time in Sessions is the race:
+   Season 1 starts on Monday 30 November 2026. Each round runs Monday to Sunday. Study time in Sessions is the race:
    the hours you log are ranked against the field and score F1 points. A ranked qualifying weekend scores pole points too.
    Rival results are worked out from seeds, so the standings never need storing and never change after a round closes. */
 (function () {
   const A = window.A;
   const esc = A.esc;
-  const WEEK = 7 * 86400000, START = new Date(2026, 10, 29).getTime();
+  const WEEK = 7 * 86400000, START = new Date(2026, 10, 30).getTime();
   const S = (A.season = {});
   S.start = () => START;
   S.round = (t) => Math.floor(((t || Date.now()) - START) / WEEK) + 1;
@@ -28,6 +28,21 @@
     if (d.moods) { const roll = rnd() * 100; if (roll < d.moods.sober) { mood = 'sober'; h *= 1.3; } else if (roll < d.moods.sober + d.moods.bored) mood = 'bored'; else { mood = 'hangover'; h *= 0.3; } }
     return { h: Math.max(0.2, h), mood };
   };
+  /* Rivals log hours day by day: some days big, some days nothing, so the board moves even when you do nothing. */
+  const DAY = 86400000;
+  const dayWeights = (d, n) => { const rnd = rngOf('w' + d.id + n), w = []; for (let i = 0; i < 7; i++) w.push(rnd() < 0.12 ? 0.04 : Math.exp(gauss(rnd) * 0.55)); const t = w.reduce((a, b) => a + b, 0); return w.map((x) => x / t); };
+  // how much of a day the rivals have done by a given time: nothing before 7, all of it by 22
+  const dayFrac = (t) => { const x = new Date(t), h = x.getHours() + x.getMinutes() / 60; return A.clamp((h - 7) / 15, 0, 1); };
+  const rivalSoFar = (d, n, now) => { const w = dayWeights(d, n), tot = rivalHours(d, n).h, el = (now - S.window(n)[0]) / DAY, full = Math.min(7, Math.floor(el)); let s = 0; for (let i = 0; i < full; i++) s += w[i]; if (full < 7) s += w[full] * dayFrac(now); return tot * s; };
+  // one day's hours for everyone: day starts at local midnight
+  S.dayTable = (t) => {
+    const d0 = new Date(t); d0.setHours(0, 0, 0, 0); const start = d0.getTime(), n = S.round(start), i = Math.round((start - S.window(n)[0]) / DAY);
+    if (n < 1) return null;
+    const now = Date.now(), f = start === new Date(now).setHours(0, 0, 0, 0) ? dayFrac(now) : 1;
+    const cars = A.DRIVERS.map((d) => ({ id: d.id, name: d.name, team: d.team, hours: rivalHours(d, n).h * dayWeights(d, n)[i] * f }));
+    cars.push({ id: 'you', name: 'You', team: 'arete', hours: A.state.studies.filter((x) => x.ts >= start && x.ts < start + DAY).reduce((a, x) => a + x.ms, 0) / 3600000 });
+    return cars.sort((a, b) => b.hours - a.hours);
+  };
   const userHours = (n, shift) => { const w = S.window(n), s = w[0] - (shift || 0), e = w[1] - (shift || 0); return A.state.studies.filter((x) => x.ts >= s && x.ts < e).reduce((a, x) => a + x.ms, 0) / 3600000; };
   const bestRanked = (n, shift) => {
     const w = S.window(n), s = w[0] - (shift || 0), e = w[1] - (shift || 0);
@@ -37,8 +52,8 @@
 
   // one round: hours, race points, quali points for all 22 cars
   S.roundTable = (n, partial) => {
-    const frac = partial ? A.clamp((Date.now() - S.window(n)[0]) / WEEK, 0.02, 1) : 1;
-    const cars = A.DRIVERS.map((d) => { const r = rivalHours(d, n); return { id: d.id, name: d.name, team: d.team, hours: r.h * frac, mood: r.mood, base: avgRating(d) + gauss(rngOf('q' + d.id + n)) * (11 - d.cons) * 18 }; });
+    const now = Date.now();
+    const cars = A.DRIVERS.map((d) => { const r = rivalHours(d, n); return { id: d.id, name: d.name, team: d.team, hours: partial ? rivalSoFar(d, n, now) : r.h, mood: r.mood, base: avgRating(d) + gauss(rngOf('q' + d.id + n)) * (11 - d.cons) * 18 }; });
     cars.push({ id: 'ghost', name: 'You, last month', team: 'arete', hours: userHours(n, 28 * 86400000) * (partial ? 1 : 1), mood: '', base: 0 });
     cars.push({ id: 'you', name: 'You', team: 'arete', hours: userHours(n), mood: '', base: 0 });
     // race: the hours are the race
@@ -98,10 +113,16 @@
       race = `<div class="panel"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">This round's race. Study time</span><span class="mono muted" style="font-size:12px">ROUND ${n}. ${esc(S.label(n).toUpperCase())}</span></div><p class="note" style="margin:0">Provisional. Rivals are shown at the pace they have kept so far this round. Your hours are real.</p>
         <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Hours</th><th class="r">Points</th></tr></thead><tbody>${live.map((c) => `<tr class="drow ${c.id === u.sel ? 'sel' : ''} ${c.team === 'arete' ? 'mine' : ''}" data-act="drvSel" data-id="${c.id}"><td class="pos">${c.racePos}</td><td>${row(c.id, c.mood === 'hangover' ? ' <span class="tag2 am">hangover</span>' : '')}</td><td class="r num">${c.hours.toFixed(1)} h</td><td class="r num" style="color:var(--glow2)">${c.race}</td></tr>`).join('')}</tbody></table></div>`;
     }
-    return `<div class="dcol"><div class="panel">${begun ? '' : `<div class="dstart"><span class="label" style="color:var(--accent)">Season 1</span><div class="h3">Lights out ${esc(fmtDay(START))}</div><p class="note" style="margin:0">Round 1 runs ${esc(S.label(1))}. Study time in Sessions is the race, and a ranked qualifying weekend scores pole points. Results land on Saturday night. Everyone starts on zero.</p></div>`}
+    let daily = '';
+    if (begun) {
+      const part = (title, tb, note) => !tb ? '' : `<div style="flex:1 1 260px;min-width:0"><span class="label">${title}</span><p class="note" style="margin:4px 0 8px">${note}</p>${tb.slice(0, 6).concat(tb.slice(6).filter((c) => c.id === 'you')).map((c) => `<div class="line" style="${c.id === 'you' ? 'color:var(--glow2)' : ''}"><span style="flex:1">${esc(c.name)}</span><span class="num">${c.hours.toFixed(1)} h</span></div>`).join('')}</div>`;
+      const td = S.dayTable(Date.now()), yd = S.dayTable(Date.now() - DAY);
+      daily = `<div class="panel"><span class="label">Daily log</span><div style="display:flex;flex-wrap:wrap;gap:24px">${part('Today so far', td, 'Rivals log through the day. Your hours are what you log.')}${yd ? part('Yesterday', yd, 'Final hours from the day before.') : '<div style="flex:1 1 260px"><span class="label">Yesterday</span><p class="note" style="margin:4px 0 0">The season started today, so there is no yesterday yet.</p></div>'}</div></div>`;
+    }
+    return `<div class="dcol"><div class="panel">${begun ? '' : `<div class="dstart"><span class="label" style="color:var(--accent)">Season 1</span><div class="h3">Lights out ${esc(fmtDay(START))}</div><p class="note" style="margin:0">Round 1 runs ${esc(S.label(1))}. Study time in Sessions is the race, and a ranked qualifying weekend scores pole points. Results land on Sunday night. Everyone starts on zero.</p></div>`}
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">Driver championship</span><span class="mono muted" style="font-size:12px">${S.closed() ? 'AFTER ' + S.closed() + (S.closed() === 1 ? ' ROUND' : ' ROUNDS') : 'BEFORE ROUND 1'}</span></div>
       <p class="note" style="margin:0"><b style="color:var(--text);font-weight:500">Study time is the race:</b> the hours you log each round are ranked against the field and the top ten score 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1. <b style="color:var(--text);font-weight:500">Qualifying scores too:</b> your best ranked weekend of the round scores 10 for pole, 9 for P2, down to 1 for P10.</p>
-      <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Race</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${race}</div>`;
+      <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Race</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${race}${daily}</div>`;
   };
   const power = () => {
     const u = ui(), k = u.sub, ids = A.DRIVERS.map((d) => d.id).concat(['you', 'ghost']);
@@ -142,7 +163,7 @@
   A.routes.drivers = {
     render() {
       const u = ui();
-      return `<section><div class="label">${S.begun() ? 'Season 1. Round ' + S.round() : 'Season 1. Starts tomorrow'}</div><h1 class="h1" style="margin-top:6px">The grid. <em>22 cars.</em></h1></section>
+      return `<section><div class="label">${S.begun() ? 'Season 1. Round ' + S.round() : 'Season 1. Starts today'}</div><h1 class="h1" style="margin-top:6px">The grid. <em>22 cars.</em></h1></section>
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div class="seg" role="group" aria-label="Drivers view">${[['champ', 'Championship'], ['power', 'Power rankings'], ['teams', 'Teams']].map((s) => `<button class="${u.view === s[0] ? 'on' : ''}" data-act="drvView" data-k="${s[0]}">${s[1]}</button>`).join('')}</div><a class="btn ghost sm" href="#/standings">Past versions of you</a></div>
         <div class="dgrid"><div>${u.view === 'champ' ? champ() : u.view === 'power' ? power() : teams()}</div><div class="dside">${profile()}</div></div>`;
     }

@@ -177,6 +177,8 @@
 
   A.routes.brain = {
     render(q, args) {
+      // an empty Brain gets the starter notes back once (after an erase or sample data)
+      if (!notes().length && !A.state.brainSeeded) { SEEDS.forEach((x) => create(x[0], x[1])); A.state.brainSeeded = true; A.save(); }
       const a0 = args[0];
       if (a0 === 'graph') return graphPage(args[1]);
       const cur = a0 ? byId(a0) : null, id = cur ? cur.id : '';
