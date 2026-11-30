@@ -8,11 +8,22 @@
   // the three ways you can be asked: auto-marked, exam style, or cards
   A.fmtOf = (q) => (q.type === 'exam' || q.type === 'self' || q.type === 'trace' ? 'exam' : 'mcq');
   const codeMarks = (c) => { const m = String(c || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 1; };
-  const rowsOf = (sc) => (Array.isArray(sc) ? sc : []).map((r) => {
-    if (Array.isArray(r)) return [String(r[0] == null ? '' : r[0]).trim(), String(r[1] == null ? '' : r[1]).trim()];
-    const s = String(r).trim(), m = s.match(/^((?:d?[MAB]\d+(?:ft)?\*?)(?:\s+(?:d?[MAB]\d+(?:ft)?\*?))*)\s+(.*)$/);
-    return m ? [m[1], m[2]] : ['', s];
-  }).filter((r) => r[0] || r[1]);
+  // mark scheme rows, in whatever shape Claude sends them: [["M1","text"]], ["M1 text"], "M1 text\nA1 text", {"M1":"text"} or [{"code":"M1","text":"..."}]
+  const schemeOf = (o) => (o ? (o.scheme != null ? o.scheme : o.mark_scheme != null ? o.mark_scheme : o.markScheme != null ? o.markScheme : o.markscheme) : null);
+  const rowsOf = (sc) => {
+    if (typeof sc === 'string') sc = sc.split(/\n+/);
+    else if (sc && typeof sc === 'object' && !Array.isArray(sc)) sc = Object.keys(sc).map((k) => [k, sc[k]]);
+    return (Array.isArray(sc) ? sc : []).map((r) => {
+      if (Array.isArray(r)) return [String(r[0] == null ? '' : r[0]).trim(), String(r[1] == null ? '' : r[1]).trim()];
+      if (r && typeof r === 'object') {
+        const c = r.code != null ? r.code : r.mark != null ? r.mark : r.marks != null ? r.marks : r.type != null ? r.type : r.id != null ? r.id : '';
+        const t = r.text != null ? r.text : r.desc != null ? r.desc : r.description != null ? r.description : r.note != null ? r.note : r.answer != null ? r.answer : r.point != null ? r.point : '';
+        return [String(c).trim(), String(t).trim()];
+      }
+      const s = String(r).trim(), m = s.match(/^((?:d?[MAB]\d+(?:ft)?\*?)(?:\s+(?:d?[MAB]\d+(?:ft)?\*?))*)\s+(.*)$/);
+      return m ? [m[1], m[2]] : ['', s];
+    }).filter((r) => r[0] || r[1]);
+  };
   const sumRows = (rows) => rows.reduce((a, r) => a + (r[0] ? r[0].split(/\s+/).reduce((b, c) => b + codeMarks(c), 0) : 0), 0);
   // how many marks a question is worth
   A.qMarks = (q) => {
@@ -61,11 +72,11 @@
       q.scheme = it.scheme.map((p) => String(p));
     } else if (type === 'exam') {
       if (Array.isArray(it.parts) && it.parts.length) {
-        q.parts = it.parts.map((p, i) => ({ label: String((p && p.label) || String.fromCharCode(97 + i)), q: String((p && p.q) || '').trim(), scheme: rowsOf(p && p.scheme) }));
+        q.parts = it.parts.map((p, i) => ({ label: String((p && p.label) || String.fromCharCode(97 + i)), q: String((p && p.q) || '').trim(), scheme: rowsOf(schemeOf(p)) }));
         if (q.parts.some((p) => !p.q || !p.scheme.length)) return 'every part needs "q" and a "scheme"';
         q.marks = q.parts.reduce((a, p) => a + sumRows(p.scheme), 0);
       } else {
-        q.scheme = rowsOf(it.scheme);
+        q.scheme = rowsOf(schemeOf(it));
         if (!q.scheme.length) return 'exam needs a "scheme" list like [["M1","method"],["A1","answer"]]';
         q.marks = sumRows(q.scheme);
       }
