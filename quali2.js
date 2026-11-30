@@ -13,7 +13,15 @@
   /* ---------- the field comes from roster.js: ratings against question difficulty ---------- */
   const DAY14 = 14 * 86400000;
   // questions you have not seen in the last two weeks, unless that would leave too few
-  const fresh = (pool, need) => { const f = pool.filter((z) => !z.lastSeen || Date.now() - z.lastSeen > DAY14); return f.length >= need ? f : pool; };
+  // how long before a question you got right can come back. Economics repeats sooner, because the same chain is what you drill.
+  A.coolDays = (sid) => { const c = (A.state.prefs || {}).cool || {}; return c[sid] != null ? Number(c[sid]) : sid === 'econ' ? 1 : 14; };
+  A.acts.setCool = (el) => { A.state.prefs = A.state.prefs || { extra: 0, pen: 15 }; A.state.prefs.cool = A.state.prefs.cool || {}; A.state.prefs.cool[el.dataset.id] = Number(el.value); A.save(); A.toast('Saved'); };
+  // questions that have cooled down, unless that would leave too few. With withMissed, questions you failed are always allowed back.
+  const fresh = (pool, need, withMissed) => {
+    const cool = pool.length ? A.coolDays(pool[0].subjectId) * 86400000 : DAY14;
+    const f = pool.filter((z) => !z.lastSeen || Date.now() - z.lastSeen > cool || (withMissed && z.miss));
+    return f.length >= need ? f : pool;
+  };
   A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, fresh };
   // where a finished lap would sit among the 22 cars
   const benchPos = (subjectId, qs, eff, penExam, seedKey) => {
@@ -26,7 +34,7 @@
   const sel = () => {
     if (!A.ui.qsel) {
       const sug = A.suggest(), s = A.subject('maths') || A.state.subjects[0];
-      A.ui.qsel = { mode: 'normal', subject: s.id, topic: mostQuestions(s), sub: '', fmt: 'exam', n: 5, rsize: 'standard' };
+      A.ui.qsel = { mode: 'normal', subject: s.id, topic: mostQuestions(s), sub: '', fmt: 'exam', n: 5, rsize: 'standard', retry: '' };
       if (sug && A.state.questions.some((q) => q.topicId === sug.topic.id)) { A.ui.qsel.subject = sug.subject.id; A.ui.qsel.topic = sug.topic.id; }
     }
     const x = A.ui.qsel, s = A.subject(x.subject) || A.state.subjects[0];
@@ -106,6 +114,7 @@
           <div class="fr"><label class="f" style="flex:2 1 300px">Topic<select data-act="qSel" data-k="topic">${A.topicOptions(x.subject, x.topic)}</select></label>
             <label class="f" style="flex:1 1 220px">Sub-topic<select data-act="qSel" data-k="sub"><option value="">Any sub-topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label></div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Format</span>${seg('fmt', fmts, x.fmt)}</div>
+          ${!ranked && x.fmt !== 'cards' ? `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Questions</span>${seg('retry', [['', 'Mixed'], ['on', 'Retry missed (' + pool.filter((q) => q.miss).length + ')']], x.retry === 'on' ? 'on' : '')}</div>` : ''}
           ${ranked ? `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Weekend</span>${seg('rsize', [['standard', 'Standard'], ['quick', 'Quick. 1 question per segment']], x.rsize)}</div>` : ''}
           <p class="note" style="margin:0">${avail}</p></section>
         <section class="row" style="align-items:stretch">${right}</section>
@@ -127,8 +136,10 @@
   function startLap() {
     const x = sel(), all = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt });
     if (!all.length) { A.toast('No questions for this pick yet'); return; }
-    const pool = fresh(all, x.n);
-    const target = A.topicNow(x.topic).r, k = pool.map((q) => ({ q, k: Math.abs(A.qRating(q) - target) + Math.random() * 150 })).sort((a, b) => a.k - b.k).slice(0, x.n).map((z) => z.q);
+    let pool;
+    if (x.retry === 'on') { pool = all.filter((q) => q.miss); if (!pool.length) { A.toast('Nothing you missed to retry here'); return; } }
+    else pool = fresh(all, x.n, true);
+    const target = A.topicNow(x.topic).r, k = pool.map((q) => ({ q, k: Math.abs(A.qRating(q) - target) + Math.random() * 150 - (q.miss ? 250 : 0) })).sort((a, b) => a.k - b.k).slice(0, x.n).map((z) => z.q);
     for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = k[i]; k[i] = k[j]; k[j] = t; }
     const now = Date.now();
     A.ui.lap = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, qs: k, i: 0, start: now, paused: 0, fbAt: 0, phase: 'ask', res: [], reveal: false, ticks: {}, vals: {} };
@@ -200,7 +211,7 @@
   function finishLap(r) {
     const now = Date.now(), t = A.topic(r.topicId), rawMs = Math.max(1000, r.fbAt - r.start - r.paused);
     const penSec = r.res.reduce((a, x) => a + x.pen, 0), totalMs = rawMs + penSec * 1000;
-    const before = A.topicNow(r.topicId).r, games = r.res.map((x, i) => ({ opp: A.qRating(r.qs[i]), score: x.score }));
+    const before = A.topicNow(r.topicId).r, games = r.res.map((x, i) => ({ opp: A.qRating(r.qs[i]), score: x.score, w: A.retryW(r.qs[i]) }));
     const res = A.play(r.topicId, games, now);
     r.qs.forEach((q, i) => A.markQuestion(q, before, r.res[i].score));
     const correct = Math.round(r.res.reduce((a, x) => a + x.score, 0)), avgOpp = games.reduce((a, g) => a + g.opp, 0) / games.length;

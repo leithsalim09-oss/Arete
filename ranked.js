@@ -228,7 +228,7 @@
   function endWeekend(r, outSeg) {
     if (r.done) return; r.done = true;
     const now = Date.now(), games = [];
-    r.answers.forEach((seg) => seg.forEach((a) => games.push({ opp: A.qRating(a.q), score: a.score })));
+    r.answers.forEach((seg) => seg.forEach((a) => games.push({ opp: A.qRating(a.q), score: a.score, w: A.retryW(a.q) })));
     const last = r.res[r.res.length - 1], finalPos = last && !last.dnf ? last.pos : 0, pole = r.seg === 2 && last && last.adv && last.pos === 1;
     r.pts = pole || (r.seg === 2 && last && last.adv) ? Math.max(0, 11 - finalPos) : 0;
     if (games.length) {

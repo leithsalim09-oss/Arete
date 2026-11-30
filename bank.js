@@ -96,7 +96,10 @@
 
   // remember when a question was last answered, so Qualifying can rest it for two weeks
   const baseMark = A.markQuestion;
-  A.markQuestion = (q, userR, score) => { baseMark(q, userR, score); q.lastSeen = Date.now(); };
+  // a question seen in the last two weeks counts for less towards your rating, because you may just remember it
+  A.RETRY_W = 0.4;
+  A.retryW = (q) => (q && q.lastSeen && Date.now() - q.lastSeen < 14 * 86400000 ? A.RETRY_W : 1);
+  A.markQuestion = (q, userR, score) => { baseMark(q, userR, score); q.lastSeen = Date.now(); q.lastScore = score; q.miss = score < 0.7; };
 
   A.parseQuestions = (text) => {
     let arr;

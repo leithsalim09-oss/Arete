@@ -25,9 +25,9 @@
     if (!games.length) return { r, rd };
     let sumG2 = 0, sum = 0;
     games.forEach((m) => {
-      const rdj = m.rd || 40, gj = g(rdj), e = E(r, m.opp, rdj);
-      sumG2 += gj * gj * e * (1 - e);
-      sum += gj * (m.score - e);
+      const rdj = m.rd || 40, gj = g(rdj), e = E(r, m.opp, rdj), w = m.w == null ? 1 : m.w; // w < 1 for a question seen very recently
+      sumG2 += w * gj * gj * e * (1 - e);
+      sum += w * gj * (m.score - e);
     });
     const d2 = 1 / (Q * Q * sumG2);
     const denom = 1 / (rd * rd) + 1 / d2;
