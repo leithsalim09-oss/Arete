@@ -47,6 +47,7 @@
     let body = null; try { body = await res.json(); } catch (e) { /* empty body */ }
     return { ok: res.ok, status: res.status, body };
   }
+  S.req = req;
   const errText = (r) => (r.body && (r.body.message || r.body.error_description || r.body.hint)) || 'Error ' + r.status;
 
   S.signIn = async (email, password) => {
@@ -126,6 +127,7 @@
       }
       S.s.last = Date.now(); persist();
       setStatus(S.s.dirty ? 'pending' : 'synced');
+      if (A.inbox) setTimeout(A.inbox.pull, 0);
     } catch (e) { setStatus(navigator.onLine ? 'error' : 'offline', e.message); }
     finally { S.busy = false; }
     if (again) S.sync();

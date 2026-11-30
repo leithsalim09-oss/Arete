@@ -262,6 +262,7 @@
 
   A.acts.bnNew = () => { const n = create('Untitled', ''); location.hash = '#/brain/' + n.id + '?focus=title'; };
   A.acts.bnMake = (el) => { const t = el.dataset.title; const hit = byTitle(t); const n = hit || create(t, ''); location.hash = '#/brain/' + n.id; };
+  A.brain.create = create;
   A.acts.bnTag = (el) => { const u = ui(); u.tag = u.tag === el.dataset.tag ? '' : el.dataset.tag; if (!/^#\/brain/.test(location.hash) || /^#\/brain\/graph/.test(location.hash)) location.hash = '#/brain'; else A.render(); };
   A.acts.bnPane = (el) => { ui().pane = el.dataset.p; const w = document.querySelector('.bn-panes'); if (w) { w.className = 'bn-panes show-' + (el.dataset.p === 'view' ? 'view' : 'edit'); } document.querySelectorAll('.bn-seg button').forEach((b) => b.classList.toggle('on', b.dataset.p === el.dataset.p)); };
   A.acts.bnFmt = (el) => fmt(el.dataset.k);

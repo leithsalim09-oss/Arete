@@ -25,9 +25,9 @@
       return `<section style="display:flex;flex-direction:column;gap:6px"><div class="label">Claude</div><h1 class="h1">Ask <em>anything.</em></h1>
         <p class="soft" style="font-size:17px;line-height:1.6;max-width:640px;margin-top:10px">Your chats with Claude happen in claude.ai, on your own Claude account. Areté is where Claude reads your ratings and notes from, and where it saves the questions, notes and plans it makes for you.</p></section>
         <section class="row" style="align-items:stretch">
-          <div class="panel col" style="flex:1 1 320px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="label">Connection</h2><span class="tag2">Not connected yet</span></div>
-            <p class="note">The connector is the piece that lets Claude read and write Areté directly. It is not built yet. Until it is, the quickest route is to ask Claude for what you need and paste or import the result into your Brain.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn ghost" href="#/brain">Open the Brain</a><a class="btn ghost" href="#/questions">Add questions to the bank</a></div></div>
+          <div class="panel col" style="flex:1 1 320px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="label">Connection</h2><span class="tag2">Set up in Claude</span></div>
+            <p class="note">The connector lets Claude in claude.ai read your ratings and Brain, and leave questions and notes that arrive here by themselves. Setting it up takes a few minutes in Supabase and Claude. The steps are in <b style="color:var(--text);font-weight:500">supabase/README.md</b> in the project, and I can walk you through them.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn ghost" href="#/brain">Open the Brain</a><a class="btn ghost" href="#/questions">Add questions by hand</a></div></div>
           <div class="panel col" style="flex:1 1 320px"><h2 class="label">Ready for Claude</h2>
             <div class="line"><span style="flex:1">Notes in your Brain</span><span class="num">${notes.length}</span></div>
             <div class="line"><span style="flex:1">Reference papers</span><span class="num">${refs}</span></div>
@@ -40,7 +40,8 @@
           ${promptBox('write', 'Write a practice paper', 'Fill in the topic IDs, marks and difficulty. The Paper-writing guide in your Brain tells Claude how.')}
           ${promptBox('style', 'Make a style guide for a subject', 'Run this once per subject in the chat that already has that subject\'s files, filling in the subject and exam board. Paste the answer into a Brain note called Paper-writing guide, then name that note when you ask for questions.')}
           ${promptBox('prefs', 'Your Claude preferences', 'For when the connector is live. Paste this into Claude under Settings, Profile, so every new chat checks Areté first.')}</section>
-        <section class="panel"><h2 class="label">Claude left in Areté</h2><p class="note" style="margin:0">Nothing yet. Once the connector is live, every note, question and plan Claude adds will be listed here.</p></section>`;
+        <section class="panel"><h2 class="label">Claude left in Areté</h2>${(A.state.inboxLog || []).length ? (A.state.inboxLog || []).slice(0, 12).map((z) => `<div class="line"><span style="flex:1">${z.kind === 'note' ? 'Note: ' + esc(z.title || '') : z.added + ' ' + (z.added === 1 ? 'question' : 'questions') + ' added'}${z.skipped && z.skipped.length ? '<br><span class="note down">' + z.skipped.map(esc).join('<br>') + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span></div>`).join('') : '<p class="note" style="margin:0">Nothing yet. When Claude adds questions or notes through the connector, they are listed here.</p>'}
+        </section>`;
     }
   };
 
