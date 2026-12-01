@@ -92,7 +92,7 @@
       const pool = x.fmt === 'cards' ? [] : A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: ranked });
       const subs = A.subtopicsOf(x.subject, x.topic), have = pool.length;
       let plan = null, avail;
-      if (x.fmt === 'cards') avail = `${A.dueCards().length} cards are due. A card sprint clears them against the clock.`;
+      if (x.fmt === 'cards') { const n = A.fc ? A.fc.sprintIds(x.deck || '').length : 0; avail = n ? `${n} ${n === 1 ? 'card' : 'cards'} ready: due cards first, then today's new cards. A card sprint clears up to 20 against the clock, and each answer is scheduled like a normal Anki review.` : 'No cards are due or new in this deck today. Add or import cards on the Cards page.'; }
       else if (!have) avail = 'No questions for this pick yet. Ask your Claude for some, then add them in Settings, under Question bank.';
       else avail = `${have} ${have === 1 ? 'question' : 'questions'} in your bank for this pick.`;
       if (ranked && have) { plan = A.rankedPlan(pool, x.fmt, x.rsize); if (plan.error) avail = plan.error; }
@@ -115,8 +115,8 @@
       return `<section><div class="label">Qualifying</div><h1 class="h1" style="margin-top:6px">Set a time. <em>Beat it.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:600px">Choose what to be tested on, then run a Normal lap or a Ranked weekend where you can be knocked out.</p></section>${banner}
         <section class="panel" style="gap:18px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Mode</span>${seg('mode', [['normal', 'Normal'], ['ranked', 'Ranked']], x.mode)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
-          <div class="fr"><label class="f" style="flex:2 1 300px">Topic<select data-act="qSel" data-k="topic">${A.topicOptions(x.subject, x.topic)}</select></label>
-            <label class="f" style="flex:1 1 220px">Sub-topic<select data-act="qSel" data-k="sub"><option value="">Any sub-topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label></div>
+          ${x.fmt === 'cards' ? `<div class="fr"><label class="f" style="flex:2 1 300px">Deck<select data-act="qSel" data-k="deck"><option value="">All decks</option>${(A.fc ? A.fc.deckNames() : []).map((d) => `<option value="${esc(d)}" ${d === x.deck ? 'selected' : ''}>${esc(d.replace(/::/g, ' / '))}</option>`).join('')}</select></label></div>` : `<div class="fr"><label class="f" style="flex:2 1 300px">Topic<select data-act="qSel" data-k="topic">${A.topicOptions(x.subject, x.topic)}</select></label>
+            <label class="f" style="flex:1 1 220px">Sub-topic<select data-act="qSel" data-k="sub"><option value="">Any sub-topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label></div>`}
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Format</span>${seg('fmt', fmts, x.fmt)}</div>
           ${!ranked && x.fmt !== 'cards' ? `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Questions</span>${seg('retry', [['', 'Mixed'], ['on', 'Retry missed (' + pool.filter((q) => q.miss).length + ')']], x.retry === 'on' ? 'on' : '')}</div>` : ''}
           ${ranked ? `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Weekend</span>${seg('rsize', [['standard', 'Standard'], ['quick', 'Quick. 1 question per segment']], x.rsize)}</div>` : ''}
@@ -130,7 +130,7 @@
 
   A.acts.qGo = () => {
     const x = sel();
-    if (x.fmt === 'cards') { A.startReview(true); return; }
+    if (x.fmt === 'cards') { A.fc.start(x.deck || '', true); return; }
     if (x.mode === 'ranked') { A.startRanked(); return; }
     startLap();
   };
