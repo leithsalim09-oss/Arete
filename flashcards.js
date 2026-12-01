@@ -335,6 +335,22 @@
     return { notes, missing: Array.from(missing) };
   };
 
+  /* ---------- deleting many cards at once ---------- */
+  // Removes the cards that match, their review history, and any images that only those cards used.
+  F.remove = (match) => {
+    const gone = F.all().filter(match);
+    if (!gone.length) return { cards: 0, images: 0 };
+    const ids = new Set(gone.map((c) => c.id));
+    A.state.cards = A.state.cards.filter((c) => !ids.has(c.id));
+    A.state.revlog = (A.state.revlog || []).filter((r) => !ids.has(r.c));
+    const used = (list) => { const k = new Set(); list.forEach((c) => (c.front + ' ' + c.back).replace(/<img[^>]+src=["']?([^"'>\s]+)/gi, (m, src) => { k.add(mediaKey(src)); return m; })); return k; };
+    const was = used(gone), still = used(A.state.cards);
+    let images = 0;
+    if (A.state.media) was.forEach((k) => { if (!still.has(k) && A.state.media[k]) { delete A.state.media[k]; images++; } });
+    A.ui.review = null; // its undo history could bring deleted cards back
+    return { cards: gone.length, images };
+  };
+
   /* ---------- the study session ---------- */
   F.start = (deck, sprint) => {
     F.all();

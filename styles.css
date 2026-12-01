@@ -327,6 +327,8 @@ tr.drow { cursor: pointer; } tr.drow:hover td { background: rgba(255, 255, 255, 
 .fc-deck { justify-content: space-between; }
 .fc-deckname { flex: 1 1 160px; text-align: left; background: none; border: none; color: var(--text); font-size: 16px; font-weight: 600; padding: 6px 0; min-height: 40px; cursor: pointer; }
 .fc-deckname:hover { color: var(--accent); }
+.fc-deckdel { color: var(--muted); }
+.fc-deckdel:hover { color: var(--down); }
 .fc-face { font-size: clamp(20px, 3vw, 28px); line-height: 1.45; overflow-wrap: anywhere; }
 .fc-front { font-size: clamp(24px, 3.6vw, 34px); font-weight: 600; letter-spacing: -0.01em; }
 .fc-face img { display: block; max-width: 100%; max-height: 60vh; height: auto; margin: 12px auto; border-radius: 6px; background: #fff; }
