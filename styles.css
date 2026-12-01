@@ -319,3 +319,26 @@ tr.drow { cursor: pointer; } tr.drow:hover td { background: rgba(255, 255, 255, 
 .steps { display: flex; flex-direction: column; } .step { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; } .step:first-of-type { border-top: 0; }
 .step .tick { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line2); display: grid; place-items: center; flex: 0 0 22px; font-size: 12px; color: #03080B; } .step.done .tick { background: var(--up); border-color: var(--up); } .step.done .t { color: var(--muted); text-decoration: line-through; }
 .step .go { margin-left: auto; color: var(--accent); font-size: 14px; }
+
+/* ---------- flashcards (flashcards-ui.js) ---------- */
+.fc-nums { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.fc-n { min-width: 28px; text-align: right; font-size: 16px; font-weight: 700; }
+.fc-n.cur { text-decoration: underline; text-underline-offset: 5px; }
+.fc-deck { justify-content: space-between; }
+.fc-deckname { flex: 1 1 160px; text-align: left; background: none; border: none; color: var(--text); font-size: 16px; font-weight: 600; padding: 6px 0; min-height: 40px; cursor: pointer; }
+.fc-deckname:hover { color: var(--accent); }
+.fc-face { font-size: clamp(20px, 3vw, 28px); line-height: 1.45; overflow-wrap: anywhere; }
+.fc-front { font-size: clamp(24px, 3.6vw, 34px); font-weight: 600; letter-spacing: -0.01em; }
+.fc-face img { display: block; max-width: 100%; max-height: 60vh; height: auto; margin: 12px auto; border-radius: 6px; background: #fff; }
+.fc-face ul, .fc-face ol { padding-left: 1.3em; margin: 6px 0; }
+.fc-face table { border-collapse: collapse; font-size: 0.8em; } .fc-face td, .fc-face th { border: 1px solid var(--line2); padding: 4px 8px; }
+.fc-hr { border: none; border-top: 1px solid var(--line2); margin: 18px 0; width: 100%; }
+.fc-cloze { color: var(--blue); font-weight: 700; }
+.fc-extra { margin-top: 14px; font-size: 0.8em; color: var(--soft); }
+.fc-dg { margin-top: 12px; }
+.fc-missing { display: block; font-family: var(--mono); font-size: 12px; color: var(--yellow); padding: 10px; border: 1px dashed var(--yellow); border-radius: 6px; margin: 8px 0; }
+.fc-grades button { gap: 4px; }
+.fc-grades button span { order: -1; }
+.fc-fore { display: flex; gap: 8px; align-items: flex-end; min-height: 110px; }
+.fc-fore > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
+.fc-fore i { display: block; width: 100%; max-width: 34px; min-height: 2px; border-radius: 3px; background: var(--up); }

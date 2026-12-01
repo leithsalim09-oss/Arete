@@ -212,27 +212,7 @@
     return sub && sub.topics[0] ? { subject: sub, topic: sub.topics[0], e: null, score: 0 } : null;
   };
 
-  /* ---------- flashcards (spaced repetition, SM-2 style) ---------- */
-  A.sched = (c, grade) => {
-    const now = Date.now();
-    const ease0 = c.ease || 2.5, ivl0 = c.ivl || 0, reps0 = c.reps || 0, lapses0 = c.lapses || 0;
-    if (grade === 0) return { ivl: 0, ease: Math.max(1.3, ease0 - 0.2), reps: 0, lapses: lapses0 + 1, due: now + 60000 };
-    let n;
-    if (reps0 === 0) n = grade === 1 ? 0.5 : grade === 2 ? 1 : 3;
-    else if (reps0 === 1) n = grade === 1 ? 3 : grade === 2 ? 6 : 8;
-    else n = Math.max(ivl0 + 1, ivl0 * (grade === 1 ? 1.2 : grade === 2 ? ease0 : ease0 * 1.3));
-    const ease = grade === 1 ? Math.max(1.3, ease0 - 0.15) : grade === 3 ? ease0 + 0.15 : ease0;
-    return { ivl: n, ease, reps: reps0 + 1, lapses: lapses0, due: now + n * A.DAY };
-  };
-  A.ivlLabel = (c, grade) => {
-    if (grade === 0) return '1 min';
-    const n = A.sched(c, grade).ivl;
-    if (n < 1) return '12 hr';
-    if (n < 30) return Math.round(n) + ' d';
-    return Math.round(n / 30) + ' mo';
-  };
-  A.dueCards = (filter) => A.state.cards.filter((c) => c.due <= Date.now() && (!filter || filter(c))).sort((a, b) => a.due - b.due);
-
+  /* ---------- flashcards: the scheduler lives in flashcards.js ---------- */
   // a card answered right is a small win on its topic, answered wrong a small loss
   A.cardPlay = (card, grade) => {
     A.markActive(Date.now());
