@@ -340,8 +340,8 @@
     F.all();
     const s = { deck: deck || '', sprint: !!sprint, list: [], cur: null, flipped: false, got: [], start: Date.now(), shown: Date.now(), again: 0, hard: 0, good: 0, easy: 0, n: 0, sinceNew: 0, undo: [], done: false };
     if (sprint) {
-      s.list = A.dueCards().slice(0, 20).map((c) => c.id);
-      if (!s.list.length) { A.toast('No cards are due'); return; }
+      s.list = F.sprintIds(deck);
+      if (!s.list.length) { A.toast('No cards are due or new in this deck today'); return; }
     } else {
       const cn = F.counts(deck);
       if (!cn.new && !cn.learn && !cn.review && !F.pick(s)) { A.toast('Nothing to study in this deck right now'); return; }
@@ -352,6 +352,13 @@
     if (location.hash === '#/cards/study') A.render();
   };
   A.startReview = (sprint) => F.start('', sprint);
+  // a Qualifying card sprint: due cards in the deck first, then today's new cards, up to 20
+  F.sprintIds = (deck) => {
+    const due = A.dueCards((c) => F.inDeck(c, deck)).map((c) => c.id);
+    const room = Math.min(F.counts(deck).new, Math.max(0, 20 - due.length));
+    const nw = F.all().filter((c) => c.queue === 'new' && F.inDeck(c, deck)).sort((a, b) => a.pos - b.pos).slice(0, room).map((c) => c.id);
+    return due.concat(nw).slice(0, 20);
+  };
 
   F.answer = (g) => {
     const s = A.ui.review;
@@ -387,7 +394,7 @@
     s.cur = null; s.done = true; s.end = Date.now();
     A.snapshot(Date.now());
     if (s.sprint) {
-      const raw = s.end - s.start, q = { id: A.uid(), ts: Date.now(), mode: 'cards', subjectId: null, topicId: '', label: 'Card sprint', time: raw, wrong: s.again + s.hard, total: raw + s.again * 5000 + s.hard * 2000 };
+      const raw = s.end - s.start, q = { id: A.uid(), ts: Date.now(), mode: 'cards', subjectId: null, topicId: '', label: 'Card sprint' + (s.deck ? ': ' + s.deck.replace(/::/g, ' / ') : ''), time: raw, wrong: s.again + s.hard, total: raw + s.again * 5000 + s.hard * 2000 };
       A.state.qualis.push(q); s.qid = q.id;
     }
   };

@@ -18,8 +18,8 @@ The code is in `flashcards.js` (scheduler, import, rendering) and `flashcards-ui
   - **Leeches:** after 8 lapses a card is tagged `leech` (Anki's "tag only" action).
 - **Deck options** (bottom of the Cards page) change all of the above. One preset covers every deck.
 - **Suspend**, **Edit**, **Reset to new** and **Delete** are on each card in Browse.
-- **Card sprint** (Qualifying) still exists: up to 20 due cards against the clock. It schedules cards the same way.
-- **Ratings.** A card linked to a topic nudges that topic's rating a little (about +4 / -4), only if the topic already has a rating.
+- **Card sprint** (Qualifying, format "Quali cards"): pick a deck, then clear up to 20 cards against the clock: due cards first, then today's new cards (they count toward the daily new limit). Every answer is scheduled exactly like a normal review, and each deck has its own pole time.
+- **Ratings.** A card linked to a topic nudges that topic's rating a little (about +4 / -4), only if the topic already has a rating. Imported cards are linked only if you pick a subject and topic in the import form (re-importing with a topic picked links existing cards too).
 
 ## Card types
 
