@@ -14,7 +14,7 @@
       const names = F.deckNames();
       const deckRows = names.map((d) => {
         const c = F.counts(d), depth = d.split('::').length - 1, short = d.split('::').pop();
-        return `<div class="line fc-deck" style="padding-left:${depth * 22}px"><button class="fc-deckname" data-act="fcStudy" data-deck="${esc(d)}">${esc(short)}</button><span class="fc-nums">${num(c.new, 'new')}${num(c.learn, 'learn')}${num(c.review, 'review')}</span></div>`;
+        return `<div class="line fc-deck" style="padding-left:${depth * 22}px"><button class="fc-deckname" data-act="fcStudy" data-deck="${esc(d)}">${esc(short)}</button><span class="fc-nums">${num(c.new, 'new')}${num(c.learn, 'learn')}${num(c.review, 'review')}</span><button class="btn ghost sm fc-deckdel" data-act="fcDelDeck" data-deck="${esc(d)}" aria-label="Delete deck ${esc(d.replace(/::/g, ' / '))}" title="Delete this deck and its cards">Delete</button></div>`;
       }).join('');
       const ret = F.retention(30), fc = F.forecast(7), mx = Math.max(1, ...fc);
       const sid = A.state.subjects[0].id;
@@ -27,7 +27,7 @@
       return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em">Cards</div><h1 class="h1" style="margin-top:6px">${all.new + all.learn + all.review} to study today</h1><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all decks</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button></div></section>
         <section class="row" style="align-items:flex-start">
-          <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Limits: ${p.newPerDay} new and ${p.revPerDay} reviews a day per deck. Days start at 4am.</p></div>
+          <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Delete removes a deck, its subdecks, their progress and images only they use. Limits: ${p.newPerDay} new and ${p.revPerDay} reviews a day per deck. Days start at 4am.</p>${cards.length ? '<div><button class="btn ghost sm" data-act="fcDelAll" style="color:var(--down)">Delete all cards</button></div>' : ''}</div>
           <div class="panel col" style="flex:2 1 280px"><h2 class="label">Today</h2><div class="fc-nums"><span><span class="mono" style="font-size:30px;font-weight:700">${all.studied}</span> <span class="mono muted">STUDIED</span></span><span><span class="mono" style="font-size:30px;font-weight:700">${ret ? ret.pct + '%' : '--'}</span> <span class="mono muted">RETENTION, 30 DAYS</span></span></div>
             <div class="label" style="font-size:11px">Reviews due, next 7 days</div><div class="fc-fore" role="img" aria-label="Reviews due over the next 7 days: ${fc.join(', ')}">${fc.map((n, i) => `<div><i style="height:${Math.round((n / mx) * 60)}px"></i><span class="mono">${n}</span><span class="mono muted">${i ? '+' + i : 'TODAY'}</span></div>`).join('')}</div></div>
         </section>
@@ -73,8 +73,18 @@
   A.acts.delCard = A.acts.fcDel;
   A.acts.fcDelDeck = (el) => {
     const d = el.dataset.deck, n = F.all().filter((c) => F.inDeck(c, d)).length;
-    if (!confirm('Delete the deck "' + d + '" and all ' + n + ' cards in it? This cannot be undone.')) return;
-    A.state.cards = A.state.cards.filter((c) => !F.inDeck(c, d)); A.save(); location.hash = '#/cards'; A.render(); A.toast(n + ' cards deleted');
+    if (!n || !confirm('Delete the deck "' + d.replace(/::/g, ' / ') + '" and all ' + n + (n === 1 ? ' card' : ' cards') + ' in it, with their progress? This cannot be undone.')) return;
+    const r = F.remove((c) => F.inDeck(c, d)); A.save();
+    if (location.hash !== '#/cards') location.hash = '#/cards'; else A.render();
+    A.toast(r.cards + (r.cards === 1 ? ' card' : ' cards') + ' deleted' + (r.images ? ', ' + r.images + (r.images === 1 ? ' image' : ' images') : ''));
+  };
+  A.acts.fcDelAll = () => {
+    const n = F.all().length;
+    if (!n || !confirm('Delete ALL ' + n + ' cards in every deck, with their progress? This cannot be undone.')) return;
+    if (prompt('Type DELETE to confirm') !== 'DELETE') { A.toast('Nothing deleted'); return; }
+    const r = F.remove(() => true); A.save();
+    if (location.hash !== '#/cards') location.hash = '#/cards'; else A.render();
+    A.toast(r.cards + ' cards deleted' + (r.images ? ', ' + r.images + (r.images === 1 ? ' image' : ' images') : ''));
   };
   A.forms.fcFind = (f) => { const p = []; if (f.find.value.trim()) p.push('find=' + encodeURIComponent(f.find.value.trim())); if (f.deck.value) p.push('deck=' + encodeURIComponent(f.deck.value)); location.hash = '#/cards' + (p.length ? '?' + p.join('&') : ''); };
   A.forms.fcPrefs = (f) => {
