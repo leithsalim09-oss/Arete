@@ -1,0 +1,454 @@
+/* Flashcards that work like Anki.
+   Decks (with :: subdecks), new / learning / review queues, daily limits, learning and relearning steps,
+   Again / Hard / Good / Easy with Anki's SM-2 scheduler (the "v3" defaults), the next interval on each button,
+   Basic, Basic and reversed, Cloze and mark-scheme cards, images and diagrams, CSV / Anki text import
+   (re-importing updates cards with the same front and keeps their progress), undo, suspend and leech tagging.
+   The full format is in docs/flashcards.md. */
+(function () {
+  const A = window.A;
+  const F = (A.fc = {});
+  const MIN = 60000, HOUR = 3600000;
+
+  /* ---------- deck options (one preset for every deck, Anki's defaults) ---------- */
+  F.DEF = { newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
+  F.prefs = () => Object.assign({}, F.DEF, A.state.cardPrefs || {});
+
+  /* ---------- days roll over at 4am, like Anki ---------- */
+  F.dayStart = (ts) => { const d = new Date((ts || Date.now()) - 4 * HOUR); d.setHours(4, 0, 0, 0); return d.getTime(); };
+  F.dayAdd = (ts, days) => { const d = new Date(F.dayStart(ts)); d.setDate(d.getDate() + Math.round(days)); return d.getTime(); };
+
+  /* ---------- bring older Areté cards into the Anki shape ---------- */
+  F.fix = (c) => {
+    if (c._v === 2) return c;
+    if (!c.deck) { const s = A.subject(c.subjectId); c.deck = s ? s.name : 'Default'; }
+    if (!c.queue) {
+      if ((c.reps || 0) > 0) { c.queue = 'review'; c.ivl = Math.max(1, Math.round(c.ivl || 1)); c.due = F.dayStart(c.due || Date.now()); }
+      else { c.queue = 'new'; c.ivl = 0; }
+    }
+    if (!c.type) c.type = 'basic';
+    if (!Array.isArray(c.tags)) c.tags = [];
+    if (c.pos == null) c.pos = c.created || Date.now();
+    if (!c.ease) c.ease = 0;
+    c.step = c.step || 0; c.reps = c.reps || 0; c.lapses = c.lapses || 0;
+    c._v = 2;
+    return c;
+  };
+  F.all = () => { A.state.cards = A.state.cards || []; A.state.cards.forEach(F.fix); return A.state.cards; };
+
+  /* ---------- the scheduler ---------- */
+  const fuzz = (ivl) => {
+    if (ivl < 2.5) return Math.round(ivl);
+    const d = 1 + 0.15 * Math.min(Math.max(ivl - 2.5, 0), 4.5) + 0.1 * Math.min(Math.max(ivl - 7, 0), 13) + 0.05 * Math.max(ivl - 20, 0);
+    const lo = Math.max(2, Math.round(ivl - d)), hi = Math.round(ivl + d);
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  };
+  const hardDelay = (steps, step) => {
+    if (step > 0) return steps[step];
+    if (steps.length > 1) return (steps[0] + steps[1]) / 2;
+    return Math.min(steps[0] * 1.5, steps[0] + 1440);
+  };
+  // what answering card c with grade g (0 Again, 1 Hard, 2 Good, 3 Easy) would do. Returns the changed fields.
+  F.next = (c, g, now, real) => {
+    const p = F.prefs(), q = c.queue || 'new';
+    now = now || Date.now();
+    const cap = (n) => Math.min(p.maxIvl, Math.max(p.minIvl, n));
+    const toReview = (ivl, extra) => { ivl = cap(real ? fuzz(ivl) : Math.round(ivl)); return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
+    if (q === 'new' || q === 'learn' || q === 'relearn') {
+      const re = q === 'relearn', steps = (re ? p.relearn : p.steps).filter((x) => x > 0), step = q === 'new' ? 0 : Math.min(c.step || 0, Math.max(0, steps.length - 1));
+      const ease = c.ease || p.startEase;
+      const done = (bonus) => (re ? toReview(Math.max(c.ivl || 1, p.minIvl) + bonus, { ease }) : toReview(bonus ? p.easyIvl : p.gradIvl, { ease }));
+      if (!steps.length || g === 3) return done(g === 3 ? 1 : 0);
+      const lq = re ? 'relearn' : 'learn';
+      if (g === 0) return { queue: lq, step: 0, due: now + steps[0] * MIN, ease };
+      if (g === 1) return { queue: lq, step, due: now + hardDelay(steps, step) * MIN, ease };
+      if (step + 1 < steps.length) return { queue: lq, step: step + 1, due: now + steps[step + 1] * MIN, ease };
+      return done(0);
+    }
+    // review
+    const ease = c.ease || p.startEase, ivl = Math.max(1, c.ivl || 1);
+    const late = Math.max(0, Math.round((F.dayStart(now) - F.dayStart(c.due || now)) / A.DAY));
+    if (g === 0) {
+      const nivl = cap(ivl * 0), steps = p.relearn.filter((x) => x > 0), ne = Math.max(1.3, ease - 0.2);
+      const out = { lapses: (c.lapses || 0) + 1, ease: ne, ivl: nivl };
+      if (steps.length) Object.assign(out, { queue: 'relearn', step: 0, due: now + steps[0] * MIN });
+      else Object.assign(out, { queue: 'review', step: 0, due: F.dayAdd(now, nivl) });
+      return out;
+    }
+    const hard = Math.max(ivl + 1, ivl * p.hardIvl * p.ivlMod);
+    const good = Math.max(hard + 1, (ivl + late / 2) * ease * p.ivlMod);
+    const easy = Math.max(good + 1, (ivl + late) * ease * p.easyBonus * p.ivlMod);
+    if (g === 1) return toReview(hard, { ease: Math.max(1.3, ease - 0.15) });
+    if (g === 2) return toReview(good, { ease });
+    return toReview(easy, { ease: ease + 0.15 });
+  };
+  // Anki style labels: <1m, 10m, 1d, 4d, 1.2mo, 1.5y
+  F.label = (c, g, now) => {
+    now = now || Date.now();
+    const n = F.next(c, g, now, false);
+    if (n.queue === 'review') {
+      const d = n.ivl;
+      if (d < 30) return d + 'd';
+      if (d < 365) return (Math.round(d / 3) / 10) + 'mo';
+      return (Math.round(d / 36.5) / 10) + 'y';
+    }
+    const m = (n.due - now) / MIN;
+    if (m < 1) return '<1m';
+    if (m < 60) return Math.round(m) + 'm';
+    if (m < 1440) return (Math.round(m / 6) / 10) + 'h';
+    return Math.round(m / 1440) + 'd';
+  };
+
+  /* ---------- decks ---------- */
+  F.inDeck = (c, deck) => !deck || c.deck === deck || c.deck.indexOf(deck + '::') === 0;
+  F.deckNames = () => {
+    const set = new Set();
+    F.all().forEach((c) => { const parts = c.deck.split('::'); for (let i = 1; i <= parts.length; i++) set.add(parts.slice(0, i).join('::')); });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  };
+  const todayLog = (deck) => {
+    const t0 = F.dayStart(), ids = new Set(F.all().filter((c) => F.inDeck(c, deck)).map((c) => c.id));
+    return (A.state.revlog || []).filter((r) => r.t >= t0 && ids.has(r.c));
+  };
+  // the numbers Anki shows next to a deck: new (blue), learning (red), to review (green)
+  F.counts = (deck, now) => {
+    now = now || Date.now();
+    const p = F.prefs(), cards = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended');
+    const log = todayLog(deck), newDone = log.filter((r) => r.q === 'new').length, revDone = log.filter((r) => r.q === 'review').length;
+    const end = F.dayAdd(now, 1);
+    const nw = cards.filter((c) => c.queue === 'new').length, rv = cards.filter((c) => c.queue === 'review' && c.due <= now).length;
+    return {
+      new: Math.max(0, Math.min(nw, p.newPerDay - newDone)),
+      learn: cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn') && c.due < end).length,
+      review: Math.max(0, Math.min(rv, p.revPerDay - revDone)),
+      total: cards.length, studied: log.length
+    };
+  };
+  // used by Home and Qualifying: cards waiting right now (learning and review, not new)
+  A.dueCards = (filter) => F.all().filter((c) => c.queue !== 'suspended' && c.queue !== 'new' && c.due <= Date.now() && (!filter || filter(c))).sort((a, b) => a.due - b.due);
+
+  /* ---------- picking the next card, the way Anki does ---------- */
+  F.pick = (s, now) => {
+    now = now || Date.now();
+    const p = F.prefs();
+    if (s.sprint) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
+    const cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended');
+    const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
+    if (learning.length && learning[0].due <= now) return learning[0];
+    const cn = F.counts(s.deck, now);
+    const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
+    const news = cn.new ? cards.filter((c) => c.queue === 'new').sort((a, b) => a.pos - b.pos) : [];
+    if (reviews.length && news.length) {
+      // spread new cards evenly through the reviews
+      const every = Math.max(1, Math.floor(cn.review / cn.new));
+      if ((s.sinceNew || 0) >= every) return news[0];
+      return reviews[0];
+    }
+    if (reviews.length) return reviews[0];
+    if (news.length) return news[0];
+    if (learning.length && learning[0].due <= now + p.learnAhead * MIN) return learning[0];
+    return null;
+  };
+
+  /* ---------- rendering a card ---------- */
+  const OK_TAGS = { B: 1, I: 1, U: 1, EM: 1, STRONG: 1, BR: 1, DIV: 1, P: 1, SPAN: 1, SUB: 1, SUP: 1, UL: 1, OL: 1, LI: 1, IMG: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TD: 1, TH: 1, HR: 1, CODE: 1, PRE: 1, H1: 1, H2: 1, H3: 1, H4: 1, FONT: 1 };
+  F.clean = (html) => {
+    const doc = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html');
+    const walk = (n) => {
+      let out = '';
+      n.childNodes.forEach((k) => {
+        if (k.nodeType === 3) { out += A.esc(k.nodeValue); return; }
+        if (k.nodeType !== 1) return;
+        const tag = k.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE') return;
+        if (!OK_TAGS[tag]) { out += walk(k); return; }
+        if (tag === 'IMG') { const src = k.getAttribute('src') || ''; if (src && !/^\s*javascript:/i.test(src)) out += '<img src="' + A.esc(src) + '" alt="' + A.esc(k.getAttribute('alt') || '') + '">'; return; }
+        if (tag === 'BR' || tag === 'HR') { out += '<' + tag.toLowerCase() + '>'; return; }
+        const t = tag === 'FONT' ? 'span' : tag.toLowerCase();
+        out += '<' + t + '>' + walk(k) + '</' + t + '>';
+      });
+      return out;
+    };
+    return walk(doc.body.firstChild || doc.body);
+  };
+  const isHtml = (s) => /<(br|img|b|i|u|div|p|span|ul|ol|li|sub|sup|table|em|strong|hr|code|pre|font)\b[^>]*>|&nbsp;|&amp;/i.test(String(s || ''));
+  const media = (html) => html.replace(/<img src="([^"]*)" alt="([^"]*)">/g, (m, src, alt) => {
+    const raw = src.replace(/&amp;/g, '&'), key = mediaKey(raw);
+    if (/^(data:image\/|https:\/\/)/i.test(raw)) return '<img src="' + src + '" alt="' + alt + '" loading="lazy">';
+    const d = (A.state.media || {})[key];
+    return d ? '<img src="' + d + '" alt="' + (alt || A.esc(raw)) + '">' : '<span class="fc-missing">Missing image: ' + A.esc(raw) + '. Add it under Images on the Cards page.</span>';
+  });
+  const mediaKey = (name) => String(name || '').split(/[\\/]/).pop().trim().toLowerCase();
+  const text = (c, s) => {
+    if (c.html) return F.clean(s);
+    const t = c.subjectId === 'maths' && A.mathHtml ? A.mathHtml(s) : A.esc(s);
+    return t.replace(/\n/g, '<br>');
+  };
+  const CLOZE = /\{\{c(\d+)::([\s\S]*?)(?:::([^}]*?))?\}\}/g;
+  F.clozeNums = (s) => { const set = new Set(); String(s || '').replace(CLOZE, (m, n) => { set.add(+n); return m; }); return Array.from(set).sort((a, b) => a - b); };
+  F.faces = (c) => {
+    let front, back;
+    if (c.type === 'cloze') {
+      const src = text(c, c.front);
+      front = src.replace(CLOZE, (m, n, ans, hint) => (+n === c.cloze ? '<span class="fc-cloze">[' + (hint ? hint : '...') + ']</span>' : ans));
+      back = src.replace(CLOZE, (m, n, ans) => (+n === c.cloze ? '<span class="fc-cloze">' + ans + '</span>' : ans)) + (c.back ? '<div class="fc-extra">' + text(c, c.back) + '</div>' : '');
+    } else if (c.type === 'reverse') { front = text(c, c.back); back = text(c, c.front); }
+    else { front = text(c, c.front); back = c.type === 'scheme' ? '' : text(c, c.back); }
+    const dg = c.diagram && A.diagramHtml ? A.diagramHtml(c.diagram) : '';
+    if (dg) { if (c.diagramSide === 'front') front += '<div class="fc-dg">' + dg + '</div>'; else back += '<div class="fc-dg">' + dg + '</div>'; }
+    return { front: media(front), back: media(back) };
+  };
+
+  /* ---------- images: shrunk so they fit in the synced save ---------- */
+  F.mediaBytes = () => Object.values(A.state.media || {}).reduce((n, d) => n + d.length, 0);
+  F.MEDIA_CAP = 2500000;
+  F.readImage = (file) => new Promise((res) => {
+    const rd = new FileReader();
+    rd.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, 900 / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(img.width * sc)); cv.height = Math.max(1, Math.round(img.height * sc));
+        const x = cv.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
+        let d = cv.toDataURL('image/webp', 0.82);
+        if (d.indexOf('data:image/webp') !== 0) d = cv.toDataURL('image/jpeg', 0.85);
+        res(d);
+      };
+      img.onerror = () => res(null);
+      img.src = rd.result;
+    };
+    rd.onerror = () => res(null);
+    rd.readAsDataURL(file);
+  });
+  F.addImages = async (files) => {
+    A.state.media = A.state.media || {};
+    let n = 0; const skipped = [];
+    for (const f of files) {
+      if (!/^image\//.test(f.type) && !/\.(png|jpe?g|gif|webp|svg)$/i.test(f.name)) continue;
+      const d = await F.readImage(f);
+      if (!d) { skipped.push(f.name + ' could not be read'); continue; }
+      const key = mediaKey(f.name), prev = A.state.media[key];
+      if (F.mediaBytes() - (prev ? prev.length : 0) + d.length > F.MEDIA_CAP) { skipped.push(f.name + ': image storage is full (2.5 MB). Delete some images first.'); continue; }
+      A.state.media[key] = d; n++;
+    }
+    return { n, skipped };
+  };
+
+  /* ---------- making cards ---------- */
+  const blank = (o) => Object.assign({ id: A.uid(), subjectId: '', topicId: '', type: 'basic', front: '', back: '', points: [], tags: [], deck: 'Default', created: Date.now(), pos: Date.now() + Math.random(), queue: 'new', due: Date.now(), ivl: 0, ease: 0, reps: 0, lapses: 0, step: 0, html: false, _v: 2 }, o);
+  // a "note" becomes one or more cards: Basic 1, Basic and reversed 2, Cloze one per c1, c2...
+  F.makeCards = (n) => {
+    const base = { nid: A.uid(), deck: n.deck || 'Default', subjectId: n.subjectId || '', topicId: n.topicId || '', front: n.front, back: n.back || '', tags: n.tags || [], html: !!n.html, diagram: n.diagram || null, diagramSide: n.diagramSide || 'back', points: n.points || [] };
+    const t = n.type || 'basic';
+    if (t === 'cloze') return F.clozeNums(n.front).map((k, i) => blank(Object.assign({}, base, { type: 'cloze', cloze: k, pos: Date.now() + i / 100 + Math.random() / 1000 })));
+    if (t === 'reversed') return [blank(Object.assign({}, base, { type: 'basic' })), blank(Object.assign({}, base, { type: 'reverse' }))];
+    return [blank(Object.assign({}, base, { type: t === 'scheme' ? 'scheme' : 'basic' }))];
+  };
+  // add a note, or update the one in the same deck with the same front (keeps progress), like Anki's import
+  F.upsert = (n) => {
+    const cards = F.all(), key = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const same = cards.filter((c) => c.deck === (n.deck || 'Default') && key(c.front) === key(n.front) && (c.type === 'cloze') === (n.type === 'cloze'));
+    if (same.length) {
+      same.forEach((c) => { c.back = n.back || ''; c.tags = n.tags || c.tags; c.html = !!n.html; if (n.diagram) { c.diagram = n.diagram; c.diagramSide = n.diagramSide || 'back'; } if (n.points) c.points = n.points; if (n.subjectId) c.subjectId = n.subjectId; if (n.topicId) c.topicId = n.topicId; });
+      return { added: 0, updated: 1 };
+    }
+    const made = F.makeCards(n);
+    if (!made.length) return { added: 0, updated: 0, error: 'a cloze card needs at least one {{c1::...}}' };
+    A.state.cards = cards.concat(made);
+    return { added: made.length, updated: 0 };
+  };
+
+  /* ---------- CSV and Anki text import ---------- */
+  F.parseDelimited = (txt, sep) => {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const ch = txt[i];
+      if (q) {
+        if (ch === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += ch;
+      } else if (ch === '"' && f === '') q = true;
+      else if (ch === sep) { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows.filter((r) => r.some((x) => x.trim() !== ''));
+  };
+  const SEPS = { comma: ',', tab: '\t', semicolon: ';', pipe: '|', space: ' ', colon: ':' };
+  // returns { notes: [...], missing: [image names], error }
+  F.parseImport = (txt, opt) => {
+    txt = String(txt || '').replace(/^﻿/, '');
+    const head = {}, lines = txt.split(/\r?\n/);
+    let i = 0;
+    while (i < lines.length && /^#[a-z ]+:/i.test(lines[i])) { const m = lines[i].match(/^#([a-z ]+):(.*)$/i); head[m[1].trim().toLowerCase()] = m[2].trim(); i++; }
+    const body = lines.slice(i).join('\n');
+    let sep = head.separator ? (SEPS[head.separator.toLowerCase()] || head.separator) : null;
+    if (!sep) {
+      const first = body.split('\n').slice(0, 5).join('\n');
+      const c = (ch) => first.split(ch).length;
+      sep = c('\t') > 1 ? '\t' : c(';') > c(',') ? ';' : ',';
+    }
+    const rows = F.parseDelimited(body, sep);
+    if (!rows.length) return { error: 'No rows found in that file.' };
+    const col = (k) => (head[k + ' column'] ? Number(head[k + ' column']) - 1 : -1);
+    let fi = 0, bi = 1, ti = col('tags'), di = col('deck'), ni = col('notetype'), xi = -1, si = -1, start = 0;
+    if (head.columns) {
+      const names = head.columns.split(sep).map((x) => x.trim().toLowerCase());
+      names.forEach((n, k) => { if (/^(tags?)$/.test(n)) ti = k; else if (n === 'deck') di = k; else if (/^(notetype|note type)$/.test(n)) ni = k; });
+    }
+    const hdr = rows[0].map((x) => x.trim().toLowerCase());
+    if (hdr.some((x) => /^(front|back|question|answer|text|tags?|deck|extra|back extra|type)$/.test(x))) {
+      start = 1; fi = -1; bi = -1;
+      hdr.forEach((x, k) => {
+        if (/^(front|question|text|q)$/.test(x) && fi < 0) fi = k;
+        else if (/^(back|answer|a)$/.test(x) && bi < 0) bi = k;
+        else if (/^(back extra|extra)$/.test(x)) xi = k;
+        else if (/^tags?$/.test(x)) ti = k;
+        else if (x === 'deck') di = k;
+        else if (/^(type|notetype|note type)$/.test(x)) ni = k;
+        else if (/^(marks|points|mark scheme)$/.test(x)) si = k;
+      });
+      if (fi < 0) fi = 0;
+      if (bi < 0 && rows[0].length > 1) bi = fi === 0 ? 1 : 0;
+    }
+    const forceHtml = head.html === 'true';
+    const notes = [], missing = new Set(), have = opt.images || {};
+    rows.slice(start).forEach((r) => {
+      const front = (r[fi] || '').trim();
+      if (!front) return;
+      let back = bi >= 0 ? (r[bi] || '').trim() : '';
+      if (xi >= 0 && (r[xi] || '').trim()) back += (back ? '<br><br>' : '') + r[xi].trim();
+      let type = 'basic';
+      const nt = ni >= 0 ? String(r[ni] || '').toLowerCase() : String(head.notetype || '').toLowerCase();
+      if (/cloze/.test(nt) || /\{\{c\d+::/.test(front)) type = 'cloze';
+      else if (/revers/.test(nt)) type = 'reversed';
+      else if (/scheme/.test(nt)) type = 'scheme';
+      const tags = ((ti >= 0 ? r[ti] : '') + ' ' + (head.tags || '')).split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
+      const deck = (di >= 0 && r[di] && r[di].trim()) || head.deck || opt.deck || 'Default';
+      const html = forceHtml || isHtml(front) || isHtml(back);
+      const n = { front, back, tags, deck, type, html, subjectId: opt.subjectId || '', topicId: opt.topicId || '' };
+      if (type === 'scheme') n.points = (si >= 0 ? r[si] : back).split(/\n|<br\s*\/?>/i).map((x) => x.replace(/<[^>]*>/g, '').trim()).filter(Boolean);
+      (front + ' ' + back).replace(/<img[^>]+src=["']?([^"'>\s]+)/gi, (m, src) => { const k = mediaKey(src); if (!/^(data:|https?:)/i.test(src) && !have[k] && !(A.state.media || {})[k]) missing.add(src); return m; });
+      notes.push(n);
+    });
+    return { notes, missing: Array.from(missing) };
+  };
+
+  /* ---------- the study session ---------- */
+  F.start = (deck, sprint) => {
+    F.all();
+    const s = { deck: deck || '', sprint: !!sprint, list: [], cur: null, flipped: false, got: [], start: Date.now(), shown: Date.now(), again: 0, hard: 0, good: 0, easy: 0, n: 0, sinceNew: 0, undo: [], done: false };
+    if (sprint) {
+      s.list = A.dueCards().slice(0, 20).map((c) => c.id);
+      if (!s.list.length) { A.toast('No cards are due'); return; }
+    } else {
+      const cn = F.counts(deck);
+      if (!cn.new && !cn.learn && !cn.review && !F.pick(s)) { A.toast('Nothing to study in this deck right now'); return; }
+    }
+    A.ui.review = s;
+    s.cur = F.pick(s); s.cur = s.cur && s.cur.id;
+    location.hash = '#/cards/study';
+    if (location.hash === '#/cards/study') A.render();
+  };
+  A.startReview = (sprint) => F.start('', sprint);
+
+  F.answer = (g) => {
+    const s = A.ui.review;
+    if (!s || !s.flipped || s.done) return;
+    const c = F.all().find((x) => x.id === s.cur);
+    if (!c) return;
+    const now = Date.now(), before = JSON.parse(JSON.stringify(c)), q = c.queue;
+    const ch = F.next(c, g, now, true);
+    Object.assign(c, ch);
+    c.reps = (c.reps || 0) + 1;
+    const p = F.prefs();
+    if (q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
+    A.state.revlog = A.state.revlog || [];
+    const entry = { id: A.uid(), c: c.id, t: now, g, q, ivl: c.queue === 'review' ? c.ivl : -Math.round((c.due - now) / 1000), last: before.ivl || 0, ms: Math.min(60000, now - s.shown) };
+    A.state.revlog.push(entry);
+    const cutoff = now - 60 * A.DAY;
+    if (A.state.revlog.length > 4000 || (A.state.revlog[0] && A.state.revlog[0].t < cutoff)) A.state.revlog = A.state.revlog.filter((r) => r.t >= cutoff).slice(-4000);
+    s.undo.push({ card: before, log: entry.id, sinceNew: s.sinceNew, list: s.list.slice(), g });
+    if (s.undo.length > 20) s.undo.shift();
+    if (q === 'new') s.sinceNew = 0; else s.sinceNew = (s.sinceNew || 0) + 1;
+    ['again', 'hard', 'good', 'easy'].forEach((k, i) => { if (i === g) s[k]++; });
+    s.n++;
+    if (A.cardPlay) A.cardPlay(c, Math.min(g, 2));
+    if (s.sprint) s.list.shift();
+    F.advance();
+    A.save(); A.render();
+  };
+  F.advance = () => {
+    const s = A.ui.review;
+    const nx = F.pick(s);
+    s.flipped = false; s.got = []; s.shown = Date.now();
+    if (nx) { s.cur = nx.id; return; }
+    s.cur = null; s.done = true; s.end = Date.now();
+    A.snapshot(Date.now());
+    if (s.sprint) {
+      const raw = s.end - s.start, q = { id: A.uid(), ts: Date.now(), mode: 'cards', subjectId: null, topicId: '', label: 'Card sprint', time: raw, wrong: s.again + s.hard, total: raw + s.again * 5000 + s.hard * 2000 };
+      A.state.qualis.push(q); s.qid = q.id;
+    }
+  };
+  F.undo = () => {
+    const s = A.ui.review;
+    if (!s || !s.undo.length) { A.toast('Nothing to undo'); return; }
+    const u = s.undo.pop(), i = A.state.cards.findIndex((x) => x.id === u.card.id);
+    if (i >= 0) A.state.cards[i] = u.card;
+    A.state.revlog = (A.state.revlog || []).filter((r) => r.id !== u.log);
+    s.sinceNew = u.sinceNew; s.list = u.list; s.n = Math.max(0, s.n - 1);
+    const k = ['again', 'hard', 'good', 'easy'][u.g]; s[k] = Math.max(0, s[k] - 1);
+    if (s.done && s.qid) { A.state.qualis = A.state.qualis.filter((x) => x.id !== s.qid); s.qid = null; }
+    s.done = false; s.cur = u.card.id; s.flipped = true; s.shown = Date.now();
+    A.save(); A.render(); A.toast('Undone');
+  };
+
+  /* ---------- small helpers for the pages ---------- */
+  F.dueText = (c) => {
+    if (c.queue === 'suspended') return 'SUSPENDED';
+    if (c.queue === 'new') return 'NEW';
+    if (c.due <= Date.now()) return (c.queue === 'review' ? 'DUE' : 'LEARNING');
+    const d = Math.round((F.dayStart(c.due) - F.dayStart()) / A.DAY);
+    return c.queue === 'review' ? 'DUE IN ' + d + (d === 1 ? ' DAY' : ' DAYS') + ' (IVL ' + c.ivl + 'D)' : 'LEARNING, ' + Math.max(1, Math.round((c.due - Date.now()) / MIN)) + ' MIN';
+  };
+  F.retention = (days) => {
+    const t0 = Date.now() - days * A.DAY, r = (A.state.revlog || []).filter((x) => x.t >= t0 && x.q === 'review');
+    return r.length ? { pct: Math.round((100 * r.filter((x) => x.g > 0).length) / r.length), n: r.length } : null;
+  };
+  F.forecast = (n) => {
+    const out = [], cards = F.all().filter((c) => c.queue === 'review');
+    for (let d = 0; d < n; d++) { const end = F.dayAdd(Date.now(), d + 1); const st = d ? F.dayAdd(Date.now(), d) : 0; out.push(cards.filter((c) => c.due < end && c.due >= st).length); }
+    return out;
+  };
+})();
+
+/* Cards sent by Claude through the connector (add_cards). Each item: {deck, subject, topic, type, front, back, tags, points, diagram, diagramSide}. */
+(function () {
+  const A = window.A, F = A.fc;
+  F.fromItems = (items) => {
+    let added = 0, updated = 0; const skipped = [];
+    (Array.isArray(items) ? items : []).forEach((it, i) => {
+      const tag = 'Card ' + (i + 1) + ': ';
+      if (!it || typeof it !== 'object') { skipped.push(tag + 'not an object'); return; }
+      const front = String(it.front || '').trim();
+      if (!front) { skipped.push(tag + 'missing "front"'); return; }
+      let type = String(it.type || 'basic').toLowerCase();
+      if (['basic', 'reversed', 'cloze', 'scheme'].indexOf(type) < 0) { skipped.push(tag + 'type must be basic, reversed, cloze or scheme'); return; }
+      if (type === 'basic' && /\{\{c\d+::/.test(front)) type = 'cloze';
+      const sub = it.subject && A.findSubject ? A.findSubject(it.subject) : null;
+      const tp = sub && it.topic && A.findTopicIn ? A.findTopicIn(sub, it.topic) : null;
+      if (it.diagram && (typeof it.diagram !== 'object' || ['axes', 'logic', 'svg'].indexOf(it.diagram.type) < 0)) { skipped.push(tag + 'diagram type must be axes, logic or svg'); return; }
+      const back = String(it.back || '');
+      const points = type === 'scheme' ? (Array.isArray(it.points) ? it.points.map(String) : back.split('\n')).map((x) => x.trim()).filter(Boolean) : undefined;
+      if (type === 'scheme' && !points.length) { skipped.push(tag + 'a scheme card needs "points"'); return; }
+      if (type !== 'cloze' && type !== 'scheme' && !back.trim() && !it.diagram) { skipped.push(tag + 'missing "back"'); return; }
+      const tags = (Array.isArray(it.tags) ? it.tags : String(it.tags || '').split(/[\s,]+/)).map((x) => String(x).trim()).filter(Boolean);
+      const deck = String(it.deck || (sub ? sub.name : 'Claude')).trim().replace(/\s*::\s*/g, '::');
+      const html = /<(br|img|b|i|u|sub|sup|ul|ol|li|table)\b/i.test(front + back);
+      const r = F.upsert({ deck, type, front, back, tags, html, points, subjectId: sub ? sub.id : '', topicId: tp ? tp.id : '', diagram: it.diagram || null, diagramSide: it.diagramSide === 'front' ? 'front' : 'back' });
+      if (r.error) skipped.push(tag + r.error); else { added += r.added; updated += r.updated; }
+    });
+    return { added, updated, skipped };
+  };
+})();

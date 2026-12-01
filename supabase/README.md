@@ -36,7 +36,9 @@ Open Areté once so it has synced, then in a new Claude chat:
 The questions show up in Areté, and on the Claude page under "Claude left in Areté", the next time the app syncs (open it, or switch back to it).
 
 ## Tools Claude gets
-`arete_overview`, `bank_summary`, `read_notes`, `add_questions`, `add_note`.
+`arete_overview`, `bank_summary`, `read_notes`, `add_questions`, `add_cards` (Anki-style flashcards, see `docs/flashcards.md`), `add_note`.
+
+After pulling a new version of `index.ts`, paste it into the function again and Deploy, or Claude will not see new tools such as `add_cards`.
 
 ## Keeping it safe
 - Anyone who has the address can read your Areté data and add questions to it. Do not share it or put it in the repo.

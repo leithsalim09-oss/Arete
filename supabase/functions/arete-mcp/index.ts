@@ -22,6 +22,7 @@ const TOOLS = [
   { name: 'bank_summary', description: 'Count the questions in the bank by topic and difficulty band (easy, standard, hard, exam, stretch), to see where the gaps are.', inputSchema: { type: 'object', properties: { subject: { type: 'string' } } } },
   { name: 'read_notes', description: 'Read the student\'s Brain notes. With no title it lists every note title. With a title it returns that note in full, for example the Paper-writing guide or the Mistakes log.', inputSchema: { type: 'object', properties: { title: { type: 'string' } } } },
   { name: 'add_questions', description: 'Add practice questions to the student\'s question bank. Send a JSON array, each item shaped exactly like the Areté import format: {"type":"mcq"|"exam"|"num"|"short"|"self"|"trace","subject":"maths","topic":"<topic name from arete_overview>","subtopic":"...","q":"...","difficulty":"easy|standard|hard|exam|stretch","explanation":"..."} plus options and answer (mcq), marks and scheme (exam), answer and tolerance (num), and so on. Work out every answer yourself before sending. Questions are checked here, then imported the next time the app syncs.', inputSchema: { type: 'object', properties: { questions: { type: 'array', items: { type: 'object' } } }, required: ['questions'] } },
+  { name: 'add_cards', description: 'Add Anki-style flashcards to the student\'s Areté decks. Send "cards", a JSON array of up to 100 items: {"deck":"Economics::Supply side","subject":"econ","topic":"<topic name from arete_overview, optional>","type":"basic"|"reversed"|"cloze"|"scheme","front":"...","back":"...","tags":["econ"],"points":["mark point", "..."] (scheme only),"diagram":{...} (optional, the same diagram format as add_questions),"diagramSide":"back"|"front"}. Cloze fronts use {{c1::answer}} or {{c1::answer::hint}}, one card per number. Simple HTML is allowed (b, i, br, ul, li, sub, sup, img with an https src). A card whose front already exists in that deck is updated and keeps its progress. Full format: docs/flashcards.md in the repo.', inputSchema: { type: 'object', properties: { cards: { type: 'array', items: { type: 'object' } } }, required: ['cards'] } },
   { name: 'add_note', description: 'Save a note into the student\'s Brain (Markdown, with #tags and [[links]]). Use it for summaries, plans and corrected explanations.', inputSchema: { type: 'object', properties: { title: { type: 'string' }, body: { type: 'string' } }, required: ['title', 'body'] } }
 ];
 
@@ -90,6 +91,31 @@ export function makeHandler(env, doFetch) {
       }
       return 'Queued ' + good.length + ' of ' + items.length + ' questions. They appear in the student\'s Areté bank the next time the app is opened and synced.' + (bad.length ? '\nNot queued:\n' + bad.join('\n') + '\nFix those and send them again.' : '');
     },
+    async add_cards(a) {
+      const items = a.cards;
+      if (!Array.isArray(items) || !items.length) throw new Error('cards must be a non-empty array');
+      if (items.length > 100) throw new Error('Send at most 100 cards at a time');
+      const d = await loadData(), subs = d.subjects || [], bad = [], good = [];
+      items.forEach((it, i) => {
+        const tag = 'Card ' + (i + 1) + ': ';
+        if (!it || typeof it !== 'object') { bad.push(tag + 'not an object'); return; }
+        const front = String(it.front || '').trim(), t = String(it.type || 'basic').toLowerCase();
+        if (!front) { bad.push(tag + 'missing "front"'); return; }
+        if (['basic', 'reversed', 'cloze', 'scheme'].indexOf(t) < 0) { bad.push(tag + 'type must be basic, reversed, cloze or scheme'); return; }
+        if (t === 'cloze' && !/\{\{c\d+::/.test(front)) { bad.push(tag + 'a cloze front needs {{c1::answer}}'); return; }
+        if (t === 'scheme' && !(Array.isArray(it.points) && it.points.length)) { bad.push(tag + 'a scheme card needs "points"'); return; }
+        if ((t === 'basic' || t === 'reversed') && !String(it.back || '').trim() && !it.diagram) { bad.push(tag + 'missing "back"'); return; }
+        if (it.subject && !findSubject(subs, it.subject)) { bad.push(tag + 'subject "' + it.subject + '" not found. Use ' + subs.map((x) => x.id).join(', ')); return; }
+        if (it.diagram && (typeof it.diagram !== 'object' || ['axes', 'logic', 'svg'].indexOf(it.diagram.type) < 0)) { bad.push(tag + 'diagram type must be axes, logic or svg'); return; }
+        good.push(it);
+      });
+      if (good.length) {
+        const r = await rest('ascent_inbox', { method: 'POST', body: JSON.stringify({ user_id: env.ARETE_USER_ID, kind: 'cards', payload: good }) });
+        if (!r.ok) throw new Error('Could not save to the inbox (' + r.status + '). Has the inbox SQL been run in Supabase?');
+      }
+      const decks = {}; (d.cards || []).forEach((c) => { decks[c.deck || 'Default'] = (decks[c.deck || 'Default'] || 0) + 1; });
+      return 'Queued ' + good.length + ' of ' + items.length + ' cards. They appear in the student\'s Cards page the next time the app syncs.' + (bad.length ? '\nNot queued:\n' + bad.join('\n') : '') + (Object.keys(decks).length ? '\nExisting decks: ' + Object.keys(decks).map((k) => k + ' (' + decks[k] + ')').join(', ') : '');
+    },
     async add_note(a) {
       const title = String(a.title || '').trim(), body = String(a.body || '');
       if (!title || !body.trim()) throw new Error('A note needs a title and a body');
@@ -102,7 +128,7 @@ export function makeHandler(env, doFetch) {
   const J = (obj, status) => new Response(JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } });
   const rpc = async (m) => {
     const id = m.id;
-    if (m.method === 'initialize') return { jsonrpc: '2.0', id, result: { protocolVersion: (m.params && m.params.protocolVersion) || '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'arete', version: '1.0.0' }, instructions: 'Areté is a personal A level revision app. Read the overview before writing questions, use topic names exactly, verify every answer before sending, and aim at the weakest topics.' } };
+    if (m.method === 'initialize') return { jsonrpc: '2.0', id, result: { protocolVersion: (m.params && m.params.protocolVersion) || '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'arete', version: '1.0.0' }, instructions: 'Areté is a personal A level revision app. Read the overview before writing questions or flashcards (add_cards), use topic names exactly, verify every answer before sending, and aim at the weakest topics.' } };
     if (m.method === 'ping') return { jsonrpc: '2.0', id, result: {} };
     if (m.method === 'tools/list') return { jsonrpc: '2.0', id, result: { tools: TOOLS } };
     if (m.method === 'tools/call') {
