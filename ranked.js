@@ -6,7 +6,7 @@
   const A = window.A;
   const esc = A.esc;
   const X = () => A.qx;
-  const penSec = () => Number(X().PREF().pen) || 15;
+  const penSec = () => X().penExam();
   const R = () => A.ui.rk;
   const speed = () => A.ui.speed || 1;
   const elapsed = (r) => ((Date.now() - r.run.t0) / 1000) * speed();

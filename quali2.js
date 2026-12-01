@@ -3,9 +3,13 @@
 (function () {
   const A = window.A;
   const esc = A.esc;
-  const PREF = () => A.state.prefs || (A.state.prefs = { extra: 0, pen: 15 });
+  const PREF = () => A.state.prefs || (A.state.prefs = { extra: 0, pen: 90 });
   const factor = () => 1 + (Number(PREF().extra) || 0) / 100;
-  const PEN_MCQ = 5, PAR_MCQ = 50, SEC_PER_MARK = 72;
+  const PAR_MCQ = 50, SEC_PER_MARK = 72;
+  // A missed mark has to cost more than the time it takes to earn one (par is 72 seconds a mark, 50 a multiple choice question).
+  // With the old 15 and 5 second penalties, skipping every question took pole. Older saved settings below the floor read as the default.
+  const PEN_MCQ = 60, PEN_MIN = 60, PEN_DEFAULT = 90;
+  const penExam = () => { const p = Number(PREF().pen); return p >= PEN_MIN ? p : PEN_DEFAULT; };
   const fmtT = (sec) => { if (sec < 0) sec = 0; const t = Math.round(sec * 10), m = Math.floor(t / 600), s = (t % 600) / 10; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
   const rowMarks = (r) => (r[0] ? r[0].split(/\s+/).reduce((a, c) => { const m = c.match(/(\d+)/); return a + (m ? parseInt(m[1], 10) : 1); }, 0) : 0);
   const parOf = (q) => (A.fmtOf(q) === 'mcq' ? PAR_MCQ : A.qMarks(q) * SEC_PER_MARK);
@@ -15,18 +19,18 @@
   // questions you have not seen in the last two weeks, unless that would leave too few
   // how long before a question you got right can come back. Economics repeats sooner, because the same chain is what you drill.
   A.coolDays = (sid) => { const c = (A.state.prefs || {}).cool || {}; return c[sid] != null ? Number(c[sid]) : sid === 'econ' ? 1 : 14; };
-  A.acts.setCool = (el) => { A.state.prefs = A.state.prefs || { extra: 0, pen: 15 }; A.state.prefs.cool = A.state.prefs.cool || {}; A.state.prefs.cool[el.dataset.id] = Number(el.value); A.save(); A.toast('Saved'); };
+  A.acts.setCool = (el) => { A.state.prefs = A.state.prefs || { extra: 0, pen: 90 }; A.state.prefs.cool = A.state.prefs.cool || {}; A.state.prefs.cool[el.dataset.id] = Number(el.value); A.save(); A.toast('Saved'); };
   // questions that have cooled down, unless that would leave too few. With withMissed, questions you failed are always allowed back.
   const fresh = (pool, need, withMissed) => {
     const cool = pool.length ? A.coolDays(pool[0].subjectId) * 86400000 : DAY14;
     const f = pool.filter((z) => !z.lastSeen || Date.now() - z.lastSeen > cool || (withMissed && z.miss));
     return f.length >= need ? f : pool;
   };
-  A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, fresh };
+  A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, PEN_DEFAULT, penExam, fresh };
   // where a finished lap would sit among the 22 cars
-  const benchPos = (subjectId, qs, eff, penExam, seedKey) => {
+  const benchPos = (subjectId, qs, eff, penX, seedKey) => {
     const w = A.rollWeekend(subjectId, A.subjectRating(A.subject(subjectId)) || 1500, seedKey), ids = w.cars.map((c) => c.id);
-    return { pos: 1 + A.fieldLaps(w, ids, qs, 0, penExam, PEN_MCQ, parOf).filter((z) => z.t < eff).length, cars: 22 };
+    return { pos: 1 + A.fieldLaps(w, ids, qs, 0, penX, PEN_MCQ, parOf).filter((z) => z.t < eff).length, cars: 22 };
   };
 
   /* ---------- picking ---------- */
@@ -99,7 +103,7 @@
           <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} 22 cars. Q1 cuts to 16, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed. The 21 rivals and your ghost are simulated from their ratings against how hard each question is.${plan && plan.warn ? ' <b style="color:var(--amber);font-weight:500">' + esc(plan.warn) + '</b>' : ''}</p>${plan && plan.segs ? `<p class="note"><b style="color:var(--text);font-weight:500">Second attempts.</b> ${plan.retry.q1 && plan.retry.q3 ? 'You get a second lap in Q1 and in Q3 if your time is not good enough, with fresh questions.' : plan.retry.q1 || plan.retry.q3 ? 'Only ' + (plan.retry.q1 ? 'Q1' : 'Q3') + ' has enough questions for a second lap.' : 'Not available for this pick yet. Add more questions here to unlock a second lap in Q1 and Q3.'}</p>` : ''}</div>`;
       } else {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">Normal lap</span><label class="f" style="max-width:260px">Questions in the lap<select data-act="qSel" data-k="n">${[1, 2, 3, 5, 8, 10].map((n) => `<option ${n === x.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-          <p class="note">No knockouts. Your time sets a position from P1 to P22 on the grid, and on your own grid of past laps. Wrong multiple choice answers add 5 seconds. Each mark you miss in an exam question adds ${PREF().pen} seconds.</p></div>`;
+          <p class="note">No knockouts. Your time sets a position from P1 to P22 on the grid, and on your own grid of past laps. Wrong multiple choice answers add ${PEN_MCQ} seconds. Each mark you miss in an exam question adds ${penExam()} seconds.</p></div>`;
       }
       let banner = '';
       const done = q.done && A.state.qualis.find((z) => z.id === q.done);
@@ -199,9 +203,9 @@
   A.acts.lapTick = (el) => { const r = L(); r.ticks[+el.dataset.i] = !r.ticks[+el.dataset.i]; A.render(); };
   A.acts.lapMarked = () => {
     const r = L(), q = r.qs[r.i], total = A.qMarks(q), got = A.earned(q, r.ticks), miss = Math.max(0, total - got);
-    recordLap(r, { score: got / total, got, pen: miss * (Number(PREF().pen) || 15), ticks: Object.assign({}, r.ticks) });
+    recordLap(r, { score: got / total, got, pen: miss * penExam(), ticks: Object.assign({}, r.ticks) });
   };
-  A.acts.lapTrace = () => { const r = L(), q = r.qs[r.i], total = A.qMarks(q), got = A.traceScore(q, r.vals); recordLap(r, { score: got / total, got, pen: (total - got) * (Number(PREF().pen) || 15) }); };
+  A.acts.lapTrace = () => { const r = L(), q = r.qs[r.i], total = A.qMarks(q), got = A.traceScore(q, r.vals); recordLap(r, { score: got / total, got, pen: (total - got) * penExam() }); };
   A.acts.lapNext = () => {
     const r = L(), now = Date.now();
     if (r.i + 1 >= r.qs.length) { finishLap(r); return; }
@@ -217,7 +221,7 @@
     const correct = Math.round(r.res.reduce((a, x) => a + x.score, 0)), avgOpp = games.reduce((a, g) => a + g.opp, 0) / games.length;
     const match = { id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: avgOpp, before: res.before, after: res.after, delta: res.after - res.before, minutes: Math.max(1, Math.round(rawMs / 60000)), tyre: '', source: 'qualifying', laps: '' };
     A.state.matches.push(match);
-    const eff = rawMs / 1000 / factor() + penSec, bp = benchPos(r.subjectId, r.qs, eff, Number(PREF().pen) || 15, 'lap' + now), pos = bp.pos;
+    const eff = rawMs / 1000 / factor() + penSec, bp = benchPos(r.subjectId, r.qs, eff, penExam(), 'lap' + now), pos = bp.pos;
     const marks = r.qs.reduce((a, q) => a + A.qMarks(q), 0), got = r.res.reduce((a, x) => a + x.got, 0);
     const qual = { id: A.uid(), ts: now, mode: 'topic', subjectId: r.subjectId, topicId: r.topicId, label: t ? t.topic.name : '', n: games.length, time: rawMs, wrong: r.res.filter((x) => x.score < 0.999).length, total: totalMs, matchId: match.id, fmt: r.fmt, sub: r.sub, marks, got, pos, cars: 22, penSec,
       qres: r.res.map((x, i) => ({ q: r.qs[i].q, ok: x.score >= 0.999, score: x.score, got: x.got, marks: A.qMarks(r.qs[i]), ans: x.ans || '', correct: r.qs[i].type === 'exam' || r.qs[i].type === 'trace' ? '' : A.answerText(r.qs[i]) })) };
