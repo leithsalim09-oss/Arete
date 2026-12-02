@@ -92,7 +92,7 @@
       const pool = x.fmt === 'cards' ? [] : A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: ranked });
       const subs = A.subtopicsOf(x.subject, x.topic), have = pool.length;
       let plan = null, avail;
-      if (x.fmt === 'cards') { const n = A.fc ? A.fc.sprintIds(x.deck || '').length : 0; avail = n ? `${n} ${n === 1 ? 'card' : 'cards'} ready: due cards first, then today's new cards. A card sprint clears up to 20 against the clock, and each answer is scheduled like a normal Anki review.` : 'No cards are due or new in this deck today. Add or import cards on the Cards page.'; }
+      if (x.fmt === 'cards') { const n = A.fc ? A.fc.sprintIds(x.deck || '').length : 0; avail = n ? `${n} ${n === 1 ? 'card' : 'cards'} ready: due cards first, then today's new cards. A card sprint clears up to 20 against the clock, and each answer is scheduled like a normal Anki review.` : 'No cards are due or new in this deck today. Add or import cards on the Cards page.'; avail += ' <a href="#/cards">Open the Cards page</a>, or <a href="#/cards/reset">reset all cards</a> to make every card new again.'; }
       else if (!have) avail = 'No questions for this pick yet. Ask your Claude for some, then add them in Settings, under Question bank.';
       else avail = `${have} ${have === 1 ? 'question' : 'questions'} in your bank for this pick.`;
       if (ranked && have) { plan = A.rankedPlan(pool, x.fmt, x.rsize); if (plan.error) avail = plan.error; }
