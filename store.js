@@ -10,15 +10,40 @@
     active: null, activeQ: null, exams: [], resultsDate: '', notes: [], prefs: { extra: 0, pen: 90 }, ranked: []
   });
 
+  /* ---------- upgrades to saved data. Each one is safe to run again. See docs/data-format.md ---------- */
+  // Dec 2026: Economics "Fiscal and supply-side policies" became two topics. The old id stays on "Fiscal policy",
+  // so its rating, history, questions and cards keep working. "Supply-side policies" is added after it, starts from
+  // the same rating, and takes the questions and cards that are clearly about supply-side policy.
+  const OLD_FISCAL = 'e-fiscal-and-supply-side-policies', SUPPLY = 'e-supply-side-policies';
+  const SUPPLY_RE = /supply[\s-]*side|\blras\b|long[\s-]*run aggregate supply|privati[sz]|deregulat/i;
+  const FISCAL_RE = /fiscal|budget|taxation|government spending|deficit|national debt|multiplier/i;
+  const splitFiscal = (st) => {
+    const econ = (st.subjects || []).find((s) => s.id === 'econ');
+    if (!econ || !econ.topics) return false;
+    const i = econ.topics.findIndex((t) => t.id === OLD_FISCAL);
+    if (i < 0 || econ.topics.some((t) => t.id === SUPPLY)) return false;
+    const old = econ.topics[i];
+    if (old.name === 'Fiscal and supply-side policies') old.name = 'Fiscal policy';
+    econ.topics.splice(i + 1, 0, { id: SUPPLY, name: 'Supply-side policies', group: old.group || 'Macroeconomics' });
+    const r = st.ratings && st.ratings[OLD_FISCAL];
+    if (r && !st.ratings[SUPPLY]) st.ratings[SUPPLY] = JSON.parse(JSON.stringify(r));
+    const isSupply = (parts) => { const t = parts.filter(Boolean).join(' '); return SUPPLY_RE.test(t) && !FISCAL_RE.test(t); };
+    (st.questions || []).forEach((q) => { if (q.topicId === OLD_FISCAL && isSupply([q.q, q.subtopic, q.explanation].concat(q.options || []))) q.topicId = SUPPLY; });
+    (st.cards || []).forEach((c) => { if (c.topicId === OLD_FISCAL && isSupply([c.front, c.back, c.deck].concat(c.tags || []))) c.topicId = SUPPLY; });
+    return true;
+  };
+  A.upgrade = (st) => { if (st) splitFiscal(st); return st; };
+
   A.load = () => {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
+    if (splitFiscal(A.state)) A.save();
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
-  A.reset = (next) => { A.state = next || A.blank(); A.save(); };
+  A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };
 
   /* ---------- lookups ---------- */
   A.subject = (id) => A.state.subjects.find((s) => s.id === id);

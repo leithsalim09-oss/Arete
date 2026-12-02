@@ -78,7 +78,7 @@
   function applyRemote(row) {
     S.applying = true;
     try {
-      A.state = Object.assign(A.blank(), row.data);
+      A.state = A.upgrade(Object.assign(A.blank(), row.data));
       A.save();
     } finally { S.applying = false; }
     S.s.remoteTs = row.updated_at; S.s.dirty = false; persist();

@@ -39,7 +39,11 @@
 
   function mk(prefix, groups) {
     const out = [];
-    groups.forEach((g) => g[1].forEach((n) => out.push({ id: prefix + '-' + slug(n), name: n, group: g[0] })));
+    // a topic is a name, or [name, id] to keep an older id that saved data already points at
+    groups.forEach((g) => g[1].forEach((n) => {
+      const name = Array.isArray(n) ? n[0] : n, id = Array.isArray(n) ? n[1] : prefix + '-' + slug(n);
+      out.push({ id, name, group: g[0] });
+    }));
     return out;
   }
 
@@ -68,7 +72,7 @@
 
   const econ = mk('e', [
     ['Microeconomics', ['Economic methodology and the economic problem', 'Individual economic decision making', 'Price determination in a competitive market', 'Elasticity', 'Production, costs and revenue', 'Perfect competition and monopoly', 'Market structures', 'The labour market', 'Income and wealth distribution', 'Market failure', 'Government intervention']],
-    ['Macroeconomics', ['Measures of economic performance', 'Aggregate demand and supply', 'Economic growth', 'Macroeconomic objectives and policy', 'Financial markets and monetary policy', 'Fiscal and supply-side policies', 'The international economy']]
+    ['Macroeconomics', ['Measures of economic performance', 'Aggregate demand and supply', 'Economic growth', 'Macroeconomic objectives and policy', 'Financial markets and monetary policy', ['Fiscal policy', 'e-fiscal-and-supply-side-policies'], 'Supply-side policies', 'The international economy']]
   ]);
 
   A.defaultSubjects = () => [
