@@ -4,15 +4,37 @@
   const A = window.A;
   const esc = A.esc;
 
-  /* ---------- plain-text maths to readable HTML ---------- */
+  /* ---------- plain-text maths to readable HTML ----------
+     Questions are stored as plain text (x^2, sqrt(x), C(7,3), 3 x 4). This turns them into clean maths:
+     superscripts that never swallow a full stop, real minus signs, a times sign, stacked binomials.
+     The full list of conventions is in docs/question-format.md. */
+  const BINOM = (n, r) => `<span class="binom" aria-label="${n} choose ${r}"><span>${n}</span><span>${r}</span></span>`;
   A.mathHtml = (s) => {
     let t = esc(s);
-    t = t.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>').replace(/\^(-?[A-Za-z0-9.]+)/g, '<sup>$1</sup>');
+    // binomial coefficients: C(7,3), 7C3, nCr, (7 choose 3)
+    t = t.replace(/\bC\(\s*(\d+|[a-z])\s*,\s*(\d+|[a-z])\s*\)/g, (m, n, r) => BINOM(n, r))
+      .replace(/\b(\d+|n)C(\d+|r)\b/g, (m, n, r) => BINOM(n, r))
+      .replace(/\(\s*(\d+|n)\s+choose\s+(\d+|r)\s*\)/g, (m, n, r) => BINOM(n, r));
+    // powers: x^(n+1), x^{n+1}, x^-2, x^1.5. A full stop after a power ends the sentence, it is not part of the power.
+    t = t.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>').replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^(-?[A-Za-z0-9]+(?:\.\d+)?)/g, '<sup>$1</sup>');
     t = t.replace(/_\(([^)]+)\)/g, '<sub>$1</sub>').replace(/(^|[^A-Za-z])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>').replace(/([A-Za-z])_([0-9]+)/g, '$1<sub>$2</sub>');
     t = t.replace(/\bsqrt\(/g, '√(').replace(/\\int\b/g, '∫');
     t = t.replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠').replace(/\bpi\b/g, 'π').replace(/\btheta\b/g, 'θ').replace(/\balpha\b/g, 'α');
+    t = t.replace(/\+\/-/g, '±').replace(/-&gt;/g, '→');
+    // multiplication: "3 x 4", "3 x (x^2 term)", "x x (...)" and "3 * 4" become ×. The letter x is only a times sign
+    // with spaces on both sides, a number, bracket or single letter before it, and a number, bracket or letter after it.
+    t = t.replace(/(\d|\)|<\/sup>|<\/span>|(?:^|[^A-Za-z&;])[A-Za-zθπ]) x (?=[\d(√θπ]|[A-Za-z](?![A-Za-z]))/g, '$1 × ')
+      .replace(/ \* /g, ' × ').replace(/(\d)\*(?=\d)/g, '$1×');
+    // minus signs: a hyphen used as minus becomes −, a hyphen inside a word (supply-side) stays
+    t = t.replace(/ - /g, ' − ')
+      .replace(/(^|[\s(\[=,>:])-(?=[\d.(√πθA-Za-z])/g, '$1−')
+      .replace(/\b(\d{4})-(\d{2,4})\b/g, '$1&#8209;$2') // year ranges keep a hyphen
+      .replace(/(\d|\)|<\/sup>)-(?=[\d(A-Za-z√])/g, '$1−')
+      .replace(/&#8209;/g, '-');
     return t;
   };
+  // "(2 marks)" at the end of a question or part: the marks are already shown in a badge, so drop the text
+  A.stripMarks = (s) => String(s == null ? '' : s).replace(/\s*[([]\s*\d+\s*marks?\s*[)\]]\s*\.?\s*$/i, '');
 
   /* ---------- sanitise an SVG that Claude wrote by hand ---------- */
   const cleanSvg = (s) => String(s || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');

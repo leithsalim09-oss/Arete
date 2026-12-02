@@ -261,7 +261,14 @@ input, select, textarea { border-radius: 6px; border-width: 1px; }
 .seg button { background: transparent; border: 0; padding: 9px 16px; border-radius: 99px; font-size: 14px; color: var(--muted); white-space: nowrap; min-height: 40px; } .seg button.on { background: rgba(255, 255, 255, 0.09); color: var(--text); } .seg button:disabled { opacity: 0.35; cursor: not-allowed; }
 .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .qtext { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; white-space: pre-wrap; }
-.qtext sup, .qpart sup, .opts sup { font-size: 0.65em; } .qtext sub, .qpart sub, .opts sub { font-size: 0.65em; }
+/* maths from A.mathHtml: powers that do not push lines apart, stacked binomials, tidy numbers */
+.qtext sup, .qpart sup, .opts sup, .point sup, .math sup, .note sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
+.qtext sub, .qpart sub, .opts sub, .point sub, .math sub, .note sub { font-size: 0.68em; line-height: 0; vertical-align: -0.25em; }
+.qpart, .point, .opts { font-variant-numeric: lining-nums; }
+.binom { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.78em; line-height: 1.05; padding: 0 0.42em; margin: 0 0.08em; position: relative; }
+.binom::before, .binom::after { content: ''; position: absolute; top: 0.05em; bottom: 0.05em; width: 0.3em; border: 1.5px solid currentColor; }
+.binom::before { left: 0; border-right: 0; border-radius: 50% 0 0 50% / 50% 0 0 50%; }
+.binom::after { right: 0; border-left: 0; border-radius: 0 50% 50% 0 / 0 50% 50% 0; }
 .qpart { font-size: 17px; line-height: 1.5; padding-left: 6px; } .qpart b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
 .opts { display: grid; gap: 10px; }
 .opts .opt { text-align: left; padding: 14px 16px; min-height: 0; border-radius: 6px; border: 1px solid var(--line2); background: rgba(255, 255, 255, 0.02); font-size: 16px; display: flex; gap: 14px; align-items: flex-start; } .opts .opt b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
