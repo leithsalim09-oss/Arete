@@ -1,0 +1,29 @@
+# Saved data: topics and upgrades
+
+Areté saves everything in one object (`localStorage` key `ascent.v1`, synced to Supabase as `ascent_data.data`).
+Each subject in `subjects` carries its own `topics` list, so changing the defaults in `data.js` only affects new
+installs. Existing saves are changed by upgrade steps in `store.js` (`A.upgrade`), which run on load, on restoring
+a backup and on pulling data from the cloud. Every upgrade must be safe to run more than once.
+
+## Topic ids
+
+A topic is `{ id, name, group, custom? }`. Ratings (`ratings[id]`), questions, cards, matches, qualifying laps,
+study sessions and ranked weekends all point at a topic by `topicId`. Ids are made from the name (`e-` + slug)
+unless `data.js` gives one explicitly as `['Name', 'id']`, which keeps an old id after a rename.
+Topic names are what the Claude connector and pasted question JSON use, so they must stay unique within a subject.
+
+## Upgrades
+
+### Dec 2026: Fiscal policy and Supply-side policies split
+
+Economics had one topic, "Fiscal and supply-side policies" (`e-fiscal-and-supply-side-policies`). It is now two:
+
+- **Fiscal policy** keeps the old id, so its rating, history, laps and sessions carry on unchanged.
+- **Supply-side policies** (`e-supply-side-policies`) is added straight after it. It starts with a copy of the old
+  rating. Questions and cards on the old topic move to it when their text mentions supply-side policy
+  (supply side, LRAS, privatisation, deregulation) and does not also mention fiscal policy (fiscal, budget,
+  taxation, government spending, deficit, national debt, multiplier). Anything mixed stays on Fiscal policy and
+  can be moved by hand.
+
+Questions or cards still sent with the old topic name land on Supply-side policies (the importer matches the
+new name inside the old one). Use one of the two new names.

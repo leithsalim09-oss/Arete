@@ -83,7 +83,7 @@ The app is called Areté, the Greek word for excellence. Behind the scenes a few
 
 ## About the topic lists
 
-The topic lists are a starting point. Maths follows the Edexcel 9MA0 topic numbers. The Computer Science and Economics lists are approximate. Check them against your own specifications and use **Topics, Add a topic** to add or fix things.
+The topic lists are a starting point. Maths follows the Edexcel 9MA0 topic numbers. The Computer Science and Economics lists are approximate. Check them against your own specifications and use **Topics, Add a topic** to add or fix things. How topic ids work, and how saved data is upgraded when a default topic changes: `docs/data-format.md`.
 
 ## Files
 
