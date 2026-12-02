@@ -351,6 +351,15 @@
     return { cards: gone.length, images };
   };
 
+  // Puts every card back to new and clears all review history. The cards, decks and images stay.
+  F.resetAll = () => {
+    const cards = F.all();
+    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0 }); delete c._was; });
+    A.state.revlog = [];
+    A.ui.review = null; // its undo history could bring old progress back
+    return cards.length;
+  };
+
   /* ---------- the study session ---------- */
   F.start = (deck, sprint) => {
     F.all();

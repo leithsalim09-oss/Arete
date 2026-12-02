@@ -25,9 +25,9 @@
       const mb = (F.mediaBytes() / 1e6).toFixed(2);
       const opt = (k, label, v, hint) => `<label class="f">${label}<input name="${k}" value="${esc(v)}" inputmode="decimal">${hint ? `<span class="mono muted" style="font-size:11px">${hint}</span>` : ''}</label>`;
       return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em">Cards</div><h1 class="h1" style="margin-top:6px">${all.new + all.learn + all.review} to study today</h1><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all decks</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button></div></section>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all decks</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button>${cards.length ? '<a class="btn ghost" href="#/cards/reset" style="color:var(--down)">Reset all cards</a>' : ''}</div></section>
         <section class="row" style="align-items:flex-start">
-          <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Delete removes a deck, its subdecks, their progress and images only they use. Limits: ${p.newPerDay} new and ${p.revPerDay} reviews a day per deck. Days start at 4am.</p>${cards.length ? '<div><button class="btn ghost sm" data-act="fcDelAll" style="color:var(--down)">Delete all cards</button></div>' : ''}</div>
+          <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Delete removes a deck, its subdecks, their progress and images only they use. Limits: ${p.newPerDay} new and ${p.revPerDay} reviews a day per deck. Days start at 4am.</p>${cards.length ? '<div><a class="btn ghost sm" href="#/cards/reset" style="color:var(--down)">Reset all cards</a></div>' : ''}</div>
           <div class="panel col" style="flex:2 1 280px"><h2 class="label">Today</h2><div class="fc-nums"><span><span class="mono" style="font-size:30px;font-weight:700">${all.studied}</span> <span class="mono muted">STUDIED</span></span><span><span class="mono" style="font-size:30px;font-weight:700">${ret ? ret.pct + '%' : '--'}</span> <span class="mono muted">RETENTION, 30 DAYS</span></span></div>
             <div class="label" style="font-size:11px">Reviews due, next 7 days</div><div class="fc-fore" role="img" aria-label="Reviews due over the next 7 days: ${fc.join(', ')}">${fc.map((n, i) => `<div><i style="height:${Math.round((n / mx) * 60)}px"></i><span class="mono">${n}</span><span class="mono muted">${i ? '+' + i : 'TODAY'}</span></div>`).join('')}</div></div>
         </section>
@@ -78,14 +78,31 @@
     if (location.hash !== '#/cards') location.hash = '#/cards'; else A.render();
     A.toast(r.cards + (r.cards === 1 ? ' card' : ' cards') + ' deleted' + (r.images ? ', ' + r.images + (r.images === 1 ? ' image' : ' images') : ''));
   };
-  A.acts.fcDelAll = () => {
-    const n = F.all().length;
-    if (!n || !confirm('Delete ALL ' + n + ' cards in every deck, with their progress? This cannot be undone.')) return;
-    if (prompt('Type DELETE to confirm') !== 'DELETE') { A.toast('Nothing deleted'); return; }
-    const r = F.remove(() => true); A.save();
-    if (location.hash !== '#/cards') location.hash = '#/cards'; else A.render();
-    A.toast(r.cards + ' cards deleted' + (r.images ? ', ' + r.images + (r.images === 1 ? ' image' : ' images') : ''));
+  /* ---------- Reset all cards: its own page, so it is easy to find and needs no pop up prompt ---------- */
+  A.routes['cards/reset'] = {
+    render() {
+      const cards = F.all(), n = cards.length, seen = cards.filter((c) => c.reps || c.queue !== 'new').length;
+      const imgs = Object.keys(A.state.media || {}).length, logs = (A.state.revlog || []).length;
+      if (!n) return `<section class="panel"><h1 class="h1">No cards to reset</h1><p class="note">Your deck is already empty.</p><div><a class="btn" href="#/cards">Back to cards</a></div></section>`;
+      return `<section><div class="label" style="letter-spacing:0.2em"><a href="#/cards" style="color:inherit">Cards</a></div><h1 class="h1" style="margin-top:6px">Reset all cards</h1><p class="note">You have ${n} ${n === 1 ? 'card' : 'cards'} in ${F.deckNames().length} ${F.deckNames().length === 1 ? 'deck' : 'decks'}, ${seen} studied at least once, ${logs} saved ${logs === 1 ? 'review' : 'reviews'} and ${imgs} ${imgs === 1 ? 'image' : 'images'}. Pick one.</p></section>
+        <section class="row" style="align-items:flex-start">
+          <div class="panel col" style="flex:1 1 300px;gap:14px"><h2 class="label">Start again with the same cards</h2><p class="note">Every card goes back to new, as if you had never studied it. Suspended cards come back too. Review history and retention are cleared. Your cards, decks and images stay.</p><div><button class="btn" data-act="fcResetAll">Make every card new</button></div></div>
+          <form class="panel col" data-form="fcDelAll" style="flex:1 1 300px;gap:14px"><h2 class="label" style="color:var(--down)">Delete every card</h2><p class="note">Removes all ${n} cards in every deck, their review history and their images. This cannot be undone. If you use sync, your other devices empty too the next time they sync.</p><label class="f">Type DELETE to confirm<input name="confirm" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE"></label><div><button class="btn ghost" type="submit" style="color:var(--down)">Delete all cards</button></div></form>
+        </section>`;
+    },
   };
+  A.acts.fcResetAll = () => {
+    const r = F.resetAll(); A.save();
+    location.hash = '#/cards';
+    A.toast(r + (r === 1 ? ' card is' : ' cards are') + ' new again');
+  };
+  A.forms.fcDelAll = (f) => {
+    if (f.confirm.value.trim().toUpperCase() !== 'DELETE') { A.toast('Type DELETE in the box first. Nothing was deleted.'); return; }
+    const r = F.remove(() => true); A.save();
+    location.hash = '#/cards';
+    A.toast(r.cards + (r.cards === 1 ? ' card' : ' cards') + ' deleted' + (r.images ? ', ' + r.images + (r.images === 1 ? ' image' : ' images') : ''));
+  };
+  A.acts.fcDelAll = () => { location.hash = '#/cards/reset'; };
   A.forms.fcFind = (f) => { const p = []; if (f.find.value.trim()) p.push('find=' + encodeURIComponent(f.find.value.trim())); if (f.deck.value) p.push('deck=' + encodeURIComponent(f.deck.value)); location.hash = '#/cards' + (p.length ? '?' + p.join('&') : ''); };
   A.forms.fcPrefs = (f) => {
     const n = (k, lo, hi) => { const v = Number(f[k].value); return isFinite(v) ? A.clamp(v, lo, hi) : F.DEF[k]; };
