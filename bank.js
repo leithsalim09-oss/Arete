@@ -109,7 +109,11 @@
       let t = String(text).replace(/&#x20;|&#160;|&nbsp;/gi, ' ').replace(/\\[ \t]*\r?\n/g, '\n').trim();
       const m = t.match(/[\[{][\s\S]*[\]}]/);
       if (m) t = m[0];
-      arr = JSON.parse(t);
+      try { arr = JSON.parse(t); } catch (e1) {
+        // second try: drop stray backslashes that are not valid JSON escapes, and trailing commas
+        const t2 = t.replace(/\\(?!["\\\/bfnrtu])/g, '').replace(/,\s*([\]}])/g, '$1');
+        arr = JSON.parse(t2);
+      }
       if (arr && !Array.isArray(arr) && Array.isArray(arr.questions)) arr = arr.questions;
     } catch (e) { return { error: 'Could not read that as JSON. Paste exactly what Claude replied with, starting with [ and ending with ].' }; }
     if (!Array.isArray(arr)) return { error: 'Expected a list. It should start with [ and end with ].' };
