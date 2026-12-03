@@ -11,7 +11,7 @@
   const PEN_MCQ = 60, PEN_MIN = 60, PEN_DEFAULT = 90;
   const penExam = () => { const p = Number(PREF().pen); return p >= PEN_MIN ? p : PEN_DEFAULT; };
   const fmtT = (sec) => { if (sec < 0) sec = 0; const t = Math.round(sec * 10), m = Math.floor(t / 600), s = (t % 600) / 10; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
-  const rowMarks = (r) => (r[0] ? r[0].split(/\s+/).reduce((a, c) => { const m = c.match(/(\d+)/); return a + (m ? parseInt(m[1], 10) : 1); }, 0) : 0);
+  const rowMarks = (r) => (r[0] ? r[0].split(/\s+/).reduce((a, c) => { const m = c.match(/(\d+)/); return a + (m ? parseInt(m[1], 10) : /^ALT$/i.test(c) ? 0 : 1); }, 0) : 0);
   const parOf = (q) => (A.fmtOf(q) === 'mcq' ? PAR_MCQ : A.qMarks(q) * SEC_PER_MARK);
 
   /* ---------- the field comes from roster.js: ratings against question difficulty ---------- */
@@ -157,7 +157,7 @@
     const m = rowMarks(r), on = !!ticks[i];
     return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.mathHtml(r[1])}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.mathHtml(r[1])}</div>`;
   }).join('');
-  A.earned = (q, ticks) => A.qRows(q).reduce((a, r, i) => a + (ticks[i] ? rowMarks(r) : 0), 0);
+  A.earned = (q, ticks) => Math.min(A.qMarks(q), A.qRows(q).reduce((a, r, i) => a + (ticks[i] ? rowMarks(r) : 0), 0)); // never more than the question is worth, even if alternative method rows are ticked as well
   A.traceInputs = (q, vals, checked) => {
     const t = q.trace;
     return `<div style="overflow-x:auto"><table class="trace"><thead><tr>${t.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, ri) => `<tr>${r.map((c, ci) => t.fill.indexOf(ci) < 0 ? `<td>${esc(c)}</td>` : `<td><input data-k="${ri}-${ci}" value="${esc(vals[ri + '-' + ci] || '')}" aria-label="${esc(t.cols[ci])}, row ${ri + 1}" autocomplete="off" ${checked ? 'readonly' : ''} class="${checked ? (norm(vals[ri + '-' + ci]) === norm(c) ? 'ok' : 'bad') : ''}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>` +

@@ -7,7 +7,7 @@
   A.TYPES = { mcq: 'Multiple choice', num: 'Number answer', short: 'Short answer', self: 'Written, marked by you', exam: 'Exam question', trace: 'Trace table' };
   // the three ways you can be asked: auto-marked, exam style, or cards
   A.fmtOf = (q) => (q.type === 'exam' || q.type === 'self' || q.type === 'trace' ? 'exam' : 'mcq');
-  const codeMarks = (c) => { const m = String(c || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 1; };
+  const codeMarks = (c) => { const m = String(c || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : /^ALT$/i.test(String(c)) ? 0 : 1; };
   // mark scheme rows, in whatever shape Claude sends them: [["M1","text"]], ["M1 text"], "M1 text\nA1 text", {"M1":"text"} or [{"code":"M1","text":"..."}]
   const schemeOf = (o) => (o ? (o.scheme != null ? o.scheme : o.mark_scheme != null ? o.mark_scheme : o.markScheme != null ? o.markScheme : o.markscheme) : null);
   const rowsOf = (sc) => {
@@ -24,7 +24,8 @@
       return m ? [m[1], m[2]] : ['', s];
     }).filter((r) => r[0] || r[1]);
   };
-  const sumRows = (rows) => rows.reduce((a, r) => a + (r[0] ? r[0].split(/\s+/).reduce((b, c) => b + codeMarks(c), 0) : 0), 0);
+  // rows labelled ALT are an alternative method: they can be ticked, but they do not add to the question's total
+  const sumRows = (rows) => rows.reduce((a, r) => a + (r[0] && !/^ALT\b/i.test(r[0]) ? r[0].split(/\s+/).reduce((b, c) => b + codeMarks(c), 0) : 0), 0);
   // how many marks a question is worth
   A.qMarks = (q) => {
     if (q.type === 'exam') return q.marks || 1;
@@ -104,7 +105,8 @@
   A.parseQuestions = (text) => {
     let arr;
     try {
-      let t = String(text).trim();
+      // a paste copied out of a chat window can carry &#x20; and backslashes at the end of lines, which are not JSON
+      let t = String(text).replace(/&#x20;|&#160;|&nbsp;/gi, ' ').replace(/\\[ \t]*\r?\n/g, '\n').trim();
       const m = t.match(/[\[{][\s\S]*[\]}]/);
       if (m) t = m[0];
       arr = JSON.parse(t);
