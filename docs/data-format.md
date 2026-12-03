@@ -27,3 +27,10 @@ Economics had one topic, "Fiscal and supply-side policies" (`e-fiscal-and-supply
 
 Questions or cards still sent with the old topic name land on Supply-side policies (the importer matches the
 new name inside the old one). Use one of the two new names.
+
+### Dec 2026: broad Maths sub-topics
+
+Maths questions now use a few broad sub-topics per topic (see `docs/question-format.md`). On every load the
+upgrade maps any other sub-topic onto them with `A.broadSubtopic`: keywords in the sub-topic first, then in the
+question text, else the topic's fallback (usually its "Mixed" heading). A sub-topic that names more than one
+group, such as "Product and chain rule", goes to the Mixed heading. Topics without a list are left alone.
