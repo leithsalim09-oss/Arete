@@ -108,11 +108,11 @@ Reply with ONLY a JSON array and nothing else. Every item needs "subject": "${s.
   (one number as the answer)
 {"type":"short","q":"...","answer":"merge sort|mergesort","difficulty":"easy","explanation":"..."}
   (a short text answer, with accepted alternatives separated by |)
-{"type":"self","q":"Describe ... (4 marks)","scheme":["mark point 1","mark point 2","mark point 3","mark point 4"],"difficulty":"hard","explanation":"..."}
+{"type":"self","q":"Describe ...","scheme":["mark point 1","mark point 2","mark point 3","mark point 4"],"difficulty":"hard","explanation":"..."}
   (a written answer that I mark myself against the points)
 
 difficulty must be one of: easy, standard, hard, exam, stretch.
-Use plain text, not LaTeX (write x^2 for powers, sqrt(x) for roots). Check every answer carefully before you reply.`;
+Write maths as plain text, not LaTeX: x^2 or x^(n+1) for powers, sqrt(x) for roots, C(7,3) for binomial coefficients, * or a spaced x for times (3 x 4), D_1 for subscripts. Do not put "(4 marks)" in the question text, the app shows the marks. Full rules: docs/question-format.md. Check every answer carefully before you reply.`;
   };
 
   /* ---------- demo questions ---------- */
@@ -128,16 +128,16 @@ Use plain text, not LaTeX (write x^2 for powers, sqrt(x) for roots). Check every
     add('maths', '1.7.3', { type: 'num', q: 'Let y = x^3. Find dy/dx when x = 2.', answer: 12, difficulty: 'easy', explanation: 'dy/dx = 3x^2, so 3 x 4 = 12.' });
     add('maths', '1.7.3', { type: 'mcq', q: 'What is d/dx of ln(3x) ?', options: ['3/x', '1/(3x)', '1/x', 'ln 3'], answer: 2, difficulty: 'standard', explanation: 'ln(3x) = ln 3 + ln x, so the derivative is 1/x.' });
     add('maths', '1.7.3', { type: 'num', q: 'Find the gradient of y = (x + 1)^4 at x = 1.', answer: 32, difficulty: 'standard', explanation: 'Chain rule: 4(x + 1)^3 = 4 x 8 = 32.' });
-    add('maths', '1.7.3', { type: 'self', q: 'Differentiate y = x^2 / (x + 1) using the quotient rule. (3 marks)', scheme: ['Quotient rule set up: (v u\' - u v\') / v^2', 'u\' = 2x and v\' = 1', 'dy/dx = (x^2 + 2x) / (x + 1)^2'], difficulty: 'hard', explanation: 'Numerator: (x + 1)(2x) - x^2 = x^2 + 2x.' });
+    add('maths', '1.7.3', { type: 'self', q: 'Differentiate y = x^2 / (x + 1) using the quotient rule.', scheme: ['Quotient rule set up: (v u\' - u v\') / v^2', 'u\' = 2x and v\' = 1', 'dy/dx = (x^2 + 2x) / (x + 1)^2'], difficulty: 'hard', explanation: 'Numerator: (x + 1)(2x) - x^2 = x^2 + 2x.' });
     add('maths', '1.8.4', { type: 'mcq', q: 'Using integration by parts, the integral of x e^x dx is', options: ['x e^x - e^x + c', 'x e^x + e^x + c', 'e^x + c', 'x^2 e^x / 2 + c'], answer: 0, difficulty: 'standard', explanation: 'u = x, dv = e^x dx gives x e^x - integral of e^x dx.' });
     add('maths', '1.8.4', { type: 'num', q: 'Evaluate the integral from 0 to 1 of 2x e^(x^2) dx. Give your answer to 3 decimal places.', answer: 1.718, tolerance: 0.001, difficulty: 'hard', explanation: 'Substitute u = x^2: the integral is e - 1 = 1.718.' });
     add('cs', 'Algorithms', { type: 'mcq', q: 'What is the worst case time complexity of a binary search?', options: ['O(n)', 'O(log n)', 'O(n log n)', 'O(1)'], answer: 1, difficulty: 'easy', explanation: 'The search space halves each step.' });
     add('cs', 'Algorithms', { type: 'short', q: 'Which sorting algorithm repeatedly splits the list in half and then merges the sorted halves?', answer: 'merge sort|mergesort', difficulty: 'easy', explanation: 'Merge sort is divide and conquer, O(n log n).' });
     add('cs', 'Algorithms', { type: 'mcq', q: 'Which data structure does a breadth first search use?', options: ['Stack', 'Queue', 'Heap', 'Hash table'], answer: 1, difficulty: 'standard', explanation: 'A queue visits nodes level by level.' });
-    add('cs', 'Algorithms', { type: 'self', q: "Describe Dijkstra's algorithm. (5 marks)", scheme: ['Start node distance 0, all others infinity', 'Visit the unvisited node with the smallest distance', 'Update each neighbour if a shorter path is found', 'Mark the visited node as complete', 'Repeat until the destination is visited'], difficulty: 'hard', explanation: 'Greedy shortest path on weighted graphs without negative edges.' });
+    add('cs', 'Algorithms', { type: 'self', q: "Describe Dijkstra's algorithm.", scheme: ['Start node distance 0, all others infinity', 'Visit the unvisited node with the smallest distance', 'Update each neighbour if a shorter path is found', 'Mark the visited node as complete', 'Repeat until the destination is visited'], difficulty: 'hard', explanation: 'Greedy shortest path on weighted graphs without negative edges.' });
     add('cs', 'Boolean logic', { type: 'mcq', q: 'NOT (A AND B) is equivalent to', options: ['NOT A AND NOT B', 'NOT A OR NOT B', 'A OR B', 'A AND NOT B'], answer: 1, difficulty: 'standard', explanation: "De Morgan's law." });
     add('econ', 'Elasticity', { type: 'mcq', q: 'If PED is -2.5, a 10% price rise causes quantity demanded to fall by', options: ['4%', '25%', '12.5%', '2.5%'], answer: 1, difficulty: 'standard', explanation: '%change in quantity = PED x %change in price = 2.5 x 10 = 25%.' });
-    add('econ', 'Elasticity', { type: 'self', q: 'Explain two factors that affect price elasticity of demand. (4 marks)', scheme: ['Factor 1 identified, such as availability of substitutes', 'Explained: more substitutes make demand more elastic', 'Factor 2 identified, such as time period or necessity', 'Explained: demand is more elastic over a longer time'], difficulty: 'standard', explanation: 'Two developed points score full marks.' });
+    add('econ', 'Elasticity', { type: 'self', q: 'Explain two factors that affect price elasticity of demand.', scheme: ['Factor 1 identified, such as availability of substitutes', 'Explained: more substitutes make demand more elastic', 'Factor 2 identified, such as time period or necessity', 'Explained: demand is more elastic over a longer time'], difficulty: 'standard', explanation: 'Two developed points score full marks.' });
     add('econ', 'Market failure', { type: 'short', q: 'What name is given to a cost or benefit that falls on a third party who is not part of the transaction?', answer: 'externality|externalities|an externality', difficulty: 'easy', explanation: 'Externalities cause market failure.' });
     return out;
   };

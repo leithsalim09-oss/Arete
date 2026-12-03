@@ -47,7 +47,7 @@
     if (!sub) return 'subject "' + it.subject + '" not found';
     const tp = A.findTopicIn(sub, it.topic);
     if (!tp) return 'topic "' + it.topic + '" not found in ' + sub.name;
-    const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: String(it.subtopic || '').trim().slice(0, 80), type, q: text, explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
+    const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: String(it.subtopic || '').trim().slice(0, 80), type, q: A.stripMarks(text), explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
     const d = it.difficulty;
     q.r = typeof d === 'number' ? A.clamp(d, 800, 2600) : (BAND_BY_NAME[String(d || '').toLowerCase()] || 1500);
     if (it.diagram) {
@@ -72,7 +72,7 @@
       q.scheme = it.scheme.map((p) => String(p));
     } else if (type === 'exam') {
       if (Array.isArray(it.parts) && it.parts.length) {
-        q.parts = it.parts.map((p, i) => ({ label: String((p && p.label) || String.fromCharCode(97 + i)), q: String((p && p.q) || '').trim(), scheme: rowsOf(schemeOf(p)) }));
+        q.parts = it.parts.map((p, i) => ({ label: String((p && p.label) || String.fromCharCode(97 + i)), q: A.stripMarks(String((p && p.q) || '').trim()), scheme: rowsOf(schemeOf(p)) }));
         if (q.parts.some((p) => !p.q || !p.scheme.length)) return 'every part needs "q" and a "scheme"';
         q.marks = q.parts.reduce((a, p) => a + sumRows(p.scheme), 0);
       } else {
@@ -139,9 +139,9 @@ For code or pseudocode add "code":["line 1","line 2"]. For a trace table questio
 ("fill" lists the columns I should ask the student to fill in. The other columns are shown.)`
         : 'If a question needs a figure, describe it in words inside "q". Diagrams are only drawn for Economics and Computer Science.';
     const exam = subj === 'maths'
-      ? `{"type":"exam","q":"Find the exact value of x^2 ln x integrated from 1 to e. (4 marks)","marks":4,"scheme":[["M1","u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - integral of x^2/3"],["M1","substitute the limits 1 and e"],["A1","(2e^3 + 1)/9"]],"difficulty":"hard","explanation":"Short method note."}
+      ? `{"type":"exam","q":"Find the exact value of x^2 ln x integrated from 1 to e.","marks":4,"scheme":[["M1","u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - integral of x^2/3"],["M1","substitute the limits 1 and e"],["A1","(2e^3 + 1)/9"]],"difficulty":"hard","explanation":"Short method note."}
 For a question with parts use "parts":[{"label":"a","q":"...","scheme":[["M1","..."],["A1","..."]]},{"label":"b","q":"...","scheme":[...]}] instead of "scheme". Write the mark scheme the way Edexcel does, with M1, A1, B1, dM1 and ft.`
-      : `{"type":"exam","q":"Explain one cost of ... (4 marks)","marks":4,"scheme":[["1","Identifies a cost"],["1","Explains why"],["1","Applies it to the context"],["1","Develops the chain of reasoning"]],"difficulty":"hard","explanation":"Short note."}`;
+      : `{"type":"exam","q":"Explain one cost of ...","marks":4,"scheme":[["1","Identifies a cost"],["1","Explains why"],["1","Applies it to the context"],["1","Develops the chain of reasoning"]],"difficulty":"hard","explanation":"Short note."}`;
     return `I am revising ${s.name} (${s.board}) and I want practice questions for my revision app. Use my files for the content and style, and follow any style guide I have given you for this subject.
 Write ${o.n} questions on the topic "${o.topicName}"${o.sub ? ', sub-topic "' + o.sub + '"' : ''}. Format: ${o.fmt === 'exam' ? 'exam-style written questions' : o.fmt === 'mcq' ? 'multiple choice questions' : 'a mix of multiple choice and exam-style questions'}. Aim for ${o.band} difficulty overall, with a spread.
 
@@ -159,7 +159,7 @@ Number or short answers that the app marks itself:
 
 ${diagramNote}
 
-difficulty must be one of: easy, standard, hard, exam, stretch. Use plain text, not LaTeX: write x^2 for powers, D_1 for subscripts, sqrt(x) for roots. Before you reply, work out every answer yourself and check each mark scheme and diagram description.`;
+difficulty must be one of: easy, standard, hard, exam, stretch. Write maths as plain text, not LaTeX: x^2 or x^(n+1) for powers, sqrt(x) for roots, C(7,3) for binomial coefficients, * or a spaced x for times (3 x 4), D_1 for subscripts. Do not put "(4 marks)" in the question text, the app shows the marks. Full rules: docs/question-format.md. Before you reply, work out every answer yourself and check each mark scheme and diagram description.`;
   };
 
   /* ---------- the bank page (reached from Settings) ---------- */
