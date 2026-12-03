@@ -60,7 +60,7 @@
   A.rankedPlan = (pool0, fmt, size) => {
     const need = size === 'quick' ? 3 : fmt === 'exam' ? 3 : 9;
     if (pool0.length < need) return { error: (size === 'quick' ? 'A quick weekend needs at least 3 questions here.' : fmt === 'exam' ? 'Ranked needs at least 3 exam questions here.' : 'Ranked multiple choice needs at least 9 questions here.') + ' You have ' + pool0.length + '.' };
-    const pool = fresh(pool0, need * 2), used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+    const pool = fresh(pool0, need * 2, true), used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
     const budget = size === 'quick' ? [1, 1, 1] : fmt === 'exam' ? [6, 8, 10] : (pool0.length >= 12 ? [3, 4, 5] : [3, 3, 3]), byMarks = size !== 'quick' && fmt === 'exam';
     const pick = (s) => {
       const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
