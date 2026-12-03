@@ -64,8 +64,10 @@
       ['Problems in context', CTX],
       ['Sum of terms', /\bsum|s_|total/],
       ['nth term', /nth|term|common ratio/]] },
-    '1.7.3': { fallback: 'Mixed and proving', multi: 'Mixed and proving', groups: [
-      ['Mixed and proving', /mixed|\bprov|proof|combin|derive|all three|show that/],
+    // fallback is Chain rule: a question here that names no rule is almost always a chain rule one ("Differentiate (3x+1)^-2").
+    // "show that" is not a sign of a mixed question, so it is not in the Mixed list.
+    '1.7.3': { fallback: 'Chain rule', multi: 'Mixed and proving', groups: [
+      ['Mixed and proving', /mixed|\bprov|proof|combin|derive|derivation|all three/],
       ['Chain rule', /chain|composite|function of a function/],
       ['Product rule', /product/],
       ['Quotient rule', /quotient/]] },
@@ -86,7 +88,8 @@
   const subCode = (name) => String(name || '').split(' ')[0];
   A.subtopicsFor = (topicName) => { const c = A.SUBTOPICS[subCode(topicName)]; if (!c) return null; const n = c.groups.map((g) => g[0]).filter((x, i, a) => a.indexOf(x) === i && x !== c.multi); return c.multi ? n.concat([c.multi]) : n; };
   // the broad sub-topic for a question on this topic, or the sub-topic unchanged when the topic has no list
-  A.broadSubtopic = (topicName, subtopic, text) => {
+  // Order: the sub-topic, then the explanation (it usually names the rule used), then the question text, then the fallback.
+  A.broadSubtopic = (topicName, subtopic, text, explanation) => {
     const c = A.SUBTOPICS[subCode(topicName)], s = String(subtopic || '').trim();
     if (!c) return s;
     const names = A.subtopicsFor(topicName), exact = names.find((n) => n.toLowerCase() === s.toLowerCase());
@@ -98,17 +101,34 @@
       if (!hit.length) return null;
       return c.multi && hit.length > 1 ? c.multi : hit[0];
     };
-    return pick(s) || pick(text) || c.fallback;
+    return pick(s) || pick(explanation) || pick(text) || c.fallback;
+  };
+  // the detailed sub-topic someone wrote ("Negative powers"), kept beside the broad one when it differs
+  const DETAIL_FIX = { 'negative fractional powers': 'Negative powers' };
+  A.subDetail = (broad, subtopic) => {
+    let s = String(subtopic || '').trim();
+    s = DETAIL_FIX[s.toLowerCase()] || s;
+    return s && s.toLowerCase() !== String(broad || '').toLowerCase() ? s.slice(0, 80) : '';
   };
   const broadSubtopics = (st) => {
     const maths = (st.subjects || []).find((s) => s.id === 'maths');
     if (!maths || !maths.topics) return false;
     const names = {}; maths.topics.forEach((t) => { names[t.id] = t.name; });
     let changed = false;
+    // Dec 2026 fix: chain rule questions with a detailed sub-topic ("Negative fractional powers") fell through to
+    // "Mixed and proving". Once, look again at every 1.7.3 question filed there, using its detail, explanation and text.
+    const refile = !st.subFix1733;
+    if (refile) { st.subFix1733 = 1; changed = true; }
     (st.questions || []).forEach((q) => {
       if (q.subjectId !== 'maths' || !names[q.topicId]) return;
-      const b = A.broadSubtopic(names[q.topicId], q.subtopic, q.q);
-      if (b !== (q.subtopic || '')) { q.subtopic = b; changed = true; }
+      if (q.detail && DETAIL_FIX[q.detail.toLowerCase()]) { q.detail = DETAIL_FIX[q.detail.toLowerCase()]; changed = true; }
+      const again = refile && subCode(names[q.topicId]) === '1.7.3' && q.subtopic === 'Mixed and proving';
+      const b = A.broadSubtopic(names[q.topicId], again ? q.detail || '' : q.subtopic, q.q, q.explanation);
+      if (b !== (q.subtopic || '')) {
+        const d = A.subDetail(b, q.subtopic);
+        if (d && !q.detail && !again) q.detail = d;
+        q.subtopic = b; changed = true;
+      }
     });
     return changed;
   };

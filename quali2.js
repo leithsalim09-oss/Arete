@@ -149,7 +149,7 @@
     A.ui.lap = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, qs: k, i: 0, start: now, paused: 0, fbAt: 0, phase: 'ask', res: [], reveal: false, ticks: {}, vals: {} };
     location.hash = '#/quali/lap';
   }
-  const qMeta = (q) => { const t = A.topic(q.topicId); return `<div class="qhead"><span class="mono">${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}</span><span class="tag2">${A.qMarks(q)} ${A.qMarks(q) === 1 ? 'mark' : 'marks'}</span></div>`; };
+  const qMeta = (q) => { const t = A.topic(q.topicId); return `<div class="qhead"><span class="mono">${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}</span><span class="tag2">${A.qMarks(q)} ${A.qMarks(q) === 1 ? 'mark' : 'marks'}</span></div>`; };
   // the question itself, shared with ranked.js
   A.qBody = (q) => qMeta(q) + `<div class="qtext">${A.mathHtml(A.stripMarks(q.q))}</div>` + (q.diagram ? A.diagramHtml(q.diagram) : '') + A.codeHtml(q.code) +
     (q.parts ? q.parts.map((p) => `<div class="qpart"><b>(${esc(p.label)})</b> <span class="math">${A.mathHtml(A.stripMarks(p.q))}</span> <span class="tag2">[${p.scheme.reduce((a, r) => a + rowMarks(r), 0)}]</span></div>`).join('') : '');
