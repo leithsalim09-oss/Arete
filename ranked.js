@@ -194,7 +194,7 @@
   function stewardView(r) {
     const g = G(r);
     return `<div class="rkgrid"><div class="panel" style="gap:14px"><span class="label">Stewards. Tick the marks you earned</span>${g.qs.map((q, qi) => `<div class="rkq"><span class="mono">Question ${qi + 1} [${A.qMarks(q)}]</span><div class="qtext" style="font-size:22px">${A.mathHtml(A.stripMarks(q.q))}</div>${q.parts ? q.parts.map((p) => `<div class="qpart"><b>(${esc(p.label)})</b> ${A.mathHtml(A.stripMarks(p.q))}</div>`).join('') : ''}<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${A.qSchemeRows(q, r.run.ticks[qi], 'rkTick').replace(/data-i="(\d+)"/g, (m, i) => 'data-i="' + i + '" data-qi="' + qi + '"')}</div></div>`).join('')}</div>
-      <div class="panel" style="align-self:start;gap:10px"><span class="label">Your lap</span><div class="line"><span style="flex:1">Clock</span><span class="num">${X().fmtT(r.run.lap)}</span></div><div class="line"><span style="flex:1">Ranked time, extra time applied</span><span class="num">${X().fmtT(r.run.lap / X().factor())}</span></div><div class="line"><span style="flex:1">Marks</span><span class="num" id="rk-mk">${marksNow(r)} / ${g.marks}</span></div><div class="line"><span style="flex:1">Penalty</span><span class="num" id="rk-pn">+${(g.marks - marksNow(r)) * penSec()}s</span></div>
+      <div class="panel" style="align-self:start;gap:10px"><span class="label">Your lap</span><div class="line"><span style="flex:1">Clock</span><span class="num">${X().fmtT(r.run.lap)}</span></div><div class="line"><span style="flex:1">Ranked time, extra time applied</span><span class="num">${X().fmtT(r.run.lap / X().factor())}</span></div><div class="line"><span style="flex:1">Marks</span><span class="num" id="rk-mk">${marksNow(r)} / ${g.marks}</span></div><div class="line"><span style="flex:1">Penalty</span><span class="num" id="rk-pn">+${(g.marks - marksNow(r)) * penSec() + g.qs.reduce((a, q, qi) => a + X().blankPen(q, A.earned(q, r.run.ticks[qi] || {})), 0)}s</span></div>
         <button class="btn" data-act="rkSubmit">Submit to the stewards</button><p class="note">Once submitted, the marks are final.</p></div></div>`;
   }
   const marksNow = (r) => G(r).qs.reduce((a, q, qi) => a + A.earned(q, r.run.ticks[qi] || {}), 0);
@@ -204,13 +204,13 @@
   /* ---------- finishing an attempt, then the segment ---------- */
   function finishAttempt(r) {
     const g = G(r), f = X().factor(), units = r.fmt === 'exam' ? g.marks : g.qs.length;
-    let missed, got = 0, answers = [];
+    let missed, got = 0, blank = 0, answers = [];
     if (r.fmt === 'exam') {
-      g.qs.forEach((q, qi) => { const e = A.earned(q, r.run.ticks[qi] || {}); got += e; answers.push({ q, score: e / A.qMarks(q), got: e }); });
+      g.qs.forEach((q, qi) => { const e = A.earned(q, r.run.ticks[qi] || {}); got += e; blank += X().blankPen(q, e); answers.push({ q, score: e / A.qMarks(q), got: e }); });
       missed = g.marks - got;
     } else { r.run.results.forEach((z, i) => { got += z.ok ? 1 : 0; answers.push({ q: g.qs[i], score: z.ok ? 1 : 0, got: z.ok ? 1 : 0 }); }); missed = units - got; }
     r.answers[r.seg] = r.answers[r.seg].concat(answers);   // every question you answered counts towards your rating
-    r.tries[r.seg].push({ eff: r.run.lap / f + missed * unitPenOf(r), got, tot: units, att: r.attempt });
+    r.tries[r.seg].push({ eff: r.run.lap / f + missed * unitPenOf(r) + blank, got, tot: units, att: r.attempt });
     if (r.attempt === 1) closeSeg(r); else enterLive(r);
   }
   function closeSeg(r) {

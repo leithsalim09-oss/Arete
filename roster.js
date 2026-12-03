@@ -76,7 +76,8 @@
       const r = car.r + (car.seg[seg] || 0) + gauss(rnd) * (11 - car.cons) * 6, e = E(r, A.qRating(q));
       t += p * (0.45 + 0.9 * Math.pow(1 - e, 1.2)) * Math.exp(gauss(rnd) * (0.03 + (10 - car.cons) * 0.012));
       const miss = marks * 0.8 * Math.pow(1 - e, 1.6), whole = Math.floor(miss);
-      pen += (whole + (rnd() < miss - whole ? 1 : 0)) * (mcq ? penMcq : penExam);
+      const lost = Math.min(marks, whole + (rnd() < miss - whole ? 1 : 0));
+      pen += lost * (mcq ? penMcq : penExam) + (!mcq && lost >= marks ? p : 0); // a blank exam question also costs its par, as it does for you
     });
     return t + pen;
   };

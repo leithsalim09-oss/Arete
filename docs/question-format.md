@@ -36,7 +36,9 @@ For these Maths topics use exactly one of the names below, copied exactly. A fin
 
 Anything else is mapped onto the names by keyword when it is imported (the list lives in `A.SUBTOPICS` in `store.js`).
 The app looks at the sub-topic first, then the explanation (which usually names the rule), then the question text,
-and only then uses the topic's fallback. For 1.7.3 the fallback is Chain rule, because a question that names no rule
+then the mark scheme rows, and only then uses the topic's fallback. On a topic with a Mixed sub-topic (like 1.7.3) the
+rules named in the explanation, text and mark scheme are added up, so a question whose scheme has a "Product rule" row
+and a "Chain rule" row is Mixed and proving. Words in the mark scheme like "combine" do not make a question Mixed. For 1.7.3 the fallback is Chain rule, because a question that names no rule
 is almost always a chain rule one. A question lands in "Mixed and proving" only when it says mixed, proof or derive,
 or names more than one rule. A detailed sub-topic that was mapped is kept as the question's `detail`.
 

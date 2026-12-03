@@ -88,8 +88,10 @@
   const subCode = (name) => String(name || '').split(' ')[0];
   A.subtopicsFor = (topicName) => { const c = A.SUBTOPICS[subCode(topicName)]; if (!c) return null; const n = c.groups.map((g) => g[0]).filter((x, i, a) => a.indexOf(x) === i && x !== c.multi); return c.multi ? n.concat([c.multi]) : n; };
   // the broad sub-topic for a question on this topic, or the sub-topic unchanged when the topic has no list
-  // Order: the sub-topic, then the explanation (it usually names the rule used), then the question text, then the fallback.
-  A.broadSubtopic = (topicName, subtopic, text, explanation) => {
+  // Order: the sub-topic, then what the explanation, question text and mark scheme name together, then the fallback.
+  // The mark scheme only counts for the named rules, not for Mixed ("combine the terms" is not a mixed question),
+  // but a scheme with "Product rule" and "Chain rule" rows makes the question Mixed and proving.
+  A.broadSubtopic = (topicName, subtopic, text, explanation, scheme) => {
     const c = A.SUBTOPICS[subCode(topicName)], s = String(subtopic || '').trim();
     if (!c) return s;
     const names = A.subtopicsFor(topicName), exact = names.find((n) => n.toLowerCase() === s.toLowerCase());
@@ -101,7 +103,19 @@
       if (!hit.length) return null;
       return c.multi && hit.length > 1 ? c.multi : hit[0];
     };
-    return pick(s) || pick(explanation) || pick(text) || c.fallback;
+    const fromS = pick(s);
+    if (fromS) return fromS;
+    if (!c.multi) return pick(explanation) || pick(text) || pick(scheme) || c.fallback;
+    // topics with a Mixed group: add up every rule named anywhere, so two rules make it Mixed
+    const words = (String(explanation || '') + ' ' + String(text || '')).toLowerCase(), sch = String(scheme || '').toLowerCase();
+    const hit = c.groups.filter((g) => g[1].test(words) || (g[0] !== c.multi && sch && g[1].test(sch))).map((g) => g[0]).filter((n, i, a) => a.indexOf(n) === i);
+    if (!hit.length) return c.fallback;
+    return c.multi && hit.length > 1 ? c.multi : hit[0];
+  };
+  // every mark scheme row of a question (or of a pasted item) as one string, so the sub-topic can see which rules it uses
+  A.schemeText = (q) => {
+    const rows = (sc) => (Array.isArray(sc) ? sc.map((r) => (Array.isArray(r) ? r.join(' ') : String(r || ''))).join(' ') : '');
+    return [rows(q && q.scheme)].concat(((q && q.parts) || []).map((p) => rows(p && p.scheme))).join(' ');
   };
   // the detailed sub-topic someone wrote ("Negative powers"), kept beside the broad one when it differs
   const DETAIL_FIX = { 'negative fractional powers': 'Negative powers' };
@@ -119,11 +133,16 @@
     // "Mixed and proving". Once, look again at every 1.7.3 question filed there, using its detail, explanation and text.
     const refile = !st.subFix1733;
     if (refile) { st.subFix1733 = 1; changed = true; }
+    // Second pass: that fix sent questions that use two rules (product and chain) to Chain rule, because only the
+    // explanation and text were read. Once, look again at every 1.7.3 question with its mark scheme too.
+    const refile2 = !st.subFix1733b;
+    if (refile2) { st.subFix1733b = 1; changed = true; }
     (st.questions || []).forEach((q) => {
       if (q.subjectId !== 'maths' || !names[q.topicId]) return;
       if (q.detail && DETAIL_FIX[q.detail.toLowerCase()]) { q.detail = DETAIL_FIX[q.detail.toLowerCase()]; changed = true; }
-      const again = refile && subCode(names[q.topicId]) === '1.7.3' && q.subtopic === 'Mixed and proving';
-      const b = A.broadSubtopic(names[q.topicId], again ? q.detail || '' : q.subtopic, q.q, q.explanation);
+      const is1733 = subCode(names[q.topicId]) === '1.7.3';
+      const again = is1733 && ((refile && q.subtopic === 'Mixed and proving') || refile2);
+      const b = A.broadSubtopic(names[q.topicId], again ? q.detail || '' : q.subtopic, q.q, q.explanation, A.schemeText(q));
       if (b !== (q.subtopic || '')) {
         const d = A.subDetail(b, q.subtopic);
         if (d && !q.detail && !again) q.detail = d;
