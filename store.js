@@ -32,7 +32,87 @@
     (st.cards || []).forEach((c) => { if (c.topicId === OLD_FISCAL && isSupply([c.front, c.back, c.deck].concat(c.tags || []))) c.topicId = SUPPLY; });
     return true;
   };
-  A.upgrade = (st) => { if (st) splitFiscal(st); return st; };
+  // Dec 2026: Maths sub-topics are a few broad names per topic, so picking one in Qualifying gives a useful set.
+  // Older questions often had a sub-topic named after the question itself ("Chain rule on sin(ln x)"). Those are
+  // mapped onto the broad names by keyword: the sub-topic first, then the question text, else the topic's fallback.
+  // "multi" is used when a sub-topic names more than one group (for example "Product and chain rule").
+  // The list is also used on import, and in the prompt and docs (docs/question-format.md).
+  const CTX = /context|model|salary|wage|pay rise|saving|invest|loan|ladder|stack|rows? of|seats|£|\bmetres?\b|\bkm\b|population|athlete|runner|training/;
+  const PROOF = /\bprove|\bproof|derive|derivation|show that the sum/;
+  A.SUBTOPICS = {
+    '1.4.0': { fallback: 'Expansions and coefficients', groups: [
+      ['Approximations', /approximat|estimat|\b\d\.\d{2,}\b/],
+      ['Fractional and negative powers', /fraction|negative|rational|valid|\^\(?-|\^\(?\d+\/|sqrt|non-integer/],
+      ['Finding unknowns', /unknown|find (the value of |the values of )?(a|b|k|n|p|q)\b|given that the coefficient|find the constant/],
+      ['Expansions and coefficients', /coefficient|term|expan|pascal|choose|ncr/]] },
+    '1.4.1': { fallback: 'nth term', groups: [
+      ['Increasing, decreasing and periodic', /increas|decreas|periodic|period\b|order \d|monoton|converg|diverg|oscillat|limit/],
+      ['Recurrence relations', /recurren|_\(?n ?\+ ?1|iterat|defined by/],
+      ['nth term', /nth|n-th|general term|position/]] },
+    '1.4.2': { fallback: 'Evaluating sums', groups: [
+      ['Writing in sigma notation', /writ|express|notation for|in sigma|in the form/],
+      ['Sigma with AP and GP', /arithmetic|geometric|\bap\b|\bgp\b|common (ratio|difference)/],
+      ['Evaluating sums', /evaluat|sum|value|calculat/]] },
+    '1.4.3': { fallback: 'nth term', groups: [
+      ['Proving the sum formula', PROOF],
+      ['Problems in context', CTX],
+      ['Sum of terms', /\bsum|s_|total/],
+      ['nth term', /nth|term|common difference/]] },
+    '1.4.4': { fallback: 'nth term', groups: [
+      ['Proving the sum formula', PROOF],
+      ['Sum to infinity', /infinity|infinite|∞|converg|\|r\| ?</],
+      ['Problems in context', CTX],
+      ['Sum of terms', /\bsum|s_|total/],
+      ['nth term', /nth|term|common ratio/]] },
+    '1.7.3': { fallback: 'Mixed and proving', multi: 'Mixed and proving', groups: [
+      ['Mixed and proving', /mixed|\bprov|proof|combin|derive|all three|show that/],
+      ['Chain rule', /chain|composite|function of a function/],
+      ['Product rule', /product/],
+      ['Quotient rule', /quotient/]] },
+    '1.7.4': { fallback: 'Mixed', multi: 'Mixed', groups: [
+      ['Mixed', /mixed|combin/],
+      ['Implicit differentiation', /implicit/],
+      ['Parametric differentiation', /parametric|parameter/]] },
+    '1.8.4': { fallback: 'Mixed and choosing a method', multi: 'Mixed and choosing a method', groups: [
+      ['Mixed and choosing a method', /mixed|choos|which method|combin/],
+      ['Integration by substitution', /substitut|\bu ?=/],
+      ['Integration by parts', /by parts|\bparts\b|tabular|reverse product/]] },
+    '2.4.1': { fallback: 'Finding probabilities', groups: [
+      ['Finding the mean or standard deviation', /unknown (mean|standard deviation|sd|variance)|find (the )?(value of )?(the )?(mean|μ|mu|σ|sigma|standard deviation)|mean and (the )?standard deviation/],
+      ['Inverse normal', /inverse|percentile|percentage point|quartile|such that p\(/],
+      ['Approximations and modelling', /approximat|model|suitab|assumption|binomial|continuity|symmetr/],
+      ['Finding probabilities', /probab|p\(/]] }
+  };
+  const subCode = (name) => String(name || '').split(' ')[0];
+  A.subtopicsFor = (topicName) => { const c = A.SUBTOPICS[subCode(topicName)]; if (!c) return null; const n = c.groups.map((g) => g[0]).filter((x, i, a) => a.indexOf(x) === i && x !== c.multi); return c.multi ? n.concat([c.multi]) : n; };
+  // the broad sub-topic for a question on this topic, or the sub-topic unchanged when the topic has no list
+  A.broadSubtopic = (topicName, subtopic, text) => {
+    const c = A.SUBTOPICS[subCode(topicName)], s = String(subtopic || '').trim();
+    if (!c) return s;
+    const names = A.subtopicsFor(topicName), exact = names.find((n) => n.toLowerCase() === s.toLowerCase());
+    if (exact) return exact;
+    const pick = (t) => {
+      t = String(t || '').toLowerCase();
+      if (!t) return null;
+      const hit = c.groups.filter((g) => g[1].test(t)).map((g) => g[0]).filter((n, i, a) => a.indexOf(n) === i);
+      if (!hit.length) return null;
+      return c.multi && hit.length > 1 ? c.multi : hit[0];
+    };
+    return pick(s) || pick(text) || c.fallback;
+  };
+  const broadSubtopics = (st) => {
+    const maths = (st.subjects || []).find((s) => s.id === 'maths');
+    if (!maths || !maths.topics) return false;
+    const names = {}; maths.topics.forEach((t) => { names[t.id] = t.name; });
+    let changed = false;
+    (st.questions || []).forEach((q) => {
+      if (q.subjectId !== 'maths' || !names[q.topicId]) return;
+      const b = A.broadSubtopic(names[q.topicId], q.subtopic, q.q);
+      if (b !== (q.subtopic || '')) { q.subtopic = b; changed = true; }
+    });
+    return changed;
+  };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); broadSubtopics(st); } return st; };
 
   A.load = () => {
     try {
@@ -40,7 +120,8 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
-    if (splitFiscal(A.state)) A.save();
+    const a = splitFiscal(A.state), b = broadSubtopics(A.state);
+    if (a || b) A.save();
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };

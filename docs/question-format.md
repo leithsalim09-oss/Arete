@@ -24,3 +24,27 @@ marks in a badge. Text like that is removed on import, and hidden when older que
 
 Each line is `["M1", "text"]`. Keep the text short and in the same plain maths as the question, for example
 `["M1", "C(7,3)(-2)^3"]`, `["A1", "-280"]`, `["M1", "3 x (x^3 term) + 1 x (x^2 term)"]`.
+
+## Sub-topics
+
+A sub-topic is a broad heading that several questions share, so picking it in Qualifying gives a useful set. Never
+name a sub-topic after a single question ("Chain rule on sin(ln x)", "Product rule warm-up"). Put that detail in the
+question, not the sub-topic.
+
+For these Maths topics use exactly one of the names below. Anything else is mapped onto them by keyword when it is
+imported (the list lives in `A.SUBTOPICS` in `store.js`, and older saved questions were regrouped the same way).
+
+| Topic | Sub-topics |
+| --- | --- |
+| 1.4.0 Binomial expansion | Expansions and coefficients, Finding unknowns, Fractional and negative powers, Approximations |
+| 1.4.1 Sequences | nth term, Recurrence relations, Increasing, decreasing and periodic |
+| 1.4.2 Sigma notation | Evaluating sums, Writing in sigma notation, Sigma with AP and GP |
+| 1.4.3 Arithmetic series | nth term, Sum of terms, Problems in context, Proving the sum formula |
+| 1.4.4 Geometric series | nth term, Sum of terms, Sum to infinity, Problems in context, Proving the sum formula |
+| 1.7.3 Chain, product, quotient | Chain rule, Product rule, Quotient rule, Mixed and proving |
+| 1.7.4 Implicit and parametric | Implicit differentiation, Parametric differentiation, Mixed |
+| 1.8.4 Substitution and parts | Integration by substitution, Integration by parts, Mixed and choosing a method |
+| 2.4.1 Normal distribution | Finding probabilities, Inverse normal, Finding the mean or standard deviation, Approximations and modelling |
+
+For a Maths topic not in the table, pick two to five broad headings in the same style and reuse them across
+batches, then add the topic to `A.SUBTOPICS` and this table.

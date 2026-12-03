@@ -47,7 +47,7 @@
     if (!sub) return 'subject "' + it.subject + '" not found';
     const tp = A.findTopicIn(sub, it.topic);
     if (!tp) return 'topic "' + it.topic + '" not found in ' + sub.name;
-    const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: String(it.subtopic || '').trim().slice(0, 80), type, q: A.stripMarks(text), explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
+    const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: (sub.id === 'maths' ? A.broadSubtopic(tp.name, it.subtopic, text) : String(it.subtopic || '').trim()).slice(0, 80), type, q: A.stripMarks(text), explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
     const d = it.difficulty;
     q.r = typeof d === 'number' ? A.clamp(d, 800, 2600) : (BAND_BY_NAME[String(d || '').toLowerCase()] || 1500);
     if (it.diagram) {
@@ -126,7 +126,7 @@
 
   /* ---------- the prompt that makes Claude write questions in this format ---------- */
   A.questionPrompt = (o) => {
-    const s = A.subject(o.subjectId), subj = s.id;
+    const s = A.subject(o.subjectId), subj = s.id, broad = subj === 'maths' ? A.subtopicsFor(o.topicName) : null;
     const diagramNote = subj === 'econ'
       ? `For any question that needs a diagram, add a "diagram" like this and I will draw it. Coordinates run from 0 to 100 on both axes.
 "diagram":{"type":"axes","alt":"Demand shifting right","xLabel":"Quantity","yLabel":"Price","curves":[{"id":"S","label":"S","pts":[[8,12],[92,86]],"color":"#7FD4B5"},{"id":"D1","label":"D1","pts":[[8,86],[92,12]],"color":"#E7EEF0"},{"id":"D2","label":"D2","pts":[[26,90],[100,25]],"color":"#B9ADFF"}],"shifts":[{"from":"D1","to":"D2"}],"points":[{"label":"E1","intersect":["S","D1"],"guides":true,"yTick":"P1","xTick":"Q1"},{"label":"E2","intersect":["S","D2"],"guides":true,"yTick":"P2","xTick":"Q2"}]}
@@ -145,7 +145,7 @@ For a question with parts use "parts":[{"label":"a","q":"...","scheme":[["M1",".
     return `I am revising ${s.name} (${s.board}) and I want practice questions for my revision app. Use my files for the content and style, and follow any style guide I have given you for this subject.
 Write ${o.n} questions on the topic "${o.topicName}"${o.sub ? ', sub-topic "' + o.sub + '"' : ''}. Format: ${o.fmt === 'exam' ? 'exam-style written questions' : o.fmt === 'mcq' ? 'multiple choice questions' : 'a mix of multiple choice and exam-style questions'}. Aim for ${o.band} difficulty overall, with a spread.
 
-Reply with ONLY a JSON array and nothing else. Every item needs "subject":"${subj}", "topic":"${o.topicName}"${o.sub ? ', "subtopic":"' + o.sub + '"' : ', and a short "subtopic"'}, plus one of these shapes.
+Reply with ONLY a JSON array and nothing else. Every item needs "subject":"${subj}", "topic":"${o.topicName}"${o.sub ? ', "subtopic":"' + o.sub + '"' : broad ? ', and a "subtopic" that is exactly one of: ' + broad.map((b) => '"' + b + '"').join(', ') : ', and a short, broad "subtopic" that several questions share (never one named after a single question)'}, plus one of these shapes.
 
 Multiple choice (answer is the index of the correct option, starting at 0):
 {"type":"mcq","q":"...","options":["...","...","...","..."],"answer":0,"difficulty":"standard","explanation":"..."}
