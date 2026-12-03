@@ -176,6 +176,11 @@ For these Maths topics use exactly one of these names:
 
 For any other topic, pick two to five broad headings in the same style and reuse them across batches.
 
+**Copy the sub-topic name exactly** from the table. Do not invent finer ones such as "Negative fractional powers" or
+"Logarithmic powers": the app cannot tell which broad heading they belong to. If you want a finer label, add it as
+`"detail"`, for example `"subtopic":"Chain rule","detail":"Negative powers"`. It is shown next to the sub-topic.
+Use "Mixed and proving" (or "Mixed") only for a question that really needs more than one rule, or a proof.
+
 ### 4.4 Writing maths
 
 Questions, options and mark scheme lines are plain text that the app turns into proper maths. **Never use LaTeX

@@ -31,8 +31,14 @@ A sub-topic is a broad heading that several questions share, so picking it in Qu
 name a sub-topic after a single question ("Chain rule on sin(ln x)", "Product rule warm-up"). Put that detail in the
 question, not the sub-topic.
 
-For these Maths topics use exactly one of the names below. Anything else is mapped onto them by keyword when it is
-imported (the list lives in `A.SUBTOPICS` in `store.js`, and older saved questions were regrouped the same way).
+For these Maths topics use exactly one of the names below, copied exactly. A finer label goes in an optional
+`"detail"` field, for example `"subtopic":"Chain rule","detail":"Negative powers"`, and is shown next to the sub-topic.
+
+Anything else is mapped onto the names by keyword when it is imported (the list lives in `A.SUBTOPICS` in `store.js`).
+The app looks at the sub-topic first, then the explanation (which usually names the rule), then the question text,
+and only then uses the topic's fallback. For 1.7.3 the fallback is Chain rule, because a question that names no rule
+is almost always a chain rule one. A question lands in "Mixed and proving" only when it says mixed, proof or derive,
+or names more than one rule. A detailed sub-topic that was mapped is kept as the question's `detail`.
 
 | Topic | Sub-topics |
 | --- | --- |
