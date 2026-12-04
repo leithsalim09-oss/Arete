@@ -7,7 +7,8 @@ that text into clean maths when it is shown. Write the plain form below, never L
 | --- | --- | --- |
 | `x^2`, `x^-1`, `x^1.5` | x², x⁻¹, x¹·⁵ | A full stop straight after a power ends the sentence. `x^3.` shows x³ then a full stop. |
 | `x^(n+1)` or `x^{n+1}` | xⁿ⁺¹ | Brackets for anything longer than one number or word. |
-| `D_1`, `x_(n+1)` | D₁, xₙ₊₁ | Subscripts. |
+| `(1 + 2x)^(-1/2)`, `x^(3/2)` | fractional powers | Prefer brackets. Without them, `^-1/2` and proper fractions like `^1/2` or `^2/3` still read as powers, but `x^3/2` reads as x³ over 2, as in an integral. |
+| `D_1`, `x_(n+1)`, `S_n`, `u_n+1` | D₁, xₙ₊₁, Sₙ, uₙ₊₁ | Subscripts. A single letter after `_` is a subscript, and `u_n+1` with no spaces is u sub n+1. |
 | `C(7,3)`, `7C3`, `nCr`, `(7 choose 3)` | a stacked binomial in brackets | Arguments must be a number or one letter. |
 | `1 - 2x`, `-280`, `(-2)^3`, `x^-1` | real minus signs (−) | A hyphen inside a word (supply-side, x-axis) and year ranges (2008-09) stay as hyphens. |
 | `3 x 4`, `3 x (x^3 term)`, `3 * 4` | 3 × 4 | The letter x is a times sign only with a space either side and a number, bracket or single letter before it. `2x` is always the variable. |

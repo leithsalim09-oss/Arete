@@ -16,8 +16,17 @@
       .replace(/\b(\d+|n)C(\d+|r)\b/g, (m, n, r) => BINOM(n, r))
       .replace(/\(\s*(\d+|n)\s+choose\s+(\d+|r)\s*\)/g, (m, n, r) => BINOM(n, r));
     // powers: x^(n+1), x^{n+1}, x^-2, x^1.5. A full stop after a power ends the sentence, it is not part of the power.
+    // fractional powers written without brackets: (1 + 2x)^-1/2 is (1 + 2x) to the power -1/2, not (1 + 2x)^-1 over 2.
+    // A negative fraction is always a power. A positive one only when it is a proper fraction (x^1/2, x^2/3), because
+    // x^2/2 or x^4/4 in an integral means x squared over 2. Brackets, x^(3/2), are always read as written.
+    t = t.replace(/\^-(\d+)\/(\d+)(?!\d|\.\d)/g, '<sup>-$1/$2</sup>')
+      .replace(/\^(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => (+a < +b ? '<sup>' + a + '/' + b + '</sup>' : m));
     t = t.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>').replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^(-?[A-Za-z0-9]+(?:\.\d+)?)/g, '<sup>$1</sup>');
-    t = t.replace(/_\(([^)]+)\)/g, '<sub>$1</sub>').replace(/(^|[^A-Za-z])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>').replace(/([A-Za-z])_([0-9]+)/g, '$1<sub>$2</sub>');
+    t = t.replace(/_\(([^)]+)\)/g, '<sub>$1</sub>').replace(/(^|[^A-Za-z])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>').replace(/([A-Za-z])_([0-9]+)/g, '$1<sub>$2</sub>')
+      // u_n+1 and u_n-1 with no spaces are the next and previous terms, u with subscript n+1
+      .replace(/(^|[^A-Za-z])([A-Za-z])_([a-z])([+-]\d+)(?=[\s=,.;:)]|$)/g, '$1$2<sub>$3$4</sub>')
+      // S_n, u_n, a_r: a single letter with a single letter subscript (not a word like total_cost)
+      .replace(/(^|[^A-Za-z])([A-Za-z])_([A-Za-z])(?![A-Za-z])/g, '$1$2<sub>$3</sub>');
     t = t.replace(/\bsqrt\(/g, '√(').replace(/\\int\b/g, '∫');
     t = t.replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠').replace(/\bpi\b/g, 'π').replace(/\btheta\b/g, 'θ').replace(/\balpha\b/g, 'α');
     t = t.replace(/\+\/-/g, '±').replace(/-&gt;/g, '→');
