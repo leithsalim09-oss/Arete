@@ -19,18 +19,28 @@
   const blankPen = (q, got) => (A.fmtOf(q) === 'exam' && !(got > 0) ? parOf(q) : 0);
 
   /* ---------- the field comes from roster.js: ratings against question difficulty ---------- */
-  const DAY14 = 14 * 86400000;
   // questions you have not seen in the last two weeks, unless that would leave too few
   // how long before a question you got right can come back. Economics repeats sooner, because the same chain is what you drill.
   A.coolDays = (sid) => { const c = (A.state.prefs || {}).cool || {}; return c[sid] != null ? Number(c[sid]) : sid === 'econ' ? 1 : 14; };
   A.acts.setCool = (el) => { A.state.prefs = A.state.prefs || { extra: 0, pen: 90 }; A.state.prefs.cool = A.state.prefs.cool || {}; A.state.prefs.cool[el.dataset.id] = Number(el.value); A.save(); A.toast('Saved'); };
-  // questions that have cooled down, unless that would leave too few. With withMissed, questions you failed are always allowed back.
-  const fresh = (pool, need, withMissed) => {
-    const cool = pool.length ? A.coolDays(pool[0].subjectId) * 86400000 : DAY14;
-    const f = pool.filter((z) => !z.lastSeen || Date.now() - z.lastSeen > cool || (withMissed && z.miss));
-    return f.length >= need ? f : pool;
+  // Is a question ready to be served? New ones are. One you got right waits for the cooldown above.
+  // One you got wrong waits until A.missDue says so (a few laps and a day or more, see bank.js), then it is allowed back early.
+  const ready = (z, withMissed) => {
+    if (!z.lastSeen) return true;
+    if (z.miss) return !!withMissed && A.missDue(z);
+    return Date.now() - z.lastSeen > A.coolDays(z.subjectId) * 86400000;
   };
-  A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, PEN_DEFAULT, penExam, fresh, blankPen };
+  // questions that are ready, unless that would leave too few. Then the whole pool comes back, ready ones first,
+  // then the longest rested, and wrong answers that are still resting last. Callers add notReady() to their sort, so those only fill gaps.
+  const fresh = (pool, need, withMissed) => {
+    const f = pool.filter((z) => ready(z, withMissed));
+    if (f.length >= need) return f;
+    const rest = pool.filter((z) => f.indexOf(z) < 0).sort((a, b) => (a.miss ? 1 : 0) - (b.miss ? 1 : 0) || (a.lastSeen || 0) - (b.lastSeen || 0));
+    return f.concat(rest);
+  };
+  // a sort penalty that keeps questions that are not ready behind ready ones. Resting wrong answers sit behind everything.
+  const notReady = (z) => (ready(z, true) ? 0 : z.miss ? 20000 : 10000);
+  A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, PEN_DEFAULT, penExam, fresh, notReady, blankPen };
   // where a finished lap would sit among the 22 cars
   const benchPos = (subjectId, qs, eff, penX, seedKey) => {
     const w = A.rollWeekend(subjectId, A.subjectRating(A.subject(subjectId)) || 1500, seedKey), ids = w.cars.map((c) => c.id);
@@ -69,7 +79,7 @@
     const pick = (s) => {
       const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
       // nearest to the target difficulty first, with a little shuffle among near ties
-      shuffle(pool).sort((a, b) => Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
+      shuffle(pool).sort((a, b) => notReady(a) - notReady(b) + Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
       return { qs: out, got, want };
     };
     const main = [pick(0), pick(1), pick(2)];
@@ -147,7 +157,7 @@
     let pool;
     if (x.retry === 'on') { pool = all.filter((q) => q.miss); if (!pool.length) { A.toast('Nothing you missed to retry here'); return; } }
     else pool = fresh(all, x.n, true);
-    const target = A.topicNow(x.topic).r, k = pool.map((q) => ({ q, k: Math.abs(A.qRating(q) - target) + Math.random() * 150 - (q.miss ? 250 : 0) })).sort((a, b) => a.k - b.k).slice(0, x.n).map((z) => z.q);
+    const target = A.topicNow(x.topic).r, k = pool.map((q) => ({ q, k: notReady(q) + Math.abs(A.qRating(q) - target) + Math.random() * 150 - (q.miss && A.missDue(q) ? 250 : 0) })).sort((a, b) => a.k - b.k).slice(0, x.n).map((z) => z.q);
     for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = k[i]; k[i] = k[j]; k[j] = t; }
     const now = Date.now();
     A.ui.lap = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, qs: k, i: 0, start: now, paused: 0, fbAt: 0, phase: 'ask', res: [], reveal: false, ticks: {}, vals: {} };
@@ -221,7 +231,7 @@
     const penSec = r.res.reduce((a, x) => a + x.pen, 0), totalMs = rawMs + penSec * 1000;
     const before = A.topicNow(r.topicId).r, games = r.res.map((x, i) => ({ opp: A.qRating(r.qs[i]), score: x.score, w: A.retryW(r.qs[i]) }));
     const res = A.play(r.topicId, games, now);
-    r.qs.forEach((q, i) => A.markQuestion(q, before, r.res[i].score));
+    A.lapDone(r.topicId); r.qs.forEach((q, i) => A.markQuestion(q, before, r.res[i].score));
     const correct = Math.round(r.res.reduce((a, x) => a + x.score, 0)), avgOpp = games.reduce((a, g) => a + g.opp, 0) / games.length;
     const match = { id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: avgOpp, before: res.before, after: res.after, delta: res.after - res.before, minutes: Math.max(1, Math.round(rawMs / 60000)), tyre: '', source: 'qualifying', laps: '' };
     A.state.matches.push(match);

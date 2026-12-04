@@ -16,6 +16,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 - **Driver standings**: you against past versions of you (last week, last month, day one, Peak You and a Pace Car for your target grade)
 - **Cards**: Anki-style flashcards: decks, new/learning/review queues with daily limits, Again/Hard/Good/Easy on Anki's SM-2 scheduler, cloze, reversed and mark-scheme cards, images, and CSV or Anki text import. Format and limits: `docs/flashcards.md`.
 - **ChatGPT briefing**: a paste-in explainer of what Areté is and every format it accepts: `docs/chatgpt-readme.md`.
+- **Qualifying picks**: which questions a lap serves, and how long a question you got wrong rests before it comes back: `docs/qualifying.md`.
 - **Questions**: how to write maths (powers, minus signs, binomials, times) in questions and mark schemes: `docs/question-format.md`.
 - **Topics**: every topic with its rating, how sure it is, and when you last did it
 - **Theme**: pick an accent colour and surface tone (bottom right on a laptop, in Settings on a phone)

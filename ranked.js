@@ -233,7 +233,7 @@
     r.pts = pole || (r.seg === 2 && last && last.adv) ? Math.max(0, 11 - finalPos) : 0;
     if (games.length) {
       const before = A.topicNow(r.topicId).r, res = A.play(r.topicId, games, now);
-      r.answers.forEach((seg) => seg.forEach((a) => A.markQuestion(a.q, before, a.score)));
+      A.lapDone(r.topicId); r.answers.forEach((seg) => seg.forEach((a) => A.markQuestion(a.q, before, a.score)));
       r.rating = { before: res.before, after: res.after, delta: res.after - res.before };
       const correct = Math.round(games.reduce((a, g) => a + g.score, 0));
       A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', laps: '' });

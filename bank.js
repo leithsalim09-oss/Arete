@@ -101,7 +101,21 @@
   // a question seen in the last two weeks counts for less towards your rating, because you may just remember it
   A.RETRY_W = 0.4;
   A.retryW = (q) => (q && q.lastSeen && Date.now() - q.lastSeen < 14 * 86400000 ? A.RETRY_W : 1);
-  A.markQuestion = (q, userR, score) => { baseMark(q, userR, score); q.lastSeen = Date.now(); q.lastScore = score; q.miss = score < 0.7; };
+  A.markQuestion = (q, userR, score) => {
+    baseMark(q, userR, score); q.lastSeen = Date.now(); q.lastScore = score; q.miss = score < 0.7;
+    q.missN = q.miss ? (q.missN || 0) + 1 : 0; // misses in a row, so the wait grows if you keep missing it
+    q.lap = (A.state.lapN || {})[q.topicId] || 0; // which lap on this topic it was last in
+  };
+  // count finished laps (Normal laps and Ranked weekends) per topic. Call once per lap, before markQuestion.
+  A.lapDone = (topicId) => { const n = A.state.lapN = A.state.lapN || {}; n[topicId] = (n[topicId] || 0) + 1; };
+  // A question you got wrong rests before it comes back: at least MISS_LAPS more laps on that topic go by without it,
+  // and at least MISS_DAYS days pass. Miss it again and the wait grows. Once the wait is over it is pushed to the front.
+  A.MISS_LAPS = [2, 3, 4]; A.MISS_DAYS = [1, 3, 7];
+  A.missDue = (q) => {
+    if (!q.miss) return false;
+    const k = Math.min(A.MISS_LAPS.length, q.missN || 1) - 1, laps = ((A.state.lapN || {})[q.topicId] || 0) - (q.lap == null ? -99 : q.lap);
+    return laps >= A.MISS_LAPS[k] && (!q.lastSeen || Date.now() - q.lastSeen >= A.MISS_DAYS[k] * 86400000);
+  };
 
   A.parseQuestions = (text) => {
     let arr;
