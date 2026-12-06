@@ -151,7 +151,25 @@
     });
     return changed;
   };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); broadSubtopics(st); } return st; };
+  // Dec 2026: the December assessment has only one short Normal distribution question (2.4.1), so long ones
+  // (more than 6 marks) came out of the bank. Once per save: they move to shelvedQuestions, which Qualifying never
+  // serves, so they can be put back after the test. Long questions added later are kept.
+  const NORMAL_LONG = 6;
+  const shelveLongNormal = (st) => {
+    if (st.shelfNormal2412) return false;
+    st.shelfNormal2412 = 1;
+    const maths = (st.subjects || []).find((s) => s.id === 'maths');
+    const t = maths && (maths.topics || []).find((x) => subCode(x.name) === '2.4.1');
+    if (t && st.questions) {
+      const long = st.questions.filter((q) => q.topicId === t.id && A.qMarks(q) > NORMAL_LONG);
+      if (long.length) {
+        st.shelvedQuestions = (st.shelvedQuestions || []).concat(long);
+        st.questions = st.questions.filter((q) => long.indexOf(q) < 0);
+      }
+    }
+    return true;
+  };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); broadSubtopics(st); shelveLongNormal(st); } return st; };
 
   A.load = () => {
     try {
@@ -159,8 +177,8 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
-    const a = splitFiscal(A.state), b = broadSubtopics(A.state);
-    if (a || b) A.save();
+    const a = splitFiscal(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state);
+    if (a || b || c) A.save();
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };

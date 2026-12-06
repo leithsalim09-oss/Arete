@@ -34,3 +34,10 @@ Maths questions now use a few broad sub-topics per topic (see `docs/question-for
 upgrade maps any other sub-topic onto them with `A.broadSubtopic`: keywords in the sub-topic first, then in the
 question text, else the topic's fallback (usually its "Mixed" heading). A sub-topic that names more than one
 group, such as "Product and chain rule", goes to the Mixed heading. Topics without a list are left alone.
+
+### Dec 2026: long Normal distribution questions shelved
+
+The December assessment has one short Normal distribution question, so Normal distribution (2.4.1) questions worth
+more than 6 marks were taken out of the bank. This runs once per save (flag `shelfNormal2412`). The questions move
+to `shelvedQuestions`, which nothing serves, so they can be moved back into `questions` later. Long questions added
+after the upgrade stay in the bank.
