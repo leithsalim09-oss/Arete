@@ -19,6 +19,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 - **ChatGPT briefing**: a paste-in explainer of what Areté is and every format it accepts: `docs/chatgpt-readme.md`.
 - **Qualifying picks**: which questions a lap serves, and how long a question you got wrong rests before it comes back: `docs/qualifying.md`.
 - **Questions**: how to write maths (powers, minus signs, binomials, times) in questions and mark schemes: `docs/question-format.md`.
+- **Exam style**: how real Edexcel 9MA0 pure questions are worded, split into parts and marked, taken from five real papers, so questions Claude writes read like the exam: `docs/exam-style.md`, with question by question notes in `docs/exam-style-papers.md`.
 - **Topics**: every topic with its rating, how sure it is, and when you last did it
 - **Theme**: pick an accent colour and surface tone (bottom right on a laptop, in Settings on a phone)
 

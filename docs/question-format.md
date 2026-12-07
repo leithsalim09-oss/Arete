@@ -1,7 +1,8 @@
 # Writing maths in questions and mark schemes
 
 Questions, parts, options and mark scheme lines are stored as plain text. `A.mathHtml` in `diagrams.js` turns
-that text into clean maths when it is shown. Write the plain form below, never LaTeX or HTML.
+that text into clean maths when it is shown. Write the plain form below, never LaTeX or HTML. For how a Maths exam question should be worded and split into
+parts, see `docs/exam-style.md`.
 
 | Write | Shows as | Notes |
 | --- | --- | --- |
