@@ -9,39 +9,66 @@
      superscripts that never swallow a full stop, real minus signs, a times sign, stacked binomials.
      The full list of conventions is in docs/question-format.md. */
   const BINOM = (n, r) => `<span class="binom" aria-label="${n} choose ${r}"><span>${n}</span><span>${r}</span></span>`;
-  A.mathHtml = (s) => {
-    let t = esc(s);
+  const FRAC = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+  // Greek letters written as words. "sigma notation" is the topic name, so it stays a word.
+  const GREEK = { pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', mu: 'μ', sigma: 'σ', lambda: 'λ', phi: 'φ', Phi: 'Φ', rho: 'ρ', delta: 'δ', Delta: 'Δ' };
+  const L = 'A-Za-z\u0391-\u03C9'; // letters, Greek included
+  // one term of a fraction: 3, 0.5, x, 2x, x^2, 3x^2, e followed by a power already turned into a token
+  const TERM = `(?:\\d{1,3}(?:\\.\\d+)?[${L}]?|[${L}])(?:\\^-?\\d+|\\^[${L}]|\\u0002\\d+\\u0003)?`;
+  const ATOM = `(?:\\([^()]*\\)|${TERM})`;
+  const FRAC_RE = new RegExp(`(^|[^\\w.)/^√\\u0003${L}])(${ATOM})\\/(${ATOM})(?![\\w(/^\\u0002${L}]|\\.\\d)`, 'g');
+  const unwrap = (s) => (/^\(([^()]*)\)$/.test(s) ? s.slice(1, -1) : s);
+  const render = (t, inSup) => {
+    const tok = [];
+    const keep = (h) => '\u0002' + (tok.push(h) - 1) + '\u0003';
+    t = t.replace(/\b([A-Za-z]+)\b(?!\s+notation)/g, (m, w) => GREEK[w] || m);
     // binomial coefficients: C(7,3), 7C3, nCr, (7 choose 3)
-    t = t.replace(/\bC\(\s*(\d+|[a-z])\s*,\s*(\d+|[a-z])\s*\)/g, (m, n, r) => BINOM(n, r))
-      .replace(/\b(\d+|n)C(\d+|r)\b/g, (m, n, r) => BINOM(n, r))
-      .replace(/\(\s*(\d+|n)\s+choose\s+(\d+|r)\s*\)/g, (m, n, r) => BINOM(n, r));
-    // powers: x^(n+1), x^{n+1}, x^-2, x^1.5. A full stop after a power ends the sentence, it is not part of the power.
+    t = t.replace(/\bC\(\s*(\d+|[a-z])\s*,\s*(\d+|[a-z])\s*\)/g, (m, n, r) => keep(BINOM(n, r)))
+      .replace(/\b(\d+|n)C(\d+|r)\b/g, (m, n, r) => keep(BINOM(n, r)))
+      .replace(/\(\s*(\d+|n)\s+choose\s+(\d+|r)\s*\)/g, (m, n, r) => keep(BINOM(n, r)));
     // fractional powers written without brackets: (1 + 2x)^-1/2 is (1 + 2x) to the power -1/2, not (1 + 2x)^-1 over 2.
     // A negative fraction is always a power. A positive one only when it is a proper fraction (x^1/2, x^2/3), because
-    // x^2/2 or x^4/4 in an integral means x squared over 2. Brackets, x^(3/2), are always read as written.
-    t = t.replace(/\^-(\d+)\/(\d+)(?!\d|\.\d)/g, '<sup>-$1/$2</sup>')
-      .replace(/\^(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => (+a < +b ? '<sup>' + a + '/' + b + '</sup>' : m));
-    t = t.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>').replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^(-?[A-Za-z0-9]+(?:\.\d+)?)/g, '<sup>$1</sup>');
+    // x^2/2 or x^4/4 in an integral means x squared over 2.
+    t = t.replace(/\^-(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => keep('<sup>−' + a + '/' + b + '</sup>'))
+      .replace(/\^(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => (+a < +b ? keep('<sup>' + a + '/' + b + '</sup>') : m));
+    // bracketed powers are read as written, with a slash kept flat inside them: x^(n+1), x^{n+1}, x^(3/2)
+    t = t.replace(/\^\(([^()]+)\)|\^\{([^}]+)\}/g, (m, a, b) => keep('<sup>' + render(a || b, true) + '</sup>'));
+    // e^2x and e^-3x are e to the power 2x: exponentials are written that way far more often than e squared times x
+    t = t.replace(/(^|[^\w])e\^(-?\d*(?:\.\d+)?[A-Za-z]?)(?![A-Za-z(])/g, (m, p, e) => (e && e !== '-' ? p + 'e' + keep('<sup>' + render(e, true) + '</sup>') : m));
+    // derivatives stack: dy/dx, d^2y/dx^2, d/dx
+    t = t.replace(/(^|[^\w])d(\^2)?([A-Za-z]?)\/d([A-Za-z])(\^2)?(?![\w])/g, (m, p, n2, y, x, d2) => p + keep(FRAC('d' + (n2 ? '<sup>2</sup>' : '') + y, 'd' + x + (d2 ? '<sup>2</sup>' : ''))));
+    // simple fractions stack: 1/2, x/(x^2 + 1), (x - μ)/σ, 3x^2/2. Years (2008/09), m/s and labels like I/O or A/B stay as written.
+    if (!inSup) {
+      t = t.replace(FRAC_RE, (m, p, a, b) => (/^\d{4}$/.test(a) || (a === 'm' && b === 's') || /^[A-Z]$/.test(a + b.slice(1)) && /^[A-Z]$/.test(b) ? m : p + keep(FRAC(render(unwrap(a)), render(unwrap(b))))));
+    }
+    // other powers: x^2, x^-1, x^1.5, x^n, 2^n. A full stop after a power ends the sentence. x^2y is x squared times y.
+    t = t.replace(/\^(-?\d+(?:\.\d+)?|-?[A-Za-z\u0391-\u03C9])(?![\d])/g, (m, e) => keep('<sup>' + render(e, true) + '</sup>'));
     t = t.replace(/_\(([^)]+)\)/g, '<sub>$1</sub>').replace(/(^|[^A-Za-z])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>').replace(/([A-Za-z])_([0-9]+)/g, '$1<sub>$2</sub>')
       // u_n+1 and u_n-1 with no spaces are the next and previous terms, u with subscript n+1
       .replace(/(^|[^A-Za-z])([A-Za-z])_([a-z])([+-]\d+)(?=[\s=,.;:)]|$)/g, '$1$2<sub>$3$4</sub>')
       // S_n, u_n, a_r: a single letter with a single letter subscript (not a word like total_cost)
-      .replace(/(^|[^A-Za-z])([A-Za-z])_([A-Za-z])(?![A-Za-z])/g, '$1$2<sub>$3</sub>');
+      .replace(/(^|[^A-Za-z])([A-Za-z])_([A-Za-z])(?![A-Za-z])/g, '$1$2<sub>$3</sub>')
+      // S_inf, S_infinity
+      .replace(/([A-Za-z])_inf(?:inity)?\b/g, '$1<sub>∞</sub>');
     t = t.replace(/\bsqrt\(/g, '√(').replace(/\\int\b/g, '∫');
-    t = t.replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠').replace(/\bpi\b/g, 'π').replace(/\btheta\b/g, 'θ').replace(/\balpha\b/g, 'α');
+    t = t.replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠');
     t = t.replace(/\+\/-/g, '±').replace(/-&gt;/g, '→');
     // multiplication: "3 x 4", "3 x (x^2 term)", "x x (...)" and "3 * 4" become ×. The letter x is only a times sign
     // with spaces on both sides, a number, bracket or single letter before it, and a number, bracket or letter after it.
-    t = t.replace(/(\d|\)|<\/sup>|<\/span>|(?:^|[^A-Za-z&;])[A-Za-zθπ]) x (?=[\d(√θπ]|[A-Za-z](?![A-Za-z]))/g, '$1 × ')
+    t = t.replace(/(\d|\)|\u0003|(?:^|[^A-Za-z&;])[A-Za-zθπ]) x (?=[\d(√θπ\u0002]|[A-Za-z](?![A-Za-z]))/g, '$1 × ')
       .replace(/ \* /g, ' × ').replace(/(\d)\*(?=\d)/g, '$1×');
-    // minus signs: a hyphen used as minus becomes −, a hyphen inside a word (supply-side) stays
+    // minus signs: a hyphen used as minus becomes −, a hyphen inside a word (supply-side, x-axis) stays
     t = t.replace(/ - /g, ' − ')
-      .replace(/(^|[\s(\[=,>:])-(?=[\d.(√πθA-Za-z])/g, '$1−')
+      .replace(/(^|[\s(\[=,>:])-(?=[\d.(√\u0002A-Za-z\u0391-\u03C9])/g, '$1−')
       .replace(/\b(\d{4})-(\d{2,4})\b/g, '$1&#8209;$2') // year ranges keep a hyphen
-      .replace(/(\d|\)|<\/sup>)-(?=[\d(A-Za-z√])/g, '$1−')
+      .replace(/(\d|\)|\u0003)-(?=[\d(A-Za-z√\u0002\u0391-\u03C9])/g, '$1−')
+      // 2x-3, (n-1), x-y: a single letter, not part of a word, minus a number, bracket or single letter
+      .replace(/(^|[^A-Za-z&;\u0391-\u03C9])([A-Za-z])-(?=\d|\(|\u0002|[A-Za-z\u0391-\u03C9](?![A-Za-z]))/g, '$1$2−')
       .replace(/&#8209;/g, '-');
+    for (let i = 0; i < 4 && /\u0002/.test(t); i++) t = t.replace(/\u0002(\d+)\u0003/g, (m, i) => tok[+i]);
     return t;
   };
+  A.mathHtml = (s) => render(esc(s));
   // "(2 marks)" at the end of a question or part: the marks are already shown in a badge, so drop the text
   A.stripMarks = (s) => String(s == null ? '' : s).replace(/\s*[([]\s*\d+\s*marks?\s*[)\]]\s*\.?\s*$/i, '');
 

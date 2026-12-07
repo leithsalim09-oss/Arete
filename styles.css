@@ -262,8 +262,14 @@ input, select, textarea { border-radius: 6px; border-width: 1px; }
 .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .qtext { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; white-space: pre-wrap; }
 /* maths from A.mathHtml: powers that do not push lines apart, stacked binomials, tidy numbers */
-.qtext sup, .qpart sup, .opts sup, .point sup, .math sup, .note sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
-.qtext sub, .qpart sub, .opts sub, .point sub, .math sub, .note sub { font-size: 0.68em; line-height: 0; vertical-align: -0.25em; }
+/* everywhere maths can show (questions, mark schemes, the bank list, Brain notes, flashcards) */
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
+sub { font-size: 0.68em; line-height: 0; vertical-align: -0.25em; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.8em; line-height: 1.1; margin: 0 0.12em; text-align: center; }
+.frac > span { padding: 0 0.15em; white-space: nowrap; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding-bottom: 0.08em; }
+.frac > span:last-child { padding-top: 0.08em; }
+.frac sup, .frac sub, .binom sup { line-height: 0; }
 .qpart, .point, .opts { font-variant-numeric: lining-nums; }
 .binom { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.78em; line-height: 1.05; padding: 0 0.42em; margin: 0 0.08em; position: relative; }
 .binom::before, .binom::after { content: ''; position: absolute; top: 0.05em; bottom: 0.05em; width: 0.3em; border: 1.5px solid currentColor; }

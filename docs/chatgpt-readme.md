@@ -188,15 +188,18 @@ Questions, options and mark scheme lines are plain text that the app turns into 
 
 | Write | Shows as |
 | --- | --- |
-| `x^2`, `x^-1`, `x^1.5` | x², x⁻¹, x¹·⁵ |
+| `x^2`, `x^-1`, `x^1.5` | x², x⁻¹, x¹·⁵ (without brackets a power is one number or one letter, so `3x^2y` is 3x²y) |
+| `e^2x` or `e^(2x)` | e²ˣ |
 | `x^(n+1)` or `x^{n+1}` | xⁿ⁺¹ (brackets for anything longer than one number or word) |
-| `D_1`, `x_(n+1)` | D₁, xₙ₊₁ |
+| `D_1`, `x_(n+1)`, `S_n`, `S_inf` | D₁, xₙ₊₁, Sₙ, S∞ |
+| `1/2`, `3x^2/2`, `a/(1 - r)`, `(x - mu)/sigma` | stacked fractions (no spaces round the slash; each side one term or one bracket) |
+| `dy/dx`, `d^2y/dx^2` | stacked derivatives |
 | `C(7,3)`, `7C3`, `(7 choose 3)` | a stacked binomial coefficient |
 | `1 - 2x`, `-280`, `(-2)^3` | real minus signs |
 | `3 x 4`, `3 * 4` | 3 × 4 (a spaced x between numbers, brackets or single letters is times; `2x` is always the variable) |
 | `sqrt(x)` | √(x) |
 | `<=`, `>=`, `!=`, `+/-`, `->` | ≤ ≥ ≠ ± → |
-| `pi`, `theta`, `alpha` | π θ α |
+| `pi`, `theta`, `alpha`, `mu`, `sigma`, `lambda`, `Phi` | π θ α μ σ λ Φ |
 
 Keep mark scheme lines short and in the same plain maths, like `["M1","C(7,3)(-2)^3"]`, `["A1","-280"]`.
 

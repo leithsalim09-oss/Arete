@@ -24,24 +24,29 @@
   const allTags = () => { const c = {}; notes().forEach((n) => tagsOf(n).forEach((t) => { c[t] = (c[t] || 0) + 1; })); return Object.keys(c).sort().map((t) => [t, c[t]]); };
   A.brain = { notes, byId, byTitle, linksOf, tagsOf, backlinksOf, allTags };
 
-  /* ---------- Markdown to safe HTML ---------- */
+  /* ---------- Markdown to safe HTML ----------
+     Maths: $x^2 + 1$ anywhere is drawn by A.mathHtml, and in a note tagged #maths all plain text is (see docs/question-format.md). */
+  let mathsNote = false;
+  const mathOf = (s) => (A.mathHtml ? A.mathHtml(s) : esc(s));
   const inline = (raw) => {
     const tok = [];
     const keep = (html) => { tok.push(html); return '\u0001' + (tok.length - 1) + '\u0001'; };
     let t = String(raw);
     t = t.replace(/`([^`\n]+)`/g, (m, c) => keep('<code>' + esc(c) + '</code>'));
+    t = t.replace(/\$(?!\s)([^$\n]*[^$\s])\$/g, (m, c) => keep('<span class="mth">' + mathOf(c) + '</span>'));
     t = t.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (m, target, alias) => {
       const hit = byTitle(target), label = esc((alias || target).trim());
       return keep(hit ? '<a class="wl" href="#/brain/' + hit.id + '">' + label + '</a>' : '<a class="wl un" href="#/brain" data-act="bnMake" data-title="' + esc(target.trim()) + '" title="Not written yet. Tap to create it">' + label + '</a>');
     });
     t = t.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, url) => keep('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>'));
     t = t.replace(/(^|[\s(])#([A-Za-z][\w/-]*)/g, (m, pre, tag) => pre + keep('<a class="tg" href="#/brain" data-act="bnTag" data-tag="' + esc(tag.toLowerCase()) + '">#' + esc(tag) + '</a>'));
-    t = esc(t);
+    t = mathsNote ? mathOf(t) : esc(t);
     t = t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>').replace(/~~([^~\n]+)~~/g, '<s>$1</s>');
     return t.replace(/\u0001(\d+)\u0001/g, (m, i) => tok[+i]);
   };
 
   const md = (src) => {
+    mathsNote = /(^|\s)#maths\b/i.test(stripCode(src));
     const lines = String(src || '').replace(/\r/g, '').split('\n');
     let html = '', i = 0, para = [];
     const flush = () => { if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } };
