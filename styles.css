@@ -357,3 +357,17 @@ tr.drow { cursor: pointer; } tr.drow:hover td { background: rgba(255, 255, 255, 
 .fc-fore { display: flex; gap: 8px; align-items: flex-end; min-height: 110px; }
 .fc-fore > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
 .fc-fore i { display: block; width: 100%; max-width: 34px; min-height: 2px; border-radius: 3px; background: var(--up); }
+
+/* topic papers (papers.js): laid out like a printed exam paper */
+.ppr-bar { position: sticky; top: 8px; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); backdrop-filter: blur(8px); }
+.ppr-head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 18px; border-bottom: 1px solid var(--line2); }
+.ppr-title { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+.ppr-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--muted); } .ppr-meta b { color: var(--text); font-weight: 600; font-variant-numeric: lining-nums; }
+.ppr-rules { margin: 0; padding-left: 20px; color: var(--soft); font-size: 15px; line-height: 1.6; }
+.ppr-q { display: flex; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); }
+.ppr-qn { flex: 0 0 34px; font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--accent); }
+.ppr-qt { font-size: 18px; line-height: 1.55; white-space: pre-wrap; font-variant-numeric: lining-nums; }
+.ppr-part { display: flex; gap: 10px; align-items: baseline; font-size: 17px; line-height: 1.5; padding-left: 4px; font-variant-numeric: lining-nums; } .ppr-part b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+.ppr-m { float: right; margin-left: 12px; font-family: var(--mono); font-size: 14px; color: var(--muted); white-space: nowrap; } .ppr-part .ppr-m { float: none; }
+.ppr-tot { align-self: flex-end; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.ppr-end { text-align: center; padding-top: 18px; border-top: 1px solid var(--line2); font-size: 12px; letter-spacing: 0.12em; }
