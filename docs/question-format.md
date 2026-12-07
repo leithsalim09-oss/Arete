@@ -57,7 +57,8 @@ or names more than one rule. A detailed sub-topic that was mapped is kept as the
 
 | Topic | Sub-topics |
 | --- | --- |
-| 1.4.0 Binomial expansion | Expansions and coefficients, Finding unknowns, Fractional and negative powers, Approximations |
+| 1.4.0 Binomial expansion | Expansions and coefficients, Finding unknowns, Approximations (Year 1 only: n a positive whole number) |
+| 1.4.6 Binomial expansion, rational n | Expanding with rational n, Validity, Approximations, Finding unknowns, With partial fractions (Year 2: negative and fractional n) |
 | 1.4.1 Sequences | nth term, Recurrence relations, Increasing, decreasing and periodic |
 | 1.4.2 Sigma notation | Evaluating sums, Writing in sigma notation, Sigma with AP and GP |
 | 1.4.3 Arithmetic series | nth term, Sum of terms, Problems in context, Proving the sum formula |

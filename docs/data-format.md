@@ -20,6 +20,18 @@ Saves from before December 2026 have no `papers` key, and the code reads it as e
 
 ## Upgrades
 
+### Dec 2026: Year 2 binomial expansion is its own topic
+
+Year 2 binomial (any rational n: negative and fractional powers, the |x| validity condition, partial fractions then
+expanding) used to share 1.4.0 with Year 1, so a 1.4.0 lap was mostly Year 1. `splitBinomial` in `store.js` adds
+`1.4.6 Binomial expansion, rational n` (id `m-1-4-6-binomial-expansion-rational-n`) after the other 1.4 topics. Its
+rating starts fresh. Once (flag `binSplit1`), 1.4.0 questions filed under "Fractional and negative powers", or whose
+text matches `A.isYear2Binomial` (a negative or fractional power, a root or reciprocal of a bracket in x, a validity
+condition, partial fractions), move to 1.4.6, and so do matching 1.4.0 cards. Once (flag `binSeed1`), the built-in
+Year 2 questions in `seeds.js` (`A.SEEDS.binomial2`, 7 Skill and 5 Exam style) are added, skipping any whose text is
+already in the bank. 1.4.0 keeps its id, name and rating and is Year 1 only. A question imported to 1.4.0 that reads
+as Year 2 is filed under 1.4.6 instead.
+
 ### Dec 2026: Skill or Exam style
 
 Every question now has `style`, `"skill"` or `"exam"`. Once (flag `styleTag1`), questions and shelved questions
