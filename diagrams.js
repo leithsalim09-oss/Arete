@@ -15,8 +15,10 @@
   const L = 'A-Za-z\u0391-\u03C9'; // letters, Greek included
   // one term of a fraction: 3, 0.5, x, 2x, x^2, 3x^2, e followed by a power already turned into a token
   const TERM = `(?:\\d{1,3}(?:\\.\\d+)?[${L}]?|[${L}])(?:\\^-?\\d+|\\^[${L}]|\\u0002\\d+\\u0003)?`;
-  const ATOM = `(?:\\([^()]*\\)|${TERM})`;
-  const FRAC_RE = new RegExp(`(^|[^\\w.)/^√\\u0003${L}])(${ATOM})\\/(${ATOM})(?![\\w(/^\\u0002${L}]|\\.\\d)`, 'g');
+  // a function of one term: sin x, cos 2x, sin^2 x, ln(x), tan(3x)
+  const FN = `(?:sin|cos|tan|sec|cosec|cot|ln|log)(?:\\^-?\\d+)? ?(?:\\d*[${L}](?![${L}])|\\([^()]*\\))`;
+  const ATOM = `(?:${FN}|sqrt\\([^()]*\\)|\\([^()]*\\)|${TERM})`;
+  const FRAC_RE = new RegExp(`(^|[^\\w.)/^√\\u0003${L}])(${ATOM}) ?\\/ ?(${ATOM})(?![\\w(/^\\u0002${L}]|\\.\\d)`, 'g');
   const unwrap = (s) => (/^\(([^()]*)\)$/.test(s) ? s.slice(1, -1) : s);
   const render = (t, inSup) => {
     const tok = [];
@@ -37,6 +39,8 @@
     t = t.replace(/(^|[^\w])e\^(-?\d*(?:\.\d+)?[A-Za-z]?)(?![A-Za-z(])/g, (m, p, e) => (e && e !== '-' ? p + 'e' + keep('<sup>' + render(e, true) + '</sup>') : m));
     // derivatives stack: dy/dx, d^2y/dx^2, d/dx
     t = t.replace(/(^|[^\w])d(\^2)?([A-Za-z]?)\/d([A-Za-z])(\^2)?(?![\w])/g, (m, p, n2, y, x, d2) => p + keep(FRAC('d' + (n2 ? '<sup>2</sup>' : '') + y, 'd' + x + (d2 ? '<sup>2</sup>' : ''))));
+    // spaces just inside brackets are dropped: ln( sin x ) is ln(sin x)
+    t = t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
     // simple fractions stack: 1/2, x/(x^2 + 1), (x - μ)/σ, 3x^2/2. Years (2008/09), m/s and labels like I/O or A/B stay as written.
     if (!inSup) {
       t = t.replace(FRAC_RE, (m, p, a, b) => (/^\d{4}$/.test(a) || (a === 'm' && b === 's') || /^[A-Z]$/.test(a + b.slice(1)) && /^[A-Z]$/.test(b) ? m : p + keep(FRAC(render(unwrap(a)), render(unwrap(b))))));
@@ -70,7 +74,8 @@
   };
   A.mathHtml = (s) => render(esc(s));
   // "(2 marks)" at the end of a question or part: the marks are already shown in a badge, so drop the text
-  A.stripMarks = (s) => String(s == null ? '' : s).replace(/\s*[([]\s*\d+\s*marks?\s*[)\]]\s*\.?\s*$/i, '');
+  // and a bare "(6)" after the end of a sentence, or "[6]" anywhere at the end, as on exam papers
+  A.stripMarks = (s) => String(s == null ? '' : s).replace(/\s*[([]\s*\d+\s*marks?\s*[)\]]\s*\.?\s*$/i, '').replace(/([.?!])\s*[([]\d{1,2}[)\]]\s*$/, '$1').replace(/\s+\[\d{1,2}\]\s*$/, '');
 
   /* ---------- sanitise an SVG that Claude wrote by hand ---------- */
   const cleanSvg = (s) => String(s || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
