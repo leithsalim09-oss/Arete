@@ -8,8 +8,9 @@ that text into clean maths when it is shown. Write the plain form below, never L
 | `x^2`, `x^-1`, `x^1.5`, `x^n` | x², x⁻¹, x¹·⁵, xⁿ | A full stop straight after a power ends the sentence. `x^3.` shows x³ then a full stop. Without brackets a power is one number or one letter, so `3x^2y` is 3x²y and `x^2y^3` is x²y³. |
 | `e^2x`, `e^-3x` | e²ˣ, e⁻³ˣ | After a lone `e` the power takes a number and a letter, because that is how exponentials are usually written. Brackets, `e^(2x)`, are still clearest. |
 | `x^(n+1)` or `x^{n+1}` | xⁿ⁺¹ | Brackets for anything longer than one number or word. |
+| `ln( sin x )` | ln(sin x) | Spaces just inside brackets are dropped. |
 | `(1 + 2x)^(-1/2)`, `x^(3/2)` | fractional powers | Prefer brackets. Without them, `^-1/2` and proper fractions like `^1/2` or `^2/3` still read as powers, but `x^3/2` reads as x³ over 2, as in an integral. A slash inside a power stays flat. |
-| `1/2`, `3x^2/2`, `a/(1 - r)`, `(x - mu)/sigma`, `x/(x^2 + 1)` | stacked fractions | Each side of the slash is one number, one term like `3x^2`, or one pair of brackets (which are dropped when stacked). Write the slash with no spaces. `f(x)/g(x)`, `sqrt(x)/2`, years (`2008/09`), `m/s` and capital pairs like `I/O` or `AD/AS` stay as written. |
+| `1/2`, `3x^2/2`, `a/(1 - r)`, `(x - mu)/sigma`, `x/(x^2 + 1)` | stacked fractions | Each side of the slash is one number, one term like `3x^2`, a function of one term (`sin x`, `cos 2x`, `sin^2 x`, `ln(x)`, `sqrt(x)`) or one pair of brackets (which are dropped when stacked). A space either side of the slash is fine: `ln(sin x / (1 + cos x))` and `1/sin x` both stack. `f(x)/g(x)`, years (`2008/09`), `m/s` and capital pairs like `I/O` or `AD/AS` stay as written. |
 | `dy/dx`, `d^2y/dx^2`, `d/dx`, `du/dx` | stacked derivatives | |
 | `D_1`, `x_(n+1)`, `S_n`, `u_n+1`, `S_inf` | D₁, xₙ₊₁, Sₙ, uₙ₊₁, S∞ | Subscripts. A single letter after `_` is a subscript, and `u_n+1` with no spaces is u sub n+1. |
 | `C(7,3)`, `7C3`, `nCr`, `(7 choose 3)` | a stacked binomial in brackets | Arguments must be a number or one letter. |
@@ -27,8 +28,8 @@ maths, and in a note tagged `#maths` all the plain text is (code in backticks is
 
 ## Marks
 
-Do not write "(4 marks)" or "[4]" at the end of a question or part. The app adds up the mark scheme and shows the
-marks in a badge. Text like that is removed on import, and hidden when older questions are shown.
+Do not write "(4 marks)", "(4)" or "[4]" at the end of a question or part. The app adds up the mark scheme and shows the
+marks in a badge. Text like that is removed on import, and hidden when older questions are shown (a bare "(4)" only after a full stop or question mark, so `f(6)` is safe).
 
 ## Mark scheme lines
 
