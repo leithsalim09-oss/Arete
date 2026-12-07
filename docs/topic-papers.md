@@ -47,7 +47,7 @@ After "Finished" the mark scheme is shown question by question, with the same ti
 
 ## Writing questions that suit papers
 
-A real paper's questions are mostly multi-part and worth 5 to 12 marks. For Maths, send `exam` questions with
+A real paper's questions are mostly multi-part and worth 4 to 10 marks. For Maths, follow `docs/exam-style.md` (how real Edexcel questions are worded and built, from five real papers) and send `exam` questions with
 `parts`, an Edexcel style scheme (M1, A1, B1, dM1, ft) and a broad `subtopic` from `docs/question-format.md`. Put where a
 question is modelled on, such as `"source":"2022 P1 Q4"`, in `source` (40 characters at most) so papers can be filtered
 by it.
