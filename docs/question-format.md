@@ -11,16 +11,31 @@ parts, see `docs/exam-style.md`. Every question also says whether it is a Skill 
 | `e^2x`, `e^-3x` | e²ˣ, e⁻³ˣ | After a lone `e` the power takes a number and a letter, because that is how exponentials are usually written. Brackets, `e^(2x)`, are still clearest. |
 | `x^(n+1)` or `x^{n+1}` | xⁿ⁺¹ | Brackets for anything longer than one number or word. |
 | `ln( sin x )` | ln(sin x) | Spaces just inside brackets are dropped. |
-| `(1 + 2x)^(-1/2)`, `x^(3/2)` | fractional powers | Prefer brackets. Without them, `^-1/2` and proper fractions like `^1/2` or `^2/3` still read as powers, but `x^3/2` reads as x³ over 2, as in an integral. A slash inside a power stays flat. |
-| `1/2`, `3x^2/2`, `a/(1 - r)`, `(x - mu)/sigma`, `x/(x^2 + 1)` | stacked fractions | Each side of the slash is one number, one term like `3x^2`, a function of one term (`sin x`, `cos 2x`, `sin^2 x`, `ln(x)`, `sqrt(x)`) or one pair of brackets (which are dropped when stacked). A space either side of the slash is fine: `ln(sin x / (1 + cos x))` and `1/sin x` both stack. `f(x)/g(x)`, years (`2008/09`), `m/s` and capital pairs like `I/O` or `AD/AS` stay as written. |
+| `(1 + 2x)^(-1/2)`, `x^(3/2)` | fractional powers | Prefer brackets. Without them, `^-1/2` and proper fractions in lowest terms like `^1/2`, `^2/3` or `^3/4` still read as powers, but `x^3/2` and `x^2/4` read as x³ over 2 and x² over 4, as in an integral or `ln(x^2/4)`. A slash inside a power stays flat. |
+| `1/2`, `3x^2/2`, `a/(1 - r)`, `(x - mu)/sigma`, `x/(x^2 + 1)`, `1/(sqrt(x)(1 + sqrt(x)))`, `n(n + 1)(2n + 1)/6`, `dx/sqrt(x)` | stacked fractions | Each side of the slash is one number, one term like `3x^2`, a function of one term (`sin x`, `cos 2x`, `sin^2 x`, `ln(x)`, `sqrt(x)`), a differential like `dx`, or brackets, which may hold more brackets (up to five deep) and may have a number or letter in front and a power after: `2(x + 1)`, `n(n + 1)(2n + 1)`, `((2x - 3)(x + 2)^2)`. One outer pair of brackets is dropped when stacked, so always bracket a whole numerator or denominator: `1/(2 sqrt(x))`, not `1/2 sqrt(x)`. A space either side of the slash is fine: `ln(sin x / (1 + cos x))` and `1/sin x` both stack. `f(x)/g(x)` stacks too. Years (`2008/09`), `m/s` and capital pairs like `I/O` or `AD/AS` stay as written. Brackets around a stacked fraction, `ln(3/2)` or `[x^3/3 - 2x]`, grow to its height. A fraction is never split across lines. |
 | `dy/dx`, `d^2y/dx^2`, `d/dx`, `du/dx` | stacked derivatives | |
 | `D_1`, `x_(n+1)`, `S_n`, `u_n+1`, `S_inf` | D₁, xₙ₊₁, Sₙ, uₙ₊₁, S∞ | Subscripts. A single letter after `_` is a subscript, and `u_n+1` with no spaces is u sub n+1. |
 | `C(7,3)`, `7C3`, `nCr`, `(7 choose 3)` | a stacked binomial in brackets | Arguments must be a number or one letter. |
 | `1 - 2x`, `2x-3`, `(n-1)d`, `-280`, `(-2)^3`, `x^-1` | real minus signs (−) | A hyphen inside a word (supply-side, x-axis, alpha-beta) and year ranges (2008-09) stay as hyphens. |
 | `3 x 4`, `3 x (x^3 term)`, `3 * 4` | 3 × 4 | The letter x is a times sign only with a space either side and a number, bracket or single letter before it. `2x` is always the variable. |
-| `sqrt(x)` | √(x) | |
+| `sqrt(x)`, `sqrt(x^2 + 1)`, `√(x)`, `√3` | a root with a bar over everything inside | The brackets become the bar, so write `sqrt(1 - x^2)`, not `sqrt 1 - x^2`. Roots can sit inside fractions and fractions inside roots. |
+| `the integral from 1 to 4 of 1/(sqrt(x)(1 + sqrt(x))) dx`, `int_0^1 x e^(2x) dx`, `int_0^(pi/2) sin x dx` | ∫ with the limits beside it | "the integral from a to b of" becomes the sign itself, so the sentence reads "show that ∫…dx = …". Each limit is one word with no spaces (`-1`, `pi/2`, `e^2`) or `ln` and a word (`ln 2`). `\int` or `∫` alone is an indefinite integral. "Find the integral of …" without limits stays as words. |
+| `[x^3/3 - 2x] from 0 to 3`, `[2 ln(1 + u)] from 1 to 2` | the bracket with the limits on its right | |
+| `the sum from r = 1 to 20 of (3r - 1)`, `sum_(r=1)^n r^2` | Σ with the limits above and below | |
+| `log_2 8`, `log_a x` | log₂ 8, logₐ x | |
 | `<=`, `>=`, `!=`, `+/-`, `->` | ≤ ≥ ≠ ± → | |
-| `pi`, `theta`, `alpha`, `beta`, `mu`, `sigma`, `lambda`, `rho`, `phi`, `Phi`, `delta`, `Delta` | π θ α β μ σ λ ρ φ Φ δ Δ | Whole words only. "sigma notation" stays a word. |
+| `pi`, `theta`, `alpha`, `beta`, `mu`, `sigma`, `lambda`, `rho`, `phi`, `Phi`, `delta`, `Delta` | π θ α β μ σ λ ρ φ Φ δ Δ | Whole runs of letters only, with a number in front allowed: `2theta` and `2pi` work, `thetas` does not. "sigma notation" stays a word. |
+
+## Font
+
+Question text, parts and mark scheme lines use STIX Two Text, a book serif made for maths, so `1` and `l` (as in `ln`)
+never look alike. The display serif stays for headings only.
+
+## Checking a change
+
+Load `index.html` from disk in Playwright, set `#app` to the Ranked marking card markup (or call `A.qBody` and
+`A.qSchemeRows`), and screenshot a batch of real expressions at desktop and phone widths before and after. Check the
+integral, root, partial fraction, sum and vector cases, not only the one that was reported.
 
 ## Where maths is drawn
 
