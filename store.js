@@ -32,6 +32,45 @@
     (st.cards || []).forEach((c) => { if (c.topicId === OLD_FISCAL && isSupply([c.front, c.back, c.deck].concat(c.tags || []))) c.topicId = SUPPLY; });
     return true;
   };
+  // Dec 2026: Year 2 binomial expansion (any rational n: negative and fractional powers, validity, partial fractions)
+  // was filed under 1.4.0 with Year 1, so a 1.4.0 lap was almost all Year 1. It is now its own topic, 1.4.6, with its
+  // own rating (starting fresh). Once, 1.4.0 questions and cards that are clearly Year 2 move to it, and the built-in
+  // Year 2 questions (A.SEEDS in seeds.js) are added. 1.4.0 keeps its id, name and rating. See docs/data-format.md.
+  const BIN1 = 'm-1-4-0-binomial-expansion', BIN2 = 'm-1-4-6-binomial-expansion-rational-n', BIN2_NAME = '1.4.6 Binomial expansion, rational n';
+  // a negative or fractional power, a root or reciprocal of a bracket with x in it, a validity condition, or partial fractions
+  const YEAR2_RE = /\^ ?\(? ?-|\^ ?\(? ?\d+ ?\/ ?\d|sqrt ?\([^)]*x|cube root|\d ?\/ ?\(\d* ?[+-]? ?\d*x|\bvalid|\|x\| ?<|partial fraction|rational (power|index|n|value)|any rational|(negative|fractional) (power|index|indices|integer power)|non-integer/i;
+  A.isYear2Binomial = (parts) => YEAR2_RE.test(parts.filter(Boolean).join(' '));
+  const splitBinomial = (st) => {
+    const maths = (st.subjects || []).find((s) => s.id === 'maths');
+    if (!maths || !maths.topics || !maths.topics.some((t) => t.id === BIN1)) return false;
+    let changed = false;
+    if (!maths.topics.some((t) => t.id === BIN2)) {
+      // after the last 1.4.x topic, so it sits with Sequences and series
+      let at = -1; maths.topics.forEach((t, i) => { if (/^1\.4\./.test(t.name)) at = i; });
+      const g = maths.topics.find((t) => t.id === BIN1).group || 'Sequences and series';
+      maths.topics.splice(at + 1, 0, { id: BIN2, name: BIN2_NAME, group: g });
+      changed = true;
+    }
+    if (!st.binSplit1) {
+      st.binSplit1 = 1; changed = true;
+      (st.questions || []).concat(st.shelvedQuestions || []).forEach((q) => {
+        if (q.topicId !== BIN1) return;
+        if (q.subtopic === 'Fractional and negative powers' || A.isYear2Binomial([q.q, q.explanation, q.detail].concat((q.parts || []).map((p) => p.q)))) q.topicId = BIN2;
+      });
+      (st.cards || []).forEach((c) => { if (c.topicId === BIN1 && A.isYear2Binomial([c.front, c.back])) c.topicId = BIN2; });
+    }
+    // the built-in Year 2 questions, once, skipping any whose text is already in the bank
+    if (!st.binSeed1 && A.SEEDS && A.buildQuestion) {
+      st.binSeed1 = 1; changed = true;
+      const prev = A.state; A.state = st;
+      try {
+        const have = {}; (st.questions || []).forEach((q) => { have[String(q.q).trim()] = 1; });
+        const add = (A.SEEDS.binomial2 || []).map((it) => A.buildQuestion(it)).filter((q) => q && typeof q === 'object' && q.topicId === BIN2 && !have[q.q.trim()]);
+        st.questions = (st.questions || []).concat(add);
+      } finally { A.state = prev; }
+    }
+    return changed;
+  };
   // Dec 2026: Maths sub-topics are a few broad names per topic, so picking one in Qualifying gives a useful set.
   // Older questions often had a sub-topic named after the question itself ("Chain rule on sin(ln x)"). Those are
   // mapped onto the broad names by keyword: the sub-topic first, then the question text, else the topic's fallback.
@@ -40,11 +79,17 @@
   const CTX = /context|model|salary|wage|pay rise|saving|invest|loan|ladder|stack|rows? of|seats|£|\bmetres?\b|\bkm\b|population|athlete|runner|training/;
   const PROOF = /\bprove|\bproof|derive|derivation|show that the sum/;
   A.SUBTOPICS = {
+    // 1.4.0 is Year 1 only (positive whole n). Rational and negative n (Year 2) is its own topic, 1.4.6.
     '1.4.0': { fallback: 'Expansions and coefficients', groups: [
       ['Approximations', /approximat|estimat|\b\d\.\d{2,}\b/],
-      ['Fractional and negative powers', /fraction|negative|rational|valid|\^\(?-|\^\(?\d+\/|sqrt|non-integer/],
       ['Finding unknowns', /unknown|find (the value of |the values of )?(a|b|k|n|p|q)\b|given that the coefficient|find the constant/],
       ['Expansions and coefficients', /coefficient|term|expan|pascal|choose|ncr/]] },
+    '1.4.6': { fallback: 'Expanding with rational n', groups: [
+      ['With partial fractions', /partial fraction/],
+      ['Approximations', /approximat|estimat|\b\d\.\d{2,}\b/],
+      ['Finding unknowns', /unknown|find (the value of |the values of )?(a|b|k|n|p|q)\b|given that the coefficient|find the constant/],
+      ['Validity', /valid|\|x\||range of values of x/],
+      ['Expanding with rational n', /coefficient|term|expan|fraction|negative|rational/]] },
     '1.4.1': { fallback: 'nth term', groups: [
       ['Increasing, decreasing and periodic', /increas|decreas|periodic|period\b|order \d|monoton|converg|diverg|oscillat|limit/],
       ['Recurrence relations', /recurren|_\(?n ?\+ ?1|iterat|defined by/],
@@ -178,7 +223,7 @@
     (st.questions || []).concat(st.shelvedQuestions || []).forEach((q) => { if (q.style !== 'exam' && q.style !== 'skill') q.style = A.guessStyle(q); });
     return true;
   };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); } return st; };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); } return st; };
 
   A.load = () => {
     try {
@@ -186,8 +231,8 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
-    const a = splitFiscal(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state);
-    if (a || b || c || d) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state);
+    if (a || b || c || d || e) A.save();
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };

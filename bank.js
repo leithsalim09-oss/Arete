@@ -78,8 +78,12 @@
     if (!text) return 'missing "q"';
     const sub = A.findSubject(it.subject);
     if (!sub) return 'subject "' + it.subject + '" not found';
-    const tp = A.findTopicIn(sub, it.topic);
+    let tp = A.findTopicIn(sub, it.topic);
     if (!tp) return 'topic "' + it.topic + '" not found in ' + sub.name;
+    // Year 2 binomial (rational n) sent to 1.4.0 goes to its own topic, 1.4.6, when this save has it
+    if (tp.id === 'm-1-4-0-binomial-expansion' && A.isYear2Binomial && A.isYear2Binomial([text, it.explanation, it.subtopic].concat((it.parts || []).map((p) => p && p.q)))) {
+      const y2 = sub.topics.find((t) => t.id === 'm-1-4-6-binomial-expansion-rational-n'); if (y2) tp = y2;
+    }
     const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: (sub.id === 'maths' ? A.broadSubtopic(tp.name, it.subtopic, text, it.explanation, A.schemeText(it)) : String(it.subtopic || '').trim()).slice(0, 80), type, q: A.stripMarks(text), explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
     if (sub.id === 'maths') { const dt = A.subDetail(q.subtopic, it.detail || it.subtopic); if (dt) q.detail = dt; }
     const d = it.difficulty;

@@ -51,7 +51,7 @@
     ['Proof', ['1.1.0 Methods of proof']],
     ['Algebra and functions', ['1.2.0 Indices', '1.2.1 Surds', '1.2.2 Quadratics', '1.2.3 Simultaneous equations', '1.2.4 Inequalities', '1.2.5 Polynomials', '1.2.6 Graphs of functions', '1.2.7 Composite and inverse functions', '1.2.8 Transformations', '1.2.9 Partial fractions', '1.2.10 Functions in modelling']],
     ['Coordinate geometry', ['1.3.0 Straight lines', '1.3.1 Circles', '1.3.2 Parametric equations', '1.3.3 Parametric modelling']],
-    ['Sequences and series', ['1.4.0 Binomial expansion', '1.4.1 Sequences', '1.4.2 Sigma notation', '1.4.3 Arithmetic series', '1.4.4 Geometric series', '1.4.5 Sequences in modelling']],
+    ['Sequences and series', ['1.4.0 Binomial expansion', '1.4.1 Sequences', '1.4.2 Sigma notation', '1.4.3 Arithmetic series', '1.4.4 Geometric series', '1.4.5 Sequences in modelling', '1.4.6 Binomial expansion, rational n']],
     ['Trigonometry', ['1.5.0 Sine and cosine rules, radians', '1.5.1 Small-angle approximations', '1.5.2 Trig graphs and exact values', '1.5.3 Reciprocal and inverse trig', '1.5.4 Identities', '1.5.5 Addition, double angle, harmonic form', '1.5.6 Solving trig equations', '1.5.7 Trig proofs', '1.5.8 Trig in context']],
     ['Exponentials and logarithms', ['1.6.0 Exponential functions', '1.6.1 Exponential model', '1.6.2 Logarithms', '1.6.3 Laws of logs', '1.6.4 Exponential equations', '1.6.5 Log graphs', '1.6.6 Growth and decay']],
     ['Differentiation', ['1.7.0 First principles, second derivative', '1.7.1 Standard functions', '1.7.2 Applications', '1.7.3 Chain, product, quotient', '1.7.4 Implicit and parametric', '1.7.5 Constructing differential equations']],
