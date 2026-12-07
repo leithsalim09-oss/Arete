@@ -20,8 +20,8 @@
   const ATOM = `(?:${FN}|sqrt\\([^()]*\\)|\\([^()]*\\)|${TERM})`;
   const FRAC_RE = new RegExp(`(^|[^\\w.)/^√\\u0003${L}])(${ATOM}) ?\\/ ?(${ATOM})(?![\\w(/^\\u0002${L}]|\\.\\d)`, 'g');
   const unwrap = (s) => (/^\(([^()]*)\)$/.test(s) ? s.slice(1, -1) : s);
-  const render = (t, inSup) => {
-    const tok = [];
+  // tok is shared with the inner calls for fraction sides, so a power already set aside on one side (e^(2x)) is put back
+  const render = (t, inSup, tok = []) => {
     const keep = (h) => '\u0002' + (tok.push(h) - 1) + '\u0003';
     t = t.replace(/\b([A-Za-z]+)\b(?!\s+notation)/g, (m, w) => GREEK[w] || m);
     // binomial coefficients: C(7,3), 7C3, nCr, (7 choose 3)
@@ -43,7 +43,7 @@
     t = t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
     // simple fractions stack: 1/2, x/(x^2 + 1), (x - μ)/σ, 3x^2/2. Years (2008/09), m/s and labels like I/O or A/B stay as written.
     if (!inSup) {
-      t = t.replace(FRAC_RE, (m, p, a, b) => (/^\d{4}$/.test(a) || (a === 'm' && b === 's') || /^[A-Z]$/.test(a + b.slice(1)) && /^[A-Z]$/.test(b) ? m : p + keep(FRAC(render(unwrap(a)), render(unwrap(b))))));
+      t = t.replace(FRAC_RE, (m, p, a, b) => (/^\d{4}$/.test(a) || (a === 'm' && b === 's') || /^[A-Z]$/.test(a) && /^[A-Z]$/.test(b) ? m : p + keep(FRAC(render(unwrap(a), false, tok), render(unwrap(b), false, tok)))));
     }
     // other powers: x^2, x^-1, x^1.5, x^n, 2^n. A full stop after a power ends the sentence. x^2y is x squared times y.
     t = t.replace(/\^(-?\d+(?:\.\d+)?|-?[A-Za-z\u0391-\u03C9])(?![\d])/g, (m, e) => keep('<sup>' + render(e, true) + '</sup>'));
@@ -69,7 +69,7 @@
       // 2x-3, (n-1), x-y: a single letter, not part of a word, minus a number, bracket or single letter
       .replace(/(^|[^A-Za-z&;\u0391-\u03C9])([A-Za-z])-(?=\d|\(|\u0002|[A-Za-z\u0391-\u03C9](?![A-Za-z]))/g, '$1$2−')
       .replace(/&#8209;/g, '-');
-    for (let i = 0; i < 4 && /\u0002/.test(t); i++) t = t.replace(/\u0002(\d+)\u0003/g, (m, i) => tok[+i]);
+    for (let i = 0; i < 4 && /\u0002/.test(t); i++) t = t.replace(/\u0002(\d+)\u0003/g, (m, i) => (tok[+i] != null ? tok[+i] : ''));
     return t;
   };
   A.mathHtml = (s) => render(esc(s));
