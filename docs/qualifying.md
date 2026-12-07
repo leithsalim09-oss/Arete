@@ -1,6 +1,11 @@
 # Qualifying: which questions a lap serves
 
-Normal laps and Ranked weekends pick from the question bank for the chosen topic, sub-topic and format. Each question is either ready or resting.
+Qualifying is Ranked weekends only. Normal laps (and their Retry missed and Quali cards options) were removed in
+December 2026, because Topic papers are the exam-like practice and Ranked is the race. Old Normal laps stay saved in
+`state.qualis` and their result pages still open, but no new ones start. Card sprints are on the Cards page.
+
+A Ranked weekend picks from the question bank for the chosen topic, sub-topic and format (Exam questions or Multiple
+choice). Each question is either ready or resting.
 
 Which style of question a lap serves, Skill or Exam style, depends on the topic rating. See `docs/question-styles.md`.
 
@@ -16,16 +21,12 @@ Which style of question a lap serves, Skill or Exam style, depends on the topic 
 | 2 | 3 | 3 days |
 | 3 or more | 4 | 7 days |
 
-  A lap means a finished Normal lap or Ranked weekend on that topic. Once the rest is over, the question is pushed near the front of the next lap, even if the normal "Repeat after" time has not passed, so it does come back. Getting it right resets the count, and from then on it rests like any right answer.
+  A lap means a finished Ranked weekend or Topic paper on that topic (old Normal laps counted too). Once the rest is over, the question is pushed near the front of the next lap, even if the normal "Repeat after" time has not passed, so it does come back. Getting it right resets the count, and from then on it rests like any right answer.
 
 ## When the bank is thin
 
 If there are not enough ready questions to fill the lap, resting ones fill the gaps: right answers first, longest rested first, and wrong answers that are still resting last. So a wrong answer only comes back early when there is nothing else to serve.
 
-## Retry missed
-
-The **Retry missed** option on the Qualifying page serves only questions you got wrong. It is your choice, so resting ones are allowed, but ready ones still come first.
-
 ## Saved fields
 
-On each question: `lastSeen` (time answered), `lastScore`, `miss` (true when under 70%), `missN` (misses in a row) and `lap` (the topic's lap count when it was last answered). The lap count per topic is `state.lapN`. Questions saved before these fields existed rest by days only. The rules live in `bank.js` (`A.missDue`, `A.MISS_LAPS`, `A.MISS_DAYS`) and `quali2.js` (`fresh`, `notReady`).
+On each question: `lastSeen` (time answered), `lastScore`, `miss` (true when under 70%), `missN` (misses in a row) and `lap` (the topic's lap count when it was last answered). The lap count per topic is `state.lapN`. Questions saved before these fields existed rest by days only. The rules live in `bank.js` (`A.missDue`, `A.MISS_LAPS`, `A.MISS_DAYS`) and `quali2.js` (`fresh`, `notReady`, used by `A.rankedPlan`).

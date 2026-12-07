@@ -35,12 +35,12 @@ https://github.com/leithsalim09-oss/Arete
 - **Sub-topics.** Each question has a broad sub-topic shared by several questions, so I can pick a sub-topic to
   practise in Qualifying.
 - **Qualifying** is where ratings come from. I pick subject, topic, sub-topic and format (multiple choice or exam).
-  - **Normal lap:** a timed set of questions. My time sets a grid position from P1 to P22. Par is 50 seconds per
-    multiple choice question and 72 seconds per exam mark. A wrong multiple choice answer adds 60 seconds; each
-    exam mark I miss adds 90 seconds (adjustable).
+  It is Ranked weekends only (Normal laps were removed in December 2026):
   - **Ranked weekend:** three knockout segments, Q1, Q2 and Q3, against simulated drivers. Questions get harder each
     segment (around 1450, 1650 and 1850), so a topic needs a spread of difficulties for all three to have material.
-  - **Card sprint:** clear due flashcards against the clock.
+    Par is 50 seconds per multiple choice question and 72 seconds per exam mark. A wrong multiple choice answer adds
+    60 seconds; each exam mark I miss adds 90 seconds (adjustable).
+  - **Card sprint** is on the Cards page: clear due flashcards against the clock.
 - **Sessions:** pure focus time with a timer and an animated car. Sessions never change ratings.
 - **Season:** Season 1 started Monday 30 November 2026. Each round is a week (Monday to Sunday). The study hours I
   log in Sessions are the race, ranked against 20 rival drivers in 10 teams plus my past-self ghost (22 cars), and

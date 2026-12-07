@@ -45,7 +45,7 @@
         <div class="photo short"><img src="hero.jpg" alt="A person working alone at a computer in a dark hall, lit by one spotlight" width="900" height="720"><span class="mono">Late session</span></div></div></section>`;
       if (!has) {
         const S = A.state, done = [(S.prefs && S.prefs.extra > 0), S.questions.length > 0, S.studies.length > 0, S.qualis.length > 0, (S.notes || []).length > 0, (S.exams || []).length > 0];
-        const items = [['Set your extra time', 'Settings, under Qualifying. Rankings use it.', '#/settings'], ['Add questions to the bank', 'Ask your Claude for some, paste them in Settings, under Question bank.', '#/questions'], ['Book your first session', 'Study time is the race. It scores championship points.', '#/book'], ['Run a Qualifying lap', 'This sets your first topic rating.', '#/quali'], ['Add the starter notes to your Brain', 'The paper guide, topic map and test notes.', '#/brain'], ['Set your exam dates', 'Telos counts down to every paper.', '#/telos']];
+        const items = [['Set your extra time', 'Settings, under Qualifying. Rankings use it.', '#/settings'], ['Add questions to the bank', 'Ask your Claude for some, paste them in Settings, under Question bank.', '#/questions'], ['Book your first session', 'Study time is the race. It scores championship points.', '#/book'], ['Enter a Ranked weekend', 'Qualifying sets your first topic rating.', '#/quali'], ['Add the starter notes to your Brain', 'The paper guide, topic map and test notes.', '#/brain'], ['Set your exam dates', 'Telos counts down to every paper.', '#/telos']];
         const nd = done.filter(Boolean).length;
         return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
         <section class="kpis" aria-label="At a glance"><div><span class="label">Exams rating</span><b class="muted">--</b></div><div><span class="label">Mind rating</span><b class="muted">--</b></div><div><span class="label">Focus this week</span><b>${A.focusText(A.studyMs(7))}</b></div><div><span class="label">Sessions saved</span><b>${S.studies.length}</b></div></section>
@@ -59,11 +59,12 @@
       const proj = A.projected(withExam), sug = A.suggest(), due = A.dueCards().length;
       let rusty = 0; subs.forEach((s) => s.topics.forEach((t) => { const st = A.tstate(t.id); if (st.n > 0 && A.eff(st, now).rd > 140) rusty++; }));
       const exDays = A.exam(withExam);
-      const lastQ = A.state.qualis.filter((q) => q.mode === 'topic').sort((a, b) => b.ts - a.ts)[0];
-      let qHtml = '<span class="label">Qualifying</span><span class="h3">Set your first lap</span><span class="note">Time yourself on a topic and race your own pole time.</span>';
-      if (lastQ) {
-        const grid = A.qualiGrid(A.qualiKey(lastQ)), pole = grid[0], gap = lastQ.total - pole.total;
-        qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:30px">${A.time(lastQ.total)} <span style="font-size:16px;color:${gap > 0 ? 'var(--yellow)' : 'var(--up)'}">${gap > 0 ? '+' + (gap / 1000).toFixed(3) : 'POLE'}</span></span><span class="note">${gap > 0 ? 'Behind your pole time. Beat it this week.' : 'Your fastest lap on this topic.'}</span>`;
+      // the Qualifying card shows your latest Ranked weekend (Normal laps were removed in December 2026)
+      const lastW = (A.state.ranked || []).slice().sort((a, b) => b.ts - a.ts)[0];
+      let qHtml = '<span class="label">Qualifying</span><span class="h3">Enter your first Ranked weekend</span><span class="note">Three knockout segments against 21 rivals and your ghost.</span>';
+      if (lastW) {
+        const t = A.topic(lastW.topicId);
+        qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:30px">${lastW.pole ? 'POLE' : lastW.finalPos ? 'P' + lastW.finalPos : 'OUT Q' + lastW.out}</span><span class="note">Your last Ranked weekend${t ? ', ' + A.esc(t.topic.name) : ''}. ${lastW.pole ? 'Defend it.' : 'Go again and climb the grid.'}</span>`;
       }
       const lanes = subs.map((s) => {
         const r = A.subjectRating(s), sr = A.series(s.id).map((p) => p.v), w = A.valueAgo(s.id, 7), d = r != null && w != null ? r - w : null;
