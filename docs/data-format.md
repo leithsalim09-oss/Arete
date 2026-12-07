@@ -12,6 +12,12 @@ study sessions and ranked weekends all point at a topic by `topicId`. Ids are ma
 unless `data.js` gives one explicitly as `['Name', 'id']`, which keeps an old id after a rename.
 Topic names are what the Claude connector and pasted question JSON use, so they must stay unique within a subject.
 
+## Topic papers
+
+`papers` is a list of finished topic papers: `{ id, ts, subjectId, topicId, sub, source, marks, got, time, limit,
+matchId, qres: [{ id, q, subtopic, got, marks }] }` (times in ms). Questions that have been in a paper carry `paperAt`.
+Saves from before December 2026 have no `papers` key, and the code reads it as empty. See `docs/topic-papers.md`.
+
 ## Upgrades
 
 ### Dec 2026: Fiscal policy and Supply-side policies split
