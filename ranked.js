@@ -17,7 +17,7 @@
   const bestTry = (r) => (r.tries[r.seg] || []).filter((z) => !z.dnf).sort((a, b) => a.eff - b.eff)[0];
 
   A.startRanked = () => {
-    const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize);
+    const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize, A.examShare(x.topic));
     if (plan.error) { A.toast(plan.error); return; }
     const weekend = A.rollWeekend(x.subject, A.subjectRating(A.subject(x.subject)) || 1500, 'wk' + Date.now());
     A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, segs: plan.segs, seg: 0, attempt: 0, phase: 'lap', weekend, ai: weekend.cars.map((c) => c.id), elim: [], res: [], tries: [[], [], []], answers: [[], [], []], run: null, live: null, g: null, done: false, rating: null };

@@ -2,6 +2,8 @@
 
 Normal laps and Ranked weekends pick from the question bank for the chosen topic, sub-topic and format. Each question is either ready or resting.
 
+Which style of question a lap serves, Skill or Exam style, depends on the topic rating. See `docs/question-styles.md`.
+
 ## Ready or resting
 
 - **Never answered:** ready.

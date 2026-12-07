@@ -2,7 +2,8 @@
 
 Questions, parts, options and mark scheme lines are stored as plain text. `A.mathHtml` in `diagrams.js` turns
 that text into clean maths when it is shown. Write the plain form below, never LaTeX or HTML. For how a Maths exam question should be worded and split into
-parts, see `docs/exam-style.md`.
+parts, see `docs/exam-style.md`. Every question also says whether it is a Skill drill or Exam style, see
+`docs/question-styles.md`.
 
 | Write | Shows as | Notes |
 | --- | --- | --- |

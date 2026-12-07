@@ -7,6 +7,38 @@
   A.TYPES = { mcq: 'Multiple choice', num: 'Number answer', short: 'Short answer', self: 'Written, marked by you', exam: 'Exam question', trace: 'Trace table' };
   // the three ways you can be asked: auto-marked, exam style, or cards
   A.fmtOf = (q) => (q.type === 'exam' || q.type === 'self' || q.type === 'trace' ? 'exam' : 'mcq');
+  /* ---------- Skill or Exam style ----------
+     Every question is one of two styles (docs/question-styles.md):
+     skill: a drill on one method, like a class test. Short, straight to the point.
+     exam: written like a real exam paper (for Maths, a real Edexcel 9MA0 paper, see docs/exam-style.md).
+     Qualifying mixes the two by how well you know the topic, and Topic papers use only Exam style. */
+  A.STYLES = { skill: 'Skill', exam: 'Exam style' };
+  A.readStyle = (v) => { const s = String(v || '').toLowerCase().replace(/[^a-z]/g, ''); return s === 'skill' || s === 'drill' ? 'skill' : s === 'exam' || s === 'examstyle' ? 'exam' : ''; };
+  // the style of a question that does not say: one with a source is modelled on a real paper. Otherwise a Maths
+  // question is Exam style only when it clearly reads like one (an exam question in 2 or more parts, 5 marks or more,
+  // no question mark). In Economics and Computer Science, written questions are modelled on the board's questions.
+  A.guessStyle = (q) => {
+    if (q.source) return 'exam';
+    if (A.fmtOf(q) !== 'exam' || q.type === 'trace') return 'skill';
+    if (q.subjectId !== 'maths') return 'exam';
+    return q.type === 'exam' && q.parts && q.parts.length >= 2 && A.qMarks(q) >= 5 && !/\?\s*$/.test(String(q.q || '')) ? 'exam' : 'skill';
+  };
+  A.styleOf = (q) => (q.style === 'exam' || q.style === 'skill' ? q.style : A.guessStyle(q));
+  // How much of a lap is Exam style, from the topic rating: 10% at grade D (1250) or below, rising in a straight line
+  // to 80% at A* (1900). A new topic starts at 1200, so it is mostly Skill drills until the rating climbs.
+  A.EXAM_MIX = { low: 1250, high: 1900, min: 0.1, max: 0.8 };
+  A.examShare = (topicId) => { const m = A.EXAM_MIX, r = A.topicNow(topicId).r; return A.clamp(m.min + ((r - m.low) / (m.high - m.low)) * (m.max - m.min), m.min, m.max); };
+  // how many of n questions should be Exam style. A fraction is rounded up or down at random, so over many laps it averages out.
+  A.examCount = (n, share) => { const x = n * share, f = Math.floor(x); return f + (Math.random() < x - f ? 1 : 0); };
+  // pick n from a list already sorted best first, with `want` Exam style and the rest Skill. If one style runs out, the other fills in.
+  A.styleMix = (sorted, n, want) => {
+    const ex = sorted.filter((q) => A.styleOf(q) === 'exam'), sk = sorted.filter((q) => A.styleOf(q) !== 'exam');
+    let e = Math.min(want, ex.length); const s = Math.min(n - e, sk.length); e = Math.min(ex.length, n - s);
+    return ex.slice(0, e).concat(sk.slice(0, s));
+  };
+  // a sort penalty that leans a pick towards the style the topic needs (used by Ranked, which picks by difficulty)
+  A.styleBias = (q, share) => (A.styleOf(q) === 'exam' ? 1 - share : share) * 300;
+
   const codeMarks = (c) => { const m = String(c || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : /^ALT$/i.test(String(c)) ? 0 : 1; };
   // mark scheme rows, in whatever shape Claude sends them: [["M1","text"]], ["M1 text"], "M1 text\nA1 text", {"M1":"text"} or [{"code":"M1","text":"..."}]
   const schemeOf = (o) => (o ? (o.scheme != null ? o.scheme : o.mark_scheme != null ? o.mark_scheme : o.markScheme != null ? o.markScheme : o.markscheme) : null);
@@ -93,6 +125,7 @@
       q.trace = { cols: t.cols.map(String), rows: t.rows.map((r) => r.map(String)), fill, print: t.print != null ? String(t.print) : '' };
       q.marks = t.rows.length * fill.length + (q.trace.print ? 1 : 0);
     }
+    q.style = A.readStyle(it.style) || A.guessStyle(q);
     return q;
   };
 
@@ -138,7 +171,7 @@
   };
 
   /* ---------- which questions match a pick ---------- */
-  A.qPool = (f) => A.state.questions.filter((q) => (!f.subjectId || q.subjectId === f.subjectId) && (!f.topicId || q.topicId === f.topicId) && (!f.sub || (q.subtopic || '') === f.sub) && (!f.fmt || A.fmtOf(q) === f.fmt) && (!f.noTrace || q.type !== 'trace'));
+  A.qPool = (f) => A.state.questions.filter((q) => (!f.subjectId || q.subjectId === f.subjectId) && (!f.topicId || q.topicId === f.topicId) && (!f.sub || (q.subtopic || '') === f.sub) && (!f.fmt || A.fmtOf(q) === f.fmt) && (!f.noTrace || q.type !== 'trace') && (!f.style || A.styleOf(q) === f.style));
   A.subtopicsOf = (subjectId, topicId) => {
     const c = {};
     A.state.questions.filter((q) => q.subjectId === subjectId && q.topicId === topicId && q.subtopic).forEach((q) => { c[q.subtopic] = (c[q.subtopic] || 0) + 1; });
@@ -160,11 +193,12 @@ For code or pseudocode add "code":["line 1","line 2"]. For a trace table questio
 ("fill" lists the columns I should ask the student to fill in. The other columns are shown.)`
         : 'If a question needs a figure, describe it in words inside "q". Diagrams are only drawn for Economics and Computer Science.';
     const exam = subj === 'maths'
-      ? `{"type":"exam","q":"In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. The curve C has equation y = x^2 ln x, x > 0","parts":[{"label":"a","q":"Find dy/dx","scheme":[["M1","product rule attempt"],["A1","2x ln x + x"]]},{"label":"b","q":"Show that the integral of x^2 ln x from 1 to e is (2e^3 + 1)/9","scheme":[["M1","parts with u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - x^3/9"],["dM1","substitute the limits e and 1 and subtract"],["A1","(2e^3 + 1)/9 cso"]]}],"difficulty":"hard","source":"2022 P1 Q12 style","explanation":"Short method note."}
-Single-part questions use "scheme" instead of "parts". Write the mark scheme the way Edexcel does, with M1, A1, B1, dM1 and ft. Write them like a real Edexcel paper: set the scene with statements and "Given that", then 2 to 4 parts of 1 to 5 marks, "Show that" with the answer given and then "Hence", the answer form stated (exact, in the form ..., to 3 significant figures, in set notation), about a third in a real-world context, and some combining two topics. No "Consider ...", no question marks, no one-line drills.`
-      : `{"type":"exam","q":"Explain one cost of ...","marks":4,"scheme":[["1","Identifies a cost"],["1","Explains why"],["1","Applies it to the context"],["1","Develops the chain of reasoning"]],"difficulty":"hard","explanation":"Short note."}`;
+      ? `{"type":"exam","q":"In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable. The curve C has equation y = x^2 ln x, x > 0","parts":[{"label":"a","q":"Find dy/dx","scheme":[["M1","product rule attempt"],["A1","2x ln x + x"]]},{"label":"b","q":"Show that the integral of x^2 ln x from 1 to e is (2e^3 + 1)/9","scheme":[["M1","parts with u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - x^3/9"],["dM1","substitute the limits e and 1 and subtract"],["A1","(2e^3 + 1)/9 cso"]]}],"difficulty":"hard","style":"exam","source":"2022 P1 Q12 style","explanation":"Short method note."}
+Single-part questions use "scheme" instead of "parts". Write the mark scheme the way Edexcel does, with M1, A1, B1, dM1 and ft. ${o.style === 'skill' ? 'These are Skill drills, so one or two short parts and 1 to 4 marks is right, with no long scene setting.' : 'Write Exam style questions like a real Edexcel paper: set the scene with statements and "Given that", then 2 to 4 parts of 1 to 5 marks, "Show that" with the answer given and then "Hence", the answer form stated (exact, in the form ..., to 3 significant figures, in set notation), about a third in a real-world context, and some combining two topics. No "Consider ...", no question marks, no one-line drills.'}`
+      : `{"type":"exam","q":"Explain one cost of ...","marks":4,"scheme":[["1","Identifies a cost"],["1","Explains why"],["1","Applies it to the context"],["1","Develops the chain of reasoning"]],"difficulty":"hard","style":"exam","explanation":"Short note."}`;
     return `I am revising ${s.name} (${s.board}) and I want practice questions for my revision app. Use my files for the content and style, and follow any style guide I have given you for this subject.
 Write ${o.n} questions on the topic "${o.topicName}"${o.sub ? ', sub-topic "' + o.sub + '"' : ''}. Format: ${o.fmt === 'exam' ? 'exam-style written questions' : o.fmt === 'mcq' ? 'multiple choice questions' : 'a mix of multiple choice and exam-style questions'}. Aim for ${o.band} difficulty overall, with a spread.
+${o.style === 'exam' ? 'Style: Exam style. Every question must read like a real exam paper question for this board. Put "style":"exam" on every item.' : o.style === 'skill' ? 'Style: Skill. Drills on one method at a time, like a class test: short, straight to the method, no long scene setting. Put "style":"skill" on every item.' : 'Put "style" on every item: "skill" for a short drill on one method (like a class test) or "exam" for a question written like a real exam paper.'}
 
 Reply with ONLY a JSON array and nothing else. Every item needs "subject":"${subj}", "topic":"${o.topicName}"${o.sub ? ', "subtopic":"' + o.sub + '"' : broad ? ', and a "subtopic" that is exactly one of: ' + broad.map((b) => '"' + b + '"').join(', ') : ', and a short, broad "subtopic" that several questions share (never one named after a single question)'}, plus one of these shapes.
 
@@ -193,15 +227,16 @@ difficulty must be one of: easy, standard, hard, exam, stretch. Write maths as p
       const show = all.slice().sort((a, b) => (a.topicId < b.topicId ? -1 : a.topicId > b.topicId ? 1 : (a.subtopic || '').localeCompare(b.subtopic || ''))).slice(0, 80);
       const list = show.map((x) => {
         const t = A.topic(x.topicId), fmt = A.fmtOf(x) === 'exam' ? 'EXAM' : 'MCQ';
-        return `<div class="line"><span class="tag2">${fmt}${A.qMarks(x) > 1 ? ' ' + A.qMarks(x) + 'M' : ''}</span><div style="flex:1 1 280px;min-width:0"><div style="font-size:15px">${A.mathHtml(A.stripMarks(String(x.q).slice(0, 140)))}${x.q.length > 140 ? '...' : ''}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${esc(t ? t.topic.name : '')}${x.subtopic ? '. ' + esc(x.subtopic) : ''}${x.diagram ? '. DIAGRAM' : ''}${x.code ? '. CODE' : ''}. RATED ${A.fmt(A.qRating(x))}${x.n ? '. SEEN ' + x.n : ''}</div></div><button class="btn ghost sm" data-act="delQ" data-id="${x.id}" aria-label="Delete question">Delete</button></div>`;
+        return `<div class="line"><span class="tag2">${fmt}${A.qMarks(x) > 1 ? ' ' + A.qMarks(x) + 'M' : ''}</span><div style="flex:1 1 280px;min-width:0"><div style="font-size:15px">${A.mathHtml(A.stripMarks(String(x.q).slice(0, 140)))}${x.q.length > 140 ? '...' : ''}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${A.styleOf(x) === 'exam' ? 'EXAM STYLE' : 'SKILL'}${x.source ? ' (' + esc(x.source.toUpperCase()) + ')' : ''}. ${esc(t ? t.topic.name : '')}${x.subtopic ? '. ' + esc(x.subtopic) : ''}${x.diagram ? '. DIAGRAM' : ''}${x.code ? '. CODE' : ''}. RATED ${A.fmt(A.qRating(x))}${x.n ? '. SEEN ' + x.n : ''}</div></div><button class="btn ghost sm" data-act="qStyle" data-id="${x.id}" aria-label="Change style">${A.styleOf(x) === 'exam' ? 'Make Skill' : 'Make Exam style'}</button><button class="btn ghost sm" data-act="delQ" data-id="${x.id}" aria-label="Delete question">Delete</button></div>`;
       }).join('');
       const bands = A.BANDS.map((b) => `<option value="${b.name.toLowerCase()}" ${b.id === 'standard' ? 'selected' : ''}>${b.name}</option>`).join('');
       const s0 = A.subject(sid);
-      return `<section><div class="label">Settings</div><h1 class="h1" style="margin-top:6px">Question bank</h1><p class="soft" style="font-size:16px;line-height:1.5;margin-top:10px;max-width:640px">Qualifying serves questions from here. You do not need to look at this page often. Ask your Claude for questions, paste what it sends, and they appear in Qualifying under the right topic.</p><a class="btn ghost sm" href="#/settings" style="margin-top:10px;align-self:flex-start">Back to Settings</a></section>
+      return `<section><div class="label">Settings</div><h1 class="h1" style="margin-top:6px">Question bank</h1><p class="soft" style="font-size:16px;line-height:1.5;margin-top:10px;max-width:640px">Qualifying serves questions from here. You do not need to look at this page often. Ask your Claude for questions, paste what it sends, and they appear in Qualifying under the right topic. Each question is a <b>Skill</b> drill or <b>Exam style</b>. Qualifying mixes them by your topic rating, and Topic papers use only Exam style. If one is in the wrong style, switch it below.</p><a class="btn ghost sm" href="#/settings" style="margin-top:10px;align-self:flex-start">Back to Settings</a></section>
         <section class="panel" style="gap:16px"><h2 class="label">Step 1. Ask Claude for questions</h2>
           <form data-form="promptGen" class="fr" style="align-items:flex-end"><label class="f">Subject<select name="subjectId" data-topics="#pt" data-subs="#ps">${A.subjectOptions(sid)}</select></label><label class="f" style="flex:2 1 240px">Topic<select name="topicId" id="pt">${A.topicOptions(sid, tid)}</select></label>
           <label class="f" style="flex:1 1 200px">Sub-topic (optional)<input name="sub" id="ps" maxlength="80" placeholder="for example Implicit differentiation"></label>
           <label class="f" style="flex:0 1 150px">Format<select name="fmt"><option value="exam">Exam questions</option><option value="mcq">Multiple choice</option><option value="mix">A mix</option></select></label>
+          <label class="f" style="flex:0 1 150px">Style<select name="style"><option value="skill">Skill drills</option><option value="exam">Exam style</option><option value="">Claude decides</option></select></label>
           <label class="f" style="flex:0 1 110px">How many<input name="n" type="number" min="3" max="30" value="8" inputmode="numeric"></label><label class="f" style="flex:0 1 160px">Difficulty<select name="band">${bands}</select></label>
           <button class="btn sm" type="submit">Make the prompt</button></form><div id="promptOut"></div></section>
         <section class="panel" style="gap:14px"><h2 class="label">Step 2. Bring the questions in</h2>
@@ -216,7 +251,7 @@ difficulty must be one of: easy, standard, hard, exam, stretch. Write maths as p
   A.forms.promptGen = (f) => {
     const t = A.topic(f.topicId.value);
     if (!t) return;
-    const text = A.questionPrompt({ subjectId: f.subjectId.value, topicName: t.topic.name, sub: f.sub.value.trim(), fmt: f.fmt.value, n: parseInt(f.n.value, 10) || 8, band: f.band.value });
+    const text = A.questionPrompt({ subjectId: f.subjectId.value, topicName: t.topic.name, sub: f.sub.value.trim(), fmt: f.fmt.value, style: f.style.value, n: parseInt(f.n.value, 10) || 8, band: f.band.value });
     window.__prompt = text;
     document.getElementById('promptOut').innerHTML = `<textarea readonly rows="9" id="promptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div style="margin-top:10px"><button class="btn sm" data-act="copyPromptText">Copy the prompt</button></div>`;
   };
@@ -235,12 +270,13 @@ difficulty must be one of: easy, standard, hard, exam, stretch. Write maths as p
   };
   A.forms.qImport = (f) => { importText(f.json.value); };
   A.acts.qFile = (el) => { const file = el.files && el.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { importText(String(r.result || '')); el.value = ''; }; r.readAsText(file); };
+  A.acts.qStyle = (el) => { const x = A.state.questions.find((z) => z.id === el.dataset.id); if (!x) return; x.style = A.styleOf(x) === 'exam' ? 'skill' : 'exam'; A.save(); A.render(); };
   A.acts.delQ = (el) => { A.state.questions = A.state.questions.filter((x) => x.id !== el.dataset.id); A.save(); A.render(); };
   A.acts.qTopic = (el) => { location.hash = '#/questions?s=' + el.dataset.s + (el.value ? '&t=' + encodeURIComponent(el.value) : ''); };
   A.acts.qExport = () => {
     const out = A.state.questions.map((q) => {
       const t = A.topic(q.topicId), o = { type: q.type, subject: q.subjectId, topic: t ? t.topic.name : '', subtopic: q.subtopic || '', q: q.q, difficulty: Math.round(A.qRating(q)), explanation: q.explanation || '' };
-      ['source', 'diagram', 'code', 'options', 'answer', 'parts', 'scheme', 'trace', 'marks'].forEach((k) => { if (q[k] != null && q[k] !== '') o[k] = q[k]; });
+      ['style', 'source', 'diagram', 'code', 'options', 'answer', 'parts', 'scheme', 'trace', 'marks'].forEach((k) => { if (q[k] != null && q[k] !== '') o[k] = q[k]; });
       if (q.tol != null) o.tolerance = q.tol;
       return o;
     });
