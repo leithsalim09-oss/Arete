@@ -110,6 +110,16 @@
   if (A.sync) A.sync.start();
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      // an app left open (or installed on a phone) keeps running yesterday's code, so look for an update whenever it comes back
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
+    // once a new version has taken over, load it at the next change of page, never in the middle of a lap
+    let fresh = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (fresh || !navigator.serviceWorker.controller) return;
+      fresh = true;
+      window.addEventListener('hashchange', () => location.reload(), { once: true });
+    });
   }
 })();
