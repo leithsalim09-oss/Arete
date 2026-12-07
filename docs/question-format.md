@@ -5,16 +5,25 @@ that text into clean maths when it is shown. Write the plain form below, never L
 
 | Write | Shows as | Notes |
 | --- | --- | --- |
-| `x^2`, `x^-1`, `x^1.5` | x², x⁻¹, x¹·⁵ | A full stop straight after a power ends the sentence. `x^3.` shows x³ then a full stop. |
+| `x^2`, `x^-1`, `x^1.5`, `x^n` | x², x⁻¹, x¹·⁵, xⁿ | A full stop straight after a power ends the sentence. `x^3.` shows x³ then a full stop. Without brackets a power is one number or one letter, so `3x^2y` is 3x²y and `x^2y^3` is x²y³. |
+| `e^2x`, `e^-3x` | e²ˣ, e⁻³ˣ | After a lone `e` the power takes a number and a letter, because that is how exponentials are usually written. Brackets, `e^(2x)`, are still clearest. |
 | `x^(n+1)` or `x^{n+1}` | xⁿ⁺¹ | Brackets for anything longer than one number or word. |
-| `(1 + 2x)^(-1/2)`, `x^(3/2)` | fractional powers | Prefer brackets. Without them, `^-1/2` and proper fractions like `^1/2` or `^2/3` still read as powers, but `x^3/2` reads as x³ over 2, as in an integral. |
-| `D_1`, `x_(n+1)`, `S_n`, `u_n+1` | D₁, xₙ₊₁, Sₙ, uₙ₊₁ | Subscripts. A single letter after `_` is a subscript, and `u_n+1` with no spaces is u sub n+1. |
+| `(1 + 2x)^(-1/2)`, `x^(3/2)` | fractional powers | Prefer brackets. Without them, `^-1/2` and proper fractions like `^1/2` or `^2/3` still read as powers, but `x^3/2` reads as x³ over 2, as in an integral. A slash inside a power stays flat. |
+| `1/2`, `3x^2/2`, `a/(1 - r)`, `(x - mu)/sigma`, `x/(x^2 + 1)` | stacked fractions | Each side of the slash is one number, one term like `3x^2`, or one pair of brackets (which are dropped when stacked). Write the slash with no spaces. `f(x)/g(x)`, `sqrt(x)/2`, years (`2008/09`), `m/s` and capital pairs like `I/O` or `AD/AS` stay as written. |
+| `dy/dx`, `d^2y/dx^2`, `d/dx`, `du/dx` | stacked derivatives | |
+| `D_1`, `x_(n+1)`, `S_n`, `u_n+1`, `S_inf` | D₁, xₙ₊₁, Sₙ, uₙ₊₁, S∞ | Subscripts. A single letter after `_` is a subscript, and `u_n+1` with no spaces is u sub n+1. |
 | `C(7,3)`, `7C3`, `nCr`, `(7 choose 3)` | a stacked binomial in brackets | Arguments must be a number or one letter. |
-| `1 - 2x`, `-280`, `(-2)^3`, `x^-1` | real minus signs (−) | A hyphen inside a word (supply-side, x-axis) and year ranges (2008-09) stay as hyphens. |
+| `1 - 2x`, `2x-3`, `(n-1)d`, `-280`, `(-2)^3`, `x^-1` | real minus signs (−) | A hyphen inside a word (supply-side, x-axis, alpha-beta) and year ranges (2008-09) stay as hyphens. |
 | `3 x 4`, `3 x (x^3 term)`, `3 * 4` | 3 × 4 | The letter x is a times sign only with a space either side and a number, bracket or single letter before it. `2x` is always the variable. |
 | `sqrt(x)` | √(x) | |
 | `<=`, `>=`, `!=`, `+/-`, `->` | ≤ ≥ ≠ ± → | |
-| `pi`, `theta`, `alpha` | π θ α | Whole words only. |
+| `pi`, `theta`, `alpha`, `beta`, `mu`, `sigma`, `lambda`, `rho`, `phi`, `Phi`, `delta`, `Delta` | π θ α β μ σ λ ρ φ Φ δ Δ | Whole words only. "sigma notation" stays a word. |
+
+## Where maths is drawn
+
+Question text, parts, options, mark scheme lines, explanations and answers in Qualifying, Ranked, the question bank
+list and the results table. Maths flashcards. In Brain notes, anything between dollar signs (`$x^2 + 1$`) is drawn as
+maths, and in a note tagged `#maths` all the plain text is (code in backticks is left alone).
 
 ## Marks
 
