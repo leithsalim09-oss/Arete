@@ -27,7 +27,7 @@
   A.pickQuestions = (topicId, n, target) => {
     const pool = A.state.questions.filter((q) => q.topicId === topicId).map((q) => ({ q, k: Math.abs(A.qRating(q) - target) + Math.random() * 150 }));
     pool.sort((a, b) => a.k - b.k);
-    const chosen = pool.slice(0, n).map((x) => x.q);
+    const chosen = A.styleMix ? A.styleMix(pool.map((x) => x.q), n, A.examCount(n, A.examShare(topicId))) : pool.slice(0, n).map((x) => x.q);
     for (let i = chosen.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = chosen[i]; chosen[i] = chosen[j]; chosen[j] = t; }
     return chosen;
   };

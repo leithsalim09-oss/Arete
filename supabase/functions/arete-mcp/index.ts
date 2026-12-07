@@ -5,6 +5,16 @@
 
 const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9.\-+ ]/g, ' ').replace(/\s+/g, ' ').trim();
 const BANDS = { easy: 1200, standard: 1500, hard: 1800, exam: 2000, stretch: 2300 };
+// Skill or Exam style, the same rules as bank.js in the app (A.guessStyle, A.examShare). See docs/question-styles.md.
+const styleOf = (q) => {
+  if (q.style === 'exam' || q.style === 'skill') return q.style;
+  if (q.source) return 'exam';
+  if (['exam', 'self'].indexOf(q.type) < 0) return 'skill';
+  if (q.subjectId !== 'maths') return 'exam';
+  const marks = q.marks || 0;
+  return q.type === 'exam' && Array.isArray(q.parts) && q.parts.length >= 2 && marks >= 5 && !/\?\s*$/.test(String(q.q || '')) ? 'exam' : 'skill';
+};
+const examShare = (r) => Math.max(0.1, Math.min(0.8, 0.1 + ((r - 1250) / (1900 - 1250)) * 0.7));
 const bandOf = (r) => (r < 1350 ? 'easy' : r < 1650 ? 'standard' : r < 1900 ? 'hard' : r < 2150 ? 'exam' : 'stretch');
 
 const findSubject = (subjects, h) => {
@@ -21,7 +31,7 @@ const TOOLS = [
   { name: 'arete_overview', description: 'Read the student\'s Areté state: subjects, exam dates, targets, every topic with its rating and when it was last practised, and how many questions each topic has. Call this first so questions are aimed at the weakest topics and use topic names exactly.', inputSchema: { type: 'object', properties: { subject: { type: 'string', description: 'Optional: maths, cs or econ. Leave out for all subjects.' } } } },
   { name: 'bank_summary', description: 'Count the questions in the bank by topic and difficulty band (easy, standard, hard, exam, stretch), to see where the gaps are.', inputSchema: { type: 'object', properties: { subject: { type: 'string' } } } },
   { name: 'read_notes', description: 'Read the student\'s Brain notes. With no title it lists every note title. With a title it returns that note in full, for example the Paper-writing guide or the Mistakes log.', inputSchema: { type: 'object', properties: { title: { type: 'string' } } } },
-  { name: 'add_questions', description: 'Add practice questions to the student\'s question bank. Send a JSON array, each item shaped exactly like the Areté import format: {"type":"mcq"|"exam"|"num"|"short"|"self"|"trace","subject":"maths","topic":"<topic name from arete_overview>","subtopic":"...","q":"...","difficulty":"easy|standard|hard|exam|stretch","explanation":"..."} plus options and answer (mcq), marks and scheme (exam), answer and tolerance (num), and so on. Write maths as plain text, not LaTeX: x^2 or x^(n+1) for powers, sqrt(x), C(7,3) for binomial coefficients, a spaced x or * for times. Leave "(n marks)" out of the question text, the app shows marks. Full rules: docs/question-format.md in the repo. Maths exam questions must read like a real Edexcel 9MA0 paper (docs/exam-style.md): set the scene in "q" with plain statements ("A curve C has equation ...", "f(x) = ... where k is a constant", "Given that" with bullet facts, domains like x > 0), then 2 to 4 parts worth 1 to 5 marks each, 4 to 10 marks in total. Use Show that (with the answer given) for a result a later part needs, then Hence. Say the answer form (exact, in the form ..., where A is a constant to be found, to 3 significant figures, in set notation, for 0 <= theta < 360°). Start a question that needs algebra with "In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable." Put about a third of questions in a context (a model to complete, use, interpret and criticise) and combine two topics where real papers do. No "Consider ...", no question marks, no batches of one-line drills. Put the style source in "source", for example "2022 P1 Q15 style". Never copy a real question. Work out every answer yourself before sending. Questions are checked here, then imported the next time the app syncs.', inputSchema: { type: 'object', properties: { questions: { type: 'array', items: { type: 'object' } } }, required: ['questions'] } },
+  { name: 'add_questions', description: 'Add practice questions to the student\'s question bank. Send a JSON array, each item shaped exactly like the Areté import format: {"type":"mcq"|"exam"|"num"|"short"|"self"|"trace","subject":"maths","topic":"<topic name from arete_overview>","subtopic":"...","q":"...","difficulty":"easy|standard|hard|exam|stretch","style":"skill"|"exam","explanation":"..."} plus options and answer (mcq), marks and scheme (exam), answer and tolerance (num), and so on. Write maths as plain text, not LaTeX: x^2 or x^(n+1) for powers, sqrt(x), C(7,3) for binomial coefficients, a spaced x or * for times. Leave "(n marks)" out of the question text, the app shows marks. Full rules: docs/question-format.md in the repo. Maths exam style questions must read like a real Edexcel 9MA0 paper (docs/exam-style.md): set the scene in "q" with plain statements ("A curve C has equation ...", "f(x) = ... where k is a constant", "Given that" with bullet facts, domains like x > 0), then 2 to 4 parts worth 1 to 5 marks each, 4 to 10 marks in total. Use Show that (with the answer given) for a result a later part needs, then Hence. Say the answer form (exact, in the form ..., where A is a constant to be found, to 3 significant figures, in set notation, for 0 <= theta < 360°). Start a question that needs algebra with "In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable." Put about a third of questions in a context (a model to complete, use, interpret and criticise) and combine two topics where real papers do. No "Consider ...", no question marks, no batches of one-line drills. Every question must say "style": "skill" for a drill on one method like a class test (short, 1 to 4 marks, one or two parts, straight to the method, no long scene setting) or "exam" for a question written like a real paper as above. arete_overview shows how much of each topic should be exam style: lower rated topics need more skill drills, and topic papers use only exam style. For an exam style question modelled on a real paper, put the source in "source", for example "2022 P1 Q15 style". Never copy a real question. Work out every answer yourself before sending. Questions are checked here, then imported the next time the app syncs.', inputSchema: { type: 'object', properties: { questions: { type: 'array', items: { type: 'object' } } }, required: ['questions'] } },
   { name: 'add_cards', description: 'Add Anki-style flashcards to the student\'s Areté decks. Send "cards", a JSON array of up to 100 items: {"deck":"Economics::Supply side","subject":"econ","topic":"<topic name from arete_overview, optional>","type":"basic"|"reversed"|"cloze"|"scheme","front":"...","back":"...","tags":["econ"],"points":["mark point", "..."] (scheme only),"diagram":{...} (optional, the same diagram format as add_questions),"diagramSide":"back"|"front"}. Cloze fronts use {{c1::answer}} or {{c1::answer::hint}}, one card per number. Simple HTML is allowed (b, i, br, ul, li, sub, sup, img with an https src). A card whose front already exists in that deck is updated and keeps its progress. Full format: docs/flashcards.md in the repo.', inputSchema: { type: 'object', properties: { cards: { type: 'array', items: { type: 'object' } } }, required: ['cards'] } },
   { name: 'add_note', description: 'Save a note into the student\'s Brain (Markdown, with #tags and [[links]]). Use it for summaries, plans and corrected explanations.', inputSchema: { type: 'object', properties: { title: { type: 'string' }, body: { type: 'string' } }, required: ['title', 'body'] } }
 ];
@@ -44,11 +54,12 @@ export function makeHandler(env, doFetch) {
         out.push('## ' + s.name + ' (id ' + s.id + ', ' + (s.board || '') + ')  target ' + (s.target || '?') + (s.examDate ? ', exam ' + s.examDate : ''));
         (s.topics || []).forEach((t) => {
           const st = (d.ratings || {})[t.id], n = qs.filter((q) => q.topicId === t.id).length;
-          out.push('- ' + t.name + ' | rating ' + (st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + n + ' questions');
+          const mine = qs.filter((q) => q.topicId === t.id), nEx = mine.filter((q) => styleOf(q) === 'exam').length;
+          out.push('- ' + t.name + ' | rating ' + (st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + n + ' questions (' + (n - nEx) + ' skill, ' + nEx + ' exam style) | laps are ' + Math.round(examShare(st && st.n ? st.r : 1200) * 100) + '% exam style');
         });
       });
       const ex = (d.exams || []).map((e) => '- ' + (e.name || e.title || JSON.stringify(e)) + (e.date ? ' on ' + e.date : '')).join('\n');
-      return out.join('\n') + (ex ? '\n\n## Exams and tests\n' + ex : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions.';
+      return out.join('\n') + (ex ? '\n\n## Exams and tests\n' + ex : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions. Every question is "style":"skill" (a short drill on one method, like a class test) or "style":"exam" (written like a real exam paper). Qualifying mixes them by the topic rating as shown, and topic papers use only exam style, so match the style to what the topic needs.';
     },
     async bank_summary(a) {
       const d = await loadData(), qs = d.questions || [], out = [];
@@ -56,7 +67,7 @@ export function makeHandler(env, doFetch) {
         out.push('## ' + s.name);
         (s.topics || []).forEach((t) => {
           const mine = qs.filter((q) => q.topicId === t.id); if (!mine.length) { out.push('- ' + t.name + ': none'); return; }
-          const c = {}; mine.forEach((q) => { const b = bandOf(q.r || 1500) + (q.type === 'exam' ? ' exam' : q.type === 'mcq' ? ' mcq' : ''); c[b] = (c[b] || 0) + 1; });
+          const c = {}; mine.forEach((q) => { const b = bandOf(q.r || 1500) + (q.type === 'exam' ? ' exam' : q.type === 'mcq' ? ' mcq' : '') + (styleOf(q) === 'exam' ? ' (exam style)' : ' (skill)'); c[b] = (c[b] || 0) + 1; });
           out.push('- ' + t.name + ': ' + mine.length + ' (' + Object.keys(c).map((k) => k + ' ' + c[k]).join(', ') + ')');
         });
       });
@@ -83,6 +94,9 @@ export function makeHandler(env, doFetch) {
         if (['mcq', 'exam', 'num', 'short', 'self', 'trace'].indexOf(t) < 0) { bad.push(tag + 'type must be mcq, exam, num, short, self or trace'); return; }
         if (t === 'mcq' && (!Array.isArray(it.options) || it.options.length < 2 || !Number.isInteger(Number(it.answer)) || Number(it.answer) < 0 || Number(it.answer) >= it.options.length)) { bad.push(tag + 'mcq needs options and answer as the index of the correct option, starting at 0'); return; }
         if (typeof it.difficulty === 'string' && !BANDS[it.difficulty.toLowerCase()]) { bad.push(tag + 'difficulty must be easy, standard, hard, exam or stretch'); return; }
+        const style = String(it.style || '').toLowerCase().replace(/[^a-z]/g, '');
+        if (style !== 'skill' && style !== 'exam' && style !== 'examstyle') { bad.push(tag + '"style" must be "skill" (a short drill on one method) or "exam" (written like a real paper)'); return; }
+        it.style = style === 'skill' ? 'skill' : 'exam';
         good.push(it);
       });
       if (good.length) {
@@ -128,7 +142,7 @@ export function makeHandler(env, doFetch) {
   const J = (obj, status) => new Response(JSON.stringify(obj), { status: status || 200, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } });
   const rpc = async (m) => {
     const id = m.id;
-    if (m.method === 'initialize') return { jsonrpc: '2.0', id, result: { protocolVersion: (m.params && m.params.protocolVersion) || '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'arete', version: '1.0.0' }, instructions: 'Areté is a personal A level revision app. Read the overview before writing questions or flashcards (add_cards), use topic names exactly, verify every answer before sending, and aim at the weakest topics. Write Maths exam questions in real Edexcel style as described in add_questions and docs/exam-style.md: multi-part, set up with statements and Given that, Show that then Hence, stated answer forms, some in context.' } };
+    if (m.method === 'initialize') return { jsonrpc: '2.0', id, result: { protocolVersion: (m.params && m.params.protocolVersion) || '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'arete', version: '1.0.0' }, instructions: 'Areté is a personal A level revision app. Read the overview before writing questions or flashcards (add_cards), use topic names exactly, verify every answer before sending, and aim at the weakest topics. Tag every question "style":"skill" (a drill) or "style":"exam" (real paper style), matching the mix arete_overview shows. Write Maths exam style questions in real Edexcel style as described in add_questions and docs/exam-style.md: multi-part, set up with statements and Given that, Show that then Hence, stated answer forms, some in context.' } };
     if (m.method === 'ping') return { jsonrpc: '2.0', id, result: {} };
     if (m.method === 'tools/list') return { jsonrpc: '2.0', id, result: { tools: TOOLS } };
     if (m.method === 'tools/call') {

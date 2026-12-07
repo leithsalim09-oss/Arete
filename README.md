@@ -12,13 +12,14 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
   - **Topic lap**: real questions from your question bank, with a time limit on each. Wrong answers and timeouts add 5 seconds. Your topic rating moves
   - **Card sprint**: clear due flashcards against the clock
   - **Exam pace**: time yourself on a past-paper question at 1.2 minutes per mark
-- **Topic papers**: pick one topic and sit an exam-style paper (25 to 100 marks) built from your written bank questions, with marks per question, a time allowance at the real exam's pace, the mark scheme at the end, and a score that moves your topic rating. How questions are picked and what happens when a topic has too few: `docs/topic-papers.md`.
+- **Topic papers**: pick one topic and sit an exam-style paper (25 to 100 marks) built from your Exam style bank questions, with marks per question, a time allowance at the real exam's pace, the mark scheme at the end, and a score that moves your topic rating. How questions are picked and what happens when a topic has too few: `docs/topic-papers.md`.
 - **Question bank**: add questions by pasting Claude's reply (see below), or one at a time. Four types: multiple choice, number, short text, and written answers you mark against mark points
 - **Driver standings**: you against past versions of you (last week, last month, day one, Peak You and a Pace Car for your target grade)
 - **Cards**: Anki-style flashcards: decks, new/learning/review queues with daily limits, Again/Hard/Good/Easy on Anki's SM-2 scheduler, cloze, reversed and mark-scheme cards, images, and CSV or Anki text import. Format and limits: `docs/flashcards.md`.
 - **ChatGPT briefing**: a paste-in explainer of what Areté is and every format it accepts: `docs/chatgpt-readme.md`.
 - **Qualifying picks**: which questions a lap serves, and how long a question you got wrong rests before it comes back: `docs/qualifying.md`.
 - **Questions**: how to write maths (powers, minus signs, binomials, times) in questions and mark schemes: `docs/question-format.md`.
+- **Skill or Exam style**: every question is a Skill drill (like a class test) or Exam style (like a real paper). Qualifying mixes them by the topic rating, more Exam style as you improve, and Topic papers use only Exam style: `docs/question-styles.md`.
 - **Exam style**: how real Edexcel 9MA0 pure questions are worded, split into parts and marked, taken from five real papers, so questions Claude writes read like the exam: `docs/exam-style.md`, with question by question notes in `docs/exam-style-papers.md`.
 - **Topics**: every topic with its rating, how sure it is, and when you last did it
 - **Theme**: pick an accent colour and surface tone (bottom right on a laptop, in Settings on a phone)

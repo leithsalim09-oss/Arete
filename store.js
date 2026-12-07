@@ -169,7 +169,16 @@
     }
     return true;
   };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); broadSubtopics(st); shelveLongNormal(st); } return st; };
+  // Dec 2026: every question is now Skill (a drill, like a class test) or Exam style (like a real paper). Once, each
+  // saved question without a style gets one from A.guessStyle (bank.js): Exam style if it has a source or clearly reads
+  // like a real paper question, otherwise Skill. Questions that already have a style keep it. See docs/question-styles.md.
+  const tagStyles = (st) => {
+    if (st.styleTag1 || !A.guessStyle) return false;
+    st.styleTag1 = 1;
+    (st.questions || []).concat(st.shelvedQuestions || []).forEach((q) => { if (q.style !== 'exam' && q.style !== 'skill') q.style = A.guessStyle(q); });
+    return true;
+  };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); } return st; };
 
   A.load = () => {
     try {
@@ -177,8 +186,8 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
-    const a = splitFiscal(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state);
-    if (a || b || c) A.save();
+    const a = splitFiscal(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state);
+    if (a || b || c || d) A.save();
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };

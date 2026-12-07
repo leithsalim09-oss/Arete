@@ -20,6 +20,11 @@ Saves from before December 2026 have no `papers` key, and the code reads it as e
 
 ## Upgrades
 
+### Dec 2026: Skill or Exam style
+
+Every question now has `style`, `"skill"` or `"exam"`. Once (flag `styleTag1`), questions and shelved questions
+without one get a style from `A.guessStyle`. Rules and the Qualifying mix: `docs/question-styles.md`.
+
 ### Dec 2026: Fiscal policy and Supply-side policies split
 
 Economics had one topic, "Fiscal and supply-side policies" (`e-fiscal-and-supply-side-policies`). It is now two:

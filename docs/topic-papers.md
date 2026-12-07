@@ -8,6 +8,7 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
 
 - Written exam questions only: type `exam` (with `scheme` or `parts`) and `self`. Multiple choice, number and short
   answers stay in Qualifying, and so do `trace` questions, because they need typed answers.
+- Only Exam style questions (`style: "exam"`, see `docs/question-styles.md`). Skill drills stay in Qualifying.
 - Picked by the tags already on each question: `subjectId`, `topicId`, `subtopic` (optional filter) and `source`
   (optional filter, only shown when some questions on the topic have one).
 - Questions that are resting after Qualifying (got right recently, or missed and still waiting) go last, and so does

@@ -71,7 +71,9 @@
 
   /* ---------- the ranked plan, shown on the page and used by ranked.js ---------- */
   // Q1, Q2 and Q3 are picked by difficulty, not by thirds of your bank: about B, A and A* level questions.
-  A.rankedPlan = (pool0, fmt, size) => {
+  // share: how much should be Exam style (A.examShare). Questions of the other style sort a little further from the target.
+  A.rankedPlan = (pool0, fmt, size, share) => {
+    if (share == null) share = 0.5;
     const need = size === 'quick' ? 3 : fmt === 'exam' ? 3 : 9;
     if (pool0.length < need) return { error: (size === 'quick' ? 'A quick weekend needs at least 3 questions here.' : fmt === 'exam' ? 'Ranked needs at least 3 exam questions here.' : 'Ranked multiple choice needs at least 9 questions here.') + ' You have ' + pool0.length + '.' };
     const pool = fresh(pool0, need * 2, true), used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
@@ -79,7 +81,7 @@
     const pick = (s) => {
       const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
       // nearest to the target difficulty first, with a little shuffle among near ties
-      shuffle(pool).sort((a, b) => notReady(a) - notReady(b) + Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
+      shuffle(pool).sort((a, b) => notReady(a) - notReady(b) + Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + A.styleBias(a, share) - A.styleBias(b, share) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
       return { qs: out, got, want };
     };
     const main = [pick(0), pick(1), pick(2)];
@@ -109,15 +111,20 @@
       if (x.fmt === 'cards') { const n = A.fc ? A.fc.sprintIds(x.deck || '').length : 0; avail = n ? `${n} ${n === 1 ? 'card' : 'cards'} ready: due cards first, then today's new cards. A card sprint clears up to 20 against the clock, and each answer is scheduled like a normal Anki review.` : 'No cards are due or new in this deck today. Add or import cards on the Cards page.'; avail += ' <a href="#/cards">Open the Cards page</a>, or <a href="#/cards/reset">reset all cards</a> to make every card new again.'; }
       else if (!have) avail = 'No questions for this pick yet. Ask your Claude for some, then add them in Settings, under Question bank.';
       else avail = `${have} ${have === 1 ? 'question' : 'questions'} in your bank for this pick.`;
-      if (ranked && have) { plan = A.rankedPlan(pool, x.fmt, x.rsize); if (plan.error) avail = plan.error; }
+      if (ranked && have) { plan = A.rankedPlan(pool, x.fmt, x.rsize, A.examShare(x.topic)); if (plan.error) avail = plan.error; }
       const f = factor(), ex = Number(PREF().extra) || 0;
+      let mixNote = '';
+      if (!ranked && x.fmt === 'exam' && have) {
+        const nEx = pool.filter((z) => A.styleOf(z) === 'exam').length, sh = A.examShare(x.topic), r = Math.round(A.topicNow(x.topic).r);
+        mixNote = `<p class="note"><b style="color:var(--text);font-weight:500">Skill and Exam style.</b> ${x.retry === 'on' ? 'Retry missed serves what you missed, in either style.' : `This topic is rated ${r}, so about ${Math.round(sh * 100)}% of a lap is Exam style and the rest is Skill drills. The more you improve, the more Exam style you get.`} This pick has ${have - nEx} Skill and ${nEx} Exam style.</p>`;
+      }
       let right;
       if (ranked) {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">The weekend</span>${plan && plan.segs ? plan.segs.map((g, i) => `<div class="line"><span style="flex:1"><b style="font-weight:500">Q${i + 1}</b> &nbsp;${x.fmt === 'exam' ? g.marks + ' marks' : g.qs.length + ' questions'}</span><span class="num">${fmtT(g.limit).replace(/\.\d$/, '')}</span><span class="tag2">${g.cut ? 'top ' + g.cut : 'pole fight'}</span></div>`).join('') : '<p class="note">Pick a topic with enough questions to see the three segments.</p>'}
           <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} 22 cars. Q1 cuts to 16, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed. The 21 rivals and your ghost are simulated from their ratings against how hard each question is.${plan && plan.warn ? ' <b style="color:var(--amber);font-weight:500">' + esc(plan.warn) + '</b>' : ''}</p>${plan && plan.segs ? `<p class="note"><b style="color:var(--text);font-weight:500">Second attempts.</b> ${plan.retry.q1 && plan.retry.q3 ? 'You get a second lap in Q1 and in Q3 if your time is not good enough, with fresh questions.' : plan.retry.q1 || plan.retry.q3 ? 'Only ' + (plan.retry.q1 ? 'Q1' : 'Q3') + ' has enough questions for a second lap.' : 'Not available for this pick yet. Add more questions here to unlock a second lap in Q1 and Q3.'}</p>` : ''}</div>`;
       } else {
         right = `<div class="panel col" style="flex:1 1 320px"><span class="label">Normal lap</span><label class="f" style="max-width:260px">Questions in the lap<select data-act="qSel" data-k="n">${[1, 2, 3, 5, 8, 10].map((n) => `<option ${n === x.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-          <p class="note">No knockouts. Your time sets a position from P1 to P22 on the grid, and on your own grid of past laps. Wrong multiple choice answers add ${PEN_MCQ} seconds. Each mark you miss in an exam question adds ${penExam()} seconds, and a question left on 0 marks also adds its par time (72 seconds a mark). A lap with no marks at all goes to P22.</p></div>`;
+          <p class="note">No knockouts. Your time sets a position from P1 to P22 on the grid, and on your own grid of past laps. Wrong multiple choice answers add ${PEN_MCQ} seconds. Each mark you miss in an exam question adds ${penExam()} seconds, and a question left on 0 marks also adds its par time (72 seconds a mark). A lap with no marks at all goes to P22.</p>${mixNote}</div>`;
       }
       let banner = '';
       const done = q.done && A.state.qualis.find((z) => z.id === q.done);
@@ -157,13 +164,21 @@
     let pool;
     if (x.retry === 'on') { pool = all.filter((q) => q.miss); if (!pool.length) { A.toast('Nothing you missed to retry here'); return; } }
     else pool = fresh(all, x.n, true);
-    const target = A.topicNow(x.topic).r, k = pool.map((q) => ({ q, k: notReady(q) + Math.abs(A.qRating(q) - target) + Math.random() * 150 - (q.miss && A.missDue(q) ? 250 : 0) })).sort((a, b) => a.k - b.k).slice(0, x.n).map((z) => z.q);
+    const target = A.topicNow(x.topic).r, sorted = pool.map((q) => ({ q, k: notReady(q) + Math.abs(A.qRating(q) - target) + Math.random() * 150 - (q.miss && A.missDue(q) ? 250 : 0) })).sort((a, b) => a.k - b.k).map((z) => z.q);
+    // Skill or Exam style: Retry missed takes what you missed. Otherwise the lap mixes the two by the topic rating
+    // (A.examShare), from ready questions first, and resting ones only fill gaps.
+    let k;
+    if (x.retry === 'on') k = sorted.slice(0, x.n);
+    else {
+      k = A.styleMix(sorted.filter((q) => !notReady(q)), x.n, A.examCount(x.n, A.examShare(x.topic)));
+      sorted.forEach((q) => { if (k.length < x.n && k.indexOf(q) < 0) k.push(q); });
+    }
     for (let i = k.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = k[i]; k[i] = k[j]; k[j] = t; }
     const now = Date.now();
     A.ui.lap = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, qs: k, i: 0, start: now, paused: 0, fbAt: 0, phase: 'ask', res: [], reveal: false, ticks: {}, vals: {} };
     location.hash = '#/quali/lap';
   }
-  const qMeta = (q) => { const t = A.topic(q.topicId); return `<div class="qhead"><span class="mono">${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}</span><span class="tag2">${A.qMarks(q)} ${A.qMarks(q) === 1 ? 'mark' : 'marks'}</span></div>`; };
+  const qMeta = (q) => { const t = A.topic(q.topicId); return `<div class="qhead"><span class="mono">${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}. ${A.styleOf(q) === 'exam' ? 'Exam style' : 'Skill'}</span><span class="tag2">${A.qMarks(q)} ${A.qMarks(q) === 1 ? 'mark' : 'marks'}</span></div>`; };
   // the question itself, shared with ranked.js
   A.qBody = (q) => qMeta(q) + `<div class="qtext">${A.mathHtml(A.stripMarks(q.q))}</div>` + (q.diagram ? A.diagramHtml(q.diagram) : '') + A.codeHtml(q.code) +
     (q.parts ? q.parts.map((p) => `<div class="qpart"><b>(${esc(p.label)})</b> <span class="math">${A.mathHtml(A.stripMarks(p.q))}</span> <span class="tag2">[${p.scheme.reduce((a, r) => a + rowMarks(r), 0)}]</span></div>`).join('') : '');

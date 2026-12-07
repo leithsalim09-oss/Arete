@@ -19,8 +19,8 @@
   const mins = (ms) => Math.round(ms / 60000);
 
   /* ---------- which questions can go in a paper ---------- */
-  // written exam questions (types exam and self). Trace tables need typed answers, so they stay in Qualifying.
-  A.paperPool = (f) => A.qPool({ subjectId: f.subjectId, topicId: f.topicId, sub: f.sub, fmt: 'exam' }).filter((q) => q.type !== 'trace' && (!f.source || (q.source || '') === f.source));
+  // Exam style written questions only (types exam and self, see A.styleOf). Skill drills and trace tables stay in Qualifying.
+  A.paperPool = (f) => A.qPool({ subjectId: f.subjectId, topicId: f.topicId, sub: f.sub, fmt: 'exam', style: 'exam' }).filter((q) => q.type !== 'trace' && (!f.source || (q.source || '') === f.source));
   A.paperSources = (subjectId, topicId) => {
     const c = {};
     A.paperPool({ subjectId, topicId }).forEach((q) => { if (q.source) c[q.source] = (c[q.source] || 0) + 1; });
@@ -88,8 +88,8 @@
       const subs = A.subtopicsOf(x.subject, x.topic).map((z) => [z[0], A.paperPool({ subjectId: x.subject, topicId: x.topic, sub: z[0] }).length]).filter((z) => z[1]);
       const sources = A.paperSources(x.subject, x.topic);
       let status;
-      if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No written exam questions for this pick yet.</b> A topic paper uses exam-style questions with a mark scheme. Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;
-      else if (plan.short) status = `This pick only has ${plural(plan.count, 'written question')}, worth ${plural(plan.have, 'mark')}, so the paper is all of them: <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b> instead of ${x.marks}. Add more questions to get a full-length paper.`;
+      if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No Exam style questions for this pick yet.</b> A topic paper uses only Exam style questions with a mark scheme, not Skill drills.${(() => { const k = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: 'exam', style: 'skill' }).length; return k ? ' This pick has ' + k + ' Skill ' + (k === 1 ? 'question' : 'questions') + ', which Qualifying serves.' : ''; })()} Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;
+      else if (plan.short) status = `This pick only has ${plural(plan.count, 'Exam style question')}, worth ${plural(plan.have, 'mark')}, so the paper is all of them: <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b> instead of ${x.marks}. Add more questions to get a full-length paper.`;
       else status = `${plural(plan.count, 'written question')} here, worth ${plural(plan.have, 'mark')}. This paper uses ${plural(plan.qs.length, 'question')} for <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b>. A new set is picked each time you start.`;
       const ex = Number((A.state.prefs || {}).extra) || 0;
       const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 8).map((z) => { const tp = A.topic(z.topicId), pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0; return `<a class="line" href="#/papers/result?id=${z.id}" style="text-decoration:none"><span style="width:10px;height:10px;border-radius:3px;background:${tp ? tp.subject.color : 'var(--muted)'}"></span><span style="flex:1 1 220px;font-size:16px">${esc(tp ? tp.topic.name : '')}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span><span class="num" style="font-size:16px">${z.got}/${z.marks}</span><span class="tag2 ${pc >= 70 ? 'ok' : pc < 40 ? 'rust' : ''}">${pc}%</span></a>`; }).join('');
@@ -115,9 +115,9 @@
   A.acts.pPrompt = () => {
     const x = sel(), t = A.topic(x.topic);
     if (!t || !A.questionPrompt) return;
-    const text = A.questionPrompt({ subjectId: x.subject, topicName: t.topic.name, sub: x.sub, n: 10, fmt: 'exam', band: 'exam' });
+    const text = A.questionPrompt({ subjectId: x.subject, topicName: t.topic.name, sub: x.sub, n: 10, fmt: 'exam', style: 'exam', band: 'exam' });
     const out = document.getElementById('pPromptOut');
-    if (out) out.innerHTML = `<section class="panel" style="gap:12px"><span class="label">Prompt for 10 exam questions</span><textarea readonly rows="9" id="pPromptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div><button class="btn sm" data-act="pCopy">Copy prompt</button></div><p class="note" style="margin:0">Paste it into Claude, then paste the reply into the <a href="#/questions">question bank</a>. With the connector on, ask Claude to send them with add_questions instead.</p></section>`;
+    if (out) out.innerHTML = `<section class="panel" style="gap:12px"><span class="label">Prompt for 10 Exam style questions</span><textarea readonly rows="9" id="pPromptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div><button class="btn sm" data-act="pCopy">Copy prompt</button></div><p class="note" style="margin:0">Paste it into Claude, then paste the reply into the <a href="#/questions">question bank</a>. With the connector on, ask Claude to send them with add_questions instead.</p></section>`;
   };
   A.acts.pCopy = () => {
     const el = document.getElementById('pPromptText'); if (!el) return;
