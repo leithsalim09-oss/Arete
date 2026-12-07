@@ -17,7 +17,8 @@
   const TERM = `(?:\\d{1,3}(?:\\.\\d+)?[${L}]?|[${L}])(?:\\^-?\\d+|\\^[${L}]|\\u0002\\d+\\u0003)?`;
   // a function of one term: sin x, cos 2x, sin^2 x, ln(x), tan(3x)
   const FN = `(?:sin|cos|tan|sec|cosec|cot|ln|log)(?:\\^-?\\d+)? ?(?:\\d*[${L}](?![${L}])|\\([^()]*\\))`;
-  const ATOM = `(?:${FN}|sqrt\\([^()]*\\)|\\([^()]*\\)|${TERM})`;
+  // a bracket can carry a power: (3x - 1)^4, (2x + 1)^(1/2)
+  const ATOM = `(?:${FN}|sqrt\\([^()]*\\)|\\([^()]*\\)(?:\\^-?\\d+|\\u0002\\d+\\u0003)?|${TERM})`;
   const FRAC_RE = new RegExp(`(^|[^\\w.)/^√\\u0003${L}])(${ATOM}) ?\\/ ?(${ATOM})(?![\\w(/^\\u0002${L}]|\\.\\d)`, 'g');
   const unwrap = (s) => (/^\(([^()]*)\)$/.test(s) ? s.slice(1, -1) : s);
   // tok is shared with the inner calls for fraction sides, so a power already set aside on one side (e^(2x)) is put back
