@@ -140,7 +140,7 @@
       return `<section><div class="label" style="color:${tp ? tp.subject.color : 'inherit'}">${A.esc(tp ? tp.subject.name + '. ' + tp.topic.name : '')}</div><h1 class="h1" style="margin-top:6px">Chequered flag</h1></section>
         <section class="row"><div class="panel col" style="flex:2 1 360px"><div class="label">Focus time</div><div class="timer" style="font-size:clamp(56px,10vw,104px)">${A.clock(s.ms)}</div><div class="note">${A.plural(s.laps, 'lap')} completed${s.fastest ? '. Fastest lap ' + A.time(s.fastest * 1000) : ''}.</div></div>
         <div class="panel col" style="flex:1 1 280px"><div class="label">This week</div><div class="num" style="font-size:56px">${A.focusText(A.studyMs(7))}</div><div class="note">Total focus time over the last 7 days.</div></div></section>
-        <section class="panel out"><h2 class="label">Now prove it</h2><p class="note" style="font-size:16px">Focus time does not change your rating. Test yourself to see what stuck.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#/quali/run?mode=topic&topic=${s.topicId}">Qualify on this topic</a><a class="btn ghost" href="#/log">Log results from elsewhere</a><a class="btn ghost" href="#/book">Book another</a></div></section>`;
+        <section class="panel out"><h2 class="label">Now prove it</h2><p class="note" style="font-size:16px">Focus time does not change your rating. Test yourself to see what stuck.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#/quali?topic=${s.topicId}">Qualify on this topic</a><a class="btn ghost" href="#/log">Log results from elsewhere</a><a class="btn ghost" href="#/book">Book another</a></div></section>`;
     }
   };
 })();

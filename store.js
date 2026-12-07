@@ -223,7 +223,10 @@
     (st.questions || []).concat(st.shelvedQuestions || []).forEach((q) => { if (q.style !== 'exam' && q.style !== 'skill') q.style = A.guessStyle(q); });
     return true;
   };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); } return st; };
+  // Dec 2026: Normal laps and the old stopwatch laps were removed from Qualifying (only Ranked is left). A stopwatch lap
+  // left running in activeQ is dropped, as it can no longer be finished. Saved laps in qualis are kept.
+  const dropOldLap = (st) => { if (!st.activeQ) return false; st.activeQ = null; return true; };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); } return st; };
 
   A.load = () => {
     try {
@@ -231,8 +234,8 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state);
-    if (a || b || c || d || e) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state);
+    if (a || b || c || d || e || f) A.save();
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };

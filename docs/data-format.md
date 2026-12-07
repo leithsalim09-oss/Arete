@@ -64,3 +64,11 @@ The December assessment has one short Normal distribution question, so Normal di
 more than 6 marks were taken out of the bank. This runs once per save (flag `shelfNormal2412`). The questions move
 to `shelvedQuestions`, which nothing serves, so they can be moved back into `questions` later. Long questions added
 after the upgrade stay in the bank.
+
+### Dec 2026: Normal laps removed
+
+Qualifying is Ranked only. Nothing saved is deleted: old Normal laps (`mode: "topic"`) and card sprints
+(`mode: "cards"`) stay in `qualis`, and an old lap's result page still opens. The only upgrade (`dropOldLap` in
+`store.js`) clears `activeQ`, a stopwatch lap from the oldest Qualifying page that was left running, since it can no
+longer be finished. Old links to `#/quali/run` and `#/quali/lap` go to the Qualifying page. `#/quali?topic=<id>` opens
+it on that topic.

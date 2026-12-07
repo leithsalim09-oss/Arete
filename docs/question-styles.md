@@ -15,13 +15,12 @@ shows each question's style and has a button to switch it.
 
 | Where | What it serves |
 | --- | --- |
-| Qualifying, Normal lap | A mix, set by the topic rating (below). Retry missed serves what you missed in either style. |
-| Qualifying, Ranked weekend | Picked by difficulty as before, but leaning towards the style the topic rating calls for. |
+| Qualifying (Ranked weekends only) | Picked by difficulty, but leaning towards the style the topic rating calls for (below). |
 | Topic papers | Exam style only. Skill drills never go in a paper. |
 
 ## The mix
 
-The share of a lap that is Exam style comes from the topic rating (`A.examShare` in `bank.js`):
+The share that should be Exam style comes from the topic rating (`A.examShare` in `bank.js`):
 
 | Topic rating | Grade | Exam style |
 | --- | --- | --- |
@@ -31,11 +30,11 @@ The share of a lap that is Exam style comes from the topic rating (`A.examShare`
 | 1700 | A | about 58% |
 | 1900 or more | A* | 80% |
 
-It rises in a straight line between 1250 and 1900. For a 5 question lap the share is turned into a whole number of
-questions, rounding up or down at random so it averages out (10% means 1 Exam style question about every other lap).
-Ready questions are mixed first, and resting ones only fill gaps (see `docs/qualifying.md`). If the topic has too few of
-one style, the other fills in. In a Ranked weekend a question of the other style sorts as if it were up to 300 rating
-points further from the segment's target, so the lean is strong but difficulty still matters.
+It rises in a straight line between 1250 and 1900. In a Ranked weekend (`A.rankedPlan` in `quali2.js`) a question of
+the other style sorts as if it were up to 300 rating points further from the segment's target, so the lean is strong
+but difficulty still matters. If the topic has too few of one style, the other fills in. The Qualifying page shows the
+topic's rating, its share and how many Skill and Exam style questions the pick has. (Normal laps, removed in December
+2026, used to turn the share into an exact count of questions per lap with `A.styleMix`.)
 Tune it with `A.EXAM_MIX` in `bank.js`. The connector copies the same numbers (`examShare` in
 `supabase/functions/arete-mcp/index.ts`) to show Claude each topic's mix in `arete_overview`.
 
