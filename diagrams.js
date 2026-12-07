@@ -10,30 +10,88 @@
      The full list of conventions is in docs/question-format.md. */
   const BINOM = (n, r) => `<span class="binom" aria-label="${n} choose ${r}"><span>${n}</span><span>${r}</span></span>`;
   const FRAC = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+  const ROOT = (x) => `<span class="sqrt"><span class="surd">√</span><span class="rad">${x}</span></span>`;
+  // integral and sum signs with limits: upper over lower to the right of ∫, above and below Σ
+  const INT = (lo, hi) => `<span class="int"><span class="isym">∫</span>${lo || hi ? `<span class="lims"><span>${hi}</span><span>${lo}</span></span>` : ''}</span>`;
+  const SUM = (lo, hi) => `<span class="sumop"><span>${hi}</span><span class="ssym">Σ</span><span>${lo}</span></span>`;
+  // the limits after an evaluated bracket: [x^3/3 - 2x] from 0 to 3
+  const LIMS = (lo, hi) => `<span class="lims ev"><span>${hi}</span><span>${lo}</span></span>`;
   // Greek letters written as words. "sigma notation" is the topic name, so it stays a word.
   const GREEK = { pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', mu: 'μ', sigma: 'σ', lambda: 'λ', phi: 'φ', Phi: 'Φ', rho: 'ρ', delta: 'δ', Delta: 'Δ' };
-  const L = 'A-Za-z\u0391-\u03C9'; // letters, Greek included
+  const L = 'A-Za-zΑ-ω'; // letters, Greek included
+  // a pair of brackets with up to four levels of brackets inside: (x), (sqrt(x)(1 + sqrt(x))), ((2x - 3)(x + 2)^2)
+  let G = '\\([^()]*\\)';
+  for (let i = 0; i < 4; i++) G = `\\((?:[^()]|${G})*\\)`;
   // one term of a fraction: 3, 0.5, x, 2x, x^2, 3x^2, e followed by a power already turned into a token
   const TERM = `(?:\\d{1,3}(?:\\.\\d+)?[${L}]?|[${L}])(?:\\^-?\\d+|\\^[${L}]|\\u0002\\d+\\u0003)?`;
   // a function of one term: sin x, cos 2x, sin^2 x, ln(x), tan(3x)
-  const FN = `(?:sin|cos|tan|sec|cosec|cot|ln|log)(?:\\^-?\\d+)? ?(?:\\d*[${L}](?![${L}])|\\([^()]*\\))`;
-  // a bracket can carry a power: (3x - 1)^4, (2x + 1)^(1/2)
-  const ATOM = `(?:${FN}|sqrt\\([^()]*\\)|\\([^()]*\\)(?:\\^-?\\d+|\\u0002\\d+\\u0003)?|${TERM})`;
+  const FN = `(?:sin|cos|tan|sec|cosec|cot|ln|log)(?:\\^-?\\d+)? ?(?:\\d*[${L}](?![${L}])|${G})`;
+  // a fraction side: a function, a root, brackets with an optional number or letter in front and a power after
+  // (2(x + 1), n(n + 1)(2n + 1), (3x - 1)^4), a differential (dx, as in dx/sqrt(x)) or one term
+  const ATOM = `(?:${FN}|\\d*(?:sqrt|√)(?:${G}|\\d+|[${L}])|\\d*[${L}]?(?:${G})+(?:\\^-?\\d+|\\u0002\\d+\\u0003)?|d[${L}](?![${L}(])|${TERM})`;
   const FRAC_RE = new RegExp(`(^|[^\\w.)/^√\\u0003${L}])(${ATOM}) ?\\/ ?(${ATOM})(?![\\w(/^\\u0002${L}]|\\.\\d)`, 'g');
-  const unwrap = (s) => (/^\(([^()]*)\)$/.test(s) ? s.slice(1, -1) : s);
+  // index of the bracket that closes the one at i, or -1
+  const close = (s, i) => { for (let d = 0, j = i; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) return j; } return -1; };
+  const unwrap = (s) => (s[0] === '(' && close(s, 0) === s.length - 1 ? s.slice(1, -1) : s);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  // a limit: 0, -1, 2pi, π/2, ln 2, e^2
+  const LIM = '((?:ln )?[^\\s]{1,12}?)';
+  const INT_WORDS = new RegExp(`(?:\\bthe )?\\b[Ii]ntegral from ${LIM} to ${LIM} of `, 'g');
+  const SUM_WORDS = new RegExp(`(?:\\bthe )?\\b[Ss]um from ([a-z] ?= ?[^\\s]{1,6}) to ([^\\s]{1,8}) of `, 'g');
+  // int_0^1, \int_0^(pi/2), ∫_{1}^{4}, sum_(r=1)^n
+  const SCRIPT = '(\\([^()\\s]*(?:\\([^()]*\\))?[^()\\s]*\\)|\\{[^}]*\\}|[^\\s^]+?)';
+  const OP_SCRIPTS = new RegExp(`(?:\\\\int|\\bint|∫|\\\\sum|\\bsum|Σ)_${SCRIPT}\\^${SCRIPT}(?:\\s+|$)`, 'g');
+  const unbrace = (s) => (/^\{.*\}$/.test(s) ? s.slice(1, -1) : unwrap(s));
+  // sqrt(...), √(...), √3, √x: the bracket becomes the bar over the root
+  const roots = (t, inSup, tok, keep) => {
+    let out = '', i = 0;
+    for (;;) {
+      const m = /(?:\bsqrt|√)(?=\(|\d|[A-Za-zΑ-ω]|\u0002)/g;
+      m.lastIndex = i;
+      const r = m.exec(t);
+      if (!r) return out + t.slice(i);
+      const s = r.index + r[0].length;
+      let inner, end;
+      if (t[s] === '(') { end = close(t, s); if (end < 0) return out + t.slice(i); inner = t.slice(s + 1, end); end++; }
+      else { const n = /^(?:\d+(?:\.\d+)?|[A-Za-zΑ-ω]|\u0002\d+\u0003)/.exec(t.slice(s)); inner = n[0]; end = s + inner.length; }
+      out += t.slice(i, r.index) + keep(ROOT(render(inner, inSup, tok)));
+      i = end;
+    }
+  };
+  // brackets around something tall (a stacked fraction, a root over one, a sum) grow to fit it
+  const TALL = /class="(?:frac|binom|sumop)"/;
+  const growBrackets = (t, tok) => {
+    const PAIR = { '(': ')', '[': ']' }, HIDE = { '(': '\u0010', ')': '\u0011', '[': '\u0012', ']': '\u0013' }, BIG = { '(': '\u0014', ')': '\u0015', '[': '\u0016', ']': '\u0017' };
+    const deep = (h, n = 0) => TALL.test(h) || (n < 6 && (h.match(/\u0002\d+\u0003/g) || []).some((k) => deep(tok[+k.slice(1, -1)] || '', n + 1)));
+    const tall = (s) => /[\u0014-\u0017]/.test(s) || deep(s);
+    for (let prev = ''; prev !== t;) {
+      prev = t;
+      t = t.replace(/([(\[])([^()[\]]*)([)\]])/g, (m, o, x, c) => (PAIR[o] !== c ? m : (tall(x) ? BIG : HIDE)[o] + x + (tall(x) ? BIG : HIDE)[c]));
+    }
+    return t.replace(/[\u0010-\u0013]/g, (c) => '()[]'[c.charCodeAt(0) - 0x10]).replace(/[\u0014-\u0017]/g, (c) => `<span class="bigp">${'()[]'[c.charCodeAt(0) - 0x14]}</span>`);
+  };
   // tok is shared with the inner calls for fraction sides, so a power already set aside on one side (e^(2x)) is put back
   const render = (t, inSup, tok = []) => {
     const keep = (h) => '\u0002' + (tok.push(h) - 1) + '\u0003';
-    t = t.replace(/\b([A-Za-z]+)\b(?!\s+notation)/g, (m, w) => GREEK[w] || m);
+    // whole runs of letters, so 2theta and 2pi work too
+    t = t.replace(/[A-Za-z]+(?!\s+notation)/g, (w) => GREEK[w] || w);
+    // integrals and sums with limits, in words or with _ and ^: "the integral from 1 to 4 of", int_0^1, sum_(r=1)^n
+    // \u0001 after the sign becomes a word joiner, so what follows stays on its line (spacing comes from CSS)
+    t = t.replace(INT_WORDS, (m, a, b) => keep(INT(render(a, true, tok), render(b, true, tok))) + '\u0001')
+      .replace(SUM_WORDS, (m, a, b) => keep(SUM(render(a, true, tok), render(b, true, tok))) + '\u0001')
+      .replace(OP_SCRIPTS, (m, a, b) => keep((/sum|Σ/.test(m) ? SUM : INT)(render(unbrace(a), true, tok), render(unbrace(b), true, tok))) + '\u0001')
+      .replace(/(?:\\int\b|∫) ?/g, () => keep(INT('', '')) + '\u0001')
+      // an evaluated bracket: [2 ln(1 + u)] from 1 to 2
+      .replace(new RegExp(`\\] ?from ${LIM} to ${LIM}(?=[\\s,.;:)]|$)`, 'g'), (m, a, b, off, s) => (s.lastIndexOf('[', off) < 0 ? m : ']' + keep(LIMS(render(a, true, tok), render(b, true, tok)))));
     // binomial coefficients: C(7,3), 7C3, nCr, (7 choose 3)
     t = t.replace(/\bC\(\s*(\d+|[a-z])\s*,\s*(\d+|[a-z])\s*\)/g, (m, n, r) => keep(BINOM(n, r)))
       .replace(/\b(\d+|n)C(\d+|r)\b/g, (m, n, r) => keep(BINOM(n, r)))
       .replace(/\(\s*(\d+|n)\s+choose\s+(\d+|r)\s*\)/g, (m, n, r) => keep(BINOM(n, r)));
     // fractional powers written without brackets: (1 + 2x)^-1/2 is (1 + 2x) to the power -1/2, not (1 + 2x)^-1 over 2.
-    // A negative fraction is always a power. A positive one only when it is a proper fraction (x^1/2, x^2/3), because
-    // x^2/2 or x^4/4 in an integral means x squared over 2.
+    // A negative fraction is always a power. A positive one only when it is a proper fraction in lowest terms
+    // (x^1/2, x^2/3, x^3/4), because x^2/2, x^4/4 or x^2/4 in an integral or a log means x squared over 2 or 4.
     t = t.replace(/\^-(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => keep('<sup>−' + a + '/' + b + '</sup>'))
-      .replace(/\^(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => (+a < +b ? keep('<sup>' + a + '/' + b + '</sup>') : m));
+      .replace(/\^(\d+)\/(\d+)(?!\d|\.\d)/g, (m, a, b) => (+a < +b && gcd(+a, +b) === 1 ? keep('<sup>' + a + '/' + b + '</sup>') : m));
     // bracketed powers are read as written, with a slash kept flat inside them: x^(n+1), x^{n+1}, x^(3/2)
     t = t.replace(/\^\(([^()]+)\)|\^\{([^}]+)\}/g, (m, a, b) => keep('<sup>' + render(a || b, true) + '</sup>'));
     // e^2x and e^-3x are e to the power 2x: exponentials are written that way far more often than e squared times x
@@ -42,20 +100,22 @@
     t = t.replace(/(^|[^\w])d(\^2)?([A-Za-z]?)\/d([A-Za-z])(\^2)?(?![\w])/g, (m, p, n2, y, x, d2) => p + keep(FRAC('d' + (n2 ? '<sup>2</sup>' : '') + y, 'd' + x + (d2 ? '<sup>2</sup>' : ''))));
     // spaces just inside brackets are dropped: ln( sin x ) is ln(sin x)
     t = t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')');
-    // simple fractions stack: 1/2, x/(x^2 + 1), (x - μ)/σ, 3x^2/2. Years (2008/09), m/s and labels like I/O or A/B stay as written.
+    // fractions stack: 1/2, x/(x^2 + 1), (x - μ)/σ, 3x^2/2, 1/(sqrt(x)(1 + sqrt(x))), n(n + 1)/2, dx/sqrt(x).
+    // Years (2008/09), m/s and labels like I/O or A/B stay as written.
     if (!inSup) {
       t = t.replace(FRAC_RE, (m, p, a, b) => (/^\d{4}$/.test(a) || (a === 'm' && b === 's') || /^[A-Z]$/.test(a) && /^[A-Z]$/.test(b) ? m : p + keep(FRAC(render(unwrap(a), false, tok), render(unwrap(b), false, tok)))));
     }
+    t = roots(t, inSup, tok, keep);
     // other powers: x^2, x^-1, x^1.5, x^n, 2^n. A full stop after a power ends the sentence. x^2y is x squared times y.
-    t = t.replace(/\^(-?\d+(?:\.\d+)?|-?[A-Za-z\u0391-\u03C9])(?![\d])/g, (m, e) => keep('<sup>' + render(e, true) + '</sup>'));
-    t = t.replace(/_\(([^)]+)\)/g, '<sub>$1</sub>').replace(/(^|[^A-Za-z])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>').replace(/([A-Za-z])_([0-9]+)/g, '$1<sub>$2</sub>')
+    t = t.replace(/\^(-?\d+(?:\.\d+)?|-?[A-Za-zΑ-ω])(?![\d])/g, (m, e) => keep('<sup>' + render(e, true) + '</sup>'));
+    t = t.replace(/\blog_([A-Za-z0-9]+)/g, 'log<sub>$1</sub>')
+      .replace(/_\(([^)]+)\)/g, '<sub>$1</sub>').replace(/(^|[^A-Za-z])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>').replace(/([A-Za-z])_([0-9]+)/g, '$1<sub>$2</sub>')
       // u_n+1 and u_n-1 with no spaces are the next and previous terms, u with subscript n+1
       .replace(/(^|[^A-Za-z])([A-Za-z])_([a-z])([+-]\d+)(?=[\s=,.;:)]|$)/g, '$1$2<sub>$3$4</sub>')
       // S_n, u_n, a_r: a single letter with a single letter subscript (not a word like total_cost)
       .replace(/(^|[^A-Za-z])([A-Za-z])_([A-Za-z])(?![A-Za-z])/g, '$1$2<sub>$3</sub>')
       // S_inf, S_infinity
       .replace(/([A-Za-z])_inf(?:inity)?\b/g, '$1<sub>∞</sub>');
-    t = t.replace(/\bsqrt\(/g, '√(').replace(/\\int\b/g, '∫');
     t = t.replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠');
     t = t.replace(/\+\/-/g, '±').replace(/-&gt;/g, '→');
     // multiplication: "3 x 4", "3 x (x^2 term)", "x x (...)" and "3 * 4" become ×. The letter x is only a times sign
@@ -64,13 +124,19 @@
       .replace(/ \* /g, ' × ').replace(/(\d)\*(?=\d)/g, '$1×');
     // minus signs: a hyphen used as minus becomes −, a hyphen inside a word (supply-side, x-axis) stays
     t = t.replace(/ - /g, ' − ')
-      .replace(/(^|[\s(\[=,>:])-(?=[\d.(√\u0002A-Za-z\u0391-\u03C9])/g, '$1−')
+      .replace(/(^|[\s(\[=,>:])-(?=[\d.(√\u0002A-Za-zΑ-ω])/g, '$1−')
       .replace(/\b(\d{4})-(\d{2,4})\b/g, '$1&#8209;$2') // year ranges keep a hyphen
-      .replace(/(\d|\)|\u0003)-(?=[\d(A-Za-z√\u0002\u0391-\u03C9])/g, '$1−')
+      .replace(/(\d|\)|\u0003)-(?=[\d(A-Za-z√\u0002Α-ω])/g, '$1−')
       // 2x-3, (n-1), x-y: a single letter, not part of a word, minus a number, bracket or single letter
-      .replace(/(^|[^A-Za-z&;\u0391-\u03C9])([A-Za-z])-(?=\d|\(|\u0002|[A-Za-z\u0391-\u03C9](?![A-Za-z]))/g, '$1$2−')
+      .replace(/(^|[^A-Za-z&;Α-ω])([A-Za-z])-(?=\d|\(|\u0002|[A-Za-zΑ-ω](?![A-Za-z]))/g, '$1$2−')
       .replace(/&#8209;/g, '-');
-    for (let i = 0; i < 4 && /\u0002/.test(t); i++) t = t.replace(/\u0002(\d+)\u0003/g, (m, i) => (tok[+i] != null ? tok[+i] : ''));
+    // dx stays on the line of what it follows, and a line never starts with = or an operator
+    t = t.replace(/([)\u0003\w]) (d[A-Za-z])(?![A-Za-z])/g, '$1&nbsp;$2').replace(/ ([=≤≥≠<>+−×]|&lt;|&gt;) /g, '&nbsp;$1 ');
+    // keep ∫ with what follows it, and a fraction with the dx after it, on one line
+    t = t.replace(/(\u0002\d+\u0003)\u0001(\u0002\d+\u0003|[^\s\u0002]+)/g, (m, a, b) => keep('<span class="nw">' + a + b + '</span>'))
+      .replace(/(\u0002\d+\u0003)(?: |&nbsp;)(d[A-Za-z])(?![A-Za-z])/g, (m, a, d) => keep('<span class="nw">' + a + '&nbsp;' + d + '</span>'));
+    t = growBrackets(t, tok).replace(/\u0001/g, '\u2060');
+    for (let i = 0; i < 6 && /\u0002/.test(t); i++) t = t.replace(/\u0002(\d+)\u0003/g, (m, i) => (tok[+i] != null ? tok[+i] : ''));
     return t;
   };
   A.mathHtml = (s) => render(esc(s));

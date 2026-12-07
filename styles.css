@@ -4,6 +4,7 @@
   --blue: #5B9BFF; --red: #F08A8A; --amber: #E8C170; --up: #7FD4B5; --down: #F08A8A;
   --purple: #B04CFF; --green: #3BE08A; --yellow: #E8C170;
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mathf: 'STIX Two Text', 'Cambria', 'Times New Roman', serif; /* questions and mark schemes: a book serif made for maths, with a 1 that never looks like l */
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -260,17 +261,34 @@ input, select, textarea { border-radius: 6px; border-width: 1px; }
 .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 99px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .seg button { background: transparent; border: 0; padding: 9px 16px; border-radius: 99px; font-size: 14px; color: var(--muted); white-space: nowrap; min-height: 40px; } .seg button.on { background: rgba(255, 255, 255, 0.09); color: var(--text); } .seg button:disabled { opacity: 0.35; cursor: not-allowed; }
 .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.qtext { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.2; white-space: pre-wrap; }
+.qtext { font-family: var(--mathf); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; }
+.math, .qpart { font-family: var(--mathf); font-size: 1.06em; }
 /* maths from A.mathHtml: powers that do not push lines apart, stacked binomials, tidy numbers */
 /* everywhere maths can show (questions, mark schemes, the bank list, Brain notes, flashcards) */
 sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
 sub { font-size: 0.68em; line-height: 0; vertical-align: -0.25em; }
-.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.8em; line-height: 1.1; margin: 0 0.12em; text-align: center; }
+.frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; font-size: 0.8em; line-height: 1.1; margin: 0 0.12em; text-align: center; }
 .frac > span { padding: 0 0.15em; white-space: nowrap; }
 .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding-bottom: 0.08em; }
 .frac > span:last-child { padding-top: 0.08em; }
 .frac sup, .frac sub, .binom sup { line-height: 0; }
 .qpart, .point, .opts { font-variant-numeric: lining-nums; }
+/* roots: the bracket becomes a bar over everything under the root */
+.sqrt { display: inline-flex; align-items: flex-end; white-space: nowrap; vertical-align: baseline; }
+.sqrt .surd { font-size: 1.12em; line-height: 1.12; margin-right: -0.09em; }
+.sqrt .rad { border-top: 0.065em solid currentColor; padding: 0.02em 0.08em 0 0.1em; line-height: 1.16; }
+.sqrt .frac { margin-top: 0.1em; } .frac > span:first-child { padding-top: 0.1em; }
+/* ∫ with its limits to the right, Σ with them above and below, and the limits after an evaluated bracket */
+.int { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; margin-right: 0.2em; }
+.isym { font-size: 1.55em; line-height: 1; font-weight: 300; }
+.lims { display: inline-flex; flex-direction: column; justify-content: space-between; font-size: 0.6em; line-height: 1.05; align-self: stretch; margin-left: 0.08em; text-align: left; }
+.int .lims > span:last-child { margin-left: -0.3em; }
+.lims.ev { vertical-align: middle; height: 2.2em; margin-left: 0.04em; margin-right: 0.12em; }
+.sumop { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 0.2em 0 0.05em; white-space: nowrap; }
+.sumop > span { font-size: 0.6em; } .sumop .ssym { font-size: 1.6em; line-height: 0.95; }
+.nw { white-space: nowrap; }
+/* brackets that hold a stacked fraction grow to its height */
+.bigp { display: inline-block; font-size: 1.55em; line-height: 1; vertical-align: middle; transform: translateY(-0.04em); font-weight: 300; }
 .binom { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.78em; line-height: 1.05; padding: 0 0.42em; margin: 0 0.08em; position: relative; }
 .binom::before, .binom::after { content: ''; position: absolute; top: 0.05em; bottom: 0.05em; width: 0.3em; border: 1.5px solid currentColor; }
 .binom::before { left: 0; border-right: 0; border-radius: 50% 0 0 50% / 50% 0 0 50%; }
