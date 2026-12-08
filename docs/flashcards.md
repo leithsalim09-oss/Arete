@@ -11,7 +11,7 @@ and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan b
   (`Comp Sci::Data representation::Floating point`). A card with a subject and topic always goes in that deck
   (`F.deckFor`), whatever deck name it came with. A topic that is not found goes to `Subject::Unsorted`.
 - **The Cards tab** (`#/cards`): subject tabs (Comp Sci, Economics, Maths), then every topic in spec order, even with
-  no cards, each with its deck grade, a memorised bar and its new / learning / due numbers. The subject shows how many
+  no cards (Maths lists only topics that have cards: Maths cards are just formulas and identities), each with its deck grade, a memorised bar and its new / learning / due numbers. The subject shows how many
   decks are at S, the date every deck should be at S (the day before the subject's first exam in Telos) and the date
   to have learned every card by (30 days before that), with the new cards a day that needs.
 - **Topic page** (`#/cards/topic?id=`): the deck grade and what the next grade needs, **Study due**, **Redo this
