@@ -118,10 +118,12 @@
     location.hash = '#/study/' + rec.id;
   };
 
-  /* hours of focus time in the last N days */
+  /* race sim time in the last N days: only time spent sitting papers (sprints included) counts since Dec 2026.
+     A paper left open is capped at twice its time allowance. Old Sessions no longer count. */
+  A.paperMs = (p) => Math.min(p.time || 0, (p.limit || p.time || 0) * 2);
   A.studyMs = (days, subjectId) => {
     const since = Date.now() - days * A.DAY;
-    return A.state.studies.filter((s) => s.ts >= since && (!subjectId || s.subjectId === subjectId)).reduce((a, s) => a + s.ms, 0);
+    return (A.state.papers || []).filter((p) => p.ts >= since && (!subjectId || p.subjectId === subjectId)).reduce((a, p) => a + A.paperMs(p), 0);
   };
   // "12 min" under an hour, "1.4 h" above
   A.focusText = (ms) => (ms < 60000 ? Math.round(ms / 1000) + ' s' : ms < 3600000 ? Math.round(ms / 60000) + ' min' : A.hours(ms) + ' h');

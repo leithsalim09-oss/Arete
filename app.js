@@ -20,11 +20,12 @@
   A.render = () => {
     A.ui.intervals.forEach(clearInterval);
     A.ui.intervals = [];
+    if (A.sprint && A.state && A.sprint.sync()) A.save(); // books sprints for new tests, marks missed ones DNS
     const r = A.parseRoute();
     const view = A.routes[r.key];
     const y = window.scrollY;
     const inner = view.render(r.q, r.args);
-    document.getElementById('app').innerHTML = A.shell({ log: 'book', live: 'book', result: 'book', study: 'book', questions: 'quali', topics: 'brain', standings: 'drivers', countdown: 'telos', settings: '' }[r.nav] || r.nav, inner);
+    document.getElementById('app').innerHTML = A.shell({ log: 'pitwall', live: 'pitwall', result: 'pitwall', study: 'pitwall', book: 'pitwall', calendar: 'pitwall', quali: 'pitwall', questions: 'pitwall', papers: 'pitwall', topics: 'brain', standings: 'drivers', countdown: 'telos', settings: '' }[r.nav] || r.nav, inner);
     A.applyTheme();
     if (view.mount) view.mount(r.q, r.args);
     const sig = location.hash;

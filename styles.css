@@ -509,3 +509,14 @@ a.cal-ev:hover span { color: var(--glow2); }
   .cal-side { max-width: none; } .cal-col { max-width: none; } .cal-ml { display: none; } .cal-carl { font-size: 9px; }
   .cal-rk span { width: 14px; height: 14px; font-size: 0; } .cal-rk.gp span, .cal-rk.fin span { width: 16px; height: 16px; }
 }
+
+/* ---------- pit wall: action tiles and sprints (calendar.js, sprints.js) ---------- */
+.pw-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.pw-act { flex: 1 1 240px; max-width: 360px; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 6px; border: 1px solid var(--line2); background: linear-gradient(180deg, rgba(18, 48, 60, 0.36), rgba(7, 19, 26, 0.7)); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
+.pw-act:hover, .pw-act:focus-visible { border-color: #F7D6CF; }
+.pw-act b { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
+.pw-act .note { margin: 0; font-size: 13px; }
+.pw-act.on { border-color: #F7D6CF; }
+.cal-chip.sp { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); color: var(--text); }
+.cal-legend i.sp { background: rgba(111, 168, 255, 0.22); border-color: var(--blue); }
+.sp-next { border-color: rgba(247, 214, 207, 0.45); }
