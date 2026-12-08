@@ -74,7 +74,8 @@
   // in its window; if the bank is short there, the nearest questions fill the gap and the plan says how many marks
   // are really at the grade. Finished papers run easiest to hardest.
   A.paperPlan = (f) => {
-    const ids = tidsOf(f), g = f.grade || 'any';
+    // "next": one grade above the lowest topic grade in the pick (see grades.js), the paper that moves a topic up
+    const ids = tidsOf(f), g = f.grade === 'next' ? A.nextPaperGrade(ids) : f.grade || 'any';
     let pool = A.paperPool(f);
     if (g === 'S') pool = pool.filter((q) => A.qRating(q) < 2250); // beyond-spec stretch questions never go in an S paper
     const have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks;
@@ -153,7 +154,7 @@
     if (!A.ui.psel) {
       let saved = null; try { saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null'); } catch (e) { saved = null; }
       const s = A.subject((saved && saved.subject) || 'maths') || A.state.subjects[0];
-      A.ui.psel = Object.assign({ subject: s.id, topics: [], sub: '', source: '', marks: 50, grade: 'any' }, saved || {});
+      A.ui.psel = Object.assign({ subject: s.id, topics: [], sub: '', source: '', marks: 50, grade: 'next' }, saved || {});
       if (!A.subject(A.ui.psel.subject)) A.ui.psel.subject = s.id;
     }
     const x = A.ui.psel, s = A.subject(x.subject);
@@ -232,7 +233,7 @@
         ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.topicsLabel(live.subjectId, pTids(live)))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">Throw it away</button></div></section>` : ''}
         <section class="panel" style="gap:18px">
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Grade</span>${seg('grade', [['any', 'Any'], ['mine', 'My level']].concat(A.PAPER_GRADES.slice().reverse().map((g) => [g, g])), x.grade)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Grade</span>${seg('grade', [['next', 'Next up'], ['any', 'Any'], ['mine', 'My level']].concat(A.PAPER_GRADES.slice().reverse().map((g) => [g, g])), x.grade)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Length</span>${seg('marks', A.PAPER_SIZES.map((m) => [m, m + ' marks']), x.marks)}<label class="f" style="flex:0 0 120px;margin:0">Custom<input type="number" min="5" max="200" step="5" inputmode="numeric" data-act="pSel" data-k="marks" value="${custom ? x.marks : ''}" placeholder="marks"></label></div>
           <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="label" style="flex:1">Topics. Tap to add or take out</span>${x.topics.length > 1 ? `<button class="btn ghost sm" data-act="pOnly">Just one topic</button>` : ''}</div>
             <p class="note" style="margin:0">In this paper: <b style="color:var(--text);font-weight:500">${esc(A.topicsLabel(x.subject, x.topics))}</b>. The number on each topic is its paper marks in the bank.</p>${chapters}</div>
@@ -242,6 +243,8 @@
         <section class="row" style="align-items:stretch"><div class="panel col" style="flex:1 1 320px"><span class="label">This paper</span>
           <div class="line"><span style="flex:1">${esc(s.name)} (${esc(s.board)})</span><span class="mono muted" style="text-align:right">${esc(A.topicsLabel(x.subject, x.topics))}</span></div>
           <div class="line"><span style="flex:1">Rank</span>${plan.rank ? A.rankBadge(plan.rank) : '<span class="mono muted">-</span>'}</div>
+          <div class="line" style="flex-wrap:wrap"><span style="flex:1">Your grade${x.topics.length > 1 ? 's' : ''}</span><span style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${x.topics.slice(0, 8).map((id) => { const t = A.topicGrade(id); return `<span title="${esc(tName(id))}" style="display:inline-flex;align-items:center;gap:4px">${x.topics.length > 1 ? `<span class="mono muted" style="font-size:11px">${esc(tName(id).split(' ')[0])}</span>` : ''}${t ? A.rankBadge(t.g) : '<span class="mono muted" style="font-size:12px">none yet</span>'}</span>`; }).join('')}</span></div>
+          ${one ? `<p class="note" style="margin:0">${esc(A.gradeTip(A.topicGrade(x.topics[0])))}</p>` : ''}
           <div class="line"><span style="flex:1">Total marks</span><span class="num">${plan.marks}</span></div>
           <div class="line"><span style="flex:1">Time allowed</span><span class="num">${plan.minutes} min</span></div>
           ${plan.rank ? `<div class="line"><span style="flex:1">To pass</span><span class="num">${A.passMark(plan.rank)}%</span></div>` : ''}
@@ -359,9 +362,17 @@
     const used = Math.max(1000, (p.end || now) - p.start), marks = res.reduce((a, x) => a + x.marks, 0), got = res.reduce((a, x) => a + x.got, 0);
     const byT = {}, order = [];
     res.forEach((x) => { const t = x.q.topicId || p.topicId; if (!byT[t]) { byT[t] = []; order.push(t); } byT[t].push(x); });
+    const pcAll = marks ? (got / marks) * 100 : 0, rank0 = p.rank || '', passed0 = !!rank0 && pcAll >= A.passMark(rank0), gradeMoves = [];
     const matchIds = order.map((tid) => {
-      const rs = byT[tid], before = A.topicNow(tid).r, games = rs.map((x) => ({ opp: A.qRating(x.q), score: x.score, w: A.retryW(x.q) }));
+      // each question counts by its marks too (A.markW), and its share of the rating move is kept for the result page
+      A.settleGrade(tid, now);
+      const had = (A.state.ratings[tid] || {}).g || '';
+      const rs = byT[tid], before = A.topicNow(tid).r, games = rs.map((x) => ({ opp: A.qRating(x.q), score: x.score, w: A.retryW(x.q) * A.markW(x.marks) }));
       const rated = A.play(tid, games, now);
+      rs.forEach((x, i) => { x.d = rated.parts[i] || 0; });
+      const tGot = rs.reduce((a, x) => a + x.got, 0), tMarks = rs.reduce((a, x) => a + x.marks, 0);
+      const mv = rank0 ? A.paperGrade(tid, { rank: rank0, passed: passed0, pc: tMarks ? (tGot / tMarks) * 100 : 0, had, ts: now }) : null;
+      if (mv) gradeMoves.push(Object.assign({ topicId: tid }, mv));
       A.lapDone(tid);
       rs.forEach((x) => { A.markQuestion(x.q, before, x.score); x.q.paperAt = now; });
       const tm = rs.reduce((a, x) => a + x.marks, 0);
@@ -371,8 +382,8 @@
     });
     const pc = marks ? (got / marks) * 100 : 0, rank = p.rank || '';
     const paper = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: order[0], topicIds: pTids(p), sub: p.sub || '', source: p.source || '', grade: p.grade || 'any', rank, onGrade: p.onGrade == null ? null : p.onGrade,
-      earned: rank ? A.paperEarned(rank, pc) : '', passed: !!rank && pc >= A.passMark(rank), marks, got, time: used, limit: p.limit, matchId: matchIds[0], matchIds,
-      qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), topicId: x.q.topicId, subtopic: x.q.subtopic || '', got: x.got, marks: x.marks, r: Math.round(A.qRating(x.q)) })) };
+      earned: rank ? A.paperEarned(rank, pc) : '', passed: !!rank && pc >= A.passMark(rank), marks, got, time: used, limit: p.limit, matchId: matchIds[0], matchIds, gradeMoves,
+      qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), topicId: x.q.topicId, subtopic: x.q.subtopic || '', got: x.got, marks: x.marks, r: Math.round(A.qRating(x.q)), d: Math.round((x.d || 0) * 10) / 10 })) };
     A.state.papers = (A.state.papers || []).concat(paper);
     A.snapshot(now); A.save(); A.ui.paper = null; keep();
     location.hash = '#/papers/result?id=' + paper.id;
@@ -389,7 +400,7 @@
       const short = (id) => { const t = A.topic(id); return t ? t.topic.name : ''; };
       const bySub = {}; z.qres.forEach((x) => { const k = (multi && x.topicId ? short(x.topicId) + ': ' : '') + (x.subtopic || 'Other'); bySub[k] = bySub[k] || [0, 0]; bySub[k][0] += x.got; bySub[k][1] += x.marks; });
       const subRows = Object.keys(bySub).sort((a, b) => bySub[a][0] / bySub[a][1] - bySub[b][0] / bySub[b][1]).map((k) => { const v = bySub[k], r = Math.round((v[0] / v[1]) * 100); return `<div class="line"><span style="flex:1 1 200px">${esc(k)}</span><span class="num" style="font-size:15px">${v[0]}/${v[1]}</span><span class="tag2 ${r >= 70 ? 'ok' : r < 40 ? 'rust' : ''}">${r}%</span></div>`; }).join('');
-      const rows = z.qres.map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.got >= x.marks ? 'ok' : x.got ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0;font-size:15px">${multi && x.topicId ? `<div class="mono muted" style="font-size:11px">${esc(short(x.topicId).toUpperCase())}</div>` : ''}${A.mathHtml(A.stripMarks(x.q))}</div><span class="num" style="font-size:14px">${x.got}/${x.marks}</span></div>`).join('');
+      const rows = z.qres.map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.got >= x.marks ? 'ok' : x.got ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0;font-size:15px">${multi && x.topicId ? `<div class="mono muted" style="font-size:11px">${esc(short(x.topicId).toUpperCase())}</div>` : ''}${A.mathHtml(A.stripMarks(x.q))}</div><span class="num" style="font-size:14px">${x.got}/${x.marks}</span>${x.d != null ? `<span class="mono" title="What this question did to the topic rating" style="font-size:12px;min-width:44px;text-align:right;color:${x.d >= 0 ? 'var(--up)' : 'var(--down)'}">${x.d >= 0 ? '+' : ''}${Math.abs(x.d) < 1 ? x.d.toFixed(1) : Math.round(x.d)}</span>` : ''}</div>`).join('');
       const over = z.time > z.limit;
       const ratings = ms.map((m) => `<div class="line"><span style="flex:1;font-size:14px">${esc(short(m.topicId))}</span><span class="num" style="font-size:18px">${A.fmt(m.after)}</span><span class="mono" style="font-size:12px;color:${m.delta >= 0 ? 'var(--up)' : 'var(--down)'}">${m.delta >= 0 ? '+' : ''}${Math.round(m.delta)}</span></div>`).join('');
       const gradeBox = z.rank ? `<div class="panel col out" style="flex:1 1 260px"><span class="label">Grade</span>
@@ -402,8 +413,9 @@
           ${gradeBox}
           <div class="panel col" style="flex:1 1 260px"><span class="label">Time</span><div class="line"><span style="flex:1">Used</span><span class="num">${mins(z.time)} min</span></div><div class="line"><span style="flex:1">Allowed</span><span class="num">${mins(z.limit)} min</span></div><p class="note" style="margin:0;${over ? 'color:var(--down)' : ''}">${over ? 'Over time by ' + mins(z.time - z.limit) + ' min. Speed is part of the exam too.' : 'Inside the time.'}</p></div>
           <div class="panel col" style="flex:1 1 260px"><span class="label">Topic rating${ms.length > 1 ? 's' : ''}</span>${ratings || '<p class="note">Not rated.</p>'}</div></section>
+        ${(z.gradeMoves || []).length ? `<section class="panel col"><h2 class="label">Topic grade${z.gradeMoves.length > 1 ? 's' : ''}</h2>${z.gradeMoves.map((m) => `<div class="line" style="flex-wrap:wrap"><span style="flex:1 1 200px;font-size:15px">${esc(short(m.topicId))}</span>${m.from && m.from !== m.to ? A.rankBadge(m.from) + '<span class="mono muted">&rarr;</span>' : ''}${A.rankBadge(m.to)}<span class="tag2 ${m.kind === 'up' || m.kind === 'first' || m.kind === 'held' ? 'ok' : m.kind === 'down' ? 'rust' : m.kind === 'warn' ? 'am' : ''}">${esc(m.kind === 'up' ? 'Up to ' + m.to : m.kind === 'down' ? 'Down to ' + m.to : m.kind === 'first' ? 'First grade' : m.kind === 'held' ? 'Defended' : m.kind === 'warn' ? 'Warning' : 'Kept')}</span><span class="note" style="flex:1 1 100%;margin:0">${esc(m.why)}</span></div>`).join('')}</section>` : ''}
         <section class="panel col"><h2 class="label">By sub-topic, weakest first</h2>${subRows}</section>
-        <section class="panel col"><h2 class="label">Question by question</h2>${rows}<p class="note">Questions you dropped marks on rest for a while, then come back in Qualifying, the same as a missed lap question.</p></section>
+        <section class="panel col"><h2 class="label">Question by question</h2>${rows}<p class="note">The coloured number is what each question did to the topic rating: a hard question right or an easy one dropped moves it most, and longer questions count for more. Questions you dropped marks on rest for a while, then come back in Qualifying, the same as a missed lap question.</p></section>
         <section class="row"><a class="btn" href="#/papers">Another paper</a><a class="btn ghost" href="#/quali">Qualifying</a></section>`;
     }
   };

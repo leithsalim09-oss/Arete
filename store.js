@@ -273,7 +273,7 @@
     Object.keys(A.packBase).forEach((id) => { if (!present[id]) del[id] = 1; });
     return Object.assign({}, st, { questions: qs, packState: ov, packDel: del });
   };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -281,8 +281,8 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state);
-    if (a || b || c || d || e || f) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false;
+    if (a || b || c || d || e || f || g) A.save();
     A.mergePacks(A.state);
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.persistable(A.state))); } catch (e) { /* storage full or blocked */ } };
@@ -316,15 +316,18 @@
 
   // play some questions on a topic. games: [{opp, score}]
   A.play = (topicId, games, ts) => {
+    if (A.settleGrade) A.settleGrade(topicId, ts); // a grade that slipped while the topic was left alone stays slipped
     const cur = A.tstate(topicId);
     const e = A.eff(cur, ts);
     const out = A.glicko(e.r, e.rd, games);
     const key = A.dayKey(ts);
     const hist = (cur.hist || []).filter((h) => h[0] !== key);
     hist.push([key, Math.round(out.r * 10) / 10]);
-    A.state.ratings[topicId] = { r: out.r, rd: out.rd, last: ts, n: cur.n + games.length, hist: hist.slice(-150) };
+    // keep the topic grade fields (g, gSrc, gAt, fails, gHist: see grades.js) and anything else saved on the topic
+    A.state.ratings[topicId] = Object.assign({}, cur, { r: out.r, rd: out.rd, last: ts, n: cur.n + games.length, hist: hist.slice(-150) });
+    if (A.firstGrade) A.firstGrade(topicId, 'lap', ts); // an unrated topic gets its first grade from its first lap
     A.markActive(ts);
-    return { before: e.r, after: out.r };
+    return { before: e.r, after: out.r, parts: out.parts || [] };
   };
   A.markActive = (ts) => {
     const k = A.dayKey(ts);
@@ -367,7 +370,8 @@
 
   // the earliest exam you have for a subject: from the Telos exam list, or the single date in Settings
   A.examDateOf = (subj) => {
-    const dates = (A.state.exams || []).filter((e) => e.subjectId === subj.id && e.date).map((e) => e.date);
+    // a school test (e.test) has its own countdown, but the projections aim at the real exams
+    const dates = (A.state.exams || []).filter((e) => e.subjectId === subj.id && e.date && !e.test).map((e) => e.date);
     if (subj.examDate) dates.push(subj.examDate);
     return dates.length ? dates.sort()[0] : '';
   };
@@ -485,6 +489,7 @@
   A.cardPlay = (card, grade) => {
     A.markActive(Date.now());
     if (!card.topicId || !A.topic(card.topicId)) return;
+    if (A.settleGrade) A.settleGrade(card.topicId, Date.now());
     const cur = A.tstate(card.topicId);
     if (!cur.n) return; // sessions create a rating, cards only nudge an existing one
     const e = A.eff(cur, Date.now());
@@ -493,7 +498,7 @@
     const key = A.dayKey(Date.now());
     const hist = (cur.hist || []).filter((h) => h[0] !== key);
     hist.push([key, Math.round(r * 10) / 10]);
-    A.state.ratings[card.topicId] = { r, rd: Math.min(cur.rd, e.rd), last: Date.now(), n: cur.n + 1, hist: hist.slice(-150) };
+    A.state.ratings[card.topicId] = Object.assign({}, cur, { r, rd: Math.min(cur.rd, e.rd), last: Date.now(), n: cur.n + 1, hist: hist.slice(-150) });
   };
 
   /* ---------- qualifying ---------- */

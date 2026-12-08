@@ -62,6 +62,9 @@ papers at neighbouring grades on one topic still overlap. More templates per gra
 
 ## Pass and the grade you earn
 
+A paper also moves the topic grade (pass at a higher grade to move up, two fails in a row at your grade to drop):
+see docs/topic-grades.md. The "Next up" grade picks one above the lowest topic grade in the pick.
+
 A paper at D to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
 grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on a B paper is a C,
 55% is a D), down to U. The result page and every row in "Your papers" show the paper's rank, the grade earned and

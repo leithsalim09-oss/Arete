@@ -79,6 +79,7 @@
       const tip = sug && sug.e ? `Your weakest or rustiest topic right now is <b>${A.esc(sug.topic.name)}</b> (${A.esc(sug.subject.name)}), rated ${A.fmt(sug.e.r)}${sug.e.days > 14 ? ', untouched for ' + Math.round(sug.e.days) + ' days' : ''}.` : 'Log a session to get a recommendation.';
       const gradeNote = A.examDateOf(withExam) ? `Target ${withExam.target}. ${proj && proj.rating < A.gradeMin(withExam.target) ? 'You need about <b style="color:var(--text)">+' + A.fmt(A.gradeMin(withExam.target) - proj.rating) + '</b> more than your current trend.' : 'You are on pace for your target.'}` : 'Set an exam date in Settings for a proper projection.';
       return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
+      ${A.homeFocusHtml ? A.homeFocusHtml() : ''}
       <section class="row">
         <div class="panel col" style="flex:3 1 560px;padding:34px" aria-label="Overall rating">
           <div class="label">Overall rating</div>
@@ -126,17 +127,27 @@
       cur.topics.forEach((t) => { (groups[t.group || 'Topics'] = groups[t.group || 'Topics'] || []).push(t); });
       const html = Object.keys(groups).map((g) => {
         const rows = groups[g].map((t) => {
-          const s = A.tstate(t.id), e = A.eff(s, now), studied = s.n > 0;
-          const rusty = studied && e.rd > 140;
-          return `<div class="line"><div style="flex:1 1 240px;min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${studied ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' + s.n + ' QUESTIONS' : 'NOT STARTED'}${e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : (rusty ? '. <span style="color:var(--yellow)">LESS SURE</span>' : '')}</div></div>
-            ${studied ? A.pips(e.r) : ''}<span class="mono" style="min-width:90px;text-align:right;font-size:16px;font-weight:700">${studied ? A.fmt(e.r) : '--'}${studied ? ` <span class="muted" style="font-size:11px;font-weight:400">&plusmn;${Math.round(e.rd)}</span>` : ''}</span>
-            <a class="btn ghost sm" href="#/book?topic=${t.id}">Revise</a>${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}</div>`;
+          const s = A.tstate(t.id), e = A.eff(s, now), studied = s.n > 0 || !!s.g, tg = A.topicGrade(t.id, now);
+          const meta = studied ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' + s.n + ' QUESTIONS. RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT';
+          const head = `<div style="flex:1 1 240px;min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
+            ${A.gradeRing(tg)}${studied ? A.gradeBar(tg) : ''}
+            <a class="btn ghost sm" href="#/book?topic=${t.id}">Revise</a>${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
+          if (!studied) return `<div class="line trow">${head}</div>`;
+          // open the row for the sub-topic breakdown and what to do next
+          const subs = A.subStats(t.id).map((z) => { const pc = z.pct == null ? null : Math.round(z.pct * 100); return `<div class="sbar"><span class="sn">${A.esc(z.name)}</span><span class="bar"><i class="${pc == null ? '' : pc >= 70 ? 'ok' : pc < 40 ? 'bad' : 'am'}" style="width:${pc == null ? 0 : Math.max(3, pc)}%"></i></span><span class="mono sp">${pc == null ? 'NOT TRIED' : pc + '%'}</span><span class="mono muted sc">${z.seen}/${z.total}</span></div>`; }).join('');
+          const ng = tg.next || tg.g;
+          return `<details class="trow"><summary class="line">${head}<span class="chev" aria-hidden="true"></span></summary>
+            <div class="tdet"><p class="note" style="margin:0;color:var(--text)">${A.esc(A.gradeTip(tg))} <span class="muted">${Math.round(tg.conf * 100)}% sure of the rating.</span></p>
+              ${subs ? `<div class="label" style="margin-top:4px">Sub-topics. Last score on each question you have done</div>${subs}` : '<p class="note" style="margin:0">No questions in the bank for this topic yet.</p>'}
+              <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${ng}" data-m="25">Sit ${/^[AE]/.test(ng) ? 'an' : 'a'} ${A.esc(ng)} paper</button>${tg.slip || tg.below ? `<button class="btn ghost sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${tg.g}" data-m="25">Defend ${A.esc(tg.g)}</button>` : ''}</div></div></details>`;
         }).join('');
-        const avgs = groups[g].map((t) => A.tstate(t.id)).filter((s) => s.n > 0).map((s) => A.eff(s, now).r);
-        const avg = avgs.length ? A.fmt(avgs.reduce((a, b) => a + b, 0) / avgs.length) : '--';
-        return `<details class="panel sm" ${avgs.length ? 'open' : ''}><summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;list-style:none"><span style="font-size:18px;font-weight:600">${A.esc(g)}</span><span class="mono muted" style="font-size:13px">${groups[g].length} topics. AVG ${avg}</span></summary>${rows}</details>`;
+        const gs = groups[g].map((t) => A.topicGrade(t.id, now)).filter(Boolean);
+        const avgs = gs.map((x) => x.r);
+        const mid = gs.length ? A.TOPIC_LADDER[Math.round(gs.reduce((a, x) => a + A.gradeIdx(x.g), 0) / gs.length)] : '';
+        const avg = mid ? 'AVERAGE ' + mid : '--';
+        return `<details class="panel sm" ${avgs.length ? 'open' : ''}><summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;list-style:none"><span style="font-size:18px;font-weight:600">${A.esc(g)}</span><span class="mono muted" style="font-size:13px">${groups[g].length} topics. ${gs.length} graded. ${avg}</span></summary>${rows}</details>`;
       }).join('');
-      return `<section><div class="label">Topics</div><h1 class="h1" style="margin-top:6px">${A.esc(cur.name)}</h1><p class="note" style="margin-top:8px">${A.esc(cur.board)}. These lists are a starting point. Check them against your spec and add or remove topics below.</p></section>
+      return `<section><div class="label">Topics</div><h1 class="h1" style="margin-top:6px">${A.esc(cur.name)}</h1><p class="note" style="margin-top:8px">${A.esc(cur.board)}. Every topic has a grade, E to S, the same ladder as Papers. Pass a paper at the next grade to move up. The ring is how sure the rating is, the bar is how close you are to the next grade, and a topic left alone for 4 weeks slips a grade. Tap a topic for its sub-topics.</p></section>
         <div style="display:flex;flex-wrap:wrap;gap:8px">${tabs}</div>${html}
         <form class="panel sm" data-form="addTopic"><h2 class="label">Add a topic to ${A.esc(cur.name)}</h2><input type="hidden" name="subjectId" value="${cur.id}"><div class="fr">
           <label class="f" style="flex:2 1 260px">Topic name<input name="name" required maxlength="80" placeholder="e.g. 1.8.7 Differential equations in context"></label>

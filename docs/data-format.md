@@ -44,6 +44,15 @@ page so they do not come back. Saves with no `packState` or `packDel` read them 
 
 ## Upgrades
 
+### Dec 2026: topic grades and the December assessment
+`ratings[id]` gained `g` (topic grade, E to S), `gSrc` (paper, lap, rating or decay), `gAt`, `fails` (papers not
+passed in a row at or below the grade) and `gHist` ([time, grade, reason], last 30). `A.play` and `A.cardPlay` now keep
+every field on a topic instead of rebuilding it. Once (`gradeSeed1`), every started topic gets a grade: the highest
+paper rank it passed (S counts as A*), otherwise the grade its rating reads as. Once (`decTest1`, only before 11 Dec
+2026), the December assessment (10 Dec 2026, Maths, `test: true`) is added to `exams` with its topics, or its topics
+are added to one already on that date. Exams can carry `topicIds`, `target` and `test`. Saved papers gained
+`gradeMoves`, and each `qres` row a `d` (its share of the rating move). Rules: docs/topic-grades.md.
+
 ### Dec 2026: Year 2 binomial expansion is its own topic
 
 Year 2 binomial (any rational n: negative and fractional powers, the |x| validity condition, partial fractions then

@@ -8,6 +8,8 @@
   const E = (r, rj, rdj) => 1 / (1 + Math.pow(10, (-g(rdj) * (r - rj)) / 400));
 
   A.START_R = 1200;
+  // how much a question counts, by its marks: 4 marks = 1, a 1 mark question about 0.6, a 9 mark one 1.5 (capped at 1.8)
+  A.markW = (marks) => A.clamp(Math.sqrt(Math.max(1, marks || 1) / 4), 0.6, 1.8);
   A.START_RD = 350;
   A.MIN_RD = 40;
 
@@ -24,10 +26,13 @@
   A.glicko = (r, rd, games) => {
     if (!games.length) return { r, rd };
     let sumG2 = 0, sum = 0;
+    const raw = [];
     games.forEach((m) => {
-      const rdj = m.rd || 40, gj = g(rdj), e = E(r, m.opp, rdj), w = m.w == null ? 1 : m.w; // w < 1 for a question seen very recently
+      // w: below 1 for a question seen very recently, and scaled by marks (A.markW), so a 9 mark question counts for more than a 2 mark one
+      const rdj = m.rd || 40, gj = g(rdj), e = E(r, m.opp, rdj), w = m.w == null ? 1 : m.w;
       sumG2 += w * gj * gj * e * (1 - e);
       sum += w * gj * (m.score - e);
+      raw.push(w * gj * (m.score - e));
     });
     const d2 = 1 / (Q * Q * sumG2);
     const denom = 1 / (rd * rd) + 1 / d2;
@@ -35,7 +40,10 @@
     // lucky session. Cap a single update: about +/-225 for a brand new topic, +/-55 for a settled one.
     const limit = 40 + 0.6 * (rd - A.MIN_RD);
     const move = A.clamp((Q / denom) * sum, -limit, limit);
-    return { r: r + move, rd: Math.max(A.MIN_RD, Math.sqrt(1 / denom)) };
+    // each question's share of the move, so a result can show what every question did to the rating.
+    // A hard question right gives a big share (you were not expected to get it), an easy one dropped takes a big share.
+    const parts = raw.map((x) => (sum ? (move * x) / sum : 0));
+    return { r: r + move, rd: Math.max(A.MIN_RD, Math.sqrt(1 / denom)), parts };
   };
 
   // a topic's state as it is right now (rating after rust, uncertainty after idle time)
