@@ -57,7 +57,7 @@ The most important part for Leith: decks arranged nicely, and every deck rated, 
 
 ### Structure
 
-- **One deck per spec topic**, named exactly like the topic: `Comp Sci::Data representation`, `Economics::Elasticity`, `Maths::Identities and standard results` (Maths only needs a few decks: identities, standard results, and each topic's missed questions).
+- **One deck per spec topic**, named exactly like the topic: `Comp Sci::Data representation`, `Economics::Elasticity`, and for Maths only the topics that have formulas or identities to memorise (Leith: there shouldn't be many). Maths lists only decks that have cards; CS and Econ list every topic.
 - **Optional sub-decks** for parts of a topic, picked by Claude in the lesson: `Comp Sci::Data representation::Floating point`. A topic's grade counts its sub-decks.
 - **Spec order, not A to Z.** Decks are listed in the order of the specification, and **every topic is listed even with no cards yet** ("No cards yet. Ask Claude to teach this."), so the Cards tab shows how much of the course is covered.
 - Cards from wrong answers go into the same topic deck, tagged `missed`, not a separate deck.

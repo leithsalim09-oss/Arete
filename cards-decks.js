@@ -79,7 +79,9 @@
       const live = A.ui.review && !A.ui.review.done ? A.ui.review : (F.peek ? F.peek() : null);
       const scards = cards.filter((c) => c.subjectId === sel.id);
       const groups = {}, gorder = [];
-      sel.topics.forEach((t) => { const k = t.group || ''; if (!groups[k]) { groups[k] = []; gorder.push(k); } groups[k].push(t); });
+      // Maths cards are only formulas and identities to memorise, so Maths lists just the topics that have cards
+      const few = sel.id === 'maths', has = new Set(scards.map((c) => c.topicId));
+      sel.topics.filter((t) => !few || has.has(t.id)).forEach((t) => { const k = t.group || ''; if (!groups[k]) { groups[k] = []; gorder.push(k); } groups[k].push(t); });
       let atS = 0, withCards = 0;
       const row = (t) => {
         const tc = scards.filter((c) => c.topicId === t.id), gr = F.deckGrade(tc);
@@ -95,9 +97,9 @@
         <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button><a class="btn ghost" href="#/cards/manage">Manage cards</a></div></section>
         ${live ? `<a class="cardlink" href="#/cards/study" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-color:var(--accent)"><span style="font-size:15px;font-weight:600">You have a cards session open${live.n ? ', ' + live.n + ' answered' : ''}</span><span style="font-size:14px;font-weight:700;color:var(--accent)">Carry on</span></a>` : ''}
         <nav style="display:flex;flex-wrap:wrap;gap:8px" aria-label="Subjects">${tabs}</nav>
-        <section class="panel col" style="gap:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end"><div><h2 class="h3" style="color:${sel.color}">${esc(sel.name)}</h2><div class="mono muted" style="font-size:12px;margin-top:4px">${scards.length} CARDS. ${atS} OF ${sel.topics.length} DECKS AT S</div></div>
+        <section class="panel col" style="gap:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end"><div><h2 class="h3" style="color:${sel.color}">${esc(sel.name)}</h2><div class="mono muted" style="font-size:12px;margin-top:4px">${scards.length} CARDS. ${atS} OF ${few ? withCards : sel.topics.length} DECKS AT S</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-act="fcStudy" data-deck="${esc(sel.name)}" ${scn.new + scn.learn + scn.review ? '' : 'disabled'}>Study ${esc(sel.name)} (${scn.new + scn.learn + scn.review})</button><button class="btn ghost sm" data-act="fcRedo" data-subject="${sel.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></div></div>
-          ${sLine(sel, scards)}<p class="note" style="margin:0">To fill a deck, ask Claude to teach the topic, then say "make the Areté cards". Tap a topic to see its cards, study it or redo it.</p>${body}${unsorted.length ? `<div class="label" style="font-size:11px;margin-top:10px">Not in a topic</div><p class="note">${unsorted.length} ${unsorted.length === 1 ? 'card has' : 'cards have'} no topic. Open Manage cards, Browse, and edit them to pick one.</p>` : ''}</section>`;
+          ${sLine(sel, scards)}${few ? `<p class="note" style="margin:0">Maths cards are the formulas and identities to memorise, so a Maths deck only shows up here once it has cards. Ask Claude for the formulas of a topic and say "make the Areté cards".</p>${body ? '' : '<p class="note">No Maths cards yet.</p>'}` : ''}<p class="note" style="margin:0${few ? ';display:none' : ''}">To fill a deck, ask Claude to teach the topic, then say "make the Areté cards". Tap a topic to see its cards, study it or redo it.</p>${body}${unsorted.length ? `<div class="label" style="font-size:11px;margin-top:10px">Not in a topic</div><p class="note">${unsorted.length} ${unsorted.length === 1 ? 'card has' : 'cards have'} no topic. Open Manage cards, Browse, and edit them to pick one.</p>` : ''}</section>`;
     }
   };
 
