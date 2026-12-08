@@ -110,8 +110,10 @@
     return (A.state.revlog || []).filter((r) => r.t >= t0 && ids.has(r.c));
   };
   // the numbers Anki shows next to a deck: new (blue), learning (red), to review (green)
-  F.counts = (deck, now) => {
-    now = now || Date.now();
+  // the numbers Anki shows next to a deck: new (blue), learning (red), to review (green).
+  // Daily limits apply to each subject (top-level deck) and to the deck itself, so a topic never shows more
+  // than its subject has left, and "all decks" is the sum of the subjects: the numbers always add up.
+  const own = (deck, now) => {
     const p = F.prefs(), cards = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended');
     const log = todayLog(deck), newDone = log.filter((r) => r.q === 'new').length, revDone = log.filter((r) => r.q === 'review').length;
     const end = F.dayAdd(now, 1);
@@ -123,6 +125,18 @@
       total: cards.length, studied: log.length
     };
   };
+  F.tops = () => Array.from(new Set(F.all().map((c) => c.deck.split('::')[0])));
+  F.counts = (deck, now) => {
+    now = now || Date.now();
+    if (!deck) {
+      const out = { new: 0, learn: 0, review: 0, total: 0, studied: 0 };
+      F.tops().forEach((t) => { const c = own(t, now); Object.keys(out).forEach((k) => { out[k] += c[k]; }); });
+      return out;
+    }
+    const c = own(deck, now), top = deck.split('::')[0];
+    if (top !== deck) { const t = own(top, now); c.new = Math.min(c.new, t.new); c.review = Math.min(c.review, t.review); }
+    return c;
+  };
   // used by Home and Qualifying: cards waiting right now (learning and review, not new)
   A.dueCards = (filter) => F.all().filter((c) => c.queue !== 'suspended' && c.queue !== 'new' && c.due <= Date.now() && (!filter || filter(c))).sort((a, b) => a.due - b.due);
 
@@ -130,13 +144,14 @@
   F.pick = (s, now) => {
     now = now || Date.now();
     const p = F.prefs();
-    if (s.sprint) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
+    if (s.sprint || s.cram) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
     const cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended');
     const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
     if (learning.length && learning[0].due <= now) return learning[0];
     const cn = F.counts(s.deck, now);
-    const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
-    const news = cn.new ? cards.filter((c) => c.queue === 'new').sort((a, b) => a.pos - b.pos) : [];
+    const room = {}, ok = (c, k) => { const t = c.deck.split('::')[0]; if (!room[t]) room[t] = F.counts(s.deck && s.deck.split('::')[0] === t ? s.deck : t, now); return room[t][k] > 0; };
+    const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now && ok(c, 'review')).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
+    const news = cn.new ? cards.filter((c) => c.queue === 'new' && ok(c, 'new')).sort((a, b) => a.pos - b.pos) : [];
     if (reviews.length && news.length) {
       // spread new cards evenly through the reviews
       const every = Math.max(1, Math.floor(cn.review / cn.new));
@@ -236,7 +251,8 @@
   };
 
   /* ---------- making cards ---------- */
-  const blank = (o) => Object.assign({ id: A.uid(), subjectId: '', topicId: '', type: 'basic', front: '', back: '', points: [], tags: [], deck: 'Default', created: Date.now(), pos: Date.now() + Math.random(), queue: 'new', due: Date.now(), ivl: 0, ease: 0, reps: 0, lapses: 0, step: 0, html: false, _v: 2 }, o);
+  let seq = 0; // keeps cards added together in the order they were sent
+  const blank = (o) => Object.assign({ id: A.uid(), subjectId: '', topicId: '', type: 'basic', front: '', back: '', points: [], tags: [], deck: 'Default', created: Date.now(), mod: Date.now(), pos: Date.now() + (seq++ % 1000) / 1000, queue: 'new', due: Date.now(), ivl: 0, ease: 0, reps: 0, lapses: 0, step: 0, html: false, _v: 2 }, o);
   // a "note" becomes one or more cards: Basic 1, Basic and reversed 2, Cloze one per c1, c2...
   F.makeCards = (n) => {
     const base = { nid: A.uid(), deck: n.deck || 'Default', subjectId: n.subjectId || '', topicId: n.topicId || '', front: n.front, back: n.back || '', tags: n.tags || [], html: !!n.html, diagram: n.diagram || null, diagramSide: n.diagramSide || 'back', points: n.points || [] };
@@ -250,7 +266,7 @@
     const cards = F.all(), key = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
     const same = cards.filter((c) => c.deck === (n.deck || 'Default') && key(c.front) === key(n.front) && (c.type === 'cloze') === (n.type === 'cloze'));
     if (same.length) {
-      same.forEach((c) => { c.back = n.back || ''; c.tags = n.tags || c.tags; c.html = !!n.html; if (n.diagram) { c.diagram = n.diagram; c.diagramSide = n.diagramSide || 'back'; } if (n.points) c.points = n.points; if (n.subjectId) c.subjectId = n.subjectId; if (n.topicId) c.topicId = n.topicId; });
+      same.forEach((c) => { c.mod = Date.now(); c.back = n.back || ''; c.tags = n.tags || c.tags; c.html = !!n.html; if (n.diagram) { c.diagram = n.diagram; c.diagramSide = n.diagramSide || 'back'; } if (n.points) c.points = n.points; if (n.subjectId) c.subjectId = n.subjectId; if (n.topicId) c.topicId = n.topicId; });
       return { added: 0, updated: 1 };
     }
     const made = F.makeCards(n);
@@ -325,7 +341,7 @@
       else if (/revers/.test(nt)) type = 'reversed';
       else if (/scheme/.test(nt)) type = 'scheme';
       const tags = ((ti >= 0 ? r[ti] : '') + ' ' + (head.tags || '')).split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
-      const deck = (di >= 0 && r[di] && r[di].trim()) || head.deck || opt.deck || 'Default';
+      const deck = opt.forceDeck ? opt.deck : (di >= 0 && r[di] && r[di].trim()) || head.deck || opt.deck || 'Default';
       const html = forceHtml || isHtml(front) || isHtml(back);
       const n = { front, back, tags, deck, type, html, subjectId: opt.subjectId || '', topicId: opt.topicId || '' };
       if (type === 'scheme') n.points = (si >= 0 ? r[si] : back).split(/\n|<br\s*\/?>/i).map((x) => x.replace(/<[^>]*>/g, '').trim()).filter(Boolean);
@@ -336,12 +352,19 @@
   };
 
   /* ---------- deleting many cards at once ---------- */
+  // deleted card ids are remembered for 60 days, so syncing with another device does not bring them back
+  F.tomb = (ids) => {
+    const t = (A.state.cardDel = A.state.cardDel || {}), now = Date.now();
+    ids.forEach((id) => { t[id] = now; });
+    Object.keys(t).forEach((k) => { if (t[k] < now - 60 * A.DAY) delete t[k]; });
+  };
   // Removes the cards that match, their review history, and any images that only those cards used.
   F.remove = (match) => {
     const gone = F.all().filter(match);
     if (!gone.length) return { cards: 0, images: 0 };
     const ids = new Set(gone.map((c) => c.id));
     A.state.cards = A.state.cards.filter((c) => !ids.has(c.id));
+    F.tomb(ids);
     A.state.revlog = (A.state.revlog || []).filter((r) => !ids.has(r.c));
     const used = (list) => { const k = new Set(); list.forEach((c) => (c.front + ' ' + c.back).replace(/<img[^>]+src=["']?([^"'>\s]+)/gi, (m, src) => { k.add(mediaKey(src)); return m; })); return k; };
     const was = used(gone), still = used(A.state.cards);
@@ -354,17 +377,20 @@
   // Puts every card back to new and clears all review history. The cards, decks and images stay.
   F.resetAll = () => {
     const cards = F.all();
-    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0 }); delete c._was; });
+    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now() }); delete c._was; });
     A.state.revlog = [];
     A.ui.review = null; // its undo history could bring old progress back
     return cards.length;
   };
 
   /* ---------- the study session ---------- */
-  F.start = (deck, sprint) => {
+  F.start = (deck, sprint, cram) => {
     F.all();
-    const s = { deck: deck || '', sprint: !!sprint, list: [], cur: null, flipped: false, got: [], start: Date.now(), shown: Date.now(), again: 0, hard: 0, good: 0, easy: 0, n: 0, sinceNew: 0, undo: [], done: false };
-    if (sprint) {
+    const s = { deck: deck || '', sprint: !!sprint, cram: cram ? cram.label : '', day: F.dayStart(), list: [], cur: null, flipped: false, got: [], start: Date.now(), shown: Date.now(), again: 0, hard: 0, good: 0, easy: 0, n: 0, sinceNew: 0, undo: [], done: false };
+    if (cram) {
+      s.list = cram.ids.slice();
+      if (!s.list.length) { A.toast(cram.empty || 'No cards to redo here'); return; }
+    } else if (sprint) {
       s.list = F.sprintIds(deck);
       if (!s.list.length) { A.toast('No cards are due or new in this deck today'); return; }
     } else {
@@ -373,6 +399,7 @@
     }
     A.ui.review = s;
     s.cur = F.pick(s); s.cur = s.cur && s.cur.id;
+    F.keep();
     location.hash = '#/cards/study';
     if (location.hash === '#/cards/study') A.render();
   };
@@ -391,13 +418,19 @@
     const c = F.all().find((x) => x.id === s.cur);
     if (!c) return;
     const now = Date.now(), before = JSON.parse(JSON.stringify(c)), q = c.queue;
-    const ch = F.next(c, g, now, true);
-    Object.assign(c, ch);
-    c.reps = (c.reps || 0) + 1;
     const p = F.prefs();
-    if (q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
+    if (s.cram) {
+      // Redo: the schedule is left alone, but a card you miss comes back later in this redo and is due tomorrow
+      if (g === 0) { s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) c.due = F.dayAdd(now, 1); }
+      c.mod = now;
+    } else {
+      const ch = F.next(c, g, now, true);
+      Object.assign(c, ch);
+      c.reps = (c.reps || 0) + 1; c.mod = now;
+      if (q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
+    }
     A.state.revlog = A.state.revlog || [];
-    const entry = { id: A.uid(), c: c.id, t: now, g, q, ivl: c.queue === 'review' ? c.ivl : -Math.round((c.due - now) / 1000), last: before.ivl || 0, ms: Math.min(60000, now - s.shown) };
+    const entry = { id: A.uid(), c: c.id, t: now, g, q: s.cram ? 'cram' : q, ivl: c.queue === 'review' ? c.ivl : -Math.round((c.due - now) / 1000), last: before.ivl || 0, ms: Math.min(60000, now - s.shown) };
     A.state.revlog.push(entry);
     const cutoff = now - 60 * A.DAY;
     if (A.state.revlog.length > 4000 || (A.state.revlog[0] && A.state.revlog[0].t < cutoff)) A.state.revlog = A.state.revlog.filter((r) => r.t >= cutoff).slice(-4000);
@@ -406,10 +439,10 @@
     if (q === 'new') s.sinceNew = 0; else s.sinceNew = (s.sinceNew || 0) + 1;
     ['again', 'hard', 'good', 'easy'].forEach((k, i) => { if (i === g) s[k]++; });
     s.n++;
-    if (A.cardPlay) A.cardPlay(c, Math.min(g, 2));
-    if (s.sprint) s.list.shift();
+    if (A.cardPlay && !s.cram) A.cardPlay(c, Math.min(g, 2));
+    if (s.sprint || s.cram) s.list.shift();
     F.advance();
-    A.save(); A.render();
+    A.save(); F.keep(); A.render();
   };
   F.advance = () => {
     const s = A.ui.review;
@@ -433,8 +466,23 @@
     const k = ['again', 'hard', 'good', 'easy'][u.g]; s[k] = Math.max(0, s[k] - 1);
     if (s.done && s.qid) { A.state.qualis = A.state.qualis.filter((x) => x.id !== s.qid); s.qid = null; }
     s.done = false; s.cur = u.card.id; s.flipped = true; s.shown = Date.now();
-    A.save(); A.render(); A.toast('Undone');
+    A.save(); F.keep(); A.render(); A.toast('Undone');
   };
+
+  /* ---------- the session survives a reload, the phone closing the tab, or an app update ---------- */
+  const SKEY = 'arete-card-session';
+  F.keep = () => { try { const s = A.ui.review; if (s && !s.done) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); } catch (e) { /* storage full */ } };
+  F.restore = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem(SKEY) || 'null');
+      if (!s || s.done || s.day !== F.dayStart()) { localStorage.removeItem(SKEY); return null; }
+      A.ui.review = s; s.shown = Date.now();
+      if (!s.cur || !F.all().some((c) => c.id === s.cur)) { s.flipped = false; F.advance(); }
+      return s;
+    } catch (e) { return null; }
+  };
+  F.peek = () => { try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return s && !s.done && s.day === F.dayStart() ? s : null; } catch (e) { return null; } };
+  F.drop = () => { A.ui.review = null; try { localStorage.removeItem(SKEY); } catch (e) { /* ignore */ } };
 
   /* ---------- small helpers for the pages ---------- */
   F.dueText = (c) => {
@@ -476,11 +524,46 @@
       if (type === 'scheme' && !points.length) { skipped.push(tag + 'a scheme card needs "points"'); return; }
       if (type !== 'cloze' && type !== 'scheme' && !back.trim() && !it.diagram) { skipped.push(tag + 'missing "back"'); return; }
       const tags = (Array.isArray(it.tags) ? it.tags : String(it.tags || '').split(/[\s,]+/)).map((x) => String(x).trim()).filter(Boolean);
-      const deck = String(it.deck || (sub ? sub.name : 'Claude')).trim().replace(/\s*::\s*/g, '::');
+      // a card with a subject goes in its topic's deck (Subject::Topic), with an optional sub-deck ("subdeck", or
+      // whatever follows the topic in "deck"); a topic that is not found goes to Subject::Unsorted
+      let deck = String(it.deck || (sub ? sub.name : 'Claude')).trim().replace(/\s*::\s*/g, '::');
+      if (sub) {
+        const parts = deck.split('::'), extra = it.subdeck || (tp && parts.length > 2 && A.norm(parts[1]) === A.norm(tp.name) ? parts.slice(2).join(' ') : '');
+        deck = F.deckFor(sub.id, tp ? tp.id : '', extra);
+      }
       const html = /<(br|img|b|i|u|sub|sup|ul|ol|li|table)\b/i.test(front + back);
       const r = F.upsert({ deck, type, front, back, tags, html, points, subjectId: sub ? sub.id : '', topicId: tp ? tp.id : '', diagram: it.diagram || null, diagramSide: it.diagramSide === 'front' ? 'front' : 'back' });
       if (r.error) skipped.push(tag + r.error); else { added += r.added; updated += r.updated; }
     });
     return { added, updated, skipped };
+  };
+})();
+
+/* Merging cards from two copies of the save (this device and the cloud), card by card, so studying on the phone and
+   the laptop before they sync loses nothing. The newest change to each card wins (cards carry "mod"), deleted cards
+   stay deleted (cardDel), review history and images are joined. */
+(function () {
+  const A = window.A;
+  A.mergeCards = (a, b) => {
+    a = a || {}; b = b || {};
+    const del = Object.assign({}, a.cardDel || {}), bd = b.cardDel || {};
+    Object.keys(bd).forEach((k) => { del[k] = Math.max(del[k] || 0, bd[k]); });
+    const resetAt = Math.max(a.cardsResetAt || 0, b.cardsResetAt || 0);
+    const stamp = (c) => c.mod || c.created || 0;
+    const by = {};
+    (a.cards || []).concat(b.cards || []).forEach((c) => {
+      if (!c || !c.id) return;
+      if ((c.created || 0) < resetAt) return;
+      if (del[c.id] && del[c.id] >= stamp(c)) return;
+      const o = by[c.id];
+      if (!o || stamp(c) > stamp(o) || (stamp(c) === stamp(o) && (c.reps || 0) > (o.reps || 0))) by[c.id] = c;
+    });
+    const cards = Object.keys(by).map((k) => by[k]).sort((x, y) => (x.pos || 0) - (y.pos || 0));
+    const ids = new Set(cards.map((c) => c.id)), seen = new Set(), revlog = [];
+    (a.revlog || []).concat(b.revlog || []).forEach((r) => { const k = r.id || r.c + ':' + r.t; if (seen.has(k) || !ids.has(r.c)) return; seen.add(k); revlog.push(r); });
+    revlog.sort((x, y) => x.t - y.t);
+    const out = { cards, revlog: revlog.slice(-4000), media: Object.assign({}, b.media || {}, a.media || {}), cardDel: del };
+    if (resetAt) out.cardsResetAt = resetAt;
+    return out;
   };
 })();

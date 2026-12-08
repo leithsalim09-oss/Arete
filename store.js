@@ -273,7 +273,20 @@
     Object.keys(A.packBase).forEach((id) => { if (!present[id]) del[id] = 1; });
     return Object.assign({}, st, { questions: qs, packState: ov, packDel: del });
   };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); A.mergePacks(st); } return st; };
+  // Leith asked to clear the old cards and start fresh (8 December 2026): every card, its review history and the card
+  // images go, once. Cards made before that moment never come back, even from a device that has not updated yet.
+  A.CARDS_RESET_AT = Date.parse('2026-12-08T15:00:00Z');
+  const resetCards = (st) => {
+    if (!st.cardsResetAt) {
+      st.cards = []; st.revlog = []; st.media = {}; st.cardsResetAt = A.CARDS_RESET_AT;
+      return true;
+    }
+    const before = (st.cards || []).length;
+    st.cards = (st.cards || []).filter((c) => (c.created || 0) >= st.cardsResetAt);
+    if (st.cards.length !== before) { const ids = new Set(st.cards.map((c) => c.id)); st.revlog = (st.revlog || []).filter((r) => ids.has(r.c)); return true; }
+    return false;
+  };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -281,8 +294,9 @@
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
+    const rc = resetCards(A.state);
     const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false;
-    if (a || b || c || d || e || f || g) A.save();
+    if (rc || a || b || c || d || e || f || g) A.save();
     A.mergePacks(A.state);
   };
   A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.persistable(A.state))); } catch (e) { /* storage full or blocked */ } };
