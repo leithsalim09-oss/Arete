@@ -64,9 +64,9 @@ The Anki scheduler itself (intervals, ease, learning steps) matches Anki. The pr
 
 Build step 1 starts by testing the study screen in a real browser on a phone-sized screen, and adds each problem found to this list.
 
-## The reset (not done yet)
+## The reset (confirmed by Leith 2026-12-08, not done yet)
 
-Leith wants to clear the old cards and start fresh. The existing **Delete all cards** (Cards, Reset all cards) does exactly this. It deletes:
+Leith confirmed clearing the old cards and starting fresh, done as part of build step 1. The existing **Delete all cards** (Cards, Reset all cards) does exactly this. It deletes:
 
 - every card in every deck (`cards`);
 - all card review history, so retention and the forecast restart (`revlog`);
@@ -85,16 +85,14 @@ Today the live connector does not have `add_cards` yet (it offers notes and ques
 
 ## Build order
 
-1. Fix the study screen (resume, matching counts), every card tied to a topic, the topic page with Study due, Redo and the card list, and the reset when Leith confirms.
+1. Fix the study screen (resume, matching counts) and the card-by-card sync merge (Leith studies on more than one device), every card tied to a topic, the topic page with Study due, Redo and the card list, and the reset when Leith confirms.
 2. The adaptive daily target, Home's Today's cards, the why screen and the done screen.
 3. Learn then stamp: `add_cards` rules in the connector, the "How to make cards" Brain note and the "Fresh from your lesson" batch (needs a redeploy of the connector in Supabase).
 4. Topic memory feeding readiness, and the pit wall ring.
-5. Card-by-card sync merge, missed questions to cards, practice points and the streak.
+5. Missed questions to cards, practice points and the streak.
 
 ## Questions only Leith can answer
 
-Answered 2026-12-08: how cards are used; well over 20 minutes a day; reset the old cards; lesson cards go in straight away; Maths cards are identities.
+Answered 2026-12-08: how cards are used; well over 20 minutes a day; reset the old cards (confirmed); lesson cards go in straight away; Maths cards are identities; cards are studied on more than one device, so the sync fix is in build step 1.
 
-1. **Reset:** OK to delete every card, all card review history and card images as listed under "The reset"? (You can also do it yourself now: Cards, Reset all cards, Delete all cards.)
-2. Do you study cards on more than one device (phone and laptop)? If yes, the sync fix moves up to build step 1.
-3. Should Claude also make cards from Brain notes and the question bank, or only from lessons and questions you got wrong?
+1. Should Claude also make cards from Brain notes and the question bank, or only from lessons and questions you got wrong?
