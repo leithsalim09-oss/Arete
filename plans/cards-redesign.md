@@ -31,9 +31,9 @@ Cards are Leith's main revision for Comp Sci and a big part of Economics, but th
    New cards adapt: when reviews are already heavy (say over an hour), fewer new cards are added so the pile cannot run away; when Leith clears the day several days running, more new cards come in; after missed days, the first day back is reviews and fresh lesson cards only. Lesson cards are never held back. When the target is cleared the subject says "Done for today"; more is always allowed. Split between subjects follows the nearest test, and Maths gets a small daily slice of identities and missed questions.
 2. **Home leads with "Today's cards"**: one bar per subject, one button for the next subject, and a one-tap **5 minute sprint** (20 cards, next test first). This replaces the Card sprint button.
 3. **A "why" screen before each session**: "5 fresh from Tuesday's lesson, 9 fading, 6 new from Networks (weakest)". Stop any time and what you did still counts.
-4. **Every card belongs to a topic.** Decks become `Subject::Topic`. A one-time screen matches existing decks to topics, guessing from the names.
+4. **Every card belongs to a topic, and decks are laid out like the spec.** See "Deck structure and deck grades" below. (The old cards are reset, so no matching screen is needed.)
 5. **Topic memory.** The share of a topic's cards you would likely recall today (from each card's interval and last review). It shows on topic tiles, the pit wall and the end screen. For CS and Econ it is half of a topic's readiness until the topic has questions; the question rating stays separate. The small +4 / -4 rating nudge goes.
-6. **Learn, then stamp: Claude's lessons make cards.** At the end of a teaching chat (Econ topics, CS topics like assembly language), Claude sends the cards for what it just taught with the connector's `add_cards`, always with `subject` and the exact `topic`, tagged `taught`. They appear in Areté as a "Fresh from your lesson" batch at the front of the next session. The kinds of card:
+6. **Learn, then stamp: Claude's lessons make cards.** Cards come only from Claude's lessons and from wrong answers, never automatically from Brain notes or the question bank (Leith, 2026-12-08). In a teaching chat (for example "give me a brief summary of data representation"), when Leith says "make the Areté cards", Claude sends the cards for what it just taught with the connector's `add_cards`, always with `subject` and the exact `topic`, tagged `taught`. They appear in Areté as a "Fresh from your lesson" batch at the front of the next session. The kinds of card:
    - **Econ definitions**: basic cards, term on the front, the exact exam-board definition on the back. Key terms also get a reversed card (definition to term).
    - **Econ chains and evaluation**: mark-scheme cards ("Explain how a cut in interest rates affects AD", one point per chain link).
    - **CS exam-style answers**: mark-scheme cards with the question as asked in an exam and the mark points to tick, so recall is checked the way the exam marks it. Short facts stay basic cards; code and assembly answers use cloze.
@@ -50,6 +50,46 @@ Cards are Leith's main revision for Comp Sci and a big part of Economics, but th
     - **Add a card** to this topic.
     The same Study and Redo buttons work on a whole subject or any deck. Add, import, images, options and reset move under "Manage cards".
 11. **Fix the study screen first** (see below), so rating cards like Anki works every time.
+
+## Deck structure and deck grades
+
+The most important part for Leith: decks arranged nicely, and every deck rated, with every deck at **S (fully memorised)** by the exams.
+
+### Structure
+
+- **One deck per spec topic**, named exactly like the topic: `Comp Sci::Data representation`, `Economics::Elasticity`, `Maths::Identities and standard results` (Maths only needs a few decks: identities, standard results, and each topic's missed questions).
+- **Optional sub-decks** for parts of a topic, picked by Claude in the lesson: `Comp Sci::Data representation::Floating point`. A topic's grade counts its sub-decks.
+- **Spec order, not A to Z.** Decks are listed in the order of the specification, and **every topic is listed even with no cards yet** ("No cards yet. Ask Claude to teach this."), so the Cards tab shows how much of the course is covered.
+- Cards from wrong answers go into the same topic deck, tagged `missed`, not a separate deck.
+- Claude cannot invent decks: `add_cards` needs an exact subject and topic, so everything lands in the right place.
+
+### Deck grade (same E to S ladder as topics and papers)
+
+A card counts as **memorised** when its interval is 21 days or more (Anki's "mature") and it is not in learning or relearning. A deck's grade comes from its cards (sub-decks included) and the deck's recall over the last 30 days:
+
+| Grade | What it takes |
+| --- | --- |
+| E | The deck has cards, fewer than a quarter seen |
+| D | At least a quarter of the cards seen |
+| C | Every card seen, half at 3 days or more |
+| B | 80% of cards at 7 days or more |
+| A | 80% memorised (21 days+), 30-day recall 85% or more |
+| A\* | 90% memorised, 30-day recall 90% or more |
+| **S** | **Every card memorised**, none in learning, no leeches, 30-day recall 90% or more |
+
+The grade is worked out live, so it moves both ways: forgetting a card or adding new cards to a deck drops it until those cards are memorised again. An empty deck has no grade.
+
+### Progress toward S and the exam line
+
+- Each deck shows its grade badge and a bar: memorised cards out of all cards, with the next grade's requirement ("12 more cards to 21 days for A").
+- **Target line.** Each subject tab shows the date every deck should be at S, the day before that subject's first exam (Econ 9 May, Maths 25 May, CS 6 June 2027, from the exams in Telos), and a count like "7 of 19 decks at S".
+- **Last day to learn new cards.** A new card needs about 4 to 5 good reviews over roughly 4 weeks to reach 21 days. So the subject tab also shows "Learn every Econ card by about 9 April to have them all at S by 9 May". A deck whose unseen cards are past that line is flagged.
+- **On track or behind.** Per subject: new cards still to learn, days left before the last-learn day, and the new cards per day that needs. The daily target (section 1) uses that number as its minimum for new cards.
+
+### Readiness
+
+- For CS and Econ, a topic's **readiness** uses its deck: the share of its cards memorised, times the deck's 30-day recall. If the topic also has paper questions, readiness is the average of the deck and the questions.
+- The topic tile shows the deck grade next to the paper grade (where there is one). Topic memory (section 5) is the same number as the deck's progress, so there is one idea, not two.
 
 ## The study screen today: what goes wrong (from reading the code)
 
@@ -76,8 +116,8 @@ It keeps your deck options, all questions, ratings, grades, Qualifying, papers, 
 
 ## How a lesson turns into cards (simply)
 
-1. In a Claude chat with the Areté connector switched on, Claude teaches you a topic.
-2. At the end, without asking, Claude sends that topic's cards to Areté using the connector's `add_cards` (the "How to make cards" rules in section 6).
+1. In a Claude chat with the Areté connector switched on, you ask Claude to teach a topic ("give me a brief summary of data representation").
+2. When you say "make the Areté cards", Claude sends that topic's cards to Areté straight away, no preview, using the connector's `add_cards` (the "How to make cards" rules in section 6), into that topic's deck.
 3. They wait in Areté's inbox in the cloud. Next time Areté is open and signed in, it pulls them in, into `Subject::Topic`, marked "Fresh from your lesson", and puts them first in your next cards session.
 4. Claude ends the chat with one line: how many cards it added and to which topic.
 
@@ -85,14 +125,14 @@ Today the live connector does not have `add_cards` yet (it offers notes and ques
 
 ## Build order
 
-1. Fix the study screen (resume, matching counts) and the card-by-card sync merge (Leith studies on more than one device), every card tied to a topic, the topic page with Study due, Redo and the card list, and the reset when Leith confirms.
+1. The reset, the study screen fixes (resume, matching counts), the card-by-card sync merge (Leith studies on more than one device), the deck structure (every spec topic as a deck, spec order), deck grades with progress bars, and the topic page with Study due, Redo and the card list.
 2. The adaptive daily target, Home's Today's cards, the why screen and the done screen.
 3. Learn then stamp: `add_cards` rules in the connector, the "How to make cards" Brain note and the "Fresh from your lesson" batch (needs a redeploy of the connector in Supabase).
-4. Topic memory feeding readiness, and the pit wall ring.
+4. Deck grades feeding readiness, the S-by-exam target line and last-learn date on the subject tab, and the pit wall ring.
 5. Missed questions to cards, practice points and the streak.
 
 ## Questions only Leith can answer
 
-Answered 2026-12-08: how cards are used; well over 20 minutes a day; reset the old cards (confirmed); lesson cards go in straight away; Maths cards are identities; cards are studied on more than one device, so the sync fix is in build step 1.
+All answered on 2026-12-08: how cards are used; well over 20 minutes a day; reset the old cards (confirmed); lesson cards go in straight away when Leith says "make the Areté cards"; cards only from lessons and wrong answers, never from Brain notes or the question bank; Maths cards are identities; more than one device; every deck at S by the exams.
 
-1. Should Claude also make cards from Brain notes and the question bank, or only from lessons and questions you got wrong?
+Nothing is open. Next: build step 1 when Leith says go.
