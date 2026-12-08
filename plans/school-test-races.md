@@ -14,6 +14,7 @@ Today the championship is mostly study hours: each weekly round ranks the hours 
 - **No F3 or F2:** no divisions, no promotion or relegation. One grid all season (section 7 says what keeps it tense instead).
 - **Real test marks move topic grades:** the mark you enter counts as evidence for the test's topics (section 1, step 8). Read from "real test mark should", which was cut off. Real tests also stay the biggest points in the championship.
 - **3 sprints per test** (section 4).
+- **Normal papers score no championship points.** A paper you sit for practice (a "race sim"), rather than a booked sprint, still counts fully for topic grades and topic and subject ratings, but adds nothing to the table. Only booked sprints and real tests score from papers.
 - **Qualifying and Papers live inside each subject's tab** (the pit wall dial design), as practice for the next sprint or test, not as top-level tabs (section 6b).
 
 ## 1. A school-test race, end to end
@@ -61,6 +62,7 @@ The result says which one it used ("Boundaries estimated"). You can add the real
 | Qualifying (best Ranked weekend of the round) | 5, 4, 3, 2, 1 for P1 to P5 | Halved from today's 10 to 1, so daily practice counts without beating a race |
 | Practice (study hours of the round) | 5, 4, 3, 2, 1 for P1 to P5, at least 2 hours to score | Sessions still count, but they cannot win a season |
 | Beat your prediction | +3 | Rewards real improvement, not just being good already |
+| Normal papers (race sims) | 0 | Decided: they count for topic and subject ratings and grades only |
 
 The whole grid (22 cars) scores the same way in every event, so the table stays fair.
 
@@ -156,5 +158,4 @@ Each step is its own PR, small enough to check in the app before the next one:
 
 1. Roughly how many school tests do you get between now and May, in which subjects? Can you list the next ones with dates, and when your mocks are?
 2. If there's a long gap with no school test (say 4 weeks or more), should the app book a mock Grand Prix to fill it, or should those weeks be only Qualifying and Practice?
-3. Should normal Papers (not booked sprints) still score championship points, or only count for topic grades?
-4. Your message said "real test mark should" and was cut off. I read it as "should move my topic grades". Is that right?
+3. Your message said "real test mark should" and was cut off. I read it as "should move my topic grades". Is that right?
