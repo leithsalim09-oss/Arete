@@ -1,11 +1,20 @@
 # School tests as championship races (plan)
 
-Status: plan only, nothing built yet. Written 8 December 2026 from Leith's idea:
+Status: plan only, nothing built yet. Written 8 December 2026, updated the same day with Leith's first answers (see "Decided" below). From Leith's idea:
 "the races are my school tests. Once it's done my mark is added as well as the other drivers... the system could book me other tests coming up to actual ones, sort of like sprints."
 
 ## The idea in one paragraph
 
-Today the championship is mostly study hours: each weekly round ranks the hours you log in Sessions and gives 25, 18, 15 and so on. That makes the championship about time on the clock, and a forgotten session can win a round on its own. The new shape: **your real school tests are the Grand Prix races.** When a test is done you enter your mark, the 20 rivals get marks too, and the finishing order is decided by marks. Before each real test, the app **books sprint races**: timed mock papers from Papers on the same topics, which the rivals also "sit". Sessions still score, but as practice, a small slice of the points. Seasons are 4 weeks, and promotion and relegation between divisions give the season stakes.
+Today the championship is mostly study hours: each weekly round ranks the hours you log in Sessions and gives 25, 18, 15 and so on. That makes the championship about time on the clock, and a forgotten session can win a round on its own. The new shape: **your real school tests are the Grand Prix races.** When a test is done you enter your mark, the 20 rivals get marks too, and the finishing order is decided by marks. Before each real test, the app **books sprint races**: timed mock papers from Papers on the same topics, which the rivals also "sit". Sessions still score, but as practice, a small slice of the points. There is one long season, from now until the day before the first A level exam.
+
+## Decided (Leith, 8 December 2026)
+
+- **Grade boundaries:** the school gives them, but Leith can't always check them. Boundaries are optional, with a fallback (section 2).
+- **One season to the exams:** the season runs from 30 November 2026 to Sunday 9 May 2027, the day before the first exam on 10 May. No 4-week seasons.
+- **No F3 or F2:** no divisions, no promotion or relegation. One grid all season (section 7 says what keeps it tense instead).
+- **Real test marks move topic grades:** the mark you enter counts as evidence for the test's topics (section 1, step 8). Read from "real test mark should", which was cut off. Real tests also stay the biggest points in the championship.
+- **3 sprints per test** (section 4).
+- **Qualifying and Papers live inside each subject's tab** (the pit wall dial design), as practice for the next sprint or test, not as top-level tabs (section 6b).
 
 ## 1. A school-test race, end to end
 
@@ -17,6 +26,7 @@ Today the championship is mostly study hours: each weekly round ranks the hours 
 6. **Enter your mark.** One number out of the total. Optional extras: marks per question or per topic, and the grade the school gave you.
 7. **The result.** A full screen classification, revealed bottom up like a timing tower: every driver's mark, percent and grade, your row lit up, the points each finisher scores, and the championship move ("P6 to P3"). Then: your predicted mark against your real one, and which topics cost you marks if you entered them.
 8. **Afterwards.** The test becomes a page under the round (like a Ranked weekend result), and the race stays in the season history.
+9. **It moves your topic grades.** The real mark is the best evidence the app gets, so it counts like a paper on the test's topics, weighted more than a practice paper. With marks per question or per topic, each topic moves on its own result. With only a total, every topic of the test moves a little, by the same share. A grade can go up from a real test the same way it does from a paper (pass at the next grade's level), and down only by the usual two-fails rule, so one bad day doesn't wipe a grade.
 
 Ties: two drivers on the same mark are split by a photo finish, which is a seeded coin flip shown as such, so nobody pretends to know who was "faster".
 
@@ -24,15 +34,21 @@ Ties: two drivers on the same mark are split by a photo finish, which is a seede
 
 The rivals already have a rating per subject (roster.js `driverRating`: talent times focus), consistency, and moods (Rick). Those carry over. For a school test the app does not have the questions, so it uses the grade ladder instead of question ratings:
 
-1. **Form on the day.** Each driver's subject rating, plus their usual weekend noise (bigger for low consistency, as in `rollWeekend`), plus a small fixed strength or weakness per topic (seeded, so Ramanujan is always oddly good at series and the same driver is always shaky on the same topic), plus the division offset (section 7). Rick rolls his mood as he does now.
+1. **Form on the day.** Each driver's subject rating, plus their usual weekend noise (bigger for low consistency, as in `rollWeekend`), plus a small fixed strength or weakness per topic (seeded, so Ramanujan is always oddly good at series and the same driver is always shaky on the same topic), plus the field's improvement and the driver's form curve for that month (section 7). Rick rolls his mood as he does now.
 2. **Rating to grade to mark.** That rating is read on the same ladder as topic grades (E 1100, D 1250, C 1400, B 1550, A 1700, A* 1900). A driver sitting 40% of the way from the B floor to the A floor scores 40% of the way from the B boundary to the A boundary of **this test**. That is the key idea: if the test was hard and the A boundary is 26/40, everyone's marks are lower, exactly like a real hard paper.
 3. **Exam noise.** A spread of a few marks on top (wider for inconsistent drivers), rounded to whole marks, kept between 2 and the total. Full marks only happens rarely, for the very top drivers.
 4. **Sealed.** Marks are generated from the test's id at its start time and stored. They never change afterwards.
 5. **You, last month.** Your ghost teammate sits it too: its mark is the prediction the app would have made for you 28 days before the test. Beating it means you really improved.
 
-Checks to keep it believable, run when building: across many simulated tests the field's median should sit at the division's level (section 7), the spread from first to last should look like a real class (about 15 to 25 percentage points in the middle of the pack), no driver should win more than about a third of races, and visiting drivers (Adam Smith in Maths) should rarely beat specialists.
+Checks to keep it believable, run when building: across many simulated tests the field's median in Maths should sit around a B in December and rise towards an A by May (section 7), the spread from first to last should look like a real class (about 15 to 25 percentage points in the middle of the pack), no driver should win more than about a third of races, and visiting drivers (Adam Smith in Maths) should rarely beat specialists.
 
-**If boundaries are unknown**, the app uses defaults (A* 80%, A 70%, B 60%, C 50%, D 40%, E 30%) and says so on the result. You can add the real boundaries later and the result is recalculated.
+**Boundaries are optional.** When adding a test the boundaries box can stay empty, and the app falls back in this order:
+
+1. **Your grade, if you know it.** If you enter the grade the school gave you but not the boundaries, the default boundaries are shifted just enough that your mark lands in that grade. That keeps the rivals' grades consistent with yours.
+2. **Past tests.** If earlier school tests in the same subject had boundaries, the app uses their average percentages.
+3. **Defaults:** A* 80%, A 70%, B 60%, C 50%, D 40%, E 30%.
+
+The result says which one it used ("Boundaries estimated"). You can add the real boundaries any time later, and the race and its points are recalculated.
 
 **Sprints are easier:** a sprint is a real paper from the bank, so rivals are marked question by question with the existing `carLap` maths (their rating against each question's rating), exactly as in Ranked weekends.
 
@@ -48,7 +64,7 @@ Checks to keep it believable, run when building: across many simulated tests the
 
 The whole grid (22 cars) scores the same way in every event, so the table stays fair.
 
-**What a 4-week season looks like with one school test**, for a driver who wins everything: Grand Prix 50, three sprints 24, four Qualifying rounds 20, four Practice rounds 20. Races (Grand Prix plus sprints) are about 65% of the points, so "mainly races" holds, and sessions are about 17%.
+**What the season looks like**, for a driver who wins everything, assuming about six school tests between now and May (open question 1): six Grand Prix 300, eighteen sprints 144, 23 Qualifying rounds 115, 23 Practice rounds 115. Races (Grand Prix plus sprints) are about 66% of the points, so "mainly races" holds, and sessions are about 17%. A real test is always the biggest single day.
 
 **Points up front** (already decided): the season total, your position and the gap to the car ahead sit at the top of Home, and every race ends with a full screen "+36 pts" moment before the detail.
 
@@ -69,6 +85,8 @@ When a test is added, the app books sprints counting back from the test date:
 - **Extra sprints:** a "Book a sprint" button adds one more before a test, up to one a day.
 - **The bank:** sprints need enough questions on the test's topics at the right grades. PR 28 to 30 filled the December topics, so this is fine for Maths. Economics and Computer Science tests would need the bank filled first.
 
+Three sprints per test is decided. With less than three weeks to go, the table above still books fewer, because there isn't room for three.
+
 ## 5. Sessions as a smaller part of the points
 
 Sessions become **Practice**, the F1 name for the running before qualifying. The weekly hours table on the Drivers page stays (it is fun to watch the rivals log hours through the day), but it now scores only 5 to 1 for the top five, and only with at least 2 hours in the round. Rival hours are simulated as now.
@@ -82,21 +100,30 @@ This is a bug today and should be fixed first, on its own, before any race work:
 - A hard cap of 4 hours per session, and no more than 10 hours a day count towards Practice.
 - **Old sessions:** a one-time cleanup trims any saved session over 4 hours down to its planned length and marks it as trimmed, so it can be undone. Season 1's hours table is recalculated from the trimmed times.
 
-## 7. Seasons, divisions, promotion and relegation
+## 6b. Qualifying and Papers move into the subject tabs
 
-- **4-week seasons** of weekly rounds (Monday to Sunday), as agreed in the papers plan. Season 1 started on 30 November with weekly rounds and no end; it closes at the end of its 4th round (Sunday 27 December), and Season 2 starts on Monday 28 December with the new points.
-- **A Grand Prix falls in the round its test date is in.** A season with two school tests has two Grand Prix. A test whose mark arrives after the season ends still scores in the season it was sat; the final table is recalculated.
-- **A season with no school test:** the app books a **season finale**, a full length timed mock paper on the last Saturday, scored as a Grand Prix at normal F1 points (25 to 1, not doubled). This keeps every season decided by a race. (Open question 3.)
-- **Three divisions: F3, F2, F1.** Top 3 at the end of a season move up, bottom 3 move down. Each division has its own field strength, so the races stay close:
+Decided: Qualifying and Papers stop being top-level tabs. They live inside each subject, in the pit wall dial design from the subject tab mock-ups: turn the dial to Maths and you see the next race, the countdown and readiness, the weakest 3 topics, and under them the practice tools.
 
-| Division | Field's median level | Who you meet |
-| --- | --- | --- |
-| F3 | about a C | A new grid (open question 5) |
-| F2 | about a B | A new grid |
-| F1 | about an A | Today's grid: Gauss, Euler, Newton, Rick and the rest |
+- **The subject's race strip:** the upcoming sprints and Grand Prix for that subject, in date order, with the next one highlighted.
+- **Practice for the next race:** Qualifying (Ranked weekends) and Papers open with the next race's topics already picked, labelled "Practice for Sprint 2, Tue 8 Dec". You can still change the topics.
+- **Sprints are sat from here too:** a booked sprint shows as a big "Sit Sprint 2" button on its day.
+- Old links (`#/quali`, `#/papers`) keep working and open inside the subject, so nothing breaks.
 
-- **Your starting division** comes from your current subject ratings at the start of Season 2: the division whose median is closest to your level, so the first season is winnable but not easy.
-- **The constructors' table** (teams) carries on within a division.
+This ties into the subject tabs build in its own thread. That build should leave room for the race strip.
+
+## 7. One season to the exams, and what keeps it tense
+
+The season runs from 30 November 2026 (when Season 1 started) to Sunday 9 May 2027, the day before the first exam. That is 23 weekly rounds. There are no divisions: one grid, the current 20 rivals plus you and your past self. When the new points ship, the whole season so far is recalculated with them (and with trimmed sessions), so the table is fair from round 1.
+
+A 23-week season can go flat: by March the order can feel settled. What keeps it alive:
+
+- **Rivals revise too.** The whole field gets a little stronger every month towards May, like a real class. Standing still means falling back, and the rivals' marks in a spring test are higher than in December.
+- **Form arcs.** Each rival has a seeded form curve over the season: some start slow and peak in spring (Newton, Light), some fade (Rick). The power rankings show who is on the rise, so the order changes even when you don't.
+- **Your nearest rival.** Home always shows the car just ahead and the gap ("9 pts behind Euler. Sprint on Saturday is worth 8"), and the car just behind.
+- **Still in it.** From March the table shows the points still available, and who can still win the title, so a late push stays possible.
+- **The final Grand Prix.** The last school test before the exams (likely your mocks) scores 1.5 times Grand Prix points, so the title can be decided at the end.
+- **Monthly trophies.** A small "Driver of the month" for whoever scored most that calendar month, so a bad start doesn't kill a whole season.
+- **Next season.** After the exams the season closes with a final classification. A new season can start for Year 13 with the same rules.
 
 ## 8. Data needed
 
@@ -106,10 +133,10 @@ All of this stays in the browser state and syncs through the existing `ascent_da
 | --- | --- |
 | A test (`state.exams`, `test: true`) | `time` (start), `marks` (total), `minutes`, `boundaries` ({ 'A*': 32, A: 28, ... } or empty for defaults), `result` ({ mark, enteredAt, grade, perTopic, perQuestion }), `field` (the sealed rival marks), `sprints` (list of sprint ids) |
 | A sprint (`state.sprints`, new) | id, testId, date, deadline, marks, minutes, topicIds, `paperId` once sat, status (booked, done, DNS, moved) |
-| Seasons (`state.seasons`, new) | number, start date, division, final position, points, promoted or relegated |
+| Season (`state.season`, new) | start (30 Nov 2026), end (9 May 2027), final position once closed |
 | Points ledger (`state.points`, new) | one line per points award for you: ts, season, round, kind (gp, sprint, quali, practice, beat), points, link to the race. Rival points stay computed from seeds, as now |
 | Sessions (`state.studies`) | `end` reason (manual, planned, idle, cap) and `trimmed` (the original length, for undo) |
-| Divisions (roster.js) | a roster and field offset per division |
+| Rivals (roster.js) | a seeded form curve per driver, and the field's monthly improvement |
 | Connector (arete-mcp) | `arete_overview` lists upcoming races and sprints; a new tool `add_test_result` so you can tell Claude "I got 32 out of 40" |
 
 ## 9. Suggested build order
@@ -117,19 +144,17 @@ All of this stays in the browser state and syncs through the existing `ascent_da
 Each step is its own PR, small enough to check in the app before the next one:
 
 1. Auto-end sessions and trim the old ones (bug fix).
-2. Test details (marks, time, boundaries), the race calendar, entering a mark, sealed rival marks and the Grand Prix result screen.
-3. Booked sprints from Papers, with DNS and moving.
-4. New points table, points up front on Home, 4-week seasons starting Season 2.
-5. Divisions with promotion and relegation, and the new F3 and F2 grids.
+2. Test details (marks, time, optional boundaries with fallback), entering a mark, sealed rival marks, the Grand Prix result screen, and the real mark moving topic grades.
+3. Booked sprints from Papers (3 per test), with DNS and moving.
+4. The new points table, points up front on Home, the season to 9 May, and recalculating the season so far.
+5. Practice inside the subject tabs: race strip, Qualifying and Papers preset for the next race (after or together with the subject tabs build).
+6. Keeping it tense: rival form arcs, field improvement, nearest rival, title maths, monthly trophy, the final Grand Prix bonus.
 
 **The December assessment (10 December):** it comes before any of this is built. Keep your mark, and if you can the marks per question and the grade boundaries. Once step 2 ships, entering it makes it the first Grand Prix, with the rivals' marks generated as if they were sealed on the day.
 
-## Open questions for Leith
+## Still open for Leith
 
-1. Does your school give you the grade boundaries for each test, and your mark per question, or only a total and a grade?
-2. Roughly how many school tests do you get a term, in which subjects? Can you list the next ones with dates?
-3. In a season with no school test, should the app book a mock "season finale" race, or should that season be decided by sprints, Qualifying and Practice only?
-4. Should normal Papers (not booked sprints) still score championship points, or only count for topic grades?
-5. Who should drive in F3 and F2? A new grid of characters you pick, or the current drivers in lower divisions with weaker form?
-6. Should a real test mark move your topic grades and ratings, or stay separate as a race result?
-7. Are three sprints before a test, the last one full length, the right amount, or too many with schoolwork?
+1. Roughly how many school tests do you get between now and May, in which subjects? Can you list the next ones with dates, and when your mocks are?
+2. If there's a long gap with no school test (say 4 weeks or more), should the app book a mock Grand Prix to fill it, or should those weeks be only Qualifying and Practice?
+3. Should normal Papers (not booked sprints) still score championship points, or only count for topic grades?
+4. Your message said "real test mark should" and was cut off. I read it as "should move my topic grades". Is that right?
