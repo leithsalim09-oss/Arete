@@ -80,7 +80,7 @@
     A.reset(); A.applyTheme(); location.hash = '#/'; A.render();
   };
   A.acts.export = () => {
-    const blob = new Blob([JSON.stringify(A.state, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(A.persistable(A.state), null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'arete-backup-' + A.dayKey() + '.json';
     document.body.appendChild(a); a.click(); a.remove();

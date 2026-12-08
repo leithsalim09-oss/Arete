@@ -226,7 +226,54 @@
   // Dec 2026: Normal laps and the old stopwatch laps were removed from Qualifying (only Ranked is left). A stopwatch lap
   // left running in activeQ is dropped, as it can no longer be finished. Saved laps in qualis are kept.
   const dropOldLap = (st) => { if (!st.activeQ) return false; st.activeQ = null; return true; };
-  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); } return st; };
+  // Built-in question packs (A.SEEDS.packs, files packs-*.js). They are NOT saved in the browser or the cloud:
+  // thousands of questions would fill localStorage. They are added to st.questions in memory on every load,
+  // marked q.pack, with a stable id "pk_<id>". Only what changed on a pack question (rating, times seen, a moved
+  // topic...) is saved, in st.packState[id], and a deleted one is remembered in st.packDel[id]. See docs/data-format.md.
+  A.packBase = {};
+  A.mergePacks = (st) => {
+    if (!st || !A.SEEDS || !A.SEEDS.packs || !A.buildQuestion) return false;
+    const prev = A.state; A.state = st;
+    try {
+      const ov = st.packState || {}, del = st.packDel || {}, have = {}, text = {};
+      (st.questions || []).forEach((q) => { if (q.pack) have[q.id] = 1; else text[String(q.q).trim()] = 1; });
+      const add = [];
+      Object.keys(A.SEEDS.packs).forEach((name) => (A.SEEDS.packs[name] || []).forEach((it) => {
+        const id = 'pk_' + it.id;
+        if (have[id] || del[id]) return;
+        let base = A.packBase[id];
+        if (!base) {
+          const q = A.buildQuestion(it);
+          if (!q || typeof q !== 'object') return;
+          q.id = id; q.pack = name; q.created = 0;
+          base = A.packBase[id] = q;
+        }
+        if (text[base.q.trim()]) return;
+        add.push(Object.assign(JSON.parse(JSON.stringify(base)), ov[id] || {}));
+      }));
+      if (add.length) st.questions = (st.questions || []).concat(add);
+      return false; // nothing to save: packs are rebuilt on every load
+    } finally { A.state = prev; }
+  };
+  // the state as it should be saved: pack questions taken out, only their changes kept
+  A.persistable = (st) => {
+    if (!st || !(st.questions || []).some((q) => q.pack)) return st;
+    const ov = {}, present = {};
+    const qs = st.questions.filter((q) => {
+      if (!q.pack) return true;
+      const b = A.packBase[q.id];
+      if (!b) return true;
+      present[q.id] = 1;
+      const d = {}; let any = false;
+      Object.keys(q).forEach((k) => { if (JSON.stringify(q[k]) !== JSON.stringify(b[k])) { d[k] = q[k]; any = true; } });
+      if (any) ov[q.id] = d;
+      return false;
+    });
+    const del = Object.assign({}, st.packDel || {});
+    Object.keys(A.packBase).forEach((id) => { if (!present[id]) del[id] = 1; });
+    return Object.assign({}, st, { questions: qs, packState: ov, packDel: del });
+  };
+  A.upgrade = (st) => { if (st) { splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -236,8 +283,9 @@
     if (!A.state) A.state = A.blank();
     const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state);
     if (a || b || c || d || e || f) A.save();
+    A.mergePacks(A.state);
   };
-  A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.state)); } catch (e) { /* storage full or blocked */ } };
+  A.save = () => { try { localStorage.setItem(KEY, JSON.stringify(A.persistable(A.state))); } catch (e) { /* storage full or blocked */ } };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };
 
   /* ---------- lookups ---------- */

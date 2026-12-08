@@ -1,0 +1,39 @@
+"""Builds the built-in question packs: python3 tools/bankgen/gen.py (from the repo root).
+Every module's templates use a fixed seed, so the same code always gives the same questions and ids."""
+import json, os, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from core import Bank
+import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech
+
+PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int]),
+         ('maths-stats', 'packs-maths-stats.js', [t_stats]),
+         ('maths-mech', 'packs-maths-mech.js', [t_mech])]
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+
+def build(job):
+    name, i, modname = job
+    m = __import__(modname)
+    B = Bank(seed=1000 + i)
+    m.register(B)
+    return job, B.items
+
+def main():
+    from multiprocessing import Pool
+    total = collections.Counter()
+    jobs = [(name, i, m.__name__) for name, fname, mods in PACKS for i, m in enumerate(mods)]
+    with Pool(min(len(jobs), os.cpu_count() or 2)) as pool: res = dict(pool.map(build, jobs))
+    for name, fname, mods in PACKS:
+        items, ids = [], set()
+        for i, m in enumerate(mods):
+            for it in res[(name, i, m.__name__)]:
+                if it['id'] in ids: continue
+                ids.add(it['id']); items.append(it); total[it['topic']] += 1
+        body = json.dumps(items, separators=(',', ':'), ensure_ascii=False)
+        with open(os.path.join(ROOT, fname), 'w') as f:
+            f.write('/* Built-in Maths question pack "%s": %d questions made by tools/bankgen/gen.py. Do not edit by hand. */\n' % (name, len(items)))
+            f.write('(function () { const A = window.A; A.SEEDS = A.SEEDS || {}; A.SEEDS.packs = A.SEEDS.packs || {}; A.SEEDS.packs[%s] = %s; })();\n' % (json.dumps(name), body))
+        print(name, len(items))
+    for k_ in sorted(total): print('%4d  %s' % (total[k_], k_))
+    print('total', sum(total.values()))
+
+if __name__ == '__main__': main()

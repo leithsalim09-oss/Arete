@@ -18,6 +18,22 @@ Topic names are what the Claude connector and pasted question JSON use, so they 
 matchId, qres: [{ id, q, subtopic, got, marks }] }` (times in ms). Questions that have been in a paper carry `paperAt`.
 Saves from before December 2026 have no `papers` key, and the code reads it as empty. See `docs/topic-papers.md`.
 
+## Built-in question packs
+
+The Maths bank also has about 4,300 built-in questions in `packs-maths-pure.js`, `packs-maths-stats.js` and
+`packs-maths-mech.js`, made by `tools/bankgen/gen.py` (Python with sympy and scipy: each template picks random
+numbers and the answers and mark schemes are computed, never typed). Every pack item is a normal question item
+(`docs/question-format.md`) with a stable `id` (a hash of its text). Run `python3 tools/bankgen/gen.py` from the
+repo root to rebuild the files after changing a template, then bump the service worker version.
+
+Pack questions are never saved in full. On load (`A.load`, `A.upgrade`) `A.mergePacks` builds each item once with
+`A.buildQuestion` and adds it to `questions` in memory with id `pk_<id>` and `pack: <name>`. A pack question whose
+text matches a saved question is skipped. Before saving, syncing or exporting, `A.persistable` takes pack questions
+out again and keeps only what changed: `packState[id]` holds the fields that differ from the built question
+(attempts, rating, style switch, `paperAt` and so on), and `packDel[id]` marks pack questions deleted in the Bank
+page so they do not come back. Saves with no `packState` or `packDel` read them as empty. The connector's
+`bank_summary` counts only saved questions, so it does not include pack questions.
+
 ## Upgrades
 
 ### Dec 2026: Year 2 binomial expansion is its own topic

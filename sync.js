@@ -69,7 +69,7 @@
   const meaningful = (s) => {
     if (!s) return false;
     const def = {}; A.defaultSubjects().forEach((x) => { def[x.id] = x.target; });
-    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).length || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).length || (s.exams || []).length || (s.notes || []).length || (s.ranked || []).length || (s.papers || []).length || (s.prefs && (s.prefs.extra || s.prefs.pen !== 15 && s.prefs.pen !== 90)) || s.resultsDate || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
+    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).length || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).some((q) => !q.pack) || (s.exams || []).length || (s.notes || []).length || (s.ranked || []).length || (s.papers || []).length || (s.prefs && (s.prefs.extra || s.prefs.pen !== 15 && s.prefs.pen !== 90)) || s.resultsDate || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
       (s.subjects || []).some((x) => x.examDate || (def[x.id] && x.target !== def[x.id]) || (x.topics || []).some((t) => t.custom)));
   };
   const hasAnything = () => meaningful(A.state);
@@ -85,14 +85,14 @@
     A.applyTheme(); A.render();
   }
   async function insertRow(uid) {
-    const r = await req('/rest/v1/ascent_data', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ user_id: uid, data: A.state }) });
+    const r = await req('/rest/v1/ascent_data', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ user_id: uid, data: A.persistable(A.state) }) });
     if (r.status === 409) { S.s.remoteTs = null; persist(); return 'again'; }
     if (!r.ok) throw new Error(errText(r));
     S.s.remoteTs = r.body[0].updated_at; S.s.dirty = false; persist();
   }
   async function pushRow(uid) {
     if (!S.s.remoteTs) return insertRow(uid);
-    const r = await req('/rest/v1/ascent_data?user_id=eq.' + uid + '&updated_at=eq.' + encodeURIComponent(S.s.remoteTs), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: A.state }) });
+    const r = await req('/rest/v1/ascent_data?user_id=eq.' + uid + '&updated_at=eq.' + encodeURIComponent(S.s.remoteTs), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: A.persistable(A.state) }) });
     if (!r.ok) throw new Error(errText(r));
     if (!r.body.length) { S.s.remoteTs = null; persist(); return 'again'; } // the cloud changed under us, so look again
     S.s.remoteTs = r.body[0].updated_at; S.s.dirty = false; persist();
