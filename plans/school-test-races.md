@@ -165,7 +165,12 @@ All of this stays in the browser state and syncs through the existing `ascent_da
 
 ## Built so far
 
-- **Race calendar** (`#/calendar`, calendar.js): the season as a month grid (each week labelled as its round, R1 to R23) and as one lap of a circuit, from 30 Nov 2026 to the flag on Sun 9 May 2027. School tests (Telos, "A school test") show as Grands Prix, exam papers as exams, and the days you have done show Qualifying results, papers and Practice hours. The circuit marks the 23 rounds, every Grand Prix, your car on today, and the championship top five. On a phone the month becomes a list of days. Booked sprints and booked Qualifying are not built yet; they will appear in the same day cells and circuit markers.
+- **Race calendar** (`#/calendar`, calendar.js): the season as a month grid (each week labelled as its round, R1 to R23) and as one lap of a circuit, from 30 Nov 2026 to the flag on Sun 9 May 2027. School tests (Telos, "A school test") show as Grands Prix, exam papers as exams, and the days you have done show Qualifying results, papers and race sim time. The circuit marks the 23 rounds, every Grand Prix, your car on today, and the championship top five. On a phone the month becomes a list of days. Booked Qualifying is not built yet.
+
+- **Pit wall** (8 Dec 2026, Leith's ask): the nav is now Home, Pit wall, Cards, Drivers, Lyceum, Brain, Telos. Claude, Paddock and Sessions are gone from the nav (their pages still open by link). The Pit wall (`#/pitwall`, the calendar page) has a Race sim button (Papers), a Qualifying button and the next sprint.
+- **Sprints** (sprints.js, `state.sprints`): booked automatically when a school test first appears: 21+ days to go, three sprints 14, 7 and 3 days before; 7 to 20 days, two (halfway and 3 days before); under 7 days, one, two days before or tomorrow (today if the test is tomorrow). The last sprint is the 40-mark dress rehearsal, earlier ones 20 marks. Sit it on its day or the day after, before the test, otherwise DNS and the rivals score without you. Rivals sit the same questions, marked from a field matched to your own rating (their order and form kept). Top eight score 8 to 1. A moved test rebooks its unsat sprints; a deleted test drops them.
+- **Championship** = Qualifying (10 to 1, unchanged) + sprints + Grand Prix (school test results, column shown, entering marks not built yet). Study hours no longer score anything.
+- **Race sim time**: a normal paper is a race sim. It scores no points, moves ratings and grades, and its time (capped at twice the allowance) is the only study time the app counts (Home, Telos, the calendar). Old Sessions no longer count.
 
 ## 9. Suggested build order
 

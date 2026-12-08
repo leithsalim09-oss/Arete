@@ -229,7 +229,7 @@
       const custom = A.PAPER_SIZES.indexOf(x.marks) < 0;
       const split = Object.keys(plan.topicsIn).length > 1 ? Object.keys(plan.topicsIn).map((id) => `<div class="line"><span style="flex:1;font-size:14px">${esc(tName(id))}</span><span class="num" style="font-size:14px">${plan.topicsIn[id]}</span></div>`).join('') : '';
       const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 12).map(pastRow).join('');
-      return `<section><div class="label">Papers</div><h1 class="h1" style="margin-top:6px">Pick the topics. <em>Sit a real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">One topic, several, or whole chapters mixed like a real paper. Pick a grade and the paper is built at that level: marks on every question, a time allowance, then the mark scheme. Tick the marks you earned and it is scored, graded and rated.</p></section>
+      return `<section><div class="label"><a href="#/pitwall" style="color:inherit">Pit wall</a>. Race sim</div><h1 class="h1" style="margin-top:6px">Pick the topics. <em>Sit a real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">One topic, several, or whole chapters mixed like a real paper. Pick a grade and the paper is built at that level: marks on every question, a time allowance, then the mark scheme. Tick the marks you earned and it is scored, graded and rated. A race sim scores no championship points, but it moves your ratings and grades, and the time you spend on it is the only study time the app counts.</p></section>
         ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.topicsLabel(live.subjectId, pTids(live)))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">Throw it away</button></div></section>` : ''}
         <section class="panel" style="gap:18px">
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
@@ -279,17 +279,23 @@
     const x = sel(), plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
     if (!plan.qs.length) { A.toast('No questions for this pick yet'); return; }
     const one = x.topics.length === 1;
-    const now = Date.now(); plan.qs.forEach((q) => { q.paperAt = now; }); A.save(); // seen now, even if the paper is thrown away, so the next paper picks others
-    A.ui.paper = { subjectId: x.subject, topicId: x.topics[0], topicIds: x.topics.slice(), sub: one ? x.sub : '', source: one ? x.source : '', grade: x.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null,
-      ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: Date.now(), end: 0, phase: 'sit', ticks: {} };
+    // questions count as seen now, even if the paper is thrown away, so the next paper picks others
+    A.startPaper(plan, { subjectId: x.subject, topicIds: x.topics.slice(), sub: one ? x.sub : '', source: one ? x.source : '', grade: x.grade });
+  };
+  // starts a paper from a plan; sprints (sprints.js) pass sprintId, so the result scores against the rivals
+  A.startPaper = (plan, f) => {
+    const now = Date.now(); plan.qs.forEach((q) => { q.paperAt = now; }); A.save();
+    A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '',
+      ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: now, end: 0, phase: 'sit', ticks: {} };
     keep(); location.hash = '#/papers/sit';
   };
+  A.paperInProgress = () => { const p = P(); return p && p.phase ? p : null; };
   A.acts.pDrop = () => { A.ui.paper = null; keep(); A.render(); };
 
   /* ---------- the paper itself ---------- */
   const paperHead = (p) => {
     const s = A.subject(p.subjectId);
-    return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${pTids(p).length > 1 ? 'MIXED' : 'TOPIC'} PAPER. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
+    return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${p.sprintId ? 'SPRINT' : pTids(p).length > 1 ? 'MIXED PAPER' : 'TOPIC PAPER'}. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
       <div class="ppr-meta">${p.rank ? `<span>Rank ${A.rankBadge(p.rank)}</span>` : ''}<span>Total marks <b>${p.marks}</b></span><span>Time allowed <b>${mins(p.limit)} min</b></span><span>Questions <b>${p.ids.length}</b></span></div></div>`;
   };
   const qBlock = (q, n) => {
@@ -384,7 +390,9 @@
     const paper = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: order[0], topicIds: pTids(p), sub: p.sub || '', source: p.source || '', grade: p.grade || 'any', rank, onGrade: p.onGrade == null ? null : p.onGrade,
       earned: rank ? A.paperEarned(rank, pc) : '', passed: !!rank && pc >= A.passMark(rank), marks, got, time: used, limit: p.limit, matchId: matchIds[0], matchIds, gradeMoves,
       qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), topicId: x.q.topicId, subtopic: x.q.subtopic || '', got: x.got, marks: x.marks, r: Math.round(A.qRating(x.q)), d: Math.round((x.d || 0) * 10) / 10 })) };
+    if (p.sprintId) paper.sprintId = p.sprintId;
     A.state.papers = (A.state.papers || []).concat(paper);
+    if (p.sprintId && A.sprint) A.sprint.finish(p.sprintId, paper);
     A.snapshot(now); A.save(); A.ui.paper = null; keep();
     location.hash = '#/papers/result?id=' + paper.id;
   };
@@ -407,12 +415,13 @@
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="rk rk-big" data-g="${esc(earned)}">${esc(earned)}</span><div class="note" style="margin:0">on ${A.rankBadge(z.rank)} rank paper</div></div>
           <div class="tag2 ${z.passed ? 'ok' : 'rust'}" style="align-self:flex-start;font-size:13px">${z.passed ? 'Passed ' + esc(z.rank) + ' rank' : 'Not passed. ' + A.passMark(z.rank) + '% needed'}</div>
           ${z.onGrade != null && z.onGrade < z.marks - 2 ? `<p class="note" style="margin:0">Only ${z.onGrade} of the ${z.marks} marks were at ${esc(z.rank)} level, because the bank was short.</p>` : ''}</div>` : '';
-      return `<section><div class="label">${multi ? 'Mixed' : 'Topic'} paper. ${esc(s ? s.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(A.topicsLabel(z.subjectId, tids))}</h1></section>
+      return `<section><div class="label">${z.sprintId ? 'Sprint' : 'Race sim'}. ${esc(s ? s.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(A.topicsLabel(z.subjectId, tids))}</h1></section>
         <section class="row" style="align-items:stretch">
           <div class="panel col out" style="flex:1 1 260px"><span class="label">Score</span><div class="timer" style="font-size:clamp(44px,8vw,80px)">${z.got}<span class="muted" style="font-size:0.5em"> / ${z.marks}</span></div><div class="note">${pc}% of the marks.${earned ? ' Grade ' + esc(earned) + (z.rank ? ' on a ' + esc(z.rank) + ' rank paper.' : '.') : ''}</div></div>
           ${gradeBox}
           <div class="panel col" style="flex:1 1 260px"><span class="label">Time</span><div class="line"><span style="flex:1">Used</span><span class="num">${mins(z.time)} min</span></div><div class="line"><span style="flex:1">Allowed</span><span class="num">${mins(z.limit)} min</span></div><p class="note" style="margin:0;${over ? 'color:var(--down)' : ''}">${over ? 'Over time by ' + mins(z.time - z.limit) + ' min. Speed is part of the exam too.' : 'Inside the time.'}</p></div>
           <div class="panel col" style="flex:1 1 260px"><span class="label">Topic rating${ms.length > 1 ? 's' : ''}</span>${ratings || '<p class="note">Not rated.</p>'}</div></section>
+        ${z.sprintId && A.sprint ? A.sprint.resultHtml(z) : ''}
         ${(z.gradeMoves || []).length ? `<section class="panel col"><h2 class="label">Topic grade${z.gradeMoves.length > 1 ? 's' : ''}</h2>${z.gradeMoves.map((m) => `<div class="line" style="flex-wrap:wrap"><span style="flex:1 1 200px;font-size:15px">${esc(short(m.topicId))}</span>${m.from && m.from !== m.to ? A.rankBadge(m.from) + '<span class="mono muted">&rarr;</span>' : ''}${A.rankBadge(m.to)}<span class="tag2 ${m.kind === 'up' || m.kind === 'first' || m.kind === 'held' ? 'ok' : m.kind === 'down' ? 'rust' : m.kind === 'warn' ? 'am' : ''}">${esc(m.kind === 'up' ? 'Up to ' + m.to : m.kind === 'down' ? 'Down to ' + m.to : m.kind === 'first' ? 'First grade' : m.kind === 'held' ? 'Defended' : m.kind === 'warn' ? 'Warning' : 'Kept')}</span><span class="note" style="flex:1 1 100%;margin:0">${esc(m.why)}</span></div>`).join('')}</section>` : ''}
         <section class="panel col"><h2 class="label">By sub-topic, weakest first</h2>${subRows}</section>
         <section class="panel col"><h2 class="label">Question by question</h2>${rows}<p class="note">The coloured number is what each question did to the topic rating: a hard question right or an easy one dropped moves it most, and longer questions count for more. Questions you dropped marks on rest for a while, then come back in Qualifying, the same as a missed lap question.</p></section>

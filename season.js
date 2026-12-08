@@ -1,6 +1,7 @@
 /* The season and the Drivers page.
-   Season 1 starts on Monday 30 November 2026. Each round runs Monday to Sunday. Study time in Sessions is the race:
-   the hours you log are ranked against the field and score F1 points. A ranked qualifying weekend scores pole points too.
+   Season 1 starts on Monday 30 November 2026. Each round runs Monday to Sunday. Points come from sprints (mock papers
+   booked before each school test, sprints.js), Qualifying (a ranked weekend scores pole points) and, once built,
+   Grand Prix results (the school tests). Study hours score nothing since 8 Dec 2026.
    Rival results are worked out from seeds, so the standings never need storing and never change after a round closes. */
 (function () {
   const A = window.A;
@@ -21,43 +22,21 @@
   const SUBJ = [['maths', 'Maths'], ['cs', 'Comp sci'], ['econ', 'Economics']];
   S.SUBJ = SUBJ;
 
-  /* ---------- hours ---------- */
-  const meanHours = (d) => 5 + ((d.acc + d.cons) / 2) * 0.9;
-  const rivalHours = (d, n) => {
-    const rnd = rngOf('h' + d.id + n); let h = meanHours(d) + gauss(rnd) * (11 - d.cons) * 0.7, mood = '';
-    if (d.moods) { const roll = rnd() * 100; if (roll < d.moods.sober) { mood = 'sober'; h *= 1.3; } else if (roll < d.moods.sober + d.moods.bored) mood = 'bored'; else { mood = 'hangover'; h *= 0.3; } }
-    return { h: Math.max(0.2, h), mood };
-  };
-  /* Rivals log hours day by day: some days big, some days nothing, so the board moves even when you do nothing. */
   const DAY = 86400000;
-  const dayWeights = (d, n) => { const rnd = rngOf('w' + d.id + n), w = []; for (let i = 0; i < 7; i++) w.push(rnd() < 0.12 ? 0.04 : Math.exp(gauss(rnd) * 0.55)); const t = w.reduce((a, b) => a + b, 0); return w.map((x) => x / t); };
-  // how much of a day the rivals have done by a given time: nothing before 7, all of it by 22
-  const dayFrac = (t) => { const x = new Date(t), h = x.getHours() + x.getMinutes() / 60; return A.clamp((h - 7) / 15, 0, 1); };
-  const rivalSoFar = (d, n, now) => { const w = dayWeights(d, n), tot = rivalHours(d, n).h, el = (now - S.window(n)[0]) / DAY, full = Math.min(7, Math.floor(el)); let s = 0; for (let i = 0; i < full; i++) s += w[i]; if (full < 7) s += w[full] * dayFrac(now); return tot * s; };
-  // one day's hours for everyone: day starts at local midnight
-  S.dayTable = (t) => {
-    const d0 = new Date(t); d0.setHours(0, 0, 0, 0); const start = d0.getTime(), n = S.round(start), i = Math.round((start - S.window(n)[0]) / DAY);
-    if (n < 1) return null;
-    const now = Date.now(), f = start === new Date(now).setHours(0, 0, 0, 0) ? dayFrac(now) : 1;
-    const cars = A.DRIVERS.map((d) => ({ id: d.id, name: d.name, team: d.team, hours: rivalHours(d, n).h * dayWeights(d, n)[i] * f }));
-    cars.push({ id: 'you', name: 'You', team: 'arete', hours: A.state.studies.filter((x) => x.ts >= start && x.ts < start + DAY).reduce((a, x) => a + x.ms, 0) / 3600000 });
-    return cars.sort((a, b) => b.hours - a.hours);
-  };
-  const userHours = (n, shift) => { const w = S.window(n), s = w[0] - (shift || 0), e = w[1] - (shift || 0); return A.state.studies.filter((x) => x.ts >= s && x.ts < e).reduce((a, x) => a + x.ms, 0) / 3600000; };
   const bestRanked = (n, shift) => {
     const w = S.window(n), s = w[0] - (shift || 0), e = w[1] - (shift || 0);
     return (A.state.ranked || []).filter((x) => x.ts >= s && x.ts < e && x.pts > 0).reduce((b, x) => (!b || x.finalPos < b.finalPos ? x : b), null);
   };
   const avgRating = (d) => (A.driverRating(d, 'maths') + A.driverRating(d, 'cs') + A.driverRating(d, 'econ')) / 3;
 
-  // one round: hours, race points, quali points for all 22 cars
+  // one round: sprint points, Grand Prix points (school test results, not built yet) and quali points for all 22 cars.
+  // Since 8 Dec 2026 study hours score nothing: only sprints, Qualifying and races do.
   S.roundTable = (n, partial) => {
-    const now = Date.now();
-    const cars = A.DRIVERS.map((d) => { const r = rivalHours(d, n); return { id: d.id, name: d.name, team: d.team, hours: partial ? rivalSoFar(d, n, now) : r.h, mood: r.mood, base: avgRating(d) + gauss(rngOf('q' + d.id + n)) * (11 - d.cons) * 18 }; });
-    cars.push({ id: 'ghost', name: 'You, last month', team: 'arete', hours: userHours(n, 28 * 86400000) * (partial ? 1 : 1), mood: '', base: 0 });
-    cars.push({ id: 'you', name: 'You', team: 'arete', hours: userHours(n), mood: '', base: 0 });
-    // race: the hours are the race
-    cars.slice().sort((a, b) => b.hours - a.hours).forEach((c, i) => { c.racePos = i + 1; c.race = c.hours > 0 ? (A.FP[i] || 0) : 0; });
+    const w = S.window(n), sp = A.sprint ? A.sprint.pointsIn(w[0], w[1]) : {};
+    const cars = A.DRIVERS.map((d) => ({ id: d.id, name: d.name, team: d.team, base: avgRating(d) + gauss(rngOf('q' + d.id + n)) * (11 - d.cons) * 18 }));
+    cars.push({ id: 'ghost', name: 'You, last month', team: 'arete', base: 0 });
+    cars.push({ id: 'you', name: 'You', team: 'arete', base: 0 });
+    cars.forEach((c) => { c.sprint = sp[c.id] || 0; c.gp = 0; c.race = c.sprint + c.gp; });
     // qualifying: your best ranked weekend in the round, and a simulated order for the rivals
     const you = bestRanked(n), gh = bestRanked(n, 28 * 86400000), ais = cars.filter((c) => c.id !== 'you' && c.id !== 'ghost').sort((a, b) => b.base - a.base);
     let k = 0;
@@ -65,10 +44,11 @@
     cars.forEach((c) => { if (c.id === 'you') c.quali = you ? you.pts : 0; if (c.id === 'ghost') c.quali = gh ? gh.pts : 0; c.total = c.race + c.quali; });
     return cars;
   };
-  // the championship over every closed round
+  // the championship: every closed round, plus sprints already run in the round now
   S.standings = () => {
-    const tot = {}, mk = (c) => (tot[c.id] = tot[c.id] || { id: c.id, name: c.name, team: c.team, race: 0, quali: 0, total: 0, hours: 0 });
-    for (let n = 1; n <= S.closed(); n++) S.roundTable(n, false).forEach((c) => { const t = mk(c); t.race += c.race; t.quali += c.quali; t.total += c.total; t.hours += c.hours; });
+    const tot = {}, mk = (c) => (tot[c.id] = tot[c.id] || { id: c.id, name: c.name, team: c.team, sprint: 0, gp: 0, race: 0, quali: 0, total: 0 });
+    for (let n = 1; n <= S.closed(); n++) S.roundTable(n, false).forEach((c) => { const t = mk(c); t.sprint += c.sprint; t.gp += c.gp; t.race += c.race; t.quali += c.quali; t.total += c.total; });
+    if (S.begun() && A.sprint) { const w = S.window(S.round()), sp = A.sprint.pointsIn(w[0], w[1]); Object.keys(sp).forEach((id) => { const t = tot[id] || mk({ id, name: id === 'you' ? 'You' : id === 'ghost' ? 'You, last month' : (A.driverById(id) || {}).name, team: id === 'you' || id === 'ghost' ? 'arete' : (A.driverById(id) || {}).team }); t.sprint += sp[id]; t.race += sp[id]; t.total += sp[id]; }); }
     A.DRIVERS.forEach((d) => mk({ id: d.id, name: d.name, team: d.team })); mk({ id: 'ghost', name: 'You, last month', team: 'arete' }); mk({ id: 'you', name: 'You', team: 'arete' });
     return Object.keys(tot).map((k) => tot[k]).sort((a, b) => b.total - a.total || b.quali - a.quali || (a.name < b.name ? -1 : 1));
   };
@@ -80,8 +60,10 @@
       const hrs = Math.max(0, Math.ceil((START - now) / 3600000));
       return `<a class="cardlink" href="#/drivers" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-color:var(--accent)"><span class="label">Season 1</span><span style="font-size:16px;font-weight:500">Lights out ${esc(fmtDay(START))}. Round 1 starts in ${hrs} ${hrs === 1 ? 'hour' : 'hours'}.</span><span style="color:var(--accent);font-size:14px">See the grid</span></a>`;
     }
-    const n = S.round(), w = S.window(n), live = S.roundTable(n, true), you = live.find((c) => c.id === 'you'), pos = you ? you.racePos : 0, st = S.standings(), me = st.findIndex((x) => x.id === 'you') + 1;
-    return `<a class="cardlink" href="#/drivers" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px"><span class="label">Season 1. Round ${n}</span><span style="font-size:16px;font-weight:500">${A.focusText ? A.focusText(you.hours * 3600000) : you.hours.toFixed(1) + ' h'} logged this round. ${you.hours > 0 ? 'Running P' + pos + ' in the race.' : 'Log a session to score race points.'}${S.closed() ? ' You are P' + me + ' in the championship.' : ''}</span><span class="mono muted" style="font-size:12px">ENDS ${esc(new Date(w[1] - 1).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase())}</span></a>`;
+    const n = S.round(), st = S.standings(), me = st.findIndex((x) => x.id === 'you') + 1, mine = st[me - 1] || { total: 0 }, nx = A.sprint ? A.sprint.next(now) : null;
+    const sub = nx ? A.subject(nx.subjectId) : null, open = nx && A.sprint.isOpen(nx, now);
+    const msg = nx ? (open ? 'Sprint open now: ' : 'Next sprint ') + (sub ? sub.name + ', ' : '') + (open ? A.sprint.title(nx) + '.' : A.sprint.fmt(A.sprint.opens(nx)) + '.') : 'No sprint booked. Add a school test and the sprints book themselves.';
+    return `<a class="cardlink" href="#/pitwall" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px${open ? ';border-color:var(--accent)' : ''}"><span class="label">Season 1. Round ${n}</span><span style="font-size:16px;font-weight:500">${esc(msg)} You are P${me} in the championship on ${mine.total} ${mine.total === 1 ? 'point' : 'points'}.</span><span class="mono muted" style="font-size:12px">PIT WALL</span></a>`;
   };
 
   /* ---------- the Drivers page ---------- */
@@ -106,23 +88,12 @@
 
   const champ = () => {
     const u = ui(), st = S.standings(), n = S.round(), begun = S.begun(), lead = st[0] ? st[0].total : 0;
-    const rows = st.map((t, i) => `<tr class="drow ${t.id === u.sel ? 'sel' : ''} ${teamOf(t.id) === 'arete' ? 'mine' : ''}" data-act="drvSel" data-id="${t.id}"><td class="pos">${i + 1}</td><td>${row(t.id)}</td><td class="r num">${t.quali}</td><td class="r num">${t.race}</td><td class="r num" style="color:var(--glow2)">${t.total}</td><td class="r num muted">${i === 0 ? (t.total ? 'Leader' : '') : '-' + (lead - t.total)}</td></tr>`).join('');
-    let race = '';
-    if (begun) {
-      const live = S.roundTable(n, true).slice().sort((a, b) => a.racePos - b.racePos);
-      race = `<div class="panel"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">This round's race. Study time</span><span class="mono muted" style="font-size:12px">ROUND ${n}. ${esc(S.label(n).toUpperCase())}</span></div><p class="note" style="margin:0">Provisional. Rivals are shown at the pace they have kept so far this round. Your hours are real.</p>
-        <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Hours</th><th class="r">Points</th></tr></thead><tbody>${live.map((c) => `<tr class="drow ${c.id === u.sel ? 'sel' : ''} ${c.team === 'arete' ? 'mine' : ''}" data-act="drvSel" data-id="${c.id}"><td class="pos">${c.racePos}</td><td>${row(c.id, c.mood === 'hangover' ? ' <span class="tag2 am">hangover</span>' : '')}</td><td class="r num">${c.hours.toFixed(1)} h</td><td class="r num" style="color:var(--glow2)">${c.race}</td></tr>`).join('')}</tbody></table></div>`;
-    }
-    let daily = '';
-    if (begun) {
-      const part = (title, tb, note) => !tb ? '' : `<div style="flex:1 1 260px;min-width:0"><span class="label">${title}</span><p class="note" style="margin:4px 0 8px">${note}</p>${tb.slice(0, 6).concat(tb.slice(6).filter((c) => c.id === 'you')).map((c) => `<div class="line" style="${c.id === 'you' ? 'color:var(--glow2)' : ''}"><span style="flex:1">${esc(c.name)}</span><span class="num">${c.hours.toFixed(1)} h</span></div>`).join('')}</div>`;
-      const td = S.dayTable(Date.now()), yd = S.dayTable(Date.now() - DAY);
-      daily = `<div class="panel"><span class="label">Daily log</span><div style="display:flex;flex-wrap:wrap;gap:24px">${part('Today so far', td, 'Rivals log through the day. Your hours are what you log.')}${yd ? part('Yesterday', yd, 'Final hours from the day before.') : '<div style="flex:1 1 260px"><span class="label">Yesterday</span><p class="note" style="margin:4px 0 0">The season started today, so there is no yesterday yet.</p></div>'}</div></div>`;
-    }
-    return `<div class="dcol"><div class="panel">${begun ? '' : `<div class="dstart"><span class="label" style="color:var(--accent)">Season 1</span><div class="h3">Lights out ${esc(fmtDay(START))}</div><p class="note" style="margin:0">Round 1 runs ${esc(S.label(1))}. Study time in Sessions is the race, and a ranked qualifying weekend scores pole points. Results land on Sunday night. Everyone starts on zero.</p></div>`}
+    const rows = st.map((t, i) => `<tr class="drow ${t.id === u.sel ? 'sel' : ''} ${teamOf(t.id) === 'arete' ? 'mine' : ''}" data-act="drvSel" data-id="${t.id}"><td class="pos">${i + 1}</td><td>${row(t.id)}</td><td class="r num">${t.quali}</td><td class="r num">${t.sprint || 0}</td><td class="r num">${t.gp || 0}</td><td class="r num" style="color:var(--glow2)">${t.total}</td><td class="r num muted">${i === 0 ? (t.total ? 'Leader' : '') : '-' + (lead - t.total)}</td></tr>`).join('');
+    const sprints = begun && A.sprint ? A.sprint.roundHtml(n) : '';
+    return `<div class="dcol"><div class="panel">${begun ? '' : `<div class="dstart"><span class="label" style="color:var(--accent)">Season 1</span><div class="h3">Lights out ${esc(fmtDay(START))}</div><p class="note" style="margin:0">Round 1 runs ${esc(S.label(1))}. Sprints and Qualifying score points. Everyone starts on zero.</p></div>`}
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">Driver championship</span><span class="mono muted" style="font-size:12px">${S.closed() ? 'AFTER ' + S.closed() + (S.closed() === 1 ? ' ROUND' : ' ROUNDS') : 'BEFORE ROUND 1'}</span></div>
-      <p class="note" style="margin:0"><b style="color:var(--text);font-weight:500">Study time is the race:</b> the hours you log each round are ranked against the field and the top ten score 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1. <b style="color:var(--text);font-weight:500">Qualifying scores too:</b> your best ranked weekend of the round scores 10 for pole, 9 for P2, down to 1 for P10.</p>
-      <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Race</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${race}${daily}</div>`;
+      <p class="note" style="margin:0"><b style="color:var(--text);font-weight:500">Sprints:</b> the mock papers booked on the Pit wall before each school test. The top eight score 8, 7, 6, 5, 4, 3, 2 and 1. <b style="color:var(--text);font-weight:500">Qualifying:</b> your best ranked weekend of the round scores 10 for pole down to 1 for P10. <b style="color:var(--text);font-weight:500">Grand Prix:</b> the school tests themselves (entering your mark is coming next). Race sims and study time score no points.</p>
+      <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Sprint</th><th class="r">GP</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${sprints}</div>`;
   };
   const power = () => {
     const u = ui(), k = u.sub, ids = A.DRIVERS.map((d) => d.id).concat(['you', 'ghost']);
@@ -157,7 +128,7 @@
     }).join('');
     const st = S.standings(), pos = st.findIndex((x) => x.id === id) + 1, line = st[pos - 1];
     return `<div class="panel"><div style="display:flex;gap:16px;align-items:center"><div class="davatar" style="background:${t[1]}">${ini(nameOf(id))}</div><div style="min-width:0"><div class="dbig">${esc(nameOf(id))}</div><div class="mono muted" style="margin-top:4px;font-size:11px">${esc(t[0]).toUpperCase()}</div></div></div>
-      <p class="note" style="margin:0">${esc(d ? d.quirk : id === 'you' ? 'Your driver. Study time is your race.' : 'Your past self. Your teammate.')}</p>
+      <p class="note" style="margin:0">${esc(d ? d.quirk : id === 'you' ? 'Your driver. Sprints, Qualifying and the school tests are your races.' : 'Your past self. Your teammate.')}</p>
       <div class="line" style="border-top:1px solid var(--line)"><span style="flex:1">Championship</span><span class="num">P${pos} <span class="muted" style="font-size:13px">${line ? line.total + ' pts' : ''}</span></span></div>${stats}${mood}${d ? `<div class="dsub"><span class="label">Rating, last 8 weekends. Simulated</span>${spark(formLine(id, 'o'), t[1])}</div>` : ''}${subs}${d ? `<p class="note" style="margin:0">Drag a slider to see what if ${esc(d.name.split(' ')[0])} gave a subject more or less of their time. Talent stays the same. Focus decides the rating.</p>` : ''}</div>`;
   };
   A.routes.drivers = {

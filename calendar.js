@@ -1,9 +1,8 @@
-/* The race calendar (#/calendar): the season as a month grid and as one lap of a circuit.
-   Every school test (exams with test: true) is a Grand Prix. Real exam papers show as exams. Ranked weekends
-   (Qualifying), papers and study hours (Practice) fill in the days you have done. The season runs from Monday
-   30 November 2026 to Sunday 9 May 2027, the day before the first exam: 23 weekly rounds.
-   Booked sprints and booked Qualifying (plans/school-test-races.md) are not built yet; they will slot into the
-   same day cells and circuit markers. */
+/* The Pit wall (#/pitwall, also #/calendar): the next sprint, Race sim and Qualifying buttons, the season as a
+   month grid and as one lap of a circuit. Every school test (exams with test: true) is a Grand Prix. Real exam papers
+   show as exams. Sprints (sprints.js) are booked before each test. Ranked weekends (Qualifying), race sims (papers)
+   and race sim time fill in the days you have done. The season runs from Monday 30 November 2026 to Sunday 9 May 2027,
+   the day before the first exam: 23 weekly rounds. Booked Qualifying (plans/school-test-races.md) is not built yet. */
 (function () {
   const A = window.A;
   const esc = A.esc;
@@ -27,20 +26,22 @@
       add(e.date, { kind: e.test ? 'gp' : 'exam', s: e.subjectId, title: e.name, href: '#/countdown?id=' + e.id, ex: e }); });
     (A.state.ranked || []).forEach((r) => { if (!ok(r.subjectId)) return; const t = A.topic(r.topicId);
       add(A.dayKey(r.ts), { kind: 'quali', s: r.subjectId, title: t ? t.topic.name : 'Ranked weekend', res: r.finalPos ? 'P' + r.finalPos : 'Out', pts: r.pts, href: '#/quali' }); });
-    (A.state.papers || []).forEach((p) => { if (!ok(p.subjectId)) return;
+    (A.sprint ? A.sprint.all() : []).forEach((x) => { if (!ok(x.subjectId)) return;
+      add(x.day, { kind: 'sprint', s: x.subjectId, title: A.sprint.title(x), res: x.status === 'done' ? 'P' + x.pos : x.status === 'dns' ? 'DNS' : '', pts: x.pts, href: x.paperId ? '#/papers/result?id=' + x.paperId : '#/pitwall', sp: x }); });
+    (A.state.papers || []).forEach((p) => { if (!ok(p.subjectId) || p.sprintId) return;
       add(A.dayKey(p.ts), { kind: 'paper', s: p.subjectId, title: A.topicsLabel ? A.topicsLabel(p.subjectId, p.topicIds || [p.topicId]) : 'Paper', res: p.got + '/' + p.marks, href: '#/papers/result?id=' + p.id }); });
     const hours = {};
-    (A.state.studies || []).forEach((x) => { if (!ok(x.subjectId)) return; const k = A.dayKey(x.ts); hours[k] = (hours[k] || 0) + x.ms / 3600000; });
+    (A.state.papers || []).forEach((p) => { if (!ok(p.subjectId)) return; const k = A.dayKey(p.ts); hours[k] = (hours[k] || 0) + A.paperMs(p) / 3600000; });
     return { by, hours };
   };
-  const ORDER = { gp: 0, exam: 1, paper: 2, quali: 3 };
+  const ORDER = { gp: 0, exam: 1, sprint: 2, paper: 3, quali: 4 };
   const chip = (e) => {
     const c = subj(e.s).color;
-    const cls = e.kind === 'gp' ? 'gp' : e.kind === 'exam' ? 'ex' : e.kind === 'paper' ? 'pa' : 'qu';
-    const txt = e.kind === 'gp' ? e.title : e.kind === 'exam' ? subj(e.s).name + ' ' + e.title : e.kind === 'paper' ? 'Paper · ' + e.res : 'Q · ' + e.res + ' ' + e.title;
+    const cls = e.kind === 'gp' ? 'gp' : e.kind === 'exam' ? 'ex' : e.kind === 'sprint' ? 'sp' : e.kind === 'paper' ? 'pa' : 'qu';
+    const txt = e.kind === 'gp' ? e.title : e.kind === 'exam' ? subj(e.s).name + ' ' + e.title : e.kind === 'sprint' ? 'Sprint' + (e.res ? ' · ' + e.res : '') : e.kind === 'paper' ? 'Race sim · ' + e.res : 'Q · ' + e.res + ' ' + e.title;
     return `<span class="cal-chip ${cls}" style="--c:${c}">${esc(txt)}</span>`;
   };
-  const KIND = { gp: 'Grand Prix', exam: 'Exam', paper: 'Paper', quali: 'Qualifying' };
+  const KIND = { gp: 'Grand Prix', exam: 'Exam', sprint: 'Sprint', paper: 'Race sim', quali: 'Qualifying' };
 
   /* ---------- the circuit: corners [x, y, fillet], driven clockwise from the start line at x=300 ---------- */
   const C = [[860, 322, 40], [880, 232, 28], [946, 176, 38], [936, 56, 44], [770, 40, 28], [716, 118, 22], [650, 126, 22], [604, 52, 30], [430, 40, 60], [334, 132, 40], [404, 196, 30], [310, 256, 34], [214, 158, 40], [72, 170, 50], [66, 300, 40], [150, 322, 40]];
@@ -100,7 +101,7 @@
     const w = A.season.window(sel), list = (inRound[sel] || []).slice().sort((a, b) => ORDER[a.kind] - ORDER[b.kind]);
     const g = (gps[sel] || [])[0];
     const head = g ? esc(g.name) + '.' : sel === ROUNDS ? 'The chequered flag.' : sel < cur ? 'Round done.' : sel === cur ? 'This round.' : 'Qualifying and Practice.';
-    const lines = list.slice(0, 5).map((e) => `<a class="cal-rl" href="${e.href}"><span class="mono" style="color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${e.kind === 'gp' ? 'GP' : e.kind === 'quali' ? 'Q' : e.kind === 'paper' ? 'PA' : 'EX'}</span><span style="flex:1;min-width:0">${esc(e.title)}</span><span class="mono muted">${esc(e.res || '')}</span></a>`).join('');
+    const lines = list.slice(0, 5).map((e) => `<a class="cal-rl" href="${e.href}"><span class="mono" style="color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${e.kind === 'gp' ? 'GP' : e.kind === 'quali' ? 'Q' : e.kind === 'sprint' ? 'SP' : e.kind === 'paper' ? 'RS' : 'EX'}</span><span style="flex:1;min-width:0">${esc(e.title)}</span><span class="mono muted">${esc(e.res || '')}</span></a>`).join('');
     const note = sel === ROUNDS ? 'Flag on Sunday 9 May. The exams start on Monday.' : list.length ? '' : sel > cur ? 'No race yet. Add a school test in Telos to put a Grand Prix here.' : 'Nothing logged this round.';
     const st = A.season.begun() ? A.season.standings() : [], me = st.findIndex((x) => x.id === 'you');
     const show = st.slice(0, 5).concat(me >= 5 ? [st[me]] : []);
@@ -157,28 +158,34 @@
       const sd = kd(c.d), sl = (ev.by[c.d] || []).slice().sort((a, b) => ORDER[a.kind] - ORDER[b.kind]), sh = ev.hours[c.d];
       const sel = `<div class="panel sm cal-sel"><div style="display:flex;justify-content:space-between"><span class="label">${inSeason(sd) ? 'Round ' + roundOf(sd) : 'Off season'}</span><span class="label" style="color:var(--glow2)">${+sd === +now ? 'Today' : ''}</span></div>
         <span class="h3">${esc(DN[sd.getDay()] + ' ' + sd.getDate() + ' ' + MN[sd.getMonth()])}</span>
-        ${sl.map((e) => `<a class="cal-ev" href="${e.href}"><span class="label" style="font-size:10px;color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${KIND[e.kind]} · ${esc(subj(e.s).name)}</span><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-size:17px;font-weight:500">${esc(e.title)}</span><span class="num" style="font-size:18px">${esc(e.res || '')}</span></span>${e.kind === 'quali' && e.pts ? `<span class="mono muted" style="font-size:12px">+${e.pts} pole points</span>` : ''}</a>`).join('')}
-        ${sh ? `<div class="cal-ev" style="cursor:default"><span class="label" style="font-size:10px">Practice</span><span style="font-size:15px">${A.focusText ? A.focusText(sh * 3600000) : sh.toFixed(1) + ' h'} of study logged</span></div>` : ''}
-        ${!sl.length && !sh ? `<p class="note" style="margin:0">${sd > now ? 'Nothing booked yet.' : 'Nothing logged.'} Practice hours, Qualifying and papers all show up here.</p>` : ''}</div>`;
+        ${sl.map((e) => `<a class="cal-ev" href="${e.href}"><span class="label" style="font-size:10px;color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${KIND[e.kind]} · ${esc(subj(e.s).name)}</span><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-size:17px;font-weight:500">${esc(e.title)}</span><span class="num" style="font-size:18px">${esc(e.res || '')}</span></span>${(e.kind === 'quali' || e.kind === 'sprint') && e.pts ? `<span class="mono muted" style="font-size:12px">+${e.pts} ${e.kind === 'quali' ? 'pole' : 'sprint'} points</span>` : ''}${e.kind === 'sprint' && e.sp.status === 'booked' ? `<span class="mono muted" style="font-size:12px">${e.sp.marks} marks${e.sp.full ? ', full length' : ''}. Booked</span>` : ''}</a>`).join('')}
+        ${sh ? `<div class="cal-ev" style="cursor:default"><span class="label" style="font-size:10px">Race sim time</span><span style="font-size:15px">${A.focusText ? A.focusText(sh * 3600000) : sh.toFixed(1) + ' h'} on papers</span></div>` : ''}
+        ${!sl.length && !sh ? `<p class="note" style="margin:0">${sd > now ? 'Nothing booked yet.' : 'Nothing logged.'} Sprints, Qualifying and race sims all show up here.</p>` : ''}</div>`;
       const subs = [['all', 'All', 'var(--text)']].concat(A.state.subjects.map((s) => [s.id, s.name, s.color]));
       const seg = `<div class="seg" role="group" aria-label="Subject">${subs.map((s) => `<button class="${c.s === s[0] ? 'on' : ''}" data-act="calSub" data-v="${s[0]}" aria-pressed="${c.s === s[0]}"><i class="cal-dot" style="background:${s[2]}"></i>${esc(s[1])}</button>`).join('')}</div>`;
       const st = A.season.begun() ? A.season.standings() : [], me = st.findIndex((x) => x.id === 'you') + 1, ahead = me > 1 ? st[me - 2] : null;
       const champ = me ? `P${me} in the championship${ahead ? (ahead.total - st[me - 1].total ? `, <span class="mono" style="color:var(--text)">${ahead.total - st[me - 1].total} pts</span> behind ${esc(ahead.name)}` : `, level on points with ${esc(ahead.name)}`) : ', leading'}` : '';
       const prevOk = new Date(y, m, 1) > first2, nextOk = new Date(y, m, 1) < last;
       const mr = rounds.length ? `Rounds ${rounds[0]} to ${rounds[rounds.length - 1]}` : 'Off season';
-      return `<section style="display:flex;flex-direction:column;gap:14px"><span class="label">Season 1. Round ${A.clamp(roundOf(now), 1, ROUNDS)} of ${ROUNDS}</span>
-          <h1 class="h1">Race calendar. <em>Every test a race.</em></h1>
-          <div class="cal-bar">${seg}<a class="btn sm" href="#/telos">Add a school test</a><span class="soft cal-champ">${champ}</span></div></section>
+      const live = A.paperInProgress ? A.paperInProgress() : null;
+      return `<section style="display:flex;flex-direction:column;gap:14px"><span class="label">Pit wall. Season 1, round ${A.clamp(roundOf(now), 1, ROUNDS)} of ${ROUNDS}</span>
+          <h1 class="h1">Pit wall. <em>Every test a race.</em></h1>
+          <div class="pw-acts"><a class="pw-act" href="#/papers"><span class="label">Race sim</span><b>Sit a paper</b><span class="note">Moves your ratings and grades. Its time is your race sim time. No points.</span></a>
+            <a class="pw-act" href="#/quali"><span class="label">Qualifying</span><b>Ranked weekend</b><span class="note">Pole to P10 scores 10 to 1 points.</span></a>
+            ${live ? `<a class="pw-act on" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}"><span class="label">${live.sprintId ? 'Sprint' : 'Race sim'} running</span><b>Carry on</b><span class="note">Started ${esc(new Date(live.start).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))}.</span></a>` : ''}</div>
+          <div class="cal-bar">${seg}<a class="btn sm ghost" href="#/telos">Add a school test</a><span class="soft cal-champ">${champ}</span></div></section>
         <section class="row" style="align-items:flex-start">
           <div class="panel cal-month" style="flex:999 1 620px"><div class="cal-mh"><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="h3" style="font-size:34px">${MN[m]} ${y}</span><span class="label" style="font-size:11px">${mr}</span></div>
               <div style="display:flex;gap:6px"><button class="cal-nav" data-act="calMonth" data-v="-1" aria-label="Previous month" ${prevOk ? '' : 'disabled'}>‹</button><button class="cal-nav" data-act="calMonth" data-v="1" aria-label="Next month" ${nextOk ? '' : 'disabled'}>›</button></div></div>
             <div class="cal-grid"><span class="cal-r"></span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((x) => `<span class="cal-dow label">${x}</span>`).join('')}${weeks}</div>
             <div class="cal-agenda">${agenda || '<p class="note">Nothing this month yet.</p>'}</div>
-            <div class="cal-legend"><span><i class="gp"></i>Grand Prix, a school test</span><span><i class="ex"></i>Exam paper</span><span><i class="qu"></i>Qualifying</span><span><i class="pa"></i>Paper</span><span class="mono muted" style="font-size:12px">2.5h = Practice</span></div></div>
-          <div class="cal-col">${sel}${nextHtml()}</div></section>
+            <div class="cal-legend"><span><i class="gp"></i>Grand Prix, a school test</span><span><i class="ex"></i>Exam paper</span><span><i class="qu"></i>Qualifying</span><span><i class="sp"></i>Sprint</span><span><i class="pa"></i>Race sim</span><span class="mono muted" style="font-size:12px">1.5h = race sim time</span></div></div>
+          <div class="cal-col">${A.sprint ? A.sprint.panelHtml() : ''}${sel}${nextHtml()}</div></section>
         ${circuitHtml(ev)}`;
     }
   };
+
+  A.routes.pitwall = A.routes.calendar;
 
   A.acts.calDay = (el) => { ui().d = el.dataset.k; A.render(); };
   A.acts.calSub = (el) => { ui().s = el.dataset.v; A.render(); };
