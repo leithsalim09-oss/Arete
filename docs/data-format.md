@@ -23,7 +23,12 @@ Saves from before December 2026 have no `papers` key, and the code reads it as e
 The Maths bank also has about 4,300 built-in questions in `packs-maths-pure.js`, `packs-maths-stats.js` and
 `packs-maths-mech.js`, made by `tools/bankgen/gen.py` (Python with sympy and scipy: each template picks random
 numbers and the answers and mark schemes are computed, never typed). Every pack item is a normal question item
-(`docs/question-format.md`) with a stable `id` (a hash of its text). Run `python3 tools/bankgen/gen.py` from the
+(`docs/question-format.md`) with a stable `id` (a hash of its text), `tpl` (the template function it came from,
+kept on the question so papers can avoid two of the same template, see `docs/topic-papers.md`), `band` (the
+template's difficulty label) and a numeric `difficulty`: the template's starting rating from
+`tools/bankgen/ratings.py`, calibrated on the grade scale (D 1250 to S 2050; Leith's school class tests are about
+B to A), plus a fixed +-40 nudge from the id so the ratings spread out. A new template needs an entry there, or
+gen.py prints "no rating for" and falls back to its label. Run `python3 tools/bankgen/gen.py` from the
 repo root to rebuild the files after changing a template, then bump the service worker version.
 
 Pack questions are never saved in full. On load (`A.load`, `A.upgrade`) `A.mergePacks` builds each item once with

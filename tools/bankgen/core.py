@@ -88,6 +88,7 @@ class Bank:
             if key in self.seen: continue
             self.seen.add(key)
             it['id'] = hashlib.sha1(key.encode()).hexdigest()[:12]
+            it['tpl'] = tmpl.__name__
             self.items.append(it); got += 1
         return got
 

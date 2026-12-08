@@ -3,6 +3,7 @@ Every module's templates use a fixed seed, so the same code always gives the sam
 import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank
+from ratings import rating
 import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech
 
 PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int]),
@@ -27,7 +28,9 @@ def main():
         for i, m in enumerate(mods):
             for it in res[(name, i, m.__name__)]:
                 if it['id'] in ids: continue
-                ids.add(it['id']); items.append(it); total[it['topic']] += 1
+                ids.add(it['id']); total[it['topic']] += 1
+                # a numeric starting rating per template (tools/bankgen/ratings.py), so papers at each grade get different questions
+                it['band'] = it['difficulty']; it['difficulty'] = rating(it); items.append(it)
         body = json.dumps(items, separators=(',', ':'), ensure_ascii=False)
         with open(os.path.join(ROOT, fname), 'w') as f:
             f.write('/* Built-in Maths question pack "%s": %d questions made by tools/bankgen/gen.py. Do not edit by hand. */\n' % (name, len(items)))

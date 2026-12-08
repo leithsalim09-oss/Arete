@@ -12,7 +12,14 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
 - Picked by the tags already on each question: `subjectId`, `topicId`, `subtopic` (optional filter) and `source`
   (optional filter, only shown when some questions on the topic have one).
 - Questions that are resting after Qualifying (got right recently, or missed and still waiting) go last, and so does
-  anything that was in a paper recently (`paperAt`). Sub-topics take turns so the paper covers the whole topic.
+  anything that was in a paper in the last 30 days (`paperAt`), the most recent last. `paperAt` is set when a paper is
+  started (and again when it is marked), so a paper that is started and thrown away still counts as seen.
+  Sub-topics take turns so the paper covers the whole topic.
+- Question families: built-in pack questions carry `tpl`, the template they were made from (`tools/bankgen`). Two of
+  one template are the same question with other numbers, so `A.paperFamily` groups them (pack + tpl; any other
+  question is its own family). A paper takes one question per family first, at most 2 per family in all
+  (`FAM_MAX`), and a family that was in a recent paper waits like the question itself. If the families run out
+  the paper is shorter than asked, and the page says so and how many kinds of question the pick has.
 - The paper is filled up to the chosen length (25, 50, 75, 100 or a custom 5 to 200 marks), going over by at most 2 marks.
 - The finished paper runs from the lowest rated question to the highest, like a real paper.
 
@@ -31,19 +38,27 @@ B 1550, A 1700, A* 1900) and the paper is built as a ladder from question rating
 
 | Part of the paper | Share of marks | Question ratings |
 | --- | --- | --- |
-| Openers | 20% | R - 250 to R - 100 |
-| Core | 50% | R - 100 to R + 100 |
-| Differentiators | 30% | R + 100 to R + 300 |
+| Openers | 20% | R - 125 to R - 40 |
+| Core | 55% | R - 40 to R + 90 |
+| Differentiators | 25% | R + 90 to R + 175 |
 
-S is a stretch tier above A*, the "topic completed" paper: 15% A* openers (1850 to 1950) and 85% top-end exam questions
-(1950 to 2150). Questions rated 2250 or more (beyond-spec stretch) never go in an S paper.
+The windows are tight (grades are only 150 to 200 points apart) so neighbouring grades share only their edges.
+(Before 8 Dec 2026 they ran R - 250 to R + 300, which made B and A papers mostly the same questions.)
+
+S is a stretch tier above A*, the "topic completed" paper: 15% A* openers (1900 to 2000) and 85% top-end exam questions
+(2000 to 2200). Questions rated 2250 or more (beyond-spec stretch) never go in an S paper.
 
 "My level" uses the average current rating of the picked topics as R. "Any" ignores ratings (the old behaviour) and
 the paper's rank is the grade of its average question.
 
 If the bank is short at a grade, the nearest questions by rating fill the rest, and the page says how many marks are
-really at that grade and how many are easier or harder. The page also says roughly how many fresh papers the bank
-holds at that grade.
+really at that grade and how many are easier or harder. The page also says how many kinds of question (families, not
+number swaps) the bank has at that grade on the pick.
+
+How well papers at different grades differ depends on the bank having different kinds of question at each grade. A
+paper can only be as varied as the bank: in December 2026 most Maths topics had 3 or 4 Exam style templates, so
+papers at neighbouring grades on one topic still overlap. More templates per grade fixes that (see
+`tools/bankgen/ratings.py` for how a template's rating is set).
 
 ## Pass and the grade you earn
 
