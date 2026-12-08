@@ -388,4 +388,6 @@ tr.drow { cursor: pointer; } tr.drow:hover td { background: rgba(255, 255, 255, 
 .ppr-part { display: flex; gap: 10px; align-items: baseline; font-size: 17px; line-height: 1.5; padding-left: 4px; font-variant-numeric: lining-nums; } .ppr-part b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
 .ppr-m { float: right; margin-left: 12px; font-family: var(--mono); font-size: 14px; color: var(--muted); white-space: nowrap; } .ppr-part .ppr-m { float: none; }
 .ppr-tot { align-self: flex-end; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.ppr-solo > .ppr-q { border-top: 0; padding: 0; } /* one paper-style question on its own: Ranked laps and the stewards */
+@media (max-width: 600px) { .ppr-q { gap: 8px; } .ppr-qn { flex-basis: 24px; font-size: 16px; } .ppr-part { gap: 8px; padding-left: 0; } .ppr-m { margin-left: 6px; } } /* phones: give the words the width */
 .ppr-end { text-align: center; padding-top: 18px; border-top: 1px solid var(--line2); font-size: 12px; letter-spacing: 0.12em; }
