@@ -50,7 +50,7 @@
         road += `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="width:12px;height:12px;border-radius:50%;background:${past ? 'var(--line2)' : sub ? sub.color : 'var(--accent)'};flex:0 0 12px;margin-left:0"></span>
           <div style="flex:1 1 220px;min-width:0"><div style="font-size:17px;font-weight:600;${past ? 'color:var(--muted)' : ''}"><span style="color:${past ? 'var(--muted)' : sub ? sub.color : 'inherit'}">${A.esc(sub ? sub.name : '')}</span> ${A.esc(e.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${fmtDate(e.date).toUpperCase()}</div></div>
           <div class="mono" style="font-size:18px;font-weight:700;min-width:96px;text-align:right;${past ? 'color:var(--muted)' : ''}">${today ? 'TODAY' : past ? 'DONE' : d + ' ' + dword(d).toUpperCase()}</div>
-          <button class="btn ghost sm" data-act="delExam" data-id="${e.id}" aria-label="Remove ${A.esc(e.name)}">Remove</button></div>`;
+          ${past ? '' : `<a class="btn ghost sm" href="#/countdown?id=${e.id}">${(e.topicIds || []).length ? 'Countdown' : 'Pick topics'}</a>`}<button class="btn ghost sm" data-act="delExam" data-id="${e.id}" aria-label="Remove ${A.esc(e.name)}">Remove</button></div>`;
       });
       if (res) {
         const lastDate = exams.length ? exams[exams.length - 1].date : null, d = daysTo(res), after = lastDate ? A.daysBetweenKeys(lastDate, res) : null;
@@ -87,7 +87,7 @@
         ${stats ? `<section class="row">${stats}</section>` : ''}${progress}
         ${road ? `<section class="panel" aria-label="The road to results day"><h2 class="label">The road</h2>${road}</section>` : ''}
         ${targets ? `<section class="panel"><h2 class="label">Distance to your targets</h2>${targets}<p class="note" style="color:var(--muted)">Targets and grades come from Settings and your ratings.</p></section>` : ''}
-        <section class="row" style="align-items:flex-start"><form class="panel col" data-form="examAdd" style="flex:3 1 420px;gap:14px"><h2 class="label">Add an exam</h2><div class="fr"><label class="f">Subject<select name="subjectId">${A.subjectOptions(A.state.subjects[0].id)}</select></label><label class="f" style="flex:2 1 160px">Paper<input name="name" required maxlength="40" placeholder="Paper 1" value="Paper 1"></label><label class="f">Date<input name="date" type="date" required></label></div><div><button class="btn sm" type="submit">Add exam</button></div></form>
+        <section class="row" style="align-items:flex-start"><form class="panel col" data-form="examAdd" style="flex:3 1 420px;gap:14px"><h2 class="label">Add an exam</h2><div class="fr"><label class="f">Subject<select name="subjectId">${A.subjectOptions(A.state.subjects[0].id)}</select></label><label class="f" style="flex:2 1 160px">Paper<input name="name" required maxlength="40" placeholder="Paper 1" value="Paper 1"></label><label class="f">Date<input name="date" type="date" required></label></div><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" name="test"> A school test (it gets a countdown, but grade projections still aim at the real exams)</label><div><button class="btn sm" type="submit">Add exam</button></div></form>
         <div class="panel col" style="flex:2 1 300px;gap:14px"><h2 class="label">Results day</h2><label class="f">Date<input type="date" data-act="setResults" value="${res || ''}"></label><p class="note">Add the day results come out and it joins the end of the road.</p></div></section>`;
     }
   };
@@ -95,8 +95,10 @@
   A.forms.examAdd = (f) => {
     const date = f.date.value, name = f.name.value.trim();
     if (!date || !name) return;
-    A.state.exams.push({ id: A.uid(), subjectId: f.subjectId.value, name, date });
-    A.save(); A.render(); A.toast('Exam added');
+    const e = { id: A.uid(), subjectId: f.subjectId.value, name, date, topicIds: [] };
+    if (f.test && f.test.checked) e.test = true;
+    A.state.exams.push(e);
+    A.save(); location.hash = '#/countdown?id=' + e.id; A.toast('Added. Pick its topics');
   };
   A.acts.delExam = (el) => { A.state.exams = A.state.exams.filter((e) => e.id !== el.dataset.id); A.save(); A.render(); };
   A.acts.setResults = (el) => { A.state.resultsDate = el.value; A.save(); A.render(); A.toast('Results day saved'); };

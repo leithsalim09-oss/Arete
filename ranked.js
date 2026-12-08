@@ -228,13 +228,15 @@
   function endWeekend(r, outSeg) {
     if (r.done) return; r.done = true;
     const now = Date.now(), games = [];
-    r.answers.forEach((seg) => seg.forEach((a) => games.push({ opp: A.qRating(a.q), score: a.score, w: A.retryW(a.q) })));
+    // exam questions count by their marks too (A.markW in elo.js)
+    r.answers.forEach((seg) => seg.forEach((a) => games.push({ opp: A.qRating(a.q), score: a.score, w: A.retryW(a.q) * (r.fmt === 'exam' ? A.markW(A.qMarks(a.q)) : 1) })));
     const last = r.res[r.res.length - 1], finalPos = last && !last.dnf ? last.pos : 0, pole = r.seg === 2 && last && last.adv && last.pos === 1;
     r.pts = pole || (r.seg === 2 && last && last.adv) ? Math.max(0, 11 - finalPos) : 0;
     if (games.length) {
       const before = A.topicNow(r.topicId).r, res = A.play(r.topicId, games, now);
       A.lapDone(r.topicId); r.answers.forEach((seg) => seg.forEach((a) => A.markQuestion(a.q, before, a.score)));
       r.rating = { before: res.before, after: res.after, delta: res.after - res.before };
+      const tg = A.topicGrade(r.topicId); r.grade = tg ? tg.g : '';
       const correct = Math.round(games.reduce((a, g) => a + g.score, 0));
       A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', laps: '' });
     }
@@ -261,7 +263,7 @@
     return `<div class="rkgrid"><div class="panel scroll"><span class="label">Q${r.seg + 1} classification</span><table class="rkt" style="margin-top:10px"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Time</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="panel" style="align-self:start;gap:10px"><div class="rkmsg" style="color:${b.adv ? 'var(--glow2)' : 'var(--down)'}">${msg}</div><p class="note">${sub}</p>
         <div class="line"><span style="flex:1">${r.fmt === 'exam' ? 'Marks, best run' : 'Correct, best run'}</span><span class="num">${b.got} / ${b.units}</span></div><div class="line"><span style="flex:1">Your ranked time</span><span class="num">${X().fmtT(b.eff)}</span></div>${tl}
-        ${ended && r.rating ? `<div class="line"><span style="flex:1">${esc((A.topic(r.topicId) || { topic: { name: 'Topic' } }).topic.name)} rating</span><span class="num ${r.rating.delta >= 0 ? 'up' : 'down'}">${A.signed(r.rating.delta)}</span></div>` : ''}${ended && last ? `<div class="line"><span style="flex:1">Championship points</span><span class="num">+${r.pts}</span></div>` : ''}
+        ${ended && r.rating ? `<div class="line"><span style="flex:1">${esc((A.topic(r.topicId) || { topic: { name: 'Topic' } }).topic.name)} rating</span><span class="num ${r.rating.delta >= 0 ? 'up' : 'down'}">${A.signed(r.rating.delta)}</span></div>${r.grade ? `<div class="line"><span style="flex:1">Topic grade</span>${A.rankBadge(r.grade)}</div><p class="note" style="margin:0">Laps move the rating. Papers move the grade.</p>` : ''}` : ''}${ended && last ? `<div class="line"><span style="flex:1">Championship points</span><span class="num">+${r.pts}</span></div>` : ''}
         ${ended ? '<p class="note">Rating comes from your marks against question difficulty. Points come from where you finish.</p>' : ''}<div style="margin-top:8px">${btn}</div></div></div>`;
   }
   A.acts.rkNext = () => {
