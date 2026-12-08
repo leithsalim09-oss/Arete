@@ -1,7 +1,7 @@
 # Topic papers
 
-The Papers page (`#/papers`, code in `papers.js`) builds an exam-style paper on one topic from the question bank and
-marks it the same way Qualifying does. There is no separate question store: anything added to the bank (pasted JSON,
+The Papers page (`#/papers`, code in `papers.js`) builds an exam-style paper from the question bank, on one topic,
+several topics, or whole chapters, at a chosen grade, and marks it the same way Qualifying does. There is no separate question store: anything added to the bank (pasted JSON,
 the Claude connector's `add_questions`, or by hand) can appear in a paper.
 
 ## Which questions are used
@@ -13,8 +13,44 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
   (optional filter, only shown when some questions on the topic have one).
 - Questions that are resting after Qualifying (got right recently, or missed and still waiting) go last, and so does
   anything that was in a paper recently (`paperAt`). Sub-topics take turns so the paper covers the whole topic.
-- The paper is filled up to the chosen length (25, 50, 75 or 100 marks), going over by at most 2 marks.
+- The paper is filled up to the chosen length (25, 50, 75, 100 or a custom 5 to 200 marks), going over by at most 2 marks.
 - The finished paper runs from the lowest rated question to the highest, like a real paper.
+
+## Picking topics
+
+Topics are listed by chapter (the topic `group` in data.js). Tap topics to add or take them out, or tap "Whole chapter".
+The number on each topic is its paper marks in the bank. With several topics, topics take turns (and sub-topics take
+turns inside each topic), so the paper mixes them like a real paper, then it is sorted easiest to hardest. Sub-topic
+and source filters only show when one topic is picked. The last pick (subject, topics, grade, length) is kept in
+`localStorage` under `arete.paperPick`.
+
+## Grade (the paper's rank)
+
+Grades: Any, My level, D, C, B, A, A* and S. Each letter is a rating R on the `A.GRADES` scale (D 1250, C 1400,
+B 1550, A 1700, A* 1900) and the paper is built as a ladder from question ratings (`A.qRating`):
+
+| Part of the paper | Share of marks | Question ratings |
+| --- | --- | --- |
+| Openers | 20% | R - 250 to R - 100 |
+| Core | 50% | R - 100 to R + 100 |
+| Differentiators | 30% | R + 100 to R + 300 |
+
+S is a stretch tier above A*, the "topic completed" paper: 15% A* openers (1850 to 1950) and 85% top-end exam questions
+(1950 to 2150). Questions rated 2250 or more (beyond-spec stretch) never go in an S paper.
+
+"My level" uses the average current rating of the picked topics as R. "Any" ignores ratings (the old behaviour) and
+the paper's rank is the grade of its average question.
+
+If the bank is short at a grade, the nearest questions by rating fill the rest, and the page says how many marks are
+really at that grade and how many are easier or harder. The page also says roughly how many fresh papers the bank
+holds at that grade.
+
+## Pass and the grade you earn
+
+A paper at D to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
+grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on a B paper is a C,
+55% is a D), down to U. The result page and every row in "Your papers" show the paper's rank, the grade earned and
+Passed or Not passed. Saved papers carry `topicIds`, `grade`, `rank`, `earned`, `passed`, `onGrade` and `matchIds`.
 
 ## When a topic has too few questions
 
@@ -41,7 +77,8 @@ The clock counts down and keeps going past zero (shown in red as time over). A p
 After "Finished" the mark scheme is shown question by question, with the same tick rows as Qualifying (`A.qSchemeRows`,
 `A.earned`). On submit:
 
-- Each question counts as a game against its rating (`A.play` on the topic), so the topic rating moves.
+- Each question counts as a game against its rating (`A.play` on its own topic), so every topic in the paper has its
+  rating moved by its own questions. One match per topic is saved.
 - `A.markQuestion` updates each question's rating, last seen time and missed flag, so dropped questions rest and then
   come back in Qualifying. `A.lapDone` counts the paper as a lap on that topic.
 - A match with `source: "paper"` is added to `matches`, and the paper is saved in `papers`.

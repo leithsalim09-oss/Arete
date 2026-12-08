@@ -1,4 +1,4 @@
-/* Topic papers: pick one topic and sit a paper built from the question bank, laid out like a real exam paper.
+/* Papers: pick one topic, several, or whole chapters, at a grade, and sit a paper built from the question bank, laid out like a real exam paper.
    Marks per question, a total, a timer, the mark scheme at the end, then you tick your marks and it is scored.
    It reads the same bank as Qualifying (written exam questions only) and marks the same way. See docs/topic-papers.md. */
 (function () {
@@ -20,34 +20,106 @@
 
   /* ---------- which questions can go in a paper ---------- */
   // Exam style written questions only (types exam and self, see A.styleOf). Skill drills and trace tables stay in Qualifying.
-  A.paperPool = (f) => A.qPool({ subjectId: f.subjectId, topicId: f.topicId, sub: f.sub, fmt: 'exam', style: 'exam' }).filter((q) => q.type !== 'trace' && (!f.source || (q.source || '') === f.source));
+  // f.topicIds (several topics) or f.topicId (one). sub and source only apply to a one-topic paper.
+  const tidsOf = (f) => (f.topicIds && f.topicIds.length ? f.topicIds : f.topicId ? [f.topicId] : []);
+  A.paperPool = (f) => {
+    const ids = tidsOf(f), one = ids.length === 1;
+    return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: 'exam', style: 'exam' })
+      .filter((q) => q.type !== 'trace' && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
+  };
   A.paperSources = (subjectId, topicId) => {
     const c = {};
     A.paperPool({ subjectId, topicId }).forEach((q) => { if (q.source) c[q.source] = (c[q.source] || 0) + 1; });
     return Object.keys(c).sort().map((k) => [k, c[k]]);
   };
 
+  /* ---------- paper grades ---------- */
+  // A paper is set at a grade (its "rank"). Questions are picked by their rating on the same scale as A.GRADES.
+  // S is a stretch tier above A*: the "topic completed" paper, top-end real exam questions only (not beyond-spec stretch).
+  A.PAPER_GRADES = ['S', 'A*', 'A', 'B', 'C', 'D'];
+  const GRADE_R = { S: 2050, 'A*': 1900, A: 1700, B: 1550, C: 1400, D: 1250 };
+  const LADDER = ['S', 'A*', 'A', 'B', 'C', 'D', 'E', 'U'];
+  A.passMark = (g) => (g === 'S' ? 85 : 75);
+  // the ladder of a paper at rating R: openers, the core of the paper, then the differentiators at the end
+  const slotsFor = (g, R) => g === 'S'
+    ? [{ lo: 1850, hi: 1950, share: 0.15 }, { lo: 1950, hi: 2150, share: 0.85 }]
+    : [{ lo: R - 250, hi: R - 100, share: 0.2 }, { lo: R - 100, hi: R + 100, share: 0.5 }, { lo: R + 100, hi: R + 300, share: 0.3 }];
+  // the grade a score earns on a paper of grade g: the pass mark gives g, every 15% below it drops one grade
+  A.paperEarned = (g, pc) => {
+    const i = LADDER.indexOf(g); if (i < 0) return '';
+    const pass = A.passMark(g), steps = pc >= pass ? 0 : Math.min(4, 1 + Math.floor((pass - pc - 0.0001) / 15));
+    return LADDER[Math.min(LADDER.length - 1, i + steps)];
+  };
+  A.rankBadge = (g, extra) => (g ? `<span class="rk" data-g="${esc(g)}"${extra || ''}>${esc(g)}</span>` : '');
+  // the rating a "My level" paper is set at: the average current rating of the topics in it
+  const myR = (ids) => { const v = ids.map((id) => A.topicNow(id).r); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 1500; };
+
+  // topics take turns, and inside each topic its sub-topics take turns, so a mixed paper covers everything picked
+  const rota = (lists) => { const out = []; for (let i = 0; out.length < lists.reduce((a, l) => a + l.length, 0); i++) lists.forEach((l) => { if (l[i]) out.push(l[i]); }); return out; };
+  const mixOrder = (order) => {
+    const byT = {}, tk = [];
+    order.forEach((q) => { const t = q.topicId; if (!byT[t]) { byT[t] = { k: [], g: {} }; tk.push(t); } const s = q.subtopic || '', x = byT[t]; if (!x.g[s]) { x.g[s] = []; x.k.push(s); } x.g[s].push(q); });
+    return rota(tk.map((t) => rota(byT[t].k.map((s) => byT[t].g[s]))));
+  };
+
   // Build a paper of about `marks` marks. Questions that are ready (not resting after Qualifying), and ones that have
-  // not been in a paper for longest, go first. Sub-topics take turns so the paper covers the topic. If the bank has
-  // fewer marks than asked for, the paper is every question there is. Finished papers run easiest to hardest.
+  // not been in a paper for longest, go first. With a grade, each part of the ladder is filled from questions rated
+  // in its window; if the bank is short there, the nearest questions fill the gap and the plan says how many marks
+  // are really at the grade. Finished papers run easiest to hardest.
   A.paperPlan = (f) => {
-    const pool = A.paperPool(f), have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks;
+    const ids = tidsOf(f), g = f.grade || 'any';
+    let pool = A.paperPool(f);
+    if (g === 'S') pool = pool.filter((q) => A.qRating(q) < 2250); // beyond-spec stretch questions never go in an S paper
+    const have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks;
     const order = pool.map((q) => ({ q, k: A.qx.notReady(q) + (q.paperAt ? Math.min(30, (Date.now() - q.paperAt) / 86400000) * -100 + 3000 : 0) + Math.random() * 400 })).sort((a, b) => a.k - b.k).map((z) => z.q);
-    // take turns between sub-topics, keeping the order above inside each one
-    const groups = {}, keys = [];
-    order.forEach((q) => { const k = q.subtopic || ''; if (!groups[k]) { groups[k] = []; keys.push(k); } groups[k].push(q); });
-    const mixed = [];
-    for (let i = 0; mixed.length < order.length; i++) keys.forEach((k) => { if (groups[k][i]) mixed.push(groups[k][i]); });
-    const chosen = []; let total = 0;
-    mixed.forEach((q) => { const m = A.qMarks(q); if (total < target - 1 && total + m <= target + 2) { chosen.push(q); total += m; } });
+    const mixed = mixOrder(order);
+    const R = g === 'mine' ? Math.round(myR(ids)) : GRADE_R[g];
+    const slots = R ? slotsFor(g, R) : [{ lo: -1e9, hi: 1e9, share: 1 }];
+    const lo = slots[0].lo, hi = slots[slots.length - 1].hi, inGrade = (q) => { const r = A.qRating(q); return r >= lo && r <= hi; };
+    const chosen = [], used = new Set(); let total = 0, upTo = 0;
+    const take = (q) => { chosen.push(q); used.add(q); total += A.qMarks(q); };
+    slots.forEach((s) => {
+      upTo += target * s.share;
+      mixed.forEach((q) => { if (used.has(q)) return; const r = A.qRating(q), m = A.qMarks(q); if (r >= s.lo && r <= s.hi && total < upTo - 1 && total + m <= upTo + 2) take(q); });
+    });
+    // short at this grade: the nearest questions by rating fill the rest
+    if (total < target - 1) {
+      const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
+      mixed.map((q, i) => ({ q, i, d: dist(q) })).filter((z) => !used.has(z.q)).sort((a, b) => a.d - b.d || a.i - b.i)
+        .forEach((z) => { const m = A.qMarks(z.q); if (total < target - 1 && total + m <= target + 2) take(z.q); });
+    }
     // still well short, because the questions left are long: add the shortest one that is left
     if (total < target * 0.85) {
-      const left = mixed.filter((q) => chosen.indexOf(q) < 0).sort((a, b) => A.qMarks(a) - A.qMarks(b));
-      if (left.length) { chosen.push(left[0]); total += A.qMarks(left[0]); }
+      const left = mixed.filter((q) => !used.has(q)).sort((a, b) => A.qMarks(a) - A.qMarks(b));
+      if (left.length) take(left[0]);
     }
     chosen.sort((a, b) => A.qRating(a) - A.qRating(b) || A.qMarks(a) - A.qMarks(b));
-    return { qs: chosen, marks: total, have, count: pool.length, short: have < target, minutes: Math.ceil(total * pace(f.subjectId) * factor()) };
+    const on = chosen.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
+    const below = chosen.filter((q) => A.qRating(q) < lo).reduce((a, q) => a + A.qMarks(q), 0);
+    const atGrade = pool.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
+    const avg = chosen.length ? chosen.reduce((a, q) => a + A.qRating(q), 0) / chosen.length : 0;
+    // the paper's rank: the grade picked, or for "Any" and "My level" the grade of its average question
+    const rank = GRADE_R[g] ? g : chosen.length ? A.gradeFor(avg) : '';
+    const topicsIn = {}; chosen.forEach((q) => { topicsIn[q.topicId] = (topicsIn[q.topicId] || 0) + A.qMarks(q); });
+    return { qs: chosen, marks: total, have, count: pool.length, short: have < target, minutes: Math.ceil(total * pace(f.subjectId) * factor()),
+      grade: g, rank, R, on, below, above: total - on - below, atGrade, papersLeft: R ? Math.floor(atGrade / Math.max(10, target)) : null, topicsIn };
   };
+
+  /* ---------- names ---------- */
+  const tName = (id) => { const t = A.topic(id); return t ? t.topic.name : ''; };
+  // "Integration" for a whole chapter, one name, three names, or "a, b and 4 more"
+  A.topicsLabel = (subjectId, ids) => {
+    const s = A.subject(subjectId); if (!ids || !ids.length) return '';
+    if (s && ids.length > 1) {
+      const grp = {}; s.topics.forEach((t) => { (grp[t.group || 'Topics'] = grp[t.group || 'Topics'] || []).push(t.id); });
+      const whole = Object.keys(grp).filter((k) => grp[k].every((id) => ids.indexOf(id) >= 0));
+      const rest = ids.filter((id) => !whole.some((k) => grp[k].indexOf(id) >= 0));
+      if (whole.length && whole.length + rest.length <= 3) return whole.map((k) => k + ' (whole chapter)').concat(rest.map(tName)).join(', ');
+    }
+    if (ids.length <= 3) return ids.map(tName).join(', ');
+    return ids.slice(0, 2).map(tName).join(', ') + ' and ' + (ids.length - 2) + ' more';
+  };
+  const pTids = (p) => (p.topicIds && p.topicIds.length ? p.topicIds : [p.topicId]);
 
   /* ---------- the paper you are sitting ---------- */
   const P = () => {
@@ -58,66 +130,121 @@
   // the questions are looked up by id each time, so a sync that swaps in a new copy of the bank cannot break a paper
   const qsOf = (p) => p.ids.map((id) => A.state.questions.find((q) => q.id === id)).filter(Boolean);
 
+  const PREF_KEY = 'arete.paperPick'; // the last pick, so the page opens where you left it
   const sel = () => {
     if (!A.ui.psel) {
-      const s = A.subject('maths') || A.state.subjects[0];
-      A.ui.psel = { subject: s.id, topic: '', sub: '', source: '', marks: 50 };
+      let saved = null; try { saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null'); } catch (e) { saved = null; }
+      const s = A.subject((saved && saved.subject) || 'maths') || A.state.subjects[0];
+      A.ui.psel = Object.assign({ subject: s.id, topics: [], sub: '', source: '', marks: 50, grade: 'any' }, saved || {});
+      if (!A.subject(A.ui.psel.subject)) A.ui.psel.subject = s.id;
     }
-    const x = A.ui.psel, s = A.subject(x.subject) || A.state.subjects[0];
-    if (!s.topics.some((t) => t.id === x.topic)) x.topic = best(s);
+    const x = A.ui.psel, s = A.subject(x.subject);
+    x.topics = (x.topics || []).filter((id) => s.topics.some((t) => t.id === id));
+    if (!x.topics.length) x.topics = [best(s)];
     return x;
   };
+  const remember = () => { try { const x = A.ui.psel; localStorage.setItem(PREF_KEY, JSON.stringify({ subject: x.subject, topics: x.topics, marks: x.marks, grade: x.grade })); } catch (e) { /* blocked */ } };
+  // paper marks in the bank for each topic of a subject
+  const marksByTopic = (sid) => { const m = {}; A.paperPool({ subjectId: sid }).forEach((q) => { m[q.topicId] = (m[q.topicId] || 0) + A.qMarks(q); }); return m; };
   // the topic with the most paper marks in the bank
-  const best = (s) => { let id = s.topics[0].id, n = -1; s.topics.forEach((t) => { const m = A.paperPool({ subjectId: s.id, topicId: t.id }).reduce((a, q) => a + A.qMarks(q), 0); if (m > n) { n = m; id = t.id; } }); return id; };
+  const best = (s) => { const m = marksByTopic(s.id); let id = s.topics[0].id, n = -1; s.topics.forEach((t) => { if ((m[t.id] || 0) > n) { n = m[t.id] || 0; id = t.id; } }); return id; };
+  const groupsOf = (s) => { const g = {}, k = []; s.topics.forEach((t) => { const n = t.group || 'Topics'; if (!g[n]) { g[n] = []; k.push(n); } g[n].push(t); }); return k.map((n) => [n, g[n]]); };
   A.acts.pSel = (el) => {
     const x = sel(), k = el.dataset.k, v = el.dataset.v != null ? el.dataset.v : el.value;
-    if (k === 'subject') { x.subject = v; x.topic = best(A.subject(v)); x.sub = ''; x.source = ''; }
-    else if (k === 'topic') { x.topic = v; x.sub = ''; x.source = ''; }
-    else if (k === 'marks') x.marks = parseInt(v, 10) || 50;
+    if (k === 'subject') { x.subject = v; x.topics = [best(A.subject(v))]; x.sub = ''; x.source = ''; }
+    else if (k === 'marks') x.marks = Math.max(5, Math.min(200, parseInt(v, 10) || 50));
     else x[k] = v;
-    A.render();
+    remember(); A.render();
   };
+  // tap a topic to add it to the paper or take it out
+  A.acts.pTopic = (el) => {
+    const x = sel(), id = el.dataset.v, i = x.topics.indexOf(id);
+    if (i >= 0) { if (x.topics.length > 1) x.topics.splice(i, 1); } else x.topics.push(id);
+    x.sub = ''; x.source = ''; (A.ui.pOpen = A.ui.pOpen || {})[el.dataset.g] = true;
+    remember(); A.render();
+  };
+  // a whole chapter: adds every topic in it, or takes them all out if they are all in already
+  A.acts.pChapter = (el) => {
+    const x = sel(), s = A.subject(x.subject), grp = groupsOf(s).find((z) => z[0] === el.dataset.g); if (!grp) return;
+    const ids = grp[1].map((t) => t.id), all = ids.every((id) => x.topics.indexOf(id) >= 0);
+    if (all) { const left = x.topics.filter((id) => ids.indexOf(id) < 0); x.topics = left.length ? left : x.topics; }
+    else ids.forEach((id) => { if (x.topics.indexOf(id) < 0) x.topics.push(id); });
+    x.sub = ''; x.source = ''; (A.ui.pOpen = A.ui.pOpen || {})[el.dataset.g] = true;
+    remember(); A.render();
+  };
+  A.acts.pOnly = (el) => { const x = sel(); x.topics = [x.topics[0]]; x.sub = ''; x.source = ''; remember(); A.render(); };
 
-  const seg = (k, items, cur) => `<div class="seg" role="group" aria-label="${k}">${items.map((i) => `<button class="${String(i[0]) === String(cur) ? 'on' : ''}" data-act="pSel" data-k="${k}" data-v="${i[0]}">${i[1]}</button>`).join('')}</div>`;
+  const seg = (k, items, cur) => `<div class="seg pseg" role="group" aria-label="${k}">${items.map((i) => `<button class="${String(i[0]) === String(cur) ? 'on' : ''}" data-act="pSel" data-k="${k}" data-v="${i[0]}">${i[1]}</button>`).join('')}</div>`;
+
+  // one line on how well the bank covers the picked grade
+  const gradeNote = (plan, x) => {
+    if (!plan.R || !plan.qs.length) return '';
+    const g = x.grade === 'mine' ? 'your level (' + A.fmt(plan.R) + ', about ' + plan.rank + ')' : plan.rank + ' rank';
+    if (plan.on >= plan.marks - 2) return `All ${plan.on} marks are at ${g}. The bank has ${plural(plan.atGrade, 'mark')} at this level on this pick, about ${plural(plan.papersLeft, 'fresh paper')}.`;
+    const off = [plan.below ? plan.below + ' easier' : '', plan.above ? plan.above + ' harder' : ''].filter(Boolean).join(' and ');
+    return `<b style="color:var(--amber);font-weight:500">The bank is short at ${g} here.</b> Only ${plural(plan.on, 'mark')} of this paper ${plan.on === 1 ? 'is' : 'are'} at that level, so the nearest questions fill the rest (${off} marks). This is the best paper the bank can build right now. Add questions at this grade to get a true ${esc(plan.rank)} paper.`;
+  };
 
   /* ---------- the picker ---------- */
   A.routes.papers = {
     render() {
-      const x = sel(), s = A.subject(x.subject), t = A.topic(x.topic), live = P();
-      const plan = A.paperPlan({ subjectId: x.subject, topicId: x.topic, sub: x.sub, source: x.source, marks: x.marks });
-      const subs = A.subtopicsOf(x.subject, x.topic).map((z) => [z[0], A.paperPool({ subjectId: x.subject, topicId: x.topic, sub: z[0] }).length]).filter((z) => z[1]);
-      const sources = A.paperSources(x.subject, x.topic);
+      const x = sel(), s = A.subject(x.subject), live = P(), one = x.topics.length === 1;
+      const plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
+      const subs = one ? A.subtopicsOf(x.subject, x.topics[0]).map((z) => [z[0], A.paperPool({ subjectId: x.subject, topicId: x.topics[0], sub: z[0] }).length]).filter((z) => z[1]) : [];
+      const sources = one ? A.paperSources(x.subject, x.topics[0]) : [];
+      const tm = marksByTopic(x.subject), open = A.ui.pOpen || {};
+      const chapters = groupsOf(s).map(([g, ts]) => {
+        const inG = ts.filter((t) => x.topics.indexOf(t.id) >= 0).length, gm = ts.reduce((a, t) => a + (tm[t.id] || 0), 0), all = inG === ts.length;
+        return `<details class="pch" ${open[g] || inG ? 'open' : ''}><summary><span style="flex:1">${esc(g)}</span>${inG ? `<span class="tag2 ok">${inG} in</span>` : ''}<span class="mono muted" style="font-size:11px">${gm} marks</span></summary>
+          <div class="pch-in"><button class="chip ${all ? 'on' : ''}" data-act="pChapter" data-g="${esc(g)}">${all ? 'Whole chapter is in' : 'Whole chapter'}</button>
+          ${ts.map((t) => `<button class="chip ${x.topics.indexOf(t.id) >= 0 ? 'on' : tm[t.id] ? '' : 'un'}" data-act="pTopic" data-g="${esc(g)}" data-v="${t.id}" aria-pressed="${x.topics.indexOf(t.id) >= 0}">${esc(t.name)} <small>${tm[t.id] || 0}</small></button>`).join('')}</div></details>`;
+      }).join('');
       let status;
-      if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No Exam style questions for this pick yet.</b> A topic paper uses only Exam style questions with a mark scheme, not Skill drills.${(() => { const k = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: 'exam', style: 'skill' }).length; return k ? ' This pick has ' + k + ' Skill ' + (k === 1 ? 'question' : 'questions') + ', which Qualifying serves.' : ''; })()} Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;
+      if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No Exam style questions for this pick yet.</b> A paper uses only Exam style questions with a mark scheme, not Skill drills.${(() => { const k = x.topics.reduce((a, id) => a + A.qPool({ subjectId: x.subject, topicId: id, sub: one ? x.sub : '', fmt: 'exam', style: 'skill' }).length, 0); return k ? ' This pick has ' + k + ' Skill ' + (k === 1 ? 'question' : 'questions') + ', which Qualifying serves.' : ''; })()} Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;
       else if (plan.short) status = `This pick only has ${plural(plan.count, 'Exam style question')}, worth ${plural(plan.have, 'mark')}, so the paper is all of them: <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b> instead of ${x.marks}. Add more questions to get a full-length paper.`;
       else status = `${plural(plan.count, 'written question')} here, worth ${plural(plan.have, 'mark')}. This paper uses ${plural(plan.qs.length, 'question')} for <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b>. A new set is picked each time you start.`;
+      const gn = gradeNote(plan, x);
       const ex = Number((A.state.prefs || {}).extra) || 0;
-      const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 8).map((z) => { const tp = A.topic(z.topicId), pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0; return `<a class="line" href="#/papers/result?id=${z.id}" style="text-decoration:none"><span style="width:10px;height:10px;border-radius:3px;background:${tp ? tp.subject.color : 'var(--muted)'}"></span><span style="flex:1 1 220px;font-size:16px">${esc(tp ? tp.topic.name : '')}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span><span class="num" style="font-size:16px">${z.got}/${z.marks}</span><span class="tag2 ${pc >= 70 ? 'ok' : pc < 40 ? 'rust' : ''}">${pc}%</span></a>`; }).join('');
-      return `<section><div class="label">Topic papers</div><h1 class="h1" style="margin-top:6px">One topic. <em>A real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">Pick a topic and sit a paper on just that topic, laid out like the exam: marks on every question, a total, a time allowance, then the mark scheme at the end. Tick the marks you earned and it is scored and rated.</p></section>
-        ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${esc((A.topic(live.topicId) || { topic: { name: '' } }).topic.name)}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">Throw it away</button></div></section>` : ''}
+      const custom = A.PAPER_SIZES.indexOf(x.marks) < 0;
+      const split = Object.keys(plan.topicsIn).length > 1 ? Object.keys(plan.topicsIn).map((id) => `<div class="line"><span style="flex:1;font-size:14px">${esc(tName(id))}</span><span class="num" style="font-size:14px">${plan.topicsIn[id]}</span></div>`).join('') : '';
+      const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 12).map(pastRow).join('');
+      return `<section><div class="label">Papers</div><h1 class="h1" style="margin-top:6px">Pick the topics. <em>Sit a real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">One topic, several, or whole chapters mixed like a real paper. Pick a grade and the paper is built at that level: marks on every question, a time allowance, then the mark scheme. Tick the marks you earned and it is scored, graded and rated.</p></section>
+        ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.topicsLabel(live.subjectId, pTids(live)))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">Throw it away</button></div></section>` : ''}
         <section class="panel" style="gap:18px">
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
-          <div class="fr"><label class="f" style="flex:2 1 300px">Topic<select data-act="pSel" data-k="topic">${A.topicOptions(x.subject, x.topic)}</select></label>
-            <label class="f" style="flex:1 1 220px">Sub-topic<select data-act="pSel" data-k="sub"><option value="">Whole topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label>
-            ${sources.length ? `<label class="f" style="flex:1 1 200px">Source<select data-act="pSel" data-k="source"><option value="">Any source</option>${sources.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.source ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label>` : ''}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Length</span>${seg('marks', A.PAPER_SIZES.map((m) => [m, m + ' marks']), x.marks)}</div>
-          <p class="note" style="margin:0">${status}</p></section>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Grade</span>${seg('grade', [['any', 'Any'], ['mine', 'My level']].concat(A.PAPER_GRADES.slice().reverse().map((g) => [g, g])), x.grade)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Length</span>${seg('marks', A.PAPER_SIZES.map((m) => [m, m + ' marks']), x.marks)}<label class="f" style="flex:0 0 120px;margin:0">Custom<input type="number" min="5" max="200" step="5" inputmode="numeric" data-act="pSel" data-k="marks" value="${custom ? x.marks : ''}" placeholder="marks"></label></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="label" style="flex:1">Topics. Tap to add or take out</span>${x.topics.length > 1 ? `<button class="btn ghost sm" data-act="pOnly">Just one topic</button>` : ''}</div>
+            <p class="note" style="margin:0">In this paper: <b style="color:var(--text);font-weight:500">${esc(A.topicsLabel(x.subject, x.topics))}</b>. The number on each topic is its paper marks in the bank.</p>${chapters}</div>
+          ${one ? `<div class="fr"><label class="f" style="flex:1 1 220px">Sub-topic<select data-act="pSel" data-k="sub"><option value="">Whole topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label>
+            ${sources.length ? `<label class="f" style="flex:1 1 200px">Source<select data-act="pSel" data-k="source"><option value="">Any source</option>${sources.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.source ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label>` : ''}</div>` : ''}
+          <p class="note" style="margin:0">${status}</p>${gn ? `<p class="note" style="margin:0">${gn}</p>` : ''}</section>
         <section class="row" style="align-items:stretch"><div class="panel col" style="flex:1 1 320px"><span class="label">This paper</span>
-          <div class="line"><span style="flex:1">${esc(s.name)} (${esc(s.board)})</span><span class="mono muted">${esc(t ? t.topic.name : '')}</span></div>
+          <div class="line"><span style="flex:1">${esc(s.name)} (${esc(s.board)})</span><span class="mono muted" style="text-align:right">${esc(A.topicsLabel(x.subject, x.topics))}</span></div>
+          <div class="line"><span style="flex:1">Rank</span>${plan.rank ? A.rankBadge(plan.rank) : '<span class="mono muted">-</span>'}</div>
           <div class="line"><span style="flex:1">Total marks</span><span class="num">${plan.marks}</span></div>
           <div class="line"><span style="flex:1">Time allowed</span><span class="num">${plan.minutes} min</span></div>
-          <p class="note">Timed at the real paper's pace (${pace(x.subject)} minutes a mark)${ex ? ', plus your ' + ex + '% extra time' : ''}. Questions run from easiest to hardest. Work on paper, then open the mark scheme.</p></div></section>
-        <section class="row"><div style="flex:1 1 300px"><button class="btn" style="min-height:56px;font-size:17px" data-act="pStart" ${plan.qs.length ? '' : 'disabled'}>Start the paper</button></div>${!plan.count || plan.short ? `<div style="flex:1 1 300px"><button class="btn ghost" style="min-height:56px" data-act="pPrompt">Make a Claude prompt for more</button></div>` : ''}</section>
+          ${plan.rank ? `<div class="line"><span style="flex:1">To pass</span><span class="num">${A.passMark(plan.rank)}%</span></div>` : ''}
+          ${split ? `<span class="label" style="margin-top:6px">Marks by topic</span>${split}` : ''}
+          <p class="note">Timed at the real paper's pace (${pace(x.subject)} minutes a mark)${ex ? ', plus your ' + ex + '% extra time' : ''}. Questions run from easiest to hardest, with topics mixed. Work on paper, then open the mark scheme.</p></div></section>
+        <section class="row"><div style="flex:1 1 300px"><button class="btn" style="min-height:56px;font-size:17px" data-act="pStart" ${plan.qs.length ? '' : 'disabled'}>Start the paper</button></div>${!plan.count || plan.short || (plan.R && plan.on < plan.marks - 2) ? `<div style="flex:1 1 300px"><button class="btn ghost" style="min-height:56px" data-act="pPrompt">Make a Claude prompt for more</button></div>` : ''}</section>
         <div id="pPromptOut"></div>
         <section class="panel col"><h2 class="label">Your papers</h2>${past || '<p class="note">None yet.</p>'}</section>`;
     }
   };
+  // one row in "Your papers": topics, the paper's rank, marks, and the grade you earned on it
+  const pastRow = (z) => {
+    const pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0, s = A.subject(z.subjectId);
+    const earned = z.earned || (z.rank ? A.paperEarned(z.rank, pc) : '');
+    return `<a class="line" href="#/papers/result?id=${z.id}" style="text-decoration:none;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:3px;background:${s ? s.color : 'var(--muted)'}"></span>${z.rank ? A.rankBadge(z.rank, ' title="Paper rank"') : ''}<span style="flex:1 1 220px;font-size:16px">${esc(A.topicsLabel(z.subjectId, pTids(z)))}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span><span class="num" style="font-size:16px">${z.got}/${z.marks}</span><span class="tag2 ${pc >= 70 ? 'ok' : pc < 40 ? 'rust' : ''}">${pc}%</span>${earned ? `<span class="mono" style="font-size:12px">grade ${A.rankBadge(earned)}</span>` : ''}${z.rank ? `<span class="tag2 ${z.passed ? 'ok' : 'rust'}">${z.passed ? 'Passed' : 'Not passed'}</span>` : ''}</a>`;
+  };
   A.acts.pPrompt = () => {
-    const x = sel(), t = A.topic(x.topic);
+    const x = sel(), id = x.topics.slice().sort((a, b) => (marksByTopic(x.subject)[a] || 0) - (marksByTopic(x.subject)[b] || 0))[0], t = A.topic(id);
     if (!t || !A.questionPrompt) return;
-    const text = A.questionPrompt({ subjectId: x.subject, topicName: t.topic.name, sub: x.sub, n: 10, fmt: 'exam', style: 'exam', band: 'exam' });
+    const g = x.grade, band = g === 'S' || g === 'A*' ? 'exam' : g === 'A' ? 'hard' : g === 'B' || g === 'C' ? 'standard' : g === 'D' ? 'easy' : 'exam';
+    const text = A.questionPrompt({ subjectId: x.subject, topicName: t.topic.name, sub: x.topics.length === 1 ? x.sub : '', n: 10, fmt: 'exam', style: 'exam', band });
     const out = document.getElementById('pPromptOut');
-    if (out) out.innerHTML = `<section class="panel" style="gap:12px"><span class="label">Prompt for 10 Exam style questions</span><textarea readonly rows="9" id="pPromptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div><button class="btn sm" data-act="pCopy">Copy prompt</button></div><p class="note" style="margin:0">Paste it into Claude, then paste the reply into the <a href="#/questions">question bank</a>. With the connector on, ask Claude to send them with add_questions instead.</p></section>`;
+    if (out) out.innerHTML = `<section class="panel" style="gap:12px"><span class="label">Prompt for 10 Exam style questions on ${esc(t.topic.name)}</span><textarea readonly rows="9" id="pPromptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div><button class="btn sm" data-act="pCopy">Copy prompt</button></div><p class="note" style="margin:0">${x.topics.length > 1 ? 'This is for the topic in your pick with the fewest marks. ' : ''}Paste it into Claude, then paste the reply into the <a href="#/questions">question bank</a>. With the connector on, ask Claude to send them with add_questions instead.</p></section>`;
   };
   A.acts.pCopy = () => {
     const el = document.getElementById('pPromptText'); if (!el) return;
@@ -126,18 +253,20 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(done, fb); else fb();
   };
   A.acts.pStart = () => {
-    const x = sel(), plan = A.paperPlan({ subjectId: x.subject, topicId: x.topic, sub: x.sub, source: x.source, marks: x.marks });
+    const x = sel(), plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
     if (!plan.qs.length) { A.toast('No questions for this pick yet'); return; }
-    A.ui.paper = { subjectId: x.subject, topicId: x.topic, sub: x.sub, source: x.source, ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: Date.now(), end: 0, phase: 'sit', ticks: {} };
+    const one = x.topics.length === 1;
+    A.ui.paper = { subjectId: x.subject, topicId: x.topics[0], topicIds: x.topics.slice(), sub: one ? x.sub : '', source: one ? x.source : '', grade: x.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null,
+      ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: Date.now(), end: 0, phase: 'sit', ticks: {} };
     keep(); location.hash = '#/papers/sit';
   };
   A.acts.pDrop = () => { A.ui.paper = null; keep(); A.render(); };
 
   /* ---------- the paper itself ---------- */
   const paperHead = (p) => {
-    const s = A.subject(p.subjectId), t = A.topic(p.topicId);
-    return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ TOPIC PAPER. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(t ? t.topic.name : '')}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
-      <div class="ppr-meta"><span>Total marks <b>${p.marks}</b></span><span>Time allowed <b>${mins(p.limit)} min</b></span><span>Questions <b>${p.ids.length}</b></span></div></div>`;
+    const s = A.subject(p.subjectId);
+    return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${pTids(p).length > 1 ? 'MIXED' : 'TOPIC'} PAPER. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
+      <div class="ppr-meta">${p.rank ? `<span>Rank ${A.rankBadge(p.rank)}</span>` : ''}<span>Total marks <b>${p.marks}</b></span><span>Time allowed <b>${mins(p.limit)} min</b></span><span>Questions <b>${p.ids.length}</b></span></div></div>`;
   };
   const qBlock = (q, n) => {
     const total = A.qMarks(q);
@@ -198,22 +327,31 @@
   A.acts.pAll = (el) => setTicks(el.dataset.q, true);
   A.acts.pNone = (el) => setTicks(el.dataset.q, false);
 
-  // scored like a Qualifying lap: each question is a game against its rating, so the topic rating moves,
-  // and each question's own rating, rest time and missed flag are updated by A.markQuestion
+  // scored like a Qualifying lap: each question is a game against its rating, so each topic in the paper has its
+  // rating moved by its own questions, and each question's own rating, rest time and missed flag are updated by A.markQuestion.
+  // A mixed paper is passed or not on the whole paper.
   A.acts.pSubmit = () => {
     const p = P(); if (!p) return;
     const qs = qsOf(p), now = Date.now();
     if (!qs.length) { A.ui.paper = null; keep(); location.hash = '#/papers'; return; }
     const res = qs.map((q) => { const g = qGot(p, q), m = A.qMarks(q); return { q, got: g, marks: m, score: g / m }; });
-    const before = A.topicNow(p.topicId).r, games = res.map((x) => ({ opp: A.qRating(x.q), score: x.score, w: A.retryW(x.q) }));
-    const rated = A.play(p.topicId, games, now);
-    A.lapDone(p.topicId);
-    res.forEach((x) => { A.markQuestion(x.q, before, x.score); x.q.paperAt = now; });
     const used = Math.max(1000, (p.end || now) - p.start), marks = res.reduce((a, x) => a + x.marks, 0), got = res.reduce((a, x) => a + x.got, 0);
-    const match = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: p.topicId, n: games.length, correct: Math.round(res.reduce((a, x) => a + x.score, 0)), band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: rated.before, after: rated.after, delta: rated.after - rated.before, minutes: Math.max(1, mins(used)), tyre: '', source: 'paper', laps: '' };
-    A.state.matches.push(match);
-    const paper = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: p.topicId, sub: p.sub || '', source: p.source || '', marks, got, time: used, limit: p.limit, matchId: match.id,
-      qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), subtopic: x.q.subtopic || '', got: x.got, marks: x.marks })) };
+    const byT = {}, order = [];
+    res.forEach((x) => { const t = x.q.topicId || p.topicId; if (!byT[t]) { byT[t] = []; order.push(t); } byT[t].push(x); });
+    const matchIds = order.map((tid) => {
+      const rs = byT[tid], before = A.topicNow(tid).r, games = rs.map((x) => ({ opp: A.qRating(x.q), score: x.score, w: A.retryW(x.q) }));
+      const rated = A.play(tid, games, now);
+      A.lapDone(tid);
+      rs.forEach((x) => { A.markQuestion(x.q, before, x.score); x.q.paperAt = now; });
+      const tm = rs.reduce((a, x) => a + x.marks, 0);
+      const match = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: tid, n: games.length, correct: Math.round(rs.reduce((a, x) => a + x.score, 0)), band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: rated.before, after: rated.after, delta: rated.after - rated.before, minutes: Math.max(1, Math.round(mins(used) * tm / marks)), tyre: '', source: 'paper', laps: '' };
+      A.state.matches.push(match);
+      return match.id;
+    });
+    const pc = marks ? (got / marks) * 100 : 0, rank = p.rank || '';
+    const paper = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: order[0], topicIds: pTids(p), sub: p.sub || '', source: p.source || '', grade: p.grade || 'any', rank, onGrade: p.onGrade == null ? null : p.onGrade,
+      earned: rank ? A.paperEarned(rank, pc) : '', passed: !!rank && pc >= A.passMark(rank), marks, got, time: used, limit: p.limit, matchId: matchIds[0], matchIds,
+      qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), topicId: x.q.topicId, subtopic: x.q.subtopic || '', got: x.got, marks: x.marks, r: Math.round(A.qRating(x.q)) })) };
     A.state.papers = (A.state.papers || []).concat(paper);
     A.snapshot(now); A.save(); A.ui.paper = null; keep();
     location.hash = '#/papers/result?id=' + paper.id;
@@ -223,17 +361,26 @@
   A.routes['papers/result'] = {
     render(q) {
       const z = (A.state.papers || []).find((x) => x.id === q.id);
-      if (!z) return '<section class="panel"><h2 class="label">Paper not found</h2><a class="btn" href="#/papers">Back to Topic papers</a></section>';
-      const t = A.topic(z.topicId), m = A.state.matches.find((x) => x.id === z.matchId), pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0;
-      const bySub = {}; z.qres.forEach((x) => { const k = x.subtopic || 'Other'; bySub[k] = bySub[k] || [0, 0]; bySub[k][0] += x.got; bySub[k][1] += x.marks; });
+      if (!z) return '<section class="panel"><h2 class="label">Paper not found</h2><a class="btn" href="#/papers">Back to Papers</a></section>';
+      const s = A.subject(z.subjectId), tids = pTids(z), multi = tids.length > 1, pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0;
+      const ms = (z.matchIds || [z.matchId]).map((id) => A.state.matches.find((x) => x.id === id)).filter(Boolean);
+      const earned = z.earned || (z.rank ? A.paperEarned(z.rank, pc) : '');
+      const short = (id) => { const t = A.topic(id); return t ? t.topic.name : ''; };
+      const bySub = {}; z.qres.forEach((x) => { const k = (multi && x.topicId ? short(x.topicId) + ': ' : '') + (x.subtopic || 'Other'); bySub[k] = bySub[k] || [0, 0]; bySub[k][0] += x.got; bySub[k][1] += x.marks; });
       const subRows = Object.keys(bySub).sort((a, b) => bySub[a][0] / bySub[a][1] - bySub[b][0] / bySub[b][1]).map((k) => { const v = bySub[k], r = Math.round((v[0] / v[1]) * 100); return `<div class="line"><span style="flex:1 1 200px">${esc(k)}</span><span class="num" style="font-size:15px">${v[0]}/${v[1]}</span><span class="tag2 ${r >= 70 ? 'ok' : r < 40 ? 'rust' : ''}">${r}%</span></div>`; }).join('');
-      const rows = z.qres.map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.got >= x.marks ? 'ok' : x.got ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0;font-size:15px">${A.mathHtml(A.stripMarks(x.q))}</div><span class="num" style="font-size:14px">${x.got}/${x.marks}</span></div>`).join('');
+      const rows = z.qres.map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.got >= x.marks ? 'ok' : x.got ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0;font-size:15px">${multi && x.topicId ? `<div class="mono muted" style="font-size:11px">${esc(short(x.topicId).toUpperCase())}</div>` : ''}${A.mathHtml(A.stripMarks(x.q))}</div><span class="num" style="font-size:14px">${x.got}/${x.marks}</span></div>`).join('');
       const over = z.time > z.limit;
-      return `<section><div class="label">Topic paper. ${esc(t ? t.subject.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(t ? t.topic.name : '')}</h1></section>
+      const ratings = ms.map((m) => `<div class="line"><span style="flex:1;font-size:14px">${esc(short(m.topicId))}</span><span class="num" style="font-size:18px">${A.fmt(m.after)}</span><span class="mono" style="font-size:12px;color:${m.delta >= 0 ? 'var(--up)' : 'var(--down)'}">${m.delta >= 0 ? '+' : ''}${Math.round(m.delta)}</span></div>`).join('');
+      const gradeBox = z.rank ? `<div class="panel col out" style="flex:1 1 260px"><span class="label">Grade</span>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="rk rk-big" data-g="${esc(earned)}">${esc(earned)}</span><div class="note" style="margin:0">on ${A.rankBadge(z.rank)} rank paper</div></div>
+          <div class="tag2 ${z.passed ? 'ok' : 'rust'}" style="align-self:flex-start;font-size:13px">${z.passed ? 'Passed ' + esc(z.rank) + ' rank' : 'Not passed. ' + A.passMark(z.rank) + '% needed'}</div>
+          ${z.onGrade != null && z.onGrade < z.marks - 2 ? `<p class="note" style="margin:0">Only ${z.onGrade} of the ${z.marks} marks were at ${esc(z.rank)} level, because the bank was short.</p>` : ''}</div>` : '';
+      return `<section><div class="label">${multi ? 'Mixed' : 'Topic'} paper. ${esc(s ? s.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(A.topicsLabel(z.subjectId, tids))}</h1></section>
         <section class="row" style="align-items:stretch">
-          <div class="panel col out" style="flex:1 1 260px"><span class="label">Score</span><div class="timer" style="font-size:clamp(44px,8vw,80px)">${z.got}<span class="muted" style="font-size:0.5em"> / ${z.marks}</span></div><div class="note">${pc}% of the marks.</div></div>
+          <div class="panel col out" style="flex:1 1 260px"><span class="label">Score</span><div class="timer" style="font-size:clamp(44px,8vw,80px)">${z.got}<span class="muted" style="font-size:0.5em"> / ${z.marks}</span></div><div class="note">${pc}% of the marks.${earned ? ' Grade ' + esc(earned) + (z.rank ? ' on a ' + esc(z.rank) + ' rank paper.' : '.') : ''}</div></div>
+          ${gradeBox}
           <div class="panel col" style="flex:1 1 260px"><span class="label">Time</span><div class="line"><span style="flex:1">Used</span><span class="num">${mins(z.time)} min</span></div><div class="line"><span style="flex:1">Allowed</span><span class="num">${mins(z.limit)} min</span></div><p class="note" style="margin:0;${over ? 'color:var(--down)' : ''}">${over ? 'Over time by ' + mins(z.time - z.limit) + ' min. Speed is part of the exam too.' : 'Inside the time.'}</p></div>
-          <div class="panel col" style="flex:1 1 260px"><span class="label">Topic rating</span>${m ? `<div class="timer" style="font-size:36px">${A.fmt(m.after)}</div><div class="note" style="color:${m.delta >= 0 ? 'var(--up)' : 'var(--down)'}">${m.delta >= 0 ? '+' : ''}${Math.round(m.delta)} from this paper</div>` : '<p class="note">Not rated.</p>'}</div></section>
+          <div class="panel col" style="flex:1 1 260px"><span class="label">Topic rating${ms.length > 1 ? 's' : ''}</span>${ratings || '<p class="note">Not rated.</p>'}</div></section>
         <section class="panel col"><h2 class="label">By sub-topic, weakest first</h2>${subRows}</section>
         <section class="panel col"><h2 class="label">Question by question</h2>${rows}<p class="note">Questions you dropped marks on rest for a while, then come back in Qualifying, the same as a missed lap question.</p></section>
         <section class="row"><a class="btn" href="#/papers">Another paper</a><a class="btn ghost" href="#/quali">Qualifying</a></section>`;
