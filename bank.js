@@ -86,6 +86,7 @@
     }
     const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: (sub.id === 'maths' ? A.broadSubtopic(tp.name, it.subtopic, text, it.explanation, A.schemeText(it)) : String(it.subtopic || '').trim()).slice(0, 80), type, q: A.stripMarks(text), explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
     if (sub.id === 'maths') { const dt = A.subDetail(q.subtopic, it.detail || it.subtopic); if (dt) q.detail = dt; }
+    if (it.tpl) q.tpl = String(it.tpl).slice(0, 40); // built-in pack questions: the template (family) it was made from
     const d = it.difficulty;
     q.r = typeof d === 'number' ? A.clamp(d, 800, 2600) : (BAND_BY_NAME[String(d || '').toLowerCase()] || 1500);
     if (it.diagram) {
