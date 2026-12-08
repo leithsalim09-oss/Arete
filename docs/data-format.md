@@ -28,7 +28,10 @@ kept on the question so papers can avoid two of the same template, see `docs/top
 template's difficulty label) and a numeric `difficulty`: the template's starting rating from
 `tools/bankgen/ratings.py`, calibrated on the grade scale (D 1250 to S 2050; Leith's school class tests are about
 B to A), plus a fixed +-40 nudge from the id so the ratings spread out. A new template needs an entry there, or
-gen.py prints "no rating for" and falls back to its label. Run `python3 tools/bankgen/gen.py` from the
+gen.py prints "no rating for" and falls back to its label. Newer modules (`t_dec.py`, `t_dec_stats.py`, added for the
+December 2026 assessment topics) keep each template's rating next to it with `@rated(...)`, collected in the
+module's `RATE` and merged by gen.py. New modules are appended to the end of their pack's list in gen.py so the
+older modules keep their seeds and question ids. Run `python3 tools/bankgen/gen.py` from the
 repo root to rebuild the files after changing a template, then bump the service worker version.
 
 Pack questions are never saved in full. On load (`A.load`, `A.upgrade`) `A.mergePacks` builds each item once with

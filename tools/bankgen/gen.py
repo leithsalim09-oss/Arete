@@ -3,11 +3,13 @@ Every module's templates use a fixed seed, so the same code always gives the sam
 import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank
-from ratings import rating
-import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech
+from ratings import rating, R as RATINGS
+import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats
+# newer modules keep their templates' ratings next to the templates (RATE), on the same scale as ratings.py
+for _m in (t_dec, t_dec_stats): RATINGS.update(_m.RATE)
 
-PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int]),
-         ('maths-stats', 'packs-maths-stats.js', [t_stats]),
+PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_dec]),
+         ('maths-stats', 'packs-maths-stats.js', [t_stats, t_dec_stats]),
          ('maths-mech', 'packs-maths-mech.js', [t_mech])]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
