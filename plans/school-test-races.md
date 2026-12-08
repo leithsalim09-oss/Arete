@@ -15,6 +15,7 @@ Today the championship is mostly study hours: each weekly round ranks the hours 
 - **Real test marks move topic grades:** the mark you enter counts as evidence for the test's topics (section 1, step 8). Read from "real test mark should", which was cut off. Real tests also stay the biggest points in the championship.
 - **3 sprints per test** (section 4).
 - **Normal papers score no championship points.** A paper you sit for practice (a "race sim"), rather than a booked sprint, still counts fully for topic grades and topic and subject ratings, but adds nothing to the table. Only booked sprints and real tests score from papers.
+- **Qualifying keeps scoring points, and the app schedules it.** Picking what to revise is the hard part, so the app books a Qualifying session most days and chooses the topic for you (section 4b).
 - **Qualifying and Papers live inside each subject's tab** (the pit wall dial design), as practice for the next sprint or test, not as top-level tabs (section 6b).
 
 ## 1. A school-test race, end to end
@@ -59,14 +60,15 @@ The result says which one it used ("Boundaries estimated"). You can add the real
 | --- | --- | --- |
 | Grand Prix (real school test) | 50, 36, 30, 24, 20, 16, 12, 8, 4, 2 for P1 to P10 | F1 points doubled, so a real test is the biggest day of the season |
 | Sprint (booked mock paper) | 8, 7, 6, 5, 4, 3, 2, 1 for P1 to P8 | The real F1 sprint scale. Three sprints together are worth about half a Grand Prix |
-| Qualifying (best Ranked weekend of the round) | 5, 4, 3, 2, 1 for P1 to P5 | Halved from today's 10 to 1, so daily practice counts without beating a race |
+| Qualifying (best booked Ranked weekend of the round) | 5, 4, 3, 2, 1 for P1 to P5 | Halved from today's 10 to 1, so daily practice counts without beating a race |
+| Booked Qualifying sat | +1 each, at most 3 a round | Rewards turning up to the sessions the app booked |
 | Practice (study hours of the round) | 5, 4, 3, 2, 1 for P1 to P5, at least 2 hours to score | Sessions still count, but they cannot win a season |
 | Beat your prediction | +3 | Rewards real improvement, not just being good already |
 | Normal papers (race sims) | 0 | Decided: they count for topic and subject ratings and grades only |
 
 The whole grid (22 cars) scores the same way in every event, so the table stays fair.
 
-**What the season looks like**, for a driver who wins everything, assuming about six school tests between now and May (open question 1): six Grand Prix 300, eighteen sprints 144, 23 Qualifying rounds 115, 23 Practice rounds 115. Races (Grand Prix plus sprints) are about 66% of the points, so "mainly races" holds, and sessions are about 17%. A real test is always the biggest single day.
+**What the season looks like**, for a driver who wins everything, assuming about six school tests between now and May (open question 1): six Grand Prix 300, eighteen sprints 144, 23 Qualifying rounds 184 (115 for positions, 69 for turning up), 23 Practice rounds 115. Races (Grand Prix plus sprints) are about 60% of the points, so "mainly races" holds, Qualifying about 25% and sessions about 15%. A real test is always the biggest single day.
 
 **Points up front** (already decided): the season total, your position and the gap to the car ahead sit at the top of Home, and every race ends with a full screen "+36 pts" moment before the detail.
 
@@ -88,6 +90,24 @@ When a test is added, the app books sprints counting back from the test date:
 - **The bank:** sprints need enough questions on the test's topics at the right grades. PR 28 to 30 filled the December topics, so this is fine for Maths. Economics and Computer Science tests would need the bank filled first.
 
 Three sprints per test is decided. With less than three weeks to go, the table above still books fewer, because there isn't room for three.
+
+## 4b. Booked Qualifying: the app picks the topic
+
+Leith finds it hard to choose what to revise, so the app does it. Qualifying stays a Ranked weekend as now; the change is that the app books them.
+
+- **How often:** one booked Qualifying a day by default (you can set the days in Settings, say weekdays only). On a sprint or test day the sprint or test takes that day's slot instead.
+- **Which subject:** the subject with the nearest race gets most slots: in the two weeks before a test, about 2 in 3 of the bookings are for that subject. The rest rotate through the other subjects, so none goes cold.
+- **Which topic, in this order:**
+  1. A topic of the next sprint or test that is least ready (PR 31 readiness).
+  2. A topic about to slip a grade from not being touched (the 28-day decay), so a grade gets defended before it drops.
+  3. The weakest topic in the subject (lowest grade, then lowest rating).
+  4. A topic not played for longest.
+  The same topic is not booked two days in a row unless it is the only one left for a race.
+- **Where it shows:** at the top of Home ("Today: Qualifying. Maths, 1.8.4 Substitution and parts. Why: the December test, 42% ready") and in the subject's pit wall, with one tap to start. The reason is always shown, so you know why that topic.
+- **Swap once:** if you really don't want that topic today, one swap a day gives you the next topic on the list. Still booked, still scores.
+- **Missed:** no penalty beyond the points you didn't get. The topic goes back in the queue for the next day.
+- **Unbooked Qualifying:** you can still start a Ranked weekend on any topic. It counts for ratings and grades, but only booked ones score championship points, the same rule as papers against sprints.
+- **Booked papers too:** the same picker chooses the topics for each sprint, and the "Fix these" paper on Home.
 
 ## 5. Sessions as a smaller part of the points
 
@@ -134,6 +154,8 @@ All of this stays in the browser state and syncs through the existing `ascent_da
 | Where | New fields |
 | --- | --- |
 | A test (`state.exams`, `test: true`) | `time` (start), `marks` (total), `minutes`, `boundaries` ({ 'A*': 32, A: 28, ... } or empty for defaults), `result` ({ mark, enteredAt, grade, perTopic, perQuestion }), `field` (the sealed rival marks), `sprints` (list of sprint ids) |
+| Booked Qualifying (`state.bookings`, new) | id, date, subjectId, topicId, reason, swapped, rankedId once sat, status (booked, done, missed) |
+| Settings (`state.prefs`) | `qualiDays` (which days get a booked Qualifying) |
 | A sprint (`state.sprints`, new) | id, testId, date, deadline, marks, minutes, topicIds, `paperId` once sat, status (booked, done, DNS, moved) |
 | Season (`state.season`, new) | start (30 Nov 2026), end (9 May 2027), final position once closed |
 | Points ledger (`state.points`, new) | one line per points award for you: ts, season, round, kind (gp, sprint, quali, practice, beat), points, link to the race. Rival points stay computed from seeds, as now |
@@ -147,7 +169,7 @@ Each step is its own PR, small enough to check in the app before the next one:
 
 1. Auto-end sessions and trim the old ones (bug fix).
 2. Test details (marks, time, optional boundaries with fallback), entering a mark, sealed rival marks, the Grand Prix result screen, and the real mark moving topic grades.
-3. Booked sprints from Papers (3 per test), with DNS and moving.
+3. Booked sprints from Papers (3 per test), with DNS and moving, and booked Qualifying with the topic picker.
 4. The new points table, points up front on Home, the season to 9 May, and recalculating the season so far.
 5. Practice inside the subject tabs: race strip, Qualifying and Papers preset for the next race (after or together with the subject tabs build).
 6. Keeping it tense: rival form arcs, field improvement, nearest rival, title maths, monthly trophy, the final Grand Prix bonus.
