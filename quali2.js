@@ -136,10 +136,9 @@
   A.acts.qGo = () => { sel(); A.startRanked(); };
 
   /* ---------- the question view, shared with ranked.js and papers.js ---------- */
-  const qMeta = (q) => { const t = A.topic(q.topicId); return `<div class="qhead"><span class="mono">${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}. ${A.styleOf(q) === 'exam' ? 'Exam style' : 'Skill'}</span><span class="tag2">${A.qMarks(q)} ${A.qMarks(q) === 1 ? 'mark' : 'marks'}</span></div>`; };
-  // the question itself, shared with ranked.js
-  A.qBody = (q) => qMeta(q) + `<div class="qtext">${A.mathHtml(A.stripMarks(q.q))}</div>` + (q.diagram ? A.diagramHtml(q.diagram) : '') + A.codeHtml(q.code) +
-    (q.parts ? q.parts.map((p) => `<div class="qpart"><b>(${esc(p.label)})</b> <span class="math">${A.mathHtml(A.stripMarks(p.q))}</span> <span class="tag2">[${p.scheme.reduce((a, r) => a + rowMarks(r), 0)}]</span></div>`).join('') : '');
+  const qLabel = (q) => { const t = A.topic(q.topicId); return `${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}. ${A.styleOf(q) === 'exam' ? 'Exam style' : 'Skill'}`; };
+  // the question itself, shared with ranked.js: laid out exactly like a Topic paper question (A.paperQ in papers.js)
+  A.qBody = (q, n) => `<div class="qhead"><span class="mono">${qLabel(q)}</span></div><div class="ppr ppr-solo">${A.paperQ(q, n || 1)}</div>`;
   A.qSchemeRows = (q, ticks, live, attrs) => A.qRows(q).map((r, i) => {
     const m = rowMarks(r), on = !!ticks[i];
     return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.mathHtml(r[1])}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.mathHtml(r[1])}</div>`;

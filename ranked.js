@@ -149,7 +149,7 @@
       const ex = Number(X().PREF().extra) || 0;
       return head + `<section class="panel" style="gap:12px"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><span class="label">Lap clock${r.attempt ? '. Second attempt' : ''}. Question ${r.run.cur + 1} of ${n}</span><div class="timer" id="rk-clk" style="font-size:clamp(44px,8vw,78px);color:var(--glow2)">0:00.0</div></div><div style="text-align:right"><span class="label">Limit</span><div class="num" style="font-size:22px">${X().fmtT(g.limit).replace(/\.\d$/, '')}</div></div></div>
         <div class="gauge" id="rk-gauge"><i id="rk-fill"></i><u id="rk-cut"><span>CUT</span></u></div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="mono" id="rk-proj">Projected P1</span><span class="mono" id="rk-cutlab"></span></div>${ex ? `<span class="mono muted">Extra time ${ex}% applied to the limit and the ranking</span>` : ''}</section>
-        <section class="panel" style="gap:16px">${A.qBody(q)}${body}</section>`;
+        <section class="panel" style="gap:16px">${A.qBody(q, r.run.cur + 1)}${body}</section>`;
     },
     mount() {
       const r = R(); if (!r) return;
@@ -193,7 +193,7 @@
 
   function stewardView(r) {
     const g = G(r);
-    return `<div class="rkgrid"><div class="panel" style="gap:14px"><span class="label">Stewards. Tick the marks you earned</span>${g.qs.map((q, qi) => `<div class="rkq"><span class="mono">Question ${qi + 1} [${A.qMarks(q)}]</span><div class="qtext" style="font-size:22px">${A.mathHtml(A.stripMarks(q.q))}</div>${q.parts ? q.parts.map((p) => `<div class="qpart"><b>(${esc(p.label)})</b> ${A.mathHtml(A.stripMarks(p.q))}</div>`).join('') : ''}<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${A.qSchemeRows(q, r.run.ticks[qi], 'rkTick').replace(/data-i="(\d+)"/g, (m, i) => 'data-i="' + i + '" data-qi="' + qi + '"')}</div></div>`).join('')}</div>
+    return `<div class="rkgrid"><div class="panel" style="gap:14px"><span class="label">Stewards. Tick the marks you earned</span>${g.qs.map((q, qi) => `<div class="rkq"><div class="ppr ppr-solo">${A.paperQ(q, qi + 1)}</div><div style="display:flex;flex-direction:column;gap:8px">${A.qSchemeRows(q, r.run.ticks[qi], 'rkTick').replace(/data-i="(\d+)"/g, (m, i) => 'data-i="' + i + '" data-qi="' + qi + '"')}</div></div>`).join('')}</div>
       <div class="panel" style="align-self:start;gap:10px"><span class="label">Your lap</span><div class="line"><span style="flex:1">Clock</span><span class="num">${X().fmtT(r.run.lap)}</span></div><div class="line"><span style="flex:1">Ranked time, extra time applied</span><span class="num">${X().fmtT(r.run.lap / X().factor())}</span></div><div class="line"><span style="flex:1">Marks</span><span class="num" id="rk-mk">${marksNow(r)} / ${g.marks}</span></div><div class="line"><span style="flex:1">Penalty</span><span class="num" id="rk-pn">+${(g.marks - marksNow(r)) * penSec() + g.qs.reduce((a, q, qi) => a + X().blankPen(q, A.earned(q, r.run.ticks[qi] || {})), 0)}s</span></div>
         <button class="btn" data-act="rkSubmit">Submit to the stewards</button><p class="note">Once submitted, the marks are final.</p></div></div>`;
   }

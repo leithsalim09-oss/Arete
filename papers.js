@@ -146,6 +146,7 @@
       <div class="ppr-qt">${A.mathHtml(A.stripMarks(q.q))}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
       <div class="ppr-tot">(Total for Question ${n} is ${plural(total, 'mark')})</div></div></article>`;
   };
+  A.paperQ = qBlock; // Ranked laps and the stewards use the same layout (quali2.js A.qBody, ranked.js)
   const noPaper = '<section class="panel"><h2 class="label">No paper running</h2><a class="btn" href="#/papers">Back to Topic papers</a></section>';
   const timerBar = (p) => `<section class="ppr-bar"><span class="mono muted" style="font-size:12px">${p.phase === 'mark' ? 'MARKING' : 'TIME LEFT'}</span><span class="timer" id="pp-clock" style="font-size:24px">--</span><span class="mono muted" style="font-size:12px;margin-left:auto">${plural(p.marks, 'MARK').toUpperCase()}</span></section>`;
   const tickClock = (p) => {

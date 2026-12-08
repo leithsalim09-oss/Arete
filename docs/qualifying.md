@@ -7,6 +7,11 @@ December 2026, because Topic papers are the exam-like practice and Ranked is the
 A Ranked weekend picks from the question bank for the chosen topic, sub-topic and format (Exam questions or Multiple
 choice). Each question is either ready or resting.
 
+Questions in a Ranked lap, and on the stewards' marking screen, are drawn exactly like a Topic paper question:
+a question number, the stem, parts (a), (b) with their marks in brackets on the right, and "(Total for Question n is
+m marks)". Both use one function, `A.paperQ` in papers.js (Ranked reaches it through `A.qBody` in quali2.js), so a
+layout change to papers changes Ranked too.
+
 Which style of question a lap serves, Skill or Exam style, depends on the topic rating. See `docs/question-styles.md`.
 
 ## Ready or resting
