@@ -163,6 +163,10 @@ All of this stays in the browser state and syncs through the existing `ascent_da
 | Rivals (roster.js) | a seeded form curve per driver, and the field's monthly improvement |
 | Connector (arete-mcp) | `arete_overview` lists upcoming races and sprints; a new tool `add_test_result` so you can tell Claude "I got 32 out of 40" |
 
+## Built so far
+
+- **Race calendar** (`#/calendar`, calendar.js): the season as a month grid (each week labelled as its round, R1 to R23) and as one lap of a circuit, from 30 Nov 2026 to the flag on Sun 9 May 2027. School tests (Telos, "A school test") show as Grands Prix, exam papers as exams, and the days you have done show Qualifying results, papers and Practice hours. The circuit marks the 23 rounds, every Grand Prix, your car on today, and the championship top five. On a phone the month becomes a list of days. Booked sprints and booked Qualifying are not built yet; they will appear in the same day cells and circuit markers.
+
 ## 9. Suggested build order
 
 Each step is its own PR, small enough to check in the app before the next one:
