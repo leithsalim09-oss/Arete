@@ -56,7 +56,7 @@
       const ser = A.series('all'), peak = Math.max(ov, ...ser.map((p) => p.v));
       const spark = A.spark(A.down(ser.map((p) => p.v).concat([ov]), 30), 'var(--accent)', 'Overall rating over time');
       const withExam = subs.filter((s) => A.examDateOf(s)).sort((a, b) => A.exam(a) - A.exam(b))[0] || subs[0];
-      const proj = A.projected(withExam), sug = A.suggest(), due = A.dueCards().length;
+      const proj = A.projected(withExam), sug = A.suggest(), cnt = A.fc ? A.fc.counts('') : { new: 0, learn: 0, review: 0 }, due = cnt.new + cnt.learn + cnt.review;
       let rusty = 0; subs.forEach((s) => s.topics.forEach((t) => { const st = A.tstate(t.id); if (st.n > 0 && A.eff(st, now).rd > 140) rusty++; }));
       const exDays = A.exam(withExam);
       // the Qualifying card shows your latest Ranked weekend (Normal laps were removed in December 2026)
@@ -100,7 +100,7 @@
         <a class="cardlink" href="#/book?topic=${sug ? sug.topic.id : ''}"><span class="label" style="color:${sug ? sug.subject.color : 'inherit'}">Next lap. ${sug ? A.esc(sug.subject.name) : ''}</span><span class="h3">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">45 min. 12 questions. Book a ticket to start.</span></a>
         <a class="cardlink" href="#/quali">${qHtml}</a>
         <a class="cardlink" href="#/book"><span class="label">Focus this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${sessions ? sessions + (sessions === 1 ? ' session' : ' sessions') + ' saved. ' + A.focusText(A.studyMs(1)) + ' today.' : 'No sessions yet. Book one to start the clock.'}</span></a>
-        <a class="cardlink" href="#/cards"><span class="label">Cards due</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? 'About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
+        <a class="cardlink" href="#/cards"><span class="label">Cards today</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? cnt.review + ' to review, ' + cnt.learn + ' learning, ' + cnt.new + ' new. About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
       </section>
       <section class="row" aria-label="Subjects">${lanes}</section>
       <section class="row">

@@ -2,7 +2,7 @@
    - You sign in once per device with the email and password you made in Supabase.
    - The whole app state is one JSON row in the table ascent_data, readable only by you.
    - Every change is saved on the device first, then uploaded a couple of seconds later.
-   - If two devices changed the same data, you are asked which copy to keep. */
+   - If two devices changed the same data, you are asked which copy to keep. Flashcards are merged card by card. */
 (function () {
   const A = window.A;
   // The URL and publishable key are meant to be public. Row level security is what keeps your data private.
@@ -120,9 +120,13 @@
         } else if (!meaningful(row.data)) {
           S.s.remoteTs = row.updated_at; persist(); again = (await pushRow(uid)) === 'again'; // the cloud copy is empty, so ours wins
         } else {
-          const useCloud = confirm('Your cloud copy and this device have both changed.\n\nOK = use the CLOUD copy (changes on this device that are not uploaded are lost).\nCancel = keep THIS DEVICE (the cloud copy is replaced).');
+          // cards are merged card by card either way, so no card review is lost; the choice is for everything else
+          const merged = A.mergeCards ? A.mergeCards(A.state, row.data) : null;
+          const useCloud = confirm('Your cloud copy and this device have both changed.\n\nFlashcards are merged from both, so no card reviews are lost.\n\nFor everything else:\nOK = use the CLOUD copy (other changes on this device that are not uploaded are lost).\nCancel = keep THIS DEVICE (the cloud copy is replaced).');
           if (useCloud) applyRemote(row);
-          else { S.s.remoteTs = row.updated_at; persist(); again = (await pushRow(uid)) === 'again'; }
+          else { S.s.remoteTs = row.updated_at; persist(); }
+          if (merged) { Object.assign(A.state, merged); A.save(); A.render(); }
+          again = (await pushRow(uid)) === 'again';
         }
       }
       S.s.last = Date.now(); persist();

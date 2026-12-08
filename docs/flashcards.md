@@ -1,13 +1,71 @@
 # Flashcards (the Cards page)
 
-Areté's flashcards work like Anki. Open them from Home ("Cards due") or go to `#/cards`.
-The code is in `flashcards.js` (scheduler, import, rendering) and `flashcards-ui.js` (pages).
+Areté's flashcards work like Anki. Open them from Home ("Cards today") or go to `#/cards`.
+The code is in `flashcards.js` (scheduler, import, rendering, merge), `flashcards-ui.js` (study screen and Manage cards)
+and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan behind the December 2026 redesign is
+`plans/cards-redesign.md`.
+
+## Decks follow the specification (December 2026)
+
+- **One deck per spec topic**: `Subject::Topic`, e.g. `Comp Sci::Data representation`, with optional sub-decks
+  (`Comp Sci::Data representation::Floating point`). A card with a subject and topic always goes in that deck
+  (`F.deckFor`), whatever deck name it came with. A topic that is not found goes to `Subject::Unsorted`.
+- **The Cards tab** (`#/cards`): subject tabs (Comp Sci, Economics, Maths), then every topic in spec order, even with
+  no cards, each with its deck grade, a memorised bar and its new / learning / due numbers. The subject shows how many
+  decks are at S, the date every deck should be at S (the day before the subject's first exam in Telos) and the date
+  to have learned every card by (30 days before that), with the new cards a day that needs.
+- **Topic page** (`#/cards/topic?id=`): the deck grade and what the next grade needs, **Study due**, **Redo this
+  topic**, **Redo the ones I got wrong** (Again or Hard in the last 7 days), the topic's cards grouped by sub-deck
+  (tap one to edit), and an Add a card form.
+- **Manage cards** (`#/cards/manage`): add, import, images, deck options, browse, deck delete and reset.
+- **Redo** goes through the chosen cards now, in random order. It does not change their schedule; a card answered
+  Again comes back at the end of the redo and, if it is a review card, is due again tomorrow. Its answers are logged
+  with `q: "cram"`, so they do not count toward daily limits or recall.
+
+### Deck grade, E to S (`F.deckGrade`)
+
+Memorised = a review card with an interval of 21 days or more. Recall = share of review answers that were not Again,
+over the last 60 days (needs 5 reviews to count). Suspended cards are left out. Sub-decks count toward their topic.
+
+| Grade | What it takes |
+| --- | --- |
+| E | Has cards, fewer than a quarter seen |
+| D | A quarter seen |
+| C | Every card seen, half at 3 days or more |
+| B | 80% at 7 days or more |
+| A | 80% memorised, recall 85%+ |
+| A\* | 90% memorised, recall 90%+ |
+| S | Every card memorised, none learning, no leeches, recall 90%+ |
+
+It is worked out live, so it drops when cards are forgotten or new cards are added.
+
+### Daily limits
+
+The new and review limits apply to each subject (top-level deck) and to the deck you study, so a topic never offers
+more than its subject has left today, and "Study all" is the sum of the subjects.
+
+### Sessions survive a reload
+
+The study session is kept in `localStorage` (`arete-card-session`) after every answer, so a reload, the phone closing
+the tab, or an app update carries on where you were. The cross ends the session. A kept session from an earlier day is
+dropped.
+
+### Syncing on more than one device
+
+Every card carries `mod` (last change). Deleted card ids are kept in `cardDel` for 60 days. When the cloud copy and
+this device have both changed, cards are merged card by card (`A.mergeCards`: newest change wins, deleted stays
+deleted, review history and images are joined) whichever copy you keep for everything else.
+
+### The December 2026 reset
+
+Leith asked to clear the old cards. On first load after the update, every card, the card review history and card images
+are deleted once (`cardsResetAt`), and any card made before that moment is dropped if another device sends it back.
 
 ## How studying works
 
 - **Decks.** Every card is in a deck. `::` makes subdecks, e.g. `Economics::Supply side`. Tapping a deck studies it and its subdecks.
 - **Three queues**, shown as three numbers like Anki: **new** (blue), **learning** (red), **to review** (green).
-- **Daily limits** per deck you study: 20 new cards and 200 reviews a day by default. Days roll over at 4am, like Anki.
+- **Daily limits** per subject and per deck you study: 20 new cards and 200 reviews a day by default. Days roll over at 4am, like Anki.
 - **Order.** Learning cards that are due come first. Reviews and new cards are then mixed, with new cards spread evenly through the reviews. When nothing else is left, a learning card due in the next 20 minutes is shown early (Anki's "learn ahead limit").
 - **Buttons.** Again, Hard, Good, Easy, with the next interval written above each one. Keys: Space shows the answer (and then means Good), 1 to 4 grade, Z undoes the last answer.
 - **Scheduler.** Anki's SM-2 scheduler with Anki's default options:
@@ -85,10 +143,11 @@ The connector (`supabase/functions/arete-mcp`) has an `add_cards` tool. Claude s
 
 ## Stored data (inside the synced app state)
 
-- `cards[]`: `{ id, nid, deck, type: basic|reverse|cloze|scheme, cloze, front, back, points[], tags[], html, diagram, diagramSide, subjectId, topicId, queue: new|learn|relearn|review|suspended, due (ms; reviews are due from 4am that day), ivl (days), ease (2.5 = 250%), step, reps, lapses, pos, created }`
+- `cards[]`: `{ id, nid, deck, mod, type: basic|reverse|cloze|scheme, cloze, front, back, points[], tags[], html, diagram, diagramSide, subjectId, topicId, queue: new|learn|relearn|review|suspended, due (ms; reviews are due from 4am that day), ivl (days), ease (2.5 = 250%), step, reps, lapses, pos, created }`
 - `revlog[]`: one entry per answer `{ c: card id, t, g: 0-3, q: queue before, ivl, last, ms }`, kept for 60 days (at most 4000).
 - `media{}`: image file name (lower case) to a data URL.
 - `cardPrefs`: deck options, or null for Anki's defaults.
+- `cardDel{}`: deleted card id to the time it was deleted (60 days). `cardsResetAt`: when the December 2026 reset ran.
 
 Older Areté cards (from before this format) are converted the first time the Cards page loads: cards you had reviewed go to the review queue, untouched ones become new, and the deck is the subject's name.
 

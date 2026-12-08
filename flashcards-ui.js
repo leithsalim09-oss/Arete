@@ -24,7 +24,7 @@
       const missing = F.missingImages();
       const mb = (F.mediaBytes() / 1e6).toFixed(2);
       const opt = (k, label, v, hint) => `<label class="f">${label}<input name="${k}" value="${esc(v)}" inputmode="decimal">${hint ? `<span class="mono muted" style="font-size:11px">${hint}</span>` : ''}</label>`;
-      return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em">Cards</div><h1 class="h1" style="margin-top:6px">${all.new + all.learn + all.review} to study today</h1><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
+      return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em"><a href="#/cards" style="color:inherit">Cards</a></div><h1 class="h1" style="margin-top:6px">Manage cards</h1><p class="note">Add, import, browse, images, deck options and reset. ${all.new + all.learn + all.review} to study today.</p><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all decks</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button>${cards.length ? '<a class="btn ghost" href="#/cards/reset" style="color:var(--down)">Reset all cards</a>' : ''}</div></section>
         <section class="row" style="align-items:flex-start">
           <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Delete removes a deck, its subdecks, their progress and images only they use. Limits: ${p.newPerDay} new and ${p.revPerDay} reviews a day per deck. Days start at 4am.</p>${cards.length ? '<div><a class="btn ghost sm" href="#/cards/reset" style="color:var(--down)">Reset all cards</a></div>' : ''}</div>
@@ -32,7 +32,7 @@
             <div class="label" style="font-size:11px">Reviews due, next 7 days</div><div class="fc-fore" role="img" aria-label="Reviews due over the next 7 days: ${fc.join(', ')}">${fc.map((n, i) => `<div><i style="height:${Math.round((n / mx) * 60)}px"></i><span class="mono">${n}</span><span class="mono muted">${i ? '+' + i : 'TODAY'}</span></div>`).join('')}</div></div>
         </section>
         <form class="panel" data-form="fcAdd" style="gap:16px"><h2 class="label">Add a card</h2>
-          <div class="fr"><label class="f">Deck<input name="deck" list="fc-decks" value="${esc(A.ui.fcDeck || names[0] || 'Default')}" required maxlength="120"><datalist id="fc-decks">${names.map((d) => `<option value="${esc(d)}">`).join('')}</datalist><span class="mono muted" style="font-size:11px">Use :: for subdecks, e.g. Economics::Supply side</span></label>
+          <div class="fr"><label class="f">Deck (only if no topic is picked. With a topic, the card goes in that topic's deck)<input name="deck" list="fc-decks" value="${esc(A.ui.fcDeck || names[0] || 'Default')}" required maxlength="120"><datalist id="fc-decks">${names.map((d) => `<option value="${esc(d)}">`).join('')}</datalist><span class="mono muted" style="font-size:11px">Use :: for subdecks, e.g. Economics::Supply side</span></label>
             <label class="f">Type<select name="type"><option value="basic">Basic</option><option value="reversed">Basic and reversed</option><option value="cloze">Cloze</option><option value="scheme">Mark scheme. Tick the points</option></select></label></div>
           <div class="fr"><label class="f">Subject (optional, nudges your rating)<select name="subjectId" data-topics="#fct"><option value="">None</option>${A.subjectOptions('')}</select></label><label class="f" style="flex:2 1 220px">Topic<select name="topicId" id="fct">${A.topicOptions(sid, '')}</select></label></div>
           <label class="f">Front. For cloze, wrap answers like {{c1::answer}} or {{c1::answer::hint}}<textarea name="front" required rows="3" maxlength="4000"></textarea></label>
@@ -103,7 +103,7 @@
     A.toast(r.cards + (r.cards === 1 ? ' card' : ' cards') + ' deleted' + (r.images ? ', ' + r.images + (r.images === 1 ? ' image' : ' images') : ''));
   };
   A.acts.fcDelAll = () => { location.hash = '#/cards/reset'; };
-  A.forms.fcFind = (f) => { const p = []; if (f.find.value.trim()) p.push('find=' + encodeURIComponent(f.find.value.trim())); if (f.deck.value) p.push('deck=' + encodeURIComponent(f.deck.value)); location.hash = '#/cards' + (p.length ? '?' + p.join('&') : ''); };
+  A.forms.fcFind = (f) => { const p = []; if (f.find.value.trim()) p.push('find=' + encodeURIComponent(f.find.value.trim())); if (f.deck.value) p.push('deck=' + encodeURIComponent(f.deck.value)); location.hash = '#/cards/manage' + (p.length ? '?' + p.join('&') : ''); };
   A.forms.fcPrefs = (f) => {
     const n = (k, lo, hi) => { const v = Number(f[k].value); return isFinite(v) ? A.clamp(v, lo, hi) : F.DEF[k]; };
     const st = (k) => f[k].value.split(/[\s,]+/).map(Number).filter((x) => isFinite(x) && x > 0);
@@ -120,7 +120,7 @@
     return '<img src="' + esc(f.name) + '">';
   };
   A.forms.fcAdd = async (f) => {
-    const type = f.type.value, deck = f.deck.value.trim().replace(/\s*::\s*/g, '::') || 'Default';
+    const type = f.type.value, deck = f.subjectId.value && f.topicId.value ? F.deckFor(f.subjectId.value, f.topicId.value) : f.deck.value.trim().replace(/\s*::\s*/g, '::') || 'Default';
     let front = f.front.value.trim(), back = f.back.value.trim();
     if (!front) return;
     if (type === 'cloze' && !F.clozeNums(front).length) { msg('fc-addmsg', 'A cloze card needs at least one {{c1::answer}} in the front.'); return; }
@@ -152,7 +152,8 @@
     if (!deck && txtFile) deck = txtFile.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\banki\b/i, '').trim().replace(/^./, (c) => c.toUpperCase()) || 'Imported';
     const img = imgs.length ? await F.addImages(imgs) : { n: 0, skipped: [] };
     const have = {}; Object.keys(A.state.media || {}).forEach((k) => { have[k] = 1; });
-    const r = F.parseImport(txt, { deck: deck || 'Imported', subjectId: f.subjectId.value, topicId: f.subjectId.value ? f.topicId.value : '', images: have });
+    if (f.subjectId.value && f.topicId.value) deck = F.deckFor(f.subjectId.value, f.topicId.value);
+    const r = F.parseImport(txt, { deck: deck || 'Imported', forceDeck: !!(f.subjectId.value && f.topicId.value), subjectId: f.subjectId.value, topicId: f.subjectId.value ? f.topicId.value : '', images: have });
     if (r.error) { msg('fc-impmsg', r.error); return; }
     let added = 0, updated = 0; const bad = [];
     r.notes.forEach((n, i) => { const x = F.upsert(n); added += x.added; updated += x.updated; if (x.error) bad.push('Row ' + (i + 1) + ': ' + x.error); });
@@ -207,28 +208,29 @@
   /* ---------- study ---------- */
   A.routes['cards/study'] = {
     render() {
-      const s = A.ui.review;
+      const s = A.ui.review || F.restore();
       if (!s) return `<section class="panel"><h1 class="h1">Nothing to study</h1><div><a class="btn" href="#/cards">Back to cards</a></div></section>`;
       if (s.done) {
         const tot = s.again + s.hard + s.good + s.easy;
         let extra = '';
+        if (s.cram) extra = `<p class="note">Your schedule is unchanged. Cards you got wrong are due again tomorrow.</p>`;
         if (s.sprint) {
           const raw = s.end - s.start, total = raw + s.again * 5000 + s.hard * 2000, last = A.state.qualis.find((x) => x.id === s.qid), grid = last ? A.qualiGrid(A.qualiKey(last)) : [], pole = grid[0];
           extra = `<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px"><span class="timer" style="font-size:clamp(44px,8vw,80px)">${A.time(total)}</span><div class="mono ${last && pole && last.id === pole.id ? 'up' : 'warn'}" style="font-size:20px;font-weight:700">${last && pole && last.id === pole.id ? 'NEW POLE' : pole ? '+' + ((total - pole.total) / 1000).toFixed(3) : ''}</div></div><div class="note">${A.time(raw)} on the clock, plus ${s.again * 5 + s.hard * 2} seconds in penalties.</div>`;
         }
         const lrn = F.all().filter((c) => F.inDeck(c, s.deck) && (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due)[0];
-        const wait = lrn && !s.sprint ? Math.max(1, Math.round((lrn.due - Date.now()) / 60000)) : 0;
-        return `<section><div class="label">${s.sprint ? 'Card sprint complete' : esc(s.deck ? s.deck.replace(/::/g, ' / ') : 'All decks')}</div><h1 class="h1" style="margin-top:6px">${s.sprint ? tot + ' cards done' : 'Congratulations! You have finished this deck for now.'}</h1></section>
+        const wait = lrn && !s.sprint && !s.cram ? Math.max(1, Math.round((lrn.due - Date.now()) / 60000)) : 0;
+        return `<section><div class="label">${s.sprint ? 'Card sprint complete' : s.cram ? esc(s.cram) : esc(s.deck ? s.deck.replace(/::/g, ' / ') : 'All decks')}</div><h1 class="h1" style="margin-top:6px">${s.sprint || s.cram ? tot + ' cards done' : 'Congratulations! You have finished this deck for now.'}</h1></section>
           <section class="panel" style="gap:12px">${extra}${wait ? `<p class="note">A learning card is due again in ${wait} ${wait === 1 ? 'minute' : 'minutes'}. Anki would wait for it too. <button class="btn ghost sm" data-act="fcStudy" data-deck="${esc(s.deck)}">Check again</button></p>` : ''}
           <div class="fr" style="gap:12px">${[['AGAIN', s.again, 'var(--down)'], ['HARD', s.hard, 'var(--yellow)'], ['GOOD', s.good, 'var(--up)'], ['EASY', s.easy, 'var(--blue)']].map((x) => `<div class="stat" style="flex:1 1 120px"><div class="label" style="font-size:11px">${x[0]}</div><div class="mono" style="font-size:36px;font-weight:700;color:${x[2]}">${x[1]}</div></div>`).join('')}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#/cards">Back to decks</a>${s.undo.length ? '<button class="btn ghost" data-act="fcUndo">Undo last answer</button>' : ''}<a class="btn ghost" href="#/">Home</a></div></section>`;
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#/cards">Back to cards</a>${s.undo.length ? '<button class="btn ghost" data-act="fcUndo">Undo last answer</button>' : ''}<a class="btn ghost" href="#/">Home</a></div></section>`;
       }
       const c = F.all().find((x) => x.id === s.cur);
       if (!c) { F.advance(); return A.routes['cards/study'].render(); }
       const t = A.topic(c.topicId), faces = F.faces(c);
-      const cn = s.sprint ? null : F.counts(s.deck);
+      const cn = s.sprint || s.cram ? null : F.counts(s.deck);
       const curQ = c.queue === 'new' ? 'new' : c.queue === 'review' ? 'review' : 'learn';
-      const cnt = cn ? `<span class="fc-nums">${['new', 'learn', 'review'].map((k) => `<span class="mono fc-n ${k === curQ ? 'cur' : ''}" style="color:${QC[k]}">${cn[k]}</span>`).join('')}</span>` : `<span class="mono muted" style="font-size:12px;font-weight:700">${s.n + 1}/${s.n + s.list.length}</span><span class="timer" id="rv-time" style="font-size:18px">0:00</span>`;
+      const cnt = cn ? `<span class="fc-nums">${['new', 'learn', 'review'].map((k) => `<span class="mono fc-n ${k === curQ ? 'cur' : ''}" style="color:${QC[k]}">${cn[k]}</span>`).join('')}</span>` : `<span class="mono muted" style="font-size:12px;font-weight:700">${s.n + 1}/${s.n + s.list.length}</span>${s.sprint ? '<span class="timer" id="rv-time" style="font-size:18px">0:00</span>' : ''}`;
       let body = '';
       if (s.flipped) {
         body = '<hr class="fc-hr" id="answer">';
@@ -239,7 +241,7 @@
       if (s.flipped && c.type === 'scheme') { const k = s.got.filter(Boolean).length; sug = k === c.points.length ? 2 : k === 0 ? 0 : 1; }
       const now = Date.now();
       const grades = s.flipped ? `<div class="grades fc-grades">${[['Again', 'var(--down)'], ['Hard', 'var(--yellow)'], ['Good', 'var(--up)'], ['Easy', 'var(--blue)']].map((g, i) => `<button data-act="grade" data-g="${i}" style="border-color:${g[1]};color:${g[1]};${i === sug ? 'box-shadow:0 0 0 3px ' + g[1] + '55' : ''}"><span>${F.label(c, i, now)}</span>${g[0]}</button>`).join('')}</div>` : `<button class="btn" style="min-height:56px;font-size:17px" data-act="flip">Show answer</button>`;
-      return `<section style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><a class="icon-btn" href="#/cards" aria-label="Close">&times;</a><span class="label" style="flex:1;color:${A.color(c.subjectId)}">${esc(c.deck.replace(/::/g, ' / '))}${t ? '. ' + esc(t.topic.name) : ''}</span>${cnt}<button class="btn ghost sm" data-act="fcUndo" ${s.undo.length ? '' : 'disabled'} title="Undo (Z)">Undo</button></section>
+      return `<section style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="icon-btn" data-act="fcClose" aria-label="End this session">&times;</button><span class="label" style="flex:1;color:${A.color(c.subjectId)}">${s.cram ? esc(s.cram) + '. ' : ''}${esc(c.deck.replace(/::/g, ' / '))}${t && c.deck.indexOf(t.topic.name) < 0 ? '. ' + esc(t.topic.name) : ''}</span>${cnt}<button class="btn ghost sm" data-act="fcUndo" ${s.undo.length ? '' : 'disabled'} title="Undo (Z)">Undo</button></section>
         <section class="panel revcard"><div class="fc-face fc-front">${faces.front}</div>${body}</section>${grades}
         <p class="mono muted" style="font-size:11px;text-align:center">SPACE shows the answer, then 1 AGAIN, 2 HARD, 3 GOOD, 4 EASY. Z undoes.</p>`;
     },
@@ -256,6 +258,7 @@
   A.acts.tick = (el) => { const s = A.ui.review; s.got[+el.dataset.i] = !s.got[+el.dataset.i]; A.render(); };
   A.acts.grade = (el) => F.answer(+el.dataset.g);
   A.acts.fcUndo = () => F.undo();
+  A.acts.fcClose = () => { F.drop(); location.hash = '#/cards'; };
   A.acts.review = () => F.start('', false);
 
   document.addEventListener('keydown', (e) => {

@@ -1,6 +1,6 @@
 # Plan: cards Leith actually does (December 2026)
 
-Status: plan only, nothing built. Mock-up: "Areté cards redesign" artifact (https://claude.ai/artifact/Q9LtVEcuDUnKoYUqaVgXoL).
+Status: build step 1 done (8 December 2026); steps 2 to 5 not built yet. Mock-up: "Areté cards redesign" artifact (https://claude.ai/artifact/Q9LtVEcuDUnKoYUqaVgXoL).
 
 Cards are Leith's main revision for Comp Sci and a big part of Economics, but they are not getting done. The scheduler (Anki SM-2, see `docs/flashcards.md`) stays exactly as it is. What changes is what a card session is for, how much there is to do, and what it earns.
 
