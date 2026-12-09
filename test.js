@@ -9,16 +9,18 @@
   const inTopic = (q, id) => String(q.topicId || '').indexOf('m-' + id + '-') === 0;
   // the shapes, in the order they are likely to sit on the paper. `marks` is what a drill asks for, `part` is the share of the 40 mark mock
   const SHAPES = [
-    { id: 'prod', name: 'Product rule', tag: 'Q1', topic: '1.7.3', mock: 7, note: 'Product rule, often with e^x, ln x or a trig function, then a stationary point, a tangent or a normal.',
-      match: (q) => inTopic(q, '1-7-3') && (q.subtopic === 'Product rule' || /product rule|u = .*v = /i.test(txt(q))) },
+    { id: 'prod', name: 'Product rule: stationary points', tag: 'Q1', topic: '1.7.3', mock: 7, note: 'Differentiate with the product rule, set dy/dx = 0, find the stationary point or points (x or the coordinates), often with e^x or ln x.',
+      match: (q) => inTopic(q, '1-7-3') && (q.subtopic === 'Product rule' || /product rule/i.test(txt(q))) && /stationary|turning point|maximum|minimum/i.test(txt(q)) },
+    { id: 'prodall', name: 'Product rule: other', tag: 'Q1', topic: '1.7.3', mock: 0, note: 'Product rule without stationary points: tangents, normals, show that.',
+      match: (q) => inTopic(q, '1-7-3') && (q.subtopic === 'Product rule' || /product rule/i.test(txt(q))) && !A.testShapes.get('prod').match(q) },
     { id: 'trigsub', name: 'Trig substitution', tag: '7 marks', topic: '1.8.4', mock: 7, note: 'x = 2 sin u or 2 cos u. Find dx/du, change the limits, use the identity, integrate. Harder than it looks, so do many.',
       match: (q) => inTopic(q, '1-8-4') && /\bx = *-?\d*\s*(sin|cos|tan)\b|\bx = *\d*\s*(sin|cos|tan)\s*(theta|u)/i.test(txt(q)) },
     { id: 'sub', name: 'Other substitutions', tag: 'Integration', topic: '1.8.4', mock: 0, note: 'Every other integration by substitution: u = a function of x, definite and indefinite.',
-      match: (q) => inTopic(q, '1-8-4') && q.subtopic === 'Integration by substitution' && !SHAPES[1].match(q) },
+      match: (q) => inTopic(q, '1-8-4') && q.subtopic === 'Integration by substitution' && !A.testShapes.get('trigsub').match(q) },
     { id: 'binunk', name: 'Binomial: find a and b', tag: 'Year 2', topic: '1.4.6', mock: 8, note: '(a + bx)^(1/3) with the first two terms given. The first term gives a by cubing, the next coefficient gives b, then the x^2 term and validity.',
       match: (q) => inTopic(q, '1-4-6') && /\((a|ax) [+-] (b|bx)\)\^\(?1\/3\)?/.test(q.q) && /first two terms/.test(q.q) && q.q.indexOf('(1 + 2x)') < 0 },
     { id: 'binvar', name: 'Binomial: other find a and b', tag: 'Year 2', topic: '1.4.6', mock: 0, note: 'Other powers, given x^2 coefficients, ratios of coefficients, and one with an extra bracket.',
-      match: (q) => inTopic(q, '1-4-6') && (q.subtopic === 'Finding unknowns' || /Finding a and b/.test(q.detail || '')) && !SHAPES[3].match(q) },
+      match: (q) => inTopic(q, '1-4-6') && (q.subtopic === 'Finding unknowns' || /Finding a and b/.test(q.detail || '')) && !A.testShapes.get('binunk').match(q) },
     { id: 'bin', name: 'Binomial: everything', tag: 'Year 2', topic: '1.4.6', mock: 0, note: 'Expansions for any rational n, validity, approximations, partial fractions.',
       match: (q) => inTopic(q, '1-4-6') },
     { id: 'geo', name: 'Geometric series', tag: 'Sequences', topic: '1.4.4', mock: 8, note: 'nth term, sum, sum to infinity, convergence, and contexts like savings and depreciation.',
