@@ -16,6 +16,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 - **ChatGPT briefing**: a paste-in explainer of what Areté is and every format it accepts: `docs/chatgpt-readme.md`.
 - **Qualifying picks**: which questions a lap serves, and how long a question you got wrong rests before it comes back: `docs/qualifying.md`.
 - **Questions**: how to write maths (powers, minus signs, binomials, times) in questions and mark schemes: `docs/question-format.md`.
+- **Ranks**: how ratings map to B, A, A* and the other ranks, for questions, topics and papers: `docs/ranks.md`.
 - **Skill or Exam style**: every question is a Skill drill (like a class test) or Exam style (like a real paper). Ranked weekends lean towards one or the other by the topic rating, more Exam style as you improve, and Topic papers use only Exam style: `docs/question-styles.md`.
 - **Exam style**: how real Edexcel 9MA0 pure questions are worded, split into parts and marked, taken from five real papers, so questions Claude writes read like the exam: `docs/exam-style.md`, with question by question notes in `docs/exam-style-papers.md`.
 - **Topics**: every topic with its grade (E to S, the Papers ladder) in a confidence ring, progress to the next grade, and sub-topic bars. Pass the next grade's paper to move up; topics left alone for 4 weeks slip a grade. Home shows the weakest topics with a "Fix these" paper and a countdown for the next test with a readiness percent per topic: `docs/topic-grades.md`

@@ -30,8 +30,11 @@ https://github.com/leithsalim09-oss/Arete
   C 1400, D 1250, E 1100. Topics left alone for 14 days slowly lose rating.
 - **Ranks.** Beginner, Club Player (1000), Candidate Master (1400), Master (1800), International Master (2100),
   Grandmaster (2400), Magnus (2700). Each rank has an F1 car, from Kart up to Formula 1.
-- **Question difficulty.** Every question has its own rating, set by its difficulty band:
-  easy 1200, standard 1500, hard 1800, exam 2000, stretch 2300. Question ratings adjust as I answer them.
+- **Question difficulty.** Every question has its own rating, set when it is added, and it adjusts as I answer it.
+- **Ranks (B, A, A*).** Ratings read as ranks on A level letters: E from 1100, D 1250, C 1400, B 1550 to 1699,
+  A 1700 to 1899, A* 1900 to 2049, and S from 2050 (the top tier above A*). Topics have a rank (grade) too, and topic
+  papers and the Test area are set at a rank, for example a B or A paper. So when I ask for "B" or "A*" questions,
+  I mean questions rated inside that range. Full scale: docs/ranks.md.
 - **Sub-topics.** Each question has a broad sub-topic shared by several questions, so I can pick a sub-topic to
   practise in Qualifying.
 - **Qualifying** is where ratings come from. I pick subject, topic, sub-topic and format (multiple choice or exam).
@@ -76,7 +79,7 @@ comments, no trailing commas. Every item needs:
 - `"subtopic"`: a broad heading (rules in section 4.3)
 - `"type"`: one of the types below
 - `"q"`: the question text
-- `"difficulty"`: `"easy"`, `"standard"`, `"hard"`, `"exam"` or `"stretch"`
+- `"difficulty"`: `"easy"` (1200), `"standard"` (1500), `"hard"` (1800), `"exam"` (2000) or `"stretch"` (2300), or a rating number such as `1620`, or a rank `"B"`, `"A"` or `"A*"` (stored as the middle of that rank: B 1625, A 1800, A* 1975)
 - `"explanation"`: a short method note shown after I answer (optional but wanted)
 
 ### 4.1 Types
