@@ -1,16 +1,19 @@
 /* The season and the Drivers page.
-   Season 1 starts on Monday 30 November 2026. Each round runs Monday to Sunday. Points come from sprints (mock papers
+   Season 1 starts on Wednesday 9 December 2026 (Leith reset it that day, so earlier points no longer count; it first
+   began on 30 November). Each round runs Monday to Sunday, and round 1 is the short week from Wed 9 to Sun 13 December. Points come from sprints (mock papers
    booked before each school test, sprints.js), Qualifying (a ranked weekend scores pole points) and, once built,
    Grand Prix results (the school tests). Study hours score nothing since 8 Dec 2026.
    Rival results are worked out from seeds, so the standings never need storing and never change after a round closes. */
 (function () {
   const A = window.A;
   const esc = A.esc;
-  const WEEK = 7 * 86400000, START = new Date(2026, 10, 30).getTime();
+  // ANCHOR is the Monday of round 1; START is when points begin to count
+  const WEEK = 7 * 86400000, ANCHOR = new Date(2026, 11, 7).getTime(), START = new Date(2026, 11, 9).getTime();
   const S = (A.season = {});
   S.start = () => START;
-  S.round = (t) => Math.floor(((t || Date.now()) - START) / WEEK) + 1;
-  S.window = (n) => [START + (n - 1) * WEEK, START + n * WEEK];
+  S.anchor = () => ANCHOR;
+  S.round = (t) => Math.floor(((t || Date.now()) - ANCHOR) / WEEK) + 1;
+  S.window = (n) => [Math.max(START, ANCHOR + (n - 1) * WEEK), ANCHOR + n * WEEK];
   S.begun = () => Date.now() >= START;
   S.closed = () => Math.max(0, S.round() - 1);
   const fmtDay = (t) => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });

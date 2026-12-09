@@ -1,18 +1,18 @@
 /* The Pit wall (#/pitwall, also #/calendar): the next sprint, Race sim and Qualifying buttons, the season as a
    month grid and as one lap of a circuit. Every school test (exams with test: true) is a Grand Prix. Real exam papers
    show as exams. Sprints (sprints.js) are booked before each test. Ranked weekends (Qualifying), race sims (papers)
-   and race sim time fill in the days you have done. The season runs from Monday 30 November 2026 to Sunday 9 May 2027,
+   and race sim time fill in the days you have done. The season runs from Wednesday 9 December 2026 (reset that day) to Sunday 9 May 2027,
    the day before the first exam: 23 weekly rounds. Booked Qualifying (plans/school-test-races.md) is not built yet. */
 (function () {
   const A = window.A;
   const esc = A.esc;
-  const DAY = 86400000, START = new Date(2026, 10, 30), END = new Date(2027, 4, 9), ROUNDS = 23;
+  const DAY = 86400000, START = new Date(2026, 11, 9), ANCHOR = new Date(2026, 11, 7), END = new Date(2027, 4, 9), ROUNDS = 22;
   const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const ui = () => (A.ui.cal = A.ui.cal || { s: 'all', d: A.dayKey(Date.now()), m: null, r: null });
   const midnight = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d; };
   const today = () => midnight(Date.now());
-  const roundOf = (d) => Math.floor((midnight(d) - START) / DAY / 7) + 1;
+  const roundOf = (d) => Math.floor((midnight(d) - ANCHOR) / DAY / 7) + 1;
   const inSeason = (d) => d >= START && d <= END;
   const short = (d) => DN[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MN[d.getMonth()].slice(0, 3);
   const kd = (k) => midnight(A.fromKey(k));
@@ -107,7 +107,7 @@
     const show = st.slice(0, 5).concat(me >= 5 ? [st[me]] : []);
     const table = st.length ? show.map((x) => `<div class="cal-st ${x.id === 'you' ? 'me' : ''}"><span class="mono muted">${st.indexOf(x) + 1}</span><span style="flex:1">${esc(x.id === 'you' ? 'You' : x.name)}</span><span class="mono">${x.total}</span></div>`).join('') : '';
     return `<section class="panel cal-circ" aria-label="Season circuit"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-        <div><span class="label">Season circuit. One lap to the exams</span><h2 class="cal-h">Lights out 30 Nov. <em>Flag 9 May.</em></h2></div>
+        <div><span class="label">Season circuit. One lap to the exams</span><h2 class="cal-h">Lights out 9 Dec. <em>Flag 9 May.</em></h2></div>
         <div class="cal-legend"><span><i style="background:#FFD23F"></i>Sector 1, Dec to Jan</span><span><i style="background:#3BE08A"></i>Sector 2, Feb to Mar</span><span><i style="background:#B04CFF"></i>Sector 3, Apr to May</span></div></div>
       <div class="cal-circrow"><div class="cal-track"><svg viewBox="0 0 1000 400" aria-hidden="true">${STATIC}${done}${STATIC_TOP}</svg>${MONTHS}${marks}${car}</div>
         <div class="cal-side"><div class="hubbox"><div style="display:flex;justify-content:space-between"><span class="label">Round ${sel}</span><span class="mono muted" style="font-size:12px">${esc(A.season.label(sel))}</span></div>

@@ -454,7 +454,9 @@
     const monday = (k) => { const d = new Date(A.fromKey(k)); const dow = (d.getDay() + 6) % 7; return A.dayKey(d.getTime() - dow * A.DAY); };
     const ends = {};
     ser.forEach((p) => { ends[monday(p.d)] = p.v; });
-    const keys = Object.keys(ends).sort();
+    // only weeks from the season start count (Leith reset the season on 9 December 2026); the week before is the baseline
+    const all = Object.keys(ends).sort(), from = A.dayKey(A.season ? A.season.anchor() : 0), first = all.findIndex((k) => k >= from);
+    const keys = first < 0 ? all.slice(-1) : all.slice(Math.max(0, first - 1));
     const gains = [];
     for (let i = 1; i < keys.length; i++) gains.push(ends[keys[i]] - ends[keys[i - 1]]);
     const weeks = gains.map((gn, i) => {
