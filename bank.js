@@ -68,6 +68,8 @@
   A.qRows = (q) => (q.parts && q.parts.length ? q.parts.reduce((a, p) => a.concat(p.scheme.map((r) => [r[0], r[1], p.label])), []) : (q.scheme || []).map((r) => (Array.isArray(r) ? [r[0], r[1], ''] : [q.type === 'self' ? '1' : '', String(r), ''])));
 
   const BAND_BY_NAME = {}; A.BANDS.forEach((b) => { BAND_BY_NAME[b.id] = b.opp; BAND_BY_NAME[b.name.toLowerCase()] = b.opp; });
+  // the middle of each rank's rating range (floors in A.GRADES and A.GRADE_FLOOR), for "difficulty":"B" and the like
+  const RANK_MID = { S: 2125, 'A*': 1975, A: 1800, B: 1625, C: 1475, D: 1325, E: 1175 };
 
   // turns one item from a pasted list into a question, or returns a string saying what is wrong
   A.buildQuestion = (it) => {
@@ -88,7 +90,9 @@
     if (sub.id === 'maths') { const dt = A.subDetail(q.subtopic, it.detail || it.subtopic); if (dt) q.detail = dt; }
     if (it.tpl) q.tpl = String(it.tpl).slice(0, 40); // built-in pack questions: the template (family) it was made from
     const d = it.difficulty;
-    q.r = typeof d === 'number' ? A.clamp(d, 800, 2600) : (BAND_BY_NAME[String(d || '').toLowerCase()] || 1500);
+    // difficulty: a rating number, a band word, or a rank letter (the middle of that rank's range, docs/ranks.md)
+    const rk = String(d || '').trim().toUpperCase().replace(/\s+/g, '').replace(/^ASTAR$/, 'A*');
+    q.r = typeof d === 'number' ? A.clamp(d, 800, 2600) : /^\d{3,4}$/.test(rk) ? A.clamp(Number(rk), 800, 2600) : RANK_MID[rk] || BAND_BY_NAME[String(d || '').toLowerCase()] || 1500;
     if (it.diagram) {
       if (typeof it.diagram !== 'object' || ['axes', 'logic', 'svg'].indexOf(it.diagram.type) < 0) return 'diagram type must be axes, logic or svg';
       q.diagram = it.diagram;
