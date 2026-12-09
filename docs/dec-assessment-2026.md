@@ -26,3 +26,13 @@ them as likely, not certain, and update this file as Leith refines them.
 - Whether the substitution is `2cos u` or `2sin u`, and whether it is a definite integral.
 - Which binomial power (`1/3` or another fraction) and what part of the expansion is given.
 - What the geometric series question asks (sum to infinity, convergence, a context, finding n).
+
+## The Test area (Pit wall, `#/test`)
+
+Built in `test.js` and linked from the Pit wall until 10 Dec 2026. Each shape above is a card with a pool of bank
+questions picked by topic, sub-topic and wording (`SHAPES` in `test.js`; change a `match` there if a shape needs
+different questions). A card starts a drill of 10, 20 or 40 marks through `A.startPaper`, so it is marked, rated and
+graded like any race sim, and the finished paper keeps `shape` so the card can show the last five scores. "Start the
+mock" builds one block per shape in paper order (about 40 marks). Drills use both Skill and Exam style questions.
+New questions for these shapes should use the sub-topic names in `docs/question-format.md` and put the shape's
+wording in the question (for the trig substitution card, a line like `x = 2 sin u`) so the card finds them.

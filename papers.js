@@ -23,6 +23,8 @@
   // f.topicIds (several topics) or f.topicId (one). sub and source only apply to a one-topic paper.
   const tidsOf = (f) => (f.topicIds && f.topicIds.length ? f.topicIds : f.topicId ? [f.topicId] : []);
   A.paperPool = (f) => {
+    // a Test area shape (test.js): written maths questions of that shape, Skill and Exam style alike
+    if (f.shape && A.testShapes) { const sh = A.testShapes.get(f.shape); return A.state.questions.filter((q) => q.subjectId === 'maths' && A.fmtOf(q) === 'exam' && q.type !== 'trace' && sh.match(q)); }
     const ids = tidsOf(f), one = ids.length === 1;
     return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: 'exam', style: 'exam' })
       .filter((q) => q.type !== 'trace' && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
@@ -285,7 +287,7 @@
   // starts a paper from a plan; sprints (sprints.js) pass sprintId, so the result scores against the rivals
   A.startPaper = (plan, f) => {
     const now = Date.now(); plan.qs.forEach((q) => { q.paperAt = now; }); A.save();
-    A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '',
+    A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', shape: f.shape || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '',
       ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: now, end: 0, phase: 'sit', ticks: {} };
     keep(); location.hash = '#/papers/sit';
   };
@@ -387,7 +389,7 @@
       return match.id;
     });
     const pc = marks ? (got / marks) * 100 : 0, rank = p.rank || '';
-    const paper = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: order[0], topicIds: pTids(p), sub: p.sub || '', source: p.source || '', grade: p.grade || 'any', rank, onGrade: p.onGrade == null ? null : p.onGrade,
+    const paper = { id: A.uid(), ts: now, subjectId: p.subjectId, topicId: order[0], topicIds: pTids(p), sub: p.sub || '', source: p.source || '', shape: p.shape || '', grade: p.grade || 'any', rank, onGrade: p.onGrade == null ? null : p.onGrade,
       earned: rank ? A.paperEarned(rank, pc) : '', passed: !!rank && pc >= A.passMark(rank), marks, got, time: used, limit: p.limit, matchId: matchIds[0], matchIds, gradeMoves,
       qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), topicId: x.q.topicId, subtopic: x.q.subtopic || '', got: x.got, marks: x.marks, r: Math.round(A.qRating(x.q)), d: Math.round((x.d || 0) * 10) / 10 })) };
     if (p.sprintId) paper.sprintId = p.sprintId;
@@ -425,7 +427,7 @@
         ${(z.gradeMoves || []).length ? `<section class="panel col"><h2 class="label">Topic grade${z.gradeMoves.length > 1 ? 's' : ''}</h2>${z.gradeMoves.map((m) => `<div class="line" style="flex-wrap:wrap"><span style="flex:1 1 200px;font-size:15px">${esc(short(m.topicId))}</span>${m.from && m.from !== m.to ? A.rankBadge(m.from) + '<span class="mono muted">&rarr;</span>' : ''}${A.rankBadge(m.to)}<span class="tag2 ${m.kind === 'up' || m.kind === 'first' || m.kind === 'held' ? 'ok' : m.kind === 'down' ? 'rust' : m.kind === 'warn' ? 'am' : ''}">${esc(m.kind === 'up' ? 'Up to ' + m.to : m.kind === 'down' ? 'Down to ' + m.to : m.kind === 'first' ? 'First grade' : m.kind === 'held' ? 'Defended' : m.kind === 'warn' ? 'Warning' : 'Kept')}</span><span class="note" style="flex:1 1 100%;margin:0">${esc(m.why)}</span></div>`).join('')}</section>` : ''}
         <section class="panel col"><h2 class="label">By sub-topic, weakest first</h2>${subRows}</section>
         <section class="panel col"><h2 class="label">Question by question</h2>${rows}<p class="note">The coloured number is what each question did to the topic rating: a hard question right or an easy one dropped moves it most, and longer questions count for more. Questions you dropped marks on rest for a while, then come back in Qualifying, the same as a missed lap question.</p></section>
-        <section class="row"><a class="btn" href="#/papers">Another paper</a><a class="btn ghost" href="#/quali">Qualifying</a></section>`;
+        <section class="row">${z.shape ? '<a class="btn" href="#/test">Back to the Test area</a>' : ''}<a class="btn ${z.shape ? 'ghost' : ''}" href="#/papers">Another paper</a><a class="btn ghost" href="#/quali">Qualifying</a></section>`;
     }
   };
 })();
