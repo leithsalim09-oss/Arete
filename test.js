@@ -35,9 +35,15 @@
   const pcOf = (p) => (p.marks ? Math.round((p.got / p.marks) * 100) : 0);
   const left = () => { const ms = new Date(TEST_DAY + 'T09:00:00') - Date.now(); if (ms <= 0) return 'The test is today or past'; const h = Math.floor(ms / 3600000), d = Math.floor(h / 24); return d ? d + ' d ' + (h % 24) + ' h to go' : h + ' h to go'; };
 
+  // the rank you pick sets the paper's grade, so questions are chosen by rating around it (the same windows as Race sim papers)
+  const RANKS = [['any', 'Any'], ['D', 'D'], ['C', 'C'], ['B', 'B'], ['A', 'A'], ['A*', 'A*'], ['S', 'S']];
+  const RATE = { D: 1250, C: 1400, B: 1550, A: 1700, 'A*': 1900, S: 2050 };
+  const rank = () => { const g = localStorage.getItem('arete.testRank') || 'A'; return RANKS.some((r) => r[0] === g) ? g : 'A'; };
+  A.acts.tRank = (el) => { try { localStorage.setItem('arete.testRank', el.dataset.v); } catch (e) { /* blocked */ } A.render(); };
+  const near = (q, g) => RATE[g] ? A.qRating(q) >= RATE[g] - 125 && A.qRating(q) <= RATE[g] + 175 : true;
   const startShape = (id, marks) => {
     const sh = A.testShapes.get(id), ids = topicIds(sh);
-    const plan = A.paperPlan({ subjectId: 'maths', topicIds: ids, shape: id, marks, grade: 'any' });
+    const plan = A.paperPlan({ subjectId: 'maths', topicIds: ids, shape: id, marks, grade: rank() });
     if (!plan.qs.length) { A.toast('No questions for this shape yet'); return; }
     plan.qs.sort((a, b) => A.qRating(a) - A.qRating(b));
     A.startPaper(plan, { subjectId: 'maths', topicIds: ids, shape: id, grade: 'any' });
@@ -46,34 +52,38 @@
   const startMock = () => {
     const qs = []; let marks = 0;
     SHAPES.filter((s) => s.mock).forEach((sh) => {
-      const plan = A.paperPlan({ subjectId: 'maths', topicIds: topicIds(sh), shape: sh.id, marks: sh.mock, grade: 'any' });
+      const plan = A.paperPlan({ subjectId: 'maths', topicIds: topicIds(sh), shape: sh.id, marks: sh.mock, grade: rank() });
       plan.qs.forEach((q) => { if (qs.indexOf(q) < 0) { qs.push(q); marks += A.qMarks(q); } });
     });
     if (!qs.length) { A.toast('No questions yet'); return; }
     const ids = []; qs.forEach((q) => { if (ids.indexOf(q.topicId) < 0) ids.push(q.topicId); });
-    A.startPaper({ qs, marks, minutes: Math.ceil(marks * 1.25 * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: '', R: 0, on: marks }, { subjectId: 'maths', topicIds: ids, shape: 'mock', grade: 'any' });
+    A.startPaper({ qs, marks, minutes: Math.ceil(marks * 1.2 * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: RATE[rank()] ? rank() : '', R: 0, on: marks }, { subjectId: 'maths', topicIds: ids, shape: 'mock', grade: rank() });
   };
   A.acts.tDrill = (el) => startShape(el.dataset.s, +el.dataset.m || 20);
   A.acts.tMock = startMock;
 
   A.routes.test = {
     render() {
+      const g = rank();
       const cards = SHAPES.map((sh) => {
         const qs = pool(sh), m = marksOf(qs), unseen = qs.filter((q) => !q.paperAt).length, hist = done(sh.id), last = hist.slice(0, 5).reverse();
         const avg = hist.length ? Math.round(hist.slice(0, 5).reduce((a, p) => a + pcOf(p), 0) / Math.min(5, hist.length)) : null;
         const t = A.topicGrade && topicIds(sh)[0] ? A.topicGrade(topicIds(sh)[0]) : null;
         return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${esc(sh.tag)} . ${esc(sh.topic)}</span>${t ? A.rankBadge(t.g, ' title="Topic grade"') : ''}</div>
-          <h2 class="h3" style="margin:0">${esc(sh.name)}</h2><p class="note" style="margin:0">${esc(sh.note)}</p>
+          <h2 class="h3" style="margin:0">${esc(sh.name)}</h2>
           <div class="line"><span style="flex:1">In the bank</span><span class="num" style="font-size:16px">${plural(qs.length, 'question')}, ${m} marks</span></div>
+          ${RATE[g] ? `<div class="line"><span style="flex:1">Near ${esc(g)} rank</span><span class="num" style="font-size:16px">${plural(qs.filter((q) => near(q, g)).length, 'question')}</span></div>` : ''}
           <div class="line"><span style="flex:1">Not yet sat in a paper</span><span class="num" style="font-size:16px">${unseen}</span></div>
           <div class="line"><span style="flex:1">Last ${last.length || 5} drills</span><span style="display:flex;gap:6px;align-items:center">${last.length ? last.map((p) => `<span class="tag2 ${pcOf(p) >= 70 ? 'ok' : pcOf(p) < 40 ? 'rust' : ''}">${pcOf(p)}%</span>`).join('') + `<span class="mono muted" style="font-size:12px">avg ${avg}%</span>` : '<span class="mono muted" style="font-size:12px">none yet</span>'}</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="tDrill" data-s="${sh.id}" data-m="10" ${qs.length ? '' : 'disabled'}>Quick 10 marks</button><button class="btn sm ghost" data-act="tDrill" data-s="${sh.id}" data-m="20" ${qs.length ? '' : 'disabled'}>20 marks</button><button class="btn sm ghost" data-act="tDrill" data-s="${sh.id}" data-m="40" ${qs.length ? '' : 'disabled'}>40 marks</button></div></article>`;
       }).join('');
       const mocks = done('mock'), mockMarks = SHAPES.reduce((a, s) => a + s.mock, 0);
       return `<section><div class="label"><a href="#/pitwall" style="color:inherit">Pit wall</a>. Test area</div><h1 class="h1" style="margin-top:6px">December assessment. <em>Lock in.</em></h1>
-        <p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:640px">Thu 10 Dec, 40 marks, 50 minutes. ${esc(left())}. Each card is one shape from the paper as best remembered: pick a length and you get a paper of only those questions, marked and rated like any race sim. The shapes are rough recall and are listed in docs/dec-assessment-2026.md.</p></section>
+        <p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:640px">Thu 10 Dec, 40 marks, 50 minutes. ${esc(left())}. Pick a rank, then pick a shape and a length: you get a paper of only those questions, marked and rated like any race sim.</p></section>
+        <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Rank of the drills</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div></div>
+          <p class="note" style="margin:0">Drills and the mock pick questions rated around this rank (B about 1550, A 1700, A* 1900, S above). If the bank is thin there, the nearest questions fill in, and the paper is labelled with the rank you picked.</p></section>
         <section class="panel col out" style="gap:12px"><span class="label">Full mock</span><h2 class="h3" style="margin:0">One of every shape, about ${mockMarks} marks</h2>
-          <p class="note" style="margin:0">Product rule first, then the 7 mark substitution, binomial, geometric series, implicit differentiation and one short normal question. Timed at 1.25 minutes a mark.</p>
+          <p class="note" style="margin:0">Product rule first, then the 7 mark substitution, binomial, geometric series, implicit differentiation and one short normal question. Timed at 1.2 minutes a mark.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tMock">Start the mock</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last mocks: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : ''}</div></section>
         <section class="row" style="align-items:stretch">${cards}</section>`;
     }
