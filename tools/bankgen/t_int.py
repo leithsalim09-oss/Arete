@@ -7,6 +7,28 @@ def I(f, a=None, b=None):
     if a is None: return integrate(f, x)
     return simplify(integrate(f, (x, a, b)))
 
+
+def cf(e):
+    """c x g with a fraction c as (p/q)g, so (1/4)x sin 4x is not read as x sin 4x over 4"""
+    e = sympify(e); c, rest = e.as_coeff_Mul()
+    if c.is_Rational and not c.is_Integer and rest != 1:
+        return ('-' if c < 0 else '') + '(' + F(abs(c)) + ')' + F(rest)
+    return F(e)
+
+def terms_of(e):
+    """the terms of an integrated answer, for 'two of ... correct' rows"""
+    return [F(t_) for t_ in Add.make_args(expand(e))]
+
+def by_parts(f):
+    """u, dv/dx, du/dx, v and what is left to integrate, the way a mark scheme writes the first application"""
+    if f.has(log): u_ = log(x)
+    else: u_ = Mul(*[a for a in Mul.make_args(f) if a.is_polynomial(x) and a.has(x)])
+    dv = simplify(f / u_); v_ = integrate(dv, x); du = diff(u_, x); rest = simplify(v_ * du)
+    again = not f.has(log) and any(a.is_polynomial(x) and a.has(x) for a in Mul.make_args(rest))
+    first = '%s - \\int %s dx' % (cf(u_ * v_), cf(rest)) if rest.could_extract_minus_sign() is False else '%s + \\int %s dx' % (cf(u_ * v_), cf(-rest))
+    setup = 'u = %s, dv/dx = %s, so du/dx = %s, v = %s' % (F(u_).replace('ln(x)', 'ln x'), F(dv), F(du), cf(v_))
+    return setup, first, rest, again
+
 # ---------- 1.8.0 Fundamental theorem ----------
 I0 = '1.8.0 Fundamental theorem'
 def ft_curve(rng):
@@ -16,19 +38,19 @@ def ft_curve(rng):
     X, Y = rng.choice([1, 4]), R(rng, -10, 20)
     F0 = integrate(d, x); C0 = Y - F0.subs(x, X)
     return Q(I0, 'Finding a curve from its gradient', 'standard', 'A curve with equation y = f(x) passes through the point (%d, %d).\nGiven that f\'(x) = %s, x > 0, find f(x).' % (X, Y, F(d)),
-             scheme=[['M1', 'integrates, raising a power by 1'], ['A1', 'two terms correct'], ['A1', 'all terms correct'], ['M1', 'substitutes (%d, %d) to find c' % (X, Y)], ['A1', 'f(x) = ' + F(F0 + C0)]])
+             scheme=[['M1', 'integrates, raising a power by 1: x^n -> x^(n+1)/(n+1) on one term'], ['A1', 'two of %s correct' % ', '.join(terms_of(F0))], ['A1', 'f(x) = %s + c, all correct' % F(F0)], ['M1', 'substitutes (%d, %d): %d = %s + c' % (X, Y, Y, F(F0.subs(x, X)))], ['A1', 'f(x) = ' + F(F0 + C0)]])
 
 def ft_basic(rng):
     a, b, c = R(rng, 1, 9), R(rng, 1, 9), R(rng, 1, 5)
     p = rng.choice([Rational(1, 2), Rational(-1, 2), -2, -3, Rational(3, 2), Rational(1, 3)])
     f = a * x ** 3 - b * x ** p + c
-    return Q(I0, 'Indefinite integration', 'easy', 'Find\n\\int (%s) dx\ngiving each term in its simplest form.' % F(f), scheme=[['M1', 'raises a power by 1'], ['A1', 'two terms correct'], ['A1', F(integrate(f, x)) + ' + c']], style='skill')
+    return Q(I0, 'Indefinite integration', 'easy', 'Find\n\\int (%s) dx\ngiving each term in its simplest form.' % F(f), scheme=[['M1', 'raises a power by 1: x^n -> x^(n+1)/(n+1) on one term'], ['A1', 'two of %s correct' % ', '.join(terms_of(integrate(f, x)))], ['A1', F(integrate(f, x)) + ' + c, all correct']], style='skill')
 
 def ft_split(rng):
     a, b = R(rng, 1, 6), R(rng, 1, 9); p = rng.choice([2, 3])
     num_ = a * x ** p + b
     f = num_ / sqrt(x)
-    return Q(I0, 'Indefinite integration', 'standard', 'Find\n\\int (%s)/sqrt(x) dx\ngiving each term in its simplest form.' % F(num_), scheme=[['M1', 'splits into %s' % F(expand(f))], ['M1', 'integrates'], ['A1', F(integrate(expand(f), x)) + ' + c']])
+    return Q(I0, 'Indefinite integration', 'standard', 'Find\n\\int (%s)/sqrt(x) dx\ngiving each term in its simplest form.' % F(num_), scheme=[['M1', 'splits into %s' % F(expand(f))], ['M1', 'raises each power by 1, e.g. %s' % terms_of(integrate(expand(f), x))[0]], ['A1', F(integrate(expand(f), x)) + ' + c']])
 
 # ---------- 1.8.1 Standard integrals ----------
 I1 = '1.8.1 Standard integrals'
@@ -37,7 +59,7 @@ def std_int(rng):
     terms = rng.sample([a * exp(b * x), Rational(c, 1) / x, a * sin(b * x), c * cos(b * x), a * sec(b * x) ** 2, c / (b * x + 1), a * exp(-b * x)], 3)
     f = sum(terms)
     res = sum(trigsimp(integrate(t_, x)) for t_ in terms)
-    return Q(I1, 'Exponentials, logs and trig', 'standard', 'Find\n\\int (%s) dx' % F(f), scheme=[['B1', 'one term correct'], ['B1', 'second term correct'], ['A1', F(res) + ' + c']], style='skill')
+    return Q(I1, 'Exponentials, logs and trig', 'standard', 'Find\n\\int (%s) dx' % F(f), scheme=[['B1', 'one of %s' % ', '.join(F(trigsimp(integrate(t_, x))) for t_ in terms)], ['B1', 'a second of them'], ['A1', F(res) + ' + c, all three correct']], style='skill')
 
 def std_rev_chain(rng):
     a, b = R(rng, 2, 5), R(rng, -5, 5, (0,)); p = rng.choice([3, 4, 5, -2, -3, Rational(1, 2), Rational(-1, 2)])
@@ -52,7 +74,7 @@ def std_trig_id(rng):
     res = integrate(f.rewrite(cos) if kind != 'tan2' else sec(a * x) ** 2 - 1, x)
     res = {'sin2': x / 2 - sin(2 * a * x) / (4 * a), 'cos2': x / 2 + sin(2 * a * x) / (4 * a), 'tan2': tan(a * x) / a - x, 'sincos': -cos(2 * a * x) / (4 * a)}[kind]
     assert simplify(diff(res, x) - f) == 0
-    return Q(I1, 'Using trig identities', 'hard', 'Find\n\\int %s dx' % F(f), scheme=[['M1', 'uses ' + hint], ['M1', 'integrates'], ['A1', F(res) + ' + c']])
+    return Q(I1, 'Using trig identities', 'hard', 'Find\n\\int %s dx' % F(f), scheme=[['M1', 'uses %s: %s' % (hint, {'sin2': '(1 - cos %dx)/2' % (2 * a), 'cos2': '(1 + cos %dx)/2' % (2 * a), 'tan2': 'sec^2 %s - 1' % F(a * x), 'sincos': '(1/2) sin %dx' % (2 * a)}[kind])], ['M1', 'integrates: %s' % {'sin2': 'cos %dx -> (1/%d) sin %dx' % (2 * a, 2 * a, 2 * a), 'cos2': 'cos %dx -> (1/%d) sin %dx' % (2 * a, 2 * a, 2 * a), 'tan2': 'sec^2 %s -> %s' % (F(a * x), cf(tan(a * x) / a)), 'sincos': 'sin %dx -> -(1/%d) cos %dx' % (2 * a, 2 * a, 2 * a)}[kind]], ['A1', F(res) + ' + c']])
 
 def std_ln(rng):
     a, b = R(rng, 1, 5), R(rng, 1, 6)
@@ -60,7 +82,7 @@ def std_ln(rng):
     if kind == 'lin': f = Rational(a, 1) / (b * x + 1); res = Rational(a, b) * log(b * x + 1)
     elif kind == 'fprime': f = (2 * x + a) / (x ** 2 + a * x + b); res = log(x ** 2 + a * x + b)
     else: f = tan(a * x); res = -log(cos(a * x)) / a
-    return Q(I1, 'Reverse chain rule', 'hard', 'Find\n\\int %s dx' % F(f), scheme=[['M1', 'recognises the form f\'(x)/f(x) giving ln'], ['A1', F(res).replace('log', 'ln') + ' + c']])
+    return Q(I1, 'Reverse chain rule', 'hard', 'Find\n\\int %s dx' % F(f), scheme=[['M1', {'lin': 'k ln(%s) form' % F(b * x + 1), 'fprime': 'numerator is the derivative of %s, so ln(%s)' % (F(x ** 2 + a * x + b), F(x ** 2 + a * x + b)), 'tan': 'tan %s = sin %s/cos %s, so k ln(cos %s)' % ((F(a * x),) * 4)}[kind]], ['A1', F(res).replace('log', 'ln') + ' + c']])
 
 # ---------- 1.8.2 Definite integrals and areas ----------
 I2 = '1.8.2 Definite integrals and areas'
@@ -69,7 +91,7 @@ def def_eval(rng):
     p = rng.choice([Rational(1, 2), 2, 3, Rational(-1, 2)]) if lo > 0 else rng.choice([2, 3])
     f = a * x ** p + b
     v = I(f, lo, hi)
-    return Q(I2, 'Definite integrals', 'easy', NC + 'Find the exact value of\nint_%d^%d (%s) dx' % (lo, hi, F(f)), scheme=[['M1', 'integrates'], ['M1', 'substitutes limits and subtracts'], ['A1', F(v)]], style='skill')
+    return Q(I2, 'Definite integrals', 'easy', NC + 'Find the exact value of\nint_%d^%d (%s) dx' % (lo, hi, F(f)), scheme=[['M1', 'integrates: [%s] from %d to %d' % (F(integrate(f, x)), lo, hi)], ['M1', 'substitutes limits and subtracts: (%s) - (%s)' % (F(integrate(f, x).subs(x, hi)), F(integrate(f, x).subs(x, lo)))], ['A1', F(v)]], style='skill')
 
 def def_find_k(rng):
     kk = R(rng, 2, 6); a = R(rng, 1, 4)
@@ -83,7 +105,7 @@ def area_curve_line(rng):
     line = m * x + c
     area = abs(I(curve - line, r1, r2))
     return Q(I2, 'Area between curves', 'hard', NC + 'The curve C has equation y = %s and the line l has equation y = %s.\nFind the exact area of the region bounded by C and l.' % (F(expand(curve)), F(line)),
-             scheme=[['M1', 'finds intersections x = %d and x = %d' % (r1, r2)], ['M1', 'int (curve - line) dx'], ['M1', 'integrates and uses limits'], ['A1', F(area)]])
+             scheme=[['M1', 'finds intersections x = %d and x = %d' % (r1, r2)], ['M1', 'int (curve - line) dx = int (%s) dx' % F(expand(curve - line))], ['M1', '[%s] from %d to %d' % (F(integrate(expand(curve - line), x)), r1, r2)], ['A1', F(area)]])
 
 def area_cross(rng):
     r1, r2 = sorted(rng.sample(range(-3, 4), 2)); 
@@ -92,14 +114,14 @@ def area_cross(rng):
     rts = sorted([0, r1, r2])
     tot = abs(I(f, rts[0], rts[1])) + abs(I(f, rts[1], rts[2]))
     return Q(I2, 'Area under a curve', 'exam', NC + 'The curve C has equation y = %s.\nFind the total area of the regions enclosed between C and the x-axis.' % F(f),
-             scheme=[['B1', 'roots x = %d, %d, %d' % tuple(rts)], ['M1', 'integrates: %s' % F(integrate(f, x))], ['M1', 'evaluates each region separately'], ['A1', 'areas %s and %s' % (F(abs(I(f, rts[0], rts[1]))), F(abs(I(f, rts[1], rts[2]))))], ['A1', 'total ' + F(tot)]])
+             scheme=[['B1', 'roots x = %d, %d, %d' % tuple(rts)], ['M1', 'integrates: %s' % F(integrate(f, x))], ['M1', 'evaluates each region separately: int_%d^%d = %s, int_%d^%d = %s' % (rts[0], rts[1], F(I(f, rts[0], rts[1])), rts[1], rts[2], F(I(f, rts[1], rts[2])))], ['A1', 'areas %s and %s' % (F(abs(I(f, rts[0], rts[1]))), F(abs(I(f, rts[1], rts[2]))))], ['A1', 'total ' + F(tot)]])
 
 def area_exp(rng):
     a, b = R(rng, 1, 4), R(rng, 1, 3); hi = rng.choice([1, 2, log(2), log(3)])
     f = a * exp(b * x) + R(rng, 1, 3) * x
     v = I(f, 0, hi)
     return Q(I2, 'Area under a curve', 'hard', 'Find the exact area of the region bounded by the curve y = %s, the coordinate axes and the line x = %s.' % (F(f), F(hi)),
-             scheme=[['M1', 'integrates'], ['A1', F(integrate(f, x))], ['M1', 'uses limits 0 and %s' % F(hi)], ['A1', F(simplify(v))]])
+             scheme=[['M1', 'integrates: e^(%sx) -> (1/%s)e^(%sx)' % ('' if b == 1 else b, b, '' if b == 1 else b) if b > 1 else 'integrates: e^x -> e^x, x -> x^2/2'], ['A1', F(integrate(f, x))], ['M1', 'uses limits 0 and %s' % F(hi)], ['A1', F(simplify(v))]])
 
 # ---------- 1.8.3 Limit of a sum ----------
 I3 = '1.8.3 Limit of a sum'
@@ -111,7 +133,7 @@ def limsum(rng):
     else: f = exp(a * x); lo, hi = 0, 1
     v = I(f, lo, hi)
     return Q(I3, 'Limit of a sum', 'standard', 'Show that\nlim_(dx -> 0) sum_(x=%d)^%d (%s) dx\ncan be written as an integral, and find its exact value.' % (lo, hi, F(f)),
-             scheme=[['B1', 'int_%d^%d %s dx' % (lo, hi, F(f))], ['M1', 'integrates'], ['A1', F(v)]])
+             scheme=[['B1', 'int_%d^%d %s dx' % (lo, hi, F(f))], ['M1', 'integrates: [%s] from %d to %d' % (F(integrate(f, x)), lo, hi)], ['A1', F(v)]])
 
 def limsum2(rng):
     a = R(rng, 1, 4); hi = R(rng, 2, 6)
@@ -119,7 +141,7 @@ def limsum2(rng):
     v = I(f, 0, hi) if f.has(exp) is False else I(f, 0, 1)
     up = hi if not f.has(exp) else 1
     return Q(I3, 'Limit of a sum', 'hard', 'The region R is bounded by the curve y = %s, the x-axis and the lines x = 0 and x = %d. The region is split into thin vertical strips of width dx.\nWrite down the limit, as dx -> 0, of the sum of the strip areas, and hence find the exact area of R.' % (F(f), up),
-             scheme=[['B1', 'lim_(dx -> 0) sum y dx = int_0^%d %s dx' % (up, F(f))], ['M1', 'integrates'], ['A1', F(v)]])
+             scheme=[['B1', 'lim_(dx -> 0) sum y dx = int_0^%d %s dx' % (up, F(f))], ['M1', 'integrates: [%s] from 0 to %d' % (F(integrate(f, x)), up)], ['A1', F(v)]])
 
 # ---------- 1.8.4 Substitution and parts ----------
 I4 = '1.8.4 Substitution and parts'
@@ -130,9 +152,11 @@ def parts(rng):
     if lim:
         lo, hi = (1, rng.choice([2, E])) if f.has(log) else (0, rng.choice([1, pi / 2, pi]) if f.has(sin) or f.has(cos) else rng.choice([1, 2, log(2)]))
         v = simplify(integrate(f, (x, lo, hi)))
+        setup, first, rest, again = by_parts(f)
         return Q(I4, 'Integration by parts', 'hard', 'Use integration by parts to find the exact value of\nint_%s^%s %s dx' % (F(lo), F(hi), F(f)),
-                 scheme=[['M1', 'chooses u and dv/dx correctly'], ['A1', 'correct first application'], ['M1', 'completes and uses limits'], ['A1', F(v)]])
-    return Q(I4, 'Integration by parts', 'standard', 'Find\n\\int %s dx' % F(f), scheme=[['M1', 'parts with u = %s' % ('ln x' if f.has(log) else 'the polynomial')], ['A1', 'correct first stage'], ['A1', F(factor(integrate(f, x)) if not f.has(log) else integrate(f, x)) + ' + c']], style='skill')
+                 scheme=[['M1', 'parts the right way round: ' + setup], ['A1', first], ['dM1', '%sintegrates fully and uses the limits: [%s] from %s to %s' % ('parts again on \\int %s dx, ' % cf(rest) if again else '', F(factor(integrate(f, x)) if not f.has(log) else expand(integrate(f, x))), F(lo), F(hi))], ['A1', F(v) + ' cao']])
+    setup, first, rest, again = by_parts(f)
+    return Q(I4, 'Integration by parts', 'standard', 'Find\n\\int %s dx' % F(f), scheme=[['M1', setup + ', into uv - \\int v (du/dx) dx'], ['A1', first + (', then parts again on \\int %s dx' % cf(rest) if again else '') + ' correct'], ['A1', F(factor(integrate(f, x)) if not f.has(log) else integrate(f, x)) + ' + c']], style='skill')
 
 def subst(rng):
     a, b = R(rng, 1, 5), R(rng, 1, 4)
@@ -145,8 +169,15 @@ def subst(rng):
     elif kind == 'sincos': f = sin(x) * cos(x) ** b; sub = 'u = cos x'; lo, hi = 0, pi / 3
     else: f = x / sqrt(2 * x + a); sub = 'u = 2x + %d' % a; lo, hi = 0, rng.choice([4, 12, 24]) - Rational(a, 2) if False else (Rational(9 - a, 2) if a < 9 else 1)
     v = simplify(integrate(f, (x, lo, hi)))
+    # x in terms of u, and du/dx as a mark scheme writes it
+    xu, dtxt = {'xsqrt': (u - a, 'du/dx = 1, x = u - %d' % a), 'xpow': (sqrt(u - a), 'du/dx = 2x, so x dx = du/2'), 'exp': (log(u - a), 'du/dx = e^x, so e^x dx = du'),
+                'sincos': (acos(u), 'du/dx = -sin x, so sin x dx = -du'), 'xsqrtdef': ((u - a) / 2, 'du/dx = 2, so dx = du/2 and x = (u - %d)/2' % a)}[kind]
+    gu = expand(simplify(f.subs(x, xu) * diff(xu, u))); ulo, uhi = simplify(xu.subs(u, u) * 0 + (f.subs(x, x) * 0) + {'xsqrt': lo + a, 'xpow': lo ** 2 + a, 'exp': exp(lo) + a, 'sincos': cos(lo), 'xsqrtdef': 2 * lo + a}[kind]), simplify({'xsqrt': hi + a, 'xpow': hi ** 2 + a, 'exp': exp(hi) + a, 'sincos': cos(hi), 'xsqrtdef': 2 * hi + a}[kind])
+    Gu = integrate(gu, u)
+    assert abs(N(Gu.subs(u, uhi) - Gu.subs(u, ulo) - v)) < 1e-9
+    U = lambda e: F(e).replace('x', 'u')
     return Q(I4, 'Integration by substitution', rng.choice(['hard', 'exam']), 'Use the substitution %s to find the exact value of\nint_%s^%s %s dx' % (sub, F(lo), F(hi), F(f)),
-             scheme=[['B1', 'du/dx correct'], ['M1', 'rewrites the integral in terms of u'], ['B1', 'changes the limits'], ['M1', 'integrates in u'], ['A1', F(nsimplify(v)) if v.is_number else F(v)]])
+             scheme=[['B1', dtxt], ['M1', 'rewrites the integral in terms of u: \\int %s du' % (('(' + U(gu.subs(u, x)) + ')') if isinstance(gu, Add) else U(gu.subs(u, x)))], ['B1', 'changes the limits: u = %s and u = %s' % (F(ulo), F(uhi))], ['M1', 'integrates in u: [%s] from %s to %s' % (U(Gu.subs(u, x)), F(ulo), F(uhi))], ['A1', F(nsimplify(v)) if v.is_number else F(v)]])
 
 def subst_show(rng):
     a = R(rng, 2, 9)
@@ -160,7 +191,13 @@ def mixed_method(rng):
     a = R(rng, 1, 3)
     f = rng.choice([x ** 3 * exp(x ** 2), sin(x) ** 3, x * sec(x) ** 2, exp(a * x) * sin(x), log(x) / x ** 2, x ** 3 * sqrt(1 + x ** 2)])
     res = integrate(f, x)
-    return Q(I4, 'Mixed and choosing a method', 'exam', 'Find\n\\int %s dx' % F(f), scheme=[['M1', 'chooses a suitable method (substitution, parts or identity)'], ['M1', 'carries it through'], ['A1', F(simplify(res)) + ' + c']])
+    how = {x ** 3 * exp(x ** 2): ('u = x^2, du = 2x dx: (1/2)\\int u e^u du', 'parts on u e^u: (1/2)(u e^u - e^u)'),
+           sin(x) ** 3: ('sin^3 x = sin x(1 - cos^2 x), u = cos x: -\\int (1 - u^2) du', '-u + u^3/3, with u = cos x'),
+           x * sec(x) ** 2: ('parts, u = x, dv/dx = sec^2 x: x tan x - \\int tan x dx', '\\int tan x dx = ln|sec x|'),
+           exp(a * x) * sin(x): ('parts twice, I = \\int e^(%dx) sin x dx' % a if a > 1 else 'parts twice, I = \\int e^x sin x dx', 'I = %s I + ..., so (1 + %s)I = e^(%sx)(%s)' % ('-' + str(a * a) if a > 1 else '-', a * a, '' if a == 1 else a, F(expand(simplify(res * exp(-a * x) * (a * a + 1)))))),
+           log(x) / x ** 2: ('parts, u = ln x, dv/dx = x^-2, v = -1/x: -(ln x)/x + \\int 1/x^2 dx', '\\int 1/x^2 dx = -1/x'),
+           x ** 3 * sqrt(1 + x ** 2): ('u = 1 + x^2, du = 2x dx, x^2 = u - 1: (1/2)\\int (u - 1)u^(1/2) du', '(1/2)((2/5)u^(5/2) - (2/3)u^(3/2)), with u = 1 + x^2')}[f]
+    return Q(I4, 'Mixed and choosing a method', 'exam', 'Find\n\\int %s dx' % F(f), scheme=[['M1', how[0]], ['M1', how[1]], ['A1', F(simplify(res)) + ' + c oe']])
 
 # ---------- 1.8.5 Partial fractions in integration ----------
 I5 = '1.8.5 Partial fractions in integration'
@@ -172,14 +209,14 @@ def pf_int(rng):
     v = simplify(integrate(e, (x, lo, hi)))
     v2 = expand_log(logcombine(v, force=True), force=True)
     return Q(I5, 'Definite integrals and exact answers', 'hard', 'f(x) = (%s)/(%s)' % (F(num_), F(factor(den))), parts=[
-        ('Express f(x) in partial fractions.', [['M1', 'correct form'], ['A1', F(e)]]),
-        ('Hence find the exact value of int_%d^%d f(x) dx, giving your answer in the form ln k.' % (lo, hi), [['M1', 'integrates to ln terms'], ['M1', 'uses limits and log laws'], ['A1', 'ln(' + F(simplify(exp(v))) + ')']])])
+        ('Express f(x) in partial fractions.', [['M1', 'A/(%s) + B/(%s), substitutes x = %d and x = %d or compares coefficients' % (F(x + a), F(x + b), -a, -b)], ['A1', F(e)]]),
+        ('Hence find the exact value of int_%d^%d f(x) dx, giving your answer in the form ln k.' % (lo, hi), [['M1', 'integrates to ln terms: %s' % F(integrate(e, x))], ['M1', 'uses limits %d and %d and log laws to combine' % (lo, hi)], ['A1', 'ln(' + F(simplify(exp(v))) + ')']])])
 
 def pf_indef(rng):
     a, b = rng.sample([1, 2, 3, 4, -1, -3], 2); A_, B_ = R(rng, 1, 6), R(rng, -6, 6, (0,))
     e = A_ / (x - a) + B_ / (x - b)
     num_, den = fraction(together(e)); num_ = expand(num_)
-    return Q(I5, 'Indefinite integrals', 'standard', 'Find\n\\int (%s)/(%s) dx' % (F(num_), F(expand(den))), scheme=[['M1', 'factorises the denominator and splits into partial fractions'], ['A1', F(e)], ['M1', 'integrates to ln'], ['A1', ' '.join([F(integrate(t_, x)) if i_ == 0 else (('- ' + F(-integrate(t_, x))) if t_.as_coeff_Mul()[0] < 0 else '+ ' + F(integrate(t_, x))) for i_, t_ in enumerate(Add.make_args(e))]) + ' + c']])
+    return Q(I5, 'Indefinite integrals', 'standard', 'Find\n\\int (%s)/(%s) dx' % (F(num_), F(expand(den))), scheme=[['M1', 'factorises the denominator to (%s)(%s) and writes A/(%s) + B/(%s)' % (F(x - a), F(x - b), F(x - a), F(x - b))], ['A1', F(e)], ['M1', 'integrates to ln: A ln(%s) + B ln(%s) form' % (F(x - a), F(x - b))], ['A1', ' '.join([F(integrate(t_, x)) if i_ == 0 else (('- ' + F(-integrate(t_, x))) if t_.as_coeff_Mul()[0] < 0 else '+ ' + F(integrate(t_, x))) for i_, t_ in enumerate(Add.make_args(e))]) + ' + c']])
 
 def pf_improper_int(rng):
     a = R(rng, 1, 3); b = R(rng, 1, 4)
@@ -187,7 +224,7 @@ def pf_improper_int(rng):
     num_, den = fraction(together(e)); num_ = expand(num_); den = expand(den)
     v = simplify(integrate(e, (x, 0, 2)))
     return Q(I5, 'Areas and applications', 'exam', 'The region R is bounded by the curve y = (%s)/(%s), the coordinate axes and the line x = 2.\nShow that the area of R is %s, where you should simplify the logarithm.' % (F(num_), F(den), F(v)),
-             scheme=[['M1', 'divides to get 1 + proper fraction'], ['M1', 'partial fractions'], ['A1', F(e)], ['M1', 'integrates and uses limits'], ['A1', F(v)]])
+             scheme=[['M1', 'divides: 1 + %d/((%s)(%s))' % (a, F(x + b), F(x + b + 1))], ['M1', 'partial fractions: %d/((%s)(%s)) = A/(%s) + B/(%s)' % (a, F(x + b), F(x + b + 1), F(x + b), F(x + b + 1))], ['A1', F(e)], ['M1', '[x + %sln(%s) - %sln(%s)] from 0 to 2' % ('' if a == 1 else '%d ' % a, F(x + b), '' if a == 1 else '%d ' % a, F(x + b + 1))], ['A1', F(v)]])
 
 # ---------- 1.8.6 Differential equations ----------
 I6 = '1.8.6 Differential equations'
@@ -204,8 +241,10 @@ def de_sep(rng):
     else:
         rhs = (y + a) * cos(x); sol = (Y0 + a) * exp(sin(x)) - a; txt = 'dy/dx = (y + %d)cos x' % a
     assert simplify(diff(sol, x) - rhs.subs(y, sol)) == 0
+    sep, both = {'xy': ('\\int 1/y dy = \\int %s dx' % F(a * x), 'ln y = %s + c' % F(a * x ** 2 / 2)), 'ey': ('\\int e^y dy = \\int e^x dx', 'e^y = e^x + c'),
+                 'y2': ('\\int y^-2 dy = \\int %d dx' % a, '-1/y = %s + c' % F(a * x)), 'lin': ('\\int 1/(y + %d) dy = \\int cos x dx' % a, 'ln(y + %d) = sin x + c' % a)}[kind]
     return Q(I6, 'Separating variables', 'hard', 'Find the particular solution of the differential equation\n%s\nfor which y = %d when x = 0, giving your answer in the form y = f(x).' % (txt, Y0),
-             scheme=[['M1', 'separates the variables'], ['A1', 'integrates both sides correctly'], ['M1', 'uses x = 0, y = %d to find the constant' % Y0], ['A1', 'y = ' + F(sol)]])
+             scheme=[['M1', 'separates the variables: ' + sep], ['A1', both], ['M1', 'uses x = 0, y = %d to find the constant' % Y0], ['A1', 'y = ' + F(sol)]])
 
 def de_model(rng):
     T_ = R(rng, 15, 25); th0 = R(rng, 70, 95); t1 = R(rng, 3, 10); th1 = R(rng, T_ + 20, th0 - 5)
@@ -213,7 +252,7 @@ def de_model(rng):
     tgt = R(rng, T_ + 5, th1 - 3)
     tt = math.log((th0 - T_) / (tgt - T_)) / kk
     return Q(I6, 'Modelling with differential equations', 'exam', 'A hot drink is placed in a room at %d degrees C. The temperature theta degrees C of the drink t minutes later satisfies\ndtheta/dt = -k(theta - %d)\nwhere k is a positive constant. Initially theta = %d. After %d minutes theta = %d.' % (T_, T_, th0, t1, th1), parts=[
-        ('Solve the differential equation to show that theta = %d + %d e^(-kt).' % (T_, th0 - T_), [['M1', 'separates: int 1/(theta - %d) dtheta = int -k dt' % T_], ['A1', 'ln(theta - %d) = -kt + c' % T_], ['M1', 'uses t = 0, theta = %d' % th0], ['A1', 'given result']]),
+        ('Solve the differential equation to show that theta = %d + %d e^(-kt).' % (T_, th0 - T_), [['M1', 'separates: int 1/(theta - %d) dtheta = int -k dt' % T_], ['A1', 'ln(theta - %d) = -kt + c' % T_], ['M1', 'uses t = 0, theta = %d: c = ln %d' % (th0, th0 - T_)], ['A1', 'theta - %d = %d e^(-kt), so theta = %d + %d e^(-kt), cso' % (T_, th0 - T_, T_, th0 - T_)]]),
         ('Find the value of k to 3 significant figures.', [['M1', '%d = %d e^(-%dk)' % (th1 - T_, th0 - T_, t1)], ['A1', 'k = ' + num(kk)]]),
         ('Find the time at which the temperature is %d degrees C.' % tgt, [['M1', 'e^(-kt) = %s' % F(Rational(tgt - T_, th0 - T_))], ['A1', 't = ' + num(tt) + ' minutes']])])
 
@@ -222,7 +261,7 @@ def de_logistic(rng):
     P = Kc / (1 + (Kc / P0 - 1) * exp(-a * t))
     return Q(I6, 'Modelling with differential equations', 'exam', 'The population P of a species at time t years satisfies\ndP/dt = %s P(%d - P)/%d\nGiven that P = %d when t = 0,' % (F(a), Kc, Kc, P0), parts=[
         ('Express %d/(P(%d - P)) in partial fractions.' % (Kc, Kc), [['M1', 'A/P + B/(%d - P)' % Kc], ['A1', '1/P + 1/(%d - P)' % Kc]]),
-        ('Hence show that P = %d/(1 + %d e^(-%s t)).' % (Kc, Kc // P0 - 1, F(a)), [['M1', 'separates variables'], ['M1', 'ln P - ln(%d - P) = %s t + c' % (Kc, F(a))], ['M1', 'uses initial condition'], ['A1', 'given result']]),
+        ('Hence show that P = %d/(1 + %d e^(-%s t)).' % (Kc, Kc // P0 - 1, F(a)), [['M1', 'separates variables: \\int %d/(P(%d - P)) dP = \\int %s dt' % (Kc, Kc, F(a))], ['M1', 'ln P - ln(%d - P) = %s t + c' % (Kc, F(a))], ['M1', 'uses t = 0, P = %d: c = ln(%s)' % (P0, F(Rational(P0, Kc - P0)))], ['A1', 'P/(%d - P) = %s e^(%s t), rearranged to P = %d/(1 + %d e^(-%s t)), cso' % (Kc, F(Rational(P0, Kc - P0)), F(a), Kc, Kc // P0 - 1, F(a))]]),
         ('State the long-term population.', [['B1', str(Kc)]])])
 
 def de_tank(rng):
@@ -246,7 +285,7 @@ def cos_change(rng):
     else: return None
     hi = lo + 0.1
     return Q(N0, 'Change of sign', 'easy', 'f(x) = %s\nShow that the equation f(x) = 0 has a root between x = %s and x = %s.' % (F(f), dp(lo, 1), dp(hi, 1)),
-             scheme=[['M1', 'f(%s) = %s and f(%s) = %s' % (dp(lo, 1), num(fn(lo)), dp(hi, 1), num(fn(hi)))], ['A1', 'change of sign and f continuous, so a root lies in the interval']], style='skill')
+             scheme=[['M1', 'f(%s) = %s and f(%s) = %s' % (dp(lo, 1), num(fn(lo)), dp(hi, 1), num(fn(hi)))], ['A1', 'change of sign and f is continuous on [%s, %s], so a root lies between them' % (dp(lo, 1), dp(hi, 1))]], style='skill')
 
 def cos_fail(rng):
     a = R(rng, 1, 5)
@@ -278,8 +317,8 @@ def iterate(rng):
     for _ in range(40): xs.append(gn(xs[-1]))
     if abs(xs[-1] - xs[-2]) > 1e-9: return None
     return Q(N1, 'Fixed-point iteration', 'standard', 'f(x) = %s' % F(f), parts=[
-        ('Show that f(x) = 0 can be rearranged into the form x = %s.' % F(g), [['M1', 'rearranges'], ['A1', 'correct form with no errors']]),
-        ('Using the iteration formula x_(n+1) = %s with x_1 = %d, find x_2, x_3 and x_4 to 4 decimal places.' % (F(g).replace('x', 'x_n'), x0), [['M1', 'attempts the iteration'], ['A1', 'x_2 = %s' % dp(xs[1], 4)], ['A1', 'x_3 = %s, x_4 = %s' % (dp(xs[2], 4), dp(xs[3], 4))]]),
+        ('Show that f(x) = 0 can be rearranged into the form x = %s.' % F(g), [['M1', {'cbrt': 'x^3 = %s, then takes the cube root' % F(a * x + b), 'sqrt': 'x^3 = %s, divides by x: x^2 = %s' % (F(a * x + b), F(a + b / x)), 'ln': 'e^x = %s, then takes ln' % F(a * x + b)}[kind]], ['A1', 'x = %s, cso' % F(g)]]),
+        ('Using the iteration formula x_(n+1) = %s with x_1 = %d, find x_2, x_3 and x_4 to 4 decimal places.' % (F(g).replace('x', 'x_n'), x0), [['M1', 'x_2 = %s' % F(g).replace('x', '2')], ['A1', 'x_2 = %s' % dp(xs[1], 4)], ['A1', 'x_3 = %s, x_4 = %s' % (dp(xs[2], 4), dp(xs[3], 4))]]),
         ('Find the root to 3 decimal places, showing your interval check.', [['M1', 'evaluates f at %s and %s' % (dp(xs[-1] - 0.0005, 4), dp(xs[-1] + 0.0005, 4))], ['A1', dp(xs[-1], 3)]])])
 
 def iter_diag(rng):
@@ -361,8 +400,8 @@ def nm_ctx(rng):
     if x0 <= 0: return None
     x1 = x0 - fn(x0) / fd(x0)
     return Q(N4, 'Numerical methods in context', 'exam', 'The height above the ground, H m, of a model rocket t seconds after launch is modelled by\nH = %d t e^(-%gt) - %d' % (b, k_, a), parts=[
-        ('Show that the rocket lands between t = %s and t = %s.' % (dp(late, 1), dp(late + 0.1, 1)), [['M1', 'H(%s) = %s, H(%s) = %s' % (dp(late, 1), num(fn(late)), dp(late + 0.1, 1), num(fn(late + 0.1)))], ['A1', 'sign change and H continuous']]),
-        ('Using t_0 = %d, apply the Newton-Raphson method once to find an improved estimate of the landing time, to 3 decimal places.' % x0, [['M1', 'dH/dt = ' + F(diff(H, t))], ['M1', 'applies the formula'], ['A1', dp(x1, 3)]]),
+        ('Show that the rocket lands between t = %s and t = %s.' % (dp(late, 1), dp(late + 0.1, 1)), [['M1', 'H(%s) = %s, H(%s) = %s' % (dp(late, 1), num(fn(late)), dp(late + 0.1, 1), num(fn(late + 0.1)))], ['A1', 'sign change and H is continuous, so H = 0 (the rocket lands) between t = %s and t = %s' % (dp(late, 1), dp(late + 0.1, 1))]]),
+        ('Using t_0 = %d, apply the Newton-Raphson method once to find an improved estimate of the landing time, to 3 decimal places.' % x0, [['M1', 'dH/dt = ' + F(diff(H, t))], ['M1', 't_1 = %d - H(%d)/H\'(%d) = %d - (%s)/(%s)' % (x0, x0, x0, x0, num(fn(x0), 4), num(fd(x0), 4))], ['A1', dp(x1, 3)]]),
         ('Give one criticism of the model.', [['B1', 'e.g. H is negative at t = 0, so the model starts below ground; ignores air resistance']])])
 
 def nm_area(rng):
@@ -390,7 +429,7 @@ def vbasics(rng):
     p, q = R(rng, 2, 4), R(rng, -3, 3, (0,))
     res = [p * a[i] + q * b[i] for i in range(3)]
     return Q(V0, 'Vector arithmetic', 'easy', 'a = %s and b = %s.\nFind %da %s.' % (V(a), V(b), p, tm(q, 'b').replace(' b', 'b') if abs(q) != 1 else tm(q, 'b')),
-             scheme=[['M1', 'multiplies and adds component-wise'], ['A1', V(res)]], style='skill')
+             scheme=[['M1', 'component-wise: (%s)i + (%s)j + (%s)k' % tuple('%d(%d) %s %d(%d)' % (p, a[i], '+' if q > 0 else '-', abs(q), b[i]) for i in range(3))], ['A1', V(res)]], style='skill')
 
 def vparallel(rng):
     a = [R(rng, -5, 5, (0,)) for _ in range(3)]; m = rng.choice([2, 3, -2, -3])
@@ -411,7 +450,7 @@ def vmag(rng):
     trip = rng.choice([(2, 3, 6), (1, 4, 8), (2, 6, 9), (4, 4, 7), (1, 2, 2), (2, 10, 11), (3, 4, 12), (6, 6, 7)])
     s = [rng.choice([1, -1]) * c for c in trip[:3]]; rng.shuffle(s)
     m = sqrt(sum(c * c for c in s))
-    return Q(V1, 'Magnitude and unit vectors', 'easy', 'The vector v = %s.\nFind |v| and a unit vector in the direction of v.' % V(s), scheme=[['M1', 'sqrt of sum of squares'], ['A1', '|v| = ' + F(m)], ['A1', '(1/%s)(%s)' % (F(m), V(s))]], style='skill')
+    return Q(V1, 'Magnitude and unit vectors', 'easy', 'The vector v = %s.\nFind |v| and a unit vector in the direction of v.' % V(s), scheme=[['M1', '|v| = sqrt(%s)' % ' + '.join('(%d)^2' % c for c in s) if any(c < 0 for c in s) else '|v| = sqrt(%s)' % ' + '.join('%d^2' % c for c in s)], ['A1', '|v| = ' + F(m)], ['A1', '(1/%s)(%s)' % (F(m), V(s))]], style='skill')
 
 def vangle(rng):
     a = [R(rng, -5, 5, (0,)), R(rng, -5, 5, (0,))]
@@ -420,7 +459,7 @@ def vangle(rng):
     with_i = ang if ax == 'i' else math.degrees(math.acos(a[1] / math.hypot(*a)))
     val = abs(with_i) if ax == 'i' else with_i
     return Q(V1, 'Direction', 'standard', 'Find the angle between the vector %s and the positive %s-direction, to 1 decimal place.' % (V(a + [0]), ax),
-             scheme=[['M1', 'uses trigonometry on the components'], ['A1', dp(val, 1) + ' degrees']])
+             scheme=[['M1', ('tan theta = %d/%d, then adjusts for the quadrant' % (abs(a[1]), abs(a[0]))) if ax == 'i' else 'cos theta = %d/sqrt(%d)' % (a[1], a[0] ** 2 + a[1] ** 2)], ['A1', dp(val, 1) + ' degrees']])
 
 def v3dangle(rng):
     a = [R(rng, -6, 6, (0,)) for _ in range(3)]; ax = rng.randrange(3)
@@ -442,7 +481,7 @@ def vops(rng):
 
 def vgeo(rng):
     return Q(V2, 'Vector geometry', 'exam', 'OABC is a parallelogram with OA = a and OC = c. M is the midpoint of AB and the line OM meets AC at P.\nGiven that OP = mu OM and AP = lambda AC, find the values of mu and lambda.',
-             scheme=[['B1', 'OM = a + 1/2 c'], ['M1', 'OP = a + lambda(c - a)'], ['M1', 'equates coefficients of a and c'], ['A1', 'mu = 2/3'], ['A1', 'lambda = 1/3']]) if rng.random() < 0.2 else None
+             scheme=[['B1', 'OM = a + 1/2 c'], ['M1', 'OP = a + lambda(c - a)'], ['M1', 'mu(a + 1/2 c) = (1 - lambda)a + lambda c, so mu = 1 - lambda and mu/2 = lambda'], ['A1', 'mu = 2/3'], ['A1', 'lambda = 1/3']]) if rng.random() < 0.2 else None
 
 def vgeo2(rng):
     p, q = rng.choice([(1, 2), (1, 3), (2, 3), (1, 1), (3, 1), (2, 1)])
@@ -459,8 +498,8 @@ def vpos(rng):
     p, q = rng.choice([(1, 2), (2, 1), (1, 3), (3, 2)])
     P = [A_[i] + Rational(p, p + q) * AB[i] for i in range(3)]
     return Q(V3, 'Position vectors and distances', 'standard', 'Relative to a fixed origin O, the points A and B have position vectors %s and %s respectively.' % (V(A_), V(B_)), parts=[
-        ('Find the vector AB.', [['M1', 'b - a'], ['A1', V(AB)]]),
-        ('Find the exact distance AB.', [['A1', F(m)]]),
+        ('Find the vector AB.', [['M1', 'AB = b - a = (%s) - (%s)' % (V(B_), V(A_))], ['A1', V(AB)]]),
+        ('Find the exact distance AB.', [['A1', 'sqrt(%d) = %s' % (sum(c * c for c in AB), F(m)) if F(m) != 'sqrt(%d)' % sum(c * c for c in AB) else F(m)]]),
         ('The point P lies on AB such that AP : PB = %d : %d. Find the position vector of P.' % (p, q), [['M1', 'a + %s AB' % F(Rational(p, p + q))], ['A1', V(P)]])])
 
 def vpara(rng):
@@ -480,9 +519,9 @@ def vtri(rng):
     angA = math.degrees(math.acos(float(cosA)))
     area = 0.5 * float(ab) * float(ac) * math.sin(math.radians(angA))
     return Q(V4, 'Triangles and angles', 'exam', 'The points A, B and C have position vectors %s, %s and %s respectively.' % (V(A_), V(B_), V(C_)), parts=[
-        ('Find the lengths AB, AC and BC, giving exact answers.', [['M1', 'finds the vectors'], ['A1', 'AB = %s, AC = %s, BC = %s' % (F(ab), F(ac), F(bc))]]),
-        ('Find angle BAC, to 1 decimal place.', [['M1', 'cosine rule'], ['A1', dp(angA, 1) + ' degrees']]),
-        ('Find the area of triangle ABC, to 3 significant figures.', [['M1', '1/2 AB AC sin A'], ['A1', num(area)]])])
+        ('Find the lengths AB, AC and BC, giving exact answers.', [['M1', 'AB = %s, AC = %s, BC = %s, then sqrt of the sum of squares' % (V(list(AB)), V(list(AC)), V(list(BC)))], ['A1', 'AB = %s, AC = %s, BC = %s' % (F(ab), F(ac), F(bc))]]),
+        ('Find angle BAC, to 1 decimal place.', [['M1', 'cosine rule: cos A = (%s + %s - %s)/(2 x %s x %s)' % (F(ab ** 2), F(ac ** 2), F(bc ** 2), F(ab), F(ac))], ['A1', dp(angA, 1) + ' degrees']]),
+        ('Find the area of triangle ABC, to 3 significant figures.', [['M1', '1/2 x %s x %s x sin %s' % (F(ab), F(ac), dp(angA, 1))], ['A1', num(area)]])])
 
 def vforce(rng):
     F1 = [R(rng, -8, 8), R(rng, -8, 8)]; F2 = [R(rng, -8, 8), R(rng, -8, 8)]; m = R(rng, 2, 5)
@@ -490,9 +529,9 @@ def vforce(rng):
     if Rv == [0, 0]: return None
     acc = [Rational(c, m) for c in Rv]
     return Q(V4, 'Vectors in mechanics', 'hard', 'Two forces F_1 = (%s) N and F_2 = (%s) N act on a particle of mass %d kg.' % (V(F1 + [0]), V(F2 + [0]), m), parts=[
-        ('Find the resultant force.', [['M1', 'adds'], ['A1', V(Rv + [0]) + ' N']]),
-        ('Find the magnitude of the acceleration of the particle.', [['M1', 'a = F/m'], ['A1', F(sqrt(sum(c * c for c in acc))) + ' m s^-2']]),
-        ('Find the angle between the resultant force and the vector i, to 1 decimal place.', [['M1', 'arctan of components'], ['A1', dp(abs(math.degrees(math.atan2(Rv[1], Rv[0]))), 1) + ' degrees']])])
+        ('Find the resultant force.', [['M1', 'adds components: (%d + %d)i + (%d + %d)j' % (F1[0], F2[0], F1[1], F2[1])], ['A1', V(Rv + [0]) + ' N']]),
+        ('Find the magnitude of the acceleration of the particle.', [['M1', 'a = F/m: |F| = sqrt(%d), a = sqrt(%d)/%d' % (Rv[0] ** 2 + Rv[1] ** 2, Rv[0] ** 2 + Rv[1] ** 2, m)], ['A1', F(sqrt(sum(c * c for c in acc))) + ' m s^-2']]),
+        ('Find the angle between the resultant force and the vector i, to 1 decimal place.', [['M1', 'tan theta = %d/%d, adjusted for the quadrant' % (abs(Rv[1]), abs(Rv[0]))], ['A1', dp(abs(math.degrees(math.atan2(Rv[1], Rv[0]))), 1) + ' degrees']])])
 
 def vcollinear(rng):
     A_ = [R(rng, -5, 5) for _ in range(3)]; d = [R(rng, -3, 3) for _ in range(3)]
@@ -500,7 +539,7 @@ def vcollinear(rng):
     l1, l2 = R(rng, 1, 3), R(rng, 4, 6)
     B_ = [A_[i] + l1 * d[i] for i in range(3)]; C_ = [A_[i] + l2 * d[i] for i in range(3)]
     return Q(V4, 'Collinearity', 'standard', 'The points A, B and C have position vectors %s, %s and %s.\nShow that A, B and C are collinear and find the ratio AB : BC.' % (V(A_), V(B_), V(C_)),
-             scheme=[['M1', 'AB = %s, BC = %s' % (V([l1 * c for c in d]), V([(l2 - l1) * c for c in d]))], ['M1', 'one is a multiple of the other and they share B'], ['A1', 'AB : BC = %d : %d' % (l1 // gcd(l1, l2 - l1), (l2 - l1) // gcd(l1, l2 - l1))]])
+             scheme=[['M1', 'AB = %s, BC = %s' % (V([l1 * c for c in d]), V([(l2 - l1) * c for c in d]))], ['M1', 'BC = %sAB, so AB and BC are parallel, and they share the point B, so A, B and C are collinear' % ('' if l2 - l1 == l1 else F(Rational(l2 - l1, l1)) + ' ')], ['A1', 'AB : BC = %d : %d' % (l1 // gcd(l1, l2 - l1), (l2 - l1) // gcd(l1, l2 - l1))]])
 
 def vops_par(rng):
     a = [R(rng, -5, 5) for _ in range(3)]; b = [R(rng, -4, 4) for _ in range(3)]
@@ -525,7 +564,7 @@ def vops_sub(rng):
     M = Matrix([[a[0], b[0]], [a[1], b[1]]])
     if M.det() == 0: return None
     return Q(V2, 'Combining vectors', 'hard', 'a = %s and b = %s.\nGiven that sa + tb = %s, find the values of the constants s and t.' % (V(a), V(b), V(tgt)),
-             scheme=[['M1', 'forms simultaneous equations from the components'], ['M1', 'solves two of them'], ['A1', 's = %d, t = %d' % (s_, t_)], ['B1', 'checks the third component']])
+             scheme=[['M1', 'components: %s' % ', '.join('%s = %d' % (F(a[i] * symbols('s') + b[i] * symbols('t')), tgt[i]) for i in range(3))], ['M1', 'solves the first two simultaneously'], ['A1', 's = %d, t = %d' % (s_, t_)], ['B1', 'checks the third: %s = %d' % (F(a[2] * s_ + b[2] * t_), tgt[2])]])
 
 def cos_more(rng):
     a = R(rng, 2, 9)
@@ -539,7 +578,7 @@ def cos_more(rng):
     else: return None
     hi = lo + 0.1
     return Q(N0, 'Change of sign', 'standard', 'f(x) = %s, where x is in radians where relevant.\nShow that f(x) = 0 has a root alpha in the interval [%s, %s], and state why the method is valid.' % (F(f), dp(lo, 1), dp(hi, 1)),
-             scheme=[['M1', 'f(%s) = %s, f(%s) = %s' % (dp(lo, 1), num(fn(lo)), dp(hi, 1), num(fn(hi)))], ['A1', 'sign change and f is continuous on the interval']])
+             scheme=[['M1', 'f(%s) = %s, f(%s) = %s' % (dp(lo, 1), num(fn(lo)), dp(hi, 1), num(fn(hi)))], ['A1', 'sign change and f is continuous on [%s, %s], so alpha lies in the interval' % (dp(lo, 1), dp(hi, 1))]])
 
 def nm_ctx2(rng):
     a = R(rng, 20, 60); b = R(rng, 2, 6)
@@ -552,8 +591,8 @@ def nm_ctx2(rng):
     x0 = round(late); x1 = x0 - fn(x0) / fd(x0)
     return Q(N4, 'Numerical methods in context', 'hard', 'The profit, P thousand pounds, of a new product t months after launch is modelled by\nP = %d ln(t + 1) - %dt' % (a, b), parts=[
         ('Find the time at which the profit is greatest, and the maximum profit, to 3 significant figures.', [['M1', 'dP/dt = %d/(t + 1) - %d = 0' % (a, b)], ['A1', 't = ' + F(Rational(a, b) - 1)], ['A1', 'P = ' + num(fn(a / b - 1))]]),
-        ('Show that the profit falls to zero between t = %s and t = %s.' % (dp(late, 1), dp(late + 0.1, 1)), [['M1', 'evaluates P at both values'], ['A1', 'sign change, continuous']]),
-        ('Use one iteration of the Newton-Raphson method with t_0 = %d to estimate this time to 2 decimal places.' % x0, [['M1', 'applies the formula'], ['A1', dp(x1, 2)]])])
+        ('Show that the profit falls to zero between t = %s and t = %s.' % (dp(late, 1), dp(late + 0.1, 1)), [['M1', 'P(%s) = %s, P(%s) = %s' % (dp(late, 1), num(fn(late)), dp(late + 0.1, 1), num(fn(late + 0.1)))], ['A1', 'sign change and P is continuous, so P = 0 between t = %s and t = %s' % (dp(late, 1), dp(late + 0.1, 1))]]),
+        ('Use one iteration of the Newton-Raphson method with t_0 = %d to estimate this time to 2 decimal places.' % x0, [['M1', 't_1 = %d - P(%d)/P\'(%d) = %d - (%s)/(%s)' % (x0, x0, x0, x0, num(fn(x0), 4), num(fd(x0), 4))], ['A1', dp(x1, 2)]])])
 
 def register(B):
     for f, c in [(ft_curve, 18), (ft_basic, 14), (ft_split, 10),

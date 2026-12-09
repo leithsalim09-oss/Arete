@@ -52,7 +52,7 @@ def circ_cts(rng):
     a, b = R(rng, -7, 7, (0,)), R(rng, -7, 7, (0,)); r2 = R(rng, 4, 60)
     e = expand((x - a) ** 2 + (y - b) ** 2 - r2)
     return Q(T1, 'Centre and radius', 'easy', 'The circle C has equation\n%s = 0\nFind the coordinates of the centre of C and the exact radius of C.' % F(e),
-             scheme=[['M1', 'completes the square in x and y'], ['A1', 'centre (%d, %d)' % (a, b)], ['A1', 'radius ' + F(sqrt(r2))]], style='skill')
+             scheme=[['M1', 'completes the square: (x %s)^2 + (y %s)^2 = %d' % (sgn(-a), sgn(-b), r2)], ['A1', 'centre (%d, %d)' % (a, b)], ['A1', 'radius ' + F(sqrt(r2))]], style='skill')
 
 def circ_tangent(rng):
     a, b = R(rng, -5, 5), R(rng, -5, 5); dx, dy = rng.choice([(3, 4), (4, 3), (1, 2), (2, 1), (5, 12), (1, 3), (2, 3), (-3, 4), (-1, 2), (4, -3)])
@@ -87,7 +87,7 @@ def circ_line(rng):
     cs = solve(Eq((m * a - b + k) ** 2, r2 * (m * m + 1)), k)
     if not all(v.is_rational for v in cs): kind = 'exact'
     return Q(T1, 'Tangents and normals', 'exam', 'The circle C has equation %s + %s = %d.\nThe line y = %s is a tangent to C.\nFind the possible values of the constant k.' % (F((x - a) ** 2), F((y - b) ** 2), r2, F(m * x + k)),
-             scheme=[['M1', 'substitutes y = %s into the equation of C' % F(m * x + k)], ['A1', 'correct quadratic in x'], ['M1', 'uses b^2 - 4ac = 0'], ['A1', 'k = ' + ' or '.join(F(v) for v in cs)]])
+             scheme=[['M1', 'substitutes y = %s into the equation of C' % F(m * x + k)], ['A1', '%s = 0' % ' + '.join(('(%s)' % F(c_) if isinstance(c_, Add) else F(c_)) + ('x^2' if p_ == 2 else 'x' if p_ == 1 else '') for p_, c_ in zip((2, 1, 0), Poly(expand((x - a) ** 2 + (m * x + k - b) ** 2 - r2), x).all_coeffs()) if c_ != 0)], ['M1', 'uses b^2 - 4ac = 0: %s = 0' % F(expand(Poly(expand((x - a) ** 2 + (m * x + k - b) ** 2 - r2), x).discriminant()))], ['A1', 'k = ' + ' or '.join(F(v) for v in cs)]])
 
 def circ_tri(rng):
     # angle in semicircle: show AB is a diameter
@@ -97,7 +97,7 @@ def circ_tri(rng):
     A_ = (a + p[0], b + p[1]); B_ = (a - p[0], b - p[1]); C_ = (a + q[0], b + q[1])
     if C_ in (A_, B_): return None
     return Q(T1, 'Circle problem solving', 'hard', 'The points A%s, B%s and C%s lie on a circle.' % (pt(A_), pt(B_), pt(C_)), parts=[
-        ('Show that angle ACB = 90 degrees.', [['M1', 'gradients of AC and BC (or Pythagoras)'], ['A1', 'product of gradients = -1 (or AC^2 + BC^2 = AB^2), so 90 degrees']]),
+        ('Show that angle ACB = 90 degrees.', [['M1', 'gradient AC = %s, gradient BC = %s (or Pythagoras)' % ('undefined' if C_[0] == A_[0] else F(Rational(C_[1] - A_[1], C_[0] - A_[0])), 'undefined' if C_[0] == B_[0] else F(Rational(C_[1] - B_[1], C_[0] - B_[0])))], ['A1', 'product of gradients = -1 (or AC^2 + BC^2 = AB^2), so 90 degrees']]),
         ('Hence find an equation of the circle.', [['M1', 'AB is a diameter: centre (%d, %d)' % (a, b)], ['A1', F((x - a) ** 2) + ' + ' + F((y - b) ** 2) + ' = 25']])])
 
 # ---------- 1.3.2 Parametric equations ----------
@@ -138,7 +138,7 @@ def par_area(rng):
     area = integrate(ys * diff(xs, t), (t, 0, t1))
     return Q(T2, 'Area under parametric curves', 'exam', 'The curve C has parametric equations\nx = %s, y = %s, t >= 0\nThe region R is bounded by C, the x-axis and the line x = %d.' % (F(xs), F(ys), a * t1 * t1), parts=[
         ('Show that the area of R is given by int_0^%d %s dt' % (t1, F(expand(ys * diff(xs, t)))), [['M1', 'uses area = int y dx/dt dt'], ['B1', 'dx/dt = ' + F(diff(xs, t))], ['A1', 'correct limits 0 and %d' % t1]]),
-        ('Hence find the exact area of R.', [['M1', 'integrates'], ['A1', F(area)]])])
+        ('Hence find the exact area of R.', [['M1', 'integrates: [%s] from 0 to %d' % (F(integrate(expand(ys * diff(xs, t)), t)), t1)], ['A1', F(area)]])])
 
 # ---------- 1.3.3 Parametric modelling ----------
 T3 = '1.3.3 Parametric modelling'
@@ -156,14 +156,14 @@ def pm_track(rng):
     return Q(T3, 'Paths and tracks', 'exam', 'A race track is modelled by the curve with parametric equations\nx = %d cos t, y = %d sin 2t, 0 <= t < 2pi\nwhere x and y are in metres.' % (a, b), parts=[
         ('Find the maximum value of y and the values of t at which it occurs.', [['M1', 'sin 2t = 1'], ['A1', 'y = %d at t = pi/4 and t = 5pi/4' % b]]),
         ('Find the coordinates of the points where the track crosses itself.', [['M1', 'x = 0 when t = pi/2, 3pi/2; y = 0 there'], ['A1', '(0, 0)']]),
-        ('Show that a Cartesian equation of the track is y^2 = %s x^2 (1 - x^2/%d)' % (F(Rational(4 * b * b, a * a)), a * a), [['M1', 'y = 2 %d sin t cos t' % b], ['M1', 'uses sin^2 t = 1 - x^2/%d' % (a * a)], ['A1', 'correct equation']])])
+        ('Show that a Cartesian equation of the track is y^2 = %s x^2 (1 - x^2/%d)' % (F(Rational(4 * b * b, a * a)), a * a), [['M1', 'y = %d sin t cos t, so y^2 = %d sin^2 t cos^2 t' % (2 * b, 4 * b * b)], ['M1', 'cos t = x/%d and sin^2 t = 1 - x^2/%d' % (a, a * a)], ['A1', 'y^2 = %d(x^2/%d)(1 - x^2/%d) = %s x^2 (1 - x^2/%d), cso' % (4 * b * b, a * a, a * a, F(Rational(4 * b * b, a * a)), a * a)]])])
 
 def pm_line(rng):
     a, b = R(rng, 1, 6), R(rng, 1, 6); c, d = R(rng, -5, 5), R(rng, -5, 5)
     T_ = R(rng, 2, 6)
     speed = sqrt(a * a + b * b)
     return Q(T3, 'Straight-line motion', 'standard', 'A drone moves so that its position at time t seconds is (x, y), where\nx = %s, y = %s, t >= 0, and distances are in metres.' % (F(a * t + c), F(b * t + d)), parts=[
-        ('Show that the drone moves along a straight line and find its equation.', [['M1', 'eliminates t'], ['A1', 'y = ' + F(expand(Rational(b, a) * (x - c) + d))]]),
+        ('Show that the drone moves along a straight line and find its equation.', [['M1', 'eliminates t: t = (%s)/%d, so y = %s' % (F(x - c), a, F(b * (x - c) / a + d) if a > 1 else F(b * (x - c) + d))], ['A1', 'y = ' + F(expand(Rational(b, a) * (x - c) + d)) + ', a straight line']]),
         ('Find the distance travelled in the first %d seconds, giving an exact answer.' % T_, [['M1', 'distance = %d x sqrt(%d^2 + %d^2)' % (T_, a, b)], ['A1', F(T_ * speed) + ' m']])])
 
 # ---------- 1.4.0 Binomial (positive n) ----------
@@ -173,22 +173,22 @@ def bin_exp(rng):
     e = expand((a + b * x) ** nn)
     terms = [e.coeff(x, i) * x ** i for i in range(4)]
     return Q(B0, 'Expansions and coefficients', 'easy', 'Find the first 4 terms, in ascending powers of x, of the binomial expansion of\n(%s)^%d\ngiving each term in its simplest form.' % (F(a + b * x) if a != 0 else '', nn),
-             scheme=[['M1', 'correct binomial coefficients with powers of x'], ['B1', 'first term %d' % (a ** nn)], ['A1', 'two further terms correct'], ['A1', ' + '.join(F(t_) for t_ in terms).replace('+ -', '- ')]], style='skill')
+             scheme=[['M1', 'binomial coefficients with powers of x: %s' % ' + '.join(('%s(%s)^%d(%s)^%d' % ('%dC%d' % (nn, i_) if i_ else '', a, nn - i_, F(b * x), i_)).replace('(%s)^0' % F(b * x), '').replace('^1(', '(').replace(')^1', ')').replace('(1)^%d' % (nn - i_), '') or '1' for i_ in range(4))], ['B1', 'first term %d' % (a ** nn)], ['A1', 'two of %s correct' % ', '.join(F(t_) for t_ in terms[1:])], ['A1', ' + '.join(F(t_) for t_ in terms).replace('+ -', '- ')]], style='skill')
 
 def bin_unknown(rng):
     nn = R(rng, 5, 9); kk = R(rng, -5, 5, (0, 1, -1)); i, j = rng.sample([1, 2, 3], 2)
     ci = binomial(nn, i) * kk ** i; cj = binomial(nn, j) * kk ** j
     return Q(B0, 'Finding unknowns', 'hard', 'In the binomial expansion of (1 + kx)^%d, where k is a non-zero constant, the coefficient of x^%d is %s times the coefficient of x^%d.\nFind the value of k, and hence the coefficient of x^%d.' % (nn, j, F(Rational(cj, ci) if True else 0) if False else F(Rational(binomial(nn, j), binomial(nn, i)) * kk ** (j - i)), i, j) if False else
              'In the binomial expansion of (1 + kx)^%d, where k is a non-zero constant, the coefficient of x is %s.\nFind the value of k, and hence the coefficient of x^%d.' % (nn, F(nn * kk), j),
-             scheme=[['M1', '%dk = %d' % (nn, nn * kk)], ['A1', 'k = %d' % kk], ['M1', 'uses %dC%d k^%d' % (nn, j, j)], ['A1', F(cj)]]) if i == 1 else None
+             scheme=[['M1', 'coefficient of x is %dC1 k: %dk = %d' % (nn, nn, nn * kk)], ['A1', 'k = %d' % kk], ['M1', '%dC%d k^%d = %d x (%d)^%d' % (nn, j, j, binomial(nn, j), kk, j)], ['A1', F(cj)]]) if i == 1 else None
 
 def bin_unknown2(rng):
     nn = R(rng, 5, 10); kk = R(rng, -4, 4, (0, 1, -1))
     c2 = binomial(nn, 2) * kk ** 2; c3 = binomial(nn, 3) * kk ** 3
     ratio = Rational(c3, c2)
     return Q(B0, 'Finding unknowns', 'exam', 'In the binomial expansion of (1 + kx)^%d, where k is a constant, the coefficient of x^3 is %s times the coefficient of x^2.' % (nn, F(ratio)), parts=[
-        ('Find the value of k.', [['M1', 'coefficients %dC2 k^2 and %dC3 k^3' % (nn, nn)], ['M1', '%d k^3 = %s x %d k^2' % (binomial(nn, 3), F(ratio), binomial(nn, 2))], ['A1', 'k = %d' % kk]]),
-        ('Find the coefficient of x^4.', [['M1', '%dC4 k^4' % nn], ['A1', F(binomial(nn, 4) * kk ** 4)]])])
+        ('Find the value of k.', [['M1', 'coefficients %dC2 k^2 = %dk^2 and %dC3 k^3 = %dk^3' % (nn, binomial(nn, 2), nn, binomial(nn, 3))], ['dM1', '%dk^3 = %s x %dk^2, so %dk = %s' % (binomial(nn, 3), F(ratio), binomial(nn, 2), binomial(nn, 3), F(ratio * binomial(nn, 2)))], ['A1', 'k = %d' % kk]]),
+        ('Find the coefficient of x^4.', [['M1', '%dC4 k^4 = %d x (%d)^4' % (nn, binomial(nn, 4), kk)], ['A1', F(binomial(nn, 4) * kk ** 4)]])])
 
 def bin_approx(rng):
     nn = R(rng, 6, 10); a = rng.choice([2, 1]); b = rng.choice([1, -1, 2, -2, 3])
@@ -200,22 +200,22 @@ def bin_approx(rng):
         ('Find the first four terms, in ascending powers of x, of the binomial expansion of (%s)^%d.' % (F(a + b * x), nn), [['M1', 'binomial coefficients'], ['A1', ' + '.join(F(e.coeff(x, i) * x ** i) for i in range(4)).replace('+ -', '- ')]]),
         ('Use your expansion, with a suitable value of x, to find an estimate for %s^%d. Give your answer to 4 decimal places.' % (dp(val, 3 if X.q > 100 else 2) if True else '', nn), [['B1', 'x = ' + F(X)], ['M1', 'substitutes into the expansion'], ['A1', dp(approx, 4)]])]) if False else \
         Q(B0, 'Approximations', 'standard', 'f(x) = (%s)^%d' % (F(a + b * x), nn), parts=[
-        ('Find the first four terms, in ascending powers of x, of the binomial expansion of f(x).', [['M1', 'binomial coefficients'], ['A1', ' + '.join(F(e.coeff(x, i) * x ** i) for i in range(4)).replace('+ -', '- ')]]),
-        ('Use your expansion, with a suitable value of x, to find an estimate for %s^%d. Give your answer to 4 decimal places.' % (str(float(val)), nn), [['B1', 'x = ' + F(X)], ['M1', 'substitutes into the expansion'], ['A1', dp(approx, 4)]])])
+        ('Find the first four terms, in ascending powers of x, of the binomial expansion of f(x).', [['M1', 'binomial coefficients: %dC1, %dC2, %dC3 = %d, %d, %d with powers of %d and %s' % (nn, nn, nn, binomial(nn, 1), binomial(nn, 2), binomial(nn, 3), a, F(b * x))], ['A1', ' + '.join(F(e.coeff(x, i) * x ** i) for i in range(4)).replace('+ -', '- ')]]),
+        ('Use your expansion, with a suitable value of x, to find an estimate for %s^%d. Give your answer to 4 decimal places.' % (str(float(val)), nn), [['B1', 'x = ' + F(X)], ['M1', 'substitutes x = %s: %s' % (F(X), ' + '.join(F(e.coeff(x, i)) + ('(%s)^%d' % (F(X), i) if i > 1 else '(%s)' % F(X) if i == 1 else '') for i in range(4)).replace('+ -', '- '))], ['A1', dp(approx, 4)]])])
 
 def bin_product(rng):
     nn = R(rng, 5, 8); a = R(rng, 1, 3); b = R(rng, -3, 3, (0,)); c = R(rng, 1, 4) * rng.choice([1, -1])
     e = expand((1 + c * x) * (a + b * x) ** nn)
     co = e.coeff(x, 2)
     return Q(B0, 'Expansions and coefficients', 'hard', 'Find the coefficient of x^2 in the expansion of\n(%s)(%s)^%d' % (F(1 + c * x), F(a + b * x), nn),
-             scheme=[['M1', 'finds the x and x^2 terms of (%s)^%d' % (F(a + b * x), nn)], ['M1', 'combines: x^2 term + %d x (x term)' % c], ['A1', F(co)]])
+             scheme=[['M1', '(%s)^%d = %s + %s + %s + ...' % (F(a + b * x), nn, F(a ** nn), F(expand((a + b * x) ** nn).coeff(x, 1) * x), F(expand((a + b * x) ** nn).coeff(x, 2) * x ** 2))], ['M1', 'x^2 terms: 1 x %s + (%d) x %s' % (F(expand((a + b * x) ** nn).coeff(x, 2)), c, F(expand((a + b * x) ** nn).coeff(x, 1)))], ['A1', F(co)]])
 
 def bin_const(rng):
     nn = rng.choice([4, 6, 8]); a = R(rng, 1, 3); b = R(rng, 1, 4) * rng.choice([1, -1])
     e = expand((a * x + b / x) ** nn)
     const = e.coeff(x, 0)
     return Q(B0, 'Expansions and coefficients', 'exam', 'Find the term independent of x in the binomial expansion of\n(%s)^%d' % (F(a * x + b / x), nn),
-             scheme=[['M1', 'general term %dCr (%dx)^(%d - r)(%d/x)^r' % (nn, a, nn, b)], ['M1', 'powers: %d - 2r = 0 so r = %d' % (nn, nn // 2)], ['A1', F(const)]])
+             scheme=[['M1', 'general term %dCr (%dx)^(%d - r)(%d/x)^r' % (nn, a, nn, b)], ['M1', 'powers: %d - 2r = 0 so r = %d' % (nn, nn // 2)], ['A1', '%dC%d x %d^%d x (%d)^%d = %s' % (nn, nn // 2, a, nn // 2, b, nn // 2, F(const))]])
 
 # ---------- 1.4.1 Sequences ----------
 S1 = '1.4.1 Sequences'
@@ -232,8 +232,8 @@ def seq_unknown(rng):
     u2 = kk * u1 + c; u3 = kk * u2 + c
     a = symbols('k')
     return Q(S1, 'Recurrence relations', 'standard', 'A sequence is defined by\nu_1 = %d, u_(n+1) = k u_n %s\nwhere k is a constant. Given that u_3 = %d,' % (u1, sgn(c), u3), parts=[
-        ('show that ' + F(u1 * a ** 2 + c * a + c - u3) + ' = 0', [['M1', 'u_2 = ' + F(u1 * a + c)], ['A1', 'u_3 = k(%s) %s = %d leads to the given equation' % (F(u1 * a + c), sgn(c), u3)]]),
-        ('find the possible values of k.', [['M1', 'solves the quadratic'], ['A1', 'k = ' + ' or '.join(F(v) for v in solve(u1 * a ** 2 + c * a + c - u3, a))]])])
+        ('show that ' + F(u1 * a ** 2 + c * a + c - u3) + ' = 0', [['M1', 'u_2 = ' + F(u1 * a + c)], ['A1', 'u_3 = k(%s) %s = %d, so %s = 0, cso' % (F(u1 * a + c), sgn(c), u3, F(u1 * a ** 2 + c * a + c - u3))]]),
+        ('find the possible values of k.', [['M1', 'solves %s = 0, e.g. %s' % (F(u1 * a ** 2 + c * a + c - u3), ('factorises: ' + F(factor(u1 * a ** 2 + c * a + c - u3))) if all(v.is_rational for v in solve(u1 * a ** 2 + c * a + c - u3, a)) else 'by the formula')], ['A1', 'k = ' + ' or '.join(F(v) for v in solve(u1 * a ** 2 + c * a + c - u3, a))]])])
 
 def seq_period(rng):
     p = rng.choice([2, 3]); a = R(rng, 2, 9)
@@ -292,7 +292,7 @@ def sig_mix(rng):
     a = R(rng, 1, 4); N = R(rng, 5, 10); c = R(rng, 1, 5)
     v = sum(2 ** i + c * i for i in range(1, N + 1))
     return Q(S2, 'Evaluating sums', 'exam', NC + 'Find the value of sum_(r=1)^%d (2^r + %dr)' % (N, c),
-             scheme=[['M1', 'splits into a geometric and an arithmetic series'], ['M1', 'sum 2^r = 2(2^%d - 1) = %d' % (N, 2 ** (N + 1) - 2)], ['M1', 'sum %dr = %d' % (c, c * N * (N + 1) // 2)], ['A1', str(v)]])
+             scheme=[['M1', 'splits: sum_(r=1)^%d 2^r + %d sum_(r=1)^%d r' % (N, c, N)], ['M1', 'sum 2^r = 2(2^%d - 1) = %d' % (N, 2 ** (N + 1) - 2)], ['M1', 'sum %dr = %d' % (c, c * N * (N + 1) // 2)], ['A1', str(v)]])
 
 def sig_find_n(rng):
     a = R(rng, 1, 6); d = R(rng, 2, 6); N = R(rng, 8, 30)
@@ -312,7 +312,7 @@ def ap_two(rng):
 
 def ap_proof(rng):
     return Q(S3, 'Proving the sum formula', 'standard', 'Prove that the sum of the first n terms of an arithmetic series with first term a and common difference d is\nS_n = n/2(2a + (n - 1)d)',
-             scheme=[['B1', 'S_n = a + (a + d) + ... + (a + (n - 1)d)'], ['M1', 'writes the series in reverse'], ['M1', 'adds: 2S_n = n(2a + (n - 1)d)'], ['A1', 'divides by 2 to reach the result']], style='skill')
+             scheme=[['B1', 'S_n = a + (a + d) + ... + (a + (n - 1)d)'], ['M1', 'reverses: S_n = (a + (n - 1)d) + (a + (n - 2)d) + ... + a'], ['M1', 'adds the two: 2S_n = n(2a + (n - 1)d)'], ['A1', 'S_n = n/2(2a + (n - 1)d), cso']], style='skill')
 
 def ap_ctx(rng):
     a = R(rng, 100, 300); d = R(rng, 10, 40); N = R(rng, 10, 24); tgt_n = R(rng, 30, 60)
@@ -322,8 +322,8 @@ def ap_ctx(rng):
     nf = solve(n * (2 * a + (n - 1) * d) / 2 - T_, n)
     nf = [v for v in nf if v > 0][0]; nmin = ceiling(nf)
     return Q(S3, 'Problems in context', 'exam', 'Sam saves £%d in month 1, and each month after that saves £%d more than in the previous month.' % (a, d), parts=[
-        ('Find the amount saved in month %d.' % N, [['M1', 'a + (n - 1)d'], ['A1', '£%d' % (a + (N - 1) * d)]]),
-        ('Find the total saved in the first %d months.' % N, [['M1', 'uses S_n formula'], ['A1', '£%d' % total]]),
+        ('Find the amount saved in month %d.' % N, [['M1', '%d + %d x %d' % (a, N - 1, d)], ['A1', '£%d' % (a + (N - 1) * d)]]),
+        ('Find the total saved in the first %d months.' % N, [['M1', '%d/2(2 x %d + %d x %d)' % (N, a, N - 1, d)], ['A1', '£%d' % total]]),
         ('Find the month in which Sam\'s total savings first exceed £%d.' % T_, [['M1', 'n/2(%d + %d(n - 1)) > %d' % (2 * a, d, T_)], ['M1', 'solves the quadratic: n = %s' % num(nf, 4)], ['A1', 'month %d' % nmin]])])
 
 def ap_show(rng):
@@ -331,7 +331,7 @@ def ap_show(rng):
     S = lambda m: m * (2 * a + (m - 1) * d) // 2 if (m * (2 * a + (m - 1) * d)) % 2 == 0 else Rational(m * (2 * a + (m - 1) * d), 2)
     p = R(rng, 5, 12); q = 2 * p
     return Q(S3, 'Sum of terms', 'hard', 'An arithmetic series has first term a and common difference d. The sum of the first %d terms is %s and the sum of the first %d terms is %s.\nFind a and d.' % (p, S(p), q, S(q)),
-             scheme=[['M1', '%d/2(2a + %dd) = %s' % (p, p - 1, S(p))], ['M1', '%d/2(2a + %dd) = %s' % (q, q - 1, S(q))], ['M1', 'solves simultaneously'], ['A1', 'a = %d, d = %d' % (a, d)]])
+             scheme=[['M1', '%d/2(2a + %dd) = %s' % (p, p - 1, S(p))], ['M1', '%d/2(2a + %dd) = %s' % (q, q - 1, S(q))], ['M1', 'simplifies to %s and %s, then solves simultaneously' % (F(expand(p * (2 * y + (p - 1) * x))).replace('y', 'a').replace('x', 'd') + ' = %s' % F(2 * S(p)), F(expand(q * (2 * y + (q - 1) * x))).replace('y', 'a').replace('x', 'd') + ' = %s' % F(2 * S(q)))], ['A1', 'a = %d, d = %d' % (a, d)]])
 
 # ---------- 1.4.4 Geometric series ----------
 S4 = '1.4.4 Geometric series'
@@ -349,8 +349,8 @@ def gp_inf(rng):
     a = R(rng, 4, 60)
     Sinf = a / (1 - rr)
     return Q(S4, 'Sum to infinity', 'hard', 'A geometric series has common ratio r and first term a. The sum to infinity is %s and the second term is %s.' % (F(Sinf), F(a * rr)), parts=[
-        ('Show that %s r^2 - %s r + %s = 0' % tuple(F(v) for v in Poly(expand((symbols('S') * 0 + Sinf) * r * (1 - r) - a * rr), r).all_coeffs()) if False else 'Show that r satisfies ' + F(-primitive(expand(Sinf * r * (1 - r) - a * rr))[1]) + ' = 0', [['M1', 'a/(1 - r) = %s and ar = %s' % (F(Sinf), F(a * rr))], ['A1', 'eliminates a to get the given equation']]),
-        ('Given that the series is convergent with %s, find r and a.' % ('r > 0' if rr > 0 else 'r < 0'), [['M1', 'solves the quadratic'], ['A1', 'r = ' + F(rr)], ['A1', 'a = ' + F(a)]])]) if len([v for v in solve(Sinf * r * (1 - r) - a * rr, r) if abs(v) < 1 and (v > 0) == (rr > 0)]) == 1 else None
+        ('Show that %s r^2 - %s r + %s = 0' % tuple(F(v) for v in Poly(expand((symbols('S') * 0 + Sinf) * r * (1 - r) - a * rr), r).all_coeffs()) if False else 'Show that r satisfies ' + F(-primitive(expand(Sinf * r * (1 - r) - a * rr))[1]) + ' = 0', [['M1', 'a/(1 - r) = %s and ar = %s' % (F(Sinf), F(a * rr))], ['A1', 'a = (%s)/r, so (%s)/(r(1 - r)) = %s, giving %s = 0, cso' % (F(a * rr), F(a * rr), F(Sinf), F(-primitive(expand(Sinf * r * (1 - r) - a * rr))[1]))]]),
+        ('Given that the series is convergent with %s, find r and a.' % ('r > 0' if rr > 0 else 'r < 0'), [['M1', 'solves the quadratic: r = %s, picks |r| < 1 with the right sign' % ' or '.join(F(v) for v in solve(Sinf * r * (1 - r) - a * rr, r))], ['A1', 'r = ' + F(rr)], ['A1', 'a = ' + F(a)]])]) if len([v for v in solve(Sinf * r * (1 - r) - a * rr, r) if abs(v) < 1 and (v > 0) == (rr > 0)]) == 1 else None
 
 def gp_n(rng):
     a = R(rng, 1, 9); rr = rng.choice([Rational(3, 2), Rational(5, 4), Rational(6, 5), 2, Rational(11, 10)]); T_ = rng.choice([1000, 5000, 10000, 500])
@@ -369,7 +369,7 @@ def gp_ctx(rng):
     return Q(S4, 'Problems in context', 'exam', 'A company\'s profit in year 1 is £%d. The profit is modelled to increase by %d%% each year.' % (P, g), parts=[
         ('Show that the profit in year 3 is £%s.' % dp(P * rr ** 2, 2), [['M1', '%d x %s^2' % (P, dp(rr, 2))], ['A1', '£' + dp(P * rr ** 2, 2)]]),
         ('Find the total profit over the first %d years, to the nearest £.' % N, [['M1', 'S_n with a = %d, r = %s' % (P, dp(rr, 2))], ['A1', '£%d' % round(P * (rr ** N - 1) / (rr - 1))]]),
-        ('Find the first year in which the profit exceeds £%d.' % (2 * P), [['M1', '%d x %s^(n - 1) > %d' % (P, dp(rr, 2), 2 * P)], ['M1', 'uses logs'], ['A1', 'year %d' % (floor(log(2) / log(rr)) + 2)]])])
+        ('Find the first year in which the profit exceeds £%d.' % (2 * P), [['M1', '%d x %s^(n - 1) > %d' % (P, dp(rr, 2), 2 * P)], ['M1', 'uses logs: n - 1 > log 2/log %s = %s' % (dp(rr, 2), num(log(2) / log(rr), 4))], ['A1', 'year %d' % (floor(log(2) / log(rr)) + 2)]])])
 
 # ---------- 1.4.5 Sequences in modelling ----------
 S5 = '1.4.5 Sequences in modelling'
@@ -380,15 +380,15 @@ def sm_loan(rng):
     for _ in range(3): vals.append(vals[-1] * rr - P)
     return Q(S5, 'Recurrence models', 'hard', 'A loan of £%d is taken out. At the end of each year, interest of %d%% is added to the amount owed and then a repayment of £%d is made. The amount owed after n years is A_n, with A_0 = %d.' % (L_, i_, P, L_), parts=[
         ('Write down a recurrence relation for A_(n+1) in terms of A_n.', [['B1', 'A_(n+1) = %s A_n - %d' % (dp(rr, 2), P)]]),
-        ('Find the amount owed after 3 years, to the nearest penny.', [['M1', 'applies the recurrence three times'], ['A1', '£' + dp(vals[3], 2)]]),
-        ('Show that A_n = %s(%s^n) + %s' % (F(L_ - P / (rr - 1)), dp(rr, 2), F(P / (rr - 1))) if L_ - P / (rr - 1) != 0 else 'Explain what happens to A_n in the long term.', [['M1', 'uses the GP sum of repayments'], ['A1', 'correct working to the given form']])])
+        ('Find the amount owed after 3 years, to the nearest penny.', [['M1', 'A_1 = %s, A_2 = %s, then A_3 = %s A_2 - %d' % (dp(vals[1], 2), dp(vals[2], 2), dp(rr, 2), P)], ['A1', '£' + dp(vals[3], 2)]]),
+        ('Show that A_n = %s(%s^n) + %s' % (F(L_ - P / (rr - 1)), dp(rr, 2), F(P / (rr - 1))) if L_ - P / (rr - 1) != 0 else 'Explain what happens to A_n in the long term.', [['M1', 'A_n = %d(%s^n) - %d(1 + %s + ... + %s^(n - 1)) = %d(%s^n) - %d(%s^n - 1)/%s' % (L_, dp(rr, 2), P, dp(rr, 2), dp(rr, 2), L_, dp(rr, 2), P, dp(rr, 2), dp(rr - 1, 2))], ['A1', '= (%d - %s)%s^n + %s, cso' % (L_, F(P / (rr - 1)), dp(rr, 2), F(P / (rr - 1)))]])])
 
 def sm_ap(rng):
     a = R(rng, 3, 15); d = R(rng, 1, 4); N = R(rng, 15, 40)
     return Q(S5, 'Arithmetic models', 'standard', 'A runner trains every day. On day 1 they run %d km, and each day they run %s km more than the day before.' % (a, F(Rational(d, 2))), parts=[
-        ('Find the distance run on day %d.' % N, [['M1', 'a + (n - 1)d'], ['A1', F(a + (N - 1) * Rational(d, 2)) + ' km']]),
-        ('Find the total distance run in the first %d days.' % N, [['M1', 'S_n'], ['A1', F(N * (2 * a + (N - 1) * Rational(d, 2)) / 2) + ' km']]),
-        ('State one reason why this model is unrealistic in the long term.', [['B1', 'distance grows without limit; the runner cannot keep increasing']])])
+        ('Find the distance run on day %d.' % N, [['M1', '%d + %d x %s' % (a, N - 1, F(Rational(d, 2)))], ['A1', F(a + (N - 1) * Rational(d, 2)) + ' km']]),
+        ('Find the total distance run in the first %d days.' % N, [['M1', '%d/2(2 x %d + %d x %s)' % (N, a, N - 1, F(Rational(d, 2)))], ['A1', F(N * (2 * a + (N - 1) * Rational(d, 2)) / 2) + ' km']]),
+        ('State one reason why this model is unrealistic in the long term.', [['B1', 'e.g. by day 100 the model says %s km in one day: the distance grows without limit, which a runner cannot do' % F(a + 99 * Rational(d, 2))]])])
 
 def sm_bounce(rng):
     h = R(rng, 2, 10); e = rng.choice([Rational(1, 2), Rational(2, 3), Rational(3, 4), Rational(3, 5), Rational(4, 5)])
@@ -396,7 +396,7 @@ def sm_bounce(rng):
     return Q(S5, 'Geometric models', 'exam', 'A ball is dropped from a height of %d m. After each bounce it rises to %s of the height from which it fell.' % (h, F(e)), parts=[
         ('Find the height reached after the 4th bounce, to 3 significant figures.', [['M1', '%d x (%s)^4' % (h, F(e))], ['A1', num(h * e ** 4) + ' m']]),
         ('Find the total distance travelled by the ball before it comes to rest, according to the model.', [['M1', '%d + 2 x S_inf of heights after bounces' % h], ['M1', 'S_inf = %s/(1 - %s)' % (F(h * e), F(e))], ['A1', F(total) + ' m']]),
-        ('Comment on the model.', [['B1', 'in the model the ball bounces infinitely many times; in reality it stops after a finite number']])])
+        ('Comment on the model.', [['B1', 'e.g. the model has infinitely many bounces, but a real ball stops after a finite number (or: air resistance and energy loss are not exactly %s each bounce)' % F(e)]])])
 
 # ---------- 1.4.6 Binomial rational n ----------
 B6 = '1.4.6 Binomial expansion, rational n'
@@ -411,7 +411,7 @@ def br_exp(rng):
     val = Rational(a, abs(b))
     return Q(B6, 'Expanding with rational n', 'standard' if a == 1 else 'hard', 'Find the binomial expansion of\n(%s)^(%s)\nin ascending powers of x, up to and including the term in x^3. Give each coefficient as a simplified fraction.' % (F(a + b * x), F(nn)) if nn.q != 1 else
              'Find the binomial expansion of\n1/(%s)%s\nin ascending powers of x, up to and including the term in x^3. Give each coefficient as a simplified fraction.' % (F(a + b * x), '' if nn == -1 else '^' + str(-nn)),
-             scheme=([['M1', 'takes out %s' % (F(a ** nn))]] if a != 1 else []) + [['M1', 'uses n(n - 1)/2! and n(n - 1)(n - 2)/3! with x replaced by %s' % F(Rational(b, a) * x)], ['A1', 'first two terms ' + F(terms[0]) + ', ' + F(terms[1])], ['A1', F(terms[2]) + ', ' + F(terms[3])]] + [['B1', 'valid for |x| < ' + F(val)]])
+             scheme=([['M1', 'takes out %s: (%s)^(%s) = %s(%s)^(%s)' % (F(a ** nn), F(a + b * x), F(nn), F(a ** nn), F(1 + Rational(b, a) * x, asc=True), F(nn))]] if a != 1 else []) + [['M1', bin_line(nn, Rational(b, a) * x, 4)], ['A1', 'first two terms ' + F(terms[0]) + ' ' + tm(terms[1].coeff(x, 1), 'x')], ['A1', F(ser, asc=True) + ' (all four terms correct)']] + [['B1', 'valid for |x| < ' + F(val)]])
 
 def br_approx(rng):
     nn = rng.choice([Rational(1, 2), Rational(-1, 2), Rational(1, 3)]); b = rng.choice([-2, -4, 2, 4, 3, -3])
@@ -421,28 +421,29 @@ def br_approx(rng):
     ser = series(e, x, 0, 3).removeO()
     val = (1 + b * X)
     return Q(B6, 'Approximations', 'exam', 'f(x) = (%s)^(%s)' % (F(1 + b * x), F(nn)), parts=[
-        ('Find the first three terms of the binomial expansion of f(x) in ascending powers of x.', [['M1', 'binomial with n = ' + F(nn)], ['A1', F(expand(ser))]]),
+        ('Find the first three terms of the binomial expansion of f(x) in ascending powers of x.', [['M1', bin_line(nn, b * x, 3)], ['A1', 'two of %s correct' % ', '.join(F(ser.coeff(x, i) * x ** i) for i in range(3))], ['A1', F(ser, asc=True)]]),
         ('State the range of values of x for which the expansion is valid.', [['B1', '|x| < ' + F(Rational(1, abs(b)))]]),
-        ('Use x = %s in your expansion to find an approximation to %s^(%s), giving your answer to 5 decimal places.' % (F(X), F(val), F(nn)), [['M1', 'substitutes x = ' + F(X)], ['A1', dp(ser.subs(x, X), 5)]]),
-        ('Find the percentage error of this approximation, to 2 significant figures.', [['M1', '|true - approx|/true x 100'], ['A1', num(abs(val ** nn - ser.subs(x, X)) / val ** nn * 100, 2) + '%']])])
+        ('Use x = %s in your expansion to find an approximation to (%s)^(%s), giving your answer to 5 decimal places.' % (F(X), F(val), F(nn)), [['M1', 'x = %s gives (1 %s)^(%s) = (%s)^(%s); %s' % (F(X), tm(b * X, ''), F(nn), F(val), F(nn), ' '.join([F(ser.coeff(x, 0))] + [tm(ser.coeff(x, i), '(%s)%s' % (F(X), '^2' if i == 2 else '')) for i in (1, 2)]))], ['A1', dp(ser.subs(x, X), 5) + ' cao']]),
+        ('Find the percentage error of this approximation, to 2 significant figures.', [['M1', '|%s - %s| / %s x 100, where (%s)^(%s) = %s' % (dp(val ** nn, 8), dp(ser.subs(x, X), 5), dp(val ** nn, 8), F(val), F(nn), dp(val ** nn, 8))], ['A1', 'awrt ' + num(abs(val ** nn - ser.subs(x, X)) / val ** nn * 100, 2) + '%']])])
 
 def br_pf(rng):
     a, b = rng.sample([1, 2, 3, -1, -2], 2); A_, B_ = R(rng, 1, 5), R(rng, 1, 5) * rng.choice([1, -1])
+    if a == -b: return None  # 1 + ax and 1 - bx would be the same factor
     e = A_ / (1 + a * x) + B_ / (1 - b * x) ** 2
     num_, den = fraction(together(e)); num_ = expand(num_)
     ser = series(e, x, 0, 3).removeO()
     if not (Poly(num_, x).degree() < 3): return None
     L = lambda c: '(1 %s)' % (('+ ' if c > 0 else '- ') + ('' if abs(c) == 1 else str(abs(c))) + 'x')
     return Q(B6, 'With partial fractions', 'exam', 'f(x) = (%s)/(%s%s^2)' % (F(num_), L(a), L(-b)), parts=[
-        ('Express f(x) in partial fractions of the form A/%s + B/%s + C/%s^2.' % (L(a), L(-b), L(-b)), [['B1', 'correct form'], ['M1', 'finds constants'], ['A1', F(apart(e, x))]]),
-        ('Hence find the expansion of f(x) in ascending powers of x, up to and including the term in x^2.', [['M1', 'expands each fraction'], ['M1', 'adds'], ['A1', F(expand(ser))]])])
+        ('Express f(x) in partial fractions of the form A/%s + B/%s + C/%s^2.' % (L(a), L(-b), L(-b)), [['B1', 'A%s + B%s + C%s = %s' % (L(-b) + '^2', L(a) + L(-b), L(a), F(num_))], ['M1', 'substitutes x = %s and x = %s, and compares x^2 coefficients' % (F(Rational(-1, a)), F(Rational(1, b)))], ['A1', F(apart(e, x))]]),
+        ('Hence find the expansion of f(x) in ascending powers of x, up to and including the term in x^2.', [['M1', '%d%s^-1 = %s' % (A_, L(a), F(expand(series(A_ / (1 + a * x), x, 0, 3).removeO()), asc=True))], ['M1', '%d%s^-2 = %s' % (B_, L(-b), F(expand(series(B_ / (1 - b * x) ** 2, x, 0, 3).removeO()), asc=True))], ['A1', F(expand(ser), asc=True)]])])
 
 def br_unknown(rng):
     nn = rng.choice([Rational(1, 2), Rational(-1, 2), -2, -1, Rational(-1, 3)]); kk = R(rng, -5, 5, (0,))
     c1 = nn * kk; c2 = nn * (nn - 1) / 2 * kk ** 2
     return Q(B6, 'Finding unknowns', 'exam', 'In the binomial expansion of (1 + kx)^(%s), the coefficient of x is %s.' % (F(nn), F(c1)), parts=[
-        ('Find the value of k.', [['M1', '%s k = %s' % (F(nn), F(c1))], ['A1', 'k = %d' % kk]]),
-        ('Find the coefficient of x^2.', [['M1', 'n(n - 1)/2 k^2'], ['A1', F(c2)]]),
+        ('Find the value of k.', [['M1', 'coefficient of x is nk: (%s)k = %s' % (F(nn), F(c1))], ['A1', 'k = %d' % kk]]),
+        ('Find the coefficient of x^2.', [['M1', '(%s)(%s)/2! x (%d)^2' % (F(nn), F(nn - 1), kk)], ['A1', F(c2)]]),
         ('State the values of x for which the expansion is valid.', [['B1', '|x| < 1/%d' % abs(kk) if abs(kk) > 1 else '|x| < 1']])])
 
 def register(B):

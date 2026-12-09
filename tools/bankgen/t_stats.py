@@ -25,10 +25,19 @@ METH = [('simple random sampling', 'every sample of size n has an equal chance; 
         ('quota sampling', 'no sampling frame needed; quick and cheap', 'non-random so can introduce bias; non-responses not recorded'),
         ('opportunity sampling', 'easy and inexpensive', 'unlikely to be representative; highly dependent on the researcher'),
         ('cluster sampling', 'cheaper and quicker when the population is spread out', 'clusters may not be representative')]
+HOW = {  # the two description marks for each method: what is listed or grouped, then how the members are picked
+    'simple random sampling': ('a list (sampling frame) of all the %s, numbered from 1', 'random numbers pick the sample size wanted, say 50, ignoring repeats'),
+    'systematic sampling': ('a numbered list of all the %s; k = population size / sample size', 'a random start between 1 and k, then every kth member'),
+    'stratified sampling': ('the %s split into groups (strata), e.g. by age, with the sample split in proportion to each group size', 'a simple random sample of that size taken from each group'),
+    'quota sampling': ('the %s split into groups with a quota for each, e.g. 25 men and 25 women', 'the researcher picks people (not at random) until each quota is filled'),
+    'opportunity sampling': ('the first %s available at the time', 'e.g. the first 50 met at the entrance on one day, until the sample size is reached'),
+    'cluster sampling': ('the %s split into clusters, e.g. by location or branch', 'some clusters chosen at random, then members sampled from those clusters'),
+}
 def method(rng):
     m, adv, dis = rng.choice(METH); ctx = rng.choice(['customers at a supermarket', 'members of a gym', 'residents of a town', 'employees of a company', 'students at a college', 'trees in a forest'])
+    h1, h2 = HOW[m]
     return Q(T0, 'Sampling methods', 'easy', 'A researcher wants to find out about the opinions of %s. They decide to use %s.' % (ctx, m), parts=[
-        ('Describe how %s could be carried out in this situation.' % m, [['B1', 'clear description of the method in context'], ['B1', 'mentions the sample size and how members are chosen']]),
+        ('Describe how %s could be carried out in this situation.' % m, [['B1', h1 % ctx], ['B1', h2]]),
         ('Give one advantage and one disadvantage of %s.' % m, [['B1', 'advantage: ' + adv], ['B1', 'disadvantage: ' + dis]])], style='skill')
 
 def syst(rng):
@@ -40,7 +49,7 @@ def census(rng):
     ctx = rng.choice([('the lifetime of light bulbs made by a factory', 'testing destroys the bulbs'), ('the strength of cables', 'testing destroys the cables'), ('the heights of all 30 students in a class', None), ('the opinions of all 2 million voters in a city', 'too time consuming and costly')])
     if ctx[1] is None:
         return Q(T0, 'Census and sample', 'easy', 'A teacher wants to know %s. Explain whether a census or a sample should be used.' % ctx[0], scheme=[['B1', 'census: population is small, so it is practical and gives accurate results']], style='skill')
-    return Q(T0, 'Census and sample', 'easy', 'A company wants to know %s. Explain why a sample should be used rather than a census, and define the sampling unit.' % ctx[0], scheme=[['B1', ctx[1]], ['B1', 'sampling unit: an individual item/person in the population']], style='skill')
+    return Q(T0, 'Census and sample', 'easy', 'A company wants to know %s. Explain why a sample should be used rather than a census, and define the sampling unit.' % ctx[0], scheme=[['B1', ctx[1]], ['B1', 'sampling unit: %s' % {'testing destroys the bulbs': 'one light bulb', 'testing destroys the cables': 'one cable', 'too time consuming and costly': 'one voter'}[ctx[1]]]], style='skill')
 
 # ---------- 2.2.0 Diagrams ----------
 T1 = '2.2.0 Single-variable diagrams'
@@ -54,8 +63,8 @@ def histo(rng):
     tbl = '\n'.join('%d <= t < %d: %d' % (bounds[i], bounds[i + 1], freqs[i]) for i in range(len(widths)))
     return Q(T1, 'Histograms', 'standard', 'The times, t minutes, taken by some people to complete a task are summarised below.\n' + tbl, parts=[
         ('A histogram is drawn. The bar for %d <= t < %d has width %s cm and height %s cm. Find the width and height of the bar for %d <= t < %d.' % (bounds[0], bounds[1], dp(widths[0] / 10 * 2, 1) if False else '2', '%s' % dp(float(fd[0]) * 2, 1) if False else str(R(rng, 3, 9)), bounds[3], bounds[4]) if False else
-         'Calculate the frequency density for each class.', [['M1', 'frequency/class width'], ['A1', ', '.join(dp(v, 2).rstrip('0').rstrip('.') for v in fd)]]),
-        ('Estimate the number of people who took between %d and %d minutes.' % (lo, hi), [['M1', 'uses parts of classes in proportion'], ['A1', dp(est, 1).rstrip('0').rstrip('.')]])])
+         'Calculate the frequency density for each class.', [['M1', 'frequency/class width, e.g. %d/%d' % (freqs[0], widths[0])], ['A1', ', '.join(dp(v, 2).rstrip('0').rstrip('.') for v in fd)]]),
+        ('Estimate the number of people who took between %d and %d minutes.' % (lo, hi), [['M1', 'parts of classes in proportion: %s' % ' + '.join(['%d x %d/%d' % (freqs[1], bounds[2] - lo, widths[1]), str(freqs[2])] + (['%d x %d/%d' % (freqs[3], hi - bounds[3], widths[3])] if hi > bounds[3] else []))], ['A1', dp(est, 1).rstrip('0').rstrip('.')]])])
 
 def boxplot(rng):
     q1 = R(rng, 20, 40); q2 = q1 + R(rng, 3, 10); q3 = q2 + R(rng, 3, 12); lo = q1 - R(rng, 3, 15); hi = q3 + R(rng, 3, 40)
@@ -76,8 +85,8 @@ def cumfreq(rng):
     med = interp(tot / 2)
     tbl = '\n'.join('%d <= m < %d: %d' % (bounds[i], bounds[i + 1], freqs[i]) for i in range(5))
     return Q(T1, 'Grouped data', 'standard', 'The masses, m kg, of %d parcels are summarised below.\n%s' % (tot, tbl), parts=[
-        ('Use linear interpolation to estimate the median.', [['M1', 'position %s' % F(Rational(tot, 2))], ['A1', dp(med, 2)]]),
-        ('Estimate the mean mass.', [['M1', 'uses midpoints 5, 15, 25, 35, 45'], ['A1', dp(sum(f * (b + 5) for f, b in zip(freqs, bounds)) / tot, 2)]])], style='skill')
+        ('Use linear interpolation to estimate the median.', [['M1', 'position %s: %s' % (F(Rational(tot, 2)), next('%d + (%s - %d)/%d x 10' % (bounds[i], F(Rational(tot, 2)), cf[i - 1] if i else 0, freqs[i]) for i in range(5) if cf[i] >= tot / 2))], ['A1', dp(med, 2)]]),
+        ('Estimate the mean mass.', [['M1', 'uses midpoints: sum fx/n = %d/%d' % (sum(f * (b + 5) for f, b in zip(freqs, bounds)), tot)], ['A1', dp(sum(f * (b + 5) for f, b in zip(freqs, bounds)) / tot, 2)]])], style='skill')
 
 # ---------- 2.2.1 Scatter and regression ----------
 T2 = '2.2.1 Scatter and regression'
@@ -112,9 +121,10 @@ T3 = '2.2.2 Central tendency and variation'
 def summ(rng):
     n_ = R(rng, 10, 40); mu = R(rng, 10, 80); sd = R(rng, 2, 15)
     sx = n_ * mu; sxx = n_ * (sd * sd + mu * mu)
+    new_ = mu + R(rng, -5, 15)
     return Q(T3, 'Mean and standard deviation', 'standard', 'For %d values of x, sum x = %d and sum x^2 = %d.' % (n_, sx, sxx), parts=[
         ('Find the mean and the standard deviation of x.', [['B1', 'mean = %d' % mu], ['M1', 'sqrt(%d/%d - %d^2)' % (sxx, n_, mu)], ['A1', 'sd = %d' % sd]]),
-        ('One more value, %d, is added. Find the new mean.' % (mu + R(rng, -5, 15)), [['M1', '(%d + value)/%d' % (sx, n_ + 1)], ['A1', 'correct value to 3 s.f.']])], style='skill')
+        ('One more value, %d, is added. Find the new mean.' % new_, [['M1', '(%d + %d)/%d' % (sx, new_, n_ + 1)], ['A1', num(Rational(sx + new_, n_ + 1), 3)]])], style='skill')
 
 def coding(rng):
     a = R(rng, 10, 200); b = rng.choice([2, 5, 10, 4]); my = Rational(R(rng, -20, 40), 10); sdy = Rational(R(rng, 5, 30), 10)
@@ -136,7 +146,7 @@ def freqtable(rng):
     med = (srt[(N - 1) // 2] + srt[N // 2]) / 2
     return Q(T3, 'Mean and standard deviation', 'easy', 'The number of goals scored in some matches is recorded.\n' + '\n'.join('%d goals: %d matches' % (v, f) for v, f in zip(vals, fr)), parts=[
         ('Find the mean and the median number of goals.', [['B1', 'mean = ' + num(mean)], ['B1', 'median = %g' % med]]),
-        ('Find the standard deviation.', [['M1', 'sqrt(sum fx^2/n - mean^2)'], ['A1', num(math.sqrt(var))]])], style='skill')
+        ('Find the standard deviation.', [['M1', 'sqrt(%d/%d - %s^2)' % (sum(v * v * f for v, f in zip(vals, fr)), N, num(mean))], ['A1', num(math.sqrt(var))]])], style='skill')
 
 # ---------- 2.2.3 Outliers ----------
 T4 = '2.2.3 Outliers and cleaning'
@@ -169,7 +179,7 @@ def venn_ind(rng):
     pab = pa * pb if ind else pa * pb + Rational(rng.choice([-1, 1]) * R(rng, 1, 3), 100)
     if pab <= 0 or pab >= min(pa, pb) or pa + pb - pab > 1: return None
     return Q(T5, 'Independent events', 'standard', 'Events A and B are such that P(A) = %s, P(B) = %s and P(A n B) = %s.' % (dp(pa, 2), dp(pb, 2), dp(pab, 2)), parts=[
-        ('Find P(A u B).', [['M1', 'P(A) + P(B) - P(A n B)'], ['A1', dp(pa + pb - pab, 2)]]),
+        ('Find P(A u B).', [['M1', 'P(A) + P(B) - P(A n B) = %s + %s - %s' % (dp(pa, 2), dp(pb, 2), dp(pab, 2))], ['A1', dp(pa + pb - pab, 2)]]),
         ('Determine whether A and B are independent.', [['M1', 'P(A) x P(B) = %s' % dp(pa * pb, 4).rstrip('0')], ['A1', ('equals' if ind else 'does not equal') + ' P(A n B), so %sindependent' % ('' if ind else 'not ')]]),
         ("Find P(A' n B).", [['B1', dp(pb - pab, 2)]])])
 
@@ -194,16 +204,16 @@ def tree(rng):
     pb = pa * pba + (1 - pa) * pbna
     ctx = rng.choice([('a student takes the bus to school', 'the student is late'), ('a component comes from machine A', 'the component is faulty'), ('it rains on match day', 'the match is cancelled'), ('a patient has a condition', 'the test is positive'), ('a customer is a member', 'the customer buys a coffee')])
     return Q(T6, 'Tree diagrams', 'standard', 'The probability that %s is %s. If so, the probability that %s is %s; otherwise the probability that %s is %s.' % (ctx[0], dp(pa, 1), ctx[1], dp(pba, 1), ctx[1], dp(pbna, 1)), parts=[
-        ('Draw a tree diagram.', [['B1', 'correct structure and probabilities']]),
+        ('Draw a tree diagram.', [['B1', 'two branches %s, %s, then %s, %s and %s, %s on the second branches' % (dp(pa, 1), dp(1 - pa, 1), dp(pba, 1), dp(1 - pba, 1), dp(pbna, 1), dp(1 - pbna, 1))]]),
         ('Find the probability that %s.' % ctx[1], [['M1', '%s x %s + %s x %s' % (dp(pa, 1), dp(pba, 1), dp(1 - pa, 1), dp(pbna, 1))], ['A1', dp(pb, 2)]]),
-        ('Given that %s, find the probability that %s.' % (ctx[1], ctx[0]), [['M1', 'P(A n B)/P(B)'], ['A1', F(pa * pba / pb) + ' or ' + num(pa * pba / pb)]])])
+        ('Given that %s, find the probability that %s.' % (ctx[1], ctx[0]), [['M1', '%s x %s / %s' % (dp(pa, 1), dp(pba, 1), dp(pb, 2))], ['A1', F(pa * pba / pb) + ' or ' + num(pa * pba / pb)]])])
 
 def twoway(rng):
     a, b, c, d = [R(rng, 5, 60) for _ in range(4)]; N = a + b + c + d
     return Q(T6, 'Two-way tables', 'easy', '%d students were asked whether they study Maths and whether they study Physics.\n%d study both, %d study Maths only, %d study Physics only and %d study neither.' % (N, a, b, c, d), parts=[
         ('Find the probability that a randomly chosen student studies Physics.', [['B1', F(Rational(a + c, N))]]),
         ('Given that a student studies Maths, find the probability that they also study Physics.', [['M1', '%d/%d' % (a, a + b)], ['A1', F(Rational(a, a + b))]]),
-        ('Determine whether studying Maths and studying Physics are independent.', [['M1', 'compares P(P | M) with P(P)'], ['A1', 'not independent' if Rational(a, a + b) != Rational(a + c, N) else 'independent']])], style='skill')
+        ('Determine whether studying Maths and studying Physics are independent.', [['M1', 'compares P(P | M) = %s with P(P) = %s' % (F(Rational(a, a + b)), F(Rational(a + c, N)))], ['A1', 'not independent' if Rational(a, a + b) != Rational(a + c, N) else 'independent']])], style='skill')
 
 def cond_venn(rng):
     pa = Rational(R(rng, 3, 6), 10); pb = Rational(R(rng, 2, 5), 10); pab = Rational(R(rng, 1, 10), 100)
@@ -225,7 +235,7 @@ def dist_k(rng):
     return Q(T7, 'Discrete distributions', 'standard', 'The discrete random variable X has probability function\nP(X = x) = %s, x = %s' % (kind.replace('x', 'x'), ', '.join(map(str, vals))), parts=[
         ('Show that k = %s.' % F(kk), [['M1', 'sum of probabilities = 1'], ['A1', '%dk = 1']] if False else [['M1', 'sum of probabilities = 1: %dk = 1' % tot], ['A1', 'k = ' + F(kk)]]),
         ('Find P(X >= 2).', [['B1', F(pg)]]),
-        ('Find the probability that the sum of two independent observations of X is 4.', [['M1', 'lists pairs'], ['A1', F(sum(kk * f(a) * kk * f(4 - a) for a in vals if (4 - a) in vals))]])])
+        ('Find the probability that the sum of two independent observations of X is 4.', [['M1', 'pairs %s' % ', '.join('(%d, %d)' % (a, 4 - a) for a in vals if (4 - a) in vals)], ['A1', F(sum(kk * f(a) * kk * f(4 - a) for a in vals if (4 - a) in vals))]])])
 
 def dice_model(rng):
     a = R(rng, 2, 5)
@@ -288,7 +298,7 @@ def norm_find(rng):
     za, zb = ss.norm.ppf(round(pa, 4)), ss.norm.ppf(1 - round(pb, 4))
     sd_f = (b - a) / (zb - za); mu_f = a - za * sd_f
     return Q(T9, 'Finding the mean or standard deviation', 'exam', 'The random variable X is normally distributed. P(X < %d) = %s and P(X > %d) = %s.\nFind the mean and the standard deviation of X.' % (a, p4(pa), b, p4(pb)),
-             scheme=[['M1', 'z-values %s and %s' % (num(za, 4), num(zb, 4))], ['M1', '(%d - mu)/sigma = %s and (%d - mu)/sigma = %s' % (a, num(za, 4), b, num(zb, 4))], ['M1', 'solves simultaneously'], ['A1', 'mu = ' + num(mu_f, 3)], ['A1', 'sigma = ' + num(sd_f, 3)]])
+             scheme=[['M1', 'z-values %s and %s' % (num(za, 4), num(zb, 4))], ['M1', '(%d - mu)/sigma = %s and (%d - mu)/sigma = %s' % (a, num(za, 4), b, num(zb, 4))], ['M1', 'solves: sigma = (%d - %d)/(%s - (%s))' % (b, a, num(zb, 4), num(za, 4))], ['A1', 'mu = ' + num(mu_f, 3)], ['A1', 'sigma = ' + num(sd_f, 3)]])
 
 def norm_approx(rng):
     n_ = R(rng, 50, 200); p = rng.choice([0.3, 0.4, 0.5, 0.45, 0.35, 0.6]); a = round(n_ * p) + R(rng, -8, 8)
@@ -297,7 +307,7 @@ def norm_approx(rng):
     return Q(T9, 'Approximations and modelling', 'exam', 'X ~ B(%d, %g).' % (n_, p), parts=[
         ('Explain why X can be approximated by a normal distribution, and state its parameters.', [['B1', 'n large and p close to 0.5 (np, nq > 5)'], ['B1', 'Y ~ N(%g, %s)' % (mu, num(n_ * p * (1 - p), 4))]]),
         ('Use the approximation to estimate P(X >= %d).' % a, [['M1', 'continuity correction: P(Y > %s)' % dp(a - 0.5, 1)], ['A1', s4(appr)]]),
-        ('The exact value is %s. Comment on the accuracy.' % p4(exact_), [['B1', 'close, so a good approximation']])])
+        ('The exact value is %s. Comment on the accuracy.' % p4(exact_), [['B1', '%s and %s differ by %s, so the approximation is good' % (s4(appr), p4(exact_), num(abs(float(s4(appr)) - exact_), 1))]])])
 
 def norm_ctx(rng):
     mu = R(rng, 300, 1000); sd = R(rng, 5, 30); lim = mu - R(rng, 1, 2) * sd
@@ -349,7 +359,7 @@ def lang_pmcc(rng):
     tail = '>' if r_ > 0 else '<'
     rej = abs(r_) > rc
     return Q(T11, 'Testing correlation', 'exam', 'A random sample of %d pairs of data has product moment correlation coefficient r = %g.\nTest, at the %g%% significance level, whether there is evidence of %s correlation in the population.' % (n_, r_, a * 100, 'positive' if r_ > 0 else 'negative'),
-             scheme=[['B1', 'H0: rho = 0, H1: rho %s 0' % tail], ['B1', 'critical value %s' % dp(rc, 4)], ['M1', 'compares |r| with the critical value'], ['A1', ('reject H0: evidence of ' if rej else 'do not reject H0: insufficient evidence of ') + ('positive' if r_ > 0 else 'negative') + ' correlation']])
+             scheme=[['B1', 'H0: rho = 0, H1: rho %s 0' % tail], ['B1', 'critical value %s' % dp(rc, 4)], ['M1', 'compares: |r| = %g %s %s' % (abs(r_), '>' if rej else '<', dp(rc, 4))], ['A1', ('reject H0: evidence of ' if rej else 'do not reject H0: insufficient evidence of ') + ('positive' if r_ > 0 else 'negative') + ' correlation']])
 
 def lang_words(rng):
     terms = [('null hypothesis', 'the assumed value of the parameter, H0, which is assumed true unless there is evidence against it'), ('alternative hypothesis', 'H1, what we conclude if H0 is rejected'), ('test statistic', 'the value calculated from the sample used to test H0'), ('p-value', 'the probability of a result at least as extreme as the observed one, assuming H0 is true'), ('one-tailed test', 'H1 specifies a direction (greater than or less than)')]

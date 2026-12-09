@@ -19,7 +19,7 @@ def ind_split(rng):
     e = expand(num_ / den)
     terms = Add.make_args(e)
     return Q(T0, 'Laws of indices', 'standard', 'Write\n(%s)/(%sx sqrt(x))\nin the form A x^p + B x^q + C x^r, where A, B, C, p, q and r are constants.' % (F(num_), '' if den_k == 1 else str(den_k)),
-             scheme=[['M1', 'divides each term by x^(3/2)'], ['A1', 'two terms correct'], ['A1', F(e)]], expl='x sqrt(x) = x^(3/2). Split the fraction into separate terms.')
+             scheme=[['M1', 'divides each term by %sx^(3/2)' % ('' if den_k == 1 else str(den_k))], ['A1', 'two of %s correct' % ', '.join(F(t_) for t_ in terms)], ['A1', F(e)]], expl='x sqrt(x) = x^(3/2). Split the fraction into separate terms.')
 
 def ind_eq(rng):
     b1, b2, base = rng.choice([(4, 8, 2), (9, 27, 3), (8, 16, 2), (25, 125, 5), (4, 32, 2), (27, 81, 3)])
@@ -37,7 +37,7 @@ def ind_eval(rng):
     v = Rational(a, b) ** r_
     if not v.is_rational: return None
     return Q(T0, 'Fractional and negative indices', 'easy', NC + 'Find the exact value of (%d/%d)^(%s)' % (a, b, F(r_)),
-             scheme=[['M1', 'deals with the root or the negative correctly'], ['A1', F(v)]], style='skill', expl='Root first, then power, then flip for a negative index.')
+             scheme=[['M1', '%s: (%d/%d)^(%s)%s' % ('flips for the negative power' if r_ < 0 else 'takes the root first', b if r_ < 0 else a, a if r_ < 0 else b, F(abs(r_)), (' = (%s)^%d' % (F(Rational(b, a) ** Rational(1, r_.q) if r_ < 0 else Rational(a, b) ** Rational(1, r_.q)), abs(r_.p)) if abs(r_.p) > 1 else ' = ' + F(Rational(b, a) ** Rational(1, r_.q) if r_ < 0 else Rational(a, b) ** Rational(1, r_.q))) if (Rational(a, b) ** Rational(1, r_.q)).is_rational else '')], ['A1', F(v)]], style='skill', expl='Root first, then power, then flip for a negative index.')
 
 def ind_sub(rng):
     base = rng.choice([2, 3]); a = R(rng, 1, 3)
@@ -94,14 +94,14 @@ def surd_eq(rng):
     kk = R(rng, 2, 9)
     sol = nsimplify(radsimp(kk / (a * sqrt(s) - c)))
     return Q(T1, 'Surd equations', 'hard', NC + 'Solve the equation\n%sx sqrt(%d) - %d = %dx %s\ngiving your answer in the form p + q sqrt(%d), where p and q are rational.' % ('' if a == 1 else a, s, b, c, sgn(kk - b), s),
-             scheme=[['M1', 'collects x terms: x(%s) = %d' % (F(a * sqrt(s) - c), kk)], ['M1', 'rationalises the denominator'], ['A1', 'x = ' + F(expand(sol))]])
+             scheme=[['M1', 'collects x terms: x(%s) = %d' % (F(a * sqrt(s) - c), kk)], ['M1', 'rationalises: x = %d(%s)/((%s)(%s)) = %d(%s)/%d' % (kk, F(a * sqrt(s) + c), F(a * sqrt(s) - c), F(a * sqrt(s) + c), kk, F(a * sqrt(s) + c), a * a * s - c * c)], ['A1', 'x = ' + F(expand(sol))]])
 
 def surd_geo(rng):
     s = rng.choice([2, 3, 5]); a, b = R(rng, 2, 5), R(rng, 1, 4); c, d = R(rng, 1, 4), R(rng, 1, 3)
     L = a + b * sqrt(s); W = c + d * sqrt(s)
     A_ = expand(L * W)
     return Q(T1, 'Surds in context', 'standard', NC + 'A rectangle has length (%s) cm and width (%s) cm.' % (F(L), F(W)), parts=[
-        ('Find the area of the rectangle, giving your answer in the form a + b sqrt(%d), where a and b are integers.' % s, [['M1', 'expands the brackets'], ['A1', F(A_) + ' cm^2']]),
+        ('Find the area of the rectangle, giving your answer in the form a + b sqrt(%d), where a and b are integers.' % s, [['M1', 'expands: %s + %s sqrt(%d) + %s sqrt(%d) + %s' % (a * c, a * d, s, b * c, s, b * d * s)], ['A1', F(A_) + ' cm^2']]),
         ('Find the exact length of a diagonal of the rectangle, giving your answer as sqrt(m + n sqrt(%d)).' % s, [['M1', 'uses Pythagoras: (%s)^2 + (%s)^2' % (F(L), F(W))], ['A1', 'sqrt(' + F(expand(L ** 2 + W ** 2)) + ')']])])
 
 # ---------- 1.2.2 Quadratics ----------
@@ -110,7 +110,7 @@ def q_cts(rng):
     a = rng.choice([1, 1, 2, 3, -1, -2]); p = R(rng, -6, 6, (0,)); q = R(rng, -9, 9)
     f = expand(a * (x + p) ** 2 + q)
     return Q(T2, 'Completing the square', 'standard', 'f(x) = ' + F(f), parts=[
-        ('Express f(x) in the form a(x + b)^2 + c, where a, b and c are constants.', [['M1', 'takes out %d and attempts (x %s)^2' % (a, sgn(p))], ['A1', 'two of a, b, c correct'], ['A1', F(a) + '(x ' + sgn(p) + ')^2 ' + sgn(q)]]),
+        ('Express f(x) in the form a(x + b)^2 + c, where a, b and c are constants.', [['M1', 'takes out %d and attempts (x %s)^2' % (a, sgn(p))], ['A1', 'two of a = %d, b = %d, c = %d correct' % (a, p, q)], ['A1', F(a) + '(x ' + sgn(p) + ')^2 ' + sgn(q)]]),
         ('Write down the coordinates of the %s point of the curve y = f(x).' % ('minimum' if a > 0 else 'maximum'), [['B1', '(%d, %d)' % (-p, q)]]),
         ('Find the range of values of k for which f(x) = k has no real roots.', [['M1', 'uses the %s value %d' % ('minimum' if a > 0 else 'maximum', q)], ['A1', 'k %s %d' % ('<' if a > 0 else '>', q)]])],
         expl='The turning point is (-b, c).')
@@ -129,7 +129,7 @@ def q_disc(rng):
         return Q(T2, 'The discriminant', 'standard', q + '\nFind the possible values of k.', scheme=[['M1', 'uses b^2 - 4ac = 0: (k + %d)^2 - %dk = 0' % (a, 4 * c)], ['M1', 'solves ' + F(disc) + ' = 0'], ['A1', 'k = ' + ', '.join(F(s_) for s_ in sols)]])
     lo, hi = sorted(sols, key=lambda v: float(v))
     return Q(T2, 'The discriminant', 'hard', q, parts=[
-        ('Show that ' + F(disc) + ' < 0', [['M1', 'uses b^2 - 4ac < 0 with b = k + %d and a = k, c = %d' % (a, c)], ['A1', 'correct inequality reached (no errors)']]),
+        ('Show that ' + F(disc) + ' < 0', [['M1', 'uses b^2 - 4ac < 0 with b = k + %d and a = k, c = %d' % (a, c)], ['A1', '(k + %d)^2 - %dk < 0, so %s < 0, cso' % (a, 4 * c, F(disc))]]),
         ('Hence find the range of possible values of k.', [['M1', 'finds critical values k = ' + F(lo) + ', ' + F(hi)], ['A1', F(lo) + ' < k < ' + F(hi)]])])
 
 def q_hidden(rng):
@@ -167,7 +167,7 @@ def sim_lq(rng):
     pts = sorted([(x1, m * x1 + c), (x2, m * x2 + c)])
     lin = '%s' % F(y - m * x)
     return Q(T3, 'Linear and quadratic', 'standard', NC + 'Solve the simultaneous equations\n%s = %d\ny = %s' % (F(y - m * x), c, F(curve)),
-             scheme=[['M1', 'substitutes y = %s into the quadratic' % F(m * x + c)], ['A1', F(expand(curve - m * x - c)) + ' = 0'], ['M1', 'solves the quadratic'], ['A1', 'x = %d, y = %d and x = %d, y = %d' % (pts[0] + pts[1])]], style=rng.choice(['skill', 'exam']))
+             scheme=[['M1', 'substitutes y = %s into the quadratic' % F(m * x + c)], ['A1', F(expand(curve - m * x - c)) + ' = 0'], ['M1', 'solves: %s = 0, x = %d or %d' % (F(factor(expand(curve - m * x - c))), pts[0][0], pts[1][0])], ['A1', 'x = %d, y = %d and x = %d, y = %d' % (pts[0] + pts[1])]], style=rng.choice(['skill', 'exam']))
 
 def sim_circle(rng):
     r2 = rng.choice([25, 50, 65, 85, 100, 130, 169, 170])
@@ -178,7 +178,7 @@ def sim_circle(rng):
     if not (m.is_integer and abs(m) <= 4) or m == 0: return None
     pp = sorted([p1, p2])
     return Q(T3, 'Line and circle', 'hard', NC + 'Find the coordinates of the points where the line y = %s meets the circle x^2 + y^2 = %d' % (F(m * x + c), r2),
-             scheme=[['M1', 'substitutes: x^2 + (%s)^2 = %d' % (F(m * x + c), r2)], ['A1', F(expand(x ** 2 + (m * x + c) ** 2 - r2)) + ' = 0'], ['M1', 'solves for x and finds y'], ['A1', '(%d, %d) and (%d, %d)' % (pp[0] + pp[1])]])
+             scheme=[['M1', 'substitutes: x^2 + (%s)^2 = %d' % (F(m * x + c), r2)], ['A1', F(expand(x ** 2 + (m * x + c) ** 2 - r2)) + ' = 0'], ['M1', 'solves: x = %d or %d, then y = %s' % (pp[0][0], pp[1][0], F(m * x + c))], ['A1', '(%d, %d) and (%d, %d)' % (pp[0] + pp[1])]])
 
 def sim_tangent(rng):
     a = R(rng, 1, 3); b = R(rng, -5, 5); c = R(rng, 1, 9)
@@ -189,7 +189,7 @@ def sim_tangent(rng):
     ks = solve(disc, k)
     if not all(v.is_rational for v in ks): return None
     return Q(T3, 'Tangency', 'exam', 'The line y = kx %s, where k is a constant, is a tangent to the curve y = %s.\nFind the possible values of k.' % (sgn(d), F(a * x ** 2 + b * x + c)),
-             scheme=[['M1', 'sets equal: ' + F(e) + ' = 0'], ['M1', 'uses b^2 - 4ac = 0: ' + F(disc) + ' = 0'], ['M1', 'solves the quadratic in k'], ['A1', 'k = ' + ' or '.join(F(v) for v in ks)]])
+             scheme=[['M1', 'sets equal: ' + F(e) + ' = 0'], ['M1', 'uses b^2 - 4ac = 0: ' + F(disc) + ' = 0'], ['M1', 'solves %s = 0: %s' % (F(disc), F(factor(disc)))], ['A1', 'k = ' + ' or '.join(F(v) for v in ks)]])
 
 # ---------- 1.2.4 Inequalities ----------
 T4 = '1.2.4 Inequalities'
@@ -206,7 +206,7 @@ def ineq_quad(rng):
     if inside: ans = '%d %s x %s %d' % (r1, lt, lt, r2); setn = '{x : %d %s x %s %d}' % (r1, lt, lt, r2)
     else: ans = 'x %s %d or x %s %d' % (lt, r1, gt, r2); setn = '{x : x %s %d} U {x : x %s %d}' % (lt, r1, gt, r2)
     return Q(T4, 'Quadratic inequalities', 'easy', 'Find the set of values of x for which\n%s %s 0\nGive your answer in set notation.' % (F(f), op),
-             scheme=[['M1', 'critical values x = %d, %d' % (r1, r2)], ['M1', 'chooses the %s region' % ('inside' if inside else 'outside')], ['A1', setn]], style='skill')
+             scheme=[['M1', 'critical values x = %d, %d' % (r1, r2)], ['M1', 'chooses the %s region, %s' % ('inside' if inside else 'outside', ('between %d and %d' % (r1, r2)) if inside else ('x below %d or x above %d' % (r1, r2)))], ['A1', setn]], style='skill')
 
 def ineq_both(rng):
     a = R(rng, 2, 5); b = R(rng, -8, 8); c = R(rng, 1, 20)
@@ -258,8 +258,8 @@ def poly_factor(rng):
     fq = a * x ** 3 + (cs[1] if hide != 1 else symbols('p')) * x ** 2 + (cs[2] if hide != 2 else symbols('p')) * x + cs[3]
     fact = factor(f)
     return Q(T5, 'Factor theorem', 'standard', 'f(x) = %s, where p is a constant.\nGiven that (x %s) is a factor of f(x),' % (F(fq), sgn(-rts[0])), parts=[
-        ('find the value of p.', [['M1', 'f(%d) = 0' % rts[0]], ['A1', 'p = %d' % cs[hide]]]),
-        ('Hence factorise f(x) completely.', [['M1', 'divides by (x %s) to get a quadratic factor' % sgn(-rts[0])], ['M1', 'factorises the quadratic'], ['A1', F(fact)]]),
+        ('find the value of p.', [['M1', 'f(%d) = 0: %s = 0' % (rts[0], F(expand(fq.subs(x, rts[0]))))], ['A1', 'p = %d' % cs[hide]]]),
+        ('Hence factorise f(x) completely.', [['M1', 'divides by (x %s): %s' % (sgn(-rts[0]), F(quo(f, x - rts[0])))], ['M1', 'factorises the quadratic: %s' % F(factor(quo(f, x - rts[0])))], ['A1', F(fact)]]),
         ('Hence solve f(x) = 0.', [['B1', 'x = ' + ', '.join(F(v) for v in sorted(set(rts), key=float))]])])
 
 def poly_rem(rng):
@@ -270,7 +270,7 @@ def poly_rem(rng):
     fq = x ** 3 + a * x ** 2 + b * x + f.subs(x, 0)
     r1 = f.subs(x, p1); r2 = f.subs(x, p2)
     return Q(T5, 'Remainder theorem', 'hard', 'f(x) = %s, where a and b are constants.\nWhen f(x) is divided by (x %s) the remainder is %d.\nWhen f(x) is divided by (x %s) the remainder is %d.\nFind the value of a and the value of b.' % (F(fq), sgn(-p1), r1, sgn(-p2), r2),
-             scheme=[['M1', 'f(%d) = %d' % (p1, r1)], ['M1', 'f(%d) = %d' % (p2, r2)], ['M1', 'solves the two linear equations simultaneously'], ['A1', 'a = %d'% A_], ['A1', 'b = %d' % B_]])
+             scheme=[['M1', 'f(%d) = %d: %s = %d' % (p1, r1, F(expand(fq.subs(x, p1) - fq.subs({x: p1, a: 0, b: 0}))), r1 - fq.subs({x: p1, a: 0, b: 0}))], ['M1', 'f(%d) = %d: %s = %d' % (p2, r2, F(expand(fq.subs(x, p2) - fq.subs({x: p2, a: 0, b: 0}))), r2 - fq.subs({x: p2, a: 0, b: 0}))], ['M1', 'solves the two linear equations simultaneously'], ['A1', 'a = %d'% A_], ['A1', 'b = %d' % B_]])
 
 def poly_div(rng):
     q0 = R(rng, -5, 5); q1 = R(rng, -5, 5); a = rng.choice([1, 2, 3]); d = R(rng, -4, 4, (0,)); rem = R(rng, -9, 9)
@@ -315,7 +315,7 @@ def recip_inter(rng):
     pts = sorted([(v, a / v) for v in sols])
     return Q(T6, 'Reciprocal graphs', 'standard', NC + 'The curve C has equation y = %d/x and the line l has equation y = %s.' % (a, F(m * x + c)), parts=[
         ('Sketch C and l on the same axes, showing where l meets the coordinate axes.', [['B1', 'two-branch reciprocal curve in quadrants 1 and 3'], ['B1', 'line through (0, %d) and (%s, 0)' % (c, F(Rational(-c, m)))]]),
-        ('Find the coordinates of the points where C meets l.', [['M1', 'forms %s = 0' % F(m * x ** 2 + c * x - a)], ['M1', 'solves'], ['A1', '(%s, %s) and (%s, %s)' % tuple(F(v) for p_ in pts for v in p_)]])])
+        ('Find the coordinates of the points where C meets l.', [['M1', 'forms %s = 0' % F(m * x ** 2 + c * x - a)], ['M1', 'solves: %s = 0, x = %s or %s' % (F(factor(m * x ** 2 + c * x - a)), F(pts[0][0]), F(pts[1][0]))], ['A1', '(%s, %s) and (%s, %s)' % tuple(F(v) for p_ in pts for v in p_)]])])
 
 def prop(rng):
     kind = rng.choice([('y is directly proportional to x^2', lambda kk, X: kk * X ** 2, x ** 2), ('y is inversely proportional to x', lambda kk, X: kk / X, 1 / x), ('y is inversely proportional to sqrt(x)', lambda kk, X: kk / sqrt(X), 1 / sqrt(x)), ('y is directly proportional to x^3', lambda kk, X: kk * X ** 3, x ** 3)])
@@ -347,7 +347,7 @@ def comp_inv(rng):
     return Q(T7, 'Composite and inverse', rng.choice(['standard', 'hard']), 'The functions f and g are defined by\nf(x) = %s, %s\ng(x) = %s, x in R' % (F(f), fdom, F(g)), parts=[
         ('State the range of f.', [['B1', frng]]),
         ('Find gf(%d), giving an exact answer.' % X0, [['M1', 'f(%d) = %s then applies g' % (X0, F(nsimplify(f.subs(x, X0))))], ['A1', F(val)]]),
-        ('Find f^(-1)(x), stating its domain.', [['M1', 'swaps x and y and rearranges'], ['A1', 'f^(-1)(x) = ' + F(simplify(finv))], ['B1', finvdom]])])
+        ('Find f^(-1)(x), stating its domain.', [['M1', 'y = %s, rearranges to x = %s' % (F(f), F(simplify(finv)).replace('x', 'y'))], ['A1', 'f^(-1)(x) = ' + F(simplify(finv))], ['B1', finvdom + ' (the range of f)']])])
 
 def comp_solve(rng):
     a = R(rng, 2, 4); b = R(rng, 1, 7); c = R(rng, 1, 5)
@@ -364,9 +364,9 @@ def inv_graph(rng):
     finv = simplify(solve(Eq(y, f), x)[0].subs(y, x))
     sf = 'f(x) = %s, x > %d' % (F(f), 1 if '(x - 1)' in F(f) else -2)
     return Q(T7, 'Inverse functions', 'hard', sf, parts=[
-        ('Find f^(-1)(x).', [['M1', 'x(y - ...) rearrangement to make y the subject'], ['A1', 'f^(-1)(x) = ' + F(finv)]]),
+        ('Find f^(-1)(x).', [['M1', 'y(x %s) = %s, so x(y - %d) = %s' % (sgn(fraction(together(f))[1].subs(x, 0)), F(fraction(together(f))[0]), a, F(fraction(together(f))[0].subs(x, 0) - fraction(together(f))[1].subs(x, 0) * y))], ['A1', 'f^(-1)(x) = ' + F(finv)]]),
         ('Explain how the graphs of y = f(x) and y = f^(-1)(x) are related.', [['B1', 'reflections of each other in the line y = x']]),
-        ('Find ff(x) in its simplest form.', [['M1', 'substitutes f into f'], ['A1', 'ff(x) = ' + F(simplify(f.subs(x, f)))]])])
+        ('Find ff(x) in its simplest form.', [['M1', 'f(f(x)) = (%d(%s) %s)/((%s) %s)' % (a, F(f), sgn(fraction(together(f))[0].subs(x, 0)), F(f), sgn(fraction(together(f))[1].subs(x, 0)))], ['A1', 'ff(x) = ' + F(simplify(f.subs(x, f)))]])])
 
 # ---------- 1.2.8 Transformations ----------
 T8 = '1.2.8 Transformations'
@@ -414,7 +414,7 @@ def pf_lin(rng):
     num_, den = fraction(together(e)); num_ = expand(num_); den = factor(den)
     if Poly(num_, x).degree() >= Poly(expand(den), x).degree(): return None
     return Q(T9, 'Linear factors', 'easy' if not three else 'standard', 'Express\n(%s)/(%s)\nin partial fractions.' % (F(num_), F(den)),
-             scheme=[['M1', 'correct form with %d fractions' % (3 if three else 2)], ['M1', 'substitutes values or compares coefficients'], ['A1', 'two constants correct'], ['A1', F(apart(e, x))]], style='skill')
+             scheme=[['M1', 'form %s' % ' + '.join(L_ + '/(%s)' % F(x - v_) for L_, v_ in zip('ABC', (a, b, c) if three else (a, b)))], ['M1', 'substitutes x = %s into %s' % (', '.join(str(v_) for v_ in ((a, b, c) if three else (a, b))), F(num_))], ['A1', 'two of %s correct' % ', '.join('%s = %d' % (L_, v_) for L_, v_ in zip('ABC', (A_, B_, C_) if three else (A_, B_)))], ['A1', F(apart(e, x))]], style='skill')
 
 def pf_rep(rng):
     a, b = rng.sample(range(-4, 5), 2)
@@ -422,14 +422,14 @@ def pf_rep(rng):
     e = A_ / (x - a) + B_ / (x - b) + C_ / (x - b) ** 2
     num_, den = fraction(together(e)); num_ = expand(num_)
     return Q(T9, 'Repeated factors', 'hard', 'Express\n(%s)/(%s)\nin partial fractions.' % (F(num_), F(factor(den))),
-             scheme=[['B1', 'form A/(x %s) + B/(x %s) + C/(x %s)^2' % (sgn(-a), sgn(-b), sgn(-b))], ['M1', 'finds A and C by substitution'], ['M1', 'finds B by comparing coefficients'], ['A1', F(apart(e, x))]])
+             scheme=[['B1', 'form A/(x %s) + B/(x %s) + C/(x %s)^2' % (sgn(-a), sgn(-b), sgn(-b))], ['M1', 'substitutes x = %d and x = %d to find A and C' % (a, b)], ['M1', 'compares x^2 coefficients (or another value of x) to find B'], ['A1', F(apart(e, x))]])
 
 def pf_improper(rng):
     a, b = rng.sample(range(-4, 5), 2); A_, B_ = R(rng, -5, 5, (0,)), R(rng, -5, 5, (0,)); c = R(rng, 1, 3); d = R(rng, -4, 4)
     e = c + A_ / (x - a) + B_ / (x - b) if rng.random() < 0.5 else c * x + d + A_ / (x - a) + B_ / (x - b)
     num_, den = fraction(together(e)); num_ = expand(num_); den = expand(den)
     return Q(T9, 'Improper fractions', 'exam', 'Given that\n(%s)/(%s) = %s + C/(%s) + D/(%s)\nfind the values of the constants.' % (F(num_), F(den), 'A' if Poly(num_, x).degree() == 2 else 'Ax + B', F(x - a), F(x - b)),
-             scheme=[['M1', 'divides or compares coefficients to find the polynomial part'], ['A1', 'polynomial part ' + F(c if Poly(num_, x).degree() == 2 else c * x + d)], ['M1', 'substitutes x = %d and x = %d' % (a, b)], ['A1', 'C = %d' % A_], ['A1', 'D = %d' % B_]])
+             scheme=[['M1', 'divides by %s, or compares x^2 coefficients, for the polynomial part' % F(den)], ['A1', 'polynomial part ' + F(c if Poly(num_, x).degree() == 2 else c * x + d)], ['M1', 'substitutes x = %d and x = %d' % (a, b)], ['A1', 'C = %d' % A_], ['A1', 'D = %d' % B_]])
 
 def pf_series(rng):
     a, b = rng.sample([1, 2, 3, -1, -2, -3], 2); A_, B_ = R(rng, 1, 5), R(rng, -5, 5, (0,))
@@ -440,8 +440,8 @@ def pf_series(rng):
     fr = lambda A, c: '%d/%s' % (A, L(c))
     pf = fr(A_, a) + (' + ' + fr(B_, b) if B_ > 0 else ' - ' + fr(-B_, b))
     return Q(T9, 'Linear factors', 'exam', 'f(x) = (%s)/(%s%s)' % (F(num_), L(a), L(b)), parts=[
-        ('Express f(x) in partial fractions.', [['M1', 'correct form'], ['A1', pf]]),
-        ('Hence find the series expansion of f(x) in ascending powers of x, up to and including the term in x^2.', [['M1', 'binomial expansion of one fraction'], ['M1', 'both expanded and added'], ['A1', F(expand(ser))]]),
+        ('Express f(x) in partial fractions.', [['M1', 'A/%s + B/%s, substitutes x = %s and x = %s' % (L(a), L(b), F(Rational(-1, a)), F(Rational(-1, b)))], ['A1', pf]]),
+        ('Hence find the series expansion of f(x) in ascending powers of x, up to and including the term in x^2.', [['M1', '%d%s^-1 = %s' % (A_, L(a), F(expand(series(A_ / (1 + a * x), x, 0, 3).removeO()), asc=True))], ['M1', '%d%s^-1 = %s, then adds' % (B_, L(b), F(expand(series(B_ / (1 + b * x), x, 0, 3).removeO()), asc=True))], ['A1', F(expand(ser), asc=True)]]),
         ('State the range of values of x for which the expansion is valid.', [['B1', '|x| < 1/%d' % max(abs(a), abs(b)) if max(abs(a), abs(b)) > 1 else '|x| < 1']])])
 
 # ---------- 1.2.10 Functions in modelling ----------
@@ -454,7 +454,7 @@ def model_profit(rng):
     br = sorted([v for v in solve(P, x)], key=float)
     return Q(T10, 'Quadratic models', 'standard', 'A company models its daily profit, P thousand pounds, when it sells x hundred items, by\nP = %s' % F(P), parts=[
         ('Find the profit when no items are sold and explain its meaning in context.', [['B1', 'P = -%d: a loss of £%d000, e.g. fixed costs' % (c, c)]]),
-        ('Find the number of items that should be sold to maximise profit and state the maximum profit.', [['M1', 'completes the square or differentiates'], ['A1', 'x = %s (hundred items)' % F(xm)], ['A1', 'P = %s thousand pounds' % F(Pm)]]),
+        ('Find the number of items that should be sold to maximise profit and state the maximum profit.', [['M1', 'dP/dx = %s = 0, or completes the square' % F(diff(P, x))], ['A1', 'x = %s (hundred items)' % F(xm)], ['A1', 'P = %s thousand pounds' % F(Pm)]]),
         ('Find the range of x for which the company makes a profit, to 3 significant figures.', [['M1', 'solves P = 0'], ['A1', '%s < x < %s' % (num(br[0]), num(br[1]))]])])
 
 def model_exp_fn(rng):
@@ -466,7 +466,7 @@ def model_exp_fn(rng):
     return Q(T10, 'Exponential models', 'hard', 'The temperature, theta degrees C, of a cup of tea t minutes after it is made is modelled by\ntheta = %d + %d e^(-%gt)' % (T_, A0, float(kk)), parts=[
         ('State the initial temperature.', [['B1', '%d degrees C' % (T_ + A0)]]),
         ('Find the temperature after %d minutes, to 1 decimal place.' % tt, [['B1', dp(th.subs(t, tt), 1) + ' degrees C']]),
-        ('Find the time taken for the temperature to fall to %d degrees C, to 3 significant figures.' % tgt, [['M1', 'e^(-%gt) = %s' % (float(kk), F(Rational(tgt - T_, A0)))], ['M1', 'takes ln of both sides'], ['A1', num(sol) + ' minutes']]),
+        ('Find the time taken for the temperature to fall to %d degrees C, to 3 significant figures.' % tgt, [['M1', 'e^(-%gt) = %s' % (float(kk), F(Rational(tgt - T_, A0)))], ['M1', 'takes ln of both sides: -%gt = ln(%s)' % (float(kk), F(Rational(tgt - T_, A0)))], ['A1', num(sol) + ' minutes']]),
         ('State the temperature of the room according to the model, with a reason.', [['B1', '%d degrees C, since the exponential term tends to 0' % T_]])])
 
 def model_mod(rng):

@@ -38,7 +38,7 @@ def exp_model(rng):
     return Q(E1, 'Exponential models', 'standard', '%s, N, t %s after the start of an observation is modelled by\nN = %d e^(%gt)' % (lbl[0][0].upper() + lbl[0][1:], lbl[1], A0, float(sign_ * kk)), parts=[
         ('Write down the initial value of N.', [['B1', str(A0)]]),
         ('Find the value of N when t = %d.' % T_, [['B1', num(th.subs(t, T_), 3)]]),
-        ('Find the value of t when N = %g.' % float(tgt), [['M1', 'e^(%gt) = %s' % (float(sign_ * kk), F(tgt / A0))], ['M1', 'takes ln'], ['A1', 't = ' + num(tt)]]),
+        ('Find the value of t when N = %g.' % float(tgt), [['M1', 'e^(%gt) = %s' % (float(sign_ * kk), F(tgt / A0))], ['M1', 'takes ln: %gt = ln(%s)' % (float(sign_ * kk), F(tgt / A0))], ['A1', 't = ' + num(tt)]]),
         ('Find dN/dt when t = %d and interpret it.' % T_, [['M1', 'dN/dt = %s' % F(diff(th, t))], ['A1', num(diff(th, t).subs(t, T_)) + ' per ' + lbl[1][:-1] + ', the rate of change at that time']])])
 
 def exp_model_find(rng):
@@ -103,8 +103,8 @@ def laws_change(rng):
 def laws_express(rng):
     a = rng.choice([2, 3, 5]); b = rng.choice([7, 11, 13]); p, q = R(rng, 2, 4), R(rng, 1, 3)
     return Q(E3, 'Combining logs', 'standard', 'Given that p = log_%d %d and q = log_%d %d, express in terms of p and q' % (b, a, b, 6), parts=[
-        ('log_%d %d' % (b, a ** p * 6), [['M1', 'splits the product'], ['A1', '%dp + q' % p]]),
-        ('log_%d(%d/%d)' % (b, b ** q, a), [['M1', 'quotient law'], ['A1', '%d - p' % q]])])
+        ('log_%d %d' % (b, a ** p * 6), [['M1', 'log_%d(%d^%d x 6) = %d log_%d %d + log_%d 6' % (b, a, p, p, b, a, b)], ['A1', '%dp + q' % p]]),
+        ('log_%d(%d/%d)' % (b, b ** q, a), [['M1', 'quotient law: log_%d %d - log_%d %d = %d - log_%d %d' % (b, b ** q, b, a, q, b, a)], ['A1', '%d - p' % q]])])
 
 # ---------- 1.6.4 Exponential equations ----------
 E4 = '1.6.4 Exponential equations'
@@ -118,14 +118,14 @@ def expeq_two(rng):
     # a^(x + q) = b^(p x)
     sol = q * log(a) / (p * log(b) - log(a))
     return Q(E4, 'Using logs to solve', 'hard', 'Solve\n%d^(x %s) = %d^(%s)\ngiving your answer in the form ln m/ln n where m and n are rational, or otherwise exactly.' % (a, sgn(q), b, F(p * x)),
-             scheme=[['M1', 'takes logs: (x %s) ln %d = %dx ln %d' % (sgn(q), a, p, b)], ['M1', 'collects x terms'], ['A1', 'x = %d ln %d/(%s) (= %s)' % (q, a, ('ln %d' % b if p == 1 else '%d ln %d' % (p, b)) + ' - ln %d' % a, num(sol))]])
+             scheme=[['M1', 'takes logs: (x %s) ln %d = %dx ln %d' % (sgn(q), a, p, b)], ['M1', 'collects x terms: x(%sln %d - ln %d) = %s' % ('' if p == 1 else '%d ' % p, b, a, ('%d ln %d' % (q, a)) if q != 1 else 'ln %d' % a)], ['A1', 'x = %d ln %d/(%s) (= %s)' % (q, a, ('ln %d' % b if p == 1 else '%d ln %d' % (p, b)) + ' - ln %d' % a, num(sol))]])
 
 def expeq_quad(rng):
     p, q = rng.sample([1, 2, 3, 4, 5, 6, 7, 8], 2); b = rng.choice([2, 3, 'e'])
     if b == 'e':
-        return Q(E4, 'Hidden quadratics', 'hard', 'Solve\ne^(2x) - %de^x + %d = 0\ngiving your answers in exact form.' % (p + q, p * q), scheme=[['M1', 'quadratic in e^x'], ['M1', 'e^x = %d or %d' % (p, q)], ['A1', 'x = ' + ', '.join(F(log(v)) for v in sorted((p, q)))]])
+        return Q(E4, 'Hidden quadratics', 'hard', 'Solve\ne^(2x) - %de^x + %d = 0\ngiving your answers in exact form.' % (p + q, p * q), scheme=[['M1', 'quadratic in e^x: (e^x - %d)(e^x - %d) = 0' % (p, q)], ['M1', 'e^x = %d or %d' % (p, q)], ['A1', 'x = ' + ', '.join(F(log(v)) for v in sorted((p, q)))]])
     return Q(E4, 'Hidden quadratics', 'exam', 'Solve\n%d^(2x) - %d(%d^x) + %d = 0\ngiving your answers to 3 significant figures where appropriate.' % (b, p + q, b, p * q),
-             scheme=[['M1', 'lets y = %d^x: y^2 - %dy + %d = 0' % (b, p + q, p * q)], ['M1', 'y = %d or y = %d' % (p, q)], ['M1', 'x = log %d/log %d etc' % (p, b)], ['A1', 'x = ' + ', '.join(num(math.log(v) / math.log(b)) if math.log(v) / math.log(b) != int(math.log(v) / math.log(b)) else str(int(math.log(v) / math.log(b))) for v in sorted((p, q)))]])
+             scheme=[['M1', 'lets y = %d^x: y^2 - %dy + %d = 0' % (b, p + q, p * q)], ['M1', 'y = %d or y = %d' % (p, q)], ['M1', 'x = log %d/log %d or x = log %d/log %d' % (p, b, q, b)], ['A1', 'x = ' + ', '.join(num(math.log(v) / math.log(b)) if math.log(v) / math.log(b) != int(math.log(v) / math.log(b)) else str(int(math.log(v) / math.log(b))) for v in sorted((p, q)))]])
 
 def expeq_e(rng):
     a = R(rng, 2, 9); b = R(rng, 1, 5); c = R(rng, 1, 4)
@@ -133,7 +133,7 @@ def expeq_e(rng):
     p = Rational(R(rng, 1, 5), 1); qq = R(rng, 1, 6)
     # a e^x - b e^-x = c -> a y^2 - c y - b = 0
     sols = [v for v in solve(a * y ** 2 - c * y - b, y) if v > 0]
-    return Q(E4, 'Equations with e', 'exam', 'Solve\n%de^x - %de^(-x) = %d\ngiving your answer in exact form.' % (a, b, c), scheme=[['M1', 'multiplies by e^x: %de^(2x) - %de^x - %d = 0' % (a, c, b)], ['M1', 'solves the quadratic in e^x'], ['A1', 'rejects the negative root'], ['A1', 'x = ' + ', '.join(F(log(v)) for v in sols)]])
+    return Q(E4, 'Equations with e', 'exam', 'Solve\n%de^x - %de^(-x) = %d\ngiving your answer in exact form.' % (a, b, c), scheme=[['M1', 'multiplies by e^x: %de^(2x) - %se^x - %d = 0' % (a, '' if c == 1 else c, b)], ['M1', 'solves the quadratic in e^x: e^x = %s' % ' or '.join(F(v) for v in solve(a * y ** 2 - c * y - b, y))], ['A1', 'rejects e^x = %s because e^x > 0' % ' and '.join(F(v) for v in solve(a * y ** 2 - c * y - b, y) if v <= 0)], ['A1', 'x = ' + ', '.join(F(log(v)) for v in sols)]])
 
 # ---------- 1.6.5 Log graphs ----------
 E5 = '1.6.5 Log graphs'
@@ -142,16 +142,17 @@ def loggraph_pow(rng):
     lga = math.log10(a)
     X1 = R(rng, 1, 5); X2 = X1 + R(rng, 2, 5)
     return Q(E5, 'Reducing y = ax^n to a line', 'hard', 'Two variables y and x satisfy y = ax^n. A graph of log_10 y against log_10 x is a straight line passing through (%s, %s) and (%s, %s).' % (dp(0.1 * X1, 1), dp(lga + float(n_) * 0.1 * X1, 3), dp(0.1 * X2, 1), dp(lga + float(n_) * 0.1 * X2, 3)), parts=[
-        ('Show that log_10 y = n log_10 x + log_10 a.', [['M1', 'takes logs of both sides'], ['A1', 'uses log(ab) = log a + log b and the power law']]),
+        ('Show that log_10 y = n log_10 x + log_10 a.', [['M1', 'takes logs of both sides: log_10 y = log_10(ax^n) = log_10 a + log_10 x^n'], ['A1', 'power law: log_10 x^n = n log_10 x, so log_10 y = n log_10 x + log_10 a, cso']]),
         ('Find the values of a and n, giving a to the nearest integer.', [['M1', 'gradient n = ' + F(n_)], ['M1', 'intercept log_10 a = ' + dp(lga, 3)], ['A1', 'n = %s, a = %d' % (F(n_), a)]])])
 
 def loggraph_exp(rng):
     A0 = R(rng, 2, 50); b = rng.choice([1.2, 1.5, 2, 2.5, 3, 0.8, 0.5])
     m = math.log10(b); c = math.log10(A0)
+    wk = R(rng, 10, 30)
     return Q(E5, 'Reducing y = ab^x to a line', 'exam', 'The number of visitors, V, to a website t weeks after launch is modelled by V = ab^t. A graph of log_10 V against t is a straight line with gradient %s and intercept %s on the vertical axis.' % (dp(m, 4), dp(c, 4)), parts=[
         ('Find the values of a and b, giving each to 2 significant figures.', [['M1', 'log_10 V = t log_10 b + log_10 a'], ['M1', 'b = 10^%s, a = 10^%s' % (dp(m, 4), dp(c, 4))], ['A1', 'a = %s, b = %s' % (num(A0, 2), num(b, 2))]]),
         ('Interpret the value of b in context.', [['B1', 'the number of visitors is multiplied by %s each week' % num(b, 2)]]),
-        ('Use the model to predict the number of visitors in week %d, and comment on its reliability.' % R(rng, 10, 30), [['B1', 'substitutes'], ['B1', 'extrapolation, so may be unreliable']])])
+        ('Use the model to predict the number of visitors in week %d, and comment on its reliability.' % wk, [['B1', 'V = %s x %s^%d = %s (using the 2 s.f. values; awrt)' % (num(A0, 2), num(b, 2), wk, num(float(num(A0, 2)) * float(num(b, 2)) ** wk, 3))], ['B1', ('unreliable: week %d is likely beyond the data the model came from, and %s' % (wk, 'growth like this cannot carry on for ever' if b > 1 else 'the model predicts the visitors die away to almost zero'))]])])
 
 # ---------- 1.6.6 Growth and decay ----------
 E6 = '1.6.6 Growth and decay'
@@ -192,7 +193,7 @@ def fp_trig(rng):
     res = ('%scos %sx' % ('' if a == 1 else str(a) + ' ', '' if a == 1 else a)) if fn == 'sin' else ('-%ssin %sx' % ('' if a == 1 else str(a) + ' ', '' if a == 1 else a))
     arg = 'x' if a == 1 else '%dx' % a
     return Q(D0, 'Differentiation from first principles', 'exam', 'Given that %s is in radians, prove, from first principles, that the derivative of %s %s is %s.\nYou may assume the formula for %s(A + B) and that, as h -> 0, (sin h)/h -> 1 and (cos h - 1)/h -> 0.' % ('x', fn, arg, res, fn),
-             scheme=[['B1', 'uses %s(%s + %sh)' % (fn, arg, '' if a == 1 else a)], ['M1', 'expands with the addition formula'], ['M1', 'groups the terms in (cos %sh - 1)/h and (sin %sh)/h' % (('', '') if a == 1 else (a, a))], ['A1', 'correct limit to ' + res]])
+             scheme=[['B1', 'uses %s(%s + %sh)' % (fn, arg, '' if a == 1 else a)], ['M1', 'expands: %s' % ('sin(%s + %sh) = sin %s cos %sh + cos %s sin %sh' % (arg, '' if a == 1 else a, arg, '' if a == 1 else a, arg, '' if a == 1 else a) if fn == 'sin' else 'cos(%s + %sh) = cos %s cos %sh - sin %s sin %sh' % (arg, '' if a == 1 else a, arg, '' if a == 1 else a, arg, '' if a == 1 else a))], ['M1', 'groups the terms in (cos %sh - 1)/h and (sin %sh)/h' % (('', '') if a == 1 else (a, a))], ['A1', 'correct limit to ' + res]])
 
 def second_deriv(rng):
     a, b, c = R(rng, 1, 3), R(rng, -9, 9), R(rng, -20, 20)
@@ -228,7 +229,7 @@ def diff_powers(rng):
 def diff_std(rng):
     a, b, c = R(rng, 1, 6), R(rng, 1, 5), R(rng, 1, 4)
     f = a * exp(b * x) + c * log(x) - R(rng, 1, 5) * sin(R(rng, 1, 3) * x)
-    return Q(D1, 'Exponentials, logs and trig', 'standard', 'Differentiate with respect to x\ny = %s' % F(f), scheme=[['B1', 'derivative of e term: %s' % F(diff(a * exp(b * x), x))], ['B1', 'derivative of ln term: %s' % F(c / x)], ['B1', 'trig term correct'], ['A1', 'dy/dx = ' + F(diff(f, x))]], style='skill')
+    return Q(D1, 'Exponentials, logs and trig', 'standard', 'Differentiate with respect to x\ny = %s' % F(f), scheme=[['B1', 'derivative of e term: %s' % F(diff(a * exp(b * x), x))], ['B1', 'derivative of ln term: %s' % F(c / x)], ['B1', 'derivative of trig term: %s' % F(diff([t_ for t_ in Add.make_args(f) if t_.has(sin)][0], x))], ['A1', 'dy/dx = ' + F(diff(f, x))]], style='skill')
 
 def diff_ax(rng):
     a = rng.choice([2, 3, 5, 10]); kk = R(rng, 1, 3); X = R(rng, 1, 3)
@@ -283,7 +284,7 @@ def incr_proof(rng):
     f = x ** 3 + a * x ** 2 + (a * a // 3 + b) * x
     d = diff(f, x)
     return Q(D2, 'Increasing and decreasing functions', 'hard', 'Show that f(x) = %s is an increasing function for all real x.' % F(f),
-             scheme=[['M1', "f'(x) = %s" % F(d)], ['M1', 'completes the square or uses the discriminant'], ['A1', "f'(x) = 3(x %s)^2 %s > 0, so increasing" % (sgn(Rational(a, 3)), sgn(simplify(d.subs(x, Rational(-a, 3)))))]]) if d.subs(x, Rational(-a, 3)) > 0 else None
+             scheme=[['M1', "f'(x) = %s" % F(d)], ['M1', "completes the square, or discriminant of f'(x): %s < 0" % F(Poly(d, x).discriminant())], ['A1', "f'(x) = 3(x %s)^2 %s > 0, so increasing" % (sgn(Rational(a, 3)), sgn(simplify(d.subs(x, Rational(-a, 3)))))]]) if d.subs(x, Rational(-a, 3)) > 0 else None
 
 def rates(rng):
     kind = rng.choice(['sphere', 'cube', 'circle'])
@@ -291,14 +292,14 @@ def rates(rng):
     if kind == 'sphere':
         res = rate / (4 * pi * val ** 2)
         return Q(D2, 'Connected rates of change', 'exam', 'A spherical balloon is inflated so that its volume increases at %d cm^3 s^-1. Find the rate of increase of the radius when the radius is %d cm.' % (rate, val),
-                 scheme=[['B1', 'dV/dr = 4pi r^2'], ['M1', 'dr/dt = dV/dt / dV/dr'], ['A1', F(res) + ' = ' + num(res) + ' cm s^-1']])
+                 scheme=[['B1', 'dV/dr = 4pi r^2'], ['M1', 'dr/dt = dV/dt / dV/dr = %d/(4pi x %d^2)' % (rate, val)], ['A1', F(res) + ' = ' + num(res) + ' cm s^-1']])
     if kind == 'cube':
         res = 12 * val * Rational(rate, 3 * val ** 2)
         return Q(D2, 'Connected rates of change', 'exam', 'The volume of a cube increases at %d cm^3 s^-1. Find the rate of increase of its surface area when the side length is %d cm.' % (rate, val),
                  scheme=[['M1', 'dx/dt = %d/(3x^2)' % rate], ['M1', 'dA/dt = 12x dx/dt'], ['A1', F(res) + ' cm^2 s^-1']])
     res = 2 * pi * val * rate
     return Q(D2, 'Connected rates of change', 'hard', 'The radius of a circular ripple increases at %d cm s^-1. Find the rate of increase of its area when the radius is %d cm.' % (rate, val),
-             scheme=[['B1', 'dA/dr = 2pi r'], ['M1', 'chain rule'], ['A1', F(res) + ' cm^2 s^-1']])
+             scheme=[['B1', 'dA/dr = 2pi r'], ['M1', 'chain rule: dA/dt = dA/dr x dr/dt = 2pi(%d) x %d' % (val, rate)], ['A1', F(res) + ' cm^2 s^-1']])
 
 # ---------- 1.7.3 Chain, product, quotient ----------
 D3 = '1.7.3 Chain, product, quotient'
@@ -314,14 +315,14 @@ def product(rng):
     f1 = rng.choice([x ** a, x ** 2 + b, (2 * x - 1)])
     f2 = rng.choice([exp(b * x), log(x), sin(b * x), cos(b * x), (x + b) ** 3])
     f = f1 * f2
-    return Q(D3, 'Product rule', 'standard', 'Differentiate with respect to x\ny = %s' % F(f), scheme=[['M1', 'product rule u\'v + uv\''], ['A1', 'one term correct'], ['A1', 'dy/dx = ' + F(expand(diff(f, x)) if f2.func != Pow else factor(diff(f, x)))]], style='skill')
+    return Q(D3, 'Product rule', 'standard', 'Differentiate with respect to x\ny = %s' % F(f), scheme=[['M1', 'product rule with u = %s, v = %s: u\'v + uv\'' % (F(f1), F(f2))], ['A1', 'one of %s, %s correct' % (F(diff(f1, x) * f2), F(f1 * diff(f2, x)))], ['A1', 'dy/dx = ' + F(expand(diff(f, x)) if f2.func != Pow else factor(diff(f, x)))]], style='skill')
 
 def quotient(rng):
     a, b = R(rng, 1, 5), R(rng, 1, 6)
     top = rng.choice([x ** 2, a * x + b, exp(a * x), sin(x)]); bot = rng.choice([x + b, x ** 2 + b, 2 * x - a, cos(x) + 2])
     if top == bot: return None
     f = top / bot
-    return Q(D3, 'Quotient rule', 'standard', 'Differentiate with respect to x, simplifying your answer\ny = %s' % F(f), scheme=[['M1', "quotient rule (vu' - uv')/v^2"], ['A1', 'correct unsimplified'], ['A1', 'dy/dx = ' + F(factor(simplify(diff(f, x))))]], style='skill')
+    return Q(D3, 'Quotient rule', 'standard', 'Differentiate with respect to x, simplifying your answer\ny = %s' % F(f), scheme=[['M1', "quotient rule (vu' - uv')/v^2 with u = %s, v = %s" % (F(top), F(bot))], ['A1', '((%s)(%s) - (%s)(%s))/(%s)^2' % (F(bot), F(diff(top, x)), F(top), F(diff(bot, x)), F(bot))], ['A1', 'dy/dx = ' + F(factor(simplify(diff(f, x))))]], style='skill')
 
 def mixed_stat(rng):
     a = R(rng, 1, 3); b = R(rng, 1, 4)
@@ -334,24 +335,24 @@ def mixed_stat(rng):
     st = [v for v in solve(diff(f, x), x) if v.is_real and (kind not in ('xlnx', 'ex/x') or v > 0)]
     if not st: return None
     return Q(D3, 'Mixed and proving', 'exam', 'The curve C has equation y = %s%s.' % (F(f), ', x > 0' if kind in ('xlnx', 'ex/x') else ''), parts=[
-        ('Find dy/dx.', [['M1', 'product or quotient rule'], ['A1', 'dy/dx = ' + F(factor(d))]]),
-        ('Hence find the exact coordinates of the stationary point%s of C.' % ('s' if len(st) > 1 else ''), [['M1', 'sets dy/dx = 0'], ['A1', 'x = ' + ', '.join(F(v) for v in st)], ['A1', ', '.join('(%s, %s)' % (F(v), F(simplify(f.subs(x, v)))) for v in st)]])])
+        ('Find dy/dx.', [['M1', ('quotient rule: (x(%s) - e^(%sx))/x^2' % (F(diff(exp(a * x), x)), '' if a == 1 else a)) if kind == 'ex/x' else 'product rule: %s' % F(Add(*[diff(m_, x) * (f / m_) for m_ in [Mul(*[g_ for g_ in Mul.make_args(f) if not g_.has(exp, log)]), Mul(*[g_ for g_ in Mul.make_args(f) if g_.has(exp, log)])]], evaluate=False))], ['A1', 'dy/dx = ' + F(factor(d))]]),
+        ('Hence find the exact coordinates of the stationary point%s of C.' % ('s' if len(st) > 1 else ''), [['M1', 'dy/dx = 0: %s = 0' % F(Mul(*[m_ for m_ in Mul.make_args(factor(fraction(together(d))[0])) if m_.has(x) and not m_.has(exp) and not (kind in ('xlnx', 'ex/x') and (m_ == x or (m_.is_Pow and m_.base == x)))]))], ['A1', 'x = ' + ', '.join(F(v) for v in st)], ['A1', ', '.join('(%s, %s)' % (F(v), F(simplify(f.subs(x, v)))) for v in st)]])])
 
 def quotient_show(rng):
     a = R(rng, 1, 4); b = R(rng, 1, 5)
     f = (x ** 2 + a) / (x - b) if rng.random() < 0.5 else exp(a * x) / (x + b)
     d = factor(simplify(diff(f, x)))
     return Q(D3, 'Mixed and proving', 'hard', 'Given that y = %s, show that dy/dx = %s' % (F(f), F(d)),
-             scheme=[['M1', 'quotient rule with u = %s and v = %s' % (F(fraction(f)[0]), F(fraction(f)[1]))], ['A1', 'correct unsimplified'], ['A1', 'simplifies to the given answer']])
+             scheme=[['M1', 'quotient rule with u = %s and v = %s' % (F(fraction(f)[0]), F(fraction(f)[1]))], ['A1', '((%s)(%s) - (%s)(%s))/(%s)^2' % (F(fraction(f)[1]), F(diff(fraction(f)[0], x)), F(fraction(f)[0]), F(diff(fraction(f)[1], x)), F(fraction(f)[1]))], ['A1', 'numerator simplified to %s, so dy/dx = %s, cso' % (F(factor(fraction(together(diff(f, x)))[0])), F(d))]])
 
 def dxdy(rng):
     a, b = R(rng, 1, 5), R(rng, 1, 5)
     kind = rng.choice(['tan', 'sec', 'cosec'])
     if kind == 'tan':
         return Q(D3, 'Mixed and proving', 'exam', 'Given that x = tan(%sy), show that dy/dx = 1/(%s)' % ('' if a == 1 else a, F(a + a * x ** 2)),
-                 scheme=[['M1', 'dx/dy = %ssec^2(%sy)' % ('' if a == 1 else a, '' if a == 1 else a)], ['M1', 'uses 1 + tan^2 = sec^2'], ['M1', 'dy/dx = 1/(dx/dy)'], ['A1', 'result']])
+                 scheme=[['M1', 'dx/dy = %ssec^2(%sy)' % ('' if a == 1 else a, '' if a == 1 else a)], ['M1', 'uses 1 + tan^2 = sec^2'], ['M1', 'dy/dx = 1/(dx/dy) = 1/(%ssec^2(%sy)) = 1/(%s(1 + x^2))' % ('' if a == 1 else a, '' if a == 1 else a, a)], ['A1', 'dy/dx = 1/(%s), cso' % F(a + a * x ** 2)]])
     return Q(D3, 'Mixed and proving', 'exam', 'Prove that d/dx(%s x) = %s' % (kind, '-cosec x cot x' if kind == 'cosec' else 'sec x tan x'),
-             scheme=[['M1', 'writes as 1/%s x' % ('sin' if kind == 'cosec' else 'cos')], ['M1', 'quotient or chain rule'], ['A1', 'correct simplification to the result']])
+             scheme=[['M1', 'writes as 1/%s x = (%s x)^-1' % (('sin', 'sin') if kind == 'cosec' else ('cos', 'cos'))], ['M1', 'chain rule: %s' % ('-(sin x)^-2 x cos x = -cos x/sin^2 x' if kind == 'cosec' else '-(cos x)^-2 x (-sin x) = sin x/cos^2 x')], ['A1', '%s, cso' % ('= -(1/sin x)(cos x/sin x) = -cosec x cot x' if kind == 'cosec' else '= (1/cos x)(sin x/cos x) = sec x tan x')]])
 
 # ---------- 1.7.4 Implicit and parametric ----------
 D4 = '1.7.4 Implicit and parametric'
@@ -365,7 +366,7 @@ def implicit(rng):
     g = dy.subs({x: X, y: Y})
     if diff(G, y).subs({x: X, y: Y}) == 0: return None
     return Q(D4, 'Implicit differentiation', rng.choice(['standard', 'hard']), 'The curve C has equation\n%s = %s\nThe point P(%d, %d) lies on C.' % (F(G), F(K), X, Y), parts=[
-        ('Find dy/dx in terms of x and y.', [['M1', 'differentiates implicitly, product rule on the xy term'], ['A1', 'correct derivative of each term'], ['A1', 'dy/dx = ' + F(factor(dy))]]),
+        ('Find dy/dx in terms of x and y.', [['M1', 'differentiates implicitly, product rule on the xy term: d/dx(%s) = %s' % (F(b * x * y), F(b * y) + (' - ' + F(-b * x) if b < 0 else ' + ' + F(b * x)) + ' dy/dx')], ['A1', '%s + (%s)dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['A1', 'dy/dx = ' + F(factor(dy))]]),
         ('Find an equation of the tangent to C at P, in the form ax + by + c = 0.', [['M1', 'gradient at P = ' + F(g)], ['A1', F(primitive(expand((y - Y) * fraction(g)[1] - fraction(g)[0] * (x - X)))[1]) + ' = 0']])])
 
 def implicit_stat(rng):
@@ -377,7 +378,7 @@ def implicit_stat(rng):
     sols = [s_ for s_ in sols if s_[x].is_real]
     if not sols or a == 2: return None
     return Q(D4, 'Implicit differentiation', 'exam', 'The curve C has equation x^2 + y^2 %s = %d.\nFind the exact coordinates of the points on C where dy/dx = 0.' % (('+ %dxy' % a) if a > 1 else '+ xy', K),
-             scheme=[['M1', 'differentiates implicitly'], ['A1', '2x + 2y dy/dx + %s(x dy/dx + y) = 0' % ('' if a == 1 else a)], ['M1', 'dy/dx = 0 gives y = %s' % F(-2 * x / a)], ['M1', 'substitutes into C'], ['A1', ', '.join('(%s, %s)' % (F(s_[x]), F(s_[y])) for s_ in sols)]])
+             scheme=[['M1', 'differentiates implicitly, product rule on %sxy' % ('' if a == 1 else a)], ['A1', '2x + 2y dy/dx + %s(x dy/dx + y) = 0' % ('' if a == 1 else a)], ['M1', 'dy/dx = 0 gives %s = 0, so x = %s' % (F(2 * x + a * y), F(-a * y / 2))], ['M1', 'substitutes into C: %s = %d' % (F(simplify(G.subs(x, -a * y / 2))), K)], ['A1', ', '.join('(%s, %s)' % (F(s_[x]), F(s_[y])) for s_ in sols)]])
 
 def param_tangent(rng):
     a, b = R(rng, 1, 4), R(rng, 1, 5); kind = rng.choice(['poly', 'trig', 'exp'])
@@ -420,7 +421,7 @@ def de_form(rng):
         if 'P(' in s: c = rng.choice([500, 1000, 2000, 5000])
         if 'constant rate' in s: c = R(rng, 5, 40)
         s = s % c; a = a % c
-    return Q(D5, 'Forming differential equations', rng.choice(['easy', 'standard']), s + '\nWrite down a differential equation to model this situation.', scheme=[['M1', 'correct derivative, with a constant of proportionality where needed'], ['A1', a]], style='skill')
+    return Q(D5, 'Forming differential equations', rng.choice(['easy', 'standard']), s + '\nWrite down a differential equation to model this situation.', scheme=[['M1', 'the rate of change as a derivative, with k for "proportional to": ' + a.split(',')[0].split(' where')[0]], ['A1', a]], style='skill')
 
 def de_connect(rng):
     kk = R(rng, 2, 10); h0 = R(rng, 1, 5)

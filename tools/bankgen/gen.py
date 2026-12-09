@@ -2,7 +2,7 @@
 Every module's templates use a fixed seed, so the same code always gives the same questions and ids."""
 import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from core import Bank
+from core import Bank, text_key
 from ratings import rating, R as RATINGS
 import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats
 # newer modules keep their templates' ratings next to the templates (RATE), on the same scale as ratings.py
@@ -12,6 +12,13 @@ PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_ex
          ('maths-stats', 'packs-maths-stats.js', [t_stats, t_dec_stats]),
          ('maths-mech', 'packs-maths-mech.js', [t_mech])]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+
+def old_ids(path):
+    """text -> id from the pack as it is now. Ids used to hash the mark scheme of questions with parts too, so
+    rewriting a scheme would have orphaned the progress saved against them (packState, packDel, paperAt)."""
+    if not os.path.exists(path): return {}
+    s = open(path).read()
+    return {text_key(it): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
 
 def build(job):
     name, i, modname = job
@@ -27,8 +34,10 @@ def main():
     with Pool(min(len(jobs), os.cpu_count() or 2)) as pool: res = dict(pool.map(build, jobs))
     for name, fname, mods in PACKS:
         items, ids = [], set()
+        old = old_ids(os.path.join(ROOT, fname))
         for i, m in enumerate(mods):
             for it in res[(name, i, m.__name__)]:
+                it['id'] = old.get(text_key(it), it['id'])  # keep the id saved progress points at
                 if it['id'] in ids: continue
                 ids.add(it['id']); total[it['topic']] += 1
                 # a numeric starting rating per template (tools/bankgen/ratings.py), so papers at each grade get different questions

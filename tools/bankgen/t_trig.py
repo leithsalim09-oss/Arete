@@ -56,8 +56,8 @@ def sector_find(rng):
     r_ = R(rng, 4, 12); th = Rational(R(rng, 6, 20), 10)
     P = 2 * r_ + r_ * th; A_ = Rational(1, 2) * r_ ** 2 * th
     return Q(T0, 'Arcs and sectors', 'exam', 'A sector of a circle has radius r cm and angle theta radians. The perimeter of the sector is %s cm and its area is %s cm^2.' % (F(P), F(A_)), parts=[
-        ('Show that %s = 0' % F(expand((P * r - 2 * r ** 2) / 2 - A_ ) * -1 if False else expand(r ** 2 - P * r / 2 + A_) * 2), [['M1', 'theta = (%s - 2r)/r' % F(P)], ['M1', 'substitutes into 1/2 r^2 theta = %s' % F(A_)], ['A1', 'given equation']]),
-        ('Find the possible values of r and theta.', [['M1', 'solves the quadratic'], ['A1', ' or '.join('r = %s, theta = %s' % (F(v), F((P - 2 * v) / v)) for v in solve(r ** 2 - P * r / 2 + A_, r) if v > 0 and (P - 2 * v) / v > 0 and (P - 2 * v) / v < 2 * pi)]])]) if all(v.is_rational for v in solve(r ** 2 - P * r / 2 + A_, r)) else None
+        ('Show that %s = 0' % F(expand((P * r - 2 * r ** 2) / 2 - A_ ) * -1 if False else expand(r ** 2 - P * r / 2 + A_) * 2), [['M1', 'theta = (%s - 2r)/r' % F(P)], ['M1', 'substitutes into 1/2 r^2 theta = %s: (1/2) r(%s - 2r) = %s' % (F(A_), F(P), F(A_))], ['A1', 'rearranges to %s = 0, cso' % F(expand(r ** 2 - P * r / 2 + A_) * 2)]]),
+        ('Find the possible values of r and theta.', [['M1', 'solves: r = %s' % ' or '.join(F(v) for v in solve(r ** 2 - P * r / 2 + A_, r))], ['A1', ' or '.join('r = %s, theta = %s' % (F(v), F((P - 2 * v) / v)) for v in solve(r ** 2 - P * r / 2 + A_, r) if v > 0 and (P - 2 * v) / v > 0 and (P - 2 * v) / v < 2 * pi)]])]) if all(v.is_rational for v in solve(r ** 2 - P * r / 2 + A_, r)) else None
 
 # ---------- 1.5.1 Small angles ----------
 T1 = '1.5.1 Small-angle approximations'
@@ -73,17 +73,18 @@ def small(rng):
         e = (a * x * tan(b * x)) / (1 - cos(c * x)); lim = Rational(2 * a * b, c * c); txt = '%dx tan %sx/(1 - cos %sx)' % (a, b if b > 1 else '', c if c > 1 else '')
     if limit(e, x, 0) != lim: return None
     return Q(T1, 'Small-angle approximations', rng.choice(['standard', 'hard']), 'Given that x is small and measured in radians, use small-angle approximations to show that\n%s\nis approximately equal to %s.' % (txt.replace(' x', ' x'), F(lim)),
-             scheme=[['M1', 'uses sin x ~ x, tan x ~ x, cos x ~ 1 - x^2/2 correctly'], ['M1', 'simplifies the expression'], ['A1', F(lim)]])
+             scheme=[['M1', 'uses sin x ~ x, tan x ~ x, cos x ~ 1 - x^2/2: %s' % {1: '(%s)/(x(%s))' % (F((a * x) ** 2 / 2), F(b * x)), 2: '(%s + %s)/(%s)' % (F(a * x), F(b * x), F(c * x)), 3: '(%s)/(%s)' % (F(a * b * x ** 2), F((c * x) ** 2 / 2))}[kind]], ['M1', 'simplifies: %s' % {1: '%s/%s' % (F(Rational(a * a, 2) * x ** 2), F(b * x ** 2)), 2: '%s/%s' % (F((a + b) * x), F(c * x)), 3: '%s/%s' % (F(a * b * x ** 2), F(Rational(c * c, 2) * x ** 2))}[kind]], ['A1', F(lim)]])
 
 def small_poly(rng):
     a, b = R(rng, 2, 5), R(rng, 1, 4)
     e = 3 * cos(a * x) + b * sin(x) if True else 0
     approx = expand(3 * (1 - (a * x) ** 2 / 2) + b * x)
     X = rng.choice([0.05, 0.1, 0.02])
+    deg_ = R(rng, 30, 60)
     return Q(T1, 'Small-angle approximations', 'exam', 'Given that theta is small and measured in radians,', parts=[
-        ('show that 3 cos %dtheta + %ssin theta can be approximated by %s' % (a, '' if b == 1 else str(b) + ' ', F(approx.subs(x, theta))), [['M1', 'cos %dtheta ~ 1 - (%dtheta)^2/2' % (a, a)], ['A1', 'correct simplification']]),
+        ('show that 3 cos %dtheta + %ssin theta can be approximated by %s' % (a, '' if b == 1 else str(b) + ' ', F(approx.subs(x, theta))), [['M1', 'cos %dtheta ~ 1 - (%dtheta)^2/2 and sin theta ~ theta' % (a, a)], ['A1', '3(1 - %s) + %s = %s, cso' % (F((a * theta) ** 2 / 2), F(b * theta), F(approx.subs(x, theta)))]]),
         ('Use your approximation with theta = %g to estimate the value of the expression, and find the percentage error to 2 significant figures.' % X, [['B1', dp(approx.subs(x, X), 4)], ['M1', 'compares with the true value ' + dp(e.subs(x, X), 4)], ['A1', num(abs(float(e.subs(x, X) - approx.subs(x, X))) / float(e.subs(x, X)) * 100, 2) + '%']]),
-        ('Explain why the approximation would not be suitable for theta = %d degrees.' % R(rng, 30, 60), [['B1', 'angle is not small, and must be converted to radians']])])
+        ('Explain why the approximation would not be suitable for theta = %d degrees.' % deg_, [['B1', '%d degrees = %s radians is not small, so the approximations are poor (and the angle must be in radians)' % (deg_, num(math.radians(deg_), 3))]])])
 
 def small_ctx(rng):
     L = R(rng, 2, 9); d = R(rng, 1, 6)
@@ -97,7 +98,7 @@ def exact(rng):
     a1, a2 = rng.choice([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]), rng.choice([30, 45, 60, 120, 135, 150, 210, 240, 300, 330])
     f1, f2 = rng.choice(['sin', 'cos', 'tan']), rng.choice(['sin', 'cos'])
     v = nsimplify(radsimp({'sin': sin, 'cos': cos, 'tan': tan}[f1](a1 * pi / 180) * {'sin': sin, 'cos': cos}[f2](a2 * pi / 180)))
-    return Q(T2, 'Exact values', 'easy', NC + 'Find the exact value of %s %d degrees x %s %d degrees.' % (f1, a1, f2, a2), scheme=[['M1', 'uses exact values with correct signs'], ['A1', F(v)]], style='skill')
+    return Q(T2, 'Exact values', 'easy', NC + 'Find the exact value of %s %d degrees x %s %d degrees.' % (f1, a1, f2, a2), scheme=[['M1', 'exact values with correct signs: %s %d = %s, %s %d = %s' % (f1, a1, F(nsimplify({'sin': sin, 'cos': cos, 'tan': tan}[f1](a1 * pi / 180))), f2, a2, F(nsimplify({'sin': sin, 'cos': cos}[f2](a2 * pi / 180))))], ['A1', F(v)]], style='skill')
 
 def graph_tr(rng):
     a = rng.choice([30, 45, 60, 90, -30, -45, -60]); fn = rng.choice(['sin', 'cos'])
@@ -127,7 +128,7 @@ def recip_solve(rng):
     sol = angs(base, float(v), 0, 360)
     if not sol: return None
     return Q(T3, 'Reciprocal functions', 'standard', 'Solve, for 0 <= theta < 360 degrees,\n%s theta = %s\ngiving your answers to 1 decimal place.' % (fn, F(kk)),
-             scheme=[['M1', '%s theta = %s' % (base, F(v))], ['A1', 'one correct value'], ['A1', 'theta = ' + dl(sol)]], style='skill')
+             scheme=[['M1', '%s theta = %s' % (base, F(v))], ['A1', 'one of %s' % dl(sol)], ['A1', 'theta = ' + dl(sol)]], style='skill')
 
 def recip_quad(rng):
     p, q = rng.sample([1, 2, 3, -1, -2, Rational(1, 2), -3], 2)
@@ -144,7 +145,7 @@ def inverse(rng):
     if kind == 'cos(arcsin)': ans = sqrt(1 - v ** 2); txt = 'cos(arcsin(%s))' % F(v)
     elif kind == 'tan(arccos)': ans = sqrt(1 - v ** 2) / v; txt = 'tan(arccos(%s))' % F(v)
     else: ans = sqrt(1 + v ** 2); txt = 'sec(arctan(%s))' % F(v)
-    return Q(T3, 'Inverse functions', 'hard', NC + 'Find the exact value of %s.' % txt, scheme=[['M1', 'right-angled triangle or identity'], ['A1', F(nsimplify(radsimp(ans)))]])
+    return Q(T3, 'Inverse functions', 'hard', NC + 'Find the exact value of %s.' % txt, scheme=[['M1', {'cos(arcsin)': 'sin theta = %s, so cos theta = sqrt(1 - (%s)^2) (triangle or identity)', 'tan(arccos)': 'cos theta = %s, so sin theta = sqrt(1 - (%s)^2) and tan theta = sin theta/cos theta', 'sec(arctan)': 'tan theta = %s, so sec theta = sqrt(1 + (%s)^2)'}[kind] % (F(v), F(v))], ['A1', F(nsimplify(radsimp(ans)))]])
 
 def inverse_dom(rng):
     fn = rng.choice(['arcsin', 'arccos', 'arctan'])
@@ -180,18 +181,18 @@ def id_tan(rng):
     sol = [s_ for s_ in sol if 0 <= s_ < 360]
     arg = ('%dx' % m if m > 1 else 'x') if sh == 0 else '(%sx + %d)' % ('' if m == 1 else m, sh)
     return Q(T4, 'Using identities to solve', 'standard', 'Solve, for 0 <= x < 360 degrees,\n%d sin %s = %d cos %s\ngiving your answers to 1 decimal place.' % (a, arg, b, arg),
-             scheme=[['M1', 'tan %s = %s' % (arg, F(v))], ['M1', 'finds the principal value and further values in the extended range'], ['A1', 'at least two correct'], ['A1', 'x = ' + dl(sol) + ' and no extras']])
+             scheme=[['M1', 'tan %s = %s' % (arg, F(v))], ['M1', 'principal value %s = %s, then adds 180 degrees for more values of %s in range' % (arg, dp(D(math.atan(float(v))), 1), arg)], ['A1', 'two of %s' % dl(sol)], ['A1', 'x = ' + dl(sol) + ' and no extras']])
 
 def id_show(rng):
     opts = [('(1 - cos^2 x)/(sin x cos x) = tan x', 'uses 1 - cos^2 x = sin^2 x', 'cancels sin x, sin x/cos x = tan x'),
             ('(sin^4 x - cos^4 x) = 1 - 2cos^2 x', 'difference of two squares: (sin^2 x - cos^2 x)(sin^2 x + cos^2 x)', 'uses sin^2 x + cos^2 x = 1 and sin^2 x = 1 - cos^2 x'),
             ('tan x + 1/tan x = 1/(sin x cos x)', 'writes as sin x/cos x + cos x/sin x', 'combines: (sin^2 x + cos^2 x)/(sin x cos x)'),
-            ('(1 + sin x)(1 - sin x) = cos^2 x', 'expands to 1 - sin^2 x', 'uses the identity'),
-            ('cos x/(1 - sin x) - cos x/(1 + sin x) = 2 tan x', 'common denominator 1 - sin^2 x', 'numerator 2 sin x cos x over cos^2 x'),
-            ('(sin x + cos x)^2 = 1 + 2 sin x cos x', 'expands', 'uses sin^2 x + cos^2 x = 1')]
+            ('(1 + sin x)(1 - sin x) = cos^2 x', 'expands to 1 - sin^2 x', 'uses sin^2 x + cos^2 x = 1: 1 - sin^2 x = cos^2 x'),
+            ('cos x/(1 - sin x) - cos x/(1 + sin x) = 2 tan x', 'common denominator: (cos x(1 + sin x) - cos x(1 - sin x))/(1 - sin^2 x)', 'numerator 2 sin x cos x, denominator cos^2 x'),
+            ('(sin x + cos x)^2 = 1 + 2 sin x cos x', 'expands: sin^2 x + 2 sin x cos x + cos^2 x', 'uses sin^2 x + cos^2 x = 1')]
     s, m1, m2 = rng.choice(opts)
     kk = R(rng, 2, 5)
-    return Q(T4, 'Proving identities', 'standard', 'Show that\n' + s, scheme=[['M1', m1], ['M1', m2], ['A1', 'fully correct proof']], style='skill')
+    return Q(T4, 'Proving identities', 'standard', 'Show that\n' + s, scheme=[['M1', m1], ['M1', m2], ['A1', 'reaches %s, cso (complete proof)' % s.split(' = ')[1]]], style='skill')
 
 # ---------- 1.5.5 Addition, double angle, harmonic ----------
 T5 = '1.5.5 Addition, double angle, harmonic form'
@@ -215,7 +216,7 @@ def harm(rng):
     cst = R(rng, 1, 10)
     return Q(T5, 'Harmonic form', rng.choice(['hard', 'exam']), 'f(x) = ' + expr + ', where x is in degrees.', parts=[
         ('Express %s in the form %s, where R > 0 and 0 < alpha < 90 degrees. Give the exact value of R and the value of alpha to 2 decimal places.' % (expr, form), [['B1', 'R = ' + F(Rv)], ['M1', 'tan alpha = %s' % F(Rational(b, a) if kind[:3] == 'cos' else Rational(b, a))], ['A1', 'alpha = ' + dp(al, 2) + ' degrees']]),
-        ('Hence find the maximum value of %d + %s and the smallest positive value of x at which it occurs.' % (cst, expr), [['B1', 'max ' + F(cst + Rv)], ['M1', 'sets the inner angle to give the maximum'], ['A1', 'x = ' + dp(xmax, 2) + ' degrees']]),
+        ('Hence find the maximum value of %d + %s and the smallest positive value of x at which it occurs.' % (cst, expr), [['B1', 'max ' + F(cst + Rv)], ['M1', '%s = %s' % ({'cos-': 'x - %s' % dp(al, 2), 'cos+': 'x + %s' % dp(al, 2), 'sin+': 'x + %s' % dp(al, 2), 'sin-': 'x - %s' % dp(al, 2)}[kind], '360' if kind == 'cos+' else '0' if kind == 'cos-' else '90')], ['A1', 'x = ' + dp(xmax, 2) + ' degrees']]),
         ('Find the minimum value of %s/(%d + %s).' % (F(cst * 2), cst + int(Rv) + 1, expr) if False else 'State the minimum value of (%s)^2.' % expr, [['B1', '0']])]) if True else None
 
 def dbl_exact(rng):
@@ -226,7 +227,7 @@ def dbl_exact(rng):
     v = {'sin 2A': 2 * s * c, 'cos 2A': 1 - 2 * s ** 2, 'tan 2A': 2 * s * c / (1 - 2 * s ** 2)}[which]
     if which == 'tan 2A' and 1 - 2 * s ** 2 == 0: return None
     return Q(T5, 'Double angle formulae', 'standard', NC + 'Given that sin A = %s and that A is %s, find the exact value of %s.' % (F(s), quad, which),
-             scheme=[['B1', 'cos A = ' + F(nsimplify(c))], ['M1', 'uses the correct double angle formula'], ['A1', F(nsimplify(radsimp(v)))]])
+             scheme=[['B1', 'cos A = ' + F(nsimplify(c))], ['M1', {'sin 2A': 'sin 2A = 2 sin A cos A = 2(%s)(%s)', 'cos 2A': 'cos 2A = 1 - 2 sin^2 A = 1 - 2(%s)^2%s', 'tan 2A': 'tan 2A = sin 2A/cos 2A, with sin A = %s, cos A = %s'}[which] % ((F(s), F(nsimplify(c))) if which != 'cos 2A' else (F(s), ''))], ['A1', F(nsimplify(radsimp(v)))]])
 
 def add_exact(rng):
     a, b = rng.choice([(45, 30), (60, 45), (45, 60), (30, 45), (135, 30), (120, 45)])
@@ -235,8 +236,10 @@ def add_exact(rng):
     if tot in (0, 90, 180) or (fn == 'tan' and tot % 180 == 90): return None
     v = {'sin': sin, 'cos': cos, 'tan': tan}[fn](tot * pi / 180)
     v = nsimplify(radsimp(expand(v.rewrite(sqrt))))
+    v2 = expand({'sin': sin(a * pi / 180) * cos(b * pi / 180) + (1 if op == '+' else -1) * cos(a * pi / 180) * sin(b * pi / 180), 'cos': cos(a * pi / 180) * cos(b * pi / 180) - (1 if op == '+' else -1) * sin(a * pi / 180) * sin(b * pi / 180), 'tan': radsimp((tan(a * pi / 180) + (1 if op == '+' else -1) * tan(b * pi / 180)) / (1 - (1 if op == '+' else -1) * tan(a * pi / 180) * tan(b * pi / 180)))}[fn])
+    assert abs(N(v2 - v)) < 1e-9
     return Q(T5, 'Addition formulae', 'standard', NC + 'Using %s(%d %s %d) degrees, find the exact value of %s %d degrees, giving your answer in the form a(sqrt(b) + c) or as a simplified surd.' % (fn, a, op, b, fn, tot),
-             scheme=[['M1', 'uses the %s addition formula' % fn], ['M1', 'substitutes exact values'], ['A1', F(radsimp(v))]], style='skill')
+             scheme=[['M1', {'sin': 'sin(A %s B) = sin A cos B %s cos A sin B', 'cos': 'cos(A %s B) = cos A cos B %s sin A sin B', 'tan': 'tan(A %s B) = (tan A %s tan B)/(1 %s tan A tan B)'}[fn] % ((op, op) if fn == 'sin' else (op, '-' if op == '+' else '+') if fn == 'cos' else (op, op, '-' if op == '+' else '+'))], ['M1', 'substitutes exact values for %d and %d degrees: %s' % (a, b, ', '.join('%s %d = %s' % (g_, ang_, F(nsimplify({'sin': sin, 'cos': cos, 'tan': tan}[g_](ang_ * pi / 180)))) for ang_ in (a, b) for g_ in (('tan',) if fn == 'tan' else ('sin', 'cos'))))], ['A1', F(v2) + ' oe']], style='skill')
 
 def add_solve(rng):
     a = rng.choice([30, 45, 60]); kk = R(rng, 2, 4)
@@ -245,7 +248,7 @@ def add_solve(rng):
     tv = nsimplify(radsimp(tv))
     sol = angs('tan', float(tv), 0, 360)
     return Q(T5, 'Addition formulae', 'exam', 'Solve, for 0 <= x < 360 degrees,\nsin(x + %d) = %d sin x\ngiving your answers to 1 decimal place.' % (a, kk),
-             scheme=[['M1', 'expands: sin x cos %d + cos x sin %d' % (a, a)], ['M1', 'divides by cos x to get tan x'], ['A1', 'tan x = ' + F(tv)], ['A1', 'x = ' + dl(sol)]])
+             scheme=[['M1', 'expands: sin x cos %d + cos x sin %d' % (a, a)], ['M1', 'collects and divides by cos x: tan x(%d - cos %d) = sin %d' % (kk, a, a)], ['A1', 'tan x = ' + F(tv)], ['A1', 'x = ' + dl(sol)]])
 
 def dbl_solve(rng):
     a = R(rng, 1, 4); kind = rng.choice(['sin', 'cos'])
@@ -278,14 +281,14 @@ def solve_shift(rng):
     arg = ('%dx' % m if m > 1 else 'x') if sh == 0 else '(%sx %s %d)' % ('' if m == 1 else m, '+' if sh > 0 else '-', abs(sh))
     if not sol: return None
     return Q(T6, 'Solving in degrees', 'standard' if m == 1 else 'hard', 'Solve, for 0 <= x < 360 degrees,\n%s %s = %g\ngiving your answers to 1 decimal place.' % (fn, arg, v),
-             scheme=[['M1', 'principal value %s' % dp(D({'sin': math.asin, 'cos': math.acos, 'tan': math.atan}[fn](v)), 1)], ['M1', 'uses the range %d <= %s < %d' % (sh, arg.strip('()'), 360 * m + sh)], ['A1', 'at least half the solutions'], ['A1', 'x = ' + dl(sol) + ' only']], style=rng.choice(['skill', 'exam']))
+             scheme=[['M1', 'principal value %s' % dp(D({'sin': math.asin, 'cos': math.acos, 'tan': math.atan}[fn](v)), 1)], ['M1', 'uses the range %d <= %s < %d' % (sh, arg.strip('()'), 360 * m + sh)], ['A1', 'at least half of x = ' + dl(sol)], ['A1', 'x = ' + dl(sol) + ' only']], style=rng.choice(['skill', 'exam']))
 
 def solve_rad(rng):
     fn = rng.choice(['sin', 'cos']); v = rng.choice([Rational(1, 2), -Rational(1, 2), sqrt(3) / 2, -sqrt(3) / 2, sqrt(2) / 2, -sqrt(2) / 2]); m = R(rng, 1, 2)
     sols = solveset(Eq({'sin': sin, 'cos': cos}[fn](m * theta), v), theta, Interval.Ropen(0, 2 * pi))
     sols = sorted(sols, key=float)
     return Q(T6, 'Solving in radians', 'standard', NC + 'Solve, for 0 <= theta < 2pi,\n%s %stheta = %s\ngiving your answers in terms of pi.' % (fn, '' if m == 1 else m, F(v)),
-             scheme=[['M1', 'principal value in radians'], ['M1', 'second value from the symmetry of %s' % fn], ['A1', 'theta = ' + ', '.join(F(s_) for s_ in sols)]])
+             scheme=[['M1', 'principal value: %stheta = %s' % ('' if m == 1 else m, F({'sin': asin, 'cos': acos}[fn](v)))], ['M1', 'second value from the symmetry of %s (%s), then all values of %stheta in 0 to %s' % (fn, 'pi - first' if fn == 'sin' else '2pi - first', '' if m == 1 else m, '2pi' if m == 1 else '%dpi' % (2 * m))], ['A1', 'theta = ' + ', '.join(F(s_) for s_ in sols)]])
 
 def solve_quad(rng):
     fn = rng.choice(['sin', 'cos', 'tan']); r1 = rng.choice([Rational(1, 2), Rational(-1, 2), Rational(1, 3), Rational(2, 3), Rational(-1, 4), Rational(3, 5)]); r2 = rng.choice([2, -2, 3, Rational(-3, 2)] if fn != 'tan' else [2, -1, 3, Rational(1, 4)])
@@ -293,7 +296,7 @@ def solve_quad(rng):
     if r1 == r2: return None
     sols = sorted(set(angs(fn, float(r1), 0, 360 - 1e-6) + (angs(fn, float(r2), 0, 360 - 1e-6))))
     return Q(T6, 'Quadratic trig equations', 'hard', 'Solve, for 0 <= x < 360 degrees,\n%s = 0\ngiving your answers to 1 decimal place.' % poly_in(co, fn + ' x'),
-             scheme=[['M1', 'factorises or uses the formula'], ['A1', '%s x = %s or %s' % (fn, F(r1), F(r2))], ['M1', 'finds values in range'], ['A1', 'x = ' + dl(sols)]])
+             scheme=[['M1', 'factorises: %s = 0' % F(factor(sum(c_ * symbols('s') ** (2 - i_) for i_, c_ in enumerate(co)))).replace('s', fn + ' x')], ['A1', '%s x = %s or %s' % (fn, F(r1), F(r2))], ['M1', 'rejects any value outside [-1, 1] and finds angles in range' if fn != 'tan' else 'finds angles in range for both values'], ['A1', 'x = ' + dl(sols)]])
 
 def solve_hence(rng):
     a, b = R(rng, 1, 3), R(rng, 2, 5)
@@ -307,36 +310,36 @@ def solve_hence(rng):
 
 # ---------- 1.5.7 Trig proofs ----------
 T7 = '1.5.7 Trig proofs'
-PROOFS = [
-    ('cos^4 x - sin^4 x = cos 2x', ['factorises as (cos^2 x - sin^2 x)(cos^2 x + sin^2 x)', 'uses cos^2 x + sin^2 x = 1', 'cos^2 x - sin^2 x = cos 2x'], 'standard'),
-    ('(1 - cos 2x)/sin 2x = tan x', ['1 - cos 2x = 2 sin^2 x', 'sin 2x = 2 sin x cos x', 'cancels to sin x/cos x'], 'standard'),
-    ('sin 3x = 3 sin x - 4 sin^3 x', ['sin(2x + x) = sin 2x cos x + cos 2x sin x', 'uses double angle formulae', 'uses cos^2 x = 1 - sin^2 x', 'simplifies to the result'], 'exam'),
-    ('cos 3x = 4 cos^3 x - 3 cos x', ['cos(2x + x) = cos 2x cos x - sin 2x sin x', 'uses double angle formulae', 'uses sin^2 x = 1 - cos^2 x', 'simplifies to the result'], 'exam'),
-    ('(sin x + cos x)^2 = 1 + sin 2x', ['expands', 'uses sin^2 x + cos^2 x = 1', '2 sin x cos x = sin 2x'], 'easy'),
-    ('cosec 2x + cot 2x = cot x', ['writes as (1 + cos 2x)/sin 2x', '1 + cos 2x = 2cos^2 x', 'cancels to cos x/sin x'], 'hard'),
-    ('tan x + cot x = 2 cosec 2x', ['sin x/cos x + cos x/sin x', 'combines to 1/(sin x cos x)', 'uses sin 2x = 2 sin x cos x'], 'hard'),
-    ('sec^2 x - cosec^2 x = (tan x - cot x)(tan x + cot x)', ['difference of two squares on the right', 'uses 1 + tan^2 x = sec^2 x', 'uses 1 + cot^2 x = cosec^2 x'], 'standard'),
-    ('(cos x + sin x)/(cos x - sin x) = sec 2x + tan 2x', ['multiplies top and bottom by (cos x + sin x)', 'numerator 1 + sin 2x, denominator cos 2x', 'splits into sec 2x + tan 2x'], 'exam'),
-    ('cot x - tan x = 2 cot 2x', ['writes as (cos^2 x - sin^2 x)/(sin x cos x)', 'uses cos 2x and sin 2x', '2 cos 2x/sin 2x'], 'hard'),
-    ('sin(x + y) sin(x - y) = sin^2 x - sin^2 y', ['expands both with addition formulae', 'difference of two squares', 'replaces cos^2 terms using 1 - sin^2'], 'exam'),
-    ('(1 + cos 2x)/(1 - cos 2x) = cot^2 x', ['1 + cos 2x = 2cos^2 x', '1 - cos 2x = 2 sin^2 x', 'ratio is cot^2 x'], 'standard'),
-    ('sec x - cos x = sin x tan x', ['1/cos x - cos x = (1 - cos^2 x)/cos x', 'sin^2 x/cos x', '= sin x tan x'], 'easy'),
-    ('(1 + tan^2 x)/(1 - tan^2 x) = sec 2x', ['multiplies top and bottom by cos^2 x', 'numerator 1', 'denominator cos 2x'], 'hard'),
-    ('2 sin(x + 30 degrees) = sqrt(3) sin x + cos x', ['expands with the addition formula', 'uses cos 30 = sqrt(3)/2, sin 30 = 1/2', 'multiplies by 2'], 'easy'),
-    ('cos(x + 60 degrees) + cos(x - 60 degrees) = cos x', ['expands both', 'sin terms cancel', '2 x cos x x 1/2 = cos x'], 'standard'),
-    ('sin 2x/(1 + cos 2x) = tan x', ['sin 2x = 2 sin x cos x', '1 + cos 2x = 2cos^2 x', 'cancels to tan x'], 'standard'),
-    ('cosec x - sin x = cos x cot x', ['1/sin x - sin x = (1 - sin^2 x)/sin x', 'cos^2 x/sin x', '= cos x cot x'], 'easy'),
-    ('tan(x + 45 degrees) = (1 + tan x)/(1 - tan x)', ['uses the tan addition formula', 'tan 45 = 1', 'simplifies'], 'easy'),
-    ('sin^2 x cos^2 x = (1 - cos 4x)/8', ['sin x cos x = 1/2 sin 2x', 'sin^2 2x = (1 - cos 4x)/2', 'combines to the result'], 'exam'),
+PROOFS = [  # each step names the identity used and the line it gives; the last step is the A1 line
+    ('cos^4 x - sin^4 x = cos 2x', ['factorises: (cos^2 x - sin^2 x)(cos^2 x + sin^2 x)', 'uses cos^2 x + sin^2 x = 1: cos^2 x - sin^2 x', 'cos^2 x - sin^2 x = cos 2x'], 'standard'),
+    ('(1 - cos 2x)/sin 2x = tan x', ['1 - cos 2x = 2 sin^2 x', 'sin 2x = 2 sin x cos x, so (2 sin^2 x)/(2 sin x cos x)', 'cancels to sin x/cos x = tan x'], 'standard'),
+    ('sin 3x = 3 sin x - 4 sin^3 x', ['sin(2x + x) = sin 2x cos x + cos 2x sin x', 'double angles: 2 sin x cos^2 x + (1 - 2 sin^2 x) sin x', 'uses cos^2 x = 1 - sin^2 x: 2 sin x(1 - sin^2 x) + sin x - 2 sin^3 x', '= 3 sin x - 4 sin^3 x'], 'exam'),
+    ('cos 3x = 4 cos^3 x - 3 cos x', ['cos(2x + x) = cos 2x cos x - sin 2x sin x', 'double angles: (2cos^2 x - 1) cos x - 2 sin^2 x cos x', 'uses sin^2 x = 1 - cos^2 x: 2cos^3 x - cos x - 2cos x(1 - cos^2 x)', '= 4 cos^3 x - 3 cos x'], 'exam'),
+    ('(sin x + cos x)^2 = 1 + sin 2x', ['expands: sin^2 x + 2 sin x cos x + cos^2 x', 'uses sin^2 x + cos^2 x = 1: 1 + 2 sin x cos x', '2 sin x cos x = sin 2x, so 1 + sin 2x'], 'easy'),
+    ('cosec 2x + cot 2x = cot x', ['writes as 1/sin 2x + cos 2x/sin 2x = (1 + cos 2x)/sin 2x', '1 + cos 2x = 2cos^2 x and sin 2x = 2 sin x cos x: (2cos^2 x)/(2 sin x cos x)', 'cancels to cos x/sin x = cot x'], 'hard'),
+    ('tan x + cot x = 2 cosec 2x', ['sin x/cos x + cos x/sin x = (sin^2 x + cos^2 x)/(sin x cos x)', 'uses sin^2 x + cos^2 x = 1: 1/(sin x cos x)', 'sin x cos x = (1/2) sin 2x, so 2/sin 2x = 2 cosec 2x'], 'hard'),
+    ('sec^2 x - cosec^2 x = (tan x - cot x)(tan x + cot x)', ['right side is a difference of two squares: tan^2 x - cot^2 x', 'uses tan^2 x = sec^2 x - 1', 'uses cot^2 x = cosec^2 x - 1: (sec^2 x - 1) - (cosec^2 x - 1) = sec^2 x - cosec^2 x'], 'standard'),
+    ('(cos x + sin x)/(cos x - sin x) = sec 2x + tan 2x', ['multiplies top and bottom by (cos x + sin x): (cos x + sin x)^2/(cos^2 x - sin^2 x)', 'numerator 1 + 2 sin x cos x = 1 + sin 2x, denominator cos 2x', 'splits: 1/cos 2x + sin 2x/cos 2x = sec 2x + tan 2x'], 'exam'),
+    ('cot x - tan x = 2 cot 2x', ['writes as cos x/sin x - sin x/cos x = (cos^2 x - sin^2 x)/(sin x cos x)', 'uses cos^2 x - sin^2 x = cos 2x and sin x cos x = (1/2) sin 2x', '= 2 cos 2x/sin 2x = 2 cot 2x'], 'hard'),
+    ('sin(x + y) sin(x - y) = sin^2 x - sin^2 y', ['expands both: (sin x cos y + cos x sin y)(sin x cos y - cos x sin y)', 'difference of two squares: sin^2 x cos^2 y - cos^2 x sin^2 y', 'replaces cos^2 using 1 - sin^2: sin^2 x(1 - sin^2 y) - (1 - sin^2 x)sin^2 y = sin^2 x - sin^2 y'], 'exam'),
+    ('(1 + cos 2x)/(1 - cos 2x) = cot^2 x', ['1 + cos 2x = 2cos^2 x', '1 - cos 2x = 2 sin^2 x', '(2cos^2 x)/(2 sin^2 x) = cot^2 x'], 'standard'),
+    ('sec x - cos x = sin x tan x', ['1/cos x - cos x = (1 - cos^2 x)/cos x', 'uses 1 - cos^2 x = sin^2 x: sin^2 x/cos x', '= sin x(sin x/cos x) = sin x tan x'], 'easy'),
+    ('(1 + tan^2 x)/(1 - tan^2 x) = sec 2x', ['multiplies top and bottom by cos^2 x: (cos^2 x + sin^2 x)/(cos^2 x - sin^2 x)', 'numerator cos^2 x + sin^2 x = 1', 'denominator cos^2 x - sin^2 x = cos 2x, so 1/cos 2x = sec 2x'], 'hard'),
+    ('2 sin(x + 30 degrees) = sqrt(3) sin x + cos x', ['expands: 2(sin x cos 30 + cos x sin 30)', 'uses cos 30 = sqrt(3)/2, sin 30 = 1/2', '2((sqrt(3)/2) sin x + (1/2) cos x) = sqrt(3) sin x + cos x'], 'easy'),
+    ('cos(x + 60 degrees) + cos(x - 60 degrees) = cos x', ['expands both: (cos x cos 60 - sin x sin 60) + (cos x cos 60 + sin x sin 60)', 'sin terms cancel: 2 cos x cos 60', '2 x cos x x 1/2 = cos x'], 'standard'),
+    ('sin 2x/(1 + cos 2x) = tan x', ['sin 2x = 2 sin x cos x', '1 + cos 2x = 2cos^2 x', '(2 sin x cos x)/(2cos^2 x) = sin x/cos x = tan x'], 'standard'),
+    ('cosec x - sin x = cos x cot x', ['1/sin x - sin x = (1 - sin^2 x)/sin x', 'uses 1 - sin^2 x = cos^2 x: cos^2 x/sin x', '= cos x(cos x/sin x) = cos x cot x'], 'easy'),
+    ('tan(x + 45 degrees) = (1 + tan x)/(1 - tan x)', ['tan addition formula: (tan x + tan 45)/(1 - tan x tan 45)', 'tan 45 = 1', '= (tan x + 1)/(1 - tan x)'], 'easy'),
+    ('sin^2 x cos^2 x = (1 - cos 4x)/8', ['sin x cos x = (1/2) sin 2x, so sin^2 x cos^2 x = (1/4) sin^2 2x', 'sin^2 2x = (1 - cos 4x)/2', '(1/4)(1 - cos 4x)/2 = (1 - cos 4x)/8'], 'exam'),
     ('cos^2 x - sin^2 x sec^2 x ... no', [], 'x'),
-    ('(sec x - 1)(sec x + 1) = tan^2 x', ['expands to sec^2 x - 1', 'uses 1 + tan^2 x = sec^2 x', 'result'], 'easy'),
-    ('2 cosec 2x = sec x cosec x', ['cosec 2x = 1/(2 sin x cos x)', '2/(2 sin x cos x)', '= sec x cosec x'], 'standard'),
-    ('sin(A + B) + sin(A - B) = 2 sin A cos B', ['expands both', 'cos A sin B terms cancel', 'result'], 'standard'),
+    ('(sec x - 1)(sec x + 1) = tan^2 x', ['expands to sec^2 x - 1', 'uses 1 + tan^2 x = sec^2 x', 'sec^2 x - 1 = tan^2 x'], 'easy'),
+    ('2 cosec 2x = sec x cosec x', ['cosec 2x = 1/sin 2x = 1/(2 sin x cos x)', '2 cosec 2x = 2/(2 sin x cos x) = 1/(sin x cos x)', '= (1/cos x)(1/sin x) = sec x cosec x'], 'standard'),
+    ('sin(A + B) + sin(A - B) = 2 sin A cos B', ['expands both: (sin A cos B + cos A sin B) + (sin A cos B - cos A sin B)', 'cos A sin B terms cancel', '= 2 sin A cos B'], 'standard'),
 ]
 PROOFS = [p for p in PROOFS if p[1]]
 def tproof(rng):
     s, steps, d = rng.choice(PROOFS)
-    sch = [['M1', st] for st in steps[:-1]] + [['A1', steps[-1] + ', complete proof']]
+    sch = [['M1', st] for st in steps[:-1]] + [['A1', steps[-1] + ', cso (complete proof, no errors)']]
     kind = rng.choice(['Prove that', 'Show that', 'Prove the identity'])
     return Q(T7, 'Proving identities', d, '%s\n%s' % (kind, s), scheme=sch, style='exam')
 

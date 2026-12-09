@@ -3,6 +3,23 @@
 (function () {
   const A = window.A;
   const I = (A.inbox = { busy: false });
+  // A question whose text matches one already saved (same subject, not a built-in pack question) replaces that
+  // question's content (mark scheme, parts, marks, answer, explanation) and keeps its id, rating and history. This is
+  // how Claude sends a better mark scheme for a question it wrote earlier. Returns how many were new.
+  const CONTENT = ['type', 'topicId', 'subtopic', 'detail', 'explanation', 'source', 'scheme', 'parts', 'marks', 'answer', 'options', 'tol', 'trace', 'diagram', 'code', 'style'];
+  const key = (q) => q.subjectId + '|' + String(q.q || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  I.mergeQuestions = (list) => {
+    const have = {};
+    A.state.questions.forEach((q) => { if (!q.pack) have[key(q)] = q; });
+    let fresh = 0;
+    list.forEach((nq) => {
+      const old = have[key(nq)];
+      if (!old) { A.state.questions.push(nq); have[key(nq)] = nq; fresh++; return; }
+      CONTENT.forEach((f) => { if (nq[f] !== undefined) old[f] = nq[f]; else if (f === 'scheme' || f === 'parts') delete old[f]; });
+      old.updated = Date.now();
+    });
+    return fresh;
+  };
   I.pull = async () => {
     const S = A.sync;
     if (I.busy || !S || !S.signedIn() || !S.req || !navigator.onLine) return;
@@ -17,8 +34,8 @@
         if (row.kind === 'questions') {
           const r = A.parseQuestions(JSON.stringify(row.payload));
           if (r.error) { log.unshift({ ts: now, kind: 'questions', added: 0, skipped: [r.error] }); return; }
-          A.state.questions = A.state.questions.concat(r.added); q += r.added.length;
-          log.unshift({ ts: now, kind: 'questions', added: r.added.length, skipped: r.skipped.slice(0, 5) });
+          const fresh = I.mergeQuestions(r.added); q += r.added.length;
+          log.unshift({ ts: now, kind: 'questions', added: fresh, updated: r.added.length - fresh, skipped: r.skipped.slice(0, 5) });
         } else if (row.kind === 'cards' && A.fc) {
           const r = A.fc.fromItems(row.payload);
           c += r.added + r.updated;

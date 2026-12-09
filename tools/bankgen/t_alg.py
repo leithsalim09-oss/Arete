@@ -46,7 +46,7 @@ def proof_counter(rng):
     ]
     s, c = rng.choice(stmts)
     return Q(T, 'Disproof by counterexample', 'easy', 'Use a counterexample to show that the statement\n' + s + '\nis false',
-             scheme=[['M1', 'a suitable counterexample chosen'], ['A1', c + ', with a conclusion']], style='skill', expl='One counterexample is enough to disprove a statement.')
+             scheme=[['M1', 'a counterexample tried and checked, e.g. ' + c.split(':')[0]], ['A1', c + ', so the statement is false']], style='skill', expl='One counterexample is enough to disprove a statement.')
 
 def proof_contra(rng):
     opts = [
@@ -70,19 +70,19 @@ def proof_ineq(rng):
 def proof_odd(rng):
     c = rng.choice([1, 3, 5, 7])
     return Q(T, 'Proof by exhaustion', 'hard', 'Prove that, for all integers n, n^2 + n + %d is odd' % c,
-             scheme=[['M1', 'considers n even, n = 2k: 4k^2 + 2k + %d = 2(2k^2 + k) + %d' % (c, c)], ['M1', 'n odd, n = 2k + 1: 4k^2 + 6k + %d = 2(2k^2 + 3k + %d) + 1' % (c + 2, (c + 1) // 2)], ['A1', 'odd in both cases, with a conclusion']],
+             scheme=[['M1', 'considers n even, n = 2k: 4k^2 + 2k + %d = 2(2k^2 + k) + %d' % (c, c)], ['M1', 'n odd, n = 2k + 1: 4k^2 + 6k + %d = 2(2k^2 + 3k + %d) + 1' % (c + 2, (c + 1) // 2)], ['A1', '2(...) + %d and 2(...) + 1 are both odd, so n^2 + n + %d is odd for all integers n' % (c, c)]],
              expl='n^2 + n = n(n + 1) is always even, so adding an odd number gives an odd number.')
 
 def proof_sq3(rng):
     m = rng.choice([3, 4, 5])
     if m == 3:
         return Q(T, 'Proof by exhaustion', 'hard', 'Prove that the square of any integer is either a multiple of 3 or one more than a multiple of 3',
-                 scheme=[['M1', 'cases n = 3k, 3k + 1, 3k + 2'], ['M1', '9k^2, 3(3k^2 + 2k) + 1, 3(3k^2 + 4k + 1) + 1'], ['A1', 'all cases covered with conclusion']])
+                 scheme=[['M1', 'cases n = 3k, 3k + 1, 3k + 2'], ['M1', '(3k)^2 = 3(3k^2), (3k + 1)^2 = 3(3k^2 + 2k) + 1, (3k + 2)^2 = 3(3k^2 + 4k + 1) + 1'], ['A1', 'every integer is one of these, so n^2 is a multiple of 3 or one more than a multiple of 3']])
     if m == 4:
         return Q(T, 'Proof by exhaustion', 'hard', 'Prove that the square of any odd integer is one more than a multiple of 8',
                  scheme=[['B1', 'odd n = 2k + 1'], ['M1', 'n^2 = 4k(k + 1) + 1'], ['M1', 'k(k + 1) is even'], ['A1', 'so 4k(k + 1) is a multiple of 8, conclusion']], expl='The product of consecutive integers is even.')
     return Q(T, 'Proof by exhaustion', 'exam', 'Prove that n^5 - n is a multiple of 5 for all integers n',
-             scheme=[['M1', 'considers n = 5k, 5k + 1, 5k + 2, 5k + 3, 5k + 4, or factorises n(n - 1)(n + 1)(n^2 + 1)'], ['M1', 'shows each case is a multiple of 5'], ['M1', 'e.g. n = 5k + 2: n^2 + 1 = 25k^2 + 20k + 5'], ['A1', 'all cases complete with conclusion']])
+             scheme=[['M1', 'considers n = 5k, 5k + 1, 5k + 2, 5k + 3, 5k + 4, or factorises n(n - 1)(n + 1)(n^2 + 1)'], ['M1', 'n = 5k, 5k + 1, 5k + 4: n, n - 1 or n + 1 is a multiple of 5'], ['M1', 'n = 5k + 2: n^2 + 1 = 25k^2 + 20k + 5; n = 5k + 3: n^2 + 1 = 25k^2 + 30k + 10'], ['A1', 'a factor is a multiple of 5 in every case, so n^5 - n is a multiple of 5']])
 
 def register(B):
     for f, c in [(proof_consec, 4), (proof_exhaust, 8), (proof_counter, 8), (proof_contra, 7), (proof_ineq, 6), (proof_odd, 4), (proof_sq3, 3)]:

@@ -63,8 +63,8 @@ def product_stat_exp(rng):
     pts = ['(%d, %s)' % (r, F(simplify(f.subs(x, r)))) for r in (r1, r2)]
     nat = ['maximum' if diff(f, x, 2).subs(x, r) < 0 else 'minimum' for r in (r1, r2)]
     return Q(D3, 'Product rule', 'hard', 'The curve C has equation y = (%s)e^x.' % F(x ** 2 + p_ * x + q_), parts=[
-        ('Show that dy/dx = (%s)e^x' % F(expand((x - r1) * (x - r2))), [['M1', 'product rule with u = %s, v = e^x' % F(x ** 2 + p_ * x + q_)], ['A1', 'e^x(%s) + e^x(%s)' % (F(2 * x + p_), F(x ** 2 + p_ * x + q_))], ['A1', 'collects to the given answer']]),
-        ('Find the exact coordinates of the stationary points of C and determine their nature.', [['M1', 'e^x > 0 so %s = 0' % F(expand((x - r1) * (x - r2)))], ['A1', ' and '.join(pts)], ['M1', 'second derivative or sign of dy/dx either side'], ['A1', '%s is a %s, %s is a %s' % (pts[0], nat[0], pts[1], nat[1])]])],
+        ('Show that dy/dx = (%s)e^x' % F(expand((x - r1) * (x - r2))), [['M1', 'product rule with u = %s, v = e^x: (%s)e^x + (%s)e^x' % (F(x ** 2 + p_ * x + q_), F(2 * x + p_), F(x ** 2 + p_ * x + q_))], ['A1', 'e^x(%s) correct and collected' % F(expand(x ** 2 + p_ * x + q_ + 2 * x + p_))], ['A1', '= (%s)e^x, cso (factorises the quadratic)' % F(expand((x - r1) * (x - r2)))]]),
+        ('Find the exact coordinates of the stationary points of C and determine their nature.', [['M1', 'e^x > 0 so %s = 0' % F(expand((x - r1) * (x - r2)))], ['A1', ' and '.join(pts)], ['M1', 'd^2y/dx^2 = (%s)e^x, sign found at x = %d and x = %d (or sign of dy/dx either side)' % (F(expand(simplify(diff(f, x, 2) / exp(x)))), r1, r2)], ['A1', '%s is a %s, %s is a %s' % (pts[0], nat[0], pts[1], nat[1])]])],
         expl='e^x is never zero, so only the quadratic factor can be zero.')
 
 @rated(1550)
@@ -77,8 +77,8 @@ def quotient_trig(rng):
     g = nsimplify(radsimp(simplify(d.subs(x, X))))
     if g == 0: return None
     return Q(D3, 'Quotient rule', 'standard', 'f(x) = %s' % F(f), parts=[
-        ('Show that f\'(x) = %s(%s)/(%s)^2' % ('' if a == 1 else a, F(b * cos(x) + 1), F(b + cos(x))), [['M1', 'quotient rule'], ['A1', 'numerator %s' % F(expand(a * cos(x) * (b + cos(x)) + a * sin(x) ** 2))], ['A1', 'uses sin^2 x + cos^2 x = 1 to reach the result']]),
-        ('Find the exact value of f\'(%s).' % F(X), [['M1', 'substitutes exact values'], ['A1', F(g)]])],
+        ('Show that f\'(x) = %s(%s)/(%s)^2' % ('' if a == 1 else a, F(b * cos(x) + 1), F(b + cos(x))), [['M1', 'quotient rule: ((%s)(%s) - (%s)(-sin x))/(%s)^2' % (F(b + cos(x)), F(a * cos(x)), F(a * sin(x)), F(b + cos(x)))], ['A1', 'numerator %s' % F(expand(a * cos(x) * (b + cos(x)) + a * sin(x) ** 2))], ['A1', 'uses sin^2 x + cos^2 x = 1: %s(%s), cso' % ('' if a == 1 else a, F(b * cos(x) + 1))]]),
+        ('Find the exact value of f\'(%s).' % F(X), [['M1', 'cos(%s) = %s, so f\'(%s) = %s(%s)/(%s)^2' % (F(X), F(cos(X)), F(X), '' if a == 1 else a, F(b * cos(X) + 1), F(b + cos(X)))], ['A1', F(g) + ' oe']])],
         expl='Use sin^2 x + cos^2 x = 1 to tidy the numerator.')
 
 @rated(1500)
@@ -89,8 +89,9 @@ def chain_exp_trig(rng):
     elif kind == 'ecos': f = a * exp(cos(k * x)); X = pi / (2 * k)
     else: f = log(a + cos(k * x)); X = pi / (2 * k)
     g = simplify(diff(f, x).subs(x, X)); Y = simplify(f.subs(x, X))
+    inner = {'esin': sin(k * x), 'ecos': cos(k * x), 'lncos': a + cos(k * x)}[kind]
     return Q(D3, 'Chain rule', 'standard', 'The curve C has equation y = %s.\nFind an equation of the tangent to C at the point where x = %s.' % (F(f), F(X)),
-             scheme=[['M1', 'chain rule'], ['A1', 'dy/dx = ' + F(diff(f, x))], ['M1', 'gradient %s at the point (%s, %s)' % (F(g), F(X), F(Y))], ['A1', line(g, X, Y)]])
+             scheme=[['M1', 'chain rule: d/dx(%s) = %s, used as a factor' % (F(inner), F(diff(inner, x)))], ['A1', 'dy/dx = ' + F(diff(f, x))], ['M1', 'gradient %s at the point (%s, %s)' % (F(g), F(X), F(Y))], ['A1', line(g, X, Y)]])
 
 @rated(1700)
 def product_normal(rng):
@@ -100,7 +101,7 @@ def product_normal(rng):
     mt = {1: '-x/2', 2: '-x/(3e)', 3: '-x/(4e^2)'}[n_]; ct = {1: '3e/2', 2: 'e^2 + 1/3', 3: 'e^3 + 1/(4e)'}[n_]
     assert abs(N(Y - m * X) - N(sympify(ct.replace('e', 'E').replace('^', '**').replace('3E', '3*E').replace('(4E', '(4*E').replace('(3E', '(3*E')))) < 1e-9
     return Q(D3, 'Product rule', 'hard', 'The curve C has equation y = %s, x > 0.\nThe point P on C has x-coordinate e.\nFind an equation of the normal to C at P, giving your answer in the form y = mx + c, where m and c are exact.' % F(f),
-             scheme=[['M1', 'product rule'], ['A1', 'dy/dx = ' + F(expand(diff(f, x)))], ['B1', 'P = (e, %s)' % F(Y)], ['M1', 'gradient of tangent %s, so normal gradient -1/(%s)' % (F(g), F(g))], ['A1', 'y = %s + %s' % (mt, ct)]],
+             scheme=[['M1', 'product rule: %s ln x + %s(1/x)' % (F(diff(x ** n_, x)), F(x ** n_))], ['A1', 'dy/dx = ' + F(expand(diff(f, x)))], ['B1', 'P = (e, %s)' % F(Y)], ['M1', 'gradient of tangent %s, so normal gradient -1/(%s)' % (F(g), F(g))], ['A1', 'y = %s + %s' % (mt, ct)]],
              expl='ln e = 1, and the normal gradient is -1 over the tangent gradient.')
 
 @rated(1750)
@@ -111,7 +112,7 @@ def quotient_decreasing(rng):
     f = (x ** 2 + a) / (x - b)
     if not same(diff(f, x), (x - r1) * (x - r2) / (x - b) ** 2, pts=(b + 0.3, b - 1.7, b + 2.9)): return None
     return Q(D3, 'Quotient rule', 'exam', 'f(x) = %s, x != %d' % (F(f), b), parts=[
-        ('Show that f\'(x) = (%s)/(%s)^2' % (F(expand((x - r1) * (x - r2))), F(x - b)), [['M1', 'quotient rule'], ['A1', '(2x(%s) - (%s))/(%s)^2' % (F(x - b), F(x ** 2 + a), F(x - b))], ['A1', 'simplifies to the result']]),
+        ('Show that f\'(x) = (%s)/(%s)^2' % (F(expand((x - r1) * (x - r2))), F(x - b)), [['M1', 'quotient rule: ((%s)(2x) - (%s)(1))/(%s)^2' % (F(x - b), F(x ** 2 + a), F(x - b))], ['A1', '(2x(%s) - (%s))/(%s)^2' % (F(x - b), F(x ** 2 + a), F(x - b))], ['A1', 'numerator %s - (%s) = %s, cso' % (F(expand(2 * x * (x - b))), F(x ** 2 + a), F(expand((x - r1) * (x - r2))))]]),
         ('Find the set of values of x for which f is decreasing.', [['M1', 'f\'(x) < 0: (%s) < 0, with (%s)^2 > 0' % (F(expand((x - r1) * (x - r2))), F(x - b))], ['A1', '%d < x < %d'% (r1, r2)], ['A1', 'excluding x = %d: {x: %d < x < %d} u {x: %d < x < %d}' % (b, r1, b, b, r2)]])],
         expl='The denominator is squared so it never changes the sign, but f is not defined at x = %d.' % b)
 
@@ -128,22 +129,32 @@ def chain_param_rate(rng):
 LNSEC = [(log(sec(x) + tan(x)), sec(x), 'ln(sec x + tan x)', 'sec x'), (log(csc(x) - cot(x)), csc(x), 'ln(cosec x - cot x)', 'cosec x'),
          (log(tan(x / 2)), csc(x), 'ln(tan(x/2))', 'cosec x'), (log(sec(x)), tan(x), 'ln(sec x)', 'tan x'),
          (tan(x) - x, tan(x) ** 2, 'tan x - x', 'tan^2 x'), (sec(x) ** 2, 2 * sec(x) ** 2 * tan(x), 'sec^2 x', '2 sec^2 x tan x')]
+PROVE_STEPS = {  # chain rule on the outside, the derivatives inside, then the tidy-up step
+    'ln(sec x + tan x)': ('chain rule: (d/dx(sec x + tan x))/(sec x + tan x)', 'd/dx sec x = sec x tan x, d/dx tan x = sec^2 x: (sec x tan x + sec^2 x)/(sec x + tan x)', 'factorises the numerator: sec x(tan x + sec x)/(sec x + tan x)'),
+    'ln(cosec x - cot x)': ('chain rule: (d/dx(cosec x - cot x))/(cosec x - cot x)', 'd/dx cosec x = -cosec x cot x, d/dx cot x = -cosec^2 x: (cosec^2 x - cosec x cot x)/(cosec x - cot x)', 'factorises the numerator: cosec x(cosec x - cot x)/(cosec x - cot x)'),
+    'ln(tan(x/2))': ('chain rule: (d/dx tan(x/2))/tan(x/2)', 'd/dx tan(x/2) = (1/2) sec^2(x/2): (1/2) sec^2(x/2)/tan(x/2)', '= 1/(2 sin(x/2) cos(x/2)) = 1/sin x, using sin 2A = 2 sin A cos A'),
+    'ln(sec x)': ('chain rule: (d/dx sec x)/sec x', 'd/dx sec x = sec x tan x: (sec x tan x)/sec x', 'cancels sec x'),
+    'tan x - x': ('differentiates each term: d/dx tan x - d/dx x', 'd/dx tan x = sec^2 x: sec^2 x - 1', 'uses 1 + tan^2 x = sec^2 x'),
+    'sec^2 x': ('chain rule on (sec x)^2: 2 sec x x d/dx(sec x)', 'd/dx sec x = sec x tan x: 2 sec x(sec x tan x)', 'collects: 2 sec^2 x tan x'),
+}
+
 @rated(1850)
 def prove_deriv(rng):
     f, d, ft, dt = rng.choice(LNSEC)
     assert same(diff(f, x), d, pts=(0.4, 0.9, 1.2))
+    s1, s2, s3 = PROVE_STEPS[ft]
     return Q(D3, 'Mixed and proving', 'exam', 'Given that 0 < x < pi/2, show that\nd/dx(%s) = %s' % (ft, dt),
-             scheme=[['M1', 'chain rule on the outer function'], ['M1', 'correct derivatives of the trig functions inside'], ['M1', 'factorises or uses an identity'], ['A1', 'reaches %s with no errors' % dt]],
+             scheme=[['M1', s1], ['M1', s2], ['M1', s3], ['A1', '= %s, cso (no errors seen)' % dt]],
              expl='Differentiate the inside, then look for a common factor or a Pythagorean identity.')
 
 @rated(1850)
 def lnx_over_xn(rng):
     n_ = rng.choice([1, 2, 3, Rational(1, 2)])
     f = log(x) / x ** n_
-    xs = exp(1 / n_); ys = simplify(f.subs(x, xs))
+    xs = exp(1 / Rational(n_)); ys = simplify(f.subs(x, xs))  # Rational: 1 / 2 would be the float 0.5
     return Q(D3, 'Quotient rule', 'exam', 'The curve C has equation y = %s, x > 0.' % F(f), parts=[
-        ('Find dy/dx, simplifying your answer.', [['M1', 'quotient or product rule'], ['A1', 'dy/dx = ' + F(factor(simplify(diff(f, x))))]]),
-        ('Find the exact coordinates of the stationary point of C and show that it is a maximum.', [['M1', '1 - %s ln x = 0' % ('' if n_ == 1 else F(n_))], ['A1', '(%s, %s)' % (F(xs), F(ys))], ['M1', 'second derivative or gradient either side'], ['A1', 'shown to be a maximum']])])
+        ('Find dy/dx, simplifying your answer.', [['M1', 'quotient rule: (%s(1/x) - %sln x)/%s' % (F(x ** n_), '' if diff(x ** n_, x) == 1 else F(diff(x ** n_, x)) + ' ', F(x ** (2 * n_)))], ['A1', 'dy/dx = ' + F(factor(simplify(diff(f, x)))) + ' oe']]),
+        ('Find the exact coordinates of the stationary point of C and show that it is a maximum.', [['M1', '1 - %sln x = 0' % ('' if n_ == 1 else F(n_) + ' ')], ['A1', '(%s, %s)' % (F(xs), F(ys))], ['M1', 'd^2y/dx^2 = %s at x = %s (or the sign of dy/dx either side)' % (F(simplify(diff(f, x, 2).subs(x, xs))), F(xs))], ['A1', 'd^2y/dx^2 < 0, so a maximum']])])
 
 @rated(2100)
 def e_pi(rng):
@@ -162,7 +173,7 @@ def imp_basic(rng):
     K = G.subs({x: X, y: Y}); dy = -diff(G, x) / diff(G, y)
     if diff(G, y).subs({x: X, y: Y}) == 0: return None
     return Q(D4, 'Implicit differentiation', 'standard', 'A curve has equation %s = %s.\nFind the gradient of the curve at the point (%d, %d).' % (F(G), F(K), X, Y),
-             scheme=[['M1', 'differentiates implicitly: %s + (%s) dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['A1', 'product rule on xy correct'], ['M1', 'substitutes (%d, %d)' % (X, Y)], ['A1', F(dy.subs({x: X, y: Y}))]])
+             scheme=[['M1', 'differentiates implicitly: %s + (%s) dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['A1', 'd/dx(xy) = y + x dy/dx, and every term correct'], ['M1', 'substitutes (%d, %d): %s + (%s) dy/dx = 0' % (X, Y, F(diff(G, x).subs({x: X, y: Y})), F(diff(G, y).subs({x: X, y: Y})))], ['A1', 'dy/dx = ' + F(dy.subs({x: X, y: Y}))]])
 
 @rated(1750)
 def imp_exp(rng):
@@ -171,7 +182,7 @@ def imp_exp(rng):
     Y = 0
     dy = -diff(G, x) / diff(G, y); g = dy.subs({x: X, y: Y})
     return Q(D4, 'Implicit differentiation', 'hard', 'The curve C has equation %s = %d.\nThe point P(%d, 0) lies on C.' % (F(G), K, X), parts=[
-        ('Find dy/dx in terms of x and y.', [['M1', 'd/dx(x e^y) = e^y + x e^y dy/dx'], ['A1', 'all terms correct'], ['A1', 'dy/dx = ' + F(simplify(dy))]]),
+        ('Find dy/dx in terms of x and y.', [['M1', 'd/dx(x e^y) = e^y + x e^y dy/dx'], ['A1', 'e^y + x e^y dy/dx + %s dy/dx = 0' % ('' if b == 1 else b)], ['A1', 'dy/dx = ' + F(simplify(dy))]]),
         ('Find an equation of the normal to C at P, in the form ax + by + c = 0 where a, b and c are integers.', [['M1', 'gradient of tangent %s, normal %s' % (F(g), F(-1 / g))], ['A1', abc(-1 / g, X, Y)]])])
 
 @rated(1700)
@@ -184,7 +195,7 @@ def imp_trig(rng):
     if simplify(diff(G, y).subs({x: X, y: Y})) == 0: return None
     g = nsimplify(radsimp(simplify(dy.subs({x: X, y: Y}))))
     return Q(D4, 'Implicit differentiation', 'hard', 'A curve has equation\n%s = %s\nFind the exact gradient of the curve at the point (%s, %s).' % (F(G), F(K), F(X), F(Y)),
-             scheme=[['M1', 'differentiates the trig terms implicitly'], ['A1', '%s + (%s)dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['M1', 'substitutes the point'], ['A1', F(g)]])
+             scheme=[['M1', 'd/dx(cos 2y) = -2 sin 2y dy/dx' if G.has(cos(2 * y)) else 'product rule: d/dx(sin x cos y) = cos x cos y - sin x sin y dy/dx'], ['A1', '%s + (%s)dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['M1', 'substitutes x = %s, y = %s: %s + (%s)dy/dx = 0' % (F(X), F(Y), F(nsimplify(simplify(diff(G, x).subs({x: X, y: Y})))), F(nsimplify(simplify(diff(G, y).subs({x: X, y: Y})))))], ['A1', 'dy/dx = ' + F(g) + ' oe']])
 
 @rated(1800)
 def imp_normal_triangle(rng):
@@ -196,7 +207,7 @@ def imp_normal_triangle(rng):
     if xi <= 0 or yi <= 0 or a == 2: return None
     area = Rational(1, 2) * xi * yi
     return Q(D4, 'Implicit differentiation', 'exam', 'The curve C has equation %s = %d.\nThe tangent to C at the point P(%d, %d) meets the x-axis at A and the y-axis at B.\nFind the exact area of triangle OAB, where O is the origin.' % (F(G), K, X, Y),
-             scheme=[['M1', 'implicit differentiation'], ['A1', 'dy/dx = ' + F(factor(dy))], ['A1', 'gradient at P = %s' % F(g)], ['M1', 'tangent: ' + line(m, X, Y)], ['A1', 'A(%s, 0), B(0, %s)' % (F(xi), F(yi))], ['A1', 'area = ' + F(area)]])
+             scheme=[['M1', 'implicit differentiation: %s + (%s) dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['A1', 'dy/dx = ' + F(factor(dy))], ['A1', 'gradient at P = %s' % F(g)], ['M1', 'tangent: ' + line(m, X, Y)], ['A1', 'A(%s, 0), B(0, %s)' % (F(xi), F(yi))], ['A1', 'area = ' + F(area)]])
 
 @rated(1850)
 def imp_vertical(rng):
@@ -208,7 +219,7 @@ def imp_vertical(rng):
     sols = [s_ for s_ in sols if s_[x].is_real]
     if len(sols) != 2 or K <= 0: return None
     return Q(D4, 'Implicit differentiation', 'exam', 'The curve C has equation %s = %s.\nFind the coordinates of the points on C where the tangent is parallel to the y-axis.' % (F(G), F(K)),
-             scheme=[['M1', 'implicit differentiation'], ['A1', 'dy/dx = ' + F(factor(-diff(G, x) / diff(G, y)))], ['M1', 'tangent vertical: denominator %s = 0' % F(diff(G, y))], ['M1', 'substitutes x = %s into C' % F(-2 * y / a)], ['A1', ' and '.join('(%s, %s)' % (F(s_[x]), F(s_[y])) for s_ in sols)]],
+             scheme=[['M1', 'implicit differentiation: %s + (%s) dy/dx = 0' % (F(diff(G, x)), F(diff(G, y)))], ['A1', 'dy/dx = ' + F(factor(-diff(G, x) / diff(G, y)))], ['M1', 'tangent vertical: denominator %s = 0' % F(diff(G, y))], ['M1', 'substitutes x = %s into C' % F(-2 * y / a)], ['A1', ' and '.join('(%s, %s)' % (F(s_[x]), F(s_[y])) for s_ in sols)]],
              expl='A tangent parallel to the y-axis means dx/dy = 0, so the denominator of dy/dx is zero.')
 
 @rated(1950)
@@ -220,11 +231,11 @@ def imp_xx(rng):
             ('Find the exact coordinates of the stationary point of the curve y = x^x.', [['M1', 'ln x = -1'], ['A1', 'x = 1/e'], ['A1', 'y = (1/e)^(1/e) = e^(-1/e)']])])
     if kind == 'x1x':
         return Q(D4, 'Implicit differentiation', 'exam', 'y = x^(1/x), x > 0', parts=[
-            ('Show that dy/dx = x^(1/x)(1 - ln x)/x^2.', [['M1', 'ln y = (ln x)/x'], ['M1', 'differentiates both sides, quotient rule on the right'], ['A1', 'result']]),
+            ('Show that dy/dx = x^(1/x)(1 - ln x)/x^2.', [['M1', 'ln y = (ln x)/x'], ['M1', 'differentiates both sides: (1/y) dy/dx = (x(1/x) - ln x)/x^2'], ['A1', 'dy/dx = y(1 - ln x)/x^2 = x^(1/x)(1 - ln x)/x^2, cso']]),
             ('Hence find the exact coordinates of the stationary point and state its nature.', [['M1', '1 - ln x = 0'], ['A1', '(e, e^(1/e))'], ['A1', 'maximum, from the sign of dy/dx either side']])])
     a = R(rng, 2, 5)
     return Q(D4, 'Implicit differentiation', 'exam', 'y = %d^x' % a, parts=[
-        ('Show that dy/dx = %d^x ln %d.' % (a, a), [['M1', 'ln y = x ln %d' % a], ['M1', '(1/y) dy/dx = ln %d' % a], ['A1', 'result']]),
+        ('Show that dy/dx = %d^x ln %d.' % (a, a), [['M1', 'ln y = x ln %d' % a], ['M1', '(1/y) dy/dx = ln %d' % a], ['A1', 'dy/dx = y ln %d = %d^x ln %d, cso' % (a, a, a)]]),
         ('Find the exact value of x at which the gradient of the curve y = %d^x is 1.' % a, [['M1', '%d^x ln %d = 1' % (a, a)], ['M1', 'x ln %d = -ln(ln %d)' % (a, a)], ['A1', 'x = -ln(ln %d)/ln %d' % (a, a)]])])
 
 @rated(2000)
@@ -236,8 +247,8 @@ def imp_second(rng):
     target = -Integer(a) * c / (b ** 2 * y ** 3)
     if simplify(ypp.subs(x, sqrt((c - b * y ** 2) / a)) - target) != 0: return None
     return Q(D4, 'Implicit differentiation', 'exam', 'The curve C has equation %s = %d.' % (F(G), c), parts=[
-        ('Find dy/dx in terms of x and y.', [['M1', 'implicit differentiation'], ['A1', 'dy/dx = ' + F(yp)]]),
-        ('Show that d^2y/dx^2 = %s' % F(target), [['M1', 'quotient rule on dy/dx, with dy/dx inside'], ['M1', 'substitutes dy/dx'], ['M1', 'uses %s = %d' % (F(G), c)], ['A1', 'result']])],
+        ('Find dy/dx in terms of x and y.', [['M1', 'implicit differentiation: %s + %s dy/dx = 0' % (F(2 * a * x), F(2 * b * y))], ['A1', 'dy/dx = ' + F(yp)]]),
+        ('Show that d^2y/dx^2 = %s' % F(target), [['M1', 'quotient rule on dy/dx: d^2y/dx^2 = %s(y - x dy/dx)/y^2' % F(Rational(-a, b))], ['M1', 'substitutes dy/dx = %s: %s(%s)/(%s)' % (F(yp), F(-a), F(b * y ** 2 + a * x ** 2), F(b ** 2 * y ** 3))], ['M1', 'uses %s = %d' % (F(G), c)], ['A1', 'd^2y/dx^2 = %s, cso' % F(target)]])],
         expl='Differentiate dy/dx again with the quotient rule, put dy/dx back in, then use the equation of the curve.')
 
 # ---------- 1.4.0 Binomial expansion (Year 1) ----------
@@ -249,7 +260,7 @@ def bin_equal_coeff(rng):
     # coefficients of x^r and x^(r+1) in (1 + kx)^n equal: C(n,r) = C(n,r+1) k -> k = C(n,r)/C(n,r+1)
     k_ = Rational(binomial(n_, r_), binomial(n_, r_ + 1))
     return Q(B0, 'Finding unknowns', 'hard', 'In the binomial expansion of (1 + kx)^%d, where k is a non-zero constant, the coefficients of x^%d and x^%d are equal.\nFind the value of k.' % (n_, r_, r_ + 1) if r_ > 1 else 'In the binomial expansion of (1 + kx)^%d, where k is a non-zero constant, the coefficients of x and x^2 are equal.\nFind the value of k.' % n_,
-             scheme=[['M1', 'coefficient of x^%d: %d k^%d' % (r_, binomial(n_, r_), r_)], ['M1', 'coefficient of x^%d: %d k^%d' % (r_ + 1, binomial(n_, r_ + 1), r_ + 1)], ['M1', 'equates and divides by k^%d' % r_], ['A1', 'k = ' + F(k_)]])
+             scheme=[['M1', 'coefficient of x^%d: %d k^%d' % (r_, binomial(n_, r_), r_)], ['M1', 'coefficient of x^%d: %d k^%d' % (r_ + 1, binomial(n_, r_ + 1), r_ + 1)], ['M1', '%d k^%d = %d k^%d, so k = %d/%d' % (binomial(n_, r_), r_, binomial(n_, r_ + 1), r_ + 1, binomial(n_, r_), binomial(n_, r_ + 1))], ['A1', 'k = ' + F(k_)]])
 
 @rated(1750)
 def bin_find_n_a(rng):
@@ -292,7 +303,7 @@ def bin_conjugate(rng):
     w = expand((a + sqrt(b)) ** n_)
     return Q(B0, 'Expansions and coefficients', 'exam', NC + 'Expand and simplify (%d + sqrt(%d))^%d + (%d - sqrt(%d))^%d, giving your answer as an integer.\nHence, or otherwise, explain why (%d + sqrt(%d))^%d is a little less than %s.' % (a, b, n_, a, b, n_, a, b, n_, F(v)) if a - sqrt(b) > 0 and a - sqrt(b) < 1 else
              NC + 'Show that (%d + sqrt(%d))^%d + (%d - sqrt(%d))^%d is an integer, and find its value.' % (a, b, n_, a, b, n_),
-             scheme=[['M1', 'binomial expansion of (%d + sqrt(%d))^%d' % (a, b, n_)], ['M1', 'odd powers of sqrt(%d) cancel in the sum' % b], ['A1', '(%d + sqrt(%d))^%d = %s' % (a, b, n_, F(w))], ['A1', F(v)]] + ([['B1', '0 < (%d - sqrt(%d))^%d < 1, so (%d + sqrt(%d))^%d is %s minus a small positive number' % (a, b, n_, a, b, n_, F(v))]] if 0 < a - sqrt(b) < 1 else []),
+             scheme=[['M1', '(%d + sqrt(%d))^%d = %s' % (a, b, n_, ' + '.join('%dC%d (%d)^%d (sqrt(%d))^%d' % (n_, r, a, n_ - r, b, r) for r in range(3)) + ' + ...')], ['M1', 'odd powers of sqrt(%d) cancel in the sum, even powers double' % b], ['A1', '(%d + sqrt(%d))^%d = %s' % (a, b, n_, F(w))], ['A1', F(v)]] + ([['B1', '0 < (%d - sqrt(%d))^%d < 1, so (%d + sqrt(%d))^%d is %s minus a small positive number' % (a, b, n_, a, b, n_, F(v))]] if 0 < a - sqrt(b) < 1 else []),
              expl='The terms with odd powers of the surd have opposite signs and cancel.')
 
 # ---------- 1.4.6 Binomial expansion, rational n ----------
@@ -304,7 +315,7 @@ def br_neg_valid(rng):
     a = rng.choice([1, 2, 3, 4]); b = R(rng, 1, 5) * rng.choice([1, -1]); n_ = rng.choice([-1, -2, -3])
     f = (a + b * x) ** n_; s = ser(f, 4)
     return Q(B6, 'Validity', 'standard', 'Find the binomial expansion of\n%s\nin ascending powers of x, up to and including the term in x^3, and state the range of values of x for which the expansion is valid.' % F(f),
-             scheme=([['M1', 'takes out %d^(%d): %s(1 %s)^(%d)' % (a, n_, F(Rational(a) ** n_), tm(Rational(b, a), 'x'), n_)]] if a > 1 else []) + [['M1', 'uses the expansion with n = %d' % n_], ['A1', 'two terms correct'], ['A1', F(s, asc=True)], ['B1', '|x| < ' + F(Rational(a, abs(b)))]])
+             scheme=([['M1', 'takes out %d^(%d): %s(%s)^(%d)' % (a, n_, F(Rational(a) ** n_), F(1 + Rational(b, a) * x, asc=True), n_)]] if a > 1 else []) + [['M1', '1 + (%d)(%s) + (%d)(%d)/2!(%s)^2 + (%d)(%d)(%d)/3!(%s)^3' % (n_, F(Rational(b, a) * x), n_, n_ - 1, F(Rational(b, a) * x), n_, n_ - 1, n_ - 2, F(Rational(b, a) * x))], ['A1', 'two of %s correct' % ', '.join(F(t_) for t_ in sorted(Add.make_args(s), key=lambda t_: degree(t_, x)) if t_.has(x))], ['A1', F(s, asc=True)], ['B1', '|x| < ' + F(Rational(a, abs(b))) + ' (or %s < x < %s)' % (F(-Rational(a, abs(b))), F(Rational(a, abs(b))))]])
 
 @rated(1750)
 def br_sqrt_estimate(rng):
@@ -320,8 +331,8 @@ def br_sqrt_estimate(rng):
     if len(surd) != 1: return None
     root = surd[0]; coef = vv / root
     return Q(B6, 'Approximations', 'exam', 'f(x) = sqrt(1 - %dx)' % k_, parts=[
-        ('Find the binomial expansion of f(x) in ascending powers of x, up to and including the term in x^2.', [['M1', 'n = 1/2 expansion'], ['A1', F(s, asc=True)]]),
-        ('By substituting x = %s into your expansion, find an approximation for %s, giving your answer as a fraction.' % (F(X), F(root)), [['M1', 'sqrt(1 - %s) = sqrt(%s) = %s' % (F(k_ * X), F(v), F(vv))], ['M1', 'substitutes x = %s into the expansion' % F(X)], ['A1', F(root) + ' ~ ' + F(nsimplify(est / coef))]])],
+        ('Find the binomial expansion of f(x) in ascending powers of x, up to and including the term in x^2.', [['M1', bin_line(Rational(1, 2), -k_ * x, 3)], ['A1', F(s, asc=True)]]),
+        ('By substituting x = %s into your expansion, find an approximation for %s, giving your answer as a fraction.' % (F(X), F(root)), [['M1', 'sqrt(1 - %s) = sqrt(%s) = %s' % (F(k_ * X), F(v), F(vv))], ['M1', 'x = %s in the expansion: %s ~ %s, so %s ~ %s' % (F(X), F(vv), F(est), F(root), F(1 / coef) + ' x ' + F(est) if coef != 1 else F(est))], ['A1', F(root) + ' ~ ' + F(nsimplify(est / coef))]])],
         expl='Pick x so that the surd appears, then rearrange.')
 
 @rated(1650)
@@ -329,14 +340,14 @@ def br_product(rng):
     a, b = R(rng, 1, 4), R(rng, 1, 3); n_ = rng.choice([-2, -1, Rational(1, 2), Rational(-1, 2)])
     f = (1 + a * x) * (1 - b * x) ** n_; s = ser(f, 3)
     return Q(B6, 'Expanding with rational n', 'hard', 'Find the first three terms, in ascending powers of x, of the binomial expansion of\n%s' % F(f),
-             scheme=[['M1', 'expands (1 - %sx)^(%s)' % ('' if b == 1 else b, F(n_))], ['A1', F(ser((1 - b * x) ** n_, 3), asc=True)], ['M1', 'multiplies by (%s) and collects terms' % F(1 + a * x)], ['A1', F(s, asc=True)]])
+             scheme=[['M1', '(1 - %sx)^(%s) = %s' % ('' if b == 1 else b, F(n_), bin_line(n_, -b * x, 3))], ['A1', F(ser((1 - b * x) ** n_, 3), asc=True)], ['M1', '(%s)(%s): x^2 terms %s + %s' % (F(1 + a * x, asc=True), F(ser((1 - b * x) ** n_, 3), asc=True), F(ser((1 - b * x) ** n_, 3).coeff(x, 2)), '%d x (%s)' % (a, F(ser((1 - b * x) ** n_, 3).coeff(x, 1))))], ['A1', F(s, asc=True)]])
 
 @rated(1850)
 def br_root_ratio(rng):
     a, b = R(rng, 1, 3), R(rng, 1, 3)
     f = sqrt((1 + a * x) / (1 - b * x)); s = ser(f, 3)
     return Q(B6, 'Expanding with rational n', 'exam', 'Show that the binomial expansion of\nsqrt((%s)/(%s))\nin ascending powers of x, up to and including the term in x^2, is %s, and state the values of x for which it is valid.' % (F(1 + a * x), F(1 - b * x), F(s, asc=True)),
-             scheme=[['M1', 'writes as (%s)^(1/2)(%s)^(-1/2)' % (F(1 + a * x), F(1 - b * x))], ['A1', 'both expansions correct'], ['M1', 'multiplies and collects terms to x^2'], ['A1', 'given answer'], ['B1', '|x| < ' + F(Rational(1, max(a, b)))]])
+             scheme=[['M1', 'writes as (%s)^(1/2)(%s)^(-1/2)' % (F(1 + a * x), F(1 - b * x))], ['A1', '(%s)^(1/2) = %s and (%s)^(-1/2) = %s' % (F(1 + a * x), F(ser(sqrt(1 + a * x), 3), asc=True), F(1 - b * x), F(ser(1 / sqrt(1 - b * x), 3), asc=True))], ['M1', '(%s)(%s), collecting terms up to x^2' % (F(ser(sqrt(1 + a * x), 3), asc=True), F(ser(1 / sqrt(1 - b * x), 3), asc=True))], ['A1', '%s, cso' % F(s, asc=True)], ['B1', '|x| < ' + F(Rational(1, max(a, b)))]])
 
 @rated(1850)
 def br_find_n_a(rng):
@@ -344,7 +355,7 @@ def br_find_n_a(rng):
     n_ = Rational(n_); p = n_ * a; q = n_ * (n_ - 1) * a ** 2 / 2
     if not (Rational(p).is_integer and Rational(q).is_integer): return None
     return Q(B6, 'Finding unknowns', 'exam', 'The binomial expansion of (1 + ax)^n, where a and n are constants and n is not a positive integer, begins\n1 %s %s + ...\nFind the values of a and n.' % (tm(p, 'x'), tm(q, 'x^2')),
-             scheme=[['B1', 'na = %s' % F(p)], ['B1', 'n(n - 1)a^2/2 = %s' % F(q)], ['M1', 'eliminates a'], ['A1', 'n = %s' % F(n_)], ['A1', 'a = %s' % F(a)]])
+             scheme=[['B1', 'na = %s' % F(p)], ['B1', 'n(n - 1)a^2/2 = %s' % F(q)], ['M1', 'eliminates a: a = %s/n, so (n - 1) x %s/(2n) = %s' % (F(p), F(p * p), F(q))], ['A1', 'n = %s' % F(n_)], ['A1', 'a = %s' % F(a)]])
 
 @rated(1800)
 def br_error(rng):
@@ -354,8 +365,8 @@ def br_error(rng):
     est = s.subs(x, X); true = sqrt(a + b * X)
     pe = abs(float(est) - float(true)) / float(true) * 100
     return Q(B6, 'Approximations', 'exam', 'f(x) = sqrt(%s)' % F(a + b * x), parts=[
-        ('Find the binomial expansion of f(x), in ascending powers of x, up to and including the term in x^2.', [['M1', 'takes out %d^(1/2) = %d' % (a, sqrt(a))], ['M1', 'expands (1 %s)^(1/2)' % tm(Rational(b, a), 'x')], ['A1', F(s, asc=True)]]),
-        ('Use your expansion with x = %s to estimate sqrt(%s), and find the percentage error, to 2 significant figures.' % (F(X), F(a + b * X)), [['M1', 'substitutes x = %s' % F(X)], ['A1', 'estimate %s' % ('%.8g' % float(est))], ['A1', 'percentage error %s%%' % num(pe, 2)]])])
+        ('Find the binomial expansion of f(x), in ascending powers of x, up to and including the term in x^2.', [['M1', 'takes out %d^(1/2): %d(1 %s)^(1/2)' % (a, sqrt(a), tm(Rational(b, a), 'x'))], ['M1', '%d(%s)' % (sqrt(a), bin_line(Rational(1, 2), Rational(b, a) * x, 3))], ['A1', F(s, asc=True)]]),
+        ('Use your expansion with x = %s to estimate sqrt(%s), and find the percentage error, to 2 significant figures.' % (F(X), F(a + b * X)), [['M1', 'x = %s: %s' % (F(X), F(est))], ['A1', 'estimate %s = %s' % (F(est), '%.8g' % float(est))], ['M1', '|%s - %s| / %s x 100, where sqrt(%s) = %s' % ('%.8g' % float(est), '%.8g' % float(true), '%.8g' % float(true), F(a + b * X), '%.8g' % float(true))], ['A1', 'percentage error awrt %s%%' % num(pe, 2)]])])
 
 # ---------- 1.4.x Sequences and series ----------
 S1 = '1.4.1 Sequences'; S2 = '1.4.2 Sigma notation'; S3 = '1.4.3 Arithmetic series'; S4 = '1.4.4 Geometric series'; S5 = '1.4.5 Sequences in modelling'
@@ -378,7 +389,7 @@ def seq_limit(rng):
     u = [Integer(u1)]
     for _ in range(3): u.append(a * u[-1] + b)
     return Q(S1, 'Increasing, decreasing and periodic', 'hard', 'A sequence is defined by\nu_1 = %d, u_(n+1) = %s u_n + %d' % (u1, F(a), b), parts=[
-        ('Find u_2, u_3 and u_4.', [['M1', 'uses the formula'], ['A1', ', '.join(F(v) for v in u[1:])]]),
+        ('Find u_2, u_3 and u_4.', [['M1', 'u_2 = %s(%d) + %d' % (F(a), u1, b)], ['A1', 'u_2 = %s, u_3 = %s, u_4 = %s' % tuple(F(v) for v in u[1:])]]),
         ('State whether the sequence is increasing or decreasing.', [['B1', 'increasing' if L > u1 else 'decreasing']]),
         ('The sequence converges to a limit L. Find the value of L.', [['M1', 'L = %s L + %d' % (F(a), b)], ['A1', 'L = ' + F(L)]])])
 
@@ -391,7 +402,7 @@ def seq_period3(rng):
     full, rem = divmod(Nn, 3)
     tot = full * sum(u) + sum(u[:rem])
     return Q(S1, 'Increasing, decreasing and periodic', 'exam', 'A sequence is defined by\nu_1 = %s, u_(n+1) = -1/(u_n + 1)' % F(u1), parts=[
-        ('Find u_2, u_3 and u_4, and describe the sequence.', [['M1', 'uses the formula'], ['A1', 'u_2 = %s, u_3 = %s, u_4 = %s' % (F(u[1]), F(u[2]), F(u1))], ['B1', 'periodic with order 3']]),
+        ('Find u_2, u_3 and u_4, and describe the sequence.', [['M1', 'u_2 = -1/(%s + 1)' % F(u1)], ['A1', 'u_2 = %s, u_3 = %s, u_4 = %s' % (F(u[1]), F(u[2]), F(u1))], ['B1', 'periodic with order 3']]),
         ('Find sum_(r=1)^%d u_r.' % Nn, [['M1', '%d full cycles of sum %s' % (full, F(sum(u)))], ['M1', 'adds the remaining %d term%s' % (rem, '' if rem == 1 else 's') if rem else 'no terms left over'], ['A1', F(tot)]])])
 
 @rated(1650)
@@ -409,7 +420,7 @@ def ap_exceed(rng):
     n_ = 1
     while n_ * (2 * a + (n_ - 1) * d) / 2 <= T_: n_ += 1
     return Q(S3, 'Sum of terms', 'hard', 'An arithmetic series has first term %d and common difference %d.\nFind the least number of terms for which the sum of the series exceeds %d.' % (a, d, T_),
-             scheme=[['M1', 'n/2(%d + %d(n - 1)) > %d' % (2 * a, d, T_)], ['A1', '%s > 0' % F(expand(d * x ** 2 + (2 * a - d) * x - 2 * T_)).replace('x', 'n')], ['M1', 'solves the quadratic, takes the positive root'], ['A1', 'n = %d' % n_]],
+             scheme=[['M1', 'n/2(%d + %d(n - 1)) > %d' % (2 * a, d, T_)], ['A1', '%s > 0' % F(expand(d * x ** 2 + (2 * a - d) * x - 2 * T_)).replace('x', 'n')], ['M1', 'solves %s = 0: n = %s (positive root)' % (F(expand(d * x ** 2 + (2 * a - d) * x - 2 * T_)).replace('x', 'n'), num(max(solve(d * x ** 2 + (2 * a - d) * x - 2 * T_, x), key=lambda v_: float(v_)), 4))], ['A1', 'n = %d' % n_]],
              expl='Round the positive root up, then check.')
 
 @rated(1500)
@@ -445,7 +456,7 @@ def gp_three(rng):
     conv = [(s_, rr) for s_, rr in out if abs(rr) < 1]
     last = ('For the value of k for which the series converges, find the sum to infinity.', [['M1', 'chooses |r| < 1: r = %s' % F(conv[0][1])], ['A1', F(conv[0][0] / (1 - conv[0][1]))]]) if conv else ('Explain why neither series has a sum to infinity.', [['B1', '|r| >= 1 in each case']])
     return Q(S4, 'nth term', 'exam', 'The first three terms of a geometric series are\n%s, %s and %s\nwhere k is a non-zero constant.' % ('k', F(t2).replace('x', 'k'), F(t3)), parts=[
-        ('Show that k satisfies %s = 0 and find the possible values of k.' % F(expand(t2 ** 2 - t1 * t3)), [['M1', '(%s)^2 = k(%s)' % (F(t2), F(t3))], ['A1', 'given equation'], ['A1', 'k = ' + ' or '.join(F(s_) for s_, _ in out)]]),
+        ('Show that k satisfies %s = 0 and find the possible values of k.' % F(expand(t2 ** 2 - t1 * t3)), [['M1', '(%s)^2 = k(%s)' % (F(t2), F(t3))], ['A1', '%s = %s, so %s = 0, cso' % (F(expand(t2 ** 2)), F(expand(t1 * t3)), F(expand(t2 ** 2 - t1 * t3)))], ['A1', 'k = ' + ' or '.join(F(s_) for s_, _ in out)]]),
         last])
 
 @rated(1800)
@@ -466,7 +477,7 @@ def sm_salary(rng):
     Ntot = 10
     A_ = Ntot / 2 * (2 * s0 + (Ntot - 1) * inc); B_ = s0 * ((1 + pct / 100) ** Ntot - 1) / (pct / 100)
     return Q(S5, 'Arithmetic and geometric models', 'exam', 'Two job offers each start with a salary of £%d in year 1.\nOffer A: the salary rises by £%d each year.\nOffer B: the salary rises by %d%% each year.' % (s0, inc, pct), parts=[
-        ('Find the total earned over the first %d years under each offer.' % Ntot, [['M1', 'arithmetic sum for A'], ['A1', 'A: £%s' % format(round(A_), ',')], ['M1', 'geometric sum for B, r = %s' % (1 + pct / 100)], ['A1', 'B: £%s' % format(round(B_), ',')]]),
+        ('Find the total earned over the first %d years under each offer.' % Ntot, [['M1', 'arithmetic sum for A: %d/2(2 x %d + %d x %d)' % (Ntot, s0, Ntot - 1, inc)], ['A1', 'A: £%s' % format(round(A_), ',')], ['M1', 'geometric sum for B: %d(%s^%d - 1)/(%s - 1)' % (s0, 1 + pct / 100, Ntot, 1 + pct / 100)], ['A1', 'B: £%s' % format(round(B_), ',')]]),
         ('Find the first year in which the annual salary under offer B is higher than under offer A.', [['M1', '%d x %s^(n - 1) > %d + %d(n - 1)' % (s0, 1 + pct / 100, s0, inc)], ['A1', 'year %d' % yr]])])
 
 @rated(1900)
@@ -489,7 +500,7 @@ def sub_poly(rng):
     Fi = Rational(c, 2 * (n_ + 1)) * (x ** 2 + a) ** (n_ + 1)
     assert same(diff(Fi, x), f)
     return Q(I4, 'Integration by substitution', 'standard', 'Use the substitution u = %s to find\n\\int %s dx' % (F(x ** 2 + a), F(f)),
-             scheme=[['M1', 'du/dx = 2x so x dx = du/2'], ['A1', '\\int %su^%d du' % ('' if c == 2 else F(Rational(c, 2)) + ' ', n_)], ['M1', 'integrates and substitutes back'], ['A1', F(Fi) + ' + c']])
+             scheme=[['M1', 'du/dx = 2x so x dx = du/2'], ['A1', '\\int %su^%d du' % ('' if c == 2 else F(Rational(c, 2)) + ' ', n_)], ['M1', 'integrates to k u^%d and substitutes u = %s back' % (n_ + 1, F(x ** 2 + a))], ['A1', F(Fi) + ' + c']])
 
 @rated(1600)
 def sub_cubic_def(rng):
@@ -525,7 +536,7 @@ def sub_exp(rng):
     if abs(N(v) - chk) > 1e-8: return None
     if abs(N(v) - N(k_ - 1 - a * log(Rational(k_ + a, 1 + a)))) > 1e-9: return None
     return Q(I4, 'Integration by substitution', 'exam', 'Use the substitution u = e^x + %d to show that\nint_0^(ln %d) e^(2x)/(e^x + %d) dx = %s' % (a, k_, a, vt),
-             scheme=[['M1', 'du = e^x dx, e^x = u - %d' % a], ['A1', '\\int (u - %d)/u du' % a], ['B1', 'limits u = %d and u = %d' % (1 + a, k_ + a)], ['M1', 'u - %sln u' % ('' if a == 1 else '%d ' % a)], ['A1', 'given answer with working']],
+             scheme=[['M1', 'du = e^x dx, e^x = u - %d' % a], ['A1', '\\int (u - %d)/u du' % a], ['B1', 'limits u = %d and u = %d' % (1 + a, k_ + a)], ['M1', 'u - %sln u' % ('' if a == 1 else '%d ' % a)], ['A1', '(%d - %s) - (%d - %s) = %s, cso' % (k_ + a, ('' if a == 1 else '%d ' % a) + 'ln %d' % (k_ + a), 1 + a, ('' if a == 1 else '%d ' % a) + 'ln %d' % (1 + a), vt)]],
              expl='Write e^(2x) as e^x times e^x, and use e^x = u - %d.' % a)
 
 @rated(1700)
@@ -546,7 +557,7 @@ def sub_root_frac(rng):
     chk = N(integrate(1 / (1 + sqrt(x)), (x, a * a, b * b)))
     if abs(N(v) - chk) > 1e-8: return None
     return Q(I4, 'Integration by substitution', 'exam', 'Use the substitution u = 1 + sqrt(x) to show that\nint_%d^%d 1/(1 + sqrt(x)) dx = %s' % (a * a, b * b, vt),
-             scheme=[['M1', 'x = (u - 1)^2, dx = 2(u - 1) du'], ['A1', '\\int 2(u - 1)/u du'], ['B1', 'limits %d and %d' % (1 + a, 1 + b)], ['M1', '2u - 2 ln u'], ['A1', 'given answer']])
+             scheme=[['M1', 'x = (u - 1)^2, dx = 2(u - 1) du'], ['A1', '\\int 2(u - 1)/u du'], ['B1', 'limits %d and %d' % (1 + a, 1 + b)], ['M1', '[2u - 2 ln u] from %d to %d' % (1 + a, 1 + b)], ['A1', '(%d - 2 ln %d) - (%d - 2 ln %d) = %s, cso' % (2 + 2 * b, 1 + b, 2 + 2 * a, 1 + a, vt)]])
 
 @rated(2050)
 def sub_sine(rng):
@@ -564,7 +575,7 @@ def sub_tan_sec(rng):
     n_ = R(rng, 2, 5); top = rng.choice([pi / 3, pi / 4])
     v = nsimplify(radsimp(simplify(integrate(tan(x) * sec(x) ** n_, (x, 0, top)))))
     return Q(I4, 'Integration by substitution', 'hard', NC + 'Use the substitution u = sec x to find the exact value of\nint_0^(%s) tan x sec^%d x dx' % (F(top), n_),
-             scheme=[['M1', 'du = sec x tan x dx'], ['A1', '\\int u^%d du' % (n_ - 1)], ['B1', 'limits 1 and %s' % F(sec(top))], ['A1', F(v)]])
+             scheme=[['M1', 'du = sec x tan x dx, so tan x sec^%d x dx = sec^%d x du = u^%d du' % (n_, n_ - 1, n_ - 1)], ['B1', 'limits u = 1 and u = %s' % F(sec(top))], ['M1', '[u^%d/%d] from 1 to %s' % (n_, n_, F(sec(top)))], ['A1', F(v)]])
 
 TEMPLATES = [(chain_tangent, 5), (chain_root_grad, 5), (product_stat_exp, 6), (quotient_trig, 5), (chain_exp_trig, 5), (product_normal, 3), (quotient_decreasing, 6), (chain_param_rate, 5), (prove_deriv, 6), (lnx_over_xn, 4), (e_pi, 1),
              (imp_basic, 6), (imp_exp, 5), (imp_trig, 5), (imp_normal_triangle, 5), (imp_vertical, 4), (imp_xx, 3), (imp_second, 5),
