@@ -35,7 +35,8 @@
   const unwrap = (s) => (s[0] === '(' && close(s, 0) === s.length - 1 ? s.slice(1, -1) : s);
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
   // a limit: 0, -1, 2pi, π/2, ln 2, e^2
-  const LIM = '((?:ln )?[^\\s]{1,12}?)';
+  // a limit: ln(2), sqrt(2) and e^(2) keep their bracket, then a short word like 3, pi/4, ln 2
+  const LIM = '((?:ln )?(?:[^\\s()]{0,8}\\([^\\s()]{1,8}\\)|[^\\s]{1,12}?))';
   const INT_WORDS = new RegExp(`(?:\\bthe )?\\b[Ii]ntegral from ${LIM} to ${LIM} of `, 'g');
   const SUM_WORDS = new RegExp(`(?:\\bthe )?\\b[Ss]um from ([a-z] ?= ?[^\\s]{1,6}) to ([^\\s]{1,8}) of `, 'g');
   // int_0^1, \int_0^(pi/2), ∫_{1}^{4}, sum_(r=1)^n

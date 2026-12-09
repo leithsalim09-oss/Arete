@@ -51,7 +51,9 @@ marks in a badge. Text like that is removed on import, and hidden when older que
 ## Mark scheme lines
 
 Each line is `["M1", "text"]`. Keep the text short and in the same plain maths as the question, for example
-`["M1", "C(7,3)(-2)^3"]`, `["A1", "-280"]`, `["M1", "3 x (x^3 term) + 1 x (x^2 term)"]`.
+`["M1", "C(7,3)(-2)^3"]`, `["A1", "-280"]`, `["M1", "x^2 terms: 3 x 84 + 1 x (-280)"]`. Every row must show the actual
+expression or value with the question's numbers, never just a description like "attempts product rule": the full rules
+and an example are in `docs/mark-schemes.md`.
 
 ## Sub-topics
 

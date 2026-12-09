@@ -23,7 +23,8 @@ Saves from before December 2026 have no `papers` key, and the code reads it as e
 The Maths bank also has about 4,300 built-in questions in `packs-maths-pure.js`, `packs-maths-stats.js` and
 `packs-maths-mech.js`, made by `tools/bankgen/gen.py` (Python with sympy and scipy: each template picks random
 numbers and the answers and mark schemes are computed, never typed). Every pack item is a normal question item
-(`docs/question-format.md`) with a stable `id` (a hash of its text), `tpl` (the template function it came from,
+(`docs/question-format.md`) with a stable `id` (a hash of its question text, never its mark scheme, and gen.py keeps
+the id already in the pack file for the same text, so improving a scheme keeps progress; see `docs/mark-schemes.md`), `tpl` (the template function it came from,
 kept on the question so papers can avoid two of the same template, see `docs/topic-papers.md`), `band` (the
 template's difficulty label) and a numeric `difficulty`: the template's starting rating from
 `tools/bankgen/ratings.py`, calibrated on the grade scale (D 1250 to S 2050; Leith's school class tests are about

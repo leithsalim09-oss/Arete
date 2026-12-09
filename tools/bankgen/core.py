@@ -70,6 +70,11 @@ def Q(topic, sub, diff, q, parts=None, scheme=None, expl='', style='exam', sourc
     assert q.strip(), 'empty q'
     return d
 
+def text_key(it):
+    """What makes a question itself: its text and its parts' text, never the mark scheme, so a better scheme keeps the id
+    (gen.py also keeps the id an older pack gave the same text)."""
+    return it['q'] + json.dumps([p['q'] for p in it['parts']] if it.get('parts') else '')
+
 class Bank:
     def __init__(self, seed=1):
         self.items, self.seen = [], set()
@@ -84,7 +89,7 @@ class Bank:
             except (ZeroDivisionError, ValueError, AssertionError, TypeError, IndexError, KeyError, AttributeError): continue
             finally: signal.alarm(0)
             if not it: continue
-            key = it['q'] + json.dumps(it.get('parts', ''))
+            key = text_key(it)
             if key in self.seen: continue
             self.seen.add(key)
             it['id'] = hashlib.sha1(key.encode()).hexdigest()[:12]
@@ -105,3 +110,14 @@ def poly_in(co, s):
     sq = (fn + '^2 ' + arg) if arg else s + '^2'
     out = [tm(co[0], sq, True), tm(co[1], s), tm(co[2], '')]
     return ' '.join(o for o in out if o)
+
+
+def bin_line(n, cx, k=3):
+    """The binomial series written out with its numbers, as a mark scheme M1 shows it:
+    1 + (-1/2)(4x) + ((-1/2)(-3/2)/(2!))(4x)^2 + ... up to k terms (k = 3 gives the x^2 term)."""
+    from sympy import Rational, factorial
+    n = Rational(n); out = ['1']; fs = []
+    for r in range(1, k):
+        fs.append('(%s)' % fmt(n - r + 1))
+        out.append(('(' + ''.join(fs) + '/(%d!))' % r if r > 1 else ''.join(fs)) + '(%s)' % fmt(cx) + ('^%d' % r if r > 1 else ''))
+    return ' + '.join(out)
