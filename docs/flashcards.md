@@ -39,6 +39,13 @@ over the last 60 days (needs 5 reviews to count). Suspended cards are left out. 
 
 It is worked out live, so it drops when cards are forgotten or new cards are added.
 
+### Decks and topic ratings
+
+A topic's deck (5 cards or more) feeds its rating (`A.cardMemory`, used by `A.topicGrade`). The deck grade becomes a rating
+(the grade's floor plus up to 60 for progress). A topic with no rating yet takes its grade from the deck, with low
+confidence. A rated topic's rating moves 35% of the way towards the deck's, so a well memorised deck lifts readiness and a
+leaky one drags it. Papers still decide the grade ladder once a topic has one.
+
 ### Daily limits
 
 The new and review limits apply to each subject (top-level deck) and to the deck you study, so a topic never offers
