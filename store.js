@@ -286,7 +286,16 @@
     if (st.cards.length !== before) { const ids = new Set(st.cards.map((c) => c.id)); st.revlog = (st.revlog || []).filter((r) => ids.has(r.c)); return true; }
     return false;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeContingencies) A.upgradeContingencies(st); A.mergePacks(st); } return st; };
+  // One-time reset (Leith, 2026-12-11): topic ratings, topic grades and promotion progress all live in state.ratings, so every topic
+  // goes back to unrated. The old values are kept, unseen, in state.ratingsBackup ({ at, ratings }) so they can be put back.
+  // Cards, questions, papers, qualifying results and championship points are not touched.
+  const resetRatings1 = (st) => {
+    if (st.ratingsReset1) return false;
+    st.ratingsReset1 = Date.now();
+    if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
+    return true;
+  };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -295,8 +304,8 @@
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeContingencies ? A.upgradeContingencies(A.state) : false;
-    if (rc || a || b || c || d || e || f || g || h) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state);
+    if (rc || a || b || c || d || e || f || g || h || i) A.save();
     A.mergePacks(A.state);
   };
   let lastSaveWarn = 0;
