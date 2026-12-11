@@ -22,9 +22,9 @@ only while the date still equals it, so changing the date in Telos clears it).
 
 | Key | Exam | Date | Marks | Topics |
 |---|---|---|---|---|
-| `econ-feb` | Economics mock | Tue 9 Feb 2027 (week of 9 Feb) | 80, 2 h, target A* | Price determination; Perfect competition and monopoly; Market structures; Market failure; Government intervention; AD and AS; Measures of economic performance; Economic growth; Macro objectives and policy; Financial markets and monetary policy; Fiscal policy; Supply-side policies; The international economy |
-| `maths-mid` | Maths mid-year | Mon 10 May 2027 (placeholder) | 100, 2 h | Pure chapters 1.2 to 1.10 minus 1.7.5 and 1.8.6, no proof. One more topic is still to be left out |
-| `cs-mock` | Computer Science mock | Tue 11 May 2027 (placeholder) | 100, 2 h 45 | Guess for Paper 2: Computer architecture, Operating systems, Data representation, Boolean logic, Networks, Databases and SQL, Cyber security, Legal and ethical issues |
+| `econ-feb` | Economics mock | Tue 9 Feb 2027 (all mocks are 8 to 12 Feb) | 80, 2 h, target A* | Price determination; Perfect competition and monopoly; Market structures; Market failure; Government intervention; AD and AS; Measures of economic performance; Economic growth; Macro objectives and policy; Financial markets and monetary policy; Fiscal policy; Supply-side policies; The international economy |
+| `maths-mid` | Maths mock | Wed 10 Feb 2027 (placeholder day, mocks are 8 to 12 Feb) | 100, 2 h | Pure Paper 1 from the Brain note "Other school's mid-year mock topics": 1.4.0 to 1.4.4, 1.4.6, 1.2.6, 1.2.7, 1.2.2, 1.3.1, 1.6.0 to 1.6.6, 1.5.5, 1.5.6, 1.7.3, 1.7.4, 1.2.9, 1.8.5, 1.8.4. No forming differential equations (1.7.5), no proof. One more topic is still to be left out |
+| `cs-mock` | Computer Science mock | Thu 11 Feb 2027 (placeholder day) | 100, 2 h 45 | Guess for Paper 2: Computer architecture, Operating systems, Data representation, Boolean logic, Networks, Databases and SQL, Cyber security, Legal and ethical issues |
 
 The Economics list follows the Brain note "February mid-year mock" (AQA 4.1.3, 4.1.5, 4.1.8, 4.2.2 to 4.2.6); the app's
 Economics topics do not carry spec numbers, so the mapping to app topics is a judgement (4.1.5 is two topics, 4.1.8 two,
@@ -33,5 +33,4 @@ Economics topics do not carry spec numbers, so the mapping to app topics is a ju
 ## Adding or changing one
 
 - Easiest: set the real date in Telos, and change the topics on the Countdown page. No code.
-- New built-in entry: add it to `A.CONTINGENCIES`, change `FLAG` in contingencies.js (`ctg2`), bump sw.js. Existing
-  exams with the same `ctg` are left alone.
+- New built-in entry: add it to `A.CONTINGENCIES`, change `FLAG` in contingencies.js (`ctg3`), bump sw.js. Entries with `fix: true` update an existing exam of the same `ctg` (a date you changed is kept); others are left alone.
