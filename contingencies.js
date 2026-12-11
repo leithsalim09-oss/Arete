@@ -2,12 +2,12 @@
    exam in state.exams (a school test, so it is also a Grand Prix on the Pit wall) that carries topicIds and a few extra fields
    the Test area (test.js) reads: ctg (its key), marks, paper, note, leftOff, placeholder, and for Maths order (every topic,
    most important first), priorityIds and stats (a quiet line of marks per paper under each topic).
-   To add one: put an entry in A.CONTINGENCIES, change the flag below (ctg6, ctg7, ...) so it is added once, and bump sw.js.
+   To add one: put an entry in A.CONTINGENCIES, change the flag below (ctg7, ctg8, ...) so it is added once, and bump sw.js.
    Or add the exam in Telos and pick its topics on the Countdown page: any exam with topics shows up in the Test area.
    See docs/test-area.md. */
 (function () {
   const A = window.A;
-  const FLAG = 'ctg5';
+  const FLAG = 'ctg6';
   const byCode = (s, c) => s.topics.find((t) => t.name.split(' ')[0] === c);
   const byName = (s, n) => s.topics.find((t) => t.name === n);
 
@@ -44,10 +44,10 @@
       topics: (s) => mathsCodes().map((c) => byCode(s, c)),
       priority: (s) => mathsCodes().filter((c) => OTHER_SCHOOL.indexOf(c) >= 0 || PAPER_2026.indexOf(c) >= 0).map((c) => byCode(s, c)),
       stats: (s) => { const o = {}; IMPORTANCE.forEach((x) => { const t = byCode(s, x[0]); if (t && x[1]) o[t.id] = x[1]; }); return o; } },
-    { ctg: 'cs-mock', fix: true, subjectId: 'cs', name: 'Computer Science contingency', date: '2027-02-11', marks: 100, paper: 'Paper 2',
-      note: 'Paper 2, 100 marks in 2 hours 45, in the week of 8 to 12 Feb. The topic list is a first guess from the spec, so change it on the Countdown page. Cards are the main revision here, so each topic starts with its deck.',
-      leftOff: 'The programming, algorithms and data structure topics are on Paper 1, so not here.',
-      topics: (s) => ['Computer architecture', 'Operating systems', 'Data representation', 'Boolean logic', 'Networks', 'Databases and SQL', 'Cyber security', 'Legal and ethical issues'].map((n) => byName(s, n)) }
+    { ctg: 'cs-mock', fix: true, subjectId: 'cs', name: 'Computer Science contingency', date: '2027-02-11', marks: 100, paper: 'Component 2',
+      note: 'Component 2 (Computer Architecture, Data, Communication and Applications), 100 marks in 2 hours 45, in the week of 8 to 12 Feb. Topics are matched from the Eduqas spec. Cards are the main revision here, so each topic starts with its deck.',
+      leftOff: 'Component 1 topics, so not here: programming, algorithms, data structures, Boolean logic, software development and legal and ethical issues.',
+      topics: (s) => ['Computer architecture', 'Networks', 'Data representation', 'Databases and SQL', 'Operating systems', 'Hash tables', 'Cyber security'].map((n) => byName(s, n)) }
   ];
   A.upgradeContingencies = (st) => {
     if (st[FLAG]) return false;
