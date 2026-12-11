@@ -32,7 +32,7 @@
   };
 
   /* ---------- shell ---------- */
-  const NAV = [['home', 'Home', '#/'], ['pitwall', 'Pit wall', '#/pitwall'], ['cards', 'Cards', '#/cards'], ['drivers', 'Drivers', '#/drivers'], ['lyceum', 'Lyceum', '#/lyceum'], ['brain', 'Brain', '#/brain'], ['telos', 'Telos', '#/telos']];
+  const NAV = [['home', 'Home', '#/'], ['pitwall', 'Pit wall', '#/pitwall'], ['race', 'Race Simulator', '#/papers'], ['cards', 'Cards', '#/cards'], ['drivers', 'Drivers', '#/drivers'], ['lyceum', 'Lyceum', '#/lyceum'], ['brain', 'Brain', '#/brain'], ['telos', 'Telos', '#/telos']];
   A.shell = (name, inner) => {
     const st = A.streak();
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');

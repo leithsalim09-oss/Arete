@@ -104,7 +104,7 @@ after the upgrade stay in the bank.
 Qualifying is Ranked only. Nothing saved is deleted: old Normal laps (`mode: "topic"`) and card sprints
 (`mode: "cards"`) stay in `qualis`, and an old lap's result page still opens. The only upgrade (`dropOldLap` in
 `store.js`) clears `activeQ`, a stopwatch lap from the oldest Qualifying page that was left running, since it can no
-longer be finished. Old links to `#/quali/run` and `#/quali/lap` go to the Qualifying page. `#/quali?topic=<id>` opens
+longer be finished. Old links to `#/quali/run` and `#/quali/lap` go to the Qualifying page. `#/quali?topic=<id>` no longer picks a topic: since the Qualifying entry change, `#/quali` opens only after the Start button on a recommended session (it sets `A.ui.qGate`) and otherwise goes Home. Old text: it opened
 it on that topic.
 
 ## Qualifying suggestions: `qfeedback`

@@ -81,7 +81,7 @@ plan({
 `qtoday.js` sits between the Home hero and the weakest-topics panel. It builds the scheduler input from the app's data and shows the plan:
 
 - **Reads automatically:** cards due today (`A.fc.counts`; if any are due the plan drops to one Quick and the card says how many more appear after the cards), sprints booked for today and papers sat today (`A.sprint`, `state.papers`), Ranked weekends done today and their history (`state.matches` with `source: 'ranked'`, which gives each topic's due date by replaying `afterSession`, so nothing extra is stored), grades and readiness (`grades.js`), exams that list topics (`A.focusExams`), question counts and resting questions (`A.qPool`, `A.qx.notReady`).
-- **Each suggestion:** topic, subject, size and time, the reason, a **Start** link (`#/quali?topic=`) and **Smart? Yes / No**. The answer is saved in `state.qfeedback` (see `docs/data-format.md`); tapping the same answer again clears it.
+- **Each suggestion:** topic, subject, size and time, the reason, a **Start** button (`qtStart` in `quali2.js`, the only way to start Qualifying) and **Smart? Yes / No**. The answer is saved in `state.qfeedback` (see `docs/data-format.md`); tapping the same answer again clears it.
 - **Also shown:** topics that wanted a session but have too few questions, topics worth a lesson with Claude (3 poor sessions in a row), and the day's notes from the planner.
 - Nothing is booked, no points are scored, and the plan is recomputed on every Home render. The list changes as sessions are done.
 

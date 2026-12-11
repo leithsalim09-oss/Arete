@@ -8,7 +8,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 
 - **Home**: overall rating, rank, projected grade, subject ratings, focus time, next best move
 - **Sessions**: pure focus time. Book a ticket, start the clock, and a car runs laps with purple, green and yellow sector colours. Pit stop pauses it. Sessions never change your rating
-- **Qualifying**: Ranked weekends only. Three knockout segments (Q1, Q2, Q3) on one topic against 21 simulated rivals and your ghost. Your topic rating moves. Normal laps were removed in December 2026; Topic papers are the exam-like practice. Card sprints are on the Cards page
+- **Qualifying**: Ranked weekends only, started only from the Start buttons on Home, in Today's Qualifying. Three knockout segments (Q1, Q2, Q3) on one topic against 21 simulated rivals and your ghost. Your topic rating moves. Normal laps were removed in December 2026; Topic papers are the exam-like practice. Card sprints are on the Cards page
 - **Topic papers**: pick one topic and sit an exam-style paper (25 to 100 marks) built from your Exam style bank questions, with marks per question, a time allowance at the real exam's pace, the mark scheme at the end, and a score that moves your topic rating. How questions are picked and what happens when a topic has too few: `docs/topic-papers.md`.
 - **Question bank**: add questions by pasting Claude's reply (see below), or one at a time. Four types: multiple choice, number, short text, and written answers you mark against mark points
 - **Driver standings**: you against past versions of you (last week, last month, day one, Peak You and a Pace Car for your target grade)
@@ -18,7 +18,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 - **Questions**: how to write maths (powers, minus signs, binomials, times) in questions and mark schemes: `docs/question-format.md`.
 - **Skill or Exam style**: every question is a Skill drill (like a class test) or Exam style (like a real paper). Ranked weekends lean towards one or the other by the topic rating, more Exam style as you improve, and Topic papers use only Exam style: `docs/question-styles.md`.
 - **Exam style**: how real Edexcel 9MA0 pure questions are worded, split into parts and marked, taken from five real papers, so questions Claude writes read like the exam: `docs/exam-style.md`, with question by question notes in `docs/exam-style-papers.md`.
-- **Test area**: one page per exam that has topics (mid-year mocks, school tests): a card per topic with its grade and drills, and a Mock tab that sits the whole paper: `docs/test-area.md`.
+- **Test area**: one page per exam that has topics (mid-year mocks, school tests): a card per topic with its grade and drills, and a Race Simulator tab that sits the whole paper: `docs/test-area.md`.
 - **Topics**: every topic with its grade (E to S, the Papers ladder) in a confidence ring, progress to the next grade, and sub-topic bars. Pass the next grade's paper to move up; topics left alone for 4 weeks slip a grade. Home shows the weakest topics with a "Fix these" paper and a countdown for the next test with a readiness percent per topic: `docs/topic-grades.md`
 - **Theme**: pick an accent colour and surface tone (bottom right on a laptop, in Settings on a phone)
 

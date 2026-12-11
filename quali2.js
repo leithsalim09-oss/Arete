@@ -52,9 +52,6 @@
       if (sug && A.state.questions.some((q) => q.topicId === sug.topic.id)) { A.ui.qsel.subject = sug.subject.id; A.ui.qsel.topic = sug.topic.id; }
     }
     const x = A.ui.qsel;
-    // a link like #/quali?topic=... (the Sessions page has one) picks that topic
-    const want = A.ui.qTopic && A.topic(A.ui.qTopic); A.ui.qTopic = null;
-    if (want) { x.subject = want.subject.id; x.topic = want.topic.id; x.sub = ''; }
     const s = A.subject(x.subject) || A.state.subjects[0];
     if (!s.topics.some((t) => t.id === x.topic)) x.topic = mostQuestions(s);
     x.mode = 'ranked'; if (x.fmt !== 'mcq') x.fmt = 'exam';
@@ -102,7 +99,8 @@
   const seg = (k, items, cur) => `<div class="seg" role="group" aria-label="${k}">${items.map((i) => `<button class="${i[0] === cur ? 'on' : ''}" data-act="qSel" data-k="${k}" data-v="${i[0]}"${i[2] ? ' disabled' : ''}>${i[1]}</button>`).join('')}</div>`;
   A.routes.quali = {
     render(q) {
-      if (q.topic) { A.ui.qTopic = q.topic; history.replaceState(null, '', '#/quali'); }
+      // only the Start button on a recommended session (Home, Today's Qualifying) opens this page. Anything else goes Home.
+      if (!A.ui.qGate) { setTimeout(() => { location.replace('#/'); }, 0); return ''; }
       const x = sel(), fmts = [['exam', 'Exam questions'], ['mcq', 'Multiple choice']];
       const pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true });
       const subs = A.subtopicsOf(x.subject, x.topic), have = pool.length;
@@ -119,21 +117,25 @@
       const right = `<div class="panel col" style="flex:1 1 320px"><span class="label">The weekend</span>${plan && plan.segs ? plan.segs.map((g, i) => `<div class="line"><span style="flex:1"><b style="font-weight:500">Q${i + 1}</b> &nbsp;${x.fmt === 'exam' ? g.marks + ' marks' : g.qs.length + ' questions'}</span><span class="num">${fmtT(g.limit).replace(/\.\d$/, '')}</span><span class="tag2">${g.cut ? 'top ' + g.cut : 'pole fight'}</span></div>`).join('') : '<p class="note">Pick a topic with enough questions to see the three segments.</p>'}
           <p class="note">${ex ? 'Your ' + ex + '% extra time is added to every limit, and your clock is divided by the same amount before it is ranked.' : 'You have no extra time set. Add it in Settings under Qualifying.'} 22 cars. Q1 cuts to 16, Q2 to 10, then Q3 decides pole. The time limit is generous, because this is about speed. The 21 rivals and your ghost are simulated from their ratings against how hard each question is.${plan && plan.warn ? ' <b style="color:var(--amber);font-weight:500">' + esc(plan.warn) + '</b>' : ''}</p>${plan && plan.segs ? `<p class="note"><b style="color:var(--text);font-weight:500">Second attempts.</b> ${plan.retry.q1 && plan.retry.q3 ? 'You get a second lap in Q1 and in Q3 if your time is not good enough, with fresh questions.' : plan.retry.q1 || plan.retry.q3 ? 'Only ' + (plan.retry.q1 ? 'Q1' : 'Q3') + ' has enough questions for a second lap.' : 'Not available for this pick yet. Add more questions here to unlock a second lap in Q1 and Q3.'}</p>` : ''}${mixNote}</div>`;
       const weekends = (A.state.ranked || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 8).map((z) => { const t = A.topic(z.topicId); return `<div class="line"><span style="flex:1 1 220px;font-size:16px">${esc(t ? t.topic.name : '')}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="tag2 ${z.pole ? 'ok' : ''}">${z.pole ? 'POLE' : 'OUT Q' + z.out}</span><span class="num" style="font-size:14px">${z.finalPos ? 'P' + z.finalPos : ''}</span></div>`; }).join('');
-      return `<section><div class="label">Qualifying</div><h1 class="h1" style="margin-top:6px">Set a time. <em>Beat it.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:600px">Choose what to be tested on, then run a Ranked weekend where you can be knocked out. For a full exam-style paper on one topic, open <a href="#/papers">Topic papers</a>. Card sprints are on the <a href="#/cards">Cards</a> page.</p></section>
-        <section class="panel" style="gap:18px">
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
-          <div class="fr"><label class="f" style="flex:2 1 300px">Topic<select data-act="qSel" data-k="topic">${A.topicOptions(x.subject, x.topic)}</select></label>
-            <label class="f" style="flex:1 1 220px">Sub-topic<select data-act="qSel" data-k="sub"><option value="">Any sub-topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label></div>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Format</span>${seg('fmt', fmts, x.fmt)}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Weekend</span>${seg('rsize', [['standard', 'Standard'], ['quick', 'Quick. 1 question per segment']], x.rsize)}</div>
-          <p class="note" style="margin:0">${avail}</p></section>
+      const tp = A.topic(x.topic), sb = A.subject(x.subject);
+      return `<section><div class="label">Qualifying. ${esc(sb ? sb.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(tp ? tp.topic.name : '')}. <em>Beat the clock.</em></h1>
+        <p class="note" style="margin:10px 0 0">${x.rsize === 'quick' ? 'Quick, one question per segment' : 'Standard'}. ${avail}</p></section>
         <section class="row" style="align-items:stretch">${right}</section>
-        <section class="row"><div style="flex:1 1 300px"><button class="btn" style="min-height:56px;font-size:17px" data-act="qGo" ${!have || !plan || plan.error ? 'disabled' : ''}>Enter Q1</button></div></section>
-        <section class="panel"><h2 class="label">Ranked weekends</h2>${weekends || '<p class="note">None yet. Pick a topic above and enter Q1.</p>'}</section>`;
+        <section class="row"><div style="flex:1 1 300px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" style="min-height:56px;font-size:17px" data-act="qGo" ${!have || !plan || plan.error ? 'disabled' : ''}>Enter Q1</button><a class="btn ghost" style="min-height:56px" href="#/">Back to Home</a></div></section>`;
     }
   };
 
-  A.acts.qGo = () => { sel(); A.startRanked(); };
+  // The only way in: the Start button on a recommended session (Today's Qualifying on Home, qtoday.js).
+  A.acts.qtStart = (el) => {
+    const t = A.topic(el.dataset.t); if (!t) return;
+    sel(); const x = A.ui.qsel;
+    x.subject = t.subject.id; x.topic = t.topic.id; x.sub = ''; x.fmt = 'exam'; x.rsize = el.dataset.z === 'quick' ? 'quick' : 'standard';
+    A.ui.qGate = true; location.hash = '#/quali';
+  };
+  // leaving the Qualifying pages closes the gate again
+  window.addEventListener('hashchange', () => { if (!/^#\/quali/.test(location.hash)) A.ui.qGate = false; });
+
+  A.acts.qGo = () => { if (!A.ui.qGate) return; sel(); A.startRanked(); };
 
   /* ---------- the question view, shared with ranked.js and papers.js ---------- */
   const qLabel = (q) => { const t = A.topic(q.topicId); return `${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}. ${A.styleOf(q) === 'exam' ? 'Exam style' : 'Skill'}`; };
@@ -153,13 +155,13 @@
   A.traceScore = (q, vals) => { const t = q.trace; let got = 0; t.rows.forEach((r, ri) => t.fill.forEach((ci) => { if (norm(vals[ri + '-' + ci]) === norm(r[ci])) got++; })); if (t.print && norm(vals.print) === norm(t.print)) got++; return got; };
 
   // Normal laps were removed. An old link to a lap in progress goes back to Qualifying.
-  A.routes['quali/lap'] = { render() { setTimeout(() => { location.hash = '#/quali'; }, 0); return ''; } };
+  A.routes['quali/lap'] = { render() { setTimeout(() => { location.hash = '#/'; }, 0); return ''; } };
 
   // the result of an old Normal lap, still opened from saved history
   A.routes['quali/result'] = {
     render(q) {
       const z = A.state.qualis.find((x) => x.id === q.id);
-      if (!z) return '<section class="panel"><h2 class="label">Lap not found</h2><a class="btn" href="#/quali">Back to Qualifying</a></section>';
+      if (!z) return '<section class="panel"><h2 class="label">Lap not found</h2><a class="btn" href="#/">Home</a></section>';
       const m = A.state.matches.find((x) => x.id === z.matchId), grid = A.qualiGrid(A.qualiKey(z)), own = grid.findIndex((x) => x.id === z.id) + 1, t = A.topic(z.topicId);
       const rows = (z.qres || []).map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.ok ? 'ok' : x.score > 0 ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0"><div style="font-size:15px">${A.mathHtml(A.stripMarks(String(x.q).slice(0, 220)))}</div>${x.ans ? `<div class="mono muted" style="font-size:11px;margin-top:3px">YOU: ${esc(x.ans)}${!x.ok && x.correct ? '. ANSWER: ' + A.mathHtml(x.correct) : ''}</div>` : ''}</div><span class="num" style="font-size:14px">${z.fmt === 'exam' ? (x.got != null ? x.got + '/' + x.marks : '') : x.ok ? 'RIGHT' : 'WRONG'}</span></div>`).join('');
       return `<section><div class="label">Lap complete. ${esc(t ? t.topic.name : '')}${z.sub ? '. ' + esc(z.sub) : ''}</div><div class="timer" style="font-size:clamp(48px,9vw,96px);margin-top:8px">${A.time(z.total)}</div></section>
@@ -168,7 +170,7 @@
           <div class="stat"><span class="label">Score</span><span class="num" style="font-size:36px">${z.fmt === 'exam' ? z.got + ' / ' + z.marks : (z.n - z.wrong) + ' / ' + z.n}</span><span class="note">${z.penSec ? 'Penalties added ' + z.penSec + ' seconds.' : 'No penalties.'}</span></div>
           ${m ? `<div class="stat"><span class="label">Topic rating</span><span class="num ${m.delta >= 0 ? 'up' : 'down'}" style="font-size:36px">${A.signed(m.delta)}</span><span class="note">Now ${A.fmt(m.after)}.</span></div>` : ''}</section>
         <section class="panel"><h2 class="label">Review</h2>${rows}</section>
-        <section style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#/quali">Back to Qualifying</a><a class="btn ghost" href="#/">Home</a></section>`;
+        <section style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#/">Home</a></section>`;
     }
   };
 

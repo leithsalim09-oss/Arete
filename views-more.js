@@ -5,7 +5,7 @@
   /* ---------- QUALIFYING ---------- */
   // The Qualifying page and Ranked weekends live in quali2.js and ranked.js. The old stopwatch laps and Normal laps
   // were removed in December 2026: old links land on the Qualifying page, on the same topic when the link names one.
-  A.routes['quali/run'] = { render(q) { setTimeout(() => { location.hash = '#/quali' + (q.topic ? '?topic=' + encodeURIComponent(q.topic) : ''); }, 0); return ''; } };
+  A.routes['quali/run'] = { render(q) { setTimeout(() => { location.hash = '#/'; }, 0); return ''; } };
   A.acts.sprint = () => { A.startReview(true); };
 
   /* ---------- STANDINGS ---------- */
