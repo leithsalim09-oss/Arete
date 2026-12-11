@@ -158,21 +158,21 @@
     const groups = {}, order = []; (e.topicIds || []).forEach((id) => { const t = A.topic(id); if (!t) return; const k = t.topic.group || 'Topics'; if (!groups[k]) { groups[k] = 0; order.push(k); } groups[k]++; });
     const lines = e.parts || order.map((k) => ({ a: k, b: plural(groups[k], 'topic') }));
     const mins = Math.ceil(marks * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100));
-    return `<section class="panel col out" style="gap:12px"><span class="label">${esc(A.subject(e.subjectId).name)} Race Simulator</span><h2 class="h3" style="margin:0">The whole paper, ${marks} marks</h2>
+    return `<section class="panel col out" style="gap:12px"><span class="label">${esc(A.subject(e.subjectId).name)} mock</span><h2 class="h3" style="margin:0">The whole paper, ${marks} marks</h2>
       <div style="display:flex;flex-direction:column">${lines.map((m) => `<div class="line"><span style="flex:1">${esc(m.a)}</span><span class="num" style="font-size:16px">${esc(m.b)}</span></div>`).join('')}
         ${(e.priorityIds || []).length ? `<div class="line"><span style="flex:1">Priority topics get 60% of the marks</span><span class="num" style="font-size:16px">${e.priorityIds.length} of ${(e.topicIds || []).length} topics</span></div>` : ''}
         <div class="line"><span style="flex:1">Marks of questions in the bank for these topics</span><span class="num" style="font-size:16px">${have} of ${marks}</span></div></div>
       ${have < marks ? `<p class="note" style="margin:0">The bank is short of a full ${marks} marks, so the paper will be shorter until more questions are added.</p>` : ''}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tMock2" data-e="${e.id}" ${have ? '' : 'disabled'}>Start the Race Simulator</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last attempts: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : '<span class="mono muted" style="font-size:12px">None sat yet</span>'}</div></section>`;
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tMock2" data-e="${e.id}" ${have ? '' : 'disabled'}>Start the mock</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last attempts: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : '<span class="mono muted" style="font-size:12px">None sat yet</span>'}</div></section>`;
   };
 
   A.routes.test = {
     render(q) {
       const list = exams();
-      if (!list.length) return `<section class="panel"><div class="label"><a href="#/papers" style="color:inherit">Race Simulator</a>. Test area</div><h1 class="h1" style="margin-top:6px">No mock yet</h1><p class="note">Add an exam in Telos, then pick its topics on the Countdown page.</p><div><a class="btn" href="#/telos">Telos</a></div></section>`;
+      if (!list.length) return `<section class="panel"><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">No mock yet</h1><p class="note">Add an exam in Telos, then pick its topics on the Countdown page.</p><div><a class="btn" href="#/telos">Telos</a></div></section>`;
       const e = list.find((x) => x.id === q.exam) || list[0], tab = q.tab === 'mock' ? 'mock' : 'drills', g = rank(), rs = rows(e);
-      const tabs = [['drills', 'Drills'], ['mock', 'Race Simulator']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
-      return `<section><div class="label"><a href="#/papers" style="color:inherit">Race Simulator</a>. Test area</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in.</em></h1></section>
+      const tabs = [['drills', 'Drills'], ['mock', 'Mock']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
+      return `<section><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in.</em></h1></section>
         ${strip(list, e)}
         <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">View</span><div class="seg" role="group" aria-label="View">${tabs}</div><span style="flex:1"></span><span class="label">Rank</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div></div></section>
         ${tab === 'mock' ? mockPanel(e) : `<section class="row" style="align-items:stretch">${rs.map((z) => topicCard(e, z, g)).join('') || '<p class="note">No topics picked yet.</p>'}</section>

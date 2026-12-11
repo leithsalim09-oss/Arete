@@ -66,6 +66,7 @@
         const t = A.topic(lastW.topicId);
         qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:30px">${lastW.pole ? 'POLE' : lastW.finalPos ? 'P' + lastW.finalPos : 'OUT Q' + lastW.out}</span>${t ? '<span class="note">' + A.esc(t.topic.name) + '</span>' : ''}`;
       }
+      const mockDays = A.daysBetweenKeys(A.dayKey(Date.now()), '2027-02-08'); // mock week starts Mon 8 Feb 2027
       const lanes = subs.map((s) => {
         const r = A.subjectRating(s), sr = A.series(s.id).map((p) => p.v), w = A.valueAgo(s.id, 7), d = r != null && w != null ? r - w : null;
         return `<a class="panel sm lane col" href="#/topics?s=${s.id}" style="text-decoration:none;gap:10px"><div style="display:flex;justify-content:space-between"><span class="label" style="color:${s.color}">${A.esc(s.name)}</span><span class="mono muted" style="font-size:12px">${A.esc(s.board).toUpperCase()}</span></div>
@@ -101,6 +102,7 @@
         ${A.sprint && A.sprint.next() ? (() => { const x = A.sprint.next(), sb = A.subject(x.subjectId), op = A.sprint.isOpen(x); return `<a class="cardlink" href="#/pitwall"><span class="label" style="color:${sb ? sb.color : 'inherit'}">Next sprint. ${sb ? A.esc(sb.name) : ''}</span><span class="h3">${op ? 'Open now' : A.esc(A.sprint.fmt(A.sprint.opens(x)))}</span><span class="note">${A.esc(A.sprint.title(x))}. ${x.marks} marks.</span></a>`; })() : ''}
         <a class="cardlink" href="#/standings">${qHtml}</a>
         <a class="cardlink" href="#/papers"><span class="label">Race Simulator time this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${A.focusText(A.studyMs(1))} today.</span></a>
+        <a class="cardlink" href="#/test"><span class="label">Mocks</span><span class="h3">${mockDays > 0 ? mockDays + (mockDays === 1 ? ' day' : ' days') : 'Mock week'}</span></a>
         <a class="cardlink" href="#/cards"><span class="label">Cards today</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? cnt.review + ' to review, ' + cnt.learn + ' learning, ' + cnt.new + ' new. About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
       </section>
       <section class="row" aria-label="Subjects">${lanes}</section>
