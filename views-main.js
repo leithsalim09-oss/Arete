@@ -37,6 +37,7 @@
     render() {
       const now = Date.now(), subs = A.state.subjects, has = A.hasData();
       const sessions = A.state.studies.length;
+      const mockDays = A.daysBetweenKeys(A.dayKey(Date.now()), '2027-02-08'); // mock week starts Mon 8 Feb 2027
       const dateLine = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
       const hero = `<section class="hero sm"><div class="heroin"><div><span class="mono">${dateLine}</span>
           <h1 class="h1" style="margin-top:12px">Welcome<em>.</em></h1>
@@ -47,7 +48,8 @@
         const S = A.state, done = [(S.prefs && S.prefs.extra > 0), S.questions.length > 0, (S.papers || []).length > 0, S.qualis.length > 0, (S.notes || []).length > 0, (S.exams || []).length > 0];
         const items = [['Set your extra time', 'Settings, under Qualifying. Rankings use it.', '#/settings'], ['Add questions to the bank', 'Ask your Claude for some, paste them in Settings, under Question bank.', '#/questions'], ['Open the Race Simulator', 'A paper on any topics. Its time is your Race Simulator time.', '#/papers'], ['Enter a Ranked weekend', 'Qualifying sets your first topic rating.', '#/quali'], ['Add the starter notes to your Brain', 'The paper guide, topic map and test notes.', '#/brain'], ['Set your exam dates', 'Telos counts down to every paper.', '#/telos']];
         const nd = done.filter(Boolean).length;
-        return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
+        return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}<a class="cardlink" href="#/test" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:18px 24px"><span class="label">Mocks</span><span class="h3" style="font-size:26px">${mockDays > 0 ? mockDays + (mockDays === 1 ? ' day' : ' days') : 'Mock week'}</span></a>
+      ${hero}
         <section class="kpis" aria-label="At a glance"><div><span class="label">Exams rating</span><b class="muted">--</b></div><div><span class="label">Mind rating</span><b class="muted">--</b></div><div><span class="label">Race Simulator time this week</span><b>${A.focusText(A.studyMs(7))}</b></div><div><span class="label">Race Simulator papers</span><b>${(S.papers || []).length}</b></div></section>
         <section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 460px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Get started</h2><span class="mono muted" style="font-size:12px">${nd} OF ${items.length} DONE</span></div><div class="steps">${items.map((it, i) => `<a class="step ${done[i] ? 'done' : ''}" href="${it[2]}"><span class="tick">${done[i] ? '&#10003;' : ''}</span><span><span class="t" style="font-size:16px">${it[0]}</span></span><span class="go">${done[i] ? '' : 'Open'}</span></a>`).join('')}</div></div>
           <div class="panel col" style="flex:1 1 280px">${S.studies.length ? `<h2 class="label">Recent sessions</h2>${A.sessionRows(3)}` : ''}<button class="btn ghost sm" data-act="demo" style="align-self:flex-start">Load sample data</button></div></section>`;
@@ -66,7 +68,6 @@
         const t = A.topic(lastW.topicId);
         qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:30px">${lastW.pole ? 'POLE' : lastW.finalPos ? 'P' + lastW.finalPos : 'OUT Q' + lastW.out}</span>${t ? '<span class="note">' + A.esc(t.topic.name) + '</span>' : ''}`;
       }
-      const mockDays = A.daysBetweenKeys(A.dayKey(Date.now()), '2027-02-08'); // mock week starts Mon 8 Feb 2027
       const lanes = subs.map((s) => {
         const r = A.subjectRating(s), sr = A.series(s.id).map((p) => p.v), w = A.valueAgo(s.id, 7), d = r != null && w != null ? r - w : null;
         return `<a class="panel sm lane col" href="#/topics?s=${s.id}" style="text-decoration:none;gap:10px"><div style="display:flex;justify-content:space-between"><span class="label" style="color:${s.color}">${A.esc(s.name)}</span><span class="mono muted" style="font-size:12px">${A.esc(s.board).toUpperCase()}</span></div>
@@ -79,7 +80,8 @@
       const stand = A.standings('all');
       const tip = sug && sug.e ? `Your weakest or rustiest topic right now is <b>${A.esc(sug.topic.name)}</b> (${A.esc(sug.subject.name)}), rated ${A.fmt(sug.e.r)}${sug.e.days > 14 ? ', untouched for ' + Math.round(sug.e.days) + ' days' : ''}.` : 'Log a session to get a recommendation.';
       const gradeNote = A.examDateOf(withExam) ? `Target ${withExam.target}. ${proj && proj.rating < A.gradeMin(withExam.target) ? 'You need about <b style="color:var(--text)">+' + A.fmt(A.gradeMin(withExam.target) - proj.rating) + '</b> more than your current trend.' : 'You are on pace for your target.'}` : 'Set an exam date in Settings for a proper projection.';
-      return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
+      return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}<a class="cardlink" href="#/test" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:18px 24px"><span class="label">Mocks</span><span class="h3" style="font-size:26px">${mockDays > 0 ? mockDays + (mockDays === 1 ? ' day' : ' days') : 'Mock week'}</span></a>
+      ${hero}
       ${A.qtodayHtml ? A.qtodayHtml() : ''}
       ${A.homeFocusHtml ? A.homeFocusHtml() : ''}
       <section class="row">
@@ -102,7 +104,6 @@
         ${A.sprint && A.sprint.next() ? (() => { const x = A.sprint.next(), sb = A.subject(x.subjectId), op = A.sprint.isOpen(x); return `<a class="cardlink" href="#/pitwall"><span class="label" style="color:${sb ? sb.color : 'inherit'}">Next sprint. ${sb ? A.esc(sb.name) : ''}</span><span class="h3">${op ? 'Open now' : A.esc(A.sprint.fmt(A.sprint.opens(x)))}</span><span class="note">${A.esc(A.sprint.title(x))}. ${x.marks} marks.</span></a>`; })() : ''}
         <a class="cardlink" href="#/standings">${qHtml}</a>
         <a class="cardlink" href="#/papers"><span class="label">Race Simulator time this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${A.focusText(A.studyMs(1))} today.</span></a>
-        <a class="cardlink" href="#/test"><span class="label">Mocks</span><span class="h3">${mockDays > 0 ? mockDays + (mockDays === 1 ? ' day' : ' days') : 'Mock week'}</span></a>
         <a class="cardlink" href="#/cards"><span class="label">Cards today</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? cnt.review + ' to review, ' + cnt.learn + ' learning, ' + cnt.new + ' new. About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
       </section>
       <section class="row" aria-label="Subjects">${lanes}</section>
