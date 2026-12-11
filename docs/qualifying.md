@@ -6,6 +6,8 @@ Qualifying is Ranked weekends only. Normal laps (and their Retry missed and Qual
 December 2026, because Topic papers are the exam-like practice and Ranked is the race. Old Normal laps stay saved in
 `state.qualis` and their result pages still open, but no new ones start. Card sprints are on the Cards page.
 
+Qualifying can only be started from the Start button on a recommended session (Today's Qualifying on Home). The Qualifying page then shows that topic and size with the three segments and Enter Q1; there is no picker, and opening `#/quali` any other way goes Home.
+
 A Ranked weekend picks from the question bank for the chosen topic, sub-topic and format (Exam questions or Multiple
 choice). Each question is either ready or resting.
 

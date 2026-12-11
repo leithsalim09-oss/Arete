@@ -25,7 +25,7 @@
     const view = A.routes[r.key];
     const y = window.scrollY;
     const inner = view.render(r.q, r.args);
-    document.getElementById('app').innerHTML = A.shell({ log: 'pitwall', live: 'pitwall', result: 'pitwall', study: 'pitwall', book: 'pitwall', calendar: 'pitwall', quali: 'pitwall', questions: 'pitwall', papers: 'pitwall', test: 'pitwall', topics: 'brain', standings: 'drivers', countdown: 'telos', settings: '' }[r.nav] || r.nav, inner);
+    document.getElementById('app').innerHTML = A.shell({ log: 'pitwall', live: 'pitwall', result: 'pitwall', study: 'pitwall', book: 'pitwall', calendar: 'pitwall', quali: 'home', questions: 'pitwall', papers: 'race', test: 'race', topics: 'brain', standings: 'drivers', countdown: 'telos', settings: '' }[r.nav] || r.nav, inner);
     A.applyTheme();
     if (view.mount) view.mount(r.q, r.args);
     const sig = location.hash;

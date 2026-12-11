@@ -90,7 +90,7 @@
         <div class="qt-main"><div class="qt-top"><span class="qt-name">${esc(s.name)}</span><span class="tag2">${s.size === 'standard' ? 'STANDARD · ABOUT 30 MIN' : 'QUICK · ABOUT 10 MIN'}</span></div>
           <div class="qt-sub" style="color:${sub.color}">${esc(sub.name)}</div>
           <p class="qt-why">${esc(s.why)}</p>
-          <div class="qt-act"><a class="btn ghost sm" href="#/quali?topic=${s.topicId}">Start</a>
+          <div class="qt-act"><button class="btn ghost sm" data-act="qtStart" data-t="${s.topicId}" data-z="${s.size}">Start</button>
             <span class="qt-smart" role="group" aria-label="Is this a smart suggestion?"><span class="label">Smart?</span>
               <button class="chip ${a === 'yes' ? 'on' : ''}" data-act="qtSmart" data-t="${s.topicId}" data-a="yes" aria-pressed="${a === 'yes'}">Yes</button>
               <button class="chip ${a === 'no' ? 'on' : ''}" data-act="qtSmart" data-t="${s.topicId}" data-a="no" aria-pressed="${a === 'no'}">No</button></span></div></div></div>`;

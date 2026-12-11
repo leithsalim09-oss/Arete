@@ -131,11 +131,11 @@
   A.routes['quali/ranked'] = {
     render() {
       const r = R();
-      if (!r) return '<section class="panel"><h2 class="label">No ranked weekend running</h2><a class="btn" href="#/quali">Back to Qualifying</a></section>';
+      if (!r) return '<section class="panel"><h2 class="label">No ranked weekend running</h2><a class="btn" href="#/">Home</a></section>';
       const t = A.topic(r.topicId), g = G(r), head = `<section><div class="label">Ranked. ${esc(t ? t.topic.name : '')}${r.sub ? '. ' + esc(r.sub) : ''}</div></section>${stepper(r)}`;
       if (r.phase === 'dnf') {
         const again = r.attempt === 0 && r.segs[r.seg].alt && !r.res[r.seg];
-        return head + `<div class="panel" style="text-align:center;padding:48px 20px;align-items:center"><span class="label">Time limit reached</span><div class="rkbig" style="color:var(--down)">${again ? 'NO TIME SET' : 'DNF'}</div><p class="note" style="max-width:440px">${again ? 'You did not finish Q' + (r.seg + 1) + ' inside ' + X().fmtT(g.limit).replace(/\.\d$/, '') + '. You have no time on the board, but you can go out again on fresh questions. This is your last run.' : 'You did not finish Q' + (r.seg + 1) + ' inside ' + X().fmtT(g.limit).replace(/\.\d$/, '') + '. You are out of qualifying.'}</p>${again ? '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-act="rkAgain">Go again</button><button class="btn ghost" data-act="rkQuit">Give up</button></div>' : '<a class="btn" href="#/quali">Back to Qualifying</a>'}</div>`;
+        return head + `<div class="panel" style="text-align:center;padding:48px 20px;align-items:center"><span class="label">Time limit reached</span><div class="rkbig" style="color:var(--down)">${again ? 'NO TIME SET' : 'DNF'}</div><p class="note" style="max-width:440px">${again ? 'You did not finish Q' + (r.seg + 1) + ' inside ' + X().fmtT(g.limit).replace(/\.\d$/, '') + '. You have no time on the board, but you can go out again on fresh questions. This is your last run.' : 'You did not finish Q' + (r.seg + 1) + ' inside ' + X().fmtT(g.limit).replace(/\.\d$/, '') + '. You are out of qualifying.'}</p>${again ? '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" data-act="rkAgain">Go again</button><button class="btn ghost" data-act="rkQuit">Give up</button></div>' : '<a class="btn" href="#/">Home</a>'}</div>`;
       }
       if (r.phase === 'steward') return head + stewardView(r);
       if (r.phase === 'live') return head + liveView(r);
@@ -259,7 +259,7 @@
     else if (b.adv) { msg = 'Through to Q' + (r.seg + 2) + '.'; sub = 'P' + b.pos + ' in Q' + (r.seg + 1) + '. ' + (b.pos >= g.cut - 2 ? 'That was close.' : ''); }
     else { msg = 'Knocked out in Q' + (r.seg + 1) + '.'; sub = 'P' + b.pos + ', ' + (b.eff - cars[g.cut - 1].t).toFixed(1) + 's off the cut. ' + b.got + ' of ' + b.units + (r.fmt === 'exam' ? ' marks.' : ' correct.'); }
     const tl = b.tries.length > 1 ? `<div class="line"><span style="flex:1">Attempts</span><span class="num">${b.tries.map((z) => (z.dnf ? 'DNF' : X().fmtT(z.eff))).join(' / ')}</span></div><p class="note" style="margin:0">Your best time counts.</p>` : '';
-    const ended = r.done, btn = ended ? '<a class="btn" href="#/quali">Back to Qualifying</a>' : `<button class="btn" data-act="rkNext">Enter Q${r.seg + 2}</button>`;
+    const ended = r.done, btn = ended ? '<a class="btn" href="#/">Home</a>' : `<button class="btn" data-act="rkNext">Enter Q${r.seg + 2}</button>`;
     return `<div class="rkgrid"><div class="panel scroll"><span class="label">Q${r.seg + 1} classification</span><table class="rkt" style="margin-top:10px"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Time</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="panel" style="align-self:start;gap:10px"><div class="rkmsg" style="color:${b.adv ? 'var(--glow2)' : 'var(--down)'}">${msg}</div><p class="note">${sub}</p>
         <div class="line"><span style="flex:1">${r.fmt === 'exam' ? 'Marks, best run' : 'Correct, best run'}</span><span class="num">${b.got} / ${b.units}</span></div><div class="line"><span style="flex:1">Your ranked time</span><span class="num">${X().fmtT(b.eff)}</span></div>${tl}

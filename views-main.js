@@ -41,14 +41,14 @@
       const hero = `<section class="hero sm"><div class="heroin"><div><span class="mono">${dateLine}</span>
           <h1 class="h1" style="margin-top:12px">Welcome<em>.</em></h1>
           <p class="quote">${QUOTE}</p><span class="mono" style="display:block;margin-top:10px">${QUOTE_BY}</span>
-          ${has ? '' : sessions ? '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/quali">Qualify on a topic</a><a class="btn ghost" href="#/papers">Sit a race sim</a></div>' : '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/papers">Sit a race sim</a><button class="btn ghost" data-act="demo">Load sample data</button></div>'}</div>
+          ${has ? '' : sessions ? '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/papers">Race Simulator</a></div>' : '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn" href="#/papers">Race Simulator</a><button class="btn ghost" data-act="demo">Load sample data</button></div>'}</div>
         <div class="photo short"><img src="hero.jpg" alt="A person working alone at a computer in a dark hall, lit by one spotlight" width="900" height="720"><span class="mono">Late session</span></div></div></section>`;
       if (!has) {
         const S = A.state, done = [(S.prefs && S.prefs.extra > 0), S.questions.length > 0, (S.papers || []).length > 0, S.qualis.length > 0, (S.notes || []).length > 0, (S.exams || []).length > 0];
-        const items = [['Set your extra time', 'Settings, under Qualifying. Rankings use it.', '#/settings'], ['Add questions to the bank', 'Ask your Claude for some, paste them in Settings, under Question bank.', '#/questions'], ['Sit your first race sim', 'A paper on any topics. Its time is your race sim time.', '#/papers'], ['Enter a Ranked weekend', 'Qualifying sets your first topic rating.', '#/quali'], ['Add the starter notes to your Brain', 'The paper guide, topic map and test notes.', '#/brain'], ['Set your exam dates', 'Telos counts down to every paper.', '#/telos']];
+        const items = [['Set your extra time', 'Settings, under Qualifying. Rankings use it.', '#/settings'], ['Add questions to the bank', 'Ask your Claude for some, paste them in Settings, under Question bank.', '#/questions'], ['Open the Race Simulator', 'A paper on any topics. Its time is your Race Simulator time.', '#/papers'], ['Enter a Ranked weekend', 'Qualifying sets your first topic rating.', '#/quali'], ['Add the starter notes to your Brain', 'The paper guide, topic map and test notes.', '#/brain'], ['Set your exam dates', 'Telos counts down to every paper.', '#/telos']];
         const nd = done.filter(Boolean).length;
         return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
-        <section class="kpis" aria-label="At a glance"><div><span class="label">Exams rating</span><b class="muted">--</b></div><div><span class="label">Mind rating</span><b class="muted">--</b></div><div><span class="label">Race sim time this week</span><b>${A.focusText(A.studyMs(7))}</b></div><div><span class="label">Race sims</span><b>${(S.papers || []).length}</b></div></section>
+        <section class="kpis" aria-label="At a glance"><div><span class="label">Exams rating</span><b class="muted">--</b></div><div><span class="label">Mind rating</span><b class="muted">--</b></div><div><span class="label">Race Simulator time this week</span><b>${A.focusText(A.studyMs(7))}</b></div><div><span class="label">Race Simulator papers</span><b>${(S.papers || []).length}</b></div></section>
         <section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 460px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Get started</h2><span class="mono muted" style="font-size:12px">${nd} OF ${items.length} DONE</span></div><div class="steps">${items.map((it, i) => `<a class="step ${done[i] ? 'done' : ''}" href="${it[2]}"><span class="tick">${done[i] ? '&#10003;' : ''}</span><span><span class="t" style="font-size:16px">${it[0]}</span></span><span class="go">${done[i] ? '' : 'Open'}</span></a>`).join('')}</div></div>
           <div class="panel col" style="flex:1 1 280px">${S.studies.length ? `<h2 class="label">Recent sessions</h2>${A.sessionRows(3)}` : ''}<button class="btn ghost sm" data-act="demo" style="align-self:flex-start">Load sample data</button></div></section>`;
       }
@@ -85,7 +85,7 @@
         <div class="panel col" style="flex:3 1 560px;padding:34px" aria-label="Overall rating">
           <div class="label">Overall rating</div>
           <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px"><span class="big">${A.fmt(ov)}</span>${dWeek != null ? `<span class="mono ${dWeek >= 0 ? 'up' : 'down'}" style="font-size:15px">${A.signed(dWeek)} WEEK</span>` : ''}</div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><span class="h3" style="font-size:26px">${rk.name}</span><span class="mono muted" style="font-size:12px;text-transform:uppercase">${rk.next ? A.fmt(rk.next.min - ov) + ' to ' + rk.next.name + '. ' : ''}Peak ${A.fmt(peak)}. ${A.hours(A.studyMs(7))} h race sim time this week</span></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><span class="h3" style="font-size:26px">${rk.name}</span><span class="mono muted" style="font-size:12px;text-transform:uppercase">${rk.next ? A.fmt(rk.next.min - ov) + ' to ' + rk.next.name + '. ' : ''}Peak ${A.fmt(peak)}. ${A.hours(A.studyMs(7))} h Race Simulator time this week</span></div>
           ${spark}
           <div class="trio"><div><span class="label">Exams</span><div class="num">${A.fmt(ov)}</div></div><div><span class="label">Mind</span><div class="num muted">--</div></div><div><span class="label">Rusty topics</span><div class="num ${rusty ? 'rustc' : ''}">${rusty}</div></div></div>
         </div>
@@ -94,13 +94,13 @@
             <div style="display:flex;align-items:baseline;gap:14px"><span class="ph">${proj ? proj.grade : '--'}</span><span class="soft" style="font-size:15px">${exDays != null ? 'by exam day' : 'in 90 days'}</span></div>
             <div class="note">${gradeNote}</div>
             ${exDays != null && exDays >= 0 ? `<div style="margin-top:auto;display:flex;justify-content:space-between"><span class="label">${A.esc(withExam.name)} exam</span><span class="num" style="font-size:13px">${exDays} ${exDays === 1 ? 'day' : 'days'}</span></div>` : ''}</div>
-          <a class="btn" href="#/papers" style="min-height:60px;font-size:17px">Sit a race sim</a>
+          <a class="btn" href="#/papers" style="min-height:60px;font-size:17px">Race Simulator</a>
         </div>
       </section>
       <section class="row" aria-label="Today">
-        ${A.sprint && A.sprint.next() ? (() => { const x = A.sprint.next(), sb = A.subject(x.subjectId), op = A.sprint.isOpen(x); return `<a class="cardlink" href="#/pitwall"><span class="label" style="color:${sb ? sb.color : 'inherit'}">Next sprint. ${sb ? A.esc(sb.name) : ''}</span><span class="h3">${op ? 'Open now' : A.esc(A.sprint.fmt(A.sprint.opens(x)))}</span><span class="note">${A.esc(A.sprint.title(x))}. ${x.marks} marks.</span></a>`; })() : `<a class="cardlink" href="#/quali?topic=${sug ? sug.topic.id : ''}"><span class="label" style="color:${sug ? sug.subject.color : 'inherit'}">Next lap. ${sug ? A.esc(sug.subject.name) : ''}</span><span class="h3">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">Your weakest spot right now. Qualify on it.</span></a>`}
-        <a class="cardlink" href="#/quali">${qHtml}</a>
-        <a class="cardlink" href="#/papers"><span class="label">Race sim time this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${A.focusText(A.studyMs(1))} today.</span></a>
+        ${A.sprint && A.sprint.next() ? (() => { const x = A.sprint.next(), sb = A.subject(x.subjectId), op = A.sprint.isOpen(x); return `<a class="cardlink" href="#/pitwall"><span class="label" style="color:${sb ? sb.color : 'inherit'}">Next sprint. ${sb ? A.esc(sb.name) : ''}</span><span class="h3">${op ? 'Open now' : A.esc(A.sprint.fmt(A.sprint.opens(x)))}</span><span class="note">${A.esc(A.sprint.title(x))}. ${x.marks} marks.</span></a>`; })() : ''}
+        <a class="cardlink" href="#/standings">${qHtml}</a>
+        <a class="cardlink" href="#/papers"><span class="label">Race Simulator time this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${A.focusText(A.studyMs(1))} today.</span></a>
         <a class="cardlink" href="#/cards"><span class="label">Cards today</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? cnt.review + ' to review, ' + cnt.learn + ' learning, ' + cnt.new + ' new. About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
       </section>
       <section class="row" aria-label="Subjects">${lanes}</section>
@@ -132,7 +132,7 @@
           const meta = studied ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' + s.n + ' QUESTIONS. RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT';
           const head = `<div style="flex:1 1 240px;min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
             ${A.gradeRing(tg)}${studied ? A.gradeBar(tg) : ''}
-            <a class="btn ghost sm" href="#/quali?topic=${t.id}">Qualify</a>${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
+            ${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
           if (!studied) return `<div class="line trow">${head}</div>`;
           // open the row for the sub-topic breakdown and what to do next
           const subs = A.subStats(t.id).map((z) => { const pc = z.pct == null ? null : Math.round(z.pct * 100); return `<div class="sbar"><span class="sn">${A.esc(z.name)}</span><span class="bar"><i class="${pc == null ? '' : pc >= 70 ? 'ok' : pc < 40 ? 'bad' : 'am'}" style="width:${pc == null ? 0 : Math.max(3, pc)}%"></i></span><span class="mono sp">${pc == null ? 'NOT TRIED' : pc + '%'}</span><span class="mono muted sc">${z.seen}/${z.total}</span></div>`; }).join('');
