@@ -3,8 +3,8 @@
   --text: #E7EEF0; --muted: #8DA3AB; --soft: #B7C7CC; --accent: #F0A89F; --onaccent: #1A0D0B; --glow2: #F7D6CF; --lilac: #B9ADFF;
   --blue: #5B9BFF; --red: #F08A8A; --amber: #E8C170; --up: #7FD4B5; --down: #F08A8A;
   --purple: #B04CFF; --green: #3BE08A; --yellow: #E8C170;
-  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif; --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mathf: 'Source Serif 4', 'STIX Two Text', 'Cambria', 'Times New Roman', serif; /* questions and mark schemes: a book serif made for maths, with a 1 that never looks like l */
+  --serif: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif; --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mathf: 'Literata', 'Source Serif 4', 'STIX Two Text', 'Cambria', 'Times New Roman', serif; /* questions and mark schemes: a book serif made for maths, with a 1 that never looks like l */
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -173,7 +173,7 @@ em { font-style: italic; color: var(--glow2); }
 .icon-btn { border-radius: 99px; }
 @media (max-width: 900px) { .topin { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); gap: 12px; } .nav { order: 3; flex-basis: 100%; margin-left: 0; } .streak { display: none; } }
 
-.h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; font-size: clamp(42px, 6.2vw, 80px); line-height: 1.02; text-wrap: balance; }
+.h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; font-size: clamp(40px, 5.8vw, 72px); line-height: 1.02; text-wrap: balance; }
 .h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; margin: 0; display: block; }
 .big { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; }
 .num { font-family: var(--mono); font-weight: 500; letter-spacing: -0.03em; }
