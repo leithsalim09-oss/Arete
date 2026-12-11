@@ -460,6 +460,7 @@
     const s = A.ui.review;
     if (!s || !s.undo.length) { A.toast('Nothing to undo'); return; }
     const u = s.undo.pop(), i = A.state.cards.findIndex((x) => x.id === u.card.id);
+    u.card.mod = Date.now(); // newer than the answer it undoes, so a sync merge keeps the undone card
     if (i >= 0) A.state.cards[i] = u.card;
     A.state.revlog = (A.state.revlog || []).filter((r) => r.id !== u.log);
     s.sinceNew = u.sinceNew; s.list = u.list; s.n = Math.max(0, s.n - 1);
@@ -557,6 +558,14 @@
       if (del[c.id] && del[c.id] >= stamp(c)) return;
       const o = by[c.id];
       if (!o || stamp(c) > stamp(o) || (stamp(c) === stamp(o) && (c.reps || 0) > (o.reps || 0))) by[c.id] = c;
+    });
+    // the same card added on two devices (e.g. both pulled the same Claude inbox row) has two ids: keep the studied one
+    const key = (c) => [c.deck, c.type, c.cloze || '', String(c.front || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase()].join('|'), byKey = {};
+    Object.keys(by).forEach((id) => {
+      const c = by[id], k = key(c), o = byKey[k];
+      if (!o) { byKey[k] = c; return; }
+      const win = (c.reps || 0) > (o.reps || 0) || ((c.reps || 0) === (o.reps || 0) && stamp(c) > stamp(o)) ? c : o, lose = win === c ? o : c;
+      delete by[lose.id]; del[lose.id] = Math.max(stamp(lose), Date.now()); byKey[k] = win;
     });
     const cards = Object.keys(by).map((k) => by[k]).sort((x, y) => (x.pos || 0) - (y.pos || 0));
     const ids = new Set(cards.map((c) => c.id)), seen = new Set(), revlog = [];

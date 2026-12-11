@@ -55,6 +55,14 @@
     return { g, total, seen, mature, learning, leech, rec, prog: mature / total, next };
   };
   F.topicCards = (tid) => F.all().filter((c) => c.topicId === tid);
+  // what a topic's flashcard deck says about it, on the rating scale: the deck grade's floor plus a little for progress.
+  // Needs 5 cards, so a couple of stray cards do not rate a topic. Used by A.topicGrade (grades.js).
+  A.cardMemory = (tid) => {
+    const cards = F.topicCards(tid);
+    if (cards.length < 5) return null;
+    const d = F.deckGrade(cards);
+    return d ? { g: d.g, r: A.GRADE_FLOOR[d.g] + 60 * d.prog } : null;
+  };
 
   /* ---------- the subject's S line ---------- */
   const dayBefore = (key) => { const d = new Date(A.fromKey(key)); d.setDate(d.getDate() - 1); return d; };

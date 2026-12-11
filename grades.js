@@ -13,6 +13,7 @@
   const gi = A.gradeIdx = (g) => L.indexOf(g);
   // the grade a rating reads as. Never S: S is only earned by passing an S paper.
   A.ratingGrade = (r) => { const g = A.gradeFor(r); return g === 'U' ? 'E' : g; };
+  const CARD_W = 0.35;
   A.DECAY_START = 28; A.DECAY_STEP = 21; // days
   A.gradeSlip = (days) => (days < A.DECAY_START ? 0 : 1 + Math.floor((days - A.DECAY_START) / A.DECAY_STEP));
   // how sure the rating is, 0 to 1, from its uncertainty: a brand new topic is 0, a well played one near 1
@@ -22,8 +23,15 @@
   A.topicGrade = (id, now) => {
     now = now || Date.now();
     const s = A.tstate(id);
-    if (!s.n && !s.g) return null;
+    const mem = A.cardMemory ? A.cardMemory(id) : null;
+    if (!s.n && !s.g && !mem) return null;
     const e = A.eff(s, now);
+    // the topic's flashcard deck counts too: it stands in for a rating the topic does not have yet, and otherwise
+    // pulls the rating a third of the way towards what the deck says (a well memorised deck lifts it, a leaky one drags it)
+    if (mem) {
+      if (!s.n && !s.g) { e.r = mem.r; e.rd = A.START_RD * 0.8; }
+      else e.r = e.r + CARD_W * (mem.r - e.r);
+    }
     const base = s.g || A.ratingGrade(e.r);
     const slip = Math.min(A.gradeSlip(e.days), gi(base));
     const g = L[gi(base) - slip], next = L[gi(g) + 1] || null;
@@ -34,7 +42,7 @@
       ready: !!next && e.r >= hi - 40,            // the rating says the next paper is within reach
       below: e.r < lo - 60,                        // the rating has fallen under the grade: defend it with a paper
       slipIn: slip ? 0 : Math.max(0, Math.ceil(A.DECAY_START - e.days)),
-      fails: s.fails || 0, src: s.gSrc || 'rating', hist: s.gHist || []
+      fails: s.fails || 0, cards: mem ? mem.g : '', src: s.gSrc || (mem && !s.n ? 'cards' : 'rating'), hist: s.gHist || []
     };
   };
   const setG = (s, g, src, ts, why) => {
