@@ -89,4 +89,4 @@ Mock and test topics are only used once the exam in Telos lists its topics (`top
 
 ## Not built yet
 
-Booking, points, swap and snooze buttons, promotion runs (3 papers in a row for A, A* and S), and the advice-only week with a "Smart?" button. See the plan, sections 9 to 11.
+Booking, points, swap and snooze buttons, day chips (light day, off), promotion runs (3 papers in a row for A, A* and S) and reading the Smart? answers back into the weights. See the plan, sections 9 to 11.
