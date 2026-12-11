@@ -120,7 +120,7 @@
     .sort((a, b) => (a.test === b.test ? (a.date < b.date ? -1 : 1) : a.test ? -1 : 1))[0];
   const nextHtml = () => {
     const e = nextRace();
-    if (!e) return `<div class="panel sm cal-next"><span class="label">Next Grand Prix</span><span class="h3">No school test yet.</span><p class="note" style="margin:0">Add one in Telos and tick "A school test". It becomes a Grand Prix on the calendar and the circuit.</p><div><a class="btn sm" href="#/telos">Add a school test</a></div></div>`;
+    if (!e) return `<div class="panel sm cal-next"><span class="label">Next Grand Prix</span><span class="h3">No school test yet.</span><p class="note" style="margin:0">Add one in Telos.</p><div><a class="btn sm" href="#/telos">Add a school test</a></div></div>`;
     const d = A.daysBetweenKeys(A.dayKey(Date.now()), e.date), s = subj(e.subjectId), rdy = (e.topicIds || []).length && A.examReadiness ? Math.round(A.examReadiness(e) * 100) : null;
     const lit = d <= 5 ? Math.max(0, 5 - d) : 0;
     const lights = [0, 1, 2, 3, 4].map((i) => `<i class="${i < lit ? 'on' : ''}"></i>`).join('');
@@ -160,7 +160,7 @@
         <span class="h3">${esc(DN[sd.getDay()] + ' ' + sd.getDate() + ' ' + MN[sd.getMonth()])}</span>
         ${sl.map((e) => `<a class="cal-ev" href="${e.href}"><span class="label" style="font-size:10px;color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${KIND[e.kind]} · ${esc(subj(e.s).name)}</span><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-size:17px;font-weight:500">${esc(e.title)}</span><span class="num" style="font-size:18px">${esc(e.res || '')}</span></span>${(e.kind === 'quali' || e.kind === 'sprint') && e.pts ? `<span class="mono muted" style="font-size:12px">+${e.pts} ${e.kind === 'quali' ? 'pole' : 'sprint'} points</span>` : ''}${e.kind === 'sprint' && e.sp.status === 'booked' ? `<span class="mono muted" style="font-size:12px">${e.sp.marks} marks${e.sp.full ? ', full length' : ''}. Booked</span>` : ''}</a>`).join('')}
         ${sh ? `<div class="cal-ev" style="cursor:default"><span class="label" style="font-size:10px">Race sim time</span><span style="font-size:15px">${A.focusText ? A.focusText(sh * 3600000) : sh.toFixed(1) + ' h'} on papers</span></div>` : ''}
-        ${!sl.length && !sh ? `<p class="note" style="margin:0">${sd > now ? 'Nothing booked yet.' : 'Nothing logged.'} Sprints, Qualifying and race sims all show up here.</p>` : ''}</div>`;
+        ${!sl.length && !sh ? `<p class="note" style="margin:0">${sd > now ? 'Nothing booked yet.' : 'Nothing logged.'}</p>` : ''}</div>`;
       const subs = [['all', 'All', 'var(--text)']].concat(A.state.subjects.map((s) => [s.id, s.name, s.color]));
       const seg = `<div class="seg" role="group" aria-label="Subject">${subs.map((s) => `<button class="${c.s === s[0] ? 'on' : ''}" data-act="calSub" data-v="${s[0]}" aria-pressed="${c.s === s[0]}"><i class="cal-dot" style="background:${s[2]}"></i>${esc(s[1])}</button>`).join('')}</div>`;
       const st = A.season.begun() ? A.season.standings() : [], me = st.findIndex((x) => x.id === 'you') + 1, ahead = me > 1 ? st[me - 2] : null;
@@ -170,9 +170,9 @@
       const live = A.paperInProgress ? A.paperInProgress() : null;
       return `<section style="display:flex;flex-direction:column;gap:14px"><span class="label">Pit wall. Season 1, round ${A.clamp(roundOf(now), 1, ROUNDS)} of ${ROUNDS}</span>
           <h1 class="h1">Pit wall. <em>Every test a race.</em></h1>
-          <div class="pw-acts"><a class="pw-act" href="#/papers"><span class="label">Race sim</span><b>Sit a paper</b><span class="note">Moves your ratings and grades. Its time is your race sim time. No points.</span></a>
+          <div class="pw-acts"><a class="pw-act" href="#/papers"><span class="label">Race sim</span><b>Sit a paper</b></a>
             ${A.testNext && A.testNext() ? `<a class="pw-act" href="#/test"><span class="label">Test area</span><b>Mocks</b></a>` : ''}
-            <a class="pw-act" href="#/quali"><span class="label">Qualifying</span><b>Ranked weekend</b><span class="note">Pole to P10 scores 10 to 1 points.</span></a>
+            <a class="pw-act" href="#/quali"><span class="label">Qualifying</span><b>Ranked weekend</b></a>
             ${live ? `<a class="pw-act on" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}"><span class="label">${live.sprintId ? 'Sprint' : 'Race sim'} running</span><b>Carry on</b><span class="note">Started ${esc(new Date(live.start).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))}.</span></a>` : ''}</div>
           <div class="cal-bar">${seg}<a class="btn sm ghost" href="#/telos">Add a school test</a><span class="soft cal-champ">${champ}</span></div></section>
         <section class="row" style="align-items:flex-start">
