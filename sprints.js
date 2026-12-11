@@ -138,7 +138,7 @@
     return `<div class="panel sm cal-next sp-next"><div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="color:${sub.color}">Next sprint · ${esc(sub.name)}</span><span class="label" style="color:var(--glow2)">${esc(when(s, now))}</span></div>
       <span class="h3" style="font-size:30px">${esc(SP.title(s))}</span>
       <span class="mono soft" style="font-size:12.5px">${esc(fmt(SP.opens(s)))} · ${s.marks} marks · about ${mins} min${s.full ? ' · full length' : ''}</span>
-      <p class="note" style="margin:0;font-size:13.5px">${esc(topics)}. ${s.full ? 'The dress rehearsal for the test: same length, same topics.' : 'Half a test on the same topics.'} Sit it ${esc(when(s, now).toLowerCase() === 'today' ? 'today' : 'on ' + fmt(SP.opens(s)))} or the day after, before the test. Top eight score 8 to 1.</p>
+      <p class="note" style="margin:0;font-size:13.5px">${esc(topics)}. Sit it ${esc(when(s, now).toLowerCase() === 'today' ? 'today' : 'on ' + fmt(SP.opens(s)))} or the day after.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">${open ? `<button class="btn sm" data-act="spSit" data-id="${s.id}">Sit the sprint</button>` : `<button class="btn sm ghost" disabled>Opens ${esc(when(s, now).toLowerCase() === 'tomorrow' ? 'tomorrow' : fmt(SP.opens(s)))}</button>`}${e ? `<a class="btn sm ghost" href="#/countdown?id=${e.id}">Test topics</a>` : ''}</div></div>`;
   };
   // the classification under a sprint paper's result
@@ -147,7 +147,7 @@
     const me = s.result.find((c) => c.id === 'you'), show = s.result.filter((c) => c.pos <= 10 || c.id === 'you');
     return `<section class="panel col"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">${esc(SP.title(s))}. Classification</h2><span class="mono muted" style="font-size:12px">${me ? 'P' + me.pos + (me.pts ? '. +' + me.pts + ' POINTS' : '. NO POINTS') : ''}</span></div>
       ${show.map((c) => `<div class="line" style="${c.id === 'you' ? 'color:var(--glow2)' : ''}"><span class="mono" style="width:34px">P${c.pos}</span><span style="flex:1">${esc(c.id === 'you' ? 'You' : c.name)}</span><span class="num" style="font-size:15px">${c.got}/${paper.marks}</span><span class="mono muted" style="font-size:12px;width:52px;text-align:right">${Math.round(c.t / 60000)} min</span><span class="mono" style="width:34px;text-align:right">${c.pts ? '+' + c.pts : ''}</span></div>`).join('')}
-      <p class="note" style="margin:0">Every rival sat the same questions, marked from their rating. Level on marks, the faster time wins. Points go to the championship on the Drivers page.</p></section>`;
+      </section>`;
   };
   // the sprints of one round, for the Drivers page
   SP.roundHtml = (n) => {

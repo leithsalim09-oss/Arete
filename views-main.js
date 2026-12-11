@@ -49,8 +49,8 @@
         const nd = done.filter(Boolean).length;
         return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
         <section class="kpis" aria-label="At a glance"><div><span class="label">Exams rating</span><b class="muted">--</b></div><div><span class="label">Mind rating</span><b class="muted">--</b></div><div><span class="label">Race sim time this week</span><b>${A.focusText(A.studyMs(7))}</b></div><div><span class="label">Race sims</span><b>${(S.papers || []).length}</b></div></section>
-        <section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 460px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Get started</h2><span class="mono muted" style="font-size:12px">${nd} OF ${items.length} DONE</span></div><div class="steps">${items.map((it, i) => `<a class="step ${done[i] ? 'done' : ''}" href="${it[2]}"><span class="tick">${done[i] ? '&#10003;' : ''}</span><span><span class="t" style="font-size:16px">${it[0]}</span><span class="note" style="display:block;margin:2px 0 0">${it[1]}</span></span><span class="go">${done[i] ? '' : 'Open'}</span></a>`).join('')}</div></div>
-          <div class="panel col" style="flex:1 1 280px"><h2 class="label">How it works</h2><p class="note" style="margin:0;font-size:15px;line-height:1.6">Areté rates you on every topic like a chess player. Race sims (papers) set your rating and are the only time that counts. Sprints before each school test and Qualifying score championship points. Topics you leave alone go rusty. The championship pits you against 21 rivals and your past self.</p>${S.studies.length ? `<div style="margin-top:6px"><span class="label">Recent sessions</span>${A.sessionRows(3)}</div>` : ''}<button class="btn ghost sm" data-act="demo" style="align-self:flex-start">Load sample data</button></div></section>`;
+        <section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 460px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Get started</h2><span class="mono muted" style="font-size:12px">${nd} OF ${items.length} DONE</span></div><div class="steps">${items.map((it, i) => `<a class="step ${done[i] ? 'done' : ''}" href="${it[2]}"><span class="tick">${done[i] ? '&#10003;' : ''}</span><span><span class="t" style="font-size:16px">${it[0]}</span></span><span class="go">${done[i] ? '' : 'Open'}</span></a>`).join('')}</div></div>
+          <div class="panel col" style="flex:1 1 280px">${S.studies.length ? `<h2 class="label">Recent sessions</h2>${A.sessionRows(3)}` : ''}<button class="btn ghost sm" data-act="demo" style="align-self:flex-start">Load sample data</button></div></section>`;
       }
       const ov = A.overall(), rk = A.rank(ov), week = A.valueAgo('all', 7), dWeek = week != null ? ov - week : null;
       const ser = A.series('all'), peak = Math.max(ov, ...ser.map((p) => p.v));
@@ -61,10 +61,10 @@
       const exDays = A.exam(withExam);
       // the Qualifying card shows your latest Ranked weekend (Normal laps were removed in December 2026)
       const lastW = (A.state.ranked || []).slice().sort((a, b) => b.ts - a.ts)[0];
-      let qHtml = '<span class="label">Qualifying</span><span class="h3">Enter your first Ranked weekend</span><span class="note">Three knockout segments against 21 rivals and your ghost.</span>';
+      let qHtml = '<span class="label">Qualifying</span><span class="h3">Enter your first Ranked weekend</span>';
       if (lastW) {
         const t = A.topic(lastW.topicId);
-        qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:30px">${lastW.pole ? 'POLE' : lastW.finalPos ? 'P' + lastW.finalPos : 'OUT Q' + lastW.out}</span><span class="note">Your last Ranked weekend${t ? ', ' + A.esc(t.topic.name) : ''}. ${lastW.pole ? 'Defend it.' : 'Go again and climb the grid.'}</span>`;
+        qHtml = `<span class="label">Qualifying</span><span class="num" style="font-size:30px">${lastW.pole ? 'POLE' : lastW.finalPos ? 'P' + lastW.finalPos : 'OUT Q' + lastW.out}</span>${t ? '<span class="note">' + A.esc(t.topic.name) + '</span>' : ''}`;
       }
       const lanes = subs.map((s) => {
         const r = A.subjectRating(s), sr = A.series(s.id).map((p) => p.v), w = A.valueAgo(s.id, 7), d = r != null && w != null ? r - w : null;
@@ -98,14 +98,14 @@
         </div>
       </section>
       <section class="row" aria-label="Today">
-        ${A.sprint && A.sprint.next() ? (() => { const x = A.sprint.next(), sb = A.subject(x.subjectId), op = A.sprint.isOpen(x); return `<a class="cardlink" href="#/pitwall"><span class="label" style="color:${sb ? sb.color : 'inherit'}">Next sprint. ${sb ? A.esc(sb.name) : ''}</span><span class="h3">${op ? 'Open now' : A.esc(A.sprint.fmt(A.sprint.opens(x)))}</span><span class="note">${A.esc(A.sprint.title(x))}. ${x.marks} marks. Top eight score points.</span></a>`; })() : `<a class="cardlink" href="#/quali?topic=${sug ? sug.topic.id : ''}"><span class="label" style="color:${sug ? sug.subject.color : 'inherit'}">Next lap. ${sug ? A.esc(sug.subject.name) : ''}</span><span class="h3">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">Your weakest spot right now. Qualify on it.</span></a>`}
+        ${A.sprint && A.sprint.next() ? (() => { const x = A.sprint.next(), sb = A.subject(x.subjectId), op = A.sprint.isOpen(x); return `<a class="cardlink" href="#/pitwall"><span class="label" style="color:${sb ? sb.color : 'inherit'}">Next sprint. ${sb ? A.esc(sb.name) : ''}</span><span class="h3">${op ? 'Open now' : A.esc(A.sprint.fmt(A.sprint.opens(x)))}</span><span class="note">${A.esc(A.sprint.title(x))}. ${x.marks} marks.</span></a>`; })() : `<a class="cardlink" href="#/quali?topic=${sug ? sug.topic.id : ''}"><span class="label" style="color:${sug ? sug.subject.color : 'inherit'}">Next lap. ${sug ? A.esc(sug.subject.name) : ''}</span><span class="h3">${sug ? A.esc(sug.topic.name) : 'Pick a topic'}</span><span class="note">Your weakest spot right now. Qualify on it.</span></a>`}
         <a class="cardlink" href="#/quali">${qHtml}</a>
-        <a class="cardlink" href="#/papers"><span class="label">Race sim time this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${A.focusText(A.studyMs(1))} today. Only time on papers counts.</span></a>
+        <a class="cardlink" href="#/papers"><span class="label">Race sim time this week</span><span class="h3">${A.focusText(A.studyMs(7))}</span><span class="note">${A.focusText(A.studyMs(1))} today.</span></a>
         <a class="cardlink" href="#/cards"><span class="label">Cards today</span><span class="h3">${due} ${due === 1 ? 'card' : 'cards'}</span><span class="note">${due ? cnt.review + ' to review, ' + cnt.learn + ' learning, ' + cnt.new + ' new. About ' + Math.max(1, Math.round(due / 4)) + ' minutes.' : 'All caught up.'}</span></a>
       </section>
       <section class="row" aria-label="Subjects">${lanes}</section>
       <section class="row">
-        <div class="panel col" style="flex:3 1 560px" aria-label="Recent matches"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><h2 class="label">Recent matches</h2><span class="mono muted" style="font-size:12px">RECORD ${wins} W / ${draws} D / ${losses} L</span></div>${recent || '<p class="note">No matches yet.</p>'}<p class="note" style="color:var(--muted)">Win, draw or loss compares your score with what your rating predicted for those questions.</p></div>
+        <div class="panel col" style="flex:3 1 560px" aria-label="Recent matches"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><h2 class="label">Recent matches</h2><span class="mono muted" style="font-size:12px">RECORD ${wins} W / ${draws} D / ${losses} L</span></div>${recent || '<p class="note">No matches yet.</p>'}</div>
         <div class="panel out col" style="flex:2 1 340px" aria-label="Your next move"><h2 class="label">Your next move</h2><p style="font-size:19px;line-height:1.5;font-weight:500">${tip}</p>
           <div class="mono muted" style="font-size:12px">WORKED OUT FROM YOUR RATINGS</div></div>
       </section>
@@ -148,7 +148,7 @@
         const avg = mid ? 'AVERAGE ' + mid : '--';
         return `<details class="panel sm" ${avgs.length ? 'open' : ''}><summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;list-style:none"><span style="font-size:18px;font-weight:600">${A.esc(g)}</span><span class="mono muted" style="font-size:13px">${groups[g].length} topics. ${gs.length} graded. ${avg}</span></summary>${rows}</details>`;
       }).join('');
-      return `<section><div class="label">Topics</div><h1 class="h1" style="margin-top:6px">${A.esc(cur.name)}</h1><p class="note" style="margin-top:8px">${A.esc(cur.board)}. Every topic has a grade, E to S, the same ladder as Papers. Pass a paper at the next grade to move up. The ring is how sure the rating is, the bar is how close you are to the next grade, and a topic left alone for 4 weeks slips a grade. Tap a topic for its sub-topics.</p></section>
+      return `<section><div class="label">Topics</div><h1 class="h1" style="margin-top:6px">${A.esc(cur.name)}</h1><p class="note" style="margin-top:8px">${A.esc(cur.board)}</p></section>
         <div style="display:flex;flex-wrap:wrap;gap:8px">${tabs}</div>${html}
         <form class="panel sm" data-form="addTopic"><h2 class="label">Add a topic to ${A.esc(cur.name)}</h2><input type="hidden" name="subjectId" value="${cur.id}"><div class="fr">
           <label class="f" style="flex:2 1 260px">Topic name<input name="name" required maxlength="80" placeholder="e.g. 1.8.7 Differential equations in context"></label>
@@ -218,9 +218,9 @@
           <div class="label">Tyre. Sets the length</div><div style="display:flex;flex-wrap:wrap;gap:10px">${tyres}</div></section>
         ${ticketHtml({ id: b.subjectId + b.topicId + b.tyre, subjectId: b.subjectId, topicId: b.topicId, tyre: b.tyre })}
         <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" data-act="startLive">Lights out. Start session</button><a class="btn ghost" href="#/log">Log results from elsewhere</a></div>
-        <p class="note">Start the clock and revise. The car runs laps while you work, and your focus time is logged. Your rating changes in Qualifying, and when you log results from revision you did elsewhere.</p>
+        
         <section class="row" style="align-items:stretch"><div class="panel col" style="flex:2 1 420px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="label">Session log</h2><span class="mono muted" style="font-size:12px">${A.state.studies.length} SESSIONS SAVED</span></div>${A.sessionRows(10) || '<p class="note">No sessions yet. Your first one will appear here the moment you finish it.</p>'}</div>
-          <div class="panel col" style="flex:1 1 260px"><h2 class="label">Focus time</h2><div class="line" style="border-top:0"><span style="flex:1">Today</span><span class="num">${A.focusText(A.studyMs(1))}</span></div><div class="line"><span style="flex:1">Last 7 days</span><span class="num">${A.focusText(A.studyMs(7))}</span></div><div class="line"><span style="flex:1">Last 30 days</span><span class="num">${A.focusText(A.studyMs(30))}</span></div>${A.state.subjects.map((s) => `<div class="line"><span style="flex:1;color:${s.color}">${A.esc(s.name)}</span><span class="num muted">${A.focusText(A.studyMs(7, s.id))}</span></div>`).join('')}<p class="note">Subjects show the last 7 days.</p></div></section>`;
+          <div class="panel col" style="flex:1 1 260px"><h2 class="label">Focus time</h2><div class="line" style="border-top:0"><span style="flex:1">Today</span><span class="num">${A.focusText(A.studyMs(1))}</span></div><div class="line"><span style="flex:1">Last 7 days</span><span class="num">${A.focusText(A.studyMs(7))}</span></div><div class="line"><span style="flex:1">Last 30 days</span><span class="num">${A.focusText(A.studyMs(30))}</span></div>${A.state.subjects.map((s) => `<div class="line"><span style="flex:1;color:${s.color}">${A.esc(s.name)}</span><span class="num muted">${A.focusText(A.studyMs(7, s.id))}</span></div>`).join('')}</div></section>`;
     }
   };
   A.acts.bookSet = (el) => { A.ui.book[el.dataset.k] = el.dataset.v; if (el.dataset.k === 'subjectId') A.ui.book.topicId = ''; A.render(); };
@@ -235,7 +235,7 @@
       return `<section><div class="label" style="color:${tp ? tp.subject.color : 'inherit'}">${A.esc(tp ? tp.subject.name : '')}. ${A.esc(tp ? tp.topic.name : '')}</div><h1 class="h1" style="margin-top:6px;color:${resultColor(r)}">${r}</h1></section>
         <section class="row"><div class="panel col" style="flex:2 1 400px"><div class="label">Topic rating</div><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px"><span class="big" style="font-size:clamp(72px,12vw,120px)">${A.fmt(m.after)}</span><span class="mono ${m.delta >= 0 ? 'up' : 'down'}" style="font-size:24px;font-weight:700">${A.signed(m.delta)}</span></div>
           <div class="note">Up from ${A.fmt(m.before)}. ${rk1.name}${rk1.idx > rk0.idx ? '. Rank up!' : ''}${rk1.idx < rk0.idx ? '. Rank down.' : ''}</div></div>
-        <div class="panel col" style="flex:1 1 300px"><div class="label">Match</div><div class="num" style="font-size:56px">${acc}%</div><div class="note">${m.correct} of ${m.n} correct against ${A.fmt(m.opp)} rated questions${m.minutes ? ' in ' + m.minutes + ' min' : ''}.</div>${laps ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${laps}</div>` : ''}<div class="note" style="color:var(--muted)">A win means you did better than your rating predicted, a loss means worse. It is not just the score.</div></div></section>
+        <div class="panel col" style="flex:1 1 300px"><div class="label">Match</div><div class="num" style="font-size:56px">${acc}%</div><div class="note">${m.correct} of ${m.n} correct against ${A.fmt(m.opp)} rated questions${m.minutes ? ' in ' + m.minutes + ' min' : ''}.</div>${laps ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${laps}</div>` : ''}</div></section>
         <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#/book">Book another</a><a class="btn ghost" href="#/">Home</a><a class="btn ghost" href="#/standings">Standings</a></div>`;
     }
   };
@@ -245,12 +245,12 @@
     render() {
       const sug = A.suggest(), sid = A.ui.book ? A.ui.book.subjectId : (sug ? sug.subject.id : A.state.subjects[0].id);
       const bands = A.BANDS.map((x) => `<option value="${x.id}" ${x.id === 'standard' ? 'selected' : ''}>${x.name} (${x.opp}). ${x.hint}</option>`).join('');
-      return `<section><div class="label">Sessions</div><h1 class="h1" style="margin-top:6px">Log a session</h1><p class="note" style="margin-top:8px">For revision you did somewhere else, such as a chat with Claude or a past paper. Count the questions you attempted and how many you got right.</p></section>
+      return `<section><div class="label">Sessions</div><h1 class="h1" style="margin-top:6px">Log a session</h1></section>
         <form class="panel" data-form="log" style="gap:18px"><div class="fr"><label class="f">Subject<select name="subjectId" data-topics="#lt">${A.subjectOptions(sid)}</select></label><label class="f" style="flex:2 1 300px">Topic<select name="topicId" id="lt">${A.topicOptions(sid, sug ? sug.topic.id : '')}</select></label></div>
           <div class="fr"><label class="f">Questions attempted<input name="n" type="number" min="1" max="200" value="10" required inputmode="numeric"></label><label class="f">Correct<input name="correct" type="number" min="0" max="200" value="7" required inputmode="numeric"></label><label class="f">Minutes<input name="minutes" type="number" min="0" max="600" value="30" inputmode="numeric"></label></div>
           <label class="f" style="max-width:560px">Question difficulty<select name="band">${bands}</select></label>
           <div><button class="btn" type="submit">Save session</button></div></form>
-        <p class="note">Rating changes depend on difficulty. Getting 7 of 10 on Hard questions moves you far more than 7 of 10 on Easy ones.</p>`;
+        `;
     }
   };
   A.forms.log = (f) => {

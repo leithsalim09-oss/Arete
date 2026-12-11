@@ -51,7 +51,7 @@
         ${subs.map((z) => `<div style="display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:11px;color:${z.s.color}">${esc(z.s.name.toUpperCase())}</span>
           ${z.w.map((x) => `<div class="line" style="padding:6px 0">${A.gradeRing(x.g)}<span style="flex:1;font-size:15px;min-width:0">${esc(x.t.name)}</span>${A.gradeBar(x.g)}</div>`).join('')}
           <div><button class="btn ghost sm" data-act="gPaper" data-s="${z.s.id}" data-ids="${z.w.map((x) => x.t.id).join(',')}" data-g="next" data-m="50">Fix these: build a paper</button></div></div>`).join('')}
-        <p class="note" style="margin:0">Lowest grade first, then lowest rating. The paper is set one grade above the lowest of them, the paper that moves them up.</p></div>` : '';
+        </div>` : '';
     return exHtml || weak ? `<section class="row" style="align-items:stretch">${exHtml}${weak}</section>` : '';
   };
 
