@@ -55,6 +55,7 @@ dropped.
 Every card carries `mod` (last change). Deleted card ids are kept in `cardDel` for 60 days. When the cloud copy and
 this device have both changed, cards are merged card by card (`A.mergeCards`: newest change wins, deleted stays
 deleted, review history and images are joined) whichever copy you keep for everything else.
+Every edit, suspend, reset, undo and delete changes `mod` or writes a `cardDel` entry, so none of them is lost or brought back by a merge. The same card added on two devices (same deck, type and front) is kept once, the studied copy winning. A conflict while a study session is open waits until the session ends instead of asking mid-session.
 
 ### The December 2026 reset
 

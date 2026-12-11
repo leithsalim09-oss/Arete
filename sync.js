@@ -120,6 +120,7 @@
         } else if (!meaningful(row.data)) {
           S.s.remoteTs = row.updated_at; persist(); again = (await pushRow(uid)) === 'again'; // the cloud copy is empty, so ours wins
         } else {
+          if (midRun()) { setStatus('pending', 'Will merge when you finish'); S.busy = false; return; }
           // cards are merged card by card either way, so no card review is lost; the choice is for everything else
           const merged = A.mergeCards ? A.mergeCards(A.state, row.data) : null;
           const useCloud = confirm('Your cloud copy and this device have both changed.\n\nFlashcards are merged from both, so no card reviews are lost.\n\nFor everything else:\nOK = use the CLOUD copy (other changes on this device that are not uploaded are lost).\nCancel = keep THIS DEVICE (the cloud copy is replaced).');

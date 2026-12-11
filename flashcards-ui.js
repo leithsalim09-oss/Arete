@@ -68,8 +68,8 @@
 
   /* ---------- actions on the Cards page ---------- */
   A.acts.fcStudy = (el) => F.start(el.dataset.deck || '', false);
-  A.acts.fcSuspend = (el) => { const c = F.all().find((x) => x.id === el.dataset.id); if (!c) return; if (c.queue === 'suspended') { c.queue = c._was || (c.reps ? 'review' : 'new'); } else { c._was = c.queue; c.queue = 'suspended'; } A.save(); A.render(); };
-  A.acts.fcDel = (el) => { if (!confirm('Delete this card and its progress?')) return; A.state.cards = A.state.cards.filter((c) => c.id !== el.dataset.id); A.save(); A.render(); };
+  A.acts.fcSuspend = (el) => { const c = F.all().find((x) => x.id === el.dataset.id); if (!c) return; if (c.queue === 'suspended') { c.queue = c._was || (c.reps ? 'review' : 'new'); } else { c._was = c.queue; c.queue = 'suspended'; } c.mod = Date.now(); A.save(); A.render(); };
+  A.acts.fcDel = (el) => { if (!confirm('Delete this card and its progress?')) return; F.remove((c) => c.id === el.dataset.id); A.save(); if (/^#\/cards\/edit/.test(location.hash)) location.hash = '#/cards'; else A.render(); };
   A.acts.delCard = A.acts.fcDel;
   A.acts.fcDelDeck = (el) => {
     const d = el.dataset.deck, n = F.all().filter((c) => F.inDeck(c, d)).length;
@@ -176,6 +176,7 @@
       return `<section><a class="mono muted" href="#/cards" style="font-size:12px">BACK TO CARDS</a><div class="label" style="margin-top:12px">Edit card</div><h1 class="h1" style="margin-top:6px;font-size:clamp(26px,4vw,40px)">${esc(c.deck.replace(/::/g, ' / '))}</h1></section>
         <form class="panel" data-form="fcEdit" style="gap:16px"><input type="hidden" name="id" value="${c.id}">
           <div class="fr"><label class="f">Deck<input name="deck" list="fc-decks2" value="${esc(c.deck)}" required><datalist id="fc-decks2">${F.deckNames().map((d) => `<option value="${esc(d)}">`).join('')}</datalist></label><label class="f">Tags (space separated)<input name="tags" value="${esc(c.tags.join(' '))}"></label></div>
+          <div class="fr"><label class="f">Subject<select name="subjectId" data-topics="#fcet"><option value="">None</option>${A.subjectOptions(c.subjectId)}</select></label><label class="f" style="flex:2 1 220px">Topic<select name="topicId" id="fcet">${c.topicId ? '' : '<option value="">(no topic)</option>'}${A.topicOptions(c.subjectId || A.state.subjects[0].id, c.topicId)}</select></label></div>
           <label class="f">Front${c.html ? ' (HTML)' : ''}<textarea name="front" rows="4">${esc(c.front)}</textarea></label>
           <label class="f">${c.type === 'scheme' ? 'Mark points, one per line' : 'Back'}${c.html ? ' (HTML)' : ''}<textarea name="back" rows="5">${esc(c.type === 'scheme' ? c.points.join('\n') : c.back)}</textarea></label>
           ${sibs > 1 ? `<p class="note">This card shares its text with ${sibs - 1} other ${sibs === 2 ? 'card' : 'cards'} (reversed or cloze). Edits change them all.</p>` : ''}
@@ -188,20 +189,24 @@
     const c = F.all().find((x) => x.id === f.id.value);
     if (!c) return;
     const group = c.nid ? F.all().filter((x) => x.nid === c.nid) : [c];
-    const front = f.front.value, back = f.back.value, deck = f.deck.value.trim().replace(/\s*::\s*/g, '::') || 'Default', tags = f.tags.value.split(/\s+/).filter(Boolean);
+    const sid = f.subjectId && f.subjectId.value && f.topicId && f.topicId.value ? f.subjectId.value : '', tid = sid ? f.topicId.value : '';
+    const front = f.front.value, back = f.back.value, tags = f.tags.value.split(/\s+/).filter(Boolean);
+    // picking a topic files the card in that topic's deck (keeping any sub-deck that was typed after the topic)
+    let deck = f.deck.value.trim().replace(/\s*::\s*/g, '::') || 'Default';
+    if (sid) deck = F.deckFor(sid, tid, deck.split('::').slice(2).join(' '));
     if (c.type === 'cloze') {
       const nums = F.clozeNums(front);
       if (!nums.length) { A.toast('A cloze card needs at least one {{c1::...}}'); return; }
       const have = group.map((x) => x.cloze);
       nums.filter((k) => have.indexOf(k) < 0).forEach((k) => { const add = F.makeCards({ deck, type: 'cloze', front: '{{c' + k + '::x}}', back, html: c.html, tags, subjectId: c.subjectId, topicId: c.topicId })[0]; add.nid = c.nid; add.cloze = k; add.front = front; A.state.cards.push(add); group.push(add); });
     }
-    group.forEach((x) => { x.front = front; x.deck = deck; x.tags = tags; if (x.type === 'scheme') x.points = back.split('\n').map((s) => s.trim()).filter(Boolean); else x.back = back; });
+    group.forEach((x) => { x.mod = Date.now(); x.front = front; x.deck = deck; x.tags = tags; if (sid) { x.subjectId = sid; x.topicId = tid; } if (x.type === 'scheme') x.points = back.split('\n').map((s) => s.trim()).filter(Boolean); else x.back = back; });
     A.save(); A.toast('Saved'); A.render();
   };
   A.acts.fcForget = (el) => {
     const c = F.all().find((x) => x.id === el.dataset.id);
     if (!c || !confirm('Reset this card to new? Its review history stays, its interval is lost.')) return;
-    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0 });
+    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now() });
     A.save(); A.render(); A.toast('Card reset to new');
   };
 
