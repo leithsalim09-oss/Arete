@@ -1,7 +1,7 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v80';
+const VERSION = 'arete-v81';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
-  'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'hub.js', 'roster.js', 'diagrams.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'countdown.js', 'sprints.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'app.js'];
+  'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'hub.js', 'roster.js', 'diagrams.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'countdown.js', 'sprints.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'app.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

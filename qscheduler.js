@@ -100,7 +100,7 @@
     if (!t.grade) bits.push([9, 'Not measured yet, so the app cannot tell where you stand.']);
     if (t.examDays != null && t.examDays <= CFG.EXAM_SHOW) add('exam', (t.examName || 'An exam') + ' is in ' + t.examDays + ' days and this topic is ' + pct(t.readiness || 0) + '% ready.');
     if (P.overdue > 0) add('overdue', 'It was due ' + Math.max(1, Math.round(late)) + (Math.round(late) <= 1 ? ' day' : ' days') + ' ago' + (t.scores && t.scores.length ? ', and you scored ' + pct(t.scores[t.scores.length - 1]) + '% last time.' : '.'));
-    if (P.slip > 0) add('slip', t.slipped ? 'Its grade has already slipped from time without work.' : 'Slips a grade in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' without work.');
+    if (P.slip > 0) add('slip', t.slipped ? 'Its grade has slipped after time without work.' : 'Slips a grade in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' without work.');
     if (P.weak > 0.3) add('weak', 'One of your weaker topics' + (t.grade ? ' (grade ' + t.grade + ')' : '') + '.');
     if (t.grade && P.info > 0.5) add('info', 'The app is not sure of this grade yet.');
     bits.sort((a, b) => b[0] - a[0]);
@@ -118,7 +118,7 @@
     let cap = CFG.CAP[kind];
     let dayBefore = false;
     const blocked = {}; (input.subjectsOff || []).forEach((s) => { blocked[s] = 'switched off'; });
-    papers.forEach((p) => { blocked[p.subjectId] = 'a paper is booked today'; });
+    papers.forEach((p) => { if (p.subjectId) blocked[p.subjectId] = 'a paper is booked today'; });
     (input.exams || []).forEach((e) => {
       const d = Math.round((kd(e.date) - mid(now)) / DAY);
       if (d === 0) blocked[e.subjectId] = 'its test is today';

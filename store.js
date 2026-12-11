@@ -7,7 +7,7 @@
   A.blank = () => ({
     v: 1, created: Date.now(), name: 'You', onboarded: false, theme: { acc: 0, surf: 0 },
     subjects: A.defaultSubjects(), ratings: {}, matches: [], qualis: [], cards: [], snaps: [], activity: [], questions: [], studies: [],
-    active: null, activeQ: null, exams: [], resultsDate: '', notes: [], prefs: { extra: 0, pen: 90 }, ranked: [], papers: [], sprints: []
+    active: null, activeQ: null, exams: [], resultsDate: '', notes: [], prefs: { extra: 0, pen: 90 }, ranked: [], papers: [], sprints: [], qfeedback: []
   });
 
   /* ---------- upgrades to saved data. Each one is safe to run again. See docs/data-format.md ---------- */
