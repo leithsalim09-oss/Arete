@@ -520,3 +520,24 @@ a.cal-ev:hover span { color: var(--glow2); }
 .cal-chip.sp { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); color: var(--text); }
 .cal-legend i.sp { background: rgba(111, 168, 255, 0.22); border-color: var(--blue); }
 .sp-next { border-color: rgba(247, 214, 207, 0.45); }
+
+
+/* Home: Today's Qualifying (qtoday.js). Calm list: one row per suggestion, the reason in plain words, Smart? Yes / No. */
+.qt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.qt-head > div { display: flex; flex-direction: column; gap: 6px; }
+.qt-meta { font-size: 11.5px; color: var(--muted); letter-spacing: 0.1em; }
+.qt-title { font-size: 28px; margin: 4px 0 6px; font-weight: 400; }
+.qt-row { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.qt-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 9px; flex: none; }
+.qt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.qt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.qt-name { font-size: 18px; font-weight: 500; }
+.qt-sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.qt-why { margin: 2px 0 6px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 62ch; }
+.qt-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.qt-smart { display: inline-flex; align-items: center; gap: 8px; }
+.qt .chip { min-height: 36px; padding: 0 16px; cursor: pointer; }
+.qt .chip.on { background: var(--glow2); border-color: transparent; color: var(--onaccent); font-weight: 600; }
+.qt .chip:hover:not(.on) { border-color: var(--accent); color: var(--text); }
+.qt-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 640px) { .qt-title { font-size: 24px; } .qt-name { font-size: 17px; } }

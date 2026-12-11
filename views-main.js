@@ -79,6 +79,7 @@
       const tip = sug && sug.e ? `Your weakest or rustiest topic right now is <b>${A.esc(sug.topic.name)}</b> (${A.esc(sug.subject.name)}), rated ${A.fmt(sug.e.r)}${sug.e.days > 14 ? ', untouched for ' + Math.round(sug.e.days) + ' days' : ''}.` : 'Log a session to get a recommendation.';
       const gradeNote = A.examDateOf(withExam) ? `Target ${withExam.target}. ${proj && proj.rating < A.gradeMin(withExam.target) ? 'You need about <b style="color:var(--text)">+' + A.fmt(A.gradeMin(withExam.target) - proj.rating) + '</b> more than your current trend.' : 'You are on pace for your target.'}` : 'Set an exam date in Settings for a proper projection.';
       return `${syncBanner()}${A.seasonBannerHtml ? A.seasonBannerHtml() : ''}${hero}
+      ${A.qtodayHtml ? A.qtodayHtml() : ''}
       ${A.homeFocusHtml ? A.homeFocusHtml() : ''}
       <section class="row">
         <div class="panel col" style="flex:3 1 560px;padding:34px" aria-label="Overall rating">

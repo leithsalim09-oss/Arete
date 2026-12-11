@@ -1,6 +1,6 @@
 # Qualifying scheduler (step one: the function)
 
-Status: **built as a plain function only.** `qscheduler.js` defines `A.qplan` (also `module.exports` in node). No screen, booking or points call it yet. The plan and the reasons behind each rule are in `plans/qualifying-scheduler.md`; the replay tool is `tools/qplan/replay.js`. Written December 2026.
+Status: the function (`qscheduler.js`, `A.qplan`, also `module.exports` in node) feeds one **advice-only card on Home** (`qtoday.js`, below). No booking and no points yet. The plan and the reasons behind each rule are in `plans/qualifying-scheduler.md`; the replay tool is `tools/qplan/replay.js`. Written December 2026.
 
 Qualifying is a pure test on topics. It adds to topic ratings, scores championship points, and never changes the rest of the day (cards for Econ and CS, papers for Maths).
 
@@ -76,6 +76,17 @@ plan({
 
 `node tools/qplan/replay.js --days 21 --seed 1 --md out.md` simulates days from a snapshot of the live data, with a hidden skill per topic, and prints each day's plan and a summary. `node tools/qplan/replay.js --rules` checks the rules above and exits non-zero if any fails. The snapshot in the file is Leith's data as the Claude connector reported it on 2026-12-11; cards and papers are assumed done / none.
 
+## The Home card: Today's Qualifying (advice only)
+
+`qtoday.js` sits between the Home hero and the weakest-topics panel. It builds the scheduler input from the app's data and shows the plan:
+
+- **Reads automatically:** cards due today (`A.fc.counts`; if any are due the plan drops to one Quick and the card says how many more appear after the cards), sprints booked for today and papers sat today (`A.sprint`, `state.papers`), Ranked weekends done today and their history (`state.matches` with `source: 'ranked'`, which gives each topic's due date by replaying `afterSession`, so nothing extra is stored), grades and readiness (`grades.js`), exams that list topics (`A.focusExams`), question counts and resting questions (`A.qPool`, `A.qx.notReady`).
+- **Each suggestion:** topic, subject, size and time, the reason, a **Start** link (`#/quali?topic=`) and **Smart? Yes / No**. The answer is saved in `state.qfeedback` (see `docs/data-format.md`); tapping the same answer again clears it.
+- **Also shown:** topics that wanted a session but have too few questions, topics worth a lesson with Claude (3 poor sessions in a row), and the day's notes from the planner.
+- Nothing is booked, no points are scored, and the plan is recomputed on every Home render. The list changes as sessions are done.
+
+Mock and test topics are only used once the exam in Telos lists its topics (`topicIds`). Without them exam pressure is zero.
+
 ## Not built yet
 
-The Home "Today" card, booking, points, swap and snooze buttons, promotion runs (3 papers in a row for A, A* and S), and the advice-only week with a "Smart?" button. See the plan, sections 9 to 11.
+Booking, points, swap and snooze buttons, day chips (light day, off), promotion runs (3 papers in a row for A, A* and S) and reading the Smart? answers back into the weights. See the plan, sections 9 to 11.
