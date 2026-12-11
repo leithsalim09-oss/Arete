@@ -1,5 +1,7 @@
 # Qualifying: which questions a lap serves
 
+Which topic to do and when (the scheduler function, not wired to any screen yet): `docs/qualifying-scheduler.md`.
+
 Qualifying is Ranked weekends only. Normal laps (and their Retry missed and Quali cards options) were removed in
 December 2026, because Topic papers are the exam-like practice and Ranked is the race. Old Normal laps stay saved in
 `state.qualis` and their result pages still open, but no new ones start. Card sprints are on the Cards page.
