@@ -101,7 +101,12 @@
   const dayLeft = (e) => { const d = daysTo(e.date); return d === 0 ? 'Today' : d + (d === 1 ? ' day to go' : ' days to go'); };
   const dateText = (e) => new Date(A.fromKey(e.date)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const tipDate = (e) => (e.placeholder && e.placeholder === e.date ? ' (placeholder date, change it in Telos)' : '');
-  const rows = (e) => (e.topicIds || []).map((id) => ({ id, t: A.topic(id), g: A.topicGrade(id), ready: A.readiness(id, tgtOf(e)), pri: (e.priorityIds || []).indexOf(id) >= 0 })).filter((z) => z.t).sort((a, b) => (b.pri - a.pri) || a.ready - b.ready);
+  const rows = (e) => {
+    const ord = e.order || [], at = (id) => { const i = ord.indexOf(id); return i < 0 ? 1e9 : i; };
+    return (e.topicIds || []).map((id) => ({ id, t: A.topic(id), g: A.topicGrade(id), ready: A.readiness(id, tgtOf(e)), pri: (e.priorityIds || []).indexOf(id) >= 0, stat: (e.stats || {})[id] || '' })).filter((z) => z.t)
+      .sort((a, b) => (ord.length ? at(a.id) - at(b.id) : (b.pri - a.pri) || a.ready - b.ready));
+  };
+  const statLine = (z) => (z.stat ? `<div class="mono muted" style="font-size:11px;letter-spacing:0.04em">${esc(z.stat.toUpperCase())}</div>` : '');
   const href = (id, tab) => '#/test?exam=' + id + (tab && tab !== 'drills' ? '&tab=' + tab : '');
   A.acts.tTab = (el) => { location.hash = href(el.dataset.e, el.dataset.v); };
 
@@ -135,7 +140,7 @@
     const name = z.t.topic.name, p = Math.round(z.ready * 100);
     const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="${n}">${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
     return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${z.pri ? 'PRIORITY . ' : ''}${esc(z.t.topic.group || '')}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
-      <h2 class="h3" style="margin:0">${esc(nameOf(name))}</h2>
+      <h2 class="h3" style="margin:0">${esc(nameOf(name))}</h2>${statLine(z)}
       <div class="line"><span style="flex:1">Ready for ${esc(tgtOf(e))}</span><span class="num" style="font-size:16px">${p}%</span></div>
       <div class="line"><span style="flex:1">In the bank</span><span class="num" style="font-size:16px">${qs.length ? plural(qs.length, 'question') + ', ' + m + ' marks' : 'none yet'}</span></div>
       ${qs.length && RATE[g] ? `<div class="line"><span style="flex:1">Near ${esc(g)} rank</span><span class="num" style="font-size:16px">${plural(qs.filter((x) => near(x, g)).length, 'question')}</span></div><div class="line"><span style="flex:1">Not yet sat in a paper</span><span class="num" style="font-size:16px">${unseen}</span></div>` : ''}
@@ -145,7 +150,7 @@
   };
   const topicRow = (e, z) => {
     const name = z.t.topic.name, p = Math.round(z.ready * 100), tone = p >= 75 ? 'ok' : p < 45 ? 'bad' : 'am';
-    return `<div class="line" style="flex-wrap:wrap"><div style="flex:1 1 220px;min-width:0"><div style="font-size:16px;font-weight:600">${esc(nameOf(name))}</div><div class="mono muted" style="font-size:11px">${z.pri ? 'PRIORITY . ' : ''}${esc((z.t.topic.group || '').toUpperCase())}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</div></div>
+    return `<div class="line" style="flex-wrap:wrap"><div style="flex:1 1 220px;min-width:0"><div style="font-size:16px;font-weight:600">${esc(nameOf(name))}</div><div class="mono muted" style="font-size:11px">${z.pri ? 'PRIORITY . ' : ''}${esc((z.t.topic.group || '').toUpperCase())}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</div>${statLine(z)}</div>
       ${A.gradeRing(z.g)}<span class="rdy"><span class="bar"><i class="${tone}" style="width:${Math.max(2, p)}%"></i></span><span class="mono">${p}% READY</span></span>
       <button class="btn ghost sm" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="20">Drill 20</button></div>`;
   };
@@ -162,13 +167,13 @@
     const groups = {}, order = []; (e.topicIds || []).forEach((id) => { const t = A.topic(id); if (!t) return; const k = t.topic.group || 'Topics'; if (!groups[k]) { groups[k] = 0; order.push(k); } groups[k]++; });
     const lines = e.parts || order.map((k) => ({ a: k, b: plural(groups[k], 'topic') }));
     const mins = Math.ceil(marks * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100));
-    return `<section class="panel col out" style="gap:12px"><span class="label">Contingency</span><h2 class="h3" style="margin:0">The whole paper, ${marks} marks</h2>
+    return `<section class="panel col out" style="gap:12px"><span class="label">${esc(A.subject(e.subjectId).name)} contingency</span><h2 class="h3" style="margin:0">The whole paper, ${marks} marks</h2>
       <p class="note" style="margin:0">One paper over every topic on this exam, timed at the real pace (${Math.floor(mins / 60)} h ${mins % 60} min with your extra time) and rated around the rank above. It is marked like any other paper and counts towards your grades.</p>
       <div style="display:flex;flex-direction:column">${lines.map((m) => `<div class="line"><span style="flex:1">${esc(m.a)}</span><span class="num" style="font-size:16px">${esc(m.b)}</span></div>`).join('')}
-        ${(e.priorityIds || []).length ? `<div class="line"><span style="flex:1">Priority topics, 60% of the marks</span><span class="num" style="font-size:16px">${e.priorityIds.length} of ${(e.topicIds || []).length} topics</span></div>` : ''}
+        ${(e.priorityIds || []).length ? `<div class="line"><span style="flex:1">Priority topics get 60% of the marks</span><span class="num" style="font-size:16px">${e.priorityIds.length} of ${(e.topicIds || []).length} topics</span></div>` : ''}
         <div class="line"><span style="flex:1">Marks of questions in the bank for these topics</span><span class="num" style="font-size:16px">${have} of ${marks}</span></div></div>
       ${have < marks ? `<p class="note" style="margin:0">The bank is short of a full ${marks} marks, so the paper will be shorter until more questions are added.</p>` : ''}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tContingency" data-e="${e.id}" ${have ? '' : 'disabled'}>Start the contingency</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last contingencies: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : '<span class="mono muted" style="font-size:12px">No contingencies sat yet</span>'}</div></section>`;
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tContingency" data-e="${e.id}" ${have ? '' : 'disabled'}>Sit the ${esc(A.subject(e.subjectId).name)} contingency</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last attempts: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : '<span class="mono muted" style="font-size:12px">None sat yet</span>'}</div></section>`;
   };
 
   A.routes.test = {
@@ -177,14 +182,14 @@
       if (!list.length) return `<section class="panel"><div class="label"><a href="#/pitwall" style="color:inherit">Pit wall</a>. Test area</div><h1 class="h1" style="margin-top:6px">No exam to lock in yet</h1><p class="note">The Test area lists every exam that has topics. Add an exam in Telos, then pick its topics on the Countdown page.</p><div><a class="btn" href="#/telos">Telos</a></div></section>`;
       const e = list.find((x) => x.id === q.exam) || list[0], tab = q.tab === 'mock' ? 'mock' : 'drills', g = rank(), rs = rows(e), s = A.subject(e.subjectId);
       const cards = rs.slice(0, 6).map((z) => topicCard(e, z, g)).join(''), rest = rs.slice(6);
-      const tabs = [['drills', 'Drills'], ['mock', 'Contingency']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
+      const tabs = [['drills', 'Drills'], ['mock', (s ? s.name : '') + ' contingency']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
       return `<section><div class="label"><a href="#/pitwall" style="color:inherit">Pit wall</a>. Test area</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in.</em></h1>
-        <p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:680px">${esc(dateText(e))}${esc(tipDate(e))}. ${e.note ? esc(e.note) + ' ' : ''}Pick a rank, then a topic and a length, or sit the whole contingency.</p></section>
+        <p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:680px">${esc(dateText(e))}${esc(tipDate(e))}. ${e.note ? esc(e.note) + ' ' : ''}Pick a rank, then a topic and a length, or sit the ${esc(s ? s.name : '')} contingency.</p></section>
         ${strip(list, e)}
         <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">View</span><div class="seg" role="group" aria-label="View">${tabs}</div><span style="flex:1"></span><span class="label">Rank of the drills</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div></div>
-          <p class="note" style="margin:0">Drills and the contingency pick questions rated around this rank (B about 1550, A 1700, A* 1900, S above). If the bank is thin there, the nearest questions fill in. Least ready topics come first. Target ${esc(tgtOf(e))}.</p></section>
+          <p class="note" style="margin:0">Drills and the ${esc(s ? s.name : '')} contingency pick questions rated around this rank (B about 1550, A 1700, A* 1900, S above). If the bank is thin there, the nearest questions fill in. ${e.order ? 'Topics are in order of importance.' : 'Least ready topics come first.'} Target ${esc(tgtOf(e))}.</p></section>
         ${tab === 'mock' ? contingency(e) : `<section class="row" style="align-items:stretch">${cards || '<p class="note">No topics picked yet.</p>'}</section>
-          ${rest.length ? `<details class="panel sm"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span class="label">${rest.length} more ${rest.length === 1 ? 'topic' : 'topics'}, most ready last</span></summary><div style="margin-top:10px">${rest.map((z) => topicRow(e, z)).join('')}</div></details>` : ''}
+          ${rest.length ? `<details class="panel sm"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span class="label">${rest.length} more ${rest.length === 1 ? 'topic' : 'topics'}${e.order ? ', in order of importance' : ', most ready last'}</span></summary><div style="margin-top:10px">${rest.map((z) => topicRow(e, z)).join('')}</div></details>` : ''}
           ${e.leftOff ? `<p class="note" style="margin:0">${esc(e.leftOff)}</p>` : ''}
           ${e.subjectId === 'maths' ? decHtml(g) : ''}`}
         <p class="note" style="margin:0"><a href="#/countdown?id=${e.id}">Change the topics or the target</a> on the Countdown page, or <a href="#/telos">add another exam</a> in Telos. Any exam with topics shows up here.</p>`;
