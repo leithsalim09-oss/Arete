@@ -162,7 +162,7 @@
     return [x, m1 * x + c1];
   };
   const axes = (s) => {
-    const F = 'font-family="Inter Tight, sans-serif"';
+    const F = 'font-family="Inter, sans-serif"';
     let o = `<svg viewBox="0 0 380 290" role="img" aria-label="${esc(s.alt || 'Diagram')}"><defs><marker id="dah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B9ADFF"/></marker></defs>`;
     o += '<line x1="56" y1="246" x2="56" y2="14" stroke="#8DA3AB" stroke-width="1.5"/><line x1="56" y1="246" x2="360" y2="246" stroke="#8DA3AB" stroke-width="1.5"/>';
     o += `<text x="12" y="130" fill="#8DA3AB" font-size="12" ${F} transform="rotate(-90 12 130)" text-anchor="middle">${esc(s.yLabel || '')}</text><text x="208" y="276" fill="#8DA3AB" font-size="12" ${F} text-anchor="middle">${esc(s.xLabel || '')}</text>`;
@@ -197,7 +197,7 @@
   const logic = (s) => {
     const W = { AND: 38, OR: 38, NOT: 36 }, pos = {};
     let o = `<svg viewBox="0 0 420 220" role="img" aria-label="${esc(s.alt || 'Logic circuit')}">`;
-    (s.inputs || []).forEach((n) => { pos[n.id] = { out: [40, n.y] }; o += `<text x="14" y="${n.y + 5}" fill="#E7EEF0" font-size="14" font-family="JetBrains Mono, monospace">${esc(n.id)}</text>`; });
+    (s.inputs || []).forEach((n) => { pos[n.id] = { out: [40, n.y] }; o += `<text x="14" y="${n.y + 5}" fill="#E7EEF0" font-size="14" font-family="IBM Plex Mono, monospace">${esc(n.id)}</text>`; });
     const gates = {};
     (s.gates || []).forEach((g) => { if (!W[g.type]) return; gates[g.id] = g; g.ins = g.type === 'NOT' ? [[g.x, g.y + 20]] : [[g.x, g.y + 12], [g.x, g.y + 28]]; g.out = [g.x + W[g.type], g.y + 20]; });
     const src = (id) => (pos[id] ? pos[id].out : gates[id] ? gates[id].out : null);
@@ -208,10 +208,10 @@
       if (g.type === 'AND') o += `<path transform="${t}" d="M0 0 H18 A20 20 0 0 1 18 40 H0 Z" ${st}/>`;
       else if (g.type === 'OR') o += `<path transform="${t}" d="M0 0 Q22 0 38 20 Q22 40 0 40 Q12 20 0 0 Z" ${st}/>`;
       else o += `<path transform="${t}" d="M0 0 L28 20 L0 40 Z" ${st}/><circle transform="${t}" cx="32" cy="20" r="4" ${st}/>`;
-      o += `<text x="${g.x + (g.type === 'NOT' ? 3 : 12)}" y="${g.y + 24}" fill="#8DA3AB" font-size="8" font-family="JetBrains Mono, monospace" letter-spacing="0.3">${g.type}</text>`;
+      o += `<text x="${g.x + (g.type === 'NOT' ? 3 : 12)}" y="${g.y + 24}" fill="#8DA3AB" font-size="8" font-family="IBM Plex Mono, monospace" letter-spacing="0.3">${g.type}</text>`;
     });
     const og = s.output && gates[s.output.from];
-    if (og) o += `<line x1="${og.out[0]}" y1="${og.out[1]}" x2="${og.out[0] + 50}" y2="${og.out[1]}" stroke="#8DA3AB" stroke-width="1.6"/><text x="${og.out[0] + 58}" y="${og.out[1] + 5}" fill="#F0A89F" font-size="15" font-weight="600" font-family="JetBrains Mono, monospace">${esc(s.output.label || 'Q')}</text>`;
+    if (og) o += `<line x1="${og.out[0]}" y1="${og.out[1]}" x2="${og.out[0] + 50}" y2="${og.out[1]}" stroke="#8DA3AB" stroke-width="1.6"/><text x="${og.out[0] + 58}" y="${og.out[1] + 5}" fill="#F0A89F" font-size="15" font-weight="600" font-family="IBM Plex Mono, monospace">${esc(s.output.label || 'Q')}</text>`;
     return o + '</svg>';
   };
 
