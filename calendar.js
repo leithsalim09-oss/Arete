@@ -78,9 +78,9 @@
     <path d="${TRACK}" fill="none" stroke="#D9E2E5" stroke-width="20.5" stroke-linejoin="round"/><path d="${TRACK}" fill="none" stroke="#1A252B" stroke-width="18" stroke-linejoin="round"/>${SECTORS}`;
   const STATIC_TOP = `${GRID}<path d="M296.5 313V331" stroke="#E7EEF0" stroke-width="3.5" stroke-dasharray="3 3"/><path d="M300 313V331" stroke="#E7EEF0" stroke-width="3.5" stroke-dasharray="3 3" stroke-dashoffset="3"/>
     <path d="M440 313V331M740 313V331" stroke="#3BE08A" stroke-width="1.2" opacity="0.7"/>
-    <text x="590" y="303" text-anchor="middle" fill="#3BE08A" opacity="0.8" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">DRS ZONE</text>
-    <text x="500" y="392" text-anchor="middle" fill="#56666E" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3">PIT LANE</text>
-    ${TURN.map((t, i) => `<text x="${t[0].toFixed(1)}" y="${t[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#6E8189" font-family="JetBrains Mono, monospace" font-size="9">${i + 1}</text>`).join('')}`;
+    <text x="590" y="303" text-anchor="middle" fill="#3BE08A" opacity="0.8" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2">DRS ZONE</text>
+    <text x="500" y="392" text-anchor="middle" fill="#56666E" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3">PIT LANE</text>
+    ${TURN.map((t, i) => `<text x="${t[0].toFixed(1)}" y="${t[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#6E8189" font-family="IBM Plex Mono, monospace" font-size="9">${i + 1}</text>`).join('')}`;
   const MONTHS = [[new Date(2027, 0, 1), 'Jan'], [new Date(2027, 1, 1), 'Feb'], [new Date(2027, 2, 1), 'Mar'], [new Date(2027, 3, 1), 'Apr'], [new Date(2027, 4, 1), 'May']].map((m) => {
     const f = fracOf(m[0]), a = at(f), b = at(f + 0.004); let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
     const side = ((a[0] - 500) * nx + (a[1] - 185) * ny) > 0 ? -1 : 1;
