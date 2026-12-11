@@ -171,7 +171,7 @@
       return `<section style="display:flex;flex-direction:column;gap:14px"><span class="label">Pit wall. Season 1, round ${A.clamp(roundOf(now), 1, ROUNDS)} of ${ROUNDS}</span>
           <h1 class="h1">Pit wall. <em>Every test a race.</em></h1>
           <div class="pw-acts"><a class="pw-act" href="#/papers"><span class="label">Race sim</span><b>Sit a paper</b><span class="note">Moves your ratings and grades. Its time is your race sim time. No points.</span></a>
-            ${A.routes.test && daysToTest() >= 0 ? `<a class="pw-act on" href="#/test"><span class="label">Test area. Thu 10 Dec</span><b>December assessment drills</b><span class="note">Trig substitution, product rule, binomial, geometric series. Spam them.</span></a>` : ''}
+            ${A.testNext && A.testNext() ? (() => { const n = A.testNext(), k = (n.topicIds || []).length; return `<a class="pw-act on" href="#/test?exam=${n.id}"><span class="label">Test area. ${esc(new Date(A.fromKey(n.date)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }))}</span><b>${esc(n.name)}</b><span class="note">${k} ${k === 1 ? 'topic' : 'topics'} with grades. Drills and the contingency.</span></a>`; })() : ''}
             <a class="pw-act" href="#/quali"><span class="label">Qualifying</span><b>Ranked weekend</b><span class="note">Pole to P10 scores 10 to 1 points.</span></a>
             ${live ? `<a class="pw-act on" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}"><span class="label">${live.sprintId ? 'Sprint' : 'Race sim'} running</span><b>Carry on</b><span class="note">Started ${esc(new Date(live.start).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }))}.</span></a>` : ''}</div>
           <div class="cal-bar">${seg}<a class="btn sm ghost" href="#/telos">Add a school test</a><span class="soft cal-champ">${champ}</span></div></section>
@@ -186,7 +186,6 @@
     }
   };
 
-  const daysToTest = () => Math.floor((new Date('2026-12-10T23:59:00') - Date.now()) / 86400000);
   A.routes.pitwall = A.routes.calendar;
 
   A.acts.calDay = (el) => { ui().d = el.dataset.k; A.render(); };

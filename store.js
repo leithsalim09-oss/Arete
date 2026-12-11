@@ -286,7 +286,7 @@
     if (st.cards.length !== before) { const ids = new Set(st.cards.map((c) => c.id)); st.revlog = (st.revlog || []).filter((r) => ids.has(r.c)); return true; }
     return false;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeContingencies) A.upgradeContingencies(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -295,8 +295,8 @@
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false;
-    if (rc || a || b || c || d || e || f || g) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeContingencies ? A.upgradeContingencies(A.state) : false;
+    if (rc || a || b || c || d || e || f || g || h) A.save();
     A.mergePacks(A.state);
   };
   let lastSaveWarn = 0;
