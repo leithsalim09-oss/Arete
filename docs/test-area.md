@@ -24,7 +24,26 @@ only while the date still equals it, so changing the date in Telos clears it).
 |---|---|---|---|---|
 | `econ-feb` | Economics contingency | Tue 9 Feb 2027 (all contingencies are 8 to 12 Feb) | 80, 2 h, target A* | Price determination; Perfect competition and monopoly; Market structures; Market failure; Government intervention; AD and AS; Measures of economic performance; Economic growth; Macro objectives and policy; Financial markets and monetary policy; Fiscal policy; Supply-side policies; The international economy |
 | `maths-mid` | Maths contingency | Wed 10 Feb 2027 (a day picked in the week) | 100, 2 h | Pure Paper 1: every pure topic (1.2 to 1.10) except 1.7.5, 1.8.6 and proof, 58 topics, ordered by importance. One more topic is still to be left out |
-| `cs-mock` | Computer Science contingency | Thu 11 Feb 2027 (a day picked in the week) | 100, 2 h 45 | First guess for Paper 2: Computer architecture, Operating systems, Data representation, Boolean logic, Networks, Databases and SQL, Cyber security, Legal and ethical issues |
+| `cs-mock` | Computer Science contingency | Thu 11 Feb 2027 (a day picked in the week) | 100, 2 h 45 | Eduqas Component 2, matched from the spec: Computer architecture, Networks, Data representation, Databases and SQL, Operating systems, Hash tables, Cyber security (see below) |
+
+### Computer Science: Component 2
+
+From the Eduqas A level spec (A level Computer Science from 2015): Component 2 is "Computer Architecture, Data, Communication and
+Applications", written, 2 h 45, 100 marks, 40%. Its sections map to app topics like this:
+
+| Spec section | App topic | Confidence |
+|---|---|---|
+| Hardware and communication (architecture, fetch-execute, memory, I/O, protocols) | Computer architecture, Networks | high |
+| Data transmission | Networks | high |
+| Data representation and data types | Data representation | high |
+| Databases and distributed systems | Databases and SQL | medium (SQL itself is not named in what was checked) |
+| The operating system (incl. batch and real-time) | Operating systems | high |
+| Data security and integrity processes | Cyber security | high |
+| Organisation and structure of data (files, indexes, hashing) | Hash tables (hashing only) | medium: file organisation and indexing have no app topic |
+| Types of software systems (open source, bespoke, safety-critical, expert systems) | none | no app topic; "Software development" is left off as it reads like Component 1 software engineering |
+
+Component 1 (so not here): data structures, logical operations (Boolean algebra), algorithms and programs, principles of
+programming, systems analysis, system design, software engineering, program construction, and economic, moral, legal and ethical issues.
 
 ### Maths order and priority
 
@@ -42,4 +61,4 @@ Economics topics do not carry spec numbers, so the mapping to app topics is a ju
 ## Adding or changing one
 
 - Easiest: set the real date in Telos, and change the topics on the Countdown page. No code.
-- New built-in entry: add it to `A.CONTINGENCIES`, change `FLAG` in contingencies.js (`ctg6`), bump sw.js. An existing exam of the same `ctg` gets its words refreshed; entries with `fix: true` also get their topics and order (a date you changed is kept).
+- New built-in entry: add it to `A.CONTINGENCIES`, change `FLAG` in contingencies.js (`ctg7`), bump sw.js. An existing exam of the same `ctg` gets its words refreshed; entries with `fix: true` also get their topics and order (a date you changed is kept).
