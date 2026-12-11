@@ -106,3 +106,10 @@ Qualifying is Ranked only. Nothing saved is deleted: old Normal laps (`mode: "to
 `store.js`) clears `activeQ`, a stopwatch lap from the oldest Qualifying page that was left running, since it can no
 longer be finished. Old links to `#/quali/run` and `#/quali/lap` go to the Qualifying page. `#/quali?topic=<id>` opens
 it on that topic.
+
+## Qualifying suggestions: `qfeedback`
+
+`state.qfeedback` is a list of Leith's "Smart? Yes / No" answers on the Home "Today's Qualifying" card (advice only, December 2026),
+kept for tuning the scheduler. One entry per topic per day (a second tap changes it, tapping the same answer again removes it):
+`{ id, ts, day ('YYYY-MM-DD'), topicId, subjectId, size ('standard'|'quick'), need, why (the reason shown), slot (position in the day's list),
+kind ('school'|'weekend'|...), answer ('yes'|'no') }`. The last 600 are kept. It is part of the saved state, so it syncs and exports with the rest.

@@ -105,7 +105,7 @@ R = {
     # 1.7.2 Applications
     'opt_box:standard': 1550, 'opt_box:exam': 1750, 'incr:standard': 1450, 'incr_proof:hard': 1550, 'rates:exam': 1750, 'rates:hard': 1650,
     # 1.7.3 Chain, product, quotient
-    'chain:easy': 1250, 'chain:standard': 1350, 'product:standard': 1450, 'quotient:standard': 1450, 'mixed_stat:exam': 1750,
+    'chain:easy': 1250, 'chain:standard': 1350, 'product:standard': 1450, 'quotient:standard': 1450, 'mixed_stat:exam': 1600,
     'quotient_show:hard': 1600, 'dxdy:exam': 1700,
     # 1.7.4 Implicit and parametric differentiation
     'implicit:hard': 1700, 'implicit:standard': 1600, 'implicit_stat:exam': 1950, 'param_tangent:hard': 1650, 'param_tangent:standard': 1550,
@@ -206,5 +206,9 @@ def rating(it):
     if base is None:
         print('no rating for', key, '- using its label')
         base = LABEL.get(it['difficulty'], 1500)
+    if it['tpl'] == 'mixed_stat':
+        # the template mixes kinds: a 5-mark xe^-x or x^2 e^x is B, x ln x a little higher, e^ax / x (quotient rule) is A
+        q = it['q']
+        base = 1750 if ('/x' in q and 'e^' in q) else 1650 if 'ln(x)' in q else 1600
     nudge = int(it['id'][:4], 16) % 81 - 40
     return base + nudge

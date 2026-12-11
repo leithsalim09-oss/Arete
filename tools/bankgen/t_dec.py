@@ -53,7 +53,7 @@ def chain_root_grad(rng):
              scheme=[['M1', 'writes y = (%s)^(1/2) and uses the chain rule' % F(a * x ** 2 + b)], ['A1', 'dy/dx = %s' % F(diff(f, x))], ['A1', F(g)]],
              expl='The derivative of the inside multiplies the derivative of the outside.')
 
-@rated(1650)
+@rated(1750)
 def product_stat_exp(rng):
     r1, r2 = sorted(rng.sample(range(-5, 4), 2))
     p_ = -(r1 + r2) - 2; q_ = r1 * r2 - p_
@@ -559,7 +559,7 @@ def sub_root_frac(rng):
     return Q(I4, 'Integration by substitution', 'exam', 'Use the substitution u = 1 + sqrt(x) to show that\nint_%d^%d 1/(1 + sqrt(x)) dx = %s' % (a * a, b * b, vt),
              scheme=[['M1', 'x = (u - 1)^2, dx = 2(u - 1) du'], ['A1', '\\int 2(u - 1)/u du'], ['B1', 'limits %d and %d' % (1 + a, 1 + b)], ['M1', '[2u - 2 ln u] from %d to %d' % (1 + a, 1 + b)], ['A1', '(%d - 2 ln %d) - (%d - 2 ln %d) = %s, cso' % (2 + 2 * b, 1 + b, 2 + 2 * a, 1 + a, vt)]])
 
-@rated(2050)
+@rated(1800)
 def sub_sine(rng):
     a = R(rng, 2, 6); top = rng.choice([(Rational(1, 2), pi / 6), (sqrt(3) / 2, pi / 3), (sqrt(2) / 2, pi / 4)])
     frac, th = top
