@@ -101,7 +101,7 @@
   const dayLeft = (e) => { const d = daysTo(e.date); return d === 0 ? 'Today' : d + (d === 1 ? ' day to go' : ' days to go'); };
   const dateText = (e) => new Date(A.fromKey(e.date)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const tipDate = (e) => (e.placeholder && e.placeholder === e.date ? ' (placeholder date, change it in Telos)' : '');
-  const rows = (e) => (e.topicIds || []).map((id) => ({ id, t: A.topic(id), g: A.topicGrade(id), ready: A.readiness(id, tgtOf(e)) })).filter((z) => z.t).sort((a, b) => a.ready - b.ready);
+  const rows = (e) => (e.topicIds || []).map((id) => ({ id, t: A.topic(id), g: A.topicGrade(id), ready: A.readiness(id, tgtOf(e)), pri: (e.priorityIds || []).indexOf(id) >= 0 })).filter((z) => z.t).sort((a, b) => (b.pri - a.pri) || a.ready - b.ready);
   const href = (id, tab) => '#/test?exam=' + id + (tab && tab !== 'drills' ? '&tab=' + tab : '');
   A.acts.tTab = (el) => { location.hash = href(el.dataset.e, el.dataset.v); };
 
@@ -113,7 +113,14 @@
   };
   // the contingency: one paper over every topic of the exam, its marks and the subject's own pace (papers.js A.PAPER_PACE)
   const startContingency = (e) => {
-    const plan = A.paperPlan({ subjectId: e.subjectId, topicIds: e.topicIds, marks: e.marks || 100, grade: rank() });
+    const marks = e.marks || 100, pri = (e.priorityIds || []).filter((id) => (e.topicIds || []).indexOf(id) >= 0), rest = (e.topicIds || []).filter((id) => pri.indexOf(id) < 0);
+    let plan;
+    if (pri.length && rest.length) {
+      // priority topics get 60% of the marks, the rest of the paper's topics 40%
+      const a = A.paperPlan({ subjectId: e.subjectId, topicIds: pri, marks: Math.round(marks * 0.6), grade: rank() }), b = A.paperPlan({ subjectId: e.subjectId, topicIds: rest, marks: Math.round(marks * 0.4), grade: rank() });
+      const qs = a.qs.concat(b.qs.filter((q) => a.qs.indexOf(q) < 0)).sort((x, y) => A.qRating(x) - A.qRating(y)), tot = marksOf(qs);
+      plan = { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: a.rank || b.rank, R: a.R, on: a.on + b.on };
+    } else plan = A.paperPlan({ subjectId: e.subjectId, topicIds: e.topicIds, marks, grade: rank() });
     if (!plan.qs.length) { A.toast('No questions for these topics yet'); return; }
     const ids = []; plan.qs.forEach((q) => { if (ids.indexOf(q.topicId) < 0) ids.push(q.topicId); });
     A.startPaper(plan, { subjectId: e.subjectId, topicIds: ids, shape: 'mock:' + e.id, grade: rank() });
@@ -127,7 +134,7 @@
     const deck = A.fc.deckFor(e.subjectId, z.id), cards = A.fc.topicCards(z.id).length, cn = A.fc.counts(deck), due = cn.new + cn.learn + cn.review;
     const name = z.t.topic.name, p = Math.round(z.ready * 100);
     const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="${n}">${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
-    return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${esc(z.t.topic.group || '')}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
+    return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${z.pri ? 'PRIORITY . ' : ''}${esc(z.t.topic.group || '')}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
       <h2 class="h3" style="margin:0">${esc(nameOf(name))}</h2>
       <div class="line"><span style="flex:1">Ready for ${esc(tgtOf(e))}</span><span class="num" style="font-size:16px">${p}%</span></div>
       <div class="line"><span style="flex:1">In the bank</span><span class="num" style="font-size:16px">${qs.length ? plural(qs.length, 'question') + ', ' + m + ' marks' : 'none yet'}</span></div>
@@ -138,7 +145,7 @@
   };
   const topicRow = (e, z) => {
     const name = z.t.topic.name, p = Math.round(z.ready * 100), tone = p >= 75 ? 'ok' : p < 45 ? 'bad' : 'am';
-    return `<div class="line" style="flex-wrap:wrap"><div style="flex:1 1 220px;min-width:0"><div style="font-size:16px;font-weight:600">${esc(nameOf(name))}</div><div class="mono muted" style="font-size:11px">${esc((z.t.topic.group || '').toUpperCase())}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</div></div>
+    return `<div class="line" style="flex-wrap:wrap"><div style="flex:1 1 220px;min-width:0"><div style="font-size:16px;font-weight:600">${esc(nameOf(name))}</div><div class="mono muted" style="font-size:11px">${z.pri ? 'PRIORITY . ' : ''}${esc((z.t.topic.group || '').toUpperCase())}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</div></div>
       ${A.gradeRing(z.g)}<span class="rdy"><span class="bar"><i class="${tone}" style="width:${Math.max(2, p)}%"></i></span><span class="mono">${p}% READY</span></span>
       <button class="btn ghost sm" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="20">Drill 20</button></div>`;
   };
@@ -158,6 +165,7 @@
     return `<section class="panel col out" style="gap:12px"><span class="label">Contingency</span><h2 class="h3" style="margin:0">The whole paper, ${marks} marks</h2>
       <p class="note" style="margin:0">One paper over every topic on this exam, timed at the real pace (${Math.floor(mins / 60)} h ${mins % 60} min with your extra time) and rated around the rank above. It is marked like any other paper and counts towards your grades.</p>
       <div style="display:flex;flex-direction:column">${lines.map((m) => `<div class="line"><span style="flex:1">${esc(m.a)}</span><span class="num" style="font-size:16px">${esc(m.b)}</span></div>`).join('')}
+        ${(e.priorityIds || []).length ? `<div class="line"><span style="flex:1">Priority topics, 60% of the marks</span><span class="num" style="font-size:16px">${e.priorityIds.length} of ${(e.topicIds || []).length} topics</span></div>` : ''}
         <div class="line"><span style="flex:1">Marks of questions in the bank for these topics</span><span class="num" style="font-size:16px">${have} of ${marks}</span></div></div>
       ${have < marks ? `<p class="note" style="margin:0">The bank is short of a full ${marks} marks, so the paper will be shorter until more questions are added.</p>` : ''}
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tContingency" data-e="${e.id}" ${have ? '' : 'disabled'}>Start the contingency</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last contingencies: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : '<span class="mono muted" style="font-size:12px">No contingencies sat yet</span>'}</div></section>`;
