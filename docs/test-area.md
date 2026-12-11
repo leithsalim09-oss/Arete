@@ -11,7 +11,7 @@ with `topicIds` and a date in the future appears on the strip at the top. Pick a
   subject's pace (papers.js `A.PAPER_PACE`) with extra time applied. Results keep `shape: 'mock:<exam id>'`.
 
 Both are normal papers, so they are marked, rated and graded like any Race sim. Rank picker is shared
-(`localStorage arete.testRank`). Deep link: `#/test?exam=<id>&tab=mock`. The Mock tab is called "Race Simulator". The Pit wall is only the race calendar; the Test area is reached from the Race Simulator page (`#/papers`, top nav tab "Race Simulator"). The subject strip lists the subjects evenly (subject order), and every topic is a card in importance order.
+(`localStorage arete.testRank`). Deep link: `#/test?exam=<id>&tab=mock`. The tab is called "Mock". Home has a "Mocks" card with the days until Mon 8 Feb 2027 (start of mock week) that opens the Test area; the Pit wall is only the race calendar, and the top nav tab "Race Simulator" (`#/papers`) is the normal papers page. The subject strip lists the subjects evenly (subject order), and every topic is a card in importance order.
 
 ## Mocks in the app (mocks.js)
 
