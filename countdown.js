@@ -30,7 +30,7 @@
     const p = pct(z.ready);
     const why = !z.g ? 'Not started. One lap or paper sets the grade.' : A.gradeTip(z.g);
     return `<div class="line" style="flex-wrap:wrap"><div style="flex:1 1 220px;min-width:0"><div style="font-size:16px;font-weight:600">${esc(z.t.topic.name)}</div><div class="note" style="margin:2px 0 0;font-size:13px">${esc(why)}</div></div>
-      ${A.gradeRing(z.g)}<span class="rdy"><span class="bar"><i class="${tone(p)}" style="width:${Math.max(2, p)}%"></i></span><span class="mono">${p}% READY</span></span>
+      ${A.gradeRing(z.g)}<span class="rdy"><span class="bar"><i class="${tone(p)}" style="width:${Math.max(2, p)}%"></i></span><span class="mono">${z.g ? p + '% READY' : 'NOT GRADED YET'}</span></span>
       <button class="btn ghost sm" data-act="gPaper" data-s="${e.subjectId}" data-ids="${z.id}" data-g="next" data-m="25">Paper</button></div>`;
   };
 
