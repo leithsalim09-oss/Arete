@@ -136,7 +136,7 @@
     const hist = (A.state.papers || []).filter((p) => p.shape === 'drill' && (p.topicIds || [p.topicId]).length === 1 && (p.topicIds || [p.topicId])[0] === z.id).sort((a, b) => b.ts - a.ts), last = hist.slice(0, 3).reverse();
     const deck = A.fc.deckFor(e.subjectId, z.id), cards = A.fc.topicCards(z.id).length, cn = A.fc.counts(deck), due = cn.new + cn.learn + cn.review;
     const name = z.t.topic.name, p = Math.round(z.ready * 100);
-    const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="${n}">${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
+    const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="${n}" ${qs.length ? '' : 'disabled title="No questions for this topic yet"'}>${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
     return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${z.pri ? 'PRIORITY . ' : ''}${esc(z.t.topic.group || '')}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
       <h2 class="h3" style="margin:0">${esc(nameOf(name))}</h2>${statLine(z)}
       <div class="line"><span style="flex:1">Ready for ${esc(tgtOf(e))}</span><span class="num" style="font-size:16px">${p}%</span></div>
@@ -144,7 +144,7 @@
       ${qs.length && RATE[g] ? `<div class="line"><span style="flex:1">Near ${esc(g)} rank</span><span class="num" style="font-size:16px">${plural(qs.filter((x) => near(x, g)).length, 'question')}</span></div><div class="line"><span style="flex:1">Not yet sat in a paper</span><span class="num" style="font-size:16px">${unseen}</span></div>` : ''}
       <div class="line"><span style="flex:1">Cards</span><span class="num" style="font-size:16px">${cards ? due + ' due of ' + cards : 'no deck yet'}</span></div>
       <div class="line"><span style="flex:1">Last drills</span><span style="display:flex;gap:6px;align-items:center">${last.length ? last.map((x) => `<span class="tag2 ${pcOf(x) >= 70 ? 'ok' : pcOf(x) < 40 ? 'rust' : ''}">${pcOf(x)}%</span>`).join('') : '<span class="mono muted" style="font-size:12px">none yet</span>'}</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${qs.length ? drill(10, '') + drill(20, 'ghost') + drill(40, 'ghost') : ''}${cards ? `<button class="btn sm ${qs.length ? 'ghost' : ''}" data-act="fcStudy" data-deck="${esc(deck)}" ${due ? '' : 'disabled'}>Study cards</button>` : `<a class="btn sm ${qs.length ? 'ghost' : ''}" href="#/cards/topic?id=${z.id}">${qs.length ? 'Cards' : 'Make the cards'}</a>`}</div></article>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${drill(10, '') + drill(20, 'ghost') + drill(40, 'ghost')}${cards ? `<button class="btn sm ghost" data-act="fcStudy" data-deck="${esc(deck)}" ${due ? '' : 'disabled'}>Study cards</button>` : ''}<a class="btn sm ghost" href="#/cards/topic?id=${z.id}">View decks</a></div></article>`;
   };
   // the subjects, evenly: just the subject name
   const strip = (list, cur) => `<section class="row" style="gap:16px">${list.map((e) => {
