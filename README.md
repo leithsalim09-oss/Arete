@@ -18,7 +18,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 - **Questions**: how to write maths (powers, minus signs, binomials, times) in questions and mark schemes: `docs/question-format.md`.
 - **Skill or Exam style**: every question is a Skill drill (like a class test) or Exam style (like a real paper). Ranked weekends lean towards one or the other by the topic rating, more Exam style as you improve, and Topic papers use only Exam style: `docs/question-styles.md`.
 - **Exam style**: how real Edexcel 9MA0 pure questions are worded, split into parts and marked, taken from five real papers, so questions Claude writes read like the exam: `docs/exam-style.md`, with question by question notes in `docs/exam-style-papers.md`.
-- **Test area**: one page per exam that has topics (mid-year contingencies, school tests): topic cards with grades and drills, and a Contingency tab that sits the whole paper: `docs/test-area.md`.
+- **Test area**: one page per exam that has topics (mid-year mocks, school tests): a card per topic with its grade and drills, and a Mock tab that sits the whole paper: `docs/test-area.md`.
 - **Topics**: every topic with its grade (E to S, the Papers ladder) in a confidence ring, progress to the next grade, and sub-topic bars. Pass the next grade's paper to move up; topics left alone for 4 weeks slip a grade. Home shows the weakest topics with a "Fix these" paper and a countdown for the next test with a readiness percent per topic: `docs/topic-grades.md`
 - **Theme**: pick an accent colour and surface tone (bottom right on a laptop, in Settings on a phone)
 
