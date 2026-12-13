@@ -2,7 +2,7 @@
 
 ## Shared development
 
-The GitHub repository carries the shared context. Codex reads AGENTS.md and Claude Code imports it from CLAUDE.md. Use a separate checkout or worktree for each concurrent task. A branch and its review describe the exact version under discussion.
+The GitHub repository carries the shared context. Codex reads AGENTS.md and Claude Code imports it from CLAUDE.md. Use a separate checkout or worktree for each concurrent task. A branch and its review describe the exact version under discussion. See AGENTS.md for branch, `sw.js` version and merge rules.
 
 ## Preserve revision history
 
@@ -14,4 +14,4 @@ The prototype uses sample subjects and links. The existing note records have IDs
 
 ## Recording changes
 
-For a new decision, record what changed, why, the relevant pull request and any migration or rollback steps.
+For a new decision, record what changed, why and the pull request.
