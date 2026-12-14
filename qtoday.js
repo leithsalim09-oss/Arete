@@ -12,8 +12,8 @@
   const history = () => {
     const by = {};
     (A.state.matches || []).filter((m) => m.source === 'ranked' && m.n > 0 && m.topicId).sort((a, b) => a.ts - b.ts).forEach((m) => {
-      const score = A.clamp(m.correct / m.n, 0, 1), expected = m.before != null && m.opp ? A.expected(m.before, m.opp) : null;
-      (by[m.topicId] = by[m.topicId] || []).push({ ts: m.ts, subjectId: m.subjectId, score, expected, n: m.n });
+      const score = A.clamp(m.sessionScore ?? m.correct / m.n, 0, 1), expected = m.before != null && m.opp ? A.expected(m.before, m.opp) : null;
+      (by[m.topicId] = by[m.topicId] || []).push({ ts: m.ts, subjectId: m.subjectId, score, expected, size: m.size, n: m.n });
     });
     Object.keys(by).forEach((id) => {
       let sched = null; by[id].forEach((h) => { sched = Q.afterSession(sched, h.score, h.ts, h.expected); });
@@ -36,16 +36,24 @@
     now = now || Date.now();
     const hist = history(), ex = examMap(), key = A.dayKey(now), t0 = new Date(now).setHours(0, 0, 0, 0);
     const topics = [], subjectLast = {}, sessionsToday = [];
+    // One pass over the bank, even with hundreds of topics.
+    const pools = new Map();
+    for (const q of A.state.questions) {
+      if (q.type === 'trace' || A.fmtOf(q) !== 'exam') continue;
+      if (!pools.has(q.topicId)) pools.set(q.topicId, []);
+      pools.get(q.topicId).push(q);
+    }
     A.state.subjects.forEach((s) => s.topics.forEach((t, i) => {
       const g = A.topicGrade(t.id, now), h = hist[t.id] || [], e = ex[t.id];
-      const pool = A.qPool({ subjectId: s.id, topicId: t.id, fmt: 'exam', noTrace: true });
+      const pool = pools.get(t.id) || [];
       h.forEach((x) => { if (!subjectLast[s.id] || x.ts > subjectLast[s.id]) subjectLast[s.id] = x.ts; });
       topics.push({ id: t.id, subjectId: s.id, name: t.name, order: i, grade: g ? g.g : null, slipped: g ? g.slip > 0 : false, slipIn: g ? g.slipIn : null,
         r: g ? g.r : A.START_R, conf: g ? g.conf : 0, last: A.tstate(t.id).last, scores: h.map((x) => x.score), deltas: h.filter((x) => x.expected != null).map((x) => x.score - x.expected),
         sched: h.sched || null, sessions7: h.filter((x) => now - x.ts < 7 * DAY).length, bank: pool.length, ready: pool.filter((q) => A.qx.notReady(q) === 0).length,
         examDays: e ? e.d : null, examName: e ? e.name : null, readiness: e ? A.readiness(t.id, e.target) : null });
-      h.forEach((x, k) => { if (x.ts >= t0) sessionsToday.push({ topicId: t.id, subjectId: s.id, score: x.score, expected: x.expected, size: x.n <= 3 ? 'quick' : 'standard', probe: k === 0 }); });
+      h.forEach((x, k) => { if (x.ts >= t0 && x.ts <= now) sessionsToday.push({ ts: x.ts, topicId: t.id, subjectId: s.id, score: x.score, expected: x.expected, size: x.size || (x.n <= 3 ? 'quick' : 'standard'), probe: k === 0 }); });
     }));
+    sessionsToday.sort((a, b) => a.ts - b.ts);
     // papers: a sprint booked for today blocks its subject; a paper done today marks its topics as done
     const papersToday = [];
     ((A.sprint && A.sprint.all && A.sprint.all()) || []).forEach((sp) => {
@@ -55,7 +63,7 @@
     });
     // only the subject is blocked for a booked sprint; topics of a paper already sat today are done
     const donePapers = (A.state.papers || []).filter((p) => p.ts >= t0).map((p) => ({ subjectId: '', topicIds: p.topicIds || [p.topicId] }));
-    const c = A.fc ? A.fc.counts('') : { new: 0, learn: 0, review: 0 }, due = c.new + c.learn + c.review;
+    const c = A.fc ? A.fc.readyCounts('', now) : { new: 0, learn: 0, review: 0 }, due = c.new + c.learn + c.review;
     return { now, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
       exams: (A.state.exams || []).filter((e) => e.date).map((e) => ({ subjectId: e.subjectId, name: e.name, date: e.date })) };
   };

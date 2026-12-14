@@ -96,7 +96,7 @@
     return `<div class="dcol"><div class="panel">${begun ? '' : `<div class="dstart"><span class="label" style="color:var(--accent)">Season 1</span><div class="h3">Lights out ${esc(fmtDay(START))}</div><p class="note" style="margin:0">Round 1 runs ${esc(S.label(1))}.</p></div>`}
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">Driver championship</span><span class="mono muted" style="font-size:12px">${S.closed() ? 'AFTER ' + S.closed() + (S.closed() === 1 ? ' ROUND' : ' ROUNDS') : 'BEFORE ROUND 1'}</span></div>
       <p class="note" style="margin:0"><b style="color:var(--text);font-weight:500">Sprints:</b> the mock papers booked on the Pit wall before each school test. The top eight score 8, 7, 6, 5, 4, 3, 2 and 1. <b style="color:var(--text);font-weight:500">Qualifying:</b> your best ranked weekend of the round scores 10 for pole down to 1 for P10. <b style="color:var(--text);font-weight:500">Grand Prix:</b> the school tests themselves (entering your mark is coming next). Race sims and study time score no points.</p>
-      <table class="dtab"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Sprint</th><th class="r">GP</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${sprints}</div>`;
+      <table class="dtab championship"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Sprint</th><th class="r">GP</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${sprints}</div>`;
   };
   const power = () => {
     const u = ui(), k = u.sub, ids = A.DRIVERS.map((d) => d.id).concat(['you', 'ghost']);

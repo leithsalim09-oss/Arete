@@ -302,9 +302,9 @@
   };
   const qBlock = (q, n) => {
     const total = A.qMarks(q);
-    const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.mathHtml(A.stripMarks(pt.q))}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
+    const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.questionMath(A.stripMarks(pt.q), q.subjectId)}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
     return `<article class="ppr-q"><div class="ppr-qn">${n}.</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
-      <div class="ppr-qt">${A.mathHtml(A.stripMarks(q.q))}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
+      <div class="ppr-qt">${A.questionMath(A.stripMarks(q.q), q.subjectId)}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
       <div class="ppr-tot">(Total for Question ${n} is ${plural(total, 'mark')})</div></div></article>`;
   };
   A.paperQ = qBlock; // Ranked laps and the stewards use the same layout (quali2.js A.qBody, ranked.js)
@@ -345,7 +345,7 @@
         return `<article class="panel" style="gap:12px"><div class="qhead"><span class="mono">QUESTION ${i + 1}${q.subtopic ? '. ' + esc(q.subtopic.toUpperCase()) : ''}${q.source ? '. ' + esc(q.source.toUpperCase()) : ''}</span><span class="tag2 ${g >= m ? 'ok' : ''}">${g} of ${plural(m, 'mark')}</span></div>
           <details><summary class="note" style="cursor:pointer">Show the question again</summary><div style="margin-top:10px">${qBlock(q, i + 1)}</div></details>
           <div style="display:flex;flex-direction:column;gap:8px">${A.qSchemeRows(q, p.ticks[q.id] || {}, 'pTick', ` data-q="${esc(q.id)}"`)}</div>
-          ${q.explanation ? `<div class="note" style="margin:0">${A.mathHtml(q.explanation)}</div>` : ''}
+          ${q.explanation ? `<div class="note" style="margin:0">${A.questionMath(q.explanation, q.subjectId)}</div>` : ''}
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" data-act="pAll" data-q="${esc(q.id)}">Full marks</button><button class="btn ghost sm" data-act="pNone" data-q="${esc(q.id)}">No marks</button></div></article>`;
       }).join('');
       return `${timerBar(p)}<section><div class="label">Mark scheme</div><h1 class="h1" style="margin-top:6px">Mark it <em>honestly.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">Tap each mark you earned. Method marks need the method shown. An A mark that depends on an M mark needs that M mark too.</p></section>
@@ -410,7 +410,7 @@
       const short = (id) => { const t = A.topic(id); return t ? t.topic.name : ''; };
       const bySub = {}; z.qres.forEach((x) => { const k = (multi && x.topicId ? short(x.topicId) + ': ' : '') + (x.subtopic || 'Other'); bySub[k] = bySub[k] || [0, 0]; bySub[k][0] += x.got; bySub[k][1] += x.marks; });
       const subRows = Object.keys(bySub).sort((a, b) => bySub[a][0] / bySub[a][1] - bySub[b][0] / bySub[b][1]).map((k) => { const v = bySub[k], r = Math.round((v[0] / v[1]) * 100); return `<div class="line"><span style="flex:1 1 200px">${esc(k)}</span><span class="num" style="font-size:15px">${v[0]}/${v[1]}</span><span class="tag2 ${r >= 70 ? 'ok' : r < 40 ? 'rust' : ''}">${r}%</span></div>`; }).join('');
-      const rows = z.qres.map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.got >= x.marks ? 'ok' : x.got ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0;font-size:15px">${multi && x.topicId ? `<div class="mono muted" style="font-size:11px">${esc(short(x.topicId).toUpperCase())}</div>` : ''}${A.mathHtml(A.stripMarks(x.q))}</div><span class="num" style="font-size:14px">${x.got}/${x.marks}</span>${x.d != null ? `<span class="mono" title="What this question did to the topic rating" style="font-size:12px;min-width:44px;text-align:right;color:${x.d >= 0 ? 'var(--up)' : 'var(--down)'}">${x.d >= 0 ? '+' : ''}${Math.abs(x.d) < 1 ? x.d.toFixed(1) : Math.round(x.d)}</span>` : ''}</div>`).join('');
+      const rows = z.qres.map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.got >= x.marks ? 'ok' : x.got ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0;font-size:15px">${multi && x.topicId ? `<div class="mono muted" style="font-size:11px">${esc(short(x.topicId).toUpperCase())}</div>` : ''}${A.questionMath(A.stripMarks(x.q), z.subjectId)}</div><span class="num" style="font-size:14px">${x.got}/${x.marks}</span>${x.d != null ? `<span class="mono" title="What this question did to the topic rating" style="font-size:12px;min-width:44px;text-align:right;color:${x.d >= 0 ? 'var(--up)' : 'var(--down)'}">${x.d >= 0 ? '+' : ''}${Math.abs(x.d) < 1 ? x.d.toFixed(1) : Math.round(x.d)}</span>` : ''}</div>`).join('');
       const over = z.time > z.limit;
       const ratings = ms.map((m) => `<div class="line"><span style="flex:1;font-size:14px">${esc(short(m.topicId))}</span><span class="num" style="font-size:18px">${A.fmt(m.after)}</span><span class="mono" style="font-size:12px;color:${m.delta >= 0 ? 'var(--up)' : 'var(--down)'}">${m.delta >= 0 ? '+' : ''}${Math.round(m.delta)}</span></div>`).join('');
       const gradeBox = z.rank ? `<div class="panel col out" style="flex:1 1 260px"><span class="label">Grade</span>

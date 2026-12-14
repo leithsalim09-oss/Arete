@@ -1,0 +1,85 @@
+/*! Cortical geometry derived from FreeSurfer fsaverage5 pial surfaces via Nilearn. Fischl, Sereno and Dale (1999), Human Brain Mapping, 8, 272-284. https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data/fsaverage5 */
+
+Bundled license information:
+
+lucide/dist/esm/icons/activity.mjs:
+lucide/dist/esm/icons/arrow-left.mjs:
+lucide/dist/esm/icons/arrow-right.mjs:
+lucide/dist/esm/icons/arrow-up-right.mjs:
+lucide/dist/esm/icons/book-bookmark.mjs:
+lucide/dist/esm/icons/book-open.mjs:
+lucide/dist/esm/icons/bookmark.mjs:
+lucide/dist/esm/icons/braces.mjs:
+lucide/dist/esm/icons/brain.mjs:
+lucide/dist/esm/icons/calendar-days.mjs:
+lucide/dist/esm/icons/car-front.mjs:
+lucide/dist/esm/icons/check.mjs:
+lucide/dist/esm/icons/chevron-down.mjs:
+lucide/dist/esm/icons/chevron-right.mjs:
+lucide/dist/esm/icons/chevrons-up-down.mjs:
+lucide/dist/esm/icons/circle-question-mark.mjs:
+lucide/dist/esm/icons/clock-3.mjs:
+lucide/dist/esm/icons/code-xml.mjs:
+lucide/dist/esm/icons/columns-2.mjs:
+lucide/dist/esm/icons/command.mjs:
+lucide/dist/esm/icons/copy.mjs:
+lucide/dist/esm/icons/corner-down-left.mjs:
+lucide/dist/esm/icons/download.mjs:
+lucide/dist/esm/icons/ellipsis.mjs:
+lucide/dist/esm/icons/expand.mjs:
+lucide/dist/esm/icons/eye-off.mjs:
+lucide/dist/esm/icons/eye.mjs:
+lucide/dist/esm/icons/file-plus-corner.mjs:
+lucide/dist/esm/icons/file-text.mjs:
+lucide/dist/esm/icons/files.mjs:
+lucide/dist/esm/icons/focus.mjs:
+lucide/dist/esm/icons/folder-open.mjs:
+lucide/dist/esm/icons/folder-plus.mjs:
+lucide/dist/esm/icons/folder.mjs:
+lucide/dist/esm/icons/hash.mjs:
+lucide/dist/esm/icons/layers.mjs:
+lucide/dist/esm/icons/lightbulb.mjs:
+lucide/dist/esm/icons/link-horizontal.mjs:
+lucide/dist/esm/icons/list.mjs:
+lucide/dist/esm/icons/maximize-2.mjs:
+lucide/dist/esm/icons/minimize-2.mjs:
+lucide/dist/esm/icons/minus.mjs:
+lucide/dist/esm/icons/mouse-pointer-2.mjs:
+lucide/dist/esm/icons/move-3d.mjs:
+lucide/dist/esm/icons/move-right.mjs:
+lucide/dist/esm/icons/network.mjs:
+lucide/dist/esm/icons/orbit.mjs:
+lucide/dist/esm/icons/palette.mjs:
+lucide/dist/esm/icons/panel-left.mjs:
+lucide/dist/esm/icons/panel-right.mjs:
+lucide/dist/esm/icons/pause.mjs:
+lucide/dist/esm/icons/pen-line.mjs:
+lucide/dist/esm/icons/play.mjs:
+lucide/dist/esm/icons/plus.mjs:
+lucide/dist/esm/icons/rotate-3d.mjs:
+lucide/dist/esm/icons/rotate-ccw.mjs:
+lucide/dist/esm/icons/save.mjs:
+lucide/dist/esm/icons/scan.mjs:
+lucide/dist/esm/icons/search.mjs:
+lucide/dist/esm/icons/settings-2.mjs:
+lucide/dist/esm/icons/sliders-horizontal.mjs:
+lucide/dist/esm/icons/sparkles.mjs:
+lucide/dist/esm/icons/square-pen.mjs:
+lucide/dist/esm/icons/square-terminal.mjs:
+lucide/dist/esm/icons/square.mjs:
+lucide/dist/esm/icons/swatch-book.mjs:
+lucide/dist/esm/icons/trash.mjs:
+lucide/dist/esm/icons/upload.mjs:
+lucide/dist/esm/icons/x.mjs:
+lucide/dist/esm/icons/zoom-in.mjs:
+lucide/dist/esm/icons/zoom-out.mjs:
+lucide/dist/esm/lucide.mjs:
+  /**
+   * @license lucide v1.91.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   */
+
+markdown-it/dist/markdown-it.mjs:
+  /*! markdown-it 15.0.3 https://github.com/markdown-it/markdown-it @license MIT */

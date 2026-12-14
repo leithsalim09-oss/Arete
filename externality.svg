@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268">
+<defs><pattern id="dots" patternUnits="userSpaceOnUse" width="17" height="17"><circle cx="1" cy="1" r=".8" fill="#cccccc" opacity=".19"/></pattern></defs>
+<rect width="640" height="268" rx="12" fill="#191a1c"/><rect width="640" height="268" rx="12" fill="url(#dots)"/>
+<g font-family="Arial,sans-serif" font-size="14" fill="#acaeb4">
+<path d="M57 28V226H596" stroke="#888b94" fill="none"/>
+<text x="19" y="31">£</text><text x="539" y="248">Output</text>
+<path d="M260 124H57M350 160H57M260 124V226M350 70V226" stroke="#86848a" stroke-dasharray="4 5" fill="none"/>
+<path d="M260 124L350 70V160Z" fill="#f2b886" opacity=".36"/>
+<g fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M125 205L410 34" stroke="#f9b695"/><path d="M275 205L545 43" stroke="#aaa7df"/><path d="M80 52L470 208" stroke="#92c5b6"/></g>
+<text x="422" y="38" fill="#f9b695">MSC</text><text x="555" y="47" fill="#bfb9f2">MPC</text><text x="480" y="213" fill="#92c5b6">MSB = MPB</text>
+<circle cx="260" cy="124" r="4" fill="#fff0dc"/><circle cx="350" cy="160" r="4" fill="#fff0dc"/>
+<text x="246" y="248">Q*</text><text x="338" y="248">Qₘ</text><text x="23" y="128">P*</text><text x="20" y="165">Pₘ</text>
+<path d="M315 109L248 53H183" stroke="#eec098" fill="none"/><text x="151" y="44" fill="#eec098">Welfare loss</text></g></svg>

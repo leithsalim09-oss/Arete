@@ -166,3 +166,7 @@ Older Areté cards (from before this format) are converted the first time the Ca
 - New and review cards are interleaved in a simple even spread; sibling burying is not done.
 - No image occlusion, audio, or typed-answer cards.
 - Stats are a short summary (studied today, 30 day retention, 7 day forecast), not Anki's full graphs.
+
+### Study availability
+
+Cards today includes later learning steps. The Study all button and Home Qualifying advice use the steps available now, including the configured learn-ahead window. The day rolls over at 04:00 local time even when clocks change. Random review interval variation stays within separate Hard, Good and Easy ranges, subject to the configured minimum and maximum. Existing due dates are unchanged.

@@ -72,18 +72,27 @@
     if (share == null) share = 0.5;
     const need = size === 'quick' ? 3 : fmt === 'exam' ? 3 : 9;
     if (pool0.length < need) return { error: (size === 'quick' ? 'A quick weekend needs at least 3 questions here.' : fmt === 'exam' ? 'Ranked needs at least 3 exam questions here.' : 'Ranked multiple choice needs at least 9 questions here.') + ' You have ' + pool0.length + '.' };
-    const pool = fresh(pool0, need * 2, true), used = {}, shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+    const pool = fresh(pool0, need * 2, true), used = new Set();
     const budget = size === 'quick' ? [1, 1, 1] : fmt === 'exam' ? [6, 8, 10] : (pool0.length >= 12 ? [3, 4, 5] : [3, 3, 3]), byMarks = size !== 'quick' && fmt === 'exam';
-    const pick = (s) => {
+    const pick = (s, retry = false) => {
       const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
       // nearest to the target difficulty first, with a little shuffle among near ties
-      shuffle(pool).sort((a, b) => notReady(a) - notReady(b) + Math.abs(A.qRating(a) - target) - Math.abs(A.qRating(b) - target) + A.styleBias(a, share) - A.styleBias(b, share) + (Math.random() - 0.5) * 60).forEach((z) => { if (used[z.id] || got >= want) return; used[z.id] = 1; out.push(z); got += byMarks ? A.qMarks(z) : 1; });
+      // Randomise once per candidate, never inside the comparator. Keep at
+      // least one question for each remaining segment on small exam banks.
+      const remaining = pool.filter(q => !used.has(q.id)).map(q => ({
+        q, rest: notReady(q), distance: Math.abs(A.qRating(q) - target) + A.styleBias(q, share) + Math.random() * 60
+      })).sort((a,b) => a.rest - b.rest || a.distance - b.distance);
+      const limit = remaining.length - (byMarks && !retry ? 2 - s : 0);
+      for (let i = 0; i < limit && got < want; i++) {
+        const z = remaining[i].q;
+        used.add(z.id); out.push(z); got += byMarks ? A.qMarks(z) : 1;
+      }
       return { qs: out, got, want };
     };
     const main = [pick(0), pick(1), pick(2)];
     if (main.some((s) => !s.qs.length)) return { error: 'Not enough questions to fill all three segments.' };
     // a second set for Q1 and Q3, from the questions that are left, at the same difficulty
-    const alts = [pick(0), null, pick(2)].map((s) => (s && s.qs.length && (byMarks ? s.got >= s.want * 0.6 : s.qs.length >= Math.min(s.want, 3)) ? s.qs : null));
+    const alts = [pick(0, true), null, pick(2, true)].map((s) => (s && s.qs.length && (byMarks ? s.got >= s.want * 0.6 : s.qs.length >= Math.min(s.want, 3)) ? s.qs : null));
     const f = factor(), top = main[2].qs.reduce((a, z) => a + A.qRating(z), 0) / main[2].qs.length;
     return {
       warn: top < A.SEG_Q[2] - 150 ? 'Your hardest questions here are rated about ' + Math.round(top) + '. Q3 should be around ' + A.SEG_Q[2] + ', so pole is easier than it should be. Add harder questions.' : '',
@@ -143,7 +152,7 @@
   A.qBody = (q, n) => `<div class="qhead"><span class="mono">${qLabel(q)}</span></div><div class="ppr ppr-solo">${A.paperQ(q, n || 1)}</div>`;
   A.qSchemeRows = (q, ticks, live, attrs) => A.qRows(q).map((r, i) => {
     const m = rowMarks(r), on = !!ticks[i];
-    return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.mathHtml(r[1])}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.mathHtml(r[1])}</div>`;
+    return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</div>`;
   }).join('');
   A.earned = (q, ticks) => Math.min(A.qMarks(q), A.qRows(q).reduce((a, r, i) => a + (ticks[i] ? rowMarks(r) : 0), 0)); // never more than the question is worth, even if alternative method rows are ticked as well
   A.traceInputs = (q, vals, checked) => {
@@ -163,7 +172,7 @@
       const z = A.state.qualis.find((x) => x.id === q.id);
       if (!z) return '<section class="panel"><h2 class="label">Lap not found</h2><a class="btn" href="#/">Home</a></section>';
       const m = A.state.matches.find((x) => x.id === z.matchId), grid = A.qualiGrid(A.qualiKey(z)), own = grid.findIndex((x) => x.id === z.id) + 1, t = A.topic(z.topicId);
-      const rows = (z.qres || []).map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.ok ? 'ok' : x.score > 0 ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0"><div style="font-size:15px">${A.mathHtml(A.stripMarks(String(x.q).slice(0, 220)))}</div>${x.ans ? `<div class="mono muted" style="font-size:11px;margin-top:3px">YOU: ${esc(x.ans)}${!x.ok && x.correct ? '. ANSWER: ' + A.mathHtml(x.correct) : ''}</div>` : ''}</div><span class="num" style="font-size:14px">${z.fmt === 'exam' ? (x.got != null ? x.got + '/' + x.marks : '') : x.ok ? 'RIGHT' : 'WRONG'}</span></div>`).join('');
+      const rows = (z.qres || []).map((x, i) => `<div class="line" style="align-items:flex-start"><span class="tag2 ${x.ok ? 'ok' : x.score > 0 ? '' : 'rust'}" style="min-width:34px;text-align:center">${i + 1}</span><div style="flex:1 1 300px;min-width:0"><div style="font-size:15px">${A.questionMath(A.stripMarks(String(x.q).slice(0, 220)), z.subjectId)}</div>${x.ans ? `<div class="mono muted" style="font-size:11px;margin-top:3px">YOU: ${esc(x.ans)}${!x.ok && x.correct ? '. ANSWER: ' + A.questionMath(x.correct, z.subjectId) : ''}</div>` : ''}</div><span class="num" style="font-size:14px">${z.fmt === 'exam' ? (x.got != null ? x.got + '/' + x.marks : '') : x.ok ? 'RIGHT' : 'WRONG'}</span></div>`).join('');
       return `<section><div class="label">Lap complete. ${esc(t ? t.topic.name : '')}${z.sub ? '. ' + esc(z.sub) : ''}</div><div class="timer" style="font-size:clamp(48px,9vw,96px);margin-top:8px">${A.time(z.total)}</div></section>
         <section class="row"><div class="stat"><span class="label">Benchmark grid</span><span class="num" style="font-size:36px">P${z.pos || '--'} <span class="muted" style="font-size:16px">of ${z.cars || 22}</span></span><span class="note">Against the 21 simulated cars${Number(PREF().extra) ? ', with your ' + PREF().extra + '% extra time taken into account' : ''}.</span></div>
           <div class="stat"><span class="label">Your own grid</span><span class="num" style="font-size:36px">P${own} <span class="muted" style="font-size:16px">of ${grid.length}</span></span></div>

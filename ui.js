@@ -34,6 +34,10 @@
   /* ---------- shell ---------- */
   const NAV = [['home', 'Home', '#/'], ['pitwall', 'Pit wall', '#/pitwall'], ['race', 'Race Simulator', '#/papers'], ['cards', 'Cards', '#/cards'], ['drivers', 'Drivers', '#/drivers'], ['lyceum', 'Lyceum', '#/lyceum'], ['brain', 'Brain', '#/brain'], ['telos', 'Telos', '#/telos']];
   A.shell = (name, inner) => {
+    const page = document.body.dataset.page;
+    if (page === 'home') return A.galleryHeader(true) + inner;
+    if (page === 'brain' && inner.includes('id="vault"')) return '<main class="wrap">' + inner + '</main>';
+    if (page !== 'overview') return A.galleryHeader(false) + '<main class="wrap">' + inner + '</main>';
     const st = A.streak();
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');
     return `<header class="top"><div class="topin"><a class="brand" href="#/">${A.logoHtml()}<span>Areté</span></a>

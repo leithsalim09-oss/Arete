@@ -20,7 +20,7 @@
     const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize, A.examShare(x.topic));
     if (plan.error) { A.toast(plan.error); return; }
     const weekend = A.rollWeekend(x.subject, A.subjectRating(A.subject(x.subject)) || 1500, 'wk' + Date.now());
-    A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, segs: plan.segs, seg: 0, attempt: 0, phase: 'lap', weekend, ai: weekend.cars.map((c) => c.id), elim: [], res: [], tries: [[], [], []], answers: [[], [], []], run: null, live: null, g: null, done: false, rating: null };
+    A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, size: x.rsize, segs: plan.segs, seg: 0, attempt: 0, phase: 'lap', weekend, ai: weekend.cars.map((c) => c.id), elim: [], res: [], tries: [[], [], []], answers: [[], [], []], run: null, live: null, g: null, done: false, rating: null };
     beginRun(A.ui.rk, 0);
     location.hash = '#/quali/ranked';
   };
@@ -143,7 +143,7 @@
       // the lap
       const q = g.qs[r.run.cur], n = g.qs.length;
       let body = '';
-      if (q.type === 'mcq') body = `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-act="rkMcq" data-i="${i}"><b>${String.fromCharCode(65 + i)}</b><span>${A.mathHtml(o)}</span></button>`).join('')}</div>`;
+      if (q.type === 'mcq') body = `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-act="rkMcq" data-i="${i}"><b>${String.fromCharCode(65 + i)}</b><span>${A.questionMath(o, q.subjectId)}</span></button>`).join('')}</div>`;
       else if (q.type === 'num' || q.type === 'short') body = `<form data-form="rkAns" style="display:flex;flex-wrap:wrap;gap:12px"><input name="a" autocomplete="off" required ${q.type === 'num' ? 'inputmode="decimal"' : ''} aria-label="Your answer" placeholder="Your answer" style="flex:1 1 240px"><button class="btn" type="submit">Lock in</button></form>`;
       else body = `<div><button class="btn" data-act="rkDone">Done</button></div><p class="note">Work on paper. The mark scheme stays hidden until the lap ends.</p>`;
       const ex = Number(X().PREF().extra) || 0;
@@ -237,8 +237,8 @@
       A.lapDone(r.topicId); r.answers.forEach((seg) => seg.forEach((a) => A.markQuestion(a.q, before, a.score)));
       r.rating = { before: res.before, after: res.after, delta: res.after - res.before };
       const tg = A.topicGrade(r.topicId); r.grade = tg ? tg.g : '';
-      const correct = Math.round(games.reduce((a, g) => a + g.score, 0));
-      A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', laps: '' });
+      const fractional = games.reduce((a, g) => a + g.score, 0), correct = Math.round(fractional);
+      A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', size: r.size, sessionScore: fractional / games.length, laps: '' });
     }
     (A.state.ranked = A.state.ranked || []).push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, sub: r.sub, fmt: r.fmt, finalPos, pole: !!pole, out: outSeg, pts: r.pts });
     A.snapshot(now); A.save();

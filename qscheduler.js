@@ -158,6 +158,7 @@
     const picks = [], bySub = {}; done.forEach((s) => { bySub[s.subjectId] = (bySub[s.subjectId] || 0) + 1; });
     let probes = done.filter((s) => s.probe).length;
     const pool = cands.slice();
+    let std = done.filter(s => s.size === 'standard').length;
     const examNear = (t) => t.examDays != null && t.examDays <= CFG.EXAM_NEAR;
     // a probe (a topic with no grade) gets a reserved slot, otherwise graded topics always outrank the unmeasured ones
     // and most of the syllabus is never tested. Exam topics first, then the best need, then spec order.
@@ -166,14 +167,17 @@
     const isProbeSlot = (slot) => !easyMode && !afterCards && probes < CFG.PROBES[kind] && [1, 3].indexOf(done.length + slot) >= 0;
     for (let slot = 0; slot < remaining && pool.length; slot++) {
       let best = null;
+      // A first measurement needs a Standard. Reserve the capacity when picking,
+      // before a Quick-only day or the daily cap can be overridden.
+      const canMeasure = !afterCards && std < CFG.STANDARD_MAX[kind] && probes < CFG.PROBES[kind];
       const scored = pool.map((c) => ({ c, adj: c.need * Math.pow(CFG.SAME_SUBJECT, bySub[c.t.subjectId] || 0) }))
-        .filter((z) => z.c.t.grade || probes < CFG.PROBES[kind]).sort((a, b) => b.adj - a.adj);
+        .filter((z) => z.c.t.grade || canMeasure).sort((a, b) => b.adj - a.adj);
       if (easyMode) { // a strong topic, whatever its need
         const rested = pool.filter((c) => c.t.grade && (c.t.last == null || (now - c.t.last) / DAY >= 2));
         best = (rested.length ? rested : pool.filter((c) => c.t.grade)).sort((a, b) => b.t.r - a.t.r)[0] || null;
         if (best) best = { c: best, adj: 0, easy: true };
       } else {
-        if (isProbeSlot(slot)) {
+        if (canMeasure && isProbeSlot(slot)) {
           const ps = pool.filter((c) => !c.t.grade && probes < CFG.PROBES[kind]).sort((a, b) => ((a.t.examDays == null) - (b.t.examDays == null)) || (b.need - a.need) || ((a.t.order || 0) - (b.t.order || 0)));
           if (ps.length) best = { c: ps[0], adj: ps[0].need };
         }
@@ -189,16 +193,14 @@
       const t = best.c.t; pool.splice(pool.indexOf(best.c), 1);
       bySub[t.subjectId] = (bySub[t.subjectId] || 0) + 1;
       if (!t.grade) probes++;
-      picks.push({ c: best.c, easy: !!best.easy });
+      const standard = !afterCards && !best.easy && std < CFG.STANDARD_MAX[kind] &&
+        t.ready >= CFG.READY.standard && (!t.grade || best.c.need >= CFG.STANDARD_NEED || examNear(t));
+      if (standard) std++;
+      picks.push({ c: best.c, easy: !!best.easy, size: standard ? 'standard' : 'quick' });
     }
 
-    // size: Standard for a big need, an exam close by, or a first session; Quick otherwise and after cards
-    let std = done.filter((s) => s.size === 'standard').length;
     const out = picks.map((p) => {
-      const t = p.c.t;
-      let size = 'quick';
-      if (!afterCards && !p.easy && std < CFG.STANDARD_MAX[kind] && (t.ready || 0) >= CFG.READY.standard && (!t.grade || p.c.need >= CFG.STANDARD_NEED || examNear(t))) { size = 'standard'; std++; }
-      if (!t.grade && size !== 'standard') size = 'standard'; // never a Quick first session; only here when the cap on Standards bites
+      const t = p.c.t, size = p.size;
       return { topicId: t.id, subjectId: t.subjectId, name: t.name, size, minutes: size === 'standard' ? 30 : 10, need: Math.round(p.c.need * 100) / 100,
         probe: !t.grade, afterCards: afterCards || undefined, why: p.easy ? 'A strong topic, to end on something you can do.' : reasonFor(t, p.c.P, now) };
     });

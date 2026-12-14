@@ -310,10 +310,11 @@
   };
   let lastSaveWarn = 0;
   A.save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(A.persistable(A.state))); }
+    try { localStorage.setItem(KEY, JSON.stringify(A.persistable(A.state))); return true; }
     catch (e) {
       // storage full or blocked: say so, because anything answered since will be gone when the page reloads (cloud sync still uploads it)
       if (Date.now() - lastSaveWarn > 60000 && A.toast) { lastSaveWarn = Date.now(); A.toast('This device could not save (storage is full). Free some space or delete some card images, or your latest answers may be lost on reload.'); }
+      return false;
     }
   };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };

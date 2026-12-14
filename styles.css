@@ -541,3 +541,14 @@ a.cal-ev:hover span { color: var(--glow2); }
 .qt .chip:hover:not(.on) { border-color: var(--accent); color: var(--text); }
 .qt-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
 @media (max-width: 640px) { .qt-title { font-size: 24px; } .qt-name { font-size: 17px; } }
+
+/* Locally typeset question maths. Allow breaks at relations and contain wide expressions on phones. */
+.ppr-part > .math, .point > .math, .opt > span { min-width: 0; }
+.q-maths .katex { font-size: 1.12em; white-space: normal; }
+.q-maths .katex .sqrt { display: inline; white-space: normal; }
+.q-maths .katex .katex-base { width: auto; }
+.q-maths .katex::-webkit-scrollbar { display: none; }
+.ppr-qt .q-equation { display: inline-block; width: 100%; margin: 0.6em 0; text-align: center; }
+@media (max-width: 700px) {
+  .q-maths .katex { display: inline-block; max-width: 100%; vertical-align: middle; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 0.18em 0; font-size: 1.04em; }
+}
