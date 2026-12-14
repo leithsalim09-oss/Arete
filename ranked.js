@@ -20,7 +20,7 @@
     const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize, A.examShare(x.topic));
     if (plan.error) { A.toast(plan.error); return; }
     const weekend = A.rollWeekend(x.subject, A.subjectRating(A.subject(x.subject)) || 1500, 'wk' + Date.now());
-    A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, segs: plan.segs, seg: 0, attempt: 0, phase: 'lap', weekend, ai: weekend.cars.map((c) => c.id), elim: [], res: [], tries: [[], [], []], answers: [[], [], []], run: null, live: null, g: null, done: false, rating: null };
+    A.ui.rk = { subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, size: x.rsize, segs: plan.segs, seg: 0, attempt: 0, phase: 'lap', weekend, ai: weekend.cars.map((c) => c.id), elim: [], res: [], tries: [[], [], []], answers: [[], [], []], run: null, live: null, g: null, done: false, rating: null };
     beginRun(A.ui.rk, 0);
     location.hash = '#/quali/ranked';
   };
@@ -237,8 +237,8 @@
       A.lapDone(r.topicId); r.answers.forEach((seg) => seg.forEach((a) => A.markQuestion(a.q, before, a.score)));
       r.rating = { before: res.before, after: res.after, delta: res.after - res.before };
       const tg = A.topicGrade(r.topicId); r.grade = tg ? tg.g : '';
-      const correct = Math.round(games.reduce((a, g) => a + g.score, 0));
-      A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', laps: '' });
+      const fractional = games.reduce((a, g) => a + g.score, 0), correct = Math.round(fractional);
+      A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', size: r.size, sessionScore: fractional / games.length, laps: '' });
     }
     (A.state.ranked = A.state.ranked || []).push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, sub: r.sub, fmt: r.fmt, finalPos, pole: !!pole, out: outSeg, pts: r.pts });
     A.snapshot(now); A.save();

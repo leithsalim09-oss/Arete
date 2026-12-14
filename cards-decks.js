@@ -81,7 +81,9 @@
   A.routes['cards/manage'] = manage;
   A.routes.cards = {
     render(q) {
-      const all = F.counts(''), cards = F.all();
+      const all = F.counts(''), cards = F.all(), ready = F.readyCounts('');
+      const later = all.learn - ready.learn;
+      const waiting = later > 0 ? cards.filter(c => (c.queue === 'learn' || c.queue === 'relearn') && c.due > Date.now() + F.prefs().learnAhead * 60000).sort((a,b) => a.due - b.due)[0] : null;
       const subs = F.subjects(), sel = A.subject(q.s || A.ui.fcSubject) || subs[0];
       A.ui.fcSubject = sel.id;
       const live = A.ui.review && !A.ui.review.done ? A.ui.review : (F.peek ? F.peek() : null);
@@ -102,7 +104,8 @@
       const scn = F.counts(sel.name), wrong = F.wrongIds(scards);
       const tabs = subs.map((s) => `<a class="btn ${s.id === sel.id ? '' : 'ghost'} sm" href="#/cards?s=${s.id}" style="${s.id === sel.id ? 'background:' + s.color + ';border-color:' + s.color + ';color:#03080B' : 'color:' + s.color}" aria-current="${s.id === sel.id ? 'page' : 'false'}">${esc(s.name)}</a>`).join('');
       return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em">Cards</div><h1 class="h1" style="margin-top:6px">${all.new + all.learn + all.review} to study today</h1><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button><a class="btn ghost" href="#/cards/manage">Manage cards</a></div></section>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${ready.new + ready.learn + ready.review ? '' : 'disabled'}>Study all</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button><a class="btn ghost" href="#/cards/manage">Manage cards</a></div></section>
+        ${waiting ? `<div class="study-tip">${later} learning ${later === 1 ? 'card is' : 'cards are'} due later. Next review at ${new Date(waiting.due).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' })}.</div>` : ''}
         ${live ? `<a class="cardlink" href="#/cards/study" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-color:var(--accent)"><span style="font-size:15px;font-weight:600">You have a cards session open${live.n ? ', ' + live.n + ' answered' : ''}</span><span style="font-size:14px;font-weight:700;color:var(--accent)">Carry on</span></a>` : ''}
         <nav style="display:flex;flex-wrap:wrap;gap:8px" aria-label="Subjects">${tabs}</nav>
         <section class="panel col" style="gap:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end"><div><h2 class="h3" style="color:${sel.color}">${esc(sel.name)}</h2><div class="mono muted" style="font-size:12px;margin-top:4px">${scards.length} CARDS. ${atS} OF ${few ? withCards : sel.topics.length} DECKS AT S</div></div>

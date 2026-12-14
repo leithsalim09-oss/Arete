@@ -14,7 +14,7 @@
   F.prefs = () => Object.assign({}, F.DEF, A.state.cardPrefs || {});
 
   /* ---------- days roll over at 4am, like Anki ---------- */
-  F.dayStart = (ts) => { const d = new Date((ts || Date.now()) - 4 * HOUR); d.setHours(4, 0, 0, 0); return d.getTime(); };
+  F.dayStart = (ts) => { const d = new Date(ts ?? Date.now()); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
   F.dayAdd = (ts, days) => { const d = new Date(F.dayStart(ts)); d.setDate(d.getDate() + Math.round(days)); return d.getTime(); };
 
   /* ---------- bring older Areté cards into the Anki shape ---------- */
@@ -52,7 +52,7 @@
     const p = F.prefs(), q = c.queue || 'new';
     now = now || Date.now();
     const cap = (n) => Math.min(p.maxIvl, Math.max(p.minIvl, n));
-    const toReview = (ivl, extra) => { ivl = cap(real ? fuzz(ivl) : Math.round(ivl)); return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
+    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
     if (q === 'new' || q === 'learn' || q === 'relearn') {
       const re = q === 'relearn', steps = (re ? p.relearn : p.steps).filter((x) => x > 0), step = q === 'new' ? 0 : Math.min(c.step || 0, Math.max(0, steps.length - 1));
       const ease = c.ease || p.startEase;
@@ -77,9 +77,12 @@
     const hard = Math.max(ivl + 1, ivl * p.hardIvl * p.ivlMod);
     const good = Math.max(hard + 1, (ivl + late / 2) * ease * p.ivlMod);
     const easy = Math.max(good + 1, (ivl + late) * ease * p.easyBonus * p.ivlMod);
-    if (g === 1) return toReview(hard, { ease: Math.max(1.3, ease - 0.15) });
-    if (g === 2) return toReview(good, { ease });
-    return toReview(easy, { ease: ease + 0.15 });
+    // Keep random spacing inside disjoint bands. Hard must still advance the card,
+    // and choosing Easy must never give a shorter interval than Good.
+    const low = Math.floor((hard + good) / 2), high = Math.floor((good + easy) / 2);
+    if (g === 1) return toReview(hard, { ease: Math.max(1.3, ease - 0.15) }, ivl + 1, low);
+    if (g === 2) return toReview(good, { ease }, low + 1, high);
+    return toReview(easy, { ease: ease + 0.15 }, high + 1);
   };
   // Anki style labels: <1m, 10m, 1d, 4d, 1.2mo, 1.5y
   F.label = (c, g, now) => {
@@ -105,9 +108,9 @@
     F.all().forEach((c) => { const parts = c.deck.split('::'); for (let i = 1; i <= parts.length; i++) set.add(parts.slice(0, i).join('::')); });
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   };
-  const todayLog = (deck) => {
-    const t0 = F.dayStart(), ids = new Set(F.all().filter((c) => F.inDeck(c, deck)).map((c) => c.id));
-    return (A.state.revlog || []).filter((r) => r.t >= t0 && ids.has(r.c));
+  const todayLog = (deck, now) => {
+    const t0 = F.dayStart(now), ids = new Set(F.all().filter((c) => F.inDeck(c, deck)).map((c) => c.id));
+    return (A.state.revlog || []).filter((r) => r.t >= t0 && r.t <= now && ids.has(r.c));
   };
   // the numbers Anki shows next to a deck: new (blue), learning (red), to review (green)
   // the numbers Anki shows next to a deck: new (blue), learning (red), to review (green).
@@ -115,7 +118,7 @@
   // than its subject has left, and "all decks" is the sum of the subjects: the numbers always add up.
   const own = (deck, now) => {
     const p = F.prefs(), cards = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended');
-    const log = todayLog(deck), newDone = log.filter((r) => r.q === 'new').length, revDone = log.filter((r) => r.q === 'review').length;
+    const log = todayLog(deck, now), newDone = log.filter((r) => r.q === 'new').length, revDone = log.filter((r) => r.q === 'review').length;
     const end = F.dayAdd(now, 1);
     const nw = cards.filter((c) => c.queue === 'new').length, rv = cards.filter((c) => c.queue === 'review' && c.due <= now).length;
     return {
@@ -136,6 +139,13 @@
     const c = own(deck, now), top = deck.split('::')[0];
     if (top !== deck) { const t = own(top, now); c.new = Math.min(c.new, t.new); c.review = Math.min(c.review, t.review); }
     return c;
+  };
+  // Today's totals include future steps. Only actionable work should hold up Qualifying.
+  F.readyCounts = (deck, now = Date.now()) => {
+    const counts = F.counts(deck, now);
+    const until = now + F.prefs().learnAhead * MIN;
+    counts.learn = F.all().filter(c => F.inDeck(c, deck) && (c.queue === 'learn' || c.queue === 'relearn') && c.due <= until).length;
+    return counts;
   };
   // used by Home and Qualifying: cards waiting right now (learning and review, not new)
   A.dueCards = (filter) => F.all().filter((c) => c.queue !== 'suspended' && c.queue !== 'new' && c.due <= Date.now() && (!filter || filter(c))).sort((a, b) => a.due - b.due);
