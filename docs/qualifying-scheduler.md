@@ -90,3 +90,9 @@ Mock and test topics are only used once the exam in Telos lists its topics (`top
 ## Not built yet
 
 Booking, points, swap and snooze buttons, day chips (light day, off), promotion runs (3 papers in a row for A, A* and S) and reading the Smart? answers back into the weights. See the plan, sections 9 to 11.
+
+### Session limits and small banks
+
+A new measurement always needs room for a Standard. When only Quick sessions are allowed, ungraded topics wait. Today's results are sorted by time across subjects. New Ranked results store the chosen size and fractional score for scheduling. Old results use the original question count and rounded score. Ratings use the existing calculation.
+
+Ranked reserves a question for each remaining segment when filling an exam by marks. Rested questions are considered first. The tie-break is drawn once per question per segment. Run the scheduler checks with “node tools/checks/study.cjs”.

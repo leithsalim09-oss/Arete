@@ -404,7 +404,7 @@
       s.list = F.sprintIds(deck);
       if (!s.list.length) { A.toast('No cards are due or new in this deck today'); return; }
     } else {
-      const cn = F.counts(deck);
+      const cn = F.readyCounts(deck);
       if (!cn.new && !cn.learn && !cn.review && !F.pick(s)) { A.toast('Nothing to study in this deck right now'); return; }
     }
     A.ui.review = s;

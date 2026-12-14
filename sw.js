@@ -1,7 +1,22 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v95';
+const VERSION = 'arete-v96';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
   'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'hub.js', 'roster.js', 'diagrams.js', 'question-math.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'app.js',
+  'externality.svg',
+  'vault/load.js',
+  'vault/workspace.js',
+  'vault/style.css',
+  'vault/neural.css',
+  'gallery/brain.webp',
+  'gallery/bricolage-grotesque.woff2',
+  'gallery/dm-sans.woff2',
+  'gallery/driver-night.webp',
+  'gallery/home.css',
+  'gallery/home.js',
+  'gallery/ibm-plex-mono.woff2',
+  'gallery/instrument-serif.woff2',
+  'gallery/instrument.woff2',
+  'gallery/literata.woff2',
   'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',
   'vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
   'vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
@@ -28,14 +43,14 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => /^arete-v\d+$/.test(k) && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // fonts etc. go straight to the network
   // Versioned with the app. Avoid re-downloading the renderer and fonts on each visit.
-  if (url.href.startsWith(new URL('vendor/katex/', self.registration.scope).href)) {
+  if (['vendor/katex/', 'vault/', 'gallery/'].some(folder => url.href.startsWith(new URL(folder, self.registration.scope).href))) {
     e.respondWith(caches.match(e.request, { cacheName: VERSION }).then(hit => hit || fetch(e.request)));
     return;
   }

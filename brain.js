@@ -185,8 +185,7 @@
       '<p class="note" style="margin:0">' + list.length + ' notes, ' + edges.length + ' links. Hover a note to light up what it connects to. Tap one to open it.</p>';
   };
 
-  A.routes.brain = {
-    render(q, args) {
+  A.prepareNotes = () => {
       // an empty Brain gets the starter notes back once, and older Brains get the newer notes added once
       if (!notes().length && !A.state.brainSeeded) { SEEDS.forEach((x) => create(x[0], x[1])); A.state.brainSeeded = true; A.state.brainSeedV = 3; A.save(); }
       if ((A.state.brainSeedV || 0) < 3) {
@@ -202,6 +201,11 @@
           .replace(/- \*\*Normal lap:\*\*[^\n]*\n/, '').replace('Missed questions can come back straight away, and Mixed laps push them forward. The Qualifying page has a Retry missed option that serves only those, until I get them right.', 'A missed question rests for a few laps and at least a day, then Ranked weekends push it near the front.');
         hq2.updated = Date.now(); A.save();
       }
+  };
+
+  A.routes.brain = {
+    render(q, args) {
+      A.prepareNotes();
       const a0 = args[0];
       if (a0 === 'graph') return graphPage(args[1]);
       const cur = a0 ? byId(a0) : null, id = cur ? cur.id : '';

@@ -139,7 +139,7 @@
     const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="${n}" ${qs.length ? '' : 'disabled title="No questions for this topic yet"'}>${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
     return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${z.pri ? 'PRIORITY . ' : ''}${esc(z.t.topic.group || '')}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
       <h2 class="h3" style="margin:0">${esc(nameOf(name))}</h2>${statLine(z)}
-      <div class="line"><span style="flex:1">Ready for ${esc(tgtOf(e))}</span><span class="num" style="font-size:16px">${p}%</span></div>
+      <div class="line"><span style="flex:1">Ready for ${esc(tgtOf(e))}</span><span class="num" style="font-size:16px">${p}%</span></div><div class="ready-bar"><span style="width:${p}%"></span></div>
       <div class="line"><span style="flex:1">In the bank</span><span class="num" style="font-size:16px">${qs.length ? plural(qs.length, 'question') + ', ' + m + ' marks' : 'none yet'}</span></div>
       ${qs.length && RATE[g] ? `<div class="line"><span style="flex:1">Near ${esc(g)} rank</span><span class="num" style="font-size:16px">${plural(qs.filter((x) => near(x, g)).length, 'question')}</span></div><div class="line"><span style="flex:1">Not yet sat in a paper</span><span class="num" style="font-size:16px">${unseen}</span></div>` : ''}
       <div class="line"><span style="flex:1">Cards</span><span class="num" style="font-size:16px">${cards ? due + ' due of ' + cards : 'no deck yet'}</span></div>
@@ -166,19 +166,52 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="tMock2" data-e="${e.id}" ${have ? '' : 'disabled'}>Start the mock</button>${mocks.length ? `<span class="mono muted" style="font-size:12px">Last attempts: ${mocks.slice(0, 5).reverse().map((p) => p.got + '/' + p.marks).join(', ')}</span>` : '<span class="mono muted" style="font-size:12px">None sat yet</span>'}</div></section>`;
   };
 
+  // The two supplied references are transcribed so they remain readable at phone widths.
+  A.acts.entryGoals = () => {
+    const box = document.createElement('dialog');
+    box.className = 'entry-goals';
+    box.setAttribute('aria-label', 'Entry requirements');
+    box.innerHTML = `<form method="dialog"><strong>Entry requirements</strong>
+      <button type="button" aria-label="Enlarge text" aria-pressed="false">Aa</button>
+      <button aria-label="Close" autofocus>×</button></form>
+      <div class="entry-content"><section class="entry-offer">
+      <h2>Guaranteed offer <span aria-hidden="true">⌃</span></h2>
+      <p>You’ll get a guaranteed offer at the department's minimum entry level* if:</p>
+      <ol><li>Your predicted grades meet the minimum entry standard of AAA at A-level or equivalent.</li>
+      <li>You show clear motivation for the subject in your personal statement (check our guidance for tips).</li>
+      <li>You score above the department's minimum in its admissions test and/or interview (only for departments that use one or both). If the department doesn't use an interview or admissions test, only criteria 1 and 2 apply.</li></ol></section>
+      <section class="entry-standard"><h2>Minimum entry standard</h2><strong>A*A*A – A*AAA</strong></section></div>`;
+    const zoom = box.querySelector('[aria-pressed]');
+    zoom.onclick = () => zoom.setAttribute('aria-pressed', box.classList.toggle('large'));
+    box.onclick = e => { if (e.target === box) box.close(); };
+    box.onclose = () => box.remove();
+    document.body.append(box);
+    box.showModal();
+  };
   A.routes.test = {
     render(q) {
       const list = exams();
       if (!list.length) return `<section class="panel"><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">No mock yet</h1><p class="note">Add an exam in Telos, then pick its topics on the Countdown page.</p><div><a class="btn" href="#/telos">Telos</a></div></section>`;
       const e = list.find((x) => x.id === q.exam) || list[0], tab = q.tab === 'mock' ? 'mock' : 'drills', g = rank(), rs = rows(e);
       const tabs = [['drills', 'Drills'], ['mock', 'Mock']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
-      return `<section><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in.</em></h1></section>
+      return `<section><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in<button class="lock-dot" type="button" aria-label="View entry requirements" data-act="entryGoals">.</button></em></h1></section>
         ${strip(list, e)}
         <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">View</span><div class="seg" role="group" aria-label="View">${tabs}</div><span style="flex:1"></span><span class="label">Rank</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div></div></section>
-        ${tab === 'mock' ? mockPanel(e) : `<section class="row" style="align-items:stretch">${rs.map((z) => topicCard(e, z, g)).join('') || '<p class="note">No topics picked yet.</p>'}</section>
+        ${tab === 'mock' ? mockPanel(e) : `<label class="topic-filter"><input type="search" placeholder="Find a topic…" aria-label="Find a mock topic" id="mock-find"><span class="mono" aria-live="polite" id="mock-count">${plural(rs.length, 'topic')}</span></label>
+          <section class="row mock-grid" style="align-items:stretch">${rs.map((z) => topicCard(e, z, g)).join('') || '<p class="note">No topics picked yet.</p>'}</section>
           ${e.subjectId === 'maths' ? decHtml(g) : ''}`}
         <p class="note" style="margin:0"><a href="#/countdown?id=${e.id}">Change the topics</a></p>`;
     }
+  };
+  A.routes.test.mount = () => {
+    const input = document.getElementById('mock-find');
+    if (!input) return;
+    const tiles = Array.from(document.querySelectorAll('.mock-grid article'));
+    input.oninput = () => {
+      const term = input.value.trim().toLowerCase();
+      for (const tile of tiles) tile.hidden = !tile.querySelector('h2').textContent.toLowerCase().includes(term);
+      document.getElementById('mock-count').textContent = plural(tiles.filter(t => !t.hidden).length, 'topic');
+    };
   };
   A.routes.test.nav = 'pitwall';
 })();

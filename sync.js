@@ -141,12 +141,13 @@
   // wrap A.save so every change is queued for upload
   const origSave = A.save;
   A.save = function () {
-    origSave.apply(this, arguments);
-    if (S.applying || !S.signedIn()) return;
+    const saved = origSave.apply(this, arguments);
+    if (S.applying || !S.signedIn()) return saved;
     S.s.dirty = true; persist();
     clearTimeout(S.timer);
     S.timer = setTimeout(() => S.sync(), 2000);
     setStatus('pending');
+    return saved;
   };
 
   S.start = () => {
