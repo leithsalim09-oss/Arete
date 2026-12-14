@@ -143,7 +143,7 @@
       // the lap
       const q = g.qs[r.run.cur], n = g.qs.length;
       let body = '';
-      if (q.type === 'mcq') body = `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-act="rkMcq" data-i="${i}"><b>${String.fromCharCode(65 + i)}</b><span>${A.mathHtml(o)}</span></button>`).join('')}</div>`;
+      if (q.type === 'mcq') body = `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-act="rkMcq" data-i="${i}"><b>${String.fromCharCode(65 + i)}</b><span>${A.questionMath(o, q.subjectId)}</span></button>`).join('')}</div>`;
       else if (q.type === 'num' || q.type === 'short') body = `<form data-form="rkAns" style="display:flex;flex-wrap:wrap;gap:12px"><input name="a" autocomplete="off" required ${q.type === 'num' ? 'inputmode="decimal"' : ''} aria-label="Your answer" placeholder="Your answer" style="flex:1 1 240px"><button class="btn" type="submit">Lock in</button></form>`;
       else body = `<div><button class="btn" data-act="rkDone">Done</button></div><p class="note">Work on paper. The mark scheme stays hidden until the lap ends.</p>`;
       const ex = Number(X().PREF().extra) || 0;

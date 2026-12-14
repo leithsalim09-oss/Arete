@@ -40,7 +40,7 @@
   const INT_WORDS = new RegExp(`(?:\\bthe )?\\b[Ii]ntegral from ${LIM} to ${LIM} of `, 'g');
   const SUM_WORDS = new RegExp(`(?:\\bthe )?\\b[Ss]um from ([a-z] ?= ?[^\\s]{1,6}) to ([^\\s]{1,8}) of `, 'g');
   // int_0^1, \int_0^(pi/2), ∫_{1}^{4}, sum_(r=1)^n
-  const SCRIPT = '(\\([^()\\s]*(?:\\([^()]*\\))?[^()\\s]*\\)|\\{[^}]*\\}|[^\\s^]+?)';
+  const SCRIPT = '(\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)|\\{[^}]*\\}|[^\\s^]+?)';
   const OP_SCRIPTS = new RegExp(`(?:\\\\int|\\bint|∫|\\\\sum|\\bsum|Σ)_${SCRIPT}\\^${SCRIPT}(?:\\s+|$)`, 'g');
   const unbrace = (s) => (/^\{.*\}$/.test(s) ? s.slice(1, -1) : unwrap(s));
   // sqrt(...), √(...), √3, √x: the bracket becomes the bar over the root
@@ -74,6 +74,7 @@
   // tok is shared with the inner calls for fraction sides, so a power already set aside on one side (e^(2x)) is put back
   const render = (t, inSup, tok = []) => {
     const keep = (h) => '\u0002' + (tok.push(h) - 1) + '\u0003';
+    t = t.replace(/\bdtheta\b/g, 'dθ');
     // whole runs of letters, so 2theta and 2pi work too
     t = t.replace(/[A-Za-z]+(?!\s+notation)/g, (w) => GREEK[w] || w);
     // integrals and sums with limits, in words or with _ and ^: "the integral from 1 to 4 of", int_0^1, sum_(r=1)^n
