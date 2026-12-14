@@ -33,3 +33,37 @@ assert.match(memory(A).text,/Log 9/)
 assert.doesNotMatch(memory(A).text,/Log 1 /)
 assert.match(memory(A,{full:true}).text,/Log 1 /)
 console.log('Brain memory checks passed')
+
+// Use the real connector handler with an in-memory row, without a cloud account.
+import {briefTitle,connectorCopy} from '../../vault/src/memory.js'
+import {makeHandler} from '../../supabase/functions/arete-mcp/index.ts'
+state.notes.push(
+  {id:'goals',title:'Goals',body:'#core\nGeneral essential'},
+  {id:'outline',title:'Plan',body:'Course essential',tutorUse:'core:econ'},
+  {id:'past',title:'Archived',body:'#lesson #econ\nWrong version',tutorUse:'superseded'},
+  {id:'old',title:'Legacy',body:'Corrected lesson',tutorUse:'lesson:econ',created:now},
+  {id:'long',title:'Long example',body:'#lesson #econ\n'+'working '.repeat(200)+'\n**Next check:** Retest surplus',created:now}
+)
+assert.equal(connectorCopy(A,state).notes.length,state.notes.length)
+state.tutorBriefs={econ:{enabled:true,personal:false}}
+const before=JSON.stringify(state)
+const cloud=connectorCopy(A,state)
+assert.equal(before,JSON.stringify(state))
+assert.equal(cloud.notes.length,state.notes.length+1)
+const view=cloud.notes.at(-1)
+assert.equal(view.title,briefTitle(state.subjects[0]))
+assert.match(view.body,/Course essential/)
+assert.match(view.body,/Corrected lesson/)
+assert.match(view.body,/Next check: Retest surplus/)
+assert.doesNotMatch(view.body,/Wrong version|General essential|substitution|Likes diagrams|private note/)
+const token='disposable'.repeat(4)
+const handler=makeHandler({ARETE_TOKEN:token},async()=>Response.json([{data:cloud}]))
+const resp=await handler(new Request('https://test.invalid/'+token,{method:'POST',body:JSON.stringify({
+  jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'read_notes',arguments:{title:'Brain - Economics'}}
+})}))
+assert.equal((await resp.json()).result.content[0].text,'# Brain - Economics\n\n'+view.body)
+state.tutorBriefs.econ.personal=true
+assert.match(connectorCopy(A,state).notes.at(-1).body,/General essential/)
+state.notes.push({id:'mine',title:'brain - economics',body:'Mine'})
+assert.deepEqual(connectorCopy(A,state).notes,state.notes)
+console.log('Connector scope, correction, late recap and title collision passed')
