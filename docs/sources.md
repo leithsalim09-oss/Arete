@@ -30,8 +30,9 @@ question), `docs/edexcel-replication.md` (master guide).
 
 ## Not here yet (ask Leith)
 
-- **Mark schemes** for June 2018, 2022 and 2025 Paper 1 (their splits in `docs/papers/` are inferred; the four real
-  schemes we have are summarised in `docs/edexcel-replication.md` section 6).
+Not needed: mark schemes for June 2018, 2022 and 2025 Paper 1. Leith said (14 Dec 2026) the papers are enough; their
+answers were re-solved and SymPy-checked, and their splits are modelled on the four real Pearson schemes.
+
 - Papers Leith has in his Maths Claude chat: 2018 P2, 2019 P1, 2022 P2, 2024 P1, other MadasMaths MP1 papers
   (C, D, K, P, Q, S, X, Y), the school's 2A Week 7 homework and CWC 2026.
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
