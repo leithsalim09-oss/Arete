@@ -58,6 +58,7 @@ export function neural(host,nodes,edges,subjects,open){
  <div class="nhelp">${icon('Rotate3d',16)}<span>Drag to rotate</span><em>·</em>Scroll to zoom</div>
  <div class="ndock">
   <button data-v="ungraph" type="button">${icon('Layers',16)}My notes</button>
+  <button data-v="tutor" type="button">${icon("BookOpen",16)}Tutor memory</button>
  </div>
  <div class="nzoom">${btn('Minus','less','Zoom out')}${btn('Plus','more','Zoom in')}${btn('Scan','reframe','Reset camera')}${btn('Maximize2','full','Focus mode')}</div>
  <div class="nfocus"><span>Neural map</span>${btn('Minimize2','full','Leave focus mode')}</div>`
