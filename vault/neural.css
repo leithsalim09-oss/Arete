@@ -177,3 +177,20 @@
 #tmList span{flex:1;overflow-wrap:anywhere}
 #tmList{max-height:220px;overflow:auto}
 @media(max-width:480px){#vault #tutor :is(select,button){padding:10px 7px;font-size:12px}#vault #tutor .tmRow button svg{display:none}}
+#tutor :is(#tmLink,#tmOrganise)>summary{display:flex;align-items:center;gap:9px}
+#tutor :is(#tmLink,#tmOrganise)>summary::after{content:"+";margin-left:auto;color:#99dfd6}
+#tutor :is(#tmLink,#tmOrganise)[open]>summary::after{content:"−"}
+#tutor :is(#tmLinkLabel,#tmOrganised,#tmMessage,#tmTarget){color:#9ae2d5}
+#tutor #tmLinkLabel{font-size:12px}
+#tutor #tmLibrary{max-height:min(340px,45dvh);overflow:auto;overscroll-behavior:contain}
+#tutor .tmEntry{display:grid;grid-template-columns:minmax(0,1fr) 43%;align-items:center;gap:9px;padding:10px 0;border-top:1px solid #ffffff12}
+#tutor .tmEntry details{border:none;overflow-wrap:anywhere}
+#tutor .tmEntry summary{padding:0}
+#tutor .tmEntry small{display:block;letter-spacing:0;margin-top:5px}
+#vault #tutor .tmEntry select{font-size:12px;width:100%;padding:9px 5px}
+#tutor #tmPager:not([hidden]){display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+#tutor #tmConnect .tmRow{margin-top:12px}
+#tutor #tmCloudText{font:12px/1.6 'IBM Plex Mono',monospace;height:220px}
+#tutor :is(#tmLink,#tmShow) label{display:flex;align-items:center;gap:8px;font-size:13px}
+#vault #tutor input[type=checkbox]{flex:none;width:16px;height:16px;accent-color:#9ae2d5;appearance:auto}
+@media(max-width:500px){#tutor .tmEntry{grid-template-columns:1fr}}

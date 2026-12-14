@@ -1,3 +1,4 @@
+import {organise,organiserHTML} from './organise'
 import {A,esc,icon,make,notes} from './common'
 import {memory,record} from './memory'
 
@@ -18,12 +19,13 @@ export function tutor(root,openNote,refresh,download) {
       <p id="tmLimit"></p>
       <div class="tmRow"><button id="tmCopy">${icon('Copy',15)}Copy for tutor</button><button id="tmDownload">${icon('Download',15)}Download .md</button></div>
       <details id="tmShow"><summary>Review what you’ll share</summary>
-      <label><input type="checkbox" id="tmPersonal" checked> Include learner notes</label>
+      <label><input type="checkbox" id="tmPersonal" checked> Include shared essentials and learner observations</label>
       <textarea readonly id="tmPreview" aria-label="Tutor brief"></textarea></details>
+      ${organiserHTML}
       <p id="tmStatus" role="status"></p>
       <div class="tmRow tmSplit"><h3>Your notes</h3><button id="tmAdd">${icon('Plus',15)}Add memory</button></div>
       <form hidden>
-        <div class="tmRow"><select id="tmType" aria-label="Note type"><option value="lesson">Lesson</option><option value="learner">Learner note</option></select>
+        <div class="tmRow"><select id="tmType" aria-label="Note type"><option value="lesson">Lesson</option><option value="learner">Learner note</option><option value="core">Essential</option></select>
         <select id="tmTag" aria-label="Note subject"><option value="">General</option>${subjects}</select></div>
         <input required maxlength="85" id="tmTitle" aria-label="Note title" placeholder="Topic or title">
         <textarea required maxlength="60000" id="tmText" aria-label="Note content"></textarea>
@@ -34,21 +36,23 @@ export function tutor(root,openNote,refresh,download) {
       <div id="tmList"></div>
       <details><summary>Using ChatGPT or Claude</summary>
       <p>Paste the brief into a new chat or attach the Markdown file. A connected tutor can also use read_notes and arete_overview, then send a lesson with add_note. Open Areté and sync before switching tutors.</p>
-      <p>Otherwise paste the tutor’s summary into Add memory. Start a note body with #lesson #econ, #lesson #maths, #lesson #cs or #learner on its own line to include it. Edit the note or remove that line to change future briefs. Copies already shared stay with the recipient.</p></details>
+      <p>Otherwise paste the tutor’s summary into Add memory. Start a note body with #lesson #econ, #lesson #maths, #lesson #cs or #learner on its own line to include it. Use #core for a shared essential or #core #econ for an Economics essential. Organise existing notes takes priority over tags. Copies already shared stay with the recipient.</p></details>
     </div>`
   const form = find('form'), type = find('#tmType'), tag = find('#tmTag'), title = find('#tmTitle'), body = find('#tmText')
   const subject = find('#tmSubject'), length = find('#tmLength'), personal = find('#tmPersonal'), search = find('#tmFind')
   const status = find('#tmStatus'), preview = find('#tmPreview')
   let changed = false
+  const library=organise(d,subject,update)
   function update() {
     const full = length.value === 'full'
     const m = memory(A,{subject:subject.value,full,personal:personal.checked,search:search.value})
     preview.value = m.text
     status.textContent = ''
     find('#tmStats').innerHTML = m.summary.map(s=>`<div><span>${esc(s.name)}</span><strong>${s.score === 'unrated' ? '—' : s.score}</strong><span>${s.rated} / ${s.total} rated</span></div>`).join('')
-    find('#tmLimit').textContent = (full ? 'All topics and matching records.' : 'Selected topics, up to 6 recent lessons and 3 learner notes.')+' '+m.text.length.toLocaleString('en-GB')+' characters. Nothing is sent automatically to a chat.'
-    const list = [...m.profiles,...m.lessons]
-    find('#tmList').innerHTML = list.length ? list.map(({n,info})=>`<button data-note="${esc(n.id)}">${icon(info.type==='learner'?'Brain':'BookOpen',16)}<span>${esc(n.title)}</span>${icon('ChevronRight',15)}</button>`).join('') :
+    find('#tmLimit').textContent = (full ? 'All topics and matching records.' : 'Selected topics, essentials, up to 6 lessons and 3 observations.')+' '+m.text.length.toLocaleString('en-GB')+' characters. Nothing is sent automatically to a chat.'
+    library.preview()
+    const list = [...m.core,...m.profiles,...m.lessons]
+    find('#tmList').innerHTML = list.length ? list.map(({n,info})=>`<button data-note="${esc(n.id)}">${icon(info.type==='core'?'Bookmark':info.type==='learner'?'Brain':'BookOpen',16)}<span>${esc(n.title)}</span>${icon('ChevronRight',15)}</button>`).join('') :
       '<p>'+(search.value ? 'No matching lessons.' : 'Add a learner note about how you think, or save a lesson from a tutor. Other notes stay out of this brief.')+'</p>'
   }
   const draft = () => !form.hidden && (title.value.trim() || body.value.trim())
@@ -73,7 +77,7 @@ export function tutor(root,openNote,refresh,download) {
     if (el && canLeave()) { changed=false; d.close(); openNote(el.dataset.note) }
   }
   function hint() {
-    body.placeholder = type.value === 'learner' ?
+    body.placeholder = type.value==='core' ? 'A lasting goal, important context or subject priority for future chats.' : type.value === 'learner' ?
       'What matters to you? How do you approach problems? Which explanations or examples help you most?' :
       'Paste your tutor’s summary, or write what you covered, what you did alone, where you needed help and what to check next.'
   }
@@ -105,7 +109,7 @@ export function tutor(root,openNote,refresh,download) {
     const text = '#'+type.value+(tag.value?' #'+tag.value:'')+'\n\n'+content
     const duplicate = notes().find(n=>n.body===text)
     if (duplicate && !confirm('This memory already exists. Save another copy?')) return
-    const label = type.value==='learner'?'Learner':'Lesson'
+    const label = type.value==='core'?'Essential':type.value==='learner'?'Learner':'Lesson'
     const note = make(label+' · '+A.dayKey()+' · '+title.value.trim(),text,A.subject(tag.value)?.name || 'Learner')
     if (A.save()===false) {
       notes().splice(notes().indexOf(note),1)
@@ -115,12 +119,14 @@ export function tutor(root,openNote,refresh,download) {
     changed=true
     if(subject.value && tag.value && subject.value!==tag.value)subject.value=tag.value
     search.value=''
-    if(type.value==='learner')personal.checked=true
+    if(type.value!=='lesson')personal.checked=true
+    library.refresh()
     reset()
     update()
     status.textContent='Saved to Brain.'
   }
   form.oninput=()=>tag.setCustomValidity('')
   update()
+  library.refresh()
   d.showModal()
 }

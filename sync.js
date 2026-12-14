@@ -84,18 +84,31 @@
     S.s.remoteTs = row.updated_at; S.s.dirty = false; persist();
     A.applyTheme(); A.render();
   }
+  // Build views only for explicitly enabled subjects. The private sync row
+  // already contains the source notes. No separate requests to tutor services.
+  let localRevision = 0;
+  async function cloudData() {
+    const enabled = Object.values(A.state.tutorBriefs || {}).some(opt => opt?.enabled);
+    const mod = enabled ? await import('./vault/src/memory.js') : null;
+    const data = A.persistable(A.state);
+    return mod ? mod.connectorCopy(A, data) : data;
+  }
   async function insertRow(uid) {
-    const r = await req('/rest/v1/ascent_data', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ user_id: uid, data: A.persistable(A.state) }) });
+    const revision = localRevision;
+    const r = await req('/rest/v1/ascent_data', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ user_id: uid, data: await cloudData() }) });
     if (r.status === 409) { S.s.remoteTs = null; persist(); return 'again'; }
     if (!r.ok) throw new Error(errText(r));
-    S.s.remoteTs = r.body[0].updated_at; S.s.dirty = false; persist();
+    S.s.remoteTs = r.body[0].updated_at; S.s.dirty = revision !== localRevision; persist();
+    if (S.s.dirty) return 'again';
   }
   async function pushRow(uid) {
     if (!S.s.remoteTs) return insertRow(uid);
-    const r = await req('/rest/v1/ascent_data?user_id=eq.' + uid + '&updated_at=eq.' + encodeURIComponent(S.s.remoteTs), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: A.persistable(A.state) }) });
+    const revision = localRevision;
+    const r = await req('/rest/v1/ascent_data?user_id=eq.' + uid + '&updated_at=eq.' + encodeURIComponent(S.s.remoteTs), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ data: await cloudData() }) });
     if (!r.ok) throw new Error(errText(r));
     if (!r.body.length) { S.s.remoteTs = null; persist(); return 'again'; } // the cloud changed under us, so look again
-    S.s.remoteTs = r.body[0].updated_at; S.s.dirty = false; persist();
+    S.s.remoteTs = r.body[0].updated_at; S.s.dirty = revision !== localRevision; persist();
+    if (S.s.dirty) return 'again';
   }
 
   S.sync = async (force) => {
@@ -108,6 +121,11 @@
       const g = await req('/rest/v1/ascent_data?select=data,updated_at&user_id=eq.' + uid);
       if (!g.ok) throw new Error(errText(g));
       const row = g.body[0];
+      // Keep generated connector views out of conflict checks and local notes.
+      if (Array.isArray(row?.data?.notes)) {
+        row.data.notes = row.data.notes.filter(n => !(n.areteBriefView === 1 &&
+          String(n.id).startsWith('arete-brief-') && n.updated === n.created));
+      }
       if (!row) {
         again = (await insertRow(uid)) === 'again'; // always create the cloud copy, even if it only holds settings
       } else if (S.s.remoteTs === row.updated_at) {
@@ -143,6 +161,8 @@
   A.save = function () {
     const saved = origSave.apply(this, arguments);
     if (S.applying || !S.signedIn()) return saved;
+    // A late upload response must never clear a newer edit or opt-out.
+    localRevision++;
     S.s.dirty = true; persist();
     clearTimeout(S.timer);
     S.timer = setTimeout(() => S.sync(), 2000);
