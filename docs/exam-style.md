@@ -5,6 +5,10 @@ How a real Edexcel A level Maths (9MA0) pure paper reads, taken from five real p
 (how to write the maths) and `docs/topic-papers.md` (how papers are built). Question by question notes on the five
 papers are in `docs/exam-style-papers.md`. They describe style only. Never copy a real question's wording or numbers.
 
+**Read `docs/edexcel-replication.md` first.** It is the full guide to writing 1:1 twins of real questions, built from
+every paper and school test Leith has sent, with each question broken down in `docs/papers/` (structure, mark split,
+answer, rank, how to twin it). `docs/sources.md` lists every resource and what is still missing.
+
 ## The shape of a paper
 
 - 14 to 16 questions, 100 marks, 2 hours. Every paper allows a calculator.
@@ -126,7 +130,8 @@ Single-topic drill questions are rare. These pairings came up again and again:
 - Single-part questions use `scheme` instead of `parts`.
 - Do not write the marks in the text. The app shows them.
 - Write the calculator line at the start of `q` when it applies.
-- Give `source` as the paper and question the style comes from, such as `"source":"2022 P1 Q15 style"`.
+- Give `source` as the real question it twins, such as `"source":"2022 P1 Q15"`. Every exam style question needs
+  one (see `docs/edexcel-replication.md`, section 8).
 - Most questions in a batch should be multi-part and at least one should combine two topics. A batch of near-identical
   one-line drills ("Find the coefficient of x^3 in (2 - 3x)^7", then the same for x^4 in (2 - 3x)^8) is what not to send.
 
