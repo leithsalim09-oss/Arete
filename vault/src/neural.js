@@ -57,13 +57,9 @@ export function neural(host,nodes,edges,subjects,open){
  </section>
  <div class="nhelp">${icon('Rotate3d',16)}<span>Drag to rotate</span><em>·</em>Scroll to zoom</div>
  <div class="ndock">
-  <button data-n="reframe" aria-pressed="true" title="Reset neural view">${icon('Brain',17)}Neural</button>
-  <a href="#/brain/graph?view=circle">${icon('Orbit',17)}Circle</a>
-  <a href="#/brain/graph?view=formula"><svg width="23" height="16" viewBox="0 0 29 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="7" cy="12" r="3.5"/><circle cx="22" cy="12" r="3"/><path d="M3 12H1V5l3 .5 1 2 6-4h3l1 3h3l2 2 6 2 .5 2H28v1H25m-6 0h-8M1 5h6"/></svg>F1</a>
-  <a href="#/brain/graph" title="Compare Circle and F1" aria-label="Compare Circle and F1">${icon('Columns2',17)}</a>
+  <button data-v="ungraph" type="button">${icon('Layers',16)}My notes</button>
  </div>
  <div class="nzoom">${btn('Minus','less','Zoom out')}${btn('Plus','more','Zoom in')}${btn('Scan','reframe','Reset camera')}${btn('Maximize2','full','Focus mode')}</div>
- <a class="nexit" href="#/brain">${icon('Layers',14)}My notes${icon('ArrowUpRight',13)}</a>
  <div class="nfocus"><span>Neural map</span>${btn('Minimize2','full','Leave focus mode')}</div>`
  const input=$('.atsearch input'),hits=$('.athits'),tooltip=$('.athover'),labels=$('.nlabels'),sky=$('.nsky'),canvas=$('.nscene'),overlay=$('.nlink'),ctx=overlay.getContext('2d')
  const engine=renderer(canvas,nodes)

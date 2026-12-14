@@ -71,8 +71,8 @@
 #atlasmap .ndock,#atlasmap .nzoom{bottom:25px;display:flex;padding:5px;gap:2px;align-items:center;border-radius:13px}
 #atlasmap .ndock{left:50%;transform:translateX(-50%)}
 #atlasmap .ndock :is(a,button){white-space:nowrap;color:#aabacb;text-decoration:none;height:36px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:0 15px;border-radius:8px}
-#atlasmap .ndock a:hover{background:#ffffff0b;color:#fff}
-#atlasmap .ndock [aria-pressed=true]{background:var(--tone);color:var(--pulse)}
+#atlasmap .ndock button:hover{background:#ffffff0b;color:#fff}
+#atlasmap .ndock button{background:var(--tone);color:var(--pulse)}
 #atlasmap .ndock a:last-child{padding:0 10px}
 #atlasmap .nzoom{right:var(--gutter);bottom:28px}
 #atlasmap .nzoom button{width:30px;height:30px}

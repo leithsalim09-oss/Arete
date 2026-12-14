@@ -1,13 +1,12 @@
 import {constellation} from './atlas'
-let releaseMap=null,visual=''
+let releaseMap=null
 import {A,esc,$,all,norm,icon,btn,notes,byId,byTitle,linksOf,targets,tagsOf,backlinksOf,allTags,color,make,edited,unique,short,uncode} from './common'
 
 import {editor,reading,wrap} from './edit'
-import {graph} from './map'
 import {zipSync,strToU8} from 'fflate'
 
 let companion='',peekTimer,peekTarget
-let root,cm,tabs=[],current,tabMode='live',left='files',right='back',collapsed=new Set(),query='',view='note',group='',searchGraph,saveTimer,updateTimer,dirty=false
+let root,cm,tabs=[],current,tabMode='live',left='files',right='back',collapsed=new Set(),query='',view='note',saveTimer,updateTimer,dirty=false
 let v,trail=[],pointer=-1,foldL=false,foldR=false,mobile='',focus=false,resizeT
 const historyStates=new Map()
 const db=()=>A.state.brainWorkspace||(A.state.brainWorkspace={folders:[],trash:[],stars:[]})
@@ -47,11 +46,12 @@ function close(){
 }
 
 A.vaultView={render(){A.prepareNotes();return '<div id="vault"></div>'},mount(q,args){
-  visual=q.view||'';root=$('#vault');v=db();tabs=(v.tabs||[]).filter(byId);collapsed=new Set(v.collapsed||[])
+  const showNeural=!args[0]||args[0]==='graph'
+  root=$('#vault');v=db();tabs=(v.tabs||[]).filter(byId);collapsed=new Set(v.collapsed||[])
   const id=args[0]==='graph'?args[1]:args[0]
   const n=byId(id)||byId(v.last)||notes()[0]
   mobile='';focus=false
-  foldL=args[0]==='graph'
+  foldL=showNeural
   trail=[];pointer=-1
   root.innerHTML=`<header class="vtop"><div class="vbrand"><a href="#/" title="Back to Areté" aria-label="Areté home"></a><span>/</span><b>Brain</b></div><div id="vtabs"></div><div class="vtools">${btn('Search','switch','Quick switcher (Ctrl O)')}${btn('Command','commands','Command palette (Ctrl P)')}${btn('PanelRight','right','Toggle connections')}</div></header>
   <div class="vdesk"><div class="vscrim" data-v="dismiss"></div><aside id="vleft"></aside><div class="vgrip" data-resize="L"></div><section class="vcenter"></section><div class="vgrip" data-resize="R"></div><aside id="vright"></aside></div>
@@ -62,7 +62,7 @@ A.vaultView={render(){A.prepareNotes();return '<div id="vault"></div>'},mount(q,
   root.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.matches('[role=link][data-v]')){ev.preventDefault();ev.target.click()}}
   root.oncontextmenu=ev=>{const hit=ev.target.closest('[data-folderrow],[data-file]');if(hit){ev.preventDefault();const n=byId(hit.dataset.file);if(n){open(n.id);actions()}else folderMenu(hit.dataset.folderrow)}}
   $('#vimport').onchange=importNotes
-  open(n?.id,args[0]==='graph'?'graph':'note',true,false)
+  open(n?.id,showNeural?'graph':'note',true,false)
   if(q.focus==='title')rename()
 }}
 A.closeVault=close
@@ -93,11 +93,11 @@ function open(id,mode='note',push=true,url=true){
  if(view==='graph'&&mode==='note'&&!isPhone())foldL=false
  if(view!=='graph'&&mode==='graph')foldL=true
  v.tabs=tabs;view=mode;mobile=''
- if(url)history.replaceState(null,'','#/brain'+(view==='graph'?'/graph':'')+(current?'/'+encodeURIComponent(id):'')+(visual&&view==='graph'?'?view='+visual:''))
+ if(url)history.replaceState(null,'','#/brain'+(view==='graph'?'/graph':'')+(current?'/'+encodeURIComponent(id):''))
  layout();renderTabs();renderLeft();renderCenter();renderRight();status();save()
 }
 function renderTabs(){
- $('#vtabs').innerHTML='<div class="vtablist">'+tabs.map(id=>byId(id)).filter(Boolean).map(n=>`<div class="vtab ${current===n&&view==='note'?'chosen':''}"><button data-v="open" data-id="${esc(n.id)}">${icon('FileText',15)}<span>${esc(n.title)}</span></button>${btn('X','close','Close '+n.title,'data-id="'+esc(n.id)+'"')}</div>`).join('')+(view==='graph'?`<div class="vtab chosen"><button data-v="graph">${icon('Network',15)}Graph view</button>${btn('X','ungraph','Close graph')}</div>`:'')+'</div>'+btn('Plus','new','New note (Ctrl N)')
+ $('#vtabs').innerHTML='<div class="vtablist">'+tabs.map(id=>byId(id)).filter(Boolean).map(n=>`<div class="vtab ${current===n&&view==='note'?'chosen':''}"><button data-v="open" data-id="${esc(n.id)}">${icon('FileText',15)}<span>${esc(n.title)}</span></button>${btn('X','close','Close '+n.title,'data-id="'+esc(n.id)+'"')}</div>`).join('')+(view==='graph'?`<div class="vtab chosen"><button data-v="graph">${icon('Network',15)}Neural</button>${btn('X','ungraph','Open notes')}</div>`:'')+'</div>'+btn('Plus','new','New note (Ctrl N)')
  $('.vtab.chosen')?.scrollIntoView({block:'nearest',inline:'nearest'})
 }
 function status(){
@@ -137,14 +137,14 @@ function renderLeft(){
  <div class="vtreehead"><strong>${modes.find(x=>x[0]===left)[2]}</strong><i class="vspacer"></i>${btn('FilePlus2','new','New note')}${btn('FolderPlus','folderNew','New folder')}</div>
  ${left==='search'?'<input class="vinput" type="search" id="vq" aria-label="Search notes" placeholder="Search titles, text, #tags" value="'+esc(query)+'">':''}
  <div id="vfiles"></div>
- <div class="vsidebottom"><a class="atswitch" href="#/brain/graph?view=neural">${icon('Brain')}Neural view ${icon('ArrowUpRight',13)}</a><button class="vrow ${view==='graph'?'vselected':''}" data-v="graph">${icon('Network')}Graph view<small>⌘ G</small></button><button class="vrow" data-v="daily">${icon('CalendarDays')}Daily note</button></div>
+ <div class="vsidebottom"><button class="vrow ${view==='graph'?'vselected':''}" data-v="graph">${icon('Network')}Neural<small>⌘ G</small></button><button class="vrow" data-v="daily">${icon('CalendarDays')}Daily note</button></div>
  <div class="vvault"><button data-v="vault">${icon('Layers',18)} ${'Areté vault'} ${icon('ChevronsUpDown',14)}</button>${btn('Settings2','vault','Vault options')}</div>`
  files()
  if($('#vq'))$('#vq').oninput=e=>{query=e.target.value;files()}
 }
 function renderCenter(){
  const n=current,graphing=view==='graph'
- const title=graphing?'Graph view':n?.title||'Brain'
+ const title=graphing?'Neural':n?.title||'Brain'
  $('.vcenter').innerHTML=`<div class="vnav">${btn('PanelLeft','left','Show files','data-showleft')}${btn('ArrowLeft','prev','Previous note',pointer<=0?'disabled':'')}${btn('ArrowRight','next','Next note',pointer>=trail.length-1?'disabled':'')}
  <div class="vpath">${!graphing&&n?.folder?'<span>'+esc(n.folder)+'</span>'+icon('ChevronRight',13):''}<b>${esc(title)}</b>${graphing?'<span class="atcount"></span>':''}</div>
  ${!graphing&&n?btn('Bookmark','star',star(n)?'Remove bookmark':'Bookmark note','aria-pressed="'+star(n)+'"')+btn(tabMode==='read'?'PenLine':'BookOpen','read',tabMode==='read'?'Edit note':'Reading view (Ctrl E)'):''}
@@ -153,14 +153,8 @@ function renderCenter(){
  if(graphing&&!notes().length){
  pane.innerHTML='<div class="vzero"><h1>Brain</h1><p>Create a note to start your graph.</p><button data-v="new">Create note</button></div>';return
  }
- if(graphing && visual!=='links'){
- pane.className='vglobal';pane.innerHTML='<div id="atlasmap"></div>'
- return
- }
  if(graphing){
- pane.className='vglobal';pane.innerHTML=`<div class="vfilters"><input class="vinput" type="search" placeholder="Find in graph" aria-label="Find in graph"><select aria-label="Filter graph by folder"><option value="">All folders</option>${folders().map(f=>'<option '+(f===group?'selected':'')+'>'+esc(f)+'</option>').join('')}</select><a class="atlaunch" aria-label="Explore sample vault" title="Explore sample vault" href="?atlas#/brain/graph">${icon('Network',15)} <span>Explore sample vault</span></a></div><div id="vmap"></div>`
- $('.vfilters input').oninput=e=>searchGraph?.(norm(e.target.value))
- $('.vfilters select').onchange=e=>{group=e.target.value;drawMap()}
+ pane.className='vglobal';pane.innerHTML='<div id="atlasmap"></div>'
  return
  }
  if(!n){pane.innerHTML='<div class="vzero"><h1>Brain</h1><button data-v="new">Create a note</button><button data-v="switch">Open a note</button><button data-v="import">Import Markdown</button></div>';return}
@@ -181,9 +175,7 @@ function renderCenter(){
 }
 function drawMap(){
  if(!root)return
- if($('#atlasmap')&&!releaseMap)releaseMap=constellation($('#atlasmap'),current?.id,id=>open(id),visual)
- if($('#vmap'))searchGraph=graph($('#vmap'),current?.id,false,id=>open(id),norm($('.vfilters input').value),group)
- if($('#vlocal')&&current)graph($('#vlocal'),current.id,true,id=>open(id))
+ if($('#atlasmap')&&!releaseMap)releaseMap=constellation($('#atlasmap'),id=>open(id))
 }
 function renderRight(){
  const el=$('#vright'),n=current
@@ -210,8 +202,7 @@ function renderRight(){
  if(mentions.length)content+='<details><summary>Unlinked mentions · '+mentions.length+'</summary>'+mentions.map(o=>file(o)).join('')+'</details>'
  }
  }
- el.innerHTML=`<div class="vlocaltitle">${icon('Network',16)} Local graph<i class="vspacer"></i>${btn('Expand','graph','Open full graph')}</div><div id="vlocal"></div>
- <div class="vlinkshead">${tabs.map(([k,i,t])=>`<button title="${t}" aria-label="${t}" data-v="refs" data-right="${k}" aria-pressed="${right===k}">${icon(i,16)}${k===right?t+(k!=='outline'?'<small>'+refs.length+'</small>':''):''}</button>`).join('')}</div><div class="vrefs">${content}</div>`
+ el.innerHTML=` <div class="vlinkshead">${tabs.map(([k,i,t])=>`<button title="${t}" aria-label="${t}" data-v="refs" data-right="${k}" aria-pressed="${right===k}">${icon(i,16)}${k===right?t+(k!=='outline'?'<small>'+refs.length+'</small>':''):''}</button>`).join('')}</div><div class="vrefs">${content}</div>`
  drawMap()
 }
 
@@ -316,13 +307,12 @@ function actions(){
 }
 function vault(){
  const list=[['Upload','Import Markdown files',()=>$('#vimport').click()],['Download','Export vault as ZIP',exportAll],['Command','Commands & shortcuts',commands],['Trash2','Restore from trash',()=>pop('Restore a note',v.trash.map(n=>['RotateCcw',n.title,()=>{n.title=unique(n.title);notes().push(n);v.trash=v.trash.filter(o=>o!==n);open(n.id)},n.folder])),String(v.trash.length)]]
- list.push(['Network','Linked notes graph',()=>{location.hash='#/brain/graph?view=links'}])
  list.push(['BookOpen','Classic editor',()=>{location.hash='#/brain/'+(current?.id||'')+'?classic=1'}])
  pop('Areté vault',list)
 }
 function commands(){
  pop('Type a command',[
- ['FilePlus2','New note',()=>fresh(),'Ctrl N'],['Search','Quick switcher',switcher,'Ctrl O'],['Search','Search all notes',()=>showSearch(''),'Ctrl ⇧ F'],['FolderPlus','Create folder',()=>folderNew()],['CalendarDays','Open daily note',daily],['Network','Graph view',()=>open(current?.id,'graph'),'Ctrl G'],['Maximize2','Toggle focus mode',toggleFocus],['Layers','Vault options',vault],['Upload','Import Markdown',()=>$('#vimport').click()],['Download','Export vault',exportAll],
+ ['FilePlus2','New note',()=>fresh(),'Ctrl N'],['Search','Quick switcher',switcher,'Ctrl O'],['Search','Search all notes',()=>showSearch(''),'Ctrl ⇧ F'],['FolderPlus','Create folder',()=>folderNew()],['CalendarDays','Open daily note',daily],['Network','Neural',()=>open(current?.id,'graph'),'Ctrl G'],['Maximize2','Toggle focus mode',toggleFocus],['Layers','Vault options',vault],['Upload','Import Markdown',()=>$('#vimport').click()],['Download','Export vault',exportAll],
  ...(view==='note'&&current?[['BookOpen','Toggle reading view',()=>mode(tabMode==='read'?'live':'read'),'Ctrl E'],['CodeXml','Toggle Markdown source',()=>mode(tabMode==='source'?'live':'source')],['Bookmark','Toggle bookmark',bookmark],['PenLine','Rename note',rename,'F2'],['Link2','Insert link',()=>{if(!cm)mode('live');wrap(cm,'[[',']]')},'Ctrl K'],['PanelRight','Open a note beside this one',()=>compare()],['List','Note options',actions]]:[])
  ],true)
 }
@@ -434,9 +424,6 @@ function click(e){
 window.addEventListener('resize',()=>{if(root){clearTimeout(resizeT);resizeT=setTimeout(()=>{if(root){if(!isPhone())mobile='';layout();drawMap()}},120)}})
 window.addEventListener('keydown',e=>{
  if(!root?.isConnected||document.querySelector('dialog[open]')||e.isComposing)return
- if(e.key==='Escape'&&$('#atlasmap .atreplay[aria-pressed=true]')){
- e.preventDefault();e.stopImmediatePropagation();$('.atreplay').click();return
- }
  if(e.key==='/'&&$('#atlasmap')&&!e.target.closest('input,textarea,[contenteditable]')){
  e.preventDefault();e.stopImmediatePropagation();$('.atsearch input').focus();return
  }

@@ -3,7 +3,7 @@
 .atelier body{--hair:#ffffff24;--hi:#f6f4ef;--lo:#a19f9c;--hovered:#ffffff12;background:#101011;color:var(--hi);font-family:'DM Sans',sans-serif}
 .atelier body[data-page=home]{background:#0e0f10}
 .atelier .mast,.atelier .space{width:min(91%,1420px);margin-inline:auto}
-.atelier .mast,.atelier .mast a,.atelier .mast button,.atelier .utility,.atelier .intro,.atelier .views,.atelier .topline,.atelier .out,.atelier .under,.atelier .under a{display:flex;align-items:center}
+.atelier .mast,.atelier .mast a,.atelier .mast button,.atelier .utility,.atelier .intro,.atelier .views,.atelier .topline,.atelier .tile-arrow,.atelier .under,.atelier .under a{display:flex;align-items:center}
 .atelier .mast{height:86px;justify-content:space-between;border-bottom:1px solid var(--hair);position:relative;gap:14px}
 .atelier .mast a,.atelier .space a,.atelier .lookup a{text-decoration:none}
 .atelier .mark{font:530 32px/1 'Bricolage Grotesque';letter-spacing:-1.6px;gap:9px}
@@ -39,8 +39,8 @@
 .atelier .t0 .shade,.atelier .t1 .shade{background:linear-gradient(#070a1140,transparent 36%,transparent 52%,#040406cd)}
 .atelier .topline{justify-content:space-between;align-items:flex-start}
 .atelier .folio{font-size:12px;text-shadow:0 1px 6px #0009}
-.atelier .out{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff45;justify-content:center;background:#05050924;backdrop-filter:blur(12px);transition:.3s}
-.atelier .tile:is(:hover,:focus-visible) .out{background:#fff;color:black;transform:rotate(45deg)}
+.atelier .tile-arrow{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff45;justify-content:center;background:#05050924;backdrop-filter:blur(12px);transition:.3s}
+.atelier .tile:is(:hover,:focus-visible) .tile-arrow{background:#fff;color:black;transform:rotate(45deg)}
 .atelier .caption{position:relative}
 .atelier .smallcap{color:#ffffffe6;font-size:10.5px;display:block;margin-bottom:5px}
 .atelier .caption h2{font:440 clamp(26px,2.25vw,38px)/1.06 'Bricolage Grotesque';letter-spacing:-.044em}
@@ -53,7 +53,7 @@
 .atelier .tile.t6{background:#d1dbb5;color:#1a2016}
 .atelier .t6 .shade{display:none}
 .atelier .t6 .folio{text-shadow:none}
-.atelier .t6 .out{border-color:#151e1930;background:transparent}
+.atelier .t6 .tile-arrow{border-color:#151e1930;background:transparent}
 .atelier .t6 .caption{display:flex;flex-direction:column-reverse;align-items:start}
 .atelier .t6 h2{font-size:17px;letter-spacing:-.025em}
 .atelier .t6 .smallcap{font:400 clamp(44px,4.3vw,75px)/1.07 'Bricolage Grotesque';letter-spacing:-.05em;color:inherit;font-variant-numeric:tabular-nums;margin:6px 0 0}
@@ -156,8 +156,8 @@
 .atelier .utility a[data-face]{display:none}
 .atelier .intro{margin:24px 0 18px;gap:7px;flex-direction:column-reverse}
 .atelier .intro h1{font-size:clamp(28px,8vw,44px)}
-.atelier .out{width:29px;height:29px}
-.atelier .out svg{width:16px}
+.atelier .tile-arrow{width:29px;height:29px}
+.atelier .tile-arrow svg{width:16px}
 .atelier .shelves,.atelier [data-design=paper] .shelves{gap:9px;grid-auto-rows:clamp(150px,42vw,200px)}
 .atelier .tile,.atelier [data-design=paper] .tile{padding:14px;border-radius:12px}
 .atelier .t0 h2{font-size:32px}
@@ -166,7 +166,7 @@
 .atelier .t6 .caption h2{font-size:15px}
 .atelier .t6 .smallcap,.atelier [data-design=paper] .t6 .smallcap{font-size:32px}
 .atelier .timerart,.atelier [data-design=paper] .timerart{width:42%;top:35%;right:22%}
-.atelier .t6 .out{backdrop-filter:none}
+.atelier .t6 .tile-arrow{backdrop-filter:none}
 .atelier .number{font-size:62px;left:46%;top:33%}
 .atelier .number sup{top:9px}
 .atelier .sheaf{left:61%;width:23%;height:62%}
