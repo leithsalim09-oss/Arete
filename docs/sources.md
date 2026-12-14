@@ -23,7 +23,10 @@ checked 14 December 2026. Original files are in project files `resources/maths/`
 | School Y2 November 2026 test | 8 Dec 2026 | `docs/papers/school-nov-2026.md` |
 | School December 2026 assessment (Teams post and recalled shapes) | 8 to 9 Dec 2026 | `docs/dec-assessment-2026.md` |
 | Another school's mid-year topic list (Oct 2020 P1) | 7 Dec 2026, other chat | Brain note "Other school's mid-year mock topics" |
+| Eduqas CS Component 1 question papers: June 2017, 2018, 2019, Oct 2020, Oct 2021, June 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/2017.md` to `2024.md` (one file per year) |
 | Leith's question-writing tips (his ChatGPT chat) | 9 Dec 2026 | Project memory, `docs/edexcel-replication.md` |
+
+All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide).
 
 All five Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
 question), `docs/edexcel-replication.md` (master guide).
@@ -38,9 +41,10 @@ answers were re-solved and SymPy-checked, and their splits are modelled on the f
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
 - The October 2020 Paper 1 (used by another school's mid-year mock).
 - Any Paper 3 (Statistics and Mechanics).
-- Economics (AQA, 26 files) and Computer Science (Eduqas Component 1, 8 papers) arrived 14 Dec 2026 and are being
-  broken down in their own threads into `docs/econ-replication.md` and `docs/cs-replication.md`. CS mark schemes
-  have not been sent.
+- Economics (AQA, 26 files) arrived 14 Dec 2026 and is being broken down in its own thread into
+  `docs/econ-replication.md`.
+- Computer Science: the Component 1 mark schemes (none sent), and any Component 2 papers and mark schemes (the
+  February 2027 mock is Component 2). Drive has a CS P Cubed Paper 1 and its mark scheme, never sent.
 
 ## Received but not knowledge
 
