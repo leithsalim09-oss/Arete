@@ -1,7 +1,28 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v94';
+const VERSION = 'arete-v95';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
-  'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'hub.js', 'roster.js', 'diagrams.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'app.js'];
+  'util.js', 'data.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'hub.js', 'roster.js', 'diagrams.js', 'question-math.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'app.js',
+  'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',
+  'vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Main-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2',
+  'vendor/katex/fonts/KaTeX_Main-Italic.woff2',
+  'vendor/katex/fonts/KaTeX_Main-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2',
+  'vendor/katex/fonts/KaTeX_Math-Italic.woff2',
+  'vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2',
+  'vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Script-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size1-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size2-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -13,6 +34,11 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // fonts etc. go straight to the network
+  // Versioned with the app. Avoid re-downloading the renderer and fonts on each visit.
+  if (url.href.startsWith(new URL('vendor/katex/', self.registration.scope).href)) {
+    e.respondWith(caches.match(e.request, { cacheName: VERSION }).then(hit => hit || fetch(e.request)));
+    return;
+  }
   // no-cache: always ask GitHub Pages for the newest file, so an update shows on the next open instead of up to 10 minutes later
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then((res) => {

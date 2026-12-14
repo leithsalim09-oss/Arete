@@ -28,6 +28,7 @@
     document.getElementById('app').innerHTML = A.shell({ log: 'pitwall', live: 'pitwall', result: 'pitwall', study: 'pitwall', book: 'pitwall', calendar: 'pitwall', quali: 'home', questions: 'pitwall', papers: 'race', test: 'home', topics: 'brain', standings: 'drivers', countdown: 'telos', settings: '' }[r.nav] || r.nav, inner);
     A.applyTheme();
     if (view.mount) view.mount(r.q, r.args);
+    A.mountQuestionMath(document.getElementById('app'));
     const sig = location.hash;
     if (sig !== lastKey) { window.scrollTo(0, 0); lastKey = sig; } else window.scrollTo(0, y);
   };
