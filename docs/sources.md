@@ -24,9 +24,15 @@ checked 14 December 2026. Original files are in project files `resources/maths/`
 | School December 2026 assessment (Teams post and recalled shapes) | 8 to 9 Dec 2026 | `docs/dec-assessment-2026.md` |
 | Another school's mid-year topic list (Oct 2020 P1) | 7 Dec 2026, other chat | Brain note "Other school's mid-year mock topics" |
 | Eduqas CS Component 1 question papers: June 2017, 2018, 2019, Oct 2020, Oct 2021, June 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/2017.md` to `2024.md` (one file per year) |
+| AQA Economics Paper 1 (7136/1): June 2018 QP + MS, June 2019 QP, Nov 2021 QP, June 2022 MS, June 2023 QP + MS, June 2024 QP + MS | 14 Dec 2026 | `docs/papers/econ/p1-2018.md`, `p1-2019.md`, `p1-2021-nov.md`, `p1-2022.md`, `p1-2023.md`, `p1-2024.md` |
+| AQA Economics Paper 2 (7136/2): June 2019 MS, Nov 2021 QP + MS, June 2022 QP + MS, June 2023 QP + MS, June 2024 QP, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p2-2019.md`, `p2-2021-nov.md`, `p2-2022.md`, `p2-2023.md`, `p2-2024.md`, `p2-2025.md` |
+| AQA Economics Paper 3 (7136/3): Nov 2021 QP, June 2022 QP + MS, June 2023 QP + MS, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p3-2021-nov.md`, `p3-2022.md`, `p3-2023.md`, `p3-2025.md` |
 | Leith's question-writing tips (his ChatGPT chat) | 9 Dec 2026 | Project memory, `docs/edexcel-replication.md` |
 
 All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide).
+
+All sixteen AQA Economics papers and thirteen mark schemes together: `docs/econ-replication.md` (master guide:
+formats, command words, level grids, topic frequency, MCQ archetypes, checklist).
 
 All five Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
 question), `docs/edexcel-replication.md` (master guide).
@@ -41,8 +47,9 @@ answers were re-solved and SymPy-checked, and their splits are modelled on the f
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
 - The October 2020 Paper 1 (used by another school's mid-year mock).
 - Any Paper 3 (Statistics and Mechanics).
-- Economics (AQA, 26 files) arrived 14 Dec 2026 and is being broken down in its own thread into
-  `docs/econ-replication.md`.
+- Economics (AQA): question paper for June 2022 Paper 1 and June 2019 Paper 2 (only their mark schemes came); mark
+  schemes for June 2019 Paper 1, Nov 2021 Paper 1, June 2024 Paper 2 and Nov 2021 Paper 3; the Paper 3 Inserts
+  (Section B extracts) for Nov 2021, 2022, 2023 and 2025; the AQA 7136 specification.
 - Computer Science: the Component 1 mark schemes (none sent), and any Component 2 papers and mark schemes (the
   February 2027 mock is Component 2). Drive has a CS P Cubed Paper 1 and its mark scheme, never sent.
 
