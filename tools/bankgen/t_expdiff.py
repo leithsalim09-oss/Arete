@@ -233,9 +233,12 @@ def diff_std(rng):
 
 def diff_ax(rng):
     a = rng.choice([2, 3, 5, 10]); kk = R(rng, 1, 3); X = R(rng, 1, 3)
-    f = a ** (kk * x)
+    # Keep the gradient coefficient within four digits for exact, non-calculator working.
+    if kk * a ** (kk * X) > 9999: return None
+    # Keep the coefficient outside ln. simplify() can turn 1250 ln(5) into ln(5**1250).
+    gradient = diff(a ** (kk * x), x)
     return Q(D1, 'Exponentials, logs and trig', 'hard', 'The curve C has equation y = %d^(%sx).\nFind the exact gradient of C at the point where x = %d.' % (a, '' if kk == 1 else kk, X),
-             scheme=[['M1', 'dy/dx = %s ln %d x %d^(%sx)' % (kk, a, a, '' if kk == 1 else kk)], ['A1', F(simplify(diff(f, x).subs(x, X)))]])
+             scheme=[['M1', 'dy/dx = ' + F(gradient)], ['A1', F(gradient.subs(x, X))]])
 
 def diff_tangent(rng):
     a, b = R(rng, 1, 4), R(rng, -6, 6, (0,)); X = rng.choice([1, 4])
@@ -308,7 +311,11 @@ def chain(rng):
     u_ = rng.choice(INN)(rng); outer = rng.choice(['pow', 'exp', 'ln', 'sin', 'cos', 'sqrt'])
     p = rng.choice([3, 4, 5, -2, -1, Rational(3, 2)])
     f = {'pow': u_ ** p, 'exp': exp(u_), 'ln': log(u_), 'sin': sin(u_), 'cos': cos(u_), 'sqrt': sqrt(u_)}[outer]
-    return Q(D3, 'Chain rule', 'easy' if outer in ('pow', 'exp') else 'standard', 'Differentiate with respect to x\ny = %s' % F(f), scheme=[['M1', 'chain rule: derivative of the inside %s' % F(diff(u_, x))], ['A1', 'dy/dx = ' + F(simplify(diff(f, x)) if outer != 'pow' else factor(diff(f, x)))]], style='skill')
+    # Preserve the exponent as written in the question so it renders without nested brackets.
+    answer = diff(f, x)
+    if outer == 'pow': answer = factor(answer)
+    elif outer != 'exp': answer = simplify(answer)
+    return Q(D3, 'Chain rule', 'easy' if outer in ('pow', 'exp') else 'standard', 'Differentiate with respect to x\ny = %s' % F(f), scheme=[['M1', 'chain rule: derivative of the inside %s' % F(diff(u_, x))], ['A1', 'dy/dx = ' + F(answer)]], style='skill')
 
 def product(rng):
     a = R(rng, 1, 3); b = R(rng, 1, 4)

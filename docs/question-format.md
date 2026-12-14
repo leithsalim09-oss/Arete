@@ -31,6 +31,10 @@ parts, see `docs/exam-style.md`. Every question also says whether it is a Skill 
 Question text, parts and mark scheme lines use STIX Two Text, a book serif made for maths, so `1` and `l` (as in `ln`)
 never look alike. The display serif stays for headings only.
 
+Maths questions and mark schemes use local KaTeX as they come into view. Keep using the same plain text
+in imports and generators. The app derives the notation from the existing formatter and falls back to it
+if typesetting fails. Generated markup stays in memory and never enters a save or export.
+
 ## Checking a change
 
 Load `index.html` from disk in Playwright, set `#app` to the Ranked marking card markup (or call `A.qBody` and
