@@ -2,7 +2,8 @@
 
 Every resource Leith sends is broken down into Areté knowledge the day it arrives, and added to this list. A
 question-writing session reads `docs/edexcel-replication.md` and the `docs/papers/` files for its topics first. Last
-checked 14 December 2026.
+checked 14 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
+`resources/cs/`.
 
 ## Broken down
 
@@ -11,7 +12,11 @@ checked 14 December 2026.
 | Edexcel June 2018 Paper 1 (question paper) | 7 Dec 2026 | `docs/papers/2018-p1.md` |
 | Edexcel June 2022 Paper 1 (question paper) | 7 Dec 2026 | `docs/papers/2022-p1.md` |
 | Edexcel June 2023 Paper 1 (question paper) | 7 Dec 2026 | `docs/papers/2023-p1.md` |
-| Edexcel June 2024 Paper 2 (question paper) | 7 Dec 2026 | `docs/papers/2024-p2.md` |
+| Edexcel June 2024 Paper 2 (question paper; mark scheme 14 Dec) | 7 Dec 2026 | `docs/papers/2024-p2.md` |
+| Edexcel June 2023 Paper 1 mark scheme | 14 Dec 2026 | codes in `docs/papers/2023-p1.md` |
+| Edexcel June 2023 Paper 2 (question paper and mark scheme) | 14 Dec 2026 | `docs/papers/2023-p2.md` |
+| Edexcel June 2025 Paper 2 (question paper and mark scheme) | 14 Dec 2026 | `docs/papers/2025-p2.md` |
+| MadasMaths (IYGB) MP1 practice papers A, B, E, H, J, R | 14 Dec 2026 | `docs/papers/madasmaths-mp1.md` |
 | Edexcel June 2025 Paper 1 (question paper) | 7 Dec 2026 | `docs/papers/2025-p1.md` |
 | Edexcel June 2026 Paper 1 (photos of a worked solution, other chat) | 11 Dec 2026 | `docs/papers/2026-p1.md`, topics and ranks only |
 | School Y2 October 2026 test | 8 Dec 2026 | `docs/papers/school-oct-2026.md` |
@@ -25,14 +30,16 @@ question), `docs/edexcel-replication.md` (master guide).
 
 ## Not here yet (ask Leith)
 
-- **Mark schemes** for every paper above. None have been sent, so mark splits in `docs/papers/` are inferred.
-- Papers Leith has in his Maths Claude chat: 2018 P2, 2019 P1, 2022, 2023 and 2025 P2, 2024 P1, MadasMaths (IYGB)
-  MP1 papers A, C, D, J, K, P, Q, S, X, Y, the school's 2A Week 7 homework and CWC 2026.
+- **Mark schemes** for June 2018, 2022 and 2025 Paper 1 (their splits in `docs/papers/` are inferred; the four real
+  schemes we have are summarised in `docs/edexcel-replication.md` section 6).
+- Papers Leith has in his Maths Claude chat: 2018 P2, 2019 P1, 2022 P2, 2024 P1, other MadasMaths MP1 papers
+  (C, D, K, P, Q, S, X, Y), the school's 2A Week 7 homework and CWC 2026.
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
 - The October 2020 Paper 1 (used by another school's mid-year mock).
 - Any Paper 3 (Statistics and Mechanics).
-- Computer Science and Economics past papers and mark schemes (Drive has a CS P Cubed Paper 1 and an Economics
-  monopoly mark scheme, never sent).
+- Economics (AQA, 26 files) and Computer Science (Eduqas Component 1, 8 papers) arrived 14 Dec 2026 and are being
+  broken down in their own threads into `docs/econ-replication.md` and `docs/cs-replication.md`. CS mark schemes
+  have not been sent.
 
 ## Received but not knowledge
 
