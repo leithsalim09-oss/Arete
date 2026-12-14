@@ -1,3 +1,4 @@
+import {tutor} from './tutor'
 import {constellation} from './atlas'
 let releaseMap=null
 import {A,esc,$,all,norm,icon,btn,notes,byId,byTitle,linksOf,targets,tagsOf,backlinksOf,allTags,color,make,edited,unique,short,uncode} from './common'
@@ -387,6 +388,7 @@ function click(e){
  case 'dismiss':mobile='';layout();break
  case 'focus':toggleFocus();break
  case 'graph':open(current?.id,'graph');break
+ case 'tutor':tutor(root,id=>open(id),()=>open(current?.id,'graph',false),download);break
  case 'ungraph':open(current?.id);break
  case 'prev':step(-1);break
  case 'next':step(1);break

@@ -141,3 +141,39 @@
  #atlasmap .nlabels button i{width:5px;height:5px}
  #atlasmap .nlabels small{display:block;font:500 10px 'DM Sans'}
 }
+
+/* Tutor memory is a dialogue on the map, so its filters never change the graph. */
+#vault #tutor{width:min(560px,94vw);max-height:91dvh;padding:0;background:#101821;color:#eff5ff;border:1px solid #344350;border-radius:19px;box-shadow:0 25px 95px #0008;overflow:auto;font:14px/1.45 'DM Sans',sans-serif;overscroll-behavior:contain;color-scheme:dark}
+#tutor::backdrop{background:#01050bb0;backdrop-filter:blur(5px)}
+#tutor .tmBody{padding:18px clamp(16px,4vw,26px) 22px}
+#tutor header,#tutor .tmSplit{display:flex;align-items:center;justify-content:space-between}
+#vault #tutor header{position:sticky;z-index:2;top:0;background:#101821;border-bottom:1px solid #ffffff18;padding:18px clamp(16px,4vw,26px)}
+#tutor small{font:10px 'IBM Plex Mono',monospace;color:#8adcd4;letter-spacing:1.5px}
+#tutor h2,#tutor h3{margin:0;font:500 28px 'Bricolage Grotesque',sans-serif;letter-spacing:-.8px}
+#tutor h3{font-size:20px}
+#tutor p{color:#acbccc;margin:10px 0 14px;font-size:13px}
+#tutor .tmRow,#tmStats{display:flex;gap:8px}
+#tmStats{margin-top:15px;gap:0;background:#182431;border-radius:12px;padding:14px 0}
+#tmStats div{flex:1;text-align:center;display:grid;gap:4px}
+#tmStats div+div{border-left:1px solid #ffffff1c}
+#tmStats strong{font:500 23px 'IBM Plex Mono',monospace}
+#tmStats span{font-size:clamp(11px,3vw,13px);color:#c2d2e4}
+#vault #tutor :is(input:not([type=checkbox]),select,textarea,button){padding:10px 12px;background:#1d2b3a;color:inherit;border-radius:9px;font:inherit;min-width:0;width:auto}
+#vault #tutor .tmRow:not(.tmSplit)>*{flex:1;justify-content:center}
+#vault #tutor :is(input:not([type=checkbox]),textarea){display:block;background:#0b121a;border:1px solid #ffffff20;width:100%;margin:10px 0}
+#vault #tutor textarea{resize:vertical;height:155px;line-height:1.5}
+#vault #tutor #tmPreview{font:12px/1.6 'IBM Plex Mono',monospace;height:235px}
+#vault #tutor button:hover{background:#2e4052}
+#vault #tutor :is(#tmCopy,button[type=submit]){background:#a0e7db;color:#072124;font-weight:600}
+#vault #tutor button[hidden]{display:none}
+#vault #tutor :focus-visible{outline:2px solid #7ce1d5;outline-offset:1px}
+#tutor summary{cursor:pointer;padding:14px 0;color:#c0d1df}
+#tutor details{border-bottom:1px solid #ffffff18}
+#tutor .tmSplit{margin-top:16px}
+#tutor #tmStatus{color:#9ae2d5}
+#tutor form{margin-top:12px;border-bottom:1px solid #ffffff20;padding-bottom:14px}
+#vault #tutor #tmList button{width:100%;background:transparent;padding:10px 4px;gap:12px}
+#vault #tutor #tmList button:hover{color:#9ae2d5}
+#tmList span{flex:1;overflow-wrap:anywhere}
+#tmList{max-height:220px;overflow:auto}
+@media(max-width:480px){#vault #tutor :is(select,button){padding:10px 7px;font-size:12px}#vault #tutor .tmRow button svg{display:none}}
