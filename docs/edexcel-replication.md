@@ -16,8 +16,8 @@ the repo is public), but everything else should match.
 
 ## 1. What a real paper is made of
 
-Seven sources: 2018 P1, 2022 P1, 2023 P1, 2024 P2, 2025 P1, 2026 P1 (topics only) and Leith's Oct, Nov and Dec 2026
-school tests.
+Sources: 2018, 2022, 2023, 2025 P1, 2023, 2024, 2025 P2 (with four real mark schemes), 2026 P1 (topics only), six
+MadasMaths MP1 papers (content and difficulty only) and Leith's Oct, Nov and Dec 2026 school tests.
 
 - 14 to 16 questions, 100 marks, 2 hours. Part marks are 1 to 6; whole questions 3 to 13.
 - Roughly 40 marks are B rank (Q1 to about Q8), 45 are A, and 10 to 15 are A* (the hardest one or two questions, and
@@ -145,6 +145,24 @@ Each line is a real structure. Pick one, change the function and numbers, keep t
 - Partial fractions then a logistic DE: time in minutes to reach a value; show V = A/(B + e^(−kt)); upper limit with
   a reason (2 + 5 + 3 + 2).
 
+**From the Paper 2s (2023, 2025)**
+- Periodic recurrence with a trig and (−1)^n term: show u_2, find u_3 and u_4, "Given that the sequence is periodic
+  with order 4", u_5 and a sigma sum (3 + 3).
+- Log equation to a quadratic, then "Hence state which of the roots is not a solution, giving a reason" (3 + 2).
+- Modulus-function models with "Use the equations of the models to answer parts (a), (b), (c) and (d)": initial
+  difference, suggest a time with a reason, N_A > N_B in set notation, a limitation (2 + 2 + 5 + 1).
+- Binomial expansion of (3 + x)^(−2), then estimate an integral with it to 4 sf, then the exact value as a ln b + c
+  (4 + 4 + 5, 13 marks, A*).
+- R cos(θ − α) used on an arithmetic series whose terms are trig: maximum of S_9 and where (3 + 3).
+- Improper fraction to Ax + B + C/(x + 1) + D/(x − 3) as one 4-mark part.
+- sin(nx) = k has 6 solutions in [0, 2π): deduce n; count solutions of sin²(nx) = k² on a longer interval (1 + 2).
+- Vectors: trapezium with an unknown k, then a ratio BX : XD where two lines meet (3 + 5, "show detailed reasoning").
+- Linear demand to a quadratic profit model, range of prices for a profit, maximising price, evaluate with data
+  (3 + 3 + 2 + 1 + 2).
+- Tank with inflow and outflow: show the DE, solve to V = P − Qe^(−kt), will it ever be full (2 + 5 + 2).
+- Complete a student's proof by contradiction (3), as the last question.
+- New banner: "In this question you must show detailed reasoning."
+
 **Numerical methods**
 - Change of sign between two integers or at α ± 0.0005, with the function stated and a conclusion.
 - Iteration convergence from a graph (cobweb or staircase), "determine whether or not ... justifying your answer".
@@ -243,25 +261,58 @@ substitution area where the integrand must be rearranged with identities; a long
 one it copies. Twin of a real B question: 1550 to 1690. Twin of an A question: 1700 to 1890. Twin of an A* question:
 1900 to 2040. S (2050 and up) is reserved for harder than any real 9MA0 question.
 
-## 6. Mark schemes
+## 6. Mark schemes (from the real Pearson schemes)
 
-We have **no real Edexcel mark schemes yet** (only question papers were sent). Until they arrive, follow
-`docs/mark-schemes.md` and these typical splits:
+Real schemes now in hand: June 2023 P1, June 2023 P2, June 2024 P2, June 2025 P2 (their codes are in
+`docs/papers/`). Still missing: 2018, 2022 and 2025 P1.
 
-| Part type | Typical split |
+**Mark types.** M = method, "knowing a method and attempting to apply it". A = accuracy, only if the M before it was
+earned. B = independent. dM = depends on the M before; ddM = depends on the two before. Marks are never split.
+Codes seen: M1, dM1, ddM1, A1, A1*, A1cso, A1cao, A1ft, B1, B1*, B1ft, dB1.
+
+**Abbreviations used in the notes:** cao (correct answer only), cso (correct solution only, no errors anywhere in the
+part), A1* or B1* (the answer is printed on the paper, so it needs every step), ft (follow through from an earlier
+wrong value), isw (ignore subsequent working), awrt (answers which round to), oe (or equivalent), bod (benefit of
+doubt), SC (special case), condone (a slip that is allowed, such as a missing bracket that is recovered).
+
+**General rules in every scheme:** a formula should be quoted then used (the M is lost if values are wrong and the
+formula was not quoted); for a 3-term quadratic the M is for factorising, the formula or completing the square with
+the right values; differentiation M = one power reduced by 1, integration M = one power increased by 1; exact means
+no decimals; answers with no working get 0 when a calculator would give them (2023 P1 Q4, banner questions).
+
+**Assessment objectives (AO) on every mark:**
+
+| AO | Meaning | Typical marks |
+| --- | --- | --- |
+| 1.1a / 1.1b | Select / carry out a routine procedure | Most M1 and A1 in standard parts |
+| 1.2 | Recall a fact or formula | the B1 for sec² θ = 1 + tan² θ, a derivative of ln |
+| 2.1 | Construct a rigorous argument | A1* at the end of a show-that, a dM for a key step |
+| 2.2a / 2.2b | Make a deduction / an inference | B1 for "hence" answers, choosing a root |
+| 2.3 | Assess the reasonableness or accuracy of a result | "α = −0.243 only", N = 36 not 45, final angles "only" |
+| 2.4 | Explain a reason | a reason for rejecting a root, why a limit exists |
+| 2.5 | Use correct notation | the last A1 for set notation or a range |
+| 3.1a / 3.1b | Translate a problem into maths / a situation into a model | the first M of an unstructured part |
+| 3.2a / 3.2b | Interpret / evaluate in context | "awrt 18.4 min", "close to £320 so suitable" |
+| 3.3 | Complete a model | A1 for the full model equation |
+| 3.4 | Use a model | M1 for substituting into the model |
+| 3.5a / 3.5b | Evaluate / criticise a model, state a limitation | B1 "negative subscribers after t = 7" |
+
+**Typical splits (real):**
+
+| Part type | Real split |
 | --- | --- |
-| Find a value, 2 marks | M1 A1 |
-| Verify, 2 marks | M1 substitute, A1 values and conclusion |
-| Show that, 3 to 5 marks | M1 set up, (dM1 next step), A1 intermediate, A1 cso |
-| Solve a trig equation in an interval, 4 marks | M1 rearrange to one function, A1, M1 solve for the angle in range, A1 all and no extras |
-| Find a complete model, 4 marks | M1 one equation, M1 solve simultaneously, A1 A1 each constant (or the equation) |
-| Iteration, 3 marks | M1 one iterate, A1 x_2 or t_3, A1 the root |
-| Range of k by discriminant, 6 marks | M1 substitute, A1 quadratic, M1 b² − 4ac > 0, A1 inequality in k, M1 critical values, A1 range |
-| Interpret or limitation, 1 mark | B1 a statement in context |
-| Proof, 4 marks | M1 set up, M1 key algebra, A1 each case or step, A1 full conclusion |
+| Show that, 2 marks | M1, A1* |
+| Show that, 3 to 5 marks | M1 (set up), (B1 a key fact), dM1 (next step), A1* (cso) |
+| Solve a trig equation, 4 marks | B1 or M1 (use identity), M1 (solve for the function), dM1 (angles in range), A1 (all and only) |
+| Find a complete model, 3 to 4 marks | M1 3.1b or 3.3, dM1 3.1b, (ddM1), A1 3.3 |
+| Interpret / limitation, 1 mark | B1 3.2a or 3.5b, in context |
+| Range of k by discriminant, 6 marks | M1, A1, dM1, A1, ddM1 3.1a, A1 2.5 |
+| Iteration, 3 marks | M1, A1 (x_2), A1 or dB1 (the root) |
+| Exact integral, 5 marks | M1, A1, dM1, M1 (limits), A1 |
+| Unstructured 13-mark question part (c) | an "overall problem-solving" M1 3.1a, then M1, A1, ddM1, A1 |
+| Proof by contradiction or cases | M1 3.1a, A1 2.2a, (dM1 2.1), A1* 2.4 with the conclusion |
 
-**Ask Leith for the mark schemes** of the papers in `docs/sources.md`; when they arrive, replace this table with
-the real splits and add the conventions they use (accuracy follow-through, isw, "condone", special cases).
+When writing an Areté scheme, use these splits and give each row the actual expression, as `docs/mark-schemes.md` says.
 
 ## 7. School tests are different
 
