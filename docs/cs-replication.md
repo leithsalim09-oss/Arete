@@ -13,9 +13,8 @@ The aim is a twin: same command word, same structure, same mark split, same kind
 different context, data or algorithm. Never reuse a real question's exact context and data (the repo is public), but
 everything else should match.
 
-**Component 2 is not covered yet.** Leith's February 2027 mock is Component 2 (Computer Architecture, Data,
-Communication and Applications, see `docs/test-area.md`); no Component 2 papers have been sent. Do not use this guide
-for Component 2 questions.
+**Component 2 has its own guide:** `docs/cs-c2-replication.md` (built from five papers with their real mark
+schemes). Leith's February 2027 mock is Component 2 (`docs/test-area.md`), so use that guide for mock practice.
 
 ---
 
