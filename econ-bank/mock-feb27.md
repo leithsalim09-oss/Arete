@@ -261,7 +261,7 @@ Using the data in Extract A (Table 1), calculate the index of the number of disp
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: 227.78 (an index has no units). Working: 8.2 / 3.6 x 100 = 227.777...
+- **[2]** Correct answer to the accuracy asked, with units where needed: 227.78 (an index has no units). Working: 8.2 / 3.6 x 100 = 227.777...
 - Award 1 mark only for: the right answer with wrong rounding (227.8 or 228); OR the right answer written with units (227.78% or 227.78 million); OR a correct method (8.2 / 3.6 x 100) with a wrong answer
 
 ### 02 (4 marks)
@@ -413,7 +413,7 @@ Using the data in Extract A (Figure 1), calculate the percentage change in the w
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: 226.4% (an increase). Working: (7 800 − 2 390) / 2 390 x 100 = 226.36...
+- **[2]** Correct answer to the accuracy asked, with units where needed: 226.4% (an increase). Working: (7 800 − 2 390) / 2 390 x 100 = 226.36...
 - Award 1 mark only for: the right answer with wrong rounding (226.36% or 226%); OR the right answer without the % sign; OR a correct method with a wrong answer
 
 ### 02 (4 marks)
@@ -567,7 +567,7 @@ Using the data in Extract A (Table 1), calculate the minimum wage rate for 18 to
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: 81.9%. Working: 10.00 / 12.21 x 100 = 81.90...
+- **[2]** Correct answer to the accuracy asked, with units where needed: 81.9%. Working: 10.00 / 12.21 x 100 = 81.90...
 - Award 1 mark only for: the right answer with wrong rounding (81.90% or 82%); OR the right answer without the % sign; OR a correct method with a wrong answer
 
 ### 02 (4 marks)
@@ -713,7 +713,7 @@ Using the data in Extract A (Table 1), calculate the average basic pay of reside
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: £39 059. Working: 52 300 / 133.9 x 100 = 39 058.999...
+- **[2]** Correct answer to the accuracy asked, with units where needed: £39 059. Working: 52 300 / 133.9 x 100 = 39 058.999...
 - Award 1 mark only for: the right answer with wrong rounding (£39 058.99 or £39 000); OR the right answer without the £ sign; OR a correct method with a wrong answer
 - 52 300 x 133.9 / 100 (multiplying by the index) is not a correct method: 0 marks
 
@@ -863,7 +863,7 @@ Using the data in Extract A (Figure 1), calculate, to the nearest pound, the emp
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: £3 750. Working: (30 000 − 5 000) x 0.15 = 3 750
+- **[2]** Correct answer to the accuracy asked, with units where needed: £3 750. Working: (30 000 − 5 000) x 0.15 = 3 750
 - Award 1 mark only for: the right answer without the £ sign; OR a correct method with a wrong answer (e.g. using the 2024/25 threshold or rate)
 - 30 000 x 0.15 = £4 500 ignores the threshold: not a correct method, 0 marks
 
@@ -1013,7 +1013,7 @@ Using the data in Extract A (Table 1), calculate the ratio of the average effect
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: 7.08 : 1 (or 7.08 times). Working: 17.0 / 2.4 = 7.0833...
+- **[2]** Correct answer to the accuracy asked, with units where needed: 7.08 : 1 (or 7.08 times). Working: 17.0 / 2.4 = 7.0833...
 - Award 1 mark only for: the right answer with wrong rounding (7.1 : 1 or 7.083 : 1); OR the answer written as a percentage (708.33%) or as a percentage change (608.33%) with a correct method; OR a correct method with a wrong answer
 
 ### 02 (4 marks)
@@ -1035,7 +1035,7 @@ Explain how the data in Extract A (Table 1 and Table 2) show that the effect of 
 
 ### 03 (9 marks)
 
-Extract B (lines 9–10) states that some UK manufacturers 'some cut production and shifts'.
+Extract B (lines 9–10) states that, after the tariffs, 'some cut production and shifts'.
 
 With the help of a diagram, explain how higher US tariffs on UK goods may reduce real GDP and employment in the UK.
 
@@ -1159,7 +1159,7 @@ Using the data in Extract A (Figure 1), calculate the percentage change in the v
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: −27.5% (a fall of 27.5%). Working: value of 1 yen in US$: 1/109.8 = 0.009107 and 1/151.4 = 0.006605; (0.006605 − 0.009107) / 0.009107 x 100 = −27.48 (equivalently 109.8 / 151.4 − 1)
+- **[2]** Correct answer to the accuracy asked, with units where needed: −27.5% (a fall of 27.5%). Working: value of 1 yen in US$: 1/109.8 = 0.009107 and 1/151.4 = 0.006605; (0.006605 − 0.009107) / 0.009107 x 100 = −27.48 (equivalently 109.8 / 151.4 − 1)
 - Award 1 mark only for: the right answer with wrong rounding (−27.48% or −27%); OR 27.5% stated without making clear it is a fall; OR a correct method with a wrong answer
 - +37.9% is the rise in yen per dollar (the dollar's appreciation), not the change in the yen's value: 0 marks
 
@@ -1296,7 +1296,7 @@ Using the data in Extract A (Table 1), calculate the percentage change in the nu
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: 33.3% (an increase). Working: (2.8 − 2.1) / 2.1 x 100 = 33.33...
+- **[2]** Correct answer to the accuracy asked, with units where needed: 33.3% (an increase). Working: (2.8 − 2.1) / 2.1 x 100 = 33.33...
 - Award 1 mark only for: the right answer with wrong rounding (33% or 33.33%); OR the right answer without the % sign; OR a correct method with a wrong answer. 0.7 million on its own scores 0
 
 ### 02 (4 marks)
@@ -1434,7 +1434,7 @@ Using the data in Extract A (Figure 1), calculate Turkey's rate of inflation for
 
 **Mark scheme**
 
-- **[2]** Correct answer with units: 64.77%. Working: (1 859.38 − 1 128.45) / 1 128.45 x 100 = 64.7729...
+- **[2]** Correct answer to the accuracy asked, with units where needed: 64.77%. Working: (1 859.38 − 1 128.45) / 1 128.45 x 100 = 64.7729...
 - Award 1 mark only for: the right answer with wrong rounding (64.8% or 64.773%); OR the right answer without the % sign; OR a correct method with a wrong answer. 730.93 on its own scores 0
 
 ### 02 (4 marks)

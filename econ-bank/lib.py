@@ -70,7 +70,7 @@ def L25(data=True):
             note("Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation")]
 
 def calc2(answer, method, one_mark):
-    return [["2", f"Correct answer with units: {answer}. Working: {method}"],
+    return [["2", f"Correct answer to the accuracy asked, with units where needed: {answer}. Working: {method}"],
             note(f"Award 1 mark only for: {one_mark}")]
 
 ILLUS_X = "Source: Areté illustrative extract, modelled on news reports"
