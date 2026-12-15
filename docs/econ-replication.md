@@ -243,8 +243,12 @@ supply diagram, and an output gap or economic cycle item.
 - Leith said to hold off writing new questions for now (14 Dec 2026): this guide is ready for when he says go.
 - 15 Dec 2026: Leith asked for a small sample for the February 2027 mock, to be checked by ChatGPT before the rest is
   written: `docs/econ-mock-sample.md` (readable) and `docs/econ-mock-sample.json` (the exact items sent through the
-  connector). It also shows how a whole context is stored: the extracts in `q`, parts 01 to 04, level rows (3 or 5
-  marks each, ticked cumulatively) and indicative content as 0-mark `""` rows.
+  connector). It also shows how a whole context is stored: the extracts in `q`, parts 01 to 04, and for each
+  level-marked part one row worth the full marks ("award ONE exact mark from the descriptors"), then the level
+  descriptors and indicative content as 0-mark `""` rows. No cumulative ticks and no self-marking: Leith writes by
+  hand and Claude or Codex marks. Give every item a stable `id`. Revision 2 follows Codex's review (Brain note
+  "Economics pilot review · 265fedc · corrections before scaling"), which is the standard for the whole bank.
+- A selectable mock needs two same-side contexts and three opposite-side essay pairs.
 
 ## 10. Checklist for every Economics question
 
