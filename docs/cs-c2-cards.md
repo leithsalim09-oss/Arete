@@ -56,8 +56,8 @@ tables and Cyber security.
 Since Leith redeployed the connector on 15 Dec 2026, Claude sends each deck straight in with `add_cards` (subject `cs`,
 the exact topic name), so Leith does not import anything. The CSVs stay in `cards/cs/` as the record and a backup:
 to import one by hand, Cards tab, Manage cards, Import from Anki or a CSV, pick Comp Sci and the topic. Re-sending or
-re-importing a card with the same front updates it and keeps its progress. Changing a card's front makes a new card,
-so the old one is re-sent tagged `delete-me` with a back saying to delete it.
+re-importing a card with the same front updates it and keeps its progress. To change a card's front, send the new card with
+`"replaces": "<old front>"` so it is rewritten in place and keeps its progress. Never leave `delete-me` copies.
 
 ## Release schedule (agreed with ChatGPT in Brain, 15 Dec 2026)
 

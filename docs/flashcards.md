@@ -150,6 +150,9 @@ The connector (`supabase/functions/arete-mcp`) has an `add_cards` tool. Claude s
 - Up to 100 cards a call. `subject` and `topic` are optional; with them a card nudges that topic's rating.
 - The cards land in the inbox and appear on the next sync, listed under "Claude left in Areté" on the Claude page.
 - The same "same front, same deck updates instead of duplicating" rule applies.
+- **Changing a front without losing progress:** send the new card with `"replaces": "<old front>"`. The card with the old front in that deck is rewritten in place and keeps its schedule (cloze: numbers still present keep theirs, dropped numbers are deleted, new numbers start new). No leftover card.
+- **Deleting a card:** send its deck, subject, topic, type and front with `"delete": true`.
+- Cards tagged `delete-me` (old copies from before `replaces` existed) show a "Delete them" button at the top of the Cards tab.
 - After pulling this change, redeploy the function (paste `index.ts` again in Supabase and Deploy) so Claude sees `add_cards`.
 
 ## Stored data (inside the synced app state)

@@ -79,9 +79,16 @@
   /* ---------- the Cards tab ---------- */
   const manage = A.routes.cards;
   A.routes['cards/manage'] = manage;
+  // cards Claude replaced with corrected ones are tagged delete-me; one button clears them
+  const isOld = (c) => (c.tags || []).indexOf('delete-me') >= 0;
+  A.acts.fcDelOld = () => {
+    const r = F.remove(isOld); A.save(); A.render();
+    A.toast(r.cards + (r.cards === 1 ? ' old card deleted' : ' old cards deleted'));
+  };
   A.routes.cards = {
     render(q) {
       const all = F.counts(''), cards = F.all(), ready = F.readyCounts('');
+      const oldOnes = cards.filter(isOld).length;
       const later = all.learn - ready.learn;
       const waiting = later > 0 ? cards.filter(c => (c.queue === 'learn' || c.queue === 'relearn') && c.due > Date.now() + F.prefs().learnAhead * 60000).sort((a,b) => a.due - b.due)[0] : null;
       const subs = F.subjects(), sel = A.subject(q.s || A.ui.fcSubject) || subs[0];
@@ -107,6 +114,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${ready.new + ready.learn + ready.review ? '' : 'disabled'}>Study all</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button><a class="btn ghost" href="#/cards/manage">Manage cards</a></div></section>
         ${waiting ? `<div class="study-tip">${later} learning ${later === 1 ? 'card is' : 'cards are'} due later. Next review at ${new Date(waiting.due).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' })}.</div>` : ''}
         ${live ? `<a class="cardlink" href="#/cards/study" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-color:var(--accent)"><span style="font-size:15px;font-weight:600">You have a cards session open${live.n ? ', ' + live.n + ' answered' : ''}</span><span style="font-size:14px;font-weight:700;color:var(--accent)">Carry on</span></a>` : ''}
+        ${oldOnes ? `<div class="study-tip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><span>${oldOnes} old ${oldOnes === 1 ? 'card was' : 'cards were'} replaced by corrected ones and ${oldOnes === 1 ? 'is' : 'are'} tagged delete-me.</span><button class="btn sm" data-act="fcDelOld">Delete ${oldOnes === 1 ? 'it' : 'them'}</button></div>` : ''}
         <nav style="display:flex;flex-wrap:wrap;gap:8px" aria-label="Subjects">${tabs}</nav>
         <section class="panel col" style="gap:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end"><div><h2 class="h3" style="color:${sel.color}">${esc(sel.name)}</h2><div class="mono muted" style="font-size:12px;margin-top:4px">${scards.length} CARDS. ${atS} OF ${few ? withCards : sel.topics.length} DECKS AT S</div></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-act="fcStudy" data-deck="${esc(sel.name)}" ${scn.new + scn.learn + scn.review ? '' : 'disabled'}>Study ${esc(sel.name)} (${scn.new + scn.learn + scn.review})</button><button class="btn ghost sm" data-act="fcRedo" data-subject="${sel.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></div></div>
