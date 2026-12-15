@@ -1035,7 +1035,7 @@ Explain how the data in Extract A (Table 1 and Table 2) show that the effect of 
 
 ### 03 (9 marks)
 
-Extract B (lines 9–10) states that some UK manufacturers 'some cut production and shifts'.
+Extract B (lines 9–10) states that, after the tariffs, 'some cut production and shifts'.
 
 With the help of a diagram, explain how higher US tariffs on UK goods may reduce real GDP and employment in the UK.
 

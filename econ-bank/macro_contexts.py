@@ -152,7 +152,7 @@ ITEMS.append(context(
      note("Goods were only £58.0 billion (about 31.7%); cars, the sector facing the highest rates, were £8.0 billion, about 4.4% of exports to the USA"),
      note("But the average effective tariff rose from 2.4% to 17.0%, about 7.08 times, the highest in the data, so goods exporters face a large rise in costs"),
      note("Good answers note limits: the US average rate is not the rate on UK goods (UK faced a 10% baseline and a car quota), and indirect effects (supply chains, confidence, lower US growth) are not shown")]},
-  {"label": "03", "q": f"Extract B ({lines_of(B, q03)}) states that some UK manufacturers '{q03}'.\n\nWith the help of a diagram, explain how higher US tariffs on UK goods may reduce real GDP and employment in the UK.",
+  {"label": "03", "q": f"Extract B ({lines_of(B, q03)}) states that, after the tariffs, '{q03}'.\n\nWith the help of a diagram, explain how higher US tariffs on UK goods may reduce real GDP and employment in the UK.",
    "scheme": L9() + [
      note("Suggested diagram: AD/AS with AD shifting left (AD1 to AD2); real GDP falls from Y1 to Y2 (and the price level falls or rises less). Other diagrams consistent with the explanation are credited"),
      note("Tariff raises the price of UK goods in the USA; with price elastic demand, the quantity of UK exports demanded falls"),
