@@ -24,19 +24,21 @@
 
   /* ---------- the results Leith sent (15 Dec 2026) ---------- */
   const RESULTS = [
-    { rk: 'econ-ka2b-macro', subjectId: 'econ', name: 'KA2b Macro', date: '2026-12-08', got: 34, outOf: 40, grade: 'A*',
+    { rk: 'econ-ka2b-macro', subjectId: 'econ', name: 'Macro test', date: '2026-12-08', got: 34, outOf: 40, grade: 'A*',
       parts: [{ n: 'Essay', got: 22, of: 25 }, { n: 'Multiple choice', got: 12, of: 15 }], note: 'KA2 overall, Micro and Macro together: 40/50, A* (12 Dec).' },
-    { rk: 'maths-dec', subjectId: 'maths', name: 'Test 4', date: '2026-12-10', got: 35, outOf: 40, grade: 'A*',
+    { rk: 'maths-dec', subjectId: 'maths', name: 'Maths test', date: '2026-12-10', got: 35, outOf: 40, grade: 'A*',
       parts: [{ n: 'Q1 Product rule with e^x', got: 4, of: 5 }, { n: 'Q2 Geometric series', got: 7, of: 7 }, { n: 'Q3 Normal distribution', got: 4, of: 4 },
-        { n: 'Q4 Integration by substitution', got: 7, of: 8 }, { n: 'Q5 Integration by substitution', got: 4, of: 7 }, { n: 'Q6 Binomial expansion', got: 9, of: 9 }], note: 'The December assessment, Test 4 on the course schedule (week 16). Sat 10 Dec, marked 15 Dec.' },
-    { rk: 'cs-ka2a', subjectId: 'cs', name: 'KA2a', date: '2026-12-11', got: 59, outOf: 72, grade: 'A', parts: [] },
-    { rk: 'econ-ka2a-micro', subjectId: 'econ', name: 'KA2a Micro', date: '2026-12-15', got: 31, outOf: 40, grade: 'A',
+        { n: 'Q4 Integration by substitution', got: 7, of: 8 }, { n: 'Q5 Integration by substitution', got: 4, of: 7 }, { n: 'Q6 Binomial expansion', got: 9, of: 9 }], note: 'The December assessment. Sat 10 Dec, marked 15 Dec.' },
+    { rk: 'cs-ka2a', subjectId: 'cs', name: 'CS test', date: '2026-12-11', got: 59, outOf: 72, grade: 'A', parts: [] },
+    { rk: 'econ-ka2a-micro', subjectId: 'econ', name: 'Micro test', date: '2026-12-15', got: 31, outOf: 40, grade: 'A',
       parts: [{ n: 'Essay', got: 18, of: 25 }, { n: 'Multiple choice', got: 13, of: 15 }], note: 'KA2 overall, Micro and Macro together: 40/50, A* (12 Dec).' }
   ];
 
   // tests coming up (no result yet). The CS test is on Mon 18 Jan 2027 (Leith, 15 Dec).
   const UPCOMING = [
-    { rk: 'cs-jan', subjectId: 'cs', name: 'January test', date: '2027-01-18' }
+    { rk: 'cs-jan', subjectId: 'cs', name: 'CS test', date: '2027-01-18', from: '2027-01-18', to: '2027-01-24' },
+    // Test 4 on the Maths course schedule. Leith thinks mid January: Wed 13 Jan is a guess until he gives the day
+    { rk: 'maths-jan', subjectId: 'maths', name: 'Maths test', date: '2027-01-13', from: '2027-01-11', to: '2027-01-22', guess: true, note: 'Test 4 on the course schedule. The day is a guess (mid January) until you know it: change it in Telos.' }
   ];
 
   /* ---------- the rivals' marks ---------- */
@@ -108,10 +110,22 @@
       if (!e.result) setResult(e, r);
     });
     UPCOMING.forEach((u) => {
-      if (st.exams.some((x) => x.rk === u.rk || (x.subjectId === u.subjectId && x.test && x.date >= '2027-01-18' && x.date <= '2027-01-24'))) return;
-      st.exams.push({ id: A.uid(), subjectId: u.subjectId, name: u.name, date: u.date, test: true, rk: u.rk, topicIds: [] });
+      if (st.exams.some((x) => x.rk === u.rk || (x.subjectId === u.subjectId && x.test && x.date >= u.from && x.date <= u.to))) return;
+      st.exams.push({ id: A.uid(), subjectId: u.subjectId, name: u.name, date: u.date, test: true, rk: u.rk, topicIds: [], note: u.note || '' });
     });
     A.state = prev || st;
+    return true;
+  };
+  // races2 (15 Dec 2026, Leith): plain names (Micro test, Macro test, Maths test, CS test), and the January Maths test (Test 4) added
+  A.upgradeRaces2 = (st) => {
+    if (st.races2 || !st.races1) return false;
+    st.races2 = 1;
+    const all = RESULTS.concat(UPCOMING);
+    (st.exams || []).forEach((e) => { const r = all.find((x) => x.rk === e.rk); if (!r) return; e.name = r.name; if (e.result && r.note != null) e.result.note = r.note; });
+    UPCOMING.forEach((u) => {
+      if (st.exams.some((x) => x.rk === u.rk || (x.subjectId === u.subjectId && x.test && x.date >= u.from && x.date <= u.to))) return;
+      st.exams.push({ id: A.uid(), subjectId: u.subjectId, name: u.name, date: u.date, test: true, rk: u.rk, topicIds: [], note: u.note || '' });
+    });
     return true;
   };
 
@@ -121,7 +135,7 @@
   const subj = (id) => A.subject(id) || { name: '', color: 'var(--muted)' };
   const ini = (n) => { const p = n.replace('J. ', '').split(' '); return (p.length > 1 ? p[0][0] + p[1][0] : n.slice(0, 2)).toUpperCase(); };
   const mon = (c) => `<span class="dmon" style="background:${(A.TEAMS[c.team] || ['', '#888'])[1]}">${c.id === 'you' ? 'YOU' : ini(c.name)}</span>`;
-  GP.title = (e) => subj(e.subjectId).name + ' ' + e.name;
+  GP.title = (e) => e.name;
   GP.roundOf = (e) => A.season ? A.season.round(GP.dayOf(e) + DAY / 2) : 1;
 
   // the list of Grand Prix results, for the Drivers page
