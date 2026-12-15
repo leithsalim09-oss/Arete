@@ -5,6 +5,9 @@ The code is in `flashcards.js` (scheduler, import, rendering, merge), `flashcard
 and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan behind the December 2026 redesign is
 `plans/cards-redesign.md`.
 
+Comp Sci Component 2 decks (exam cards with mark points, method cloze, essay plans) are written to the format in
+`docs/cs-c2-cards.md`, as CSV files in `cards/cs/`.
+
 ## Decks follow the specification (December 2026)
 
 - **One deck per spec topic**: `Subject::Topic`, e.g. `Comp Sci::Data representation`, with optional sub-decks
