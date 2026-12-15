@@ -129,6 +129,7 @@
       const tp = A.topic(x.topic), sb = A.subject(x.subject);
       return `<section><div class="label">Qualifying. ${esc(sb ? sb.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(tp ? tp.topic.name : '')}. <em>Beat the clock.</em></h1>
         <p class="note" style="margin:10px 0 0">${x.rsize === 'quick' ? 'Quick, one question per segment' : 'Standard'}. ${avail}</p></section>
+        ${A.lessonLinks(x.topic, x.sub)}
         <section class="row" style="align-items:stretch">${right}</section>
         <section class="row"><div style="flex:1 1 300px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" style="min-height:56px;font-size:17px" data-act="qGo" ${!have || !plan || plan.error ? 'disabled' : ''}>Enter Q1</button><a class="btn ghost" style="min-height:56px" href="#/">Back to Home</a></div></section>`;
     }

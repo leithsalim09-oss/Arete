@@ -161,7 +161,10 @@ function palette(){
  const search=()=>{
  const q=input.value.toLowerCase().trim()
  let choices=links().filter(([s])=>(s==='Brain'?'brain notes':s.toLowerCase()).includes(q))
- if(q.length>1) for(const sub of A.state.subjects)for(const t of sub.topics)if(t.name.toLowerCase().includes(q)) choices.push([t.name,'book?topic='+encodeURIComponent(t.id)])
+ if(q.length>1){
+  for(const l of A.mathsLessons)if(('bicen maths '+l.title.toLowerCase()).includes(q)&&A.topic(l.topic)) choices.push([l.title+' · Bicen Maths','topics?s=maths&lesson='+encodeURIComponent(l.title)])
+  for(const sub of A.state.subjects)for(const t of sub.topics)if(t.name.toLowerCase().includes(q)) choices.push([t.name,'book?topic='+encodeURIComponent(t.id)])
+ }
  items.innerHTML=choices.slice(0,25).map(([s,path])=>'<a href="#/'+e(path)+'">'+e(s)+arrow+'</a>').join('')||'<p>No matching pages or topics.</p>'
  }
  input.oninput=search

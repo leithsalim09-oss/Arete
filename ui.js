@@ -4,6 +4,18 @@
   A.ui = { dock: false, scope: 'all', book: null, review: null, intervals: [] };
   A.routes = {};
 
+  // Keep the selected topic and timer state in this tab. No YouTube requests until a click.
+  A.lessonLinks = (topicId, sub = '') => {
+    const lessons = A.mathsLessons.filter(l => l.topic === topicId);
+    const exact = lessons.filter(l => (l.sub || l.title) === sub);
+    const visible = exact.length ? exact : lessons.filter(l => !sub || !l.sub);
+    if (!visible.length) return '';
+    return '<div class="lesson-links">' + visible.map(l => {
+      const path = l.video ? 'watch?v=' + l.video + (l.list ? '&amp;list=' + l.list : '') : 'playlist?list=' + l.list;
+      return `<div data-lesson="${A.esc(l.title)}"><span>${A.esc(l.title)}</span><a class="btn ghost sm" href="https://www.youtube.com/${path}" target="_blank" rel="noopener noreferrer" aria-label="Bicen Maths · ${A.esc(l.title)} on YouTube (new tab)">Bicen Maths <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>`;
+    }).join('') + '</div>';
+  };
+
   /* ---------- theme ---------- */
   A.ACC = [['Auto', null], ['Lime', '#C6F135'], ['Orange', '#FF5A36'], ['Violet', '#8B7CFF'], ['Teal', '#2DE2C4'], ['Gold', '#FFC83D'], ['Pink', '#FF5C9E'], ['Sky', '#4DB8FF']];
   A.SURF = [

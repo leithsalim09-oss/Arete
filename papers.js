@@ -220,7 +220,8 @@
         const inG = ts.filter((t) => x.topics.indexOf(t.id) >= 0).length, gm = ts.reduce((a, t) => a + (tm[t.id] || 0), 0), all = inG === ts.length;
         return `<details class="pch" ${open[g] || inG ? 'open' : ''}><summary><span style="flex:1">${esc(g)}</span>${inG ? `<span class="tag2 ok">${inG} in</span>` : ''}<span class="mono muted" style="font-size:11px">${gm} marks</span></summary>
           <div class="pch-in"><button class="chip ${all ? 'on' : ''}" data-act="pChapter" data-g="${esc(g)}">${all ? 'Whole chapter is in' : 'Whole chapter'}</button>
-          ${ts.map((t) => `<button class="chip ${x.topics.indexOf(t.id) >= 0 ? 'on' : tm[t.id] ? '' : 'un'}" data-act="pTopic" data-g="${esc(g)}" data-v="${t.id}" aria-pressed="${x.topics.indexOf(t.id) >= 0}">${esc(t.name)} <small>${tm[t.id] || 0}</small></button>`).join('')}</div></details>`;
+          ${ts.map((t) => `<button class="chip ${x.topics.indexOf(t.id) >= 0 ? 'on' : tm[t.id] ? '' : 'un'}" data-act="pTopic" data-g="${esc(g)}" data-v="${t.id}" aria-pressed="${x.topics.indexOf(t.id) >= 0}">${esc(t.name)} <small>${tm[t.id] || 0}</small></button>`).join('')}</div>
+          ${ts.filter(t => x.topics.includes(t.id)).map(t => A.lessonLinks(t.id, one ? x.sub : '')).join('')}</details>`;
       }).join('');
       let status;
       if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No Exam style questions for this pick yet.</b> A paper uses only Exam style questions with a mark scheme, not Skill drills.${(() => { const k = x.topics.reduce((a, id) => a + A.qPool({ subjectId: x.subject, topicId: id, sub: one ? x.sub : '', fmt: 'exam', style: 'skill' }).length, 0); return k ? ' This pick has ' + k + ' Skill ' + (k === 1 ? 'question' : 'questions') + ', which Qualifying serves.' : ''; })()} Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;

@@ -133,15 +133,18 @@
         const rows = groups[g].map((t) => {
           const s = A.tstate(t.id), e = A.eff(s, now), studied = s.n > 0 || !!s.g, tg = A.topicGrade(t.id, now);
           const meta = studied ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' + s.n + ' QUESTIONS. RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT';
-          const head = `<div style="flex:1 1 240px;min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
+          const head = `<div style="flex:1 1 min(240px, calc(100% - 64px));min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
             ${A.gradeRing(tg)}${studied ? A.gradeBar(tg) : ''}
             ${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
-          if (!studied) return `<div class="line trow">${head}</div>`;
+          const lessons = A.lessonLinks(t.id);
+          if (!studied && !lessons) return `<div class="line trow">${head}</div>`;
+          const summary = `<summary class="line">${head}<span class="chev" aria-hidden="true"></span></summary>`;
+          if (!studied) return `<details class="trow">${summary}<div class="tdet">${lessons}</div></details>`;
           // open the row for the sub-topic breakdown and what to do next
           const subs = A.subStats(t.id).map((z) => { const pc = z.pct == null ? null : Math.round(z.pct * 100); return `<div class="sbar"><span class="sn">${A.esc(z.name)}</span><span class="bar"><i class="${pc == null ? '' : pc >= 70 ? 'ok' : pc < 40 ? 'bad' : 'am'}" style="width:${pc == null ? 0 : Math.max(3, pc)}%"></i></span><span class="mono sp">${pc == null ? 'NOT TRIED' : pc + '%'}</span><span class="mono muted sc">${z.seen}/${z.total}</span></div>`; }).join('');
           const ng = tg.next || tg.g;
-          return `<details class="trow"><summary class="line">${head}<span class="chev" aria-hidden="true"></span></summary>
-            <div class="tdet"><p class="note" style="margin:0;color:var(--text)">${A.esc(A.gradeTip(tg))} <span class="muted">${Math.round(tg.conf * 100)}% sure of the rating.</span></p>
+          return `<details class="trow">${summary}
+            <div class="tdet">${lessons}<p class="note" style="margin:0;color:var(--text)">${A.esc(A.gradeTip(tg))} <span class="muted">${Math.round(tg.conf * 100)}% sure of the rating.</span></p>
               ${subs ? `<div class="label" style="margin-top:4px">Sub-topics. Last score on each question you have done</div>${subs}` : '<p class="note" style="margin:0">No questions in the bank for this topic yet.</p>'}
               <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${ng}" data-m="25">Sit ${/^[AE]/.test(ng) ? 'an' : 'a'} ${A.esc(ng)} paper</button>${tg.slip || tg.below ? `<button class="btn ghost sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${tg.g}" data-m="25">Defend ${A.esc(tg.g)}</button>` : ''}</div></div></details>`;
         }).join('');
@@ -158,6 +161,21 @@
           <label class="f">Group<input name="group" maxlength="60" placeholder="Optional" list="groups"></label></div>
           <datalist id="groups">${Object.keys(groups).map((g) => `<option value="${A.esc(g)}">`).join('')}</datalist><div><button class="btn sm" type="submit">Add topic</button></div></form>`;
     }
+  };
+  // Search links can open an ungraded topic inside a collapsed chapter.
+  A.routes.topics.mount = (q) => {
+    if (!q.lesson) return;
+    const row = Array.from(document.querySelectorAll('[data-lesson]')).find(el => el.dataset.lesson === q.lesson);
+    if (!row) return;
+    for (let el = row.parentElement; el; el = el.parentElement) {
+      if (el.tagName === 'DETAILS') el.open = true;
+    }
+    row.classList.add('picked');
+    requestAnimationFrame(() => {
+      if (!row.isConnected) return;
+      row.querySelector('a').focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'center' });
+    });
   };
   A.forms.addTopic = (f) => {
     const sub = A.subject(f.subjectId.value), name = f.name.value.trim();
@@ -218,6 +236,7 @@
       return `<section><div class="label">Sessions</div><h1 class="h1" style="margin-top:6px">Book a session</h1></section>${live}
         <section class="panel" style="gap:18px"><div class="fr"><label class="f" style="flex:2 1 300px">Subject<div style="display:flex;flex-wrap:wrap;gap:8px;text-transform:none;letter-spacing:0;font-family:inherit">${subs}</div></label>
           <label class="f" style="flex:3 1 300px">Topic<select data-bind="book.topicId" aria-label="Topic">${A.topicOptions(b.subjectId, b.topicId)}</select></label></div>
+          ${A.lessonLinks(b.topicId)}
           <div class="label">Tyre. Sets the length</div><div style="display:flex;flex-wrap:wrap;gap:10px">${tyres}</div></section>
         ${ticketHtml({ id: b.subjectId + b.topicId + b.tyre, subjectId: b.subjectId, topicId: b.topicId, tyre: b.tyre })}
         <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn" data-act="startLive">Lights out. Start session</button><a class="btn ghost" href="#/log">Log results from elsewhere</a></div>
