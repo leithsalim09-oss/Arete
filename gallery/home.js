@@ -147,7 +147,7 @@ function tile(i,seq,tiles){
  const [title,caption,href,hint]=tiles[i]
  return `<a class="tile t${i}" data-idx="${i}" href="#/${href}" aria-label="${title}">
  ${i===6?'<div class="timerart">'+clockArt+'</div>':photo(i)}
- <div class="shade"></div><div class="topline"><span class="folio">0${seq+1}</span><span class="tile-arrow">${arrow}</span></div>
+ <div class="shade"></div><div class="topline"><span class="folio">0${seq+1}</span></div>
  <div class="caption"><span class="smallcap">${caption}</span><h2>${title}</h2><div class="hint"><p>${hint}</p></div></div></a>`
 }
 function workspace(){
