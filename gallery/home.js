@@ -7,20 +7,28 @@ const info=[
  ['econ','Economics','AQA','Micro & Macro','III']
 ]
 const stamp=svg('0 0 40 40',array(12,i=>'<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate('+i*30+' 20 20)"/>'))
-const spiral=array(16,j=>'<b></b>')
-function monthGrid(){
- const d=new Date(),start=(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7
- return array(start,()=>'<span></span>')+array(new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),j=>'<span'+(j+1===d.getDate()?' class="today-num"':'')+'>'+(j+1)+'</span>')
+function datebook(){
+ const now=new Date()
+ const month=now.toLocaleDateString('en-GB',{month:'long'}).toUpperCase()
+ const weekday=now.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase()
+ return `<svg class="datebook" viewBox="0 0 1983 793" preserveAspectRatio="xMidYMid meet">
+  <image width="1983" height="793" href="gallery/datebook.webp"/>
+  <g text-anchor="middle" fill="#211710">
+   <text x="1310" y="285" font-size="78" letter-spacing="12" fill="#a22917">${month}</text>
+   <text x="1305" y="526" font-size="320" font-weight="600" letter-spacing="-18">${now.getDate()}</text>
+   <text x="1310" y="590" font-size="42" letter-spacing="10">${weekday}</text>
+  </g>
+ </svg>`
 }
 const covers=[
  '<div class="original-photo"></div>',
  '<div class="bound">'+info.map(([key,name,board,sub,vol],i)=>'<div class="volume v'+i+'"><span>'+vol+'</span><strong>'+name+'</strong><b>'+stamp+'</b></div>').join('')+'</div>',
- '<div class="slips">'+array(6,i=>'<div style="--k:'+i+'">'+(i===5?'<span>01 &nbsp; / &nbsp; Calculus</span><strong>∫ x² dx</strong><i></i>':'')+'</div>')+'</div>',
- '<div class="wallpad"><div class="rings">'+spiral+'</div><strong>'+new Date().toLocaleDateString('en-GB',{month:'long'})+' <i>'+new Date().getFullYear()+'</i></strong><div class="gridDates">'+'MTWTFSS'.split('').map(d=>'<b>'+d+'</b>').join('')+monthGrid()+'</div></div>',
+ '<img class="flash-photo" src="gallery/flashcards.webp" alt="" draggable="false">',
+ datebook,
  '<img class="brain-photo" src="gallery/brain.webp" alt="" draggable="false">',
  '<img class="driverPhoto" src="gallery/driver-night.webp" alt="" draggable="false">'
 ]
-window.drawCover=i=>'<div class="crop crop'+i+'" aria-hidden="true"><div class="still">'+covers[i]+'</div></div>'
+window.drawCover=i=>'<div class="crop crop'+i+'" aria-hidden="true"><div class="still">'+(typeof covers[i]==='function'?covers[i]():covers[i])+'</div></div>'
 const cv=document.createElement('canvas');cv.width=cv.height=168
 const g=cv.getContext('2d'),grain=g.createImageData(168,168)
 for(let i=0;i<grain.data.length;i+=4){let n=Math.random()*255;grain.data.set([n,n,n,255],i)}
@@ -162,8 +170,12 @@ function palette(){
  const q=input.value.toLowerCase().trim()
  let choices=links().filter(([s])=>(s==='Brain'?'brain notes':s.toLowerCase()).includes(q))
  if(q.length>1){
-  for(const l of A.mathsLessons)if(('bicen maths '+l.title.toLowerCase()).includes(q)&&A.topic(l.topic)) choices.push([l.title+' · Bicen Maths','topics?s=maths&lesson='+encodeURIComponent(l.title)])
+  const matches=A.lessons.filter(l=>(l.teacher+' '+l.title).toLowerCase().includes(q)&&A.topic(l.topic))
+  matches.sort((a,b)=>Number(b.title.toLowerCase()===q)-Number(a.title.toLowerCase()===q))
+  const lessonResult=l=>[l.title+' · '+l.teacher,'topics?s='+l.subject+'&lesson='+encodeURIComponent(l.title)]
+  if(matches[0]?.title.toLowerCase()===q) choices.push(lessonResult(matches.shift()))
   for(const sub of A.state.subjects)for(const t of sub.topics)if(t.name.toLowerCase().includes(q)) choices.push([t.name,'book?topic='+encodeURIComponent(t.id)])
+  choices.push(...matches.map(lessonResult))
  }
  items.innerHTML=choices.slice(0,25).map(([s,path])=>'<a href="#/'+e(path)+'">'+e(s)+arrow+'</a>').join('')||'<p>No matching pages or topics.</p>'
  }

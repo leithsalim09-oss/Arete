@@ -1,17 +1,23 @@
 # Test area (`#/test`)
 
 One page for every exam that has topics. It reads `state.exams` through `A.focusExams()` (countdown.js), so any exam
-with `topicIds` and a date in the future appears on the strip at the top. Pick an exam, then:
+with `topicIds` and a date in the future appears on the strip at the top.
 
-- **Drills**: one card per topic of the exam, least ready first (readiness from grades.js, at the exam's target).
-  Each card shows the topic grade ring, questions in the bank, questions near the picked rank, cards due, the last
-  drills, and Quick 10 / 20 / 40 mark papers (`shape: 'drill'`). Topics beyond the first six are compact rows.
-  Maths also keeps the December assessment shapes under a closed panel (`SHAPES` in test.js, docs/dec-assessment-2026.md).
-- **Mock**: one paper over every topic of the exam, `marks` long, timed at the
-  subject's pace (papers.js `A.PAPER_PACE`) with extra time applied. Results keep `shape: 'mock:<exam id>'`.
+- **Drills** uses the exam’s recommended order (when supplied), otherwise priority then readiness.
+  Choose Syllabus order to follow the subject’s topic list. Search covers chapter names, codes, topics,
+  bank subtopics and lesson names. The URL stores the filter and order.
+- **Mock** builds a paper across the selected exam topics at the subject’s pace, with extra time
+  applied. Results keep `shape: 'mock:<exam id>'`. Open the full mock via `#/test?exam=<id>&tab=mock`.
+- Maths keeps the December assessment shapes under a closed panel in Drills. See `docs/dec-assessment-2026.md`.
 
-Both are normal papers, so they are marked, rated and graded like any Race sim. Rank picker is shared
-(`localStorage arete.testRank`). Deep link: `#/test?exam=<id>&tab=mock`. The tab is called "Mock". Home has a "Mocks" strip at the top, under the season banner, with the days until Mon 8 Feb 2027 (start of mock week) that opens the Test area; the Pit wall is only the race calendar, and the top nav tab "Race Simulator" (`#/papers`) is the normal papers page. The subject strip lists the subjects evenly (subject order), and every topic is a card in importance order.
+`#/test?subject=maths&find=Parametric%20integration` opens a focused drill. Its 10, 20 and 40 mark
+buttons filter 1.3.2 by the bank label “Area under parametric curves”. The shortcut appears alongside
+1.8.2 under Integration. It shares 1.3.2’s grade and deck and has its own filtered drill history.
+The exam topic list, grade calculation, question IDs and weighting stay unchanged.
+
+`lessons.js` holds the public Bicen Maths and EconplusDal references. For a new link, verify
+the destination and use a unique lesson title for search. Run `node tools/checks/lessons.cjs`.
+Leave 1.8.3 unlinked until a matching Bicen lesson is verified. Computer Science has no video links.
 
 ## Mocks in the app (mocks.js)
 
