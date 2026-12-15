@@ -40,9 +40,9 @@ Grading: tick every point you got. Areté suggests Good when all are ticked, Har
 | `cards/cs/computer-architecture.csv` | Computer architecture | 29 | 39 | registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
 | `cards/cs/networks.csv` | Networks | 31 | 38 | TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
 | `cards/cs/data-representation.csv` | Data representation | 39 | 52 | hex and binary addition, two's complement (8 and 16 bit, prove and demonstrate), shifts, ranges, sign and magnitude, overflow, underflow, floating point both ways (positive and negative, inexact values), errors, rounding vs truncation, fixed point, normalisation, data types, ASCII and Unicode, bit/byte/word, hex |
+| `cards/cs/databases-and-sql.csv` | Databases and SQL | 49 | 60 | CREATE TABLE, SELECT, ORDER BY, BETWEEN, nested SELECT and JOIN, INSERT, UPDATE, DELETE, ER diagrams, 3NF design, bad designs, double booking, normalisation, redundancy/consistency/independence, keys, referential integrity, validation and verification, DBMS and data dictionary, user views, Big Data, predictive analytics, warehousing and mining, distributed processing, file organisation (master/transaction, access methods, indexed sequential, fixed/variable records, direct access and overflow, sequential update, serial vs sequential, multi-level index), backups, transaction logs, archiving |
 
-Not yet written: assembly programs (to be taught first), Databases and SQL (with file
-organisation as tags, as there is no app topic), Operating systems (with applications such as expert systems), Hash
+Not yet written: assembly programs (to be taught first), Operating systems (with applications such as expert systems), Hash
 tables and Cyber security.
 
 ## How decks reach Areté
@@ -61,7 +61,7 @@ About 277 Component 2 cards in all. Pace: 15 new CS cards a day (up to 5 Econ) u
 | --- | --- | --- |
 | Computer architecture, Networks | 77 | 15 Dec (sent) |
 | Data representation | 52 | 15 Dec (sent) |
-| Databases and SQL (+ file organisation) | about 50 | 18 Dec |
+| Databases and SQL (+ file organisation) | 60 | 15 Dec (sent) |
 | Operating systems (+ applications) | about 40 | 21 Dec |
 | Cyber security, Hash tables | about 45 | 23 Dec |
 | Assembly (in Computer architecture) | about 20 | 28 Dec, after a lesson |
