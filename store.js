@@ -295,7 +295,7 @@
     if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
     return true;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); resetRatings1(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -304,8 +304,8 @@
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state);
-    if (rc || a || b || c || d || e || f || g || h || i) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false;
+    if (rc || a || b || c || d || e || f || g || h || i || j) A.save();
     A.mergePacks(A.state);
   };
   let lastSaveWarn = 0;

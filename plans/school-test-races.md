@@ -1,6 +1,6 @@
 # School tests as championship races (plan)
 
-Status: plan only, nothing built yet. Written 8 December 2026, updated the same day with Leith's first answers (see "Decided" below). From Leith's idea:
+Status: partly built. Sprints (PR 44) and Grand Prix results (races.js, 15 Dec 2026: mark entry on #/race, rivals from their own ratings, 50 to 2 points) are in; booked Qualifying, topic-grade moves from test marks and the predicted-mark ghost are not. Written 8 December 2026, updated the same day with Leith's first answers (see "Decided" below). From Leith's idea:
 "the races are my school tests. Once it's done my mark is added as well as the other drivers... the system could book me other tests coming up to actual ones, sort of like sprints."
 
 ## The idea in one paragraph

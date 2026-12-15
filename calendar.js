@@ -23,7 +23,8 @@
     const by = {}, add = (k, e) => { (by[k] = by[k] || []).push(e); };
     const ok = (s) => sid === 'all' || s === sid;
     (A.state.exams || []).forEach((e) => { if (!e.date || !ok(e.subjectId)) return;
-      add(e.date, { kind: e.test ? 'gp' : 'exam', s: e.subjectId, title: e.name, href: '#/countdown?id=' + e.id, ex: e }); });
+      const me = e.test && e.result && A.gp ? A.gp.me(e) : null, past = e.test && A.daysBetweenKeys(A.dayKey(Date.now()), e.date) < 0;
+      add(e.date, { kind: e.test ? 'gp' : 'exam', s: e.subjectId, title: e.name, res: me ? 'P' + me.pos : '', pts: me ? me.pts : 0, href: e.test && (me || past) ? '#/race?id=' + e.id : '#/countdown?id=' + e.id, ex: e }); });
     (A.state.ranked || []).forEach((r) => { if (!ok(r.subjectId)) return; const t = A.topic(r.topicId);
       add(A.dayKey(r.ts), { kind: 'quali', s: r.subjectId, title: t ? t.topic.name : 'Ranked weekend', res: r.finalPos ? 'P' + r.finalPos : 'Out', pts: r.pts, href: '#/pitwall' }); });
     (A.sprint ? A.sprint.all() : []).forEach((x) => { if (!ok(x.subjectId)) return;
@@ -38,7 +39,7 @@
   const chip = (e) => {
     const c = subj(e.s).color;
     const cls = e.kind === 'gp' ? 'gp' : e.kind === 'exam' ? 'ex' : e.kind === 'sprint' ? 'sp' : e.kind === 'paper' ? 'pa' : 'qu';
-    const txt = e.kind === 'gp' ? e.title : e.kind === 'exam' ? subj(e.s).name + ' ' + e.title : e.kind === 'sprint' ? 'Sprint' + (e.res ? ' · ' + e.res : '') : e.kind === 'paper' ? 'Race Simulator · ' + e.res : 'Q · ' + e.res + ' ' + e.title;
+    const txt = e.kind === 'gp' ? e.title + (e.res ? ' · ' + e.res : '') : e.kind === 'exam' ? subj(e.s).name + ' ' + e.title : e.kind === 'sprint' ? 'Sprint' + (e.res ? ' · ' + e.res : '') : e.kind === 'paper' ? 'Race Simulator · ' + e.res : 'Q · ' + e.res + ' ' + e.title;
     return `<span class="cal-chip ${cls}" style="--c:${c}">${esc(txt)}</span>`;
   };
   const KIND = { gp: 'Grand Prix', exam: 'Exam', sprint: 'Sprint', paper: 'Race Simulator', quali: 'Qualifying' };
@@ -158,7 +159,7 @@
       const sd = kd(c.d), sl = (ev.by[c.d] || []).slice().sort((a, b) => ORDER[a.kind] - ORDER[b.kind]), sh = ev.hours[c.d];
       const sel = `<div class="panel sm cal-sel"><div style="display:flex;justify-content:space-between"><span class="label">${inSeason(sd) ? 'Round ' + roundOf(sd) : 'Off season'}</span><span class="label" style="color:var(--glow2)">${+sd === +now ? 'Today' : ''}</span></div>
         <span class="h3">${esc(DN[sd.getDay()] + ' ' + sd.getDate() + ' ' + MN[sd.getMonth()])}</span>
-        ${sl.map((e) => `<a class="cal-ev" href="${e.href}"><span class="label" style="font-size:10px;color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${KIND[e.kind]} · ${esc(subj(e.s).name)}</span><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-size:17px;font-weight:500">${esc(e.title)}</span><span class="num" style="font-size:18px">${esc(e.res || '')}</span></span>${(e.kind === 'quali' || e.kind === 'sprint') && e.pts ? `<span class="mono muted" style="font-size:12px">+${e.pts} ${e.kind === 'quali' ? 'pole' : 'sprint'} points</span>` : ''}${e.kind === 'sprint' && e.sp.status === 'booked' ? `<span class="mono muted" style="font-size:12px">${e.sp.marks} marks${e.sp.full ? ', full length' : ''}. Booked</span>` : ''}</a>`).join('')}
+        ${sl.map((e) => `<a class="cal-ev" href="${e.href}"><span class="label" style="font-size:10px;color:${e.kind === 'gp' ? 'var(--glow2)' : subj(e.s).color}">${KIND[e.kind]} · ${esc(subj(e.s).name)}</span><span style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-size:17px;font-weight:500">${esc(e.title)}</span><span class="num" style="font-size:18px">${esc(e.res || '')}</span></span>${(e.kind === 'quali' || e.kind === 'sprint' || e.kind === 'gp') && e.pts ? `<span class="mono muted" style="font-size:12px">+${e.pts} ${e.kind === 'quali' ? 'pole' : e.kind === 'gp' ? 'Grand Prix' : 'sprint'} points</span>` : ''}${e.kind === 'sprint' && e.sp.status === 'booked' ? `<span class="mono muted" style="font-size:12px">${e.sp.marks} marks${e.sp.full ? ', full length' : ''}. Booked</span>` : ''}</a>`).join('')}
         ${sh ? `<div class="cal-ev" style="cursor:default"><span class="label" style="font-size:10px">Race Simulator time</span><span style="font-size:15px">${A.focusText ? A.focusText(sh * 3600000) : sh.toFixed(1) + ' h'} on papers</span></div>` : ''}
         ${!sl.length && !sh ? `<p class="note" style="margin:0">${sd > now ? 'Nothing booked yet.' : 'Nothing logged.'}</p>` : ''}</div>`;
       const subs = [['all', 'All', 'var(--text)']].concat(A.state.subjects.map((s) => [s.id, s.name, s.color]));
