@@ -1,0 +1,101 @@
+#separator:comma
+Front,Back,Type,Tags
+"Convert the hexadecimal numbers A<sub>16</sub> and D<sub>16</sub> into two 8 bit binary numbers. Using binary addition, calculate the binary number that would result from adding them. You must show all of your working. [4]","A<sub>16</sub> = 00001010
+D<sub>16</sub> = 00001101
+Carries shown in the working
+Sum = 00010111",Scheme,cs c2 exam binary-addition twin-2023-c2-q8
+"Using 8 bit two's complementation, calculate the result of adding −6<sub>16</sub> and E<sub>16</sub>. You must show all of your working. [4]","E<sub>16</sub> = 00001110
+6<sub>16</sub> = 00000110
+−6 = 11111010 (invert and add 1)
+Sum = 00001000 (the carry out of the left bit is ignored)",Scheme,cs c2 exam twos-complement twin-2017-c2-q6
+"Using 8 bit two's complement binary, prove that 100<sub>10</sub> − 98<sub>10</sub> = 2<sub>10</sub>. [3]","100 = 01100100
+−98 = 10011110
+01100100 + 10011110 = 00000010 (carry out ignored)",Scheme,cs c2 exam twos-complement twin-2022-c2-q2
+"Using 8 bit two's complement, demonstrate that 21<sub>10</sub> is the result of the binary addition of −23<sub>10</sub> and 44<sub>10</sub>. Give your result in binary in 8 bits. [3]","44 = 00101100
+−23 = 11101001
+Sum = 00010101",Scheme,cs c2 exam twos-complement twin-2019-c2-q2
+Represent −200<sub>10</sub> as a 16 bit two's complement binary number. [3],"+200 = 0000 0000 1100 1000
+Invert every bit and add 1
+1111 1111 0011 1000",Scheme,cs c2 exam twos-complement twin-2024-c2-q2
+Copy and complete a table showing an arithmetic shift right of two places of the 8 bit two's complement representation of −36<sub>10</sub>. [3],"Start: 11011100
+After one place: 11101110
+After two places: 11110111 (the sign bit is copied in each time)",Scheme,cs c2 exam shifts twin-2023-c2-q8
+The 8 bit binary number 00001011 is to be multiplied by 8. Show how this is done using a binary shift. [1],Shift left 3 places: 01011000 (= 88),Scheme,cs c2 exam shifts twin-2019-c2-q2
+Explain the difference between a logical shift and an arithmetic shift. [2],"A logical shift moves all bits and fills the empty places with 0s (for unsigned numbers)
+An arithmetic right shift copies the sign bit into the empty left places, so a two's complement number keeps its sign",Scheme,cs c2 exam shifts
+State the range of integers that can be stored in 8 bits as unsigned binary and as two's complement. [2],"Unsigned: 0 to 255
+Two's complement: −128 to +127",Scheme,cs c2 exam ranges
+"Represent −45<sub>10</sub> in 8 bit sign and magnitude, and give one disadvantage of sign and magnitude compared with two's complement. [3]","10101101
+(the left bit is the sign, 1 for negative, the other 7 bits are 45)
+Disadvantage: two zeros (+0 and −0), or numbers cannot simply be added together with normal binary addition",Scheme,cs c2 exam sign-magnitude
+"Describe, using an example, the cause of arithmetic overflow. [3]","The result of a calculation is too large to be stored in the bits available
+e.g. in 8 bit two's complement, 100 + 50 = 150, which is more than 127
+gives 10010110, which reads as −106: the result is wrong (the sign bit is changed)",Scheme,cs c2 exam overflow
+"Describe, using an example, the cause of arithmetic underflow. [3]","The result of a calculation is closer to zero than the smallest value that can be represented
+so it is rounded or truncated, often to 0
+e.g. dividing a very small floating point number by a large one gives a value too small for the exponent",Scheme,cs c2 exam underflow twin-2022-c2-q2
+"In a certain computer system, real numbers are stored in floating point form using 16 bits: a 12 bit mantissa in two's complement form, with the binary point immediately after the left bit, and a 4 bit exponent in two's complement form. Clearly showing your working, convert 54.25<sub>10</sub> into this format. [3]","54.25 = 110110.01
+Normalised: 0.11011001 × 2<sup>6</sup>, so the exponent is 0110
+Mantissa 011011001000, exponent 0110",Scheme,cs c2 exam floating-point twin-2017-c2-q6
+"In a different computer system, real numbers are stored using an 8 bit signed mantissa and a 4 bit signed exponent. Clearly showing your working, calculate the decimal value of 0.1011001 0100<sub>2</sub>. [3]","Exponent 0100 = +4
+Move the point 4 places right: 01011.001
+= 11.125",Scheme,cs c2 exam floating-point twin-2023-c2-q8
+A floating point number has an 8 bit two's complement mantissa (point after the left bit) of 1.0100000 and a 4 bit two's complement exponent of 0011. Calculate its decimal value. [3],"Exponent 0011 = +3
+Mantissa 1.0100000 = −1 + 0.25 = −0.75
+−0.75 × 2<sup>3</sup> = −6",Scheme,cs c2 exam floating-point negative
+"Using an 8 bit two's complement mantissa and a 4 bit two's complement exponent, convert −5.5<sub>10</sub> into normalised floating point. [3]","5.5 = 101.1 = 0.1011 × 2<sup>3</sup>, exponent 0011
+Positive mantissa 0.1011000, then invert and add 1
+Mantissa 1.0101000, exponent 0011 (a normalised negative mantissa starts 10)",Scheme,cs c2 exam floating-point negative
+A system stores real numbers with a 10 bit two's complement mantissa (point after the left bit) and a 6 bit two's complement exponent. It is not possible to store 37.3<sub>10</sub> with complete accuracy. Find the most accurate representation possible. [3],"37.3 = 100101.0100110... in binary
+Only 3 bits remain after the point: 100101.010 = 0.100101010 × 2<sup>6</sup>
+Mantissa 0100101010, exponent 000110",Scheme,cs c2 exam floating-point accuracy twin-2019-c2-q2
+"Using the stored value of 37.3<sub>10</sub> (37.25), calculate the absolute and relative errors in denary. [3]","Stored value 37.25
+Absolute error = 37.3 − 37.25 = 0.05
+Relative error = 0.05 ÷ 37.3 × 100 = 0.13%",Scheme,cs c2 exam errors twin-2019-c2-q2
+"The binary number 0.10111000<sub>2</sub> is stored with only 2 bits after the binary point. Truncating gives 0.10<sub>2</sub> and rounding gives 0.11<sub>2</sub>. Calculate the absolute and relative errors of each, and state which method is more accurate. [5]","Original 0.71875, truncated 0.5, rounded 0.75
+Truncation: absolute error 0.21875
+Truncation: relative error 30.43%
+Rounding: absolute error −0.03125, relative error 4.35% (size)
+Rounding is more accurate (only with at least two correct values)",Scheme,cs c2 exam errors twin-2017-c2-q11
+3.25 × 12.5 = 40.625. Calculate the absolute errors when the answer is stored as an integer by rounding and by truncating. [2],"Rounding to 41: absolute error 0.375
+Truncating to 40: absolute error 0.625",Scheme,cs c2 exam errors twin-2024-c2-q2
+"Using 16 bit fixed point binary with 8 bits before and 8 bits after the binary point, represent 45.375<sub>10</sub>. [2]","45.375 = 101101.011
+00101101.01100000",Scheme,cs c2 exam fixed-point twin-2022-c2-q2
+"Compare, in terms of range and accuracy, fixed point and floating point representations. [3]","Floating point has a much larger range for the same number of bits (the exponent moves the point)
+Fixed point has a fixed precision across its (smaller) range, so it can be more accurate for numbers in that range
+Floating point accuracy depends on the mantissa bits; more exponent bits give range, more mantissa bits give accuracy",Scheme,cs c2 exam fixed-point floating-point twin-2022-c2-q2
+Explain why floating point numbers are normalised. [2],"Normalising uses every mantissa bit for significant digits, giving the greatest precision for the bits available
+Each number has only one representation, which makes comparing numbers simple",Scheme,cs c2 exam floating-point
+A floating point system has 16 bits in total. Explain the effect of using more bits for the mantissa and fewer for the exponent. [2],"More mantissa bits: numbers are stored more accurately (greater precision)
+Fewer exponent bits: a smaller range of numbers can be stored",Scheme,cs c2 exam floating-point
+Describe the integer and real data types and their storage requirements. [4],"Integer: whole numbers, positive or negative
+stored in two's complement, typically 2 or 4 bytes
+Real: numbers with a fractional part
+stored in floating point (mantissa and exponent), typically 4 or 8 bytes",Scheme,cs c2 exam data-types twin-2022-c2-q1
+Describe the Boolean and character data types and their storage requirements. [4],"Boolean: only two values, true or false
+needs one bit (usually stored in a byte)
+Character: a single letter, digit or symbol
+one byte in 8 bit ASCII (up to 4 bytes in Unicode)",Scheme,cs c2 exam data-types twin-2022-c2-q1
+"A gym's membership system stores a phone number, a monthly fee, whether the fee is paid and the number of visits. State the most suitable data type for each and justify one of them. [4]","Phone number: string / fixed-length string (it has a leading 0 and is not calculated with)
+Monthly fee: real (or currency)
+Paid: Boolean
+Visits: integer",Scheme,cs c2 exam data-types
+An online shop sells to customers in many countries. Describe the benefits for the shop of using Unicode rather than ASCII. [4],"ASCII uses 7 or 8 bits, so it can only represent 128 or 256 characters
+so it cannot show non-Latin alphabets (e.g. Arabic, Chinese) on the shop's pages, or mix them in one page
+Unicode uses 8 to 32 bits per character, with over a million possible codes covering every language
+so product names and customer details can be shown in any customer's language (and emoji)",Scheme,cs c2 exam character-sets twin-2022-c2-q9
+"Define the terms bit, byte and word. [3]","Bit: a single binary digit, 0 or 1
+Byte: a group of 8 bits
+Word: the number of bits the processor handles as one unit (e.g. 32 or 64 bits)",Scheme,cs c2 exam basics
+Explain why hexadecimal is often used to represent binary values. [2],"Each hex digit is exactly 4 bits, so conversion is easy
+It is shorter and easier for people to read and remember, with fewer errors (e.g. memory addresses, colour codes)",Scheme,cs c2 exam hex
+Explain the difference between truncation and rounding. [2],"Truncation cuts off the extra digits (bits) without looking at them
+Rounding looks at the first digit removed and rounds up if it is 1 (5 or more in denary), so it is usually more accurate",Scheme,cs c2 exam errors
+"Two's complement negative: write the {{c1::positive number}} in binary, {{c2::invert every bit}}, then {{c3::add 1}}.","Shortcut: copy bits from the right up to and including the first 1, then invert the rest.",Cloze,cs c2 method twos-complement
+"Floating point to denary: {{c1::convert the exponent to denary (two's complement)}}, {{c2::move the binary point that many places right (left if negative)}}, then {{c3::convert the binary number to denary}}.","A negative mantissa (starts with 1): find its value as −1 + the place values of the other 1s, or invert and add 1 first.",Cloze,cs c2 method floating-point
+"Denary to floating point: write it in {{c1::binary}}, then {{c2::move the point so the mantissa starts 0.1 (positive) or 1.0 (negative)}}. The exponent = {{c3::the number of places the point moved}}. Pad the mantissa with {{c4::0s on the right}}.","For a negative number: do the positive mantissa first, then invert and add 1. Write the exponent in the exponent's bits in two's complement.",Cloze,cs c2 method floating-point
+A normalised positive mantissa starts {{c1::01}}; a normalised negative mantissa starts {{c2::10}}.,"If the first two bits are the same, the number is not normalised.",Cloze,cs c2 method floating-point
+"Absolute error = {{c1::original value − stored value}}. Relative error = {{c2::absolute error ÷ original value}}, × 100 for a percentage.",Give the percentage to 2 decimal places unless told otherwise.,Cloze,cs c2 method errors
+A left shift of n places {{c1::multiplies by 2<sup>n</sup>}}; a right shift of n places {{c2::divides by 2<sup>n</sup>}}. An arithmetic right shift {{c3::copies the sign bit}} into the left.,"Bits shifted off the end are lost, so precision can be lost on a right shift.",Cloze,cs c2 method shifts
+An n bit two's complement integer holds {{c1::−2<sup>n−1</sup> to 2<sup>n−1</sup> − 1}}; for 8 bits that is {{c2::−128 to 127}}.,Unsigned n bits: 0 to 2<sup>n</sup> − 1.,Cloze,cs c2 method ranges
+Binary addition: 1 + 1 = {{c1::0 carry 1}}; 1 + 1 + 1 = {{c2::1 carry 1}}.,Show the carry row: it earns a mark.,Cloze,cs c2 method binary-addition

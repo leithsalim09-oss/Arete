@@ -39,14 +39,29 @@ Grading: tick every point you got. Areté suggests Good when all are ticked, Har
 | --- | --- | --- | --- | --- |
 | `cards/cs/computer-architecture.csv` | Computer architecture | 29 | 39 | registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
 | `cards/cs/networks.csv` | Networks | 31 | 38 | TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
+| `cards/cs/data-representation.csv` | Data representation | 39 | 52 | hex and binary addition, two's complement (8 and 16 bit, prove and demonstrate), shifts, ranges, sign and magnitude, overflow, underflow, floating point both ways (positive and negative, inexact values), errors, rounding vs truncation, fixed point, normalisation, data types, ASCII and Unicode, bit/byte/word, hex |
 
-Not yet written: assembly programs (to be taught first), Data representation, Databases and SQL (with file
+Not yet written: assembly programs (to be taught first), Databases and SQL (with file
 organisation as tags, as there is no app topic), Operating systems (with applications such as expert systems), Hash
 tables and Cyber security.
 
-## Importing a deck
+## How decks reach Areté
 
-Cards tab, **Manage cards**, **Import from Anki or a CSV**: choose the CSV, pick subject **Comp Sci** and the topic
-named in the table, then import. Picking the topic puts every card in that topic's deck so it counts toward the deck
-grade. Re-importing an updated file updates cards with the same front and keeps their progress. (The connector has no
-`add_cards` yet, so decks come as files.)
+Since Leith redeployed the connector on 15 Dec 2026, Claude sends each deck straight in with `add_cards` (subject `cs`,
+the exact topic name), so Leith does not import anything. The CSVs stay in `cards/cs/` as the record and a backup:
+to import one by hand, Cards tab, Manage cards, Import from Anki or a CSV, pick Comp Sci and the topic. Re-sending or
+re-importing a card with the same front updates it and keeps its progress.
+
+## Release schedule (agreed with ChatGPT in Brain, 15 Dec 2026)
+
+About 277 Component 2 cards in all. Pace: 15 new CS cards a day (up to 5 Econ) until first exposure is done, around
+3 Jan, a month before the 11 Feb mock.
+
+| Deck | Cards | Release |
+| --- | --- | --- |
+| Computer architecture, Networks | 77 | 15 Dec (sent) |
+| Data representation | 52 | 15 Dec (sent) |
+| Databases and SQL (+ file organisation) | about 50 | 18 Dec |
+| Operating systems (+ applications) | about 40 | 21 Dec |
+| Cyber security, Hash tables | about 45 | 23 Dec |
+| Assembly (in Computer architecture) | about 20 | 28 Dec, after a lesson |
