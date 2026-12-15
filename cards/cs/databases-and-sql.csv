@@ -1,0 +1,155 @@
+#separator:comma
+Front,Back,Type,Tags
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Write an SQL command that will create the WALK table using appropriate data types and sizes. Fee is stored in pounds and pence. [4]","CREATE TABLE WALK ( ... ) with every field and a suitable type, e.g. WalkNo INT, WalkDate DATE, DogName VARCHAR(20), Duration INT, WalkerID CHAR(2)
+PRIMARY KEY on WalkNo
+NOT NULL on WalkNo
+Fee NUMERIC(5,2) (the ,2 must be there)",Scheme,cs c2 exam sql create twin-2023-c2-q7
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Write an SQL command that will create the WALKER table, where all the data is required. [4]","CREATE TABLE WALKER ( ... ) with suitable types: WalkerID CHAR(2), Surname VARCHAR(30), FirstName VARCHAR(20), Phone CHAR(11)
+PRIMARY KEY on WalkerID
+NOT NULL on every field (because all the data is required)
+Phone stored as text, not a number (leading 0)",Scheme,cs c2 exam sql create twin-2022-c2-q5
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Write an SQL command to output the Surname and Phone of all walkers in ascending order of Surname. [2]","SELECT Surname, Phone FROM WALKER
+ORDER BY Surname (ASC)",Scheme,cs c2 exam sql select
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Write an SQL command to output the DogName and Fee of every walk in March 2027. [2]","SELECT DogName, Fee FROM WALK
+WHERE WalkDate BETWEEN '2027-03-01' AND '2027-03-31' (or >= and <=)",Scheme,cs c2 exam sql select twin-2022-c2-q5
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Write an SQL command to output the names of all dogs walked by Priya Shah. [2]","SELECT DogName FROM WALK WHERE WalkerID = ( ... )
+nested: SELECT WalkerID FROM WALKER WHERE Surname = 'Shah' AND FirstName = 'Priya' (a JOIN is accepted)",Scheme,cs c2 exam sql nested twin-2024-c2-q5
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Write an SQL command to output all the details of walks longer than 45 minutes by walker TB, in descending order of Fee. [2]","SELECT * FROM WALK WHERE WalkerID = 'TB' AND Duration > 45
+ORDER BY Fee DESC",Scheme,cs c2 exam sql select twin-2017-c2-q1
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>A new walker, Tom Brook, has joined. His WalkerID is TB and his phone number is 07700900123. Write an SQL command to add him to the WALKER table. [2]","INSERT INTO WALKER (WalkerID, Surname, FirstName, Phone)
+VALUES ('TB', 'Brook', 'Tom', '07700900123') with the values in the right order",Scheme,cs c2 exam sql insert twin-2022-c2-q5
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Walk number 58 has been reallocated to walker AK. Write an SQL command to make this change. [2]","UPDATE WALK SET WalkerID = 'AK'
+WHERE WalkNo = 58",Scheme,cs c2 exam sql update twin-2024-c2-q5
+"<i>A dog walking business uses two tables: WALKER (WalkerID, Surname, FirstName, Phone) and WALK (WalkNo, WalkDate, DogName, Duration, Fee, WalkerID).</i><br>Walk number 61 was cancelled. Write an SQL command to remove it. [1]",DELETE FROM WALK WHERE WalkNo = 61,Scheme,cs c2 exam sql delete
+<i>A music school: a student may book many lessons. Each lesson is with one teacher and takes place in one room. A teacher teaches one instrument. A room is used for many lessons.</i><br>Draw an entity-relationship diagram in third normal form to illustrate the scenario. [3]<br><i>Say what you would draw.</i>,"STUDENT one-to-many LESSON
+TEACHER one-to-many LESSON
+ROOM one-to-many LESSON (crow's foot on the LESSON end each time)",Scheme,cs c2 exam er twin-2019-c2-q10
+<i>A music school: a student may book many lessons. Each lesson is with one teacher and takes place in one room. A teacher teaches one instrument. A room is used for many lessons.</i><br>Design a database structure in third normal form for the music school. [4],"Primary keys for all four tables: STUDENT (StudentID [P], ...), TEACHER (TeacherID [P], Name, Instrument), ROOM (RoomNo [P], ...), LESSON (LessonID [P], Date, Time, ...)
+StudentID [F] in LESSON
+TeacherID [F] in LESSON
+RoomNo [F] in LESSON",Scheme,cs c2 exam 3nf twin-2022-c2-q4
+"The music school first kept bookings in one table, with rows like: <i>Name: Amy Lee | Lessons: Mon 4pm, Thu 5pm | Teacher: Mr Cole</i>. Describe two problems with this design for searching or sorting the data. [2]","The name is not atomic (first name and surname in one field), so it cannot be sorted or searched by surname
+One field holds several values (two lesson times), so a single lesson cannot be searched or sorted; there is also no primary key, so two students with the same name cannot be told apart",Scheme,cs c2 exam 3nf twin-2024-c2-q4
+Suggest measures the music school's database could use to prevent a room being double booked. [3],"Store each room and time slot once, with an availability (Boolean) field
+When a lesson is booked, an update query sets the slot to unavailable
+Only show free slots when booking (or make Room + Date + Time unique so a second booking is rejected)",Scheme,cs c2 exam 3nf twin-2024-c2-q4
+Explain how a many-to-many relationship is represented in a relational database. [2],"It cannot be stored directly, so a link (junction) table is added between the two entities
+The link table holds the primary keys of both tables as foreign keys (together often a composite key), giving two one-to-many relationships",Scheme,cs c2 exam er
+Explain what is meant by database normalisation. [4],"Structuring the tables and fields of a relational database by a set of rules (normal forms)
+to reduce data redundancy (duplicated data)
+and keep data consistent, so an update is made in one place only (no update anomalies)
+1NF atomic values with no repeating groups; 2NF no partial dependencies; 3NF no non-key dependencies",Scheme,cs c2 exam normalisation twin-2017-c2-q7
+"Describe the conditions for a table to be in first, second and third normal form. [3]","1NF: every field holds a single (atomic) value, there are no repeating groups, and there is a primary key
+2NF: in 1NF, and every non-key field depends on the whole primary key (no partial dependency on part of a composite key)
+3NF: in 2NF, and no non-key field depends on another non-key field (no transitive dependency)",Scheme,cs c2 exam normalisation
+"Explain what is meant by data redundancy, data consistency and data independence. [6]","Redundancy: the same data stored more than once
+wastes storage and means a change must be made in several places
+Consistency: every copy of a data item has the same value throughout the database
+lost when duplicated data is updated in one place but not another
+Independence: the data is stored separately from the programs that use it
+so the structure can change without rewriting the programs",Scheme,cs c2 exam theory twin-2023-c2-q3
+Describe the benefits of using a relational database rather than a flat file. [4],"Data is stored once, so there is little duplication (redundancy)
+so data is consistent: no conflicting copies
+Records are easy to edit, add and delete in one place
+Complex queries can combine tables, and access levels can limit what each user sees",Scheme,cs c2 exam theory twin-2022-c2-q4
+"Explain the terms primary key, foreign key and composite key. [3]","Primary key: a field that uniquely identifies each record in a table
+Foreign key: a field in one table that is the primary key of another table, linking them
+Composite key: a primary key made of two or more fields together",Scheme,cs c2 exam keys
+Explain the purpose of a secondary key (index) in a database. [2],"A field other than the primary key that is indexed so records can be searched or sorted by it
+e.g. Surname, so a customer can be found quickly without knowing their ID",Scheme,cs c2 exam keys
+Explain what is meant by referential integrity. [2],"Every foreign key value must match an existing primary key in the linked table
+so a record cannot refer to one that does not exist, e.g. a lesson for a deleted student (the DBMS blocks or cascades the delete)",Scheme,cs c2 exam keys
+"Describe the difference between validation and verification, giving an example of each. [4]","Validation: an automatic check by the computer that data is sensible and follows rules
+e.g. a range check that an age is between 11 and 19
+Verification: a check that data has been copied or entered correctly (matches the original)
+e.g. double entry of a password, or a visual check against the source document",Scheme,cs c2 exam validation
+Describe three validation checks that could be used when entering a booking for the music school. [6],"Presence check: a required field is not left empty
+e.g. StudentID must be entered
+Range check: the value is between set limits
+e.g. lesson length between 15 and 60 minutes
+Format check: the data matches a pattern (or type, length or lookup check)
+e.g. the date is in DD/MM/YYYY form",Scheme,cs c2 exam validation
+Describe the roles of a database management system (DBMS) and its data dictionary. [4],"DBMS: software that creates, stores, updates and retrieves the data, hiding how it is stored
+It controls access (user views and passwords), concurrent use, security and backup
+Data dictionary: data about the data (metadata)
+holds each table and field's name, type, size, validation rules and relationships",Scheme,cs c2 exam dbms
+Explain why a DBMS gives different user views of the same database. [2],"Each user sees only the data they need, e.g. a receptionist sees bookings but not staff pay
+This keeps sensitive data private and stops unauthorised changes",Scheme,cs c2 exam dbms
+Describe what is meant by Big Data. [3],"Volume: data sets too large to store or process with a normal database
+Velocity: the data arrives very fast, often in real time
+Variety: many kinds of data, much of it unstructured (text, images, sensor readings)",Scheme,cs c2 exam big-data
+A supermarket chain uses predictive analytics on its loyalty card data. Explain what predictive analytics is. [4],"Analysing large amounts of historical data (e.g. what customers bought)
+using statistical algorithms and machine learning
+to find the likelihood of future outcomes, e.g. which products a customer will buy next
+results are shown as visualisations to support decisions, after the data has been cleaned",Scheme,cs c2 exam big-data twin-2023-c2-q2
+Identify two sources of unstructured data the supermarket could use. [2],"Social media comments and reviews
+Sensor or camera data from stores (or customer emails, online surveys)",Scheme,cs c2 exam big-data twin-2023-c2-q2
+Describe data warehousing and data mining. [4],"Data warehouse: a large store of data gathered from many sources (e.g. every branch)
+cleaned, kept over time and used for analysis, not day-to-day transactions
+Data mining: searching large data sets to find hidden patterns and relationships
+e.g. products often bought together, used for offers and stock planning",Scheme,cs c2 exam big-data
+"Describe distributed processing, using an example to illustrate your answer. [6]","A task is shared between several computers in different locations
+each has its own processor, data and programs, and they share data across a network as needed
+Example: a supermarket chain where each branch runs its own stock and sales system
+branches are linked by a WAN to head office
+each branch processes its own sales locally, so it keeps working if the link fails
+head office combines the data for reports, spreading the work and avoiding a single point of failure",Scheme,cs c2 exam distributed twin-2024-c2-q7
+"Describe the terms master file and transaction file, and give an example of how these files are used. [6]","Master file: holds the main, fairly permanent data
+usually stored in key order, e.g. each library member's details and loans
+Transaction file: holds the changes (transactions) for a period
+in the order they happened, e.g. the day's book loans and returns
+The transaction file is sorted into the same key order
+then used to update the master file in a batch, creating a new master file",Scheme,cs c2 exam file-organisation twin-2017-c2-q8
+Describe three methods of file access. [6],"Sequential: records stored in key order
+read one after another from the start until the record is found
+Direct (random): a record's address is worked out from its key (hashing)
+so it can be read straight away, without reading others
+Indexed sequential: records stored in key order with an index
+the index gives the address of a block of records, so access can be direct or sequential",Scheme,cs c2 exam file-organisation twin-2022-c2-q3
+Describe indexed sequential file organisation and its advantage over a sequential file. [3],"Records are stored in key order
+An index holds keys and the disk address of each block of records
+A record can be found through the index without reading all earlier records, so access is faster (and the file can still be read in order)",Scheme,cs c2 exam file-organisation twin-2017-c2-q9
+Compare fixed length and variable length records. [4],"Fixed length: every record and field has the same size
+the position of any record can be calculated, so it is fast to access and update in place, but space is wasted on short data
+Variable length: each record uses only the space it needs
+saves storage, but records must be read in order (separators needed) and are harder to update",Scheme,cs c2 exam file-organisation twin-2024-c2-q8
+Explain why a file of fixed length records is faster to search and update than one of variable length records. [4],"The position of a record = record length × (record number − 1), so it can be jumped to directly
+and a binary search can be used on a sorted file
+Variable length records must be read one by one from the start (a linear search)
+A fixed length record can be overwritten in place; a longer variable record may need the file rewritten",Scheme,cs c2 exam file-organisation twin-2019-c2-q8
+"Describe direct (random) access files in terms of hashing algorithms, overflow areas and the need for files to be reorganised. [6]","A hashing algorithm turns the record key into the address where the record is stored
+so any record is read directly in about the same time
+Two keys can hash to the same address (a collision)
+the second record goes in an overflow area (or the next free space)
+As the overflow area fills, searching it gets slower
+so the file is reorganised from time to time: a larger file or a new hash function, and records re-stored",Scheme,cs c2 exam file-organisation hashing twin-2017-c2-q9
+Describe how a sequential master file is updated from a transaction file. [4],"The transaction file is sorted into the same key order as the master file
+Records are read from both files in turn and their keys compared
+Unmatched master records are copied to a new master file; matching ones are changed, deleted (not copied) or new records inserted in order
+A new master file is produced; the old master and the transaction file are kept as a backup",Scheme,cs c2 exam file-organisation update
+Explain the difference between a serial file and a sequential file. [2],"Serial: records are stored in the order they were added (no order by key)
+Sequential: records are stored in order of a key field",Scheme,cs c2 exam file-organisation
+Describe the grandfather-father-son method of backing up master files. [3],"Each batch update creates a new master file (son) from the old master (father) and the transactions
+The last three generations of master files are kept, with their transaction files
+If the son is lost or corrupted, it can be rebuilt by running the father with its transaction file again",Scheme,cs c2 exam backup
+Explain the purpose of a transaction log in a database system. [2],"A record of every change made to the database, with the time and user
+so after a failure the database can be restored from a backup and the logged changes reapplied (and changes audited)",Scheme,cs c2 exam backup
+Explain the difference between archiving and backing up data. [2],"Backup: a copy of current data kept so it can be restored if the original is lost or damaged
+Archive: old data no longer in use is moved out of the live system to long-term storage, freeing space while keeping it for future reference",Scheme,cs c2 exam backup
+Explain the purpose of a multi-level index for a large file. [2],"The index itself becomes too large to search quickly, so an index of the index is made
+The top level points to a block of the lower index, which points to the data, so far fewer entries are searched",Scheme,cs c2 exam file-organisation
+"CREATE TABLE WALK (WalkNo INT {{c1::NOT NULL PRIMARY KEY}}, WalkDate {{c2::DATE}}, Fee {{c3::NUMERIC(5,2)}}, WalkerID {{c4::CHAR(2)}});","Four marks: the CREATE TABLE construct, PRIMARY KEY, NOT NULL on the key, NUMERIC(x,2) for money. ""All the data is required"" means NOT NULL on every field.",Cloze,cs c2 method sql
+SELECT DogName FROM WALK WHERE WalkerID = {{c1::(SELECT WalkerID FROM WALKER WHERE Surname = 'Shah')}};,The nested SELECT finds the key in the other table. A JOIN gets the same marks.,Cloze,cs c2 method sql nested
+SELECT WALK.DogName FROM WALK {{c1::INNER JOIN WALKER}} {{c2::ON WALK.WalkerID = WALKER.WalkerID}} WHERE WALKER.Surname = 'Shah';,Join on the foreign key = primary key.,Cloze,cs c2 method sql join
+"{{c1::INSERT INTO}} WALKER (WalkerID, Surname) {{c2::VALUES}} ('TB', 'Brook'); {{c3::UPDATE}} WALK {{c4::SET}} Fee = 14.50 WHERE WalkNo = 58; {{c5::DELETE FROM}} WALK WHERE WalkNo = 61;","Text and dates go in quotes, numbers do not. Never forget the WHERE on UPDATE and DELETE.",Cloze,cs c2 method sql
+"In a 3NF design, write tables as NAME (Key [P], Field, OtherKey [F]): primary keys are marked {{c1::[P]}}, foreign keys {{c2::[F]}}, and the foreign key goes in the table on the {{c3::many}} side.","Marks: one for the primary keys, one for each foreign key.",Cloze,cs c2 method 3nf
+ER diagrams: one-to-many is drawn with the {{c1::crow's foot on the many end}}; a many-to-many is replaced by a {{c2::link entity}}.,One mark per correct relationship.,Cloze,cs c2 method er
+Essay plan: discuss the benefits and issues for a supermarket chain of using Big Data and predictive analytics. [9]<br><i>Recall the plan: tick each point you remembered.</i>,"Big Data: volume, velocity and variety, e.g. loyalty cards, online orders, social media
+Predictive analytics: statistics and machine learning on past data to predict demand and buying
+Benefit: personalised offers increase sales and loyalty
+Benefit: better stock control, less waste and fewer empty shelves
+Benefit: plan staffing and new stores from trends
+Issue: privacy and the Data Protection Act; customers must consent
+Issue: cost of storage, processing (data warehouse, distributed systems) and skilled staff
+Issue: unstructured, inaccurate data must be cleaned; predictions are probabilities, not certainties
+Conclusion: benefits outweigh issues if data is secure, legal and used carefully",Scheme,cs c2 essay big-data
