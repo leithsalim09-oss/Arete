@@ -47,6 +47,17 @@
     return out;
   }
 
+  // Bicen Maths, Y13 Pure, chapters 8, 9.7 and 11.8a. The bank puts parametric areas in 1.3.2.
+  // Lesson IDs cross-checked with Westie’s Workshop A2 Pure sections 8E, 9G, 9H and 11H.
+  const parametric = 'PLiZhe6CF4X6agDlmiCVVczUC5Qgwm6lfr';
+  A.mathsLessons = [
+    { topic: 'm-1-3-2-parametric-equations', title: 'Parametric equations', list: parametric },
+    { topic: 'm-1-3-2-parametric-equations', title: 'Parametric integration', sub: 'Area under parametric curves', video: 'lW55do5piCs', list: parametric },
+    { topic: 'm-1-3-3-parametric-modelling', title: 'Parametric modelling', video: 'AlgSF10MtiM', list: parametric },
+    { topic: 'm-1-7-4-implicit-and-parametric', title: 'Parametric differentiation', video: 'A2F1WLg8vrU', list: parametric },
+    { topic: 'm-1-7-4-implicit-and-parametric', title: 'Implicit differentiation', video: '14DIiu3QA6o' }
+  ];
+
   const maths = mk('m', [
     ['Proof', ['1.1.0 Methods of proof']],
     ['Algebra and functions', ['1.2.0 Indices', '1.2.1 Surds', '1.2.2 Quadratics', '1.2.3 Simultaneous equations', '1.2.4 Inequalities', '1.2.5 Polynomials', '1.2.6 Graphs of functions', '1.2.7 Composite and inverse functions', '1.2.8 Transformations', '1.2.9 Partial fractions', '1.2.10 Functions in modelling']],

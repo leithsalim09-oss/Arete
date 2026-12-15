@@ -249,6 +249,7 @@ difficulty must be one of: easy, standard, hard, exam, stretch. Write maths as p
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn sm" type="submit">Add these questions</button><label class="btn ghost sm" style="cursor:pointer">Or choose a .json file<input type="file" accept=".json,application/json,text/plain" data-act="qFile" style="display:none"></label></div></form><div id="importOut" class="note"></div></section>
         <section class="panel"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px"><h2 class="label">${esc(s0.name)} questions</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${counts}</div></div>
           <label class="f" style="max-width:420px">Show topic<select data-act="qTopic" data-s="${sid}"><option value="">All topics</option>${A.topicOptions(sid, tid)}</select></label>
+          ${A.lessonLinks(tid)}
           ${list || '<p class="note">No questions here yet.</p>'}${all.length > 80 ? `<p class="note">Showing 80 of ${all.length}. Pick a topic to narrow it down.</p>` : ''}
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><button class="btn ghost sm" data-act="qExport">Export the whole bank</button></div></section>`;
     }

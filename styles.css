@@ -427,9 +427,16 @@ tr.drow { cursor: pointer; } tr.drow:hover td { background: rgba(255, 255, 255, 
 .gbar .bar { height: 6px; }
 .gbar .bar > i[data-g="S"], .gbar .bar > i[data-g="A*"] { background: #9b59ff; } .gbar .bar > i[data-g="A"] { background: #e8b800; }
 .gbar .bar > i[data-g="B"] { background: #2fbf6c; } .gbar .bar > i[data-g="C"] { background: #2aa6d0; } .gbar .bar > i[data-g="D"], .gbar .bar > i[data-g="E"] { background: #8a909a; }
-details.trow > summary { list-style: none; cursor: pointer; }
+.lesson-links { display: grid; gap: 8px; }
+.lesson-links > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; color: var(--soft); font-size: 15px; }
+.lesson-links > div > span { flex: 1 1 100px; }
+.lesson-links a { gap: 8px; }
+.lesson-links a svg { color: var(--accent); }
+.lesson-links .picked a { border-color: var(--accent); color: var(--accent); }
+.pch .lesson-links { padding-bottom: 12px; }
+details.trow > summary { list-style: none; cursor: pointer; position: relative; padding-right: 28px; }
 details.trow > summary::-webkit-details-marker { display: none; }
-details.trow .chev { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; transition: transform 0.15s; }
+details.trow .chev { position: absolute; right: 2px; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; transition: transform 0.15s; }
 details.trow[open] .chev { transform: rotate(-135deg); margin-top: 6px; }
 .tdet { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 16px 4px; }
 .sbar { display: flex; align-items: center; gap: 10px; font-size: 14px; }
