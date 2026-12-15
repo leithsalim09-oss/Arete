@@ -32,3 +32,7 @@ After a successful upload, ask a connected tutor to use `read_notes` with the ex
 The connector's `add_note` queues a lesson in the inbox. The app must sync, import the lesson, then upload it before another tutor sees it. Without connector access use the Markdown export and paste new lessons into Add memory. Areté cannot automatically read chats. The authorisation of a connector is independent of the filters here.
 
 Run `node tools/checks/memory.mjs` from the root on Node 24 to test with a disposable sync row and the repository's connector handler. With a disposable browser save, verify a long lesson, superseded copy, exclusion of another subject, opt-out, reload, clipboard and download.
+
+## Exam knowledge from the repo
+
+`brain-knowledge.json` carries the replication guides, every paper breakdown in docs/papers, docs/sources.md and a few Areté docs as Brain notes, plus a hub note per subject (`Maths exam knowledge (start here)` and so on, tagged `#core #maths`, `#core #cs`, `#core #econ`) and a `Claude knowledge index`. After changing any of those docs, run `node tools/brain-knowledge/build.mjs` from the root and bump the service worker. Each device adds new notes after its first sync of the session (or when Brain opens without sync) and refreshes notes it wrote earlier. A note edited in Brain is never overwritten.

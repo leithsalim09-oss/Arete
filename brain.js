@@ -185,7 +185,35 @@
       '<p class="note" style="margin:0">' + list.length + ' notes, ' + edges.length + ' links. Hover a note to light up what it connects to. Tap one to open it.</p>';
   };
 
+  /* ---------- exam knowledge from the repo ----------
+     brain-knowledge.json (built by tools/brain-knowledge/build.mjs from docs/) holds the replication guides and paper
+     breakdowns as notes. Each new version adds missing notes and refreshes the ones it wrote before, unless they were
+     edited here since. A note with the same title written by hand is only replaced if it is an older copy of the same
+     repo file. With sync on it waits for this session's first sync, so two devices never add the notes twice. */
+  const sum = (s) => { let h = 5381; s = String(s || ''); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  let knowBusy = false;
+  A.brainKnowledge = async () => {
+    if (knowBusy || (A.sync && A.sync.signedIn && A.sync.signedIn() && !A.sync.syncedThisRun)) return;
+    knowBusy = true;
+    try {
+      const r = await fetch('brain-knowledge.json', { cache: 'no-cache' }); if (!r.ok) return;
+      const pack = await r.json(); if (!pack || !Array.isArray(pack.notes) || pack.v === A.state.brainKnowV) return;
+      const sums = A.state.brainKnowSums = A.state.brainKnowSums || {}, now = Date.now();
+      let added = 0, refreshed = 0;
+      pack.notes.forEach((k) => {
+        const n = byTitle(k.title), head = (k.body.match(/^# .+$/m) || [''])[0];
+        if (!n) { create(k.title, k.body); added++; }
+        else if (n.body !== k.body && (sums[k.title] === sum(n.body) || (!sums[k.title] && head && n.body.indexOf(head) >= 0))) { n.body = k.body; n.updated = now; refreshed++; }
+        else if (n.body !== k.body) return; // edited by hand: leave it alone
+        sums[k.title] = sum(k.body);
+      });
+      A.state.brainKnowV = pack.v; A.save();
+      if (added || refreshed) A.toast('Brain: ' + [added ? added + ' knowledge notes added' : '', refreshed ? refreshed + ' updated' : ''].filter(Boolean).join(', '));
+    } catch (e) { /* offline or no file: try again next time */ } finally { knowBusy = false; }
+  };
+
   A.prepareNotes = () => {
+      setTimeout(A.brainKnowledge, 0);
       // an empty Brain gets the starter notes back once, and older Brains get the newer notes added once
       if (!notes().length && !A.state.brainSeeded) { SEEDS.forEach((x) => create(x[0], x[1])); A.state.brainSeeded = true; A.state.brainSeedV = 3; A.save(); }
       if ((A.state.brainSeedV || 0) < 3) {
