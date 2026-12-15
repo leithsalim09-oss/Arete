@@ -1,0 +1,75 @@
+// Builds brain-knowledge.json: the repo's exam knowledge (replication guides, paper breakdowns, sources)
+// as Brain notes, plus one hub note per subject. brain.js adds or refreshes these notes once per version,
+// so every Claude or ChatGPT chat that reads the Brain sees the same knowledge as the repo.
+// Run from the repo root after changing any file listed below: node tools/brain-knowledge/build.mjs
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const MATHS = '#reference #edexcel', CS = '#reference #cs #eduqas', ECON = '#reference #econ #aqa', APP = '#reference #arete';
+const P = 'docs/papers/';
+// [repo file, Brain title, tag line, one-line summary for the hub]
+const FILES = {
+  maths: [
+    ['docs/edexcel-replication.md', 'Edexcel replication guide', MATHS, 'Master guide: paper structure, command words, mark scheme conventions, AO table, rank bands, checklist. Read first.'],
+    ['docs/exam-style.md', 'Edexcel exam style for Maths questions', MATHS, 'How a real 9MA0 question is worded and laid out.'],
+    ['docs/exam-style-papers.md', 'Edexcel pure papers: style notes', MATHS, 'Style notes taken from the real pure papers.'],
+    ['docs/mark-schemes.md', 'Maths mark scheme standard', MATHS, 'How every M1, dM1, A1 and B1 row must be written.'],
+    [P + '2018-p1.md', 'Edexcel 2018 Paper 1', MATHS, 'June 2018 Paper 1, question by question.'],
+    [P + '2022-p1.md', 'Edexcel 2022 Paper 1', MATHS, 'June 2022 Paper 1, question by question.'],
+    [P + '2023-p1.md', 'Edexcel 2023 Paper 1', MATHS, 'June 2023 Paper 1, with the real mark scheme.'],
+    [P + '2023-p2.md', 'Edexcel 2023 Paper 2', MATHS, 'June 2023 Paper 2, with the real mark scheme.'],
+    [P + '2024-p2.md', 'Edexcel 2024 Paper 2', MATHS, 'June 2024 Paper 2, with the real mark scheme.'],
+    [P + '2025-p1.md', 'Edexcel 2025 Paper 1', MATHS, 'June 2025 Paper 1, question by question.'],
+    [P + '2025-p2.md', 'Edexcel 2025 Paper 2', MATHS, 'June 2025 Paper 2, with the real mark scheme.'],
+    [P + '2026-p1.md', 'Edexcel 2026 Paper 1', MATHS, 'June 2026 Paper 1: topics and difficulty (no PDF yet).'],
+    [P + 'madasmaths-mp1.md', 'MadasMaths MP1 practice papers', MATHS, 'IYGB MP1 papers A, B, E, H, J and R.'],
+    [P + 'school-oct-2026.md', 'School Maths test October 2026', MATHS, 'Leith\'s school Year 2 test, October 2026.'],
+    [P + 'school-nov-2026.md', 'School Maths test November 2026', MATHS, 'Leith\'s school Year 2 test, November 2026.'],
+    ['docs/dec-assessment-2026.md', 'School Maths assessment 10 December 2026', MATHS, 'The 10 Dec 2026 school assessment: question shapes.'],
+  ],
+  cs: [
+    ['docs/cs-replication.md', 'Eduqas CS Component 1 replication guide', CS, 'Master guide for Component 1 (programming and system development). Read first.'],
+    ['docs/cs-c2-replication.md', 'Eduqas CS Component 2 replication guide', CS, 'Master guide for Component 2 (the February 2027 mock paper). Read first.'],
+    ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'].map((y) => [P + 'cs/' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 1', CS, 'Component 1 paper, question by question.']),
+    ...['2017', '2019', '2022', '2023', '2024'].map((y) => [P + 'cs/c2-' + y + '.md', 'Eduqas CS June ' + y + ' Component 2', CS, 'Component 2 paper with the real mark scheme.']),
+  ],
+  econ: [
+    ['docs/econ-replication.md', 'AQA Economics replication guide', ECON, 'Master guide: paper formats, command words, level grids, topic frequency, MCQ design. Read first.'],
+    ...[['p1-2018', 'June 2018 Paper 1'], ['p1-2019', 'June 2019 Paper 1'], ['p1-2021-nov', 'November 2021 Paper 1'], ['p1-2022', 'June 2022 Paper 1'], ['p1-2023', 'June 2023 Paper 1'], ['p1-2024', 'June 2024 Paper 1'],
+      ['p2-2019', 'June 2019 Paper 2'], ['p2-2021-nov', 'November 2021 Paper 2'], ['p2-2022', 'June 2022 Paper 2'], ['p2-2023', 'June 2023 Paper 2'], ['p2-2024', 'June 2024 Paper 2'], ['p2-2025', 'June 2025 Paper 2'],
+      ['p3-2021-nov', 'November 2021 Paper 3'], ['p3-2022', 'June 2022 Paper 3'], ['p3-2023', 'June 2023 Paper 3'], ['p3-2025', 'June 2025 Paper 3']]
+      .map(([f, t]) => [P + 'econ/' + f + '.md', 'AQA Economics ' + t, ECON, t.replace(/.*Paper 1/, 'Markets and market failure').replace(/.*Paper 2/, 'National and international economy').replace(/.*Paper 3/, 'Economic principles and issues') + ', question by question.']),
+  ],
+  app: [
+    ['docs/sources.md', 'Sources: every resource and what is missing', APP, 'Every paper and resource Leith has sent, where its breakdown lives, and what is still missing.'],
+    ['docs/topic-grades.md', 'Areté topic grades and ranks', APP, 'How topic grades E to S, ranks and decay work.'],
+    ['docs/question-styles.md', 'Areté skill and exam style questions', APP, 'Skill drills versus exam style questions and the rating-based mix.'],
+    ['docs/test-area.md', 'Areté Test area and mocks', APP, 'The Test area, the February 2027 mocks and their topics.'],
+  ],
+};
+
+const HUBS = {
+  maths: ['Maths exam knowledge (start here)', '#core #maths', 'Maths: Edexcel A level 9MA0. Target A*. February mock Wed 10 Feb 2027 (Pure, Paper 1 style, 100 marks). Real exams from May 2027.'],
+  cs: ['Computer Science exam knowledge (start here)', '#core #cs', 'Computer Science: Eduqas A level (A500U10-1 Component 1, A500U20-1 Component 2). Target A*. February mock Thu 11 Feb 2027 is Component 2.'],
+  econ: ['Economics exam knowledge (start here)', '#core #econ', 'Economics: AQA A level 7136 (Papers 1, 2 and 3). Target A*. February mock Tue 9 Feb 2027.'],
+};
+const APP_HUB = 'Claude knowledge index';
+
+const notes = [];
+const read = (f) => readFileSync(f, 'utf8').replace(/\r\n/g, '\n').trim();
+for (const [subject, list] of Object.entries(FILES)) {
+  for (const [file, title, tags] of list) {
+    const hub = subject === 'app' ? APP_HUB : HUBS[subject][0];
+    notes.push({ title, body: tags + '\n\nFrom `' + file + '` in the Areté repo. Areté refreshes this note when the repo changes, so add corrections to the repo file or a new note, not here. Back to [[' + hub + ']].\n\n' + read(file) + '\n' });
+  }
+}
+const listOf = (list) => list.map(([, title, , what]) => '- [[' + title + ']]: ' + what).join('\n');
+const howTo = 'Every note below is in the Brain. With the Areté connector, call read_notes with the exact title. Read the guide before writing or marking questions, and the paper notes for the real questions you are twinning. Name the real question in "source" (for example "2022 P1 Q8", "2023 C2 Q8" or "AQA 2023 P1 Q07"). Leith wants a 99% replica of the real board style. If a resource is missing, ask him for it instead of guessing.';
+for (const [subject, [title, tags, intro]] of Object.entries(HUBS)) {
+  notes.push({ title, body: tags + '\n\n# ' + title + '\n\n' + intro + '\n\n' + howTo + '\n\n## Notes\n' + listOf(FILES[subject]) + '\n\nMore: [[' + APP_HUB + ']].\n' });
+}
+notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Claude has gathered about Leith\'s three exams, built from the Areté repo. Start with the subject hub.\n\n- [[' + HUBS.maths[0] + ']]\n- [[' + HUBS.cs[0] + ']]\n- [[' + HUBS.econ[0] + ']]\n\n## Areté and resources\n' + listOf(FILES.app) + '\n' });
+
+const v = createHash('sha256').update(JSON.stringify(notes)).digest('hex').slice(0, 12);
+writeFileSync('brain-knowledge.json', JSON.stringify({ v, notes }) + '\n');
+console.log('brain-knowledge.json: ' + notes.length + ' notes, version ' + v + ', ' + Math.round(JSON.stringify(notes).length / 1024) + ' KB');
