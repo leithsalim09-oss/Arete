@@ -2,7 +2,7 @@
    Season 1 starts on Wednesday 9 December 2026 (Leith reset it that day, so earlier points no longer count; it first
    began on 30 November). Each round runs Monday to Sunday, and round 1 is the short week from Wed 9 to Sun 13 December. Points come from sprints (mock papers
    booked before each school test, sprints.js), Qualifying (a ranked weekend scores pole points) and, once built,
-   Grand Prix results (the school tests). Study hours score nothing since 8 Dec 2026.
+   Grand Prix results (the school tests, races.js). Study hours score nothing since 8 Dec 2026.
    Rival results are worked out from seeds, so the standings never need storing and never change after a round closes. */
 (function () {
   const A = window.A;
@@ -35,11 +35,11 @@
   // one round: sprint points, Grand Prix points (school test results, not built yet) and quali points for all 22 cars.
   // Since 8 Dec 2026 study hours score nothing: only sprints, Qualifying and races do.
   S.roundTable = (n, partial) => {
-    const w = S.window(n), sp = A.sprint ? A.sprint.pointsIn(w[0], w[1]) : {};
+    const w = S.window(n), sp = A.sprint ? A.sprint.pointsIn(w[0], w[1]) : {}, gp = A.gp ? A.gp.pointsIn(w[0], w[1]) : {};
     const cars = A.DRIVERS.map((d) => ({ id: d.id, name: d.name, team: d.team, base: avgRating(d) + gauss(rngOf('q' + d.id + n)) * (11 - d.cons) * 18 }));
     cars.push({ id: 'ghost', name: 'You, last month', team: 'arete', base: 0 });
     cars.push({ id: 'you', name: 'You', team: 'arete', base: 0 });
-    cars.forEach((c) => { c.sprint = sp[c.id] || 0; c.gp = 0; c.race = c.sprint + c.gp; });
+    cars.forEach((c) => { c.sprint = sp[c.id] || 0; c.gp = gp[c.id] || 0; c.race = c.sprint + c.gp; });
     // qualifying: your best ranked weekend in the round, and a simulated order for the rivals
     const you = bestRanked(n), gh = bestRanked(n, 28 * 86400000), ais = cars.filter((c) => c.id !== 'you' && c.id !== 'ghost').sort((a, b) => b.base - a.base);
     let k = 0;
@@ -52,6 +52,7 @@
     const tot = {}, mk = (c) => (tot[c.id] = tot[c.id] || { id: c.id, name: c.name, team: c.team, sprint: 0, gp: 0, race: 0, quali: 0, total: 0 });
     for (let n = 1; n <= S.closed(); n++) S.roundTable(n, false).forEach((c) => { const t = mk(c); t.sprint += c.sprint; t.gp += c.gp; t.race += c.race; t.quali += c.quali; t.total += c.total; });
     if (S.begun() && A.sprint) { const w = S.window(S.round()), sp = A.sprint.pointsIn(w[0], w[1]); Object.keys(sp).forEach((id) => { const t = tot[id] || mk({ id, name: id === 'you' ? 'You' : id === 'ghost' ? 'You, last month' : (A.driverById(id) || {}).name, team: id === 'you' || id === 'ghost' ? 'arete' : (A.driverById(id) || {}).team }); t.sprint += sp[id]; t.race += sp[id]; t.total += sp[id]; }); }
+    if (S.begun() && A.gp) { const w = S.window(S.round()), gp = A.gp.pointsIn(w[0], w[1]); Object.keys(gp).forEach((id) => { const t = tot[id] || mk({ id, name: id === 'you' ? 'You' : (A.driverById(id) || {}).name, team: id === 'you' ? 'arete' : (A.driverById(id) || {}).team }); t.gp += gp[id]; t.race += gp[id]; t.total += gp[id]; }); }
     A.DRIVERS.forEach((d) => mk({ id: d.id, name: d.name, team: d.team })); mk({ id: 'ghost', name: 'You, last month', team: 'arete' }); mk({ id: 'you', name: 'You', team: 'arete' });
     return Object.keys(tot).map((k) => tot[k]).sort((a, b) => b.total - a.total || b.quali - a.quali || (a.name < b.name ? -1 : 1));
   };
@@ -95,8 +96,8 @@
     const sprints = begun && A.sprint ? A.sprint.roundHtml(n) : '';
     return `<div class="dcol"><div class="panel">${begun ? '' : `<div class="dstart"><span class="label" style="color:var(--accent)">Season 1</span><div class="h3">Lights out ${esc(fmtDay(START))}</div><p class="note" style="margin:0">Round 1 runs ${esc(S.label(1))}.</p></div>`}
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">Driver championship</span><span class="mono muted" style="font-size:12px">${S.closed() ? 'AFTER ' + S.closed() + (S.closed() === 1 ? ' ROUND' : ' ROUNDS') : 'BEFORE ROUND 1'}</span></div>
-      <p class="note" style="margin:0"><b style="color:var(--text);font-weight:500">Sprints:</b> the mock papers booked on the Pit wall before each school test. The top eight score 8, 7, 6, 5, 4, 3, 2 and 1. <b style="color:var(--text);font-weight:500">Qualifying:</b> your best ranked weekend of the round scores 10 for pole down to 1 for P10. <b style="color:var(--text);font-weight:500">Grand Prix:</b> the school tests themselves (entering your mark is coming next). Race sims and study time score no points.</p>
-      <table class="dtab championship"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Sprint</th><th class="r">GP</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${sprints}</div>`;
+      <p class="note" style="margin:0"><b style="color:var(--text);font-weight:500">Sprints:</b> the mock papers booked on the Pit wall before each school test. The top eight score 8, 7, 6, 5, 4, 3, 2 and 1. <b style="color:var(--text);font-weight:500">Qualifying:</b> your best ranked weekend of the round scores 10 for pole down to 1 for P10. <b style="color:var(--text);font-weight:500">Grand Prix:</b> the school tests themselves. The top ten score 50, 36, 30, 24, 20, 16, 12, 8, 4 and 2. Race sims and study time score no points.</p>
+      <table class="dtab championship"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Quali</th><th class="r">Sprint</th><th class="r">GP</th><th class="r">Total</th><th class="r">Gap</th></tr></thead><tbody>${rows}</tbody></table></div>${A.gp ? A.gp.listHtml() : ''}${sprints}</div>`;
   };
   const power = () => {
     const u = ui(), k = u.sub, ids = A.DRIVERS.map((d) => d.id).concat(['you', 'ghost']);

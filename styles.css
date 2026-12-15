@@ -559,3 +559,6 @@ a.cal-ev:hover span { color: var(--glow2); }
 @media (max-width: 700px) {
   .q-maths .katex { display: inline-block; max-width: 100%; vertical-align: middle; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 0.18em 0; font-size: 1.04em; }
 }
+
+/* Grand Prix classification (races.js): on a phone, drop the percent column and the team line */
+@media (max-width: 600px) { table.gp-tab .gp-pct, table.gp-tab .who small { display: none; } table.gp-tab td { padding-right: 8px; } }
