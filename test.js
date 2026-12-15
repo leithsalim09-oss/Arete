@@ -75,9 +75,11 @@
   const shapeCards = (g) => SHAPES.map((sh) => {
     const qs = pool(sh), m = marksOf(qs), unseen = qs.filter((x) => !x.paperAt).length, hist = doneShape(sh.id), last = hist.slice(0, 5).reverse();
     const avg = hist.length ? Math.round(hist.slice(0, 5).reduce((a, p) => a + pcOf(p), 0) / Math.min(5, hist.length)) : null;
-    const t = A.topicGrade && shapeTopics(sh)[0] ? A.topicGrade(shapeTopics(sh)[0]) : null;
+    const topicId = shapeTopics(sh)[0], t = topicId ? A.topicGrade(topicId) : null;
+    const lesson = sh.topic === '1.7.3' ? 'Product rule' : sh.topic === '1.8.4' ? 'Integration by substitution' : sh.name;
     return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${esc(sh.tag)} . ${esc(sh.topic)}</span>${t ? A.rankBadge(t.g, ' title="Topic grade"') : ''}</div>
       <h2 class="h3" style="margin:0">${esc(sh.name)}</h2>
+      ${A.lessonLinks(topicId, lesson, sh.name)}
       <div class="line"><span style="flex:1">In the bank</span><span class="num" style="font-size:16px">${plural(qs.length, 'question')}, ${m} marks</span></div>
       ${RATE[g] ? `<div class="line"><span style="flex:1">Near ${esc(g)} rank</span><span class="num" style="font-size:16px">${plural(qs.filter((x) => near(x, g)).length, 'question')}</span></div>` : ''}
       <div class="line"><span style="flex:1">Not yet sat in a paper</span><span class="num" style="font-size:16px">${unseen}</span></div>
@@ -108,11 +110,11 @@
   const href = (id, tab) => '#/test?exam=' + id + (tab && tab !== 'drills' ? '&tab=' + tab : '');
   A.acts.tTab = (el) => { location.hash = href(el.dataset.e, el.dataset.v); };
 
-  const startDrill = (e, tid, marks) => {
-    const plan = A.paperPlan({ subjectId: e.subjectId, topicIds: [tid], marks, grade: rank() });
+  const startDrill = (e, tid, marks, sub = '') => {
+    const plan = A.paperPlan({ subjectId: e.subjectId, topicIds: [tid], sub, marks, grade: rank() });
     if (!plan.qs.length) { A.toast('No questions for this topic yet'); return; }
     plan.qs.sort((a, b) => A.qRating(a) - A.qRating(b));
-    A.startPaper(plan, { subjectId: e.subjectId, topicIds: [tid], shape: 'drill', grade: 'any' });
+    A.startPaper(plan, { subjectId: e.subjectId, topicIds: [tid], sub, shape: 'drill', grade: 'any' });
   };
   // the mock: one paper over every topic of the exam, its marks and the subject's own pace (papers.js A.PAPER_PACE)
   const startMock = (e) => {
@@ -128,17 +130,37 @@
     const ids = []; plan.qs.forEach((q) => { if (ids.indexOf(q.topicId) < 0) ids.push(q.topicId); });
     A.startPaper(plan, { subjectId: e.subjectId, topicIds: ids, shape: 'mock:' + e.id, grade: rank() });
   };
-  A.acts.tDrillT = (el) => { const e = examById(el.dataset.e); if (e) startDrill(e, el.dataset.t, +el.dataset.m || 20); };
+  A.acts.tDrillT = (el) => { const e = examById(el.dataset.e); if (e) startDrill(e, el.dataset.t, +el.dataset.m || 20, el.dataset.sub); };
   A.acts.tMock2 = (el) => { const e = examById(el.dataset.e); if (e) startMock(e); };
 
+  // Only the Drills view gets the extra shortcut. The actual exam, weighting and grades stay topic-based.
+  const drillRows = (e) => {
+    const list = rows(e), area = A.parametricArea;
+    const parent = list.find(z => z.id === area.topic);
+    if (parent) {
+      const at = list.findIndex(z => codeOf(z.t.topic.name) === '1.8.2');
+      list.splice((at < 0 ? list.indexOf(parent) : at) + 1, 0, {
+        ...parent, sub: area.sub, title: area.title, group: 'Integration', stat: '', pri: false
+      });
+    }
+    return list;
+  };
   const topicCard = (e, z, g) => {
-    const qs = A.paperPool({ subjectId: e.subjectId, topicIds: [z.id] }), m = marksOf(qs), unseen = qs.filter((x) => !x.paperAt).length;
-    const hist = (A.state.papers || []).filter((p) => p.shape === 'drill' && (p.topicIds || [p.topicId]).length === 1 && (p.topicIds || [p.topicId])[0] === z.id).sort((a, b) => b.ts - a.ts), last = hist.slice(0, 3).reverse();
+    const qs = A.paperPool({ subjectId: e.subjectId, topicIds: [z.id], sub: z.sub }), m = marksOf(qs), unseen = qs.filter((x) => !x.paperAt).length;
+    const hist = (A.state.papers || []).filter((p) => p.shape === 'drill' && (!z.sub || p.sub === z.sub) && (p.topicIds || [p.topicId]).length === 1 && (p.topicIds || [p.topicId])[0] === z.id).sort((a, b) => b.ts - a.ts), last = hist.slice(0, 3).reverse();
     const deck = A.fc.deckFor(e.subjectId, z.id), cards = A.fc.topicCards(z.id).length, cn = A.fc.counts(deck), due = cn.new + cn.learn + cn.review;
     const name = z.t.topic.name, p = Math.round(z.ready * 100);
-    const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-m="${n}" ${qs.length ? '' : 'disabled title="No questions for this topic yet"'}>${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
-    return `<article class="panel col" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${z.pri ? 'PRIORITY . ' : ''}${esc(z.t.topic.group || '')}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
-      <h2 class="h3" style="margin:0">${esc(nameOf(name))}</h2>${statLine(z)}
+    const group = z.group || z.t.topic.group || '', title = z.title || nameOf(name);
+    const area = A.parametricArea;
+    const scope = z.sub || (z.id === area.topic ? 'Parametric equations' : '');
+    const lessons = A.lessonLinks(z.id, scope, title);
+    const subs = new Set(qs.map(q => q.subtopic).filter(k => k && (z.sub || k !== area.sub)));
+    const keywords = [title, codeOf(name), group, ...subs].join(' ');
+    const drill = (n, cls) => `<button class="btn sm ${cls}" data-act="tDrillT" data-e="${e.id}" data-t="${z.id}" data-sub="${esc(z.sub)}" data-m="${n}" ${qs.length ? '' : 'disabled title="No questions for this topic yet"'}>${n === 10 ? 'Quick 10 marks' : n + ' marks'}</button>`;
+    return `<article class="panel col" data-keywords="${esc(keywords)}" data-topic="${esc(z.id)}" data-group="${esc(group)}" style="flex:1 1 320px;gap:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label" style="flex:1">${z.pri ? 'PRIORITY . ' : ''}${esc(group)}${codeOf(name) ? ' . ' + esc(codeOf(name)) : ''}</span>${A.gradeRing(z.g)}</div>
+      <h2 class="h3" style="margin:0">${esc(title)}</h2>${statLine(z)}
+      ${z.sub ? `<p class="note" style="margin:0">Focused drill · Shares the grade and deck for ${esc(nameOf(name))}.</p>` : ''}
+      ${lessons}
       <div class="line"><span style="flex:1">Ready for ${esc(tgtOf(e))}</span><span class="num" style="font-size:16px">${p}%</span></div><div class="ready-bar"><span style="width:${p}%"></span></div>
       <div class="line"><span style="flex:1">In the bank</span><span class="num" style="font-size:16px">${qs.length ? plural(qs.length, 'question') + ', ' + m + ' marks' : 'none yet'}</span></div>
       ${qs.length && RATE[g] ? `<div class="line"><span style="flex:1">Near ${esc(g)} rank</span><span class="num" style="font-size:16px">${plural(qs.filter((x) => near(x, g)).length, 'question')}</span></div><div class="line"><span style="flex:1">Not yet sat in a paper</span><span class="num" style="font-size:16px">${unseen}</span></div>` : ''}
@@ -192,26 +214,54 @@
     render(q) {
       const list = exams();
       if (!list.length) return `<section class="panel"><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">No mock yet</h1><p class="note">Add an exam in Telos, then pick its topics on the Countdown page.</p><div><a class="btn" href="#/telos">Telos</a></div></section>`;
-      const e = list.find((x) => x.id === q.exam) || list[0], tab = q.tab === 'mock' ? 'mock' : 'drills', g = rank(), rs = rows(e);
+      const e = list.find((x) => x.id === q.exam) || list.find(x => x.subjectId === q.subject) || list[0];
+      const tab = q.tab === 'mock' ? 'mock' : 'drills', g = rank(), rs = tab === 'drills' ? drillRows(e) : [];
       const tabs = [['drills', 'Drills'], ['mock', 'Mock']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
       return `<section><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in<button class="lock-dot" type="button" aria-label="View entry requirements" data-act="entryGoals">.</button></em></h1></section>
         ${strip(list, e)}
         <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">View</span><div class="seg" role="group" aria-label="View">${tabs}</div><span style="flex:1"></span><span class="label">Rank</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div></div></section>
-        ${tab === 'mock' ? mockPanel(e) : `<label class="topic-filter"><input type="search" placeholder="Find a topic…" aria-label="Find a mock topic" id="mock-find"><span class="mono" aria-live="polite" id="mock-count">${plural(rs.length, 'topic')}</span></label>
+        ${tab === 'mock' ? mockPanel(e) : `<div class="topic-filter">
+          <input type="search" placeholder="Search topic, chapter or code…" aria-label="Find a mock topic" id="mock-find" value="${esc(q.find || '')}">
+          <select id="mock-sort" aria-label="Sort mock topics"><option value="priority">Recommended</option><option value="syllabus">Syllabus order</option></select>
+          <span class="mono" aria-live="polite" id="mock-count"></span></div>
+          <p class="note" id="mock-empty" hidden>No matching drills. Try a chapter or topic code.</p>
           <section class="row mock-grid" style="align-items:stretch">${rs.map((z) => topicCard(e, z, g)).join('') || '<p class="note">No topics picked yet.</p>'}</section>
           ${e.subjectId === 'maths' ? decHtml(g) : ''}`}
         <p class="note" style="margin:0"><a href="#/countdown?id=${e.id}">Change the topics</a></p>`;
     }
   };
-  A.routes.test.mount = () => {
+  A.routes.test.mount = (q) => {
     const input = document.getElementById('mock-find');
     if (!input) return;
-    const tiles = Array.from(document.querySelectorAll('.mock-grid article'));
-    input.oninput = () => {
-      const term = input.value.trim().toLowerCase();
-      for (const tile of tiles) tile.hidden = !tile.querySelector('h2').textContent.toLowerCase().includes(term);
-      document.getElementById('mock-count').textContent = plural(tiles.filter(t => !t.hidden).length, 'topic');
+    const grid = document.querySelector('.mock-grid'), sort = document.getElementById('mock-sort');
+    const clean = str => str.toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim();
+    const tiles = Array.from(grid.querySelectorAll('article'));
+    const keywords = tiles.map(tile => clean(tile.dataset.keywords + ' ' + Array.from(tile.querySelectorAll('[data-lesson]'), l => l.dataset.lesson).join(' ')));
+    const syllabus = A.state.subjects.flatMap(s => s.topics.map(t => t.id));
+    const order = tile => tile.dataset.group === 'Integration' && tile.dataset.topic === A.parametricArea.topic
+      ? syllabus.findIndex(id => id.startsWith('m-1-8-2-')) + 0.5 : syllabus.indexOf(tile.dataset.topic);
+    const arrange = () => {
+      const list = sort.value === 'syllabus' ? tiles.slice().sort((a,b) => order(a) - order(b)) : tiles;
+      grid.append(...list);
     };
+    const filter = () => {
+      const words = clean(input.value).split(' ');
+      tiles.forEach((tile,i) => { tile.hidden = !words.every(word => /^\d+\.\d+\.\d+$/.test(word) ? keywords[i].split(' ').includes(word) : keywords[i].includes(word)); });
+      const count = tiles.filter(t => !t.hidden).length;
+      document.getElementById('mock-count').textContent = plural(count, 'drill');
+      document.getElementById('mock-empty').hidden = !tiles.length || !!count;
+    };
+    const update = () => {
+      const params = new URLSearchParams(location.hash.split('?')[1] || '');
+      if (input.value) params.set('find', input.value); else params.delete('find');
+      if (sort.value === 'syllabus') params.set('order', sort.value); else params.delete('order');
+      const query = params.toString().replace(/\+/g, '%20');
+      history.replaceState(history.state, '', '#/test' + (query ? '?' + query : ''));
+    };
+    input.oninput = () => { filter(); update(); };
+    sort.onchange = () => { arrange(); update(); };
+    if (q.order === 'syllabus') { sort.value = 'syllabus'; arrange(); }
+    filter();
   };
   A.routes.test.nav = 'pitwall';
 })();

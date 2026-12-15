@@ -164,7 +164,13 @@
     if (!x.topics.length) x.topics = [best(s)];
     return x;
   };
-  const remember = () => { try { const x = A.ui.psel; localStorage.setItem(PREF_KEY, JSON.stringify({ subject: x.subject, topics: x.topics, marks: x.marks, grade: x.grade })); } catch (e) { /* blocked */ } };
+  const areaPick = (ids, sub) => ids.length === 1 && ids[0] === A.parametricArea.topic && sub === A.parametricArea.sub;
+  const remember = () => {
+    try {
+      const {subject, topics, marks, grade, sub} = sel();
+      localStorage.setItem(PREF_KEY, JSON.stringify({subject, topics, marks, grade, sub: areaPick(topics, sub) ? sub : ''}));
+    } catch (e) { /* blocked */ }
+  };
   // paper marks in the bank for each topic of a subject
   const marksByTopic = (sid) => { const m = {}; A.paperPool({ subjectId: sid }).forEach((q) => { m[q.topicId] = (m[q.topicId] || 0) + A.qMarks(q); }); return m; };
   // the topic with the most paper marks in the bank
@@ -175,6 +181,14 @@
     if (k === 'subject') { x.subject = v; x.topics = [best(A.subject(v))]; x.sub = ''; x.source = ''; }
     else if (k === 'marks') x.marks = Math.max(5, Math.min(200, parseInt(v, 10) || 50));
     else x[k] = v;
+    remember(); A.render();
+  };
+  // A shortcut under Integration to the existing single-topic bank filter.
+  A.acts.pParametric = () => {
+    const x = sel(), area = A.parametricArea;
+    if (x.subject !== 'maths' || !A.topic(area.topic)) return;
+    x.topics = [area.topic]; x.sub = area.sub; x.source = '';
+    (A.ui.pOpen = A.ui.pOpen || {}).Integration = true;
     remember(); A.render();
   };
   // tap a topic to add it to the paper or take it out
@@ -216,12 +230,15 @@
       const subs = one ? A.subtopicsOf(x.subject, x.topics[0]).map((z) => [z[0], A.paperPool({ subjectId: x.subject, topicId: x.topics[0], sub: z[0] }).length]).filter((z) => z[1]) : [];
       const sources = one ? A.paperSources(x.subject, x.topics[0]) : [];
       const tm = marksByTopic(x.subject), open = A.ui.pOpen || {};
+      const area = A.parametricArea, areaOnly = areaPick(x.topics, x.sub);
+      const pickName = areaOnly ? area.title : A.topicsLabel(x.subject, x.topics);
       const chapters = groupsOf(s).map(([g, ts]) => {
         const inG = ts.filter((t) => x.topics.indexOf(t.id) >= 0).length, gm = ts.reduce((a, t) => a + (tm[t.id] || 0), 0), all = inG === ts.length;
-        return `<details class="pch" ${open[g] || inG ? 'open' : ''}><summary><span style="flex:1">${esc(g)}</span>${inG ? `<span class="tag2 ok">${inG} in</span>` : ''}<span class="mono muted" style="font-size:11px">${gm} marks</span></summary>
+        return `<details class="pch" ${open[g] || inG || (areaOnly && g === 'Integration') ? 'open' : ''}><summary><span style="flex:1">${esc(g)}</span>${inG ? `<span class="tag2 ok">${inG} in</span>` : ''}<span class="mono muted" style="font-size:11px">${gm} marks</span></summary>
           <div class="pch-in"><button class="chip ${all ? 'on' : ''}" data-act="pChapter" data-g="${esc(g)}">${all ? 'Whole chapter is in' : 'Whole chapter'}</button>
           ${ts.map((t) => `<button class="chip ${x.topics.indexOf(t.id) >= 0 ? 'on' : tm[t.id] ? '' : 'un'}" data-act="pTopic" data-g="${esc(g)}" data-v="${t.id}" aria-pressed="${x.topics.indexOf(t.id) >= 0}">${esc(t.name)} <small>${tm[t.id] || 0}</small></button>`).join('')}</div>
-          ${ts.filter(t => x.topics.includes(t.id)).map(t => A.lessonLinks(t.id, one ? x.sub : '')).join('')}</details>`;
+          ${g === 'Integration' && x.subject === 'maths' && A.topic(area.topic) ? `<div class="pch-in"><button class="chip ${areaOnly ? 'on' : ''}" data-act="pParametric" aria-pressed="${areaOnly}">${esc(area.title)} only</button></div>` : ''}
+          ${areaOnly ? (g === 'Integration' ? A.lessonLinks(area.topic, area.sub) : '') : ts.filter(t => x.topics.includes(t.id)).map(t => A.lessonLinks(t.id, one ? x.sub : '')).join('')}</details>`;
       }).join('');
       let status;
       if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No Exam style questions for this pick yet.</b> A paper uses only Exam style questions with a mark scheme, not Skill drills.${(() => { const k = x.topics.reduce((a, id) => a + A.qPool({ subjectId: x.subject, topicId: id, sub: one ? x.sub : '', fmt: 'exam', style: 'skill' }).length, 0); return k ? ' This pick has ' + k + ' Skill ' + (k === 1 ? 'question' : 'questions') + ', which Qualifying serves.' : ''; })()} Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;
@@ -239,12 +256,12 @@
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Grade</span>${seg('grade', [['next', 'Next up'], ['any', 'Any'], ['mine', 'My level']].concat(A.PAPER_GRADES.slice().reverse().map((g) => [g, g])), x.grade)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Length</span>${seg('marks', A.PAPER_SIZES.map((m) => [m, m + ' marks']), x.marks)}<label class="f" style="flex:0 0 120px;margin:0">Custom<input type="number" min="5" max="200" step="5" inputmode="numeric" data-act="pSel" data-k="marks" value="${custom ? x.marks : ''}" placeholder="marks"></label></div>
           <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="label" style="flex:1">Topics. Tap to add or take out</span>${x.topics.length > 1 ? `<button class="btn ghost sm" data-act="pOnly">Just one topic</button>` : ''}</div>
-            <p class="note" style="margin:0">In this paper: <b style="color:var(--text);font-weight:500">${esc(A.topicsLabel(x.subject, x.topics))}</b>.</p>${chapters}</div>
+            <p class="note" style="margin:0">In this paper: <b style="color:var(--text);font-weight:500">${esc(pickName)}</b>.</p>${chapters}</div>
           ${one ? `<div class="fr"><label class="f" style="flex:1 1 220px">Sub-topic<select data-act="pSel" data-k="sub"><option value="">Whole topic</option>${subs.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.sub ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label>
             ${sources.length ? `<label class="f" style="flex:1 1 200px">Source<select data-act="pSel" data-k="source"><option value="">Any source</option>${sources.map((z) => `<option value="${esc(z[0])}" ${z[0] === x.source ? 'selected' : ''}>${esc(z[0])} (${z[1]})</option>`).join('')}</select></label>` : ''}</div>` : ''}
           <p class="note" style="margin:0">${status}</p>${gn ? `<p class="note" style="margin:0">${gn}</p>` : ''}</section>
         <section class="row" style="align-items:stretch"><div class="panel col" style="flex:1 1 320px"><span class="label">This paper</span>
-          <div class="line"><span style="flex:1">${esc(s.name)} (${esc(s.board)})</span><span class="mono muted" style="text-align:right">${esc(A.topicsLabel(x.subject, x.topics))}</span></div>
+          <div class="line"><span style="flex:1">${esc(s.name)} (${esc(s.board)})</span><span class="mono muted" style="text-align:right">${esc(pickName)}</span></div>
           <div class="line"><span style="flex:1">Rank</span>${plan.rank ? A.rankBadge(plan.rank) : '<span class="mono muted">-</span>'}</div>
           <div class="line" style="flex-wrap:wrap"><span style="flex:1">Your grade${x.topics.length > 1 ? 's' : ''}</span><span style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${x.topics.slice(0, 8).map((id) => { const t = A.topicGrade(id); return `<span title="${esc(tName(id))}" style="display:inline-flex;align-items:center;gap:4px">${x.topics.length > 1 ? `<span class="mono muted" style="font-size:11px">${esc(tName(id).split(' ')[0])}</span>` : ''}${t ? A.rankBadge(t.g) : '<span class="mono muted" style="font-size:12px">none yet</span>'}</span>`; }).join('')}</span></div>
           ${one ? `<p class="note" style="margin:0">${esc(A.gradeTip(A.topicGrade(x.topics[0])))}</p>` : ''}
@@ -298,7 +315,7 @@
   /* ---------- the paper itself ---------- */
   const paperHead = (p) => {
     const s = A.subject(p.subjectId);
-    return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${p.sprintId ? 'SPRINT' : pTids(p).length > 1 ? 'MIXED PAPER' : 'TOPIC PAPER'}. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
+    return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${p.sprintId ? 'SPRINT' : pTids(p).length > 1 ? 'MIXED PAPER' : 'TOPIC PAPER'}. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(areaPick(pTids(p), p.sub) ? A.parametricArea.title : A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
       <div class="ppr-meta">${p.rank ? `<span>Rank ${A.rankBadge(p.rank)}</span>` : ''}<span>Total marks <b>${p.marks}</b></span><span>Time allowed <b>${mins(p.limit)} min</b></span><span>Questions <b>${p.ids.length}</b></span></div></div>`;
   };
   const qBlock = (q, n) => {
