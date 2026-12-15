@@ -133,7 +133,7 @@
         const rows = groups[g].map((t) => {
           const s = A.tstate(t.id), e = A.eff(s, now), studied = s.n > 0 || !!s.g, tg = A.topicGrade(t.id, now);
           const meta = studied ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' + s.n + ' QUESTIONS. RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT';
-          const head = `<div style="flex:1 1 240px;min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
+          const head = `<div style="flex:1 1 min(240px, calc(100% - 64px));min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
             ${A.gradeRing(tg)}${studied ? A.gradeBar(tg) : ''}
             ${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
           const lessons = A.lessonLinks(t.id);
