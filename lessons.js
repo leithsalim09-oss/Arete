@@ -86,6 +86,8 @@
   ];
   const macro = 'PLWeicFreBUYDlaLppnRTZpwgBASflf4lU';
   const economics = [
+    ['elasticity', 'Elasticity foundations · demand and supply diagrams', 'PLWeicFreBUYCuNX9eIFvxSXfvqmQZ56GV'],
+    ['the-labour-market', 'Labour market foundations · demand and supply diagrams', 'PLWeicFreBUYCuNX9eIFvxSXfvqmQZ56GV'],
     ['price-determination-in-a-competitive-market', 'Demand and supply diagrams', 'PLWeicFreBUYCuNX9eIFvxSXfvqmQZ56GV'],
     ['perfect-competition-and-monopoly', 'Market structure diagrams', 'PLWeicFreBUYAkFuVvehYzvo6oZnRCcHUc'],
     ['market-structures', 'Market structures · diagrams', 'PLWeicFreBUYAkFuVvehYzvo6oZnRCcHUc'],

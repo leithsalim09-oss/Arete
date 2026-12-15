@@ -250,6 +250,7 @@
       const split = Object.keys(plan.topicsIn).length > 1 ? Object.keys(plan.topicsIn).map((id) => `<div class="line"><span style="flex:1;font-size:14px">${esc(tName(id))}</span><span class="num" style="font-size:14px">${plan.topicsIn[id]}</span></div>`).join('') : '';
       const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 12).map(pastRow).join('');
       return `<section><div class="label">Race Simulator${A.testNext && A.testNext() ? ' &middot; <a href="#/test" style="color:inherit">Mocks</a>' : ''}</div><h1 class="h1" style="margin-top:6px">Pick the topics. <em>Sit a real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">One topic, several, or whole chapters mixed like a real paper. Pick a grade and the paper is built at that level: marks on every question, a time allowance, then the mark scheme. Tick the marks you earned and it is scored, graded and rated. A Race Simulator paper scores no championship points, but it moves your ratings and grades, and the time you spend on it is the only study time the app counts.</p></section>
+        ${A.econPanel()}
         ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.topicsLabel(live.subjectId, pTids(live)))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">Throw it away</button></div></section>` : ''}
         <section class="panel" style="gap:18px">
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
@@ -304,6 +305,7 @@
   };
   // starts a paper from a plan; sprints (sprints.js) pass sprintId, so the result scores against the rivals
   A.startPaper = (plan, f) => {
+    if (A.econInProgress?.()) { location.hash = '#/papers/econ'; return; }
     const now = Date.now(); plan.qs.forEach((q) => { q.paperAt = now; }); A.save();
     A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', shape: f.shape || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '',
       ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: now, end: 0, phase: 'sit', ticks: {} };
@@ -385,6 +387,13 @@
     const qs = qsOf(p), now = Date.now();
     if (!qs.length) { A.ui.paper = null; keep(); location.hash = '#/papers'; return; }
     const res = qs.map((q) => { const g = qGot(p, q), m = A.qMarks(q); return { q, got: g, marks: m, score: g / m }; });
+    const paper = A.scorePaper(p, res, now);
+    A.save(); A.ui.paper = null; keep();
+    location.hash = '#/papers/result?id=' + paper.id;
+  };
+
+  // Shared by self-marked papers and validated tutor results.
+  A.scorePaper = (p, res, now) => {
     const used = Math.max(1000, (p.end || now) - p.start), marks = res.reduce((a, x) => a + x.marks, 0), got = res.reduce((a, x) => a + x.got, 0);
     const byT = {}, order = [];
     res.forEach((x) => { const t = x.q.topicId || p.topicId; if (!byT[t]) { byT[t] = []; order.push(t); } byT[t].push(x); });
@@ -413,8 +422,8 @@
     if (p.sprintId) paper.sprintId = p.sprintId;
     A.state.papers = (A.state.papers || []).concat(paper);
     if (p.sprintId && A.sprint) A.sprint.finish(p.sprintId, paper);
-    A.snapshot(now); A.save(); A.ui.paper = null; keep();
-    location.hash = '#/papers/result?id=' + paper.id;
+    A.snapshot(now);
+    return paper;
   };
 
   /* ---------- the result ---------- */
