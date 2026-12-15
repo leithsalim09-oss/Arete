@@ -1,108 +1,108 @@
 #separator:comma
 Front,Back,Type,Tags
 Describe the function of the Program Counter (PC) in the Von Neumann fetch-execute cycle. [2],"Holds the address of the next instruction to be fetched
-Is incremented once the instruction has been fetched (or loaded with a new address by a jump/branch)",Scheme,cs c2 exam registers
-"Describe the role of three special-purpose CPU registers, other than the Program Counter. [6]<br><i>1 for naming, 1 for the role, for each of three.</i>","Memory Address Register (MAR)
-holds the address of the memory location about to be read from or written to
-Memory Data Register (MDR / MBR)
-holds the data or instruction just fetched from memory, or about to be written to memory
-Current Instruction Register (CIR)
-holds the instruction currently being decoded and executed (or: Accumulator, holds the results of ALU calculations)",Scheme,cs c2 exam registers
+Is incremented once the instruction has been fetched",Scheme,cs c2 exam registers
+"Describe the role of three special-purpose CPU registers, other than the Program Counter. [6]<br><i>1 for naming, 1 for the role, for each of three.</i>","MAR: Memory Address Register
+Holds the address of the memory location to be read from or written to
+MDR: Memory Data Register
+Holds the data or instruction fetched from memory, or to be written to memory
+CIR: Current Instruction Register
+Holds the instruction currently being decoded and executed",Scheme,cs c2 exam registers
 "A CPU has a PC, CIR, MAR, MDR and general purpose registers R, S and T, connected to RAM by a data bus and an address bus. Explain how the control unit will fetch the next program instruction. [2]","The address in the PC is copied to the MAR and sent along the address bus to memory
-The instruction at that address comes back along the data bus into the MDR and is copied to the CIR; the PC is incremented",Scheme,cs c2 exam registers fetch-execute twin-2019-c2-q1
-"Using the same CPU, explain how the control unit will execute an instruction which requires the value in register S to be stored at main memory address 03C4. [3]","The instruction in the CIR is decoded by the control unit
-The value in register S is copied to the MDR, and the address 03C4 is copied to the MAR
-The address is sent on the address bus and the value on the data bus, and a write signal on the control bus stores it at 03C4",Scheme,cs c2 exam registers fetch-execute twin-2019-c2-q1
-Describe the fetch-decode-execute cycle. [4],"Fetch: the address in the PC is copied to the MAR, and the PC is incremented
+The instruction comes back along the data bus to the MDR and is copied to the CIR",Scheme,cs c2 exam registers fetch-execute twin-2019-c2-q1
+"Using the same CPU, explain how the control unit will execute an instruction which requires the value in register S to be stored at main memory address 03C4. [3]","The control unit decodes the instruction in the CIR
+The value in register S is copied to the MDR and the address 03C4 is copied to the MAR
+The address goes on the address bus, the value on the data bus, and a write signal on the control bus stores it at 03C4",Scheme,cs c2 exam registers fetch-execute twin-2019-c2-q1
+Describe the fetch-decode-execute cycle. [4],"Fetch: the address in the PC is copied to the MAR and the PC is incremented
 The instruction at that address is sent along the data bus to the MDR, then copied to the CIR
-Decode: the control unit decodes the instruction in the CIR (into opcode and operand)
-Execute: the instruction is carried out (e.g. the ALU does a calculation and the result goes in the accumulator), then the cycle repeats",Scheme,cs c2 exam fetch-execute
-Describe the purpose of the arithmetic logic unit (ALU) and the control unit (CU). [4],"ALU: carries out arithmetic operations, e.g. addition and subtraction
-ALU: carries out logical operations and comparisons (AND, OR, NOT, compare, shifts)
-CU: decodes instructions and sends control signals to coordinate the other components
+Decode: the control unit decodes the instruction in the CIR
+Execute: the instruction is carried out, then the cycle repeats",Scheme,cs c2 exam fetch-execute
+Describe the purpose of the arithmetic logic unit (ALU) and the control unit (CU). [4],"ALU: carries out arithmetic operations such as addition and subtraction
+ALU: carries out logical operations and comparisons
+CU: decodes instructions and sends control signals to the other components
 CU: controls the timing of the fetch-execute cycle using the clock",Scheme,cs c2 exam cpu
-Draw a diagram to identify the hardware and communication elements of a Von Neumann computer system and how they are connected. [3]<br><i>Say what you would draw.</i>,"All buses labelled: data bus, address bus and control bus
-All components identified: CPU (control unit, ALU, registers), main memory, input/output
-Connected correctly: every component joined to the CPU by the three buses, with the CPU parts drawn inside the CPU",Scheme,cs c2 exam von-neumann twin-2017-c2-q3
-"Describe the function of the data bus, the address bus and the control bus. [3]","Data bus: carries data and instructions between the CPU, memory and I/O, in both directions
-Address bus: carries the address of the memory location (or I/O port) being used, one way from the CPU
-Control bus: carries control signals such as read, write, clock and interrupt between the components",Scheme,cs c2 exam buses
+Draw a diagram to identify the hardware and communication elements of a Von Neumann computer system and how they are connected. [3]<br><i>Say what you would draw.</i>,"Data bus, address bus and control bus all labelled
+CPU containing the control unit, ALU and registers, plus main memory and input/output
+Every component connected to the CPU by the three buses",Scheme,cs c2 exam von-neumann twin-2017-c2-q3
+"Describe the function of the data bus, the address bus and the control bus. [3]","Data bus: carries data and instructions between the CPU, memory and I/O in both directions
+Address bus: carries memory addresses one way, from the CPU to memory
+Control bus: carries control signals such as read, write and clock",Scheme,cs c2 exam buses
 Explain what is meant by the Von Neumann bottleneck and describe one way it can be reduced. [3],"Instructions and data are stored in the same memory and share the same bus
-So only one can be fetched at a time, and the fast CPU waits for slower memory
-Reduced by cache memory on the processor (or a Harvard design with separate instruction and data memory and buses)",Scheme,cs c2 exam von-neumann
-Describe the characteristics and use of cache memory used by the central processing unit. [4],"A small amount of very fast memory (faster than RAM)
+So only one can be fetched at a time and the CPU waits for the slower memory
+Reduced by cache memory on the processor",Scheme,cs c2 exam von-neumann
+Describe the characteristics and use of cache memory used by the central processing unit. [4],"Small amount of very fast memory
 On or very close to the processor
-Holds frequently or recently used data and instructions so they do not have to be fetched from RAM, easing the Von Neumann bottleneck
-When full, the least recently used data is replaced; data not in cache (a cache miss) must be fetched from RAM",Scheme,cs c2 exam cache twin-2017-c2-q3
+Holds frequently used data and instructions so they are not fetched from RAM, easing the Von Neumann bottleneck
+When full, the least recently used data is replaced",Scheme,cs c2 exam cache twin-2017-c2-q3
 Compare the Von Neumann and Harvard architectures. [4],"Von Neumann: instructions and data are stored in the same memory
-and share one bus, so they are fetched one after the other
-Harvard: instructions and data are held in separate memories with separate buses
-so an instruction and data can be fetched at the same time (faster); used in embedded systems and digital signal processors",Scheme,cs c2 exam architectures
+They share one bus, so they are fetched one after the other
+Harvard: instructions and data are stored in separate memories with separate buses
+So an instruction and data can be fetched at the same time, which is faster",Scheme,cs c2 exam architectures
 "Describe the difference between RAM and ROM, giving a use of each. [4]","RAM is volatile: its contents are lost when the power is off
-RAM can be read and written; it holds the operating system, programs and data in use
+RAM is read and written, and holds the operating system, programs and data in use
 ROM is non-volatile: it keeps its contents without power
-ROM is read-only; it holds the start-up (boot) program / firmware",Scheme,cs c2 exam memory
-Describe three factors that affect the performance of a CPU. [6],"Clock speed: the number of cycles per second (GHz)
-a higher clock speed means more instructions fetched and executed each second
+ROM is read-only, and holds the boot program that starts the computer",Scheme,cs c2 exam memory
+Describe three factors that affect the performance of a CPU. [6],"Clock speed: the number of cycles per second
+A higher clock speed means more instructions are carried out each second
 Number of cores: each core processes instructions independently
-so several tasks or threads are done at the same time (if the software is written for it)
-Cache size: more cache holds more frequently used instructions and data
-so fewer slow fetches from RAM (or: word length / bus width, more bits processed or moved at once)",Scheme,cs c2 exam performance
-"A video editing company is replacing its 32-bit single-core computers with 64-bit multi-core computers. Explain the advantages the new system should provide. [6]<br><i>1 for each advantage, 1 for explaining it.</i>","Memory: 32-bit addresses can only use 2<sup>32</sup> bytes = 4 GB of RAM
-64-bit can address far more RAM (2<sup>64</sup>), so large video files stay in memory with less swapping to disk
-Speed of calculation: a 64-bit word processes larger numbers / more data in each instruction
-so rendering and effects are calculated faster and more precisely, and staff are more productive
-Multitasking: each core runs its own process or thread at the same time
-so staff can render one video while editing another without the system slowing",Scheme,cs c2 exam performance twin-2022-c2-q11
+So more tasks are processed at the same time
+Cache size: more cache holds more frequently used data and instructions
+So fewer slow fetches from RAM are needed",Scheme,cs c2 exam performance
+"A video editing company is replacing its 32-bit single-core computers with 64-bit multi-core computers. Explain the advantages the new system should provide. [6]<br><i>1 for each advantage, 1 for explaining it.</i>","Memory: 32-bit addresses limit RAM to 2<sup>32</sup> bytes, which is 4 GB
+64-bit can address far more RAM, so large video files stay in memory with less swapping to disk
+Speed: a 64-bit word processes more data in each instruction
+So rendering is faster and staff are more productive
+Multitasking: each core runs its own process at the same time
+So staff can render one video while editing another without slowing down",Scheme,cs c2 exam performance twin-2022-c2-q11
 Explain why doubling the number of processor cores does not double the speed of a program. [3],"Some parts of the program are sequential and cannot be split between cores
 The cores must communicate and share memory and buses, which adds overhead
-The software must be written (multithreaded) to use several cores, otherwise only one core does the work",Scheme,cs c2 exam parallel
+The software must be written to use several cores, otherwise one core does all the work",Scheme,cs c2 exam parallel
 A weather simulation takes 8 hours to run on a single processor. The linear (serial) fraction of the process is 25%. Calculate the run time using 4 processors and using 16 processors. [2],"4 processors: 8 × (0.25 + 0.75 ÷ 4) = 3.5 hours
-16 processors: 8 × (0.25 + 0.75 ÷ 16) = 2.375 hours (2 hours 22.5 minutes)",Scheme,cs c2 exam parallel amdahl twin-2024-c2-q11
-"Using the weather simulation run times, explain what they show about the limitations of parallel processing. [2]","The serial part cannot be split, so it sets a minimum run time (here 8 × 0.25 = 2 hours however many processors)
+16 processors: 8 × (0.25 + 0.75 ÷ 16) = 2.375 hours",Scheme,cs c2 exam parallel amdahl twin-2024-c2-q11
+"Using the weather simulation run times, explain what they show about the limitations of parallel processing. [2]","The serial part cannot be split, so it sets a minimum run time of 2 hours however many processors are used
 Adding processors gives diminishing returns: going from 4 to 16 processors saves only about 1 hour",Scheme,cs c2 exam parallel amdahl twin-2024-c2-q11
-Explain why a graphics processing unit (GPU) is used to process images rather than the CPU. [3],"A GPU has hundreds or thousands of simple cores
-It applies the same instruction to many pieces of data at once (SIMD), e.g. every pixel
-Image processing is highly parallel, so the GPU finishes much faster and frees the CPU for other tasks",Scheme,cs c2 exam parallel contemporary
-Discuss the advantages and disadvantages of a voice input interface for controlling a car's entertainment and navigation system. [6]<br><i>Up to 4 on either side. An advantage and its reverse do not both score.</i>,"Hands-free: the driver keeps hands on the wheel and eyes on the road, so it is safer
-Natural to use, little or no training needed
-Faster than working through menus; several commands can be chained in one sentence
-Road, engine noise or passengers talking can cause commands to be misrecognised
-Accents, dialects and words that sound alike (homophones) cause errors
-May need a data connection for recognition; only some languages are supported",Scheme,cs c2 exam input voice twin-2017-c2-q4
-State three advantages of QR codes over barcodes. [3],"Hold much more data in a smaller space
-Can be read from any angle or direction
-Have error correction, so a partly damaged code can still be read (also: read by any phone camera)",Scheme,cs c2 exam input qr twin-2023-c2-q1
-A museum puts a QR code next to each exhibit so visitors can open a web page about it. Describe two other uses of QR codes. [4],"Contact details (a vCard)
-scanning adds the name, phone and email straight into the phone's contacts
-Wi-Fi login (or: event tickets, payments, calendar entries, map locations)
-scanning joins the network without typing the password (describe the use given)",Scheme,cs c2 exam input qr twin-2023-c2-q1
-"Compare magnetic, optical and solid state secondary storage. [6]","Magnetic (hard disk): spinning platters with magnetised regions, read by a moving head
-large capacity and low cost per GB, but moving parts make it slower and it can be damaged if dropped
-Optical (CD, DVD, Blu-ray): a laser reads pits and lands on the disc
-cheap and portable but low capacity, slow and easily scratched
-Solid state (SSD, flash): stores charge in flash memory cells, no moving parts
-fastest access, robust and low power, but higher cost per GB and a limited number of writes",Scheme,cs c2 exam storage
-Explain what is meant by fragmentation of files on a disk and how a defragmentation utility improves performance. [4],"Files are saved in whatever blocks are free, so as files are deleted and grow, one file ends up in blocks scattered across the disk
-Reading a fragmented file on a magnetic disk needs the read head to move to many places, which is slow
-Defragmentation moves the blocks so each file is stored contiguously and the free space is together
-so files are read with less head movement (faster); SSDs are not defragmented (no head, and extra writes wear them)",Scheme,cs c2 exam storage fragmentation
-"Fetch: the address in the {{c1::PC}} is copied to the {{c2::MAR}}. The instruction comes back on the {{c3::data bus}} into the {{c4::MDR}}, then is copied to the {{c5::CIR}}. The PC is {{c6::incremented}}.",Then the CU decodes the instruction in the CIR and executes it.,Cloze,cs c2 method fetch-execute
-"Storing a register value at a memory address: the value is copied to the {{c1::MDR}}, the address to the {{c2::MAR}}; the address goes on the {{c3::address bus}}, the value on the {{c4::data bus}}, and a {{c5::write}} signal on the control bus.","Reading is the same with a read signal: the value comes back from memory into the MDR, then into the register.",Cloze,cs c2 method fetch-execute
-Parallel run time (Amdahl): new time = {{c1::single-processor time × (serial fraction + parallel fraction ÷ number of processors)}},"e.g. 5 hours, 20% serial, 5 processors: 5 × (0.2 + 0.8 ÷ 5) = 1.8 hours. The serial part is a floor: it never goes below 5 × 0.2 = 1 hour.",Cloze,cs c2 method amdahl
-"An n-bit address bus can address {{c1::2<sup>n</sup>}} memory locations, so 32-bit addressing is limited to {{c2::4 GB}} (2<sup>32</sup> bytes).","64-bit addressing allows 2<sup>64</sup> bytes, far more than any computer has.",Cloze,cs c2 method memory
+Explain why a graphics processing unit (GPU) is used to process images rather than the CPU. [3],"A GPU has thousands of simple cores
+It applies the same instruction to many pieces of data at once, such as every pixel
+Image processing is highly parallel, so the GPU is much faster and frees the CPU",Scheme,cs c2 exam parallel contemporary
+Discuss the advantages and disadvantages of a voice input interface for controlling a car's entertainment and navigation system. [6]<br><i>Up to 4 on either side. An advantage and its reverse do not both score.</i>,"Advantage: hands-free, so the driver keeps hands on the wheel and eyes on the road
+Advantage: natural to use with no training needed
+Advantage: faster than working through menus
+Disadvantage: road noise or passengers talking cause commands to be misrecognised
+Disadvantage: accents and words that sound alike cause errors
+Disadvantage: needs a data connection for speech recognition",Scheme,cs c2 exam input voice twin-2017-c2-q4
+State three advantages of QR codes over barcodes. [3],"Hold more data in a smaller space
+Can be read from any direction
+Have error correction, so a damaged code can still be read",Scheme,cs c2 exam input qr twin-2023-c2-q1
+A museum puts a QR code next to each exhibit so visitors can open a web page about it. Describe two other uses of QR codes. [4],"Use: contact details
+Scanning adds the name, phone number and email straight into the phone's contacts
+Use: Wi-Fi login
+Scanning joins the network without typing the password",Scheme,cs c2 exam input qr twin-2023-c2-q1
+"Compare magnetic, optical and solid state secondary storage. [6]","Magnetic: spinning platters with magnetised regions, read by a moving head
+Large capacity and cheap per GB, but slower and can be damaged if dropped
+Optical: a laser reads pits and lands on a disc
+Cheap and portable, but low capacity, slow and easily scratched
+Solid state: stores charge in flash memory cells with no moving parts
+Fastest and most robust, but more expensive per GB with a limited number of writes",Scheme,cs c2 exam storage
+Explain what is meant by fragmentation of files on a disk and how a defragmentation utility improves performance. [4],"Files are saved in whatever blocks are free, so as files are deleted and grow, one file is scattered across the disk
+Reading a fragmented file needs the read head to move to many places, which is slow
+Defragmentation moves the blocks so each file is stored together and the free space is together
+So files are read with less head movement, which is faster",Scheme,cs c2 exam storage fragmentation
+"Fetch: the address in the {{c1::PC}} is copied to the {{c2::MAR}}. The instruction comes back on the {{c3::data bus}} into the {{c4::MDR}}, then is copied to the {{c5::CIR}}. The PC is {{c6::incremented}}.",,Cloze,cs c2 method fetch-execute
+"Storing a register value at a memory address: the value is copied to the {{c1::MDR}}, the address to the {{c2::MAR}}; the address goes on the {{c3::address bus}}, the value on the {{c4::data bus}}, and a {{c5::write}} signal on the control bus.",,Cloze,cs c2 method fetch-execute
+Amdahl's law: new run time = {{c1::single-processor time × (serial fraction + parallel fraction ÷ number of processors)}},,Cloze,cs c2 method amdahl
+"An n-bit address bus can address {{c1::2<sup>n</sup>}} memory locations, so 32-bit addressing is limited to {{c2::4 GB}}.",,Cloze,cs c2 method memory
 "Essay plan: discuss how the design of modern processors (cache, multiple cores, parallel processing, 64-bit) improves performance, and the limits of each. [9]<br><i>Recall the plan: tick each point you remembered.</i>","Cache: small fast memory near the CPU holds frequently used data and instructions
-Limit of cache: small, a cache miss still goes to RAM; more cache costs more
-Multiple cores: several instructions or threads processed at once
-Limit of cores: software must be multithreaded; cores share memory and buses
-Parallel processing: run time falls as processors are added (Amdahl)
-Limit of parallel: the serial part sets a floor, diminishing returns
-64-bit: larger word and address space, more than 4 GB of RAM, more precise calculation
-Clock speed: more cycles a second, but limited by heat and power
-Conclusion: overall speed depends on the task (how much can be parallel) and the software, not one factor",Scheme,cs c2 essay performance
+Limit of cache: it is small, and a cache miss still goes to RAM
+Multiple cores: several instructions processed at once
+Limit of cores: software must be written for several cores, and cores share memory and buses
+Parallel processing: run time falls as processors are added
+Limit of parallel processing: the serial part sets a minimum time, with diminishing returns
+64-bit: a larger word, and more than 4 GB of RAM can be addressed
+Clock speed: more cycles a second, but limited by heat
+Conclusion: overall speed depends on how much of the task can run in parallel and on the software",Scheme,cs c2 essay performance
 Banded essay (8 to 11 marks): what does the top band need? [plan],"A sustained line of reasoning that is coherent, relevant and logically structured
-Clear knowledge of the indicative content (about 8 to 10 points made)
-Points applied to the context in the question, not generic
-A balanced response (both sides) that is justified, with little repetition
-Knowledge drawn from across the course where it helps
-Technical terms used confidently and correctly",Scheme,cs c2 essay bands
+Clear knowledge of the indicative content, about 8 to 10 points
+Points applied to the context in the question
+A balanced response that is justified, with little repetition
+Knowledge drawn from across the course
+Technical terms used correctly",Scheme,cs c2 essay bands

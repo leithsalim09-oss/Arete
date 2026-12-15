@@ -19,12 +19,18 @@ Read this file and `docs/cs-c2-replication.md` before writing more Component 2 c
 
 ## Rules for an exam card
 
+**The most important rule (Leith, 15 Dec 2026): a card holds exactly what earns full marks, no less and no more.**
+No brackets, no "or" alternatives, no "e.g." asides, no "any 3 of", no NOT notes and no extra explanation on the back.
+Every point on a card is something to memorise. Where the real scheme accepts several answers, the card picks the ones
+to learn, as many as the marks need, and lists only those. An example that earns a mark is written as its own point
+("Example: a walkie-talkie"). Cloze cards have no back text. Brackets are only allowed where they are part of the
+answer itself: SQL, maths and table notation such as `LESSON (LessonID [P], StudentID [F])`.
+
 1. Front: the question worded like Eduqas (command word, stem, context where the real paper has one) and the marks in
    brackets, e.g. `Describe the process of handshaking between two devices. [4]`. Mark-splitting rules the scheme
    would state ("1 for naming, 1 for the role", "up to 4 on either side") go in italics under the question.
-2. **One mark point per mark**, so the points you tick add up to your mark. Where the scheme accepts alternatives,
-   put them in brackets inside the point ("(or: Accumulator, ...)").
-3. Mark points use the real schemes' wording (from `docs/papers/cs/c2-*.md`) and keep their "NOT" rules.
+2. **One mark point per mark**, so the points you tick add up to your mark.
+3. Mark points use the real schemes' wording (from `docs/papers/cs/c2-*.md`), choosing answers the scheme credits.
 4. Calculations are checked by script, one point per working step, like the real scheme.
 5. Questions run from 1 to 9 marks; anything bigger is split into parts (e.g. switch, router and multiplexor are three
    3 mark cards).
@@ -38,7 +44,7 @@ Grading: tick every point you got. Areté suggests Good when all are ticked, Har
 | File | App topic | Notes | Cards | Covers |
 | --- | --- | --- | --- | --- |
 | `cards/cs/computer-architecture.csv` | Computer architecture | 29 | 39 | registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
-| `cards/cs/networks.csv` | Networks | 31 | 38 | TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
+| `cards/cs/networks.csv` | Networks | 31 | 37 | TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
 | `cards/cs/data-representation.csv` | Data representation | 39 | 52 | hex and binary addition, two's complement (8 and 16 bit, prove and demonstrate), shifts, ranges, sign and magnitude, overflow, underflow, floating point both ways (positive and negative, inexact values), errors, rounding vs truncation, fixed point, normalisation, data types, ASCII and Unicode, bit/byte/word, hex |
 | `cards/cs/databases-and-sql.csv` | Databases and SQL | 49 | 60 | CREATE TABLE, SELECT, ORDER BY, BETWEEN, nested SELECT and JOIN, INSERT, UPDATE, DELETE, ER diagrams, 3NF design, bad designs, double booking, normalisation, redundancy/consistency/independence, keys, referential integrity, validation and verification, DBMS and data dictionary, user views, Big Data, predictive analytics, warehousing and mining, distributed processing, file organisation (master/transaction, access methods, indexed sequential, fixed/variable records, direct access and overflow, sequential update, serial vs sequential, multi-level index), backups, transaction logs, archiving |
 
@@ -50,7 +56,8 @@ tables and Cyber security.
 Since Leith redeployed the connector on 15 Dec 2026, Claude sends each deck straight in with `add_cards` (subject `cs`,
 the exact topic name), so Leith does not import anything. The CSVs stay in `cards/cs/` as the record and a backup:
 to import one by hand, Cards tab, Manage cards, Import from Anki or a CSV, pick Comp Sci and the topic. Re-sending or
-re-importing a card with the same front updates it and keeps its progress.
+re-importing a card with the same front updates it and keeps its progress. Changing a card's front makes a new card,
+so the old one is re-sent tagged `delete-me` with a back saying to delete it.
 
 ## Release schedule (agreed with ChatGPT in Brain, 15 Dec 2026)
 

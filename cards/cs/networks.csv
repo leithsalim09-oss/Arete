@@ -1,105 +1,105 @@
 #separator:comma
 Front,Back,Type,Tags
-Describe the importance and use of the TCP/IP and FTP protocols. [4],"TCP/IP use: the set of protocols that lets networked devices (e.g. on the internet) communicate, whatever their hardware or operating system
-TCP/IP importance: TCP splits data into numbered packets, reassembles them and resends lost ones; IP addresses and routes the packets
+Describe the importance and use of the TCP/IP and FTP protocols. [4],"TCP/IP use: the protocols that let devices on networks such as the internet communicate
+TCP/IP importance: TCP splits data into numbered packets and reassembles them, and IP addresses and routes them
 FTP use: transferring files between a client and a server
-FTP importance: reliable transfer of (large) files with error checking and retransmission, with logins to control access",Scheme,cs c2 exam protocols twin-2017-c2-q5
-Describe the roles of TCP and IP when data is sent across the internet. [2],"IP: gives each packet its source and destination address and routes it to its destination
-TCP: sets up the connection, numbers the packets so they can be put back in order, checks for errors and requests lost packets again",Scheme,cs c2 exam protocols twin-2023-c2-q10
-Describe the process of handshaking between two devices. [4],"The sender sends a SYN (synchronise) message to show it wants to communicate
-The receiver replies with SYN-ACK, acknowledging and agreeing the rules (e.g. speed)
+FTP importance: reliable transfer of large files with error checking",Scheme,cs c2 exam protocols twin-2017-c2-q5
+Describe the roles of TCP and IP when data is sent across the internet. [2],"IP: addresses each packet and routes it to its destination
+TCP: sets up the connection, puts packets back in order, checks for errors and requests lost packets again",Scheme,cs c2 exam protocols twin-2023-c2-q10
+Describe the process of handshaking between two devices. [4],"The sender sends a SYN message to request a connection
+The receiver replies with SYN-ACK
 The sender replies with ACK and the connection is established
-Data transmission starts; data is split into packets and reassembled at the other end",Scheme,cs c2 exam protocols handshaking twin-2017-c2-q5
+Data transmission starts",Scheme,cs c2 exam protocols handshaking twin-2017-c2-q5
 "Explain why an online banking application uses TCP, whereas a video calling application uses UDP. [4]","TCP checks for errors and resends lost or corrupted packets
-and delivers packets in order, so every transaction arrives complete and correct (reliability matters for banking)
-UDP has no connection set-up, acknowledgements or resending (only a checksum)
-so it is faster with less delay; a few dropped packets in a call are not noticed, and a resent one would arrive too late",Scheme,cs c2 exam protocols tcp-udp twin-2024-c2-q3
-Describe the purpose of the SMTP and IMAP protocols when sending and reading email. [4],"SMTP is used to send email from the user's email client to their mail server
-and to pass the email between mail servers to the recipient's server
+TCP delivers packets in order, so every banking transaction arrives complete and correct
+UDP has no connection set-up, acknowledgements or resending
+So UDP is faster with less delay, and a few lost packets in a video call are not noticed",Scheme,cs c2 exam protocols tcp-udp twin-2024-c2-q3
+Describe the purpose of the SMTP and IMAP protocols when sending and reading email. [4],"SMTP sends email from the user's email client to their mail server
+SMTP passes the email between mail servers to the recipient's server
 IMAP is used to read email held on the mail server
-the messages stay on the server and are synchronised, so the same mailbox can be used on several devices (POP3 downloads and deletes them)",Scheme,cs c2 exam protocols
+Emails stay on the server, so the same mailbox can be used on several devices",Scheme,cs c2 exam protocols
 Describe the role of DHCP when a laptop joins a network. [3],"The laptop broadcasts a request for an IP address
-The DHCP server assigns (leases) an unused IP address from its pool for a set time
-It also sends settings such as the subnet mask, default gateway and DNS server, so no manual set-up and no duplicate addresses",Scheme,cs c2 exam protocols
+The DHCP server assigns an unused IP address from its pool for a set time
+It also sends the subnet mask, default gateway and DNS server address",Scheme,cs c2 exam protocols
 Explain the difference between HTTP and HTTPS. [2],"HTTP is the protocol for requesting and transferring web pages between a browser and a web server
-HTTPS encrypts the data (TLS) and checks the server with a digital certificate, so intercepted data cannot be read",Scheme,cs c2 exam protocols
-Describe the four layers of the TCP/IP protocol stack. [4],"Application: provides network services to applications, e.g. HTTP, FTP, SMTP
-Transport: TCP or UDP splits data into packets, adds port numbers, manages the connection and error checking
-Internet (network): IP adds the source and destination IP addresses and routes packets
-Link: sends the data over the physical network hardware, using MAC addresses",Scheme,cs c2 exam protocols layers
-Explain the advantages of using a layered protocol stack. [2],"Each layer can be changed or improved without affecting the others
-Different companies can develop hardware or software for one layer and it still works with the rest; problems are easier to find",Scheme,cs c2 exam protocols layers
-"Explain the importance of networking standards, giving an example. [3]","Standards are agreed rules so hardware and software from different manufacturers can communicate (interoperability)
-They fix how data is formatted and sent, so buyers are not tied to one vendor (more competition, lower cost)
-Example: Wi-Fi (IEEE 802.11) or Ethernet (IEEE 802.3)",Scheme,cs c2 exam standards twin-2022-c2-q10
+HTTPS encrypts the data using TLS, so intercepted data cannot be read",Scheme,cs c2 exam protocols
+Describe the four layers of the TCP/IP protocol stack. [4],"Application: provides network services to applications, such as HTTP and FTP
+Transport: TCP splits data into packets and manages the connection and error checking
+Internet: IP adds the source and destination IP addresses and routes packets
+Link: sends the data over the physical network hardware",Scheme,cs c2 exam protocols layers
+Explain the advantages of using a layered protocol stack. [2],"Each layer can be changed without affecting the others
+Different companies can develop for one layer and it still works with the rest",Scheme,cs c2 exam protocols layers
+"Explain the importance of networking standards, giving an example. [3]","Standards are agreed rules so hardware and software from different manufacturers can communicate
+They fix how data is formatted and transmitted, so buyers are not tied to one manufacturer
+Example: Wi-Fi",Scheme,cs c2 exam standards twin-2022-c2-q10
 Describe the function of a switch in a network. [3],"Connects devices together on a LAN
-Keeps a table of the (MAC) addresses of the devices connected to each port
+Keeps a table of the MAC addresses of the devices connected to each port
 Reads the destination address of each frame and sends it only to that device",Scheme,cs c2 exam hardware twin-2019-c2-q4
-Describe the function of a router in a network. [3],"Connects different networks and forwards packets between them (e.g. a LAN to the internet)
+Describe the function of a router in a network. [3],"Connects different networks and forwards packets between them
 Reads the destination IP address of each packet
-Uses its routing table to choose the best (lowest cost) route, knowing link speeds and congestion",Scheme,cs c2 exam hardware twin-2019-c2-q4
+Uses its routing table to choose the best route",Scheme,cs c2 exam hardware twin-2019-c2-q4
 Describe the function of a multiplexor in a network. [3],"Combines several signals so they can be sent over one link
 A demultiplexor separates them again at the other end
-By time division (each signal gets time slots) or frequency division (each gets a frequency band), e.g. on the internet backbone",Scheme,cs c2 exam hardware twin-2019-c2-q4
+Uses time division, giving each signal its own time slots",Scheme,cs c2 exam hardware twin-2019-c2-q4
 Describe the hardware needed to set up a wireless network in a small office. [3],"A wireless access point to send and receive radio signals and connect devices to the network
-A wireless network interface card (adapter) in each device
-A router to connect the network to the internet (often combined with the access point)",Scheme,cs c2 exam hardware wireless
-Describe two measures to secure a wireless network. [4],"Encryption with WPA2 or WPA3
-so intercepted data cannot be read
-A strong network password (or MAC address filtering)
-so only authorised devices can join (filtering: only listed MAC addresses connect)",Scheme,cs c2 exam wireless security
-Explain the difference between an IP address and a MAC address. [2],"IP address: a logical address given by the network (can change), used to route packets between networks
-MAC address: a unique physical address set in the network card when made, used to deliver data within a LAN",Scheme,cs c2 exam addressing
-Compare a LAN and a WAN. [4],"LAN: covers a small area such as one building or site
-its hardware is owned by the organisation, so it is fast and cheap to run
+A wireless network interface card in each device
+A router to connect the network to the internet",Scheme,cs c2 exam hardware wireless
+Describe two measures to secure a wireless network. [4],"Encryption with WPA3
+So intercepted data cannot be read
+MAC address filtering
+So only devices on the approved list can join",Scheme,cs c2 exam wireless security
+Explain the difference between an IP address and a MAC address. [2],"IP address: a logical address given by the network, used to route packets between networks
+MAC address: a unique physical address fixed in the network card, used to deliver data within a LAN",Scheme,cs c2 exam addressing
+Compare a LAN and a WAN. [4],"LAN: covers a small area such as one building
+Its hardware is owned by the organisation, so it is fast
 WAN: covers a large area such as several countries, connecting LANs
-uses links owned by others (leased lines, telephone networks, satellites), so it is slower and costs more",Scheme,cs c2 exam lan-wan
+Uses links owned by other companies, such as leased lines, so it is slower and costs more",Scheme,cs c2 exam lan-wan
 Describe the role of the Domain Name System (DNS) when a user enters a web address. [3],"The browser sends the domain name to a DNS server
-The DNS server looks up the matching IP address (asking other DNS servers if it does not know it)
+The DNS server looks up the matching IP address
 The IP address is returned and the browser connects to the web server using it",Scheme,cs c2 exam internet dns
-"Describe the difference between serial and parallel data transmission, and explain why serial is used over long distances. [4]","Serial: bits are sent one after another along a single wire or channel
+"Describe the difference between serial and parallel data transmission, and explain why serial is used over long distances. [4]","Serial: bits are sent one after another along a single wire
 Parallel: several bits are sent at the same time along several wires
-Over long distances parallel bits arrive at different times (skew) and the wires interfere (crosstalk)
-Serial needs fewer wires (cheaper), is reliable over distance and can run at high speeds (USB, Ethernet)",Scheme,cs c2 exam transmission
+Over long distances parallel bits arrive at different times, called skew
+Serial needs fewer wires, so it is cheaper and reliable over long distances",Scheme,cs c2 exam transmission
 "Describe simplex, half duplex and full duplex transmission, giving an example of each. [6]","Simplex: data travels in one direction only
-e.g. a TV broadcast, or a sensor sending readings to a computer
+Example: a TV broadcast
 Half duplex: both directions, but only one direction at a time
-e.g. a walkie-talkie
+Example: a walkie-talkie
 Full duplex: both directions at the same time
-e.g. a telephone call",Scheme,cs c2 exam transmission duplex
+Example: a telephone call",Scheme,cs c2 exam transmission duplex
 Compare circuit switching and packet switching. [4],"Circuit switching: a dedicated path is set up between sender and receiver for the whole communication
-all data takes the same path and arrives in order, good for live calls, but the link is reserved even when idle
-Packet switching: data is split into packets which are each routed independently and may take different routes
-they are reassembled using sequence numbers; the network is used efficiently and packets go round a failed link",Scheme,cs c2 exam transmission switching
+All data takes the same path and arrives in order, but the link is reserved even when idle
+Packet switching: data is split into packets that are each routed independently and may take different routes
+Packets are reassembled using sequence numbers, and the network is used efficiently",Scheme,cs c2 exam transmission switching
 Describe the contents of a data packet. [3],"Header: the source and destination addresses
-Header: the packet's sequence number (and protocol, length, time to live / hop count)
-The payload (the data itself) and a trailer with a checksum for error checking",Scheme,cs c2 exam transmission packets
-Explain what causes data collisions on a network and how CSMA/CD deals with them. [4],"A collision happens when two devices transmit on a shared link at the same time and the signals corrupt each other
+Header: the packet sequence number
+The payload, which is the data, and a checksum for error checking",Scheme,cs c2 exam transmission packets
+Explain what causes data collisions on a network and how CSMA/CD deals with them. [4],"A collision happens when two devices transmit on a shared link at the same time and the signals corrupt
 Carrier sense: a device listens and only transmits when the line is idle
-Collision detection: it watches for a collision while sending and, if one happens, sends a jam signal
-Each device waits a random time (back-off) before trying again",Scheme,cs c2 exam transmission collisions
+Collision detection: if a collision is detected while sending, a jam signal is sent
+Each device waits a random time before trying again",Scheme,cs c2 exam transmission collisions
 Describe how a router decides where to forward a packet. [3],"Reads the destination IP address in the packet header
 Looks it up in its routing table to find the next hop
-Chooses the best route (lowest cost from link speeds, congestion, number of hops); routing tables update as conditions change",Scheme,cs c2 exam routing
+Chooses the lowest cost route, which is updated as network conditions change",Scheme,cs c2 exam routing
 Explain why the actual rate of data transfer is often lower than the bandwidth of the link. [2],"Packet headers, acknowledgements and resent packets use some of the bandwidth
-The link is shared with other users (congestion) and can suffer interference, especially wireless",Scheme,cs c2 exam transfer-rate
+The link is shared with other users, causing congestion",Scheme,cs c2 exam transfer-rate
 "A network has these links and speeds: A–B 500 Kbps, B–C 250 Kbps, A–D 50 Kbps, D–C 1000 Kbps, B–D 250 Kbps, C–E 125 Kbps, D–F 100 Kbps, E–F 500 Kbps, B–E 100 Kbps.<br>The cost of a link = 1 Mbps ÷ link speed.<br>Find the cost and route of the lowest cost path from A to C, and from A to F. [4]","A to C: cost 6
-route A, B, C (2 + 4)
+Route A, B, C
 A to F: cost 14
-route A, B, E, F (2 + 10 + 2)",Scheme,cs c2 exam routing lowest-cost twin-2023-c2-q11
+Route A, B, E, F",Scheme,cs c2 exam routing lowest-cost twin-2023-c2-q11
 "Calculate, to the nearest second and showing all of your working, the time needed to transfer a 300 KB file over a 250 Kbps link. [4]","300 × 1024 = 307 200 bytes
 × 8 = 2 457 600 bits
 ÷ 1000 = 2457.6 Kb
 ÷ 250 = 9.83, so 10 seconds",Scheme,cs c2 exam transfer-time twin-2023-c2-q11
-"Transfer time: KB × {{c1::1024}} = bytes; × {{c2::8}} = bits; ÷ {{c3::1000}} = kilobits; ÷ {{c4::the link speed in Kbps}} = seconds, then round as asked.","1024 for bytes (file sizes), 1000 for bits (link speeds). One mark per step, so write every step.",Cloze,cs c2 method transfer-time
-"Lowest cost route: the cost of a link = {{c1::1 Mbps ÷ link speed}} (a 250 Kbps link costs {{c2::4}}), and a route's cost is {{c3::the sum of its link costs}}.","Check every sensible route, including longer ones through fast links: more hops can still be cheaper.",Cloze,cs c2 method lowest-cost
-"Handshake: {{c1::SYN}}, then {{c2::SYN-ACK}}, then {{c3::ACK}}, then data is sent.",Used by TCP to set up a connection before sending.,Cloze,cs c2 method handshaking
+"Transfer time: KB × {{c1::1024}} = bytes; × {{c2::8}} = bits; ÷ {{c3::1000}} = kilobits; ÷ {{c4::the link speed in Kbps}} = seconds, then round as asked.",,Cloze,cs c2 method transfer-time
+"Lowest cost route: the cost of a link = {{c1::1 Mbps ÷ link speed}}, and the cost of a route is {{c2::the sum of its link costs}}.",,Cloze,cs c2 method lowest-cost
+"Handshake: {{c1::SYN}}, then {{c2::SYN-ACK}}, then {{c3::ACK}}, then data is sent.",,Cloze,cs c2 method handshaking
 Essay plan: explain how a web page is requested and sent from a web server to a user's device across the internet. [9]<br><i>Recall the plan: tick each point you remembered.</i>,"DNS turns the domain name into the server's IP address
-TCP three-way handshake (SYN, SYN-ACK, ACK) sets up the connection
-HTTP/HTTPS request sent; HTTPS encrypts with TLS and a certificate
-The page is split into numbered packets with headers (addresses, sequence number) and a checksum
+The TCP handshake of SYN, SYN-ACK and ACK sets up the connection
+An HTTPS request is sent, encrypted with TLS
+The page is split into numbered packets with headers and a checksum
 Packet switching: each packet is routed independently
-Routers read the destination IP and use routing tables to choose the lowest cost route
+Routers read the destination IP address and use routing tables to choose the lowest cost route
 TCP checks for errors, resends lost packets and puts them back in order
-Protocol layers: application, transport, internet, link each do one job
-Standards (e.g. Ethernet, Wi-Fi) let different vendors' hardware work together",Scheme,cs c2 essay internet
+The protocol layers each do one job: application, transport, internet and link
+Standards such as Ethernet and Wi-Fi let different manufacturers' hardware work together",Scheme,cs c2 essay internet
