@@ -17,7 +17,7 @@
   // scheme rows. Blank codes are indicative guidance, worth zero marks.
   A.econOption = item => {
     if (!item?.parts) return item;
-    const meta = /^Mock Section (A context|B essay pair) \((micro|macro)\)$/i.exec(item.detail);
+    const meta = /^Section (A context|B essay pair) \((micro|macro)\)$/i.exec(String(item.detail).replace(/^Mock /i, '').replace(/ · (micro|macro)$/i, ' ($1)'));
     if (!meta || item.subject !== 'econ' || item.type !== 'exam' || !Array.isArray(item.parts) || !nonempty(item.q)) return null;
     const section = meta[1][0].toUpperCase(), side = meta[2].toLowerCase();
     const title = item.subtopic || item.topic;
