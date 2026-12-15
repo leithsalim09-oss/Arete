@@ -13,7 +13,7 @@
   "parts": [
    {
     "label": "01",
-    "q": "Using the data in Extract A (Table 1), calculate the difference between the mean vacancy rate in adult social care in 2023/24 and 2024/25 and the mean vacancy rate in 2019/20 and 2020/21. Give your answer to two decimal places.",
+    "q": "Using the data in Extract A (Table 1), calculate the mean vacancy rate in adult social care for 2023/24 and 2024/25 and the mean vacancy rate for 2019/20 and 2020/21. Subtract the 2019/20 and 2020/21 mean from the 2023/24 and 2024/25 mean. Give your answer to two decimal places.",
     "scheme": [
      [
       "2",
@@ -25,7 +25,7 @@
      ],
      [
       "",
-      "A negative answer (−0.45) where the order is clearly first minus last: 1 mark. Twin of AQA 2024 P1 Q05 (difference between two means, percentage points)"
+      "Reversed subtraction (the 2019/20 and 2020/21 mean minus the 2023/24 and 2024/25 mean, giving −0.45): 1 mark only. Twin of AQA 2024 P1 Q05 (difference between two means, percentage points)"
      ]
     ]
    },
@@ -350,7 +350,7 @@
      ],
      [
       "",
-      "  o no direct effect on the budget deficit or national debt; fiscal rules limit fiscal policy (stimulus)"
+      "  o a Bank Rate change needs no new tax or spending package, so it can be used when fiscal rules limit fiscal stimulus; it still affects the public finances indirectly, because debt interest changes as government borrowing reprices"
      ],
      [
       "",
@@ -378,7 +378,7 @@
      ],
      [
       "",
-      "  o the two interact: monetary policy affects the public finances, since lower Bank Rate reduces the government's debt-servicing costs (and the cost of QE reserves), giving fiscal policy more room"
+      "  o the two interact: as government borrowing reprices, a lower Bank Rate reduces the government's debt-servicing costs (and the interest paid on QE reserves), giving fiscal policy more room; a higher Bank Rate does the opposite"
      ],
      [
       "",

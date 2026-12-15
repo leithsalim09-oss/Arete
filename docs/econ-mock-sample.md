@@ -114,13 +114,13 @@ Source: Areté illustrative extract, modelled on news reports, 2025
 
 ### 01 (2 marks)
 
-Using the data in Extract A (Table 1), calculate the difference between the mean vacancy rate in adult social care in 2023/24 and 2024/25 and the mean vacancy rate in 2019/20 and 2020/21. Give your answer to two decimal places.
+Using the data in Extract A (Table 1), calculate the mean vacancy rate in adult social care for 2023/24 and 2024/25 and the mean vacancy rate for 2019/20 and 2020/21. Subtract the 2019/20 and 2020/21 mean from the 2023/24 and 2024/25 mean. Give your answer to two decimal places.
 
 **Mark scheme**
 
 - **[2]** Correct answer to two decimal places with units: 0.45 percentage points (0.45% also accepted). Working: (8.3 + 7.0)/2 = 7.65; (7.6 + 6.8)/2 = 7.20; 7.65 − 7.20 = 0.45
 - Award 1 mark only for: the right answer without units (0.45); OR the right answer with wrong rounding (0.5 percentage points); OR a correct method (both means found and subtracted) with a wrong answer, given with units
-- A negative answer (−0.45) where the order is clearly first minus last: 1 mark. Twin of AQA 2024 P1 Q05 (difference between two means, percentage points)
+- Reversed subtraction (the 2019/20 and 2020/21 mean minus the 2023/24 and 2024/25 mean, giving −0.45): 1 mark only. Twin of AQA 2024 P1 Q05 (difference between two means, percentage points)
 
 
 ### 02 (4 marks)
@@ -253,14 +253,14 @@ Assess the view that monetary policy is better than fiscal policy for managing t
 - Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples
 - Definitions: monetary policy (Bank Rate, QE, by the independent MPC); fiscal policy (government spending, taxation, the budget balance); demand management
 - Case for monetary policy: set by an independent central bank (credibility, anchors inflation expectations, no political cycle); can change quickly, meets eight times a year; reversible; affects the whole economy
-- o no direct effect on the budget deficit or national debt; fiscal rules limit fiscal policy (stimulus)
+- o a Bank Rate change needs no new tax or spending package, so it can be used when fiscal rules limit fiscal stimulus; it still affects the public finances indirectly, because debt interest changes as government borrowing reprices
 - o fiscal policy has long decision and implementation lags (budgets, infrastructure); crowding out if government borrowing raises interest rates
 - Case against: monetary policy's transmission takes 18 to 24 months; many fixed-rate mortgages delay the effect; banks may not pass on cuts
 - o liquidity trap or zero lower bound (2009 to 2021): rates cannot fall much further, so QE or fiscal policy needed; low confidence means cheap credit is not used
 - o blunt tool: same rate for all regions and sectors; hits borrowers and housing, side effects on asset prices and inequality; exchange rate effects
 - o fiscal policy can be targeted (regions, low-income households with a high MPC), works directly through G, has a multiplier; automatic stabilisers work immediately
 - o conflicts: the MPC cut rates while inflation was well above target (3.6% in June 2025), a trade-off between supporting growth and hitting the inflation target; supply shocks (energy prices) cannot be fixed by either demand-side tool
-- o the two interact: monetary policy affects the public finances, since lower Bank Rate reduces the government's debt-servicing costs (and the cost of QE reserves), giving fiscal policy more room
+- o the two interact: as government borrowing reprices, a lower Bank Rate reduces the government's debt-servicing costs (and the interest paid on QE reserves), giving fiscal policy more room; a higher Bank Rate does the opposite
 - Examples: 2009, Bank Rate cut to 0.5% and QE began, alongside a temporary VAT cut; 2020, Bank Rate cut to 0.1% and more QE, alongside fiscal support such as the furlough scheme; 2022 to 2023 rate rises to 5.25%; 2024 to 2025 cuts while fiscal rules limited fiscal policy
 - Evaluation: depends on the cause and size of the shock, where interest rates start, the state of public finances, confidence, the time period; policies work best when coordinated, not as rivals
 - Trade-off arguments: growth vs inflation; debt sustainability; time lags of both policies
