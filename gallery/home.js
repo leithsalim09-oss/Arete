@@ -25,7 +25,7 @@ const covers=[
  '<div class="bound">'+info.map(([key,name,board,sub,vol],i)=>'<div class="volume v'+i+'"><span>'+vol+'</span><strong>'+name+'</strong><b>'+stamp+'</b></div>').join('')+'</div>',
  '<img class="flash-photo" src="gallery/flashcards.webp" alt="" draggable="false">',
  datebook,
- '<img class="brain-photo" src="gallery/brain.webp" alt="" draggable="false">',
+ '<img class="brain-photo" src="gallery/brain.webp?v=neural1" alt="" draggable="false">',
  '<img class="driverPhoto" src="gallery/driver-night.webp" alt="" draggable="false">'
 ]
 window.drawCover=i=>'<div class="crop crop'+i+'" aria-hidden="true"><div class="still">'+(typeof covers[i]==='function'?covers[i]():covers[i])+'</div></div>'
