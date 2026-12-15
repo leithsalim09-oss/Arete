@@ -1,5 +1,5 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v112';
+const VERSION = 'arete-v113';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
   'util.js', 'data.js', 'lessons.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'brain-knowledge.json', 'hub.js', 'roster.js', 'diagrams.js', 'question-math.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'races.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'app.js',
   'externality.svg',
@@ -8,12 +8,12 @@ const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-1
   'vault/workspace.js',
   'vault/style.css',
   'vault/neural.css',
-  'gallery/brain.webp', 'gallery/datebook.webp', 'gallery/flashcards.webp',
+  'gallery/brain.webp?v=neural1', 'gallery/datebook.webp', 'gallery/flashcards.webp',
   'gallery/bricolage-grotesque.woff2',
   'gallery/dm-sans.woff2',
   'gallery/driver-night.webp',
-  'gallery/home.css',
-  'gallery/home.js',
+  'gallery/home.css?v=113',
+  'gallery/home.js?v=113',
   'gallery/ibm-plex-mono.woff2',
   'gallery/instrument-serif.woff2',
   'gallery/instrument.woff2',
@@ -41,7 +41,7 @@ const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-1
   'vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map(path => new Request(path, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => /^arete-v\d+$/.test(k) && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
