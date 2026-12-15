@@ -249,6 +249,10 @@ supply diagram, and an output gap or economic cycle item.
   hand and Claude or Codex marks. Give every item a stable `id`. Revision 2 follows Codex's review (Brain note
   "Economics pilot review · 265fedc · corrections before scaling"), which is the standard for the whole bank.
 - A selectable mock needs two same-side contexts and three opposite-side essay pairs.
+- 15 Dec 2026: Leith approved revision 2 as the minimum standard and said go. The full bank is built by
+  `econ-bank/build.py` into `econ-bank/mock-feb27.json` (what is sent through the connector) and
+  `econ-bank/mock-feb27.md` (readable). Write new options in the `econ-bank/*.py` modules with the helpers in
+  `econ-bank/lib.py`: quote line numbers are computed from the extract text and every calculation is asserted.
 
 ## 10. Checklist for every Economics question
 
