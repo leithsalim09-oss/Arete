@@ -28,13 +28,16 @@ checked 14 December 2026. Original files are in project files `resources/maths/`
 | AQA Economics Paper 1 (7136/1): June 2018 QP + MS, June 2019 QP, Nov 2021 QP, June 2022 MS, June 2023 QP + MS, June 2024 QP + MS | 14 Dec 2026 | `docs/papers/econ/p1-2018.md`, `p1-2019.md`, `p1-2021-nov.md`, `p1-2022.md`, `p1-2023.md`, `p1-2024.md` |
 | AQA Economics Paper 2 (7136/2): June 2019 MS, Nov 2021 QP + MS, June 2022 QP + MS, June 2023 QP + MS, June 2024 QP, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p2-2019.md`, `p2-2021-nov.md`, `p2-2022.md`, `p2-2023.md`, `p2-2024.md`, `p2-2025.md` |
 | AQA Economics Paper 3 (7136/3): Nov 2021 QP, June 2022 QP + MS, June 2023 QP + MS, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p3-2021-nov.md`, `p3-2022.md`, `p3-2023.md`, `p3-2025.md` |
+| AQA Economics examiner reports (Reports on the Examination): Papers 1, 2, 3 for Nov 2020, June 2022, 2023, 2025; Papers 1, 2 for June 2024 (14 reports) | 15 Dec 2026 | `docs/econ-examiner-reports.md` (master), `docs/papers/econ/report-p1-2020-nov.md` to `report-p3-2025.md` |
 | Leith's question-writing tips (his ChatGPT chat) | 9 Dec 2026 | Project memory, `docs/edexcel-replication.md` |
 
 All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide). All five Component 2
 papers: `docs/cs-c2-replication.md`.
 
 All sixteen AQA Economics papers and thirteen mark schemes together: `docs/econ-replication.md` (master guide:
-formats, command words, level grids, topic frequency, MCQ archetypes, checklist).
+formats, command words, level grids, topic frequency, MCQ archetypes, checklist). The fourteen examiner reports
+together: `docs/econ-examiner-reports.md` (how to teach from them, misconceptions by topic, what each question type
+rewards, traps for papers).
 
 All five Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
 question), `docs/edexcel-replication.md` (master guide).
@@ -51,7 +54,9 @@ answers were re-solved and SymPy-checked, and their splits are modelled on the f
 - Any Paper 3 (Statistics and Mechanics).
 - Economics (AQA): question paper for June 2022 Paper 1 and June 2019 Paper 2 (only their mark schemes came); mark
   schemes for June 2019 Paper 1, Nov 2021 Paper 1, June 2024 Paper 2 and Nov 2021 Paper 3; the Paper 3 Inserts
-  (Section B extracts) for Nov 2021, 2022, 2023 and 2025; the AQA 7136 specification.
+  (Section B extracts) for Nov 2021, 2022, 2023 and 2025; the AQA 7136 specification. Examiner reports not sent: June 2024 Paper 3
+  and any 2018, 2019 or Nov 2021 report. Papers known only from their reports: Nov 2020 Papers 1 to 3, June 2025
+  Paper 1 (not needed for teaching).
 - Computer Science: the Component 1 mark schemes (none sent), and Component 2 June 2018, Oct 2020, Oct 2021
   (papers and schemes). Drive has a CS P Cubed Paper 1 and its mark scheme, never sent.
 
