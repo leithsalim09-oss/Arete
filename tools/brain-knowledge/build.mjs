@@ -36,6 +36,11 @@ const FILES = {
   ],
   econ: [
     ['docs/econ-replication.md', 'AQA Economics replication guide', ECON, 'Master guide: paper formats, command words, level grids, topic frequency, MCQ design. Read first.'],
+    ['docs/econ-examiner-reports.md', 'AQA Economics examiner reports: how to teach and mark', ECON, 'From 14 AQA examiner reports: habits that move answers up a level, Level 4 and 5 evaluation, misconceptions by topic, diagram rules, what each question type rewards. Read before teaching any topic.'],
+    ...[['p1-2020-nov', 'November 2020 Paper 1'], ['p1-2022', 'June 2022 Paper 1'], ['p1-2023', 'June 2023 Paper 1'], ['p1-2024', 'June 2024 Paper 1'], ['p1-2025', 'June 2025 Paper 1'],
+      ['p2-2020-nov', 'November 2020 Paper 2'], ['p2-2022', 'June 2022 Paper 2'], ['p2-2023', 'June 2023 Paper 2'], ['p2-2024', 'June 2024 Paper 2'], ['p2-2025', 'June 2025 Paper 2'],
+      ['p3-2020-nov', 'November 2020 Paper 3'], ['p3-2022', 'June 2022 Paper 3'], ['p3-2023', 'June 2023 Paper 3'], ['p3-2025', 'June 2025 Paper 3']]
+      .map(([f, t]) => [P + 'econ/report-' + f + '.md', 'AQA Economics examiner report ' + t, ECON, 'What candidates got wrong and what top answers did, question by question.']),
     ...[['p1-2018', 'June 2018 Paper 1'], ['p1-2019', 'June 2019 Paper 1'], ['p1-2021-nov', 'November 2021 Paper 1'], ['p1-2022', 'June 2022 Paper 1'], ['p1-2023', 'June 2023 Paper 1'], ['p1-2024', 'June 2024 Paper 1'],
       ['p2-2019', 'June 2019 Paper 2'], ['p2-2021-nov', 'November 2021 Paper 2'], ['p2-2022', 'June 2022 Paper 2'], ['p2-2023', 'June 2023 Paper 2'], ['p2-2024', 'June 2024 Paper 2'], ['p2-2025', 'June 2025 Paper 2'],
       ['p3-2021-nov', 'November 2021 Paper 3'], ['p3-2022', 'June 2022 Paper 3'], ['p3-2023', 'June 2023 Paper 3'], ['p3-2025', 'June 2025 Paper 3']]
@@ -52,7 +57,7 @@ const FILES = {
 const HUBS = {
   maths: ['Maths exam knowledge (start here)', '#core #maths', 'Maths: Edexcel A level 9MA0. Target A*. February mock Wed 10 Feb 2027 (Pure, Paper 1 style, 100 marks). Real exams from May 2027.'],
   cs: ['Computer Science exam knowledge (start here)', '#core #cs', 'Computer Science: Eduqas A level (A500U10-1 Component 1, A500U20-1 Component 2). Target A*. February mock Thu 11 Feb 2027 is Component 2.'],
-  econ: ['Economics exam knowledge (start here)', '#core #econ', 'Economics: AQA A level 7136 (Papers 1, 2 and 3). Target A*. February mock Tue 9 Feb 2027.'],
+  econ: ['Economics exam knowledge (start here)', '#core #econ', 'Economics: AQA A level 7136 (Papers 1, 2 and 3). Target A*. February mock Tue 9 Feb 2027. When teaching Economics, read [[AQA Economics examiner reports: how to teach and mark]] first: it lists the mistakes real candidates make on each topic and what earns Level 4 and 5.'],
 };
 const APP_HUB = 'Claude knowledge index';
 

@@ -8,6 +8,11 @@ is built from every Economics paper and mark scheme Leith has sent (16 papers, 1
 paper and topics it is writing for. Each question names the real question it twins in `source` (for example
 `"source":"AQA 2023 P1 Q07"`) and must pass the checklist in section 10.
 
+**Examiner reports (15 Dec 2026):** what real candidates got wrong and what the top levels did, from 14 AQA
+Reports on the Examination, is in `docs/econ-examiner-reports.md` (teaching guide, misconceptions by topic, question
+type table, traps to build into papers) and `docs/papers/econ/report-*.md` (question by question). Read it before
+teaching a topic, marking Leith's answers, or designing traps and MCQ distractors.
+
 The aim is a twin: same command words, same structure, same marks, same mark scheme shape, same kind of data, same
 difficulty, a different market, country or number. Never copy a real extract or its numbers (the repo is public, and
 the bank would just be the paper).
@@ -228,6 +233,8 @@ supply diagram, and an output gap or economic cycle item.
   "always" or "best") rather than summarising.
 - **10-marker at Level 3:** three developed data points, comparison, at least one limitation, a clear verdict.
 - **P3 Q33:** a recommendation is compulsory; no recommendation or evaluation means at most 13.
+- What examiners actually reward and penalise at each level, with real failure rates: `docs/econ-examiner-reports.md`
+  sections 1 and 2.
 
 ## 9. Writing Areté Economics questions from this guide
 
