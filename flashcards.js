@@ -517,6 +517,27 @@
 /* Cards sent by Claude through the connector (add_cards). Each item: {deck, subject, topic, type, front, back, tags, points, diagram, diagramSide}. */
 (function () {
   const A = window.A, F = A.fc;
+  F.noteKey = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  // Rewrites the note whose front was `oldFront` (same deck and type) with a new front, keeping each card's schedule.
+  // Cloze: cards whose number is still in the new front keep their progress, dropped numbers are deleted, new ones added.
+  F.replaceFront = (deck, oldFront, n) => {
+    const k = F.noteKey(oldFront), isCloze = n.type === 'cloze';
+    const old = F.all().filter((c) => c.deck === deck && F.noteKey(c.front) === k && (c.type === 'cloze') === isCloze);
+    if (!old.length) return false;
+    const now = Date.now();
+    old.forEach((c) => { c.front = n.front; c.back = n.back || ''; c.tags = n.tags.length ? n.tags : c.tags; c.html = !!n.html; if (n.points) c.points = n.points; c.mod = now; });
+    if (isCloze) {
+      const want = F.clozeNums(n.front), have = new Set(old.map((c) => c.cloze));
+      F.remove((c) => old.indexOf(c) >= 0 && want.indexOf(c.cloze) < 0);
+      const add = want.filter((x) => !have.has(x));
+      if (add.length) {
+        const made = F.makeCards(Object.assign({ deck, subjectId: old[0].subjectId, topicId: old[0].topicId }, n)).filter((c) => add.indexOf(c.cloze) >= 0);
+        made.forEach((c) => { c.nid = old[0].nid; });
+        A.state.cards = F.all().concat(made);
+      }
+    }
+    return true;
+  };
   F.fromItems = (items) => {
     let added = 0, updated = 0; const skipped = [];
     (Array.isArray(items) ? items : []).forEach((it, i) => {
@@ -543,6 +564,10 @@
         deck = F.deckFor(sub.id, tp ? tp.id : '', extra);
       }
       const html = /<(br|img|b|i|u|sub|sup|ul|ol|li|table)\b/i.test(front + back);
+      // "delete": true removes the card(s) with this front in this deck
+      if (it.delete === true) { const k = F.noteKey(front), n = F.remove((c) => c.deck === deck && F.noteKey(c.front) === k).cards; if (n) updated += n; else skipped.push(tag + 'no card with that front to delete'); return; }
+      // "replaces": the old front. The card is rewritten in place, so its progress is kept and no duplicate is left
+      if (it.replaces && F.replaceFront(deck, String(it.replaces), { type, front, back, tags, html, points })) { updated++; return; }
       const r = F.upsert({ deck, type, front, back, tags, html, points, subjectId: sub ? sub.id : '', topicId: tp ? tp.id : '', diagram: it.diagram || null, diagramSide: it.diagramSide === 'front' ? 'front' : 'back' });
       if (r.error) skipped.push(tag + r.error); else { added += r.added; updated += r.updated; }
     });
