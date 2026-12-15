@@ -28,7 +28,7 @@
     (A.state.ranked || []).forEach((r) => { if (!ok(r.subjectId)) return; const t = A.topic(r.topicId);
       add(A.dayKey(r.ts), { kind: 'quali', s: r.subjectId, title: t ? t.topic.name : 'Ranked weekend', res: r.finalPos ? 'P' + r.finalPos : 'Out', pts: r.pts, href: '#/pitwall' }); });
     (A.sprint ? A.sprint.all() : []).forEach((x) => { if (!ok(x.subjectId)) return;
-      add(x.day, { kind: 'sprint', s: x.subjectId, title: A.sprint.title(x), res: x.status === 'done' ? 'P' + x.pos : x.status === 'dns' ? 'DNS' : '', pts: x.pts, href: x.paperId ? '#/papers/result?id=' + x.paperId : '#/pitwall', sp: x }); });
+      add(x.day, { kind: 'sprint', s: x.subjectId, title: A.sprint.title(x), res: x.status === 'pending' ? 'Pending marking' : x.status === 'done' ? 'P' + x.pos : x.status === 'dns' ? 'DNS' : '', pts: x.pts, href: ['pending','sitting'].includes(x.status) ? '#/papers/econ' : x.paperId ? '#/papers/result?id=' + x.paperId : '#/pitwall', sp: x }); });
     (A.state.papers || []).forEach((p) => { if (!ok(p.subjectId) || p.sprintId) return;
       add(A.dayKey(p.ts), { kind: 'paper', s: p.subjectId, title: A.topicsLabel ? A.topicsLabel(p.subjectId, p.topicIds || [p.topicId]) : 'Paper', res: p.got + '/' + p.marks, href: '#/papers/result?id=' + p.id }); });
     const hours = {};

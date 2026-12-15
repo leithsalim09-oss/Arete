@@ -31,26 +31,36 @@
   const bookFor = (e, now) => {
     const t0 = mid(now), d = Math.round((kd(e.date) - t0) / DAY), offs = offsets(d);
     return offs.map((o, i) => ({ id: A.uid(), examId: e.id, testDate: e.date, subjectId: e.subjectId, day: A.dayKey(t0 + o * DAY + DAY / 2), n: i + 1, of: offs.length,
-      full: i === offs.length - 1, marks: i === offs.length - 1 ? FULL : HALF, status: 'booked', booked: now }));
+      full: e.ctg !== 'econ-feb' && i === offs.length - 1, marks: e.ctg === 'econ-feb' ? 40 : i === offs.length - 1 ? FULL : HALF, status: 'booked', booked: now }));
   };
   // books sprints for new tests, rebooks when a test moves, drops booked sprints for deleted tests, and marks missed ones DNS.
   // Returns true when anything changed.
   SP.sync = (now) => {
     now = now || Date.now();
-    const list = all(), before = JSON.stringify(list.map((s) => [s.id, s.status, s.day]));
+    const list = all(), before = JSON.stringify(list.map((s) => [s.id, s.status, s.day, s.marks, s.full]));
     const exams = (A.state.exams || []).filter((e) => e.test && e.date), ids = new Set(exams.map((e) => e.id));
     A.state.sprints = list.filter((s) => s.status !== 'booked' || (ids.has(s.examId) && (examOf(s) || {}).date === s.testDate));
     exams.forEach((e) => {
       const t = kd(e.date);
       if (t <= mid(now) || t > END) return; // past, today, or after the season
+      if (e.ctg === 'econ-feb') {
+        for (const s of A.state.sprints.filter(s => s.examId === e.id && s.status === 'booked')) {
+          s.full = false; s.marks = 40;
+        }
+      }
       const mine = A.state.sprints.filter((s) => s.examId === e.id && s.testDate === e.date);
       if (mine.length) return;
       if (A.state.sprints.some((s) => s.examId === e.id && s.status !== 'booked' && s.testDate === e.date)) return;
       A.state.sprints = A.state.sprints.concat(bookFor(e, now));
     });
-    A.state.sprints.forEach((s) => { if (s.status === 'booked' && now >= SP.closes(s) && !(A.ui.paper && A.ui.paper.sprintId === s.id)) dns(s); });
+    A.state.sprints.forEach((s) => {
+      if (s.status !== 'booked' || now < SP.closes(s) || A.ui.paper?.sprintId === s.id) return;
+      // An unavailable practice set cannot generate a penalty or rival points.
+      if (examOf(s)?.ctg === 'econ-feb' && !A.econSprintReady()) s.status = 'unavailable';
+      else dns(s);
+    });
     A.state.sprints.sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.n - b.n));
-    return JSON.stringify(A.state.sprints.map((s) => [s.id, s.status, s.day])) !== before;
+    return JSON.stringify(A.state.sprints.map((s) => [s.id, s.status, s.day, s.marks, s.full])) !== before;
   };
   SP.opens = (s) => kd(s.day);
   SP.closes = (s) => Math.min(kd(s.day) + 2 * DAY, kd(s.testDate));
@@ -109,6 +119,7 @@
     const s = SP.byId(el.dataset.id), e = s && examOf(s);
     if (!s || !e) { A.toast('That sprint is gone'); return; }
     if (!SP.isOpen(s)) { A.toast(s.status === 'booked' ? 'Opens ' + fmt(SP.opens(s)) : 'Sprint closed'); return; }
+    if (e.ctg === 'econ-feb') { location.hash = '#/papers/econ?sprint=' + s.id; return; }
     if (!(e.topicIds || []).length) { A.toast('Pick the test topics first'); location.hash = '#/countdown?id=' + e.id; return; }
     if (A.ui.paper && A.ui.paper.phase && !confirm('A paper is already running. Throw it away and start the sprint?')) return;
     const plan = A.paperPlan({ subjectId: s.subjectId, topicIds: e.topicIds, sub: '', source: '', marks: s.marks, grade: 'any' });
@@ -133,7 +144,7 @@
       return `<div class="panel sm cal-next"><span class="label">Next sprint</span><span class="h3">None booked.</span><p class="note" style="margin:0">${anyTest ? 'Every sprint before your next test is done.' : 'Add a school test and the app books up to three sprints before it.'}</p>${anyTest ? '' : '<div><a class="btn sm" href="#/telos">Add a school test</a></div>'}</div>`;
     }
     const e = examOf(s), sub = A.subject(s.subjectId) || { name: '', color: 'var(--muted)' }, open = SP.isOpen(s, now);
-    const mins = Math.ceil(s.marks * ((A.PAPER_PACE || {})[s.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100));
+    const mins = e?.ctg === 'econ-feb' ? 75 : Math.ceil(s.marks * ((A.PAPER_PACE || {})[s.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100));
     const topics = e && (e.topicIds || []).length ? A.topicsLabel(s.subjectId, e.topicIds) : 'Topics not picked yet';
     return `<div class="panel sm cal-next sp-next"><div style="display:flex;justify-content:space-between;align-items:center"><span class="label" style="color:${sub.color}">Next sprint · ${esc(sub.name)}</span><span class="label" style="color:var(--glow2)">${esc(when(s, now))}</span></div>
       <span class="h3" style="font-size:30px">${esc(SP.title(s))}</span>
@@ -156,7 +167,7 @@
     const now = Date.now();
     return `<div class="panel"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="label">This round's sprints</span><span class="mono muted" style="font-size:12px">ROUND ${n}</span></div>
       ${list.map((s) => { const sub = A.subject(s.subjectId) || { color: 'var(--muted)', name: '' }, top = s.result ? s.result.slice(0, 3).map((c) => (c.id === 'you' ? 'You' : c.name)).join(', ') : '';
-        const res = s.status === 'done' ? 'P' + s.pos + (s.pts ? ', +' + s.pts : '') : s.status === 'dns' ? 'DNS' : SP.isOpen(s, now) ? 'Open now' : fmt(SP.opens(s));
+        const res = s.status === 'unavailable' ? 'No paper available' : s.status === 'pending' ? 'Pending marking' : s.status === 'sitting' ? 'In progress' : s.status === 'done' ? 'P' + s.pos + (s.pts ? ', +' + s.pts : '') : s.status === 'dns' ? 'DNS' : SP.isOpen(s, now) ? 'Open now' : fmt(SP.opens(s));
         return `<div class="line" style="flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:3px;background:${sub.color}"></span><span style="flex:1 1 220px">${esc(SP.title(s))}<span class="mono muted" style="display:block;font-size:11px">${esc(sub.name.toUpperCase())} · ${s.marks} MARKS${top ? ' · PODIUM ' + esc(top.toUpperCase()) : ''}</span></span><span class="num" style="font-size:15px">${s.status === 'done' ? s.got + '/' + s.outOf : ''}</span><span class="tag2 ${s.status === 'done' ? 'ok' : s.status === 'dns' ? 'rust' : ''}">${esc(res)}</span></div>`; }).join('')}</div>`;
   };
 })();

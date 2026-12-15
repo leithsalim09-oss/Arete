@@ -176,6 +176,7 @@
   }).join('')}</section>`;
 
   const mockPanel = (e) => {
+    if (e.ctg === 'econ-feb') return A.econPanel(e);
     const marks = e.marks || 100, pl = A.paperPool({ subjectId: e.subjectId, topicIds: e.topicIds }), have = marksOf(pl), mocks = (A.state.papers || []).filter((p) => p.shape === 'mock:' + e.id).sort((a, b) => b.ts - a.ts);
     const groups = {}, order = []; (e.topicIds || []).forEach((id) => { const t = A.topic(id); if (!t) return; const k = t.topic.group || 'Topics'; if (!groups[k]) { groups[k] = 0; order.push(k); } groups[k]++; });
     const lines = e.parts || order.map((k) => ({ a: k, b: plural(groups[k], 'topic') }));
@@ -219,7 +220,7 @@
       const tabs = [['drills', 'Drills'], ['mock', 'Mock']].map((t) => `<button class="${tab === t[0] ? 'on' : ''}" data-act="tTab" data-e="${e.id}" data-v="${t[0]}" aria-pressed="${tab === t[0]}">${t[1]}</button>`).join('');
       return `<section><div class="label"><a href="#/" style="color:inherit">Home</a>. Mocks</div><h1 class="h1" style="margin-top:6px">${esc(e.name)}. <em>Lock in<button class="lock-dot" type="button" aria-label="View entry requirements" data-act="entryGoals">.</button></em></h1></section>
         ${strip(list, e)}
-        <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">View</span><div class="seg" role="group" aria-label="View">${tabs}</div><span style="flex:1"></span><span class="label">Rank</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div></div></section>
+        <section class="panel" style="gap:12px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">View</span><div class="seg" role="group" aria-label="View">${tabs}</div><span style="flex:1"></span>${tab === 'mock' && e.ctg === 'econ-feb' ? '' : `<span class="label">Rank</span><div class="seg pseg" role="group" aria-label="Rank">${RANKS.map((r) => `<button class="${r[0] === g ? 'on' : ''}" data-act="tRank" data-v="${r[0]}">${r[1]}</button>`).join('')}</div>`}</div></section>
         ${tab === 'mock' ? mockPanel(e) : `<div class="topic-filter">
           <input type="search" placeholder="Search topic, chapter or code…" aria-label="Find a mock topic" id="mock-find" value="${esc(q.find || '')}">
           <select id="mock-sort" aria-label="Sort mock topics"><option value="priority">Recommended</option><option value="syllabus">Syllabus order</option></select>

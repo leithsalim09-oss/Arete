@@ -7,7 +7,7 @@
    See docs/test-area.md. */
 (function () {
   const A = window.A;
-  const FLAG = 'ctg7';
+  const FLAG = 'ctg8';
   const byCode = (s, c) => s.topics.find((t) => t.name.split(' ')[0] === c);
   const byName = (s, n) => s.topics.find((t) => t.name === n);
 
@@ -32,11 +32,11 @@
   const mathsCodes = () => IMPORTANCE.map((x) => x[0]).filter((c) => NOT_ON_MOCK.indexOf(c) < 0);
 
   A.MOCKS = [
-    { ctg: 'econ-feb', subjectId: 'econ', name: 'Economics mock', date: '2027-02-09', placeholder: false, target: 'A*', marks: 80, paper: 'Mock paper',
-      note: 'Target A*. 2 hours, 80 marks, no multiple choice. Section A is one of two data contexts (2, 4, 9, 25). Section B is one of three essays (15 + 25). Practise the 9, 15 and 25 markers.',
-      leftOff: 'Not on the February list, so not here: elasticity, costs, the labour market, income and wealth and the rest.',
-      parts: [{ a: 'Section A: one data context (2, 4, 9, 25)', b: '40 marks' }, { a: 'Section B: one essay (15 + 25)', b: '40 marks' }, { a: 'Time', b: '2 hours' }],
-      topics: (s) => ['Price determination in a competitive market', 'Perfect competition and monopoly', 'Market structures', 'Market failure', 'Government intervention', 'Aggregate demand and supply',
+    { ctg: 'econ-feb', fix: true, subjectId: 'econ', name: 'Economics mock', date: '2027-02-11', placeholder: false, target: 'A*', marks: 80, paper: 'Mock paper',
+      note: '11 February is provisional. Target A*. 2 hours plus 30 minutes extra, 80 marks, no multiple choice. Section A is one of two data contexts (2, 4, 9, 25). Section B is one of three essays (15 + 25). Practise the 9, 15 and 25 markers.',
+      leftOff: 'Includes elasticity and the labour market. Excludes standalone market structures, perfect competition and monopoly.',
+      parts: [{ a: 'Section A: one data context (2, 4, 9, 25)', b: '40 marks' }, { a: 'Section B: one essay (15 + 25)', b: '40 marks' }, { a: 'Time', b: '150 minutes with extra time' }],
+      topics: (s) => ['Price determination in a competitive market', 'Elasticity', 'The labour market', 'Market failure', 'Government intervention', 'Aggregate demand and supply',
         'Measures of economic performance', 'Economic growth', 'Macroeconomic objectives and policy', 'Financial markets and monetary policy', 'Fiscal policy', 'Supply-side policies', 'The international economy'].map((n) => byName(s, n)) },
     { ctg: 'maths-mid', fix: true, subjectId: 'maths', name: 'Maths mock', date: '2027-02-10', marks: 100, paper: 'Pure Paper 1',
       note: 'Pure Paper 1, 100 marks in 2 hours, in the week of 8 to 12 Feb. It is nearly all of the pure topics, ordered by how much they are worth. Priority first: the topics from another school\'s mid-year mock and every topic on the 2026 paper. The mock gives the priority topics 60% of its marks.',
@@ -53,11 +53,16 @@
     if (st[FLAG]) return false;
     st[FLAG] = 1; st.exams = st.exams || [];
     A.MOCKS.forEach((c) => {
+      if (st.ctg7 && c.ctg !== 'econ-feb') return;
       const s = (st.subjects || []).find((x) => x.id === c.subjectId); if (!s) return;
       const topicIds = c.topics(s).filter(Boolean).map((t) => t.id), priorityIds = c.priority ? c.priority(s).filter(Boolean).map((t) => t.id) : [], stats = c.stats ? c.stats(s) : null;
       const have = st.exams.find((e) => e.ctg === c.ctg);
       if (have) {
         // an earlier version is brought up to date: the words always, the topics only for entries marked fix; a date you changed yourself is kept
+        if (c.ctg === 'econ-feb') {
+          if (have.date === '2027-02-09') have.date = c.date;
+          have.parts = c.parts;
+        }
         if (have.placeholder && have.placeholder === have.date) have.date = c.date;
         have.placeholder = '';
         Object.assign(have, { name: c.name, marks: c.marks, paper: c.paper, note: c.note, leftOff: c.leftOff });
