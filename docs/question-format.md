@@ -87,6 +87,7 @@ or names more than one rule. A detailed sub-topic that was mapped is kept as the
 | 1.7.3 Chain, product, quotient | Chain rule, Product rule, Quotient rule, Mixed and proving |
 | 1.7.4 Implicit and parametric | Implicit differentiation, Parametric differentiation, Mixed |
 | 1.8.4 Substitution and parts | Integration by substitution, Integration by parts, Mixed and choosing a method |
+| 1.9.3 Trapezium rule | Using the rule, Over and underestimates, Working backwards (2023 P1 Q5 style), Exact value and error, In context |
 | 2.4.1 Normal distribution | Finding probabilities, Inverse normal, Finding the mean or standard deviation, Approximations and modelling |
 
 For a Maths topic not in the table, pick two to five broad headings in the same style and reuse them across

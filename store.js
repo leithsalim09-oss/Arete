@@ -124,6 +124,12 @@
       ['Mixed and choosing a method', /mixed|choos|which method|combin/],
       ['Integration by substitution', /substitut|\bu ?=/],
       ['Integration by parts', /by parts|\bparts\b|tabular|reverse product/]] },
+    '1.9.3': { fallback: 'Using the rule', groups: [
+      ['Working backwards', /backward|unknown (y )?values|values of a and b|show that a \+ ?2b/],
+      ['Exact value and error', /exact (value|area)|percentage error/],
+      ['In context', /context|river|canal|stream|channel|speed|distance travelled|meadow|lawn|field|pitch/],
+      ['Over and underestimates', /overestimat|underestimat|over and under|accura|concav|convex|improv/],
+      ['Using the rule', /trapezium|estimat|table|strip|ordinate/]] },
     '2.4.1': { fallback: 'Finding probabilities', groups: [
       ['Finding the mean or standard deviation', /unknown (mean|standard deviation|sd|variance)|find (the )?(value of )?(the )?(mean|μ|mu|σ|sigma|standard deviation)|mean and (the )?standard deviation/],
       ['Inverse normal', /inverse|percentile|percentage point|quartile|such that p\(/],
