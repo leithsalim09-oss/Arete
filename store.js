@@ -71,6 +71,44 @@
     }
     return changed;
   };
+  // Split the former combined integration topic without changing old question IDs.
+  const INT_SUB = 'm-1-8-4-substitution-and-parts', INT_PARTS = 'm-1-8-7-integration-by-parts';
+  const INT_SUB_NAME = '1.8.4 Integration by substitution', INT_PARTS_NAME = '1.8.7 Integration by parts';
+  A.integrationTopic = (q) => {
+    const title = [q.detail, q.subtopic].filter(Boolean).join(' ');
+    const parts = /\b(?:integration by parts|by parts|parts twice|repeated parts|cyclic parts|tabular|reverse product)\b/i;
+    const subst = /\b(?:substitution|recognition|reverse chain)\b/i;
+    if (q.tpl === 'parts' || parts.test(title)) return INT_PARTS;
+    if (q.tpl === 'subst' || q.tpl === 'subst_show' || subst.test(title)) return INT_SUB;
+    const evidence = [q.q, q.explanation, q.front, q.back, A.schemeText(q)].concat((q.parts || []).map(p => p.q)).filter(Boolean).join(' ');
+    return parts.test(evidence) || /\bdv\s*\/\s*dx\s*=|\bv\s*du\b/i.test(evidence) ? INT_PARTS : INT_SUB;
+  };
+  const splitIntegration = (st) => {
+    const maths = (st.subjects || []).find(s => s.id === 'maths');
+    if (!maths || !maths.topics) return false;
+    const old = maths.topics.find(t => t.id === INT_SUB);
+    if (!old) return false;
+    let changed = false;
+    if (old.name !== INT_SUB_NAME) { old.name = INT_SUB_NAME; changed = true; }
+    if (!maths.topics.some(t => t.id === INT_PARTS)) {
+      maths.topics.splice(maths.topics.indexOf(old) + 1, 0, { id: INT_PARTS, name: INT_PARTS_NAME, group: old.group || 'Integration' });
+      changed = true;
+    }
+    if (!st.integrationSplit1) {
+      st.integrationSplit1 = 1; changed = true;
+      // Keep historical combined rating separately; neither new rating should pretend to measure just one method.
+      if (st.ratings && st.ratings[INT_SUB]) {
+        st.integrationRatingBackup = JSON.parse(JSON.stringify(st.ratings[INT_SUB]));
+        delete st.ratings[INT_SUB];
+      }
+      (st.questions || []).concat(st.shelvedQuestions || [], st.cards || []).forEach(q => {
+        if (q.topicId === INT_SUB) q.topicId = A.integrationTopic(q);
+      });
+      // Old per-pack overrides must not force a parts question back into substitution.
+      Object.values(st.packState || {}).forEach(q => { if (q.topicId === INT_SUB) delete q.topicId; });
+    }
+    return changed;
+  };
   // Dec 2026: Maths sub-topics are a few broad names per topic, so picking one in Qualifying gives a useful set.
   // Older questions often had a sub-topic named after the question itself ("Chain rule on sin(ln x)"). Those are
   // mapped onto the broad names by keyword: the sub-topic first, then the question text, else the topic's fallback.
@@ -120,10 +158,12 @@
       ['Mixed', /mixed|combin/],
       ['Implicit differentiation', /implicit/],
       ['Parametric differentiation', /parametric|parameter/]] },
-    '1.8.4': { fallback: 'Mixed and choosing a method', multi: 'Mixed and choosing a method', groups: [
+    '1.8.4': { fallback: 'Integration by substitution', groups: [
       ['Mixed and choosing a method', /mixed|choos|which method|combin/],
-      ['Integration by substitution', /substitut|\bu ?=/],
-      ['Integration by parts', /by parts|\bparts\b|tabular|reverse product/]] },
+      ['Integration by substitution', /substitut|recognition|reverse chain/]] },
+    '1.8.7': { fallback: 'Integration by parts', groups: [
+      ['Repeated and cyclic parts', /twice|repeated|cyclic|reappears|tabular/],
+      ['Integration by parts', /parts|reverse product/]] },
     '2.4.1': { fallback: 'Finding probabilities', groups: [
       ['Finding the mean or standard deviation', /unknown (mean|standard deviation|sd|variance)|find (the )?(value of )?(the )?(mean|μ|mu|σ|sigma|standard deviation)|mean and (the )?standard deviation/],
       ['Inverse normal', /inverse|percentile|percentage point|quartile|such that p\(/],
@@ -295,7 +335,7 @@
     if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
     return true;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -304,8 +344,8 @@
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
-    if (rc || a || b || c || d || e || f || g || h || i || j || k) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), si = splitIntegration(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
+    if (si || rc || a || b || c || d || e || f || g || h || i || j || k) A.save();
     A.mergePacks(A.state);
   };
   let lastSaveWarn = 0;

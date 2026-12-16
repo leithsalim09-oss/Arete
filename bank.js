@@ -79,6 +79,10 @@
     const sub = A.findSubject(it.subject);
     if (!sub) return 'subject "' + it.subject + '" not found';
     let tp = A.findTopicIn(sub, it.topic);
+    // Legacy combined-topic imports and built-in packs retain their original question IDs.
+    if (sub.id === 'maths' && (/^1\.8\.4\s+Substitution and parts$/i.test(String(it.topic || '').trim()) || String(it.topic || '') === 'm-1-8-4-substitution-and-parts')) {
+      tp = sub.topics.find(t => t.id === A.integrationTopic(it)) || tp;
+    }
     if (!tp) return 'topic "' + it.topic + '" not found in ' + sub.name;
     // Year 2 binomial (rational n) sent to 1.4.0 goes to its own topic, 1.4.6, when this save has it
     if (tp.id === 'm-1-4-0-binomial-expansion' && A.isYear2Binomial && A.isYear2Binomial([text, it.explanation, it.subtopic].concat((it.parts || []).map((p) => p && p.q)))) {
