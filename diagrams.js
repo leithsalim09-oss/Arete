@@ -13,7 +13,7 @@
   const ROOT = (x) => `<span class="sqrt"><span class="surd">√</span><span class="rad">${x}</span></span>`;
   // integral and sum signs with limits: upper over lower to the right of ∫, above and below Σ
   const INT = (lo, hi) => `<span class="int"><span class="isym">∫</span>${lo || hi ? `<span class="lims"><span>${hi}</span><span>${lo}</span></span>` : ''}</span>`;
-  const SUM = (lo, hi) => `<span class="sumop"><span>${hi}</span><span class="ssym">Σ</span><span>${lo}</span></span>`;
+  const SUM = (lo, hi) => `<span class="sumop"><span>${hi === "inf" ? "∞" : hi}</span><span class="ssym">Σ</span><span>${lo}</span></span>`;
   // the limits after an evaluated bracket: [x^3/3 - 2x] from 0 to 3
   const LIMS = (lo, hi) => `<span class="lims ev"><span>${hi}</span><span>${lo}</span></span>`;
   // Greek letters written as words. "sigma notation" is the topic name, so it stays a word.

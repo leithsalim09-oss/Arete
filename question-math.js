@@ -66,7 +66,7 @@
   function structure(n) {
     const a = n.firstElementChild, b = n.lastElementChild;
     const inner = el => {
-      if (el.textContent === 'inf') return '\\infty ';
+      if (el.textContent === 'inf' || el.textContent === '∞') return '\\infty ';
       const parts = tokens(el);
       for (const p of parts) {
         if (p.raw === 'sum') p.tex = '\\sum ';
