@@ -337,6 +337,9 @@ Per-question detail: `docs/maths-examiner-reports.md`.
 8. Scheme: one row per mark with the source's codes and the actual expressions; each dM1 names its prerequisite;
    tested on a wrong value and an alternative method; the examiner trap in the notes; "modelled, no official
    scheme" flagged where the source scheme isn't held.
+8b. Codes copied from the **original scheme PDF**, not from a breakdown summary (the pilot found two breakdown slips).
+   A twin keeps its source's **technique demand**: if the source integrates a fractional or inverse power, so does
+   the twin (a simpler power makes it easier, not a twin).
 9. Rating from the twin's rank (section 3), not from marks. S only with a named A* comparator and the extra step.
 10. Read as an examiner: could this be Q n of a real paper? If not, rewrite or drop it.
 
