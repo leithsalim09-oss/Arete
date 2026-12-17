@@ -1,8 +1,8 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v128';
+const VERSION = 'arete-v129';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
   'util.js', 'data.js', 'lessons.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'brain-knowledge.json', 'hub.js', 'roster.js', 'diagrams.js', 'question-math.js', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'races.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'packs-maths-mock.js', 'app.js',
-  'externality.svg',
+  'externality.svg', 'bounty.css', 'bounty.js', 'gallery/bounty.webp',
   'vault/load.js',
   'vault/src/memory.js',
   'vault/workspace.js',
@@ -12,8 +12,8 @@ const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'icon-1
   'gallery/bricolage-grotesque.woff2',
   'gallery/dm-sans.woff2',
   'gallery/driver-night.webp',
-  'gallery/home.css?v=113',
-  'gallery/home.js?v=113',
+  'gallery/home.css?v=114',
+  'gallery/home.js?v=114',
   'gallery/ibm-plex-mono.woff2',
   'gallery/instrument-serif.woff2',
   'gallery/instrument.woff2',

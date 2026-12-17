@@ -26,7 +26,8 @@ const covers=[
  '<img class="flash-photo" src="gallery/flashcards.webp" alt="" draggable="false">',
  datebook,
  '<img class="brain-photo" src="gallery/brain.webp?v=neural1" alt="" draggable="false">',
- '<img class="driverPhoto" src="gallery/driver-night.webp" alt="" draggable="false">'
+ '<img class="driverPhoto" src="gallery/driver-night.webp" alt="" draggable="false">',
+ '<img class="bounty-photo" src="gallery/bounty.webp" alt="" draggable="false">'
 ]
 window.drawCover=i=>'<div class="crop crop'+i+'" aria-hidden="true"><div class="still">'+(typeof covers[i]==='function'?covers[i]():covers[i])+'</div></div>'
 const cv=document.createElement('canvas');cv.width=cv.height=168
@@ -113,7 +114,6 @@ function tick(){
  const t=remain()
  if(!t&&clock.until){clock.seconds=0;clock.until=0;save()}
  all('[data-face]').forEach(el=>el.textContent=fmt(t))
- all('.dial').forEach(el=>el.style.setProperty('--turn',(1-t/(clock.dur*60))*360+'deg'))
  let b=$('#startFocus');if(b)b.textContent=clock.until?'Pause':t===clock.dur*60?'Start focus':t?'Resume':'Start again'
  let state=$('#focusState');if(state)state.textContent=clock.until?'In focus':!t?'Session complete':t===clock.dur*60?'Ready':'Paused'
 }
@@ -132,7 +132,7 @@ const data=()=>{
  ['Calendar','Exam dates','calendar','See what’s coming up.'],
  ['Brain',(A.state.notes.length||'No')+(A.state.notes.length===1?' note':' notes'),'brain','Write and connect ideas.'],
  ['Drivers',window.driverCaption(),'drivers','View standings, teams and form.'],
- ['Focus timer','<span data-face>'+fmt(remain())+'</span>','focus','Set aside some uninterrupted time.']
+ ['Bounty','Track your progress','bounty','See your gains by subject and topic.']
  ]}
 const photo=window.drawCover
 const person=()=> A.state.name && A.state.name!=='You'?A.state.name.trim():''
@@ -140,13 +140,12 @@ const initials=()=>person()?person().split(/\s+/).slice(0,2).map(n=>n[0]).join('
 function header(home){
 return `<header class="mast"><a href="#/" class="mark" aria-label="Areté home">${seal} Areté</a>
 ${home?'':'<a href="#/" class="return">← &nbsp; Workspace</a>'}
-<div class="utility">${A.sync?.dotHtml()||""}${clock.until&&!home?'<a href="#/focus" data-face>'+fmt(remain())+'</a>':''}<button id="find" data-act="findPage" aria-label="Search destinations">${loupe}<span>Search</span><kbd>/</kbd></button><a href="#/settings" aria-label="Settings" class="owner" title="Settings">${e(initials())}</a></div></header>`
+<div class="utility">${A.sync?.dotHtml()||""}${clock.until?'<a href="#/focus" data-face>'+fmt(remain())+'</a>':''}<button id="find" data-act="findPage" aria-label="Search destinations">${loupe}<span>Search</span><kbd>/</kbd></button><a href="#/settings" aria-label="Settings" class="owner" title="Settings">${e(initials())}</a></div></header>`
 }
-const clockArt='<div class="dial"><div class="hand"></div></div>'
 function tile(i,seq,tiles){
  const [title,caption,href,hint]=tiles[i]
  return `<a class="tile t${i}" data-idx="${i}" href="#/${href}" aria-label="${title}">
- ${i===6?'<div class="timerart">'+clockArt+'</div>':photo(i)}
+ ${photo(i)}
  <div class="shade"></div><div class="topline"><span class="folio">0${seq+1}</span></div>
  <div class="caption"><span class="smallcap">${caption}</span><h2>${title}</h2><div class="hint"><p>${hint}</p></div></div></a>`
 }
@@ -156,11 +155,11 @@ function workspace(){
  let d=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
  return `<main class="space"><div class="intro"><h1>${greeting}${person()?', <i>'+e(person().split(/\s+/)[0])+'.</i>':'.'}</h1><span class="today">${d}</span></div>
  ${window.dailyBrief()}<div class="shelves">${[0,1,2,4,3,6,5].map((i,j)=>tile(i,j,tiles)).join('')}</div>
- <nav class="more-tools" aria-label="More tools">${[['Overview','overview'],['Pit wall','pitwall'],['Question bank','questions'],['Lyceum','lyceum'],['Telos','telos'],['Settings','settings']].map(([s,url])=>'<a href="#/'+url+'">'+s+'</a>').join('')}<span>${A.streak()} day streak</span></nav>
+ <nav class="more-tools" aria-label="More tools">${[['Overview','overview'],['Focus timer','focus'],['Pit wall','pitwall'],['Question bank','questions'],['Lyceum','lyceum'],['Telos','telos'],['Settings','settings']].map(([s,url])=>'<a href="#/'+url+'">'+s+'</a>').join('')}<span>${A.streak()} day streak</span></nav>
  ${A.sync&&!A.sync.signedIn()?'<a class="sign-link" href="#/settings?sync=1">Sign in to sync across devices ↗</a>':''}
  </main>`
 }
-const links=()=>[...data().map(([title,,path])=>[title,path]),['Subject ratings','topics'],['Question bank','questions'],['Lyceum','lyceum'],['Exam countdown','countdown'],['Settings','settings'],['Overview','overview'],['Pit wall','pitwall'],['Race Simulator','papers'],['Manage cards','cards/manage'],['Telos','telos'],['Workspace','']]
+const links=()=>[...data().map(([title,,path])=>[title,path]),['Subject ratings','topics'],['Question bank','questions'],['Lyceum','lyceum'],['Exam countdown','countdown'],['Settings','settings'],['Overview','overview'],['Focus timer','focus'],['Pit wall','pitwall'],['Race Simulator','papers'],['Manage cards','cards/manage'],['Telos','telos'],['Workspace','']]
 function palette(){
  const dialog=document.createElement('dialog');dialog.className='lookup'
  dialog.innerHTML='<div>'+loupe+'<input placeholder="Where do you want to go?" aria-label="Search pages and topics" autocomplete="off"><button>Esc</button></div><section></section>'
