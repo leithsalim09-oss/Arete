@@ -42,13 +42,13 @@ $$y=\frac{3x^2+18x+23}{(x+3)^2}\qquad x\ne-3$$
 | Mark | AO | Row |
 | --- | --- | --- |
 | (a) M1 | 3.1a | Quotient rule: $\dfrac{(x+3)^2(6x+18)-(3x^2+18x+23)\cdot2(x+3)}{(x+3)^4}$ |
-| A1 | 1.1b | Correct unsimplified |
+| A1 | 1.1b | $\dfrac{(6x+18)(x+3)^2-2(x+3)(3x^2+18x+23)}{(x+3)^4}$ or equivalent |
 | M1 | 2.1 | Cancels a factor of $(x+3)$ and simplifies the numerator |
 | A1 | 1.1b | $\dfrac{8}{(x+3)^3}$, so $A=8$, $n=3$ |
 | (b) B1ft | 2.2a | $x<-3$ |
 
-**Notes:** not cancelling $(x+3)$ gives $n=4$ (the report's trap). Writing $y=3-\frac{4}{(x+3)^2}$ first and
-differentiating is a valid alternative for all 4 marks.
+**Notes:** not cancelling $(x+3)$ gives $n=4$ (the report's trap). **Alternative:** writing $y=3-4(x+3)^{-2}$ first: M1 for splitting the fraction as $3+\frac{c}{(x+3)^2}$, A1 for
+$c=-4$, M1 for differentiating $(x+3)^{-2}$ by the chain rule, A1 for $8(x+3)^{-3}$.
 **Checked:** SymPy gives $\frac{8}{(x+3)^3}$.
 
 ---
@@ -149,8 +149,8 @@ need to carry out this calculation.) **(1)**
 
 | Mark | AO | Row |
 | --- | --- | --- |
-| (a) M1 | 2.1 | Implicit differentiation with $8y\frac{dy}{dx}$ |
-| A1 | 1.1b | $2y+2x\frac{dy}{dx}$ for the product |
+| (a) M1 | 2.1 | Either $4y^2\to8y\frac{dy}{dx}$ or $2xy\to2y+2x\frac{dy}{dx}$ |
+| A1 | 1.1b | $2x+2y+2x\frac{dy}{dx}+8y\frac{dy}{dx}=0$ fully correct |
 | M1 | 2.1 | Collects and factorises |
 | A1\* | 1.1b | Given answer cso |
 | (b) M1 | 2.2a | Furthest east means a vertical tangent: $x+4y=0$ |
@@ -167,42 +167,46 @@ The figure is drawn from the real equation.
 ---
 
 ## D6 · forming and solving a differential equation in context
-**Source:** 2024 P1 Q14 (1 + 5 + 2 + 1, A) · **Rating:** 1760 (A) · modelled, no official scheme
+**Source:** 2024 P1 Q14 (1 + 5 + 2 + 1, A) · **Rating:** 1780 (A) · modelled, no official scheme
 
 An oil spill on the surface of the sea is spreading.
 
 In a simple model,
 * the oil spill is modelled as a circle
-* the rate of increase of the radius of the oil spill is inversely proportional to the radius of the oil spill
+* the rate of increase of the radius of the oil spill is inversely proportional to the square of the radius of the oil spill
 
 At time $t$ hours, the radius of the oil spill is $r$ metres.
 
 **(a)** Write down a differential equation to model this situation. **(1)**
 
-At the instant when $t=5$
-* the radius is 10 m
-* the radius is increasing at a rate of $0.4\text{ m h}^{-1}$
+At the instant when $t=2$
+* the radius is 6 m
+* the radius is increasing at a rate of $0.25\text{ m h}^{-1}$
 
 **(b)** Solve the differential equation to show that
-$$r^2=8t+60$$ **(5)**
+$$r^3=27t+162$$ **(5)**
 
-**(c)** Hence find the radius of the oil spill when $t=12$. Give your answer to the nearest centimetre. **(2)**
+**(c)** Hence find the radius of the oil spill when $t=10$. Give your answer to the nearest centimetre. **(2)**
 
 **(d)** Suggest a limitation of the model. **(1)**
 
 | Mark | AO | Row |
 | --- | --- | --- |
-| (a) B1 | 3.3 | $\frac{dr}{dt}=\frac kr$ |
-| (b) M1 | 3.1a | $0.4=\frac k{10}\Rightarrow k=4$ |
-| M1 | 1.1b | Separates: $\int r\,dr=\int k\,dt$ |
-| A1 | 1.1b | $\frac12r^2=4t+c$ |
-| dM1 | 3.4 | Uses $t=5$, $r=10$ to find $c$ |
-| A1\* | 2.1 | $r^2=8t+60$ cso |
-| (c) M1 | 3.4 | $r^2=8(12)+60=156$ |
-| A1 | 1.1b | 12.49 m |
-| (d) B1 | 3.5b | For example: the spill will not stay circular, or the radius cannot keep increasing forever (it thins out or is contained) |
+| (a) B1 | 3.3 | $\frac{dr}{dt}=\frac k{r^2}$ |
+| (b) M1 | 3.1a | $0.25=\frac k{36}\Rightarrow k=9$ |
+| M1 | 1.1b | Separates: $\int r^2\,dr=\int k\,dt$ |
+| A1 | 1.1b | $\frac13r^3=kt+c$ |
+| dM1 | 3.4 | Uses $t=2$, $r=6$ (with their $k$) to find $c$ |
+| A1\* | 2.1 | $r^3=27t+162$ cso |
+| (c) M1 | 3.4 | $r^3=27(10)+162=432$, $r=\sqrt[3]{432}$ |
+| A1 | 1.1b | 7.56 m |
+| (d) B1 | 3.5b | For example: the spill will not stay circular (wind and currents), or the radius cannot keep increasing forever |
 
-**Checked:** $k=4$, $c=60$ in $r^2$ form, $r(12)=\sqrt{156}=12.4900$ m.
+**Notes:** the source's demand is kept: a power of $r$ to integrate, the constant from one instant, then an inverse
+power (here a cube root) to finish. The traps are $k=0.25\times6$ (using proportional, not inversely proportional) and
+finding $c$ from $t=0$.
+**Checked:** $k=9$; $\frac{216}{3}=18+c$ gives $c=54$, so $r^3=27t+162$; $r(10)=\sqrt[3]{432}=7.5595$, which is
+7.56 m to the nearest cm (not close to a rounding boundary).
 
 ---
 
@@ -247,7 +251,8 @@ $$\frac{2\theta\tan3\theta}{1-\cos4\theta}$$ **(3)**
 | M1 | 2.1 | Substitutes both: $\dfrac{2\theta\cdot3\theta}{8\theta^2}$ |
 | A1 | 1.1b | $\frac34$ |
 
-**Notes:** the trap is $\frac{4\theta^2}{2}$ instead of $\frac{(4\theta)^2}{2}$.
+**Notes:** the trap is $\frac{4\theta^2}{2}$ instead of $\frac{(4\theta)^2}{2}$. The codes were re-checked against the
+original 2024 P2 scheme PDF: B1 for either approximation, then M1 for using both, then A1.
 **Checked:** the limit as $\theta\to0$ is $\frac34$.
 
 ---
@@ -275,8 +280,9 @@ giving your answers to one decimal place where appropriate. **(4)**
 | A1 | 1.1b | $\cos2x=\frac14$ gives $x=37.8^\circ$ |
 | A1 | 2.1 | $142.2^\circ$, and all three answers with no extras |
 
-**Notes:** cancelling $\sin2x$ loses $x=90^\circ$ (the trap in the source's report). $x=45^\circ$ and $135^\circ$ make
-$\tan2x$ undefined and the denominator zero, so they are not solutions.
+**Notes:** cancelling $\sin2x$ loses $x=90^\circ$ (the trap in the source's report). The left side is undefined where its denominator
+$1+\cos4x+\cos2x=\cos2x\,(2\cos2x+1)$ is zero: $x=45^\circ,135^\circ$ ($\cos2x=0$) and $x=60^\circ,120^\circ$
+($\cos2x=-\frac12$). None of these is an answer, and candidates are not asked to list them for marks.
 **Checked:** a numerical root search on $(0^\circ,180^\circ)$ finds exactly $37.76^\circ$, $90^\circ$ and $142.24^\circ$.
 
 ---
@@ -314,10 +320,10 @@ The number of wolves is at its minimum value after $T$ months.
 | (a) B1 | 1.1b | $K=130$ |
 | M1 | 1.1b | $\tan\alpha=\pm\frac{50}{120}$ or equivalent |
 | A1 | 1.1b | $\alpha=22.62^\circ$ |
-| (b) B1 | 3.3 | $D=770+130\cos(30t+22.62)^\circ$ |
+| (b) B1 | 3.3 | $A=770$: accept $D=770+130\cos(30t+22.62)^\circ$ or $D=770+120\cos(30t)^\circ-50\sin(30t)^\circ$ |
 | B1ft | 3.4 | Minimum 640 |
 | (c) M1 | 3.4 | Minimum when $30t+22.62=180$, so $t=5.25$ |
-| A1 | 3.5a | That is about a week into June, close to the start of June, so the model is suitable |
+| A1 | 3.5a | Compares with the start of June ($t=5$): the model's minimum is about a week later, so its timing is close but slightly late. Accept any reasoned comment on the timing |
 | (d) M1 | 3.1b | Minimum of $W$ when $30T+40=270$ |
 | A1 | 1.1b | $T=\frac{23}{3}$ |
 | dM1 | 3.4 | Substitutes $T$ into their deer model |
@@ -356,3 +362,21 @@ in the interval $0\le x<3\pi$, justifying your answer. **(2)**
 - **Parametric tangent** (2023 P2 Q9) and **log differentiation of $x^x$** (2019 P2 Q11): the next shapes after review.
 - **R-form plus an arithmetic series** (2023 P2 Q8): an unusual combination, so I'm leaving it for later.
 - **Second derivative for concavity** (2023 P2 Q1): a short B part, best as a skill drill.
+
+## Changes after ChatGPT's review (17 Dec 2026)
+ChatGPT judged 8 of 11 to be 1:1 as written, and all the final answers correct. Fixed:
+- **D6, question rewritten:** "inversely proportional to the radius" made the integration too easy compared with the
+  source. It is now inversely proportional to the **square** of the radius, so the candidate integrates a power and
+  then inverts it (a cube root), as the source does. New data: $k=9$, $r^3=27t+162$, $r(10)=7.56$ m.
+- **D5, scheme:** re-checked against the original 2018 P1 scheme PDF. Part (a) is M1 (either implicit term), A1 (all
+  correct), M1, A1\*, not a separate mark for the product.
+- **D2, scheme:** the A1 row now shows the actual quotient-rule expression, and the alternative method has its own
+  marks.
+- **T3, notes:** the denominator is $\cos2x(2\cos2x+1)$, so $60^\circ$ and $120^\circ$ are holes as well as $45^\circ$
+  and $135^\circ$.
+- **T4, scheme:** both forms of the complete equation are accepted, and the comment mark now rewards any reasoned
+  comment on the timing (the model's minimum is about a week late).
+- **T2:** ChatGPT queried the codes. The original 2024 P2 scheme PDF confirms B1, M1, A1 as written. The repo
+  breakdown had them wrong and is now corrected.
+- All six figures were rendered through Areté's own diagram renderer (`A.diagramHtml`) with no errors.
+
