@@ -20,6 +20,25 @@ Every topic is rated by grade, on the same ladder as Papers: **E, D, C, B, A, A\
 `A.paperGrade` returns what happened (first, up, held, warn, down, try). Saved papers keep it in `gradeMoves`, and
 the paper result shows it.
 
+## Top grade per topic (17 Dec 2026)
+
+Leith: "if a topic doesn't need A* or S then just remove those levels". `A.topicCap(id)` in `grades.js` gives each
+topic's top grade. 42 Maths pure topics whose real Edexcel questions never go above A stop at **A** (`A.TOPIC_CAP`):
+indices, surds, quadratics, simultaneous equations, inequalities, polynomials, graphs, functions, transformations,
+partial fractions, modelling functions, straight lines, circles, binomial (both), sequences, sigma, arithmetic series,
+sequences in modelling, sectors, small angles, trig graphs, reciprocal and inverse trig, identities, exponentials and
+logs (except growth and decay), standard derivatives, integration basics, standard integrals, limit of a sum, locating
+roots, Newton-Raphson, trapezium rule, numerical methods in context, vectors 1.10.0 to 1.10.3. The other 20 pure
+topics keep A* and S (proof, parametric, geometric series, harmonic form, trig equations, proofs and models, growth
+and decay, first principles and second derivative, applications, chain/product/quotient, implicit and parametric,
+forming DEs, areas, substitution and parts, partial fractions in integration, DEs, iteration, vector problem solving).
+Statistics, Mechanics, Comp Sci and Economics are not capped. Evidence: `docs/difficulty-calibration.md` section 4.
+
+- A capped topic's grade, its first grade and a paper pass never go above the cap; a saved grade above it reads as the
+  cap. At the cap there is no next grade: the topic is completed ("A is the top grade for this topic").
+- "Next up" papers on a topic at its cap are at the cap (defend it). Readiness for an exam uses the lower of the
+  target and the cap, so an A* target counts A as full marks on a capped topic.
+
 ## The rating inside a grade
 
 The Glicko rating (elo.js) still moves with every question. Grade floors: E 1100, D 1250, C 1400, B 1550, A 1700,

@@ -11,6 +11,26 @@
   // the rating at the bottom of each grade (A.GRADES in data.js, plus S, the same as the S paper in papers.js)
   A.GRADE_FLOOR = { E: 1100, D: 1250, C: 1400, B: 1550, A: 1700, 'A*': 1900, S: 2050 };
   const gi = A.gradeIdx = (g) => L.indexOf(g);
+  /* Top grade per topic (Leith, 17 Dec 2026: "if a topic doesn't need A* or S, remove those levels").
+     Maths pure topics whose real Edexcel questions never go above A stop at A. The rest keep A* and S.
+     Evidence: ten real 9MA0 papers and the examiner reports, see docs/difficulty-calibration.md section 4.
+     Statistics, Mechanics, Comp Sci and Economics are not capped yet (no evidence). */
+  const TO_A_STAR = ['1.1.0', '1.3.2', '1.3.3', '1.4.4', '1.5.5', '1.5.6', '1.5.7', '1.5.8', '1.6.6', '1.7.0', '1.7.2', '1.7.3',
+    '1.7.4', '1.7.5', '1.8.2', '1.8.4', '1.8.5', '1.8.6', '1.9.1', '1.10.4'];
+  A.TOPIC_CAP = {};
+  ['1.2.0', '1.2.1', '1.2.2', '1.2.3', '1.2.4', '1.2.5', '1.2.6', '1.2.7', '1.2.8', '1.2.9', '1.2.10', '1.3.0', '1.3.1',
+    '1.4.0', '1.4.1', '1.4.2', '1.4.3', '1.4.5', '1.4.6', '1.5.0', '1.5.1', '1.5.2', '1.5.3', '1.5.4', '1.6.0', '1.6.1',
+    '1.6.2', '1.6.3', '1.6.4', '1.6.5', '1.7.1', '1.8.0', '1.8.1', '1.8.3', '1.9.0', '1.9.2', '1.9.3', '1.9.4', '1.10.0',
+    '1.10.1', '1.10.2', '1.10.3'].forEach((c) => { A.TOPIC_CAP[c] = 'A'; });
+  A.TOPIC_CAP_FULL = TO_A_STAR; // listed for the docs: these keep A* and S
+  // the top grade a topic can reach: 'A' for the capped Maths topics, otherwise 'S'
+  A.topicCap = (id) => {
+    const t = A.state && A.state.subjects && A.topic(id);
+    if (!t || t.subject.id !== 'maths') return 'S';
+    return A.TOPIC_CAP[String(t.topic.name).split(' ')[0]] || 'S';
+  };
+  const capG = (id, g) => { const c = A.topicCap(id); return gi(g) > gi(c) ? c : g; };
+  A.capGrade = capG;
   // the grade a rating reads as. Never S: S is only earned by passing an S paper.
   A.ratingGrade = (r) => { const g = A.gradeFor(r); return g === 'U' ? 'E' : g; };
   const CARD_W = 0.35;
@@ -32,12 +52,13 @@
       if (!s.n && !s.g) { e.r = mem.r; e.rd = A.START_RD * 0.8; }
       else e.r = e.r + CARD_W * (mem.r - e.r);
     }
-    const base = s.g || A.ratingGrade(e.r);
+    const cap = A.topicCap(id);
+    const base = capG(id, s.g || A.ratingGrade(e.r));
     const slip = Math.min(A.gradeSlip(e.days), gi(base));
-    const g = L[gi(base) - slip], next = L[gi(g) + 1] || null;
+    const g = L[gi(base) - slip], next = gi(g) < gi(cap) ? L[gi(g) + 1] : null;
     const lo = A.GRADE_FLOOR[g], hi = next ? A.GRADE_FLOOR[next] : lo + 150;
     return {
-      g, base, slip, next, r: e.r, rd: e.rd, days: e.days, conf: A.confidence(e.rd),
+      g, base, slip, next, cap, r: e.r, rd: e.rd, days: e.days, conf: A.confidence(e.rd),
       prog: next ? A.clamp((e.r - lo) / (hi - lo), 0, 1) : 1,
       ready: !!next && e.r >= hi - 40,            // the rating says the next paper is within reach
       below: e.r < lo - 60,                        // the rating has fallen under the grade: defend it with a paper
@@ -60,7 +81,7 @@
   };
   A.firstGrade = (id, src, ts) => {
     const s = A.state.ratings[id];
-    if (s && !s.g && s.n > 0) setG(s, A.ratingGrade(s.r), src, ts, 'First grade, from your first ' + (src === 'paper' ? 'paper' : 'lap'));
+    if (s && !s.g && s.n > 0) setG(s, capG(id, A.ratingGrade(s.r)), src, ts, 'First grade, from your first ' + (src === 'paper' ? 'paper' : 'lap'));
   };
 
   // after a paper: o = { rank, passed, pc (this topic's own score, 0 to 100), had (grade before the paper, or ''), ts }
@@ -70,7 +91,7 @@
     if (!s || gi(o.rank) < 0) return null;
     const ts = o.ts || Date.now();
     if (!o.had) {
-      const earned = A.paperEarned(o.rank, o.pc), g = o.passed ? o.rank : (gi(earned) < 0 ? 'E' : earned);
+      const earned = A.paperEarned(o.rank, o.pc), g = capG(id, o.passed ? o.rank : (gi(earned) < 0 ? 'E' : earned));
       setG(s, g, 'paper', ts, 'First grade, from ' + aRank(o.rank) + ' paper'); s.fails = 0;
       return { from: '', to: g, kind: 'first', why: 'First grade, from this paper' };
     }
@@ -78,7 +99,7 @@
     if (o.passed) {
       s.fails = 0;
       // S is the "topic completed" tier: it needs A* first, so passing an S paper from lower clears A*
-      const to = o.rank === 'S' && gi(cur) < gi('A*') ? 'A*' : o.rank;
+      const to = capG(id, o.rank === 'S' && gi(cur) < gi('A*') ? 'A*' : o.rank);
       if (gi(to) > gi(cur)) { setG(s, to, 'paper', ts, 'Passed ' + aRank(o.rank) + ' paper'); return { from: cur, to, kind: 'up', why: 'Passed ' + aRank(o.rank) + ' paper' }; }
       s.gAt = ts;
       return { from: cur, to: cur, kind: 'held', why: 'Grade defended' };
@@ -99,7 +120,7 @@
   A.nextPaperGrade = (ids) => {
     let best = null;
     (ids || []).forEach((id) => {
-      const t = A.topicGrade(id), n = t ? t.next || 'S' : 'C';
+      const t = A.topicGrade(id), n = t ? t.next || t.g : 'C';
       if (best == null || gi(n) < gi(best)) best = n;
     });
     best = best || 'C';
@@ -111,7 +132,7 @@
   A.readiness = (id, target) => {
     const t = A.topicGrade(id);
     if (!t) return 0;
-    const e = A.expected(t.r, A.GRADE_FLOOR[target] + 75);
+    const e = A.expected(t.r, A.GRADE_FLOOR[capG(id, target)] + 75);
     return A.clamp(Math.min(1, e / 0.75) * (0.7 + 0.3 * t.conf), 0, 1);
   };
 
@@ -168,7 +189,7 @@
     if (t.slip) return 'Slipped from ' + t.base + ' to ' + t.g + ' after ' + Math.round(t.days) + ' days untouched. Pass ' + aRank(t.next || t.g) + ' paper to climb back.';
     if (t.below) return 'Your rating has fallen under ' + t.g + '. Sit ' + aRank(t.g) + ' paper to defend it.';
     if (t.fails) return 'One paper not passed at ' + t.g + '. Another drops it to ' + (L[gi(t.g) - 1] || t.g) + '.';
-    if (!t.next) return 'S: topic completed. Keep it warm.';
+    if (!t.next) return t.g === 'S' ? 'S: topic completed. Keep it warm.' : t.g + ' is the top grade for this topic: real papers never ask harder. Topic completed, keep it warm.';
     if (t.slipIn && t.slipIn <= 7) return 'Slips to ' + (L[gi(t.g) - 1] || t.g) + ' in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' without work.';
     return t.ready ? 'Ready for ' + aRank(t.next) + ' paper. Pass it to move up.' : 'Pass ' + aRank(t.next) + ' paper to move up.';
   };
@@ -187,7 +208,7 @@
       Object.keys(st.ratings || {}).forEach((id) => {
         const s = st.ratings[id];
         if (!s || s.g || !(s.n > 0)) return;
-        const g = passed[id] ? (passed[id] === 'S' ? 'A*' : passed[id]) : A.ratingGrade(A.eff(s, Date.now()).r);
+        const g = capG(id, passed[id] ? (passed[id] === 'S' ? 'A*' : passed[id]) : A.ratingGrade(A.eff(s, Date.now()).r));
         setG(s, g, passed[id] ? 'paper' : 'rating', Date.now(), passed[id] ? 'From the papers you have passed' : 'From your rating when grades started');
       });
     }
