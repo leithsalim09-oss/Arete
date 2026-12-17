@@ -15,6 +15,7 @@ const FILES = {
     ['docs/pure-pilot-1-8-4.md', 'Pure pilot: substitution and parts (1.8.4)', MATHS, 'Six pilot twins written to the golden guide v2, with schemes, for review before the bank rebuild.'],
     ['docs/mock-bank/1.8.4.md', 'Maths mock bank: 1.8.4 substitution and parts', MATHS, 'Live: 59 exam twins of 12 real Edexcel questions, B to A*, SymPy-checked; old 1.8.4 questions retired.'],
     ['docs/mock-bank/1.2.6.md', 'Maths mock bank: 1.2.6 graphs of functions', MATHS, 'Live: 58 exam twins of 12 real Edexcel questions (modulus, sketches, models), B to A; old 1.2.6 questions retired.'],
+    ['docs/mock-bank/1.7.3.md', 'Maths mock bank: 1.7.3 chain, product, quotient', MATHS, 'Live: 59 exam twins of 12 real Edexcel questions (quotients, logistic, speed models, iterations), B to A*; old 1.7.3 questions retired.'],
     ['docs/pure-pilot-diff-trig.md', 'Pure pilot 2: differentiation and trig', MATHS, 'Eleven pilot twins (6 differentiation, 5 trig) written to the golden guide v2, figures only where the real question has one.'],
     ['docs/edexcel-replication.md', 'Edexcel replication guide', MATHS, 'Master guide: paper structure, command words, mark scheme conventions, AO table, rank bands, checklist. Read first.'],
     ['docs/exam-style.md', 'Edexcel exam style for Maths questions', MATHS, 'How a real 9MA0 question is worded and laid out.'],

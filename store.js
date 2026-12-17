@@ -234,7 +234,7 @@
   // The Dec 2026 mock bank rebuild (docs/mock-bank/, Leith's go 17 Dec 2026): a rebuilt topic's old questions sent
   // by the connector move to shelvedQuestions once, like shelveLongNormal, so attempt history keeps them. The old
   // pack questions on these topics are simply no longer built (tools/bankgen/gen.py MOCK_TOPICS, keep in step).
-  const MOCK_RETIRED = ['1.8.4', '1.2.6'];
+  const MOCK_RETIRED = ['1.8.4', '1.2.6', '1.7.3'];
   const retireMockTopics = (st) => {
     const done = st.mockRetired || {}, todo = MOCK_RETIRED.filter((c) => !done[c]);
     if (!todo.length) return false;
