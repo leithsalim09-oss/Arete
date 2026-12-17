@@ -12,6 +12,7 @@ const FILES = {
   maths: [
     ['docs/pure-guide.md', 'Edexcel Pure golden guide (start here)', MATHS, 'THE definitive 1:1 guide for writing Edexcel Pure questions (17 Dec 2026): rules, difficulty anchors, every topic, mark schemes, traps, checklist. Overrides older guides. Read before any Pure question.'],
     ['docs/pure-guide-evidence.md', 'Edexcel Pure golden guide: evidence by topic', MATHS, 'All 225 real Pure questions from 15 papers, listed by topic with marks and rank.'],
+    ['docs/pure-pilot-1-8-4.md', 'Pure pilot: substitution and parts (1.8.4)', MATHS, 'Six pilot twins written to the golden guide v2, with schemes, for review before the bank rebuild.'],
     ['docs/edexcel-replication.md', 'Edexcel replication guide', MATHS, 'Master guide: paper structure, command words, mark scheme conventions, AO table, rank bands, checklist. Read first.'],
     ['docs/exam-style.md', 'Edexcel exam style for Maths questions', MATHS, 'How a real 9MA0 question is worded and laid out.'],
     ['docs/exam-style-papers.md', 'Edexcel pure papers: style notes', MATHS, 'Style notes taken from the real pure papers.'],
