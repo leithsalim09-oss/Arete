@@ -62,7 +62,14 @@ implicit_stat (1950: Nov 2020 P1 Q15), de_model (1900), par_area (1850), harm_ct
 - Twin sources: the five new papers add real twins for trapezium (2022 P2 Q5), modulus (2022 P2 Q1, 2024 P1 Q6),
   logistic (2018 P2 Q14), first principles (2018 P2 Q9, 2022 P2 Q4, 2024 P1 Q4) and binomial approximations.
 
-## 4. To apply (after Leith's go)
+## 4. Top grade per topic (applied 17 Dec 2026)
+
+Leith asked for A* and S to be removed on topics that don't need them. Rule used: a Maths pure topic keeps A* and S
+only if a real 9MA0 question mainly on that topic has been A* (from the ten papers in `docs/papers/` and the examiner
+reports). The list is in `grades.js` (`A.TOPIC_CAP`) and `docs/topic-grades.md`. Statistics and Mechanics are left
+uncapped until Paper 3 papers are broken down.
+
+## 5. To apply the rating fixes (after Leith's go)
 
 1. Edit the values above in `tools/bankgen/ratings.py`.
 2. Run `python3 tools/bankgen/gen.py` from the repo root (about 6 minutes).
