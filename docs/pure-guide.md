@@ -358,6 +358,11 @@ Per-question detail: `docs/maths-examiner-reports.md`.
   1.5.7, 1.7.4).
 - **Pilot first:** write one example per real shape, get it reviewed, then write three variants of each.
 - **Keep question ids and attempt history** when retagging or fixing: send the same item id, never a new copy.
+- **Maths mock bank (started 17 Dec 2026):** Leith asked for a fresh bank for the mock topics in mocks.js
+  IMPORTANCE order. These are B, A and A* exam twins only, with no E/D/C items and no S questions. Each real
+  question gets about 5 SymPy-checked twins, generated into `packs-maths-mock.js` by `tools/bankgen/t_mock<topic>.py`.
+  One review doc per topic goes in `docs/mock-bank/`. Old questions on a topic are removed only after Leith's go.
+  First topic: 1.8.4 (`docs/mock-bank/1.8.4.md`).
 
 ## 11. Still missing (would sharpen version 2)
 

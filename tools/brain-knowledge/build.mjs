@@ -13,6 +13,7 @@ const FILES = {
     ['docs/pure-guide.md', 'Edexcel Pure golden guide (start here)', MATHS, 'THE definitive 1:1 guide for writing Edexcel Pure questions (17 Dec 2026): rules, difficulty anchors, every topic, mark schemes, traps, checklist. Overrides older guides. Read before any Pure question.'],
     ['docs/pure-guide-evidence.md', 'Edexcel Pure golden guide: evidence by topic', MATHS, 'All 225 real Pure questions from 15 papers, listed by topic with marks and rank.'],
     ['docs/pure-pilot-1-8-4.md', 'Pure pilot: substitution and parts (1.8.4)', MATHS, 'Six pilot twins written to the golden guide v2, with schemes, for review before the bank rebuild.'],
+    ['docs/mock-bank/1.8.4.md', 'Maths mock bank: 1.8.4 substitution and parts (draft)', MATHS, '59 exam twins of 12 real Edexcel questions, B to A*, SymPy-checked, awaiting Leith go; removal plan for the old 1.8.4 questions.'],
     ['docs/pure-pilot-diff-trig.md', 'Pure pilot 2: differentiation and trig', MATHS, 'Eleven pilot twins (6 differentiation, 5 trig) written to the golden guide v2, figures only where the real question has one.'],
     ['docs/edexcel-replication.md', 'Edexcel replication guide', MATHS, 'Master guide: paper structure, command words, mark scheme conventions, AO table, rank bands, checklist. Read first.'],
     ['docs/exam-style.md', 'Edexcel exam style for Maths questions', MATHS, 'How a real 9MA0 question is worded and laid out.'],

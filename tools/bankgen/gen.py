@@ -4,13 +4,15 @@ import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key
 from ratings import rating, R as RATINGS
-import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats
+import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats, t_mock184
 # newer modules keep their templates' ratings next to the templates (RATE), on the same scale as ratings.py
-for _m in (t_dec, t_dec_stats): RATINGS.update(_m.RATE)
+for _m in (t_dec, t_dec_stats, t_mock184): RATINGS.update(_m.RATE)
 
 PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_dec]),
          ('maths-stats', 'packs-maths-stats.js', [t_stats, t_dec_stats]),
-         ('maths-mech', 'packs-maths-mech.js', [t_mech])]
+         ('maths-mech', 'packs-maths-mech.js', [t_mech]),
+         # the Dec 2026 mock bank rebuild: real-question twins only (docs/pure-guide.md v2), one module per topic
+         ('maths-mock', 'packs-maths-mock.js', [t_mock184])]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 def old_ids(path):
