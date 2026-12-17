@@ -361,8 +361,9 @@ Per-question detail: `docs/maths-examiner-reports.md`.
 - **Maths mock bank (started 17 Dec 2026):** Leith asked for a fresh bank for the mock topics in mocks.js
   IMPORTANCE order. These are B, A and A* exam twins only, with no E/D/C items and no S questions. Each real
   question gets about 5 SymPy-checked twins, generated into `packs-maths-mock.js` by `tools/bankgen/t_mock<topic>.py`.
-  One review doc per topic goes in `docs/mock-bank/`. Old questions on a topic are removed only after Leith's go.
-  First topic: 1.8.4 (`docs/mock-bank/1.8.4.md`).
+  One doc per topic goes in `docs/mock-bank/`. Leith said on 17 Dec: just add each topic, no review wait. When a
+  topic goes live, add it to MOCK_TOPICS in gen.py and MOCK_RETIRED in store.js; that retires its old questions
+  and keeps attempt history. Live so far: 1.8.4, 1.2.6.
 
 ## 11. Still missing (would sharpen version 2)
 

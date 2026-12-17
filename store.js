@@ -231,6 +231,27 @@
   };
   // Dec 2026: Normal laps and the old stopwatch laps were removed from Qualifying (only Ranked is left). A stopwatch lap
   // left running in activeQ is dropped, as it can no longer be finished. Saved laps in qualis are kept.
+  // The Dec 2026 mock bank rebuild (docs/mock-bank/, Leith's go 17 Dec 2026): a rebuilt topic's old questions sent
+  // by the connector move to shelvedQuestions once, like shelveLongNormal, so attempt history keeps them. The old
+  // pack questions on these topics are simply no longer built (tools/bankgen/gen.py MOCK_TOPICS, keep in step).
+  const MOCK_RETIRED = ['1.8.4', '1.2.6'];
+  const retireMockTopics = (st) => {
+    const done = st.mockRetired || {}, todo = MOCK_RETIRED.filter((c) => !done[c]);
+    if (!todo.length) return false;
+    const maths = (st.subjects || []).find((s) => s.id === 'maths');
+    todo.forEach((code) => {
+      done[code] = Date.now();
+      const t = maths && (maths.topics || []).find((x) => subCode(x.name) === code);
+      if (!t || !st.questions) return;
+      const old = st.questions.filter((q) => q.topicId === t.id && !q.pack);
+      if (old.length) {
+        st.shelvedQuestions = (st.shelvedQuestions || []).concat(old);
+        st.questions = st.questions.filter((q) => old.indexOf(q) < 0);
+      }
+    });
+    st.mockRetired = done;
+    return true;
+  };
   const dropOldLap = (st) => { if (!st.activeQ) return false; st.activeQ = null; return true; };
   // Built-in question packs (A.SEEDS.packs, files packs-*.js). They are NOT saved in the browser or the cloud:
   // thousands of questions would fill localStorage. They are added to st.questions in memory on every load,
@@ -301,7 +322,7 @@
     if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
     return true;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -310,8 +331,8 @@
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
-    if (rc || a || b || c || d || e || f || g || h || i || j || k) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), m = retireMockTopics(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
+    if (rc || a || b || c || m || d || e || f || g || h || i || j || k) A.save();
     A.mergePacks(A.state);
   };
   let lastSaveWarn = 0;

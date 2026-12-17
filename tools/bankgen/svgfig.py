@@ -69,3 +69,11 @@ class Frame:
 
     def svg(self):
         return '\n'.join(self.out + ['</svg>'])
+
+
+def ytick(F, yv, s):
+    """a value on the y-axis, written to its left"""
+    F.out.append(_t(F.sx(0) - 6, F.sy(yv) + 5, s, False, 'end'))
+
+
+Frame.ytick = ytick
