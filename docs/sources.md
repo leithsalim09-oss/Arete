@@ -2,7 +2,7 @@
 
 Every resource Leith sends is broken down into Areté knowledge the day it arrives, and added to this list. A
 question-writing session reads `docs/edexcel-replication.md` and the `docs/papers/` files for its topics first. Last
-checked 14 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
+checked 17 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
 `resources/cs/`.
 
 ## Broken down
@@ -30,6 +30,13 @@ checked 14 December 2026. Original files are in project files `resources/maths/`
 | AQA Economics Paper 3 (7136/3): Nov 2021 QP, June 2022 QP + MS, June 2023 QP + MS, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p3-2021-nov.md`, `p3-2022.md`, `p3-2023.md`, `p3-2025.md` |
 | AQA Economics examiner reports (Reports on the Examination): Papers 1, 2, 3 for Nov 2020, June 2022, 2023, 2025; Papers 1, 2 for June 2024 (14 reports) | 15 Dec 2026 | `docs/econ-examiner-reports.md` (master), `docs/papers/econ/report-p1-2020-nov.md` to `report-p3-2025.md` |
 | Leith's question-writing tips (his ChatGPT chat) | 9 Dec 2026 | Project memory, `docs/edexcel-replication.md` |
+| Edexcel June 2018 Paper 2 (question paper) | 17 Dec 2026 | `docs/papers/2018-p2.md` |
+| Edexcel June 2019 Paper 1 (question paper) | 17 Dec 2026 | `docs/papers/2019-p1.md` |
+| Edexcel November 2020 Paper 1 (question paper) | 17 Dec 2026 | `docs/papers/2020-nov-p1.md` |
+| Edexcel June 2022 Paper 2 (question paper) | 17 Dec 2026 | `docs/papers/2022-p2.md` |
+| Edexcel June 2024 Paper 1 (question paper) | 17 Dec 2026 | `docs/papers/2024-p1.md` |
+| MadasMaths topic books: integration (structured, part I), trigonometry, exponentials and logarithms, transformations of graphs, binomial series, differentiation practice II | 17 Dec 2026 | `docs/papers/madas-topic-books.md`, scale check in `docs/difficulty-calibration.md` |
+| Edexcel 9MA0 examiner reports: Paper 1 June 2022, 2023, 2025; Paper 2 June 2023 and June 2025 (modified version); Paper 3 Statistics June 2023 | 17 Dec 2026 | `docs/maths-examiner-reports.md` |
 
 All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide). All five Component 2
 papers: `docs/cs-c2-replication.md`.
@@ -39,18 +46,22 @@ formats, command words, level grids, topic frequency, MCQ archetypes, checklist)
 together: `docs/econ-examiner-reports.md` (how to teach from them, misconceptions by topic, what each question type
 rewards, traps for papers).
 
-All five Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
-question), `docs/edexcel-replication.md` (master guide).
+All ten Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
+question), `docs/edexcel-replication.md` (master guide). Where students lose marks: `docs/maths-examiner-reports.md`.
+Difficulty scale check and proposed rating fixes: `docs/difficulty-calibration.md`.
 
 ## Not here yet (ask Leith)
 
 Not needed: mark schemes for June 2018, 2022 and 2025 Paper 1. Leith said (14 Dec 2026) the papers are enough; their
 answers were re-solved and SymPy-checked, and their splits are modelled on the four real Pearson schemes.
 
-- Papers Leith has in his Maths Claude chat: 2018 P2, 2019 P1, 2022 P2, 2024 P1, other MadasMaths MP1 papers
-  (C, D, K, P, Q, S, X, Y), the school's 2A Week 7 homework and CWC 2026.
+- Mark schemes for the five papers added on 17 Dec 2026 (2018 P2, 2019 P1, Nov 2020 P1, 2022 P2, 2024 P1). Not
+  essential: answers were re-solved and checked with SymPy.
+- Other MadasMaths MP1 papers (C, D, K, P, Q, S, X, Y), MadasMaths integration part II (areas, volumes, differential
+  equations) and the differentiation, parametric and series topic books, the school's 2A Week 7 homework and CWC 2026.
+- Examiner reports still missing: standard Paper 2 for 2022, 2024, 2025; Paper 1 for 2018, 2019, Nov 2020, 2024; the
+  June 2025 Paper 2 modified question paper (its report came without it); Paper 3 papers for the 2023 Statistics report.
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
-- The October 2020 Paper 1 (used by another school's mid-year mock).
 - Any Paper 3 (Statistics and Mechanics).
 - Economics (AQA): question paper for June 2022 Paper 1 and June 2019 Paper 2 (only their mark schemes came); mark
   schemes for June 2019 Paper 1, Nov 2021 Paper 1, June 2024 Paper 2 and Nov 2021 Paper 3; the Paper 3 Inserts
