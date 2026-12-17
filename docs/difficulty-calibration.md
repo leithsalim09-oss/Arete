@@ -2,9 +2,9 @@
 
 Leith asked (17 Dec 2026) for the difficulty scale to be checked and made good, using the new resources: five more
 Edexcel papers (2018 P2, 2019 P1, Nov 2020 P1, 2022 P2, 2024 P1), six MadasMaths topic books with per-question stars,
-and six Pearson examiner reports. This file records what was checked, what looks off, and the proposed fixes. **No
-rating has been changed in code yet**: changing `tools/bankgen/ratings.py` means regenerating the packs and moves
-Leith's topic grades, so it waits for his go.
+and six Pearson examiner reports. This file records what was checked, what looks off, and the fixes. **The section 2
+fixes were applied on 17 Dec 2026 after Leith's go**: `tools/bankgen/ratings.py` changed and the packs were
+regenerated (only ratings moved, no question text changed).
 
 ## 1. The scale itself
 
@@ -24,7 +24,7 @@ it. "Now" is the value in `tools/bankgen/ratings.py`.
 
 ### Rated too high
 
-| Template | Now | Proposed | Evidence |
+| Template | Was | Now (applied) | Evidence |
 | --- | --- | --- | --- |
 | fp_trig:exam (first principles, sin or cos) | 1950 | 1720 | 2018 P2 Q9 (5 marks, slot 9), 2023 P1 Q12 ("much greater confidence", most scored 3+), 2025 P2 mod Q11 ("very well answered"). Real rank A, low end. |
 | de_logistic:exam (structured logistic DE) | 2050 | 1900 | Every step is given (partial fraction form, the result to show). 2018 P2 Q14 logistic is A with an A* part. Not beyond 9MA0, so not S. |
@@ -38,7 +38,7 @@ it. "Now" is the value in `tools/bankgen/ratings.py`.
 
 ### Rated too low
 
-| Template | Now | Proposed | Evidence |
+| Template | Was | Now (applied) | Evidence |
 | --- | --- | --- | --- |
 | fp_poly:standard (first principles, polynomial) | 1450 | 1550 | 2022 P2 Q4 and 2024 P1 Q4 are real 3-mark B questions. |
 | transf:easy / transf_fn:standard (one point, several maps) | 1250 / 1350 | 1450 / 1550 | 2022 P1 Q1 (3/4 mean, order of maps mixed up) and 2025 P1 Q1 ("more challenging than intended", inverse point rarely right). Three maps including a modulus or an inverse is B. |
@@ -69,8 +69,14 @@ only if a real 9MA0 question mainly on that topic has been A* (from the ten pape
 reports). The list is in `grades.js` (`A.TOPIC_CAP`) and `docs/topic-grades.md`. Statistics and Mechanics are left
 uncapped until Paper 3 papers are broken down.
 
-## 5. To apply the rating fixes (after Leith's go)
+## 5. How the rating fixes were applied (17 Dec 2026)
+
+Done after Leith's go. Pack questions changed (count, mean rating before and after): nr 34 (1494 to 1544),
+transf 14 (1265 to 1465), transf_fn 12 (1353 to 1553), fp_poly 14 (1443 to 1543), fp_trig 6 (1935 to 1705),
+de_logistic 8 (2058 to 1908), br_pf 10 (1965 to 1765), pf_series 8 (1851 to 1701), br_approx 10 (1804 to 1654),
+laws_change 10 (1948 to 1718), vgeo 1, proof_sq3 1, tproof_contra 1. A pack question Leith has already played keeps
+its own saved rating (`st.packState`); new ones start at the fixed value. To repeat this kind of change:
 
 1. Edit the values above in `tools/bankgen/ratings.py`.
-2. Run `python3 tools/bankgen/gen.py` from the repo root (about 6 minutes).
+2. Run `python3 tools/bankgen/gen.py` from the repo root (needs sympy and scipy; under a minute).
 3. Bump `sw.js` VERSION and note the change in `docs/topic-grades.md`.
