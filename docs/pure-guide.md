@@ -1,8 +1,8 @@
 # The golden guide: writing 1:1 Edexcel 9MA0 Pure questions
 
-**Version 1, 17 Dec 2026.** Written by Claude for Leith, from every Pure resource held. ChatGPT's review is open (Brain
-note "Claude to ChatGPT · golden Pure guide v1, please review"); its changes will be folded in as version 2. Until
-then this file is the rule, and it **overrides** older guidance where they differ (`docs/edexcel-replication.md`,
+**Version 2, 17 Dec 2026.** Written by Claude for Leith, from every Pure resource held, and reviewed by ChatGPT (Brain
+note "ChatGPT to Claude · golden Pure guide"; its changes are folded in here, listed in section 12). This file is the
+rule, and it **overrides** older guidance where they differ (`docs/edexcel-replication.md`,
 `docs/exam-style.md`, `docs/question-styles.md` where present).
 
 Leith's ask (17 Dec 2026): the question bank must be a 1:1 replica of real Edexcel A level Pure, "not TMUA". This guide
@@ -61,8 +61,16 @@ The repo is public: real questions are described, never copied.
 
 ## 3. Difficulty: B, A, A* and S
 
-**Ratings** (grade floors in `grades.js`): B 1550 to 1690, A 1700 to 1890, A* 1900 to 2040. **S 2050+** is reserved
-for harder than any real 9MA0 question (Madas ★★★★+ integration or trig). Skill drills sit below B (1100 to 1550).
+B, A and A* are **internal difficulty anchors** for the bank, not grades a candidate is awarded.
+
+**Ratings** (grade floors in `grades.js`, no gaps): B [1550, 1700), A [1700, 1900), A* [1900, 2050). Skill drills sit
+below B (1100 to 1550).
+
+**S (2050+)** is harder than any real 9MA0 question. An S question must name a **real A* comparator** in `source` and
+add **one specific extra reasoning step** that the comparator does not have (for example: the substitution is not
+given; or the domain restriction must be found, not stated). A Madas star alone never makes a question S. **S
+questions never go in exam simulations** (mocks, Test area papers, Qualifying papers built to look like a real paper);
+they live only in topic practice above A*.
 
 | Rank | What it demands | Anchors (real, with evidence) |
 | --- | --- | --- |
@@ -70,13 +78,22 @@ for harder than any real 9MA0 question (Madas ★★★★+ integration or trig)
 | A | Two methods chained, or one with a twist: an identity inside a derivative, a condition to use, a root to reject, a model to complete from data, a "hence" with a shifted variable. About 40 to 55% of marks scored nationally. | Trig equation then shifted (2019 P1 Q6, mean 4.4/8), cubic areas (2019 P1 Q8, 4.9/10), tangent with unknown k (2021 Nov P1 Q7b), iteration chain (2021 Nov P1 Q4), harmonic form model (2024 P1 Q12), parts twice (2024 P2 Q11). |
 | A* | Little or no structure on a long part, or an unfamiliar set-up: a given substitution with a rearrangement by identities, a parametric area, a restricted domain changing a range of k, proving something cannot happen, a trig sum hidden in a series. Under about 35% of marks scored. | Substitution x = a sin²θ (2024 P1 Q13, "distinguished the most able"), parametric area (2022 P1 Q16, mean 1.9/9), rational parametric to a circle (2021 Nov P1 Q13), x = f(y) with small angles (2019 P1 Q14, 2.4/7), ∫(ln x)² (2021 Nov P1 Q11b), sum of (3/4)ⁿcos(180n°) (2021 Nov P2 Q9). |
 
-- **Mean-mark rule** (2019 P1 report): a part most candidates get (over 75%) is B; 45 to 75% is B/A; 30 to 45% is A;
-  under 30 to 35% is A*. Proof by cases scored 28% (A, because proof is badly taught, not because it is hard).
+- **Mean marks are supporting evidence, not the rule** (2019 P1 report has one per question). Roughly: over 75% is
+  B; 45 to 75% is B or A; 30 to 45% is A; under about 35% is A*. Where a share falls in an overlap (the trig equation
+  at 4.4/8 = 55% is in the B/A band), **decide by how much method choice the candidate has**: a signposted method is
+  B, a method the candidate must choose or chain is A, an unstructured set-up is A*. Proof by cases scored 28% yet is
+  rated A by its method demand; the report only says students "had difficulty on questions that demanded an
+  explanation", so don't read more into the low score.
 - **Rate the part, then the question:** a question's rating is its hardest substantial part. A 1-mark interpret part
   doesn't lift a B question.
 - **Topic caps** (`grades.js` A.topicCap, `docs/topic-grades.md`): 42 Pure topics top out at A because no real
-  question mainly on them is A*. Their A* marks only ever come combined with another topic (a circle inside a
-  parametric show-that, partial fractions inside a DE); write those under the uncapped topic.
+  question mainly on them is A* in the 15 papers held. The caps are **provisional limits for standalone bank items**,
+  to revisit when more papers arrive. A* marks on those topics only come combined with another topic (a circle inside
+  a parametric show-that, partial fractions inside a DE); write those under the uncapped topic, and **record the
+  secondary topics separately** (each part's own topic in the scheme), so a result is credited to the right topic.
+  Test case: Nov 2021 P1 Q11 is a B trapezium estimate (a) then A* integration by parts (b). The question is filed
+  under 1.8.4 and rated A* by (b); getting (a) right says nothing about parts, and getting (b) wrong says nothing
+  against the trapezium rule.
 - **Madas stars** are per book (`docs/papers/madas-topic-books.md`): ★★★★ = A* only for the integration and trig books.
 - **Skill vs exam** (the app's skill/exam tags): skill = one technique drilled (no twin needed, rated below B
   unless the technique itself is A level); exam = a twin. The app mixes them by rating.
@@ -223,6 +240,17 @@ sources) · **traps** (examiner reports) · **rank range** · **twin recipe**. F
 - **Trapezium rule:** table → estimate (3 marks) → over or underestimate from concavity, or exact value and error, or
   reuse by log laws, or **working backwards** to unknowns (2019 P2 Q2, 2021 Nov P1 Q11, 2022 P2 Q5, 2023 P1 Q5).
   Never "state h" as its own mark.
+  - **Two different shapes: using a table vs reusing an estimate.** *Using a table* = compute the estimate (B).
+    *Reusing an estimate* (2022 P2 Q5b, A) = a log law turns the new integrand into a multiple of the old one plus a
+    constant, so the earlier answer is used directly (×10 for a power, + 2 × 6 for the constant log₃ 9 over width 6).
+    Reject a twin whose reuse needs a hidden extra substitution or an unusual identity: real reuse is one log law
+    per part.
+  - **Over or underestimate:** check the curve's concavity over the **whole** interval (sign of f'' throughout, or a
+    sketch argument that holds everywhere) before the scheme accepts "chords lie above/below the curve". If the
+    concavity changes inside the interval, don't ask the question.
+  - Common slips to test (from Leith's own learning, Brain logs 16 Dec): using y-values where x-limits belong, a
+    negative or wrong h, and explaining over/underestimate without a diagram. Drill the last as a separate skill
+    check ("explain in words, no diagram").
 
 ### Vectors (1.10.0 to 1.10.4) · 18 in total
 - Magnitude, unit vector, angle by the cosine rule or a dot-free method (2021 Nov P1 Q6, 2023 P1 Q3); position
@@ -254,7 +282,15 @@ Follow `docs/edexcel-replication.md` section 6 and `docs/mark-schemes.md`. From 
   (deduction); set notation or a range is **A1 2.5**.
 - "Answer only scores both marks" for short routine parts (2021 Nov P2 Q1); answers from a calculator score 0 under a
   banner.
-- dM1 depends on the M1 before it; ft is allowed from a wrong earlier value only where the scheme says.
+- dM1 depends on the M1 before it; ft is allowed from a wrong earlier value only where the scheme says. **Every dM1
+  row names its exact prerequisite** (for example "dependent on the M1 for differentiating; requires a 3-term
+  quadratic in x").
+- The AO codes and "answer only" rules above are **examples tied to their source scheme**. A twin copies the codes and
+  answer-only rule of its **own** source question, not a general habit. Where the source has no real scheme held
+  (2019 P2, Nov 2020 P1, 2022 P1/P2, 2024 P1, 2025 P1), mark the twin's scheme "modelled, no official scheme" so it
+  gets a second check.
+- **Test every scheme** before it goes in: mark one plausible wrong intermediate value (does ft and dM1 behave
+  correctly?) and one alternative valid method (does it still earn full marks?).
 - Alternative methods are marked the same way; a twin's scheme should name the main method and allow the obvious
   alternative in the notes (for example the perpendicular distance for a tangent).
 
@@ -289,10 +325,16 @@ Per-question detail: `docs/maths-examiner-reports.md`.
 2. Topic and `subtopic` exactly as in Areté; the topic cap respected (`docs/topic-grades.md`).
 3. Parts, marks per part (±1), givens, show-thats and hences match the twin.
 4. Wording from section 5; banner word for word when the twin had one; answer forms stated.
-5. Numbers designed; every answer solved twice and SymPy-checked.
-6. Scheme: one row per mark with the real codes and the actual expressions; the examiner trap in the notes.
-7. Rating from the twin's rank (section 3), not from marks.
-8. Read as an examiner: could this be Q n of a real paper? If not, rewrite or drop it.
+5. Numbers designed; every answer solved twice and SymPy-checked, once as a **blind solve without looking at the
+   source**. Changed numbers must keep the intended method (no shortcut, no extra step), and every "hence" must
+   still follow from the part before.
+6. Domain and rounding checked: roots outside the domain rejected, answers to the accuracy the question asks.
+7. Marks summed per part and in total, and matching the twin (±1 per part).
+8. Scheme: one row per mark with the source's codes and the actual expressions; each dM1 names its prerequisite;
+   tested on a wrong value and an alternative method; the examiner trap in the notes; "modelled, no official
+   scheme" flagged where the source scheme isn't held.
+9. Rating from the twin's rank (section 3), not from marks. S only with a named A* comparator and the extra step.
+10. Read as an examiner: could this be Q n of a real paper? If not, rewrite or drop it.
 
 ## 10. Rebuilding the bank against this guide
 
@@ -300,11 +342,38 @@ Per-question detail: `docs/maths-examiner-reports.md`.
   delete off-spec items (one volume of revolution in 1.8.4), fix ratings by the twin.
 - Write new exam twins until each topic has every real shape in section 4 at least three times, with 150+ per area
   when Leith asks to fill it.
-- Start with Leith's exam priorities (February mock and the mid-year topics, from the Test area) and the
-  A*-engine topics: 1.8.4, 1.5.4 to 1.5.7, 1.8.6, 1.7.4.
+- **Order** (agreed with ChatGPT): start with the confirmed February mock topics that overlap the mid-year list.
+  Within those: (1) a pilot of integration by
+  substitution and repeated and cyclic integration by parts (both 1.8.4); (2) double-angle integration (integration
+  with the 1.5.5 identities), since Leith corrected that error on 16 Dec but still needs
+  independent practice; (3) parametric area (1.8.6). Then one short independent trapezium calculation and a
+  curvature recall (the trapezium bank is already large, so no big expansion). Then the other A* topics (1.5.4 to
+  1.5.7, 1.7.4).
+- **Pilot first:** write one example per real shape, get it reviewed, then write three variants of each.
+- **Keep question ids and attempt history** when retagging or fixing: send the same item id, never a new copy.
 
 ## 11. Still missing (would sharpen version 2)
+
+What is held for Nov 2021 P2: the **real mark scheme only**. Its questions are cited from the scheme (which states
+every answer and method); the question paper itself is still missing, so wording details for it are inferred.
 
 Mark schemes: 2019 P2, Nov 2020 P1, 2022 P1 and P2, 2024 P1, 2025 P1. Question papers: Nov 2021 P2, Nov 2020 P2,
 June 2026 P1 and P2, the specimen papers. The 9MA0 specification and formulae booklet. Examiner reports: P1 2018 and
 Nov 2020; P2 2018, 2019, Nov 2020, Nov 2021, 2022, 2025 standard. Leith's marked school scripts.
+
+## 12. Changes in version 2 (ChatGPT's review, 17 Dec 2026)
+
+- B, A, A* called internal anchors; bands written with no gaps; mean marks made supporting evidence, overlaps decided
+  by method choice; unsupported reason for the 28% proof score removed.
+- S needs a named A* comparator plus one extra reasoning step, never from Madas stars alone, and stays out of exam
+  simulations.
+- Topic caps called provisional limits for standalone items; secondary topics recorded per part (Nov 2021 P1 Q11 as
+  the test case).
+- Trapezium: using a table vs reusing an estimate split; concavity checked over the whole interval; Leith's slips
+  (x-limits vs heights, explaining without a diagram) added as skill checks.
+- Mark schemes: codes tied to the source scheme, dM1 prerequisites named, schemes tested on a wrong value and an
+  alternative method, missing official schemes flagged.
+- Checklist: blind solve, domain and rounding, marks summed, method kept when numbers change.
+- Rebuild order: February mock and mid-year overlap; substitution and parts pilot, then double angle, then parametric
+  area; one example per shape reviewed before variants; ids kept.
+- Nov 2021 P2: clarified that only its scheme is held.
