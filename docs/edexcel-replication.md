@@ -16,8 +16,12 @@ the repo is public), but everything else should match.
 
 ## 1. What a real paper is made of
 
-Sources: 2018, 2022, 2023, 2025 P1, 2023, 2024, 2025 P2 (with four real mark schemes), 2026 P1 (topics only), six
-MadasMaths MP1 papers (content and difficulty only) and Leith's Oct, Nov and Dec 2026 school tests.
+Sources: 2018, 2019, Nov 2020, 2022, 2023, 2024, 2025 P1, 2018, 2022, 2023, 2024, 2025 P2 (with four real mark schemes),
+2026 P1 (topics only), six MadasMaths MP1 papers and six Madas topic books (content and difficulty only), six Pearson
+examiner reports (`docs/maths-examiner-reports.md`) and Leith's Oct, Nov and Dec 2026 school tests. The topic table
+below was built from the first five papers; the five added on 17 Dec 2026 confirm it (circles, exponential models,
+factor theorem, binomial approximations and proof appear again; modulus graphs and first principles of a polynomial
+are more common than the table suggests).
 
 - 14 to 16 questions, 100 marks, 2 hours. Part marks are 1 to 6; whole questions 3 to 13.
 - Roughly 40 marks are B rank (Q1 to about Q8), 45 are A, and 10 to 15 are A* (the hardest one or two questions, and
@@ -261,6 +265,10 @@ substitution area where the integrand must be rearranged with identities; a long
 one it copies. Twin of a real B question: 1550 to 1690. Twin of an A question: 1700 to 1890. Twin of an A* question:
 1900 to 2040. S (2050 and up) is reserved for harder than any real 9MA0 question.
 
+**MadasMaths stars** map to these ranks per book, not one rule for all (`docs/papers/madas-topic-books.md`). The
+rating check of 17 Dec 2026 and the templates that look over or under rated are in `docs/difficulty-calibration.md`.
+When an examiner report says a part was rarely answered, treat it as A or A*; when it says well answered, B.
+
 ## 6. Mark schemes (from the real Pearson schemes)
 
 Real schemes now in hand: June 2023 P1, June 2023 P2, June 2024 P2, June 2025 P2 (their codes are in
@@ -311,6 +319,10 @@ no decimals; answers with no working get 0 when a calculator would give them (20
 | Exact integral, 5 marks | M1, A1, dM1, M1 (limits), A1 |
 | Unstructured 13-mark question part (c) | an "overall problem-solving" M1 3.1a, then M1, A1, ddM1, A1 |
 | Proof by contradiction or cases | M1 3.1a, A1 2.2a, (dM1 2.1), A1* 2.4 with the conclusion |
+
+**Examiner traps.** The six Pearson reports (`docs/maths-examiner-reports.md`) list where students lose marks. Put
+those traps into the scheme notes, especially the conclusion lines ("so the only real root is −4") and the complete
+model equation, which are the most often lost marks.
 
 When writing an Areté scheme, use these splits and give each row the actual expression, as `docs/mark-schemes.md` says.
 

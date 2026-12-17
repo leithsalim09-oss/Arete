@@ -21,7 +21,8 @@ came with them.
   a show-that and a hence, state the answer form, add the calculator line where it fits).
 
 **Stars to Areté ranks:** \*\* and \*\*+ = B (1550 to 1650), \*\*\* = B/A (1650 to 1750), \*\*\*+ = A (1750 to 1850),
-\*\*\*\* = A* (1900 to 1990), \*\*\*\*+ = S (2050+, beyond a real 9MA0 question).
+\*\*\*\* = A* (1900 to 1990), \*\*\*\*+ = S (2050+, beyond a real 9MA0 question). This holds for these mixed
+papers and for the integration and trig topic books; for other topic books see `madas-topic-books.md` section 2.
 
 ## Paper A (rating 3.46), 13 questions
 

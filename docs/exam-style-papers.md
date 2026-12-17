@@ -1,6 +1,6 @@
 # Style notes on real Edexcel 9MA0 pure papers
 
-Question by question notes on five papers, so questions in Areté can be modelled on a real one and tagged with
+Question by question notes on ten papers (five more added 17 Dec 2026: 2018 P2, 2019 P1, Nov 2020 P1, 2022 P2, 2024 P1), so questions in Areté can be modelled on a real one and tagged with
 `source` (for example `"source":"2022 P1 Q15 style"`). These notes describe topic, structure and wording only. The real
 questions are not copied here. The summary of what they have in common is `docs/exam-style.md`. The full breakdown of each question (mark split, answer, rank, how to twin it) is in `docs/papers/`, and the
 master guide is `docs/edexcel-replication.md`.
@@ -109,6 +109,116 @@ not acceptable." or a part says to use algebra.
 | 14 | 3+4 | Harmonic form, trig equations | No calc. Show an expression is identical to k cos x, hence solve a related equation in degrees to 1 dp. |
 | 15 | 4+3+2 | Sectors, optimisation | Plan of a stage, sector plus rectangle: show P = 2r + k/r, find r by algebraic differentiation, prove a minimum. |
 | 16 | 4+3 | Integration by substitution, area | Figure: use a given trig substitution to show the area is an integral of k cosec u, hence the exact area in simplest form. |
+
+## June 2018 Paper 2 (14 questions)
+
+Full breakdown: `docs/papers/2018-p2.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 2+1+3 | Functions | Linear over linear on x ≥ 5: gg(5), range, inverse with its domain. |
+| 2 | 2+3 | Vectors | Point D with AB = BD, then an unknown a < 0 from a magnitude. |
+| 3 | 2+3 | Proof, modulus | Counter example about irrationals; sketch \|x\| + 3 and explain an inequality. |
+| 4 | 4+3 | Sigma, sequences | Show a mixed sigma equals a given number; exact sum of a period-2 sequence. |
+| 5 | 3+2+1 | Newton-Raphson | Show the N-R formula, two iterates, explain why x₁ = 0 fails. |
+| 6 | 3+2+1 | Polynomials, trig | Factorise a cubic, then the same cubic in y² and in tan θ over a 3π range. |
+| 7 | 4+5 | Trig equations | 4 sin x = sec x in radians; a sin − a cos = c to 1 dp, graphical methods banned. |
+| 8 | 3+3+1 | Quadratic model | Rugby ball: max height and range given, greatest distance of a bar, a limitation. |
+| 9 | 5 | First principles | Prove d/dθ(cos θ) = −sin θ with the given limits. |
+| 10 | 5+2+1 | Differential equations | Mint dissolving, rate inversely proportional to r², define variables, time to dissolve. |
+| 11 | 4+3 | Partial fractions, calculus | Improper fraction to A + B/(x − 3) + C/(1 − 2x), prove f is decreasing. |
+| 12 | 3+6 | Trig proof, equation | Prove 1 − cos 2θ ≡ tan θ sin 2θ, hence a product equation in radians to 3 dp. |
+| 13 | 10 | Normal, parts, area | One part: normal to x ln x at (e, e), exact area Ae² + B. |
+| 14 | 1+4+4+1 | Logistic model | N = a/(b + ce^(−kt)): initial value, show dN/dt, time of max growth, limit. |
+
+## June 2019 Paper 1 (14 questions)
+
+Full breakdown: `docs/papers/2019-p1.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 3 | Factor theorem | Cubic with a in two places, given a factor. |
+| 2 | 2+3 | Graphs, small angles | Use a copy of y = cos x to show one root, then estimate it to 3 dp. |
+| 3 | 4+1 | Quotient rule | Show dy/dx = A/(x + 1)ⁿ, hence where dy/dx < 0. |
+| 4 | 4+1+1 | Binomial, rational n | √(4 − x) to three terms; which x is invalid, which is most accurate, with reasons. |
+| 5 | 3+3+4 | Quadratics, transformations | Completed square, sketch, describe a map to a disguised g, range of k/f. |
+| 6 | 6+2 | Double angle equation | 5 sin 2θ = 9 tan θ in degrees, then the smallest positive solution of a shifted version. |
+| 7 | 4+2+1 | Exponential model | Car value from two bullets, reliability against a 10-year value, adapt for a second car. |
+| 8 | 4+4+2 | Area | Cubic with two regions: show R₁, verify a quartic for b, significance of the other root. |
+| 9 | 3+2 | Logs | log a − log b = log(a − b): show a formula, state the restriction on b with a reason. |
+| 10 | 4+2 | Proof | n² + 2 not divisible by 4; always/sometimes/never with a modulus. |
+| 11 | 2+1+4 | Geometric series | Race times: steady then 5% slower each km, total in minutes and seconds. |
+| 12 | 4+2+3+1 | Product rule, modulus model | Damped sine: turning points satisfy tan x = 4, bouncing ball model and its flaw. |
+| 13 | 3+8 | Asymptotes, partial fractions | Deduce p and q, then an 8-mark exact area a ln 2 + b ln 3. |
+| 14 | 2+2+3 | x = f(y), small angles | dy/dx at O, small-angle line is the tangent, dy/dx = 1/(a√(b − x²)). |
+
+## November 2020 Paper 1 (16 questions)
+
+Full breakdown: `docs/papers/2020-nov-p1.md`. The paper another school used for its mid-year mock.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 3+2 | Binomial, rational n | √(1 + 8x) to four terms, explain how x = 1/32 approximates √5. |
+| 2 | 3 | Logs | By taking logs, solve a power of 4 equal to a huge power of 5, 1 dp. |
+| 3 | 2+2 | Vectors | Find AB, show OABC is a trapezium with reasons. |
+| 4 | 2+3 | Functions | f⁻¹(7) and ff(x) = (ax + b)/(x − 3). |
+| 5 | 3+3 | Sequences in context | Car gears as an AP then as a GP. |
+| 6 | 3+1+3 | Harmonic form model | R sin(x + α) in radians, room temperature max and its time to the nearest minute. |
+| 7 | 5 | Inequalities | Quadratic from its vertex and a point, line through both, define R by inequalities. |
+| 8 | 2 | Modelling | Rate proportional to n: write n in terms of t. |
+| 9 | 3+3+3 | Product rule, ranges | (x² − 2)e^(−2x): show f', exact stationary points, ranges of 2f and a restricted 2f − 3. |
+| 10 | 4+6 | Substitution, partial fractions | x = u² + 1 to a rational integral in u, hence = ln a. |
+| 11 | 4+4 | Circles, arcs | Two circles meet: angle AOB, perimeter of the lens. |
+| 12 | 3+5 | Trig identity, equation | No calc. cosec − sin ≡ cos cot, hence an equation with cot(3x − 50°). |
+| 13 | 3+1+3 | Periodic sequence | Order 3 forces k² + k − 2 = 0, why k ≠ 1, sum to 80. |
+| 14 | 3+5+2 | Connected rates, DE | Deflating sphere: show dr/dt = −k/r², solve, valid range of t. |
+| 15 | 4+3 | Implicit, inflection | x² tan y = 9: show dy/dx, prove an inflection at the fourth root of 27. |
+| 16 | 4 | Proof by contradiction | No positive integers with 4p² − q² = 25. |
+
+## June 2022 Paper 2 (16 questions)
+
+Full breakdown: `docs/papers/2022-p2.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 4 | Modulus | No calc. \|3 − 2x\| = 7 + x with a figure. |
+| 2 | 2+2 | Exponentials | Sketch 4^x, solve 4^x = 100. |
+| 3 | 2+2 | Sequences | Show periodic, its order, sum to 85. |
+| 4 | 3 | First principles | Derivative of 2x². |
+| 5 | 3+3 | Trapezium rule, logs | Table for log₃ 2x, then reuse the estimate for a power and a product inside the log. |
+| 6 | 4+1+2 | Calculus, roots | 8 sin(x/2) − 3x + 9: the local max shown in the figure, sign change, one N-R step. |
+| 7 | 4+1 | Binomial | √(4 − 9x), over or underestimate of √3 with a reason. |
+| 8 | 6 | Area | No calc. (x − 2)(x − 4)/(4√x) below the axis, exact a√2 + b. |
+| 9 | 4+1 | Trig model | Ferris wheel H = \|A sin(bt + α)\|: exact A, b and α, why + d is better. |
+| 10 | 2+2+1+3 | Functions | f⁻¹(3/2), A + B/(2x + 3), range of g⁻¹, range of fg⁻¹. |
+| 11 | 4 | Proof | n(n² + 5) is even. |
+| 12 | 3+3 | Quotient rule | e^(3x)/(4x² + k): f' with a quadratic factor, range of k for a stationary point. |
+| 13 | 3+3 | Vectors | Collinear points give p; extend OB so CD ∥ OA, \|OD\| as a surd. |
+| 14 | 3+5+2 | Partial fractions, DE | Oxygen volume: solve to a given V, time delay in minutes, limit. |
+| 15 | 3+2+5 | Geometric series, trig | No calc. Terms in cos, sin, tan: quadratic in sin θ, obtuse θ, S∞ = k(1 − √3). |
+| 16 | 5+2+5 | Parametric | Normal at t = π/4, Cartesian parabola, range of k for two meets on a restricted domain. |
+
+## June 2024 Paper 1 (15 questions)
+
+Full breakdown: `docs/papers/2024-p1.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 3 | Factor theorem | k in two places, given (x − 3) is a factor. |
+| 2 | 3+1 | Binomial | (1 − 9x)^(1/2) to four terms, why an x is invalid for √3. |
+| 3 | 2+2+2 | Roots, N-R | x + tan(x/2): sign change on [3.6, 3.7], f'(x), one N-R step. |
+| 4 | 3 | First principles | Derivative of x². |
+| 5 | 3+3 | Quotient rule | (2x − 3)/(x² + 4): f' form, where f is decreasing, using algebra. |
+| 6 | 2+2+2 | Modulus | y = 3\|x − 2\| + 5: vertex, an equation with a rejected root, range of k for two meets. |
+| 7 | 3+3+2 | Differential equations | Leaking tank dH/dt = −0.12e^(−0.2t): show the form, time in h and min, height of the hole. |
+| 8 | 2+3+3+3 | Functions | fg(2), g⁻¹, gf and its range, k for f = h with no real solutions. |
+| 9 | 3+3 | Geometric series, indices | Terms are powers of 3 and 9 in k: prove k = 5/2, sum to infinity. |
+| 10 | 1+3+5 | Tangents, area | No calc. 8x − x^(5/2): verify A, tangent 12x + y = 48, exact area between two tangents and the curve. |
+| 11 | 4 | Sectors | Badge from a semicircle and an arc centre A: exact area a√3 + bπ. |
+| 12 | 3+2+2+4 | Harmonic form models | 140 cos − 480 sin as K cos(θ + α), rabbits and foxes, comment on mid-April. |
+| 13 | 4+4 | Substitution | x = a sin²θ to a sin² 2θ integral, hence = kπa². |
+| 14 | 1+5+2+1 | Differential equations | Balloon, dr/dt inversely proportional to √r: show r^(3/2) = 5.4t + 10, radius at t = 20, limitation. |
+| 15 | 2+4 | Proof | k² − 4k + 5 > 0; complete a student's proof by contradiction. |
 
 ## Repeated templates
 
