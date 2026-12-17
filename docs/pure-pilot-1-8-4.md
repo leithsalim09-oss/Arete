@@ -1,6 +1,6 @@
 # Pilot: integration by substitution and by parts (1.8.4), written to the golden guide v2
 
-17 Dec 2026. Six exam questions, one for each real shape of 1.8.4 in `docs/pure-guide.md` section 4. Each one is a twin of a
+17 Dec 2026. Seven exam questions, one for each real shape of 1.8.4 in `docs/pure-guide.md` section 4. Each one is a twin of a
 named real question: the same parts, marks, givens and kind of answer, but a different function and different numbers. Every
 answer was solved blind and checked in SymPy. Each scheme row uses the codes of its source's real Pearson scheme where we
 hold it; otherwise the scheme is marked "modelled, no official scheme".
@@ -123,7 +123,11 @@ the answer a pure multiple of $\pi a^2$.
 ## Pilot 5 · area by parts twice, exact
 **Source:** 2024 P2 Q11 (5 marks, A) · **Rating:** 1800 (A) · codes from the real 2024 P2 scheme
 
-A figure shows part of the curve $C$ with equation $y=6x^2e^{-2x}$, $x\ge0$. The region $R$, shown shaded, is bounded by
+![Figure 1](pure-pilot-figures/pilot5-figure.svg)
+
+*Figure 1*
+
+Figure 1 shows a sketch of part of the curve $C$ with equation $y=6x^2e^{-2x}$, $x\ge0$. The region $R$, shown shaded, is bounded by
 * the curve $C$
 * the line with equation $x=1$
 * the $x$-axis
@@ -149,7 +153,11 @@ found. **(5)**
 **Source:** Nov 2021 P1 Q11 (3 + 5, B then A\*) · **Rating:** 1950 (A\*, from part b) · codes from the real Nov 2021 P1 scheme.
 Filed under 1.8.4; part (a) is also recorded as 1.9.3.
 
-The curve $C$ has equation $y=(\ln x)^2$, $x>0$. The region $R$ is bounded by $C$, the $x$-axis and the lines $x=3$ and $x=9$.
+![Figure 2](pure-pilot-figures/pilot6-figure.svg)
+
+*Figure 2*
+
+Figure 2 shows a sketch of part of the curve $C$ with equation $y=(\ln x)^2$, $x>0$. The region $R$, shown shaded in Figure 2, is bounded by $C$, the $x$-axis and the lines $x=3$ and $x=9$.
 The table shows corresponding values of $x$ and $y$, with $y$ to 4 decimal places.
 
 | $x$ | 3 | 4.5 | 6 | 7.5 | 9 |
@@ -179,7 +187,49 @@ $a(\ln3)^2+b\ln3+c$, where $a$, $b$ and $c$ are integers to be found. **(5)**
 
 ---
 
+## Pilot 7 · area from a figure, with a given trig substitution
+**Source:** 2025 P1 Q16 (4 + 3, A\*) · **Rating:** 1950 (A\*) · **modelled, no official scheme** (2025 P1 scheme not held)
+
+![Figure 3](pure-pilot-figures/pilot7-figure.svg)
+
+*Figure 3*
+
+Figure 3 shows a sketch of part of the curve $C$ with equation
+$$y=\frac{1}{(4-x^2)^{3/2}}\qquad -2<x<2$$
+The region $R$, shown shaded in Figure 3, is bounded by $C$, the $y$-axis, the $x$-axis and the line with equation
+$x=\sqrt3$.
+
+**(a)** Use the substitution $x=2\sin u$ to show that the area of $R$ is given by
+$$\int_a^b k\sec^2u\,du$$
+where $a$, $b$ and $k$ are constants to be found. **(4)**
+
+**(b)** Hence, using algebraic integration, find the exact area of $R$. Give your answer in simplest form. **(3)**
+
+**Mark scheme**
+| Mark | AO | Row |
+| --- | --- | --- |
+| (a) B1 | 1.1b | $dx=2\cos u\,du$ |
+| M1 | 1.1b | Substitutes fully: $\frac{2\cos u}{(4-4\sin^2u)^{3/2}}$ |
+| dM1 | 2.1 | Uses $1-\sin^2u=\cos^2u$ and simplifies to $\frac{2\cos u}{8\cos^3u}=\frac14\sec^2u$ |
+| A1 | 1.1b | $k=\frac14$, $a=0$, $b=\frac\pi3$ |
+| (b) M1 | 1.1b | $\int\sec^2u\,du=\tan u$ |
+| dM1 | 2.1 | Limits $0$ and $\frac\pi3$ |
+| A1 | 1.1b | $\frac{\sqrt3}{4}$ cao |
+
+**Notes:** the limit $x=\sqrt3$ gives $\sin u=\frac{\sqrt3}{2}$, so $u=\frac\pi3$; $(4\cos^2u)^{3/2}=8\cos^3u$ is the
+step that is most often slipped. The source's figure gives the region with two vertical lines; here the $y$-axis is one
+boundary, so $a=0$.
+**Checked:** area 0.4330 numerically and $\frac{\sqrt3}{4}=0.4330$.
+
+---
+
 ## Not in the pilot, and why
 - **Cyclic parts** ($e^x\sin x$): no real 9MA0 question in the 15 papers uses it, so it stays a **skill** drill (rated
   below B), not an exam twin.
-- **Normal then area by parts** (2018 P2 Q13, 10 marks): the next shape to write after this review.
+- **Normal then area by parts** (2018 P2 Q13, 10 marks, with a figure): the next shape to write after this review.
+
+## Diagrams in real 1.8.4 questions
+Of the 13 real substitution and parts questions, **5 have a figure**: 2018 P2 Q13, Nov 2021 P1 Q11, 2024 P2 Q11,
+2025 P1 Q16 and 2025 P2 Q15 (Nov 2021 P2 Q12 is unknown, as its paper isn't held). **All five are area questions**: a
+sketch of part of the curve with the region $R$ shaded. The "show that this integral equals…" questions never have
+one. So pilots 5, 6 and 7 have figures, and pilots 1 to 4 don't.

@@ -222,6 +222,10 @@ sources) · **traps** (examiner reports) · **rank range** · **twin recipe**. F
     2025 P2 Q15);
   - parts once or twice, exact (2022 P1 Q12, 2024 P2 Q11 area by parts twice, 2021 Nov P1 Q11b (ln x)²);
   - a normal and an area needing parts (2018 P2 Q13, 10 marks, one part).
+  **Figures:** 5 of the 13 have one, and all 5 are area questions (2018 P2 Q13, Nov 2021 P1 Q11, 2024 P2 Q11,
+  2025 P1 Q16, 2025 P2 Q15): "Figure n shows a sketch of part of the curve C with equation …", region R shaded,
+  bounded by bullets or a sentence. A "show that ∫ … = …" question never has a figure. Twins copy this: area twins get
+  an SVG sketch (not to scale, region shaded grey, C and R labelled, boundary lines drawn), non-area twins get none.
   Traps: dx in terms of du; limits not changed; signs in parts twice; (ln x)² = 2 ln x. Rank A (parts), A* (given
   substitution with rearrangement). 2026 school: Leith lost 5 of 7 on a sine substitution by a slip.
 - **Partial fractions in integration (1.8.5) · 5:** exact area a ln 2 + b ln 3 (2019 P1 Q13); with k to find (2023 P2
