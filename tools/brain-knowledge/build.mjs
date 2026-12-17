@@ -17,6 +17,7 @@ const FILES = {
     ['docs/mock-bank/1.2.6.md', 'Maths mock bank: 1.2.6 graphs of functions', MATHS, 'Live: 58 exam twins of 12 real Edexcel questions (modulus, sketches, models), B to A; old 1.2.6 questions retired.'],
     ['docs/mock-bank/1.7.3.md', 'Maths mock bank: 1.7.3 chain, product, quotient', MATHS, 'Live: 59 exam twins of 12 real Edexcel questions (quotients, logistic, speed models, iterations), B to A*; old 1.7.3 questions retired.'],
     ['docs/mock-bank/1.8.2.md', 'Maths mock bank: 1.8.2 definite integrals and areas', MATHS, 'Live: 35 exam twins of 7 real Edexcel area questions (parameter integrals, signed cubic areas, tangents, parametric and partial fraction areas), A to A*; old 1.8.2 questions retired.'],
+    ['docs/mock-bank/1.2.10.md', 'Maths mock bank: 1.2.10 functions in modelling', MATHS, 'Live: 54 exam twins of 9 real Edexcel modelling questions (trajectories, cost and profit, tank optimisation, given-form models), B to A; old 1.2.10 questions retired.'],
     ['docs/pure-pilot-diff-trig.md', 'Pure pilot 2: differentiation and trig', MATHS, 'Eleven pilot twins (6 differentiation, 5 trig) written to the golden guide v2, figures only where the real question has one.'],
     ['docs/edexcel-replication.md', 'Edexcel replication guide', MATHS, 'Master guide: paper structure, command words, mark scheme conventions, AO table, rank bands, checklist. Read first.'],
     ['docs/exam-style.md', 'Edexcel exam style for Maths questions', MATHS, 'How a real 9MA0 question is worded and laid out.'],
