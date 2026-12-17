@@ -20,7 +20,21 @@
     });
     return fresh;
   };
-  I.pull = async () => {
+  // Probe only for an ID. Keep full sync and conflict handling in sync.js.
+  let checking = false;
+  setInterval(async () => {
+    const S = A.sync;
+    if (checking || I.busy || document.hidden || !navigator.onLine ||
+        !S?.signedIn() || S.busy || !S.syncedThisRun || S.s.dirty) return;
+    checking = true;
+    try {
+      const result = await S.req('/rest/v1/ascent_inbox?select=id&kind=eq.note&limit=1');
+      if (result.ok && result.body?.length && !document.hidden && !S.s.dirty) await S.sync();
+    } catch { /* regular sync will retry */ }
+    finally { checking = false; }
+  }, 5000);
+
+  I.pull = async (confirmed = new Set()) => {
     const S = A.sync;
     if (I.busy || !S || !S.signedIn() || !S.req || !navigator.onLine) return;
     I.busy = true;
@@ -28,6 +42,7 @@
       const g = await S.req('/rest/v1/ascent_inbox?select=id,kind,payload&order=id.asc&limit=50');
       if (!g.ok || !Array.isArray(g.body) || !g.body.length) return;
       const log = A.state.inboxLog = A.state.inboxLog || [], seen = A.state.inboxSeen = A.state.inboxSeen || [], now = Date.now();
+      const fresh = g.body.some(row => !seen.includes(row.id));
       let q = 0, n = 0, c = 0;
       g.body.forEach((row) => {
         if (seen.indexOf(row.id) >= 0) return; // already imported, only the cleanup failed last time
@@ -47,8 +62,10 @@
         seen.push(row.id);
       });
       A.state.inboxLog = log.slice(0, 30); A.state.inboxSeen = seen.slice(-200);
-      A.save();
-      await S.req('/rest/v1/ascent_inbox?id=in.(' + g.body.map((r) => r.id).join(',') + ')', { method: 'DELETE' });
+      if (fresh) A.save();
+      // Never remove a note while it exists only on this device.
+      const done = g.body.filter(row => row.kind !== 'note' || confirmed.has(row.id));
+      if (done.length) await S.req('/rest/v1/ascent_inbox?id=in.(' + done.map((r) => r.id).join(',') + ')', { method: 'DELETE' });
       if (q || n || c) A.toast('From Claude: ' + [q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
       if (/^#\/(questions|brain|claude|cards)/.test(location.hash)) A.render();
     } catch (e) { /* try again on the next sync */ }

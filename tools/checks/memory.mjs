@@ -57,7 +57,7 @@ assert.match(view.body,/Corrected lesson/)
 assert.match(view.body,/Next check: Retest surplus/)
 assert.doesNotMatch(view.body,/Wrong version|General essential|substitution|Likes diagrams|private note/)
 const token='disposable'.repeat(4)
-const handler=makeHandler({ARETE_TOKEN:token},async()=>Response.json([{data:cloud}]))
+const handler=makeHandler({ARETE_TOKEN:token},async url=>Response.json(url.includes('ascent_inbox') ? [] : [{notes:cloud.notes}]))
 const resp=await handler(new Request('https://test.invalid/'+token,{method:'POST',body:JSON.stringify({
   jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'read_notes',arguments:{title:'Brain - Economics'}}
 })}))
