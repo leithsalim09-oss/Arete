@@ -1,6 +1,6 @@
 # Style notes on real Edexcel 9MA0 pure papers
 
-Question by question notes on ten papers (five more added 17 Dec 2026: 2018 P2, 2019 P1, Nov 2020 P1, 2022 P2, 2024 P1), so questions in Areté can be modelled on a real one and tagged with
+Question by question notes on thirteen papers (added 17 Dec 2026: 2018 P2, 2019 P1, 2019 P2, Nov 2020 P1, Nov 2021 P1, Nov 2021 P2, 2022 P2, 2024 P1), so questions in Areté can be modelled on a real one and tagged with
 `source` (for example `"source":"2022 P1 Q15 style"`). These notes describe topic, structure and wording only. The real
 questions are not copied here. The summary of what they have in common is `docs/exam-style.md`. The full breakdown of each question (mark split, answer, rank, how to twin it) is in `docs/papers/`, and the
 master guide is `docs/edexcel-replication.md`.
@@ -219,6 +219,71 @@ Full breakdown: `docs/papers/2024-p1.md`.
 | 13 | 4+4 | Substitution | x = a sin²θ to a sin² 2θ integral, hence = kπa². |
 | 14 | 1+5+2+1 | Differential equations | Balloon, dr/dt inversely proportional to √r: show r^(3/2) = 5.4t + 10, radius at t = 20, limitation. |
 | 15 | 2+4 | Proof | k² − 4k + 5 > 0; complete a student's proof by contradiction. |
+
+## June 2019 Paper 2 (14 questions)
+
+Full breakdown: `docs/papers/2019-p2.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 3 | Indices | Powers of 2 and 4 equal a surd fraction; express y as a function of x. |
+| 2 | 3+1 | Trapezium rule | Jet speed table every 5 s; runway length; over or underestimate given smooth acceleration. |
+| 3 | 1+2 | Sectors | A student's sector area in degrees: explain the error, write a correct solution. |
+| 4 | 6 | Parametric, circle | Ellipse-like parametric curve meets a circle; coordinates of the 4th-quadrant point. |
+| 5 | 3 | Limit of a sum | Shaded strip under y = √x; evaluate the limit of the sum from 4 to 9. |
+| 6 | 2+4+1+3 | Functions | Two-piece g: gg(0), g(x) = 28, why h has an inverse and g does not, solve h⁻¹(x) = −1/2. |
+| 7 | 1+3+1+2 | Linear model | Soap factory: fixed + per-bar cost, profit and loss days, interpret 0.84, least bars for profit. |
+| 8 | 3+3 | Sigma, logs | Geometric sum from r = 4; a telescoping log₅ sum equal to 2. |
+| 9 | 3+3+3 | Log-log model | Braking distance d = kVⁿ from a log graph; can the driver stop before a puddle. |
+| 10 | 2+2+2 | Vectors | Triangle with a line through C and the midpoint; given ON form; prove ON : NB = 2 : 1. |
+| 11 | 5+2+2+2 | Log differentiation, iteration | y = xˣ turning point by logs; 1.5 < α < 1.6; iterate; describe the divergence. |
+| 12 | 4+3 | Trig identity | cos 3θ/sin θ + sin 3θ/cos θ ≡ 2 cot 2θ, hence solve in degrees. |
+| 13 | 4+4+2 | Optimisation | Tank: cylinder with a hemisphere end, show S, minimise, nearest integer. |
+| 14 | 6+2+7 | Substitution, DE | u = 4 − √h to a given integral, then a tree-height DE: range of heights, time to 12 m. |
+
+## November 2021 Paper 1 (15 questions)
+
+Full breakdown with the real mark scheme and examiner report: `docs/papers/2021-nov-p1.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 3 | Factor theorem | a in two terms, (x − 1) a factor. "You must make your method clear." |
+| 2 | 2+2 | Quadratics | Complete the square; write down P (y-intercept) and Q (minimum). |
+| 3 | 3+2+1 | Recurrence | u(n+1) = k − 24/u(n); given combination = 0 gives a quadratic in k; integer root. |
+| 4 | 4+3+2 | Turning point, iteration | x² + ln(quadratic): show a cubic; iterate; 0.341 to 3 dp with a stated function. |
+| 5 | 1+3+2 | Geometric model | Profit +8% a year: Year 3, first year over £65 000, 20-year total. No calc. |
+| 6 | 2+3 | 3D vectors | AC from AB and BC; show cos ABC = 9/10. |
+| 7 | 4+5 | Circles | Centre and surd radius; tangent y = 3x + k, k as surds. |
+| 8 | 4+2+3 | Exponential growth | Doubling in 5 hours; rate at 8 hours; when a second model equals it. |
+| 9 | 4+7 | Partial fractions, binomial | Repeated factor with A = 0; expansion to x²; validity. |
+| 10 | 4+4 | Trig proof | (1 − cos 2θ + sin 2θ)/(1 + cos 2θ + sin 2θ) ≡ tan θ; hence with 4x, keep x = 90°. No calc. |
+| 11 | 3+5 | Trapezium, parts | (ln x)² from 2 to 4: estimate, then exact a(ln 2)² + b ln 2 + c. |
+| 12 | 5+3+1 | Quadratic model | Golf ball from a 3 m platform; max height; landing distance; one other limitation. |
+| 13 | 3 | Parametric | Rational parametric equations; show (x − 3)² + y² = 4. |
+| 14 | 4 | Differentiation | y = (x − 4)/(2 + √x): show dy/dx = 1/(A√x). |
+| 15 | 2+4 | Proof | Exhaustion for n ≤ 4; contradiction: m³ + 5 odd implies m even. |
+
+## November 2021 Paper 2 (15 questions, from the mark scheme)
+
+Rebuilt from the real mark scheme (no question paper): `docs/papers/2021-nov-p2.md`.
+
+| Q | Marks | Topics | Style |
+| --- | --- | --- | --- |
+| 1 | 2+2 | Arithmetic series | d from two terms; S₅₀₀. |
+| 2 | 1+2+2 | Functions | Range, gf(1.8), g⁻¹ of a rational function. |
+| 3 | 3 | Logs | Log equation in base 3 to a fraction. |
+| 4 | 3 | Small angles | 4 sin(θ/2) + 3cos²θ to a quadratic. |
+| 5 | 3+4 | Second derivative | Quartic: stationary point at x = 1 is a point of inflection. |
+| 6 | 1+2+2 | Sectors | Radii r and 2r: an angle, show an area, a perimeter. |
+| 7 | 4+5 | Tangent, area | Cubic tangent at x = 5 through its y-intercept; area between them. |
+| 8 | 4+5 | Implicit | px³ + qxy + 3y² = 26, given normal at (−1, −4): p and q. |
+| 9 | 3 | Geometric series, trig | Sum of (3/4)ⁿ cos(180n°) from n = 2 equals 9/28. |
+| 10 | 2+3+1 | Log-log model | Pendulum T = alᵇ from a log line; interpret a. |
+| 11 | 4+4+2 | Modulus | Inverted V with parameter k; inequality against a line; image of the vertex. |
+| 12 | 3+4 | Substitution | u = 1 + √x: dx in terms of du, then an exact definite integral. |
+| 13 | 3+3 | Parametric | y = cosec³θ: dy/dx, then the gradient where y = 8. |
+| 14 | 12 | Forming and solving a DE | Leaking tank: form 1200 dh/dt = 24 − 5h, solve, why it never fills. |
+| 15 | 11 | Harmonic form model | R cos(x − α), then a periodic model: maximum, a time, a duration, a limitation. |
 
 ## Repeated templates
 

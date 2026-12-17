@@ -16,9 +16,10 @@ the repo is public), but everything else should match.
 
 ## 1. What a real paper is made of
 
-Sources: 2018, 2019, Nov 2020, 2022, 2023, 2024, 2025 P1, 2018, 2022, 2023, 2024, 2025 P2 (with four real mark schemes),
-2026 P1 (topics only), six MadasMaths MP1 papers and six Madas topic books (content and difficulty only), six Pearson
-examiner reports (`docs/maths-examiner-reports.md`) and Leith's Oct, Nov and Dec 2026 school tests. The topic table
+Sources: 2018, 2019, Nov 2020, Nov 2021, 2022, 2023, 2024, 2025 P1, 2018, 2019, Nov 2021, 2022, 2023, 2024, 2025 P2 (with
+nine real mark schemes), 2026 P1 (topics only), six MadasMaths MP1 papers and six Madas topic books (content and
+difficulty only), ten Pearson examiner reports (`docs/maths-examiner-reports.md`, including 2019 P1 mean marks), grade
+boundaries 2018 to 2026 (`docs/maths-grade-boundaries.md`) and Leith's Oct, Nov and Dec 2026 school tests. The topic table
 below was built from the first five papers; the five added on 17 Dec 2026 confirm it (circles, exponential models,
 factor theorem, binomial approximations and proof appear again; modulus graphs and first principles of a polynomial
 are more common than the table suggests).
