@@ -22,6 +22,7 @@ const FILES = {
     ['docs/mock-bank/1.7.4.md', 'Maths mock bank: 1.7.4 implicit and parametric', MATHS, 'Live: 55 exam twins of all 11 real Edexcel implicit/parametric questions, A to A*; old 1.7.4 questions retired.'],
     ['docs/mock-bank/1.2.5.md', 'Maths mock bank: 1.2.5 polynomials', MATHS, 'Live: 45 exam twins of 9 real Edexcel polynomial questions, B to A; old 1.2.5 questions retired.'],
     ['docs/mock-bank/1.3.1.md', 'Maths mock bank: 1.3.1 circles', MATHS, 'Live: 50 exam twins of 10 real Edexcel circle questions, B to A*; old 1.3.1 questions retired.'],
+    ['docs/mock-bank/1.4.4.md', 'Maths mock bank: 1.4.4 geometric series', MATHS, 'Live: 40 exam twins of 8 real Edexcel geometric series questions, B to A*; old 1.4.4 questions retired.'],
     ['docs/mock-bank/1.5.6.md', 'Maths mock bank: 1.5.6 solving trig equations', MATHS, 'Live: 70 exam twins of all 14 real Edexcel trig equation questions, A to A*; old 1.5.6 questions retired.'],
     ['docs/mock-bank/2026-twins.md', 'Maths mock bank: June 2026 twins', MATHS, 'Live: 20 twins of four new June 2026 shapes on live mock topics (1.8.4, 1.2.6, 1.8.2, 1.7.4).'],
     ['docs/mock-bank/spec-gaps.md', 'Maths mock bank: spec-gap questions', MATHS, 'Live: 20 Edexcel-style questions for 4 spec points never examined on the papers held (reciprocal graphs, connected rates, area between curves, inverse proportion).'],
