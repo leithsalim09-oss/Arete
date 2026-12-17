@@ -150,7 +150,10 @@
       }
       S.s.last = Date.now(); persist();
       setStatus(S.s.dirty ? 'pending' : 'synced');
-      if (A.inbox) setTimeout(A.inbox.pull, 0);
+      if (A.inbox) {
+        const confirmed = new Set(!again && !S.s.dirty ? A.state.inboxSeen : []);
+        setTimeout(() => A.inbox.pull(confirmed), 0);
+      }
       S.syncedThisRun = true; if (A.brainKnowledge) setTimeout(A.brainKnowledge, 0);
     } catch (e) { setStatus(navigator.onLine ? 'error' : 'offline', e.message); }
     finally { S.busy = false; }

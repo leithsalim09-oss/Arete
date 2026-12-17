@@ -75,7 +75,24 @@ export function makeHandler(env, doFetch) {
       return out.join('\n');
     },
     async read_notes(a) {
-      const d = await loadData(), notes = d.notes || [];
+      // Read the queue first. The app acknowledges notes only after uploading
+      // inboxSeen, so a concurrent import is visible in at least one snapshot.
+      const uid = encodeURIComponent(env.ARETE_USER_ID);
+      const pending = await rest('ascent_inbox?select=id,payload&user_id=eq.' + uid + '&kind=eq.note&order=id.asc');
+      if (!pending.ok) throw new Error('Could not read queued notes (' + pending.status + ')');
+      const rows = await pending.json();
+      const saved = await rest('ascent_data?select=notes:data->notes,seen:data->inboxSeen&user_id=eq.' + uid);
+      if (!saved.ok) throw new Error('Could not read Brain notes (' + saved.status + ')');
+      const [snapshot = {}] = await saved.json();
+      const notes = snapshot.notes || [], seen = new Set(snapshot.seen || []);
+      const titles = new Set(notes.map(n => n.title.toLowerCase()));
+      for (const { id, payload } of rows) {
+        if (seen.has(id) || !payload?.title) continue;
+        let title = payload.title, suffix = 2;
+        while (titles.has(title.toLowerCase())) title = payload.title + ' ' + suffix++;
+        titles.add(title.toLowerCase());
+        notes.push({ title, body: payload.body });
+      }
       if (!a.title) return notes.length ? notes.map((n) => '- ' + n.title).join('\n') : 'The Brain has no notes yet.';
       const n = notes.find((x) => norm(x.title) === norm(a.title)) || notes.find((x) => norm(x.title).indexOf(norm(a.title)) >= 0);
       return n ? '# ' + n.title + '\n\n' + n.body : 'No note called "' + a.title + '". Titles: ' + notes.map((x) => x.title).join(', ');
@@ -154,7 +171,7 @@ export function makeHandler(env, doFetch) {
       if (!title || !body.trim()) throw new Error('A note needs a title and a body');
       const r = await rest('ascent_inbox', { method: 'POST', body: JSON.stringify({ user_id: env.ARETE_USER_ID, kind: 'note', payload: { title: title.slice(0, 120), body: body.slice(0, 60000) } }) });
       if (!r.ok) throw new Error('Could not save to the inbox (' + r.status + ')');
-      return 'Note "' + title + '" queued. It appears in the Brain the next time the app syncs.';
+      return 'Note "' + title + '" available to read_notes now. The app imports it on sync.';
     }
   };
 
