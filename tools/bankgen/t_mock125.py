@@ -227,7 +227,7 @@ def f_curves_cubic():
         xs = sorted([float(v) for v in solve(Qd, x)]); assert xs[0] < 0 < xs[1]
         xp = xs[1]
         y0 = p * x0 ** 3 + q; assert y0 == r * x0 - s * x0 ** 2 - t
-        q_ = ('Figure 4 shows a sketch of part of the curve C1 with equation\ny = %s   x > 0\nand part of the curve C2 with equation\ny = %s   x > 0' % (
+        q_ = ('Figure 1 shows a sketch of part of the curve C1 with equation\ny = %s   x > 0\nand part of the curve C2 with equation\ny = %s   x > 0' % (
             poly_txt([(p, 'x^3'), (q, '')]), poly_txt([(r, 'x'), (-s, 'x^2'), (-t, '')])))
         parts = [('Verify that the curves intersect at x = %s' % fr(x0),
                   [['M1', 'substitutes x = %s into both equations' % fr(x0)],
@@ -276,7 +276,7 @@ def f_rational_line():
         xq = rts[0]
         yv = m * x1 - d; assert k * x1 / ((a * x1 + b) * (x1 - c)) == yv
         den = '(%s)(x - %d)' % (poly_txt([(a, 'x'), (b, '')]), c)
-        q_ = 'Figure 3 shows a sketch of the curve C with equation\ny = %sx/(%s)   x ≠ %s   x ≠ %d\nand the straight line l with equation\ny = %s' % (
+        q_ = 'Figure 1 shows a sketch of the curve C with equation\ny = %sx/(%s)   x ≠ %s   x ≠ %d\nand the straight line l with equation\ny = %s' % (
             k, den, fr(Q_(-b, a)), c, poly_txt([(m, 'x'), (-d, '')]))
         parts = [('Verify that C and l intersect where x = %d' % x1,
                   [['M1', 'substitutes x = %d into both equations' % x1],

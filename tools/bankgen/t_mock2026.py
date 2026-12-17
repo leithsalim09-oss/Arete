@@ -157,7 +157,7 @@ def f_normal_area():
             assert float(yq + m * t_) > float(f.subs(x, t_))
         rev = Q_(a, b)
         yt = '%dx/√(%dx^2 + %d)' % (a, b, c) if b != 1 else '%dx/√(x^2 + %d)' % (a, c)
-        q = (NC + 'Figure 3 shows a sketch of part of the curve C with equation\ny = %s\nThe point P lies on C and has x coordinate %d\n'
+        q = (NC + 'Figure 1 shows a sketch of part of the curve C with equation\ny = %s\nThe point P lies on C and has x coordinate %d\n'
              'The line l, also shown in Figure 3, is the normal to C at P.') % (yt, x0)
         eq = '%s = 0' % poly_txt([(A_, 'x'), (B_, 'y'), (C_, '')])
         parts = [('Use calculus to find an equation for l. Give the answer in the form ax + by + c = 0, where a, b and c are integers.',

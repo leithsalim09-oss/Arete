@@ -262,7 +262,7 @@ def f_2022p2q9():
         q = ('Figure 1 shows a sketch of a Ferris wheel.\n'
              'The height above the ground, H m, of a passenger on the Ferris wheel, t seconds after the wheel starts turning, is modelled by the equation\n'
              'H = |A sin(bt + alpha)°|\nwhere A, b and alpha are constants.\n'
-             'Figure 2 shows a sketch of the graph of H against t, for one revolution of the wheel.\nGiven that\n'
+             'Figure 1 shows a sketch of the graph of H against t, for one revolution of the wheel.\nGiven that\n'
              '- the maximum height of the passenger above the ground is %d m\n'
              '- the passenger is %s m above the ground when the wheel starts turning\n'
              '- the wheel takes %d seconds to complete one revolution') % (M_, h0t, Tr)
