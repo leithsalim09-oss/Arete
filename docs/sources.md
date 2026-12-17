@@ -64,8 +64,8 @@ Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every reso
 
 - Mark schemes: 2019 P2, Nov 2020 P1, 2022 P1, 2022 P2, 2024 P1, 2025 P1.
 - Question papers: Nov 2021 Paper 2 (only its scheme came), Nov 2020 Paper 2, June 2026 Papers 1 and 2, the 2017
-  specimen (SAM) Papers 1 and 2 (June 2026 P1 and P2 came as photos with Leith's working on 17 Dec, not yet broken
-  down). The formulae booklet. The 9MA0 specification (issue 4) is now held and mapped in `docs/maths-spec.md`.
+  specimen (SAM) Papers 1 and 2. June 2026 P1 (full) and P2 (Q2 to Q15) came as photos on 17 Dec and are broken down
+  in `docs/papers/2026-p1.md` and `2026-p2.md`; still wanted: their mark schemes and 2026 P2 Q1. The formulae booklet. The 9MA0 specification (issue 4) is now held and mapped in `docs/maths-spec.md`.
 - Other MadasMaths MP1 papers (C, D, K, P, Q, S, X, Y), MadasMaths integration part II (areas, volumes, differential
   equations) and the differentiation, parametric and series topic books, the school's 2A Week 7 homework and CWC 2026.
 - Examiner reports still missing: Paper 1 June 2018 and Nov 2020; Paper 2 June 2018, 2019, Nov 2020, Nov 2021, 2022,
