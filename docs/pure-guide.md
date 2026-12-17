@@ -364,6 +364,8 @@ Per-question detail: `docs/maths-examiner-reports.md`.
   One doc per topic goes in `docs/mock-bank/`. Leith said on 17 Dec: just add each topic, no review wait. When a
   topic goes live, add it to MOCK_TOPICS in gen.py and MOCK_RETIRED in store.js; that retires its old questions
   and keeps attempt history. Live so far: 1.8.4, 1.2.6, 1.7.3, 1.8.2, 1.2.10, 1.7.2, 1.7.4.
+  Every Pure spec point is mapped to its Arete topic in `docs/maths-spec.md`; spec points never examined on the
+  papers held get a few "Spec x.y" questions (`docs/mock-bank/spec-gaps.md`).
 
 ## 11. Still missing (would sharpen version 2)
 

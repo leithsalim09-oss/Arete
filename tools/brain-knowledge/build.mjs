@@ -20,6 +20,8 @@ const FILES = {
     ['docs/mock-bank/1.2.10.md', 'Maths mock bank: 1.2.10 functions in modelling', MATHS, 'Live: 54 exam twins of 9 real Edexcel modelling questions (trajectories, cost and profit, tank optimisation, given-form models), B to A; old 1.2.10 questions retired.'],
     ['docs/mock-bank/1.7.2.md', 'Maths mock bank: 1.7.2 applications of differentiation', MATHS, 'Live: 48 exam twins of 8 real Edexcel questions (stationary points, inflection, concavity, decreasing proofs, sector optimisation), B to A; old 1.7.2 questions retired.'],
     ['docs/mock-bank/1.7.4.md', 'Maths mock bank: 1.7.4 implicit and parametric', MATHS, 'Live: 55 exam twins of all 11 real Edexcel implicit/parametric questions, A to A*; old 1.7.4 questions retired.'],
+    ['docs/mock-bank/spec-gaps.md', 'Maths mock bank: spec-gap questions', MATHS, 'Live: 20 Edexcel-style questions for 4 spec points never examined on the papers held (reciprocal graphs, connected rates, area between curves, inverse proportion).'],
+    ['docs/maths-spec.md', 'Edexcel 9MA0 Pure specification map', MATHS, 'Every Pure spec point (1.1 to 10.5) mapped to its Arete topic, off-spec list, and the spec check of the live mock topics.'],
     ['docs/pure-pilot-diff-trig.md', 'Pure pilot 2: differentiation and trig', MATHS, 'Eleven pilot twins (6 differentiation, 5 trig) written to the golden guide v2, figures only where the real question has one.'],
     ['docs/edexcel-replication.md', 'Edexcel replication guide', MATHS, 'Master guide: paper structure, command words, mark scheme conventions, AO table, rank bands, checklist. Read first.'],
     ['docs/exam-style.md', 'Edexcel exam style for Maths questions', MATHS, 'How a real 9MA0 question is worded and laid out.'],
