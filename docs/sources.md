@@ -37,6 +37,12 @@ checked 17 December 2026. Original files are in project files `resources/maths/`
 | Edexcel June 2024 Paper 1 (question paper) | 17 Dec 2026 | `docs/papers/2024-p1.md` |
 | MadasMaths topic books: integration (structured, part I), trigonometry, exponentials and logarithms, transformations of graphs, binomial series, differentiation practice II | 17 Dec 2026 | `docs/papers/madas-topic-books.md`, scale check in `docs/difficulty-calibration.md` |
 | Edexcel 9MA0 examiner reports: Paper 1 June 2022, 2023, 2025; Paper 2 June 2023 and June 2025 (modified version); Paper 3 Statistics June 2023 | 17 Dec 2026 | `docs/maths-examiner-reports.md` |
+| Edexcel June 2019 Paper 2 (question paper) | 17 Dec 2026 | `docs/papers/2019-p2.md` |
+| Edexcel November 2021 Paper 1 (question paper, mark scheme, examiner report) | 17 Dec 2026 | `docs/papers/2021-nov-p1.md` |
+| Edexcel November 2021 Paper 2 (mark scheme only) | 17 Dec 2026 | `docs/papers/2021-nov-p2.md` |
+| Edexcel mark schemes: June 2018 Paper 1, June 2018 Paper 2, June 2019 Paper 1 | 17 Dec 2026 | last section of `docs/papers/2018-p1.md`, `2018-p2.md`, `2019-p1.md` |
+| Edexcel 9MA0 examiner reports: Paper 1 June 2019 (mean marks), Nov 2021, June 2024; Paper 2 June 2024 | 17 Dec 2026 | `docs/maths-examiner-reports.md` sections 9 to 12 |
+| 9MA0 grade boundaries, June 2018 to June 2026 (screenshot) | 17 Dec 2026 | `docs/maths-grade-boundaries.md` |
 
 All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide). All five Component 2
 papers: `docs/cs-c2-replication.md`.
@@ -46,21 +52,24 @@ formats, command words, level grids, topic frequency, MCQ archetypes, checklist)
 together: `docs/econ-examiner-reports.md` (how to teach from them, misconceptions by topic, what each question type
 rewards, traps for papers).
 
-All ten Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
-question), `docs/edexcel-replication.md` (master guide). Where students lose marks: `docs/maths-examiner-reports.md`.
+All thirteen Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
+question), `docs/edexcel-replication.md` (master guide). Where students lose marks: `docs/maths-examiner-reports.md`. Grade boundaries: `docs/maths-grade-boundaries.md`.
 Difficulty scale check and proposed rating fixes: `docs/difficulty-calibration.md`.
 
 ## Not here yet (ask Leith)
 
-Not needed: mark schemes for June 2018, 2022 and 2025 Paper 1. Leith said (14 Dec 2026) the papers are enough; their
-answers were re-solved and SymPy-checked, and their splits are modelled on the four real Pearson schemes.
+Real Maths mark schemes now held: 2018 P1, 2018 P2, 2019 P1, Nov 2021 P1, Nov 2021 P2, 2023 P1, 2023 P2, 2024 P2, 2025 P2.
+Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every resource, so the rest are now wanted.
 
-- Mark schemes for the five papers added on 17 Dec 2026 (2018 P2, 2019 P1, Nov 2020 P1, 2022 P2, 2024 P1). Not
-  essential: answers were re-solved and checked with SymPy.
+- Mark schemes: 2019 P2, Nov 2020 P1, 2022 P1, 2022 P2, 2024 P1, 2025 P1.
+- Question papers: Nov 2021 Paper 2 (only its scheme came), Nov 2020 Paper 2, June 2026 Papers 1 and 2, the 2017
+  specimen (SAM) Papers 1 and 2. The 9MA0 specification and formulae booklet.
 - Other MadasMaths MP1 papers (C, D, K, P, Q, S, X, Y), MadasMaths integration part II (areas, volumes, differential
   equations) and the differentiation, parametric and series topic books, the school's 2A Week 7 homework and CWC 2026.
-- Examiner reports still missing: standard Paper 2 for 2022, 2024, 2025; Paper 1 for 2018, 2019, Nov 2020, 2024; the
-  June 2025 Paper 2 modified question paper (its report came without it); Paper 3 papers for the 2023 Statistics report.
+- Examiner reports still missing: Paper 1 June 2018 and Nov 2020; Paper 2 June 2018, 2019, Nov 2020, Nov 2021, 2022,
+  2025 (standard); the June 2025 Paper 2 modified question paper (its report came without it); Paper 3 papers for
+  the 2023 Statistics report.
+- Leith's marked school scripts (to see where he loses marks).
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
 - Any Paper 3 (Statistics and Mechanics).
 - Economics (AQA): question paper for June 2022 Paper 1 and June 2019 Paper 2 (only their mark schemes came); mark
