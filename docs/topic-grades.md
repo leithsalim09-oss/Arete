@@ -34,6 +34,10 @@ and decay, first principles and second derivative, applications, chain/product/q
 forming DEs, areas, substitution and parts, partial fractions in integration, DEs, iteration, vector problem solving).
 Statistics, Mechanics, Comp Sci and Economics are not capped. Evidence: `docs/difficulty-calibration.md` section 4.
 
+Pack ratings were recalibrated on the same day (`docs/difficulty-calibration.md` sections 2 and 5): 9 templates
+lowered (e.g. first principles trig 1950 to 1720, logistic DE 2050 to 1900) and 4 raised (transformations, first
+principles polynomial, Newton-Raphson).
+
 - A capped topic's grade, its first grade and a paper pass never go above the cap; a saved grade above it reads as the
   cap. At the cap there is no next grade: the topic is completed ("A is the top grade for this topic").
 - "Next up" papers on a topic at its cap are at the cap (defend it). Readiness for an exam uses the lower of the

@@ -20,7 +20,7 @@ R = {
     # 1.1.0 Methods of proof
     'proof_consec:standard': 1350, 'proof_consec:hard': 1600, 'proof_exhaust:easy': 1300, 'proof_counter:easy': 1200,
     'proof_contra:exam': 1750, 'proof_contra:easy': 1300, 'proof_contra:standard': 1550, 'proof_ineq:standard': 1400,
-    'proof_odd:hard': 1550, 'proof_sq3:exam': 1950, 'proof_sq3:hard': 1700,
+    'proof_odd:hard': 1550, 'proof_sq3:exam': 1850, 'proof_sq3:hard': 1700,
     # 1.2.0 Indices
     'ind_form:easy': 1200, 'ind_split:standard': 1350, 'ind_eq:standard': 1400, 'ind_eval:easy': 1150, 'ind_sub:hard': 1500, 'ind_show:standard': 1400,
     # 1.2.1 Surds
@@ -38,9 +38,9 @@ R = {
     # 1.2.7 Composite and inverse functions
     'comp_inv:standard': 1500, 'comp_inv:hard': 1600, 'comp_solve:standard': 1400, 'inv_graph:hard': 1650,
     # 1.2.8 Transformations
-    'transf:easy': 1250, 'transf_fn:standard': 1350, 'transf_vertex:hard': 1550,
+    'transf:easy': 1450, 'transf_fn:standard': 1550, 'transf_vertex:hard': 1550,
     # 1.2.9 Partial fractions
-    'pf_lin:easy': 1300, 'pf_lin:standard': 1450, 'pf_rep:hard': 1600, 'pf_improper:exam': 1700, 'pf_series:exam': 1850,
+    'pf_lin:easy': 1300, 'pf_lin:standard': 1450, 'pf_rep:hard': 1600, 'pf_improper:exam': 1700, 'pf_series:exam': 1700,
     # 1.2.10 Functions in modelling
     'model_profit:standard': 1450, 'model_exp_fn:hard': 1650, 'model_mod:exam': 1850,
     # 1.3.0 Straight lines
@@ -64,7 +64,7 @@ R = {
     # 1.4.5 Sequences in modelling
     'sm_loan:hard': 1800, 'sm_ap:standard': 1550, 'sm_bounce:exam': 1900,
     # 1.4.6 Binomial expansion (rational n)
-    'br_exp:standard': 1550, 'br_exp:hard': 1650, 'br_approx:exam': 1800, 'br_pf:exam': 1950, 'br_unknown:exam': 1850,
+    'br_exp:standard': 1550, 'br_exp:hard': 1650, 'br_approx:exam': 1650, 'br_pf:exam': 1750, 'br_unknown:exam': 1850,
     # 1.5.0 Trig ratios, sine/cosine rule, radians
     'cos_rule:standard': 1400, 'amb:hard': 1600, 'sector:standard': 1400, 'sector:easy': 1300, 'sector_find:exam': 1750,
     # 1.5.1 Small angles
@@ -81,7 +81,7 @@ R = {
     # 1.5.6 Solving trig equations
     'solve_shift:standard': 1400, 'solve_shift:hard': 1550, 'solve_rad:standard': 1500, 'solve_quad:hard': 1550, 'solve_hence:exam': 1850,
     # 1.5.7 Trig proof
-    'tproof:standard': 1550, 'tproof:exam': 1800, 'tproof:easy': 1400, 'tproof:hard': 1700, 'tproof_hence:exam': 1950, 'tproof_contra:exam': 2050,
+    'tproof:standard': 1550, 'tproof:exam': 1800, 'tproof:easy': 1400, 'tproof:hard': 1700, 'tproof_hence:exam': 1950, 'tproof_contra:exam': 1950,
     # 1.5.8 Trig modelling
     'tide:hard': 1650, 'wheel:exam': 1850, 'harm_ctx:exam': 1900,
     # 1.6.0 Exponentials
@@ -91,7 +91,7 @@ R = {
     # 1.6.2 Logarithms
     'log_eval:easy': 1200, 'log_solve_basic:easy': 1200, 'log_ln:standard': 1300,
     # 1.6.3 Laws of logarithms
-    'laws_single:easy': 1300, 'laws_solve:hard': 1550, 'laws_change:exam': 1950, 'laws_express:standard': 1450,
+    'laws_single:easy': 1300, 'laws_solve:hard': 1550, 'laws_change:exam': 1720, 'laws_express:standard': 1450,
     # 1.6.4 Exponential equations
     'expeq_one:easy': 1300, 'expeq_two:hard': 1550, 'expeq_quad:exam': 1650, 'expeq_quad:hard': 1600, 'expeq_e:exam': 1750,
     # 1.6.5 Log graphs
@@ -99,7 +99,7 @@ R = {
     # 1.6.6 Exponential modelling
     'half_life:hard': 1650, 'compare_models:exam': 1700, 'growth_rate:hard': 1550,
     # 1.7.0 Differentiation basics
-    'fp_poly:standard': 1450, 'fp_trig:exam': 1950, 'second_deriv:standard': 1450, 'inflection:hard': 1650,
+    'fp_poly:standard': 1550, 'fp_trig:exam': 1720, 'second_deriv:standard': 1450, 'inflection:hard': 1650,
     # 1.7.1 Standard derivatives
     'diff_powers:easy': 1250, 'diff_std:standard': 1350, 'diff_ax:hard': 1500, 'diff_tangent:standard': 1450,
     # 1.7.2 Applications
@@ -125,13 +125,13 @@ R = {
     # 1.8.5 Integrating partial fractions
     'pf_int:hard': 1700, 'pf_indef:standard': 1600, 'pf_improper_int:exam': 1950,
     # 1.8.6 Differential equations
-    'de_sep:hard': 1700, 'de_model:exam': 1900, 'de_logistic:exam': 2050, 'de_tank:exam': 1850,
+    'de_sep:hard': 1700, 'de_model:exam': 1900, 'de_logistic:exam': 1900, 'de_tank:exam': 1850,
     # 1.9.0 Locating roots
     'cos_change:easy': 1250, 'cos_fail:standard': 1450, 'cos_upper:hard': 1550, 'cos_more:standard': 1400,
     # 1.9.1 Iteration
     'iterate:standard': 1500, 'iter_diag:standard': 1450, 'iter_fail:hard': 1650,
     # 1.9.2 Newton-Raphson
-    'nr:standard': 1500, 'nr_fail:hard': 1550,
+    'nr:standard': 1550, 'nr_fail:hard': 1550,
     # 1.9.3 Trapezium rule
     'trap:standard': 1450, 'trap_err:hard': 1550,
     # 1.9.4 Numerical methods in modelling
@@ -139,7 +139,7 @@ R = {
     # 1.10.0 - 1.10.4 Vectors
     'vbasics:easy': 1150, 'vparallel:standard': 1350,
     'vmag:easy': 1250, 'vangle:standard': 1350, 'v3dangle:hard': 1450,
-    'vops:hard': 1550, 'vgeo:exam': 2000, 'vgeo2:standard': 1450, 'vops_par:standard': 1450, 'vops_mag:easy': 1350, 'vops_sub:hard': 1500,
+    'vops:hard': 1550, 'vgeo:exam': 1850, 'vgeo2:standard': 1450, 'vops_par:standard': 1450, 'vops_mag:easy': 1350, 'vops_sub:hard': 1500,
     'vpos:standard': 1500, 'vpara:hard': 1500,
     'vtri:exam': 1750, 'vforce:hard': 1600, 'vcollinear:standard': 1450,
     # 2.1.0 Sampling
