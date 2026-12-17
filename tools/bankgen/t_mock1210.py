@@ -132,7 +132,7 @@ def f_2019p2q7():
                  ('Assuming that each %s is sold on the day it is made,\nfind the least number of %s that must be made on any given day for the factory to make a profit that day.' % (sg, pl),
                   [['M1', '%sx > %sx + %d, so x > %s' % (money(s_), dec(c_), F_, rnd(float(be), 2))],
                    ['A1', '%d' % least]])]
-        out.append(item(LIN, 1580, q, parts=parts, source='2019 P2 Q7', tpl='mk1210_linear_cost',
+        out.append(item(LIN, 1600, q, parts=parts, source='2019 P2 Q7', tpl='mk1210_linear_cost',
                         expl='Revenue minus cost gives a profit equation and a loss equation; solving them gives the fixed cost and the cost per item. Profit needs %sx > %sx + %d, so x > %s and the least whole number is %d (round UP). Codes follow the real 2019 P2 scheme.' % (money(s_), dec(c_), F_, rnd(float(be), 2), least)))
     return out
 
@@ -449,7 +449,7 @@ def f_2025p2q11():
 
 
 FAMILIES = [f_2018p2q8, f_2019p2q7, f_2019p2q13, f_2021p1q12, f_2022p1q5, f_2023p1q13, f_2024p2q9, f_2025p1q6, f_2025p2q11]
-TPL_RATE = {'mk1210_traj_ground': 1600, 'mk1210_linear_cost': 1580, 'mk1210_tank': 1780, 'mk1210_traj_platform': 1760,
+TPL_RATE = {'mk1210_traj_ground': 1600, 'mk1210_linear_cost': 1600, 'mk1210_tank': 1780, 'mk1210_traj_platform': 1760,
             'mk1210_h2_model': 1600, 'mk1210_two_models': 1640, 'mk1210_thrown_caught': 1650, 'mk1210_power_model': 1620,
             'mk1210_price_profit': 1700}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v

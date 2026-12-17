@@ -218,7 +218,7 @@ def f_2022p2q1():
                ['A1', 'x = %s' % fr(r1)],
                ['M1', 'solves %dx - %d = %d + x (or -(%d - %dx) = %d + x)' % (b_, a_, c_, a_, b_, c_)],
                ['A1', 'x = %s (both values, and no others)' % fr(r2)]]
-        out.append(item(MOD, 1550, q, scheme=sch, source='2022 P2 Q1', diagram=Fg.svg(), tpl='mk126_mod_eq',
+        out.append(item(MOD, 1600, q, scheme=sch, source='2022 P2 Q1', diagram=Fg.svg(), tpl='mk126_mod_eq',
                         expl='Both branches give valid roots here (check %d + x > 0 for each). Scheme modelled on the real pattern (no official 2022 P2 scheme held).' % c_))
     return out
 
@@ -503,7 +503,7 @@ def f_2019p2q6():
 
 FAMILIES = [f_2018p2q3, f_2019p1q12, f_2021p2q11, f_2022p1q6, f_2022p2q1, f_2022p2q9, f_2023p2q12, f_2024p1q6,
             f_2025p1q7, f_2025p2q8, f_2025p2q12, f_2019p2q6]
-TPL_RATE = {'mk126_counter_mod': 1600, 'mk126_damped': 1900, 'mk126_mod_k': 1750, 'mk126_cubic_sketch': 1600, 'mk126_mod_eq': 1550,
+TPL_RATE = {'mk126_counter_mod': 1600, 'mk126_damped': 1900, 'mk126_mod_k': 1750, 'mk126_cubic_sketch': 1600, 'mk126_mod_eq': 1600,
             'mk126_ferris': 1750, 'mk126_mod_models': 1800, 'mk126_mod_vertex': 1650, 'mk126_quartic_sketch': 1650,
             'mk126_quartic_k': 1850, 'mk126_mod_fn': 1850, 'mk126_piecewise': 1700}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
