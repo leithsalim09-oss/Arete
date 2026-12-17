@@ -366,6 +366,7 @@ Per-question detail: `docs/maths-examiner-reports.md`.
   and keeps attempt history. Live so far: 1.8.4, 1.2.6, 1.7.3, 1.8.2, 1.2.10, 1.7.2, 1.7.4.
   Every Pure spec point is mapped to its Arete topic in `docs/maths-spec.md`; spec points never examined on the
   papers held get a few "Spec x.y" questions (`docs/mock-bank/spec-gaps.md`).
+  New June 2026 shapes on live topics are twinned in `docs/mock-bank/2026-twins.md`.
 
 ## 11. Still missing (would sharpen version 2)
 
