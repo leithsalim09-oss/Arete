@@ -4,13 +4,18 @@ import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key
 from ratings import rating, R as RATINGS
-import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats
+import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats, t_mock184, t_mock126
 # newer modules keep their templates' ratings next to the templates (RATE), on the same scale as ratings.py
-for _m in (t_dec, t_dec_stats): RATINGS.update(_m.RATE)
+for _m in (t_dec, t_dec_stats, t_mock184, t_mock126): RATINGS.update(_m.RATE)
 
 PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_dec]),
          ('maths-stats', 'packs-maths-stats.js', [t_stats, t_dec_stats]),
-         ('maths-mech', 'packs-maths-mech.js', [t_mech])]
+         ('maths-mech', 'packs-maths-mech.js', [t_mech]),
+         # the Dec 2026 mock bank rebuild: real-question twins only (docs/pure-guide.md v2), one module per topic
+         ('maths-mock', 'packs-maths-mock.js', [t_mock184, t_mock126])]
+# topics rebuilt in the mock pack: their old questions in the other packs are retired (Leith's go, 17 Dec 2026).
+# The app shelves old connector questions on these topics too (store.js retireMockTopics, keep both lists in step).
+MOCK_TOPICS = {'1.8.4 Substitution and parts', '1.2.6 Graphs of functions'}
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 def old_ids(path):
@@ -39,6 +44,7 @@ def main():
             for it in res[(name, i, m.__name__)]:
                 it['id'] = old.get(text_key(it), it['id'])  # keep the id saved progress points at
                 if it['id'] in ids: continue
+                if name != 'maths-mock' and it['topic'] in MOCK_TOPICS: continue
                 ids.add(it['id']); total[it['topic']] += 1
                 # a numeric starting rating per template (tools/bankgen/ratings.py), so papers at each grade get different questions
                 it['band'] = it['difficulty']; it['difficulty'] = rating(it); items.append(it)
