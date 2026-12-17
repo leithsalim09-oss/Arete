@@ -1,5 +1,7 @@
 # Replicating Edexcel 9MA0 questions 1:1
 
+**For Pure, read `docs/pure-guide.md` (the golden guide, 17 Dec 2026) first: it overrides this file where they differ.**
+
 This is the master guide for writing Areté Maths questions that are indistinguishable from real Edexcel A level
 questions. It is built from every paper and test Leith has sent (list in `docs/sources.md`). The evidence, question by
 question with answers, is in `docs/papers/`. `docs/exam-style.md` is the shorter overview; this file goes further.

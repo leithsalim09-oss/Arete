@@ -52,7 +52,8 @@ formats, command words, level grids, topic frequency, MCQ archetypes, checklist)
 together: `docs/econ-examiner-reports.md` (how to teach from them, misconceptions by topic, what each question type
 rewards, traps for papers).
 
-All thirteen Edexcel papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
+**The golden Pure guide (start here): `docs/pure-guide.md`, with every real question by topic in `docs/pure-guide-evidence.md`.**
+All fifteen Edexcel Pure papers together: `docs/exam-style.md` (overview), `docs/exam-style-papers.md` (one line per
 question), `docs/edexcel-replication.md` (master guide). Where students lose marks: `docs/maths-examiner-reports.md`. Grade boundaries: `docs/maths-grade-boundaries.md`.
 Difficulty scale check and proposed rating fixes: `docs/difficulty-calibration.md`.
 

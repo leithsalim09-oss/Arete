@@ -1,6 +1,6 @@
 # Style notes on real Edexcel 9MA0 pure papers
 
-Question by question notes on thirteen papers (added 17 Dec 2026: 2018 P2, 2019 P1, 2019 P2, Nov 2020 P1, Nov 2021 P1, Nov 2021 P2, 2022 P2, 2024 P1), so questions in Areté can be modelled on a real one and tagged with
+Question by question notes on fifteen papers (added 17 Dec 2026: 2018 P2, 2019 P1, 2019 P2, Nov 2020 P1, Nov 2021 P1, Nov 2021 P2, 2022 P2, 2024 P1), so questions in Areté can be modelled on a real one and tagged with
 `source` (for example `"source":"2022 P1 Q15 style"`). These notes describe topic, structure and wording only. The real
 questions are not copied here. The summary of what they have in common is `docs/exam-style.md`. The full breakdown of each question (mark split, answer, rank, how to twin it) is in `docs/papers/`, and the
 master guide is `docs/edexcel-replication.md`.
