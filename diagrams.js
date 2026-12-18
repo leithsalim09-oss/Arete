@@ -23,7 +23,7 @@
   let G = '\\([^()]*\\)';
   for (let i = 0; i < 4; i++) G = `\\((?:[^()]|${G})*\\)`;
   // one term of a fraction: 3, 0.5, x, 2x, x^2, 3x^2, e followed by a power already turned into a token
-  const TERM = `(?:\\d{1,3}(?:\\.\\d+)?[${L}]?|[${L}])(?:\\^-?\\d+|\\^[${L}]|\\u0002\\d+\\u0003)?`;
+  const TERM = `(?:\\d{1,5}(?:\\.\\d+)?[${L}]?|[${L}])(?:\\^-?\\d+|\\^[${L}]|\\u0002\\d+\\u0003)?`;
   // a function of one term: sin x, cos 2x, sin^2 x, ln(x), tan(3x)
   const FN = `(?:sin|cos|tan|sec|cosec|cot|ln|log)(?:\\^-?\\d+)? ?(?:\\d*[${L}](?![${L}])|${G})`;
   // a fraction side: a function, a root, brackets with an optional number or letter in front and a power after
