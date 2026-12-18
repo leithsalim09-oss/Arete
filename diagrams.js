@@ -85,6 +85,8 @@
       .replace(/(?:\\int\b|∫) ?/g, () => keep(INT('', '')) + '\u0001')
       // an evaluated bracket: [2 ln(1 + u)] from 1 to 2
       .replace(new RegExp(`\\] ?from ${LIM} to ${LIM}(?=[\\s,.;:)]|$)`, 'g'), (m, a, b, off, s) => (s.lastIndexOf('[', off) < 0 ? m : ']' + keep(LIMS(render(a, true, tok), render(b, true, tok)))));
+    // vectors between two points: vec(AB) is AB with an arrow over it, as on the paper
+    t = t.replace(/\bvec\(([A-Z]{1,2})\)/g, (m, v) => keep(`<span class="vec">${v}</span>`));
     // binomial coefficients: C(7,3), 7C3, nCr, (7 choose 3)
     t = t.replace(/\bC\(\s*(\d+|[a-z])\s*,\s*(\d+|[a-z])\s*\)/g, (m, n, r) => keep(BINOM(n, r)))
       .replace(/\b(\d+|n)C(\d+|r)\b/g, (m, n, r) => keep(BINOM(n, r)))
