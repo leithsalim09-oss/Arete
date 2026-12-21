@@ -30,6 +30,7 @@ const FILES = {
     ['docs/mock-bank/1.5.8.md', 'Maths mock bank: 1.5.8 trig in context', MATHS, 'Live: 30 exam twins of 6 real Edexcel trig modelling questions, B to A; old 1.5.8 questions retired.'],
     ['docs/mock-bank/1.5.6.md', 'Maths mock bank: 1.5.6 solving trig equations', MATHS, 'Live: 70 exam twins of all 14 real Edexcel trig equation questions, A to A*; old 1.5.6 questions retired.'],
     ['docs/mock-bank/2026-twins.md', 'Maths mock bank: June 2026 twins', MATHS, 'Live: 20 twins of four new June 2026 shapes on live mock topics (1.8.4, 1.2.6, 1.8.2, 1.7.4).'],
+    ['docs/mock-bank/b-twins.md', 'Maths mock bank: B rank twins', MATHS, 'Live: 141 B rank twins (21 Dec) for the six topics the rebuild left short of B: 1.8.4, 1.7.4, 1.5.6, 1.4.4, 1.5.8, 1.8.2.'],
     ['docs/mock-bank/spec-gaps.md', 'Maths mock bank: spec-gap questions', MATHS, 'Live: 20 Edexcel-style questions for 4 spec points never examined on the papers held (reciprocal graphs, connected rates, area between curves, inverse proportion).'],
     ['docs/maths-spec.md', 'Edexcel 9MA0 Pure specification map', MATHS, 'Every Pure spec point (1.1 to 10.5) mapped to its Arete topic, off-spec list, and the spec check of the live mock topics.'],
     ['docs/pure-pilot-diff-trig.md', 'Pure pilot 2: differentiation and trig', MATHS, 'Eleven pilot twins (6 differentiation, 5 trig) written to the golden guide v2, figures only where the real question has one.'],
