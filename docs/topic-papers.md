@@ -15,6 +15,10 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
   anything that was in a paper in the last 30 days (`paperAt`), the most recent last. `paperAt` is set when a paper is
   started (and again when it is marked), so a paper that is started and thrown away still counts as seen.
   Sub-topics take turns so the paper covers the whole topic.
+- A question sat in a paper in the last 14 days (`RECENT_DAYS`) is a last resort: every question not sat recently
+  goes in first, even one a bit off the grade. When the grade window is thin (for example 1.8.4 at B has only one or
+  two questions rated near B), the rest of the paper comes from the nearest fresh questions, taken in 100-point bands
+  of distance with a shuffled order inside each band, so drills rotate through the bank instead of repeating.
 - Question families: built-in pack questions carry `tpl`, the template they were made from (`tools/bankgen`). Two of
   one template are the same question with other numbers, so `A.paperFamily` groups them (pack + tpl; any other
   question is its own family). A paper takes one question per family first, at most 2 per family in all

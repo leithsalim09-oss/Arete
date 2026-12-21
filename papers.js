@@ -53,6 +53,7 @@
   const famOf = (q) => (q.tpl ? (q.pack || '') + ':' + q.tpl : 'q:' + q.id);
   A.paperFamily = famOf;
   const FAM_MAX = 2;
+  const RECENT_DAYS = 14;
   // the grade a score earns on a paper of grade g: the pass mark gives g, every 15% below it drops one grade
   A.paperEarned = (g, pc) => {
     const i = LADDER.indexOf(g); if (i < 0) return '';
@@ -85,6 +86,9 @@
     const famAt = {}; pool.forEach((q) => { const f = famOf(q); if ((q.paperAt || 0) > (famAt[f] || 0)) famAt[f] = q.paperAt; });
     const seenK = (q) => { const t = Math.max(q.paperAt || 0, famAt[famOf(q)] || 0); return t ? 3000 - Math.min(30, (Date.now() - t) / 86400000) * 100 + (q.paperAt ? 500 : 0) : 0; };
     const order = pool.map((q) => ({ q, k: A.qx.notReady(q) + seenK(q) + Math.random() * 400 })).sort((a, b) => a.k - b.k).map((z) => z.q);
+    // a question you sat in a paper in the last RECENT_DAYS is only used once every fresh question that fits has gone,
+    // even if it sits right at the grade: a thin grade window must not hand back the same paper every time
+    const recent = (q) => q.paperAt && Date.now() - q.paperAt < RECENT_DAYS * 86400000;
     const mixed = mixOrder(order);
     const R = g === 'mine' ? Math.round(myR(ids)) : GRADE_R[g];
     const slots = R ? slotsFor(g, R) : [{ lo: -1e9, hi: 1e9, share: 1 }];
@@ -93,19 +97,22 @@
     const take = (q) => { chosen.push(q); used.add(q); fams[famOf(q)] = (fams[famOf(q)] || 0) + 1; total += A.qMarks(q); };
     // never more than FAM_MAX of one family: past that the paper is shorter, and the page says the bank is thin
     const free = (q, rep) => !used.has(q) && (fams[famOf(q)] || 0) < (rep ? FAM_MAX : 1);
+    const fresh = (q, rep) => free(q, rep) && !recent(q);
     // each part of the ladder first takes one question per family; only if the window runs dry does a second of a family go in
     [false, true].forEach((rep) => {
       upTo = 0;
       slots.forEach((s) => {
         upTo += target * s.share;
-        mixed.forEach((q) => { if (!free(q, rep)) return; const r = A.qRating(q), m = A.qMarks(q); if (r >= s.lo && r <= s.hi && total < upTo - 1 && total + m <= upTo + 2) take(q); });
+        mixed.forEach((q) => { if (!fresh(q, rep)) return; const r = A.qRating(q), m = A.qMarks(q); if (r >= s.lo && r <= s.hi && total < upTo - 1 && total + m <= upTo + 2) take(q); });
       });
     });
-    // short at this grade: the nearest questions by rating fill the rest, new families first
+    // short at this grade: the nearest questions by rating fill the rest, new families first. Questions not sat
+    // recently all come before recent ones, and inside 100-point bands of distance the order rotates (mixed is
+    // shuffled and puts the longest unseen first), so the same few nearest questions are not picked every time.
     if (total < target - 1) {
       const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
-      [false, true].forEach((rep) => mixed.map((q, i) => ({ q, i, d: dist(q) })).filter((z) => free(z.q, rep)).sort((a, b) => a.d - b.d || a.i - b.i)
-        .forEach((z) => { const m = A.qMarks(z.q); if (free(z.q, rep) && total < target - 1 && total + m <= target + 2) take(z.q); }));
+      const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: Math.floor(dist(q) / 100) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
+      [0, 1].forEach((t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - 1 && total + m <= target + 2) take(z.q); })));
     }
     // still well short, because the questions left are long: add the shortest one that is left
     if (total < target * 0.85) {
