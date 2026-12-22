@@ -81,6 +81,7 @@
     switch (n.className) {
       case 'binom': case 'frac': return '\\' + n.className + '{' + inner(a) + '}{' + inner(b) + '}';
       case 'sqrt': return '\\sqrt{' + inner(b) + '}';
+      case 'vec': return '\\overrightarrow{' + inner(n) + '}';
       case 'int': return '\\int ' + (a === b ? '' : limits(b));
       case 'sumop': return '\\sum' + limits(n);
       case 'lims ev': return limits(n);
