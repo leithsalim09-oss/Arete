@@ -12,7 +12,8 @@ guide, `docs/cs-replication.md`.
 **Every Component 2 question-writing session reads, in order:** this file, the `docs/papers/cs/c2-*.md` files for its
 topics, `docs/mark-schemes.md` and `docs/question-format.md`. Each question names its twin in `source`, written
 `"2023 C2 Q8"`, and must pass the checklist at the end. Twin rule as for Maths: same command word, structure, mark
-split and kind of data; new context and numbers; never the real context and data (the repo is public).
+split and kind of data; new context and numbers; never the real context and data (the repo is public). The built-in
+bank made from this guide, and the five papers it keeps unseen for Leith's timed practice, are in `docs/cs-bank.md`.
 
 ---
 

@@ -70,6 +70,7 @@ const FILES = {
   cs: [
     ['docs/cs-replication.md', 'Eduqas CS Component 1 replication guide', CS, 'Master guide for Component 1 (programming and system development). Read first.'],
     ['docs/cs-c2-replication.md', 'Eduqas CS Component 2 replication guide', CS, 'Master guide for Component 2 (the February 2027 mock paper). Read first.'],
+    ['docs/cs-bank.md', 'Comp Sci question bank: how it is made', CS, 'The built-in Eduqas-style CS pack (packs-cs.js): what twin means (whole spec covered, not every past question), the 5 papers kept unseen for timed practice, how SQL and binary answers are machine checked, and what each topic holds.'],
     ['docs/cs-c2-cards.md', 'Comp Sci Component 2 flashcards format', CS, 'How the Component 2 flashcards are written (exam cards, method cards, essay plans) and which decks exist.'],
     ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'].map((y) => [P + 'cs/' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 1', CS, 'Component 1 paper, question by question.']),
     ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'].map((y) => [P + 'cs/c2-' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 2', CS, 'Component 2 paper with the real mark scheme.']),
