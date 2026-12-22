@@ -325,34 +325,65 @@
     return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${p.sprintId ? 'SPRINT' : pTids(p).length > 1 ? 'MIXED PAPER' : 'TOPIC PAPER'}. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(areaPick(pTids(p), p.sub) ? A.parametricArea.title : A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
       <div class="ppr-meta">${p.rank ? `<span>Rank ${A.rankBadge(p.rank)}</span>` : ''}<span>Total marks <b>${p.marks}</b></span><span>Time allowed <b>${mins(p.limit)} min</b></span><span>Questions <b>${p.ids.length}</b></span></div></div>`;
   };
-  // One layout for saved papers, new papers and individual written maths questions.
+  // One layout for saved papers, new papers and individual written maths questions: the Edexcel 9MA0 page
+  // (docs/exam-sheet.md). The text is set by A.examText (exam-math.js).
+  const figNo = (q) => { const m = /Figure\s+(\d+)/.exec([q.q].concat((q.parts || []).map((pt) => pt.q)).join(' ')); return m ? m[1] : '1'; };
+  // the bank's diagrams are black on white, like the paper. A diagram that names its own figures has no extra caption.
+  const examFigure = (q) => {
+    const d = q.diagram; if (!d) return '';
+    const html = A.diagramHtml(d, 'Figure ' + figNo(q));
+    if (!html) return '';
+    const own = d.type === 'svg' && />\s*Figure\s+\d/.test(d.svg || '');
+    const fig = html.replace(/<figcaption[^>]*>[\s\S]*?<\/figcaption>/, '');
+    return fig.replace('<figure class="dia">', `<figure class="dia ed-fig${d.type === 'svg' ? '' : ' ed-dark'}">`).replace(/<\/figure>$/, own ? '</figure>' : `<figcaption>Figure ${esc(figNo(q))}</figcaption></figure>`);
+  };
   const mathsQuestion = (q, n, total) => {
-    const format = text => A.questionMath(A.stripMarks(text), 'maths');
-    const marks = m => '<div class="ed-marks">(' + m + ')</div>';
+    const format = (text) => (A.examText ? A.examText(text) : A.questionMath(A.stripMarks(text), 'maths'));
+    const marks = (m) => '<div class="ed-marks">(' + m + ')</div>';
     const parts = q.parts || [];
     const lines = Math.min(36, Math.max(4, total * 3));
     return `<article class="ed-question ppr-q">
       <b class="ed-number">${n}.</b>
-      <div class="ppr-qt">${format(q.q)}</div>
-      ${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}
-      ${parts.length ? parts.map(pt => `<div class="ppr-part"><span>(${esc(pt.label)})</span><span class="math">${format(pt.q)}</span>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
+      <div class="ppr-qt ed-text">${format(q.q)}</div>
+      ${examFigure(q)}${A.codeHtml ? A.codeHtml(q.code) : ''}
+      ${parts.length ? parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">(${esc(pt.label)})</span><div class="math ed-text">${format(pt.q)}</div>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
       <div class="ed-lines" aria-hidden="true">${'<div></div>'.repeat(lines)}</div>
       <div class="ed-total">(Total for Question ${n} is ${plural(total, 'mark')})</div>
     </article>`;
   };
   A.acts.pPrint = () => window.print();
+  // An actual mock (the Test area's mocks) opens with the front cover. Drills and practice papers start at question 1.
+  const isMock = (p) => p.shape === 'mock' || /^mock:/.test(p.shape || '');
+  const mockName = (p) => { const id = /^mock:(.+)$/.exec(p.shape || ''); const e = id && (A.state.exams || []).find((x) => x.id === id[1]); return e ? e.name : 'Mock'; };
+  const examCover = (p, qs) => `<section class="ed-cover" aria-label="Front cover">
+      <div class="edc-box">
+        <div class="edc-check">Please check the examination details below before entering your candidate information</div>
+        <div class="edc-name"><span>Candidate surname</span><span>Other names</span></div>
+        <div class="edc-nums"><div><span>Centre Number</span><i></i><i></i><i></i><i></i><i></i></div><div><span>Candidate Number</span><i></i><i></i><i></i><i></i></div></div>
+        <div class="edc-level">Edexcel-style Level 3 GCE</div>
+        <div class="edc-title">${esc(mockName(p))}</div>
+        <div class="edc-row"><span>Mock (Time: ${mins(p.limit)} minutes)</span><span class="edc-ref"><b>Mock<br>paper</b><span>9MA0</span></span></div>
+        <div class="edc-subj"><b>Mathematics</b><b class="edc-adv">Advanced</b><span>${esc(A.topicsLabel(p.subjectId, pTids(p)))}</span></div>
+        <div class="edc-have"><div><b>You must have:</b><br>Mathematical Formulae and Statistical Tables (Green), calculator</div><div class="edc-tot"><span>Total Marks</span></div></div>
+      </div>
+      <p class="edc-calc">Candidates may use any calculator allowed by Pearson regulations. Calculators must not have the facility for symbolic algebra manipulation, differentiation and integration, or have retrievable mathematical formulae stored in them.</p>
+      <div class="edc-inst">
+        <h3>Instructions</h3><ul><li>Use <b>black</b> ink or ball-point pen.</li><li>If pencil is used for diagrams/sketches/graphs it must be dark (HB or B).</li><li>Answer <b>all</b> questions and ensure that your answers to parts of questions are clearly labelled.</li><li>Answer the questions in the spaces provided – <i>there may be more space than you need</i>.</li><li>You should show sufficient working to make your methods clear. Answers without working may not gain full credit.</li><li>Inexact answers should be given to three significant figures unless otherwise stated.</li></ul>
+        <h3>Information</h3><ul><li>A booklet ‘Mathematical Formulae and Statistical Tables’ is provided.</li><li>There ${qs.length === 1 ? 'is 1 question' : 'are ' + qs.length + ' questions'} in this question paper. The total mark for this paper is ${p.marks}.</li><li>The marks for <b>each</b> question are shown in brackets – <i>use this as a guide as to how much time to spend on each question</i>.</li></ul>
+        <h3>Advice</h3><ul><li>Read each question carefully before you start to answer it.</li><li>Try to answer every question.</li><li>Check your answers if you have time at the end.</li></ul>
+      </div>
+      <div class="edc-foot"><span class="edc-code">MOCK</span><span class="edc-turn">Turn over ▶</span></div>
+      <div class="edc-small">Areté mock. Written in the style of Edexcel 9MA0. Not a Pearson publication.</div>
+    </section>`;
   const mathsSheet = (p, qs) => `<div class="ed-wrap">
-    <div class="ed-tools"><label><input type="checkbox" class="ed-toggle"> Working lines</label>
-      <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></div>
-    <section class="ppr ed-sheet">
+    <div class="ed-tools"><span class="ed-what"><b>${esc(A.topicsLabel(p.subjectId, pTids(p)))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${mins(p.limit)} minutes</span>
+      <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"> Working lines</label>
+      <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
+    ${isMock(p) ? examCover(p, qs) : ''}
+    <section class="ppr ed-sheet${isMock(p) ? ' ed-mock' : ''}">
       <aside aria-hidden="true">${'<span>DO NOT WRITE IN THIS AREA</span>'.repeat(3)}</aside>
-      <header><b>Areté</b> &nbsp; A level Mathematics &nbsp; / &nbsp; 9MA0 practice
-        <h1>${esc(A.topicsLabel(p.subjectId, pTids(p)))}${p.sub ? ' — ' + esc(p.sub) : ''}</h1>
-        <strong>Time allowed &nbsp; ${mins(p.limit)} minutes</strong> &emsp; Total marks &nbsp; <b>${p.marks}</b>
-        <p>Answer all questions. Show your working clearly.</p>
-      </header>
-      ${qs.map((q,i) => mathsQuestion(q, i+1, A.qMarks(q))).join('')}
-      <footer>TOTAL FOR PAPER IS ${plural(p.marks, 'MARK')}</footer>
+      ${qs.map((q, i) => mathsQuestion(q, i + 1, A.qMarks(q))).join('')}
+      <footer>TOTAL FOR PAPER IS ${p.marks} MARK${p.marks === 1 ? '' : 'S'}</footer>
     </section></div>`;
   const qBlock = (q, n) => {
     const total = A.qMarks(q);
