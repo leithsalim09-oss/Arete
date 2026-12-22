@@ -1,7 +1,7 @@
 """Maths mock bank: 1.6.5 Log graphs (22 Dec 2026).
 Twin of the only real 1.6.5 question not twinned before: 2026 P2 Q9 (L = ab^t, log10 L against t is a straight line
 with a given gradient and intercept; a and b, interpret a, estimate by extrapolation, reliability). The log-graph
-reals 2019 P2 Q9, 2021 Nov P2 Q10, 2023 P1 Q11 and 2024 P2 Q13 are twinned in 1.6.1. Spec 6.7 fill
+reals 2019 P2 Q9, 2021 Nov P2 Q10, 2023 P1 Q11 and 2024 P2 Q13 are twinned in 1.6.1. Spec 6.6 fill
 (docs/maths-spec-coverage.md): show the log form of y = ax^n and y = kb^x and read a and n (k and b) from a line
 equation; find the model from two points on the line of best fit and use it; ln y against x for y = Ae^(kx).
 Every answer is computed in full precision and checked against the model it comes from."""
@@ -96,7 +96,7 @@ def f_show():
         parts = [('Show that\n%s' % form, [['M1', 'takes log_10 of both sides'], ['A1*', 'uses the %slaws of logs to reach %s' % ('product and power ' , form)]]),
                  ('A graph of log_10 y against %s is a straight line with equation\n%s\nFind the value%s of %s.' % ('log_10 x' if kind == 'pow' else 'x', gtxt, 's', 'a and n' if kind == 'pow' else 'k and b'), ans),
                  (use, [['M1', 'substitutes into their model'], ['A1', 'y = %s' % sig(yv)]])]
-        out.append(item(POW if kind == 'pow' else EXP, 1620, q_, parts=parts, source='Spec 6.7 (log graphs of y = ax^n and y = kb^x; layout of 2021 Nov P2 Q10)', tpl='mks_loggraph_show',
+        out.append(item(POW if kind == 'pow' else EXP, 1620, q_, parts=parts, source='Spec 6.6 (log graphs of y = ax^n and y = kb^x; layout of 2021 Nov P2 Q10)', tpl='mks_loggraph_show',
                         expl='Taking logs gives %s, a straight line. Comparing with %s gives %s. Then y = %s at x = %d.' % (
                             form, gtxt, ', '.join(r[1] for r in ans if '=' in r[1]), sig(yv), xx)))
     return out
@@ -132,7 +132,7 @@ def f_twopts():
                  ('Use your model to estimate the value of y when x = %d' % xq, [['M1', 'substitutes x = %d' % xq], ['A1', 'y ≈ %s' % sig(yv)]]),
                  ('Explain why a straight line on this graph supports a model of the form %s.' % mt,
                   [['B1', 'log_10 y = %s is linear in %s, so a straight line means the relationship has this form' % ('log_10 a + n log_10 x' if kind == 'pow' else 'log_10 k + x log_10 b', xl)]])]
-        out.append(item(POW if kind == 'pow' else EXP, 1660, q_, parts=parts, source='Spec 6.7 (estimating parameters from a log graph; layout of 2023 P1 Q11)', tpl='mks_loggraph_pts',
+        out.append(item(POW if kind == 'pow' else EXP, 1660, q_, parts=parts, source='Spec 6.6 (estimating parameters from a log graph; layout of 2023 P1 Q11)', tpl='mks_loggraph_pts',
                         expl='The gradient is %s and the intercept on the vertical axis is %s, so %s. At x = %d the model gives y ≈ %s.' % (
                             sig(g), sig(c), res[-1][1], xq, sig(yv))))
     return out
@@ -152,7 +152,7 @@ def f_ln():
         parts = [('find the value of A to 3 significant figures and state the value of k.', [['M1', 'ln y = ln A + kx'], ['A1', 'A = e^%s = %s'% (c, sig(A))], ['B1', 'k = %s' % m]]),
                  ('find the value of y when x = %d' % xq, [['M1', 'substitutes'], ['A1', 'y = %s' % sig(yv)]]),
                  ('find the value of x when y = %d' % yq, [['M1', 'ln %d = %s %s %sx' % (yq, c, '+' if m > 0 else '-', abs(m))], ['A1', 'x = %s' % sig(xv)]])]
-        out.append(item(EXP, 1640, q_, parts=parts, source='Spec 6.7 (ln y against x; layout of 2024 P2 Q13)', tpl='mks_loggraph_ln',
+        out.append(item(EXP, 1640, q_, parts=parts, source='Spec 6.6 (ln y against x; layout of 2024 P2 Q13)', tpl='mks_loggraph_ln',
                         expl='ln y = ln A + kx, so ln A = %s gives A = %s and k = %s. Then y(%d) = %s, and ln %d = %s %s %sx gives x = %s.' % (
                             c, sig(A), m, xq, sig(yv), yq, c, '+' if m > 0 else '-', abs(m), sig(xv))))
     return out
