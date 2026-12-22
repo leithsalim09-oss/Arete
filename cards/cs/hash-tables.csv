@@ -1,0 +1,27 @@
+#separator:comma
+Front,Back,Type,Tags
+Describe the purpose of a hashing algorithm. [2],"A mathematical function
+It turns data of any length into a fixed-length value",Scheme,cs c2 exam hashing twin-2023-c2-q6
+"<i>Records are stored at position K = T MOD 51, where T is the total of the ASCII codes of the key: A = 65, B = 66 and so on.</i><br>Calculate K for the keys CAB and XPQ. [4]","CAB: T = 67 + 65 + 66 = 198
+K = 198 MOD 51 = 45
+XPQ: T = 88 + 80 + 81 = 249
+K = 249 MOD 51 = 45",Scheme,cs c2 exam hashing twin-2023-c2-q6
+The keys CAB and XPQ both hash to position 45. Describe two ways both keys can be stored in the hash table. [2],"Linear probing: put the second key in the next free position
+Chaining: keep a linked list of the keys at position 45",Scheme,cs c2 exam hashing twin-2023-c2-q6
+"To find a key with linear probing, hash it to get {{c1::its home position}}. If a different key is there, {{c2::check the next positions in turn}}. Reaching {{c3::an empty position}} means the key is not in the table.",,Cloze,cs c2 method hashing
+"<i>Stock keys are a five digit code followed by 20, such as 3561220. A direct access file holds up to 1000 records at address = key MOD 1000.</i><br>Calculate the address for key 4817320. [1]",320,Scheme,cs c2 exam hashing twin-2020-c2-q10
+<i>Stock keys are a five digit code followed by 20. Address = key MOD 1000.</i><br>Explain why this hashing algorithm is unsuitable. [3],"Every key ends in 20, so only addresses ending in 20 are used
+Only 10 of the 1000 locations can ever be filled
+So there are many collisions and slow serial searches of the overflow area",Scheme,cs c2 exam hashing twin-2020-c2-q10
+<i>Stock keys are a five digit code followed by 20. Address = key MOD 1000.</i><br>Suggest a better hashing algorithm. [2],"Remove the 20 from the end of the key
+Then take the five digit code MOD 1000",Scheme,cs c2 exam hashing twin-2020-c2-q10
+"<i>A mid-square hash squares the key, pads the result to six digits and takes the middle two digits.</i><br>Calculate the hash for the keys 214 and 314. [2]","214² = 045796, hash 57
+314² = 098596, hash 85",Scheme,cs c2 exam hashing
+Explain why taking the right-hand two digits of the square is a weaker hash for the keys 214 and 314. [2],"Both squares end in 96, so the keys collide
+Keys ending in the same digits always collide, but the middle digits depend on the whole key",Scheme,cs c2 exam hashing
+Describe the properties of a good hashing algorithm. [3],"It spreads keys evenly over the addresses
+It gives few collisions
+It is quick to calculate",Scheme,cs c2 exam hashing
+Explain how hashing is used to store and check passwords. [3],"The password is hashed and only the hash is stored
+At login the entered password is hashed
+The two hashes are compared, and if they match access is given",Scheme,cs c2 exam hashing

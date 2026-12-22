@@ -106,3 +106,25 @@ Points applied to the context in the question
 A balanced response that is justified, with little repetition
 Knowledge drawn from across the course
 Technical terms used correctly",Scheme,cs c2 essay bands
+Explain how word size and clock speed each affect the performance of a processor. [4],"Word size is the number of bits processed in one operation
+A larger word size handles bigger numbers and more data in each instruction
+Clock speed is the number of fetch-execute cycles per second
+A faster clock executes more instructions each second",Scheme,cs c2 exam performance
+Explain why a processor uses cache memory as well as RAM. [3],"RAM is much slower to access than the processor runs
+Cache is small, fast memory between the processor and RAM
+Instructions in use, such as a loop, are kept in cache, so fewer slow RAM accesses are needed",Scheme,cs c2 exam memory
+A laptop has a hybrid drive: a small SSD and a large HDD. Describe the advantages of this. [6],"The SSD has no moving parts, so it is more durable
+The SSD gives faster access, so the laptop boots faster
+The SSD is unaffected by fragmentation
+The SSD uses less power
+The HDD is cheaper per gigabyte
+So large capacity is cost effective",Scheme,cs c2 exam storage twin-2018-c2-q11
+Explain the advantage of having a large amount of RAM and a large cache. [2],"Large RAM means fewer slow disk accesses and less use of virtual memory
+A large cache means fewer accesses to RAM",Scheme,cs c2 exam memory twin-2018-c2-q11
+Compare USB and Bluetooth for connecting peripherals. [4],"USB is a wired serial interface
+USB can power the device through the cable
+Bluetooth is wireless
+Bluetooth devices must be paired",Scheme,cs c2 exam peripherals twin-2018-c2-q11
+"Speed-up = {{c1::1 ÷ (S + P ÷ N)}}, where P is the parallel fraction, N the number of processors and S = {{c2::1 − P}}. With P = 0.5 the speed-up can never be more than {{c3::2}}.",,Cloze,cs c2 method parallel twin-2021-c2-q7
+<i>Speed-up = 1 ÷ (S + P ÷ N).</i><br>Calculate the speed-up when 80% of a program can run in parallel on 4 processors. [2],"1 ÷ (0.2 + 0.8 ÷ 4)
+= 1 ÷ 0.4 = 2.5",Scheme,cs c2 exam parallel twin-2021-c2-q7

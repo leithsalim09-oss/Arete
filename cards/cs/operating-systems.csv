@@ -1,0 +1,195 @@
+#separator:comma
+Front,Back,Type,Tags
+Describe three roles of the kernel of an operating system. [6],"Process management
+Allocates processor time to each process and switches between them
+Memory management
+Allocates memory to each process and stops processes using each other's memory
+Device management
+Controls hardware through device drivers and handles interrupts",Scheme,cs c2 exam kernel twin-2022-c2-q9
+Describe the purpose and process of CPU scheduling. [4],"The scheduler decides which process uses the processor next
+Processes are given priorities
+A process waiting for I/O is moved aside so another can run
+The aim is to keep the processor busy all the time",Scheme,cs c2 exam scheduling twin-2023-c2-q5
+Describe a disadvantage of priority scheduling and explain how it may be overcome. [4],"Starvation
+A low priority job may never get processor time
+Ageing
+A job's priority is raised the longer it waits",Scheme,cs c2 exam scheduling twin-2023-c2-q5
+"Describe the principles of high-level scheduling, making reference to the three basic states of a process and the role of time-slicing and polling. [7]","The scheduler decides which jobs are loaded into memory to be run
+Jobs waiting in the job queue are in the ready state
+The job at the front of the queue gets a time slice of the processor: the running state
+When its time slice ends the job goes back to the end of the queue
+A job waiting for slow I/O leaves the queue: the blocked state
+Blocked jobs are polled to see if their I/O has finished
+When its I/O has finished the job rejoins the ready queue",Scheme,cs c2 exam scheduling twin-2019-c2-q7
+A process waiting in the queue for the processor is {{c1::ready}}. A process using the processor is {{c2::running}}. A process waiting for I/O to finish is {{c3::blocked}}.,,Cloze,cs c2 method scheduling
+Describe round robin scheduling. [3],"Each process is given a fixed time slice in turn
+When its time slice ends the process goes to the back of the queue
+This repeats until every process has finished",Scheme,cs c2 exam scheduling
+Describe shortest job first scheduling and a disadvantage of it. [2],"The job with the shortest estimated run time is run first
+Long jobs may wait a very long time",Scheme,cs c2 exam scheduling
+Describe multi-level feedback queue scheduling. [3],"There are several queues, each with a different priority
+A process that uses its whole time slice moves down to a lower priority queue
+Processes that do a lot of I/O stay in the high priority queues",Scheme,cs c2 exam scheduling
+"Describe how interrupts are used in a computer system, giving examples of hardware and software interrupts. [7]","An interrupt is a signal to the processor asking for attention
+The current program is suspended, the interrupt is serviced and then the program is resumed
+Hardware example: the printer has run out of paper
+Hardware example: a key is pressed on the keyboard
+Software example: a division by zero
+Software example: a program tries to use memory it does not own
+Interrupts have priorities, so only a higher priority interrupt can interrupt the current task",Scheme,cs c2 exam interrupts twin-2019-c2-q11
+"At the end of each fetch-execute cycle the processor {{c1::checks for interrupts}}. If one has a higher priority than the current task, the register contents are {{c2::saved on the stack}}, the PC is loaded with the address of the {{c3::interrupt service routine}}, and when it finishes the registers are {{c4::restored from the stack}}.",,Cloze,cs c2 method interrupts
+Compare polling and interrupts as ways of dealing with devices. [4],"Polling: the processor checks each device in turn
+This wastes processor time when devices have nothing to send
+Interrupts: a device signals only when it needs attention
+So the processor is free to do other work in between",Scheme,cs c2 exam interrupts
+Explain the purpose of a buffer. [3],"A temporary area of memory
+It holds data being transferred between devices working at different speeds
+So the processor can carry on with other work",Scheme,cs c2 exam buffers
+"Explain how double buffering works, giving an example of its use. [4]","Two buffers are used
+One buffer is filled while the other is emptied
+Then they swap, so data flows without a pause
+Example: drawing the next frame of a game while the current frame is displayed",Scheme,cs c2 exam buffers
+Explain what is meant by threading. [3],"A thread is a part of a process that can run independently
+The threads of a process share its memory
+Several threads can run at the same time on different cores",Scheme,cs c2 exam threading
+Explain internal and external fragmentation of main memory. [4],"Internal fragmentation: a process is smaller than the fixed partition it is given
+The unused space inside the partition is wasted
+External fragmentation: free memory is split into small gaps between processes
+There is enough free memory in total but no single gap is big enough for a new process",Scheme,cs c2 exam memory
+Compare paging and segmentation. [4],"Paging divides memory into fixed size pages
+A process's pages do not need to be next to each other in memory
+Segmentation divides memory into variable size segments
+Each segment matches a logical part of the program, such as a subroutine",Scheme,cs c2 exam memory
+Explain how virtual memory is used and a problem it can cause. [3],"Part of secondary storage is used as extra main memory
+Pages not in use are swapped out to the disk
+Too much swapping causes disk thrashing, which slows the computer down",Scheme,cs c2 exam memory
+"Describe the main features of batch processing and real time transaction processing, and identify an application suitable for each. [6]","Batch application: payroll
+Real time transaction application: theatre booking
+Batch: transactions are collected in a transaction file
+Batch: the master file is updated in one run at the end of the period, at night
+Real time transaction: the master file is updated straight after each transaction
+Real time transaction: this prevents double booking",Scheme,cs c2 exam modes twin-2019-c2-q3
+"Describe real time control systems, giving an example. [3]","Sensors give input continuously
+The system responds immediately, so its output affects the next input
+Example: an aircraft autopilot",Scheme,cs c2 exam modes
+Describe multitasking and multi-user operating systems. [4],"Multitasking: several programs appear to run at the same time
+The processor is shared between them by time-slicing
+Multi-user: several users share one computer's resources at the same time
+Each user gets time slices and their own protected memory",Scheme,cs c2 exam os-types
+Describe an embedded operating system. [2],"An operating system built into a device with a single purpose
+It is small and runs from ROM with limited memory and processing power",Scheme,cs c2 exam os-types
+Describe two types of user interface. [4],"Command line: the user types commands
+It is fast and powerful for expert users
+Graphical user interface: windows, icons, menus and a pointer
+It is easy for beginners to learn",Scheme,cs c2 exam interface
+Describe how an operating system organises files on secondary storage. [4],"Files are kept in a hierarchy of directories
+Each file has a path from the root directory
+The operating system stores attributes for each file
+Example: read only, hidden and date created",Scheme,cs c2 exam directories
+Describe three file management utilities and their role. [6],"File compression
+Makes files smaller so they take less storage and transfer faster
+Data recovery
+Restores files that have been deleted by mistake and files that are corrupted
+Version control
+Keeps earlier versions of files so changes can be undone",Scheme,cs c2 exam utilities twin-2022-c2-q6
+Describe two utilities that protect the data on a computer. [4],"Antivirus
+Scans files for malware and quarantines it
+Backup
+Copies files on a schedule so they can be restored",Scheme,cs c2 exam utilities
+<i>A company is considering free to use open source software.</i><br>Describe two other advantages of open source software to the company. [4],"Reliability
+Many developers review the code, so bugs are found and fixed quickly
+Independence
+The company can change the code itself and is not tied to the original authors",Scheme,cs c2 exam software-types twin-2022-c2-q6
+Compare bespoke and off the shelf software for a business. [4],"Bespoke is written to meet the business's exact needs
+But it is expensive and slow to develop
+Off the shelf is cheaper and available straight away
+It has been tested by many users and comes with support",Scheme,cs c2 exam software-types
+Explain what is meant by a safety-critical system and how it is made reliable. [4],"A system whose failure could cause death and serious injury
+Example: an aircraft flight control system
+It is tested far more thoroughly than normal software
+It has redundant hardware, so a backup takes over when a part fails",Scheme,cs c2 exam software-types
+"Crawling, indexing and ranking are the three primary functions of a search engine. Describe the role of each. [6]","Crawling: programs called spiders visit web pages
+They follow links to find new and updated pages
+Indexing: the content found is processed by keyword
+It is stored in a huge index database
+Ranking: results are put in order of relevance to the search
+Using factors such as how many other sites link to the page",Scheme,cs c2 exam applications twin-2022-c2-q8
+Describe the features of an effective expert system. [5],"A knowledge base of facts
+Rules written with human experts
+An inference engine that applies the rules to the facts
+A user interface that asks the user a sequence of questions
+It explains how it reached its conclusion",Scheme,cs c2 exam applications twin-2019-c2-q12
+Describe a use of robots in manufacturing. [2],"Welding car bodies on a production line
+Robots do it precisely and repeatedly without breaks",Scheme,cs c2 exam applications twin-2019-c2-q6
+Describe two advantages to customers of products made by robots. [2],"Lower prices
+Consistent quality",Scheme,cs c2 exam applications twin-2019-c2-q6
+Describe two problems for a company introducing robots into its factory. [2],"High set-up cost
+Staff must be retrained to program and maintain the robots",Scheme,cs c2 exam applications twin-2019-c2-q6
+Describe the benefits to an engineering company of using CAD software. [3],"Designs are drawn accurately to scale
+Designs are easily edited and shared
+3D models are tested in simulations before anything is built",Scheme,cs c2 exam applications
+"Essay plan: explain the need for partitioning of main memory, the different methods that can be used for partitioning and possible consequences associated with these methods. [9]<br><i>Recall the plan: tick each point you remembered.</i>","Need: several processes must be in memory at once for multiprogramming
+Need: each process is protected so it cannot overwrite another
+Contiguous allocation keeps a process in one block; non-contiguous splits it up
+Fixed partitions: memory is split into set sizes in advance
+Fixed consequence: internal fragmentation wastes space inside partitions
+Fixed consequence: limits the size and number of processes
+Dynamic partitions are made to fit each process, so no internal fragmentation
+Dynamic consequence: external fragmentation leaves gaps too small to use
+Dynamic consequence: needs compaction and is harder for the operating system to manage",Scheme,cs c2 essay memory twin-2023-c2-q12
+Essay plan: describe the benefits and possible disadvantages to an organisation of using an expert system. [8]<br><i>Recall the plan: tick each point you remembered.</i>,"Benefit: holds more knowledge than any one human expert
+Benefit: gives consistent decisions every time
+Benefit: available 24 hours a day
+Benefit: explains how it reached each decision
+Disadvantage: has no common sense
+Disadvantage: cannot be creative
+Disadvantage: cannot adapt to new situations until its rules are updated
+Disadvantage: expensive to build and keep up to date",Scheme,cs c2 essay applications twin-2024-c2-q12
+"Essay plan: explain why computerised weather forecasting systems are needed and their drawbacks, and discuss how data is captured and processed. [10]<br><i>Recall the plan: tick each point you remembered.</i>","Need: warnings of severe weather save lives
+Need: farmers, airlines and shipping plan around forecasts
+Capture: sensors at weather stations, buoys and satellites
+Capture: data is sent automatically to a central computer
+Processing: huge amounts of data
+Processing: mathematical models of the atmosphere based on fluid dynamics
+Processing: supercomputers with parallel processing
+Processing: distributed processing shares the work between sites
+Drawback: very expensive to build and run
+Drawback: the atmosphere is chaotic, so accuracy falls after a few days",Scheme,cs c2 essay applications twin-2017-c2-q12
+Explain the terms multitasking and multiprogramming. [4],"Multitasking: several tasks are available at once and the user switches between them freely
+The processor switches task when the time slice ends
+Multiprogramming: several processes are in memory but only one runs at a time
+The processor switches when the running process halts to wait for I/O",Scheme,cs c2 exam os-types twin-2021-c2-q1
+"During a low priority task, a high priority interrupt arrives, and then a medium priority interrupt. Describe what happens. [4]","The low priority task is halted
+The high priority interrupt is serviced
+The medium priority interrupt waits until the high one has finished, then it is serviced
+The low priority task resumes",Scheme,cs c2 exam interrupts
+"Describe the most suitable mode of operation for each of these applications: gas billing, traffic lights, theatre booking. [6]","Gas billing: batch processing
+Bills are produced at regular intervals from meter readings
+Traffic lights: real time control
+It reacts immediately to sensors that detect traffic
+Theatre booking: real time transaction processing
+The database is updated at payment, so seats cannot be double booked",Scheme,cs c2 exam modes twin-2018-c2-q4
+<i>A supermarket's stock control system uses real time transaction processing.</i><br>Explain how the stock control system would operate. [4],"The master file is updated as each item is scanned
+Deliveries are added as they are received
+The stock level is compared with a minimum level on each sale
+Items below the minimum are added to a reorder file straight away",Scheme,cs c2 exam modes twin-2020-c2-q1
+Explain how polling and buffers are used in a print spooling system. [3],"The operating system regularly checks whether the device a suspended job is waiting for is free
+The job rejoins the runnable queue when its I/O is complete
+Buffers are needed because the spool disk, the processor and the printer work at different speeds",Scheme,cs c2 exam buffers twin-2018-c2-q9
+Identify two types of volatile memory in a computer. [2],"RAM
+Cache",Scheme,cs c2 exam memory
+Explain how virtual memory works. [6],"When RAM is full, part of secondary storage is used as a swap file
+Memory is divided into pages
+Pages not in use are moved from RAM to the swap file
+When a page is needed it is swapped back into RAM
+The operating system manages the swapping
+Too much swapping causes disk thrashing, which slows the computer down",Scheme,cs c2 exam memory
+Essay plan: discuss the purpose of an operating system in a personal computer. [9]<br><i>Recall the plan: tick each point you remembered.</i>,"Provides the user interface: windows, icons, menus and a pointer
+Controls peripherals through device drivers
+Loads and runs programs
+Multitasking: schedules processes so several programs share the processor
+Memory management: allocates and protects memory for each process
+File management: directories, attributes and saving files
+Security: user accounts and passwords
+Handles errors and interrupts
+Installs updates to fix bugs and security holes",Scheme,cs c2 essay os twin-2020-c2-q13

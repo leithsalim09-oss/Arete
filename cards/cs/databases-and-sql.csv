@@ -153,3 +153,29 @@ Issue: privacy, as the Data Protection Act requires customer consent
 Issue: the cost of storage, processing and skilled staff
 Issue: inaccurate data must be cleaned, and predictions are probabilities, not certainties
 Conclusion: the benefits outweigh the issues if data is secure, legal and used carefully",Scheme,cs c2 essay big-data
+"<i>A shop has two checkouts. Both sell an item with the same stock code at the same moment, and each updates the stock record.</i><br>Describe the problem this causes and how it can be solved. [3]","Data integrity is lost because one update overwrites the other
+The record is locked while one checkout updates it
+The other update waits in a queue and is processed afterwards",Scheme,cs c2 exam concurrency twin-2020-c2-q1
+Describe an advantage of a database in third normal form. [2],"No data is duplicated
+So a change is made in one place only and there are no inconsistent copies",Scheme,cs c2 exam normalisation twin-2021-c2-q2
+"<i>A delivery firm stores ORDER (OrderID, OrderDate, CustomerID, CustomerName). The same customer's name appears in many orders.</i><br>Explain why this table is not in third normal form. [2]","CustomerName depends on CustomerID, not on the primary key OrderID
+So the customer's name is duplicated in every one of their orders",Scheme,cs c2 exam normalisation twin-2018-c2-q3
+"<i>A gym stores each MEMBER: a MemberID, a Name and a Phone number, which must always be given, and an EmergencyContact, which is optional.</i><br>Write an SQL command that will create the MEMBER table. [3]","CREATE TABLE MEMBER with every field and a suitable type: MemberID CHAR(5), Name VARCHAR(30), Phone CHAR(11), EmergencyContact VARCHAR(30)
+MemberID NOT NULL PRIMARY KEY
+NOT NULL on Name and Phone but not on EmergencyContact",Scheme,cs c2 exam sql create
+"In SQL, text and date values go in {{c1::single quotes}}. Numbers, Booleans and field names go {{c2::without quotes}}.",,Cloze,cs c2 method sql
+"Describe a data processing system that uses a master file and a transaction file to produce gas bills. [8]<br><i>2 inputs, 3 processes, 3 outputs.</i>","Input: meter readings
+Input: new and changed customer details
+Process: sort the transactions into customer number order
+Process: merge them with the master file to update it
+Process: calculate the units used and the cost
+Output: a new master file
+Output: the bills
+Output: an error log",Scheme,cs c2 exam file-org twin-2020-c2-q9
+"<i>A file holds keys 0000 to 9999. Its top index has the keys 0000, 2500, 5000 and 7500. Below 2500, a second index has the keys 2500, 3000, 3500, 4000 and 4500. Each key points to the block that starts with that key.</i><br>Describe how record 3720 is found. [3]","Top level: 5000 is the first key greater than 3720, so follow the pointer of 2500
+Second level: 4000 is the first key greater than 3720, so follow the pointer of 3500
+Search the data block that starts at 3500 for record 3720",Scheme,cs c2 exam file-org
+Describe how a new record is added to an indexed sequential file when its data block is full. [3],"The record is put in an overflow area
+A pointer from its home block links to it
+When the overflow area grows, the file is reorganised with new blocks and new index entries",Scheme,cs c2 exam file-org
+"In a file of fixed length records numbered from 0, record n starts at byte {{c1::n × record length}}.",,Cloze,cs c2 method file-org
