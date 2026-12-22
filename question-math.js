@@ -6,6 +6,8 @@
   let chars = 0, loading, observer;
 
   A.questionMath = (s, subjectId) => {
+    // Comp Sci text is code, SQL and binary: no maths typesetting, so SELECT * keeps its star and 12-bit its hyphen
+    if (subjectId === 'cs') return A.esc(String(s == null ? '' : s));
     const html = A.mathHtml(s);
     if (subjectId !== 'maths') return html;
     // Reuse recent rows synchronously when marking a paper redraws the page.
