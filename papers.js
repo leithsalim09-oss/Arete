@@ -325,8 +325,38 @@
     return `<div class="ppr-head"><div class="mono muted" style="font-size:12px;letter-spacing:0.12em">ARETÉ ${p.sprintId ? 'SPRINT' : pTids(p).length > 1 ? 'MIXED PAPER' : 'TOPIC PAPER'}. ${esc(s.board.toUpperCase())} STYLE</div><h1 class="ppr-title">${esc(s.name)}: ${esc(areaPick(pTids(p), p.sub) ? A.parametricArea.title : A.topicsLabel(p.subjectId, pTids(p)))}</h1>${p.sub ? `<div class="mono muted">${esc(p.sub)}</div>` : ''}
       <div class="ppr-meta">${p.rank ? `<span>Rank ${A.rankBadge(p.rank)}</span>` : ''}<span>Total marks <b>${p.marks}</b></span><span>Time allowed <b>${mins(p.limit)} min</b></span><span>Questions <b>${p.ids.length}</b></span></div></div>`;
   };
+  // One layout for saved papers, new papers and individual written maths questions.
+  const mathsQuestion = (q, n, total) => {
+    const format = text => A.questionMath(A.stripMarks(text), 'maths');
+    const marks = m => '<div class="ed-marks">(' + m + ')</div>';
+    const parts = q.parts || [];
+    const lines = Math.min(36, Math.max(4, total * 3));
+    return `<article class="ed-question ppr-q">
+      <b class="ed-number">${n}.</b>
+      <div class="ppr-qt">${format(q.q)}</div>
+      ${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}
+      ${parts.length ? parts.map(pt => `<div class="ppr-part"><span>(${esc(pt.label)})</span><span class="math">${format(pt.q)}</span>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
+      <div class="ed-lines" aria-hidden="true">${'<div></div>'.repeat(lines)}</div>
+      <div class="ed-total">(Total for Question ${n} is ${plural(total, 'mark')})</div>
+    </article>`;
+  };
+  A.acts.pPrint = () => window.print();
+  const mathsSheet = (p, qs) => `<div class="ed-wrap">
+    <div class="ed-tools"><label><input type="checkbox" class="ed-toggle"> Working lines</label>
+      <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></div>
+    <section class="ppr ed-sheet">
+      <aside aria-hidden="true">${'<span>DO NOT WRITE IN THIS AREA</span>'.repeat(3)}</aside>
+      <header><b>Areté</b> &nbsp; A level Mathematics &nbsp; / &nbsp; 9MA0 practice
+        <h1>${esc(A.topicsLabel(p.subjectId, pTids(p)))}${p.sub ? ' — ' + esc(p.sub) : ''}</h1>
+        <strong>Time allowed &nbsp; ${mins(p.limit)} minutes</strong> &emsp; Total marks &nbsp; <b>${p.marks}</b>
+        <p>Answer all questions. Show your working clearly.</p>
+      </header>
+      ${qs.map((q,i) => mathsQuestion(q, i+1, A.qMarks(q))).join('')}
+      <footer>TOTAL FOR PAPER IS ${plural(p.marks, 'MARK')}</footer>
+    </section></div>`;
   const qBlock = (q, n) => {
     const total = A.qMarks(q);
+    if (q.subjectId === "maths") return mathsQuestion(q, n, total);
     const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.questionMath(A.stripMarks(pt.q), q.subjectId)}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
     return `<article class="ppr-q"><div class="ppr-qn">${n}.</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
       <div class="ppr-qt">${A.questionMath(A.stripMarks(q.q), q.subjectId)}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
@@ -348,9 +378,10 @@
       if (!p) return noPaper;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
       const qs = qsOf(p);
-      return `${timerBar(p)}<section class="panel ppr" style="gap:22px">${paperHead(p)}
+      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
         <ul class="ppr-rules"><li>Answer every question. Work on paper and show your working.</li><li>The marks for each question and part are in brackets.</li><li>When you finish, or the time runs out, open the mark scheme and mark your own answers.</li></ul>
-        ${qs.map((q, i) => qBlock(q, i + 1)).join('')}<div class="ppr-end mono muted">END OF PAPER. TOTAL ${p.marks} MARKS</div></section>
+        ${qs.map((q, i) => qBlock(q, i + 1)).join('')}<div class="ppr-end mono muted">END OF PAPER. TOTAL ${p.marks} MARKS</div></section>`;
+      return `${timerBar(p)}${sheet}
         <section class="row"><div style="flex:1 1 300px"><button class="btn" style="min-height:56px;font-size:17px" data-act="pFinish">Finished. Show the mark scheme</button></div></section>`;
     },
     mount() { const p = P(); if (!p) return; tickClock(p); A.ui.intervals.push(setInterval(() => tickClock(p), 500)); }
@@ -456,3 +487,4 @@
     }
   };
 })();
+
