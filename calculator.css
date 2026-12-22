@@ -35,7 +35,7 @@
   flex-direction: column;
 }
 .cg-practice {
-  width: min(1060px, 96vw);
+  width: min(460px, 96vw);
   height: min(940px, 96dvh);
   margin: auto;
   border-radius: 18px;

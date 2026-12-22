@@ -19,9 +19,9 @@
     panel.className = 'cg-panel ' + (paper ? 'cg-side' : 'cg-practice');
     panel.setAttribute('aria-label', 'fx-CG100 calculator');
     panel.innerHTML = `<div class="cg-head">${icon}<strong>fx-CG100</strong>
-      <span>${paper ? 'Calculator' : 'Guided practice'}</span>
+      <span>Calculator</span>
       <button type="button" aria-label="Close calculator">×</button></div>
-      <iframe title="fx-CG100" src="cg100.html${paper ? '#paper' : ''}"></iframe>`;
+      <iframe title="fx-CG100" src="cg100.html${paper ? '#paper' : '#free'}"></iframe>`;
     panel.querySelector('button').onclick = close;
     if (paper) {
       const expand = document.createElement('button');
