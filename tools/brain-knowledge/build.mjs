@@ -2,7 +2,7 @@
 // as Brain notes, plus one hub note per subject. brain.js adds or refreshes these notes once per version,
 // so every Claude or ChatGPT chat that reads the Brain sees the same knowledge as the repo.
 // Run from the repo root after changing any file listed below: node tools/brain-knowledge/build.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const MATHS = '#reference #edexcel', CS = '#reference #cs #eduqas', ECON = '#reference #econ #aqa', APP = '#reference #arete';
@@ -119,6 +119,7 @@ const FILES = {
   ],
   econ: [
     ['docs/econ-replication.md', 'AQA Economics replication guide', ECON, 'Master guide: paper formats, command words, level grids, topic frequency, MCQ design. Read first.'],
+    ['docs/econ-mock-sample.md', 'Economics mock sample: the minimum standard', ECON, 'The approved revision 2 sample (micro context + macro essay pair): Leith set its level as the MINIMUM for every Economics question.'],
     ['docs/econ-examiner-reports.md', 'AQA Economics examiner reports: how to teach and mark', ECON, 'From 14 AQA examiner reports: habits that move answers up a level, Level 4 and 5 evaluation, misconceptions by topic, diagram rules, what each question type rewards. Read before teaching any topic.'],
     ...[['p1-2020-nov', 'November 2020 Paper 1'], ['p1-2022', 'June 2022 Paper 1'], ['p1-2023', 'June 2023 Paper 1'], ['p1-2024', 'June 2024 Paper 1'], ['p1-2025', 'June 2025 Paper 1'],
       ['p2-2020-nov', 'November 2020 Paper 2'], ['p2-2022', 'June 2022 Paper 2'], ['p2-2023', 'June 2023 Paper 2'], ['p2-2024', 'June 2024 Paper 2'], ['p2-2025', 'June 2025 Paper 2'],
@@ -130,6 +131,10 @@ const FILES = {
       .map(([f, t]) => [P + 'econ/' + f + '.md', 'AQA Economics ' + t, ECON, t.replace(/.*Paper 1/, 'Markets and market failure').replace(/.*Paper 2/, 'National and international economy').replace(/.*Paper 3/, 'Economic principles and issues') + ', question by question.']),
   ],
   app: [
+    ['docs/claude-identity.md', 'Claude identity chip (read this first)', '#core #claude #identity', 'WHO YOU ARE: any Claude on any account reads this first. Role, who Leith is, every standing rule, how to work through the connector.'],
+    ['docs/claude-claims.md', 'Claim board: how Claudes share the bank', '#core #claude #claim', 'How several Claude accounts split the bank without overlapping: Claim and Done notes, standing claims, open areas.'],
+    ['docs/question-format.md', 'Question format: writing maths in questions', APP, 'How to write maths as plain text in questions and mark schemes (powers, fractions, integrals, roots), so the app draws it.'],
+    ['docs/flashcards.md', 'Areté flashcards: decks, format and add_cards', APP, 'How the Cards page works, card types, and how to send cards through the connector.'],
     ['docs/sources.md', 'Sources: every resource and what is missing', APP, 'Every paper and resource Leith has sent, where its breakdown lives, and what is still missing.'],
     ['docs/topic-grades.md', 'Areté topic grades and ranks', APP, 'How topic grades E to S, ranks and decay work.'],
     ['docs/question-styles.md', 'Areté skill and exam style questions', APP, 'Skill drills versus exam style questions and the rating-based mix.'],
@@ -143,6 +148,7 @@ const HUBS = {
   econ: ['Economics exam knowledge (start here)', '#core #econ', 'Economics: AQA A level 7136 (Papers 1, 2 and 3). Target A*. February mock Tue 9 Feb 2027. When teaching Economics, read [[AQA Economics examiner reports: how to teach and mark]] first: it lists the mistakes real candidates make on each topic and what earns Level 4 and 5.'],
 };
 const APP_HUB = 'Claude knowledge index';
+const LEDGER = 'Areté bank ledger: built-in questions by topic';
 
 const notes = [];
 const read = (f) => readFileSync(f, 'utf8').replace(/\r\n/g, '\n').trim();
@@ -153,11 +159,35 @@ for (const [subject, list] of Object.entries(FILES)) {
   }
 }
 const listOf = (list) => list.map(([, title, , what]) => '- [[' + title + ']]: ' + what).join('\n');
-const howTo = 'Every note below is in the Brain. With the Areté connector, call read_notes with the exact title. Read the guide before writing or marking questions, and the paper notes for the real questions you are twinning. Name the real question in "source" (for example "2022 P1 Q8", "2023 C2 Q8" or "AQA 2023 P1 Q07"). Leith wants a 99% replica of the real board style. If a resource is missing, ask him for it instead of guessing.';
+const howTo = 'Any Claude, on any account: read [[Claude identity chip (read this first)]] before anything else. Every note below is in the Brain. With the Areté connector, call read_notes with the exact title. Read the guide before writing or marking questions, and the paper notes for the real questions you are twinning. Name the real question in "source" (for example "2022 P1 Q8", "2023 C2 Q8" or "AQA 2023 P1 Q07"). Leith wants a 99% replica of the real board style. If a resource is missing, ask him for it instead of guessing.';
 for (const [subject, [title, tags, intro]] of Object.entries(HUBS)) {
   notes.push({ title, body: tags + '\n\n# ' + title + '\n\n' + intro + '\n\n' + howTo + '\n\n## Notes\n' + listOf(FILES[subject]) + '\n\nMore: [[' + APP_HUB + ']].\n' });
 }
-notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Claude has gathered about Leith\'s three exams, built from the Areté repo. Start with the subject hub.\n\n- [[' + HUBS.maths[0] + ']]\n- [[' + HUBS.cs[0] + ']]\n- [[' + HUBS.econ[0] + ']]\n\n## Areté and resources\n' + listOf(FILES.app) + '\n' });
+notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Claude has gathered about Leith\'s three exams, built from the Areté repo. Any Claude, on any account: read [[Claude identity chip (read this first)]] first, then [[Claim board: how Claudes share the bank]] and [[' + LEDGER + ']]. Then the subject hub.\n\n- [[' + HUBS.maths[0] + ']]\n- [[' + HUBS.cs[0] + ']]\n- [[' + HUBS.econ[0] + ']]\n\n## Areté and resources\n' + listOf(FILES.app) + '\n' });
+
+// Ledger of the built-in packs. The connector can't see packs, so other Claudes need this to know what exists.
+{
+  const packs = {};
+  for (const f of readdirSync('.').filter((x) => /^packs-.*\.js$/.test(x)).sort()) {
+    const src = read(f), m = src.match(/A\.SEEDS\.packs\["([^"]+)"\] = (\[[\s\S]*\]);/);
+    if (m) packs[m[1]] = JSON.parse(m[2]);
+  }
+  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', 'maths-pure': 'old generated', 'maths-stats': 'old generated', 'maths-mech': 'old generated' };
+  const rank = (r) => (r < 1550 ? 'below B' : r < 1700 ? 'B' : r < 1900 ? 'A' : 'A*');
+  const rows = {};
+  for (const [name, list] of Object.entries(packs)) for (const q of list) {
+    const key = q.subject + '|' + q.topic + '|' + name, o = rows[key] = rows[key] || { subject: q.subject, topic: q.topic, kind: KIND[name] || name, n: 0, 'below B': 0, B: 0, A: 0, 'A*': 0 };
+    o.n++; o[rank(Number(q.difficulty) || 1500)]++;
+  }
+  const order = (t) => t.replace(/^(\d+)\.(\d+)\.(\d+)/, (_, a, b, c) => [a, b, c].map((x) => x.padStart(3, '0')).join('.'));
+  const table = (subject) => '| Topic | Pack | Total | Below B | B | A | A* |\n| --- | --- | --- | --- | --- | --- | --- |\n' +
+    Object.values(rows).filter((o) => o.subject === subject).sort((a, b) => order(a.topic) < order(b.topic) ? -1 : order(a.topic) > order(b.topic) ? 1 : a.kind < b.kind ? -1 : 1)
+      .map((o) => '| ' + o.topic + ' | ' + o.kind + ' | ' + o.n + ' | ' + o['below B'] + ' | ' + o.B + ' | ' + o.A + ' | ' + o['A*'] + ' |').join('\n');
+  const total = (k) => (packs[k] || []).length;
+  notes.push({ title: LEDGER, body: '#core #claude #claim\n\n# ' + LEDGER + '\n\nBuilt from the packs in the Areté repo, so it is up to date with every release. **The connector can\'t see these questions:** arete_overview, bank_summary and read_questions count only questions saved through the connector, so a topic showing 0 there may already be full. Check this table before claiming a topic, and see [[Claim board: how Claudes share the bank]]. Back to [[Claude identity chip (read this first)]].\n\n' +
+    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel; the rebuild replaces them topic by topic. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
+    '## Maths\n' + table('maths') + '\n\n## Computer Science\n' + table('cs') + '\n\n## Economics\nNo built-in pack. The February mock options and other Economics questions were sent through the connector, so bank_summary shows them.\n' });
+}
 
 const v = createHash('sha256').update(JSON.stringify(notes)).digest('hex').slice(0, 12);
 writeFileSync('brain-knowledge.json', JSON.stringify({ v, notes }) + '\n');
