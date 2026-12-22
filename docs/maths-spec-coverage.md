@@ -112,6 +112,7 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.3.0 Straight lines | 50 (50/0/0) | 3.1 y - y1 = m(x - x1), ax + by + c = 0, parallel and perpendicular conditions, straight line models | none new; six reals live in 1.3.1, 1.2.2, 1.7.4, 1.5.1, 1.2.10 | two points, bisectors, two-line triangles, rectangles, models |
 | 1.5.4 Identities | 56 (51/5/0) | 5.5 tan = sin/cos, sin² + cos² = 1, sec² = 1 + tan², cosec² = 1 + cot², used to solve and prove | none (never examined alone) | exact ratios, sec²/cosec² quadratics, sin² with cos, show-then-solve |
 | 1.2.0 Indices | 58 (58/0/0) | 2.1 laws of indices for all rational exponents, a^(m/n) as a root | none (never examined alone) | ax^p + bx^q, substitution y = a^x, same base, simultaneous, show-then-solve |
+| 1.2.1 Surds | 119 (60 new, all B) | 2.2 manipulating surds, rationalising, (√x + √y)(√x - √y) = x - y | none (never examined alone) | rationalising, surd equations, rectangles and triangles, squares of a + b√c |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -120,4 +121,4 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-Then the never-examined ones (1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
+Then the never-examined ones (1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
