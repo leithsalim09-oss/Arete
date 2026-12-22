@@ -226,7 +226,7 @@ Still missing: schemes for June 2018, June 2019, Oct 2020 and June 2022 (their "
 ### Spec points never examined on the eight live C1 papers
 
 From the specification and the specimen: three-dimensional arrays and records as a question, 
-compression ratio calculations, standardisation of languages, codes of conduct (SAM only), IDE tools (SAM and June
+compression ratio calculations, standardisation of languages, codes of conduct (SAM, and 2 marks in June 2025), IDE tools (SAM and June
 2026 only), event-driven, visual and mark-up paradigms in depth, pilot changeover named in a scheme, counts and rogue
 values in an algorithm, symbol table construction, code generation and optimisation in detail (2018 only), matrix or
 cubic Big O (SAM only). Twin these from the nearest archetype. The spec's SQL list and diagram conventions (DFD, ER,
