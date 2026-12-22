@@ -285,7 +285,7 @@
   // The Dec 2026 mock bank rebuild (docs/mock-bank/, Leith's go 17 Dec 2026): a rebuilt topic's old questions sent
   // by the connector move to shelvedQuestions once, like shelveLongNormal, so attempt history keeps them. The old
   // pack questions on these topics are simply no longer built (tools/bankgen/gen.py MOCK_TOPICS, keep in step).
-  const MOCK_RETIRED = ['1.8.4', '1.2.6', '1.7.3', '1.8.2', '1.2.10', '1.7.2', '1.7.4', '1.5.6', '1.2.5', '1.3.1', '1.4.4', '1.5.0', '1.2.7', '1.6.1', '1.4.6', '1.5.8', '1.10.4', '1.7.0', '1.3.2', '1.5.5', '1.5.1', '1.2.8', '1.9.1', '1.2.9', '1.10.3', '1.6.3', '1.6.5'];
+  const MOCK_RETIRED = ['1.8.4', '1.2.6', '1.7.3', '1.8.2', '1.2.10', '1.7.2', '1.7.4', '1.5.6', '1.2.5', '1.3.1', '1.4.4', '1.5.0', '1.2.7', '1.6.1', '1.4.6', '1.5.8', '1.10.4', '1.7.0', '1.3.2', '1.5.5', '1.5.1', '1.2.8', '1.9.1', '1.2.9', '1.10.3', '1.6.3', '1.6.5', '1.4.1'];
   // Parametric area (1.3.2) is not in the mock rebuild yet, so those questions stay out on the topic.
   const MOCK_KEEP = { '1.3.2': /area|integra|∫/i };
   const retireMockTopics = (st) => {
