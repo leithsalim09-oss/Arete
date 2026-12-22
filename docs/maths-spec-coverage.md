@@ -68,6 +68,8 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | | | 5.5 exact double and half angles | never asked on its own | 8 spec fill: sin 2x, tan 2x, cos(x/2) |
 | | | 5.6 R form, max and min of a reciprocal | inside 1.5.8 models | 11 spec fill: R sin / R cos, solve, max of k/(c + R form) |
 | | | 5.5 identity proofs with compound and double angles | 1.5.6 / 1.5.7 shapes | 8 spec fill: sin 3x, cos 3x and others, hence solve |
+| 1.5.1 Small angles | 50 (42/8/0) | 5.1 sin θ ≈ θ, cos θ ≈ 1 - θ²/2, tan θ ≈ θ | 6 real shapes (22 Dec); 2019 P1 Q14 lives in 1.7.4 | none |
+| | | 5.1 radians only; size of the error | never asked | 10 spec fill: estimate at an angle in degrees, percentage error |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -75,7 +77,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.5.1 small angles, 1.2.8 transformations, 1.9.1
+1.2.8 transformations, 1.9.1
 iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
