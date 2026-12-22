@@ -13,8 +13,8 @@ The aim is a twin: same command word, same structure, same mark split, same kind
 different context, data or algorithm. Never reuse a real question's exact context and data (the repo is public), but
 everything else should match.
 
-Since 22 Dec 2026 it also draws on the real Component 1 mark schemes for June 2017, Oct 2021, June 2023 and June
-2024 (each paper file ends with a **Real mark scheme** section), the specimen paper (`papers/cs/sam-c1.md`), the
+Since 22 Dec 2026 it also draws on June 2025 (`papers/cs/2025.md`, paper and scheme), the real Component 1 mark
+schemes for June 2017, Oct 2021, June 2023 and June 2024 (each paper file ends with a **Real mark scheme** section), the specimen paper (`papers/cs/sam-c1.md`), the
 specification, and eight examiner reports (`docs/cs-examiner-reports.md`, which gives facility figures and the June
 2026 question list). Read the examiner guide before teaching or marking.
 
@@ -187,7 +187,7 @@ Same B/A/A* scale and rating floors as Maths (`grades.js`: B 1550, A 1700, A* 19
   synoptic extended response (10 to 15).
 - Roughly 45 to 50 marks B, 25 to 35 A and 20 to 30 A* per paper (2024: 50 / 21 / 29).
 
-## 6. Mark schemes (real: June 2017, Oct 2021, June 2023, June 2024, plus the specimen)
+## 6. Mark schemes (real: June 2017, Oct 2021, June 2023, June 2024, June 2025, plus the specimen)
 
 Read the "Real mark scheme" section at the end of `2017.md`, `2021.md`, `2023.md`, `2024.md` and `sam-c1.md`. The
 conventions they share:
@@ -214,6 +214,9 @@ conventions they share:
   dividing), output. "Alternative solutions acceptable if correct."
 - **Token tables (5):** all reserved words 1, unique hex tokens 1, all identifiers 1, data type column 1, unique
   tokens 1; SAM adds an output stream mark.
+- **June 2025 adds:** a trace table marked 1 per row; banded 6 mark describe items (5-6 / 3-4 / 1-2); an 8 mark
+  discussion banded 7-8 / 4-6 / 1-3; a binary search Big O to O(log n) with $\log_2 n + 4$ and $2\log_2 n$ marks; a
+  12 mark recall essay (compilation stages) with four bands 10-12 / 6-9 / 3-5 / 1-2.
 - **Extended response (12):** indicative content then bands **10-12 / 5-9 / 1-4** (2023, 2024; 2017's 10 mark
   essay used 8-10 / 4-7 / 1-3; SAM 9-12 / 5-8 / 1-4). Band 3 = sustained reasoning, balanced, justified with
   examples, synoptic, technical terms.
@@ -222,8 +225,8 @@ Still missing: schemes for June 2018, June 2019, Oct 2020 and June 2022 (their "
 
 ### Spec points never examined on the eight live C1 papers
 
-From the specification and the specimen: three-dimensional arrays and records as a question, writing a linear search,
-compression ratio calculations, standardisation of languages, codes of conduct (SAM only), IDE tools (SAM and June
+From the specification and the specimen: three-dimensional arrays and records as a question, 
+compression ratio calculations, standardisation of languages, codes of conduct (SAM, and 2 marks in June 2025), IDE tools (SAM and June
 2026 only), event-driven, visual and mark-up paradigms in depth, pilot changeover named in a scheme, counts and rogue
 values in an algorithm, symbol table construction, code generation and optimisation in detail (2018 only), matrix or
 cubic Big O (SAM only). Twin these from the nearest archetype. The spec's SQL list and diagram conventions (DFD, ER,

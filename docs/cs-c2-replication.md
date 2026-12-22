@@ -231,3 +231,12 @@ collisions (Oct 2020), double buffering and memory partitions (Oct 2021), CAD an
 - **Scheme slips to avoid copying:** SAM Q7(a)(i) prints 01111000 for a 2-place shift of 00001111 (should be
   00111100); Oct 2021 Q4(b)(ii) uses a February to April date range for "April"; Oct 2021 Q4(b)(iii) uses `=` where
   the sub query can return several rows (`IN` is safer).
+
+## 10. June 2025 (added 22 Dec 2026)
+
+`docs/papers/cs/c2-2025.md`. Same fixed items (number block 22 marks over Q2, Q3 and Q5; SQL 10; ER + 3NF 8 with four
+tables; assembly 10 = a 4 mark register/shift trace + a 6 mark counted loop; file organisation 8 as a worked
+three-level index; networks 10; essay 10 banded 8-10 / 5-7 / 1-4). New: word size vs clock speed, truncation vs
+rounding errors on a binary fraction, SEO content areas, data types' storage, archiving software, data warehouse, a
+security and integrity "report" essay. SQL keeps sub queries and adds NOT NULL only on the required team members.
+Grade boundaries (whole qualification) are in `docs/cs-grade-boundaries.md`.
