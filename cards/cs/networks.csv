@@ -111,12 +111,10 @@ Describe a disadvantage of using a multiplexer. [2],"If the shared link fails, e
 Extra hardware is needed at both ends to multiplex and demultiplex, which adds cost",Scheme,cs c2 exam hardware
 Explain why a ring network avoids collisions. [2],"Data travels in one direction only
 Only the device holding the token can transmit",Scheme,cs c2 exam collisions twin-2020-c2-q6
-Describe network routing and the role of routers in network communications. [6],"Packets carry the source and destination IP addresses
-Routing finds the most efficient path to the destination
-A router connects networks and forwards packets between them
-The router reads the destination IP address in the packet header
-It checks its routing table
-It sends the packet on the best path to the next router",Scheme,cs c2 exam routing twin-2025-c2-q6
+Explain how a packet travels from a computer on a school LAN to a web server on the internet. [4],"The packet is given the source and destination IP addresses
+The switch sends it to the school's router using MAC addresses
+The router reads the destination IP address and checks its routing table
+Each router forwards it on the lowest cost path to the next router until it reaches the server",Scheme,cs c2 exam routing
 "An advertising agency uses email, forums and VoIP. Describe the distinguishing characteristics of each. [9]","Email: store and forward
 Email: sender and receiver do not need to be online at the same time
 Email: the user connects to the mail server only to send and collect messages

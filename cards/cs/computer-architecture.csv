@@ -106,16 +106,13 @@ Points applied to the context in the question
 A balanced response that is justified, with little repetition
 Knowledge drawn from across the course
 Technical terms used correctly",Scheme,cs c2 essay bands
-"Explain, using suitable examples, the relationship between word size and clock speed. [6]","Word size is the number of bits a register holds and processes at once
-A 40-bit number needs extra steps on a 32-bit processor
-But it fits in one register on a 64-bit processor
-Clock speed is the number of cycles per second, measured in GHz
-Example: 2 GHz is two billion cycles a second
-Together they decide how much data is processed per second",Scheme,cs c2 exam performance twin-2025-c2-q1
-Describe the functions of RAM and cache. [4],"RAM holds the operating system, applications and data in use
-RAM can be read and written
-Cache is small and on the processor chip
-It holds frequently used data and instructions so the CPU gets them faster",Scheme,cs c2 exam memory twin-2025-c2-q1
+Explain how word size and clock speed each affect the performance of a processor. [4],"Word size is the number of bits processed in one operation
+A larger word size handles bigger numbers and more data in each instruction
+Clock speed is the number of fetch-execute cycles per second
+A faster clock executes more instructions each second",Scheme,cs c2 exam performance
+Explain why a processor uses cache memory as well as RAM. [3],"RAM is much slower to access than the processor runs
+Cache is small, fast memory between the processor and RAM
+Instructions in use, such as a loop, are kept in cache, so fewer slow RAM accesses are needed",Scheme,cs c2 exam memory
 A laptop has a hybrid drive: a small SSD and a large HDD. Describe the advantages of this. [6],"The SSD has no moving parts, so it is more durable
 The SSD gives faster access, so the laptop boots faster
 The SSD is unaffected by fragmentation
