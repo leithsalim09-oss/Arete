@@ -91,6 +91,7 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.4.1 Sequences | 61 (51/10/0) | 4.4 sequences by nth term and recurrence, increasing, decreasing, periodic | all 6 real shapes twinned (53) | 4.4 increasing/decreasing with a limit (8) |
 | 1.6.6 Growth and decay | 60 (34/26/0) | 6.7 exponential growth and decay in modelling, limitations and refinements | 2 new real shapes (20); 3 more live in 1.6.1 and 1.7.3 | cooling, half-life, continuous interest, drug doses, improved model (40) |
 | 1.9.2 Newton-Raphson | 49 (40/9/0) | 9.3 Newton-Raphson, its geometry and failure where the gradient is small | all 3 real shapes twinned (30) | failure near a stationary point, N-R then sign-change accuracy check (19) |
+| 1.8.1 Standard integrals | 58 (48/10/0) | 8.1 fundamental theorem, 8.2 x^n, e^(kx), 1/x, sin kx, cos kx, trig identities | 2 new real shapes (20); 3 more live in 1.8.2, 1.5.1, 1.7.2 | curve from f'(x), standard functions, identities, exact definite (38) |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -99,7 +100,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
+1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
 1.8.3, 1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
 1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
