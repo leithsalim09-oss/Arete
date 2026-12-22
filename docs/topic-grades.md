@@ -9,7 +9,8 @@ Every topic is rated by grade, on the same ladder as Papers: **E, D, C, B, A, A\
   passed) or from its first lap (the grade its rating reads as). There is no placement test.
 - **Up.** Passing a paper at a grade above the topic's grade makes the topic that grade. A mixed paper is passed or not
   overall, so a pass lifts every topic in it. S is the "topic completed" tier and needs A\* first: passing an S paper
-  from below A\* clears A\*.
+  from below A\* clears A\*. An S paper is built from the topic's A\* questions and covers every sub-topic (no S
+  questions exist, see topic-papers.md).
 - **Defended.** Passing at or below your grade keeps it and resets the fail count.
 - **Down.** Two papers not passed in a row at or below your grade drop the topic one grade. A failed attempt at a
   higher grade costs nothing.

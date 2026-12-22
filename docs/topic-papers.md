@@ -49,8 +49,23 @@ B 1550, A 1700, A* 1900) and the paper is built as a ladder from question rating
 The windows are tight (grades are only 150 to 200 points apart) so neighbouring grades share only their edges.
 (Before 8 Dec 2026 they ran R - 250 to R + 300, which made B and A papers mostly the same questions.)
 
-S is a stretch tier above A*, the "topic completed" paper: 15% A* openers (1900 to 2000) and 85% top-end exam questions
-(2000 to 2200). Questions rated 2250 or more (beyond-spec stretch) never go in an S paper.
+S is the "topic completed" paper (Leith, 8 Dec 2026): top-end real exam questions on every sub-topic, never harder than
+the exam. Since 17 Dec the bank has no S questions (A\* is the top question rank), so since 22 Dec an S paper is built
+from A\* questions (`sFill` in `A.paperPlan`):
+
+- Only questions rated 1900 to 2249: A\* and up, with beyond-spec stretch (2250+) left out.
+- Every sub-topic of every topic in the pick gets one question first: the named list for the topic (`A.SUBTOPICS`)
+  plus any other sub-topic its questions name. A one sub-topic pick covers just that one.
+- Inside a sub-topic the hardest go first: the top 50-point rating band, rotating inside it, questions sat in the last
+  14 days last.
+- A sub-topic with no A\* question gives its hardest question instead, once, and the page names it. A sub-topic with no
+  exam questions at all is named too.
+- Then the sub-topics take turns adding A\* questions up to the length asked. It never pads with easier questions: if the
+  bank is short of A\* marks the paper is shorter and the page says so.
+- Topics capped at A (`A.topicCap`) have no S. In a mixed pick only the uncapped topics must be covered.
+- Pass mark 85%. Passing gives S as before (from below A\* it clears A\*, see topic-grades.md).
+
+Check: `node tools/checks/papers-s.cjs`.
 
 "My level" uses the average current rating of the picked topics as R. "Any" ignores ratings (the old behaviour) and
 the paper's rank is the grade of its average question.
