@@ -104,6 +104,7 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.4.2 Sigma notation | 60 (60/0/0) | 4.3 sigma notation for sums of series, Σ 1 = n | none new; all 6 live in 1.4.1, 1.4.4, 1.6.3 and spec fill | AP, GP, mixed, writing, unknown n, sum to infinity (60) |
 | 1.2.4 Inequalities | 44 (31/13/0) | 2.5 linear and quadratic inequalities, graphical meaning, brackets and fractions, set notation | none new; all 9 live in other topics | combined, curve below line, brackets, fractions, rational (44) |
 | 1.7.1 Standard functions | 60 (53/7/0) | 7.2 x^n (rational n), e^(kx), a^(kx), sin kx, cos kx, tan kx, ln x | none new; all 6 live in other topics | powers, a^(kx), trig/exp/ln mixes, tangents and normals, a^x - kx (60) |
+| 1.3.3 Parametric modelling | 42 (37/5/0) | 3.4 parametric equations in modelling, the spec's constant velocity example | none new; 2024 P2 Q10 lives in 1.3.2 and 1.7.4 | velocity, ball paths, hills, lake edges, big wheels (42) |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -112,5 +113,5 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-Then the under-one-mark topics (1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
+Then the under-one-mark topics (1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
 1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
