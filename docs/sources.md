@@ -2,7 +2,7 @@
 
 Every resource Leith sends is broken down into Areté knowledge the day it arrives, and added to this list. A
 question-writing session reads `docs/edexcel-replication.md` and the `docs/papers/` files for its topics first. Last
-checked 17 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
+checked 22 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
 `resources/cs/`.
 
 ## Broken down
@@ -25,6 +25,11 @@ checked 17 December 2026. Original files are in project files `resources/maths/`
 | Another school's mid-year topic list (Oct 2020 P1) | 7 Dec 2026, other chat | Brain note "Other school's mid-year mock topics" |
 | Eduqas CS Component 1 question papers: June 2017, 2018, 2019, Oct 2020, Oct 2021, June 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/2017.md` to `2024.md` (one file per year) |
 | Eduqas CS Component 2 question papers and mark schemes: June 2017, 2019, 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/c2-2017.md` to `c2-2024.md` |
+| Eduqas CS Component 2 June 2018 and Oct 2020 (question papers and mark schemes), Oct 2021 (question paper and mark scheme) | 22 Dec 2026 | `docs/papers/cs/c2-2018.md`, `c2-2020.md`, `c2-2021.md` |
+| Eduqas CS Component 1 mark schemes: June 2017, Oct 2021, June 2023, June 2024 | 22 Dec 2026 | "Real mark scheme" sections in `docs/papers/cs/2017.md`, `2021.md`, `2023.md`, `2024.md`; conventions in `docs/cs-replication.md` section 6 |
+| Eduqas CS specification and specimen papers (SAMs) with schemes, both components | 22 Dec 2026 | `docs/papers/cs/sam-c1.md`, `sam-c2.md`; spec lists in both CS guides |
+| Eduqas CS examiner reports: June 2017, 2018, 2019, Autumn 2020, June 2022, 2023, 2024, 2026 | 22 Dec 2026 | `docs/cs-examiner-reports.md` (teaching guide; also lists the June 2026 questions) |
+| School CS 2A Week 7 and Week 11 homework (Eduqas style, no scheme) | 22 Dec 2026 | `docs/papers/cs/school-2a-homework.md` |
 | AQA Economics Paper 1 (7136/1): June 2018 QP + MS, June 2019 QP, Nov 2021 QP, June 2022 MS, June 2023 QP + MS, June 2024 QP + MS | 14 Dec 2026 | `docs/papers/econ/p1-2018.md`, `p1-2019.md`, `p1-2021-nov.md`, `p1-2022.md`, `p1-2023.md`, `p1-2024.md` |
 | AQA Economics Paper 2 (7136/2): June 2019 MS, Nov 2021 QP + MS, June 2022 QP + MS, June 2023 QP + MS, June 2024 QP, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p2-2019.md`, `p2-2021-nov.md`, `p2-2022.md`, `p2-2023.md`, `p2-2024.md`, `p2-2025.md` |
 | AQA Economics Paper 3 (7136/3): Nov 2021 QP, June 2022 QP + MS, June 2023 QP + MS, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p3-2021-nov.md`, `p3-2022.md`, `p3-2023.md`, `p3-2025.md` |
@@ -67,7 +72,7 @@ Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every reso
   specimen (SAM) Papers 1 and 2. June 2026 P1 (full) and P2 (Q2 to Q15) came as photos on 17 Dec and are broken down
   in `docs/papers/2026-p1.md` and `2026-p2.md`; still wanted: their mark schemes and 2026 P2 Q1. The formulae booklet. The 9MA0 specification (issue 4) is now held and mapped in `docs/maths-spec.md`.
 - Other MadasMaths MP1 papers (C, D, K, P, Q, S, X, Y), MadasMaths integration part II (areas, volumes, differential
-  equations) and the differentiation, parametric and series topic books, the school's 2A Week 7 homework and CWC 2026.
+  equations) and the differentiation, parametric and series topic books, and CWC 2026 (the 2A Week 7 homework turned out to be Computer Science, broken down 22 Dec).
 - Examiner reports still missing: Paper 1 June 2018 and Nov 2020; Paper 2 June 2018, 2019, Nov 2020, Nov 2021, 2022,
   2025 (standard); the June 2025 Paper 2 modified question paper (its report came without it); Paper 3 papers for
   the 2023 Statistics report.
@@ -79,8 +84,10 @@ Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every reso
   (Section B extracts) for Nov 2021, 2022, 2023 and 2025; the AQA 7136 specification. Examiner reports not sent: June 2024 Paper 3
   and any 2018, 2019 or Nov 2021 report. Papers known only from their reports: Nov 2020 Papers 1 to 3, June 2025
   Paper 1 (not needed for teaching).
-- Computer Science: the Component 1 mark schemes (none sent), and Component 2 June 2018, Oct 2020, Oct 2021
-  (papers and schemes). Drive has a CS P Cubed Paper 1 and its mark scheme, never sent.
+- Computer Science: June 2026 question papers and schemes for both components (only the examiner report, which
+  lists the questions), June 2025 papers and schemes for both components, Component 1 mark schemes for June 2018,
+  June 2019, Oct 2020 and June 2022, examiner reports for Autumn 2021 and June 2025. Drive has a CS P Cubed Paper 1
+  and its mark scheme, never sent.
 
 ## Received but not knowledge
 

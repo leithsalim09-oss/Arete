@@ -69,7 +69,11 @@ const FILES = {
     ['docs/cs-c2-replication.md', 'Eduqas CS Component 2 replication guide', CS, 'Master guide for Component 2 (the February 2027 mock paper). Read first.'],
     ['docs/cs-c2-cards.md', 'Comp Sci Component 2 flashcards format', CS, 'How the Component 2 flashcards are written (exam cards, method cards, essay plans) and which decks exist.'],
     ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'].map((y) => [P + 'cs/' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 1', CS, 'Component 1 paper, question by question.']),
-    ...['2017', '2019', '2022', '2023', '2024'].map((y) => [P + 'cs/c2-' + y + '.md', 'Eduqas CS June ' + y + ' Component 2', CS, 'Component 2 paper with the real mark scheme.']),
+    ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'].map((y) => [P + 'cs/c2-' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 2', CS, 'Component 2 paper with the real mark scheme.']),
+    ['docs/cs-examiner-reports.md', 'Eduqas CS examiner reports: how to teach and mark', CS, 'From 8 Eduqas examiner reports (2017 to 2026): where marks are lost in each component, facility figures, what earns full marks, and the June 2026 question list. Read before teaching or marking.'],
+    [P + 'cs/sam-c1.md', 'Eduqas CS specimen Component 1', CS, 'The specimen (SAM) Component 1 paper with its scheme: tree as 2D array, codes of conduct, IDE tools, matrix Big O.'],
+    [P + 'cs/sam-c2.md', 'Eduqas CS specimen Component 2', CS, 'The specimen (SAM) Component 2 paper with its scheme: sign and magnitude, XOR trace, 8 part SQL, mid-square hash.'],
+    [P + 'cs/school-2a-homework.md', 'School CS 2A homework weeks 7 and 11', CS, 'Leith\'s school CS homework: parallel processing, storage, internet, safety-critical systems, with worked answers.'],
   ],
   econ: [
     ['docs/econ-replication.md', 'AQA Economics replication guide', ECON, 'Master guide: paper formats, command words, level grids, topic frequency, MCQ design. Read first.'],

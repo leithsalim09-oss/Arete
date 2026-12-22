@@ -3,7 +3,10 @@
 The master guide for Areté Comp Sci questions that twin real Eduqas (WJEC) A level Computer Science **Component 2:
 Computer Architecture, Data, Communication and Applications** (A500U20-1) questions. Leith's February 2027 mock is
 this component (`docs/test-area.md`). Built from five papers **with their official mark schemes** (June 2017, 2019,
-2022, 2023, 2024); the evidence, question by question, is in `docs/papers/cs/c2-<year>.md`. Component 1 has its own
+2022, 2023, 2024), then widened on 22 Dec 2026 with three more (June 2018, Oct 2020, Oct 2021, all with schemes), the
+specimen paper (`sam-c2.md`) and eight examiner reports (`docs/cs-examiner-reports.md`, which also lists the June
+2026 questions). Section 9 says what the new papers add; the tables in sections 1 to 7 still count the first five.
+The evidence, question by question, is in `docs/papers/cs/c2-<year>.md`. Component 1 has its own
 guide, `docs/cs-replication.md`.
 
 **Every Component 2 question-writing session reads, in order:** this file, the `docs/papers/cs/c2-*.md` files for its
@@ -179,10 +182,12 @@ dangers, clerical procedures, access levels, passwords, write-protect, cryptogra
 disaster and contingency planning, malicious and accidental damage, malware and vectors, black and white hat hacking,
 penetration testing).
 
-Never yet examined in these five papers, so worth twins built from the archetypes: serial vs parallel transmission,
-duplex modes, collisions, sign and magnitude, overflow, multi-level indexes,
-sequential file update algorithms, double buffering, threading, safety-critical systems, CAD and animation, malware
-vectors, hacking and penetration testing.
+The full spec (`resources/cs/spec/eduqas-cs-spec.pdf`) matches this grid. Never examined on any of the eight live
+papers held, so worth twins built from the archetypes: overflow as its own question, multi-level index diagrams,
+sequential file update algorithms written out, threading, safety-critical systems (SAM only, and Leith's school
+homework), malware vectors, black and white hat hacking and penetration testing (SAM essay only), sign and magnitude
+(SAM only), duplex modes (SAM only). Now examined since the first five: serial vs parallel transmission and bus/ring
+collisions (Oct 2020), double buffering and memory partitions (Oct 2021), CAD and animation (Oct 2021).
 
 ## 8. Checklist before sending a question
 
@@ -194,3 +199,35 @@ vectors, hacking and penetration testing.
 5. Describe items list indicative points, with any "NOT" exclusions the twin had.
 6. A banded essay includes indicative content and the three bands.
 7. Rating set from the twin's rank (section 5).
+
+## 9. What June 2018, Oct 2020, Oct 2021, the specimen and June 2026 add (22 Dec 2026)
+
+- **Shapes stay the same.** Every one of the eight live papers has a number representation block, SQL, an ER + 3NF
+  design, a 6 to 8 mark assembly program, file organisation, OS, networks and a closing banded or long item. The
+  2026 report confirms assembly and SQL share the 16 AO3 marks (2026: 6 assembly + 10 SQL).
+- **SQL:** 2018 opens the paper with it (2 + 3 + 3, CREATE from example rows with a Boolean); Oct 2020 has five 2 mark
+  parts incl. INSERT; Oct 2021 a 4 mark CREATE (NOT NULL, Numeric(x,2)) + ORDER BY + BETWEEN dates; SAM has UPDATE
+  and a two-table WHERE join. Sub queries are the expected method; JOIN accepted, not required.
+- **Assembly:** 8 marks once (2018 Fibonacci with four registers, MOV/ADD register to register); Oct 2020 tank
+  warning light (accumulator, JPOS); Oct 2021 LMC-style with DAT constants and a range check, then a 2 mark "what
+  changes for ≥ 50"; 2026 total and count until a negative rogue value with registers R, T, S.
+- **Number representation:** 16/8-bit FP (2018), 12/8 (Oct 2020), 8/4 and 12/4 plus hex two's complement (Oct
+  2021), 10/6 and 8/4 (2026), bitmap shifts with a circular shift (2018), hex addition with a carry (2026).
+- **Calculations new to the bank:** routing costs from link speeds (1 Mbps ÷ speed) then the cheapest route (Oct
+  2020); Amdahl from first principles (2018, Oct 2020) and a speed-up table to complete (Oct 2021); cloud upload time
+  = transfer + per-file overhead (Oct 2021); RSA-style $m^e \bmod n$ (Oct 2020); Diffie-Hellman K1 and K2 (2026);
+  MOD 1000 hash critique (Oct 2020); mid-square hash (SAM).
+- **Topics first seen:** hybrid SSD/HDD, RAM and cache sizes, USB vs Bluetooth, IMAP/SMTP/DHCP, TCP vs UDP, mainframe
+  interrupts and spooling (2018); concurrent stock updates and record locking, serial vs parallel, bus vs ring
+  collisions, multiplexing, master/transaction billing, Big Data, OS purpose essay (Oct 2020); multitasking vs
+  multiprogramming, fixed/variable/dynamic partitions, double buffering, CAD, animation, email/forum/VoIP, cyber
+  attack essay (Oct 2021); virtual memory, volatile memory, routers vs switches, multiplexer disadvantage, key
+  exchange, internet policy essay (2026).
+- **Essays:** 9 marks banded 7-9 / 4-6 / 1-3 (Oct 2020 OS purpose, Oct 2021 cyber attacks); 10 marks (2026 internet
+  policy); 13 marks 10-13 / 5-9 / 1-4 in the SAM (two areas, "six or seven points in both").
+- **Examiner evidence for ranks:** the weakest C2 items are networks (TCP/IP 27%, multiplexers 23 to 31%), virtual
+  memory 24%, CPU scheduling 27%, double booking measures 17%, random access files 29%: rank A or A*. Number
+  representation 73 to 95% and assembly 70 to 77%: rank B to A. Full list in `docs/cs-examiner-reports.md`.
+- **Scheme slips to avoid copying:** SAM Q7(a)(i) prints 01111000 for a 2-place shift of 00001111 (should be
+  00111100); Oct 2021 Q4(b)(ii) uses a February to April date range for "April"; Oct 2021 Q4(b)(iii) uses `=` where
+  the sub query can return several rows (`IN` is safer).
