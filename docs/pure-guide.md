@@ -363,7 +363,7 @@ Per-question detail: `docs/maths-examiner-reports.md`.
   question gets about 5 SymPy-checked twins, generated into `packs-maths-mock.js` by `tools/bankgen/t_mock<topic>.py`.
   One doc per topic goes in `docs/mock-bank/`. Leith said on 17 Dec: just add each topic, no review wait. When a
   topic goes live, add it to MOCK_TOPICS in gen.py and MOCK_RETIRED in store.js; that retires its old questions
-  and keeps attempt history. Live so far: 1.8.4, 1.8.7, 1.2.6, 1.7.3, 1.8.2, 1.2.10, 1.7.2, 1.7.4, 1.5.6, 1.2.5, 1.3.1, 1.4.4, 1.5.0, 1.2.7, 1.6.1, 1.4.6, 1.5.8, 1.10.4, 1.7.0, 1.3.2.
+  and keeps attempt history. Live so far: 1.8.4, 1.8.7, 1.2.6, 1.7.3, 1.8.2, 1.2.10, 1.7.2, 1.7.4, 1.5.6, 1.2.5, 1.3.1, 1.4.4, 1.5.0, 1.2.7, 1.6.1, 1.4.6, 1.5.8, 1.10.4, 1.7.0, 1.3.2, 1.5.5.
   B rank twins for the six topics left short of B are in `docs/mock-bank/b-twins.md` (`t_mockB.py`, 21 Dec).
   Every Pure spec point is mapped to its Arete topic in `docs/maths-spec.md`; spec points never examined on the
   papers held get a few "Spec x.y" questions (`docs/mock-bank/spec-gaps.md`).

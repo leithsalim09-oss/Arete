@@ -62,6 +62,12 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | | | 3.3 trig parameters other than sin and cos | never asked on its own | 6 spec fill: x = p tan t, y = q sec^2 t |
 | | | 3.3 rational parameters, asymptotes | never asked | 6 spec fill: x = (pt + r)/(t - 1), t > 1 |
 | | | 3.3 a parametric curve meeting a line | inside 1.7.4 normal questions | 8 spec fill: x = at^2, y = 2at meets a line, length AB |
+| 1.5.5 Addition, double angle, R form | 50 (33/17/0) | 5.5 sin, cos, tan of A ± B; double angles | 1 new real shape (2023 P2 Q8); the other 13 real 1.5.5 shapes live in 1.5.6, 1.5.8, 1.7.0, 1.7.3, 1.8.2, 1.8.4 | none |
+| | | 5.5 exact compound angles from given ratios | never asked on its own | 8 spec fill: sin A, cos B with quadrants |
+| | | 5.5 compound-angle equation to tan θ | inside 1.5.6 shapes | 6 spec fill: sin(θ + a°) = k cos(θ - b°) |
+| | | 5.5 exact double and half angles | never asked on its own | 8 spec fill: sin 2x, tan 2x, cos(x/2) |
+| | | 5.6 R form, max and min of a reciprocal | inside 1.5.8 models | 11 spec fill: R sin / R cos, solve, max of k/(c + R form) |
+| | | 5.5 identity proofs with compound and double angles | 1.5.6 / 1.5.7 shapes | 8 spec fill: sin 3x, cos 3x and others, hence solve |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -69,7 +75,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.5.5 addition formulae and R cos(θ ± α), 1.5.1 small angles, 1.2.8 transformations, 1.9.1
+1.5.1 small angles, 1.2.8 transformations, 1.9.1
 iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
