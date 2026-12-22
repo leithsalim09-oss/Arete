@@ -1,0 +1,65 @@
+# Maths mock bank: spec coverage map (22 Dec 2026)
+
+Leith's rule (22 Dec 2026): "twins" does not mean a copy of every question Edexcel has ever set. The bank must cover the
+WHOLE 9MA0 spec in true 1:1 Edexcel style. Past questions show the style; the spec says what can be asked. A spec point
+that has never been examined still gets questions, written in the shape of the nearest real question.
+
+This map takes every bullet of the 9MA0 spec (issue 4, `docs/maths-spec.md`) for each Pure Paper 1 topic, in mock
+importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.js`) has on it. Counts are mock questions
+(B 1550 to 1699, A 1700 to 1899, A* 1900+). "Spec fill" families are in `tools/bankgen/t_mockspec.py` (17 Dec) and
+`t_mockspec2.py` (22 Dec, `docs/mock-bank/spec-fill.md`). Left off the mock and not mapped here: 1.7.5, 1.8.6, 1.1.0.
+
+## Live topics (rebuilt from real questions)
+
+| Topic | Qs (B/A/A*) | Spec bullet | Covered by | Gap found, what was added |
+|---|---|---|---|---|
+| 1.8.4 Substitution | 93 (47/11/35) | 8.5 substitution, given or found | 9 real shapes + 3 B families | none |
+| | | 8.5 recognise f'(x)/f(x) = ln\|f(x)\| | only inside bigger questions | 10 spec fill: polynomial, exponential and trig f'/f, exact p ln q |
+| | | 8.5 inverse of the chain rule (by inspection) | never asked alone | 8 spec fill: x(ax^2 + b)^n, integer and fractional n |
+| 1.8.7 Parts | 39 (20/10/9) | 8.5 parts, more than once; ∫ ln x dx | 4 real shapes + 2 B families (incl. twice, (ln x)^2) | none |
+| 1.2.6 Graphs | 76 (40/30/6) | 2.7 cubic and quartic sketches | 3 real shapes | none |
+| | | 2.7 modulus of a linear function, using its graph | 6 real shapes | none |
+| | | 2.7 y = a/x and a/x^2 with asymptotes | y = a/(x + b) + c (17 Dec) | 8 spec fill: y = a/x^2 (+ c), meets a line, number of roots from the sketch |
+| | | 2.7 intersections to solve equations | modulus and quartic shapes | covered by the a/x^2 fill |
+| | | 2.7 proportional relationships | inverse proportion models (1.2.10) | none needed |
+| 1.7.3 Chain, product, quotient | 80 (18/56/6) | 7.4 product, quotient, chain | 12 real shapes | none |
+| | | 7.4 derivatives of sec, cosec, cot | used inside quotient shapes only | 8 spec fill: prove the derivative, then a tangent with exact m and c |
+| | | 7.4 x = f(y), dy/dx = 1/(dx/dy) | 2019 P1 Q14 twins (in 1.7.4) | none |
+| | | 7.4 connected rates of change | 5 spec (17 Dec) | 8 spec fill: inverted cones and triangular troughs |
+| 1.8.2 Areas | 71 (25/36/10) | 8.3 definite integrals, under a curve | 4 real shapes + B family | none |
+| | | 8.3 curve and a line | 3 real shapes + B family | none |
+| | | 8.3 between two curves | 5 spec (17 Dec) | 6 spec fill: cubic and quadratic crossing three times, areas on both sides |
+| | | 8.3 parametric curves | 2022 P1 Q16 twins | none |
+| 1.2.10 Modelling | 59 (44/15/0) | 2.11 trig, exponential, reciprocal models, limitations | 9 real shapes + 5 spec; trig and exponential models live in 1.5.8 and 1.6.1 | none |
+| 1.7.2 Applications | 64 (35/29/0) | 7.3 stationary points, nature, inflection, increasing and decreasing, max/min in context | 8 real shapes | none |
+| | | 7.3 tangents and normals at a point | only inside 1.8.2 area questions | 16 spec fill: normal and the triangle it makes with the axes; cubic tangent meeting the curve again |
+| 1.7.4 Implicit, parametric | 84 (26/42/16) | 7.5 first derivatives, tangents and normals | all 11 real shapes + 2 B families | none (second derivatives are off-spec) |
+| 1.5.6 Trig equations | 95 (32/57/6) | 5.7 intervals, quadratics in sin/cos/tan, multiple angles, degrees and radians | all 14 real shapes + 2 B families | none |
+| 1.2.5 Polynomials | 55 (45/10/0) | 2.6 expand, factorise, factor theorem | 9 real shapes | none |
+| | | 2.6 algebraic division (linear divisor) | only inside other topics | 4 spec fill: Ax^2 + Bx + C + D/(x - k), then integrate |
+| | | 2.6 simplify rational expressions | never asked alone | 6 spec fill: factorise and cancel (sums and differences of cubes) |
+| 1.3.1 Circles | 63 (22/37/4) | 3.2 centre and radius, tangent, chord, lines meeting circles | 10 real shapes | none |
+| | | 3.2 angle in a semicircle, circumcircle of a triangle | never asked | 8 spec fill: show a right angle, circle on the diameter, tangent |
+| | | 3.2 perpendicular from the centre bisects a chord | never asked alone | 5 spec fill: perpendicular bisector meets a given line at the centre |
+| 1.4.4 Geometric series | 60 (21/34/5) | 4.5 nth term, S_n, S∞ with \|r\| < 1, contexts | 8 real shapes + B family | none |
+| | | 4.5 proof of the sum formula; logs to find n | proof never asked on the papers held | 8 spec fill: prove S_n, then the least n with logs |
+| 1.5.0 Sine rule, radians | 43 (17/26/0) | 5.1 arcs, sectors, sine and cosine rules, (1/2)ab sin C | 7 real shapes, all with figures | none |
+| | | 5.1 ambiguous case of the sine rule | never asked | 8 spec fill: both angles, the obtuse triangle's area, the two lengths |
+| 1.2.7 Functions | 45 (29/16/0) | 2.8 composite, inverse, domain and range, reflection in y = x | 9 real shapes | none |
+| 1.6.1 Exponential models | 55 (28/27/0) | 6.2 gradient of e^(kx), rate proportional to y | 11 real shapes | none |
+| 1.4.6 Binomial, rational n | 35 (20/15/0) | 4.1 rational n, validity, approximation, with partial fractions | 7 real shapes | none |
+| 1.5.8 Trig in context | 40 (20/20/0) | 5.9 waves, wheels, tides, sunlight | 6 real shapes + B family (Ferris wheel lives in 1.2.6) | none |
+
+## Topics not rebuilt yet (next, in mock order)
+
+These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig.py` ...), which follow no real
+question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
+every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
+
+1.10.4 vectors in geometry (draft of 45 twins exists), 1.7.0 first principles and the second derivative, 1.3.2
+parametric equations, 1.5.5 addition formulae and R cos(θ ± α), 1.5.1 small angles, 1.2.8 transformations, 1.9.1
+iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
+1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
+partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
+1.8.3, 1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
+1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).

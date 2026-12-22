@@ -80,6 +80,9 @@ formulae, second derivatives of implicit or parametric curves, complex numbers, 
 
 ## Spec check of the live mock topics (17 Dec 2026)
 
+Superseded on 22 Dec 2026 by the full bullet-by-bullet map in `docs/maths-spec-coverage.md`, which added 103 more spec
+questions (`docs/mock-bank/spec-fill.md`).
+
 | Topic | Spec points | Covered by real-question twins | Gap found and what was added |
 |---|---|---|---|
 | 1.8.4 | 8.5 | substitution (given and chosen), f'/f | none |
