@@ -4,21 +4,21 @@ import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key
 from ratings import rating, R as RATINGS
-import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats, t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151
+import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats, t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151, t_mock128
 # newer modules keep their templates' ratings next to the templates (RATE), on the same scale as ratings.py
-for _m in (t_dec, t_dec_stats, t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151): RATINGS.update(_m.RATE)
+for _m in (t_dec, t_dec_stats, t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151, t_mock128): RATINGS.update(_m.RATE)
 
 PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_dec]),
          ('maths-stats', 'packs-maths-stats.js', [t_stats, t_dec_stats]),
          ('maths-mech', 'packs-maths-mech.js', [t_mech]),
          # the Dec 2026 mock bank rebuild: real-question twins only (docs/pure-guide.md v2), one module per topic
-         ('maths-mock', 'packs-maths-mock.js', [t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151])]
+         ('maths-mock', 'packs-maths-mock.js', [t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151, t_mock128])]
 # topics rebuilt in the mock pack: their old questions in the other packs are retired (Leith's go, 17 Dec 2026).
 # The app shelves old connector questions on these topics too (store.js retireMockTopics, keep both lists in step).
 # '1.8.4 Substitution and parts' is the name the old packs (t_int, t_dec) still use; it became 1.8.4 and 1.8.7 on 22 Dec 2026.
 # parametric area questions stay until 1.3.2's area shapes join the mock bank (tools/checks/lessons.cjs needs them)
 MOCK_KEEP_SUBS = {'Area under parametric curves'}
-MOCK_TOPICS = {'1.8.4 Substitution and parts', '1.8.4 Integration by substitution', '1.8.7 Integration by parts', '1.2.6 Graphs of functions', '1.7.3 Chain, product, quotient', '1.8.2 Definite integrals and areas', '1.2.10 Functions in modelling', '1.7.2 Applications', '1.7.4 Implicit and parametric', '1.5.6 Solving trig equations', '1.2.5 Polynomials', '1.3.1 Circles', '1.4.4 Geometric series', '1.5.0 Sine and cosine rules, radians', '1.2.7 Composite and inverse functions', '1.6.1 Exponential model', '1.4.6 Binomial expansion, rational n', '1.5.8 Trig in context', '1.10.4 Vector problem solving', '1.7.0 First principles, second derivative', '1.3.2 Parametric equations', '1.5.5 Addition, double angle, harmonic form', '1.5.1 Small-angle approximations'}
+MOCK_TOPICS = {'1.8.4 Substitution and parts', '1.8.4 Integration by substitution', '1.8.7 Integration by parts', '1.2.6 Graphs of functions', '1.7.3 Chain, product, quotient', '1.8.2 Definite integrals and areas', '1.2.10 Functions in modelling', '1.7.2 Applications', '1.7.4 Implicit and parametric', '1.5.6 Solving trig equations', '1.2.5 Polynomials', '1.3.1 Circles', '1.4.4 Geometric series', '1.5.0 Sine and cosine rules, radians', '1.2.7 Composite and inverse functions', '1.6.1 Exponential model', '1.4.6 Binomial expansion, rational n', '1.5.8 Trig in context', '1.10.4 Vector problem solving', '1.7.0 First principles, second derivative', '1.3.2 Parametric equations', '1.5.5 Addition, double angle, harmonic form', '1.5.1 Small-angle approximations', '1.2.8 Transformations'}
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 def old_ids(path):
