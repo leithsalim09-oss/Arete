@@ -37,7 +37,9 @@
 
   /* ---------- paper grades ---------- */
   // A paper is set at a grade (its "rank"). Questions are picked by their rating on the same scale as A.GRADES.
-  // S is a stretch tier above A*: the "topic completed" paper, top-end real exam questions only (not beyond-spec stretch).
+  // S is the "topic completed" paper (Leith, 8 Dec 2026): top-end real exam questions on every sub-topic, never harder
+  // than the exam. The bank has no S questions (dropped 17 Dec, A* is the top question rank), so an S paper is built from
+  // the pick's A* questions, hardest first, with every sub-topic in it (see sFill in A.paperPlan). Pass mark 85%.
   A.PAPER_GRADES = ['S', 'A*', 'A', 'B', 'C', 'D'];
   const GRADE_R = { S: 2050, 'A*': 1900, A: 1700, B: 1550, C: 1400, D: 1250 };
   const LADDER = ['S', 'A*', 'A', 'B', 'C', 'D', 'E', 'U'];
@@ -45,7 +47,7 @@
   // the ladder of a paper at rating R: openers, the core of the paper, then the differentiators at the end
   // Grades are 150 to 200 points apart, so the windows are kept tight: neighbouring grades share only their edges.
   const slotsFor = (g, R) => g === 'S'
-    ? [{ lo: 1900, hi: 2000, share: 0.15 }, { lo: 2000, hi: 2200, share: 0.85 }]
+    ? [{ lo: 1900, hi: 2250, share: 1 }] // A* questions only, up to the beyond-spec cut
     : [{ lo: R - 125, hi: R - 40, share: 0.2 }, { lo: R - 40, hi: R + 90, share: 0.55 }, { lo: R + 90, hi: R + 175, share: 0.25 }];
   // Built-in pack questions come in families: one template with different numbers (q.tpl, tools/bankgen). Two of a
   // family read as the same question, so a paper takes at most one from each family when the bank allows, and a family
@@ -98,8 +100,10 @@
     // never more than FAM_MAX of one family: past that the paper is shorter, and the page says the bank is thin
     const free = (q, rep) => !used.has(q) && (fams[famOf(q)] || 0) < (rep ? FAM_MAX : 1);
     const fresh = (q, rep) => free(q, rep) && !recent(q);
+    let sCover = null;
+    if (g === 'S') sCover = sFill();
     // each part of the ladder first takes one question per family; only if the window runs dry does a second of a family go in
-    [false, true].forEach((rep) => {
+    else [false, true].forEach((rep) => {
       upTo = 0;
       slots.forEach((s) => {
         upTo += target * s.share;
@@ -109,15 +113,57 @@
     // short at this grade: the nearest questions by rating fill the rest, new families first. Questions not sat
     // recently all come before recent ones, and inside 100-point bands of distance the order rotates (mixed is
     // shuffled and puts the longest unseen first), so the same few nearest questions are not picked every time.
-    if (total < target - 1) {
+    if (!sCover && total < target - 1) {
       const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
       const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: Math.floor(dist(q) / 100) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
       [0, 1].forEach((t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - 1 && total + m <= target + 2) take(z.q); })));
     }
     // still well short, because the questions left are long: add the shortest one that is left
-    if (total < target * 0.85) {
+    if (!sCover && total < target * 0.85) {
       const left = mixed.filter((q) => free(q, true)).sort((a, b) => A.qMarks(a) - A.qMarks(b));
       if (left.length) take(left[0]);
+    }
+    // The S paper. Every sub-topic of every topic in the pick gets a question first: its hardest A* question (the top
+    // rating band, rotating inside it, ones sat in the last RECENT_DAYS last). A sub-topic with no A* question gives its
+    // hardest question instead, and the plan names it. Then the sub-topics take turns adding A* questions up to the
+    // length asked. It never pads with easier questions: if the bank is short of A* marks, the paper is shorter.
+    // Topics capped at A (A.topicCap) have no S, so in a mixed pick only the uncapped ones must be covered.
+    function sFill() {
+      const isTop = (q) => A.qRating(q) >= GRADE_R['A*'], one = ids.length === 1;
+      const pos = new Map(mixed.map((q, i) => [q, i]));
+      const best = (a, b) => (recent(a) ? 1 : 0) - (recent(b) ? 1 : 0) || Math.floor(A.qRating(b) / 50) - Math.floor(A.qRating(a) / 50) || pos.get(a) - pos.get(b);
+      const all = ids.length ? ids : pool.map((q) => q.topicId).filter((x, i, a) => a.indexOf(x) === i);
+      const full = all.filter((id) => A.topicCap(id) === 'S'), tids = full.length ? full : all;
+      const groups = [];
+      tids.forEach((id) => {
+        const t = A.topic(id), inPool = pool.filter((q) => q.topicId === id);
+        const named = (t && f.subjectId === 'maths' && A.subtopicsFor(t.topic.name)) || [];
+        let subs = named.concat(inPool.map((q) => q.subtopic || '')).filter((x, i, a) => a.indexOf(x) === i);
+        if (one && f.sub) subs = [f.sub];
+        subs.forEach((sub) => {
+          const qs = inPool.filter((q) => (q.subtopic || '') === sub), top = qs.filter(isTop).sort(best);
+          groups.push({ label: (tids.length > 1 && t ? t.topic.name.split(' ')[0] + ' ' : '') + (sub || 'Other'), top, rest: qs.filter((q) => !isTop(q)).sort(best) });
+        });
+      });
+      const missing = [], none = [];
+      groups.forEach((gr) => {
+        const list = gr.top.length ? gr.top : gr.rest;
+        if (!list.length) { none.push(gr.label); return; }
+        if (!gr.top.length) missing.push(gr.label);
+        const q = list.find((z) => free(z, false) && total + A.qMarks(z) <= target + 2) || list.filter((z) => free(z, true)).sort((a, b) => A.qMarks(a) - A.qMarks(b))[0];
+        if (q) take(q);
+      });
+      [false, true].forEach((rep) => {
+        for (let more = true; more && total < target - 1;) {
+          more = false;
+          groups.forEach((gr) => {
+            if (total >= target - 1) return;
+            const q = gr.top.find((z) => free(z, rep) && total + A.qMarks(z) <= target + 2);
+            if (q) { take(q); more = true; }
+          });
+        }
+      });
+      return { subs: groups.length - none.length, missing, none };
     }
     chosen.sort((a, b) => A.qRating(a) - A.qRating(b) || A.qMarks(a) - A.qMarks(b));
     const on = chosen.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
@@ -130,7 +176,7 @@
     const types = Object.keys(fams).length, thin = total < target - 3 && pool.length > chosen.length;
     const topicsIn = {}; chosen.forEach((q) => { topicsIn[q.topicId] = (topicsIn[q.topicId] || 0) + A.qMarks(q); });
     return { qs: chosen, marks: total, have, count: pool.length, short: have < target, minutes: Math.ceil(total * pace(f.subjectId) * factor()),
-      grade: g, rank, R, on, below, above: total - on - below, atGrade, papersLeft: R ? Math.floor(atGrade / Math.max(10, target)) : null, topicsIn, types, thin, kinds };
+      grade: g, rank, R, sCover, on, below, above: total - on - below, atGrade, papersLeft: R ? Math.floor(atGrade / Math.max(10, target)) : null, topicsIn, types, thin, kinds };
   };
 
   /* ---------- names ---------- */
@@ -223,6 +269,14 @@
     if (!plan.qs.length) return '';
     const thin = plan.thin ? ` <b style="color:var(--amber);font-weight:500">Shorter than asked (${plan.marks} of ${x.marks} marks):</b> the bank only has ${plural(plan.types, 'kind')} of question for this pick, and a paper never uses more than ${FAM_MAX} of one kind, so it does not read the same question over and over.` : '';
     if (!plan.R) return thin.trim();
+    if (plan.sCover) {
+      const c = plan.sCover, amb = (t) => `<b style="color:var(--amber);font-weight:500">${t}</b>`;
+      let t = `S paper: the hardest A* questions in the bank on this pick, with all ${plural(c.subs, 'sub-topic')} in it. Pass it (${A.passMark('S')}%) and the topic is completed.`;
+      if (c.missing.length) t += ' ' + amb('No A* question yet on ' + c.missing.map(esc).join(', ') + ',') + ' so the hardest question there stands in.';
+      if (c.none.length) t += ' ' + amb('No exam questions at all on ' + c.none.map(esc).join(', ') + ',') + ' so the paper cannot cover ' + (c.none.length === 1 ? 'it' : 'them') + ' yet.';
+      if (plan.marks < x.marks - 3) t += ` It is ${plan.marks} of ${x.marks} marks: the bank has ${plural(plan.atGrade, 'mark')} of A* questions here, and an S paper never pads with easier ones.`;
+      return t;
+    }
     const g = x.grade === 'mine' ? 'your level (' + A.fmt(plan.R) + ', about ' + plan.rank + ')' : plan.rank + ' rank';
     if (plan.on >= plan.marks - 2) return `All ${plan.on} marks are at ${g}. The bank has ${plural(plan.kinds, 'kind')} of question at this level on this pick (${plural(plan.atGrade, 'mark')} with the number swaps).` + thin;
     const off = [plan.below ? plan.below + ' easier' : '', plan.above ? plan.above + ' harder' : ''].filter(Boolean).join(' and ');
