@@ -104,6 +104,7 @@ const FILES = {
     [P + '2026-p2.md', 'Edexcel 2026 Paper 2', MATHS, 'June 2026 Paper 2 Q2 to Q15: every question described with answers (from the question paper, no mark scheme).'],
     [P + 'madasmaths-mp1.md', 'MadasMaths MP1 practice papers', MATHS, 'IYGB MP1 papers A, B, E, H, J and R.'],
     [P + 'madas-topic-books.md', 'MadasMaths topic books: stars to ranks', MATHS, 'Six Madas topic books (integration, trig, exp and logs, transformations, binomial, differentiation): question shapes by star and what each star means on the B/A/A*/S scale.'],
+    ['docs/brampton-mocks.md', 'Brampton Manor A2 Pure mocks 2021 to 2025 (stretch, not calibration)', MATHS + ' #brampton', 'Leith\'s school\'s own Feb/Mar Pure mocks, question by question: where each paper comes from (Pearson shadow papers, IAL, school-written), marks by rank per paper (2024 and 2025 are well above real level), what makes them harder, and the guess that each mock follows the previous June\'s papers. Never use for Edexcel calibration.'],
     [P + 'school-oct-2026.md', 'School Maths test October 2026', MATHS, 'Leith\'s school Year 2 test, October 2026.'],
     [P + 'school-nov-2026.md', 'School Maths test November 2026', MATHS, 'Leith\'s school Year 2 test, November 2026.'],
     ['docs/dec-assessment-2026.md', 'School Maths assessment 10 December 2026', MATHS, 'The 10 Dec 2026 school assessment: question shapes.'],

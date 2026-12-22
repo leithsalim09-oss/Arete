@@ -50,6 +50,7 @@ checked 22 December 2026. Original files are in project files `resources/maths/`
 | Edexcel mark schemes: June 2018 Paper 1, June 2018 Paper 2, June 2019 Paper 1 | 17 Dec 2026 | last section of `docs/papers/2018-p1.md`, `2018-p2.md`, `2019-p1.md` |
 | Edexcel 9MA0 examiner reports: Paper 1 June 2019 (mean marks), Nov 2021, June 2024; Paper 2 June 2024 | 17 Dec 2026 | `docs/maths-examiner-reports.md` sections 9 to 12 |
 | 9MA0 grade boundaries, June 2018 to June 2026 (screenshot) | 17 Dec 2026 | `docs/maths-grade-boundaries.md` |
+| Brampton Manor A2 Pure school mocks 2021 to 2025 (9 papers, 7 schemes). Stretch set only, NOT calibration | 22 Dec 2026 | `docs/brampton-mocks.md` (files in `resources/maths/brampton/`) |
 
 All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide). All five Component 2
 papers: `docs/cs-c2-replication.md`.
@@ -65,6 +66,8 @@ question), `docs/edexcel-replication.md` (master guide). Where students lose mar
 Difficulty scale check and proposed rating fixes: `docs/difficulty-calibration.md`.
 
 ## Not here yet (ask Leith)
+
+- Brampton mocks: 2022 Pure 2 scheme, 2025 Pure 1 scheme, a second 2021 paper and its scheme.
 
 Real Maths mark schemes now held: 2018 P1, 2018 P2, 2019 P1, Nov 2021 P1, Nov 2021 P2, 2023 P1, 2023 P2, 2024 P2, 2025 P2.
 Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every resource, so the rest are now wanted.
