@@ -704,3 +704,8 @@ a.cal-ev:hover span { color: var(--glow2); }
   .ed-text > .ed-disp { overflow: visible; white-space: normal; }
   .ed-question .ed-fig svg { max-height: 95mm; }
 }
+
+/* value tables in Maths questions (diagrams.js A.mathHtml) */
+.qtab { border-collapse: collapse; margin: 8px auto; white-space: normal; }
+.qtab th, .qtab td { border: 1px solid currentColor; padding: 3px 10px; text-align: center; font-weight: normal; }
+.qtab th { font-style: italic; }
