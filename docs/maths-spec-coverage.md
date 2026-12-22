@@ -52,6 +52,11 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.10.4 Vector problems | 61 (39/17/5) | 10.5 vectors in geometry: parallel, collinear, ratios, shapes, angles | 9 real shapes (22 Dec) | none |
 | | | 10.5 fourth corner of a parallelogram (the spec's own example) | never asked | 8 spec fill: D, diagonal, angle ABC |
 | | | 10.5 vectors for forces | Paper 3 only | 8 spec fill: resultant parallel to a vector, magnitude, angle |
+| 1.7.0 First principles, f'' | 45 (30/15/0) | 7.1 first principles for small powers, sin x and cos x | 5 real shapes (22 Dec) | none |
+| | | 7.1 second derivative, max/min test, concave and convex, inflection | real shapes in 1.7.2 and 1.7.4 | none |
+| | | 7.1 gradient of the tangent as a limit | only as first principles | 6 spec fill: chord PQ to the tangent |
+| | | 7.1 sketch y = f'(x) from y = f(x) | never asked | 8 spec fill: figure of a cubic, sketch f', inflection, concave range |
+| | | 7.1 f''(x) = 0 at a stationary point (max, min or inflection) | never asked | 9 spec fill: x^4, x^5, (x - a)^4 types |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -59,7 +64,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.7.0 first principles and the second derivative, 1.3.2
+1.3.2
 parametric equations, 1.5.5 addition formulae and R cos(θ ± α), 1.5.1 small angles, 1.2.8 transformations, 1.9.1
 iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
