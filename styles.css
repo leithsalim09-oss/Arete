@@ -564,3 +564,62 @@ a.cal-ev:hover span { color: var(--glow2); }
 
 /* Grand Prix classification (races.js): on a phone, drop the percent column and the team line */
 @media (max-width: 600px) { table.gp-tab .gp-pct, table.gp-tab .who small { display: none; } table.gp-tab td { padding-right: 8px; } }
+
+
+/* Mathematics exam booklet. Keep the timer and scoring controls outside the paper. */
+.ed-wrap { width:100%; max-width:850px; margin:auto; min-width:0 }
+.ed-tools { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; font-size:14px }
+.ed-tools input { width:auto; vertical-align:middle }
+.ed-sheet, .ed-question.ppr-q {
+  --text:#111; --muted:#333; --accent:#111; --mathf:"Times New Roman",Times,serif;
+  color:#111; background:white; font:18px/1.35 var(--mathf); letter-spacing:normal; color-scheme:light;
+}
+.ed-sheet { padding:32px 8% 32px 5%; position:relative; border-radius:3px }
+.ed-sheet::before { content:""; position:absolute; inset:12px 6% 12px 2%; border:1px solid #999; border-radius:11px; pointer-events:none }
+.ed-sheet > aside { position:absolute; inset:0 0 0 auto; width:5%; display:flex; flex-direction:column; justify-content:space-around; align-items:center; background:repeating-linear-gradient(45deg,#eee 0 1px,#fafafa 1px 3px); color:#676767; font:bold 11px Arial,sans-serif }
+.ed-sheet > aside span { writing-mode:vertical-rl; white-space:nowrap }
+.ed-sheet header { border-bottom:2px solid; padding:0 0 12px; margin-bottom:8px; font:15px/1.4 Arial,sans-serif }
+.ed-sheet header h1 { font:bold 1.55em/1.2 Arial,sans-serif; margin:6px 0 12px; overflow-wrap:anywhere }
+.ed-sheet header p { margin:8px 0 0 }
+.ed-question.ppr-q { display:block; position:relative; border:0; padding:1.25em 1em 0 2.55em; min-width:0; overflow-wrap:anywhere }
+.ed-question .ed-number { position:absolute; left:.65em }
+.ed-question .ppr-qt, .ed-question .ppr-part, .ed-question .math { font:inherit; color:inherit }
+.ed-question .ppr-part { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 .45em; padding:0; margin-top:.65em; break-inside:avoid }
+.ed-question .dia { background:white; border:none; break-inside:avoid }
+.ed-question .dia svg { filter:grayscale(1) invert(1) }
+.ed-question .dia figcaption { font: bold 1em var(--mathf); text-align:center }
+.ed-question .q-equation { max-width:100%; overflow-x:auto; vertical-align:middle }
+.ed-marks, .ed-total, .ed-sheet footer { grid-column:1/-1; text-align:right; font-weight:bold; padding-right:5%; break-before:avoid }
+.ed-total { margin: .55em 0 0 -1.9em; padding-bottom:.4em; border-bottom:1px solid #555 }
+.ed-sheet footer { border-top:2px solid; margin-top:1em; padding-top:.5em }
+.ed-lines { display:none; margin-left:-1.8em }
+.ed-wrap:has(.ed-toggle:checked) .ed-lines { display:block }
+.ed-lines > div { height:9mm; border-bottom:1px dotted #999; break-inside:avoid }
+@media screen and (max-width:650px) {
+  .ed-sheet { padding:14px 6px }
+  .ed-sheet > aside, .ed-sheet::before { display:none }
+  .ed-question.ppr-q { font-size:16px; padding:1em .5em 0 2em }
+  .ed-question .ed-number { left:.3em }
+  .ed-sheet header { padding:6px }
+  .ed-total, .ed-lines { margin-left:-1.6em }
+  .ed-total { font-size: .92em }
+}
+@page mathsExam {
+  size:A4; margin:17mm 20mm 18mm 16mm;
+  @bottom-left { content:counter(page); font:bold 10pt Arial }
+  @bottom-center { content:"A R É T É    /    9 M A 0"; font:9pt Arial }
+}
+@media print {
+  html:has(.ed-sheet), body:has(.ed-sheet), body :has(.ed-sheet) {
+    page:mathsExam; display:block!important; position:static!important; width:auto!important; height:auto!important;
+    max-width:none!important; overflow:visible!important; margin:0!important; padding:0!important; background:white!important; transform:none!important
+  }
+  body:has(.ed-sheet) :is(body, div, main, section, article):has(.ed-sheet) > :not(.ed-sheet):not(:has(.ed-sheet)),
+  body:has(.ed-sheet) > :not(:has(.ed-sheet)), .ed-sheet > aside { display:none!important }
+  .ed-sheet { page:mathsExam; padding:5mm 13mm 5mm 4mm }
+  .ed-sheet::before { position:fixed; inset:0 9mm 0 0 }
+  .ed-sheet::after { content:"DO NOT WRITE IN THIS AREA                  DO NOT WRITE IN THIS AREA                  DO NOT WRITE IN THIS AREA"; white-space:pre; position:fixed; right:1mm; top:0; height:100%; writing-mode:vertical-rl; text-align:center; font:bold 10pt Arial; color:#666; border-block:1px dotted #aaa; padding-block:1mm; background:#eee; print-color-adjust:exact }
+  .ed-sheet .ed-question { font-size:12pt; padding-bottom:3mm; break-inside:avoid }
+  .ed-sheet header, .ed-question .ppr-qt { break-after:avoid }
+  .ed-sheet .q-equation { overflow:visible }
+}
