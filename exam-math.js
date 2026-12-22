@@ -48,7 +48,7 @@
     .replace(/,\s*(?=(?:[A-Za-zθ]|[A-Za-z]\(x\)|−?-?\d+(?:\.\d+)?)\s*(?:∈|>=|<=|!=|>|<|≥|≤|≠|=)\s*\S)/g, GAP);
 
   // vector questions write i and j as bold letters
-  const isVectorText = (s) => /(?:^|[\s(+−-])(?:\d+(?:\.\d+)?|[a-z])?i\s*[+−-]\s*\(?(?:\d+(?:\.\d+)?|[a-z])?\)?j\b/.test(s);
+  const isVectorText = (s) => /(?:^|[\s(+−-])(?:\d+(?:\.\d+)?|[a-z]|\([^()\n]*\))?i\s*[+−-]\s*(?:\(?(?:\d+(?:\.\d+)?|[a-z])?\)?|\([^()\n]*\))j\b/.test(s);
 
   function classify(toks, display, vectors, names) {
     const prev = (i) => { for (let j = i - 1; j >= 0; j--) if (!/^\s+$/.test(toks[j].s)) return j; return -1; };
