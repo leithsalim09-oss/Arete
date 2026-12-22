@@ -1,0 +1,2571 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Graph practice · fx-CG100
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #172d33;
+      background: radial-gradient(ellipse at 35% 45%, #fcfdf9, #e2eceb);
+      font:
+        16px/1.45 system-ui,
+        sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: flex;
+      gap: clamp(28px, 6vw, 100px);
+      align-items: center;
+      padding: 24px;
+      justify-content: center;
+      width: 100%;
+    }
+    #case {
+      width: min(390px, 45vw, 44vh);
+      aspect-ratio: 348/705;
+      position: relative;
+      container-type: inline-size;
+      border-radius: 8% / 4%;
+      box-shadow:
+        0 30px 42px -16px #11252966,
+        0 6px 9px #11252944;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      color: inherit;
+    }
+    button:focus-visible {
+      outline: 3px solid #f59225;
+    }
+    #case button {
+      position: absolute;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #case button:hover {
+      background: #ffffff23;
+    }
+    #case button.lit {
+      box-shadow:
+        0 0 0 2px #fff3ad,
+        0 0 0 4px #ffb515,
+        0 0 15px 4px #edaa1644;
+      background: #ffd33842;
+    }
+    #case button:active,
+    #case button.hit {
+      background: #ffcf48a8;
+      box-shadow: inset 0 2px 5px #302c2077;
+    }
+    #lcd {
+      position: absolute;
+      left: 8.34%;
+      top: 7.38%;
+      width: 83.33%;
+      height: 23%;
+      font: bold 4cqw/1.18 Arial;
+      color: #090a11;
+      overflow: hidden;
+    }
+    #lcd.live {
+      background: #fefefb;
+    }
+    #lcd .status,
+    #lcd footer {
+      background: #07080c;
+      color: white;
+      font: 600 3.1cqw/4.8cqw Arial;
+      height: 4.8cqw;
+      padding: 0 1cqw;
+    }
+    #lcd footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 3.75cqw;
+    }
+    footer b {
+      width: 42%;
+      text-align: center;
+    }
+    footer .active {
+      background: white;
+      color: black;
+      border-radius: 1cqw 1cqw 0 0;
+    }
+    .line {
+      height: 5.35cqw;
+      padding: 0 1.1cqw;
+      white-space: pre;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 1cqw;
+    }
+    .black {
+      background: #08080c;
+      color: white;
+    }
+    .math {
+      font: bold 5.1cqw/1 monospace;
+    }
+    .pill {
+      border: 1px solid;
+      border-radius: 12px;
+      padding: 0 1.4cqw;
+      margin-left: auto;
+    }
+    .ck {
+      background: #1719ce;
+      color: white;
+      font: 3.7cqw/1 Arial;
+      padding: 0 1.5cqw;
+    }
+    .cursor {
+      height: 5cqw;
+      border-left: 2px solid;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .pop {
+      position: absolute;
+      top: 7cqw;
+      left: 6.3cqw;
+      width: 71cqw;
+      border: 1.5px solid;
+      border-radius: 2cqw;
+      background: #fffffc;
+      box-shadow:
+        0 0 0 50cqw #0004,
+        1px 2px 2px #0005;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .pop .line {
+      border-bottom: 1px dotted #aaa;
+      height: 5.7cqw;
+    }
+    .pop center {
+      line-height: 6cqw;
+    }
+    .line em {
+      font-style: normal;
+      margin-left: auto;
+    }
+    .homepick {
+      position: absolute;
+      box-shadow: inset 0 0 0 2px #14173a;
+      border-radius: 1cqw;
+      background: #287adc22;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 36.9cqw;
+    }
+    .read {
+      position: absolute;
+      bottom: 4.9cqw;
+      background: #fffffff2;
+      left: 0;
+      right: 0;
+      font: bold 3.85cqw/1.35 monospace;
+      padding: 0 0.8cqw;
+    }
+    aside {
+      width: min(400px, 45vw);
+    }
+    small {
+      font-size: 11px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      font-weight: 750;
+      color: #186959;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -1.6px;
+      margin: 10px 0 20px;
+    }
+    nav {
+      display: flex;
+      gap: 5px;
+      margin: 12px 0;
+    }
+    aside button,
+    select {
+      font-size: 14px;
+      padding: 9px 13px;
+      background: #ffffffaa;
+      border: 1px solid #bdcfca;
+      border-radius: 10px;
+      font-weight: 550;
+    }
+    nav button {
+      flex: 1;
+      padding: 10px 5px;
+    }
+    aside button.on,
+    #demo {
+      background: #123f39;
+      color: white;
+      border-color: #123f39;
+    }
+    article {
+      background: #ffffffc9;
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid #fff;
+      box-shadow: 0 6px 18px #20392e08;
+    }
+    #equation {
+      font: italic 23px/1.4 Georgia;
+      margin: 6px 0 16px;
+      white-space: pre-line;
+    }
+    #prompt {
+      font-size: 17px;
+      font-weight: 600;
+      min-height: 52px;
+    }
+    #why {
+      font-size: 14px;
+      color: #435c5b;
+      margin: 8px 0 16px;
+      min-height: 42px;
+    }
+    .rail {
+      height: 4px;
+      border-radius: 6px;
+      background: #d9e8e2;
+      margin: 8px 0 14px;
+    }
+    .rail div {
+      background: #168b71;
+      height: 100%;
+      border-radius: 6px;
+    }
+    #actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #history {
+      font: 13px/1.6 monospace;
+      min-height: 23px;
+      margin: 12px 0 0;
+      overflow-wrap: anywhere;
+    }
+    details {
+      font-size: 13px;
+      color: #385958;
+      margin-top: 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    input[type='range'] {
+      width: 100%;
+      accent-color: #136957;
+    }
+    #note {
+      color: #a44518;
+      font-size: 14px;
+    }
+    #extras {
+      margin: 10px 0;
+    }
+    #extras input[type='number'] {
+      width: 65px;
+    }
+    #extras label {
+      display: inline-block;
+      margin-right: 6px;
+    }
+    #extras input {
+      border: 1px solid #a6bab4;
+      border-radius: 6px;
+      padding: 4px;
+    }
+    @media (max-width: 720px) {
+      main {
+        flex-direction: column-reverse;
+        gap: 15px;
+        padding: 12px;
+      }
+      aside {
+        width: min(100%, 410px);
+      }
+      #case {
+        width: min(100%, 355px);
+      }
+      h1,
+      aside > small,
+      #history {
+        display: none;
+      }
+      details {
+        margin-top: 6px;
+      }
+      nav {
+        margin: 0 0 6px;
+      }
+      article {
+        padding: 10px 14px;
+      }
+      #why,
+      #prompt {
+        min-height: 0;
+        margin: 4px 0;
+        font-size: 14px;
+      }
+      #equation {
+        margin: 0;
+        font-size: 17px;
+        white-space: normal;
+      }
+      .rail {
+        margin: 4px 0;
+      }
+      #actions {
+        margin-top: 6px;
+      }
+      aside button {
+        padding: 6px 9px;
+      }
+      #extras:empty {
+        display: none;
+      }
+    }
+    #case {
+      background: linear-gradient(108deg, #35383c, #22252a 45%, #191b1f 90%, #2d3034);
+      box-shadow:
+        inset 0 1px 2px #ffffff80,
+        inset 1px 0 2px #0b0d10,
+        inset 0 -5px 4px #111318,
+        inset 0 0 0 3px #47494d,
+        0 7px 0 -2px #101114,
+        0 20px 34px -11px #132c3580;
+      isolation: isolate;
+    }
+    #case:before {
+      content: '';
+      position: absolute;
+      inset: 1.4% 2% 66.3%;
+      background: linear-gradient(150deg, #22242b, #101115 50%, #17171c);
+      border-radius: 7cqw 7cqw 5cqw 5cqw;
+      box-shadow:
+        0 1px 1px #5557,
+        inset 0 2px 4px #000;
+    }
+    .logo,
+    .model,
+    .wiz {
+      position: absolute;
+      color: #e3e3e4;
+      font: 900 5.6cqw Arial;
+      top: 3%;
+      left: 9%;
+      transform: scaleX(1.24);
+      transform-origin: left;
+      text-shadow: 0 1px #000;
+    }
+    .model {
+      left: auto;
+      right: 10%;
+      top: 3.8%;
+      font: 600 3.1cqw Arial;
+      transform: none;
+      letter-spacing: 0.1cqw;
+    }
+    .wiz {
+      font: 500 3cqw Arial;
+      letter-spacing: 1cqw;
+      top: 31%;
+      left: auto;
+      right: 9%;
+      transform: none;
+      color: #ccced5;
+    }
+    #lcd,
+    #lcd.live {
+      background: linear-gradient(133deg, #e8f3ff, #d5e6fb);
+      box-shadow:
+        0 0 0 2px #030406,
+        0 0 0 3px #37383f,
+        inset 1px 1px 2px #1116;
+      border-radius: 0.6cqw;
+      color: #151d32;
+    }
+    #lcd .pop {
+      background: #e1ecfc;
+    }
+    #lcd .status,
+    #lcd footer,
+    .black {
+      background: #151b29;
+      color: #f1f6ff;
+    }
+    #lcd .read,
+    footer .active {
+      background: #dfecff;
+    }
+    #case button {
+      color: #171b22;
+      font: 500 7.7cqw/1 Arial;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 35% 15%, #fff, #e0e4e9 59%, #bec1c9);
+      box-shadow:
+        0 0.65cqw 0.35cqw #09090ac9,
+        0 0 0 0.5cqw #15171c,
+        inset 0 0.34cqw 0.36cqw #ffffff66,
+        inset 0 -0.5cqw 0.65cqw #171c283d;
+      transition:
+        transform 0.08s,
+        filter 0.08s;
+    }
+    #case button.sm {
+      font: bold 4.2cqw Arial;
+      width: 9.9% !important;
+      transform: translate(0.35cqw, 0.35cqw);
+    }
+    #case button.dark {
+      background: linear-gradient(140deg, #363a41, #1b1d21);
+      color: #e2e6ef;
+      font-size: 5cqw;
+      box-shadow:
+        0 0.45cqw 0.5cqw #030407,
+        0 0 0 0.55cqw #121317,
+        inset 0 0.3cqw 0.3cqw #ffffff2b;
+    }
+    #case button[data-k='SHIFT'] {
+      background: linear-gradient(135deg, #61e1d0, #31b2a7);
+      font-size: 6cqw;
+    }
+    #case button[data-k='ALPHA'] {
+      background: linear-gradient(140deg, #ffc454, #eb8c23);
+      font-size: 2.75cqw;
+    }
+    #case button[data-k='DEL'],
+    #case button[data-k='AC'],
+    #case button[data-k='EXE'],
+    #case button[data-k='ON'] {
+      font: bold 5cqw Arial;
+    }
+    #case button[data-k='FORMAT'] {
+      font: bold 2.9cqw Arial;
+    }
+    #case button[data-k='PageUp'] {
+      border-radius: 50% 50% 0 0;
+      height: 6.5%;
+    }
+    #case button[data-k='PageDown'] {
+      border-radius: 0 0 50% 50%;
+      height: 6.5%;
+      margin-top: -2.3cqw;
+    }
+    #case button[data-k='CATALOG'],
+    #case button[data-k='Variable'],
+    #case button[data-k='TOOLS'],
+    #case button[data-k='SHIFT'],
+    #case button[data-k='ALPHA'] {
+      margin-top: -0.85cqw;
+    }
+    #case button:hover {
+      filter: brightness(1.15);
+    }
+    #case button.lit {
+      outline: 0.8cqw solid #ffd266;
+      outline-offset: 0.55cqw;
+      box-shadow:
+        0 0 5cqw #ffb200,
+        inset 0 0 0 20cqw #ffbb3577;
+      z-index: 2;
+    }
+    #case button.hit,
+    #case button:active {
+      filter: brightness(0.79);
+      translate: 0 0.55cqw;
+    }
+    #case button svg {
+      width: 65%;
+      height: 65%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #case button:before,
+    #case button:after {
+      position: absolute;
+      pointer-events: none;
+      white-space: nowrap;
+      color: #77d9c7;
+      content: attr(data-green);
+      top: -1.4cqw;
+      right: 89%;
+      font: bold 2.7cqw Arial;
+    }
+    #case button:after {
+      color: #f7b354;
+      content: attr(data-orange);
+      left: 93%;
+      right: auto;
+    }
+    #case button.label:before {
+      top: -3.6cqw;
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0.82);
+      color: #efeff4;
+      font-size: 3cqw;
+    }
+    #case button[data-k='SHIFT']:before,
+    #case button[data-k='ALPHA']:before {
+      color: #6ad8c0;
+    }
+    #case button[data-k='HOME']:before {
+      top: -3.45cqw;
+    }
+    #case button[data-k='AC']:before {
+      background: #74d4bf;
+      color: #182424;
+      padding: 0.2cqw;
+      border-radius: 0.7cqw;
+    }
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 41.5cqw;
+      padding: 0.3cqw;
+    }
+    .apps div {
+      display: grid;
+      place-items: center;
+      position: relative;
+      font: bold 3.15cqw Arial;
+      letter-spacing: -0.12cqw;
+      white-space: nowrap;
+    }
+    .apps b {
+      width: 91%;
+      text-align: center;
+      color: #123988;
+      font: 700 5.9cqw/7.8cqw Georgia;
+      border-radius: 1.3cqw;
+    }
+    .apps i {
+      font: 700 2.7cqw Arial;
+      position: absolute;
+      top: 0.65cqw;
+      right: 1.1cqw;
+    }
+    .apps .picked b {
+      background: #111925;
+      color: white;
+    }
+    .apps .picked i {
+      color: white;
+    }
+    .rad {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0.12em 0.03em 0;
+    }
+    .barred {
+      display: inline-flex;
+      align-items: center;
+      border-top: 0.09em solid;
+      min-width: 0.6em;
+      padding: 0 0.07em;
+    }
+    .rad svg {
+      width: 0.68em;
+      min-height: 1.08em;
+      height: auto;
+      align-self: stretch;
+      margin-right: -0.045em;
+    }
+    #lcd .math {
+      display: inline-flex;
+      align-items: center;
+      white-space: pre;
+      font: 600 5cqw/1.1 monospace;
+    }
+    #lcd .line:has(.rad) {
+      height: 7.3cqw;
+    }
+    #lcd .math sup {
+      font-size: 0.66em;
+      align-self: start;
+    }
+    #options {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    #options button {
+      font-size: 13px;
+      padding: 7px 11px;
+    }
+    #editors {
+      font-size: 13px;
+      margin: 0 0 10px;
+    }
+    #editors input {
+      width: 58px;
+      font: inherit;
+      border-radius: 5px;
+      border: 1px solid #cedbd6;
+      padding: 5px;
+    }
+    #case.large {
+      width: min(540px, 51vw);
+    }
+    body:has(.large) main {
+      gap: 3vw;
+    }
+    @media (max-width: 720px) {
+      #case.large {
+        width: min(96vw, 450px);
+      }
+      #options {
+        margin-bottom: 5px;
+      }
+      #case {
+        margin-bottom: 10px;
+      }
+      nav button {
+        font-size: 12px;
+      }
+    }
+    #case button[data-k='×10'] {
+      font: bold 4.7cqw Arial;
+    }
+    #case button[data-k='x'] {
+      font: italic bold 5.7cqw Georgia;
+    }
+    #lcd .answerline {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 1.5cqw;
+    }
+    #lcd .apps svg {
+      height: 7.4cqw;
+      width: 11cqw;
+      display: block;
+      margin: auto;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      fill: none;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .apps b {
+      height: 8cqw;
+      line-height: 8cqw;
+    }
+    .apps i {
+      top: 0.75cqw;
+      right: 1.35cqw;
+      font-size: 2.35cqw;
+    }
+    #case button[data-k='SHIFT'] svg {
+      fill: #194842;
+      stroke: none;
+    }
+    #case button[data-k='FORMAT'] span {
+      font-size: 2.65cqw;
+      line-height: 1;
+    }
+    #case button[data-k='FORMAT'] span:before,
+    #case button[data-k='FORMAT'] span:after {
+      display: block;
+      content: '⤻';
+      font-size: 3.9cqw;
+    }
+    #case button[data-k='FORMAT'] span:after {
+      transform: rotate(180deg);
+    }
+    #lcd.homeLCD {
+      background: white;
+    }
+    .frac {
+      display: inline-grid;
+      grid-template-rows: auto auto;
+      align-items: stretch;
+      text-align: center;
+      vertical-align: middle;
+      margin: 0 0.13em;
+      line-height: 1.12;
+      font-size: 0.94em;
+    }
+    .frac > span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.05em;
+      min-height: 1.16em;
+      padding: 0 0.13em;
+    }
+    .frac > span:first-child {
+      border-bottom: 0.09em solid currentColor;
+    }
+    .frac > span:empty:after {
+      content: '';
+      width: 0.49em;
+      height: 0.75em;
+      border: 1px solid currentColor;
+    }
+    .frac .cursor {
+      height: 1em;
+    }
+    .frac .frac {
+      font-size: 0.75em;
+    }
+    #lcd .line:has(.frac) {
+      height: auto;
+      min-height: 12.4cqw;
+      padding: 0.5cqw 1cqw;
+    }
+    #lcd .math:has(.frac .frac) {
+      font-size: 3.7cqw;
+    }
+    #lcd .line:has(.frac) > .math {
+      flex-shrink: 0;
+    }
+    #lcd .entrybox {
+      overflow: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    #lcd .entrybox > .math {
+      padding: 1cqw 1.6cqw;
+    }
+    #lcd:has(.frac) .answerline {
+      padding-top: 0.7cqw;
+    }
+    #lcd:has(.frac) .graphinputs {
+      max-height: 31.5cqw;
+      overflow: auto;
+      scrollbar-width: none;
+    }
+    #lcd.binMode {
+      background: #fff;
+      color: #101013;
+      border-radius: 0;
+    }
+    .binLCD {
+      position: absolute;
+      inset: 0;
+      background: white;
+      font: bold 4.88cqw/5.19cqw monospace;
+      letter-spacing: 0.33cqw;
+    }
+
+    .binLCD .bf {
+      bottom: 0;
+      background-position: 47.25% 30.04%;
+    }
+
+    .binLCD.results .bf {
+      background-position: 29.75% 27.19%;
+    }
+    .binLCD canvas {
+      position: absolute;
+      top: 10.5%;
+      height: 79%;
+    }
+    .btitle {
+      margin-top: 4.9cqw;
+      color: #181bb2;
+    }
+    .br {
+      height: 5.17cqw;
+      display: grid;
+      grid-template-columns: 35cqw 3.6cqw 1fr 3cqw;
+      white-space: pre;
+      align-items: center;
+      padding: 0 0.6cqw;
+    }
+    .br i {
+      display: inline-block;
+      width: 6cqw;
+      height: 3.8cqw;
+      border: 1px solid currentColor;
+      border-radius: 0.6cqw;
+      vertical-align: middle;
+    }
+    .br strong {
+      font: 5cqw/1 Arial;
+    }
+    .chosen {
+      background: black;
+      color: white;
+    }
+    .scrollbar {
+      position: absolute;
+      right: 0.2cqw;
+      width: 0.6cqw;
+      height: 61%;
+      background: #222;
+    }
+    #case button[data-k='7']:before {
+      font: italic bold 4.2cqw Georgia;
+      top: -2.4cqw;
+      right: 92%;
+    }
+    #case.shifted button[data-k='SHIFT'] {
+      box-shadow:
+        0 0 0 0.6cqw #8affe7,
+        0 0 3cqw #51f7d8;
+      filter: brightness(1.2);
+    }
+    #case.shifted.mathmode button.altkey:before,
+    #case.shifted button[data-k='AC']:before {
+      background: #7cffe4;
+      color: #0d3329;
+      z-index: 4;
+      padding: 0 0.3cqw;
+      border-radius: 0.6cqw;
+    }
+    #case.shifted #lcd:after {
+      content: 'S';
+      position: absolute;
+      top: 0.25cqw;
+      left: 5cqw;
+      color: #101a20;
+      background: #c1f1ed;
+      font: bold 3.5cqw/4cqw Arial;
+      padding: 0 0.55cqw;
+      border-radius: 0.4cqw;
+    }
+
+    .binLCD .bh,
+    .binLCD .bf {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 10.5%;
+      background: #09090a;
+      color: white;
+      display: flex;
+      align-items: center;
+      font: bold 3.45cqw Arial;
+      letter-spacing: 0;
+      padding: 0 1cqw;
+      justify-content: space-between;
+    }
+    .binLCD .bf {
+      bottom: 0;
+      font-size: 3.9cqw;
+    }
+    .binLCD .bf b {
+      width: 43%;
+      text-align: center;
+    }
+    .binLCD .bf .on {
+      background: white;
+      color: black;
+      border-radius: 1cqw;
+    }
+    html {
+      background: #111214;
+    }
+    body {
+      background: radial-gradient(ellipse at 35% 42%, #34383b, #141517 75%);
+      color: #f6f4ef;
+    }
+    aside > small,
+    details {
+      color: #b7c8c5;
+    }
+    article {
+      color: #172d33;
+      background: #f5f2e9;
+    }
+    aside button {
+      color: #172d33;
+      background: #f6f4ef;
+    }
+    #note {
+      color: #973d19;
+    }
+    body.paper {
+      background: transparent;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .paper main {
+      padding: 8px;
+      display: block;
+    }
+    .paper aside {
+      display: none;
+    }
+    .paper #case {
+      width: min(100%, max(155px, calc(49dvh - 10px)));
+      margin: 0 auto 10px;
+    }
+    @media (max-width: 720px) {
+      body:not(.paper) main {
+        flex-direction: column-reverse;
+      }
+      aside article {
+        color: #172d33;
+      }
+    }
+    #notice {
+      display: none;
+    }
+    .paper #notice:not(:empty) {
+      display: block;
+      font: 13px system-ui;
+      color: white;
+      text-align: center;
+    }
+  </style>
+  <main>
+    <section id="case" aria-label="Calculator"><div id="lcd" aria-live="polite"></div></section>
+    <div id="notice" role="status"></div>
+    <aside>
+      <small>fx-CG100　 /　 Guided practice</small>
+      <h1>Calculator practice</h1>
+      <nav>
+        <button>A · Vertex</button><button>B · Solve</button><button>C · Slope</button
+        ><button>Free use</button>
+      </nav>
+      <div id="options">
+        <button id="rootlesson">√ Practise roots</button><button id="numbers">Change numbers</button
+        ><button id="size">Enlarge</button>
+      </div>
+      <form id="editors" hidden>
+        <div id="fields"></div>
+        <button>Start practice</button>
+      </form>
+      <article>
+        <small id="title"></small>
+        <div id="equation"></div>
+        <small id="step"></small>
+        <div class="rail"><div id="bar"></div></div>
+        <div id="prompt" aria-live="polite"></div>
+        <div id="why"></div>
+        <div id="note"></div>
+        <div id="extras"></div>
+        <div id="actions">
+          <button id="demo">Show next press</button><button id="restart">Restart</button
+          ><button id="free">Practise freely</button>
+        </div>
+        <div id="history"></div>
+      </article>
+      <details>
+        <summary>Controls and limitations</summary>
+        <p>
+          Use the keys on the calculator or your keyboard. Enter confirms, Escape goes back and Home returns
+          to the menu. The arrow to the right of ▲ switches tabs. Use the central arrows to navigate lists.
+          CATALOG → Numeric Calc → Absolute Value inserts an absolute value.
+        </p>
+        <p>
+          This independent trainer covers common Graph&Table operations, basic calculations in radians and
+          binomial probabilities. Its menus are shortened. The app icons are simplified. The guided paths use
+          a subset of the menus. On a keyboard, F inserts a fraction, R inserts a square root, S toggles SHIFT
+          and P enters π. For SHIFT then ^, enter the base, move right past the comma and enter the argument.
+          Distribution supports Binomial with variable data. Numerical results depend on the window and
+          sampling, so check exact answers algebraically. Changing lesson resets the functions.
+        </p>
+      </details>
+    </aside>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      lcd = $('lcd'),
+      face = $('case'),
+      buttons = {},
+      nav = [...document.querySelectorAll('nav button')];
+    face.insertAdjacentHTML(
+      'afterbegin',
+      '<span class="logo">CASIO</span><span class="model">fx-CG100</span><span class="wiz">CLASSWIZ</span>',
+    );
+    const glyphs = {
+      SHIFT: 'M3 11L12 2L21 11H16V22H8V11Z',
+      HOME: 'M3 11L12 3L21 11V21H3Z',
+      Prev: 'M4 5V19M20 12H8M14 6L8 12L14 18',
+      Next: 'M20 5V19M4 12H16M10 6L16 12L10 18',
+      '↑': 'M5 16L12 7L19 16',
+      '↓': 'M5 8L12 17L19 8',
+      '←': 'M16 5L7 12L16 19',
+      '→': 'M8 5L17 12L8 19',
+      PageUp: 'M4 12L12 4L20 12M4 20L12 12L20 20',
+      PageDown: 'M4 4L12 12L20 4M4 12L12 20L20 12',
+      Settings: 'M3 5H21M3 12H21M3 19H21M8 3V7M16 10V14M10 17V21',
+      Back: 'M9 6L4 11L9 16M4 11H15A5 5 0 0 1 15 21H10',
+      CATALOG: 'M2 5L12 8L22 5V19L12 22L2 19ZM12 8V22',
+      DEL: 'M2 12L9 5H22V19H9ZM11 9L17 15M17 9L11 15',
+      Fraction: 'M8 3H16V8H8ZM4 12H20M8 16H16V21H8Z',
+      '√': 'M2 13L5 11L8 19L12 5H22M14 10H20V17H14Z',
+    };
+    const caps = {
+      SHIFT: '⬆',
+      TOOLS: '•••',
+      Variable: '→▣',
+      x: '𝑥',
+      exp: '𝑒▪',
+      '^': '◼▫',
+      '×10': '×10ˣ',
+      FORMAT: '<span>FORMAT</span>',
+    };
+    const greens = [
+      '→',
+      'a⁄b',
+      '³√',
+      'logₐ',
+      'log',
+      'ln',
+      ':',
+      'sin⁻¹',
+      'cos⁻¹',
+      'tan⁻¹',
+      '=',
+      ' ',
+      'π',
+      '∠',
+      'i',
+      'INS',
+      'OFF',
+      '[',
+      ']',
+      '',
+      'θ',
+      '° ′ ″',
+      '!',
+      '',
+      '',
+      '',
+      '(−)',
+      '⎕',
+      '▣',
+      '⌗',
+      '⟳',
+      '≈',
+    ];
+    const tops = {
+      HOME: 'HOME',
+      Settings: 'SETTINGS',
+      SHIFT: 'SHIFT',
+      ALPHA: 'Ⓐ-LOCK',
+      Variable: 'VARIABLE',
+      CATALOG: 'CATALOG',
+      TOOLS: 'TOOLS',
+    };
+    function key(k, x, y, d, name = k) {
+      let j = Object.keys(buttons).length,
+        el = document.createElement('button');
+      el.dataset.k = k;
+      el.className =
+        (d === 37 ? 'sm ' : '') + (j < 12 || k === '↓' ? 'dark ' : '') + (tops[k] ? 'label' : '');
+      el.title = name;
+      el.setAttribute('aria-label', name);
+      el.style.cssText =
+        'left:' +
+        (100 * (x - 7 - d / 2)) / 348 +
+        '%;top:' +
+        (100 * (y - 7 - d / 2)) / 705 +
+        '%;width:' +
+        (100 * d) / 348 +
+        '%;aspect-ratio:1';
+      el.innerHTML = glyphs[k]
+        ? '<svg viewBox="0 0 24 24"><path d="' + glyphs[k] + '"/></svg>'
+        : caps[k] || k;
+      if (['7', 'sin', 'cos', 'tan', '√', '^', 'x²', 'exp', '−', 'AC', 'EXE', 'DEL', '4', '5'].includes(k))
+        el.classList.add('altkey');
+      el.dataset.green = tops[k] || greens[j - 18] || '';
+      el.dataset.orange =
+        j === 48
+          ? 'Ans'
+          : j >= 18 && j < 46
+            ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[j - 18 - (j > 33 ? 2 : 0)] || ''
+            : '';
+      if (['DEL', 'AC'].includes(k)) el.dataset.orange = '';
+      el.onclick = () => press(k);
+      face.append(el);
+      buttons[k] = el;
+    }
+    function homeScreen() {
+      const labels = [
+        'Calculate',
+        'Statistics',
+        'Distribution',
+        'Spreadsheet',
+        'Graph&Table',
+        'Dyna Graph',
+        'Conic Graphs',
+        '3D Graph',
+        'Recursion',
+        'Equation',
+        'Num Ineq',
+        'Python',
+      ];
+      const icons = [
+        '<path d="M7 4l6 6m0-6-6 6m0 7h7m-3.5-3.5v7M20 7h8"/><path stroke="#ffa849" d="M20 17h8"/><path d="M24 4h.2M24 10h.2"/>',
+        '<circle cx="10" cy="10" r="8" fill="#a4e2fc"/><path fill="currentColor" d="M10 2v8l-6 6A8 8 0 0 1 10 2ZM15 17h3v5h-3zM21 13h3v9h-3zM27 9h3v13h-3z"/><path d="M11 22H34"/>',
+        '<path d="M1 21C10 21 10 3 18 3S26 21 35 21M18 1v21M1 21h34"/><path fill="#f9a263" stroke="none" d="M4 20Q9 19 12 10V20Z"/>',
+        '<path fill="#d1e7fa" d="M4 4h28v17H4Z"/><path d="M4 8h28M4 12h28M4 16h28M10 4v17M21 4v17"/><path fill="#142c70" d="M11 9h9v3h-9z"/>',
+        '<path d="M1 16L34 6M8 19V4M2 15Q9 -2 15 13T28 5"/><path fill="#fff" d="M18 13h17v10H18z"/><path d="M18 16h17M18 20h17M24 16v7"/>',
+        '<path d="M1 19H35M18 2v21M2 5Q18 34 34 5"/><path stroke="#de7248" d="M10 3Q18 36 26 3"/>',
+        '<path fill="#aedafa" d="M4 17L18 2L32 17Q18 27 4 17Z"/><path fill="#3156b0" d="M18 2L15 14L26 20Z"/><ellipse cx="19" cy="12" rx="9" ry="3" transform="rotate(-27 19 12)"/>',
+        '<circle fill="#b7d8fd" cx="18" cy="12" r="10"/><ellipse fill="#f19d61" cx="18" cy="14" rx="15" ry="3.5"/>',
+        '<text x="18" y="10">uₙ =</text><text x="18" y="22" fill="#ce682a">Aₙ+B</text>',
+        '<text x="18" y="11">ax²+bx</text><text x="18" y="22">+c=0</text>',
+        '<text x="18" y="16"><tspan fill="#d96e2a">a</tspan>＜x＜<tspan fill="#d96e2a">b</tspan></text>',
+        '<path fill="currentColor" stroke="none" d="M12 2Q18 0 24 2V9Q24 12 21 12H15Q11 12 11 16H7Q4 12 7 7H18V6H12ZM25 8H29Q32 14 29 18H18V19H24V22Q18 24 12 22V16Q12 13 15 13H21Q25 13 25 8Z"/><path stroke="white" d="M15 4h.1M21 21h.1"/>',
+      ];
+      return (
+        '<svg viewBox="0 0 290 162" role="img" aria-label="Home. ' +
+        labels[home] +
+        ' selected" style="width:100%;height:100%;display:block;font-family:Arial,sans-serif"><rect width="290" height="162" fill="#fff"/><path fill="#08080b" d="M0 0H290V17H0Z"/><text x="145" y="13" fill="white" font-size="12" font-weight="bold" text-anchor="middle">HOME</text><path fill="white" d="M4 4h8v10H4ZM6 2h4v2H6Z"/><rect x="286" y="19" width="2" height="62" fill="#0c0c11"/>' +
+        labels
+          .map((label, i) => {
+            const active = home === i,
+              fg = active ? 'white' : '#102e76';
+            return (
+              '<g transform="translate(' +
+              (3 + (i % 4) * 70) +
+              ' ' +
+              (20 + 48 * Math.floor(i / 4)) +
+              ')"><rect x="2" width="62" height="28" rx="4" fill="' +
+              (active ? '#08080a' : 'white') +
+              '"/><g transform="translate(15 2)" stroke="' +
+              fg +
+              '" color="' +
+              fg +
+              '" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" font-size="11" font-weight="bold" text-anchor="middle">' +
+              icons[i].replaceAll('<text ', '<text stroke="none" fill="currentColor" ') +
+              '</g><rect x="52" y="1" width="10.5" height="10.5" rx="4" fill="' +
+              (active ? 'white' : 'black') +
+              '"/><text x="57.25" y="9.6" text-anchor="middle" font-weight="bold" font-size="10" fill="' +
+              (active ? 'black' : 'white') +
+              '">' +
+              '123456789ABC'[i] +
+              '</text><text x="33" y="40.3" text-anchor="middle" textLength="' +
+              Math.min(68, label.length * 6.15) +
+              '" lengthAdjust="spacingAndGlyphs" font-size="13" font-weight="600">' +
+              label +
+              '</text></g>'
+            );
+          })
+          .join('') +
+        '</svg>'
+      );
+    }
+    let rational = '',
+      decimal = false;
+    function fracInfo(s, at) {
+      let stack = [],
+        all = [];
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === '«') stack.push({ a: i });
+        if (s[i] === '¦' && stack.length) stack.at(-1).b = i;
+        if (s[i] === '»' && stack.length) all.push({ ...stack.pop(), c: i });
+      }
+      return all.find((f) => f.a < at && at <= f.c);
+    }
+    function fracKey(z, s) {
+      let f = fracInfo(s, p);
+      function put(v, pos) {
+        if (mode === 'calc') {
+          calc = v;
+          ans = '';
+        } else eq[r] = v;
+        p = pos;
+        return true;
+      }
+      if (z === 'Fraction') {
+        if (s.length > 116) return true;
+        let m = s.slice(0, p).match(/(?:[0-9.]+|π|x)$/),
+          a = m ? m[0] : '';
+        return put(s.slice(0, p - a.length) + '«' + a + '¦»' + s.slice(p), p + (a ? 2 : 1));
+      }
+      if (!f && z === 'DEL' && s[p - 1] === '»') return put(s, p - 1);
+      if (!f) return false;
+      if (z === '↓' && p <= f.b) return put(s, f.c);
+      if (z === '↑' && p > f.b) return put(s, f.b);
+      if (z === 'DEL' && (p === f.a + 1 || p === f.b + 1)) {
+        if (p === f.b + 1 && f.b > f.a + 1) return put(s, f.b);
+        return put(s.slice(0, f.a) + s.slice(f.a + 1, f.b) + s.slice(f.b + 1, f.c) + s.slice(f.c + 1), f.a);
+      }
+      return false;
+    }
+    function asFrac(x) {
+      if (!Number.isFinite(x) || Number.isInteger(x) || Math.abs(x) > 1e8) return '';
+      for (let d = 2; d <= 10000; d++) {
+        let a = Math.round(Math.abs(x) * d);
+        if (a && Math.abs(a / d - Math.abs(x)) < 1e-13) return (x < 0 ? '−' : '') + '«' + a + '¦' + d + '»';
+      }
+      return '';
+    }
+    let tail = 0,
+      binSel = 0,
+      shade = 0,
+      binX = 10,
+      plotField = 0,
+      binMenu = '',
+      binChoice = 0;
+    const tails = ['(X≤)', '(≤X≤)', '(X≥)', '(X=)'],
+      inks = ['#0809ec', '#db1934', '#15824c', '#101010'];
+    function binRows() {
+      return [
+        ['Tail', tails[tail]],
+        [' Data', 'Variable'],
+        ...(tail === 1
+          ? [
+              [' Lower', bin[0], 0],
+              [' Upper', bin[1], 1],
+            ]
+          : [[' x', binX, 4]]),
+        [' Numtrial', bin[2], 2],
+        [' p', bin[3], 3],
+        [' Color', ''],
+      ];
+    }
+    function binBounds() {
+      return tail === 1 ? bin.slice(0, 2) : [tail === 0 ? 0 : binX, tail === 2 ? bin[2] : binX];
+    }
+    function binHTML(results) {
+      let rows = binRows(),
+        top = Math.max(0, binSel - 5);
+      let body = results
+        ? '<canvas width="1160" height="512"></canvas>'
+        : '<div class="btitle">Binomial</div>' +
+          rows
+            .slice(top, top + 6)
+            .map(([name, v], i) => {
+              let index = top + i,
+                lit = index === binSel,
+                arrow = index < 2 || index === rows.length - 1;
+              return (
+                '<div class="br ' +
+                (lit ? 'chosen' : '') +
+                '"><span>' +
+                name +
+                '</span><b>:</b><span>' +
+                (index === 0 ? tailPic(tail) : '') +
+                (name === ' Color'
+                  ? '<i style="background:' + inks[shade] + '"></i>'
+                  : lit && typing
+                    ? typing
+                    : v) +
+                '</span>' +
+                (arrow ? '<strong>›</strong>' : '') +
+                '</div>'
+              );
+            })
+            .join('') +
+          (rows.length > 6 ? '<div class="scrollbar" style="top:' + (top ? 25 : 21) + '%"></div>' : '');
+      let panel = binMenu
+        ? menu(
+            binMenu,
+            binMenu === 'Tail'
+              ? tails.map((s, i) => tailPic(i) + s)
+              : binMenu === 'Color'
+                ? ['Blue', 'Red', 'Green', 'Black']
+                : ['Variable', 'List'],
+            binChoice,
+          )
+        : '';
+      return (
+        '<div class="binLCD ' +
+        (results ? 'results' : '') +
+        '"><div class="bh">' +
+        (results ? '▣　[TOOLS][OK]: Edit/View Value' : '▣　　 Rad Norm1　　 ▤') +
+        '</div>' +
+        body +
+        '<div class="bf">⇤<b class="' +
+        (results ? '' : 'on') +
+        '">Setup</b><b class="' +
+        (results ? 'on' : '') +
+        '">Results</b>⇥</div>' +
+        panel +
+        '</div>'
+      );
+    }
+    function tailPic(i) {
+      return (
+        '<svg width="30" height="15" viewBox="0 0 32 16" style="width:9cqw;height:4cqw;vertical-align:middle"><defs><clipPath id="bell' +
+        i +
+        '"><path d="M1 14C10 14 10 2 16 2S22 14 31 14Z"/></clipPath></defs><rect clip-path="url(#bell' +
+        i +
+        ')" x="' +
+        [0, 11, 20, 15][i] +
+        '" width="' +
+        [12, 10, 12, 2][i] +
+        '" height="16" fill="currentColor"/><path d="M1 14C10 14 10 2 16 2S22 14 31 14ZM1 15H31" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>'
+      );
+    }
+    function binAction(z, ok, delta) {
+      if (binMenu) {
+        let len = binMenu === 'Data' ? 2 : 4;
+        if (z === 'Back') {
+          binMenu = '';
+          return;
+        }
+        binChoice = (binChoice + delta + 12) % len;
+        if (/^[1-4]$/.test(z) && +z <= len) {
+          binChoice = +z - 1;
+          ok = true;
+        }
+        if (ok || z === '→') {
+          if (binMenu === 'Tail') tail = binChoice;
+          if (binMenu === 'Color') shade = binChoice;
+          if (binMenu === 'Data' && binChoice === 1)
+            note('This version calculates one set of values at a time.');
+          binMenu = '';
+        }
+        return;
+      }
+      if (mode === 'binplot') {
+        if (z === 'Back' || z === 'Prev') {
+          mode = 'bin';
+          return;
+        }
+        if (tail === 1 && ['←', '→'].includes(z)) {
+          plotField = 1 - plotField;
+          return;
+        }
+        if (!ok && z !== 'TOOLS' && !/^[0-9.]$/.test(z)) return;
+        mode = 'bin';
+        binSel = 2 + plotField;
+        if (ok || z === 'TOOLS') return;
+      }
+      let rows = binRows(),
+        [name, v, id] = rows[binSel];
+      if (id !== undefined && /^[0-9.]$/.test(z)) {
+        if (typing.length < 11) typing += z;
+        return;
+      }
+      if (z === 'DEL' || z === 'AC') {
+        typing = z === 'AC' ? '' : typing.slice(0, -1);
+        return;
+      }
+      if (z === 'Back' && typing) {
+        typing = '';
+        return;
+      }
+      if (z === 'Back') {
+        mode = 'home';
+        return;
+      }
+      if (typing) {
+        let val = Number(typing);
+        if (!Number.isFinite(val) || val < 0 || (id === 3 ? val > 1 : !Number.isInteger(val) || val > 1000))
+          return note('Check the value. Use whole counts up to 1000 and a probability from 0 to 1.');
+        if (id === 4) binX = val;
+        else bin[id] = val;
+        typing = '';
+      }
+      if (z === 'Next') {
+        let [l, u] = binBounds();
+        if (l > u || u > bin[2] || bin[2] < 1) return note('Check that 0 ≤ lower ≤ upper ≤ n and n ≥ 1.');
+        mode = 'binplot';
+        plotField = 0;
+        return;
+      }
+      if ((ok || z === '→') && id === undefined) {
+        binMenu = name.trim();
+        binChoice = binMenu === 'Tail' ? tail : binMenu === 'Color' ? shade : 0;
+        return;
+      }
+      binSel = Math.min(rows.length - 1, Math.max(0, binSel + (ok ? 1 : delta)));
+    }
+    function binDraw(c, seg) {
+      let [l, u] = binBounds(),
+        [, , N, P] = bin,
+        pr = [1];
+      for (let j = 1; j <= N; j++)
+        for (let z = j; z >= 0; z--) pr[z] = (pr[z] || 0) * (1 - P) + (pr[z - 1] || 0) * P;
+      let prob = pr.slice(l, u + 1).reduce((a, b) => a + b, 0),
+        digits = Number(prob.toPrecision(10)).toString();
+      let expr = tail === 1 ? l + '≤X≤' + u : tail === 0 ? 'X≤' + u : tail === 2 ? l + '≤X' : 'X=' + l;
+      let left = tail === 1 ? 'P(    ' + l + '≤X≤     ' + u + ')' : 'P(   ' + expr + '   )';
+      c.font = 'bold 14px monospace';
+      let val = '= ' + digits;
+      if (c.measureText(left + val).width > 335) left = 'P( ' + expr + ' )';
+      let fs = 14;
+      while (c.measureText(left + val).width > 285 && fs > 7) {
+        fs -= 0.25;
+        c.font = 'bold ' + fs + 'px monospace';
+      }
+      c.fillStyle = '#07070a';
+      c.fillText(left + val, 1, 13);
+      let marked = String(tail === 1 ? [l, u][plotField] : binX),
+        where = plotField || tail === 0 || tail === 3 ? left.lastIndexOf(marked) : left.indexOf(marked);
+      let x = c.measureText(left.slice(0, where)).width + 1;
+      let pad = c.measureText(left.slice(0, where).trimEnd()).width + 1;
+      c.fillRect(pad, 0, x - pad + c.measureText(marked).width + 0.6, 15);
+      c.fillStyle = 'white';
+      c.fillText(marked, x, 13);
+      c.fillStyle = '#111';
+      c.font = 'bold 12px monospace';
+      c.fillText('Numtrial=' + N + '     p=' + P, 1, 30);
+      c.lineWidth = 0.65;
+      let step = 231 / N,
+        max = Math.max(...pr),
+        scale = 77 / max;
+      for (let j = 1; j < 290; j += 28.8) seg(j, 37, j, 126, '#49d9cd');
+      let unit = 10 ** Math.floor(Math.log10(max));
+      if (max / unit > 5) unit *= 2;
+      for (let q = unit; q < max * 1.1; q += unit) {
+        let y = 126 - q * scale;
+        seg(0, y, 290, y, '#49d9cd');
+        c.font = '9px Arial';
+        c.fillText(String(+q.toPrecision(2)), 12, y + 3);
+      }
+      for (let j = 0; j <= N; j++) {
+        c.fillStyle = j >= l && j <= u ? inks[shade] : '#35353d';
+        c.fillRect(30 + j * step, 126, Math.min(2.6, step * 0.8), -pr[j] * scale);
+      }
+      seg(30, 37, 30, 127, 'black');
+      seg(0, 126, 290, 126, 'black');
+      c.font = 'italic 11px Arial';
+      c.fillText('x', 280, 122);
+      lcd.querySelector('canvas').setAttribute('aria-label', 'P(' + expr + ') = ' + digits);
+    }
+    function maths(s, at = -1) {
+      let out = '',
+        depth = 0,
+        close = [];
+      for (let j = 0; j <= s.length; j++) {
+        if (j === at) out += pin;
+        if (s[j] === '«') {
+          out += '<span class="frac"><span>';
+          continue;
+        }
+        if (s[j] === '¦') {
+          out += '</span><span>';
+          continue;
+        }
+        if (s[j] === '»') {
+          out += '</span></span>';
+          continue;
+        }
+        if (['asin(', 'acos(', 'atan('].includes(s.slice(j, j + 5))) {
+          out += s.slice(j + 1, j + 4) + '⁻¹(';
+          close.push(false);
+          j += 4;
+          continue;
+        }
+        if (s.startsWith('sqrt(', j) || s.startsWith('cbrt(', j)) {
+          if (s.startsWith('cbrt(', j)) out += '<sup>3</sup>';
+          out +=
+            '<span class="rad"><svg viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M0 14L3 12L6 21L13 1H14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span class="barred">';
+          close.push(true);
+          depth++;
+          j += 4;
+          continue;
+        }
+        if (j === s.length) break;
+        if (s[j] === '(') close.push(false);
+        if (s[j] === ')' && close.pop()) {
+          out += '</span></span>';
+          depth--;
+          continue;
+        }
+        if (s.slice(j, j + 2) === '^2' && at !== j + 1 && !/\d/.test(s[j + 2])) {
+          out += '<sup>2</sup>';
+          j++;
+          continue;
+        }
+        out += s[j];
+      }
+      return out + '</span></span>'.repeat(depth);
+    }
+    function entry(s) {
+      return maths(s, p);
+    }
+    function row(keys, xs, y, d) {
+      keys.split(' ').forEach((s, i) => key(s, xs[i], y, d));
+    }
+    let topX = [36, 94, 152, 210, 269, 326];
+    row('ON HOME Prev ↑ Next PageUp', topX, 275, 37);
+    row('Settings Back ← OK → PageDown', topX, 323, 37);
+    row('SHIFT ALPHA Variable ↓ CATALOG TOOLS', topX, 373, 37);
+    row('x Fraction √ ^ x² exp', topX, 415, 37);
+    row(', sin cos tan ( )', topX, 457, 37);
+    ['7 8 9 DEL AC', '4 5 6 × ÷', '1 2 3 + −', '0 . ×10 FORMAT EXE'].forEach((s, i) =>
+      row(s, [39, 110, 181, 252, 323], 504 + i * 52.5, 45),
+    );
+    const fmt = (x) => (Number.isFinite(x) ? String(+x.toFixed(8)) : 'Math ERROR');
+    function compile(raw) {
+      let s = raw
+          .replaceAll('«', '((')
+          .replaceAll('¦', ')/(')
+          .replaceAll('»', '))')
+          .replaceAll('π', 'pi')
+          .replaceAll('[', '(')
+          .replaceAll(']', ')')
+          .replace(/\s/g, '')
+          .replaceAll('×', '*')
+          .replaceAll('÷', '/')
+          .replaceAll('−', '-')
+          .toLowerCase(),
+        i = 0;
+      function atom() {
+        for (let t of [
+          'asin',
+          'acos',
+          'atan',
+          'cbrt',
+          'ln',
+          'sin',
+          'cos',
+          'tan',
+          'sqrt',
+          'exp',
+          'log',
+          'abs',
+        ])
+          if (s.startsWith(t + '(', i)) {
+            i += t.length;
+            if (t === 'log') {
+              i++;
+              let base = sum();
+              if (s[i] === ',') {
+                i++;
+                let arg = sum();
+                if (s[i++] !== ')') throw 0;
+                return (x) => (base(x) > 0 && base(x) !== 1 ? Math.log(arg(x)) / Math.log(base(x)) : NaN);
+              }
+              if (s[i++] !== ')') throw 0;
+              return (x) => Math.log10(base(x));
+            }
+            let g = atom();
+            return (x) => Math[t === 'ln' ? 'log' : t === 'log' ? 'log10' : t](g(x));
+          }
+        if (s.startsWith('pi', i)) {
+          i += 2;
+          return () => Math.PI;
+        }
+        let a = s[i++];
+        if (a === 'x') return (x) => x;
+        if (a === '(' || a === '|') {
+          let f = sum();
+          if (s[i++] !== (a === '(' ? ')' : '|')) throw 0;
+          return a === '(' ? f : (x) => Math.abs(f(x));
+        }
+        let m = s.slice(i - 1).match(/^(?:\d+\.?\d*|\.\d+)/);
+        if (!m) throw 0;
+        i += m[0].length - 1;
+        return () => Number(m[0]);
+      }
+      function power() {
+        if (s[i] === '-') {
+          i++;
+          let f = power();
+          return (x) => -f(x);
+        }
+        let f = atom();
+        if (s[i] !== '^') return f;
+        i++;
+        let g = power();
+        return (x) => f(x) ** g(x);
+      }
+      function mul() {
+        let f = power();
+        while (
+          i < s.length &&
+          ('*/(xsctelpa'.includes(s[i]) ||
+            (s[i] === '|' && /[0-9x)]/.test(s[i - 1]) && s.slice(0, i).split('|').length % 2 === 1))
+        ) {
+          let op = s[i],
+            a = f;
+          if ('*/'.includes(op)) i++;
+          let b = power();
+          f = op === '/' ? (x) => a(x) / b(x) : (x) => a(x) * b(x);
+        }
+        return f;
+      }
+      function sum() {
+        let f = mul();
+        while (s[i] === '+' || s[i] === '-') {
+          let op = s[i++],
+            a = f,
+            b = mul();
+          f = op === '+' ? (x) => a(x) + b(x) : (x) => a(x) - b(x);
+        }
+        return f;
+      }
+      let f = sum();
+      if (i !== s.length) throw 0;
+      return f;
+    }
+    let lesson,
+      guide,
+      n,
+      seq,
+      log,
+      mode,
+      home,
+      eq,
+      r,
+      p,
+      shift,
+      alpha,
+      win,
+      sel,
+      typing,
+      fn,
+      points,
+      pt,
+      feature,
+      prev,
+      calc,
+      ans,
+      bin,
+      k,
+      tableStart,
+      stack;
+    const status = () =>
+      '<div class="status">▣　　　 ' + (alpha ? 'A　' : '') + 'Rad　Norm1　　 ▤　 Real</div>';
+    const foot = (a = 'Function', b = 'Graph', right = false) =>
+      '<footer>⇤<b class="' +
+      (!right ? 'active' : '') +
+      '">' +
+      a +
+      '</b><b class="' +
+      (right ? 'active' : '') +
+      '">' +
+      b +
+      '</b>⇥</footer>';
+    const line = (s, on = false) => '<div class="line ' + (on ? 'black' : '') + '">' + s + '</div>';
+    const pin = '<span class="cursor"></span>';
+
+    const titles = [
+      'Find the vertex P',
+      'Solve for x',
+      'Find two distinct intersections',
+      'Independent practice',
+    ];
+    const formula = [
+      'y = 5|x − 2| + 4',
+      '5|x − 2| + 4 = 30 − 6x',
+      'y = 5|x − 2| + 4\ny = kx + 2',
+      'Graph & Table',
+    ];
+    const paths = [
+      '↓ OK 5 × CATALOG ↓ ↓ ↓ OK OK x − 2 → + 4 EXE',
+      '↓ OK ↓ 3 0 − 6 x EXE',
+      '↓ OK ↓ 3 x + 2 EXE',
+      '',
+    ];
+    let params = [5, 2, 4],
+      rootArgs = [9, 4];
+    function digits(x) {
+      return String(x).split('').join(' ');
+    }
+    function start(i, free = false) {
+      $('editors').hidden = true;
+      $('rootlesson').classList.toggle('on', i === 4);
+      let [a, b, c] = params,
+        [u, v] = rootArgs;
+      $('numbers').hidden = ![0, 4].includes(i);
+      titles[4] = 'Leave the square root';
+      formula[4] = '√' + u + ' + ' + v;
+      formula[0] = 'y = ' + a + '|x − ' + b + '| + ' + c;
+      paths[0] =
+        '↓ OK ' + digits(a) + ' × CATALOG ↓ ↓ ↓ OK OK x − ' + digits(b) + ' → + ' + digits(c) + ' EXE';
+
+      lesson = i;
+      guide = i !== 3 && !free;
+      n = 0;
+      log = [];
+      mode = 'home';
+      home = 0;
+      eq = [i === 1 || i === 2 ? '5|x−2|+4' : '', ''];
+      r = p = sel = 0;
+      shift = alpha = false;
+      win = i === 3 ? [-6.3, 6.3, 1, -3.1, 3.1, 1] : [-2, 8, 1, -5, 35, 5];
+      calc = '';
+      ans = '';
+      k = 3;
+      tail = binSel = shade = 0;
+      binX = 10;
+      binMenu = '';
+      bin = [4, 7, 40, 0.2];
+      typing = '';
+      points = [];
+      stack = [];
+      tableStart = 0;
+      if (i === 0) win = [-2, b + 6, 1, -5, c + a * (b + 4) + 4, 5];
+      seq =
+        i === 4
+          ? ('OK √ ' + digits(u) + ' → + ' + digits(v) + ' EXE').split(' ')
+          : (paths[i] + ' Next EXE TOOLS OK ↓ ↓ ' + (i ? '↓ ' : '') + 'OK').trim().split(' ');
+      $('extras').innerHTML = '';
+      $('note').textContent = '';
+      nav.forEach((b, j) => b.classList.toggle('on', j === i));
+      $('title').textContent = titles[i];
+      $('equation').textContent = formula[i];
+      render();
+    }
+    function guideText() {
+      const next = seq[n],
+        done = n >= seq.length;
+      for (let [key, el] of Object.entries(buttons))
+        el.classList.toggle('lit', guide && !done && key === next);
+      $('step').textContent = guide
+        ? done
+          ? 'Result'
+          : 'Key ' + (n + 1) + ' of ' + seq.length
+        : 'Free practice';
+      $('bar').style.width = (guide ? (n / seq.length) * 100 : 0) + '%';
+      $('history').textContent = log.length ? 'Keys　' + log.slice(-12).join('  ') : '';
+      $('demo').hidden = $('free').hidden = !guide || done;
+      $('restart').textContent = guide ? 'Restart' : 'Reset';
+      if (!guide) {
+        $('equation').textContent =
+          mode === 'home'
+            ? 'Choose an app'
+            : mode.startsWith('bin')
+              ? 'Binomial'
+              : mode === 'calc'
+                ? 'Calculate'
+                : 'Graph & Table';
+        $('prompt').textContent =
+          {
+            home: 'Select an app with the arrows and OK.',
+            edit: 'Enter a function, then press EXE.',
+            window: 'Press EXE to draw or edit the limits.',
+            graph: 'Use TOOLS to analyse the graph.',
+            answer: 'Use ◀ or ▶ to see other solutions.',
+            calc: 'Enter a calculation, then press EXE.',
+            bin: binMenu
+              ? 'Choose with ▲ or ▼ and press OK.'
+              : 'Select Tail with OK, then choose the probability.',
+            binplot: 'Press ⇤ to return to Setup.',
+            table: 'Use ▲ and ▼ to scroll through x values.',
+            off: 'Press ON to resume.',
+          }[mode] || 'Use ▲ and ▼, then OK.';
+        $('why').textContent =
+          mode === 'home'
+            ? 'Choose 1 for Calculate, 3 for Binomial or 5 for Graph&Table.'
+            : mode === 'edit'
+              ? '⇥ opens View Window. CATALOG → Numeric Calc → Absolute Value inserts | |.'
+              : 'Use the curved back arrow to return.';
+        return;
+      }
+      if (lesson === 4) {
+        let [u, v] = rootArgs;
+        $('prompt').textContent = done ? '√' + u + ' + ' + v + ' = ' + ans : 'Press ' + next;
+        $('why').textContent = done
+          ? 'Only ' +
+            u +
+            ' is under the bar. Compare this with √(' +
+            u +
+            ' + ' +
+            v +
+            '), which gives ' +
+            fmt(Math.sqrt(u + v)) +
+            '.'
+          : mode === 'home'
+            ? 'Open Calculate.'
+            : next === '√'
+              ? 'Insert the radical using the key below VARIABLE.'
+              : next === '→'
+                ? 'Leave the radical before adding ' + v + '.'
+                : next === 'EXE'
+                  ? 'Calculate the result.'
+                  : n < 2 + String(u).length
+                    ? 'Enter the number under the bar.'
+                    : 'The plus sign belongs outside the bar.';
+        return;
+      }
+      if (done && lesson === 0) {
+        let [a, b, c] = params;
+        $('prompt').textContent = 'P = (' + b + ', ' + c + ')';
+        $('why').textContent =
+          'At x = ' + b + ' the modulus is zero, so y = ' + a + ' × 0 + ' + c + ' = ' + c + '.';
+        return;
+      }
+      if (done) {
+        $('prompt').textContent = ['P = (2, 4)', 'x = 3.272727… = 36/11', 'Try k = 1, 3 and 5.'][lesson];
+        $('why').textContent = [
+          'The V turns where x − 2 = 0. Substitute x = 2 and you get y = 4.',
+          'The crossing is right of x = 2. Write 30 − 6x = 5(x − 2) + 4, giving 11x = 36.',
+          'At x = 2 the line must clear the vertex, so 2k + 2 > 4. Its slope must stay below 5. Hence 1 < k < 5.',
+        ][lesson];
+        return;
+      }
+      const names = { '↓': '▼', '→': '▶', Next: '⇥  (right tab)', Back: '↶' };
+      $('prompt').textContent = 'Press ' + (names[next] || next);
+      $('why').textContent =
+        mode === 'home'
+          ? home === 0
+            ? 'Move down one row from Calculate to Graph&Table.'
+            : 'Open Graph&Table. ' + (lesson ? 'Y1 is already filled in.' : '')
+          : mode === 'catalog'
+            ? 'Choose Numeric Calc. The practice menus are shortened.'
+            : mode === 'numeric'
+              ? 'Choose Absolute Value to insert both modulus bars.'
+              : mode === 'window'
+                ? 'Draw is selected. The limits are set for this question.'
+                : mode === 'tools'
+                  ? 'Open Graph Solve.'
+                  : mode === 'solve'
+                    ? 'Choose ' +
+                      (lesson
+                        ? 'Intersection to find where the graphs meet.'
+                        : 'Minimum Value to find the tip of the V.')
+                    : {
+                        Next: 'The tab key just to the right of ▲ opens the graph.',
+                        CATALOG: 'Open the catalogue with the book key.',
+                        '→': 'Move the cursor outside the bars before adding ' + params[2] + '.',
+                        EXE: 'Save the function.',
+                        TOOLS: 'Open the graph tools using the three dots.',
+                        '↓': 'Move down to Y2.',
+                      }[next] ||
+                      'Enter ' + (lesson ? 'the straight line in Y2.' : 'the V-shaped function in Y1.');
+    }
+    function menu(title, a, select = sel) {
+      let first = Math.max(0, select - 4);
+      return (
+        '<div class="pop"><center>' +
+        title +
+        '</center>' +
+        a
+          .slice(first, first + 5)
+          .map((v, i) => line('❶❷❸❹❺❻❼❽❾'[i + first] + ' ' + v, i + first === select))
+          .join('') +
+        '</div>'
+      );
+    }
+    const features = ['Root', 'Maximum Value', 'Minimum Value', 'Intersection'];
+    function editor() {
+      return (
+        status() +
+        line('Type:  y= <em>│ Viewing Setup　 〉</em>') +
+        '<div class="graphinputs">' +
+        eq
+          .map((s, i) =>
+            line(
+              (s
+                ? '<span class="ck" style="background:' + (i ? '#be2026' : '#1515ce') + '">✓</span>'
+                : '　 ') +
+                '<span class="math">𝒚' +
+                (i + 1) +
+                (s ? '=' : ':') +
+                (r === i ? entry(s) : maths(s)) +
+                '</span>',
+              r === i,
+            ),
+          )
+          .join('') +
+        line('<span class="pill">Draw Graph</span>', r === 2) +
+        line('<span class="pill">Display Table</span>', r === 3) +
+        '</div>' +
+        foot()
+      );
+    }
+    function render() {
+      let h = '',
+        plot = false;
+      face.classList.toggle('shifted', !!shift);
+      face.classList.toggle('mathmode', ['edit', 'calc'].includes(mode));
+      buttons.SHIFT.setAttribute('aria-pressed', String(!!shift));
+      lcd.className = mode === 'home' ? 'homeLCD' : mode.startsWith('bin') ? 'binMode' : 'live';
+      switch (mode) {
+        case 'home':
+          h = homeScreen();
+          break;
+        case 'off':
+          h = '<div style="height:100%;background:#303336"></div>';
+          break;
+        case 'edit':
+          h = editor();
+          break;
+        case 'calc':
+          h =
+            status() +
+            '<div class="entrybox"><div class="math">' +
+            (ans ? maths(calc) : entry(calc)) +
+            '</div></div><div class="math answerline">' +
+            (ans && rational && !decimal ? maths(rational) : ans) +
+            '</div>' +
+            foot('Calculation', 'Vector');
+          break;
+        case 'window':
+          h =
+            editor() +
+            menu('View Window', [
+              '<em class="pill">Draw</em>',
+              'Pre-set Windows <em>〉</em>',
+              ...['𝑥 Minimum', '𝑥 Maximum', '𝑥 Scale', '𝑦 Minimum', '𝑦 Maximum', '𝑦 Scale'].map(
+                (v, i) => v + '<em>' + (i + 2 === sel && typing ? typing : win[i]) + '</em>',
+              ),
+            ]);
+          break;
+        case 'catalog':
+        case 'numeric':
+          h =
+            (prev === 'calc' ? status() : editor()) +
+            (mode === 'catalog'
+              ? menu('Catalog', [
+                  'History (Pin) <em>〉</em>',
+                  'Function Analysis <em>〉</em>',
+                  'Probability <em>〉</em>',
+                  'Numeric Calc <em>〉</em>',
+                  'Matrix <em>〉</em>',
+                ])
+              : menu('Numeric Calc', ['Absolute Value', 'Square Root', 'Natural Log']));
+          break;
+        case 'table':
+          h = status() + line('𝑥　　　　 𝒚1　　　 𝒚2', true);
+          for (let j = tableStart; j < tableStart + 5; j++)
+            h += line([j, ...fn.map((f) => (f ? fmt(f(j)) : ''))].map((v) => String(v).padEnd(8)).join(' '));
+          h += foot('Function', 'Table', true);
+          break;
+        case 'bin':
+          h = binHTML(false);
+          break;
+        case 'binplot':
+          plot = true;
+          h = binHTML(true);
+          break;
+        default:
+          plot = true;
+          h =
+            status() +
+            '<canvas width="1160" height="512"></canvas>' +
+            (mode === 'binplot' ? foot('Setup', 'Results', true) : foot('Function', 'Graph', true));
+          if (mode === 'tools')
+            h += menu('Tools', ['Graph Solve <em>〉</em>', 'View Window', 'Display Table']);
+          if (mode === 'solve') h += menu('Graph Solve', features);
+          if (mode === 'answer')
+            h +=
+              '<div class="read">' +
+              (points.length
+                ? 'X=' + fmt(points[pt]) + '　Y=' + fmt(fn[0](points[pt]))
+                : 'No point found in view') +
+              '</div>';
+      }
+      lcd.innerHTML = h;
+      if (plot) draw();
+      guideText();
+      if (mode === 'bin' && !guide)
+        $('why').textContent =
+          'Use ▼ to reach Color. Press ⇥ for Results. The second tail lets you set both bounds.';
+      if (mode === 'binplot') $('why').textContent = lcd.querySelector('canvas').getAttribute('aria-label');
+      if (shift) {
+        $('prompt').textContent = 'SHIFT is on';
+        $('why').textContent = ['edit', 'calc'].includes(mode)
+          ? '7 inserts π. Use the green labels for other functions. SHIFT again cancels.'
+          : 'Press AC to switch off. For π open Calculate first, then press SHIFT and 7.';
+      }
+      if (lcd.querySelector('.graphinputs .black')) {
+        let el = lcd.querySelector('.graphinputs .black');
+        el.parentElement.scrollTop = Math.max(
+          0,
+          el.offsetTop + el.offsetHeight - el.parentElement.offsetTop - el.parentElement.clientHeight,
+        );
+      }
+      if (!guide && ['calc', 'edit'].includes(mode) && !shift) {
+        let str = mode === 'calc' ? calc : eq[r] || '',
+          fr = fracInfo(str, p);
+        if (mode === 'calc' && ans && rational)
+          $('why').textContent = 'Press FORMAT to switch between the fraction and its decimal.';
+        else if (fr)
+          $('why').textContent =
+            p <= fr.b
+              ? 'Enter the numerator, then press ▼ for the denominator.'
+              : 'Enter the denominator, then press ▶ to leave the fraction.';
+      }
+      let cursor = lcd.querySelector('.cursor');
+      if (cursor) {
+        let parent = cursor.closest('.line,.entrybox') || lcd;
+        parent.scrollLeft = Math.max(
+          0,
+          cursor.getBoundingClientRect().right - parent.getBoundingClientRect().right + 13,
+        );
+      }
+    }
+    function compileBoth() {
+      try {
+        fn = [compile(eq[0]), eq[1] ? compile(eq[1]) : null];
+        return true;
+      } catch {
+        mode = 'edit';
+        note('Check the equation and brackets in Y1 and Y2.');
+        return false;
+      }
+    }
+    function draw() {
+      let c = lcd.querySelector('canvas').getContext('2d');
+      c.scale(4, 4);
+      if (mode === 'answer') c.scale(1, 0.83);
+      let [a, b, s, d, e, t] = win,
+        X = (x) => ((x - a) * 290) / (b - a),
+        Y = (y) => ((e - y) * 128) / (e - d);
+      function seg(x, y, u, v, col) {
+        c.strokeStyle = col;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.lineTo(u, v);
+        c.stroke();
+      }
+      if (mode === 'binplot') return binDraw(c, seg);
+      c.lineWidth = 0.5;
+      for (let i = Math.ceil(a / s), j = 0; i <= b / s && j < 120; i++, j++)
+        seg(X(i * s), 0, X(i * s), 128, '#cce4e6');
+      for (let i = Math.ceil(d / t), j = 0; i <= e / t && j < 120; i++, j++)
+        seg(0, Y(i * t), 290, Y(i * t), '#cce4e6');
+      seg(X(0), 0, X(0), 128, 'black');
+      seg(0, Y(0), 290, Y(0), 'black');
+      fn.forEach((f, j) => {
+        if (!f) return;
+        c.strokeStyle = j ? '#d61f38' : '#1517cf';
+        c.lineWidth = 1.65;
+        c.beginPath();
+        let last;
+        for (let u = 0; u <= 580; u++) {
+          let v = Y(f(a + ((b - a) * u) / 580));
+          if (Number.isFinite(v)) {
+            if (Math.abs(v - last) < 122) c.lineTo(u / 2, v);
+            else c.moveTo(u / 2, v);
+          }
+          last = v;
+        }
+        c.stroke();
+      });
+      if (mode === 'answer' && points.length) {
+        let x = points[pt],
+          u = X(x),
+          v = Y(fn[0](x));
+        c.lineWidth = 1.5;
+        seg(u - 5, v, u + 5, v, 'black');
+        seg(u, v - 5, u, v + 5, 'black');
+        c.font = 'bold 12px monospace';
+        c.fillText(features[feature] + '  ' + (pt + 1) + '/' + points.length, 4, 13);
+      }
+    }
+    function solve(t) {
+      feature = features.indexOf(t);
+      if (feature === 3 && !fn[1]) {
+        note('Enter both functions first.');
+        return;
+      }
+      mode = 'answer';
+      points = [];
+      pt = 0;
+      const [a, b, , d, e] = win,
+        f = (x) => fn[0](x) - (t === 'Intersection' ? fn[1](x) : 0),
+        root = t === 'Intersection' || t === 'Root',
+        score = (x) => (root ? Math.abs(f(x)) : t === 'Maximum Value' ? -f(x) : f(x)),
+        step = (b - a) / 3000;
+      for (let i = 0; i <= 3000; i++) {
+        let x = a + step * i,
+          v = score(x);
+        if (!Number.isFinite(v)) continue;
+        if (root && v < 1e-10 && (!Number.isFinite(f(x - step)) || !Number.isFinite(f(x + step)))) {
+          if (fn[0](x) >= d && fn[0](x) <= e) points.push(x);
+          continue;
+        }
+        if (!(v <= score(x - step) && v <= score(x + step) && (v < score(x - step) || v < score(x + step))))
+          continue;
+        let l = x - step,
+          r = x + step;
+        for (let j = 0; j < 75; j++) {
+          let p = (2 * l + r) / 3,
+            z = (l + 2 * r) / 3;
+          if (score(p) < score(z)) r = z;
+          else l = p;
+        }
+        x = (l + r) / 2;
+        let y = fn[0](x);
+        if (
+          x >= a - 1e-8 &&
+          x <= b + 1e-8 &&
+          y >= d - 1e-8 &&
+          y <= e + 1e-8 &&
+          (!root || score(x) < 1e-7) &&
+          (!points.length || x - points.at(-1) > step / 2)
+        )
+          points.push(x);
+      }
+    }
+    function note(s) {
+      $('note').textContent = s;
+      $('notice').textContent = s;
+    }
+    function insert(v, back = 0) {
+      let s = mode === 'calc' ? calc : eq[r];
+      if (s.length > 120) return note('Expression too long.');
+      s = s.slice(0, p) + v + s.slice(p);
+      p += v.length - back;
+      if (mode === 'calc') calc = s;
+      else eq[r] = s;
+    }
+    function act(z) {
+      let ok = z === 'OK' || z === 'EXE',
+        delta = z === '↑' ? -1 : z === '↓' ? 1 : z === 'PageDown' ? 5 : z === 'PageUp' ? -5 : 0;
+      if (mode === 'off' && z !== 'ON') return;
+      if (z === 'ON' || z === 'HOME') {
+        mode = 'home';
+        home = 0;
+        shift = alpha = false;
+        return;
+      }
+      if (z === 'SHIFT') {
+        alpha = false;
+        shift = !shift;
+        return;
+      }
+      if (z === 'ALPHA') {
+        shift = false;
+        alpha = !alpha;
+        return;
+      }
+      let sh = shift;
+      shift = false;
+      if (sh && z !== 'AC' && mode !== 'calc' && mode !== 'edit') {
+        note('Open Calculate or Graph&Table to use the shifted maths keys.');
+        return;
+      }
+      if (sh && z === 'AC') {
+        mode = 'off';
+        return;
+      }
+      if (mode === 'bin' || mode === 'binplot') return binAction(z, ok, delta);
+      if (z === 'Back') {
+        mode =
+          {
+            edit: 'home',
+            calc: 'home',
+            window: 'edit',
+            graph: 'edit',
+            answer: 'graph',
+            tools: 'graph',
+            solve: 'tools',
+            catalog: prev,
+            numeric: 'catalog',
+            table: 'edit',
+            bin: 'home',
+            binplot: 'bin',
+          }[mode] || 'home';
+        sel = 0;
+        typing = '';
+        return;
+      }
+      if (mode === 'home') {
+        if (delta || z === '←' || z === '→')
+          home = (home + (delta ? delta * 4 : z === '←' ? -1 : 1) + 120) % 12;
+        if (/^[1-9]$/.test(z)) {
+          home = +z - 1;
+          ok = true;
+        }
+        if (ok) {
+          if (home === 4) {
+            mode = 'edit';
+            r = 0;
+            p = eq[0].length;
+          } else if (home === 0) {
+            mode = 'calc';
+            p = calc.length;
+          } else if (home === 2) {
+            mode = 'bin';
+            binSel = 0;
+            binMenu = '';
+            typing = '';
+          } else note('This app is outside this lesson. Choose 1, 3 or 5.');
+        }
+        return;
+      }
+      if (mode === 'window') {
+        let isWin = true,
+          arr = win,
+          j = sel - 2;
+        if (j >= 0 && /^[0-9.−]$/.test(z)) {
+          typing += z === '−' ? '-' : z;
+          return;
+        }
+        if (z === 'DEL' || z === 'AC') {
+          typing = z === 'AC' ? '' : typing.slice(0, -1);
+          return;
+        }
+        if (typing) {
+          if (!Number.isFinite(+typing)) return note('Enter a number.');
+          arr[j] = +typing;
+          typing = '';
+        }
+        if (isWin && ((ok && sel === 0) || z === 'Next')) {
+          if (win[0] >= win[1] || win[3] >= win[4] || win[2] <= 0 || win[5] <= 0)
+            return note('Check the limits and scales.');
+          if (compileBoth()) mode = 'graph';
+          return;
+        }
+        if (isWin && sel === 1 && ok) {
+          win = [-6.3, 6.3, 1, -3.1, 3.1, 1];
+          sel = 0;
+          return;
+        }
+        sel = Math.min(isWin ? 7 : 3, Math.max(0, sel + (ok ? 1 : delta)));
+        return;
+      }
+      if (['catalog', 'numeric', 'tools', 'solve'].includes(mode)) {
+        let len = { catalog: 5, numeric: 3, tools: 3, solve: 4 }[mode];
+        sel = (sel + delta + len * 3) % len;
+        if (/^[1-4]$/.test(z) && +z <= len) {
+          sel = +z - 1;
+          ok = true;
+        }
+        if (ok || z === '→') {
+          let i = sel;
+          sel = 0;
+          if (mode === 'tools') {
+            if (i === 0) mode = 'solve';
+            if (i === 1) mode = 'window';
+            if (i === 2) mode = 'table';
+          } else if (mode === 'solve') solve(features[i]);
+          else if (mode === 'catalog') {
+            if (i === 3) mode = 'numeric';
+            else note('This practice menu supports Numeric Calc. Select 4.');
+          } else {
+            mode = prev;
+            insert(['||', 'sqrt()', 'log()'][i], 1);
+          }
+        }
+        return;
+      }
+      if (mode === 'table') {
+        tableStart += delta;
+        if (z === 'Prev') mode = 'edit';
+        return;
+      }
+      if (mode === 'graph' || mode === 'answer') {
+        if (z === 'TOOLS') {
+          mode = 'tools';
+          sel = 0;
+        } else if (z === 'Prev') mode = 'edit';
+        else if (mode === 'answer' && points.length && ['←', '→'].includes(z))
+          pt = (pt + (z === '←' ? -1 : 1) + points.length) % points.length;
+        else if (z === '+' || z === '−') {
+          let ratio = z === '+' ? 0.7 : 1.5;
+          for (let i of [0, 1, 3, 4]) win[i] *= ratio;
+          mode = 'graph';
+        }
+        return;
+      }
+      if (
+        ((mode === 'edit' && r < 2) || mode === 'calc') &&
+        ['↑', '↓', 'DEL'].includes(z) &&
+        fracKey(z, mode === 'calc' ? calc : eq[r])
+      )
+        return;
+      if (mode === 'edit') {
+        if (z === 'Next' || (ok && r === 2)) {
+          mode = 'window';
+          sel = 0;
+          typing = '';
+          return;
+        }
+        if (ok && r === 3) {
+          if (compileBoth()) mode = 'table';
+          return;
+        }
+        if (delta || ok) {
+          r = Math.max(0, Math.min(3, r + (ok ? 1 : delta)));
+          p = eq[r]?.length || 0;
+          return;
+        }
+        if (r > 1) return;
+      }
+      let s = mode === 'calc' ? calc : eq[r];
+      if (mode === 'calc' && z === 'FORMAT' && ans && rational) {
+        decimal = !decimal;
+        return;
+      }
+      if (ok && mode === 'calc') {
+        rational = '';
+        decimal = sh;
+        try {
+          let value = compile(calc)(0);
+          if (calc.includes('«')) rational = asFrac(value);
+          ans = Number(value.toPrecision(10)).toString();
+          if (!Number.isFinite(+ans)) ans = 'Math ERROR';
+          if (Math.abs(+ans) < 1e-15 && calc.includes('π')) ans = '0';
+          p = calc.length;
+        } catch {
+          ans = 'Syntax ERROR';
+        }
+        return;
+      }
+      if (mode === 'calc' && ans && z !== '←' && z !== '→' && z !== 'DEL') {
+        calc =
+          !sh && ['+', '−', '×', '÷', '^', 'x²'].includes(z) && !ans.includes('ERROR') ? rational || ans : '';
+        p = calc.length;
+        ans = '';
+      }
+      if (z === 'CATALOG') {
+        prev = mode;
+        mode = 'catalog';
+        sel = 0;
+        return;
+      }
+      if (mode === 'calc') ans = '';
+      if (z === '←' || z === '→') {
+        let jump = 1;
+        for (let tok of [
+          'sqrt(',
+          'cbrt(',
+          'asin(',
+          'acos(',
+          'atan(',
+          'sin(',
+          'cos(',
+          'tan(',
+          'log(',
+          'exp(',
+          'ln(',
+        ])
+          if (z === '←' ? s.slice(0, p).endsWith(tok) : s.startsWith(tok, p)) jump = tok.length;
+        p = Math.min(s.length, Math.max(0, p + (z === '←' ? -jump : jump)));
+        return;
+      }
+      if (z === 'DEL' && /^(sqrt|cbrt|asin|acos|atan)\($/.test(s.slice(Math.max(0, p - 5), p))) {
+        let depth = 1,
+          j = p;
+        while (j < s.length && depth) {
+          if (s[j] === '(') depth++;
+          if (s[j] === ')') depth--;
+          j++;
+        }
+        s = s.slice(0, p - 5) + s.slice(p, depth ? j : j - 1) + s.slice(j);
+        p -= 5;
+        if (mode === 'calc') calc = s;
+        else eq[r] = s;
+        return;
+      }
+      if (z === 'DEL' && s.slice(0, p).endsWith(')') && s.slice(0, p).includes('sqrt(')) {
+        p--;
+        return;
+      }
+      if (z === ')' && s[p] === ')') {
+        p++;
+        return;
+      }
+      if (z === 'AC' || z === 'DEL') {
+        if (z === 'AC') {
+          s = '';
+          p = 0;
+          ans = '';
+        } else if (p) {
+          s = s.slice(0, p - 1) + s.slice(p);
+          p--;
+        }
+        if (mode === 'calc') calc = s;
+        else eq[r] = s;
+        return;
+      }
+
+      if (sh && z === '^') return insert('log(,)', 2);
+      if (sh && z === '7') return insert('π');
+      if (sh && z === 'DEL') {
+        note('Insert mode is already active.');
+        return;
+      }
+      if (sh && z === '4') return insert('[');
+      if (sh && z === '5') return insert(']');
+      if (sh && ['sin', 'cos', 'tan', '√', '^', 'x²', 'exp'].includes(z))
+        return insert(
+          { sin: 'asin', cos: 'acos', tan: 'atan', '√': 'cbrt', '^': 'log', 'x²': 'log', exp: 'ln' }[z] +
+            '()',
+          1,
+        );
+      if (sh && z !== '−') {
+        note('This second function is not available in this practice screen.');
+        return;
+      }
+      if (sh && z === '−') return insert('−');
+      if (['sin', 'cos', 'tan', 'exp', '√'].includes(z)) return insert((z === '√' ? 'sqrt' : z) + '()', 1);
+      if (/^[0-9.x+−×÷^()|]$/.test(z)) return insert(z);
+      if (z === 'x²') return insert('^2');
+      if (z === 'Fraction') return fracKey(z, mode === 'calc' ? calc : eq[r]);
+      if (z === '×10') return insert('×10^');
+      note('This key has no function in this practice screen.');
+    }
+    function press(z) {
+      note('');
+      if (guide && n < seq.length && z === 'Fraction') {
+        guide = false;
+        if (!['calc', 'edit'].includes(mode)) (act('ON'), act('1'));
+      }
+      if (guide && n < seq.length && z === 'SHIFT') {
+        guide = false;
+        note('Switched to free practice. Restart the lesson using its tab.');
+      }
+      if (guide && n < seq.length && z !== seq[n]) {
+        note('Try the gold key. Your place is saved.');
+        return;
+      }
+      if (guide && lesson === 2 && n === seq.length && ['←', '→'].includes(z)) {
+        act(z);
+        render();
+        return;
+      }
+      if (guide && n === seq.length) {
+        guide = false;
+        $('extras').innerHTML = '';
+      }
+      if (buttons[z]) {
+        buttons[z].classList.add('hit');
+        setTimeout(() => buttons[z].classList.remove('hit'), 125);
+      }
+      act(z);
+      log.push(z === 'Next' ? '⇥' : z);
+      if (guide) n++;
+      render();
+      if (guide && n === seq.length && lesson === 2) {
+        $('extras').innerHTML =
+          '<label>k = <b id="kval">3</b><input aria-label="Slope" type="range" min="0" max="6" step=".5" value="3" id="slope"></label><div id="count"></div>';
+        $('slope').oninput = () => {
+          k = +$('slope').value;
+          $('kval').textContent = k;
+          eq[1] = k + 'x+2';
+          win =
+            k === 4.5 ? [-2, 20, 2, -5, 95, 10] : k === 4 ? [-2, 10, 1, -5, 50, 5] : [-2, 8, 1, -5, 35, 5];
+          compileBoth();
+          solve('Intersection');
+          render();
+          $('count').textContent =
+            points.length + ' crossing' + (points.length === 1 ? '' : 's') + ' in view';
+        };
+        $('slope').oninput();
+      }
+    }
+    $('rootlesson').onclick = () => start(4);
+    $('size').onclick = () => {
+      $('size').textContent = face.classList.toggle('large') ? 'Standard size' : 'Enlarge';
+    };
+    $('numbers').onclick = () => {
+      let f = $('editors');
+      f.hidden = !f.hidden;
+      if (!f.hidden)
+        $('fields').innerHTML = (lesson === 4 ? rootArgs : params)
+          .map(
+            (v, j) =>
+              '<label>' +
+              (lesson === 4 ? ['√', ' + '] : ['', ' |x − ', '| + '])[j] +
+              '<input type="number" aria-label="Value ' +
+              (j + 1) +
+              '" min="' +
+              (lesson === 0 && !j ? 1 : 0) +
+              '" max="' +
+              (lesson === 0 ? 99 : 99999) +
+              '" step="1" required value="' +
+              v +
+              '"></label>',
+          )
+          .join('');
+    };
+    $('editors').onsubmit = (e) => {
+      e.preventDefault();
+      let vals = [...$('fields').querySelectorAll('input')].map((el) => +el.value);
+      if (lesson === 4) rootArgs = vals;
+      else params = vals;
+      start(lesson);
+    };
+    nav.forEach((b, i) => (b.onclick = () => start(i)));
+    $('demo').onclick = () => press(seq[n]);
+    $('restart').onclick = () => start(lesson, !guide);
+    $('free').onclick = () => {
+      guide = false;
+      note('');
+      render();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (
+        (e.key === 'Shift' && e.repeat) ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        e.target.tagName === 'INPUT'
+      )
+        return;
+      let z =
+        {
+          ArrowUp: '↑',
+          ArrowDown: '↓',
+          ArrowLeft: '←',
+          ArrowRight: '→',
+          Enter: guide && seq[n] === 'OK' ? 'OK' : 'EXE',
+          Backspace: 'DEL',
+          Delete: 'AC',
+          Escape: 'Back',
+          Home: 'HOME',
+          '*': '×',
+          '/': '÷',
+          '-': '−',
+          PageDown: 'Next',
+          PageUp: 'Prev',
+          X: 'x',
+          f: 'Fraction',
+          r: '√',
+          p: 'π',
+          s: 'SHIFT',
+        }[e.key] || e.key;
+      if (z === 'π' && (mode === 'calc' || mode === 'edit')) {
+        e.preventDefault();
+        if (!shift) press('SHIFT');
+        press('7');
+        return;
+      }
+      if (buttons[z] || z === '|') {
+        e.preventDefault();
+        press(z);
+      }
+    });
+    // Keep the paper view independent of the tutor, without a second offline URL.
+    const paperView = location.hash === '#paper';
+    document.body.classList.toggle('paper', paperView);
+    start(paperView ? 3 : 0);
+    if (paperView) press('1');
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape' && window.parent !== window) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          window.parent.postMessage('arete:close-calculator', location.origin);
+        }
+      },
+      true,
+    );
+  </script>
+</html>

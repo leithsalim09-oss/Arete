@@ -140,7 +140,7 @@ const initials=()=>person()?person().split(/\s+/).slice(0,2).map(n=>n[0]).join('
 function header(home){
 return `<header class="mast"><a href="#/" class="mark" aria-label="Areté home">${seal} Areté</a>
 ${home?'':'<a href="#/" class="return">← &nbsp; Workspace</a>'}
-<div class="utility">${A.sync?.dotHtml()||""}${clock.until?'<a href="#/focus" data-face>'+fmt(remain())+'</a>':''}<button id="find" data-act="findPage" aria-label="Search destinations">${loupe}<span>Search</span><kbd>/</kbd></button><a href="#/settings" aria-label="Settings" class="owner" title="Settings">${e(initials())}</a></div></header>`
+<div class="utility">${home ? A.calculatorButton?.() || '' : ''}${A.sync?.dotHtml()||""}${clock.until?'<a href="#/focus" data-face>'+fmt(remain())+'</a>':''}<button id="find" data-act="findPage" aria-label="Search destinations">${loupe}<span>Search</span><kbd>/</kbd></button><a href="#/settings" aria-label="Settings" class="owner" title="Settings">${e(initials())}</a></div></header>`
 }
 function tile(i,seq,tiles){
  const [title,caption,href,hint]=tiles[i]

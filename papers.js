@@ -334,7 +334,7 @@
   };
   A.paperQ = qBlock; // Ranked laps and the stewards use the same layout (quali2.js A.qBody, ranked.js)
   const noPaper = '<section class="panel"><h2 class="label">No paper running</h2><a class="btn" href="#/papers">Back to Topic papers</a></section>';
-  const timerBar = (p) => `<section class="ppr-bar"><span class="mono muted" style="font-size:12px">${p.phase === 'mark' ? 'MARKING' : 'TIME LEFT'}</span><span class="timer" id="pp-clock" style="font-size:24px">--</span><span class="mono muted" style="font-size:12px;margin-left:auto">${plural(p.marks, 'MARK').toUpperCase()}</span></section>`;
+  const timerBar = (p) => `<section class="ppr-bar"><span class="mono muted" style="font-size:12px">${p.phase === 'mark' ? 'MARKING' : 'TIME LEFT'}</span><span class="timer" id="pp-clock" style="font-size:24px">--</span>${A.calculatorButton?.('paper') || ''}<span class="mono muted" style="font-size:12px;margin-left:auto">${plural(p.marks, 'MARK').toUpperCase()}</span></section>`;
   const tickClock = (p) => {
     const el = document.getElementById('pp-clock'); if (!el) return;
     const used = (p.end || Date.now()) - p.start, left = p.limit - used;
