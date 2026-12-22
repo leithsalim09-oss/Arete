@@ -158,13 +158,13 @@ Society: political interference in elections
 Measure: firewalls and anti-malware
 Measure: regular updates and patches
 Measure: strong passwords, two-factor authentication and staff training",Scheme,cs c2 essay security twin-2021-c2-q12
-"Essay plan: as a computer security consultant, write a report describing the measures an online retailer should take to protect the security and integrity of its data. [10]<br><i>Recall the plan: tick each point you remembered.</i>","Introduction: the purpose of the report and the risks to the data
-User access management and access levels
-Passwords and two-factor authentication
-Encrypt orders and backups
+Essay plan: discuss the measures a hospital should take to keep its patient records secure and accurate. [10]<br><i>Recall the plan: tick each point you remembered.</i>,"Access levels by job role, so staff see only the records they need
+Unique logins with strong passwords and two-factor authentication
+Encrypt records when stored and when sent
 Firewalls and anti-malware
-Updates and patches
-Staff training and procedures
-Backup and recovery using the remote backup
-Validation and verification to keep data accurate
-Audit trails of who changed what and when",Scheme,cs c2 essay security twin-2025-c2-q12
+Install updates and patches promptly
+Train staff on phishing and patient confidentiality
+Regular off-site backups and a tested recovery plan
+Validation and verification when data is entered
+Audit trails of who viewed and changed each record
+Physical security: locked server rooms and screens locked when unattended",Scheme,cs c2 essay security

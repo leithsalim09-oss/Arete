@@ -160,9 +160,9 @@ Describe an advantage of a database in third normal form. [2],"No data is duplic
 So a change is made in one place only and there are no inconsistent copies",Scheme,cs c2 exam normalisation twin-2021-c2-q2
 "<i>A delivery firm stores ORDER (OrderID, OrderDate, CustomerID, CustomerName). The same customer's name appears in many orders.</i><br>Explain why this table is not in third normal form. [2]","CustomerName depends on CustomerID, not on the primary key OrderID
 So the customer's name is duplicated in every one of their orders",Scheme,cs c2 exam normalisation twin-2018-c2-q3
-"<i>A sports club stores each TEAM: a TeamID, a Captain and between 3 and 5 players, Player1 to Player5.</i><br>Write an SQL command that will create the TEAM table. [3]","CREATE TABLE TEAM with every field and a suitable type: TeamID CHAR(3), Captain and Player1 to Player5 VARCHAR(30)
-TeamID NOT NULL PRIMARY KEY
-NOT NULL on Captain, Player1, Player2 and Player3, but not on Player4 and Player5",Scheme,cs c2 exam sql create twin-2025-c2-q8
+"<i>A gym stores each MEMBER: a MemberID, a Name and a Phone number, which must always be given, and an EmergencyContact, which is optional.</i><br>Write an SQL command that will create the MEMBER table. [3]","CREATE TABLE MEMBER with every field and a suitable type: MemberID CHAR(5), Name VARCHAR(30), Phone CHAR(11), EmergencyContact VARCHAR(30)
+MemberID NOT NULL PRIMARY KEY
+NOT NULL on Name and Phone but not on EmergencyContact",Scheme,cs c2 exam sql create
 "In SQL, text and date values go in {{c1::single quotes}}. Numbers, Booleans and field names go {{c2::without quotes}}.",,Cloze,cs c2 method sql
 "Describe a data processing system that uses a master file and a transaction file to produce gas bills. [8]<br><i>2 inputs, 3 processes, 3 outputs.</i>","Input: meter readings
 Input: new and changed customer details
@@ -172,9 +172,9 @@ Process: calculate the units used and the cost
 Output: a new master file
 Output: the bills
 Output: an error log",Scheme,cs c2 exam file-org twin-2020-c2-q9
-Describe how a record is found in an indexed sequential file with a multi-level index. [3],"At the first index level, find the first key greater than the search key
-Follow the pointer of the key before it down to the next level, and repeat at each level
-Search the data block it points to for the record",Scheme,cs c2 exam file-org twin-2025-c2-q9
+"<i>A file holds keys 0000 to 9999. Its top index has the keys 0000, 2500, 5000 and 7500. Below 2500, a second index has the keys 2500, 3000, 3500, 4000 and 4500. Each key points to the block that starts with that key.</i><br>Describe how record 3720 is found. [3]","Top level: 5000 is the first key greater than 3720, so follow the pointer of 2500
+Second level: 4000 is the first key greater than 3720, so follow the pointer of 3500
+Search the data block that starts at 3500 for record 3720",Scheme,cs c2 exam file-org
 Describe how a new record is added to an indexed sequential file when its data block is full. [3],"The record is put in an overflow area
 A pointer from its home block links to it
 When the overflow area grows, the file is reorganised with new blocks and new index entries",Scheme,cs c2 exam file-org
