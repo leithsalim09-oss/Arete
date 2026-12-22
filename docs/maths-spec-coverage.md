@@ -99,6 +99,8 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.6.4 Exponential equations | 43 (43/0/0) | 6.5 solving a^x = b with logs, including linear powers | 4 new real shapes (33) | two-base equations with exact log answers (10) |
 | 1.9.0 Locating roots | 77 (71/6/0) | 9.1 sign change to locate roots; how sign-change methods fail (even roots, asymptotes) | none new; all 7 live in 1.5.6, 1.7.3, 1.7.4, 1.9.1, 1.9.2 | intervals, accuracy, intersections, claims, both failures (77) |
 | 1.5.7 Trig proofs | 67 (23/44/0) | 5.8 proofs involving trig functions and identities | none new; all 4 live in 1.5.6 | 23 identities proved, 44 prove-then-hence in multiple and shifted angles |
+| 1.4.5 Sequences in modelling | 58 (35/23/0) | 4.6 sequences and series in modelling: saving schemes, percentage growth, series from a formula or relation | none new; all 3 live in 1.4.4 | savings, salaries, loans, doses, bounces, formula outputs (58) |
+| 1.8.3 Limit of a sum | 55 (55/0/0) | 8.4 integration as the limit of a sum | 2 new real shapes (23); 2022 P1 Q4 lives in 1.6.3 | other functions, unknown limit, independent of a (32) |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -107,6 +109,5 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-Then the under-one-mark topics (1.4.5,
-1.8.3, 1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
+Then the under-one-mark topics (1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
 1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
