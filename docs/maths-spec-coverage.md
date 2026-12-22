@@ -49,6 +49,9 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.6.1 Exponential models | 55 (28/27/0) | 6.2 gradient of e^(kx), rate proportional to y | 11 real shapes | none |
 | 1.4.6 Binomial, rational n | 35 (20/15/0) | 4.1 rational n, validity, approximation, with partial fractions | 7 real shapes | none |
 | 1.5.8 Trig in context | 40 (20/20/0) | 5.9 waves, wheels, tides, sunlight | 6 real shapes + B family (Ferris wheel lives in 1.2.6) | none |
+| 1.10.4 Vector problems | 61 (39/17/5) | 10.5 vectors in geometry: parallel, collinear, ratios, shapes, angles | 9 real shapes (22 Dec) | none |
+| | | 10.5 fourth corner of a parallelogram (the spec's own example) | never asked | 8 spec fill: D, diagonal, angle ABC |
+| | | 10.5 vectors for forces | Paper 3 only | 8 spec fill: resultant parallel to a vector, magnitude, angle |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -56,7 +59,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.10.4 vectors in geometry (draft of 45 twins exists), 1.7.0 first principles and the second derivative, 1.3.2
+1.7.0 first principles and the second derivative, 1.3.2
 parametric equations, 1.5.5 addition formulae and R cos(θ ± α), 1.5.1 small angles, 1.2.8 transformations, 1.9.1
 iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
