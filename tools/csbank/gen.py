@@ -4,9 +4,9 @@ How the questions are made and checked: docs/cs-bank.md."""
 import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import t_sql, t_er, t_db_theory, t_datarep, t_hash
+import t_sql, t_er, t_db_theory, t_datarep, t_hash, t_net, t_os, t_sec, t_arch
 
-MODULES = [t_sql, t_er, t_db_theory, t_datarep, t_hash]
+MODULES = [t_sql, t_er, t_db_theory, t_datarep, t_hash, t_net, t_os, t_sec, t_arch]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-cs.js')
 

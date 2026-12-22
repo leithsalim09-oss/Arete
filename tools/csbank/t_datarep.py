@@ -72,7 +72,7 @@ def fp_stem(m, e, intro='In a certain computer system, real numbers are stored i
     return (intro % (m + e)) + '\n' + FMT[(m, e)]
 
 # values used on real papers (2017 to 2023 and the SAM): never reused, so a bank question is never a copy
-REAL = {F(x) for x in ('65.75', '37.625', '231.625', '139.6', '45.75', '26.25', '26.75', '22.75', '18.5', '21.25', '-152')}
+REAL = {F(x) for x in ('65.75', '37.625', '231.625', '139.6', '45.75', '26.25', '26.75', '22.75', '18.5', '21.25', '-152', '61.875')}
 
 # ---------- generators: each returns (part text, scheme rows, worked note) ----------
 def g_hexadd(rng):
