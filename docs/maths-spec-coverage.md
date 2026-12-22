@@ -73,6 +73,10 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.2.8 Transformations | 52 (52/0/0) | 2.8 y = af(x), f(x) + a, f(x + a), f(ax) on a point | 3 real shapes (22 Dec); 2019 P1 Q5, 2025 P1 Q1 in 1.2.7, 2021 Nov P2 Q11, 2025 P1 Q7 in 1.2.6 | none |
 | | | 2.8 sketching associated graphs | only inside 1.2.6 sketches | 8 spec fill: cubic with turning points, sketch f(x - a), kf(x) |
 | | | 2.8 combinations of transformations | point questions only | 16 spec fill: one map two ways, a sin bx + d, quadratics |
+| 1.9.1 Iteration | 49 (42/7/0) | 9.1 x_(n + 1) = g(x_n), cobweb and staircase diagrams | 1 new real shape (2018 P1 Q4); 6 more live in 1.7.3 and 1.7.4 | none |
+| | | 9.1 rearranging f(x) = 0 to x = g(x), iterating to a root | inside calculus questions only | 24 spec fill: polynomial and exp/ln rearrangements |
+| | | 9.1 when iteration fails | 2018 P1 Q4 (from a figure) | 7 spec fill: diverging rearrangement, explained by g'(α) |
+| | | 9.1 limit of an iteration | never asked on its own | 9 spec fill: exact limit from L = g(L) |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -80,8 +84,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.9.1
-iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
+1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
 1.8.3, 1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
