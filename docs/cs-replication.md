@@ -13,7 +13,12 @@ The aim is a twin: same command word, same structure, same mark split, same kind
 different context, data or algorithm. Never reuse a real question's exact context and data (the repo is public), but
 everything else should match.
 
-**Component 2 has its own guide:** `docs/cs-c2-replication.md` (built from five papers with their real mark
+Since 22 Dec 2026 it also draws on the real Component 1 mark schemes for June 2017, Oct 2021, June 2023 and June
+2024 (each paper file ends with a **Real mark scheme** section), the specimen paper (`papers/cs/sam-c1.md`), the
+specification, and eight examiner reports (`docs/cs-examiner-reports.md`, which gives facility figures and the June
+2026 question list). Read the examiner guide before teaching or marking.
+
+**Component 2 has its own guide:** `docs/cs-c2-replication.md` (built from eight papers with their real mark
 schemes). Leith's February 2027 mock is Component 2 (`docs/test-area.md`), so use that guide for mock practice.
 
 ---
@@ -182,20 +187,47 @@ Same B/A/A* scale and rating floors as Maths (`grades.js`: B 1550, A 1700, A* 19
   synoptic extended response (10 to 15).
 - Roughly 45 to 50 marks B, 25 to 35 A and 20 to 30 A* per paper (2024: 50 / 21 / 29).
 
-## 6. Mark schemes
+## 6. Mark schemes (real: June 2017, Oct 2021, June 2023, June 2024, plus the specimen)
 
-**We have no Component 1 mark schemes yet.** Until they arrive:
-- Describe/explain/identify: one mark per valid point, up to the bracket total; examples credited where asked.
-- Boolean simplification: marks for correct law applications step by step and the final answer.
-- Big O (5): counting the loops, the Big O class, the name of the class, the effect of growing n, overall
-  evaluation. Graph (3 to 4): labelled axes, correct shape, named class.
-- BNF: marks for each correct rule (top-level structure, each part, recursion, ranges).
-- Written algorithms (7 to 9): marks for features (initialise, loop bounds, comparison, swap or pointer movement,
-  recursion and base case, output), not for one exact answer.
-- Extended response: levels of response (bands), judged on breadth across the course, depth, and clear structure.
+Read the "Real mark scheme" section at the end of `2017.md`, `2021.md`, `2023.md`, `2024.md` and `sam-c1.md`. The
+conventions they share:
+- **Describe/explain/identify:** "Award 1 mark for each correct answer up to a maximum of N"; examples credited only
+  where asked; where an example is asked, "Example must match the error" (2017).
+- **Boolean simplification:** "Correct answer can be established using different steps / laws / rules / identities /
+  dual relations." Right answer = full marks by any route. Wrong answer = 1 per correct identity applied, capped (max
+  1 in 2023, max 3 or 4 in 2021 and 2024). De Morgan can be its own mark ("Candidate must use De Morgan's law", 2017;
+  "1 mark for correct use of De Morgan's", 2024). The 2024 model names the law on every line.
+- **Truth tables:** 1 per correct derived column, plus 1 for all input combinations (2017, 2021, 2023). Prove or
+  disprove items say which rule holds.
+- **Big O time (5):** 1 for each loop count (or the instructions outside the loop), 1 for the operation total
+  ($n^2 + 2(n-1)$, $6n^2 + 2n$, $4n + 10$, $3n + 4$), 1 for "dominated by", 1 for the O(). "Calculations might
+  include assignment operations but these will not affect overall time so ignore" (2017, SAM).
+- **Big O graph (4):** complexity named, time axis, size axis, gradient or shape.
+- **Big O memory (2):** "only uses one data structure, a one-dimensional array... constant O(1)" (2021 on); 2017
+  accepted O(N) or O(1); SAM matrices 3N² → O(n²).
+- **BNF:** 1 per correct rule; "Answer not correct if BNF notation used incorrectly"; 2024 adds "All notation correct
+  Award 1 mark"; recursion rules must repeat the same item left and right (SAM). Syntax diagrams: 1 per correct
+  element (boxes, terminals, loop arrow), "must have arrow" for repetition (2023).
+- **Written algorithms (9):** 1 per feature, "One mark for each of the following up to a maximum of 9", with a
+  full indicative solution in board pseudocode. Features: declare (with types), initialise, loop with terminating
+  condition, comparison, move pointers / increment, swap via temp, recursion calls, guard (count > 0 before
+  dividing), output. "Alternative solutions acceptable if correct."
+- **Token tables (5):** all reserved words 1, unique hex tokens 1, all identifiers 1, data type column 1, unique
+  tokens 1; SAM adds an output stream mark.
+- **Extended response (12):** indicative content then bands **10-12 / 5-9 / 1-4** (2023, 2024; 2017's 10 mark
+  essay used 8-10 / 4-7 / 1-3; SAM 9-12 / 5-8 / 1-4). Band 3 = sustained reasoning, balanced, justified with
+  examples, synoptic, technical terms.
 
-Ask Leith for the real Component 1 mark schemes; when they arrive, replace this section with the real splits and the
-band descriptors.
+Still missing: schemes for June 2018, June 2019, Oct 2020 and June 2022 (their "needs" lines stay inferred).
+
+### Spec points never examined on the eight live C1 papers
+
+From the specification and the specimen: three-dimensional arrays and records as a question, writing a linear search,
+compression ratio calculations, standardisation of languages, codes of conduct (SAM only), IDE tools (SAM and June
+2026 only), event-driven, visual and mark-up paradigms in depth, pilot changeover named in a scheme, counts and rogue
+values in an algorithm, symbol table construction, code generation and optimisation in detail (2018 only), matrix or
+cubic Big O (SAM only). Twin these from the nearest archetype. The spec's SQL list and diagram conventions (DFD, ER,
+flowchart symbols; extended BNF must not be used) are in Appendix D of `resources/cs/spec/eduqas-cs-spec.pdf`.
 
 ## 7. Checklist before sending a question
 
