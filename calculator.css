@@ -133,3 +133,21 @@
   .cg-head .cg-expand + button { margin-left: 0; }
   .cg-side .cg-head span { display: none; }
 }
+.atelier .mast button.cg-launch {
+  gap: 7px;
+  padding: 8px 13px;
+  font-weight: 600;
+}
+@media (max-width: 540px) {
+  .atelier .mast .utility button.cg-launch {
+    gap: 4px;
+    padding: 7px;
+    font-size: 12px;
+  }
+  .atelier .mast .cg-launch svg { width: 16px; }
+}
+@media (max-width: 380px) {
+  .atelier .mast .cg-launch svg { display: none; }
+  .atelier .mast .utility { gap: 2px; }
+  .atelier .mast #find { padding: 7px; }
+}

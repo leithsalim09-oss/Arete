@@ -9,7 +9,7 @@
     const paper = place === 'paper';
     const label = paper ? 'Need a calculator?' : 'Calculator';
     return `<button type="button" class="cg-launch" data-act="toggleCalculator" data-place="${place}"
-      aria-label="${label}" title="${label}" aria-expanded="${current?.place === place}">${icon}${paper ? '<span>Need a calculator?</span>' : ''}</button>`;
+      aria-label="${label}" title="${label}" aria-expanded="${current?.place === place}">${icon}<span>${label}</span></button>`;
   };
 
   function panelFor(place) {
