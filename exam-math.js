@@ -147,10 +147,18 @@
     // a = i − 3j + 4k: a and b name vectors, which the paper prints in bold
     const names = new Set();
     if (vectors) for (const m of text.matchAll(/(?:^|[\s,(])([a-hl-z]) = (?=[^=\n]*?(?:^|[\s(+−-])\d*(?:\.\d+)?[ijk]\b)/g)) names.add(m[1]);
-    let html = '', list = [];
-    const flush = () => { if (list.length) { html += '<ul class="ed-bul">' + list.map((l) => '<li>' + lineHtml(l, false, vectors, names) + '</li>').join('') + '</ul>'; list = []; } };
+    let html = '', list = [], rows = [];
+    const flushRows = () => {
+      if (!rows.length) return;
+      html += '<table class="qtab">' + rows.map((r) => '<tr>' + r.split('|').map((c, j) => (j ? '<td>' : '<th>') + lineHtml(c.trim(), false, vectors, names) + (j ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>';
+      rows = [];
+    };
+    const flush = () => { flushRows(); if (list.length) { html += '<ul class="ed-bul">' + list.map((l) => '<li>' + lineHtml(l, false, vectors, names) + '</li>').join('') + '</ul>'; list = []; } };
     lines.forEach((raw) => {
       const line = raw.trim();
+      // a value table written as rows "x | 1 | 1.5 | 2" then "y | 0.5 | 0.8 | 1.1"
+      if (/^[^|]{1,14} \| .*\|/.test(line)) { rows.push(line); return; }
+      flushRows();
       const bullet = /^(?:[-•*–]|\u2022)\s+(.*)$/.exec(line);
       if (bullet) { list.push(bullet[1]); return; }
       flush();

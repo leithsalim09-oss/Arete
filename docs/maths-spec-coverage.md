@@ -85,6 +85,8 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | | | 10.3 point dividing a line, distances as surds | inside 1.10.4 shapes | 10 spec fill: vec(AB), \|vec(AB)\|, ratio point |
 | | | 10.1 unit vectors, direction angles | never asked | 10 spec fill: unit vector, angle with i, j or k |
 | | | 10.3 equal distances, parallel vectors with unknowns | never asked on their own | 20 spec fill |
+| 1.6.3 Laws of logs | 57 (50/7/0) | 6.3 laws of logs, solving log equations | 6 new real shapes (22 Dec); 2 more live in 1.8.2 and 1.4.4 | none |
+| | | 6.3 change of base | never asked on its own | 8 spec fill: log_b x + log_(b^m) x = n |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -92,7 +94,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
+1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
 1.8.3, 1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,

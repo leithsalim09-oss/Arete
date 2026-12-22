@@ -143,7 +143,22 @@
     for (let i = 0; i < 6 && /\u0002/.test(t); i++) t = t.replace(/\u0002(\d+)\u0003/g, (m, i) => (tok[+i] != null ? tok[+i] : ''));
     return t;
   };
-  A.mathHtml = (s) => render(esc(s));
+  // Value tables written as text rows, "x | 1 | 1.5 | 2" then "y | 0.5 | 0.8 | 1.1", show as a real table
+  const TROW = /^[^|\n]{1,14} \| .*\|/;
+  A.mathHtml = (s) => {
+    const lines = String(s == null ? '' : s).split('\n');
+    if (!lines.some((l) => TROW.test(l))) return render(esc(s));
+    const out = [];
+    for (let i = 0; i < lines.length;) {
+      if (!TROW.test(lines[i])) { out.push(render(esc(lines[i]))); i++; continue; }
+      let rows = '';
+      for (; i < lines.length && TROW.test(lines[i]); i++) {
+        rows += '<tr>' + lines[i].split('|').map((c, j) => (j ? '<td>' : '<th>') + render(esc(c.trim())) + (j ? '</td>' : '</th>')).join('') + '</tr>';
+      }
+      out.push('<table class="qtab">' + rows + '</table>');
+    }
+    return out.join('\n');
+  };
   // "(2 marks)" at the end of a question or part: the marks are already shown in a badge, so drop the text
   // and a bare "(6)" after the end of a sentence, or "[6]" anywhere at the end, as on exam papers
   A.stripMarks = (s) => String(s == null ? '' : s).replace(/\s*[([]\s*\d+\s*marks?\s*[)\]]\s*\.?\s*$/i, '').replace(/([.?!])\s*[([]\d{1,2}[)\]]\s*$/, '$1').replace(/\s+\[\d{1,2}\]\s*$/, '');
