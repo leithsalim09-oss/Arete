@@ -930,6 +930,13 @@
       padding: 8px;
       display: block;
     }
+    body.standalone {
+      background: #141517;
+      align-items: center;
+    }
+    body.standalone #case {
+      max-width: 410px;
+    }
     .paper aside {
       display: none;
     }
@@ -2553,9 +2560,11 @@
     });
     // Keep the paper view independent of the tutor, without a second offline URL.
     const paperView = location.hash === '#paper';
-    document.body.classList.toggle('paper', paperView);
-    start(paperView || location.hash === '#free' ? 3 : 0);
-    if (paperView) press('1');
+    const guided = location.hash === '#guided';
+    document.body.classList.toggle('paper', !guided);
+    document.body.classList.toggle('standalone', !guided && !paperView);
+    start(guided ? 0 : 3);
+    if (!guided) press('1');
     document.addEventListener(
       'keydown',
       (event) => {
