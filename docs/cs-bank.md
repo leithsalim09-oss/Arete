@@ -18,6 +18,9 @@ The revision plan agreed on 22 Dec has Leith sit these Component 2 papers cold: 
 name the other papers (2019, Oct 2020, Oct 2021, 2023, SAM) where the same shape exists, and every numeric value used on
 any real paper is excluded from the generators (`REAL` in `t_datarep.py`).
 
+Component 1 has no agreed timed-paper plan yet, so only **June 2025 C1** (the newest) is held back. Component 1 twins
+name 2017 to 2024 shapes but always with new contexts and data.
+
 ## How answers are checked
 
 - **SQL**: every scenario's two tables are loaded into SQLite, every model answer is run on them, and the rows it
@@ -46,6 +49,8 @@ figures made by `core.svg_tables`.
 
 ## What is in it (22 Dec 2026)
 
+### Component 2 (766 questions)
+
 | Topic | Questions | Exam style | Skill | What |
 | --- | --- | --- | --- | --- |
 | Databases and SQL | 318 | 77 | 241 | 16 two-table SQL scenarios: 24 ten-mark SQL blocks (shapes of Oct 2021 Q4, Oct 2020 Q4, 2023 Q7, 2019 Q9, SAM Q3) and 192 one-clause drills; 16 ER + 3NF scenarios (Oct 2021 Q2, 2019 Q10, 2023 Q3, SAM Q10 shapes) and 4 flat tables to normalise (Oct 2020 Q2); database concepts, Big Data and analytics, record locking and double booking, and file organisation (fixed/variable records, master and transaction files, sequential update, sequential vs indexed sequential, random access, multi-level index, reorganisation, backups, generations, logs, archiving) |
@@ -56,11 +61,34 @@ figures made by `core.svg_tables`.
 | Cyber security | 53 | 36 | 17 | RSA with small numbers (Oct 2020 Q11), Diffie-Hellman key exchange (2026 Q9), Caesar cipher drills and a Caesar function trace with code (2023 Q9), XOR (Vernam) drills, threats and protection, banded essays (2019 Q13, Oct 2021 Q12, SAM Q11) |
 | Computer architecture | 67 | 53 | 14 | 6 mark assembly programs in four instruction sets (2020 Q3 accumulator with immediate values, 2019 Q5 memory addresses, Oct 2021 Q3 LMC style, 2026 Q4 registers, 2023 Q4 loops), every model program run on a small simulator (`tools/csbank/asm.py`) with tests; trace drills; fetch-execute (2019 Q1), XOR trace (SAM Q2), Amdahl (Oct 2020 Q8), speed-up tables (Oct 2021 Q7), parallel statements (SAM Q5), buses, memory and storage |
 
+
+### Component 1 (added 22 Dec 2026, 581 questions)
+
+June 2025 C1 is kept unseen for a timed paper, like the C2 unseen papers: nothing twins it. Listings are Eduqas board
+pseudocode (`docs/cs-replication.md` section 4) and every one is run by `tools/csbank/pseudo.py` (it turns board
+pseudocode into Python) on test data before it goes into a question or a scheme.
+
+| Topic | Questions | What |
+| --- | --- | --- |
+| Boolean logic | 113 | 38 simplifications with every step named and checked by truth table (2019 Q3, Oct 2020 Q2, Oct 2021 Q4, 2022 Q2, 2023 Q2, 2024 Q5 shapes, as 5 + 5 style pairs and single drills); truth table proofs, true and false rules (Oct 2020 Q4, 2023 Q4); gate expressions for all inputs (2017 Q7); complete the table (2018 Q1) |
+| Complexity and Big O | 87 | 9 algorithm types (linear, queue and binary search, one-pass stats, bubble and flagged sorts, duplicate pairs, n by n grid, triple loop) in several contexts with the 5 + 2 + 4 split; graphs to identify (2018); growth rate theory |
+| Programming fundamentals | 81 | 22 BNF codes (5 to 8 rules, each model BNF parsed against valid and invalid examples) with syntax diagram parts and "which are valid" drills; DIV and MOD with a MOD algorithm (2022 Q6); language levels, natural language ambiguity, self-documenting code, paradigms; 2 essays |
+| Sorting / Searching algorithms | 43 / 17 | write bubble, insertion, quicksort and merge sort (integer and string, ascending and descending) and binary and linear search, each model run on test arrays; pass-by-pass sort traces and binary search traces |
+| Algorithms | 9 | calculations with a loop, selection and accumulators (2018, 2024 Q8), rogue values and input validation |
+| Trees | 53 | build, add, traverse (2017 Q11, 2018 Q11), 2D array form and delete (2019 Q13), traversal drills on drawn trees |
+| Stacks and queues, Linked lists | 22, 16 | describe plus push/pop and dequeue algorithms (run), queue in an array, computed operation traces, linked list add and delete (Oct 2021 Q1) |
+| Graph and path algorithms | 14 | adjacency matrix, draw the network, shortest path and cost (2018 Q6, Dijkstra checked, unique cheapest route) |
+| Procedural programming, Recursion, OOP | 12, 10, 9 | lifetime, scope and parameters on a small maths function (2019 Q5, 2022 Q4); recursion traces and iterative rewrites (run); class design and inheritance |
+| Testing and debugging | 25 | dry run test data with ranges found by running the algorithm (Oct 2020 Q11), trace tables recorded by running, error types, testing types |
+| Software development | 30 | token tables (2018 Q13), compilation stages, maintenance, feasibility, Agile and Waterfall, evaluation, tools, version control, decomposition, changeover, 12 mark essays |
+| Legal and ethical issues | 14 | legislation, codes of conduct, social and economic change, AI ethics, 12 mark essays (bands 10-12 / 5-9 / 1-4) |
+| Data representation | 25 | masking and XOR worked examples (2017 Q7, 2019 Q7), compression and run-length encoding (2023 Q9) |
+
 Ratings use the Component 2 scale in `docs/cs-c2-replication.md` section 5 (B 1550 to 1690, A 1700 to 1890, A* 1900+).
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
-Component 2 is covered (766 questions). Next: Component 1 (`docs/cs-replication.md`). Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+Both components are covered (1,347 questions). Thin spots to grow next: Algorithms, OOP, Recursion, Legal and ethical issues. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
 
 ## Adding more
 
