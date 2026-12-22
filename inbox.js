@@ -56,7 +56,9 @@
           c += r.added + r.updated;
           log.unshift({ ts: now, kind: 'cards', added: r.added, updated: r.updated, skipped: r.skipped.slice(0, 5) });
         } else if (row.kind === 'note' && row.payload && row.payload.title) {
-          A.brain.create(String(row.payload.title), String(row.payload.body || '')); n++;
+          // A note already in the Brain with the same title and body (for example a repo knowledge note also sent live) is not copied again
+          const same = A.brain.byTitle && A.brain.byTitle(String(row.payload.title));
+          if (!same || same.body !== String(row.payload.body || '')) { A.brain.create(String(row.payload.title), String(row.payload.body || '')); n++; }
           log.unshift({ ts: now, kind: 'note', added: 1, title: String(row.payload.title).slice(0, 80), skipped: [] });
         }
         seen.push(row.id);
