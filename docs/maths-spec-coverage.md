@@ -57,6 +57,11 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | | | 7.1 gradient of the tangent as a limit | only as first principles | 6 spec fill: chord PQ to the tangent |
 | | | 7.1 sketch y = f'(x) from y = f(x) | never asked | 8 spec fill: figure of a cubic, sketch f', inflection, concave range |
 | | | 7.1 f''(x) = 0 at a stationary point (max, min or inflection) | never asked | 9 spec fill: x^4, x^5, (x - a)^4 types |
+| 1.3.2 Parametric equations | 47 (28/14/5) | 3.3 parametric to Cartesian, gradient at a point | 3 real shapes (22 Dec); the other real 1.3.2 shapes live in 1.3.1, 1.8.2 and 1.7.4 | none |
+| | | 3.3 the domain of the parameter (the spec's circle example) | 2018 P1 Q14(b) only | 8 spec fill: reciprocal branch, half circles |
+| | | 3.3 trig parameters other than sin and cos | never asked on its own | 6 spec fill: x = p tan t, y = q sec^2 t |
+| | | 3.3 rational parameters, asymptotes | never asked | 6 spec fill: x = (pt + r)/(t - 1), t > 1 |
+| | | 3.3 a parametric curve meeting a line | inside 1.7.4 normal questions | 8 spec fill: x = at^2, y = 2at meets a line, length AB |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -64,8 +69,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.3.2
-parametric equations, 1.5.5 addition formulae and R cos(θ ± α), 1.5.1 small angles, 1.2.8 transformations, 1.9.1
+1.5.5 addition formulae and R cos(θ ± α), 1.5.1 small angles, 1.2.8 transformations, 1.9.1
 iteration, 1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,

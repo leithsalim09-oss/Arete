@@ -285,7 +285,9 @@
   // The Dec 2026 mock bank rebuild (docs/mock-bank/, Leith's go 17 Dec 2026): a rebuilt topic's old questions sent
   // by the connector move to shelvedQuestions once, like shelveLongNormal, so attempt history keeps them. The old
   // pack questions on these topics are simply no longer built (tools/bankgen/gen.py MOCK_TOPICS, keep in step).
-  const MOCK_RETIRED = ['1.8.4', '1.2.6', '1.7.3', '1.8.2', '1.2.10', '1.7.2', '1.7.4', '1.5.6', '1.2.5', '1.3.1', '1.4.4', '1.5.0', '1.2.7', '1.6.1', '1.4.6', '1.5.8', '1.10.4', '1.7.0'];
+  const MOCK_RETIRED = ['1.8.4', '1.2.6', '1.7.3', '1.8.2', '1.2.10', '1.7.2', '1.7.4', '1.5.6', '1.2.5', '1.3.1', '1.4.4', '1.5.0', '1.2.7', '1.6.1', '1.4.6', '1.5.8', '1.10.4', '1.7.0', '1.3.2'];
+  // Parametric area (1.3.2) is not in the mock rebuild yet, so those questions stay out on the topic.
+  const MOCK_KEEP = { '1.3.2': /area|integra|∫/i };
   const retireMockTopics = (st) => {
     const done = st.mockRetired || {}, todo = MOCK_RETIRED.filter((c) => !done[c]);
     if (!todo.length) return false;
@@ -294,7 +296,7 @@
       done[code] = Date.now();
       const t = maths && (maths.topics || []).find((x) => subCode(x.name) === code);
       if (!t || !st.questions) return;
-      const old = st.questions.filter((q) => q.topicId === t.id && !q.pack);
+      const keep = MOCK_KEEP[code], old = st.questions.filter((q) => q.topicId === t.id && !q.pack && !(keep && keep.test([q.subtopic, q.q].concat((q.parts || []).map((p) => p.q)).join(' '))));
       if (old.length) {
         st.shelvedQuestions = (st.shelvedQuestions || []).concat(old);
         st.questions = st.questions.filter((q) => old.indexOf(q) < 0);
