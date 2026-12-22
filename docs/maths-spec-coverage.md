@@ -77,6 +77,10 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | | | 9.1 rearranging f(x) = 0 to x = g(x), iterating to a root | inside calculus questions only | 24 spec fill: polynomial and exp/ln rearrangements |
 | | | 9.1 when iteration fails | 2018 P1 Q4 (from a figure) | 7 spec fill: diverging rearrangement, explained by g'(α) |
 | | | 9.1 limit of an iteration | never asked on its own | 9 spec fill: exact limit from L = g(L) |
+| 1.2.9 Partial fractions | 51 (32/19/0) | 2.10 partial fractions, linear and repeated factors, improper | 2 new real shapes (22 Dec); 4 more live in 1.2.7, 1.4.6, 1.7.2, 1.8.2; 2 DE ones left for 1.8.6 | none |
+| | | 2.10 three linear factors | never asked | 10 spec fill: factor theorem then three fractions |
+| | | 2.10 repeated linear factor on its own | only inside 2021 Nov P1 Q9 | 10 spec fill: A, B, C with (x + b)^2 |
+| | | 2.10 two linear factors on their own | only inside other questions | 12 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
 
@@ -84,7 +88,7 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-1.2.9 partial fractions, 1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
+1.10.3 position vectors, 1.6.3 laws of logs, 1.6.5 log graphs, 1.4.1 sequences,
 1.6.6 exponential modelling, 1.9.2 Newton-Raphson, 1.8.1 integrating standard functions, 1.2.2 quadratics, 1.8.5
 partial fraction integration, 1.9.3 trapezium rule, then the under-one-mark topics (1.4.3, 1.6.4, 1.9.0, 1.5.7, 1.4.5,
 1.8.3, 1.4.2, 1.2.4, 1.7.1, 1.3.3, 1.2.3, 1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
