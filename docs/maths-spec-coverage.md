@@ -110,6 +110,7 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.5.2 Trig graphs and exact values | 76 (74/2/0) | 5.3 sin, cos, tan graphs, symmetries, periodicity, exact values for multiples of π/6, π/4 | none new; 2021 Nov P2 Q9, 2025 P2 Q13 live in 1.4.4/1.5.6 | shifted graphs, tan asymptotes, exact values, symmetries, constants, transformations |
 | 1.6.0 Exponential functions | 58 (58/0/0) | 6.1 a^x and e^x graphs (e^(ax + b) + c), 6.2 gradient of e^(kx), 6.3 e^(ax + b) = p, ln(ax + b) = q | none new; 2022 P2 Q2 lives in 1.6.4 | graphs, ab^x, gradients, proportional rates, exact equations, quadratics in e^x |
 | 1.3.0 Straight lines | 50 (50/0/0) | 3.1 y - y1 = m(x - x1), ax + by + c = 0, parallel and perpendicular conditions, straight line models | none new; six reals live in 1.3.1, 1.2.2, 1.7.4, 1.5.1, 1.2.10 | two points, bisectors, two-line triangles, rectangles, models |
+| 1.5.4 Identities | 56 (51/5/0) | 5.5 tan = sin/cos, sin² + cos² = 1, sec² = 1 + tan², cosec² = 1 + cot², used to solve and prove | none (never examined alone) | exact ratios, sec²/cosec² quadratics, sin² with cos, show-then-solve |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -118,5 +119,5 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-Then the never-examined ones (1.5.4, 1.2.0,
+Then the never-examined ones (1.2.0,
 1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
