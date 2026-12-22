@@ -566,60 +566,137 @@ a.cal-ev:hover span { color: var(--glow2); }
 @media (max-width: 600px) { table.gp-tab .gp-pct, table.gp-tab .who small { display: none; } table.gp-tab td { padding-right: 8px; } }
 
 
-/* Mathematics exam booklet. Keep the timer and scoring controls outside the paper. */
-.ed-wrap { width:100%; max-width:850px; margin:auto; min-width:0 }
-.ed-tools { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; font-size:14px }
-.ed-tools input { width:auto; vertical-align:middle }
-.ed-sheet, .ed-question.ppr-q {
-  --text:#111; --muted:#333; --accent:#111; --mathf:"Times New Roman",Times,serif;
-  color:#111; background:white; font:18px/1.35 var(--mathf); letter-spacing:normal; color-scheme:light;
+/* Mathematics exam sheet: the Edexcel 9MA0 page (docs/exam-sheet.md). Text set by exam-math.js.
+   Timer, working-lines switch and print button stay outside the paper. */
+@font-face { font-family: 'Edx Sans'; src: url('vendor/fonts/SourceSans3-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Edx Sans'; src: url('vendor/fonts/SourceSans3-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Edx Sans'; src: url('vendor/fonts/SourceSans3-italic-400.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+.ed-wrap { --paper-ink: #231f20; --edx-serif: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif; --edx-sans: 'Edx Sans', 'Source Sans 3', 'Myriad Pro', Arial, sans-serif;
+  width: 100%; max-width: 860px; margin: 0 auto; min-width: 0; }
+.ed-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 12px; font-size: 14px; color: var(--soft, #9fb3ba); }
+.ed-tools b { color: var(--text); font-weight: 500; }
+.ed-tools .ed-btns { display: flex; align-items: center; gap: 14px; }
+.ed-tools input { width: auto; min-height: 0; vertical-align: middle; margin-right: 4px; }
+/* the page */
+.ed-sheet, .ed-question.ppr-q, .ed-cover {
+  --edx-serif: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif; --edx-sans: 'Edx Sans', 'Source Sans 3', 'Myriad Pro', Arial, sans-serif;
+  --text: #231f20; --muted: #231f20; --accent: #231f20;
+  color: #231f20; background: #fff; color-scheme: light; letter-spacing: normal; font-variant-numeric: lining-nums;
 }
-.ed-sheet { padding:32px 8% 32px 5%; position:relative; border-radius:3px }
-.ed-sheet::before { content:""; position:absolute; inset:12px 6% 12px 2%; border:1px solid #999; border-radius:11px; pointer-events:none }
-.ed-sheet > aside { position:absolute; inset:0 0 0 auto; width:5%; display:flex; flex-direction:column; justify-content:space-around; align-items:center; background:repeating-linear-gradient(45deg,#eee 0 1px,#fafafa 1px 3px); color:#676767; font:bold 11px Arial,sans-serif }
-.ed-sheet > aside span { writing-mode:vertical-rl; white-space:nowrap }
-.ed-sheet header { border-bottom:2px solid; padding:0 0 12px; margin-bottom:8px; font:15px/1.4 Arial,sans-serif }
-.ed-sheet header h1 { font:bold 1.55em/1.2 Arial,sans-serif; margin:6px 0 12px; overflow-wrap:anywhere }
-.ed-sheet header p { margin:8px 0 0 }
-.ed-question.ppr-q { display:block; position:relative; border:0; padding:1.25em 1em 0 2.55em; min-width:0; overflow-wrap:anywhere }
-.ed-question .ed-number { position:absolute; left:.65em }
-.ed-question .ppr-qt, .ed-question .ppr-part, .ed-question .math { font:inherit; color:inherit }
-.ed-question .ppr-part { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 .45em; padding:0; margin-top:.65em; break-inside:avoid }
-.ed-question .dia { background:white; border:none; break-inside:avoid }
-.ed-question .dia svg { filter:grayscale(1) invert(1) }
-.ed-question .dia figcaption { font: bold 1em var(--mathf); text-align:center }
-.ed-question .q-equation { max-width:100%; overflow-x:auto; vertical-align:middle }
-.ed-marks, .ed-total, .ed-sheet footer { grid-column:1/-1; text-align:right; font-weight:bold; padding-right:5%; break-before:avoid }
-.ed-total { margin: .55em 0 0 -1.9em; padding-bottom:.4em; border-bottom:1px solid #555 }
-.ed-sheet footer { border-top:2px solid; margin-top:1em; padding-top:.5em }
-.ed-lines { display:none; margin-left:-1.8em }
-.ed-wrap:has(.ed-toggle:checked) .ed-lines { display:block }
-.ed-lines > div { height:9mm; border-bottom:1px dotted #999; break-inside:avoid }
-@media screen and (max-width:650px) {
-  .ed-sheet { padding:14px 6px }
-  .ed-sheet > aside, .ed-sheet::before { display:none }
-  .ed-question.ppr-q { font-size:16px; padding:1em .5em 0 2em }
-  .ed-question .ed-number { left:.3em }
-  .ed-sheet header { padding:6px }
-  .ed-total, .ed-lines { margin-left:-1.6em }
-  .ed-total { font-size: .92em }
+.ed-question.ppr-q, .ed-sheet { font: 17px/1.36 var(--edx-serif); }
+.ed-sheet { position: relative; padding: 34px calc(8% + 22px) 34px 5.5%; border-radius: 2px; }
+.ed-sheet::before { content: ""; position: absolute; inset: 14px calc(6% + 10px) 14px 2.2%; border: 1.3px solid #8d8d8d; border-radius: 14px; pointer-events: none; }
+.ed-sheet > aside { position: absolute; inset: 0 0 0 auto; width: 6%; display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+  background: repeating-linear-gradient(45deg, #d9d9d9 0 1px, #f4f4f4 1px 4px); color: #6d6e71; font: 700 11px var(--edx-sans); border-left: 1px solid #d0d0d0; }
+.ed-sheet > aside span { writing-mode: vertical-rl; white-space: nowrap; letter-spacing: .02em; }
+/* a question */
+.ed-question.ppr-q { display: block; position: relative; border: 0; padding: 22px 0 0 2.3em; min-width: 0; overflow-wrap: break-word; gap: 0; }
+.ed-question .ed-number { position: absolute; left: 0; top: 22px; font-weight: 700; }
+/* one question on its own (Qualifying, Ranked, the mark scheme page): a white page of its own */
+.ppr-solo > .ed-question.ppr-q, details > div > .ed-question.ppr-q { padding: 20px 22px 16px 3em; border-radius: 3px; }
+.ppr-solo > .ed-question .ed-number, details > div > .ed-question .ed-number { left: .9em; top: 20px; }
+.ppr-solo > .ed-question .ed-total, details > div > .ed-question .ed-total { margin-left: -2em; border-bottom: 0; padding-bottom: 0; }
+.ed-question .ppr-qt, .ed-question .ppr-part, .ed-question .math { font: inherit; color: inherit; white-space: normal; }
+.ed-text > .ed-p { margin: 0 0 .62em; }
+.ed-question > .ed-text:first-of-type > :first-child { margin-top: 0; }
+.ed-text > .ed-p:last-child, .ed-text > .ed-disp:last-child, .ed-text > .ed-bul:last-child { margin-bottom: 0; }
+.ed-text > .ed-disp { text-align: center; margin: .55em 0 .7em; white-space: nowrap; overflow-x: auto; overflow-y: hidden; padding: .1em 0; }
+.ed-text .ed-gap { display: inline-block; width: 3.2em; }
+.ed-text .ed-bul { list-style: none; margin: .2em 0 .7em; padding: 0 0 0 1.55em; }
+.ed-text .ed-bul li { position: relative; padding-left: 1.75em; margin: .22em 0; }
+.ed-text .ed-bul li::before { content: "•"; position: absolute; left: 0; }
+.ed-text i { font-style: italic; }
+.ed-text .ed-vec { font-weight: 700; font-style: normal; }
+.ed-text .ed-unit { font-style: normal; }
+.ed-text .ed-arrow { position: relative; display: inline-block; padding-top: .28em; line-height: 1; }
+.ed-text .ed-arrow::before { content: "→"; position: absolute; left: 0; right: 0; top: -.32em; text-align: center; font-size: .8em; transform: scaleX(1.3); }
+.ed-question .ppr-part { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .55em; padding: 0; margin-top: .9em; }
+.ed-question .ppr-part .ed-pl { font-weight: 400; color: inherit; font-family: inherit; }
+.ed-marks { grid-column: 1 / -1; text-align: right; font-weight: 700; margin-top: .25em; }
+.ed-total { text-align: right; font-weight: 700; margin: .9em 0 0 -2.3em; padding-bottom: .55em; border-bottom: 1.3px solid #231f20; }
+.ed-sheet > footer { text-align: right; font-weight: 700; margin-top: 1.4em; padding-top: .55em; border-top: 3px double #231f20; }
+.ed-lines { display: none; margin: .4em 0 0 -2.3em; }
+.ed-wrap:has(.ed-toggle:checked) .ed-lines { display: block; }
+.ed-lines > div { height: 9.5mm; border-bottom: 1px solid #b5b5b5; }
+/* maths pieces in the paper's type: Times, thin rules */
+.ed-text .frac { font-size: .86em; margin: 0 .1em; }
+.ed-text .frac > span:first-child { border-bottom-width: 1px; }
+.ed-text > .ed-disp .frac { font-size: .95em; }
+.ed-text .sqrt .rad { border-top-width: .055em; }
+.ed-text .isym { font-size: 2.1em; font-weight: 300; line-height: 1.1; font-family: 'DejaVu Serif', 'Times New Roman', Times, serif; transform: scaleX(.8); }
+.ed-text .int .lims { font-size: .68em; justify-content: space-between; padding: 0 0 .05em; margin-left: .05em; }
+.ed-text .int .lims > span:last-child { margin-left: -.35em; }
+.ed-text .lims.ev { font-size: .68em; }
+.ed-text .bigp { font-weight: 400; }
+.ed-text .binom::before, .ed-text .binom::after { border-width: 1px; }
+/* figures: black on white, as drawn. The caption is bold, under the figure */
+.ed-question .ed-fig { margin: 1em 0 .9em; padding: 0; border: 0; border-radius: 0; background: #fff; text-align: center; }
+.ed-question .ed-fig svg { display: inline-block; width: auto; max-width: 100%; height: auto; max-height: 380px; filter: none; }
+.ed-question .ed-fig.ed-dark svg { filter: invert(1) grayscale(1); }
+.ed-question .ed-fig figcaption { font: 700 1em var(--edx-serif); text-align: center; padding: .35em 0 0; color: #231f20; }
+.ed-question .code { color: #231f20; background: #fff; border: 1px solid #999; }
+/* the front cover: actual mocks only */
+.ed-cover { font-family: var(--edx-sans); padding: 26px 7% 22px; margin-bottom: 18px; border-radius: 2px; font-size: 15px; line-height: 1.3; }
+.ed-cover .edc-box { border: 1.3px solid #8d8d8d; border-radius: 12px; padding: 6px 16px 16px; }
+.ed-cover .edc-check { text-align: center; font-weight: 700; font-size: .78em; margin-bottom: 4px; }
+.ed-cover .edc-name { display: grid; grid-template-columns: 2fr 1fr; border: 1.3px solid #231f20; border-radius: 9px; min-height: 46px; font-size: .74em; }
+.ed-cover .edc-name span { padding: 4px 8px; } .ed-cover .edc-name span + span { border-left: 1.3px solid #231f20; }
+.ed-cover .edc-nums { display: flex; gap: 26px; margin: 8px 0 14px; font-size: .9em; }
+.ed-cover .edc-nums div { display: grid; grid-template-columns: repeat(5, 30px); } .ed-cover .edc-nums div:last-child { grid-template-columns: repeat(4, 30px); }
+.ed-cover .edc-nums span { grid-column: 1 / -1; margin-bottom: 2px; }
+.ed-cover .edc-nums i { height: 38px; border: 1.3px solid #231f20; margin-left: -1.3px; }
+.ed-cover .edc-level { font-size: 1.7em; font-weight: 700; margin-bottom: 8px; }
+.ed-cover .edc-title { font-size: 1.9em; font-weight: 700; border: 1.3px solid #231f20; border-radius: 9px; padding: 0 8px; line-height: 1.35; }
+.ed-cover .edc-row { display: flex; justify-content: space-between; align-items: stretch; margin-top: 8px; }
+.ed-cover .edc-row > span:first-child { align-self: center; }
+.ed-cover .edc-ref { display: flex; align-items: stretch; border: 1.3px solid #231f20; border-bottom: 0; border-radius: 9px 9px 0 0; overflow: hidden; min-width: 48%; }
+.ed-cover .edc-ref b { padding: 3px 8px; font-size: .86em; line-height: 1.15; border-right: 1.3px solid #231f20; }
+.ed-cover .edc-ref span { flex: 1; background: #3d3d3f; color: #fff; font-size: 1.9em; font-weight: 700; text-align: right; padding: 0 12px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ed-cover .edc-subj { display: flex; flex-direction: column; border: 1.3px solid #231f20; border-radius: 0 0 9px 9px; padding: 4px 12px 22px; }
+.ed-cover .edc-subj b:first-child { font-size: 1.9em; } .ed-cover .edc-adv { font-size: 1.2em; margin-top: 4px; } .ed-cover .edc-subj span { font-weight: 700; }
+.ed-cover .edc-have { display: grid; grid-template-columns: 1fr 74px; gap: 8px; margin-top: 10px; }
+.ed-cover .edc-have > div { border: 1.3px solid #231f20; border-radius: 9px; padding: 3px 8px 10px; font-size: .9em; }
+.ed-cover .edc-tot span { font-size: .72em; }
+.ed-cover .edc-calc { font-weight: 700; margin: 18px 4% 14px 6%; font-size: .95em; }
+.ed-cover .edc-inst h3 { font-size: 1.1em; font-weight: 400; margin: 8px 0 2px; }
+.ed-cover .edc-inst ul { margin: 0; padding: 0; list-style: none; }
+.ed-cover .edc-inst li { position: relative; padding-left: 1.3em; font-size: .93em; margin: 1px 0; }
+.ed-cover .edc-inst li::before { content: ""; position: absolute; left: .1em; top: .38em; width: .62em; height: .62em; border-radius: 50%; background: #231f20; }
+.ed-cover .edc-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; }
+.ed-cover .edc-code { font-size: 1.6em; }
+.ed-cover .edc-turn { font-weight: 700; font-style: italic; font-size: .85em; }
+.ed-cover .edc-small { font-size: .55em; margin-top: 2px; }
+@media screen and (max-width: 650px) {
+  .ed-sheet { padding: 16px 10px 18px; }
+  .ed-sheet > aside, .ed-sheet::before { display: none; }
+  .ed-question.ppr-q, .ed-sheet { font-size: 16px; }
+  .ed-question.ppr-q { padding-left: 1.9em; } .ed-total, .ed-lines { margin-left: -1.9em; }
+  .ed-text > .ed-disp { white-space: normal; }
+  .ed-cover { padding: 14px 10px; font-size: 12px; }
+  .ed-cover .edc-box { padding: 6px 8px 10px; }
+  .ed-cover .edc-nums div { grid-template-columns: repeat(5, 22px); } .ed-cover .edc-nums div:last-child { grid-template-columns: repeat(4, 22px); }
 }
-@page mathsExam {
-  size:A4; margin:17mm 20mm 18mm 16mm;
-  @bottom-left { content:counter(page); font:bold 10pt Arial }
-  @bottom-center { content:"A R É T É    /    9 M A 0"; font:9pt Arial }
-}
+/* printing: only the paper, A4, the border and the margin strip on every question page */
+@page edxPaper { size: A4; margin: 12mm 6mm 14mm 12mm; @bottom-left { content: counter(page); font: 700 10pt Arial, sans-serif; } }
 @media print {
-  html:has(.ed-sheet), body:has(.ed-sheet), body :has(.ed-sheet) {
-    page:mathsExam; display:block!important; position:static!important; width:auto!important; height:auto!important;
-    max-width:none!important; overflow:visible!important; margin:0!important; padding:0!important; background:white!important; transform:none!important
-  }
-  body:has(.ed-sheet) :is(body, div, main, section, article):has(.ed-sheet) > :not(.ed-sheet):not(:has(.ed-sheet)),
-  body:has(.ed-sheet) > :not(:has(.ed-sheet)), .ed-sheet > aside { display:none!important }
-  .ed-sheet { page:mathsExam; padding:5mm 13mm 5mm 4mm }
-  .ed-sheet::before { position:fixed; inset:0 9mm 0 0 }
-  .ed-sheet::after { content:"DO NOT WRITE IN THIS AREA                  DO NOT WRITE IN THIS AREA                  DO NOT WRITE IN THIS AREA"; white-space:pre; position:fixed; right:1mm; top:0; height:100%; writing-mode:vertical-rl; text-align:center; font:bold 10pt Arial; color:#666; border-block:1px dotted #aaa; padding-block:1mm; background:#eee; print-color-adjust:exact }
-  .ed-sheet .ed-question { font-size:12pt; padding-bottom:3mm; break-inside:avoid }
-  .ed-sheet header, .ed-question .ppr-qt { break-after:avoid }
-  .ed-sheet .q-equation { overflow:visible }
+  html:has(.ed-wrap), body:has(.ed-wrap), body :has(.ed-wrap) {
+    display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important;
+    max-width: none !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: #fff !important; transform: none !important; box-shadow: none !important; }
+  html:has(.ed-wrap) { background: #fff !important; color-scheme: light !important; }
+  body:has(.ed-wrap)::before, body:has(.ed-wrap)::after { display: none !important; }
+  body:has(.ed-wrap) :has(.ed-wrap) > :not(.ed-wrap):not(:has(.ed-wrap)), body:has(.ed-wrap) > :not(:has(.ed-wrap)), .ed-tools, .ed-sheet > aside { display: none !important; }
+  .ed-wrap { page: edxPaper; max-width: none; }
+  /* the cover covers the page, so the border and strip of the question pages do not show on it */
+  .ed-cover { position: relative; z-index: 2; margin: -2mm -1mm 0 -2mm; padding: 6mm 20mm 4mm 10mm; min-height: 273mm; break-after: page; font-size: 11pt; background: #fff; }
+  .ed-sheet { padding: 3mm 22mm 3mm 7mm; font-size: 11.5pt; border-radius: 0; }
+  .ed-sheet::before { position: fixed; inset: 0 17mm 0 0; border-radius: 12px; }
+  .ed-sheet::after { content: "DO NOT WRITE IN THIS AREA"; position: fixed; right: 0; top: 0; bottom: 0; width: 12mm; writing-mode: vertical-rl;
+    display: flex; align-items: center; justify-content: space-around; text-align: center; font: 700 8.5pt Arial, sans-serif; color: #6d6e71;
+    background: repeating-linear-gradient(45deg, #d9d9d9 0 1px, #f4f4f4 1px 4px); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .ed-question.ppr-q { font-size: 11.5pt; break-inside: auto; }
+  .ed-question .ppr-part, .ed-question .ed-fig, .ed-text > .ed-disp, .ed-total, .ed-marks { break-inside: avoid; }
+  .ed-question .ppr-qt, .ed-marks { break-after: avoid; }
+  .ed-total { break-before: avoid; }
+  .ed-text > .ed-disp { overflow: visible; white-space: normal; }
+  .ed-question .ed-fig svg { max-height: 95mm; }
 }
