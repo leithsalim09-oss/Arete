@@ -28,10 +28,10 @@ indices, surds, quadratics, simultaneous equations, inequalities, polynomials, g
 partial fractions, modelling functions, straight lines, circles, binomial (both), sequences, sigma, arithmetic series,
 sequences in modelling, sectors, small angles, trig graphs, reciprocal and inverse trig, identities, exponentials and
 logs (except growth and decay), standard derivatives, integration basics, standard integrals, limit of a sum, locating
-roots, Newton-Raphson, trapezium rule, numerical methods in context, vectors 1.10.0 to 1.10.3. The other 20 pure
+roots, Newton-Raphson, trapezium rule, numerical methods in context, vectors 1.10.0 to 1.10.3. The other 21 pure
 topics keep A* and S (proof, parametric, geometric series, harmonic form, trig equations, proofs and models, growth
 and decay, first principles and second derivative, applications, chain/product/quotient, implicit and parametric,
-forming DEs, areas, substitution and parts, partial fractions in integration, DEs, iteration, vector problem solving).
+forming DEs, areas, integration by substitution, integration by parts (1.8.7, split from 1.8.4 on 22 Dec 2026), partial fractions in integration, DEs, iteration, vector problem solving).
 Statistics, Mechanics, Comp Sci and Economics are not capped. Evidence: `docs/difficulty-calibration.md` section 4.
 
 Pack ratings were recalibrated on the same day (`docs/difficulty-calibration.md` sections 2 and 5): 9 templates

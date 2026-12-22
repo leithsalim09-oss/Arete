@@ -60,7 +60,7 @@ sit on each topic). The spec says what CAN be asked; the evidence says what HAS 
 | 8.2 | Integrate x^n (n ≠ -1), e^(kx), 1/x, sin kx, cos kx, sec^2, using identities (sin^2, tan^2, cos^2 3x); find y = f(x) from f'(x) and a point | 1.8.0, 1.8.1 |
 | 8.3 | Definite integrals; area under a curve and between two curves, including parametric curves | 1.8.2 |
 | 8.4 | Integration as the limit of a sum | 1.8.3 |
-| 8.5 | Substitution (one substitution, which may have to be found) and parts (more than once, no reduction formulae); f'/f gives ln; ∫ ln x dx | 1.8.4 |
+| 8.5 | Substitution (one substitution, which may have to be found) and parts (more than once, no reduction formulae); f'/f gives ln; ∫ ln x dx | 1.8.4 (substitution), 1.8.7 (parts); one topic until 22 Dec 2026 |
 | 8.6 | Integration with partial fractions (linear denominators) | 1.8.5 |
 | 8.7 | Separable first order differential equations, particular solutions, families of solution curves | 1.8.6 |
 | 8.8 | Interpreting a differential equation's solution in context, limitations, large values | 1.8.6 |
@@ -82,7 +82,8 @@ formulae, second derivatives of implicit or parametric curves, complex numbers, 
 
 | Topic | Spec points | Covered by real-question twins | Gap found and what was added |
 |---|---|---|---|
-| 1.8.4 | 8.5 | substitution (given and chosen), parts once and twice, f'/f, ln x by parts | none |
+| 1.8.4 | 8.5 | substitution (given and chosen), f'/f | none |
+| 1.8.7 | 8.5 | parts once and twice, ln x by parts | none |
 | 1.2.6 | 2.7 | polynomial and quartic sketches, modulus graphs and equations, trig graph | y = a/(x + b) + c asymptotes and proportional relationships were never examined on the 9MA0 papers held: 5 spec questions added (`docs/mock-bank/spec-gaps.md`) |
 | 1.7.3 | 7.4 | product, quotient, chain, logistic, iterations | connected rates of change is only examined inside differential equation set-ups (Nov 2020 P1 Q14(a), 2024 P1 Q14), which belong to the DE topic: 5 stand-alone spec questions added |
 | 1.8.2 | 8.3 | under a curve, curve and line, tangents, parametric, partial fraction area | area between two curves never examined: 5 spec questions added |

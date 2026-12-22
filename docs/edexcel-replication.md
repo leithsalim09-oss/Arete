@@ -40,7 +40,7 @@ are more common than the table suggests).
 | Every paper | Circles (1.3.1) | Early-middle, 5 to 9 marks: centre and radius (i)(ii) then a distance, a point inside or outside, or a discriminant range |
 | Every paper | Exponential or log model (1.6.1, 1.6.5) | Middle, 7 to 10 marks: find constants from two facts or a log-linear line, interpret, predict, reliability |
 | Every paper | Iteration or change of sign (1.9.0, 1.9.1) | Usually the last parts of a differentiation question |
-| Every paper | Substitution or parts, exact (1.8.4) | 5 to 9 marks, often one part "Show that ∫ ... = given exact value", often near the end |
+| Every paper | Substitution (1.8.4) or parts (1.8.7), exact | 5 to 9 marks, often one part "Show that ∫ ... = given exact value", often near the end |
 | 5 of 6 | Trig identity then hence solve (1.5.5, 1.5.6, 1.5.7) | 7 to 8 marks, calculator banned, degrees to 1 dp |
 | 5 of 6 | Proof (1.1.0) | 4 to 5 marks: contradiction, exhaustion, "for all n", or "prove it does not meet again" |
 | 5 of 6 | Modelling with a given form (1.2.10) | h² = at + b, h = A − Bt^1.5, quadratic path, two models compared |

@@ -84,7 +84,7 @@ comments, no trailing commas. Every item needs:
 **Multiple choice** (`mcq`). 2 to 6 options. `answer` is the index of the correct option, starting at 0.
 
 ```json
-{"type":"mcq","subject":"maths","topic":"1.8.4 Substitution and parts","subtopic":"Integration by parts","q":"Using integration by parts, the integral of x e^x dx is","options":["x e^x - e^x + c","x e^x + e^x + c","e^x + c","x^2 e^x / 2 + c"],"answer":0,"difficulty":"standard","explanation":"u = x, dv = e^x dx gives x e^x - integral of e^x dx."}
+{"type":"mcq","subject":"maths","topic":"1.8.7 Integration by parts","subtopic":"Integration by parts","q":"Using integration by parts, the integral of x e^x dx is","options":["x e^x - e^x + c","x e^x + e^x + c","e^x + c","x^2 e^x / 2 + c"],"answer":0,"difficulty":"standard","explanation":"u = x, dv = e^x dx gives x e^x - integral of e^x dx."}
 ```
 
 **Exam question** (`exam`), marked by me against the scheme. The scheme is a list of `["code","text"]` rows.
@@ -92,7 +92,7 @@ comments, no trailing commas. Every item needs:
 Maths: write the scheme the way Edexcel does, with M1, A1, B1, dM1 and ft.
 
 ```json
-{"type":"exam","subject":"maths","topic":"1.8.4 Substitution and parts","subtopic":"Integration by parts","q":"Find the exact value of the integral from 1 to e of x^2 ln x dx.","scheme":[["M1","u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - integral of x^2/3"],["M1","substitute the limits 1 and e"],["A1","(2e^3 + 1)/9"]],"difficulty":"hard","explanation":"Parts with u = ln x."}
+{"type":"exam","subject":"maths","topic":"1.8.7 Integration by parts","subtopic":"Integration by parts","q":"Find the exact value of the integral from 1 to e of x^2 ln x dx.","scheme":[["M1","u = ln x, dv/dx = x^2"],["A1","(x^3/3) ln x - integral of x^2/3"],["M1","substitute the limits 1 and e"],["A1","(2e^3 + 1)/9"]],"difficulty":"hard","explanation":"Parts with u = ln x."}
 ```
 
 A question with parts uses `"parts"` instead of `"scheme"`:
@@ -117,7 +117,7 @@ How marks are counted:
 **Number answer** (`num`), marked by the app. `tolerance` is how far off is still correct (default 0.01).
 
 ```json
-{"type":"num","subject":"maths","topic":"1.8.4 Substitution and parts","subtopic":"Integration by substitution","q":"Evaluate the integral from 0 to 1 of 2x e^(x^2) dx. Give your answer to 3 decimal places.","answer":1.718,"tolerance":0.001,"difficulty":"hard","explanation":"Substitute u = x^2: the integral is e - 1."}
+{"type":"num","subject":"maths","topic":"1.8.4 Integration by substitution","subtopic":"Integration by substitution","q":"Evaluate the integral from 0 to 1 of 2x e^(x^2) dx. Give your answer to 3 decimal places.","answer":1.718,"tolerance":0.001,"difficulty":"hard","explanation":"Substitute u = x^2: the integral is e - 1."}
 ```
 
 **Short text answer** (`short`), marked by the app. Accepted alternatives are separated by `|`.
@@ -172,7 +172,8 @@ For these Maths topics use exactly one of these names:
 | 1.4.4 Geometric series | nth term, Sum of terms, Sum to infinity, Problems in context, Proving the sum formula |
 | 1.7.3 Chain, product, quotient | Chain rule, Product rule, Quotient rule, Mixed and proving |
 | 1.7.4 Implicit and parametric | Implicit differentiation, Parametric differentiation, Mixed |
-| 1.8.4 Substitution and parts | Integration by substitution, Integration by parts, Mixed and choosing a method |
+| 1.8.4 Integration by substitution | Integration by substitution, Mixed with other topics |
+| 1.8.7 Integration by parts | Integration by parts, Mixed with other topics (a question that uses both substitution and parts goes here) |
 | 2.4.1 Normal distribution | Finding probabilities, Inverse normal, Finding the mean or standard deviation, Approximations and modelling |
 
 For any other topic, pick two to five broad headings in the same style and reuse them across batches.
@@ -242,7 +243,7 @@ Re-importing a card with the same front in the same deck updates it and keeps it
 - Trigonometry: 1.5.0 Sine and cosine rules, radians, 1.5.1 Small-angle approximations, 1.5.2 Trig graphs and exact values, 1.5.3 Reciprocal and inverse trig, 1.5.4 Identities, 1.5.5 Addition, double angle, harmonic form, 1.5.6 Solving trig equations, 1.5.7 Trig proofs, 1.5.8 Trig in context
 - Exponentials and logarithms: 1.6.0 Exponential functions, 1.6.1 Exponential model, 1.6.2 Logarithms, 1.6.3 Laws of logs, 1.6.4 Exponential equations, 1.6.5 Log graphs, 1.6.6 Growth and decay
 - Differentiation: 1.7.0 First principles, second derivative, 1.7.1 Standard functions, 1.7.2 Applications, 1.7.3 Chain, product, quotient, 1.7.4 Implicit and parametric, 1.7.5 Constructing differential equations
-- Integration: 1.8.0 Fundamental theorem, 1.8.1 Standard integrals, 1.8.2 Definite integrals and areas, 1.8.3 Limit of a sum, 1.8.4 Substitution and parts, 1.8.5 Partial fractions in integration, 1.8.6 Differential equations
+- Integration: 1.8.0 Fundamental theorem, 1.8.1 Standard integrals, 1.8.2 Definite integrals and areas, 1.8.3 Limit of a sum, 1.8.4 Integration by substitution, 1.8.7 Integration by parts, 1.8.5 Partial fractions in integration, 1.8.6 Differential equations
 - Numerical methods: 1.9.0 Locating roots, 1.9.1 Iteration, 1.9.2 Newton-Raphson, 1.9.3 Trapezium rule, 1.9.4 Numerical methods in context
 - Vectors: 1.10.0 Vectors in 2D and 3D, 1.10.1 Magnitude and direction, 1.10.2 Vector operations, 1.10.3 Position vectors, 1.10.4 Vector problem solving
 - Statistics: 2.1.0 Populations and sampling, 2.2.0 Single-variable diagrams, 2.2.1 Scatter and regression, 2.2.2 Central tendency and variation, 2.2.3 Outliers and cleaning, 2.3.0 Mutually exclusive and independent, 2.3.1 Conditional probability, 2.3.2 Modelling with probability, 2.4.0 Binomial distribution, 2.4.1 Normal distribution, 2.4.2 Selecting distributions, 2.5.0 Language of hypothesis testing, 2.5.1 Binomial hypothesis test, 2.5.2 Normal hypothesis test

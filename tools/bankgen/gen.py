@@ -15,7 +15,8 @@ PACKS = [('maths-pure', 'packs-maths-pure.js', [t_alg, t_fn, t_seq, t_trig, t_ex
          ('maths-mock', 'packs-maths-mock.js', [t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB])]
 # topics rebuilt in the mock pack: their old questions in the other packs are retired (Leith's go, 17 Dec 2026).
 # The app shelves old connector questions on these topics too (store.js retireMockTopics, keep both lists in step).
-MOCK_TOPICS = {'1.8.4 Substitution and parts', '1.2.6 Graphs of functions', '1.7.3 Chain, product, quotient', '1.8.2 Definite integrals and areas', '1.2.10 Functions in modelling', '1.7.2 Applications', '1.7.4 Implicit and parametric', '1.5.6 Solving trig equations', '1.2.5 Polynomials', '1.3.1 Circles', '1.4.4 Geometric series', '1.5.0 Sine and cosine rules, radians', '1.2.7 Composite and inverse functions', '1.6.1 Exponential model', '1.4.6 Binomial expansion, rational n', '1.5.8 Trig in context'}
+# '1.8.4 Substitution and parts' is the name the old packs (t_int, t_dec) still use; it became 1.8.4 and 1.8.7 on 22 Dec 2026.
+MOCK_TOPICS = {'1.8.4 Substitution and parts', '1.8.4 Integration by substitution', '1.8.7 Integration by parts', '1.2.6 Graphs of functions', '1.7.3 Chain, product, quotient', '1.8.2 Definite integrals and areas', '1.2.10 Functions in modelling', '1.7.2 Applications', '1.7.4 Implicit and parametric', '1.5.6 Solving trig equations', '1.2.5 Polynomials', '1.3.1 Circles', '1.4.4 Geometric series', '1.5.0 Sine and cosine rules, radians', '1.2.7 Composite and inverse functions', '1.6.1 Exponential model', '1.4.6 Binomial expansion, rational n', '1.5.8 Trig in context'}
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 def old_ids(path):

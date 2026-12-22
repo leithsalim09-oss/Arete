@@ -65,7 +65,7 @@ def f_sub_root():
                    ['A1', 'integrates to u - %s' % co(c, 'ln(%d + u)' % c)],
                    ['dM1', 'applies limits %d and %d and uses a log law to combine the ln terms' % (u2, u1)],
                    ['A1', '%s - %s' % (fr(A), co(-B, lg))]])]
-        out.append(item('1.8.4 Substitution and parts', 'Integration by substitution', 1800, q, parts=parts, source='2026 P2 Q11', tpl='mk26_sub_root',
+        out.append(item('1.8.4 Integration by substitution', 'Integration by substitution', 1800, q, parts=parts, source='2026 P2 Q11', tpl='mk26_sub_root',
                         expl='With u = %s, x = (u^2 + %d)/%d so dx = (2/%d)u du, and the limits %s and %s become %d and %d. Then u/(%d + u) = 1 - %d/(%d + u) integrates to u - %s. This gives (2/%d)[%d - %s] = %s - %s. Twin of 2026 P2 Q11.' % (
                             rt, b, a, a, fr(lo), fr(hi), u1, u2, c, c, c, co(c, 'ln(%d + u)' % c), a, u2 - u1, co(c, 'ln %d' % ratio.p), fr(A), co(-B, lg))))
     return out

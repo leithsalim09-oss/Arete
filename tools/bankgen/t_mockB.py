@@ -12,7 +12,7 @@ from t_mock184 import fr, pfr, co, poly_txt
 x, u = symbols('x u', positive=True)
 RATE = {}
 NC = 'In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n'
-T184 = '1.8.4 Substitution and parts'
+T184, T187 = '1.8.4 Integration by substitution', '1.8.7 Integration by parts'  # one topic until 22 Dec 2026
 SUB, PARTS = 'Integration by substitution', 'Integration by parts'
 
 
@@ -87,7 +87,7 @@ def b184_sum_parts():
                    ['A1', '%s - %s' % (co(1 / nsimplify(k_), 'x ' + e), co(1 / nsimplify(k_) ** 2, e))],
                    ['dM1', 'applies the limits %s and 0 to their integral and subtracts' % fr(b_)],
                    ['A1', '%s%s + %s, so A = %s and B = %s cso' % (pfr(A_) if A_ != 1 else '', epow(m_), fr(B_), fr(A_), fr(B_))]])]
-        out.append(item(T184, PARTS, 1620, stem, parts=parts, source='2026 P1 Q8', tpl='mkB184_sum_parts',
+        out.append(item(T187, PARTS, 1620, stem, parts=parts, source='2026 P1 Q8', tpl='mkB184_sum_parts',
                         expl='The limit of a sum is the integral from 0 to %s. Parts once, with u = x and dv/dx = %s. Remember the lower limit: x = 0 still gives a non-zero term from e^0 = 1. B rank like the real question. Also uses 1.8.3.' % (fr(b_), e)))
     return out
 
@@ -117,7 +117,7 @@ def b184_parts_trig():
                ['M1', 'integrates the second term: %s %s' % (uv, F2)],
                ['dM1', 'applies the limits %s and 0, using exact values of sin and cos' % pi_txt(top)],
                ['A1', ans + ' cso']]
-        out.append(item(T184, PARTS, 1640, stem.strip(), scheme=sch, source='2022 P1 Q12', tpl='mkB184_parts_trig',
+        out.append(item(T187, PARTS, 1640, stem.strip(), scheme=sch, source='2022 P1 Q12', tpl='mkB184_parts_trig',
                         expl='B version of the real exact parts question: u = x is the obvious choice and one application finishes it. Exact values at %s; watch the sign of int sin = -cos. Scheme modelled on the real pattern (no official 2022 P1 scheme held).' % pi_txt(top)))
     return out
 

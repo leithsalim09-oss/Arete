@@ -7,27 +7,28 @@
    See docs/test-area.md. */
 (function () {
   const A = window.A;
-  const FLAG = 'ctg7';
+  const FLAG = 'ctg8'; // ctg8: 1.8.7 Integration by parts split from 1.8.4 (22 Dec 2026)
   const byCode = (s, c) => s.topics.find((t) => t.name.split(' ')[0] === c);
   const byName = (s, n) => s.topics.find((t) => t.name === n);
 
   /* Maths Pure Paper 1: how much each pure topic is worth, from the Brain note "Edexcel pure: topic importance ranking and S priorities"
      (12 pure papers, June 2018 to 2026). [code, marks per paper, papers of 12], most important first. A band text stands in where the
-     note only gives a band. */
+     note only gives a band. 1.8.4 was 5.4 marks on 9 papers before parts became 1.8.7 (22 Dec 2026); it is split by the marks of the real
+     questions in docs/pure-guide-evidence.md (parts: 2018 P2 Q13, Nov 2021 P1 Q11, 2022 P1 Q12, 2024 P2 Q11). */
   const R = (c, m, p) => [c, m + ' marks a paper, ' + p + ' of 12 papers'];
   const B = (b) => (c) => [c, b];
   const about2 = B('about 2 marks a paper'), b15 = B('1.5 to 2 marks a paper'), b1 = B('1 to 1.5 marks a paper'), under1 = B('under 1 mark a paper'), found = B('foundation, needed inside other questions'), none = B('');
-  const IMPORTANCE = [R('1.8.6', 6.2, 8), R('1.8.4', 5.4, 9), R('1.2.6', 4.7, 9), R('1.7.3', 4.3, 10), R('1.8.2', 4.3, 8), R('1.2.10', 4.2, 8), R('1.7.2', 3.9, 9), R('1.7.4', 3.8, 6), R('1.5.6', 3.6, 7),
+  const IMPORTANCE = [R('1.8.6', 6.2, 8), R('1.8.4', 3.9, 8), R('1.2.6', 4.7, 9), R('1.7.3', 4.3, 10), R('1.8.2', 4.3, 8), R('1.2.10', 4.2, 8), R('1.7.2', 3.9, 9), R('1.7.4', 3.8, 6), R('1.5.6', 3.6, 7),
     R('1.2.5', 3.3, 6), R('1.3.1', 3.1, 5), R('1.4.4', 3.1, 5), R('1.5.0', 2.9, 7), R('1.2.7', 2.9, 5), R('1.1.0', 2.8, 9), R('1.6.1', 2.8, 5),
     ['1.4.6', '2.4 marks a paper, under 1 recently'], about2('1.5.8'), about2('1.10.4'), about2('1.7.0'), about2('1.3.2'),
-    b15('1.5.5'), b15('1.5.1'), b15('1.2.8'), b15('1.9.1'),
+    R('1.8.7', 1.5, 4), b15('1.5.5'), b15('1.5.1'), b15('1.2.8'), b15('1.9.1'),
     b1('1.2.9'), b1('1.10.3'), b1('1.6.3'), b1('1.6.5'), b1('1.4.1'), b1('1.6.6'), b1('1.9.2'), b1('1.8.1'), b1('1.2.2'), b1('1.8.5'), b1('1.9.3'),
     under1('1.4.3'), under1('1.6.4'), under1('1.9.0'), under1('1.5.7'), under1('1.4.5'), under1('1.8.3'), under1('1.4.2'), under1('1.2.4'), under1('1.7.5'), under1('1.7.1'), under1('1.3.3'), under1('1.2.3'), under1('1.10.1'), under1('1.5.2'), under1('1.6.0'), under1('1.3.0'),
     found('1.5.4'), found('1.2.0'), found('1.2.1'), found('1.6.2'), found('1.5.3'), none('1.4.0'), none('1.10.0'), none('1.10.2'), none('1.9.4')];
   // priority tier: the topics from another school's mid-year mock (Brain note, Oct 2020 Pure Paper 1) and every topic on the June 2026 Paper 1 (Brain note "Edexcel 2026 Paper 1").
   // Forming differential equations (1.7.5), differential equations (1.8.6) and proof (1.1.0) are not on Leith's mock.
   const OTHER_SCHOOL = ['1.4.0', '1.4.1', '1.4.2', '1.4.3', '1.4.4', '1.4.6', '1.2.6', '1.2.7', '1.2.2', '1.3.1', '1.6.0', '1.6.1', '1.6.2', '1.6.3', '1.6.4', '1.6.5', '1.6.6', '1.5.5', '1.5.6', '1.7.3', '1.7.4', '1.2.9', '1.8.5', '1.8.4'];
-  const PAPER_2026 = ['1.2.8', '1.9.0', '1.9.1', '1.7.2', '1.2.7', '1.3.3', '1.8.2', '1.5.0', '1.9.2', '1.8.3', '1.8.4', '1.5.7', '1.5.6', '1.7.3', '1.3.0', '1.5.5', '1.5.8', '1.2.10', '1.2.6', '1.4.4', '1.8.6', '1.1.0'];
+  const PAPER_2026 = ['1.2.8', '1.9.0', '1.9.1', '1.7.2', '1.2.7', '1.3.3', '1.8.2', '1.5.0', '1.9.2', '1.8.3', '1.8.4', '1.8.7', '1.5.7', '1.5.6', '1.7.3', '1.3.0', '1.5.5', '1.5.8', '1.2.10', '1.2.6', '1.4.4', '1.8.6', '1.1.0'];
   const NOT_ON_MOCK = ['1.7.5', '1.8.6', '1.1.0'];
   const mathsCodes = () => IMPORTANCE.map((x) => x[0]).filter((c) => NOT_ON_MOCK.indexOf(c) < 0);
 
