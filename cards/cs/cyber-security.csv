@@ -1,0 +1,141 @@
+#separator:comma
+Front,Back,Type,Tags
+Compare symmetric and asymmetric cryptography. [6],"Symmetric uses the same key to encrypt and decrypt
+Asymmetric uses a public key to encrypt and a private key to decrypt
+Symmetric needs the key to be shared, which is risky over an insecure medium such as the internet
+Asymmetric never sends the private key, so no secret key exchange is needed
+Asymmetric is much slower, so it is not used for bulk data
+Symmetric is used to encrypt your own disks and asymmetric to exchange keys and make digital signatures",Scheme,cs c2 exam cryptography twin-2017-c2-q10
+Describe the process of symmetric encryption. [4],"The sender and receiver share the same secret key
+The encryption algorithm uses the key to turn the plaintext into ciphertext
+The ciphertext is sent to the receiver
+The receiver uses the same key to decrypt the ciphertext back into plaintext",Scheme,cs c2 exam cryptography twin-2024-c2-q6
+"A bank encrypts its customer database with symmetric encryption. Give reasons why symmetric encryption is used, with an example. [3]","It is fast to encrypt and decrypt
+So it suits large amounts of bulk data
+Example: encrypting card payment details stored in the database",Scheme,cs c2 exam cryptography twin-2024-c2-q6
+Describe how asymmetric encryption allows a customer to send card details securely to an online shop. [4],"The shop publishes its public key
+The customer's browser encrypts the card details with the shop's public key
+The ciphertext is sent across the internet
+Only the shop's private key can decrypt it, and the private key is never sent",Scheme,cs c2 exam cryptography
+Explain how a digital signature shows who sent a message and that it has not been changed. [4],"A hash of the message is calculated
+The sender encrypts the hash with their private key to make the signature
+The receiver decrypts the signature with the sender's public key
+The receiver hashes the message again, and if the two hashes match the message is genuine and unchanged",Scheme,cs c2 exam cryptography
+Describe how a computer can check the integrity of a software update downloaded online. [3],"The software company digitally signs the update with its private key
+The computer checks the signature with the company's public key
+The hash of the downloaded file must match the signed hash, so a tampered update is rejected",Scheme,cs c2 exam update-integrity
+"<i>A function splits a string into characters, adds a value s to the ASCII code of each character and subtracts 26 when the code goes past Z.</i><br>Describe the process carried out by this algorithm. [3]","It encrypts the text
+It is a Caesar cipher
+Each character's ASCII code is shifted by s, wrapping round from Z back to A",Scheme,cs c2 exam cryptography twin-2023-c2-q9
+"Caesar cipher with a shift of 5, encrypt WAVY. W is letter 22 counting A as 0. 22 + 5 = 27, which is past Z, so subtract 26 to get {{c1::1}}, the letter {{c2::B}}. The whole word encrypts to {{c3::BFAD}}.",,Cloze,cs c2 method cryptography
+"<i>A cipher uses shift[1] = 2, shift[2] = 5 and shift[N] = (2 × shift[N−1]) MOD 26 for N > 2. Letter N of a word is moved forward shift[N] places in the alphabet, wrapping round from Z to A.</i><br>Encrypt the word TOKEN. [3]","Shifts: 2, 5, 10, 20, 14
+T, O, K become V, T, U
+E, N become Y, B, giving VTUYB",Scheme,cs c2 exam cryptography twin-2024-c2-q6
+"Explain what is meant by biometric data, giving examples. [4]","A physical characteristic of a person
+It is measured and stored to identify the person uniquely
+Example: a fingerprint
+Example: an iris pattern",Scheme,cs c2 exam biometrics twin-2024-c2-q10
+Describe the process of using biometrics to control access to a secure building. [4],"The person's biometric is captured when they enrol
+It is digitised and stored in a database
+At the door the biometric is captured again and compared with the stored data
+If they match within a tolerance access is granted, otherwise it is refused",Scheme,cs c2 exam biometrics twin-2024-c2-q10
+Describe two objections people may have to the use of biometrics. [4],"Privacy
+Biometric data is personal and cannot be changed if it is stolen
+Misidentification
+A false match lets the wrong person in and a false rejection locks the right person out",Scheme,cs c2 exam biometrics twin-2024-c2-q10
+Explain how two-factor authentication makes logging in more secure. [3],"The user must give two different types of evidence
+First a password that the user knows
+Then a one-time code sent to the user's phone, so a stolen password alone is not enough",Scheme,cs c2 exam authentication
+Describe how passwords can be made more secure. [4],"Enforce a minimum length of 8 characters
+Require upper case, lower case, digits and symbols
+Force passwords to be changed regularly
+Lock the account after three failed attempts",Scheme,cs c2 exam passwords
+Explain how access levels protect the data in a company database. [4],"Each user is given access rights according to their job
+Some users are given read only access
+Only authorised users can add, change and delete data
+So staff see only the data they need, reducing misuse",Scheme,cs c2 exam access-levels
+Describe clerical procedures that help keep data secure in an organisation. [4],"Only authorised staff may handle personal data
+Paper documents are shredded when no longer needed
+Data entered is checked by a second person
+A log records who accessed the data and when",Scheme,cs c2 exam clerical
+Explain how write-protection helps keep data secure. [2],"Data can be read but cannot be changed and deleted
+This stops accidental overwriting and stops malware writing to the media",Scheme,cs c2 exam write-protect
+Describe the dangers to individuals of their personal data being stored by online organisations. [4],"Identity theft
+Criminals use stolen details to open accounts and buy goods in the victim's name
+Data sold to third parties
+The person receives targeted spam and scams",Scheme,cs c2 exam personal-data
+"Explain the difference between malicious and accidental damage to data, giving an example of each. [4]","Malicious damage is deliberate
+Example: a sacked employee deleting files
+Accidental damage is unintended
+Example: a user saving over a file by mistake",Scheme,cs c2 exam threats
+Describe three ways in which malware can enter a computer system. [6],"Email attachments
+Opening an infected attachment runs the malware
+Downloads
+Software from untrusted websites can have malware hidden inside it
+Removable media
+An infected USB stick copies the malware when it is plugged in",Scheme,cs c2 exam malware
+"Describe the following types of malware: virus, worm, Trojan. [6]","Virus: attaches itself to a program file
+It spreads when the infected file is run and copied
+Worm: a standalone program
+It replicates itself across a network without the user doing anything
+Trojan: disguises itself as useful software
+Once installed it lets an attacker into the system",Scheme,cs c2 exam malware
+Describe ransomware and spyware. [4],"Ransomware encrypts the user's files
+It demands payment for the decryption key
+Spyware secretly records what the user does
+It sends data such as passwords back to the attacker",Scheme,cs c2 exam malware
+Describe phishing and two ways a company can protect its staff from it. [4],"An email pretending to come from a trusted organisation
+It tricks the user into clicking a link and giving away their password
+Train staff to check the sender's address and links
+Use a spam filter to block suspicious emails",Scheme,cs c2 exam threats
+Describe how a firewall protects a company network. [3],"It sits between the company network and the internet
+It checks every packet against a set of rules
+Packets from blocked addresses and ports are rejected",Scheme,cs c2 exam firewall
+Explain the difference between white hat and black hat hacking. [4],"A white hat hacker has permission from the owner of the system
+They find weaknesses so that they can be fixed
+A black hat hacker has no permission
+They exploit weaknesses for personal gain",Scheme,cs c2 exam hacking
+Describe what is meant by penetration testing and why a company would carry it out. [4],"An authorised simulated attack on a computer system
+Carried out by white hat hackers
+It finds vulnerabilities before criminals do
+A report is produced so the vulnerabilities can be fixed",Scheme,cs c2 exam hacking
+A company allows staff to use their own phones and laptops for work. Describe the risks of this BYOD policy. [6],"Data theft
+Staff connect to unsecured public Wi-Fi where company data can be intercepted
+Malware
+An infected personal device spreads malware onto the company network
+Loss and theft
+A lost phone holding company data can be read by whoever finds it",Scheme,cs c2 exam byod twin-2022-c2-q10
+Describe measures a company can take to reduce the risks of BYOD. [4],"Devices must be encrypted and locked with a PIN
+Install mobile device management software on every device
+Lost devices are wiped remotely
+Train staff in the security policy",Scheme,cs c2 exam byod
+Describe how a business should back up its data so it can recover from a disaster. [4],"Back up automatically at a set time each day
+Keep a copy off site, such as in the cloud
+Keep several generations of backups
+Test regularly that the backups can be restored",Scheme,cs c2 exam backup
+Describe three strategies a business can use to keep running after its computer centre is destroyed. [6],"Dual centre
+Two identical sites run, so the second takes over straight away
+Internal arrangement
+Another site owned by the company has spare capacity to take over the work
+External arrangement
+A recovery company provides replacement hardware and premises when needed",Scheme,cs c2 exam disaster
+"Essay plan: you work as a computer security consultant. Write a brief report advising a hotel manager on the steps needed to keep guest data secure, and explain why each step is important. [11]<br><i>Recall the plan: tick each point you remembered.</i>","Physical security: lock the server room and fit CCTV
+Every member of staff has a unique username and strong password
+Access levels so staff see only the data their job needs
+Read only access for staff who only need to view bookings
+Logs of who accessed the data and when, so misuse can be traced
+Train staff to spot phishing and follow the security policy
+Encrypt the guest data when stored and when sent
+Secure HTTPS booking forms on the website
+Daily backups kept off site in the cloud
+A transaction file so bookings since the last backup can be recovered
+Comply with the Data Protection Act to avoid large fines",Scheme,cs c2 essay security twin-2019-c2-q13
+Essay plan: discuss the contingency planning that businesses should carry out to enable them to recover from computer system disasters. [9]<br><i>Recall the plan: tick each point you remembered.</i>,"Scope: the plan covers the computer room, hardware, network connectivity, software and data
+Keep an inventory of all hardware and software
+Back up data regularly and automatically
+Store backups off site and in the cloud
+Have a tested procedure to restore data and systems
+Strategy: a dual centre that takes over straight away
+Strategy: an internal arrangement with another company site
+Strategy: an external arrangement with a recovery company
+Conclusion: the plan must be tested and updated, because a business without one may never recover",Scheme,cs c2 essay disaster twin-2022-c2-q12
