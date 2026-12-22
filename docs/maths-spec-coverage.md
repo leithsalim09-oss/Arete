@@ -118,6 +118,7 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.4.0 Binomial expansion | 50 (42/8/0) | 4.1 (a + bx)^n for positive integer n, n! and nCr, Pascal's triangle | none (rational n lives in 1.4.6) | four terms and estimates, unknowns, products, independent terms, n and p |
 | 1.10.0 Vectors in 2D and 3D | 44 (all B) | spec 10.1 / 10.3 fill: 3D combinations and magnitudes, pa + qb, parallel with unknowns, zero component, 2D parallel of given magnitude (PR 192) |
 | 1.10.2 Vector operations | 49 (41/8/0) | spec 10.3 / 10.5 fill: |a + λb|, ratio points, C on AB, non-parallel a and b, lines meeting at X |
+| 1.9.4 Numerical methods in context | 47 (23/24/0) | spec 9.4 / 9.5 fill: Newton-Raphson and iteration in context, trapezium distance, profit maximum |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -126,4 +127,4 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-Then the never-examined ones (1.9.4).
+The never-examined ones (1.10.0, 1.10.2, 1.9.4) are now done too, so every Pure Paper topic in the mock order is rebuilt.
