@@ -106,6 +106,7 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.7.1 Standard functions | 60 (53/7/0) | 7.2 x^n (rational n), e^(kx), a^(kx), sin kx, cos kx, tan kx, ln x | none new; all 6 live in other topics | powers, a^(kx), trig/exp/ln mixes, tangents and normals, a^x - kx (60) |
 | 1.3.3 Parametric modelling | 42 (37/5/0) | 3.4 parametric equations in modelling, the spec's constant velocity example | none new; 2024 P2 Q10 lives in 1.3.2 and 1.7.4 | velocity, ball paths, hills, lake edges, big wheels (42) |
 | 1.2.3 Simultaneous equations | 62 (59/3/0) | 2.4 elimination and substitution, one linear and one quadratic, the spec's two examples | none (never examined alone) | line and curve with AB, linear and second-degree pair, line and circle, tangency, contexts |
+| 1.10.1 Magnitude and direction | 74 (70/4/0) | 10.2 magnitude and direction, component and magnitude/direction forms, unit vectors | none new; 2018 P2 Q2, 2021 Nov P1 Q6, 2022 P1 Q9, 2023 P1 Q3 live in 1.10.3/1.10.4/1.5.0 | to components, to direction, bearings, unit and parallel vectors, unknowns, a + λb |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -114,5 +115,5 @@ These still run on the older generated templates (`t_alg.py`, `t_fn.py`, `t_trig
 question. Each will be rebuilt the same way: every real question shape (`docs/pure-guide-evidence.md`) twinned, then
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
-Then the under-one-mark topics (1.10.1, 1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
+Then the under-one-mark topics (1.5.2, 1.6.0, 1.3.0) and the never-examined ones (1.5.4, 1.2.0,
 1.2.1, 1.6.2, 1.5.3, 1.4.0, 1.10.0, 1.10.2, 1.9.4).
