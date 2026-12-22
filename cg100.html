@@ -2554,7 +2554,7 @@
     // Keep the paper view independent of the tutor, without a second offline URL.
     const paperView = location.hash === '#paper';
     document.body.classList.toggle('paper', paperView);
-    start(paperView ? 3 : 0);
+    start(paperView || location.hash === '#free' ? 3 : 0);
     if (paperView) press('1');
     document.addEventListener(
       'keydown',
