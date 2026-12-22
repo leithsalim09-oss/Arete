@@ -153,9 +153,21 @@
   A.qBody = (q, n) => `<div class="qhead"><span class="mono">${qLabel(q)}</span></div><div class="ppr ppr-solo">${A.paperQ(q, n || 1)}</div>`;
   A.qSchemeRows = (q, ticks, live, attrs) => A.qRows(q).map((r, i) => {
     const m = rowMarks(r), on = !!ticks[i];
-    return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</div>`;
+    return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(/^ALT\s+\d+$/i.test(r[0]) ? r[0].replace(/^ALT\s+/i, '') : r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</div>`;
   }).join('');
-  A.earned = (q, ticks) => Math.min(A.qMarks(q), A.qRows(q).reduce((a, r, i) => a + (ticks[i] ? rowMarks(r) : 0), 0)); // never more than the question is worth, even if alternative method rows are ticked as well
+  // never more than the question (or, for a question with parts, each part) is worth, even if alternative rows are
+  // ticked as well. Comp Sci "any 3 of these 5 points" parts code the extra points "ALT 1" (tools/csbank/core.py pts)
+  const isAlt = (r) => /^ALT\b/i.test(r[0] || '');
+  A.earned = (q, ticks) => {
+    if (!q.parts || !q.parts.length) return Math.min(A.qMarks(q), A.qRows(q).reduce((a, r, i) => a + (ticks[i] ? rowMarks(r) : 0), 0));
+    let i = 0;
+    const got = q.parts.reduce((a, p) => {
+      let worth = 0, g = 0;
+      (p.scheme || []).forEach((r) => { if (!isAlt(r)) worth += rowMarks(r); if (ticks[i]) g += rowMarks(r); i++; });
+      return a + Math.min(worth, g);
+    }, 0);
+    return Math.min(A.qMarks(q), got);
+  };
   A.traceInputs = (q, vals, checked) => {
     const t = q.trace;
     return `<div style="overflow-x:auto"><table class="trace"><thead><tr>${t.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, ri) => `<tr>${r.map((c, ci) => t.fill.indexOf(ci) < 0 ? `<td>${esc(c)}</td>` : `<td><input data-k="${ri}-${ci}" value="${esc(vals[ri + '-' + ci] || '')}" aria-label="${esc(t.cols[ci])}, row ${ri + 1}" autocomplete="off" ${checked ? 'readonly' : ''} class="${checked ? (norm(vals[ri + '-' + ci]) === norm(c) ? 'ok' : 'bad') : ''}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>` +
