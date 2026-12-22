@@ -106,3 +106,28 @@ Points applied to the context in the question
 A balanced response that is justified, with little repetition
 Knowledge drawn from across the course
 Technical terms used correctly",Scheme,cs c2 essay bands
+"Explain, using suitable examples, the relationship between word size and clock speed. [6]","Word size is the number of bits a register holds and processes at once
+A 40-bit number needs extra steps on a 32-bit processor
+But it fits in one register on a 64-bit processor
+Clock speed is the number of cycles per second, measured in GHz
+Example: 2 GHz is two billion cycles a second
+Together they decide how much data is processed per second",Scheme,cs c2 exam performance twin-2025-c2-q1
+Describe the functions of RAM and cache. [4],"RAM holds the operating system, applications and data in use
+RAM can be read and written
+Cache is small and on the processor chip
+It holds frequently used data and instructions so the CPU gets them faster",Scheme,cs c2 exam memory twin-2025-c2-q1
+A laptop has a hybrid drive: a small SSD and a large HDD. Describe the advantages of this. [6],"The SSD has no moving parts, so it is more durable
+The SSD gives faster access, so the laptop boots faster
+The SSD is unaffected by fragmentation
+The SSD uses less power
+The HDD is cheaper per gigabyte
+So large capacity is cost effective",Scheme,cs c2 exam storage twin-2018-c2-q11
+Explain the advantage of having a large amount of RAM and a large cache. [2],"Large RAM means fewer slow disk accesses and less use of virtual memory
+A large cache means fewer accesses to RAM",Scheme,cs c2 exam memory twin-2018-c2-q11
+Compare USB and Bluetooth for connecting peripherals. [4],"USB is a wired serial interface
+USB can power the device through the cable
+Bluetooth is wireless
+Bluetooth devices must be paired",Scheme,cs c2 exam peripherals twin-2018-c2-q11
+"Speed-up = {{c1::1 ÷ (S + P ÷ N)}}, where P is the parallel fraction, N the number of processors and S = {{c2::1 − P}}. With P = 0.5 the speed-up can never be more than {{c3::2}}.",,Cloze,cs c2 method parallel twin-2021-c2-q7
+<i>Speed-up = 1 ÷ (S + P ÷ N).</i><br>Calculate the speed-up when 80% of a program can run in parallel on 4 processors. [2],"1 ÷ (0.2 + 0.8 ÷ 4)
+= 1 ÷ 0.4 = 2.5",Scheme,cs c2 exam parallel twin-2021-c2-q7

@@ -103,3 +103,30 @@ Routers read the destination IP address and use routing tables to choose the low
 TCP checks for errors, resends lost packets and puts them back in order
 The protocol layers each do one job: application, transport, internet and link
 Standards such as Ethernet and Wi-Fi let different manufacturers' hardware work together",Scheme,cs c2 essay internet
+Compare the roles of routers and switches. [4],"A switch connects devices within a LAN
+It uses MAC addresses to send data only to the device it is for
+A router connects different networks, such as a LAN to the internet
+It uses IP addresses and a routing table to forward packets",Scheme,cs c2 exam hardware
+Describe a disadvantage of using a multiplexer. [2],"If the shared link fails, every signal using it is lost
+Extra hardware is needed at both ends to multiplex and demultiplex, which adds cost",Scheme,cs c2 exam hardware
+Explain why a ring network avoids collisions. [2],"Data travels in one direction only
+Only the device holding the token can transmit",Scheme,cs c2 exam collisions twin-2020-c2-q6
+Describe network routing and the role of routers in network communications. [6],"Packets carry the source and destination IP addresses
+Routing finds the most efficient path to the destination
+A router connects networks and forwards packets between them
+The router reads the destination IP address in the packet header
+It checks its routing table
+It sends the packet on the best path to the next router",Scheme,cs c2 exam routing twin-2025-c2-q6
+"An advertising agency uses email, forums and VoIP. Describe the distinguishing characteristics of each. [9]","Email: store and forward
+Email: sender and receiver do not need to be online at the same time
+Email: the user connects to the mail server only to send and collect messages
+Forum: messages are posted and archived for everyone to read
+Forum: posts are organised into threads and sub-forums
+Forum: a moderator approves posts
+VoIP: voice calls are made over the internet
+VoIP: calls can be one to one and conference calls with video
+VoIP: a codec converts the analogue voice into digital data",Scheme,cs c2 exam internet twin-2021-c2-q9
+<i>Assume 1 TB = 10<sup>12</sup> bytes and 1 Mb = 10<sup>6</sup> bits.</i><br>A firm uploads 20 000 files totalling 0.9 TB to a cloud provider at 100 Mbps. Each file has an overhead of 1.8 seconds. Calculate the total upload time in hours. [4],"0.9 TB × 8 = 7.2 × 10<sup>12</sup> bits
+÷ 100 × 10<sup>6</sup> = 72 000 s = 20 hours
+Overhead: 20 000 × 1.8 = 36 000 s = 10 hours
+Total: 30 hours",Scheme,cs c2 exam transfer twin-2021-c2-q11
