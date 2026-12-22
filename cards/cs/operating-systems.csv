@@ -155,3 +155,41 @@ Processing: supercomputers with parallel processing
 Processing: distributed processing shares the work between sites
 Drawback: very expensive to build and run
 Drawback: the atmosphere is chaotic, so accuracy falls after a few days",Scheme,cs c2 essay applications twin-2017-c2-q12
+Explain the terms multitasking and multiprogramming. [4],"Multitasking: several tasks are available at once and the user switches between them freely
+The processor switches task when the time slice ends
+Multiprogramming: several processes are in memory but only one runs at a time
+The processor switches when the running process halts to wait for I/O",Scheme,cs c2 exam os-types twin-2021-c2-q1
+"During a low priority task, a high priority interrupt arrives, and then a medium priority interrupt. Describe what happens. [4]","The low priority task is halted
+The high priority interrupt is serviced
+The medium priority interrupt waits until the high one has finished, then it is serviced
+The low priority task resumes",Scheme,cs c2 exam interrupts
+"Describe the most suitable mode of operation for each of these applications: gas billing, traffic lights, theatre booking. [6]","Gas billing: batch processing
+Bills are produced at regular intervals from meter readings
+Traffic lights: real time control
+It reacts immediately to sensors that detect traffic
+Theatre booking: real time transaction processing
+The database is updated at payment, so seats cannot be double booked",Scheme,cs c2 exam modes twin-2018-c2-q4
+<i>A supermarket's stock control system uses real time transaction processing.</i><br>Explain how the stock control system would operate. [4],"The master file is updated as each item is scanned
+Deliveries are added as they are received
+The stock level is compared with a minimum level on each sale
+Items below the minimum are added to a reorder file straight away",Scheme,cs c2 exam modes twin-2020-c2-q1
+Explain how polling and buffers are used in a print spooling system. [3],"The operating system regularly checks whether the device a suspended job is waiting for is free
+The job rejoins the runnable queue when its I/O is complete
+Buffers are needed because the spool disk, the processor and the printer work at different speeds",Scheme,cs c2 exam buffers twin-2018-c2-q9
+Identify two types of volatile memory in a computer. [2],"RAM
+Cache",Scheme,cs c2 exam memory
+Explain how virtual memory works. [6],"When RAM is full, part of secondary storage is used as a swap file
+Memory is divided into pages
+Pages not in use are moved from RAM to the swap file
+When a page is needed it is swapped back into RAM
+The operating system manages the swapping
+Too much swapping causes disk thrashing, which slows the computer down",Scheme,cs c2 exam memory
+Essay plan: discuss the purpose of an operating system in a personal computer. [9]<br><i>Recall the plan: tick each point you remembered.</i>,"Provides the user interface: windows, icons, menus and a pointer
+Controls peripherals through device drivers
+Loads and runs programs
+Multitasking: schedules processes so several programs share the processor
+Memory management: allocates and protects memory for each process
+File management: directories, attributes and saving files
+Security: user accounts and passwords
+Handles errors and interrupts
+Installs updates to fix bugs and security holes",Scheme,cs c2 essay os twin-2020-c2-q13

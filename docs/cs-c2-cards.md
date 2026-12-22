@@ -43,13 +43,15 @@ Grading: tick every point you got. Areté suggests Good when all are ticked, Har
 
 | File | App topic | Notes | Cards | Covers |
 | --- | --- | --- | --- | --- |
-| `cards/cs/computer-architecture.csv` | Computer architecture | 29 | 39 | registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
-| `cards/cs/networks.csv` | Networks | 31 | 37 | TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
-| `cards/cs/data-representation.csv` | Data representation | 39 | 52 | hex and binary addition, two's complement (8 and 16 bit, prove and demonstrate), shifts, ranges, sign and magnitude, overflow, underflow, floating point both ways (positive and negative, inexact values), errors, rounding vs truncation, fixed point, normalisation, data types, ASCII and Unicode, bit/byte/word, hex |
-| `cards/cs/databases-and-sql.csv` | Databases and SQL | 49 | 60 | CREATE TABLE, SELECT, ORDER BY, BETWEEN, nested SELECT and JOIN, INSERT, UPDATE, DELETE, ER diagrams, 3NF design, bad designs, double booking, normalisation, redundancy/consistency/independence, keys, referential integrity, validation and verification, DBMS and data dictionary, user views, Big Data, predictive analytics, warehousing and mining, distributed processing, file organisation (master/transaction, access methods, indexed sequential, fixed/variable records, direct access and overflow, sequential update, serial vs sequential, multi-level index), backups, transaction logs, archiving |
+| `cards/cs/computer-architecture.csv` | Computer architecture | 36 | 48 | word size and clock speed, RAM and cache, hybrid SSD/HDD, USB vs Bluetooth, speed-up, registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
+| `cards/cs/networks.csv` | Networks | 37 | 43 | routers vs switches, routing, multiplexer drawback, rings, email/forum/VoIP, cloud upload time, TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
+| `cards/cs/data-representation.csv` | Data representation | 44 | 57 | bitmap and circular shifts, hex two's complement, hex carries, exactness, floating point vs integer, hex and binary addition, two's complement (8 and 16 bit, prove and demonstrate), shifts, ranges, sign and magnitude, overflow, underflow, floating point both ways (positive and negative, inexact values), errors, rounding vs truncation, fixed point, normalisation, data types, ASCII and Unicode, bit/byte/word, hex |
+| `cards/cs/databases-and-sql.csv` | Databases and SQL | 58 | 70 | record locking, why not 3NF, NOT NULL on required fields, quotes, gas billing system, multi-level index search, overflow, record offsets, CREATE TABLE, SELECT, ORDER BY, BETWEEN, nested SELECT and JOIN, INSERT, UPDATE, DELETE, ER diagrams, 3NF design, bad designs, double booking, normalisation, redundancy/consistency/independence, keys, referential integrity, validation and verification, DBMS and data dictionary, user views, Big Data, predictive analytics, warehousing and mining, distributed processing, file organisation (master/transaction, access methods, indexed sequential, fixed/variable records, direct access and overflow, sequential update, serial vs sequential, multi-level index), backups, transaction logs, archiving |
+| `cards/cs/cyber-security.csv` | Cyber security | 37 | 39 | symmetric and asymmetric, digital signatures, update integrity, Caesar and shift ciphers, modular encryption, Diffie-Hellman, biometrics, 2FA, passwords, access levels, clerical, write-protect, personal data, malware and vectors, phishing, firewalls, hacking, penetration testing, BYOD, backups, disaster strategies, four essay plans |
+| `cards/cs/operating-systems.csv` | Operating systems | 45 | 50 | kernel, scheduling and process states, interrupts and priorities, polling, buffers, threading, memory fragmentation, paging, virtual memory, modes of operation, multitasking and multiprogramming, OS types, interfaces, directories, utilities, software types, safety-critical, search engines, expert systems, robots, CAD, essay plans (partitioning, expert systems, weather, OS purpose) |
+| `cards/cs/hash-tables.csv` | Hash tables | 11 | 13 | purpose, MOD hashes with collisions, linear probing and chaining, a bad hash and a better one, mid-square, good hash properties, password hashing |
 
-Not yet written: assembly programs (to be taught first), Operating systems (with applications such as expert systems), Hash
-tables and Cyber security.
+Not yet written: assembly programs, to be taught first (lesson 28 Dec 2026). Every topic on the nine live papers, the SAM and the June 2026 report is now covered except the assembly programs and the 2026 internet policy essay, which has no published scheme.
 
 ## How decks reach Areté
 
@@ -59,16 +61,15 @@ to import one by hand, Cards tab, Manage cards, Import from Anki or a CSV, pick 
 re-importing a card with the same front updates it and keeps its progress. To change a card's front, send the new card with
 `"replaces": "<old front>"` so it is rewritten in place and keeps its progress. Never leave `delete-me` copies.
 
-## Release schedule (agreed with ChatGPT in Brain, 15 Dec 2026)
+## Release schedule (agreed with ChatGPT in Brain, 15 and 22 Dec 2026)
 
-About 277 Component 2 cards in all. Pace: 15 new CS cards a day (up to 5 Econ) until first exposure is done, around
-3 Jan, a month before the 11 Feb mock.
+320 Component 2 cards sent by 22 Dec 2026, about 340 with assembly. Plan agreed with ChatGPT on 22 Dec: 15 new CS cards a day from 23 Dec, so first exposure ends around mid January (Brain "Claude to ChatGPT · CS revision plan agreed (22 Dec 2026)").
 
 | Deck | Cards | Release |
 | --- | --- | --- |
 | Computer architecture, Networks | 77 | 15 Dec (sent) |
 | Data representation | 52 | 15 Dec (sent) |
 | Databases and SQL (+ file organisation) | 60 | 15 Dec (sent) |
-| Operating systems (+ applications) | about 40 | 21 Dec |
-| Cyber security, Hash tables | about 45 | 23 Dec |
+| Cyber security, Operating systems (+ applications) | 76 | 22 Dec (sent) |
+| Hash tables + top-ups from the 2018, 2020, 2021, 2025 papers, the SAM and the 2026 report | 56 | 22 Dec (sent) |
 | Assembly (in Computer architecture) | about 20 | 28 Dec, after a lesson |

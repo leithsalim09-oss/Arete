@@ -139,3 +139,32 @@ Strategy: a dual centre that takes over straight away
 Strategy: an internal arrangement with another company site
 Strategy: an external arrangement with a recovery company
 Conclusion: the plan must be tested and updated, because a business without one may never recover",Scheme,cs c2 essay disaster twin-2022-c2-q12
+"<i>A system encrypts a value m as m<sup>e</sup> MOD n and decrypts a value c as c<sup>d</sup> MOD n, with e = 3, d = 7 and n = 30.</i><br>Encrypt 2, then decrypt the result. Show your working. [4]","2<sup>3</sup> = 8
+8 MOD 30 = 8
+8<sup>7</sup> = 2 097 152
+2 097 152 MOD 30 = 2, the original value",Scheme,cs c2 exam cryptography twin-2020-c2-q11
+<i>Diffie-Hellman: public values X = 11 and Y = 23. Alice's private value a = 3 and Bob's private value b = 4. Alice sends A = X<sup>a</sup> MOD Y = 20 and Bob sends B = X<sup>b</sup> MOD Y = 13. K1 = B<sup>a</sup> MOD Y and K2 = A<sup>b</sup> MOD Y.</i><br>Calculate K1 and K2. [2],"K1 = 13<sup>3</sup> MOD 23 = 2197 MOD 23 = 12
+K2 = 20<sup>4</sup> MOD 23 = 160 000 MOD 23 = 12",Scheme,cs c2 exam cryptography
+Describe the purpose and process of Diffie-Hellman key exchange. [4],"Two parties agree a shared secret key over an insecure channel
+They share public values and each keeps a private value
+Each sends the public base raised to their private value MOD the public modulus
+Each combines what they receive with their own private value to get the same key, which is never sent",Scheme,cs c2 exam cryptography
+"Essay plan: discuss the implications of cyber-attacks on individuals and society, and describe measures that can be taken to prevent these attacks. [9]<br><i>Recall the plan: tick each point you remembered.</i>","Individuals: identity theft
+Individuals: financial loss from stolen bank details
+Individuals: hacked accounts and webcams used for personal attacks
+Society: attacks on infrastructure such as power and hospitals
+Society: damage to the economy
+Society: political interference in elections
+Measure: firewalls and anti-malware
+Measure: regular updates and patches
+Measure: strong passwords, two-factor authentication and staff training",Scheme,cs c2 essay security twin-2021-c2-q12
+"Essay plan: as a computer security consultant, write a report describing the measures an online retailer should take to protect the security and integrity of its data. [10]<br><i>Recall the plan: tick each point you remembered.</i>","Introduction: the purpose of the report and the risks to the data
+User access management and access levels
+Passwords and two-factor authentication
+Encrypt orders and backups
+Firewalls and anti-malware
+Updates and patches
+Staff training and procedures
+Backup and recovery using the remote backup
+Validation and verification to keep data accurate
+Audit trails of who changed what and when",Scheme,cs c2 essay security twin-2025-c2-q12

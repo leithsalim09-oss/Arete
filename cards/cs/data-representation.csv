@@ -99,3 +99,18 @@ A normalised positive mantissa starts {{c1::01}}; a normalised negative mantissa
 A left shift of n places {{c1::multiplies by 2<sup>n</sup>}}; a right shift of n places {{c2::divides by 2<sup>n</sup>}}. An arithmetic right shift {{c3::copies the sign bit}} into the left.,,Cloze,cs c2 method shifts
 An n bit two's complement integer holds {{c1::−2<sup>n−1</sup> to 2<sup>n−1</sup> − 1}}; for 8 bits that is {{c2::−128 to 127}}.,,Cloze,cs c2 method ranges
 Binary addition: 1 + 1 = {{c1::0 carry 1}}; 1 + 1 + 1 = {{c2::1 carry 1}}.,,Cloze,cs c2 method binary-addition
+"<i>An 8 × 8 character is stored as 8 bytes, where 1 is a black pixel.</i><br>Describe how shifts are used to make the character scroll left until it disappears, and then to make it scroll round continuously from left to right. [4]","Each byte is logically shifted left once every time interval
+Zeros enter from the right, so the character disappears
+Each byte is shifted right once every time interval
+It is a circular shift: the bit leaving the right enters the most significant bit",Scheme,cs c2 exam shifts twin-2018-c2-q2
+"Explain why some denary numbers cannot be stored exactly in binary, giving an example. [3]","Integers within the range are stored exactly
+Fractions that are not sums of powers of 2 have to be truncated
+Example: 0.5 is stored exactly but 0.3 is not",Scheme,cs c2 exam floating-point twin-2021-c2-q10
+Describe an advantage and a disadvantage of floating point compared with integer representation. [2],"Floating point gives a bigger range in the same number of bits
+But it is not exact and it is slower to process",Scheme,cs c2 exam floating-point
+"Convert −1C<sub>16</sub> and 2F<sub>16</sub> into 8 bit two's complement binary numbers, then add them. You must show all of your working. [4]","−1C<sub>16</sub> = −28 = 11100100
+2F<sub>16</sub> = 47 = 00101111
+Sum 00010011, with the carry out ignored
+= 19",Scheme,cs c2 exam twos-complement twin-2021-c2-q10
+Add the hexadecimal numbers 5D<sub>16</sub> and B8<sub>16</sub>. Show your working. [2],"D + 8 = 21 = 5 carry 1
+5 + B + 1 = 17 = 1 carry 1, giving 115<sub>16</sub>",Scheme,cs c2 exam hex
