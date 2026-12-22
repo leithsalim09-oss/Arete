@@ -2087,17 +2087,52 @@
         c.stroke();
       }
       if (mode === 'binplot') return binDraw(c, seg);
-      c.lineWidth = 0.5;
-      for (let i = Math.ceil(a / s), j = 0; i <= b / s && j < 120; i++, j++)
-        seg(X(i * s), 0, X(i * s), 128, '#cce4e6');
-      for (let i = Math.ceil(d / t), j = 0; i <= e / t && j < 120; i++, j++)
-        seg(0, Y(i * t), 290, Y(i * t), '#cce4e6');
-      seg(X(0), 0, X(0), 128, 'black');
-      seg(0, Y(0), 290, Y(0), 'black');
+      c.fillStyle = '#fbfcf9';
+      c.fillRect(0, 0, 290, 128);
+      const ink = '#15191b';
+      const xAxis = Math.min(114, Math.max(11, Y(0)));
+      const yAxis = Math.min(274, Math.max(23, X(0)));
+      function ticks(lo, hi, scale, limit) {
+        const step = scale * Math.max(1, Math.ceil((hi - lo) / scale / limit));
+        const start = Math.ceil(lo / step);
+        const values = [];
+        for (let i = 0; i <= limit && (start + i) * step <= hi; i++)
+          values.push((start + i) * step);
+        return values;
+      }
+      const xs = ticks(a, b, s, 15), ys = ticks(d, e, t, 8);
+      c.lineWidth = 0.85;
+      for (const x of xs) seg(X(x), 0, X(x), 128, '#98e4e4');
+      for (const y of ys) seg(0, Y(y), 290, Y(y), '#98e4e4');
+      seg(X(0), 0, X(0), 128, ink);
+      seg(0, Y(0), 290, Y(0), ink);
+      c.fillStyle = ink;
+      c.font = '10px Arial';
+      c.textAlign = 'center';
+      let end = 0;
+      for (const x of xs) {
+        const u = X(x), label = String(+x.toPrecision(5));
+        const half = c.measureText(label).width / 2;
+        if (u - half < end || u + half > 290 || Math.abs(u - yAxis) < half + 3) continue;
+        c.fillText(label, u, xAxis + 10);
+        end = u + half + 3;
+      }
+      c.textAlign = 'right';
+      for (const y of ys) {
+        const v = Y(y);
+        if (y && v >= 5 && v < 124 && Math.abs(v - xAxis) > 11)
+          c.fillText(String(+y.toPrecision(5)), yAxis - 4, v + 3, yAxis - 5);
+      }
+      if (a <= 0 && b >= 0 && d <= 0 && e >= 0) c.fillText('O', yAxis - 3, xAxis + 12);
+      c.textAlign = 'left';
+      c.font = 'italic bold 11px Arial';
+      if (d <= 0 && e >= 0) c.fillText('x', 281, xAxis - 3);
+      if (a <= 0 && b >= 0) c.fillText('y', yAxis + 4, 10);
       fn.forEach((f, j) => {
         if (!f) return;
-        c.strokeStyle = j ? '#d61f38' : '#1517cf';
-        c.lineWidth = 1.65;
+        c.strokeStyle = j ? '#d61f38' : '#3020cb';
+        c.lineWidth = 2.15;
+        c.lineJoin = 'round';
         c.beginPath();
         let last;
         for (let u = 0; u <= 580; u++) {
