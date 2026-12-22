@@ -46,7 +46,9 @@
   A.findTopicIn = (sub, h) => {
     const x = A.norm(h);
     if (!x) return null;
-    return sub.topics.find((t) => A.norm(t.name) === x) || sub.topics.find((t) => A.norm(t.name).indexOf(x) === 0) || sub.topics.find((t) => A.norm(t.name).indexOf(x) >= 0) || sub.topics.find((t) => x.indexOf(A.norm(t.name)) >= 0);
+    return sub.topics.find((t) => A.norm(t.name) === x) || sub.topics.find((t) => A.norm(t.name).indexOf(x) === 0) || sub.topics.find((t) => A.norm(t.name).indexOf(x) >= 0) || sub.topics.find((t) => x.indexOf(A.norm(t.name)) >= 0) ||
+      // names a topic had before it was split (store.js): 1.8.4 here, then parts questions go on to 1.8.7 in A.buildQuestion
+      (A.INT_SPLIT && x.indexOf(A.norm('Substitution and parts')) >= 0 ? sub.topics.find((t) => t.id === A.INT_SPLIT.sub) : null);
   };
 
   // turns one item from a pasted JSON list into a question, or returns a string saying what is wrong
@@ -129,7 +131,7 @@ Write maths as plain text, not LaTeX: x^2 or x^(n+1) for powers, sqrt(x) for roo
     add('maths', '1.7.3', { type: 'mcq', q: 'What is d/dx of ln(3x) ?', options: ['3/x', '1/(3x)', '1/x', 'ln 3'], answer: 2, difficulty: 'standard', explanation: 'ln(3x) = ln 3 + ln x, so the derivative is 1/x.' });
     add('maths', '1.7.3', { type: 'num', q: 'Find the gradient of y = (x + 1)^4 at x = 1.', answer: 32, difficulty: 'standard', explanation: 'Chain rule: 4(x + 1)^3 = 4 x 8 = 32.' });
     add('maths', '1.7.3', { type: 'self', q: 'Differentiate y = x^2 / (x + 1) using the quotient rule.', scheme: ['Quotient rule set up: (v u\' - u v\') / v^2', 'u\' = 2x and v\' = 1', 'dy/dx = (x^2 + 2x) / (x + 1)^2'], difficulty: 'hard', explanation: 'Numerator: (x + 1)(2x) - x^2 = x^2 + 2x.' });
-    add('maths', '1.8.4', { type: 'mcq', q: 'Using integration by parts, the integral of x e^x dx is', options: ['x e^x - e^x + c', 'x e^x + e^x + c', 'e^x + c', 'x^2 e^x / 2 + c'], answer: 0, difficulty: 'standard', explanation: 'u = x, dv = e^x dx gives x e^x - integral of e^x dx.' });
+    add('maths', '1.8.7', { type: 'mcq', q: 'Using integration by parts, the integral of x e^x dx is', options: ['x e^x - e^x + c', 'x e^x + e^x + c', 'e^x + c', 'x^2 e^x / 2 + c'], answer: 0, difficulty: 'standard', explanation: 'u = x, dv = e^x dx gives x e^x - integral of e^x dx.' });
     add('maths', '1.8.4', { type: 'num', q: 'Evaluate the integral from 0 to 1 of 2x e^(x^2) dx. Give your answer to 3 decimal places.', answer: 1.718, tolerance: 0.001, difficulty: 'hard', explanation: 'Substitute u = x^2: the integral is e - 1 = 1.718.' });
     add('cs', 'Algorithms', { type: 'mcq', q: 'What is the worst case time complexity of a binary search?', options: ['O(n)', 'O(log n)', 'O(n log n)', 'O(1)'], answer: 1, difficulty: 'easy', explanation: 'The search space halves each step.' });
     add('cs', 'Algorithms', { type: 'short', q: 'Which sorting algorithm repeatedly splits the list in half and then merges the sorted halves?', answer: 'merge sort|mergesort', difficulty: 'easy', explanation: 'Merge sort is divide and conquer, O(n log n).' });

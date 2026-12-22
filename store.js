@@ -71,6 +71,54 @@
     }
     return changed;
   };
+  // Dec 2026 (22 Dec): Maths "1.8.4 Substitution and parts" became two topics, at Leith's ask. The old id stays on
+  // "1.8.4 Integration by substitution", so its rating, grade, history, papers and questions keep working. "1.8.7
+  // Integration by parts" is added straight after it and starts as a copy of the old rating and grade (the history
+  // was earned on both methods). Once, every saved 1.8.4 question and card that uses integration by parts moves to
+  // 1.8.7, and that includes questions that use both methods (parts is nearly always the final, harder step).
+  // Exams that listed 1.8.4 get 1.8.7 too. Pack questions name their own topic (tools/bankgen). See docs/data-format.md.
+  const INT_SUB = 'm-1-8-4-substitution-and-parts', INT_PARTS = 'm-1-8-7-integration-by-parts';
+  const INT_SUB_NAME = '1.8.4 Integration by substitution', INT_PARTS_NAME = '1.8.7 Integration by parts';
+  A.INT_SPLIT = { sub: INT_SUB, parts: INT_PARTS };
+  const PARTS_RE = /by parts|\bparts (twice|once|again)\b|tabular|reverse product|\buv ?-|uv minus|dv ?\/ ?dx ?=/i;
+  // true when a question (its sub-topic, detail, text, parts and explanation) uses integration by parts. The mark scheme
+  // is not read: substitution schemes often add "Alternative: parts with ...".
+  A.usesParts = (it) => {
+    const s = String((it && it.subtopic) || '') + ' ' + String((it && it.detail) || '');
+    if (/\bparts\b/i.test(s)) return true;
+    return PARTS_RE.test([it && it.q, it && it.explanation, it && it.front, it && it.back].concat(((it && it.parts) || []).map((p) => p && p.q)).filter(Boolean).join(' '));
+  };
+  // on import: an item sent to the old combined topic, or to "1.8.4" without saying substitution, goes to parts when it uses parts
+  A.splitIntTopic = (sub, hint, tp, it) => {
+    if (!tp || tp.id !== INT_SUB || !sub) return tp;
+    if (/integration by substitution/.test(A.norm ? A.norm(hint) : String(hint).toLowerCase())) return tp;
+    const p = sub.topics.find((t) => t.id === INT_PARTS);
+    return p && A.usesParts(it) ? p : tp;
+  };
+  const splitIntegration = (st) => {
+    const maths = (st.subjects || []).find((s) => s.id === 'maths');
+    if (!maths || !maths.topics) return false;
+    const i = maths.topics.findIndex((t) => t.id === INT_SUB);
+    if (i < 0) return false;
+    let changed = false;
+    const old = maths.topics[i];
+    if (old.name === '1.8.4 Substitution and parts') { old.name = INT_SUB_NAME; changed = true; }
+    if (!maths.topics.some((t) => t.id === INT_PARTS)) { maths.topics.splice(i + 1, 0, { id: INT_PARTS, name: INT_PARTS_NAME, group: old.group || 'Integration' }); changed = true; }
+    if (!st.intSplit1) {
+      st.intSplit1 = 1; changed = true;
+      st.ratings = st.ratings || {};
+      const r = st.ratings[INT_SUB];
+      if (r && !st.ratings[INT_PARTS]) st.ratings[INT_PARTS] = JSON.parse(JSON.stringify(r));
+      const bk = st.ratingsBackup && st.ratingsBackup.ratings; // the 11 Dec reset's backup, so a restore keeps both topics
+      if (bk && bk[INT_SUB] && !bk[INT_PARTS]) bk[INT_PARTS] = JSON.parse(JSON.stringify(bk[INT_SUB]));
+      (st.questions || []).concat(st.shelvedQuestions || []).forEach((q) => { if (q.topicId === INT_SUB && !q.pack && A.usesParts(q)) q.topicId = INT_PARTS; });
+      (st.cards || []).forEach((c) => { if (c.topicId === INT_SUB && A.usesParts(c)) c.topicId = INT_PARTS; });
+      (st.exams || []).forEach((e) => {
+        ['topicIds', 'priorityIds', 'order'].forEach((k) => { const a = e[k]; if (Array.isArray(a) && a.indexOf(INT_SUB) >= 0 && a.indexOf(INT_PARTS) < 0) a.splice(a.indexOf(INT_SUB) + 1, 0, INT_PARTS); });
+      });
+    }
+    return changed;
+  };
   // Dec 2026: Maths sub-topics are a few broad names per topic, so picking one in Qualifying gives a useful set.
   // Older questions often had a sub-topic named after the question itself ("Chain rule on sin(ln x)"). Those are
   // mapped onto the broad names by keyword: the sub-topic first, then the question text, else the topic's fallback.
@@ -120,9 +168,12 @@
       ['Mixed', /mixed|combin/],
       ['Implicit differentiation', /implicit/],
       ['Parametric differentiation', /parametric|parameter/]] },
-    '1.8.4': { fallback: 'Mixed and choosing a method', multi: 'Mixed and choosing a method', groups: [
-      ['Mixed and choosing a method', /mixed|choos|which method|combin/],
-      ['Integration by substitution', /substitut|\bu ?=/],
+    // 1.8.4 and 1.8.7 were one topic until 22 Dec 2026 (splitIntegration above)
+    '1.8.4': { fallback: 'Integration by substitution', multi: 'Mixed with other topics', groups: [
+      ['Mixed with other topics', /mixed|combin|choos|partial fraction|binomial expansion/],
+      ['Integration by substitution', /substitut|\bu ?=/]] },
+    '1.8.7': { fallback: 'Integration by parts', multi: 'Mixed with other topics', groups: [
+      ['Mixed with other topics', /mixed|combin|choos|substitut|trapezium/],
       ['Integration by parts', /by parts|\bparts\b|tabular|reverse product/]] },
     '1.9.3': { fallback: 'Using the rule', groups: [
       ['Working backwards', /backward|unknown (y )?values|values of a and b|show that a \+ ?2b/],
@@ -322,7 +373,7 @@
     if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
     return true;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
   A.load = () => {
     try {
@@ -331,8 +382,8 @@
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
-    const a = splitFiscal(A.state), e = splitBinomial(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), m = retireMockTopics(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
-    if (rc || a || b || c || m || d || e || f || g || h || i || j || k) A.save();
+    const a = splitFiscal(A.state), e = splitBinomial(A.state), si = splitIntegration(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), m = retireMockTopics(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
+    if (rc || a || si || b || c || m || d || e || f || g || h || i || j || k) A.save();
     A.mergePacks(A.state);
   };
   let lastSaveWarn = 0;

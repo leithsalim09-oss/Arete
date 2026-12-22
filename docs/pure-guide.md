@@ -213,7 +213,7 @@ sources) · **traps** (examiner reports) · **rank range** · **twin recipe**. F
   Nov P2 Q7); signed areas equal (2019 P1 Q8c). "Exact" means algebraic integration.
 - **Limit of a sum (1.8.3) · 3,** always short and B: write the limit as an integral and evaluate (2019 P2 Q5, 2022 P1
   Q4, 2025 P1 Q5).
-- **Substitution and parts (1.8.4) · 13, the A* engine.** The real shapes:
+- **Substitution and parts (1.8.4 substitution, 1.8.7 parts since 22 Dec 2026) · 13, the A* engine.** The real shapes:
   - a given substitution to a **given** answer, often with an algebraic rearrangement or a definite integral
     (2018 P1 Q13, 7 marks one part; 2021 Nov P2 Q12 dx in terms of du first; 2019 P2 Q14a);
   - a substitution that leads into partial fractions or division (Nov 2020 P1 Q10: x = u² + 1 then partial fractions

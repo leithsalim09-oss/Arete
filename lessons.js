@@ -70,7 +70,7 @@
     ['1.8.2', 'Definite integrals', 'ZIVHguFx2yo'],
     ['1.8.2', 'Area between curves', 'XgGZAbU1Mr4'],
     ['1.8.4', 'Integration by substitution', 'uakEgrddu-c'],
-    ['1.8.4', 'Integration by parts', '_1Vf-6kCfCo'],
+    ['1.8.7', 'Integration by parts', '_1Vf-6kCfCo'],
     ['1.8.5', 'Integration by partial fractions', 'YaxNwLuQvis'],
     ['1.9.0', 'Locating roots', 'd0xf-g7a2_c'],
     ['1.9.1', 'Iteration', 'k9pjAnl_rFs'],

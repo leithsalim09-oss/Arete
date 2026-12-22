@@ -84,6 +84,8 @@
     if (tp.id === 'm-1-4-0-binomial-expansion' && A.isYear2Binomial && A.isYear2Binomial([text, it.explanation, it.subtopic].concat((it.parts || []).map((p) => p && p.q)))) {
       const y2 = sub.topics.find((t) => t.id === 'm-1-4-6-binomial-expansion-rational-n'); if (y2) tp = y2;
     }
+    // integration by parts sent to 1.8.4 (or to the old "Substitution and parts" name) goes to 1.8.7
+    if (A.splitIntTopic) tp = A.splitIntTopic(sub, it.topic, tp, it);
     const q = { id: A.uid(), subjectId: sub.id, topicId: tp.id, subtopic: (sub.id === 'maths' ? A.broadSubtopic(tp.name, it.subtopic, text, it.explanation, A.schemeText(it)) : String(it.subtopic || '').trim()).slice(0, 80), type, q: A.stripMarks(text), explanation: String(it.explanation || '').trim(), source: String(it.source || '').trim().slice(0, 40), created: Date.now(), n: 0, c: 0 };
     if (sub.id === 'maths') { const dt = A.subDetail(q.subtopic, it.detail || it.subtopic); if (dt) q.detail = dt; }
     if (it.tpl) q.tpl = String(it.tpl).slice(0, 40); // built-in pack questions: the template (family) it was made from

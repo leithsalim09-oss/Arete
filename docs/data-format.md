@@ -85,6 +85,27 @@ Economics had one topic, "Fiscal and supply-side policies" (`e-fiscal-and-supply
 Questions or cards still sent with the old topic name land on Supply-side policies (the importer matches the
 new name inside the old one). Use one of the two new names.
 
+### Dec 2026: Integration by substitution and Integration by parts split
+
+Maths had one topic, "1.8.4 Substitution and parts" (`m-1-8-4-substitution-and-parts`). Leith asked on 22 Dec 2026
+for it to be two (`splitIntegration` in store.js):
+
+- **1.8.4 Integration by substitution** keeps the old id, so its rating, grade, history, papers, laps and the Test
+  area shapes (trig substitution, other substitutions) carry on unchanged.
+- **1.8.7 Integration by parts** (`m-1-8-7-integration-by-parts`) is added straight after it. It starts with a copy
+  of the old rating and grade (also in `ratingsBackup`), because that history was earned on both methods.
+- Once (flag `intSplit1`), saved 1.8.4 questions (shelved ones too) and cards that use parts move to 1.8.7
+  (`A.usesParts`: the sub-topic or detail says parts, or the text says "by parts", tabular, uv minus, dv/dx = ...;
+  the mark scheme is not read, because substitution schemes often list a parts alternative). **A question that
+  uses both methods goes to 1.8.7**, since parts is nearly always the final, harder step. Any exam that listed
+  1.8.4 gets 1.8.7 next to it; the Maths mock entry is refreshed (mocks.js flag `ctg8`).
+- Pack questions name their topic in the generator (`tools/bankgen/t_mock184.py`, `t_mockB.py`): 75 on 1.8.4 and
+  39 on 1.8.7. The Nov 2021 P1 Q11 twins (trapezium rule then parts) are on 1.8.7.
+- Sub-topics: 1.8.4 has Integration by substitution and Mixed with other topics (partial fractions, binomial,
+  stationary points); 1.8.7 has Integration by parts and Mixed with other topics (substitution first, trapezium rule).
+- Items still sent with the old name, or to "1.8.4" without naming substitution, are read on import: parts goes to
+  1.8.7, the rest to 1.8.4 (`A.splitIntTopic`). Use the new names.
+
 ### Dec 2026: broad Maths sub-topics
 
 Maths questions now use a few broad sub-topics per topic (see `docs/question-format.md`). On every load the

@@ -419,6 +419,7 @@ paper: first third 4.6, middle third 7.1, last third 8.1. Topics with no real qu
 - 2022 P1 Q4 | 1 + 2 | B | Limit of a sum
 - 2025 P1 Q5 | 1 + 2 | B | Limit of a sum
 ### 1.8.4 Substitution and parts (13)
+Since 22 Dec 2026 these are two topics: parts questions (2018 P2 Q13, 2021 Nov P1 Q11, 2022 P1 Q12, 2024 P2 Q11) are 1.8.7 Integration by parts, the rest 1.8.4 Integration by substitution.
 - 2018 P1 Q13 | 7 | A* | Integration by substitution
 - 2018 P2 Q13 | 10 | A* | Normal to x ln x and an area
 - 2019 P2 Q14 | 6 + 2 + 7 | A*, (b) A | Substitution, then a separable DE in context

@@ -78,7 +78,7 @@
     const mk = (subjectId, topic, type, front, back, points, due, ivl, reps) => st.cards.push({ id: A.uid(), subjectId, topicId: topic ? topic.id : '', type, front, back: back || '', points: points || [], created: now - 20 * A.DAY, due, ivl, ease: 2.5, reps, lapses: 0 });
     const past = (h) => now - h * 3600000, fut = (d) => now + d * A.DAY;
     mk('maths', find(maths, '1.7.3'), 'basic', 'State the product rule.', 'd/dx (uv) = u dv/dx + v du/dx', [], past(5), 6, 3);
-    mk('maths', find(maths, '1.8.4'), 'basic', 'State the formula for integration by parts.', 'Integral of u (dv/dx) dx = uv minus integral of v (du/dx) dx', [], past(30), 6, 3);
+    mk('maths', find(maths, '1.8.7'), 'basic', 'State the formula for integration by parts.', 'Integral of u (dv/dx) dx = uv minus integral of v (du/dx) dx', [], past(30), 6, 3);
     mk('maths', find(maths, '1.5.5'), 'basic', 'Write sin 2A in terms of A.', 'sin 2A = 2 sin A cos A', [], past(2), 1, 1);
     mk('maths', find(maths, '1.5.5'), 'basic', 'Write cos 2A in its three forms.', 'cos 2A = cos^2 A - sin^2 A = 2cos^2 A - 1 = 1 - 2 sin^2 A', [], fut(2), 6, 2);
     mk('maths', find(maths, '1.4.3'), 'basic', 'Sum of the first n terms of an arithmetic series.', 'S(n) = n/2 [2a + (n - 1)d]', [], past(8), 3, 2);

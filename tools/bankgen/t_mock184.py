@@ -1,4 +1,5 @@
-"""Maths mock bank, topic 1.8.4 Substitution and parts (Dec 2026 rebuild, docs/pure-guide.md v2).
+"""Maths mock bank, topics 1.8.4 Integration by substitution and 1.8.7 Integration by parts (one topic, "1.8.4 Substitution
+and parts", until 22 Dec 2026; Dec 2026 rebuild, docs/pure-guide.md v2).
 Every question is a twin of a named real Edexcel 9MA0 question (in "source"): same parts, marks, wording and kind of
 answer, with different numbers or functions. Every answer is computed and checked here with sympy before it is
 written. Figures only where the real question has one. Scheme rows follow the real Pearson scheme of the source
@@ -11,8 +12,10 @@ from sympy import (Rational as Q_, sqrt, log, exp, pi, E, symbols, integrate, si
 from core import Q, text_key
 import svgfig
 
-T = '1.8.4 Substitution and parts'
-SUB, PARTS, MIXED = 'Integration by substitution', 'Integration by parts', 'Mixed and choosing a method'
+T_SUB, T_PARTS = '1.8.4 Integration by substitution', '1.8.7 Integration by parts'
+SUB, PARTS, MIXED = 'Integration by substitution', 'Integration by parts', 'Mixed with other topics'
+# a question that uses integration by parts anywhere goes to 1.8.7, even when it mixes in another method
+PARTS_TPL = {'mk184_trap_parts'}
 NC = 'In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n'
 NC2 = 'In this question you must show all stages of your working.\nSolutions relying on calculator technology are not acceptable.\n'
 x, u, th = symbols('x u theta', positive=True)
@@ -95,6 +98,7 @@ def item(sub, rate, q, parts=None, scheme=None, expl='', source='', diagram=None
         return re.sub(r'(int_\S+?\^)(\d+[a-z]+)\b', r'\1(\2)', t)  # upper limit like 3a in brackets
     if parts: parts = [(bare(p[0]), [[r[0], bare(r[1])] for r in p[1]]) for p in parts]
     if scheme: scheme = [[r[0], bare(r[1])] for r in scheme]
+    T = T_PARTS if sub == PARTS or tpl in PARTS_TPL else T_SUB
     it = Q(T, sub, 'exam', bare(q), parts=parts, scheme=scheme, expl=expl, source=source)
     if diagram: it['diagram'] = {'type': 'svg', 'svg': diagram}
     it['tpl'] = tpl; it['_r'] = rate
