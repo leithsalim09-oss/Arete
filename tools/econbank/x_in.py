@@ -107,7 +107,7 @@ def register(B):
            'Good answers use the currency diagram and explain the conflict between the aims abroad and at home'],
           'Black Wednesday, 16 September 1992: the lower limit was 2.7780 marks to the pound; Bank Rate was raised from 10% to 12%, and a rise to 15% was announced.')
     T.one(BP, (1910, 'the accounts must balance: links the current account to flows of capital and to saving at home, which few candidates see as one'), 'AQA 2024 P2 Q13 (shape)', 15,
-          'Britain has bought more from the world than it has sold to it in every year since 1984. People in other countries now own more than half of the shares on the London stock market, some of its water companies and a good many football clubs.',
+          'Britain has bought more from the world than it has sold to it in almost every year since the middle of the 1980s. People in other countries now own more than half of the shares on the London stock market, some of its water companies and a good many football clubs.',
           'Explain how a country can have a current account deficit for many years, and what the consequences of this may be.',
           ['Current account: trade in goods and services, primary income, secondary income',
            'A deficit means that a country spends more abroad than it earns there',
@@ -119,7 +119,7 @@ def register(B):
            'It need not be harmful: inflows can pay for investment that raises LRAS; with capital that is used well the debt pays for itself',
            'What matters: size against GDP, the type of inflow (factories or short-term loans) and its use',
            'Good answers explain the link between the accounts and separate harmful from harmless cases'],
-          'The UK has had a current account deficit in every year since 1984. Overseas investors held more than half of UK quoted shares by value in the latest ONS data.')
+          'The UK has had a current account deficit in almost every year since the mid-1980s (ONS). Overseas investors held more than half of UK quoted shares by value in the latest ONS data.')
 
     # ------------------------------- 25 marks, B
     T.one(GL, (1670, 'gains and losses from globalisation for one country: evidence on both sides comes easily'), 'AQA 2022 P2 Q14 (shape)', 25,
