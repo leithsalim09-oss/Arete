@@ -1,0 +1,602 @@
+[
+ {
+  "type": "cloze",
+  "front": "AD = {{c1::C + I + G + (X − M)}}",
+  "tags": [
+   "econ",
+   "method",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five determinants of consumption.",
+  "points": [
+   "Real disposable income",
+   "Interest rates",
+   "Wealth",
+   "Consumer confidence",
+   "Availability of credit"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "adas",
+   "components"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four determinants of investment.",
+  "points": [
+   "Interest rates",
+   "Business confidence and expectations",
+   "The rate of change of national income, the accelerator",
+   "Corporation tax and investment allowances"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "adas",
+   "components"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Why does the AD curve slope downwards?",
+  "back": "A lower price level raises the real value of wealth, makes UK goods more competitive abroad so net exports rise, and tends to lower interest rates, so real spending rises.",
+  "tags": [
+   "econ",
+   "def",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "How does a fall in interest rates shift AD?",
+  "points": [
+   "Borrowing is cheaper and saving earns less, so consumption and investment rise",
+   "AD shifts right from AD1 to AD2",
+   "Real GDP rises from Y1 to Y2 and the price level rises from P1 to P2"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "adas"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "AD shifts right from AD1 to AD2 along SRAS: real GDP rises from Y1 to Y2 and the price level from P1 to P2",
+   "xLabel": "Real GDP",
+   "yLabel": "Price level",
+   "curves": [
+    {
+     "id": "SRAS",
+     "label": "SRAS",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "AD1",
+     "label": "AD1",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "AD2",
+     "label": "AD2",
+     "pts": [
+      [
+       26,
+       90
+      ],
+      [
+       90,
+       33.8
+      ]
+     ],
+     "color": "#B9ADFF"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "SRAS",
+      "AD1"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Y1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "SRAS",
+      "AD2"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Y2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "AD1",
+     "to": "AD2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Why does a fall in interest rates raise consumption by homeowners?",
+  "back": "Lower mortgage payments raise their disposable income.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: when does a rise in AD mainly raise prices rather than real GDP?",
+  "back": "When the economy is close to full capacity, because there are few spare resources.",
+  "tags": [
+   "econ",
+   "eval",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Define the multiplier.",
+  "back": "The process by which an initial change in an injection leads to a larger final change in national income.",
+  "tags": [
+   "econ",
+   "def",
+   "adas",
+   "multiplier"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "cloze",
+  "front": "Multiplier = {{c1::1 ÷ (1 − MPC)}}",
+  "tags": [
+   "econ",
+   "method",
+   "adas",
+   "multiplier"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "The marginal propensity to consume is 0.6. Government spending rises by £10bn. Calculate the final change in national income.",
+  "points": [
+   "Multiplier = 1 ÷ (1 − 0.6) = 2.5",
+   "Change in national income = 2.5 × £10bn = £25bn"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "adas",
+   "multiplier"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Define the accelerator.",
+  "back": "The idea that the level of investment depends on the rate of change of national income, so small changes in output growth cause large changes in investment.",
+  "tags": [
+   "econ",
+   "def",
+   "adas",
+   "multiplier"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Why does an injection raise national income by more than the injection?",
+  "back": "It becomes income for others, who spend part of it, so spending passes round in rounds: the multiplier.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "What makes the multiplier larger?",
+  "back": "A higher marginal propensity to consume, because less of each round leaks out in saving, tax and imports.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "How do the multiplier and accelerator work together?",
+  "back": "Higher investment has a multiplier effect that raises growth, and faster growth raises investment again through the accelerator.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Why do the multiplier and accelerator make the economic cycle more volatile?",
+  "back": "They also work in reverse, so a small fall in spending becomes a large fall in output.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "cloze",
+  "front": "Injections into the circular flow are {{c1::investment}}, {{c2::government spending}} and {{c3::exports}}. Withdrawals are {{c4::saving}}, {{c5::taxation}} and {{c6::imports}}.",
+  "tags": [
+   "econ",
+   "method",
+   "adas",
+   "circular-flow"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four causes of a leftward shift of SRAS.",
+  "points": [
+   "A rise in wage costs",
+   "A rise in raw material and energy prices",
+   "A rise in indirect taxes on firms",
+   "A fall in productivity"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "adas",
+   "sras"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "What does a leftward shift of SRAS do to the price level and real GDP?",
+  "points": [
+   "The price level rises from P1 to P2",
+   "Real GDP falls from Y1 to Y2",
+   "This is cost-push inflation"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "adas"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "SRAS shifts left from SRAS1 to SRAS2: the price level rises from P1 to P2 and real GDP falls from Y1 to Y2",
+   "xLabel": "Real GDP",
+   "yLabel": "Price level",
+   "curves": [
+    {
+     "id": "S1",
+     "label": "SRAS1",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "S2",
+     "label": "SRAS2",
+     "pts": [
+      [
+       8,
+       30
+      ],
+      [
+       80,
+       94
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "AD",
+     "label": "AD",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "S1",
+      "AD"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Y1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "S2",
+      "AD"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Y2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "S1",
+     "to": "S2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Why do wage rises above productivity growth shift SRAS left?",
+  "back": "They raise unit labour costs.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "Name six determinants of LRAS.",
+  "points": [
+   "Technology",
+   "Productivity",
+   "Education and skills of the workforce",
+   "Mobility of factors",
+   "Incentives to work and invest",
+   "Institutions such as banks that fund investment"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "adas",
+   "lras"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "scheme",
+  "front": "How does investment in education and training shift LRAS?",
+  "points": [
+   "It raises skills and labour productivity",
+   "Productive capacity rises, so LRAS shifts right from LRAS1 to LRAS2",
+   "Potential output rises from Y1 to Y2"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "adas"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "LRAS shifts right from LRAS1 to LRAS2: potential output rises from Y1 to Y2 and the price level falls from P1 to P2",
+   "xLabel": "Real GDP",
+   "yLabel": "Price level",
+   "curves": [
+    {
+     "id": "L1",
+     "label": "LRAS1",
+     "pts": [
+      [
+       50,
+       4
+      ],
+      [
+       50,
+       96
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "L2",
+     "label": "LRAS2",
+     "pts": [
+      [
+       72,
+       4
+      ],
+      [
+       72,
+       96
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "AD",
+     "label": "AD",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "L1",
+      "AD"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Y1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "L2",
+      "AD"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Y2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "L1",
+     "to": "L2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: what is the main drawback of education and training as a way to raise LRAS?",
+  "back": "A long time lag: training takes years to raise productivity.",
+  "tags": [
+   "econ",
+   "eval",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Describe the Keynesian AS curve.",
+  "back": "Horizontal when there is a lot of spare capacity, so higher AD raises output without raising prices. It slopes upwards as the economy nears full capacity and becomes vertical at full employment output.",
+  "tags": [
+   "econ",
+   "def",
+   "adas",
+   "lras"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Define a demand shock and a supply shock.",
+  "back": "A demand shock is a sudden unexpected change in AD, such as a fall in exports when a trading partner enters recession. A supply shock is a sudden unexpected change in AS, such as a sharp rise in the world price of oil.",
+  "tags": [
+   "econ",
+   "def",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ }
+]

@@ -42,3 +42,38 @@ for(const [month,date] of [[2,29],[9,25]]){
  assert.equal(new Date(F.dayStart(+d-1)).getDate(),date-1);
 }
 console.log('Study checks passed');
+
+// Today, December 2026: new cards a day per subject, exam order, siblings wait for tomorrow, reviews land before exams
+{
+  const t0 = F.dayStart(now), key = (n) => { const d = new Date(t0 + n * A.DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  A.state.subjects = [{ id: 'cs', name: 'Comp Sci' }, { id: 'econ', name: 'Economics' }, { id: 'maths', name: 'Maths' }];
+  A.state.cardPrefs = { newPerDay: 100 };
+  const mk = (id, deck, sid, extra) => ({ id, deck, subjectId: sid, topicId: '', queue: 'new', pos: +id.replace(/\D/g, '') || 0, tags: [], ...extra });
+  A.state.cards = [];
+  for (let i = 0; i < 40; i++) A.state.cards.push(mk('c' + i, 'Comp Sci::Networks', 'cs'), mk('e' + i, 'Economics::Elasticity', 'econ'), mk('m' + i, 'Maths::Surds', 'maths'));
+  A.state.revlog = [];
+  assert.deepEqual(['Comp Sci', 'Economics', 'Maths'].map((d) => F.counts(d, now).new), [15, 10, 5]);
+  assert.equal(F.counts('', now).new, 30);
+  assert.equal(F.counts('Maths::Surds', now).new, 5);
+  // exam order: the soonest exam's topics, then feb-mock, then the order added
+  A.focusExams = () => [{ subjectId: 'maths', date: key(10), topicIds: ['t1'] }, { subjectId: 'maths', date: key(40), topicIds: ['t2'] }];
+  const o = F.newOrder([mk('m1', 'Maths::A', 'maths', { topicId: 't3' }), mk('m2', 'Maths::A', 'maths', { topicId: 't3', tags: ['feb-mock'] }), mk('m3', 'Maths::A', 'maths', { topicId: 't2' }), mk('m4', 'Maths::A', 'maths', { topicId: 't1' })], now);
+  assert.deepEqual(o.map((c) => c.id), ['m4', 'm3', 'm2', 'm1']);
+  // a review never jumps over its exam
+  const rc = { id: 'r', deck: 'Maths::A', subjectId: 'maths', topicId: 't1', queue: 'review', due: t0, ivl: 20, ease: 2.5 };
+  for (let g = 1; g <= 3; g++) assert.equal(F.next(rc, g, now, true).ivl, 8);
+  assert.ok(F.next({ ...rc, topicId: 't3' }, 2, now, true).ivl > 40);
+  A.focusExams = () => [{ subjectId: 'maths', date: key(2), topicIds: ['t1'] }];
+  assert.ok(F.next(rc, 2, now, true).ivl > 40, 'no cap once the exam is too close');
+  delete A.focusExams;
+  // siblings: once one side is studied today, the other waits
+  A.state.cards = [mk('a1', 'Economics::Elasticity', 'econ', { nid: 'n1' }), mk('a2', 'Economics::Elasticity', 'econ', { nid: 'n1' }), mk('a3', 'Economics::Elasticity', 'econ', { nid: 'n2' })];
+  assert.equal(F.counts('Economics', now).new, 3);
+  A.state.revlog = [{ c: 'a1', t: now - 1000, g: 2, q: 'new' }]; A.state.cards[0].queue = 'review'; A.state.cards[0].due = t0 + A.DAY;
+  assert.equal(F.counts('Economics', now).new, 1);
+  assert.equal(F.pick({ deck: '' }, now).id, 'a3');
+  assert.equal(F.counts('Economics', now + A.DAY).new, 2, 'back the next day');
+  A.state.revlog = [{ c: 'a1', t: now - 1000, g: 2, q: 'cram' }];
+  assert.equal(F.counts('Economics', now).new, 2, 'a redo does not bury');
+}
+console.log('Today checks passed');
