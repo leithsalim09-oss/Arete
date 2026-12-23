@@ -120,7 +120,7 @@
   // the school's paper. Options come from the mock bank (packs-econ-mock.js); ones not sat for longest go first.
   const pairPlan = (e) => {
     const pool = A.paperPool({ subjectId: e.subjectId, topicIds: e.topicIds, noMcq: true }).filter((q) => A.qMarks(q) === 40);
-    const kind = (q) => (/^Context\b/.test(q.q) ? 'A' : /^Essay\b/.test(q.q) ? 'B' : ''), half = (q) => ((A.topic(q.topicId) || {}).topic || {}).group === 'Macroeconomics' ? 'macro' : 'micro';
+    const kind = (q) => ((q.parts || []).length === 4 ? 'A' : (q.parts || []).length === 2 ? 'B' : ''), half = (q) => ((A.topic(q.topicId) || {}).topic || {}).group === 'Macroeconomics' ? 'macro' : 'micro';
     const fresh = (l) => l.map((q) => ({ q, k: (q.paperAt || 0) + Math.random() * 864e5 })).sort((x, y) => x.k - y.k).map((z) => z.q);
     const A1 = fresh(pool.filter((q) => kind(q) === 'A')), B1 = fresh(pool.filter((q) => kind(q) === 'B'));
     const a = A1[0], b = a && B1.find((q) => half(q) !== half(a));
