@@ -243,6 +243,7 @@ def apply(items, rated):
         r = RANKS[k][2]
         assert 1550 <= r <= 2040 and not 1690 < r < 1700 and not 1890 < r < 1900, r
         it['difficulty'] = r
+        by_topic.setdefault(it['topic'], {}).setdefault(it['subtopic'], []).append(r)
     for topic, subs in by_topic.items():
         for sub, rs in subs.items(): assert max(rs) >= 1900, ('no A* question in this sub-topic', topic, sub)
     present = {it['tpl'] for it in items}      # a branch may carry only some topics' modules

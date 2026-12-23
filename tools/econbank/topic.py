@@ -18,6 +18,8 @@ E_PAIR = ('Leith writes the answer by hand; Claude or Codex marks it. 01 is poin
           '02 gets one exact mark from the level descriptors (no ticking rows). The 0-mark rows are AQA-style indicative content. ')
 E_NINE = ('Leith writes the answer by hand; Claude or Codex marks it with one exact mark from the level descriptors (no ticking rows). '
           'The 0-mark rows are AQA-style indicative content. ')
+E_ONE = ('Leith writes the answer by hand; Claude or Codex marks it with one exact mark from the level descriptors (no ticking rows). '
+         'The 0-mark rows are indicative content, not a checklist. ')
 TOP = 'A relevant, accurate diagram that is used in the explanation is needed for the top of Level 3'
 calc2 = lib.calc2
 
@@ -102,7 +104,8 @@ class Topic:
         self.B.exam(self.name, sub, q, parts=[('01', q1, s1), ('02', q2, lib.L4() + [note(x) for x in s2] + ([note(READ)] if fig else []))],
                     source=src, rating=self._rate(q, rate), explanation=E_PAIR + real, tpl=self.p + '_data', detail='Section A · Extract A (01 and 02)', diagram=fig)
 
-    def nine(self, sub, rate, src, title, text, quote, cmd, diagram, points, real=''):
+    def nine(self, sub, rate, src, title, text, quote, cmd, diagram, points, real='', own=False):
+        """own: a family of its own, so that sitting one does not push the others to the back of the queue"""
         ls = _wrap(' '.join(text.split()), 84)
         assert 4 <= len(ls) <= 14, (title, len(ls))
         at = lambda t: cite(t, lambda p: lib.lines_of(ls, p))
@@ -110,7 +113,20 @@ class Topic:
         assert 'diagram' in cmd
         stem = "Extract B (%s) states that '%s'.\n\n%s" % (lib.lines_of(ls, quote), quote, cmd)
         self.B.exam(self.name, sub, q, parts=[('03', stem, lib.L9() + [note('Suggested diagram: ' + at(diagram))] + [note(at(p)) for p in points])],
-                    source=src, rating=self._rate(q, rate), explanation=E_NINE + real, tpl=self.p + '_nine', detail='Section A · 9-mark')
+                    source=src, rating=self._rate(q, rate), explanation=E_NINE + real, tpl=self._own(9) if own else self.p + '_nine', detail='Section A · 9-mark')
+
+    def _own(self, m):
+        self.n += 1
+        return '%s_%d_%d' % (self.p, m, self.n)
+
+    def one(self, sub, rate, src, m, stim, q, points, real=''):
+        """one half of an essay pair on its own (15 or 25 marks), with a rating of its own. It starts with 'Essay' so that the
+        AQA sheet puts it in Section B (aqa-sheet.js AQ.kind)."""
+        assert m in (15, 25) and len(points) >= (6 if m == 15 else 8), q
+        if m == 25: assert points[-1].startswith('An overall assessment'), q
+        stim = 'Essay\n\n' + stim
+        self.B.exam(self.name, sub, stim, parts=[('09' if m == 15 else '10', q, (lib.L15() if m == 15 else lib.L25(data=False)) + [note(x) for x in points])],
+                    source=src, rating=self._rate(stim, rate), explanation=E_ONE + real, tpl=self._own(m), detail='Section B · %d-mark' % m)
 
     def essay(self, sub, rate, src, labels, stim, q15, p15, q25, p25, real):
         self.B.exam(self.name, sub, stim, parts=[(labels[0], q15, lib.L15() + [note(x) for x in p15]), (labels[1], q25, lib.L25(data=False) + [note(x) for x in p25])],

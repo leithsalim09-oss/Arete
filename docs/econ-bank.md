@@ -382,8 +382,51 @@ Spec 4.1.7.1 to 4.1.7.3. No question asks for a Gini coefficient to be worked ou
 Facts to check again each year: ONS effects of taxes and benefits (year to March 2025), ONS household wealth (April 2020 to
 March 2022, accreditation suspended June 2025), DWP poverty rates (year to March 2025), two-child limit (ended April 2026).
 
+## 9, 15 and 25-mark questions at every rank
+
+Topic practice gives one 9, 15 or 25-mark question at the rank that was picked. The pairs and contexts above are nearly all rated A, and a part of one takes the rating of the whole. So each topic also has questions that stand alone (`tools/econbank/x_<topic>.py`), each with a rating of its own and the paper or report behind it in `rate`.
+
+What each rank means here:
+- **B (1550 to 1690):** one idea with one clear diagram or list, and a familiar case. In the reports this kind gets the best marks (2023 P1 Q13, 2025 P1 Q9, 2023 P1 Q4).
+- **A (1700 to 1890):** the usual question of a paper.
+- **A\* (1900 to 2040):** two markets, two effects that pull against each other, a condition that decides the answer, or a claim with "always" or "never" in it. The reports show that these separate the strongest (2022 P1 Q9, 2025 P1 Q11, Nov 2020 P2 Q14).
+
+The questions are new, not old ones with a new label. The 15 and 25-mark ones begin with "Essay", so the sheet sets them as Section B. They have 15 or 25 marks and not 40, so the mock never picks them.
+
+The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paperPlan` in papers.js) until every one at that grade has been sat in the last 14 days, and only then from the nearest.
+
+| Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
+|---|---|---|---|
+| Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
+| The labour market | 2, 2, 2 | 6, 1, 3 | 2, 4, 4 |
+| Market failure | 2, 2, 2 | 6, 2, 4 | 2, 4, 4 |
+| Government intervention | 2, 2, 2 | 6, 1, 2 | 2, 4, 5 |
+| Aggregate demand and supply | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
+| Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Financial markets and monetary policy | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
+| Fiscal policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Supply-side policies | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| The international economy | 2, 2, 2 | 7, 2, 2 | 2, 3, 5 |
+| Elasticity | 2, 2, 2 | 9, 3, 5 | 2, 3, 3 |
+| Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
+| Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Economic methodology and the economic problem | 3, 2, 2 | 4, 2, 3 | 2, 3, 4 |
+| Individual economic decision making | 2, 2, 2 | 5, 2, 2 | 2, 3, 5 |
+| Market structures | 2, 2, 2 | 5, 3, 4 | 2, 2, 3 |
+| Perfect competition and monopoly | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Income and wealth distribution | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+<!-- ranks -->
+
+Every spec point in docs/econ-spec.md has at least one question. Five have multiple choice only and no written question yet: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
+
 ## Review log
 
+- **23 Dec 2026, fourth review (the 230 standalone 9, 15 and 25-mark questions):** every question, extract and scheme
+  read, and the calculations worked again. No wrong economics or arithmetic found, and no rank changed: the B ones are one
+  idea with one diagram, and the A* ones need two markets, two opposing effects or a condition. Fixed in the app: a drill
+  set at A* used to give an A* question only about a third of the time, and now every drill gives the rank picked.
+- **23 Dec 2026, difficulty pass (all 19 topics):** 230 written questions added at B, A and A\*, each with its own rating. The evidence for every A\* was checked a second time against the examiner reports after the third review below.
 - **23 Dec 2026, third review (the other 17 topics, and the contexts of Elasticity and Production):** every question read
   with its key, scheme and figure; no wrong key found.
   - *Ranks:* 12 contexts and essay pairs went from A* to A (1880), because their only evidence was that the angle was
@@ -398,7 +441,7 @@ March 2022, accreditation suspended June 2025), DWP poverty rates (year to March
     context, so it is now about growth as a way to close a deficit.
   - *In the app:* the MCQ, 9, 15 and 25 buttons return only that kind in every topic. "Sit the whole mock" now draws from
     this bank as well as the mock pack: one four-part context and one two-part essay, one micro and one macro.
-  - *Gap:* there is no B written question except one 9-marker. New 9, 15 and 25-mark questions at B are the next job.
+  - *Gap:* there was no B written question except one 9-marker (filled by the difficulty pass).
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
   evidence in `ranks.py` and kept; every A* answer re-worked by hand and right. Fixed: four explanation slips (an option
   count of "four" where there were three, twice; a garbled returns-to-scale sentence; a repeated phrase in the real-income

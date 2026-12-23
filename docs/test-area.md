@@ -100,5 +100,5 @@ The 9, 15 and 25-mark parts of longer Economics questions (40-mark contexts and 
 right, with the same extracts: store.js `partQuestions` builds them on every load (pack `econ-parts`, id
 `pk_part_<question>_<part>`, `partOf`). Only a kind drill uses them. Qualifying, mixed papers, mocks and sub-topic stats never
 see them, and only their progress is saved. A part takes its whole question's rating, except that a 9-marker is capped at A (1880). The difficulty buttons pick by rating:
-MCQs run from B to A*, but almost every written Economics question is rated A today, so C, B and S written questions are
-the nearest the bank has until more are written. An S drill of one kind is a single question.
+MCQs run from B to A*, and every Economics topic has at least two standalone 9, 15 and 25-mark questions at B and at A* besides the
+ones at A (docs/econ-bank.md). There are no C or S written questions, so those give the nearest the bank has. An S drill of one kind is a single question.
