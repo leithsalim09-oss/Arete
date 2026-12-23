@@ -393,6 +393,8 @@ What each rank means here:
 
 The questions are new, not old ones with a new label. The 15 and 25-mark ones begin with "Essay", so the sheet sets them as Section B. They have 15 or 25 marks and not 40, so the mock never picks them.
 
+The drill does not always keep to the rank yet: for a single question `A.paperPlan` first looks 90 to 175 points above the start of the grade, and otherwise takes any question from 125 below it to 175 above it. So an A\* drill can still serve a question rated 1775 or more. That is a matter for `papers.js`, not for the ratings.
+
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
 | Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
