@@ -24,6 +24,18 @@ Section B essay pairs.
 - **A "Figure" is always a real chart** (Leith, 23 Dec 2026): any question whose text says Figure carries a drawn,
   black-on-white chart (`svg_chart` for data, `svg_plot` for diagrams), with every value labelled so the question can be
   answered from it. Tables stay as text tables. `gen.py` refuses to build if a Figure has no chart.
+- **Ratings are judged one question at a time** (Leith, 23 Dec 2026), in `tools/econbank/ranks.py`, the only place a
+  rating is set: each question has its own entry with its rating and the evidence for it, and `gen.py` refuses to build
+  if a question has no entry. The evidence is the AQA reports: Paper 3 facility for the twinned multiple choice
+  question, the share of full marks on Paper 1 two-mark calculations, Level 3 shares on 9-markers, and the highest and
+  lowest essay means. Where no report covers the twin, the entry says so and the rating comes from the steps and traps.
+  A* (1900 and up) is only for questions where the strongest candidates alone get near full marks: the real questions
+  behind them had facility around 30% or lower with a prominent distractor (2022 P3 Q10, 2023 P3 Q22, 2025 P3 Q8, Q12,
+  Q25), under 10% full marks (2024 P1 Q1), or the lowest essay mean of the paper (2025 P1 Q11; 2023 P3 B32). Essays are
+  not A* for being essays: the economies of scale pair twins the highest-mean essay of 2024 and is rated A.
+- **Sub-topics follow the spec bullets** (`ranks.SUBTOPIC`), so an S paper, which needs an A* question in every
+  sub-topic, covers the spec and not a label for each question shape. Where no existing question was A* standard, a
+  new one was written on a documented trap (`t_el_astar.py`).
 - Ranks B, A and A* only (1550 to 2040). `source` names the real question; "(shape)" means the shape is borrowed for a
   spec point that question did not test. Every extract and data set is labelled Areté illustrative; real facts in essay
   stimuli are named and dated in the item's explanation.
@@ -48,7 +60,12 @@ Section B essay pairs.
 
 ## What is in it
 
-### Elasticity (23 Dec 2026, 69 questions, 311 marks; B 39, A 29, A* 1)
+### Elasticity (23 Dec 2026, 74 questions, 316 marks; B 38, A 30, A* 6)
+
+Sub-topics: price elasticity of demand, PED and total revenue, income elasticity of demand, cross elasticity of demand,
+price elasticity of supply, elasticity in use. A* questions: one in each, five of them written after the re-rank (PED from
+index numbers, PED from a change in revenue, YED with real income, XED from market shares, producers' revenue after a
+tax), plus the price fluctuation and buffer stock essay pair (2023 P3 B32).
 
 Spec 4.1.3.2 (PED, YED, XED) and 4.1.3.4 (PES).
 
@@ -62,12 +79,13 @@ Spec 4.1.3.2 (PED, YED, XED) and 4.1.3.4 (PES).
 | Calculate and interpret PES; its determinants | 3 two-range supply figures, spare capacity, perishability, housing 01/02, heat pump and housing 9-markers, 15-mark essay | 2025 P3 MCQ 13, 2022 P3 MCQ 14, 2024 P1 Q03 and Q07, 2023 P3 Q32 |
 | Elasticity in use (tax and subsidy incidence, minimum prices, price discrimination, price volatility) | 3 tax figures and 3 tax MCQs, subsidies, the soft drinks levy 9-marker, minimum unit price and buffer stock essays | Nov 2021 P3 MCQ 18, 2019 P1 Q13–Q14 |
 
-By type: 52 multiple choice (1 mark, keys A 13, B 13, C 13, D 13), 6 Extract A pairs (01 2 marks + 02 4 marks), 7 nine-mark parts with a numbered
+By type: 57 multiple choice (1 mark, keys A 15, B 14, C 14, D 14), 6 Extract A pairs (01 2 marks + 02 4 marks), 7 nine-mark parts with a numbered
 Extract B, 4 essay pairs (15 + 25). The 2022 P3 MCQ 08 prices (£30 to £25) and the 2023 P3 MCQ 03 cashew numbers are
 not reused.
 
 ## Adding a topic
 
-Write `tools/econbank/t_<topic>.py` with a `register(B)` function, add it to `MODULES` in `gen.py`, run it, bump
+Write `tools/econbank/t_<topic>.py` with a `register(B)` function, add it to `MODULES` in `gen.py`, give every question an entry in `ranks.py` with its evidence (and make sure each
+sub-topic has a question that really is A*), run it, bump
 `VERSION` in `sw.js`, and add the topic above with its spec coverage. Keep ids stable: `gen.py` keeps the id an older
 pack gave the same question text.
