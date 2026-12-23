@@ -1,0 +1,2691 @@
+{
+ "1.2.0 Indices": [
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "a^m x a^n",
+   "back": "a^(m+n)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "a^m ÷ a^n",
+   "back": "a^(m-n)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "(a^m)^n",
+   "back": "a^(mn)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "a^0",
+   "back": "1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "a^-n",
+   "back": "1/a^n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "a^(1/n)",
+   "back": "the nth root of a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.0 Indices",
+   "subject": "maths",
+   "topic": "1.2.0 Indices",
+   "type": "basic",
+   "front": "a^(m/n)",
+   "back": "the nth root of a, raised to the power m",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.1 Surds": [
+  {
+   "deck": "Maths::1.2.1 Surds",
+   "subject": "maths",
+   "topic": "1.2.1 Surds",
+   "type": "basic",
+   "front": "sqrt(ab)",
+   "back": "sqrt(a) sqrt(b)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.1 Surds",
+   "subject": "maths",
+   "topic": "1.2.1 Surds",
+   "type": "basic",
+   "front": "sqrt(a/b)",
+   "back": "sqrt(a)/sqrt(b)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.1 Surds",
+   "subject": "maths",
+   "topic": "1.2.1 Surds",
+   "type": "basic",
+   "front": "To rationalise 1/sqrt(a), multiply top and bottom by",
+   "back": "sqrt(a)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.1 Surds",
+   "subject": "maths",
+   "topic": "1.2.1 Surds",
+   "type": "basic",
+   "front": "To rationalise 1/(a + sqrt(b)), multiply top and bottom by",
+   "back": "a - sqrt(b)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.2 Quadratics": [
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "Roots of ax^2 + bx + c = 0",
+   "back": "x = (-b +/- sqrt(b^2 - 4ac))/(2a)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "The discriminant of ax^2 + bx + c",
+   "back": "b^2 - 4ac",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "Two distinct real roots",
+   "back": "b^2 - 4ac > 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "One repeated root",
+   "back": "b^2 - 4ac = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "No real roots",
+   "back": "b^2 - 4ac < 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "Real roots",
+   "back": "b^2 - 4ac >= 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "Complete the square: x^2 + bx + c",
+   "back": "(x + b/2)^2 - b^2/4 + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.2 Quadratics",
+   "subject": "maths",
+   "topic": "1.2.2 Quadratics",
+   "type": "basic",
+   "front": "Turning point of y = a(x + p)^2 + q",
+   "back": "(-p, q)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.3 Simultaneous equations": [
+  {
+   "deck": "Maths::1.2.3 Simultaneous equations",
+   "subject": "maths",
+   "topic": "1.2.3 Simultaneous equations",
+   "type": "basic",
+   "front": "A line is a tangent to a curve when the quadratic from substituting has",
+   "back": "b^2 - 4ac = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.3 Simultaneous equations",
+   "subject": "maths",
+   "topic": "1.2.3 Simultaneous equations",
+   "type": "basic",
+   "front": "A line meets a curve at two points when the quadratic from substituting has",
+   "back": "b^2 - 4ac > 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.3 Simultaneous equations",
+   "subject": "maths",
+   "topic": "1.2.3 Simultaneous equations",
+   "type": "basic",
+   "front": "A line does not meet a curve when the quadratic from substituting has",
+   "back": "b^2 - 4ac < 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.4 Inequalities": [
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "(x - a)(x - b) < 0 with a < b",
+   "back": "a < x < b",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "(x - a)(x - b) > 0 with a < b",
+   "back": "x < a or x > b",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "x < a or x > b in set notation",
+   "back": "{x : x < a} ∪ {x : x > b}",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "a < x < b in set notation",
+   "back": "{x : x > a} ∩ {x : x < b}",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "Multiplying or dividing an inequality by a negative number",
+   "back": "Reverse the inequality sign",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "Boundary line of a region for < or >",
+   "back": "Dotted line",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.4 Inequalities",
+   "subject": "maths",
+   "topic": "1.2.4 Inequalities",
+   "type": "basic",
+   "front": "Boundary line of a region for <= or >=",
+   "back": "Solid line",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.5 Polynomials": [
+  {
+   "deck": "Maths::1.2.5 Polynomials",
+   "subject": "maths",
+   "topic": "1.2.5 Polynomials",
+   "type": "basic",
+   "front": "Factor theorem: f(a) = 0",
+   "back": "(x - a) is a factor of f(x)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.5 Polynomials",
+   "subject": "maths",
+   "topic": "1.2.5 Polynomials",
+   "type": "basic",
+   "front": "Factor theorem: f(-b/a) = 0",
+   "back": "(ax + b) is a factor of f(x)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.6 Graphs of functions": [
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "Asymptotes of y = k/x",
+   "back": "x = 0 and y = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "Asymptotes of y = k/x^2",
+   "back": "x = 0 and y = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "Asymptotes of y = k/(x + a) + b",
+   "back": "x = -a and y = b",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "y is proportional to x",
+   "back": "y = kx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "y is inversely proportional to x",
+   "back": "y = k/x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "Graph of y = |f(x)| from y = f(x)",
+   "back": "Reflect the parts below the x-axis in the x-axis",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "Graph of y = f(|x|) from y = f(x)",
+   "back": "Keep the part where x >= 0 and reflect it in the y-axis",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.6 Graphs of functions",
+   "subject": "maths",
+   "topic": "1.2.6 Graphs of functions",
+   "type": "basic",
+   "front": "Solve |f(x)| = g(x)",
+   "back": "Solve f(x) = g(x) and -f(x) = g(x), then reject any solution where g(x) < 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.7 Composite and inverse functions": [
+  {
+   "deck": "Maths::1.2.7 Composite and inverse functions",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "type": "basic",
+   "front": "fg(x)",
+   "back": "f(g(x)): apply g first",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.7 Composite and inverse functions",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "type": "basic",
+   "front": "Domain of f^-1",
+   "back": "The range of f",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.7 Composite and inverse functions",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "type": "basic",
+   "front": "Range of f^-1",
+   "back": "The domain of f",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.7 Composite and inverse functions",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "type": "basic",
+   "front": "Graph of y = f^-1(x) from y = f(x)",
+   "back": "Reflection in the line y = x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.7 Composite and inverse functions",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "type": "basic",
+   "front": "f has an inverse only if f is",
+   "back": "One-to-one",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.8 Transformations": [
+  {
+   "deck": "Maths::1.2.8 Transformations",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "type": "basic",
+   "front": "y = f(x) + a",
+   "back": "Translation by the vector (0, a)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.8 Transformations",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "type": "basic",
+   "front": "y = f(x + a)",
+   "back": "Translation by the vector (-a, 0)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.8 Transformations",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "type": "basic",
+   "front": "y = af(x)",
+   "back": "Vertical stretch, scale factor a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.8 Transformations",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "type": "basic",
+   "front": "y = f(ax)",
+   "back": "Horizontal stretch, scale factor 1/a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.8 Transformations",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "type": "basic",
+   "front": "y = -f(x)",
+   "back": "Reflection in the x-axis",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.8 Transformations",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "type": "basic",
+   "front": "y = f(-x)",
+   "back": "Reflection in the y-axis",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.2.9 Partial fractions": [
+  {
+   "deck": "Maths::1.2.9 Partial fractions",
+   "subject": "maths",
+   "topic": "1.2.9 Partial fractions",
+   "type": "basic",
+   "front": "Form of (px + q)/((ax + b)(cx + d))",
+   "back": "A/(ax + b) + B/(cx + d)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.9 Partial fractions",
+   "subject": "maths",
+   "topic": "1.2.9 Partial fractions",
+   "type": "basic",
+   "front": "Form of (px^2 + qx + r)/((ax + b)(cx + d)^2)",
+   "back": "A/(ax + b) + B/(cx + d) + C/(cx + d)^2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.2.9 Partial fractions",
+   "subject": "maths",
+   "topic": "1.2.9 Partial fractions",
+   "type": "basic",
+   "front": "Before partial fractions, when the degree of the numerator is at least the degree of the denominator",
+   "back": "Divide first",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.3.0 Straight lines": [
+  {
+   "deck": "Maths::1.3.0 Straight lines",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "type": "basic",
+   "front": "Line with gradient m through (x_1, y_1)",
+   "back": "y - y_1 = m(x - x_1)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.0 Straight lines",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "type": "basic",
+   "front": "Gradient through (x_1, y_1) and (x_2, y_2)",
+   "back": "(y_2 - y_1)/(x_2 - x_1)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.0 Straight lines",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "type": "basic",
+   "front": "Lines with gradients m_1 and m_2 are perpendicular when",
+   "back": "m_1 m_2 = -1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.0 Straight lines",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "type": "basic",
+   "front": "Parallel lines have",
+   "back": "Equal gradients",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.0 Straight lines",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "type": "basic",
+   "front": "Midpoint of (x_1, y_1) and (x_2, y_2)",
+   "back": "((x_1 + x_2)/2, (y_1 + y_2)/2)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.0 Straight lines",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "type": "basic",
+   "front": "Distance between (x_1, y_1) and (x_2, y_2)",
+   "back": "sqrt((x_2 - x_1)^2 + (y_2 - y_1)^2)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.3.1 Circles": [
+  {
+   "deck": "Maths::1.3.1 Circles",
+   "subject": "maths",
+   "topic": "1.3.1 Circles",
+   "type": "basic",
+   "front": "Circle with centre (a, b) and radius r",
+   "back": "(x - a)^2 + (y - b)^2 = r^2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.1 Circles",
+   "subject": "maths",
+   "topic": "1.3.1 Circles",
+   "type": "basic",
+   "front": "The angle in a semicircle",
+   "back": "A right angle",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.1 Circles",
+   "subject": "maths",
+   "topic": "1.3.1 Circles",
+   "type": "basic",
+   "front": "The perpendicular from the centre to a chord",
+   "back": "Bisects the chord",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.3.1 Circles",
+   "subject": "maths",
+   "topic": "1.3.1 Circles",
+   "type": "basic",
+   "front": "A tangent and the radius at the point of contact",
+   "back": "Are perpendicular",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.4.1 Sequences": [
+  {
+   "deck": "Maths::1.4.1 Sequences",
+   "subject": "maths",
+   "topic": "1.4.1 Sequences",
+   "type": "basic",
+   "front": "Increasing sequence",
+   "back": "u_(n+1) > u_n for all n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.4.1 Sequences",
+   "subject": "maths",
+   "topic": "1.4.1 Sequences",
+   "type": "basic",
+   "front": "Decreasing sequence",
+   "back": "u_(n+1) < u_n for all n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.4.1 Sequences",
+   "subject": "maths",
+   "topic": "1.4.1 Sequences",
+   "type": "basic",
+   "front": "Periodic sequence of order k",
+   "back": "u_(n+k) = u_n for all n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.4.2 Sigma notation": [
+  {
+   "deck": "Maths::1.4.2 Sigma notation",
+   "subject": "maths",
+   "topic": "1.4.2 Sigma notation",
+   "type": "basic",
+   "front": "Number of terms in the sum from r = a to b",
+   "back": "b - a + 1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.4.3 Arithmetic series": [
+  {
+   "deck": "Maths::1.4.3 Arithmetic series",
+   "subject": "maths",
+   "topic": "1.4.3 Arithmetic series",
+   "type": "basic",
+   "front": "nth term of an arithmetic sequence",
+   "back": "u_n = a + (n - 1)d",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.4.3 Arithmetic series",
+   "subject": "maths",
+   "topic": "1.4.3 Arithmetic series",
+   "type": "basic",
+   "front": "u_n from the sums S_n and S_(n-1)",
+   "back": "u_n = S_n - S_(n-1)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.4.4 Geometric series": [
+  {
+   "deck": "Maths::1.4.4 Geometric series",
+   "subject": "maths",
+   "topic": "1.4.4 Geometric series",
+   "type": "basic",
+   "front": "nth term of a geometric sequence",
+   "back": "u_n = ar^(n-1)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.4.4 Geometric series",
+   "subject": "maths",
+   "topic": "1.4.4 Geometric series",
+   "type": "basic",
+   "front": "Common ratio from consecutive terms",
+   "back": "r = u_(n+1)/u_n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.4.6 Binomial expansion, rational n": [
+  {
+   "deck": "Maths::1.4.6 Binomial expansion, rational n",
+   "subject": "maths",
+   "topic": "1.4.6 Binomial expansion, rational n",
+   "type": "basic",
+   "front": "(a + bx)^n written to use the (1 + x)^n expansion",
+   "back": "a^n(1 + bx/a)^n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.4.6 Binomial expansion, rational n",
+   "subject": "maths",
+   "topic": "1.4.6 Binomial expansion, rational n",
+   "type": "basic",
+   "front": "(a + bx)^n with n not a positive integer is valid for",
+   "back": "|x| < |a/b|",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.5.0 Sine and cosine rules, radians": [
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Sine rule",
+   "back": "a/sin A = b/sin B = c/sin C",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Cosine rule for a",
+   "back": "a^2 = b^2 + c^2 - 2bc cos A",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Cosine rule for angle A",
+   "back": "cos A = (b^2 + c^2 - a^2)/(2bc)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Area of a triangle with sides a, b and included angle C",
+   "back": "1/2 ab sin C",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Sine rule second angle: if sin B = k gives B = θ, the obtuse solution is",
+   "back": "180° - θ",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "π radians",
+   "back": "180°",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Arc length, radius r, angle θ radians",
+   "back": "s = rθ",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Sector area, radius r, angle θ radians",
+   "back": "A = 1/2 r^2 θ",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.0 Sine and cosine rules, radians",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "type": "basic",
+   "front": "Segment area, radius r, angle θ radians",
+   "back": "1/2 r^2(θ - sin θ)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.5.2 Trig graphs and exact values": [
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "sin, cos and tan of π/6",
+   "back": "sin = 1/2\ncos = sqrt(3)/2\ntan = 1/sqrt(3)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "sin, cos and tan of π/4",
+   "back": "sin = sqrt(2)/2\ncos = sqrt(2)/2\ntan = 1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "sin, cos and tan of π/3",
+   "back": "sin = sqrt(3)/2\ncos = 1/2\ntan = sqrt(3)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "sin, cos and tan of π/2",
+   "back": "sin = 1\ncos = 0\ntan is undefined",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "sin, cos and tan of 0",
+   "back": "sin = 0\ncos = 1\ntan = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "Period of sin x and cos x",
+   "back": "2π",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "Period of tan x",
+   "back": "π",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.2 Trig graphs and exact values",
+   "subject": "maths",
+   "topic": "1.5.2 Trig graphs and exact values",
+   "type": "basic",
+   "front": "Asymptotes of y = tan x",
+   "back": "x = π/2 + nπ",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.5.3 Reciprocal and inverse trig": [
+  {
+   "deck": "Maths::1.5.3 Reciprocal and inverse trig",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "type": "basic",
+   "front": "sec x",
+   "back": "1/cos x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.3 Reciprocal and inverse trig",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "type": "basic",
+   "front": "cosec x",
+   "back": "1/sin x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.3 Reciprocal and inverse trig",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "type": "basic",
+   "front": "cot x",
+   "back": "cos x/sin x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.3 Reciprocal and inverse trig",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "type": "basic",
+   "front": "Domain and range of y = arcsin x",
+   "back": "Domain: -1 <= x <= 1\nRange: -π/2 <= y <= π/2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.3 Reciprocal and inverse trig",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "type": "basic",
+   "front": "Domain and range of y = arccos x",
+   "back": "Domain: -1 <= x <= 1\nRange: 0 <= y <= π",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.3 Reciprocal and inverse trig",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "type": "basic",
+   "front": "Domain and range of y = arctan x",
+   "back": "Domain: all real x\nRange: -π/2 < y < π/2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.5.4 Identities": [
+  {
+   "deck": "Maths::1.5.4 Identities",
+   "subject": "maths",
+   "topic": "1.5.4 Identities",
+   "type": "basic",
+   "front": "tan x",
+   "back": "sin x/cos x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.4 Identities",
+   "subject": "maths",
+   "topic": "1.5.4 Identities",
+   "type": "basic",
+   "front": "cos^2 A + sin^2 A",
+   "back": "1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.4 Identities",
+   "subject": "maths",
+   "topic": "1.5.4 Identities",
+   "type": "basic",
+   "front": "sec^2 A",
+   "back": "1 + tan^2 A",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.4 Identities",
+   "subject": "maths",
+   "topic": "1.5.4 Identities",
+   "type": "basic",
+   "front": "cosec^2 A",
+   "back": "1 + cot^2 A",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.5.5 Addition, double angle, harmonic form": [
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "sin 2A",
+   "back": "2 sin A cos A",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "cos 2A in sin and cos",
+   "back": "cos^2 A - sin^2 A",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "cos 2A in cos only",
+   "back": "2cos^2 A - 1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "cos 2A in sin only",
+   "back": "1 - 2sin^2 A",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "tan 2A",
+   "back": "(2tan A)/(1 - tan^2 A)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "cos^2 A in terms of cos 2A",
+   "back": "(1 + cos 2A)/2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "sin^2 A in terms of cos 2A",
+   "back": "(1 - cos 2A)/2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "a cos θ + b sin θ = R cos(θ - α): R and tan α",
+   "back": "R = sqrt(a^2 + b^2)\ntan α = b/a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "a sin θ + b cos θ = R sin(θ + α): R and tan α",
+   "back": "R = sqrt(a^2 + b^2)\ntan α = b/a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.5 Addition, double angle, harmonic form",
+   "subject": "maths",
+   "topic": "1.5.5 Addition, double angle, harmonic form",
+   "type": "basic",
+   "front": "Maximum and minimum of R cos(θ - α)",
+   "back": "Maximum R, minimum -R",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.5.6 Solving trig equations": [
+  {
+   "deck": "Maths::1.5.6 Solving trig equations",
+   "subject": "maths",
+   "topic": "1.5.6 Solving trig equations",
+   "type": "basic",
+   "front": "sin x = k with principal value α: the second solution in 0 <= x < 2π",
+   "back": "π - α",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.6 Solving trig equations",
+   "subject": "maths",
+   "topic": "1.5.6 Solving trig equations",
+   "type": "basic",
+   "front": "cos x = k with principal value α: the second solution in 0 <= x < 2π",
+   "back": "2π - α",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.6 Solving trig equations",
+   "subject": "maths",
+   "topic": "1.5.6 Solving trig equations",
+   "type": "basic",
+   "front": "tan x = k with principal value α: the next solution",
+   "back": "α + π",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.5.6 Solving trig equations",
+   "subject": "maths",
+   "topic": "1.5.6 Solving trig equations",
+   "type": "basic",
+   "front": "To solve sin 2x = k for 0 <= x < 2π, first solve for 2x in",
+   "back": "0 <= 2x < 4π",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.6.0 Exponential functions": [
+  {
+   "deck": "Maths::1.6.0 Exponential functions",
+   "subject": "maths",
+   "topic": "1.6.0 Exponential functions",
+   "type": "basic",
+   "front": "y = a^x with a > 0: y-intercept and asymptote",
+   "back": "(0, 1) and y = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.6.1 Exponential model": [
+  {
+   "deck": "Maths::1.6.1 Exponential model",
+   "subject": "maths",
+   "topic": "1.6.1 Exponential model",
+   "type": "basic",
+   "front": "d/dx e^(kx)",
+   "back": "ke^(kx)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.1 Exponential model",
+   "subject": "maths",
+   "topic": "1.6.1 Exponential model",
+   "type": "basic",
+   "front": "A quantity whose rate of change is proportional to its size",
+   "back": "Grows or decays exponentially",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.6.2 Logarithms": [
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "x = a^n",
+   "back": "n = log_a x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "ln x is the log to base",
+   "back": "e",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "e^(ln x)",
+   "back": "x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "ln(e^x)",
+   "back": "x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "log_a a",
+   "back": "1",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "log_a 1",
+   "back": "0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.2 Logarithms",
+   "subject": "maths",
+   "topic": "1.6.2 Logarithms",
+   "type": "basic",
+   "front": "y = ln x: x-intercept and asymptote",
+   "back": "(1, 0) and x = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.6.3 Laws of logs": [
+  {
+   "deck": "Maths::1.6.3 Laws of logs",
+   "subject": "maths",
+   "topic": "1.6.3 Laws of logs",
+   "type": "basic",
+   "front": "log_a x + log_a y",
+   "back": "log_a(xy)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.3 Laws of logs",
+   "subject": "maths",
+   "topic": "1.6.3 Laws of logs",
+   "type": "basic",
+   "front": "log_a x - log_a y",
+   "back": "log_a(x/y)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.3 Laws of logs",
+   "subject": "maths",
+   "topic": "1.6.3 Laws of logs",
+   "type": "basic",
+   "front": "k log_a x",
+   "back": "log_a(x^k)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.3 Laws of logs",
+   "subject": "maths",
+   "topic": "1.6.3 Laws of logs",
+   "type": "basic",
+   "front": "log_a(1/x)",
+   "back": "-log_a x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.6.4 Exponential equations": [
+  {
+   "deck": "Maths::1.6.4 Exponential equations",
+   "subject": "maths",
+   "topic": "1.6.4 Exponential equations",
+   "type": "basic",
+   "front": "Solve a^x = b",
+   "back": "x = ln b/ln a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.6.5 Log graphs": [
+  {
+   "deck": "Maths::1.6.5 Log graphs",
+   "subject": "maths",
+   "topic": "1.6.5 Log graphs",
+   "type": "basic",
+   "front": "y = ax^n as a straight line",
+   "back": "log y = n log x + log a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.5 Log graphs",
+   "subject": "maths",
+   "topic": "1.6.5 Log graphs",
+   "type": "basic",
+   "front": "y = ax^n: plot log y against log x. Gradient and intercept",
+   "back": "Gradient n\nIntercept log a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.5 Log graphs",
+   "subject": "maths",
+   "topic": "1.6.5 Log graphs",
+   "type": "basic",
+   "front": "y = kb^x as a straight line",
+   "back": "log y = x log b + log k",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.6.5 Log graphs",
+   "subject": "maths",
+   "topic": "1.6.5 Log graphs",
+   "type": "basic",
+   "front": "y = kb^x: plot log y against x. Gradient and intercept",
+   "back": "Gradient log b\nIntercept log k",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.7.0 First principles, second derivative": [
+  {
+   "deck": "Maths::1.7.0 First principles, second derivative",
+   "subject": "maths",
+   "topic": "1.7.0 First principles, second derivative",
+   "type": "basic",
+   "front": "f is convex when",
+   "back": "f''(x) > 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.0 First principles, second derivative",
+   "subject": "maths",
+   "topic": "1.7.0 First principles, second derivative",
+   "type": "basic",
+   "front": "f is concave when",
+   "back": "f''(x) < 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.0 First principles, second derivative",
+   "subject": "maths",
+   "topic": "1.7.0 First principles, second derivative",
+   "type": "basic",
+   "front": "A point of inflection is where",
+   "back": "f''(x) changes sign",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.7.1 Standard functions": [
+  {
+   "deck": "Maths::1.7.1 Standard functions",
+   "subject": "maths",
+   "topic": "1.7.1 Standard functions",
+   "type": "basic",
+   "front": "d/dx x^n",
+   "back": "nx^(n-1)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.1 Standard functions",
+   "subject": "maths",
+   "topic": "1.7.1 Standard functions",
+   "type": "basic",
+   "front": "d/dx sin kx",
+   "back": "k cos kx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.1 Standard functions",
+   "subject": "maths",
+   "topic": "1.7.1 Standard functions",
+   "type": "basic",
+   "front": "d/dx cos kx",
+   "back": "-k sin kx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.1 Standard functions",
+   "subject": "maths",
+   "topic": "1.7.1 Standard functions",
+   "type": "basic",
+   "front": "d/dx ln x",
+   "back": "1/x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.1 Standard functions",
+   "subject": "maths",
+   "topic": "1.7.1 Standard functions",
+   "type": "basic",
+   "front": "d/dx a^x",
+   "back": "a^x ln a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.1 Standard functions",
+   "subject": "maths",
+   "topic": "1.7.1 Standard functions",
+   "type": "basic",
+   "front": "d/dx a^(kx)",
+   "back": "ka^(kx) ln a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.7.2 Applications": [
+  {
+   "deck": "Maths::1.7.2 Applications",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "type": "basic",
+   "front": "Stationary point",
+   "back": "dy/dx = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.2 Applications",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "type": "basic",
+   "front": "d^2y/dx^2 > 0 at a stationary point",
+   "back": "Minimum",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.2 Applications",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "type": "basic",
+   "front": "d^2y/dx^2 < 0 at a stationary point",
+   "back": "Maximum",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.2 Applications",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "type": "basic",
+   "front": "f is increasing when",
+   "back": "f'(x) >= 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.2 Applications",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "type": "basic",
+   "front": "f is decreasing when",
+   "back": "f'(x) <= 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.2 Applications",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "type": "basic",
+   "front": "Gradient of the normal when the tangent has gradient m",
+   "back": "-1/m",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.7.3 Chain, product, quotient": [
+  {
+   "deck": "Maths::1.7.3 Chain, product, quotient",
+   "subject": "maths",
+   "topic": "1.7.3 Chain, product, quotient",
+   "type": "basic",
+   "front": "d/dx f(g(x))",
+   "back": "f'(g(x))g'(x)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.3 Chain, product, quotient",
+   "subject": "maths",
+   "topic": "1.7.3 Chain, product, quotient",
+   "type": "basic",
+   "front": "d/dx f(x)g(x)",
+   "back": "f'(x)g(x) + f(x)g'(x)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.3 Chain, product, quotient",
+   "subject": "maths",
+   "topic": "1.7.3 Chain, product, quotient",
+   "type": "basic",
+   "front": "dy/dx from dx/dy",
+   "back": "1/(dx/dy)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.3 Chain, product, quotient",
+   "subject": "maths",
+   "topic": "1.7.3 Chain, product, quotient",
+   "type": "basic",
+   "front": "Connected rates: dV/dt from dV/dr and dr/dt",
+   "back": "dV/dt = dV/dr x dr/dt",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.7.4 Implicit and parametric": [
+  {
+   "deck": "Maths::1.7.4 Implicit and parametric",
+   "subject": "maths",
+   "topic": "1.7.4 Implicit and parametric",
+   "type": "basic",
+   "front": "d/dx y^n",
+   "back": "ny^(n-1) dy/dx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.4 Implicit and parametric",
+   "subject": "maths",
+   "topic": "1.7.4 Implicit and parametric",
+   "type": "basic",
+   "front": "d/dx xy",
+   "back": "y + x dy/dx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.4 Implicit and parametric",
+   "subject": "maths",
+   "topic": "1.7.4 Implicit and parametric",
+   "type": "basic",
+   "front": "dy/dx for x = f(t), y = g(t)",
+   "back": "(dy/dt)/(dx/dt)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.7.5 Constructing differential equations": [
+  {
+   "deck": "Maths::1.7.5 Constructing differential equations",
+   "subject": "maths",
+   "topic": "1.7.5 Constructing differential equations",
+   "type": "basic",
+   "front": "The rate of change of N is proportional to N",
+   "back": "dN/dt = kN",
+   "tags": [
+    "maths",
+    "formula",
+    "later"
+   ]
+  },
+  {
+   "deck": "Maths::1.7.5 Constructing differential equations",
+   "subject": "maths",
+   "topic": "1.7.5 Constructing differential equations",
+   "type": "basic",
+   "front": "The rate of change of N is inversely proportional to N",
+   "back": "dN/dt = k/N",
+   "tags": [
+    "maths",
+    "formula",
+    "later"
+   ]
+  }
+ ],
+ "1.8.0 Fundamental theorem": [
+  {
+   "deck": "Maths::1.8.0 Fundamental theorem",
+   "subject": "maths",
+   "topic": "1.8.0 Fundamental theorem",
+   "type": "basic",
+   "front": "int_a^b f'(x) dx",
+   "back": "f(b) - f(a)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.1 Standard integrals": [
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ x^n dx",
+   "back": "x^(n+1)/(n+1) + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ cos kx dx",
+   "back": "1/k sin kx + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ sin kx dx",
+   "back": "-1/k cos kx + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ e^(kx) dx",
+   "back": "1/k e^(kx) + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ 1/x dx",
+   "back": "ln|x| + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ 1/(ax + b) dx",
+   "back": "1/a ln|ax + b| + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ (ax + b)^n dx",
+   "back": "(ax + b)^(n+1)/(a(n + 1)) + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ cos^2 x dx",
+   "back": "x/2 + sin 2x/4 + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ sin^2 x dx",
+   "back": "x/2 - sin 2x/4 + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.1 Standard integrals",
+   "subject": "maths",
+   "topic": "1.8.1 Standard integrals",
+   "type": "basic",
+   "front": "∫ tan^2 x dx",
+   "back": "tan x - x + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.2 Definite integrals and areas": [
+  {
+   "deck": "Maths::1.8.2 Definite integrals and areas",
+   "subject": "maths",
+   "topic": "1.8.2 Definite integrals and areas",
+   "type": "basic",
+   "front": "Area under a curve from x = a to x = b, y >= 0",
+   "back": "int_a^b y dx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.2 Definite integrals and areas",
+   "subject": "maths",
+   "topic": "1.8.2 Definite integrals and areas",
+   "type": "basic",
+   "front": "Area between curves, y_1 above y_2, from x = a to x = b",
+   "back": "int_a^b (y_1 - y_2) dx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.2 Definite integrals and areas",
+   "subject": "maths",
+   "topic": "1.8.2 Definite integrals and areas",
+   "type": "basic",
+   "front": "A region below the x-axis gives an integral that is",
+   "back": "Negative: take its modulus for the area",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.2 Definite integrals and areas",
+   "subject": "maths",
+   "topic": "1.8.2 Definite integrals and areas",
+   "type": "basic",
+   "front": "Area under a parametric curve",
+   "back": "∫ y dx/dt dt with t limits",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.3 Limit of a sum": [
+  {
+   "deck": "Maths::1.8.3 Limit of a sum",
+   "subject": "maths",
+   "topic": "1.8.3 Limit of a sum",
+   "type": "basic",
+   "front": "The limit as δx -> 0 of the sum of y δx from x = a to x = b",
+   "back": "int_a^b y dx",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.4 Integration by substitution": [
+  {
+   "deck": "Maths::1.8.4 Integration by substitution",
+   "subject": "maths",
+   "topic": "1.8.4 Integration by substitution",
+   "type": "basic",
+   "front": "∫ (f'(x))/(f(x)) dx",
+   "back": "ln|f(x)| + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.4 Integration by substitution",
+   "subject": "maths",
+   "topic": "1.8.4 Integration by substitution",
+   "type": "basic",
+   "front": "∫ f'(x)(f(x))^n dx",
+   "back": "(f(x))^(n+1)/(n+1) + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.4 Integration by substitution",
+   "subject": "maths",
+   "topic": "1.8.4 Integration by substitution",
+   "type": "basic",
+   "front": "Definite integral by substitution: what changes with u",
+   "back": "Replace dx using du/dx and change the limits to u values",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.7 Integration by parts": [
+  {
+   "deck": "Maths::1.8.7 Integration by parts",
+   "subject": "maths",
+   "topic": "1.8.7 Integration by parts",
+   "type": "basic",
+   "front": "∫ ln x dx",
+   "back": "x ln x - x + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.7 Integration by parts",
+   "subject": "maths",
+   "topic": "1.8.7 Integration by parts",
+   "type": "basic",
+   "front": "∫ x^n e^(kx) dx by parts: u =",
+   "back": "x^n",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.7 Integration by parts",
+   "subject": "maths",
+   "topic": "1.8.7 Integration by parts",
+   "type": "basic",
+   "front": "∫ x^n ln x dx by parts: u =",
+   "back": "ln x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.5 Partial fractions in integration": [
+  {
+   "deck": "Maths::1.8.5 Partial fractions in integration",
+   "subject": "maths",
+   "topic": "1.8.5 Partial fractions in integration",
+   "type": "basic",
+   "front": "A ln|p| - B ln|q| as one log",
+   "back": "ln|p^A/q^B|",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.8.5 Partial fractions in integration",
+   "subject": "maths",
+   "topic": "1.8.5 Partial fractions in integration",
+   "type": "basic",
+   "front": "∫ 1/(b - ax) dx",
+   "back": "-1/a ln|b - ax| + c",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.8.6 Differential equations": [
+  {
+   "deck": "Maths::1.8.6 Differential equations",
+   "subject": "maths",
+   "topic": "1.8.6 Differential equations",
+   "type": "basic",
+   "front": "Separate the variables: dy/dx = f(x)g(y)",
+   "back": "∫ 1/g(y) dy = ∫ f(x) dx",
+   "tags": [
+    "maths",
+    "formula",
+    "later"
+   ]
+  }
+ ],
+ "1.9.0 Locating roots": [
+  {
+   "deck": "Maths::1.9.0 Locating roots",
+   "subject": "maths",
+   "topic": "1.9.0 Locating roots",
+   "type": "basic",
+   "front": "f is continuous on [a, b] and f(a), f(b) have opposite signs",
+   "back": "There is a root between a and b",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.9.0 Locating roots",
+   "subject": "maths",
+   "topic": "1.9.0 Locating roots",
+   "type": "basic",
+   "front": "A sign change does not prove a root when",
+   "back": "f is not continuous between the values",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.9.0 Locating roots",
+   "subject": "maths",
+   "topic": "1.9.0 Locating roots",
+   "type": "basic",
+   "front": "No sign change but roots between the values when",
+   "back": "There is an even number of roots between them",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.9.1 Iteration": [
+  {
+   "deck": "Maths::1.9.1 Iteration",
+   "subject": "maths",
+   "topic": "1.9.1 Iteration",
+   "type": "basic",
+   "front": "Iteration formula from f(x) = 0",
+   "back": "Rearrange to x = g(x), then x_(n+1) = g(x_n)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.9.2 Newton-Raphson": [
+  {
+   "deck": "Maths::1.9.2 Newton-Raphson",
+   "subject": "maths",
+   "topic": "1.9.2 Newton-Raphson",
+   "type": "basic",
+   "front": "Newton-Raphson fails when",
+   "back": "f'(x_n) = 0",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.9.3 Trapezium rule": [
+  {
+   "deck": "Maths::1.9.3 Trapezium rule",
+   "subject": "maths",
+   "topic": "1.9.3 Trapezium rule",
+   "type": "basic",
+   "front": "Trapezium rule on a convex curve",
+   "back": "Overestimate",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.9.3 Trapezium rule",
+   "subject": "maths",
+   "topic": "1.9.3 Trapezium rule",
+   "type": "basic",
+   "front": "Trapezium rule on a concave curve",
+   "back": "Underestimate",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.9.3 Trapezium rule",
+   "subject": "maths",
+   "topic": "1.9.3 Trapezium rule",
+   "type": "basic",
+   "front": "Make the trapezium rule more accurate",
+   "back": "Use more strips",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.10.1 Magnitude and direction": [
+  {
+   "deck": "Maths::1.10.1 Magnitude and direction",
+   "subject": "maths",
+   "topic": "1.10.1 Magnitude and direction",
+   "type": "basic",
+   "front": "|xi + yj + zk|",
+   "back": "sqrt(x^2 + y^2 + z^2)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.10.1 Magnitude and direction",
+   "subject": "maths",
+   "topic": "1.10.1 Magnitude and direction",
+   "type": "basic",
+   "front": "Unit vector in the direction of a",
+   "back": "a/|a|",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.10.1 Magnitude and direction",
+   "subject": "maths",
+   "topic": "1.10.1 Magnitude and direction",
+   "type": "basic",
+   "front": "Angle θ between xi + yj and i",
+   "back": "tan θ = y/x",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.10.2 Vector operations": [
+  {
+   "deck": "Maths::1.10.2 Vector operations",
+   "subject": "maths",
+   "topic": "1.10.2 Vector operations",
+   "type": "basic",
+   "front": "a is parallel to b",
+   "back": "a = λb",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.10.2 Vector operations",
+   "subject": "maths",
+   "topic": "1.10.2 Vector operations",
+   "type": "basic",
+   "front": "A, B and C are collinear",
+   "back": "vec(AB) = λ vec(BC) with B a shared point",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.10.3 Position vectors": [
+  {
+   "deck": "Maths::1.10.3 Position vectors",
+   "subject": "maths",
+   "topic": "1.10.3 Position vectors",
+   "type": "basic",
+   "front": "vec(AB) from the position vectors a and b",
+   "back": "b - a",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.10.3 Position vectors",
+   "subject": "maths",
+   "topic": "1.10.3 Position vectors",
+   "type": "basic",
+   "front": "Distance between A and B",
+   "back": "|b - a|",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ],
+ "1.10.4 Vector problem solving": [
+  {
+   "deck": "Maths::1.10.4 Vector problem solving",
+   "subject": "maths",
+   "topic": "1.10.4 Vector problem solving",
+   "type": "basic",
+   "front": "Position vector of the midpoint of AB",
+   "back": "(a + b)/2",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  },
+  {
+   "deck": "Maths::1.10.4 Vector problem solving",
+   "subject": "maths",
+   "topic": "1.10.4 Vector problem solving",
+   "type": "basic",
+   "front": "Position vector of P on AB with AP : PB = m : n",
+   "back": "a + m(b - a)/(m + n)",
+   "tags": [
+    "maths",
+    "formula",
+    "feb-mock"
+   ]
+  }
+ ]
+}

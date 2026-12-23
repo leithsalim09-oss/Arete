@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+∫ ln x dx,x ln x - x + c,Basic,maths formula feb-mock
+∫ x^n e^(kx) dx by parts: u =,x^n,Basic,maths formula feb-mock
+∫ x^n ln x dx by parts: u =,ln x,Basic,maths formula feb-mock

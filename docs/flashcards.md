@@ -8,6 +8,9 @@ and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan b
 Comp Sci Component 2 decks (exam cards with mark points, method cloze, essay plans) are written to the format in
 `docs/cs-c2-cards.md`, as CSV files in `cards/cs/`.
 
+Maths decks (formulas and identities to memorise, nothing the formulae booklet prints) are described in
+`docs/maths-cards.md` and built by `tools/maths_cards.py` into `cards/maths/`.
+
 ## Decks follow the specification (December 2026)
 
 - **One deck per spec topic**: `Subject::Topic`, e.g. `Comp Sci::Data representation`, with optional sub-decks

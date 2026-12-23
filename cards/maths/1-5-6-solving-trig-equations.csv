@@ -1,0 +1,6 @@
+#separator:comma
+Front,Back,Type,Tags
+sin x = k with principal value α: the second solution in 0 <= x < 2π,π - α,Basic,maths formula feb-mock
+cos x = k with principal value α: the second solution in 0 <= x < 2π,2π - α,Basic,maths formula feb-mock
+tan x = k with principal value α: the next solution,α + π,Basic,maths formula feb-mock
+"To solve sin 2x = k for 0 <= x < 2π, first solve for 2x in",0 <= 2x < 4π,Basic,maths formula feb-mock
