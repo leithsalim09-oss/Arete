@@ -35,7 +35,7 @@ def register(B):
             'Good answers use the percentages and explain what the diagram shows'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(CS, (1950, 'the same deficit read in two ways; the mean of the deficit 15 of Nov 2020 P2 (Q9) was only 6.85, and here the reader has to separate its two parts on a diagram'), 'AQA Nov 2020 P2 Q09 (9-mark shape)', 'Two patients with one temperature',
+    T.nine(CS, (1950, 'one deficit, two causes: Nov 2020 P2 Q9 had a mean of 6.85, and 2024 P2 Q14 only the strongest saw that cyclical or structural decides the policy'), 'AQA Nov 2020 P2 Q09 (9-mark shape)', 'Two patients with one temperature',
            '''Astel and Borun are the same size. Last year each government spent 5% of GDP more than it received in taxes.
            In Astel a quarter of the factories were shut and output was far below what it had been. In Borun every factory was open, and firms were advertising abroad for workers. A journalist wrote that the two finance ministers had been equally careless. An economist replied that he had read two thermometers and had not looked at the patients. In three years' time, she said, one of the two deficits would have gone by itself.''',
            'one of the two deficits would have gone by itself', 'With the help of a diagram, explain why two countries with the same budget deficit may need different policies.',
@@ -49,7 +49,7 @@ def register(B):
             'Borun: lower spending or higher taxes would reduce both the deficit and inflationary pressure',
             'Difficulty: normal output cannot be observed, so the split is an estimate',
             'Good answers place each country on the diagram and draw the policy from its position'], own=True)
-    T.nine(TG, (1930, 'the Laffer curve used in both directions with a condition; the 2024 P2 report (Q14) lists the curve among the points that most made, but here the curve alone does not answer the question'), 'AQA 2024 P2 Q14 (9-mark shape)', 'Less for more',
+    T.nine(TG, (1930, 'the Laffer curve with a condition: 2024 P2 Q14 most mentioned disincentives; the better answers told taxes and cases apart'), 'AQA 2024 P2 Q14 (9-mark shape)', 'Less for more',
            '''In 1974 a surgeon in Hallam paid 83 pence in tax on the last pound that he earned. He operated on four days a week and played golf on the fifth. When the rate was cut to 40, he gave up golf, and he paid more tax in total than before.
            His daughter is a surgeon too. A politician has now promised to cut the rate from 40 to 30, for the same reason, and has shown her the figures for her father. She already works on five days. She said that she would be glad of the money, but that he should not expect any of it back.''',
            'he should not expect any of it back', 'With the help of a diagram, explain why a cut in the rate of income tax may raise tax revenue in some cases and reduce it in others.',
@@ -92,7 +92,7 @@ def register(B):
            'Good answers use numbers and refer to percentages of income'])
 
     # ------------------------------- 15 marks, A*
-    T.one(CS, (1930, 'built on Nov 2020 P2 Q9 (why a deficit falls), mean 6.85, and asks for more: why the split into two parts is uncertain'), 'AQA Nov 2020 P2 Q09 (harder)', 15,
+    T.one(CS, (1930, 'goes beyond Nov 2020 P2 Q9 (mean 6.85, causes not explained) to why the two parts are hard to measure'), 'AQA Nov 2020 P2 Q09 (harder)', 15,
           'In 2007 the British government believed that its borrowing was small and would soon be paid off by good years. In 2009 it found out that some of the good years had not been as good as they looked.',
           'Explain the difference between a cyclical and a structural budget deficit, and why it may be difficult to tell how large each of them is.',
           ['Cyclical: caused by the economic cycle: in a downturn tax revenue falls and benefit spending rises without any decision; it goes when output is back to normal',
@@ -106,7 +106,7 @@ def register(B):
            'Some revenue follows house and share prices and not GDP, e.g. stamp duty, which hides the structural part in a boom',
            'It matters since the wrong split leads to cuts that are not needed, or to none when they are',
            'Good answers define the terms by the level of output and explain the problem of potential output'])
-    T.one(BU, (1910, 'debt dynamics: growth, interest and primary balance, a step beyond the deficit 25 of Nov 2020 P2 (Q10, mean 10.39)'), 'AQA Nov 2020 P2 Q10 (15-mark shape)', 15,
+    T.one(BU, (1910, 'stock, flow and growth together: Nov 2020 P2 Q10 (mean 10.39) students struggled with the concepts, and 2025 P2 reports national debt confused with other debts'), 'AQA Nov 2020 P2 Q10 (15-mark shape)', 15,
           'In 1946 the British government owed two and a half times as much as the country produced in a year. By 1974 it owed half as much as the country produced. In most of the years between it had gone on borrowing.',
           'Explain why a government\'s debt may fall as a percentage of GDP although it has a budget deficit.',
           ['Deficit: a flow, borrowing in one year; debt: a stock, the total owed',
@@ -157,7 +157,7 @@ def register(B):
           'The UK has had a budget surplus in only a handful of years since 1970, most recently 2000 to 2001.')
 
     # ------------------------------- 25 marks, A*
-    T.one(EF, (1940, 'has to deal with crowding out, multipliers and expectations and to say when each holds; the 25 on deficits in Nov 2020 P2 (Q10) had a mean of only 10.39'), 'AQA Nov 2020 P2 Q10 (shape)', 25,
+    T.one(EF, (1940, 'an always claim on cuts in a recession: Nov 2020 P2 Q10 had a mean of 10.39, many writing on methods and not on effects'), 'AQA Nov 2020 P2 Q10 (shape)', 25,
           'In 1981, in the middle of a recession, the British government raised taxes. Three hundred and sixty-four economists wrote to The Times to say that it would make the recession deeper. In the same year output began to rise. The economists have not changed their minds, and nor has anyone else.',
           'Assess the view that cutting a budget deficit during a recession always makes the recession worse.',
           ['Lower G or higher T: AD shifts left, output falls by a multiple (diagram with Keynesian AS or a flat SRAS)',
@@ -174,7 +174,7 @@ def register(B):
            'Judgement: usually it makes a recession worse, above all when rates are near zero; it need not when monetary policy can offset it; so "always" is too strong',
            'An overall assessment of whether cutting a deficit in a recession always makes it worse'],
           'The letter of the 364 economists was published in The Times on 30 March 1981.')
-    T.one(BU, (1920, 'fiscal rules: a choice between commitment and freedom, with little in textbooks and none of it one-sided'), 'AQA 2025 P2 Q12 (shape)', 25,
+    T.one(BU, (1920, 'rules for borrowing: Nov 2020 P2 Q10 (mean 10.39) struggled with why a deficit matters at all, and 2024 P2 Q14 only the strongest used the structural deficit'), 'AQA 2025 P2 Q12 (shape)', 25,
           'Since 1997 British governments have made about ten sets of rules to limit their own borrowing. More than half of the rules were broken, or were given up when it was clear that they would be.',
           'Assess the view that strict fiscal rules do more harm than good to an economy.',
           ['Fiscal rule: a limit that the government sets for itself, e.g. on the deficit or on debt as a share of GDP',
