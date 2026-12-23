@@ -2531,6 +2531,780 @@ window.ARETE_STRETCH = {
      "why": "Two letters throughout, and the number of intersections has to be argued from a graph you invent yourself."
     }
    ]
+  },
+  {
+   "key": "trigonometry",
+   "name": "Trigonometry",
+   "onMock": true,
+   "questions": [
+    {
+     "id": "st-2e8891caa0",
+     "topics": [
+      "1.5.0",
+      "1.2.5",
+      "1.2.1"
+     ],
+     "title": "Three touching circles",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThree circles with centres A, B and C have radii a, b and c. Each circle touches the other two externally, so that AB = a + b, BC = b + c and CA = c + a.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that cos A = 1 - (2bc)/((a + b)(a + c))",
+       "scheme": [
+        [
+         "M1",
+         "cos A = ((a + b)^2 + (a + c)^2 - (b + c)^2)/(2(a + b)(a + c))"
+        ],
+        [
+         "A1",
+         "the top is 2a^2 + 2ab + 2ac - 2bc = 2(a + b)(a + c) - 4bc"
+        ],
+        [
+         "A1*",
+         "cos A = 1 - (2bc)/((a + b)(a + c)), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Hence show that angle A is a right angle if and only if a(a + b + c) = bc",
+       "scheme": [
+        [
+         "M1",
+         "cos A = 0 exactly when (a + b)(a + c) = 2bc"
+        ],
+        [
+         "A1*",
+         "a^2 + ab + ac + bc = 2bc, so a(a + b + c) = bc, and each step can be reversed, cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Given that a = 1, b = 2 and c = 3, find the exact area of the region enclosed between the three circles. Give your answer in the form p + q pi + r arctan(4/3), where p, q and r are rational.",
+       "scheme": [
+        [
+         "B1",
+         "1 x 6 = 2 x 3, so angle A = pi/2 and the triangle has sides 3, 4, 5 and area 6"
+        ],
+        [
+         "B1",
+         "angle B = arctan(4/3) and angle C = pi/2 - arctan(4/3)"
+        ],
+        [
+         "M1",
+         "area = 6 - (1/2)(1^2)(pi/2) - (1/2)(2^2) arctan(4/3) - (1/2)(3^2)(pi/2 - arctan(4/3))"
+        ],
+        [
+         "A1",
+         "6 - (5/2) pi + (5/2) arctan(4/3)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "In a different arrangement, b = c = 1 and angle A = 2pi/3\nFind the exact value of a.",
+       "scheme": [
+        [
+         "M1",
+         "-1/2 = 1 - 2/(a + 1)^2"
+        ],
+        [
+         "A1",
+         "(a + 1)^2 = 4/3, so a = 2/sqrt(3) - 1 oe"
+        ]
+       ]
+      }
+     ],
+     "why": "The cosine rule is done entirely in letters, and the region is a triangle with three different sectors removed."
+    },
+    {
+     "id": "st-66ffd3c89b",
+     "topics": [
+      "1.5.1",
+      "1.4.6",
+      "1.2.2"
+     ],
+     "title": "Two constants from two approximations",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\na and b are positive constants.\nWhen theta is small and measured in radians, and theta != 0,\n(1 + a theta sin 2theta - cos b theta)/(theta tan theta) is approximately 12\n(sin a theta)/(tan b theta) is approximately 1/2",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find the value of a and the value of b.",
+       "scheme": [
+        [
+         "M1",
+         "sin 2theta is about 2theta, tan theta is about theta and cos b theta is about 1 - (1/2)b^2 theta^2"
+        ],
+        [
+         "A1",
+         "2a + (1/2)b^2 = 12"
+        ],
+        [
+         "B1",
+         "a/b = 1/2, so b = 2a"
+        ],
+        [
+         "M1",
+         "2a + 2a^2 = 12, so (a + 3)(a - 2) = 0"
+        ],
+        [
+         "A1",
+         "a = 2 and b = 4, rejecting a = -3"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "f(theta) = sqrt(1 + 2theta sin 2theta - cos 4theta), theta > 0\nShow that f(theta) is approximately 2 sqrt(3) theta when theta is small, and find, to 2 significant figures, the percentage error in using this approximation when theta = 0.1",
+       "scheme": [
+        [
+         "M1",
+         "1 + 4theta^2 - (1 - 8theta^2) = 12theta^2"
+        ],
+        [
+         "A1",
+         "f(theta) is about sqrt(12theta^2) = 2 sqrt(3) theta, since theta > 0"
+        ],
+        [
+         "M1",
+         "(0.34641 - 0.34449)/0.34449 x 100, with the calculator in radians"
+        ],
+        [
+         "A1",
+         "0.56%"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the limit, as theta -> 0, of (sqrt(4 + (f(theta))^2) - 2)/theta^2",
+       "scheme": [
+        [
+         "M1",
+         "sqrt(4 + 12theta^2) = 2(1 + 3theta^2)^(1/2), which is 2(1 + (3/2)theta^2 + ...)"
+        ],
+        [
+         "A1",
+         "(2 + 3theta^2 - 2)/theta^2 -> 3"
+        ]
+       ]
+      }
+     ],
+     "why": "The small-angle results give simultaneous equations, and the last part needs a binomial expansion on top."
+    },
+    {
+     "id": "st-fc290821f1",
+     "topics": [
+      "1.5.6",
+      "1.5.5",
+      "1.4.3"
+     ],
+     "title": "Add up every solution",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = sin x + sin 2x + sin 3x",
+     "parts": [
+      {
+       "label": "a",
+       "q": "By writing sin x as sin(2x - x) and sin 3x as sin(2x + x), show that f(x) = sin 2x (1 + 2 cos x)",
+       "scheme": [
+        [
+         "M1",
+         "sin(2x - x) + sin(2x + x) = 2 sin 2x cos x"
+        ],
+        [
+         "A1*",
+         "f(x) = 2 sin 2x cos x + sin 2x = sin 2x (1 + 2 cos x), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the sum of all the solutions of f(x) = 0 in the interval 0 <= x < 40pi",
+       "scheme": [
+        [
+         "M1",
+         "sin 2x = 0 or cos x = -1/2"
+        ],
+        [
+         "A1",
+         "for 0 <= x < 2pi: x = 0, pi/2, pi, 3pi/2 and x = 2pi/3, 4pi/3"
+        ],
+        [
+         "M1",
+         "these solutions have sum 5pi. In each later interval of length 2pi every solution is 2pi larger, so the sum is 12pi larger"
+        ],
+        [
+         "M1",
+         "there are 20 such intervals: an arithmetic series with first term 5pi and common difference 12pi, (20/2)(10pi + 19 x 12pi)"
+        ],
+        [
+         "A1",
+         "2380pi"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Solve, for 0 <= x < 2pi, the equation sin x + sin 2x + sin 3x = 1 + cos x + cos 2x",
+       "scheme": [
+        [
+         "M1",
+         "1 + cos 2x + cos x = 2 cos^2 x + cos x = cos x (1 + 2 cos x)"
+        ],
+        [
+         "A1",
+         "(1 + 2 cos x)(2 sin x cos x - cos x) = 0"
+        ],
+        [
+         "M1",
+         "cos x (1 + 2 cos x)(2 sin x - 1) = 0"
+        ],
+        [
+         "A1",
+         "two of the three pairs: x = pi/2, 3pi/2; x = 2pi/3, 4pi/3; x = pi/6, 5pi/6"
+        ],
+        [
+         "A1",
+         "all of these solutions and no others"
+        ]
+       ]
+      }
+     ],
+     "why": "The factor 1 + 2 cos x has to be found on both sides, and must not be divided out."
+    },
+    {
+     "id": "st-eeb024633d",
+     "topics": [
+      "1.5.5",
+      "1.3.1",
+      "1.2.4",
+      "1.2.2"
+     ],
+     "title": "The range of a quotient",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = (sin x + 2)/(cos x + 3), x ∈ ℝ",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Given that f(x) = k, show that sin x - k cos x = 3k - 2",
+       "scheme": [
+        [
+         "B1",
+         "sin x + 2 = k cos x + 3k, so sin x - k cos x = 3k - 2"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "By writing sin x - k cos x in the form R sin(x - alpha), find the exact range of f.",
+       "scheme": [
+        [
+         "M1",
+         "R = sqrt(1 + k^2)"
+        ],
+        [
+         "M1",
+         "a value of x exists exactly when -R <= 3k - 2 <= R, so (3k - 2)^2 <= 1 + k^2"
+        ],
+        [
+         "A1",
+         "8k^2 - 12k + 3 <= 0"
+        ],
+        [
+         "A1",
+         "(3 - sqrt(3))/4 <= f(x) <= (3 + sqrt(3))/4"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The point P(cos x, sin x) moves round the circle with equation X^2 + Y^2 = 1, and A is the point (-3, -2). Explain what f(x) represents, and hence find the exact acute angle between the two tangents from A to the circle, in the form 2 arcsin(p).",
+       "scheme": [
+        [
+         "B1",
+         "f(x) is the gradient of the line AP"
+        ],
+        [
+         "M1",
+         "the distance from A to the centre is sqrt(13), and the radius to a point of contact is perpendicular to the tangent"
+        ],
+        [
+         "A1",
+         "half the angle has sine 1/sqrt(13), so the angle is 2 arcsin(1/sqrt(13))"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Use your answers to deduce the exact value of tan(2 arcsin(1/sqrt(13))) in two different ways.",
+       "scheme": [
+        [
+         "M1",
+         "the greatest and least gradients g_1 and g_2 are those of the tangents, so tan of the angle between them is (g_1 - g_2)/(1 + g_1 g_2)"
+        ],
+        [
+         "A1",
+         "(sqrt(3)/2)/(1 + 6/16) = (4 sqrt(3))/11"
+        ],
+        [
+         "M1",
+         "if sin beta = 1/sqrt(13) then tan beta = 1/sqrt(12), and tan 2beta = (2/sqrt(12))/(1 - 1/12)"
+        ],
+        [
+         "A1",
+         "(12/11)(1/sqrt(3)) = (4 sqrt(3))/11, the same value"
+        ]
+       ]
+      }
+     ],
+     "why": "A range is found from the condition for a trig equation to have a solution, then read as a tangent problem."
+    },
+    {
+     "id": "st-42bc56395b",
+     "topics": [
+      "1.5.3",
+      "1.5.5",
+      "1.4.2",
+      "1.2.2"
+     ],
+     "title": "Adding inverse tangents",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that arctan(1/2) + arctan(1/3) = pi/4",
+       "scheme": [
+        [
+         "M1",
+         "tan(A + B) = (1/2 + 1/3)/(1 - 1/6) = 1"
+        ],
+        [
+         "A1*",
+         "A and B are both between 0 and pi/4, so A + B is between 0 and pi/2 and must be pi/4, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Solve the equation arctan x + arctan 2x = pi/4",
+       "scheme": [
+        [
+         "M1",
+         "(x + 2x)/(1 - 2x^2) = 1"
+        ],
+        [
+         "A1",
+         "2x^2 + 3x - 1 = 0"
+        ],
+        [
+         "A1",
+         "x = (-3 +/- sqrt(17))/4"
+        ],
+        [
+         "A1",
+         "x = (-3 + sqrt(17))/4 only, since a negative x makes the left-hand side negative"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Show that, for r >= 0, arctan(r + 1) - arctan r = arctan(1/(r^2 + r + 1))",
+       "scheme": [
+        [
+         "M1",
+         "tan of the left-hand side is ((r + 1) - r)/(1 + r(r + 1))"
+        ],
+        [
+         "A1*",
+         "= 1/(r^2 + r + 1), and the left-hand side is between 0 and pi/2, so the result follows, cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "S_n = sum_(r=0)^n arctan(1/(r^2 + r + 1))\nFind S_n in terms of n, state the limit of S_n as n -> ∞, and find the least value of n for which S_n > 1.56",
+       "scheme": [
+        [
+         "M1",
+         "the terms cancel in pairs: S_n = arctan(n + 1) - arctan 0"
+        ],
+        [
+         "A1",
+         "S_n = arctan(n + 1)"
+        ],
+        [
+         "B1",
+         "limit pi/2"
+        ],
+        [
+         "M1",
+         "n + 1 > tan 1.56 = 92.62..."
+        ],
+        [
+         "A1",
+         "n = 92"
+        ]
+       ]
+      }
+     ],
+     "why": "Each step needs a reason for choosing the right angle, not only the right tangent."
+    },
+    {
+     "id": "st-f5651e579c",
+     "topics": [
+      "1.5.7",
+      "1.5.5",
+      "1.5.0",
+      "1.1.0"
+     ],
+     "title": "Whole-number tangents",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nTriangle ABC is acute-angled.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Prove that tan A + tan B + tan C = tan A tan B tan C",
+       "scheme": [
+        [
+         "M1",
+         "C = pi - (A + B), so tan C = -tan(A + B)"
+        ],
+        [
+         "A1",
+         "tan C = -(tan A + tan B)/(1 - tan A tan B)"
+        ],
+        [
+         "A1*",
+         "tan C - tan A tan B tan C = -tan A - tan B, which rearranges to the result, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Given also that tan A, tan B and tan C are all integers, with tan A <= tan B <= tan C, prove that tan A = 1, tan B = 2 and tan C = 3",
+       "scheme": [
+        [
+         "M1",
+         "let the values be p <= q <= r, all positive as the triangle is acute-angled. Then pqr = p + q + r <= 3r"
+        ],
+        [
+         "A1",
+         "so pq <= 3, giving (p, q) = (1, 1), (1, 2) or (1, 3)"
+        ],
+        [
+         "M1",
+         "(1, 1) gives 2 + r = r, which is impossible, and (1, 3) gives 4 + r = 3r, so r = 2, which is less than q"
+        ],
+        [
+         "A1",
+         "(1, 2) gives 3 + r = 2r, so r = 3 and this is the only possibility"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The shortest side of this triangle has length sqrt(5). Find the exact lengths of the other two sides, and the area of the triangle.",
+       "scheme": [
+        [
+         "B1",
+         "sin A = 1/sqrt(2), sin B = 2/sqrt(5), sin C = 3/sqrt(10)"
+        ],
+        [
+         "M1",
+         "the shortest side is opposite A, so sine rule: a/sin A = sqrt(5) x sqrt(2) = sqrt(10)"
+        ],
+        [
+         "A1",
+         "b = sqrt(10) x 2/sqrt(5) = 2 sqrt(2) and c = sqrt(10) x 3/sqrt(10) = 3"
+        ],
+        [
+         "A1",
+         "area = (1/2) x 2 sqrt(2) x 3 x (1/sqrt(2)) = 3"
+        ]
+       ]
+      }
+     ],
+     "why": "An identity turns into a problem about integers, where an inequality cuts infinitely many cases down to three."
+    },
+    {
+     "id": "st-b455d94b5a",
+     "topics": [
+      "1.5.8",
+      "1.5.5",
+      "1.5.6",
+      "1.2.10"
+     ],
+     "title": "A rope between two floats",
+     "rank": "S",
+     "marks": 12,
+     "q": "Two floats A and B move only vertically, on lines that are 12 m apart. A straight elastic rope joins them.\nAt time t seconds the heights of A and B above the mean water level, in metres, are modelled by\nh_A = 3 sin((pi t)/6) and h_B = 4 cos((pi t)/6), t >= 0",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that the length of the rope, L metres, is given by L^2 = 144 + 25 sin^2 ((pi t)/6 - alpha), where alpha is an acute angle to be found in radians to 3 decimal places.",
+       "scheme": [
+        [
+         "M1",
+         "L^2 = 12^2 + (h_A - h_B)^2"
+        ],
+        [
+         "M1",
+         "3 sin((pi t)/6) - 4 cos((pi t)/6) = R sin((pi t)/6 - alpha) with R = 5 and tan alpha = 4/3"
+        ],
+        [
+         "A1",
+         "alpha = 0.927"
+        ],
+        [
+         "A1",
+         "L^2 = 144 + 25 sin^2 ((pi t)/6 - 0.927)"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the greatest length of the rope and the first time at which it occurs.",
+       "scheme": [
+        [
+         "B1",
+         "L = sqrt(144 + 25) = 13"
+        ],
+        [
+         "M1",
+         "sin((pi t)/6 - alpha) = 1 or -1, so (pi t)/6 = alpha - pi/2 + n pi, and the first positive value has n = 1"
+        ],
+        [
+         "A1",
+         "(pi t)/6 = 0.927 + pi/2 gives t = 4.77 seconds"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The rope makes a creaking sound whenever it is longer than 12.5 m. Find the percentage of the time for which it creaks.",
+       "scheme": [
+        [
+         "M1",
+         "25 sin^2 ((pi t)/6 - alpha) > 12.5^2 - 144 = 12.25, so |sin((pi t)/6 - alpha)| > 0.7"
+        ],
+        [
+         "A1",
+         "arcsin 0.7 = 0.7754"
+        ],
+        [
+         "M1",
+         "in each half turn, pi, the sine is too small for an angle of 2 x 0.7754: the fraction is 1 - 2(0.7754)/pi"
+        ],
+        [
+         "A1",
+         "awrt 50.6%"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "State one assumption that has been made about the floats in this model.",
+       "scheme": [
+        [
+         "B1",
+         "a valid assumption, for example the floats are treated as particles so the rope joins two points, or the floats never drift sideways"
+        ]
+       ]
+      }
+     ],
+     "why": "The harmonic form sits inside a square inside a square root, so both signs of the sine matter."
+    },
+    {
+     "id": "st-5daba24e20",
+     "topics": [
+      "1.5.6",
+      "1.5.4",
+      "1.2.2",
+      "1.2.4"
+     ],
+     "title": "When does it have a solution?",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe equation cos 2x + a sin x = 3a - 17, where a is a constant, is to be solved for 0 <= x < 2pi",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that the equation can be written as (sin x - 3)(2 sin x + 6 - a) = 0",
+       "scheme": [
+        [
+         "M1",
+         "1 - 2 sin^2 x + a sin x = 3a - 17"
+        ],
+        [
+         "A1",
+         "2 sin^2 x - a sin x + 3a - 18 = 0"
+        ],
+        [
+         "A1*",
+         "(sin x - 3)(2 sin x + 6 - a) = 2 sin^2 x - a sin x + 3a - 18, so the equation takes this form, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the set of values of a for which the equation has at least one solution, and state the values of a for which it has exactly one.",
+       "scheme": [
+        [
+         "M1",
+         "sin x = 3 is impossible, so sin x = (a - 6)/2 is needed with -1 <= (a - 6)/2 <= 1"
+        ],
+        [
+         "A1",
+         "4 <= a <= 8"
+        ],
+        [
+         "A1",
+         "exactly one solution when sin x = 1 or sin x = -1: a = 8 or a = 4"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Given that the equation has exactly two solutions and that their sum is 3pi, find the set of possible values of a.",
+       "scheme": [
+        [
+         "M1",
+         "two solutions x_1 and x_2 with sin x > 0 have sum pi, and with sin x < 0 they are pi + beta and 2pi - beta, with sum 3pi"
+        ],
+        [
+         "M1",
+         "-1 < (a - 6)/2 < 0"
+        ],
+        [
+         "A1",
+         "4 < a < 6, where a = 6 is left out because its solutions 0 and pi have sum pi"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Given instead that the two solutions differ by 2pi/3, find the two possible values of a.",
+       "scheme": [
+        [
+         "M1",
+         "solutions beta and pi - beta, or pi + beta and 2pi - beta, differ by pi - 2beta = 2pi/3, so beta = pi/6"
+        ],
+        [
+         "A1",
+         "sin x = 1/2 gives a = 7"
+        ],
+        [
+         "A1",
+         "sin x = -1/2 gives a = 5"
+        ]
+       ]
+      }
+     ],
+     "why": "The factorisation has a letter in it, and the last two parts work backwards from the solutions to the constant."
+    },
+    {
+     "id": "st-bee9ca2eef",
+     "topics": [
+      "1.5.4",
+      "1.5.3",
+      "1.5.7",
+      "1.5.6"
+     ],
+     "title": "Sec plus tan",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nIn this question -pi/2 < x < pi/2 and sec x + tan x = k",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find sec x - tan x in terms of k, and hence show that sin x = (k^2 - 1)/(k^2 + 1)",
+       "scheme": [
+        [
+         "M1",
+         "(sec x + tan x)(sec x - tan x) = sec^2 x - tan^2 x = 1"
+        ],
+        [
+         "A1",
+         "sec x - tan x = 1/k"
+        ],
+        [
+         "M1",
+         "2 sec x = k + 1/k and 2 tan x = k - 1/k"
+        ],
+        [
+         "A1*",
+         "sin x = tan x/sec x = (k - 1/k)/(k + 1/k) = (k^2 - 1)/(k^2 + 1), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Hence solve sec x + tan x = 3, giving your answer in radians to 3 significant figures.",
+       "scheme": [
+        [
+         "M1",
+         "sin x = 8/10"
+        ],
+        [
+         "A1",
+         "x = 0.927 only, as x lies between -pi/2 and pi/2"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Prove that sec x + tan x = tan(x/2 + pi/4)",
+       "scheme": [
+        [
+         "M1",
+         "the right-hand side is (tan(x/2) + 1)/(1 - tan(x/2)) = (cos(x/2) + sin(x/2))/(cos(x/2) - sin(x/2))"
+        ],
+        [
+         "M1",
+         "multiplies top and bottom by cos(x/2) + sin(x/2)"
+        ],
+        [
+         "A1",
+         "the top is 1 + 2 sin(x/2) cos(x/2) = 1 + sin x and the bottom is cos^2 (x/2) - sin^2 (x/2) = cos x"
+        ],
+        [
+         "A1*",
+         "(1 + sin x)/cos x = sec x + tan x, cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The angle y also lies between -pi/2 and pi/2, and sec y + tan y = k^2\nShow that sin y = (2 sin x)/(1 + sin^2 x)",
+       "scheme": [
+        [
+         "M1",
+         "sin y = (k^4 - 1)/(k^4 + 1), and from part (a) k^2 = (1 + sin x)/(1 - sin x)"
+        ],
+        [
+         "A1",
+         "sin y = ((1 + sin x)^2 - (1 - sin x)^2)/((1 + sin x)^2 + (1 - sin x)^2)"
+        ],
+        [
+         "A1*",
+         "= (4 sin x)/(2 + 2 sin^2 x) = (2 sin x)/(1 + sin^2 x), cso"
+        ]
+       ]
+      }
+     ],
+     "why": "The result of part (a) has to be reused with k replaced by k^2 and then turned back into x."
+    }
+   ]
   }
  ]
 };
