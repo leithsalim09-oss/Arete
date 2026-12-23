@@ -94,7 +94,7 @@ def register(B):
 
     # ------------------------------- 15 marks, A*
     T.one(EF, (1920, 'distribution as well as output: how the same policies change who gets what'), 'AQA Nov 2020 P2 Q04 (15-mark shape)', 15,
-          'In the ten years after 1979 the income of the richest tenth of people in Britain rose by more than half. That of the poorest tenth hardly changed. Output per worker grew faster than in France.',
+          'In the ten years after 1979 the income of the richest tenth of people in Britain rose by more than half. That of the poorest tenth hardly changed. Output per worker rose as well.',
           'Explain how free-market supply-side policies may increase both economic growth and inequality.',
           ['Free-market policies: lower top rates of tax, lower benefits, weaker unions, deregulation, privatisation',
            'Growth: stronger incentives to work, save and invest; more competition; firms can change faster: LRAS shifts right (diagram)',
@@ -125,7 +125,7 @@ def register(B):
 
     # ------------------------------- 25 marks, B
     T.one(IV, (1670, 'one well-known policy with clear benefits, costs and alternatives'), 'AQA 2022 P2 Q14 (shape)', 25,
-          'A high-speed railway from London to Birmingham was going to cost £33 billion and go on to Manchester. The part to Manchester has been given up. The part to Birmingham will cost far more than that and will open in the 2030s.',
+          'A high-speed railway from London to Birmingham was going to cost £33 billion and go on to Manchester. The part to Manchester has been given up. The part to Birmingham alone may now cost £100 billion and may not open before 2039.',
           'Evaluate the view that spending on roads and railways is the best way for a government to improve the economy.',
           ['Infrastructure: lower transport costs, easier travel to work, larger markets: productivity rises',
            'LRAS shifts right (diagram); AD rises while it is being built: jobs and the multiplier',
@@ -139,7 +139,7 @@ def register(B):
            'It depends on where the bottleneck is: in a country with crowded trains it helps more than in one without skilled workers',
            'Judgement: one of the best ways if projects are well chosen; small ones often do more for each pound than large ones',
            'An overall assessment of whether spending on roads and railways is the best way'],
-          'HS2: about £33 billion in the plan of 2012; the northern leg was cancelled in October 2023. The final cost and date were still under review in 2026.')
+          'HS2: about £33 billion in the plan of 2012; the northern leg was cancelled in October 2023. The reset of 2026 put the cost at up to £102.7 billion and the opening between 2036 and 2039 (checked 23 December 2026). The two costs are in prices of different years.')
     T.one(FM, (1690, 'a familiar argument on tax cuts, narrower than the disappointing 25 on free-market policies in Nov 2020 P2 (Q4)'), 'AQA Nov 2020 P2 Q04 (easier)', 25,
           'A chancellor who cuts taxes says that people will work harder. A nurse who was asked about this said that she already worked every hour that the hospital would give her.',
           'Evaluate the view that cutting income tax is the best way to increase economic growth.',
