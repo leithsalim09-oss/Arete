@@ -328,6 +328,19 @@ Spec 4.1.1.1 to 4.1.1.5. AQA has never set a whole context or essay on this sect
 
 Facts to check again each year: UK defence spending plans (IFS, June 2026).
 
+### Individual economic decision making (23 Dec 2026, 56 questions, 295 marks; B 35, A 13, A* 8)
+
+Spec 4.1.2.1 to 4.1.2.4. The equi-marginal principle is not required, so nothing uses it. The February mock bank has the obesity context.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Rational choice and utility | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair | 2022 P3 Q21, Nov 2021 P1 Q12 |
+| Imperfect information | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair | Nov 2021 P3 Q11, 2024 P1 Q9 |
+| Behavioural economics | 11 MCQ, 1 data pair, 1 context | 2019 P1 Q9, 2023 P3 Q7 |
+| Choice architecture and nudges | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair, 1 context | 2025 P3 Q1, Nov 2021 P3 Q13, 2022 P3 Q2, 2024 P1 Q10 |
+
+Facts to check again each year: pension saving under automatic enrolment (DWP), rules on "buy now, pay later" (in force since 15 July 2026).
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
