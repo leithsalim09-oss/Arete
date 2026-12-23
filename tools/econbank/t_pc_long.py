@@ -6,7 +6,7 @@ and diseconomies of scale), 2018 P1 Q13-Q14 (profit), and, for the spec points n
 (4.1.4.2 specialisation, the division of labour and money; 4.1.4.8 creative destruction), the 15-mark "Explain ..."
 and 25-mark "Assess/Evaluate the view ..." shape of 2023 P1 Q11-Q12. Quote line numbers are computed from the extract.
 Market structures (4.1.5) are not in the February mock, so no item here asks for a market-structure diagram."""
-from t_el_long import lib, note, SRC, EXPL9
+from t_el_long import lib, note, SRC, EXPL9, cite
 import re
 from fractions import Fraction as F
 
@@ -16,7 +16,7 @@ def nine(B, sub, rating, src, title, lines, phrase, cmd, diagram, points, note_=
     ref = lib.lines_of(lines, phrase)
     q = title + '\n\nStudy Extract B and then answer the question which follows.\n\nExtract B\n\n' + lib.numbered(lines) + '\n\n' + SRC
     stem = "Extract B (%s) states that '%s'.\n\n%s" % (ref, phrase, cmd)
-    at = lambda t: re.sub(r'\[\[(.+?)\]\]', lambda m: lib.lines_of(lines, m.group(1)), t)
+    at = lambda t: cite(t, lambda p: lib.lines_of(lines, p))  # [[phrase]] -> its computed line numbers
     B.exam(T, sub, q, parts=[('03', stem, lib.L9() + [note('Suggested diagram: ' + at(diagram))] + [note(at(p)) for p in points])],
            source=src, rating=rating, explanation=EXPL9 + note_, tpl='pc_nine', detail='Section A · 9-mark')
 

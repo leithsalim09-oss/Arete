@@ -156,7 +156,7 @@ care workers, youth wages, resident doctors, the gender pay gap essay and migrat
 Facts to recheck: the National Living Wage (£12.71 from April 2026, £13.21 from April 2027), union membership (2025
 statistics) and the ONS pay gap (2026 provisional).
 
-### Market failure (23 Dec 2026, 62 questions, 309 marks; B 37, A 14, A* 11)
+### Market failure (23 Dec 2026, 62 questions, 309 marks; B 37, A 15, A* 10)
 
 Spec 4.1.8.1 to 4.1.8.6. Policies are left to Government intervention. The February mock bank already has disposable vapes,
 road charging, obesity and flood defences, so those are not repeated.
@@ -190,7 +190,7 @@ price caps, road charging and rent controls, so those are not repeated. Who pays
 Facts to recheck: Scottish minimum unit price (65p), Boiler Upgrade Scheme grants, the tobacco sales ban (starts 1 January
 2027), the £2 bus fare cap (2027), Ofwat's replacement and the vets remedies.
 
-### Aggregate demand and supply (23 Dec 2026, 62 questions, 309 marks; B 33, A 18, A* 11)
+### Aggregate demand and supply (23 Dec 2026, 62 questions, 309 marks; B 33, A 19, A* 10)
 
 Spec 4.2.2.1 to 4.2.2.6. No national accounts construction, no accelerator calculations, and the multiplier only from the
 MPC. The February mock bank already has the saving ratio essay.
@@ -206,7 +206,7 @@ MPC. The February mock bank already has the saving ratio essay.
 
 Facts to recheck: Bank Rate and the MPC vote (17 December 2026), CPI inflation, the Ofgem price cap, ONS investment growth, UK growth in Q3 2026 (0.6% after revision).
 
-### Measures of economic performance (23 Dec 2026, 57 questions, 296 marks; B 32, A 16, A* 9)
+### Measures of economic performance (23 Dec 2026, 57 questions, 296 marks; B 32, A 17, A* 8)
 
 Spec 4.2.1.2 to 4.2.1.4. Uses of index numbers and the CPI, with no technical detail of how the CPI or RPI is built.
 
@@ -220,7 +220,7 @@ Spec 4.2.1.2 to 4.2.1.4. Uses of index numbers and the CPI, with no technical de
 
 Facts to recheck: UNDP Human Development Report 2026 table, ONS CPI for November 2026 (3.6%, housing 5.3%, food 1.5%), GDP growth to Q3 2026 (1.8%).
 
-### Financial markets and monetary policy (23 Dec 2026, 60 questions, 307 marks; B 34, A 16, A* 10)
+### Financial markets and monetary policy (23 Dec 2026, 60 questions, 307 marks; B 34, A 17, A* 9)
 
 Spec 4.2.4.1 to 4.2.4.4. No credit multiplier, no liquidity or capital ratio calculations, regulators by role only. The
 February mock bank already has the essay on the Bank of England's role and QE.
@@ -238,10 +238,10 @@ gilt yield (about 5%), OBR debt interest, mortgage refinancing figures (Financia
 
 `core.svg_chart` now stands bars on zero, so negative values hang below it, and keeps low labels off the axis.
 
-### Fiscal policy (23 Dec 2026, 56 questions, 295 marks; B 33, A 13, A* 10)
+### Fiscal policy (23 Dec 2026, 56 questions, 295 marks; B 33, A 15, A* 8)
 
 Spec 4.2.5.1. The February mock bank already has the UK public finances context and the essay on cyclical deficits and the
-fiscal rules, so the essays here are on a wealth tax, fiscal against monetary policy, and spending cuts against tax rises.
+fiscal rules, so the essays here are on a wealth tax, fiscal against monetary policy, and growth against cuts and tax rises as a way to close a deficit.
 
 | Sub-topic | Questions | Real shapes |
 | --- | --- | --- |
@@ -254,7 +254,7 @@ fiscal rules, so the essays here are on a wealth tax, fiscal against monetary po
 Facts to recheck: income tax bands (gov.uk, 2026–27; thresholds frozen until 2031), OBR October 2026 figures for receipts,
 spending, borrowing, debt and debt interest. `uk_tax()` in `t_fp.py` works out the tax from the bands.
 
-### Supply-side policies (23 Dec 2026, 57 questions, 296 marks; B 34, A 14, A* 9)
+### Supply-side policies (23 Dec 2026, 57 questions, 296 marks; B 34, A 15, A* 8)
 
 Spec 4.2.5.2. The February mock bank already has the essay on productivity by free-market or interventionist policies.
 
@@ -282,10 +282,10 @@ contexts and the essays on the current account deficit and on comparative advant
 | Exchange rate systems (4.2.6.4) | Demand figure, real change in the pound, export prices, defending a rate, inflation, floating, currency union (2), managed rate, import content; depreciation 9-marker. A*: real competitiveness, currency pair, euro context | 2019 P2 Q09 and Q10, 2023 P3 MCQ 23, 2025 P2 Q01 to Q04, Nov 2020 P2 Q10 |
 | Economic growth and development (4.2.6.5) | Growth or development, features, primary products, property rights, corruption, human capital, strategies, aid, microfinance, population; schooling pair; well 9-marker. A*: aid, debt and coffee, aid or trade context | 2022 P2 Q01 to Q04, 2025 P2 Q14 |
 
-Facts to recheck: UK trade and current account (House of Commons Library SN02815; ONS Q3 2026), the pound against the dollar,
+Facts to recheck: UK trade and current account (ONS Pink Book 2026; ONS Q3 2026), the pound against the dollar,
 euro membership (21 since January 2026), aid cuts.
 
-### Macroeconomic objectives and policy (23 Dec 2026, 57 questions, 296 marks; B 35, A 13, A* 9)
+### Macroeconomic objectives and policy (23 Dec 2026, 57 questions, 296 marks; B 35, A 14, A* 8)
 
 Spec 4.2.1.1 and 4.2.3.2 to 4.2.3.4.
 
@@ -301,7 +301,7 @@ Untested points covered: real wage unemployment, voluntary and involuntary unemp
 
 Facts to check again each year: the energy price cap and the Bank's inflation forecast in the essay on inflation from abroad.
 
-### Economic growth (23 Dec 2026, 57 questions, 296 marks; B 33, A 15, A* 9)
+### Economic growth (23 Dec 2026, 57 questions, 296 marks; B 33, A 16, A* 8)
 
 Spec 4.2.3.1. The February mock bank already has the essay on output gaps and on growth against the environment.
 
@@ -341,7 +341,7 @@ Spec 4.1.2.1 to 4.1.2.4. The equi-marginal principle is not required, so nothing
 
 Facts to check again each year: pension saving under automatic enrolment (DWP), rules on "buy now, pay later" (in force since 15 July 2026).
 
-### Market structures (23 Dec 2026, 58 questions, 297 marks; B 34, A 16, A* 8)
+### Market structures (23 Dec 2026, 58 questions, 297 marks; B 34, A 17, A* 7)
 
 Spec 4.1.5.1, 4.1.5.2, 4.1.5.4, 4.1.5.5 and 4.1.5.8 to 4.1.5.10. The cost and revenue curves come from `firm.py`, so MC always cuts AC at its minimum.
 
@@ -355,7 +355,7 @@ Spec 4.1.5.1, 4.1.5.2, 4.1.5.4, 4.1.5.5 and 4.1.5.8 to 4.1.5.10. The cost and re
 
 Facts to check again each year: the UK mobile phone merger and its conditions.
 
-### Perfect competition and monopoly (23 Dec 2026, 56 questions, 295 marks; B 32, A 16, A* 8)
+### Perfect competition and monopoly (23 Dec 2026, 56 questions, 295 marks; B 32, A 17, A* 7)
 
 Spec 4.1.5.3, 4.1.5.6, 4.1.5.7 and 4.1.5.11. The February mock bank has the ticket pricing context. Natural monopoly and public ownership as an essay is in Government intervention.
 
@@ -368,7 +368,7 @@ Spec 4.1.5.3, 4.1.5.6, 4.1.5.7 and 4.1.5.11. The February mock bank has the tick
 
 Facts to check again each year: Google's strategic market status in the UK (CMA, October 2025).
 
-### Income and wealth distribution (23 Dec 2026, 58 questions, 297 marks; B 32, A 18, A* 8)
+### Income and wealth distribution (23 Dec 2026, 58 questions, 297 marks; B 32, A 19, A* 7)
 
 Spec 4.1.7.1 to 4.1.7.3. No question asks for a Gini coefficient to be worked out: the spec rules it out. The last topic of the 19.
 
@@ -399,14 +399,29 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 |---|---|---|---|
 | Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
 | The labour market | 2, 2, 2 | 6, 1, 3 | 2, 4, 4 |
-| Market failure | 2, 2, 2 | 6, 1, 3 | 2, 5, 5 |
-| Government intervention | 2, 2, 2 | 5, 1, 2 | 3, 4, 5 |
-| Aggregate demand and supply | 2, 2, 2 | 5, 1, 2 | 3, 4, 5 |
-| Measures of economic performance | 2, 2, 2 | 4, 1, 2 | 3, 4, 5 |
+| Market failure | 2, 2, 2 | 6, 2, 4 | 2, 4, 4 |
+| Government intervention | 2, 2, 2 | 6, 1, 2 | 2, 4, 5 |
+| Aggregate demand and supply | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
+| Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 <!-- ranks -->
 
 ## Review log
 
+- **23 Dec 2026, third review (the other 17 topics, and the contexts of Elasticity and Production):** every question read
+  with its key, scheme and figure; no wrong key found.
+  - *Ranks:* 12 contexts and essay pairs went from A* to A (1880), because their only evidence was that the angle was
+    never set or that weak answers avoided it. That is not evidence that strong candidates lose marks. Every sub-topic
+    still has an A*. A 9-mark part used alone tops out at A (`partQuestions` in store.js): what makes a context A* is its 25.
+  - *Facts:* UK trade and current account figures moved to the ONS Pink Book 2026 (the older deficit figure had been
+    revised). Bank Rate, CPI, pay gap, National Living Wage and OBR figures checked. Not checked at source: MMR uptake,
+    HBAI, ONS wealth, OECD R&D, the BBC charter, Scottish minimum unit price and the UK ETS link.
+  - *Wording:* garbled scheme lines from the variant writer, explanations that named options not shown, and extracts
+    dated before the events in them. Fixed in the generator where the cause was there.
+  - *Overlap with the 27 mock options* (`packs-econ-mock.js`): no copies. One fiscal 25 asked the same thing as a mock
+    context, so it is now about growth as a way to close a deficit.
+  - *In the app:* the MCQ, 9, 15 and 25 buttons return only that kind in every topic. "Sit the whole mock" now draws from
+    this bank as well as the mock pack: one four-part context and one two-part essay, one micro and one macro.
+  - *Gap:* there is no B written question except one 9-marker. New 9, 15 and 25-mark questions at B are the next job.
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
   evidence in `ranks.py` and kept; every A* answer re-worked by hand and right. Fixed: four explanation slips (an option
   count of "four" where there were three, twice; a garbled returns-to-scale sentence; a repeated phrase in the real-income

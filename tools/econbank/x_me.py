@@ -35,7 +35,7 @@ def register(B):
             'Good answers use the index to work out the rate of inflation and explain why SRAS is steep'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(NI, (1920, 'nominal and real values pull apart inside the AD/AS diagram: the reader has to see that P times Y can rise when Y falls'), 'AQA 2022 P2 Q07 (harder)', 'A record year',
+    T.nine(NI, (1920, 'price level times output read off the diagram: 2022 P2 Q13 many did not know that value means price times quantity'), 'AQA 2022 P2 Q07 (harder)', 'A record year',
            ''''For the first time in our history,' said the president of Meridia, 'this nation has produced goods and services worth more than a trillion pesos.' The hall rose to its feet.
            In the ten months before, the price of imported wheat and fuel had doubled. Two bakeries in five had closed. Families bought fewer shoes. The head of the statistics office, who had sent the figure to the president, had sent a second page as well. It had one line on it, and it was not read out.''',
            'worth more than a trillion pesos', "With the help of a diagram, explain how a country's nominal GDP may rise while its real GDP falls.",
@@ -49,7 +49,7 @@ def register(B):
             'The second page probably gave real GDP, nominal GDP divided by a price index',
             'Real GDP per head is needed to say anything about living standards',
             'Good answers use the diagram to show both measures and not only the shift'], own=True)
-    T.nine(CC, (1960, 'uses a labour market diagram to explain a gap in purchasing power: two parts of the course are joined, and AQA has not asked for it'), 'AQA 2025 P1 Q07 (macro, harder)', 'The price of a haircut',
+    T.nine(CC, (1960, 'wages in one market explaining prices in another: 2022 P1 Q13 confusions of demand and supply factors in wage gaps; here the step to purchasing power has to follow'), 'AQA 2025 P1 Q07 (macro, harder)', 'The price of a haircut',
            '''A haircut in Oslo costs £45. In Hanoi it costs £3. The two barbers use the same scissors and take the same twenty-five minutes, and a traveller who tried both could not tell which was better.
            A telephone costs the same in both cities. If the barber in Oslo were paid what the barber in Hanoi is paid, he would leave at once to work on an oil platform or in a shipyard, where a worker produces forty times as much as in a workshop in Hanoi. So his customers must pay him enough to stay. The traveller thought that this was hard on the customers.''',
            'his customers must pay him enough to stay', 'With the help of a diagram, explain why services such as haircuts are cheaper in countries with low productivity, and what this means for comparing incomes.',
@@ -92,7 +92,7 @@ def register(B):
           'UNDP data: income per head is higher in Qatar; life expectancy and mean years of schooling are higher in Japan.')
 
     # ------------------------------- 15 marks, A*
-    T.one(IX, (1940, 'weights, base years and substitution: technical, with a worked example needed to reach the top level'), 'AQA 2025 P1 Q11 (macro shape)', 15,
+    T.one(IX, (1940, 'weights and base years with a worked example: 2025 P1 Q11 had the lowest mean for terms left undefined and vague'), 'AQA 2025 P1 Q11 (macro shape)', 15,
           'Two statisticians in the same office used the same prices. One found that the cost of living had risen by 20% in ten years, and the other found 12%. Neither had made a mistake.',
           'Explain how the choice of weights and of the base year can affect what a price index shows.',
           ['A weighted index multiplies each price index by the share of spending on that good and adds the results',
@@ -106,7 +106,7 @@ def register(B):
            'Weights are averages: a household that spends more on food than the average has its own rate',
            'New goods and better quality are hard to include',
            'Good answers use numbers to show how the result changes'])
-    T.one(CC, (1910, 'purchasing power parities: how they are found and where they fail, a corner of the specification with little in past papers'), 'AQA 2024 P2 Q11 (shape)', 15,
+    T.one(CC, (1910, 'purchasing power parity: 2024 P2 Q11 and 2023 P2 Q9 lost marks for features instead of reasons; here both the method and its limits must be explained'), 'AQA 2024 P2 Q11 (shape)', 15,
           'At the market rate of exchange the income of the average person in India is about a thirtieth of that of the average American. Measured by what it will buy, it is about an eighth.',
           'Explain why economists use purchasing power parity exchange rates to compare countries, and why such comparisons may still be misleading.',
           ['Market exchange rates are set by trade in goods and by flows of money between countries, not by prices in shops at home',
@@ -157,7 +157,7 @@ def register(B):
            'An overall assessment of whether low unemployment is the best sign'])
 
     # ------------------------------- 25 marks, A*
-    T.one(NI, (1930, 'needs criteria for a good measure and not a list of faults of GDP, on which most answers would stop'), 'AQA 2024 P2 Q10 (shape)', 25,
+    T.one(NI, (1930, 'criteria for a measure of success: 2023 P2 Q14 and 2024 P2 Q4 had living standards equated with income and narrow definitions'), 'AQA 2024 P2 Q10 (shape)', 25,
           'When a forest is cut down, GDP goes up. When a father stays at home to look after his children, it goes down. In 2019 New Zealand published a budget that began with well-being, and put GDP further back.',
           'Assess the view that governments should stop using real GDP as their main measure of economic success.',
           ['What GDP was made for: to measure market output and to manage demand; it does this fairly well',
@@ -174,7 +174,7 @@ def register(B):
            'Judgement: GDP should remain a tool but not the goal: a few fixed measures next to it, chosen in advance',
            'An overall assessment of whether governments should stop using real GDP as their main measure'],
           'New Zealand\'s first Wellbeing Budget was presented on 30 May 2019.')
-    T.one(EI, (1910, 'performance measured by data that are uncertain and later revised: little in textbooks, so the answer must be built from first principles'), 'AQA 2025 P2 Q12 (shape)', 25,
+    T.one(EI, (1910, 'data that are later revised as a basis for policy: 2022 P2 Q8 weak answers wrote on methods and not on the question; the output gap was among the worst answered topics (2022 P2 Q11)'), 'AQA 2025 P2 Q12 (shape)', 25,
           'In September 2023 the Office for National Statistics changed its mind about 2021. The economy had not been smaller than before the pandemic, as everybody had believed for two years, but larger. The decisions that had been made in those two years could not be revised.',
           'Assess the view that economic data are too unreliable to be a sound basis for economic policy.',
           ['Main data: real GDP, CPI, unemployment, productivity, balance of payments, each with its own source of error',
