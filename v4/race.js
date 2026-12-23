@@ -81,7 +81,13 @@
   // an Economics paper is numbered like AQA's, one number a part (aqa-sheet.js), so the strip shows its first number
   const numOf = (p, qs) => { const pl = A.paperPlanInfo(p, qs); return (i) => (pl ? A.aqa.numLabel(pl[i]).split('–')[0] : String(i + 1)); };
   const strip = (p, qs) => { const n = numOf(p, qs); return qs.map((q, i) => `<button data-act="v4to" data-i="${i}" style="flex:${A.qMarks(q)}" aria-label="Question ${n(i)}, ${V.plural(A.qMarks(q), 'mark')}">${p.subjectId === 'econ' && A.qMarks(q) < 2 ? '' : n(i)}</button>`).join(''); };
-  const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr">${A.calculatorButton ? A.calculatorButton('paper') : ''}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
+  const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr"><button class="plain psplitb" data-act="v4psplit">${V.splitOn() ? 'One column' : 'Split view'}</button>${A.calculatorButton ? A.calculatorButton('paper') : ''}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
+  // split view: each question beside its writing space, the question kept in view while you write down the page
+  A.acts.v4psplit = () => {
+    const on = !V.splitOn(); V.setSplit(on);
+    $$('.pgrid').forEach((g) => g.classList.toggle('split', on));
+    $$('.psplitb').forEach((b) => { b.textContent = on ? 'One column' : 'Split view'; });
+  };
   A.acts.v4to = (el) => { const q = $$('[data-leaf]')[+el.dataset.i]; if (q) q.scrollIntoView({ behavior: V.calm ? 'auto' : 'smooth', block: 'start' }); };
   const lines = (q) => { const m = A.qMarks(q); return q.subjectId === 'maths' ? Math.min(26, m * 2 + 3) : m > 9 ? 26 : m * 2 + 2; };
   const padHtml = (q) => `<div class="pad" data-q="${esc(q.id)}" style="height:${lines(q) * 34}px"></div><button class="more" data-act="v4taller">Add more lines</button>`;
@@ -105,11 +111,16 @@
           a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${padHtml(qs[i])}</div>`;
           if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
           ls.forEach((l) => l.remove());
+          const box = $(':scope > .padbox', a); if (!box) return;
+          // split view: everything but the writing (stem, extracts, parts) goes in the left column
+          const L = document.createElement('div'), Rt = document.createElement('div'); L.className = 'psq'; Rt.className = 'psw';
+          [...a.childNodes].forEach((n) => { if (n !== box) L.append(n); }); Rt.append(box); a.append(L, Rt); a.classList.add('psh');
         });
+        w.classList.add('pgrid'); if (V.splitOn()) w.classList.add('split');
         const t = $('.ed-toggle', w); if (t) t.closest('label').remove();
         return `${desk}${sitBar(p, qs)}${w.outerHTML}${end}`;
       }
-      return `${desk}${sitBar(p, qs)}<div class="sheets"><div class="leaf cv">${cover({ subject: s.name, name: nameOf(p), mins: mins(p.limit), marks: p.marks, code: p.rank ? 'Grade ' + p.rank : '' })}</div>${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper">${V.question(q, i + 1)}${padHtml(q)}</article></div>`).join('')}</div>${end}`;
+      return `${desk}${sitBar(p, qs)}<div class="sheets pgrid${V.splitOn() ? ' split' : ''}"><div class="leaf cv">${cover({ subject: s.name, name: nameOf(p), mins: mins(p.limit), marks: p.marks, code: p.rank ? 'Grade ' + p.rank : '' })}</div>${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`;
     },
     mount() {
       const p = P(); if (!p || p.phase === 'mark') return;
