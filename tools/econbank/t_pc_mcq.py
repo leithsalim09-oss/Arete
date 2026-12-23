@@ -174,7 +174,7 @@ def register(B):
         eco = acc - oc
         pool = [acc, oc, acc + oc, rev - oc, eco - oc, -eco]
         V = variants_num(eco, [x for x in pool if x != eco], lambda v: money(v, 0))
-        q = ('A sole trader %s. Last year the business earned revenue of %s and paid costs of %s. %s.\n\nTaking the opportunity cost into account, what was the economic profit (or loss) of the business last year?'
+        q = ('A sole trader %s. Last year the business earned revenue of %s and paid costs of %s. %s.\n\nWhat was the economic profit (or loss) of the business last year?'
              % (who, money(rev, 0), money(cost, 0), what % (money(cap, 0), fmt(r_ * 100, 0))))
         expl = ('Accounting profit = %s − %s = %s. Opportunity cost of the capital = %s%% × %s = %s. Economic profit = %s − %s = %s. %s'
                 % (money(rev, 0), money(cost, 0), money(acc, 0), fmt(r_ * 100, 0), money(cap, 0), money(oc, 0), money(acc, 0), money(oc, 0), money(eco, 0),
