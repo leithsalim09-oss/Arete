@@ -1,0 +1,6 @@
+#separator:comma
+Front,Back,Type,Tags
+d/dx f(g(x)),f'(g(x))g'(x),Basic,maths formula feb-mock
+d/dx f(x)g(x),f'(x)g(x) + f(x)g'(x),Basic,maths formula feb-mock
+dy/dx from dx/dy,1/(dx/dy),Basic,maths formula feb-mock
+Connected rates: dV/dt from dV/dr and dr/dt,dV/dt = dV/dr x dr/dt,Basic,maths formula feb-mock

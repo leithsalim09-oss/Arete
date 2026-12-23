@@ -1,0 +1,7 @@
+#separator:comma
+Front,Back,Type,Tags
+fg(x),f(g(x)): apply g first,Basic,maths formula feb-mock
+Domain of f^-1,The range of f,Basic,maths formula feb-mock
+Range of f^-1,The domain of f,Basic,maths formula feb-mock
+Graph of y = f^-1(x) from y = f(x),Reflection in the line y = x,Basic,maths formula feb-mock
+f has an inverse only if f is,One-to-one,Basic,maths formula feb-mock

@@ -1,0 +1,14 @@
+#separator:comma
+Front,Back,Type,Tags
+sin 2A,2 sin A cos A,Basic,maths formula feb-mock
+cos 2A in sin and cos,cos^2 A - sin^2 A,Basic,maths formula feb-mock
+cos 2A in cos only,2cos^2 A - 1,Basic,maths formula feb-mock
+cos 2A in sin only,1 - 2sin^2 A,Basic,maths formula feb-mock
+tan 2A,(2tan A)/(1 - tan^2 A),Basic,maths formula feb-mock
+cos^2 A in terms of cos 2A,(1 + cos 2A)/2,Basic,maths formula feb-mock
+sin^2 A in terms of cos 2A,(1 - cos 2A)/2,Basic,maths formula feb-mock
+a cos θ + b sin θ = R cos(θ - α): R and tan α,"R = sqrt(a^2 + b^2)
+tan α = b/a",Basic,maths formula feb-mock
+a sin θ + b cos θ = R sin(θ + α): R and tan α,"R = sqrt(a^2 + b^2)
+tan α = b/a",Basic,maths formula feb-mock
+Maximum and minimum of R cos(θ - α),"Maximum R, minimum -R",Basic,maths formula feb-mock

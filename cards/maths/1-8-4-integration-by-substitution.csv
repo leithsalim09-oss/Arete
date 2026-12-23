@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+∫ (f'(x))/(f(x)) dx,ln|f(x)| + c,Basic,maths formula feb-mock
+∫ f'(x)(f(x))^n dx,(f(x))^(n+1)/(n+1) + c,Basic,maths formula feb-mock
+Definite integral by substitution: what changes with u,Replace dx using du/dx and change the limits to u values,Basic,maths formula feb-mock

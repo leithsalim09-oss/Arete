@@ -128,3 +128,66 @@ Bluetooth devices must be paired",Scheme,cs c2 exam peripherals twin-2018-c2-q11
 "Speed-up = {{c1::1 ÷ (S + P ÷ N)}}, where P is the parallel fraction, N the number of processors and S = {{c2::1 − P}}. With P = 0.5 the speed-up can never be more than {{c3::2}}.",,Cloze,cs c2 method parallel twin-2021-c2-q7
 <i>Speed-up = 1 ÷ (S + P ÷ N).</i><br>Calculate the speed-up when 80% of a program can run in parallel on 4 processors. [2],"1 ÷ (0.2 + 0.8 ÷ 4)
 = 1 ÷ 0.4 = 2.5",Scheme,cs c2 exam parallel twin-2021-c2-q7
+Describe what is meant by assembly language. [3],"A low-level programming language
+Each mnemonic stands for one machine code instruction
+An assembler translates it into machine code",Scheme,cs c2 exam assembly basics
+Give two reasons why a programmer might write a program in assembly language. [2],"It gives direct control of the hardware and registers
+Programs are small and run fast, so it suits embedded systems",Scheme,cs c2 exam assembly basics
+LDA X copies the value at {{c1::memory location X}} into the {{c2::accumulator}}. STA X copies the accumulator {{c3::into memory location X}}.,,Cloze,cs c2 method assembly basics
+ADD X {{c1::adds the value at X to the accumulator}}. SUB X {{c2::subtracts the value at X from the accumulator}}. The result is left in the {{c3::accumulator}}.,,Cloze,cs c2 method assembly basics
+BRA {{c1::always branches}} to its label. BRZ branches only if the accumulator is {{c2::zero}}. BRP branches only if the accumulator is {{c3::not negative}}.,,Cloze,cs c2 method assembly basics
+"A label at the start of a line marks {{c1::an address to branch to}}. DAT {{c2::reserves a memory location and can give it a starting value}}, such as limit DAT 5. HLT {{c3::stops the program}}.",,Cloze,cs c2 method assembly basics
+"In register instructions, MOV R,S {{c1::copies R into S}}, but ADD R,S {{c2::adds S to R and leaves the result in R}}.",,Cloze,cs c2 method assembly basics
+"To test whether a value is above a limit, {{c1::subtract the limit}} and then {{c2::branch on the sign of the result}}.",,Cloze,cs c2 method assembly patterns
+"A counted loop: set a counter, do the work, {{c1::take 1 from the counter}}, then {{c2::jump back to the loop label while the counter is above zero}}.",,Cloze,cs c2 method assembly patterns
+"A rogue value loop: input a value, {{c1::test for the rogue value straight away}}, and only then {{c2::process the value and jump back}}.",,Cloze,cs c2 method assembly patterns
+"Assembly program marks go for features: the {{c1::input}}, the key {{c2::arithmetic}}, a {{c3::labelled loop}}, the correct {{c4::branch on the condition}}, each {{c5::output}}, and the {{c6::DAT lines that set up the values}}. Any working program gets the marks.",,Cloze,cs c2 method assembly marking
+"Examiner tips: use {{c1::a loop with a jump}}, never repeated commands. Use only {{c2::the commands given in the question}}. Test for zero as well as positive, because a wrong value {{c3::can go negative}}.",,Cloze,cs c2 method assembly marking
+"<i>Instruction set: INP inputs a value into the accumulator. OUT outputs the accumulator. STA X stores the accumulator in location X. LDA X loads the value at X into the accumulator. ADD X and SUB X add and subtract the value at X. BRA L always branches to label L. BRZ L branches if the accumulator is zero. BRP L branches if the accumulator is not negative. DAT reserves a location and can set its value. HLT stops the program.</i><br>The program below is run with the inputs 9 and then 14:<br>INP<br>STA a<br>INP<br>SUB a<br>OUT<br>HLT<br>a DAT<br>State the value in location a and the output, showing how you got them. [3]","Location a holds 9
+The accumulator holds 14 − 9 = 5
+Output: 5",Scheme,cs c2 exam assembly trace
+"<i>Instruction set, registers R, S and T: IN R inputs a value into R. OUT R outputs R. LOD R,n loads the number n into R. MOV R,S copies R into S. ADD R,S adds S to R and leaves the result in R. INC R and DEC R add 1 to and take 1 from R. JGZ R,L jumps to label L if R is greater than zero. JLZ R,L jumps if R is less than zero. JMP L always jumps.</i><br>Trace this program and state its outputs:<br>LOD R,4<br>LOD S,6<br>MOV R,T<br>ADD T,S<br>DEC R<br>OUT T<br>OUT R<br>[3]","MOV R,T makes T = 4
+ADD T,S makes T = 4 + 6 = 10
+DEC R makes R = 3, so the outputs are 10 then 3",Scheme,cs c2 exam assembly trace
+"<i>Instruction set: IN inputs a value into the accumulator. OUT X outputs the number X. SUB Y subtracts the number Y from the accumulator. JPOS L jumps to label L if the accumulator is greater than zero. JMP L always jumps.</i><br>A greenhouse sensor must continuously input the humidity. If the humidity is above 80 the program outputs 1 to switch on a fan, otherwise it outputs 0. Write a program to do this. [6]","start IN: input the humidity
+SUB 80
+JPOS high: jump when the humidity is above 80
+OUT 0 then JMP start
+high OUT 1
+JMP start after the output, so the loop repeats in every case",Scheme,cs c2 exam assembly program twin-2020-c2-q3
+"<i>Instruction set: INP inputs a value into the accumulator. OUT outputs the accumulator. STA X stores the accumulator in location X. LDA X loads the value at X into the accumulator. ADD X and SUB X add and subtract the value at X. BRA L always branches to label L. BRZ L branches if the accumulator is zero. BRP L branches if the accumulator is not negative. DAT reserves a location and can set its value. HLT stops the program.</i><br>A fridge must continuously input its temperature. If the temperature is at least 5 the program outputs 1, otherwise it outputs 0. Write a program to do this. [6]","loop INP: input the temperature
+SUB limit: subtract the limit
+BRP high: branch when the result is not negative
+LDA zero then OUT: output 0 when below the limit
+high LDA one then OUT: output 1
+BRA loop after each output, with limit DAT 5, zero DAT 0 and one DAT 1",Scheme,cs c2 exam assembly program twin-2023-c2-q4
+"<i>Instruction set: INP inputs a value into the accumulator. OUT outputs the accumulator. STA X stores the accumulator in location X. LDA X loads the value at X into the accumulator. ADD X and SUB X add and subtract the value at X. BRA L always branches to label L. BRZ L branches if the accumulator is zero. BRP L branches if the accumulator is not negative. DAT reserves a location and can set its value. HLT stops the program.</i><br>A quiz score must be at most 60. Write a program that inputs a score, inputs it again while it is over 60, and outputs the first valid score. [6]","loop INP then STA num: input and store the score
+SUB max, with max DAT 61
+BRP loop: input again when the score is over 60
+LDA num: reload the original score
+OUT then HLT
+num DAT: the location for the stored score",Scheme,cs c2 exam assembly program twin-2021-c2-q3
+<i>Instruction set: INP inputs a value into the accumulator. OUT outputs the accumulator. STA X stores the accumulator in location X. LDA X loads the value at X into the accumulator. ADD X and SUB X add and subtract the value at X. BRA L always branches to label L. BRZ L branches if the accumulator is zero. BRP L branches if the accumulator is not negative. DAT reserves a location and can set its value. HLT stops the program.</i><br>Write a program that outputs the 5 times table from 5 to 50. [6],"loop LDA total, ADD five, STA total: add 5 to the running total
+OUT: output each multiple
+LDA count, SUB one, STA count: count down
+BRZ end when the count reaches 0
+BRA loop to repeat, with end HLT
+count DAT 10, total DAT 0, five DAT 5, one DAT 1",Scheme,cs c2 exam assembly program twin-2017-c2-q2
+"<i>Instruction set: INP inputs a value into the accumulator. OUT outputs the accumulator. STA X stores the accumulator in location X. LDA X loads the value at X into the accumulator. ADD X and SUB X add and subtract the value at X. BRA L always branches to label L. BRZ L branches if the accumulator is zero. BRP L branches if the accumulator is not negative. DAT reserves a location and can set its value. HLT stops the program.</i><br>A keypad door lock has the code 4271. Write a program that inputs a code and outputs 1 to unlock when it matches. The user has three attempts, and after three wrong codes the program outputs 0 to lock. [6]","loop INP then SUB code: compare the input with the code
+BRZ open: branch when they match
+LDA tries, SUB one, STA tries: count down the attempts
+BRZ lock when no attempts are left, otherwise BRA loop
+open LDA one, OUT, HLT
+lock LDA zero, OUT, HLT, with code DAT 4271, tries DAT 3, one DAT 1, zero DAT 0",Scheme,cs c2 exam assembly program twin-2019-c2-q5
+"<i>Instruction set, registers R, S and T: IN R inputs a value into R. OUT R outputs R. LOD R,n loads the number n into R. MOV R,S copies R into S. ADD R,S adds S to R and leaves the result in R. INC R and DEC R add 1 to and take 1 from R. JGZ R,L jumps to label L if R is greater than zero. JLZ R,L jumps if R is less than zero. JMP L always jumps.</i><br>Write a program that inputs numbers until a negative rogue value is entered, then outputs the total of the numbers and how many there were. [6]","LOD T,0 and LOD S,0: set the total and the count to 0
+loop IN R: input a number
+JLZ R,done: leave the loop on the negative rogue value
+ADD T,R: add the number to the total
+INC S then JMP loop: count it and repeat
+done OUT T then OUT S: output the total and the count",Scheme,cs c2 exam assembly program twin-2024-c2-q9
+"<i>Instruction set, registers R, S and T: IN R inputs a value into R. OUT R outputs R. LOD R,n loads the number n into R. MOV R,S copies R into S. ADD R,S adds S to R and leaves the result in R. INC R and DEC R add 1 to and take 1 from R. JGZ R,L jumps to label L if R is greater than zero. JLZ R,L jumps if R is less than zero. JMP L always jumps.</i><br>Write a program that outputs the first 8 powers of 2: 1, 2, 4 and so on up to 128. [6]","LOD R,8: the loop counter
+LOD S,1: the first value
+loop: a label at the start of the loop
+OUT S: output the value
+ADD S,S: double it
+DEC R then JGZ R,loop: repeat exactly 8 times",Scheme,cs c2 exam assembly program twin-2018-c2-q7
