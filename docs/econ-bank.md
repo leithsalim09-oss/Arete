@@ -401,6 +401,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | The labour market | 2, 2, 2 | 6, 1, 3 | 2, 4, 4 |
 | Market failure | 2, 2, 2 | 6, 1, 3 | 2, 5, 5 |
 | Government intervention | 2, 2, 2 | 5, 1, 2 | 3, 4, 5 |
+| Aggregate demand and supply | 2, 2, 2 | 5, 1, 2 | 3, 4, 5 |
 <!-- ranks -->
 
 ## Review log
