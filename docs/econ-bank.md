@@ -22,8 +22,19 @@ Section B essay pairs.
   pool of wrong options, each from a named wrong method; `Bank.finalise` picks, for each question, the three that put the
   key on the least-used letter while the options stay in AQA order. `gen.py` asserts the letters differ by at most one.
 - **A "Figure" is always a real chart** (Leith, 23 Dec 2026): any question whose text says Figure carries a drawn,
-  black-on-white chart (`svg_chart` for data, `svg_plot` for diagrams), with every value labelled so the question can be
-  answered from it. Tables stay as text tables. `gen.py` refuses to build if a Figure has no chart.
+  black-on-white chart (`svg_chart` for data, `svg_plot` for diagrams). Tables stay as text tables. `gen.py` refuses to
+  build if a Figure has no chart.
+- **Charts are labelled like AQA's** (Leith, 23 Dec 2026): not every value. `svg_chart` labels the first and last value
+  of each series, plus (`show=`) any value a calculation needs; the rest are read against the gridlines, and every 02
+  scheme credits any reasonable reading. Labels sit off the line (under a dip, to the side on a slope).
+- **Never point at a figure** (Leith, 23 Dec 2026): no "Figure 1 is shown below". The chart carries its own title, as on
+  the paper. `gen.py` refuses to build if any question says "shown below". The data pairs that used to say it keep their ids.
+- **Full 40-mark contexts** (Leith, 23 Dec 2026), two per topic, the choice a real Paper 1 gives (`tools/econbank/ctx.py`,
+  `t_<topic>_ctx.py`): Extracts A, B and C together, then 01 (2), 02 (4), 03 (9) and 04 (25), following
+  `docs/econ-mock-sample.md`. Extract A is two figures side by side under the heading "Extract A", drawn as one figure:
+  the app draws a question's figure after its text (so Extract A sits under Extracts B and C, just above 01 and 02, which
+  use it) and caps a figure's height at 340px, so side by side is the layout that stays readable. Extracts B and C are 15
+  to 22 numbered lines each (`ctx.lines` asserts it), and the line references in 03 and 04 are worked out from the text.
 - **Real facts are checked on the day** (review, 23 Dec 2026). A stimulus that states a current policy (a tax rate, a
   freeze, a cap) is checked against the official source when written, and the item's explanation says what was checked,
   on which date, and when to recheck. Example: the fuel duty essay said "frozen since 2011 and cut by 5p in 2022", which
@@ -64,7 +75,7 @@ Section B essay pairs.
 
 ## What is in it
 
-### Elasticity (23 Dec 2026, 74 questions, 316 marks; B 38, A 30, A* 6)
+### Elasticity (23 Dec 2026, 76 questions, 396 marks; B 38, A 32, A* 6)
 
 Sub-topics: price elasticity of demand, PED and total revenue, income elasticity of demand, cross elasticity of demand,
 price elasticity of supply, elasticity in use. A* questions: one in each, five of them written after the re-rank (PED from
@@ -84,10 +95,12 @@ Spec 4.1.3.2 (PED, YED, XED) and 4.1.3.4 (PES).
 | Elasticity in use (tax and subsidy incidence, minimum prices, price discrimination, price volatility) | 3 tax figures and 3 tax MCQs, subsidies, the soft drinks levy 9-marker, minimum unit price and buffer stock essays | Nov 2021 P3 MCQ 18, 2019 P1 Q13–Q14 |
 
 By type: 57 multiple choice (1 mark, keys A 15, B 14, C 14, D 14), 6 Extract A pairs (01 2 marks + 02 4 marks), 7 nine-mark parts with a numbered
-Extract B, 4 essay pairs (15 + 25). The 2022 P3 MCQ 08 prices (£30 to £25) and the 2023 P3 MCQ 03 cashew numbers are
+Extract B, 4 essay pairs (15 + 25), and 2 full 40-mark contexts: capping bus fares (PED and revenue; 25 on whether a fare
+cap is the best way to raise bus use, with XED and YED) and household energy (spending = price × quantity; 9 on a supply
+shock against inelastic curves; 25 on whether high prices are the best way to cut energy use). The 2022 P3 MCQ 08 prices (£30 to £25) and the 2023 P3 MCQ 03 cashew numbers are
 not reused.
 
-### Production, costs and revenue (23 Dec 2026, 77 questions, 311 marks; B 47, A 20, A* 10)
+### Production, costs and revenue (23 Dec 2026, 79 questions, 391 marks; B 47, A 22, A* 10)
 
 Spec 4.1.4.1 to 4.1.4.8. Profit maximisation (MC = MR, 4.1.5.2) and market-structure diagrams are left to their own
 topics: market structures are not in the February mock.
@@ -104,7 +117,9 @@ topics: market structures are not in the February mock.
 | 4.1.4.8 Invention, innovation, creative destruction | 3 MCQs; recorded music 01/02; robots 9-marker; 15 + 25 essay pair | Nov 2021 P3 MCQ 23, 2018 P1 Q07, Nov 2021 P1 Q09–Q10 |
 
 By type: 61 multiple choice (keys A 15, B 15, C 16, D 15), 6 Extract A pairs, each with a drawn Figure 1, 6 nine-mark
-parts, 4 essay pairs. A* questions: the three economic-profit questions (2025 P3 Q8, about 30%), the technological
+parts, 4 essay pairs, and 2 full 40-mark contexts: craft breweries (index 01; economies of scale data; MES 9-marker;
+25 on whether small brewers can survive) and the four-day week (percentage change of an index; productivity data; 9 on
+unit labour cost, "how and to what extent"; 25 on the best way to raise productivity). A* questions: the three economic-profit questions (2025 P3 Q8, about 30%), the technological
 change essay pair (2025 P1 Q11, the lowest 15-mark mean) and six written after the re-rank (output per hour, specialisation
 by opportunity cost, returns to scale against economies of scale, marginal cost from averages, SRAC touching LRAC, marginal
 revenue when the price is cut on every unit). Every value table is laid out so the app draws it as a table (a short row label and at least
@@ -122,7 +137,8 @@ three columns); `gen.py` checks this for every row.
 
 ## Adding a topic
 
-Write `tools/econbank/t_<topic>.py` with a `register(B)` function (multiple choice through `B.mcqv` with a pool of
+Write `tools/econbank/t_<topic>.py` with a `register(B)` function, and `t_<topic>_ctx.py` with two full 40-mark
+contexts through `ctx.context` (check every real fact on the day and date it in the explanation), (multiple choice through `B.mcqv` with a pool of
 wrong options, so the keys can be balanced), add it to `MODULES` in `gen.py`, give every question an entry in `ranks.py` with its evidence (and make sure each
 sub-topic has a question that really is A*), run it, bump
 `VERSION` in `sw.js`, and add the topic above with its spec coverage. Keep ids stable: `gen.py` keeps the id an older

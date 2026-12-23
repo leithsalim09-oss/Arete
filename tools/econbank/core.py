@@ -223,23 +223,26 @@ def nice_ticks(lo, hi, n=5):
     while t <= b + 1e-9: ticks.append(round(t, 6)); t += step
     return ticks
 
-def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, label_fmt=None, w=560, h=360, fig='Figure 1', xlabel=None):
-    """A real chart for an AQA-style 'Figure': black on white, title and source inside, every value labelled so a
-    question can be answered from the figure alone. series: [(name, values)] (one or two). kind: 'line' or 'bar'."""
+def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, label_fmt=None, w=560, h=360, fig='Figure 1', xlabel=None, show=(), fs=12):
+    """A real chart for an AQA-style 'Figure': black on white, title, gridlines and source inside. series: [(name, values)]
+    (one or two). kind: 'line' or 'bar'. Like AQA's figures, values are NOT all labelled (Leith, 23 Dec 2026): only the
+    first and last value of each series, plus show = [(series index, category index)] for any value a calculation needs.
+    The rest are read against the gridlines."""
     vals = [float(v) for _, vs in series for v in vs]
     lo = 0 if ymin is None else ymin
     ticks = nice_ticks(lo, max(vals) * 1.08)
     if ticks[0] > lo: ticks = [lo] + ticks
     top, bot = ticks[0], ticks[-1]
-    tl = _wrap('%s: %s' % (fig, title), 78)
-    L, R, T, B = 64, 18, 22 + 16 * len(tl) + (20 if len(series) > 1 else 0), 66 + (18 if xlabel else 0)
+    tl = _wrap('%s: %s' % (fig, title), min(78, int((w - 16) / (fs * 0.49))))
+    L, R, T, B = 64, 18, 22 + (fs + 4) * len(tl) + (20 if len(series) > 1 else 0), 66 + (18 if xlabel else 0)
     X0, X1, Y0, Y1 = L, w - R, h - B, T
     Y = lambda v: Y0 - (float(v) - top) * (Y0 - Y1) / (bot - top)
     n = len(cats); slot = (X1 - X0) / n
     Xc = lambda i: X0 + slot * (i + 0.5)
     lf = label_fmt or (lambda v: str(v))
+    lab = {(si, i) for si, (_, vs) in enumerate(series) for i in (0, len(vs) - 1)} | set(show)
     o = ['<rect width="100%" height="100%" fill="#fff"/>']
-    for i, t in enumerate(tl): o.append('<text x="%d" y="%d" font-weight="bold">%s</text>' % (8, 18 + 16 * i, esc(t)))
+    for i, t in enumerate(tl): o.append('<text x="%d" y="%d" font-weight="bold">%s</text>' % (8, 18 + (fs + 4) * i, esc(t)))
     for t in ticks:
         o.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#bbb" stroke-width="0.6"/>' % (X0, Y(t), X1, Y(t)))
         o.append('<text x="%.1f" y="%.1f" text-anchor="end">%s</text>' % (X0 - 6, Y(t) + 4, esc(('%g' % t) if t < 1000 else '{:,}'.format(int(t)).replace(',', ' '))))
@@ -257,16 +260,22 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
             for i, v in enumerate(vs):
                 x = Xc(i) + off - bw / 2
                 o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#000"/>' % (x, Y(v), bw, Y0 - Y(v), fill))
-                o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="11">%s</text>' % (x + bw / 2, Y(v) - 4, esc(lf(v))))
+                if (si, i) in lab: o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="11">%s</text>' % (x + bw / 2, Y(v) - 4, esc(lf(v))))
         else:
             d = 'M' + ' L'.join('%.1f %.1f' % (Xc(i), Y(v)) for i, v in enumerate(vs))
             o.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.8"%s/>' % (d, stroke, dash))
             for i, v in enumerate(vs):
                 o.append(('<circle cx="%.1f" cy="%.1f" r="3.2" fill="#000"/>' if si == 0 else '<rect x="%.1f" y="%.1f" width="6" height="6" fill="#fff" stroke="#000" transform="translate(-3 -3)"/>') % (Xc(i), Y(v)))
                 dy = -8 if si == 0 or len(series) == 1 else 15
+                dx, anchor = 0, 'middle'
+                if len(series) == 1 and 0 < i < len(vs) - 1:   # keep the label off the line on either side of the point
+                    prev, nxt = float(vs[i - 1]), float(vs[i + 1])
+                    if float(v) < prev and float(v) <= nxt: dy = 15                 # a dip: under it
+                    elif prev < float(v) < nxt: dx, anchor, dy = -6, 'end', -6     # rising through: above left
+                    elif prev > float(v) > nxt: dx, anchor, dy = 6, 'start', -6    # falling through: above right
                 if len(series) > 1 and si == 0 and float(v) < float(series[1][1][i]): dy = 15
                 if len(series) > 1 and si == 1 and float(v) > float(series[0][1][i]): dy = -8
-                o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="11">%s</text>' % (Xc(i), Y(v) + dy, esc(lf(v))))
+                if (si, i) in lab: o.append('<text x="%.1f" y="%.1f" text-anchor="%s" font-size="11">%s</text>' % (Xc(i) + dx, Y(v) + dy, anchor, esc(lf(v))))
     if len(series) > 1:
         ly = 18 + 16 * len(tl) + 2
         for si, (name, _) in enumerate(series):
@@ -274,7 +283,21 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
             if kind == 'bar': o.append('<rect x="%d" y="%d" width="14" height="10" fill="%s" stroke="#000"/>' % (x, ly - 9, styles[si][2]))
             else: o.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000" stroke-width="1.8"%s/>' % (x, ly - 4, x + 26, ly - 4, styles[si][1]))
             o.append('<text x="%d" y="%d">%s</text>' % (x + (20 if kind == 'bar' else 32), ly, esc(name)))
-    for i, t in enumerate(_wrap(source, 90)): o.append('<text x="8" y="%.1f" font-size="11" font-style="italic">%s</text>' % (h - 26 + 13 * i, esc(t)))
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" style="width:%dpx;max-width:100%%;height:auto" font-family="Times New Roman,serif" font-size="12">%s</svg>' % (w, h, w, ''.join(o))
+    for i, t in enumerate(_wrap(source, min(90, int((w - 16) / 5.3)))): o.append('<text x="8" y="%.1f" font-size="11" font-style="italic">%s</text>' % (h - 26 + 13 * i, esc(t)))
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" style="width:%dpx;max-width:100%%;height:auto" font-family="Times New Roman,serif" font-size="%d">%s</svg>' % (w, h, w, fs, ''.join(o))
     alt = '%s: %s. ' % (fig, title) + '; '.join('%s: %s' % (name, ', '.join('%s %s' % (c, lf(v)) for c, v in zip(cats, vs))) for name, vs in series)
     return {'type': 'svg', 'alt': alt, 'svg': svg}
+
+def svg_extract(figs, heading='Extract A', fs=13):
+    """All of a context's Extract A drawn as one figure: its two figures side by side under the heading, as AQA prints
+    them. Side by side also keeps it readable in the app, which caps a figure's height at 340px (sheet.css .dia svg)."""
+    inner, x, h = [], 0, 0
+    for f in figs:
+        fw, fh = map(int, re.search(r'viewBox="0 0 (\d+) (\d+)"', f['svg']).groups())
+        body = f['svg'][f['svg'].index('>') + 1:f['svg'].rindex('</svg>')]
+        inner.append('<svg x="%d" y="30" width="%d" height="%d" viewBox="0 0 %d %d">%s</svg>' % (x, fw, fh, fw, fh, body))
+        x += fw + 14; h = max(h, fh)
+    w = x - 14
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" style="width:%dpx;max-width:100%%;height:auto" font-family="Times New Roman,serif" font-size="%d">'
+           '<rect width="100%%" height="100%%" fill="#fff"/><text x="8" y="20" font-weight="bold" font-size="16">%s</text>%s</svg>') % (w, h + 30, w, fs, esc(heading), ''.join(inner))
+    return {'type': 'svg', 'alt': heading + '. ' + ' '.join(f['alt'] for f in figs), 'svg': svg}

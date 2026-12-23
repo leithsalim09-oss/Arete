@@ -4,16 +4,17 @@ How the questions are made and checked: docs/econ-bank.md."""
 import re, json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, ranks
+import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx, ranks
 
-MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar]
+MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-econ.js')
 
 def old_ids(path):
     if not os.path.exists(path): return {}
     s = open(path).read()
-    return {text_key(it): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
+    # the data pairs once ended 'Figure 1 is shown below.' (Leith, 23 Dec 2026: never write that); they keep their ids
+    return {text_key(dict(it, q=it['q'].replace('\n\nFigure 1 is shown below.', ''))): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
 
 def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
 
@@ -22,6 +23,8 @@ def main():
     for m in MODULES: m.register(B)
     B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
     ranks.apply(B.items)   # every question's rating and sub-topic, judged one by one (ranks.py)
+    for it in B.items:   # never point at the figure (Leith, 23 Dec 2026): AQA does not
+        assert 'shown below' not in it['q'] + ''.join(p['q'] for p in it.get('parts', [])), it['q'][:80]
     for it in B.items:   # a question that says Figure always has a real chart
         text = ' '.join([it['q']] + [p['q'] for p in it.get('parts', [])])
         assert ('Figure' not in text) or it.get('diagram'), it['q'][:80]
