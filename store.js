@@ -311,6 +311,31 @@
   // marked q.pack, with a stable id "pk_<id>". Only what changed on a pack question (rating, times seen, a moved
   // topic...) is saved, in st.packState[id], and a deleted one is remembered in st.packDel[id]. See docs/data-format.md.
   A.packBase = {};
+  // Economics practice by kind of question (Leith, 23 Dec 2026: "MCQ, 9, 15, 25"). Every 9, 15 or 25-mark part of a longer
+  // Economics question (a 40-mark context or essay pair) is also its own question, with the same extracts: pack "econ-parts",
+  // id pk_part_<question id>_<part label>, partOf the whole one. Rebuilt on every load like the packs, so only its progress is
+  // saved. They are only served when a kind is asked for (A.paperPool kind), never in Qualifying, mocks or mixed papers.
+  A.PART_KINDS = [9, 15, 25];
+  const partQuestions = (st, ov, del) => {
+    const add = [], have = {};
+    (st.questions || []).forEach((q) => { if (q.partOf) have[q.id] = 1; });
+    (st.questions || []).forEach((q) => {
+      if (q.subjectId !== 'econ' || q.type !== 'exam' || q.partOf || !q.parts || q.parts.length < 2) return;
+      q.parts.forEach((p) => {
+        const m = (p.scheme || []).reduce((a, r) => a + (Number(r[0]) || 0), 0), id = 'pk_part_' + q.id + '_' + p.label;
+        if (A.PART_KINDS.indexOf(m) < 0 || have[id] || del[id]) return;
+        let base = A.packBase[id];
+        if (!base) {
+          base = A.packBase[id] = { id, subjectId: q.subjectId, topicId: q.topicId, subtopic: q.subtopic || '', type: 'exam', q: q.q, explanation: q.explanation || '', source: q.source || '', created: 0, n: 0, c: 0, r: q.r,
+            parts: [JSON.parse(JSON.stringify(p))], marks: m, style: q.style, pack: 'econ-parts', partOf: q.id };
+          if (q.diagram) base.diagram = q.diagram;
+          Object.keys(base).forEach((k) => { if (base[k] === undefined) delete base[k]; });
+        }
+        add.push(Object.assign(JSON.parse(JSON.stringify(base)), ov[id] || {}));
+      });
+    });
+    if (add.length) st.questions = st.questions.concat(add);
+  };
   A.mergePacks = (st) => {
     if (!st || !A.SEEDS || !A.SEEDS.packs || !A.buildQuestion) return false;
     const prev = A.state; A.state = st;
@@ -332,6 +357,7 @@
         add.push(Object.assign(JSON.parse(JSON.stringify(base)), ov[id] || {}));
       }));
       if (add.length) st.questions = (st.questions || []).concat(add);
+      partQuestions(st, ov, del);
       return false; // nothing to save: packs are rebuilt on every load
     } finally { A.state = prev; }
   };
