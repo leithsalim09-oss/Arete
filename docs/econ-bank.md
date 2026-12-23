@@ -370,7 +370,7 @@ Facts to check again each year: Google's strategic market status in the UK (CMA,
 
 ### Income and wealth distribution (23 Dec 2026, 58 questions, 297 marks; B 32, A 18, A* 8)
 
-Spec 4.1.7.1 to 4.1.7.3. No question asks for a Gini coefficient to be worked out: the spec rules it out. The last topic of the 18.
+Spec 4.1.7.1 to 4.1.7.3. No question asks for a Gini coefficient to be worked out: the spec rules it out. The last topic of the 19.
 
 | Sub-topic | Questions | Real shapes |
 | --- | --- | --- |
