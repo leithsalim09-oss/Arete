@@ -179,7 +179,7 @@
   };
 
   /* ---------- which questions match a pick ---------- */
-  A.qPool = (f) => A.state.questions.filter((q) => (!f.subjectId || q.subjectId === f.subjectId) && (!f.topicId || q.topicId === f.topicId) && (!f.sub || (q.subtopic || '') === f.sub) && (!f.fmt || A.fmtOf(q) === f.fmt) && (!f.noTrace || q.type !== 'trace') && (!f.style || A.styleOf(q) === f.style));
+  A.qPool = (f) => A.state.questions.filter((q) => (!q.partOf || f.parts) && (!f.subjectId || q.subjectId === f.subjectId) && (!f.topicId || q.topicId === f.topicId) && (!f.sub || (q.subtopic || '') === f.sub) && (!f.fmt || A.fmtOf(q) === f.fmt) && (!f.noTrace || q.type !== 'trace') && (!f.style || A.styleOf(q) === f.style));
   A.subtopicsOf = (subjectId, topicId) => {
     const c = {};
     A.state.questions.filter((q) => q.subjectId === subjectId && q.topicId === topicId && q.subtopic).forEach((q) => { c[q.subtopic] = (c[q.subtopic] || 0) + 1; });
