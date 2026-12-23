@@ -36,7 +36,7 @@ def register(B):
             'Good answers mark Qs, Qd and the maximum price below the equilibrium'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(PC, (1950, 'the usual effect of a maximum price turned round: it raises output when it is set for a monopoly; needs MR to be redrawn'), 'AQA 2025 P1 Q04 (monopoly, 9-mark)', 'Cheaper water, and more of it',
+    T.nine(PC, (1950, 'a maximum price on a monopoly: 2025 P1 Q4 diagrams missed excess demand even in the plain case, and 2025 P1 Q7 many drew a monopoly diagram that did not help'), 'AQA 2025 P1 Q04 (monopoly, 9-mark)', 'Cheaper water, and more of it',
            '''There is one water company in Arden, and there will never be a second set of pipes. For years it charged £3 for a cubic metre and made a large profit. In dry summers it did not run short. It simply sold less than people would have liked.
            Then the regulator told it to charge no more than £2. The company warned of shortages, as in the case of the rents in the capital. There were none. In the next year it pumped a fifth more than before and still made a small profit. The minister for housing asked how this had been done.''',
            'it pumped a fifth more than before', 'With the help of a diagram, explain why a maximum price may lead a monopoly to increase its output.',
@@ -49,7 +49,7 @@ def register(B):
             'Condition: the limit must cover average cost, or the company will leave or stop investing; with falling average costs (natural monopoly) P = MC would mean a loss',
             'Condition: the limit must not be so low that MC cuts it before demand does: then there is a shortage here too',
             'Good answers explain the change in marginal revenue and do not only draw a line on the diagram'], own=True)
-    T.nine(TA, (1920, 'the tax diagram used to show government failure: the correct tax and the wrong one must both be measured by welfare loss'), 'AQA 2022 P1 Q12 (9-mark shape)', 'The cure and the disease',
+    T.nine(TA, (1920, 'government failure measured on the tax diagram: 2022 P1 Q12 many lacked a secure grasp of it, and Nov 2020 P1 Q9 few handled the areas'), 'AQA 2022 P1 Q12 (9-mark shape)', 'The cure and the disease',
            '''A study in 2019 found that each lorry crossing the Sound did £20 worth of harm to the people who live beside the road. The government wanted to be on the safe side and set a toll of £75.
            The road is very quiet now. Children play on it. The fish market on the far shore has closed, since no lorry comes for the fish, and a factory has moved to the mainland. When the study was done again, the authors wrote that the harm from lorries had almost gone, and that they were not sure that this was good news.''',
            'they were not sure that this was good news', 'With the help of a diagram, explain how a tax that is intended to correct a negative externality may lead to government failure.',
@@ -93,7 +93,7 @@ def register(B):
           'British Airways and Virgin Atlantic; the Office of Fair Trading announced the fine in August 2007 (it was later reduced).')
 
     # ------------------------------- 15 marks, A*
-    T.one(RE, (1940, 'why permits cost less than equal limits: needs marginal abatement costs of two firms, beyond the usual account of permits'), 'AQA 2025 P1 Q11 (shape)', 15,
+    T.one(RE, (1940, 'marginal cost of abatement in two firms: 2025 P1 Q11, lowest mean of the 15s, costs left vague instead of marginal or average'), 'AQA 2025 P1 Q11 (shape)', 15,
           'Two factories stand on the same lake. One can halve the waste that it puts into the water for £10,000. The other would have to spend half a million. The council is considering a rule that both must cut their waste by half.',
           'Explain why tradable pollution permits may reduce pollution at a lower cost than a rule that is the same for every firm.',
           ['Equal rule: each firm must make the same cut, whatever it costs',
@@ -106,7 +106,7 @@ def register(B):
            'A lasting incentive to find cleaner methods, since every tonne saved can be sold',
            'Limits: the total must be right; firms must be watched; harm must not depend on where the waste goes in (here both use the same lake)',
            'Good answers show the saving with an example of two firms and explain where trading stops'])
-    T.one(GF, (1920, 'regulation as a cause of failure with incentives on both sides; 2022 P1 Q12 showed a weak grasp of government failure'), 'AQA 2022 P1 Q12 (15-mark shape)', 15,
+    T.one(GF, (1920, 'why regulation fails: 2022 P1 Q12 many lacked a secure grasp of government failure and its causes'), 'AQA 2022 P1 Q12 (15-mark shape)', 15,
           'The man who set the prices of the water companies was asked where he got his figures. From the water companies, he said. He retired the following year and joined the board of one of them.',
           'Explain why the regulation of a monopoly may fail to achieve its aims.',
           ['Aims: prices nearer to cost, good quality, enough investment',
@@ -156,7 +156,7 @@ def register(B):
           'Royal Mail was floated in October 2013. First-class stamp: 60p in 2013, £1.80 from April 2026 (checked 23 December 2026).')
 
     # ------------------------------- 25 marks, A*
-    T.one(CP, (1940, 'competition policy had the lowest mean of its paper (2023 P1 Q10), and "always" has to be tested against economies of scale and innovation'), 'AQA 2023 P1 Q10 (shape)', 25,
+    T.one(CP, (1940, 'an always claim on competition policy: 2023 P1 Q10 was the worst of the three essays, with the lowest mean, for want of actual policies'), 'AQA 2023 P1 Q10 (shape)', 25,
           'A competition authority that blocks a merger never finds out what would have happened. A competition authority that allows one finds out, but by then it is too late.',
           'Assess the view that competition authorities should always block mergers between large firms in the same market.',
           ['Horizontal merger: fewer firms, more market power: higher price, lower output, welfare loss (diagram)',
@@ -171,7 +171,7 @@ def register(B):
            'A fixed rule is cheap, clear and protects against lobbying (capture); a case-by-case approach fits the facts better but costs more',
            'Judgement: start from a presumption against mergers in concentrated markets, and put the burden of proof on the firms; "always" would lose real gains',
            'An overall assessment of whether such mergers should always be blocked'])
-    T.one(TA, (1930, 'policy across borders with an uncertain external cost: goes past the domestic tax diagram that most answers rely on'), 'AQA 2024 P1 Q10 (shape)', 25,
+    T.one(TA, (1930, 'a policy across borders: Nov 2020 P1 Q10 many turned a question on global firms into a general essay, and 2024 P1 Q10 had few Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
           'A tonne of carbon dioxide does the same harm wherever it is released. In Sweden a firm may pay more than £100 for doing so. In most of the world it pays nothing at all.',
           'Assess the view that a high tax on carbon emissions is the best way for a single country to respond to climate change.',
           ['External cost: MSC above MPC; a tax equal to it makes the firm count the harm (diagram)',

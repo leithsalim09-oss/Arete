@@ -38,7 +38,7 @@ The topics are ordered by how often each is set on real AQA Papers 1 and 2 (docs
 every paper first. The order is stored on the exam (`order`, from `ordered: true` in mocks.js). `noMcq` keeps multiple choice
 out of "Sit the whole mock" (papers.js `A.paperPool` filter); topic drills still take it, for the finals' Paper 3.
 `pairs` makes "Sit the whole mock" one 40-mark Section A context and one 40-mark Section B essay pair from the mock bank
-(packs-econ-mock.js, econ-bank/README.md), one micro and one macro, least recently sat first (test.js `pairPlan`). If the bank
+(packs-econ-mock.js, econ-bank/README.md) and the Econ topic bank (packs-econ.js; four parts is a context, two parts an essay), one micro and one macro, least recently sat first (test.js `pairPlan`). If the bank
 cannot make a pair it falls back to the normal mixed paper. Fixed on
 23 Dec 2026 (flag `ctg9`): the entry had kept its first list (market structures in, elasticity and the labour market out),
 because it was not marked `fix`.
@@ -99,6 +99,6 @@ shortest question left.
 The 9, 15 and 25-mark parts of longer Economics questions (40-mark contexts and essay pairs) are also questions in their own
 right, with the same extracts: store.js `partQuestions` builds them on every load (pack `econ-parts`, id
 `pk_part_<question>_<part>`, `partOf`). Only a kind drill uses them. Qualifying, mixed papers, mocks and sub-topic stats never
-see them, and only their progress is saved. A part takes its whole question's rating. The difficulty buttons pick by rating:
+see them, and only their progress is saved. A part takes its whole question's rating, except that a 9-marker is capped at A (1880). The difficulty buttons pick by rating:
 MCQs run from B to A*, but almost every written Economics question is rated A today, so C, B and S written questions are
 the nearest the bank has until more are written. An S drill of one kind is a single question.

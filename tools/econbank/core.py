@@ -169,10 +169,31 @@ def natural(t):
         elif x.strip(): key.append((0, x.strip().lower()))
     return key
 
-def variants_text(correct, wrongs, key=natural):
-    """every 3-subset of the wrong options (earlier ones preferred) -> AQA-ordered options; one variant per key position"""
+def cite(t, ref, pat=r'\[\[(.+?)\]\]'):
+    """replace [[phrase]] by its line reference. Inside brackets only the reference is printed; in the run of a sentence the
+    phrase itself stays, followed by the reference, so the mark scheme line still reads as a sentence."""
+    def f(m):
+        before = t[:m.start()]
+        inside = before.count('(') > before.count(')')
+        where = ref(*m.groups())
+        if inside: return where
+        p = m.groups()[-1].strip()
+        if before.strip(): p = p[0].lower() + p[1:]   # the phrase now sits inside our sentence
+        return '%s (%s)' % (p, where)
+    return re.sub(pat, f, t)
+
+def said(option, why, shown):
+    """how many of an option's own words (not in the question or the right answer) the explanation uses"""
+    words = lambda t: set(re.findall(r'[a-z]{4,}|\d[\d .]*\d|\d', t.lower()))
+    return len((words(option) - words(shown)) & words(why))
+
+def variants_text(correct, wrongs, key=natural, why=None, q=''):
+    """every 3-subset of the wrong options (earlier ones preferred) -> AQA-ordered options; one variant per key position.
+    With `why` (the explanation), the wrong options it talks about come first, so it never explains an option that is not printed."""
     out = {}
-    for combo in itertools.combinations(wrongs, 3):
+    combos = list(itertools.combinations(wrongs, 3))
+    if why: combos.sort(key=lambda c: -sum(1 for w in c if said(w, why, q + ' ' + correct)))   # stable: earlier ones still preferred
+    for combo in combos:
         opts = [correct] + list(combo)
         if len(set(opts)) < 4: continue
         s_ = sorted(opts, key=key)
@@ -224,7 +245,9 @@ def svg_plot(*, xmax, ymax, xticks, yticks, lines, guides=(), marks_=(), xlabel,
 
 def _wrap(t, n):
     out, line = [], ''
-    for w in t.split():
+    for w in re.sub(r'(?<=\d) (?=\d{3}\b)', '\u00a0', t).replace('\n', ' ').split(' '):   # '3 200' never breaks over two lines
+        if not w: continue
+        w = w.replace('\u00a0', ' ')
         if len(line) + len(w) + 1 > n and line: out.append(line); line = w
         else: line = (line + ' ' + w).strip()
     return out + [line]
