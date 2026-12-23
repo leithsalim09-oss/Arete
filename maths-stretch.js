@@ -4634,6 +4634,540 @@ window.ARETE_STRETCH = {
      "why": "One line has to satisfy two tangency conditions at once, each of which is a discriminant with two unknowns."
     }
    ]
+  },
+  {
+   "key": "exponentials",
+   "name": "Exponentials and logarithms",
+   "onMock": true,
+   "questions": [
+    {
+     "id": "st-d99b05478b",
+     "topics": [
+      "1.6.3",
+      "1.6.4",
+      "1.6.2",
+      "1.1.0"
+     ],
+     "title": "Logs with every base",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Solve the simultaneous equations\nlog_x y + log_y x = 10/3\nxy = 256\nwhere x > 0, y > 0, x != 1 and y != 1",
+       "scheme": [
+        [
+         "M1",
+         "with u = log_x y, log_y x = 1/u, so u + 1/u = 10/3"
+        ],
+        [
+         "A1",
+         "3u^2 - 10u + 3 = 0, so u = 3 or u = 1/3"
+        ],
+        [
+         "M1",
+         "y = x^3 gives x^4 = 256"
+        ],
+        [
+         "A1",
+         "x = 4, y = 64"
+        ],
+        [
+         "A1",
+         "or, from u = 1/3, x = 64, y = 4"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Prove that, for positive numbers a, b and c with b != 1, a^(log_b c) = c^(log_b a)",
+       "scheme": [
+        [
+         "M1",
+         "takes logs to base b of each side: (log_b c)(log_b a) and (log_b a)(log_b c)"
+        ],
+        [
+         "A1",
+         "these are equal, and equal logs mean equal numbers, so the result is true"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Hence solve the equation 3^(log_2 x) + x^(log_2 3) = 54",
+       "scheme": [
+        [
+         "M1",
+         "x^(log_2 3) = 3^(log_2 x), so 2 x 3^(log_2 x) = 54"
+        ],
+        [
+         "A1",
+         "log_2 x = 3, so x = 8"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Without using a calculator, determine which of log_2 3 and log_3 5 is greater.",
+       "scheme": [
+        [
+         "M1",
+         "compares each with 3/2: 3^2 = 9 > 8 = 2^3, so log_2 3 > 3/2"
+        ],
+        [
+         "A1",
+         "5^2 = 25 < 27 = 3^3, so log_3 5 < 3/2"
+        ],
+        [
+         "A1",
+         "log_2 3 is greater"
+        ]
+       ]
+      }
+     ],
+     "why": "The unknown is the base as well as the number, and the comparison needs a value to compare both logs with."
+    },
+    {
+     "id": "st-6bc136cbb6",
+     "topics": [
+      "1.6.0",
+      "1.6.1",
+      "1.6.4",
+      "1.8.2",
+      "1.2.2"
+     ],
+     "title": "A curve with a hidden line of symmetry",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = e^x + k e^(-x), where k is a positive constant.\nThe line with equation y = c, where c > 2 sqrt(k), meets C at the points A and B.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that the least value of y on C is 2 sqrt(k)",
+       "scheme": [
+        [
+         "M1",
+         "dy/dx = e^x - k e^(-x) = 0, so e^(2x) = k"
+        ],
+        [
+         "A1",
+         "e^x = sqrt(k), and d^2y/dx^2 = e^x + k e^(-x) > 0, so this is a minimum"
+        ],
+        [
+         "A1*",
+         "y = sqrt(k) + k/sqrt(k) = 2 sqrt(k), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that the x-coordinate of the midpoint of AB does not depend on c.",
+       "scheme": [
+        [
+         "M1",
+         "with u = e^x, u^2 - cu + k = 0 has roots u_1 and u_2 with u_1 u_2 = k"
+        ],
+        [
+         "A1",
+         "x_1 + x_2 = ln u_1 + ln u_2 = ln k, so the midpoint has x-coordinate (1/2) ln k, whatever the value of c"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Given that k = 4 and that AB has length ln 9, find the value of c.",
+       "scheme": [
+        [
+         "M1",
+         "ln u_1 - ln u_2 = ln 9, so u_1 = 9u_2"
+        ],
+        [
+         "M1",
+         "9(u_2)^2 = 4, so u_2 = 2/3 and u_1 = 6"
+        ],
+        [
+         "A1",
+         "c = u_1 + u_2 = 20/3"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "For these values of k and c, find the exact area of the finite region enclosed by C and the line, giving your answer in the form p ln 3 + q.",
+       "scheme": [
+        [
+         "M1",
+         "∫ (20/3 - e^x - 4e^(-x)) dx = 20x/3 - e^x + 4e^(-x), with limits ln(2/3) and ln 6"
+        ],
+        [
+         "M1",
+         "(20/3) ln 9 - (6 - 2/3) + (4/6 - 6)"
+        ],
+        [
+         "A1",
+         "(40/3) ln 3 - 32/3"
+        ]
+       ]
+      }
+     ],
+     "why": "The roots are never found from the quadratic formula. Their sum and product are read through logs instead."
+    },
+    {
+     "id": "st-a8d3f0507d",
+     "topics": [
+      "1.6.6",
+      "1.6.4",
+      "1.4.4",
+      "1.7.2"
+     ],
+     "title": "Dose after dose",
+     "rank": "S",
+     "marks": 12,
+     "q": "A patient swallows a tablet. The concentration of the drug in the blood, C milligrams per litre, t hours later is modelled by\nC = 80(e^(-0.2t) - e^(-0.4t)), t >= 0",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find the exact time at which the concentration is greatest, and the greatest concentration.",
+       "scheme": [
+        [
+         "M1",
+         "dC/dt = 80(-0.2e^(-0.2t) + 0.4e^(-0.4t)) = 0"
+        ],
+        [
+         "A1",
+         "e^(-0.2t) = 1/2, so t = 5 ln 2"
+        ],
+        [
+         "A1",
+         "C = 80(1/2 - 1/4) = 20"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "The drug works while the concentration is at least 15 milligrams per litre. Find the exact length of time for which one tablet works, in the form a ln b.",
+       "scheme": [
+        [
+         "M1",
+         "with u = e^(-0.2t), 80(u - u^2) = 15, so 16u^2 - 16u + 3 = 0"
+        ],
+        [
+         "A1",
+         "u = 3/4 or u = 1/4"
+        ],
+        [
+         "A1",
+         "t = 5 ln(4/3) and t = 5 ln 4, a time of 5 ln 3 hours"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The patient then takes one tablet every 10 ln 2 hours for a long time. The concentrations from all the tablets are added together.\nShow that, t hours after the most recent tablet, the total concentration is approximately\n80((4/3)e^(-0.2t) - (16/15)e^(-0.4t)), 0 <= t < 10 ln 2",
+       "scheme": [
+        [
+         "M1",
+         "the earlier tablets were taken t + 10 ln 2, t + 20 ln 2, ... hours ago, and e^(-0.2 x 10 ln 2) = 1/4"
+        ],
+        [
+         "M1",
+         "80(e^(-0.2t) (1 + 1/4 + 1/16 + ...) - e^(-0.4t) (1 + 1/16 + 1/256 + ...))"
+        ],
+        [
+         "A1*",
+         "sums to infinity 1/(1 - 1/4) = 4/3 and 1/(1 - 1/16) = 16/15, giving the result, cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Hence show that, after a long time, the drug is always working.",
+       "scheme": [
+        [
+         "M1",
+         "with u = e^(-0.2t), 1/4 < u <= 1 and the total is 80((4/3)u - (16/15)u^2)"
+        ],
+        [
+         "A1",
+         "this is a quadratic with a maximum, so on the interval it is least at an end"
+        ],
+        [
+         "A1",
+         "u = 1 and u = 1/4 both give 64/3 = 21.3..., which is more than 15, so the drug is always working"
+        ]
+       ]
+      }
+     ],
+     "why": "A geometric series of whole functions, then a least value that is at the ends and not at a turning point."
+    },
+    {
+     "id": "st-f8f068b639",
+     "topics": [
+      "1.6.5",
+      "1.6.3",
+      "1.7.2",
+      "1.2.10"
+     ],
+     "title": "Two models through the same points",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nA scientist measures a quantity y for two values of x and finds that y = 8 when x = 2 and y = 32 when x = 4\nShe considers two models:\nModel P: y = ax^n\nModel Q: y = kb^x",
+     "parts": [
+      {
+       "label": "a",
+       "q": "For each model, state what should be plotted to give a straight line, and find the values of the constants.",
+       "scheme": [
+        [
+         "B1",
+         "Model P: log y against log x. Model Q: log y against x"
+        ],
+        [
+         "M1",
+         "Model P: 32/8 = (4/2)^n"
+        ],
+        [
+         "A1",
+         "n = 2 and a = 2"
+        ],
+        [
+         "M1",
+         "Model Q: 32/8 = b^(4 - 2), with b > 0"
+        ],
+        [
+         "A1",
+         "b = 2 and k = 2"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that, for x > 0, the two models give the same value of y only when x = 2 and x = 4",
+       "scheme": [
+        [
+         "M1",
+         "2x^2 = 2 x 2^x gives 2 ln x - x ln 2 = 0. Let g(x) = 2 ln x - x ln 2"
+        ],
+        [
+         "A1",
+         "g'(x) = 2/x - ln 2, which is positive for x < 2/(ln 2) and negative for x > 2/(ln 2)"
+        ],
+        [
+         "A1",
+         "so g increases and then decreases and has at most two roots, and x = 2 and x = 4 are both roots"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the value of x, between 2 and 4, at which the ratio of the value of y given by Model P to the value given by Model Q is greatest, and show that this greatest ratio is 4/((e ln 2)^2)",
+       "scheme": [
+        [
+         "M1",
+         "the ratio is x^2/2^x, whose log is g(x), so it is greatest at x = 2/(ln 2) (= 2.885...)"
+        ],
+        [
+         "M1",
+         "2^x = e^(x ln 2), which is e^2 when x = 2/(ln 2)"
+        ],
+        [
+         "A1*",
+         "(4/((ln 2)^2))/e^2 = 4/((e ln 2)^2), cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "A third measurement gives y = 190 when x = 10. State, with a reason, which model is better.",
+       "scheme": [
+        [
+         "B1",
+         "Model P gives 200 and Model Q gives 2048, so Model P is far closer to 190"
+        ]
+       ]
+      }
+     ],
+     "why": "Fitting the constants is routine. Proving that there is no third crossing point, and handling 2 to an awkward power, is not."
+    },
+    {
+     "id": "st-5450b2741c",
+     "topics": [
+      "1.6.4",
+      "1.6.0",
+      "1.2.2",
+      "1.2.4",
+      "1.6.3"
+     ],
+     "title": "Real roots of an exponential equation",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe equation 9^x - 2k(3^x) + k + 6 = 0, where k is a constant, is to be solved for real values of x.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find the set of values of k for which the equation has two distinct real roots.",
+       "scheme": [
+        [
+         "M1",
+         "with u = 3^x, u^2 - 2ku + k + 6 = 0 must have two distinct positive roots"
+        ],
+        [
+         "M1",
+         "4k^2 - 4(k + 6) > 0, so (k - 3)(k + 2) > 0"
+        ],
+        [
+         "M1",
+         "the sum 2k and the product k + 6 must both be positive"
+        ],
+        [
+         "A1",
+         "k > 3"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the set of values of k for which the equation has exactly one real root.",
+       "scheme": [
+        [
+         "M1",
+         "roots in u of opposite sign: k + 6 < 0"
+        ],
+        [
+         "A1",
+         "k < -6, or equal positive roots: k = 3 (k = -2 gives u = -2, which is rejected)"
+        ],
+        [
+         "A1",
+         "k = -6 gives u = 0 or u = -12, so no real root x: the answer is k < -6 or k = 3"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Given that the two real roots differ by 1, find the exact value of k.",
+       "scheme": [
+        [
+         "M1",
+         "one value of u is 3 times the other: 4u = 2k and 3u^2 = k + 6"
+        ],
+        [
+         "A1",
+         "3k^2 - 4k - 24 = 0"
+        ],
+        [
+         "A1",
+         "k = (2 + 2 sqrt(19))/3, rejecting the negative value as k > 3"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Prove that when there are two distinct real roots, their sum is greater than 2",
+       "scheme": [
+        [
+         "M1",
+         "3^(x_1) x 3^(x_2) = k + 6, so x_1 + x_2 = log_3 (k + 6)"
+        ],
+        [
+         "A1",
+         "k > 3, so x_1 + x_2 > log_3 9 = 2"
+        ]
+       ]
+      }
+     ],
+     "why": "Roots in u and roots in x behave differently, and a boundary value has to be thrown out in each of the first two parts."
+    },
+    {
+     "id": "st-b55fa4b487",
+     "topics": [
+      "1.6.2",
+      "1.6.0",
+      "1.2.7",
+      "1.8.7",
+      "1.3.0"
+     ],
+     "title": "Between a curve and its inverse",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "By considering the minimum value of e^x - x - 1, prove that e^x >= x + 1 for all real x.",
+       "scheme": [
+        [
+         "M1",
+         "the derivative e^x - 1 is negative for x < 0 and positive for x > 0"
+        ],
+        [
+         "A1",
+         "so the least value is e^0 - 0 - 1 = 0, and e^x - x - 1 >= 0 for all x"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Deduce that ln x <= x - 1 for all x > 0",
+       "scheme": [
+        [
+         "M1",
+         "replaces x by ln x: e^(ln x) >= ln x + 1"
+        ],
+        [
+         "A1",
+         "x >= ln x + 1, so ln x <= x - 1"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "P is a point on the curve y = e^x and Q is a point on the curve y = ln x. Find the least possible distance PQ, justifying your answer.",
+       "scheme": [
+        [
+         "M1",
+         "P is on or above the line y = x + 1 and Q is on or below the line y = x - 1"
+        ],
+        [
+         "A1",
+         "these parallel lines are sqrt(2) apart, so PQ >= sqrt(2)"
+        ],
+        [
+         "A1",
+         "P(0, 1) and Q(1, 0) give PQ = sqrt(2), so the least distance is sqrt(2)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The finite region R is bounded by the curves y = e^x and y = ln x and the lines x + y = 1 and x + y = e + 1. Find the exact area of R.",
+       "scheme": [
+        [
+         "M1",
+         "the corners are (0, 1), (1, e), (e, 1) and (1, 0), and R is symmetrical about y = x"
+        ],
+        [
+         "M1",
+         "splits R at x = 1: int_0^1 (e^x - (1 - x)) dx + int_1^e (e + 1 - x - ln x) dx"
+        ],
+        [
+         "A1",
+         "the first integral is e - 1 - 1/2 = e - 3/2"
+        ],
+        [
+         "M1",
+         "the second is (e + 1)(e - 1) - (e^2 - 1)/2 - [x ln x - x] from 1 to e = (e^2 - 1)/2 - 1"
+        ],
+        [
+         "A1",
+         "(1/2)e^2 + e - 3"
+        ]
+       ]
+      }
+     ],
+     "why": "The shortest distance is found with two inequalities and no calculus on the distance at all."
+    }
+   ]
   }
  ]
 };

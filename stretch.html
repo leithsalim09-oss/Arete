@@ -26,6 +26,8 @@
   .ms-row > b { font-weight: 700; }
   .ms .ed-disp { text-align: left; white-space: normal; margin: 0; }
   .ms .why { color: #555; margin: 1em 0 0; font-style: italic; }
+  .ed-question .ppr-part b.ed-vec { font-family: inherit; font-weight: 700; color: inherit; }
+  .ppr-qt:empty { display: none; } .ppr-qt:empty + .ppr-part { margin-top: 0; }
   @media (max-width: 600px) { .ms { margin-left: -1.9em; } }
   @media print { main { max-width: none; padding: 0; } .ms:not([open]) { display: none; } }
 </style>
@@ -45,17 +47,17 @@
 (function () {
   const A = window.A, esc = A.esc, T = window.ARETE_STRETCH.topics;
   // cao, oe and cso are words in a mark scheme, not letters for numbers
-  const row = (s) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)');
+  const row = (s, bold) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/°<i>C<\/i>/g, '°C').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)')
+    .replace(bold ? new RegExp('<i>([' + bold + '])</i>', 'g') : /(?!)/, '<b class="ed-vec">$1</b>'); // letters that name vectors
   const marksOf = (pt) => pt.scheme.filter((r) => r[0]).length;
   const scheme = (q) => q.parts.map((pt) => (q.parts.length > 1 ? `<h3>(${esc(pt.label)})</h3>` : '') +
-    pt.scheme.map((r) => `<div class="ms-row"><b>${esc(r[0])}</b><div class="ed-text">${row(r[1])}</div></div>`).join('')).join('');
+    pt.scheme.map((r) => `<div class="ms-row"><b>${esc(r[0])}</b><div class="ed-text">${row(r[1], q.bold)}</div></div>`).join('')).join('');
   const question = (q, n) => `<article class="ed-question ppr-q" id="${q.id}">
       <b class="ed-number">${n}.</b>
-      <div class="ppr-qt ed-text">${A.examText(q.q)}</div>
-      ${q.diagram ? A.diagramHtml(q.diagram, 'Figure 1').replace('<figure class="dia">', '<figure class="dia ed-fig">') : ''}
-      ${q.parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">${q.parts.length > 1 ? '(' + esc(pt.label) + ')' : ''}</span><div class="math ed-text">${row(pt.q)}</div><div class="ed-marks">(${marksOf(pt)})</div></div>`).join('')}
+      <div class="ppr-qt ed-text">${row(q.q, q.bold)}</div>
+      ${q.parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">${q.parts.length > 1 ? '(' + esc(pt.label) + ')' : ''}</span><div class="math ed-text">${row(pt.q, q.bold)}</div><div class="ed-marks">(${marksOf(pt)})</div></div>`).join('')}
       <div class="ed-total">(Total for Question ${n} is ${q.marks} marks)</div>
-      <details class="ms"><summary>Mark scheme</summary>${scheme(q)}<div class="why ed-text">${row(q.why)}</div></details>
+      <details class="ms"><summary>Mark scheme</summary>${scheme(q)}<div class="why ed-text">${row(q.why, q.bold)}</div></details>
     </article>`;
   function draw() {
     const t = T.find((x) => '#' + x.key === location.hash) || T[0];

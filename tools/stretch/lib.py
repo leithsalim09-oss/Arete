@@ -26,8 +26,9 @@ class Topic:
     def __init__(self, key, name, on_mock=True):
         self.key, self.name, self.on_mock, self.items = key, name, on_mock, []
 
-    def S(self, topics, title, stem, parts, why, check, diagram=None):
-        """topics: Arete codes, main one first. parts: [(question, scheme)], scheme one 'CODE text' per line ('-' is a 0-mark note)."""
+    def S(self, topics, title, stem, parts, why, check, bold=''):
+        """topics: Arete codes, main one first. parts: [(question, scheme)], scheme one 'CODE text' per line ('-' is a 0-mark note).
+        bold: the letters that name vectors, which the paper prints in bold."""
         out = []
         for i, (q, scheme) in enumerate(parts):
             rows = []
@@ -39,7 +40,7 @@ class Topic:
         marks = sum(1 for p in out for r in p['scheme'] if r[0])
         it = {'id': 'st-' + hashlib.sha1((title + stem).encode()).hexdigest()[:10], 'topics': topics, 'title': title,
               'rank': 'S', 'marks': marks, 'q': plain(stem.strip()), 'parts': out, 'why': why}
-        if diagram: it['diagram'] = diagram
+        if bold: it['bold'] = bold
         self.items.append((it, check))
 
 
