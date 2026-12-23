@@ -15,7 +15,7 @@ y6 = [2020, 2021, 2022, 2023, 2024, 2025]
 
 def tariff():
     S, D = [(0, 10), (80, 90)], [(8, 92), (92, 8)]
-    return sketch([(S, 'Domestic supply'), (D, 'Domestic demand'), ([(0, 30), (92, 30)], 'World price'), ([(0, 45), (92, 45)], 'With tariff')], 'Quantity (millions)', 'Price ($)',
+    return sketch([(S, 'S (home)'), (D, 'D (home)'), ([(0, 30), (92, 30)], 'World price'), ([(0, 45), (92, 45)], 'With tariff')], 'Quantity (millions)', 'Price ($)',
                   'Tariff diagram: domestic supply and demand, a world price of $30 and a price with the tariff of $45. At $30 home firms supply 20 million and demand is 70 million; at $45 they supply 35 million and demand is 55 million',
                   guides=[(20, 30, '20', '30'), (35, 45, '35', '45'), (55, 45, '55', ''), (70, 30, '70', '')], w=520)
 
