@@ -36,7 +36,7 @@ def register(B):
             'Good answers explain both the shift of demand and why supply is inelastic'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(MP, (1940, 'a policy that does not work: the usual chain has to be followed until it breaks; 2023 P2 Q8 on unconventional policy was hard for the same reason'), 'AQA 2023 P2 Q08 (9-mark shape)', 'A string, and what it can do',
+    T.nine(MP, (1940, 'why a low rate may not work: 2023 P2 Q8 students spotted effects of monetary policy but did not analyse why they happen'), 'AQA 2023 P2 Q08 (9-mark shape)', 'A string, and what it can do',
            '''In four years the central bank of Nimorra cut its rate from 4% to a quarter of one per cent. Banks may borrow from it for almost nothing.
            Mr Asano has a factory with sixty machines, of which twenty are running. His bank manager calls on him every month and offers him a loan. They drink tea. 'It is very cheap,' says the manager. 'It is,' says Mr Asano, and shows him the forty machines that are under cloths. Prices in Nimorra have fallen by 1% a year. The manager lost money on three other factories last year, and he is not sorry that the answer is always the same.''',
            'he is not sorry that the answer is always the same', 'With the help of a diagram, explain why a very low rate of interest may fail to increase real output.',
@@ -50,7 +50,7 @@ def register(B):
             'Households with debts pay them back rather than borrow more',
             'AD therefore shifts little and output stays below its normal level (liquidity trap)',
             'Good answers explain both sides, borrowers and lenders, and mention the real rate'], own=True)
-    T.nine(CB, (1920, 'bank lending seen from the balance sheet, with a loss multiplied through the capital ratio; most used AS wrongly on the bank credit nine of 2023 P2 (Q7)'), 'AQA 2023 P2 Q07 (harder)', 'Three pounds in a hundred',
+    T.nine(CB, (1920, 'a loss multiplied through the capital ratio and carried to AD: 2023 P2 Q7 most wrongly treated bank credit as an aggregate supply factor'), 'AQA 2023 P2 Q07 (harder)', 'Three pounds in a hundred',
            '''For every £100 that it lent, the Bank of Selby had £5 of its owners' money. The rule was that it must never have less.
            When a builder went bankrupt, the bank lost £2 in every £100. This did not sound like much. But within six months it had stopped giving mortgages, asked shops to repay their overdrafts, and made its loans smaller by two fifths. A shopkeeper, who had always paid on time and had never met the builder, asked what it had to do with him.''',
            'made its loans smaller by two fifths', 'With the help of a diagram, explain how a small loss made by a bank may lead to a large fall in lending and in real output.',
@@ -93,7 +93,7 @@ def register(B):
            'Good answers explain two functions of each and compare them'])
 
     # ------------------------------- 15 marks, A*
-    T.one(CB, (1930, 'credit creation with its limits: the common account, that banks lend out deposits, is incomplete and has to be put right'), 'AQA 2024 P2 Q10 (15-mark shape)', 15,
+    T.one(CB, (1930, 'creation of deposits: 2024 P2 Q10 weak answers treated money supply as anything that raises AD, and the weakest did not know what it is'), 'AQA 2024 P2 Q10 (15-mark shape)', 15,
           'When a bank lends a woman £10,000 for a car, it does not go to a cellar to fetch it. A clerk types the figure into her account. The money was not there before.',
           'Explain how commercial banks create money and what limits the amount that they can create.',
           ['Most of the money in an economy is bank deposits and not notes and coins',
@@ -106,7 +106,7 @@ def register(B):
            'Limit: demand: households and firms must want to borrow',
            'So the central bank has influence mostly through the price of money, and through rules on banks',
            'Good answers use the balance sheet or numbers and explain at least two limits'])
-    T.one(RF, (1910, 'one conflict of aims seen from two sides, that of the bank and that of the public: the reasoning goes beyond describing ratios'), 'AQA 2023 P2 Q11 (shape)', 15,
+    T.one(RF, (1910, 'risk from the side of the bank and of the public: 2024 P1 Q9 reports the two kinds of information failure not told apart; here capital and liquidity must be too'), 'AQA 2023 P2 Q11 (shape)', 15,
           'A bank that kept all its deposits in a safe would never fail and would never make a profit. A bank that lent all of them for thirty years would make a very large profit, until a Tuesday when somebody asked for their money.',
           'Explain why banks may take more risk than is good for the economy, and how capital and liquidity ratios can limit it.',
           ['Banks borrow for a short time and lend for a long time: profit comes from the gap, and so does the risk',
@@ -155,7 +155,7 @@ def register(B):
           'The government sold its last shares in NatWest Group (formerly RBS) in May 2025; the loss was put at about £10 billion.')
 
     # ------------------------------- 25 marks, A*
-    T.one(MF, (1950, 'money supply as a target against the interest rate: 2024 P2 Q10 on money and inflation left most candidates without a developed argument'), 'AQA 2024 P2 Q10 (shape)', 25,
+    T.one(MF, (1950, 'money supply or interest rate as the instrument: 2024 P2 Q10 only the strongest used the quantity theory and dealt with the claim'), 'AQA 2024 P2 Q10 (shape)', 25,
           'In 1980 the British government decided how fast the amount of money should grow. It then grew twice as fast. Inflation fell all the same, and so did output. In 2021 hardly anyone was looking at the amount of money when it grew faster than it had for years.',
           'Assess the view that central banks should aim to control the money supply and not the rate of interest.',
           ['Fisher equation MV = PQ: if V is stable and Q is set by supply, growth of M decides inflation',
@@ -172,7 +172,7 @@ def register(B):
            'Judgement: interest rates with an inflation target are better in practice; ignoring money altogether is a mistake',
            'An overall assessment of whether central banks should control the money supply and not the rate of interest'],
           'The medium-term financial strategy of March 1980 set a target of 7 to 11% for sterling M3; it grew by about 18% to 19% in the first year.')
-    T.one(MP, (1920, 'independence of a central bank: judged by democracy as well as inflation, with evidence that points both ways'), 'AQA 2025 P2 Q12 (shape)', 25,
+    T.one(MP, (1920, 'who should set the rate: 2022 P2 Q10 weak answers missed autonomy of monetary policy, and 2022 P2 Q8 many wrote on methods instead'), 'AQA 2025 P2 Q12 (shape)', 25,
           'Nine people whom nobody has elected meet eight times a year in a room in London. When they leave it, millions of families pay more for their homes, or less. Until 1997 the decision was made by a politician.',
           'Assess the view that decisions about interest rates should be made by an elected government and not by an independent central bank.',
           ['Independence: the government sets the aim (inflation of 2%), the Bank chooses the means',

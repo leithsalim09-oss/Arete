@@ -326,7 +326,8 @@
         if (A.PART_KINDS.indexOf(m) < 0 || have[id] || del[id]) return;
         let base = A.packBase[id];
         if (!base) {
-          base = A.packBase[id] = { id, subjectId: q.subjectId, topicId: q.topicId, subtopic: q.subtopic || '', type: 'exam', q: q.q, explanation: q.explanation || '', source: q.source || '', created: 0, n: 0, c: 0, r: q.r,
+          base = A.packBase[id] = { id, subjectId: q.subjectId, topicId: q.topicId, subtopic: q.subtopic || '', type: 'exam', q: q.q, explanation: q.explanation || '', source: q.source || '', created: 0, n: 0, c: 0,
+            r: m === 9 ? Math.min(q.r, 1880) : q.r, // a 9-marker on its own tops out at A: what makes a context A* is its 25
             parts: [JSON.parse(JSON.stringify(p))], marks: m, style: q.style, pack: 'econ-parts', partOf: q.id };
           if (q.diagram) base.diagram = q.diagram;
           Object.keys(base).forEach((k) => { if (base[k] === undefined) delete base[k]; });
