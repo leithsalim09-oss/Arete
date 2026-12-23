@@ -6,13 +6,13 @@ Every call gives the question's rating AND the evidence for it (`rate = (number,
 one by one; ranks.apply reads them from B.rated and gen.py refuses to build a question without one. Line references are
 computed: [[phrase]] becomes the phrase's line numbers in the extract (in a context, [[B:phrase]] and [[C:phrase]])."""
 import re
-from core import F, pct, fmt, money, num, big, r, lib, _wrap, svg_plot, svg_chart, svg_extract, variants_num, variants_text, esc
+from core import F, pct, fmt, money, num, big, r, lib, _wrap, svg_plot, svg_chart, svg_extract, variants_num, variants_text, esc, cite
 import ctx as _ctx
 from t_el_data import safe
 
 note = lib.note
 ILL = 'Source: Areté illustrative data'
-XS = lib.ILLUS_X + ', 2025'
+def xs(text): return lib.ILLUS_X + (', 2026' if re.search(r'\b202[67]\b', text) else ', 2025')   # an extract is never older than what it reports
 READ = 'Values read from a figure, where it does not label them, may be approximate: credit any reasonable reading'
 E_PAIR = ('Leith writes the answer by hand; Claude or Codex marks it. 01 is point-marked (2 for the right answer to the accuracy asked; 1 for a slip). '
           '02 gets one exact mark from the level descriptors (no ticking rows). The 0-mark rows are AQA-style indicative content. ')
@@ -87,7 +87,7 @@ class Topic:
         """word options, alphabetical; three or more wrong ones, each a neighbouring idea or a documented mistake"""
         assert len(wrong) >= 3 and right not in wrong, q[:60]
         assert ('Figure' in q) == bool(fig), q[:60]
-        self.B.mcqv(self.name, sub, q, variants_text(right, wrong), source=src, rating=self._rate(q, rate), explanation=why, tpl=self.p + '_mc', diagram=fig)
+        self.B.mcqv(self.name, sub, q, variants_text(right, wrong, why=why, q=q), source=src, rating=self._rate(q, rate), explanation=why, tpl=self.p + '_mc', diagram=fig)
 
     def num(self, sub, rate, src, q, right, wrong, show, why, fig=None):
         """number options, ascending; wrong = the results of named wrong methods"""
@@ -105,8 +105,8 @@ class Topic:
     def nine(self, sub, rate, src, title, text, quote, cmd, diagram, points, real=''):
         ls = _wrap(' '.join(text.split()), 84)
         assert 4 <= len(ls) <= 14, (title, len(ls))
-        at = lambda t: re.sub(r'\[\[(.+?)\]\]', lambda m: lib.lines_of(ls, m.group(1)), t)
-        q = title + '\n\nStudy Extract B and then answer the question which follows.\n\nExtract B\n\n' + lib.numbered(ls) + '\n\n' + XS
+        at = lambda t: cite(t, lambda p: lib.lines_of(ls, p))
+        q = title + '\n\nStudy Extract B and then answer the question which follows.\n\nExtract B\n\n' + lib.numbered(ls) + '\n\n' + xs(text)
         assert 'diagram' in cmd
         stem = "Extract B (%s) states that '%s'.\n\n%s" % (lib.lines_of(ls, quote), quote, cmd)
         self.B.exam(self.name, sub, q, parts=[('03', stem, lib.L9() + [note('Suggested diagram: ' + at(diagram))] + [note(at(p)) for p in points])],
@@ -123,12 +123,13 @@ class Topic:
             n = sum(len(_wrap(' '.join(p.split()), 84)) for p in paras)
             assert 15 <= n <= 22, '%s, Extract %s has %d lines: an AQA extract has 15 to 22' % (title, x, n)
             ls[x] = _ctx.lines([' '.join(p.split()) for p in paras])
-        at = lambda t: re.sub(r'\[\[([BC]):(.+?)\]\]', lambda m: 'Extract %s %s' % (m.group(1), lib.lines_of(ls[m.group(1)], m.group(2))), t)
+        at = lambda t: cite(t, lambda x, p: 'Extract %s %s' % (x, lib.lines_of(ls[x], p)), r'\[\[([BC]):(.+?)\]\]')
         stem = lambda q: "Extract %s (%s) states that '%s'.\n\n%s" % (q[0], lib.lines_of(ls[q[0]], q[1]), q[1], q[2])
         body = 'Context 1: ' + title
         assert 'diagram' in q3[2]
         ea = svg_extract(figs)
-        full = lambda head, x: ('Extract %s: %s' % (x, head), ls[x], XS)
+        src_line = xs(' '.join(b[1] + c[1]) + ea['alt'])
+        full = lambda head, x: ('Extract %s: %s' % (x, head), ls[x], src_line)
         before = len(self.B.items)
         _ctx.context(self.B, self.name, sub, title=title, extract_a=ea, extracts=[full(b[0], 'B'), full(c[0], 'C')],
                      p01=(q1, s1), p02=(q2, [at(x) for x in s2] + [READ]), p03=(stem(q3), [at(x) for x in s3] + [TOP]), p04=(stem(q4), [at(x) for x in s4]),
