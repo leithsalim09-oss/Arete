@@ -1553,6 +1553,7 @@ window.ARETE_STRETCH = {
      "id": "st-fd2fe0fc3f",
      "topics": [
       "1.7.0",
+      "1.7.1",
       "1.7.2",
       "1.7.3",
       "1.2.2"

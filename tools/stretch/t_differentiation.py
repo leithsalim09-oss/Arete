@@ -224,7 +224,7 @@ def c():
         eq(r[0], (2 - sqrt(2)) / k, 1e-7); eq(r[1], (2 + sqrt(2)) / k, 1e-7); eq(f(2 / k), 4 / k ** 2 * mp.exp(-2))
         for s, x in ((-1, r[0]), (1, r[1])): eq(f(x), mp.exp(-2 - s * sqrt(2)) * x * x, 1e-7)
     k = 2 * sqrt(2); eq((2 + sqrt(2)) / k - (2 - sqrt(2)) / k, 1)
-S(['1.7.0', '1.7.2', '1.7.3', '1.2.2'], 'Every curve in the family', SHOW + '''For each positive constant k, the curve C_k has equation
+S(['1.7.0', '1.7.1', '1.7.2', '1.7.3', '1.2.2'], 'Every curve in the family', SHOW + '''For each positive constant k, the curve C_k has equation
 y = x^2 e^(-kx), x > 0''', [
  ('Show that, as k varies, the maximum points of the curves C_k all lie on the curve with equation y = x^2/e^2', '''
 M1 dy/dx = 2x e^(-kx) - kx^2 e^(-kx) = x e^(-kx) (2 - kx)
