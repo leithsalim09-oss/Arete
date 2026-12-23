@@ -160,7 +160,7 @@
   A.subStats = (topicId) => {
     const t = A.topic(topicId), names = (t && A.subtopicsFor && A.subtopicsFor(t.topic.name)) || [];
     const g = {};
-    A.state.questions.filter((q) => q.topicId === topicId).forEach((q) => {
+    A.state.questions.filter((q) => q.topicId === topicId && !q.partOf).forEach((q) => {
       const k = q.subtopic || 'Other', x = g[k] = g[k] || { name: k, total: 0, seen: 0, got: 0, marks: 0 };
       x.total++;
       if (q.lastSeen && q.lastScore != null) { const m = A.qMarks ? A.qMarks(q) : 1; x.seen++; x.got += q.lastScore * m; x.marks += m; }
