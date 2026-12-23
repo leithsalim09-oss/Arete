@@ -6,7 +6,7 @@ which no real 01 has asked yet. 02 is the 4-mark "Explain how the data in Extrac
 2022 P1 Q02). All data is Areté illustrative data and says so. Every answer, percentage and revenue figure quoted in a
 scheme is computed here; the rounding is checked to sit well away from a .5 boundary."""
 from fractions import Fraction as F
-from core import pct, fmt, money, num, big, lib
+from core import pct, fmt, money, num, big, lib, svg_chart
 
 T = 'Elasticity'
 note = lib.note
@@ -25,10 +25,13 @@ def table(title, head, rows, source):
     line = lambda r: ' | '.join(str(c).ljust(w[i]) if i == 0 else str(c).rjust(w[i]) for i, c in enumerate(r))
     return '\n'.join([title, '', line(head)] + [line(r) for r in rows] + ['', source])
 
-def item(B, sub, rating, src, title, figs, p01, p02):
+def item(B, diagram, sub, rating, src, title, figs, p01, p02):
+    """figs: the text parts of Extract A (tables). diagram: the chart for Figure 1, drawn for real; the text says where it is."""
+    if diagram: figs = figs + ['Figure 1 is shown below.']
     q = title + '\n\nStudy Extract A and then answer both parts which follow.\n\nExtract A\n\n' + '\n\n'.join(figs)
+    assert ('Figure' in q) == bool(diagram), title   # a question that says Figure always has a real chart
     B.exam(T, sub, q, parts=[('01', p01[0], p01[1]), ('02', p02[0], lib.L4() + [note(x) for x in p02[1]])],
-           source=src, rating=rating, explanation=EXPL + p02[2], tpl='el_data', detail='Section A · Extract A (01 and 02)')
+           source=src, rating=rating, explanation=EXPL + p02[2], tpl='el_data', detail='Section A · Extract A (01 and 02)', diagram=diagram)
 
 def register(B):
     ILL = 'Source: Areté illustrative data'
@@ -41,11 +44,12 @@ def register(B):
     e = safe(pct(subs[1], subs[4]) / pct(price[1], price[4]), 2)
     t1 = table('Table 1: Monthly price of a standard subscription to StreamCo, a UK video streaming service, and number of UK subscribers, 2021 to 2025',
                ['Year', 'Monthly price (£)', 'Subscribers (thousands)'], [[y, '%.2f' % (p / 100), num(s)] for y, p, s in zip(yrs, price, subs)], ILL + ', modelled on company reports')
-    t2 = table('Figure 1: StreamCo, UK subscription revenue, 2021 to 2025', ['Year', 'Revenue (£ million a year)', 'Change on previous year (%)'],
-               [[y, fmt(r_, 1), '' if i == 0 else fmt(pct(rev[i - 1], r_), 1, True)] for i, (y, r_) in enumerate(zip(yrs, rev))], ILL)
+    fig = svg_chart('StreamCo, UK subscription revenue, 2021 to 2025 (£ million a year)', [str(y) for y in yrs], [('Revenue', [float(r_) for r_ in rev])],
+                    kind='bar', ylabel='£ million', source=ILL, label_fmt=lambda v: '%.1f' % v)
     for i in range(1, 5): assert rev[i] > rev[i - 1]
-    item(B, 'PED and total revenue', 1640, 'AQA 2019 P1 Q01–Q02 (shape)', 'A video streaming service',
-         [t1, t2],
+
+    item(B, fig, 'PED and total revenue', 1640, 'AQA 2019 P1 Q01–Q02 (shape)', 'A video streaming service',
+         [t1],
          ('Using the data in Extract A (Table 1), calculate the price elasticity of demand for StreamCo subscriptions between 2022 and 2025. Give your answer to two decimal places.',
           lib.calc2('%s' % fmt(e, 2), '%% change in subscribers = (%s − %s) ÷ %s × 100 = %s%%; %% change in price = (%s − %s) ÷ %s × 100 = %s%%; PED = %s ÷ %s = %s'
                     % (num(subs[4]), num(subs[1]), num(subs[1]), fmt(pct(subs[1], subs[4]), 2), '%.2f' % (price[4] / 100), '%.2f' % (price[1] / 100), '%.2f' % (price[1] / 100),
@@ -67,14 +71,15 @@ def register(B):
     duty = [F(800), F(856), F(905), F(980), F(1050)]        # pence a pack in tax (duty plus VAT)
     taxrev = [d * q / 100 / 1000 for d, q in zip(duty, packs)]  # £ billion
     e = safe(pct(packs[0], packs[4]) / pct(price[0], price[4]), 2)
-    t1 = table('Table 1: Average price of a pack of 20 cigarettes and tax paid per pack in the UK, 2020 to 2024 (£)', ['Year', 'Average price (£)', 'Tax per pack (£)'],
-               [[y, '%.2f' % (p / 100), '%.2f' % (d / 100)] for y, p, d in zip(yrs, price, duty)], ILL + ', modelled on HMRC tobacco bulletins')
-    t2 = table('Figure 1: Packs of cigarettes sold in the UK and tax revenue from cigarettes, 2020 to 2024', ['Year', 'Packs sold (millions)', 'Tax revenue (£ billion)'],
-               [[y, num(q), fmt(tr, 2)] for y, q, tr in zip(yrs, packs, taxrev)], ILL)
+    t1 = table('Table 1: Cigarettes in the UK, 2020 to 2024: average price of a pack of 20, tax paid per pack and packs sold', ['Year', 'Average price (£)', 'Tax per pack (£)', 'Packs sold (millions)'],
+               [[y, '%.2f' % (p / 100), '%.2f' % (d / 100), num(q)] for y, p, d, q in zip(yrs, price, duty, packs)], ILL + ', modelled on HMRC tobacco bulletins')
+    fig = svg_chart('Tax revenue from cigarettes in the UK, 2020 to 2024 (£ billion)', [str(y) for y in yrs], [('Tax revenue', [float(r_) for r_ in taxrev])],
+                    kind='line', ymin=12, ylabel='£ billion', source=ILL, label_fmt=lambda v: '%.2f' % v)
     for i in range(1, 5): assert taxrev[i] > taxrev[i - 1]
-    item(B, 'Price elasticity of demand: calculation', 1650, 'AQA 2019 P1 Q01–Q02 (shape)', 'Tobacco taxes',
-         [t1, t2],
-         ('Using the data in Extract A (Table 1 and Figure 1), calculate the price elasticity of demand for cigarettes between 2020 and 2024. Give your answer to two decimal places.',
+
+    item(B, fig, 'Price elasticity of demand: calculation', 1650, 'AQA 2019 P1 Q01–Q02 (shape)', 'Tobacco taxes',
+         [t1],
+         ('Using the data in Extract A (Table 1), calculate the price elasticity of demand for cigarettes between 2020 and 2024. Give your answer to two decimal places.',
           lib.calc2(fmt(e, 2), '%% change in packs sold = (%s − %s) ÷ %s × 100 = %s%%; %% change in price = (%.2f − %.2f) ÷ %.2f × 100 = %s%%; PED = %s'
                     % (num(packs[4]), num(packs[0]), num(packs[0]), fmt(pct(packs[0], packs[4]), 2), price[4] / 100, price[0] / 100, price[0] / 100, fmt(pct(price[0], price[4]), 2), fmt(e, 4)),
                     'the right answer with wrong rounding or a missing minus sign; OR a correct method with a wrong answer (for example using the tax per pack instead of the price, or the ratio upside down)')),
@@ -95,10 +100,11 @@ def register(B):
     e = safe(pct(meals[2], meals[4]) / pct(inc[2], inc[4]), 2)
     t1 = table('Table 1: Real household disposable income per head, UK, index (2021 = 100) and meals eaten out, 2021 to 2025', ['Year', 'Real income index', 'Meals out per 100 households per week'],
                [[y, fmt(i_ / 10, 1), num(m)] for y, i_, m in zip(yrs, inc, meals)], ILL + ', modelled on ONS and industry data')
-    t2 = table('Figure 1: Supermarket own-brand products as a share of grocery spending, UK, 2021 to 2025 (%)', ['Year', 'Own-brand share (%)', 'Change (percentage points)'],
-               [[y, fmt(o / 10, 1), '' if i == 0 else fmt((o - own[i - 1]) / 10, 1, True)] for i, (y, o) in enumerate(zip(yrs, own))], ILL)
-    item(B, 'Income elasticity of demand', 1700, 'AQA 2023 P1 Q01–Q02 (shape)', 'Spending and the cost of living',
-         [t1, t2],
+    fig = svg_chart('Supermarket own-brand products as a share of grocery spending, UK, 2021 to 2025 (%)', [str(y) for y in yrs], [('Own-brand share', [float(o / 10) for o in own])],
+                    kind='line', ymin=44, ylabel='Per cent of grocery spending', source=ILL, label_fmt=lambda v: '%.1f' % v)
+
+    item(B, fig, 'Income elasticity of demand', 1700, 'AQA 2023 P1 Q01–Q02 (shape)', 'Spending and the cost of living',
+         [t1],
          ('Using the data in Extract A (Table 1), calculate the income elasticity of demand for meals eaten out between 2023 and 2025. Give your answer to two decimal places.',
           lib.calc2(fmt(e, 2), '%% change in meals out = (%s − %s) ÷ %s × 100 = %s%%; %% change in real income = (%s − %s) ÷ %s × 100 = %s%%; YED = %s'
                     % (num(meals[4]), num(meals[2]), num(meals[2]), fmt(pct(meals[2], meals[4]), 2), fmt(inc[4] / 10, 1), fmt(inc[2] / 10, 1), fmt(inc[2] / 10, 1), fmt(pct(inc[2], inc[4]), 2), fmt(e, 4)),
@@ -119,10 +125,13 @@ def register(B):
     x = safe(pct(pet_cars[0], pet_cars[1]) / pct(petrol[0], petrol[1]), 2)
     t1 = table('Table 1: Average UK pump price of unleaded petrol, 2021 to 2024 (pence per litre)', ['Year', 'Price (pence per litre)', 'Change on previous year (%)'],
                [[y, fmt(p / 10, 1), '' if i == 0 else fmt(pct(petrol[i - 1], p), 1, True)] for i, (y, p) in enumerate(zip(yrs, petrol))], ILL + ', modelled on government fuel price data')
-    t2 = table('Figure 1: New car registrations in the UK by fuel type, 2021 to 2024 (thousands)', ['Year', 'Petrol cars', 'Battery electric cars'],
-               [[y, num(a / 10) if (a / 10).denominator == 1 else fmt(a / 10, 0), num(b / 10)] for y, a, b in zip(yrs, pet_cars, evs)], ILL + ', modelled on SMMT data')
-    item(B, 'Cross elasticity of demand', 1720, 'AQA 2019 P1 Q01–Q02 (shape)', 'Petrol prices and the car market',
-         [t1, t2],
+    fig = svg_chart('New car registrations in the UK by fuel type, 2021 to 2024 (thousands)', [str(y) for y in yrs],
+                    [('Petrol cars', [float(a / 10) for a in pet_cars]), ('Battery electric cars', [float(b / 10) for b in evs])],
+                    kind='bar', ylabel='Thousands', source=ILL + ', modelled on SMMT data', label_fmt=lambda v: '%g' % v)
+    assert all((a / 10).denominator == 1 and (b / 10).denominator == 1 for a, b in zip(pet_cars, evs))
+
+    item(B, fig, 'Cross elasticity of demand', 1720, 'AQA 2019 P1 Q01–Q02 (shape)', 'Petrol prices and the car market',
+         [t1],
          ('Using the data in Extract A, calculate the cross elasticity of demand for new petrol cars with respect to the price of petrol between 2021 and 2022. Give your answer to two decimal places.',
           lib.calc2(fmt(x, 2), '%% change in petrol car registrations = (%s − %s) ÷ %s × 100 = %s%%; %% change in petrol price = (%s − %s) ÷ %s × 100 = %s%%; XED = %s'
                     % (num(pet_cars[1] / 10), num(pet_cars[0] / 10), num(pet_cars[0] / 10), fmt(pct(pet_cars[0], pet_cars[1]), 2), fmt(petrol[1] / 10, 1), fmt(petrol[0] / 10, 1), fmt(petrol[0] / 10, 1), fmt(pct(petrol[0], petrol[1]), 2), fmt(x, 4)),
@@ -144,10 +153,13 @@ def register(B):
     s_ = safe(pct(comp[0], comp[3]) / pct(hp[0], hp[3]), 2)
     t1 = table('Table 1: Average price of a new-build home in a region of England, 2019 to 2024 (£ thousand)', ['Year', 'Average price (£ thousand)', 'Change on previous year (%)'],
                [[y, fmt(p / 10, 1), '' if i == 0 else fmt(pct(hp[i - 1], p), 1, True)] for i, (y, p) in enumerate(zip(yrs, hp))], ILL + ', modelled on ONS house price data')
-    t2 = table('Figure 1: New homes completed in the region, 2019 to 2024', ['Year', 'Completions', 'Planning permissions granted'],
-               [[y, num(c * 10), num(pp)] for y, c, pp in zip(yrs, comp, [36100, 33900, 35200, 34800, 30200, 28900])], ILL)
-    item(B, 'Price elasticity of supply: calculation', 1740, 'AQA 2024 P1 Q01–Q02 (shape)', 'Housing supply',
-         [t1, t2],
+    perms = [36100, 33900, 35200, 34800, 30200, 28900]
+    fig = svg_chart('New homes completed and planning permissions granted in the region, 2019 to 2024', [str(y) for y in yrs],
+                    [('Completions', [float(c * 10) for c in comp]), ('Planning permissions granted', [float(x) for x in perms])],
+                    kind='line', ymin=20000, ylabel='Number of homes', source=ILL, label_fmt=lambda v: num(int(v)))
+
+    item(B, fig, 'Price elasticity of supply: calculation', 1740, 'AQA 2024 P1 Q01–Q02 (shape)', 'Housing supply',
+         [t1],
          ('Using the data in Extract A, calculate the price elasticity of supply of new-build homes in the region between 2019 and 2022. Give your answer to two decimal places.',
           lib.calc2(fmt(s_, 2), '%% change in completions = (%s − %s) ÷ %s × 100 = %s%%; %% change in price = (%s − %s) ÷ %s × 100 = %s%%; PES = %s'
                     % (num(comp[3] * 10), num(comp[0] * 10), num(comp[0] * 10), fmt(pct(comp[0], comp[3]), 2), fmt(hp[3] / 10, 1), fmt(hp[0] / 10, 1), fmt(hp[0] / 10, 1), fmt(pct(hp[0], hp[3]), 2), fmt(s_, 4)),
@@ -157,10 +169,11 @@ def register(B):
            'Between 2019 and 2022 the average price rose from £%sk to £%sk (+%s%%) but completions rose only from %s to %s (+%s%%): PES about %s'
            % (fmt(hp[0] / 10, 1), fmt(hp[3] / 10, 1), fmt(pct(hp[0], hp[3]), 1), num(comp[0] * 10), num(comp[3] * 10), fmt(pct(comp[0], comp[3]), 1), fmt(s_, 2)),
            'Prices kept rising in 2021 (+%s%%) and 2022 (+%s%%) yet completions barely changed after 2021, staying close to %s to %s a year' % (fmt(pct(hp[1], hp[2]), 1), fmt(pct(hp[2], hp[3]), 1), num(comp[5] * 10), num(comp[3] * 10)),
-           'Planning permissions fell from 36 100 to 28 900, so the land with permission to build, not price, limits supply: a reason for inelastic supply',
+           'Planning permissions fell from %s to %s' % (num(perms[0]), num(perms[-1])) + ', so the land with permission to build, not price, limits supply: a reason for inelastic supply',
            'Good answers note that 2020 completions fell for reasons other than price (building sites closed in the pandemic) and that building takes time, so supply responds with a lag'],
           'Twins the opening pair of a Paper 1 context (2024 P1 Context 1 also had inelastic housing supply, for students, which this does not copy).'))
 
+    fig = None   # two tables, no figure
     # ---------- 6. A firm vs the market: PED and total revenue ----------
     yrs = ['2023', '2024']
     mk_p, mk_q = [F(340), F(374)], [F(9500), F(9120)]          # market average price of a takeaway coffee (pence) and cups (millions)
@@ -173,7 +186,7 @@ def register(B):
                [[y, '%.2f' % (p / 100), num(q)] for y, p, q in zip(yrs, mk_p, mk_q)], ILL)
     t2 = table('Table 2: BeanCo, a chain of coffee shops, 2023 and 2024', ['Year', 'Price of a cup (£)', 'Cups sold (millions)'],
                [[y, '%.2f' % (p / 100), num(q)] for y, p, q in zip(yrs, ch_p, ch_q)], ILL)
-    item(B, 'PED and total revenue', 1790, 'AQA 2024 P1 Q01–Q02 (shape)', 'The takeaway coffee market',
+    item(B, fig, 'PED and total revenue', 1790, 'AQA 2024 P1 Q01–Q02 (shape)', 'The takeaway coffee market',
          [t1, t2],
          ('Using the data in Extract A (Table 2), calculate the percentage change in BeanCo\'s total revenue from coffee between 2023 and 2024. Give your answer to one decimal place.',
           lib.calc2('%s%% (a fall)' % fmt(d, 1), 'revenue 2023 = £%.2f × %s million = £%s million; 2024 = £%.2f × %s million = £%s million; (%s − %s) ÷ %s × 100 = %s%%'

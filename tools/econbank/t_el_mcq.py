@@ -6,7 +6,7 @@ revenue (Nov 2021 P3 MCQ 20). Unexamined spec points (PED, YED and PES calculati
 percentage price change) borrow the 2023 P3 MCQ 03 calculation shape. Wrong options come from named wrong methods
 (sign flipped, ratio upside down, new value used as the base, adding instead of multiplying), as in the real keys."""
 from fractions import Fraction as F
-from core import pct, fmt, money, num, order_numeric, order_text, svg_plot
+from core import pct, fmt, money, num, order_numeric, order_text, svg_plot, variants_num, variants_text, natural
 
 T = 'Elasticity'
 ST = 'Before each question there are four possible answers: A, B, C and D. Select one answer.'  # not printed; app shows options
@@ -28,16 +28,16 @@ def register(B):
         dp_, dq = pct(p0, p1), pct(q0, q1)
         v = dq / dp_
         assert (v > 0) == (rel == 'substitutes')
-        wrong = [-v, 1 / v, -1 / v]
-        opts, ans = order_numeric(v, wrong, el(2))
+        nb = (F(q1 - q0) / q1) / (F(p1 - p0) / p1)   # new values used as the base
+        V = variants_num(v, [-v, 1 / v, -1 / v, nb, -nb, 1 / nb], el(2))
         pp = lambda x: money(x / 100) if x >= 100 else '%dp' % x
         q = ('When %s changes from %s to %s, weekly sales of %s change from %s to %s.\n\n'
              'Assuming nothing else has changed, the cross elasticity of demand for %s with respect to %s is'
              % (pa, pp(p0), pp(p1), gb, num(q0), num(q1), gb.split(' at ')[0], pshort))
         expl = ('XED = %% change in quantity demanded of %s ÷ %% change in %s = %s%% ÷ %s%% = %s. '
-                'The sign is %s, so the goods are %s. Wrong options: the sign flipped, and the ratio upside down (%% change in price ÷ %% change in quantity).'
+                'The sign is %s, so the goods are %s. Wrong options come from the sign flipped, the ratio upside down (%% change in price ÷ %% change in quantity) or the new values used as the base.'
                 % (gb.split(' at ')[0], pshort, fmt(dq, 2, True), fmt(dp_, 2, True), fmt(v, 2, True), 'positive' if v > 0 else 'negative', rel))
-        B.mcq(T, 'Cross elasticity of demand', q, opts, ans, source='AQA 2023 P3 MCQ 03', rating=1600 + 15 * i, explanation=expl, tpl='el_xed')
+        B.mcqv(T, 'Cross elasticity of demand', q, V, source='AQA 2023 P3 MCQ 03', rating=1600 + 15 * i, explanation=expl, tpl='el_xed')
 
     # ---------- PED calculations: original values as the base ----------
     ped = [
@@ -50,16 +50,15 @@ def register(B):
     for i, (what, p0, p1, q0, q1, unit) in enumerate(ped):
         v = pct(q0, q1) / pct(p0, p1)
         newbase = (F(q1 - q0) / q1) / (F(p1 - p0) / p1)
-        wrong = [1 / v, newbase, -v]
-        opts, ans = order_numeric(v, wrong, el(2))
+        V = variants_num(v, [1 / v, newbase, -v, -1 / v, 1 / newbase, -newbase], el(2))
         q = ('When %s from %s to %s, the number of %s changes from %s to %s.\n\n'
              'Using the original values, the price elasticity of demand is'
              % (what, money(p0 / 100), money(p1 / 100), unit, num(q0), num(q1)))
         expl = ('PED = %% change in quantity demanded ÷ %% change in price = %s%% ÷ %s%% = %s, so demand is price %s. '
-                'Wrong options: the ratio upside down (%s), the new values used as the base (%s), and the sign dropped (%s).'
+                'Common slips: the ratio upside down (%s), the new values used as the base (%s), the sign dropped (%s).'
                 % (fmt(pct(q0, q1), 2, True), fmt(pct(p0, p1), 2, True), fmt(v, 2), 'elastic' if abs(v) > 1 else 'inelastic',
                    fmt(1 / v, 2), fmt(newbase, 2), fmt(-v, 2, True)))
-        B.mcq(T, 'Price elasticity of demand: calculation', q, opts, ans, source='AQA 2023 P3 MCQ 03 (shape)', rating=1580 + 15 * i, explanation=expl, tpl='el_ped')
+        B.mcqv(T, 'Price elasticity of demand: calculation', q, V, source='AQA 2023 P3 MCQ 03 (shape)', rating=1580 + 15 * i, explanation=expl, tpl='el_ped')
 
     # ---------- YED: value and type of good ----------
     yed = [
@@ -76,15 +75,18 @@ def register(B):
         assert abs(v) not in (0, 1)
         wrongkind = {'an inferior good': 'a normal good and a necessity', 'a normal good and a necessity': 'a normal good and a luxury',
                      'a normal good and a luxury': 'a normal good and a necessity'}
-        cands = [(v, fmt(v, 1, True) + ' and ' + kind(v)),
-                 (v, fmt(v, 1, True) + ' and ' + wrongkind[kind(v)]),       # right value, wrong reading of it
-                 (1 / v, fmt(1 / v, 1, True) + ' and ' + kind(1 / v)),     # ratio upside down
-                 (-v, fmt(-v, 1, True) + ' and ' + kind(-v))]             # sign wrong
+        nb = (F(q1 - q0) / q1) / (F(y1 - y0) / y1)
+        lab = lambda x, k=None: fmt(x, 1, True) + ' and ' + (k or kind(x))
+        cands = [(v, lab(v)),
+                 (v, lab(v, wrongkind[kind(v)])),     # right value, wrong reading of it
+                 (1 / v, lab(1 / v)),                  # ratio upside down
+                 (-v, lab(-v)),                        # sign wrong
+                 (-1 / v, lab(-1 / v))]
+        if lab(nb) != lab(v): cands.append((nb, lab(nb)))
+        cands = list({c[1]: c for c in cands}.values())
         corr = cands[0][1]
-        texts = [c[1] for c in cands]
-        assert len(set(texts)) == 4, texts
         vals = {c[1]: (float(c[0]), c[1]) for c in cands}
-        opts = sorted(texts, key=lambda t: vals[t])
+        V = variants_text(corr, [c[1] for c in cands[1:]], key=lambda t: vals[t])
         q = ('Average real disposable income in an area rises from %s to %s a year. Over the same period, and with nothing '
              'else changing, the quantity of %s demanded rises or falls from %s to %s %s.\n\n'
              'Which one of the following gives the income elasticity of demand for %s and correctly describes the good?'
@@ -92,9 +94,9 @@ def register(B):
         q = q.replace('rises or falls', 'rises' if q1 > q0 else 'falls')
         expl = ('YED = %% change in quantity demanded ÷ %% change in income = %s%% ÷ %s%% = %s. So it is %s: negative YED is an inferior good, '
                 'between 0 and +1 a normal good and a necessity (income inelastic), above +1 a normal good and a luxury (income elastic). '
-                'Wrong options: the right value read the wrong way, the ratio upside down, and the sign wrong.'
+                'Wrong options come from the right value read the wrong way, the ratio upside down, and the sign wrong.'
                 % (fmt(pct(q0, q1), 1, True), fmt(pct(y0, y1), 1, True), fmt(v, 1, True), kind(v)))
-        B.mcq(T, 'Income elasticity of demand', q, opts, opts.index(corr), source='AQA 2023 P3 MCQ 03 (shape)', rating=1620 + 15 * i, explanation=expl, tpl='el_yed')
+        B.mcqv(T, 'Income elasticity of demand', q, V, source='AQA 2023 P3 MCQ 03 (shape)', rating=1620 + 15 * i, explanation=expl, tpl='el_yed')
 
     # ---------- PES calculations ----------
     pes = [
@@ -104,13 +106,10 @@ def register(B):
     ]
     for i, (what, p0, p1, q0, q1, unit) in enumerate(pes):
         v = pct(q0, q1) / pct(p0, p1)
-        cands = [(v, ''), (1 / v, ''), ((F(q1 - q0) / q1) / (F(p1 - p0) / p1), ''), (-v, '')]
+        nb = (F(q1 - q0) / q1) / (F(p1 - p0) / p1)
         shown = lambda x: fmt(x, 2, True) + (', price elastic' if abs(x) > 1 else ', price inelastic')
-        texts = [shown(c[0]) for c in cands]
-        if len(set(texts)) < 4: texts[2] = shown(pct(q0, q1) / 100)
-        assert len(set(texts)) == 4, texts
-        corr = texts[0]
-        opts = sorted(texts, key=lambda t: float(t.split(',')[0].replace('−', '-').replace('+', '')))
+        vals = [v, 1 / v, nb, -v, 1 / nb, -1 / v, pct(q0, q1) / 100]
+        V = variants_num(v, vals[1:], shown)
         pshow = lambda x: money(x / 100, 0 if x >= 100000 else 2)
         q = ('When %s rises from %s to %s, the number of %s rises from %s to %s.\n\n'
              'Which one of the following gives the price elasticity of supply and describes supply correctly?'
@@ -118,7 +117,7 @@ def register(B):
         expl = ('PES = %% change in quantity supplied ÷ %% change in price = %s%% ÷ %s%% = %s, so supply is price %s. '
                 'Wrong options: the ratio upside down, the new values used as the base, and a negative sign (supply curves slope upwards, so PES is positive).'
                 % (fmt(pct(q0, q1), 2, True), fmt(pct(p0, p1), 2, True), fmt(v, 2, True), 'elastic' if v > 1 else 'inelastic'))
-        B.mcq(T, 'Price elasticity of supply: calculation', q, opts, opts.index(corr), source='AQA 2023 P3 MCQ 03 (shape)', rating=1610 + 20 * i, explanation=expl, tpl='el_pes')
+        B.mcqv(T, 'Price elasticity of supply: calculation', q, V, source='AQA 2023 P3 MCQ 03 (shape)', rating=1610 + 20 * i, explanation=expl, tpl='el_pes')
 
     # ---------- total revenue from a percentage price change ----------
     trc = [
@@ -130,15 +129,15 @@ def register(B):
         dq = e * dp_
         tr = (1 + dp_ / 100) * (1 + dq / 100) * 100 - 100
         show = lambda x: ('a fall of %s%%' if x < 0 else 'a rise of %s%%') % fmt(abs(x), 1)
-        wrong = [dq, dp_, (dp_ - dq) if dq * dp_ < 0 else dp_ + dq]
+        pool = [dq, dp_, (dp_ - dq) if dq * dp_ < 0 else dp_ + dq, -tr, -dq, -dp_]
         # adding the two changes is the approximation: never offer it, it is too close to the exact answer
-        assert all(abs(w - tr) > 2 for w in wrong), (wrong, tr)
-        opts, ans = order_numeric(tr, wrong, show)
+        pool = [w for w in pool if abs(w - tr) > 2]
+        V = variants_num(tr, pool, show)
         q = stem + '\n\nAssuming nothing else changes, what is the percentage change in the total revenue received?'
         expl = ('Quantity demanded changes by %s × %s%% = %s%%. New revenue = %s × %s = %s of the old revenue, so revenue changes by %s%%. '
-                'Wrong options: the quantity change only, the price change only, and the two changes combined the wrong way.'
+                'Wrong options come from the quantity change only, the price change only, the two changes combined the wrong way, or the direction reversed.'
                 % (fmt(e, 1), fmt(dp_, 0, True), fmt(dq, 1, True), str(float(1 + dp_ / 100)), str(float(1 + dq / 100)), str(float((1 + dp_ / 100) * (1 + dq / 100))), fmt(tr, 1, True)))
-        B.mcq(T, 'PED and total revenue', q, opts, ans, source='AQA 2022 P3 MCQ 08 (shape)', rating=1720 + 25 * i, explanation=expl, tpl='el_tr_pct')
+        B.mcqv(T, 'PED and total revenue', q, V, source='AQA 2022 P3 MCQ 08 (shape)', rating=1720 + 25 * i, explanation=expl, tpl='el_tr_pct')
 
     # ---------- total revenue read from a demand figure (twin AQA 2022 P3 MCQ 08) ----------
     # linear demand P = a - b Q; the two prices sit on one side of the midpoint, so the PED range is clear
@@ -167,8 +166,11 @@ def register(B):
         same = ('elastic' if elastic else 'inelastic', 'rises' if dm > 0 else 'falls')
         wrong = ['Demand is price %s, so total revenue %s by %s' % (other + (money(abs(dm), 0),)),
                  'Demand is price %s, so total revenue %s by %s' % (same + (money(max(lose, gain), 0),)),
-                 'Demand is price %s, so total revenue %s by %s' % (other + (money(lose + gain, 0),))]
-        opts, ans = order_text(corr, wrong)
+                 'Demand is price %s, so total revenue %s by %s' % (other + (money(lose + gain, 0),)),
+                 'Demand is price %s, so total revenue %s by %s' % (same + (money(lose + gain, 0),)),
+                 'Demand is price %s, so total revenue %s by %s' % (other + (money(max(lose, gain), 0),)),
+                 'Demand is price %s, so total revenue %s by %s' % (same + (money(min(lose, gain), 0),))]
+        V = variants_text(corr, [w for w in dict.fromkeys(wrong) if w != corr])
         xmax = a / b
         step = 5 if xmax <= 40 else 10
         diag = svg_plot(xmax=xmax, ymax=a, xticks=sorted({0, int(q0), int(q1), int(xmax)}), yticks=sorted({0, int(p0), int(p1), a}),
@@ -181,7 +183,7 @@ def register(B):
                 'Wrong options: the right change with the wrong elasticity, only one of the two revenue rectangles, and the two rectangles added.'
                 % (p0, q0, unit_k, money(tr0 * mult, 0), p1, q1, unit_k, money(tr1 * mult, 0), money(dm, 0), 'against' if elastic else 'with',
                    'elastic' if elastic else 'inelastic', 'above' if elastic else 'below', mid))
-        B.mcq(T, 'PED and total revenue', q, opts, ans, source='AQA 2022 P3 MCQ 08', rating=1650 + 20 * i, explanation=expl, tpl='el_tr_fig', diagram=diag)
+        B.mcqv(T, 'PED and total revenue', q, V, source='AQA 2022 P3 MCQ 08', rating=1650 + 20 * i, explanation=expl, tpl='el_tr_fig', diagram=diag)
 
     # ---------- PES over two price ranges from a figure (twin AQA 2025 P3 MCQ 13) ----------
     # supply drawn as two straight pieces: flat while there is spare capacity, steep near full capacity (or the reverse)
@@ -204,16 +206,11 @@ def register(B):
             assert k1 == k2 and abs(e1 - 1) > F(1, 5), (good, e1, e2)
             got.append((k1, a_, b_, e1))
         assert (got[0][0], got[1][0]) == want, (good, got)
-        combos = ['Supply is price elastic between £%s and £%s and price elastic between £%s and £%s',
-                  'Supply is price elastic between £%s and £%s and price inelastic between £%s and £%s',
-                  'Supply is price inelastic between £%s and £%s and price elastic between £%s and £%s',
-                  'Supply is price inelastic between £%s and £%s and price inelastic between £%s and £%s']
         args = (rngA[0], rngA[1], rngB[0], rngB[1])
-        texts = [c % args for c in combos]
-        corr = 'Supply is price %s between £%s and £%s and price %s between £%s and £%s' % (want[0], rngA[0], rngA[1], want[1], rngB[0], rngB[1])
-        assert corr in texts
-        opts = texts  # already alphabetical: elastic/elastic, elastic/inelastic, inelastic/elastic, inelastic/inelastic
-        assert opts == sorted(opts)
+        K = ['price elastic', 'price inelastic', 'unit elastic']   # unit elastic: the classic slip for a straight supply line
+        say = lambda k1, k2: 'Supply is %s between £%s and £%s and %s between £%s and £%s' % (k1, rngA[0], rngA[1], k2, rngB[0], rngB[1])
+        corr = say('price ' + want[0], 'price ' + want[1])
+        V = variants_text(corr, [say(k1, k2) for k1 in K for k2 in K if say(k1, k2) != corr])
         xmax = max(x for x, _ in pts) + 10
         ymax = max(y for _, y in pts) + (2 if pts[-1][1] < 30 else 10)
         xt = sorted({0} | {int(v) for g in got for v in (g[1], g[2]) if F(v).denominator == 1})
@@ -225,7 +222,7 @@ def register(B):
         expl = (('Between £%s and £%s, quantity supplied goes from %s to %s ' + uk + ': PES = %s, so %s. Between £%s and £%s it goes from %s to %s ' + uk + ': PES = %s, so %s. '
                 'Quick check for a straight section: extended, a line that would cut the price axis is price elastic and one that would cut the quantity axis is price inelastic (slope alone does not decide it).')
                 % (rngA[0], rngA[1], num(got[0][1]), num(got[0][2]), fmt(got[0][3], 2), got[0][0], rngB[0], rngB[1], num(got[1][1]), num(got[1][2]), fmt(got[1][3], 2), got[1][0]))
-        B.mcq(T, 'Price elasticity of supply: figure', q, opts, opts.index(corr), source='AQA 2025 P3 MCQ 13', rating=1690 + 25 * i, explanation=expl, tpl='el_pes_fig', diagram=diag)
+        B.mcqv(T, 'Price elasticity of supply: figure', q, V, source='AQA 2025 P3 MCQ 13', rating=1690 + 25 * i, explanation=expl, tpl='el_pes_fig', diagram=diag)
 
     # ---------- incidence of a specific tax, read from a figure ----------
     # linear D: P = a - b Q, S: P = c + d Q; tax t shifts S up
@@ -253,9 +250,9 @@ def register(B):
         ped0, pes0 = (1 / b) * p0 / q0, (1 / d) * p0 / q0
         assert (ped0 < pes0) == (share_c > F(1, 2))
         corr = share_c
-        wrong = [1 - share_c, F(1, 2), F(1)]
+        pool = [1 - share_c, F(1, 2), F(1), F(0)] + ([pc] if pc < 1 else [])   # producers' share, a half, all, none, £ read as %
         def show(x): return '%s%%' % fmt(x * 100, 0)
-        opts, ans = order_numeric(corr, wrong, show)
+        V = variants_num(corr, pool, show)
         ps = lambda v: money(v, 2)
         xmax = F(int(q0 * F(9, 5)))
         ymax = min(a, (p1 * F(8, 5)).__ceil__())
@@ -269,10 +266,10 @@ def register(B):
              'What percentage of the tax is paid by consumers?' % (good, ps(t), u1))
         expl = ('Before the tax the price is %s and %s %s are sold; after it consumers pay %s and quantity falls to %s %s. Consumers pay %s − %s = %s of the %s tax, so %s%%; '
                 'producers now receive %s instead of %s, so they bear the other %s. Demand is %s price elastic than supply here, so %s bear more of the tax. '
-                'Tax revenue = %s × %s %s = %s. Wrong options: the producers\' share, an even split, and all of it.'
+                'Tax revenue = %s × %s %s = %s. Wrong options come from the producers\' share, an even split, all or none of it, or the price rise in pounds read as a percentage.'
                 % (ps(p0), num(q0), uq, ps(p1), num(q1), uq, ps(p1), ps(p0), ps(pc), ps(t), fmt(share_c * 100, 0), ps(p1 - t), ps(p0), ps(pp_),
                    'less' if share_c > F(1, 2) else 'more', 'consumers' if share_c > F(1, 2) else 'producers', ps(t), num(q1), uq, money(t * q1 * um, 0)))
-        B.mcq(T, 'Elasticity and the incidence of a tax', q, opts, ans, source='AQA Nov 2021 P3 MCQ 18', rating=1760 + 25 * i, explanation=expl, tpl='el_tax_fig', diagram=diag)
+        B.mcqv(T, 'Elasticity and the incidence of a tax', q, V, source='AQA Nov 2021 P3 MCQ 18', rating=1760 + 25 * i, explanation=expl, tpl='el_tax_fig', diagram=diag)
 
     # ---------- concept items ----------
     C = [
@@ -417,5 +414,4 @@ def register(B):
     # the last one is a calculation: check it
     assert F(115 - 100) == 15 and 20 - 15 == 5
     for sub, q, corr, wrong, expl, src, rating in C:
-        opts, ans = order_text(corr, wrong)
-        B.mcq(T, sub, q, opts, ans, source=src, rating=rating, explanation=expl, tpl='el_concept')
+        B.mcqv(T, sub, q, variants_text(corr, wrong), source=src, rating=rating, explanation=expl, tpl='el_concept')

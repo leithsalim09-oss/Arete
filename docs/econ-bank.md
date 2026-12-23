@@ -18,6 +18,12 @@ Section B essay pairs.
 - Multiple choice: one mark, four options in AQA order (ascending for numbers, alphabetical for words). Every wrong
   option comes from a named wrong method (sign flipped, ratio upside down, new value as the base, one revenue rectangle
   only, the other side's share of a tax) or a neighbouring idea (PED for PES, luxury for necessity).
+- **Keys spread evenly over A to D** in every topic (Leith, 23 Dec 2026). Each multiple choice question is written with a
+  pool of wrong options, each from a named wrong method; `Bank.finalise` picks, for each question, the three that put the
+  key on the least-used letter while the options stay in AQA order. `gen.py` asserts the letters differ by at most one.
+- **A "Figure" is always a real chart** (Leith, 23 Dec 2026): any question whose text says Figure carries a drawn,
+  black-on-white chart (`svg_chart` for data, `svg_plot` for diagrams), with every value labelled so the question can be
+  answered from it. Tables stay as text tables. `gen.py` refuses to build if a Figure has no chart.
 - Ranks B, A and A* only (1550 to 2040). `source` names the real question; "(shape)" means the shape is borrowed for a
   spec point that question did not test. Every extract and data set is labelled Areté illustrative; real facts in essay
   stimuli are named and dated in the item's explanation.
@@ -56,7 +62,7 @@ Spec 4.1.3.2 (PED, YED, XED) and 4.1.3.4 (PES).
 | Calculate and interpret PES; its determinants | 3 two-range supply figures, spare capacity, perishability, housing 01/02, heat pump and housing 9-markers, 15-mark essay | 2025 P3 MCQ 13, 2022 P3 MCQ 14, 2024 P1 Q03 and Q07, 2023 P3 Q32 |
 | Elasticity in use (tax and subsidy incidence, minimum prices, price discrimination, price volatility) | 3 tax figures and 3 tax MCQs, subsidies, the soft drinks levy 9-marker, minimum unit price and buffer stock essays | Nov 2021 P3 MCQ 18, 2019 P1 Q13–Q14 |
 
-By type: 52 multiple choice (1 mark), 6 Extract A pairs (01 2 marks + 02 4 marks), 7 nine-mark parts with a numbered
+By type: 52 multiple choice (1 mark, keys A 13, B 13, C 13, D 13), 6 Extract A pairs (01 2 marks + 02 4 marks), 7 nine-mark parts with a numbered
 Extract B, 4 essay pairs (15 + 25). The 2022 P3 MCQ 08 prices (£30 to £25) and the 2023 P3 MCQ 03 cashew numbers are
 not reused.
 

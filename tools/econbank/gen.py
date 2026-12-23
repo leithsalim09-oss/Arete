@@ -20,6 +20,11 @@ def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
 def main():
     B = Bank()
     for m in MODULES: m.register(B)
+    B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
+    for it in B.items:   # a question that says Figure always has a real chart
+        text = ' '.join([it['q']] + [p['q'] for p in it.get('parts', [])])
+        assert ('Figure' not in text) or it.get('diagram'), it['q'][:80]
+    keys = collections.Counter((it['topic'], 'ABCD'[it['answer']]) for it in B.items if it['type'] == 'mcq')
     old = old_ids(OUT)
     for it in B.items: it['id'] = old.get(text_key(it), it['id'])
     assert len({it['id'] for it in B.items}) == len(B.items)
@@ -31,7 +36,7 @@ def main():
     with open(OUT, 'w') as f:
         f.write('/* Built-in Economics question pack "econ": %d AQA-style questions made by tools/econbank/gen.py. Do not edit by hand. */\n' % len(B.items))
         f.write('(function () { const A = window.A; A.SEEDS = A.SEEDS || {}; A.SEEDS.packs = A.SEEDS.packs || {}; A.SEEDS.packs["econ"] = %s; })();\n' % body)
-    for k in sorted(total): print('%4d  %s' % (total[k], k))
+    for k in sorted(total): print('%4d  %s   keys %s' % (total[k], k, ' '.join('%s%d' % (l, keys[(k, l)]) for l in 'ABCD')))
     for k in sorted(kinds): print('      %-34s %-3s %d' % (k[0], k[1], kinds[k]))
     print('total', len(B.items), 'marks', sum(it.get('marks') or sum(marks(p['scheme']) for p in it['parts']) if it.get('parts') else it.get('marks') or marks(it['scheme']) for it in B.items))
 
