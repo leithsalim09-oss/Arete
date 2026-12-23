@@ -1,0 +1,393 @@
+"""Macroeconomic objectives and policy (spec 4.2.1.1 and 4.2.3.2 to 4.2.3.4).
+
+Real shapes: Nov 2021 P3 MCQ 4, 2022 P3 MCQ 10, 2023 P3 MCQ 12 and 16, 2025 P3 MCQ 5, 16 and 29, and the Paper 2 items on the main
+objective (2022 Q05 to Q08), causes of inflation and deflation (2019 Q13 and Q14), the natural rate (2024 Q11 and Q12),
+conflicts (2023 Q12) and low inflation (2025 Q12). The February mock bank already has the economic inactivity and Turkey inflation
+contexts and the essay on inflation against unemployment."""
+from topic import *
+
+OB, UN, CI, CQ, PC = ('Objectives and conflicts', 'Types and causes of unemployment', 'Causes of inflation', 'Consequences of inflation and deflation', 'The Phillips curve')
+p1 = lambda v: fmt(v, 1) + '%'
+s1p = lambda v: fmt(v, 1, True) + '%'
+XL, YL = 'Real national output', 'Price level'
+def line(a, b, x0, x1): return [(x0, a + b * x0), (x1, a + b * x1)]
+def ad(k, lab, **o): return (line(k, -1, max(8, k - 92), min(88, k - 8)), lab)
+def sr(k, lab): return (line(k, 1, max(8, 8 - k), min(90, 92 - k)), lab)
+def phillips(pts, guides):
+    """SRPC1: y = 10 + 1200/x, SRPC2: y = 30 + 1200/x, LRPC at x = 40"""
+    return sketch([(curve(lambda x: 10 + 1200 / x, 15, 88), 'SRPC₁'), (curve(lambda x: 30 + 1200 / x, 20, 88), 'SRPC₂'), ([(40, 0), (40, 94)], 'LRPC', -10, -6)],
+                  'Unemployment (%)', 'Inflation (%)', 'Phillips curve diagram: two short-run Phillips curves, SRPC2 above SRPC1, and a vertical long-run Phillips curve at the natural rate, with points A, B and C',
+                  guides=guides, pts=pts)
+y6 = [2020, 2021, 2022, 2023, 2024, 2025]
+
+def register(B):
+    T = Topic(B, 'Macroeconomic objectives and policy', 'mo')
+
+    # =============================== OBJECTIVES ===============================
+    T.mc(OB, (1690, 'Nov 2021 P3 Q4 twin with the table of evidence'), 'Nov 2021 P3 MCQ 04', 'The table shows an economy in two years.\n\n' + tab(['Year', 'Jobless (%)', 'Inflation (%)', 'Current account (% of GDP)'], ['2024', '6.1', '2.0', '−1.2'], ['2025', '4.4', '2.1', '−3.5']) + '\n\nWhich trade-off between objectives do the data show?', 'Lower unemployment with a larger current account deficit',
+         ['Lower inflation with a smaller current account deficit', 'Lower inflation with higher unemployment', 'Lower unemployment with much higher inflation', 'Lower unemployment with slower economic growth'],
+         'Unemployment fell by 1.7 percentage points while the current account deficit went from 1.2% to 3.5% of GDP. Higher incomes are spent partly on imports. Inflation hardly changed, and the table says nothing about growth.')
+    T.mc(OB, (1570, 'the four main objectives'), 'Spec 4.2.1.1 (MCQ shape)', 'Which one of the following is usually one of the main macroeconomic objectives of a government?', 'A stable price level', ['A high exchange rate', 'A rise in the national debt', 'Equal incomes for everyone', 'No imports from other countries'],
+         'The four main objectives are growth, price stability, low unemployment and a stable current account. Governments may also aim to balance the budget and to share income fairly, but no government aims for equal incomes or for no imports.')
+    T.mc(OB, (1640, 'why growth may worsen the current account'), 'AQA 2023 P2 Q12 (MCQ shape)', 'Why may fast growth in consumer spending conflict with the objective of a stable current account?', 'Some of the extra spending goes on imports', ['Exports always rise when spending rises', 'Higher spending lowers the price level', 'The government\'s budget balance is part of the current account', 'Unemployment always rises when spending rises'],
+         'When incomes rise people buy more from abroad as well as at home. Firms may also sell to home customers what they would have exported. Growth led by exports or by productivity does not cause this conflict.')
+    T.mc(OB, (1650, 'growth and environment'), 'AQA 2023 P2 Q14 (MCQ shape)', 'Which pair of objectives is most likely to conflict when a government lowers fuel taxes to raise consumer spending?', 'Faster growth and protecting the environment', ['Faster growth and lower unemployment', 'Lower unemployment and higher exports', 'Lower inflation and lower fuel prices', 'Protecting the environment and a balanced budget'],
+         'Lower fuel prices leave people with more to spend, but they drive more and burn more fuel. Growth and unemployment usually improve together. The tax cut also makes the budget worse, but environmental aims and a balanced budget would both gain from keeping the tax.')
+    T.mc(OB, (1670, 'priorities change with conditions'), 'AQA 2022 P2 Q08 (MCQ shape)', 'In 2020 governments in many countries stopped worrying about their budget deficits. In 2022 their main concern became inflation. What does this show?', 'The priority given to each objective depends on economic conditions', ['Budget deficits do not matter', 'Inflation is always the most important objective', 'Governments can achieve all their objectives at once', 'Objectives are set by international law'],
+         'In a deep slump jobs and incomes come first, even at the cost of borrowing. When prices rise at 10% a year, inflation becomes the main problem. Elections and events change priorities as well. This is why the word "always" in an essay title should be questioned.')
+    T.mc(OB, (1660, 'policy that eases conflict'), 'AQA 2023 P2 Q12 (MCQ shape)', 'Which policy is most likely to help a government reduce both unemployment and inflation in the long run?', 'Better training for people without skills', ['A large increase in spending on benefits', 'A rise in interest rates', 'A rise in VAT', 'A tariff on food imports'],
+         'Training lowers structural unemployment and removes shortages of skills that push up pay. LRAS moves right, so output can rise without extra pressure on prices. Higher interest rates and VAT cut demand or raise prices, and a tariff raises the price of food.')
+    T.num(OB, (1680, 'difference of two means: 2022 P2 Q5, in percentage points'), 'AQA 2022 P2 Q05 (MCQ shape)', 'Unemployment in Country A was 4.2%, 5.1% and 5.4% in three years. In Country B it was 7.8%, 9.0% and 9.6%.\n\nTo one decimal place, what is the difference between the two countries\' mean unemployment rates?', F(39, 10), [F(36, 10), F(42, 10), F(117, 10), F(88, 10), F(18, 10)], lambda v: fmt(v, 1) + ' percentage points',
+          'Means: A (4.2 + 5.1 + 5.4) ÷ 3 = 4.9% and B (7.8 + 9.0 + 9.6) ÷ 3 = 8.8%. The difference is 3.9. The difference between two percentages is measured in percentage points. In percentage terms B\'s rate is about 80% higher than A\'s.')
+    T.mc(OB, (1700, 'which policy mix fits two problems'), 'AQA 2023 P2 Q12 (MCQ shape)', 'A country has 9% unemployment, inflation of 1% and a large current account deficit. Which combination of policies fits all three problems best?', 'A lower exchange rate and spending on infrastructure', ['A higher exchange rate and lower taxes', 'Higher interest rates and a higher exchange rate', 'Higher interest rates and lower government spending', 'Tariffs on machinery and higher income tax'],
+         'With much spare capacity and low inflation there is room to raise demand. A lower exchange rate raises exports and discourages imports, and infrastructure adds jobs now and capacity later. Cutting demand would lower imports but raise unemployment further.')
+    T.mc(OB, (1910, 'ranks outcomes using a stated loss rule: a decision tool that no paper sets, but it is the logic behind "main objective" essays'), 'AQA 2022 P2 Q08 (MCQ shape)', 'A government judges its economy by adding the unemployment rate to twice the distance of inflation from 2%. A lower total is better. The table shows the expected results of four policies.\n\n' + tab(['Policy', 'J', 'K', 'L', 'M'], ['Jobless (%)', '4.0', '5.0', '6.5', '8.0'], ['Inflation (%)', '5.0', '3.5', '2.5', '1.0']) + '\n\nWhich policy will it choose?', 'Policy L', ['Policy J', 'Policy K', 'Policy M'],
+         'J: 4.0 + 2 × 3.0 = 10.0. K: 5.0 + 2 × 1.5 = 8.0. L: 6.5 + 2 × 0.5 = 7.5. M: 8.0 + 2 × 1.0 = 10.0, because inflation below 2% also counts as a miss. L is the lowest. A government that cared only about jobs would choose J, so the choice depends on the weight given to each objective.')
+
+    # =============================== UNEMPLOYMENT ===============================
+    T.mc(UN, (1600, '2025 P3 Q5 twin'), 'AQA 2025 P3 MCQ 05', 'A government closes the website that lists all the vacancies in the country. Which type of unemployment is most likely to rise?', 'Frictional', ['Cyclical', 'Real wage', 'Seasonal', 'Structural'],
+         'Frictional unemployment is the time that people spend between jobs. With less information they take longer to find a vacancy. Their skills (structural), the level of demand (cyclical) and the level of pay (real wage) have not changed.')
+    T.mc(UN, (1610, 'structural unemployment by example'), 'AQA 2024 P2 Q11 (MCQ shape)', 'Typists lose their jobs because office workers now use software that turns speech into text. They have no other skills that employers want. This is an example of', 'structural unemployment', ['cyclical unemployment', 'frictional unemployment', 'real wage unemployment', 'seasonal unemployment'],
+         'The structure of the economy has changed and their skills are no longer needed. A rise in aggregate demand would not bring back typing jobs. Retraining, or time, is needed. It can last for many years and is often concentrated in certain places or age groups.')
+    T.mc(UN, (1590, 'cyclical unemployment by cause'), 'AQA 2023 P2 Q07 (MCQ shape)', 'What is the main cause of cyclical unemployment?', 'A lack of aggregate demand', ['A lack of information about jobs', 'A mismatch between skills and vacancies', 'Changes in the weather during the year', 'Wages held above the market level'],
+         'When spending falls, firms sell less and need fewer workers, since the demand for labour is derived from the demand for output. It is also called demand-deficient unemployment. It rises in a recession and falls in a recovery.')
+    f = sketch([([(10, 14), (88, 92)], 'S'), ([(8, 92), (90, 10)], 'D')], 'Quantity of labour', 'Real wage', 'Labour market: demand and supply cross at W1; at a higher real wage W2 firms want 28 million workers and 68 million people want to work',
+               guides=[(48, 52, '48', 'W₁'), (28, 72, '28', 'W₂'), (68, 72, '68', '')])
+    T.num(UN, (1720, 'real wage unemployment from a diagram: listed as untested; the excess supply, not the fall in jobs'), 'Spec 4.2.3.2 (MCQ shape)', 'Figure 1 shows the market for labour in a country. The numbers on the horizontal axis are in millions. Trade unions raise the real wage from W₁ to W₂.\n\nHow much real wage unemployment is there at W₂?', 40, [20, 48, 68, 28], lambda v: '%s million' % num(v),
+          'At W₂ 68 million people want to work but firms want only 28 million, so 40 million are without work. Employment has fallen by 20 million (from 48 to 28), and another 20 million have joined the labour force because of the higher wage. If the wage could fall back to W₁, the unemployment would disappear.', f)
+    T.mc(UN, (1640, 'voluntary or involuntary, listed as untested'), 'Spec 4.2.3.2 (MCQ shape)', 'Which person is involuntarily unemployed?', 'A cook who would work at the going wage but cannot find a job', ['A chef who turned down three jobs at the going wage', 'A student who is not looking for work', 'A waiter who left to travel for six months', 'A woman who has retired early'],
+         'Involuntary unemployment means wanting a job at the current wage and not finding one. Someone who refuses jobs at the going wage is voluntarily unemployed. The student, the traveller and the retired person are not in the labour force at all.')
+    T.mc(UN, (1670, 'natural rate and its parts: cyclical is excluded (2024 P2 Q11 error)'), 'AQA 2024 P2 Q11 (MCQ shape)', 'Which change would raise the natural rate of unemployment?', 'New technology that makes many workers\' skills out of date', ['A fall in consumer confidence', 'A fall in exports during a world recession', 'A rise in Bank Rate for one year', 'A temporary cut in government spending'],
+         'The natural rate is what remains when the labour market is in balance: structural and frictional unemployment. Changes in demand move unemployment away from the natural rate for a time. Examiners in 2024 said that many answers wrongly included cyclical unemployment.')
+    T.mc(UN, (1650, 'consequence of long-term unemployment: hysteresis'), 'AQA 2024 P2 Q12 (MCQ shape)', 'Unemployment stays high for years after a recession has ended. Which one of the following best explains this?', 'People out of work for a long time lose skills and confidence', ['Aggregate demand has returned to its old level', 'Employers prefer workers who have had a long rest', 'Interest rates are lower than before the recession', 'The labour force has become smaller'],
+         'Cyclical unemployment can turn into structural unemployment. Skills go out of date and employers are wary of long gaps, so the natural rate rises. This effect, hysteresis, is a reason for acting quickly in a recession.')
+    T.num(UN, (1680, 'cost of unemployment to the budget: two effects added'), 'AQA 2024 P2 Q12 (MCQ shape)', 'A worker who earned £28 000 a year and paid £5 600 of it in taxes loses their job. They now receive £6 200 a year in benefits and pay no tax.\n\nBy how much does the government\'s yearly budget balance worsen?', 11800, [6200, 5600, 600, 34200, 21800], lambda v: '£' + num(v),
+          'The government loses £5 600 in tax and pays out £6 200 in benefits: £11 800 in all. The country also loses the £28 000 of output, or more, that the worker would have produced. Many answers mention only the benefits.')
+    T.num(UN, (1930, 'flows into and out of unemployment to a new rate with a changing labour force: a stock and flow problem beyond Nov 2021 P3 Q17'), 'Nov 2021 P3 MCQ 17 (shape)', 'A country has 30.0 million people in work and 2.0 million unemployed. During a year 1.8 million workers lose their jobs, 2.1 million unemployed people find jobs, 0.3 million unemployed people give up looking, and 0.5 million young people leave school and look for work without success.\n\nTo one decimal place, what is the unemployment rate at the end of the year?', F(19) / F(322) * 100, [F(19, 303) * 100, F(19, 320) * 100, F(22, 325) * 100, F(20, 320) * 100, F(14, 317) * 100], p1,
+          'Unemployed: 2.0 + 1.8 − 2.1 − 0.3 + 0.5 = 1.9 million. In work: 30.0 − 1.8 + 2.1 = 30.3 million. The labour force is 32.2 million, so the rate is 1.9 ÷ 32.2 × 100 = 5.9%. Dividing by those in work gives 6.3%. The number unemployed looks steady, but millions of people have passed through.')
+
+    # =============================== CAUSES OF INFLATION ===============================
+    f = sketch([ad(100, 'AD'), sr(0, 'SRAS₁'), sr(24, 'SRAS₂')], XL, YL, 'AD/AS diagram: SRAS shifts left from SRAS1 to SRAS2 along AD; the price level rises and real output falls', guides=[(50, 50, 'Y₁', 'P₁'), (38, 62, 'Y₂', 'P₂')])
+    T.mc(CI, (1600, 'cost-push recognised from a diagram'), 'AQA 2023 P3 MCQ 12 (shape)', 'Figure 1 shows a change in an economy.\n\nWhat type of inflation does it show, and what could cause it?', 'Cost-push inflation, caused by a rise in the price of imported energy', ['Cost-push inflation, caused by a cut in income tax', 'Demand-pull inflation, caused by a rise in exports', 'Demand-pull inflation, caused by a rise in wages', 'Demand-pull inflation, caused by higher consumer confidence'],
+         'SRAS has shifted left: at every price level firms are willing to supply less, because their costs have risen. Prices go up and output goes down. Demand-pull inflation comes from a rightward shift in AD, and then output rises.', f)
+    T.mc(CI, (1590, 'demand-pull cause'), 'AQA 2019 P2 Q13 (MCQ shape)', 'Which change is most likely to cause demand-pull inflation in an economy that is close to full employment?', 'A large cut in income tax', ['A fall in the exchange rate that raises the cost of materials', 'A poor harvest', 'A rise in the price of oil', 'A rise in employers\' national insurance contributions'],
+         'With more to spend, households try to buy more than firms can produce, so prices are bid up. The other changes raise costs. A fall in the exchange rate can do both, but dearer materials are a cost-push effect.')
+    T.mc(CI, (1670, 'commodity prices, listed as untested'), 'Spec 4.2.3.3 (MCQ shape)', 'China\'s economy grows quickly for several years. How might this raise inflation in the UK?', 'By raising the world price of oil, metals and food', ['By increasing the number of Chinese goods for sale', 'By lowering wages in Chinese factories', 'By raising the exchange rate of the pound', 'By reducing the demand for British exports'],
+         'A large economy that grows fast needs more energy and materials, so world prices rise and with them costs in every country that imports them. It also buys more British exports. More Chinese goods or lower wages there would tend to reduce prices in the UK.')
+    T.mc(CI, (1680, '2023 P3 Q16 idea: expectations'), 'AQA 2023 P3 MCQ 16 (shape)', 'Workers and firms come to expect inflation of 8% next year. Why might this cause inflation of about 8%, even if nothing else changes?', 'Workers ask for higher pay and firms put up prices in advance', ['Households save more and spend less', 'The central bank is bound by law to meet expectations', 'The money supply always falls when prices are expected to rise', 'Workers accept lower pay to keep their jobs'],
+         'If people think prices will rise by 8%, workers want at least 8% more pay, and firms raise prices to cover it. Expectations can therefore come true. This is why central banks try hard to convince people that they will meet their target.')
+    T.num(CI, (1700, '2022 P3 Q10 skill (19% right): quantity theory with index numbers'), 'AQA 2022 P3 MCQ 10', 'The money supply (M) has an index of 120, its velocity of circulation (V) is 95 and the volume of output (Q) is 104. All were 100 in the base year.\n\nUsing MV = PQ, what is the index of the price level (P), to one decimal place?', F(120 * 95, 104), [F(111), F(1140, 10), F(1186, 10), F(1314, 10), F(1192, 10)], lambda v: fmt(v, 1),
+          'As index numbers: P = 120 × 95 ÷ 104 = 109.6. Adding and subtracting the changes (+20 − 5 − 4) gives 111.0. In 2022 only 19% got the real question right, mainly because they subtracted when they should have divided.')
+    T.mc(CI, (1690, 'quantity theory assumptions'), 'AQA 2022 P3 MCQ 10 (shape)', 'Monetarists say that a faster growth of the money supply causes inflation in the long run. Which assumption does this depend on?', 'The velocity of circulation is stable', ['Aggregate demand never changes', 'Costs of production are fixed', 'Prices rise at the same rate in all countries', 'The exchange rate is fixed'],
+         'In MV = PQ a rise in M must raise P if V is stable and Q is set by the economy\'s capacity. If V falls when money is created, as it did after 2009, prices need not rise. Critics also argue that the money supply may respond to prices, and not the other way round.')
+    T.mc(CI, (1640, 'wage-price spiral'), 'AQA 2019 P2 Q13 (MCQ shape)', 'Which sequence describes a wage-price spiral?', 'Higher prices, higher wage claims, higher costs, higher prices', ['Higher prices, lower spending, lower output, lower prices', 'Higher taxes, lower profits, lower investment, higher prices', 'Higher wages, higher productivity, lower costs, lower prices', 'Lower wages, lower spending, lower prices, lower wages'],
+         'When prices rise workers ask for more to protect their real pay. Firms pass on the higher cost, prices rise again, and the process repeats. It is more likely when unemployment is low and people expect inflation. If productivity grows as fast as wages, unit costs do not rise.')
+    T.num(CI, (1660, 'contribution of energy to inflation through its weight'), 'AQA 2022 P3 MCQ 04 (shape)', 'Energy has a weight of 7% in a consumer price index. Its price rises by 40% in a year, and the prices of all other goods and services rise by 2%.\n\nTo one decimal place, what is the overall rate of inflation?', F(7 * 40 + 93 * 2, 100), [F(28, 10), F(48, 10), 21, F(42), F(30, 10)], p1,
+          '0.07 × 40 + 0.93 × 2 = 2.8 + 1.86 = 4.7%. Energy alone adds 2.8 percentage points. Adding the full 2% to 2.8 gives 4.8%, but the other goods make up only 93% of the index. When energy stops rising, its contribution falls to zero.')
+    T.mc(CI, (1920, 'two shocks with a policy reaction: the source of inflation has to be inferred from output, unemployment and profit data'), 'AQA 2023 P3 MCQ 12 (shape)', 'In one year inflation in a country rises from 2% to 6%. Real GDP grows by 4%, unemployment falls from 6% to 4%, import prices do not change, and wages rise by 5% after rising by 2% the year before. What is the most likely origin of the inflation?', 'A rise in aggregate demand, with higher wages as a result of it', ['A fall in productivity that raised unemployment', 'A rise in import costs, with higher wages as a result of it', 'A rise in trade union power that shifted SRAS left and cut output', 'A rise in the natural rate of unemployment'],
+         'Output rose and unemployment fell, so AD must have grown: a cost shock would have lowered output. Import prices did not change. Wages went up because workers became scarce, so the higher labour cost is a consequence of demand and not the first cause. Without looking at output, the two are easily confused.')
+
+    # =============================== CONSEQUENCES ===============================
+    T.mc(CQ, (1610, '2025 P3 Q29 twin'), 'AQA 2025 P3 MCQ 29', 'Who is most likely to gain from a period of high inflation that nobody expected?', 'A family with a large mortgage at a fixed rate', ['A bank that has lent money at a fixed rate', 'A pensioner with a fixed yearly income', 'A saver with cash at home', 'A worker whose pay is fixed for three years'],
+         'The debt is fixed in pounds, and each pound is now worth less, so the real value of what the family owes falls. As wages rise the payments become easier. The gain is a loss to lenders and savers. Anyone with a fixed money income loses.')
+    T.mc(CQ, (1650, 'disinflation against deflation, listed as untested'), 'Spec 4.2.3.3 (MCQ shape)', 'A country\'s price index was 100, 106, 110, 112 and 111 in five years running. Which sequence describes what happened after the first year?', 'Inflation, disinflation, disinflation, deflation', ['Inflation, deflation, deflation, deflation', 'Inflation, disinflation, deflation, deflation', 'Inflation, inflation, inflation, disinflation', 'Inflation, inflation, disinflation, disinflation'],
+         'Prices rose by 6.0%, 3.8% and 1.8%, and then fell by 0.9%. While the rate is falling but still above zero, that is disinflation: prices go on rising, more slowly. Deflation is a fall in the price level, which happened only in the last year.')
+    T.mc(CQ, (1660, 'why deflation can be harmful'), 'AQA 2019 P2 Q14 (MCQ shape)', 'Why might falling prices reduce consumer spending?', 'People wait to buy because goods will be cheaper later', ['Falling prices reduce the real value of savings', 'People have less money because prices are lower', 'The real value of debts becomes smaller', 'The real wage falls when prices fall and pay does not'],
+         'If a new car will be cheaper next year, some will wait. The real burden of debts also grows, so borrowers cut back. Lower spending leads to lower output and to further falls in prices. Real wages and the real value of savings rise when prices fall.')
+    T.mc(CQ, (1680, 'benign against malign deflation'), 'AQA 2019 P2 Q14 (MCQ shape)', 'In which situation is a fall in the price level most likely to be good for an economy?', 'New technology has lowered firms\' costs', ['Banks have stopped lending', 'Consumers have lost confidence in the economy', 'The government has cut its spending sharply', 'Unemployment has doubled in a year'],
+         'When productivity rises, SRAS and LRAS shift right: prices fall while output and real incomes rise. When prices fall because demand has collapsed, output and jobs fall too. The effect of deflation depends on its cause.')
+    T.mc(CQ, (1630, 'competitiveness'), 'AQA 2022 P2 Q08 (MCQ shape)', 'A country has higher inflation than its trading partners, and its exchange rate is fixed. What is the most likely effect?', 'Its exports become less competitive', ['Its currency falls to make up the difference', 'Its imports become less attractive to buyers at home', 'Its real interest rates rise', 'Its trade balance improves'],
+         'Its goods become dearer compared with those of other countries, so it sells less abroad and buys more from abroad. With a floating rate the currency would tend to fall and offset part of this. The effect depends on inflation compared with rivals, not on the rate alone.')
+    T.mc(CQ, (1640, 'menu, shoe-leather and uncertainty'), 'AQA 2025 P2 Q12 (MCQ shape)', 'Why may high and variable inflation reduce investment by firms?', 'It is harder to forecast costs and revenue', ['Firms no longer need to print new price lists', 'It lowers the prices that firms can charge', 'It raises the real value of firms\' cash', 'It reduces the money value of firms\' profits'],
+         'A factory pays for itself over many years. If nobody knows what wages, materials and prices will be, the risk is greater and firms wait. Low, stable inflation makes planning easier, which is one reason for having a target.')
+    T.num(CQ, (1690, 'real value of savings after several years: compounding'), 'AQA 2024 P1 Q01 (MCQ shape)', 'A person keeps £10 000 in cash for two years. Inflation is 5% in each year.\n\nTo the nearest £10, what is the cash worth at the end, in the prices of the first day?', F(10000) / F(105, 100) ** 2, [9000, 9025, 11025, 9520, 9500], lambda v: '£' + num(int(round(float(v) / 10) * 10)),
+          'The price level is 1.05 × 1.05 = 1.1025 times as high, so the cash buys 10 000 ÷ 1.1025 = £9 070 worth of goods at the old prices. Taking 10% off gives £9 000. Multiplying by 0.95 twice (about £9 020) is also wrong, because a 5% rise in prices cuts what a pound buys by 4.8%.')
+    T.mc(CQ, (1660, 'fiscal drag and inflation'), 'AQA 2022 P2 Q08 (MCQ shape)', 'Inflation is 8% and wages rise by 8%. Tax thresholds do not change. What happens to workers\' real income after tax?', 'It falls, because more of their pay is taxed', ['It does not change, because wages have kept up with prices', 'It falls, because their pay has fallen', 'It rises, because their pay has gone up by 8%', 'It rises, because the tax rate has fallen'],
+         'Before tax real pay is unchanged. But the tax-free amount buys less than before and more of the pay lies above it, or in a higher band, so the average rate of tax rises. The government gains from inflation without announcing a tax increase.')
+    T.num(CQ, (1940, 'real cost of a loan with inflation different from what was expected; compares expected and actual real rates and turns them into pounds'), 'AQA 2025 P3 MCQ 29 (shape)', 'A bank lends £200 000 for one year at 7% interest, expecting inflation of 3%. Inflation turns out to be 9%.\n\nTo the nearest £100, what is the real value of the repayment, at the prices of the day the money was lent, compared with what the bank had expected?', F(214000) / F(109, 100) - F(214000) / F(103, 100), [-12000, -3700, 7800], lambda v: ('£%s less' if v < 0 else '£%s more') % num(int(round(abs(float(v)) / 100) * 100)),
+          'The bank is paid £214 000. At 3% inflation this would have been worth 214 000 ÷ 1.03 = £207 800. At 9% it is worth 214 000 ÷ 1.09 = £196 300, less than was lent. The difference is about £11 400. Unexpected inflation moves wealth from lenders to borrowers. Taking 6% of £200 000 gives £12 000, which is only roughly right.')
+
+    # =============================== PHILLIPS ===============================
+    gd = [(40, 40, 'U₁', 'I₁'), (24, 60, 'U₂', 'I₂')]
+    f = phillips([(40, 40, 'A', 7, -6), (24, 60, 'B', 7, -6), (40, 60, 'C', 7, -6)], gd)
+    T.mc(PC, (1700, '2023 P3 Q16 twin: 32% right'), 'AQA 2023 P3 MCQ 16', 'Figure 1 shows short-run and long-run Phillips curves.\n\nWhat could cause the economy to move from point B to point C?', 'People come to expect higher inflation', ['A fall in the natural rate of unemployment', 'A further rise in aggregate demand', 'People come to expect lower inflation', 'The government cuts taxes'],
+         'At B inflation is higher than people had expected, so real wages are lower than workers bargained for. When they realise this they ask for more pay. The short-run curve shifts up to SRPC₂ and unemployment goes back to its natural rate, now with higher inflation. Only 32% got the 2023 question right.', f)
+    T.mc(PC, (1660, 'movement along SRPC'), 'AQA 2023 P3 MCQ 16 (shape)', 'Figure 1 shows short-run and long-run Phillips curves. The economy starts at point A.\n\nWhat could cause a move from A to B?', 'A cut in interest rates that raises aggregate demand', ['A fall in expected inflation', 'A new training scheme that lowers the natural rate', 'A rise in the price of imported oil', 'A rise in the natural rate of unemployment'],
+         'Higher demand raises output and employment along the short-run curve, and wages and prices rise faster. An oil shock or a change in expectations would shift the whole short-run curve, and training would move the long-run curve to the left.', f)
+    T.mc(PC, (1640, 'meaning of a vertical LRPC'), 'AQA 2023 P2 Q12 (MCQ shape)', 'What does a vertical long-run Phillips curve suggest about policy?', 'Raising demand cannot keep unemployment below its natural rate', ['Inflation is always zero in the long run', 'Lower inflation always means higher unemployment in the long run', 'The government can choose any combination of inflation and unemployment', 'Unemployment is always zero in the long run'],
+         'In the long run there is no trade-off: unemployment returns to the natural rate whatever the rate of inflation. Demand policy can set inflation, but only supply-side policy can lower the natural rate. This is why monetarists see price stability as costless in the long run.')
+    T.mc(PC, (1650, 'why SRPC slopes down'), 'AQA 2022 P2 Q06 (MCQ shape)', 'Why does the short-run Phillips curve slope downwards?', 'When unemployment is low, firms must pay more to find workers', ['When inflation is high, workers prefer to be unemployed', 'When unemployment is high, firms must raise their prices', 'When unemployment is low, demand for goods is weak', 'When wages rise, more people leave the labour force'],
+         'A tight labour market pushes up wages, costs and prices. When many people are looking for work, there is little pressure on pay. The curve shows a relationship in the short run while expected inflation stays the same.')
+    T.mc(PC, (1690, 'shift from supply shock: stagflation'), 'AQA 2022 P2 Q06 (MCQ shape)', 'In one year a country\'s unemployment rises from 5% to 8%, and its inflation rises from 3% to 10%. How is this shown on a Phillips curve diagram?', 'A shift of the short-run curve to the right', ['A movement down along the short-run curve', 'A movement up along the short-run curve', 'A shift of the long-run curve to the left', 'A shift of the short-run curve to the left'],
+         'Both got worse, so the economy cannot have moved along one downward-sloping curve. The short-run trade-off itself is worse, for example after a rise in energy prices or in expected inflation. This happened in many countries in the 1970s and is called stagflation.')
+    T.num(PC, (1680, 'reading a trade-off with numbers'), 'AQA 2022 P2 Q06 (MCQ shape)', 'On a country\'s short-run Phillips curve, each fall of 1 percentage point in unemployment raises inflation by 1.5 percentage points. Unemployment is 7% and inflation 2%. The government does not want inflation above 5%.\n\nWhat is the lowest rate of unemployment that it can reach in the short run?', 5, [2, 4, F(55, 10), 3, F(65, 10)], p1,
+          'Inflation can rise by 5 − 2 = 3 percentage points. At 1.5 for each point of unemployment, that allows 3 ÷ 1.5 = 2 points: 7 − 2 = 5.0%. In the long run, if the natural rate is 7%, unemployment will go back there as people come to expect higher inflation.')
+    T.mc(PC, (1650, 'credible policy and expectations'), 'AQA 2023 P2 Q12 (MCQ shape)', 'A central bank has always met its inflation target. How does this make it easier to reduce inflation after a shock?', 'People expect inflation to fall, so wage claims stay low', ['It can raise the inflation target without anyone noticing', 'It does not need to change its interest rate at all', 'The long-run Phillips curve becomes flatter', 'The natural rate of unemployment rises'],
+         'If workers and firms trust the bank, the short-run curve shifts back down quickly and less unemployment is needed to bring inflation down. If nobody believes the target, the bank has to prove itself with a long period of high interest rates.')
+    T.mc(PC, (1700, 'shift of LRPC'), 'AQA 2022 P3 MCQ 18 (shape)', 'Which policy would shift the long-run Phillips curve to the left?', 'Retraining people whose industries have closed', ['A cut in Bank Rate', 'A higher target for inflation', 'An increase in public sector pay', 'Lower expected inflation'],
+         'The long-run curve stands at the natural rate of unemployment. To move it, structural or frictional unemployment has to fall. Expected inflation shifts the short-run curve. Demand-side policies cause movements along the short-run curve.')
+    T.num(PC, (1950, 'expectations-augmented curve in numbers over three periods: goes well beyond 2023 P3 Q16, which only 32% got right in its simplest form'), 'AQA 2023 P3 MCQ 16 (shape)', 'The natural rate of unemployment is 6%. Inflation each year equals last year\'s inflation, plus 1 percentage point for each point by which unemployment is below 6%. Last year inflation was 2% and unemployment was 6%. The government keeps unemployment at 4% for three years and then lets it return to 6%.\n\nWhat is inflation in the year after unemployment has returned to 6%?', 8, [2, 4, 6, 10, 0], lambda v: num(v) + '%',
+          'Each year at 4% unemployment adds 6 − 4 = 2 points: inflation is 4%, 6% and 8%. When unemployment goes back to 6% nothing is added or taken away, so inflation stays at 8%. To bring it down again the government would need unemployment above 6%. The extra jobs were temporary, but the inflation remains.')
+
+    # =============================== EXTRACT A PAIRS ===============================
+    f = chart('Inflation and unemployment in one country, 2016 to 2025 (%)', list(range(2016, 2026)), [('Inflation', [F(x, 10) for x in (12, 15, 19, 26, 33, 41, 28, 19, 14, 13)]), ('Unemployment', [F(x, 10) for x in (81, 76, 69, 60, 51, 44, 53, 64, 72, 75)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 5), (1, 5)])
+    T.pair(PC, (1710, '01 a change in percentage points against per cent, with a sign; 02 the 2022 P2 Q6 task: no credit for arguing against'), 'AQA 2022 P2 Q05–Q06', 'You cannot have both',
+           [table('Table 1: The same country', ['Year', 'Growth (%)', 'Pay growth (%)', 'Vacancies (000)'], [['2016', '0.9', '1.8', 310], ['2021', '3.8', '5.6', 940], ['2025', '1.0', '2.0', 350]])], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the rate of unemployment between 2016 and 2021. Give your answer to one decimal place.',
+           calc2(chg(81, 44), '(4.4 − 8.1) ÷ 8.1 × 100 = %s%%' % fmt(pct(F(81), F(44)), 2, True), 'the right method with a slip in rounding or no minus sign; 3.7 percentage points earns 1 mark'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that there may be a trade-off between unemployment and inflation.',
+           ['A trade-off means that one objective can be improved only at the cost of the other, as on a short-run Phillips curve',
+            'Figure 1: from 2016 to 2021 unemployment fell from 8.1% to 4.4% while inflation rose from 1.2% to 4.1%',
+            'From 2021 to 2025 the opposite happened: unemployment rose to 7.5% and inflation fell to 1.3%',
+            'Table 1 suggests why: with 940 000 vacancies in 2021 pay rose by 5.6%, against 1.8% in 2016',
+            'Higher pay raises costs and spending, which raises prices',
+            'Good answers use both directions of change and explain the link. Arguments against the claim earn nothing here'])
+    f = chart('World price of oil and inflation in one oil-importing country, 2020 to 2025', y6, [('Oil (US$ a barrel)', [F(x) for x in (42, 71, 101, 82, 80, 69)]), ('Inflation (%)', [F(x, 10) for x in (9, 26, 91, 73, 25, 34)])], 'US$ a barrel or %', ymin=0, fmt_=lambda v: ('%.1f' % v).replace('.0', '') if v >= 40 else '%.1f' % v, show=[(0, 2), (1, 2)])
+    T.pair(CI, (1720, '01 % change; 02 commodity prices and inflation (untested spec point) with a lag to notice'), 'Spec 4.2.3.3 with 2022 P2 Q05–Q06', 'From the oil field to the bakery',
+           [table('Table 1: The same country', ['Year', 'Import costs', 'Unit labour costs', 'Unemployment (%)'], [['2020', 100, 100, '5.2'], ['2022', 131, 106, '4.9'], ['2025', 124, 119, '5.0']], source='Source: Areté illustrative data (2020 = 100)')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the price of oil between 2020 and 2022. Give your answer to one decimal place.',
+           calc2(chg(42, 101), '(101 − 42) ÷ 42 × 100 = %s%%' % fmt(pct(F(42), F(101)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that inflation in 2022 may have been mainly cost-push.',
+           ['Cost-push inflation occurs when higher costs of production shift SRAS to the left',
+            'Figure 1: the price of oil rose from $42 to $101 a barrel between 2020 and 2022, and inflation rose from 0.9% to 9.1%',
+            'Oil is used in transport, heating and plastics, so it affects the costs of nearly every firm',
+            'Table 1: import costs rose by 31% in two years, but unit labour costs by only 6%, so the pressure came from abroad',
+            'Unemployment hardly changed (5.2% to 4.9%), so there was no sign of a boom in demand',
+            'Good answers note that by 2025 oil had fallen to $69 but unit labour costs had risen to 119, so the cause of the later inflation may be different'])
+    f = chart('Real wages and output per worker in one country, 2020 to 2025', y6, [('Real wage index', [F(x) for x in (100, 104, 109, 113, 116, 118)]), ('Output per worker index', [F(x) for x in (100, 101, 101, 102, 103, 104)])], 'Index (2020 = 100)', ymin=95, fmt_=lambda v: '%d' % v, show=[(0, 2), (1, 2)])
+    T.pair(UN, (1910, '01 unit labour cost as a ratio of two indices, by dividing; 02 real wage unemployment, a spec point never set, must be inferred'), 'Spec 4.2.3.2 (Extract A shape)', 'Priced out',
+           [table('Table 1: The same country', ['Year', 'Jobless (%)', 'Vacancies (000)', 'Exports (index)'], [['2020', '5.1', 420, 100], ['2025', '9.4', 180, 91]])], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the real cost of labour per unit of output between 2020 and 2025. Give your answer to one decimal place.',
+           calc2(s1p((F(118, 104) - 1) * 100), '118 ÷ 104 = %s, a rise of %s%%' % (fmt(F(118, 104), 4), fmt((F(118, 104) - 1) * 100, 2)), 'the right method with a slip in rounding; 118 − 104 = 14 (an approximation) earns 1 mark'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that part of the rise in unemployment may be real wage unemployment.',
+           ['Real wage unemployment occurs when real wages are above the level at which the demand for and supply of labour are equal',
+            'Figure 1: real wages rose by 18% from 2020 to 2025, while output per worker rose by only 4%',
+            'So each worker costs firms more than before compared with what they produce, and firms employ fewer',
+            'Table 1: unemployment rose from 5.1% to 9.4% and vacancies fell from 420 000 to 180 000',
+            'Exports fell by 9%, which fits a loss of competitiveness as labour costs rose',
+            'Good answers note that a fall in demand would also raise unemployment and cut vacancies, so other evidence is needed to be sure'])
+    f = chart('Consumer prices in one country, 2018 to 2025 (index, 2018 = 100)', list(range(2018, 2026)), [('Consumer prices', [F(x, 10) for x in (1000, 1012, 1019, 1014, 1003, 991, 983, 979)])], 'Index (2018 = 100)', ymin=96, fmt_=lambda v: '%.1f' % v, show=[(0, 2), (0, 5)])
+    T.pair(CQ, (1730, '01 rate from an index with a negative sign; 02 consequences of deflation supported by data'), 'Nov 2021 P2 Q05–Q06', 'Cheaper tomorrow',
+           [table('Table 1: The same country', ['Year', 'Household debt (% of income)', 'Consumption growth (%)', 'Jobless (%)'], [['2020', 118, '1.9', '4.0'], ['2025', 134, '−0.6', '7.2']])], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the price level between 2020 and 2025. Give your answer to one decimal place.',
+           calc2(chg(F(1019), F(979)), '(97.9 − 101.9) ÷ 101.9 × 100 = %s%%' % fmt(pct(F(1019), F(979)), 2, True), 'the right method with a slip in rounding or no minus sign; −4.0 (index points) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that deflation may have harmed the economy.',
+           ['Deflation is a fall in the general price level: the index has fallen every year since 2020 (101.9 to 97.9)',
+            'If people expect prices to fall further, they delay spending: consumption growth went from 1.9% to −0.6%',
+            'Debts are fixed in money, so their real burden rises: household debt went from 118% to 134% of income',
+            'Those with debts cut spending to repay them, which reduces AD again',
+            'Unemployment rose from 4.0% to 7.2% as firms sold less',
+            'Good answers explain the link from falling prices to spending or debt, and note that weak demand could also be the cause of the deflation'])
+
+    # =============================== NINE-MARKERS ===============================
+    T.nine(CI, (1740, 'SRAS left with a second round through wages; 2019 P2 Q13 in short form'), 'AQA 2019 P2 Q13 (9-mark shape)', 'The harvest that failed',
+           '''After the driest summer in a century the price of wheat has risen by half. Bakers, brewers and chicken farmers, whose birds eat little else, have all put up their prices.
+           The union that represents hospital cleaners has asked for a pay rise of 9%. 'It is not greed,' said its leader. 'It is the price of bread.' The central bank called the figure unhelpful.''',
+           'the price of wheat has risen by half', 'With the help of a diagram, explain how a rise in the price of a basic commodity may cause inflation.',
+           'SRAS shifts left from SRAS1 to SRAS2 along AD: the price level rises from P1 to P2 and real output falls from Y1 to Y2',
+           ['A commodity such as wheat, oil or copper is a cost for many firms ([[Bakers, brewers and chicken farmers]])',
+            'Costs of production rise, so at each price level less is supplied: SRAS shifts left (diagram)',
+            'Firms pass on part of the cost, so the price level rises: cost-push inflation',
+            'Demand for food is inelastic, so most of the cost can be passed on',
+            'Second-round effects: workers ask for higher pay to protect real wages ([[a pay rise of 9%]]), which raises costs again',
+            'Expectations of inflation may rise if the shock is large',
+            'A single rise in price raises inflation for a year; it lasts longer only if wages and expectations follow',
+            'Good answers separate the first effect on costs from the later spiral'])
+    T.nine(UN, (1730, 'real wage unemployment (untested) through the labour market diagram'), 'Spec 4.2.3.2 (9-mark shape)', 'A fair day\'s pay',
+           '''The new law was popular. From January nobody in the country may be paid less than 70% of the average wage, the highest minimum in the world. In the cities, where pay was already high, little changed.
+           In the south, where most people work on fruit farms or in small hotels, a third of employers have cut their staff. Two thousand people came to the job centre in one coastal town in a single week, some of them to look for work for the first time.''',
+           'a third of employers have cut their staff', 'With the help of a diagram, explain how a wage above the market level may cause unemployment.',
+           'labour market: at W2 above the equilibrium W1 the quantity of labour demanded falls from Q1 to Q2 and the quantity supplied rises to Q3; Q3 − Q2 is unemployed',
+           ['Real wage (classical) unemployment occurs when the real wage is held above the level that clears the market',
+            'Diagram: the minimum wage W2 is above W1',
+            'Demand for labour falls: workers whose MRP is below the new wage are not worth employing ([[fruit farms or in small hotels]])',
+            'Supply rises: more people are willing to work at the higher wage ([[to look for work for the first time]])',
+            'Excess supply of labour (Q3 − Q2) is the unemployment. It is larger than the fall in jobs',
+            'The effect is strongest where pay was lowest ([[In the south]]) and where demand for labour is elastic',
+            'If employers have monopsony power, employment may not fall',
+            'Good answers show the unemployment on the diagram and explain both sides of it'])
+    T.nine(PC, (1810, 'Phillips curves are the hardest diagram in the topic (2023 P3 Q16: 32%); both curves have to be used'), 'AQA 2023 P3 MCQ 16 (9-mark shape)', 'A promise before the election',
+           '''A year before the election the government cut taxes and doubled its spending on roads. Unemployment fell from 6% to 4%, and the governing party won easily.
+           Two years later prices are rising at 9%, and nurses, drivers and teachers have all won pay rises above 10%. Unemployment is back at 6%. 'We bought two years of extra jobs,' said a former finance minister, 'and we will be paying for them for ten.' ''',
+           'Unemployment is back at 6%', 'With the help of a diagram, explain why a rise in aggregate demand may reduce unemployment only in the short run.',
+           'Phillips curve diagram: from A on the LRPC up SRPC1 to B, then SRPC shifts to SRPC2 and the economy returns to C on the LRPC at higher inflation',
+           ['The rise in AD increases output and the demand for labour, so unemployment falls below its natural rate ([[Unemployment fell from 6% to 4%]]): A to B along SRPC1',
+            'With few spare workers wages and prices rise faster',
+            'At first workers do not expect this, so real wages fall and firms employ more',
+            'Then expectations change: workers ask for pay rises to match ([[pay rises above 10%]]). SRPC shifts up',
+            'Real wages return to their old level and firms cut jobs: unemployment goes back to the natural rate at C ([[Unemployment is back at 6%]])',
+            'Inflation is now higher than at the start ([[prices are rising at 9%]])',
+            'So the long-run Phillips curve is vertical; only supply-side changes lower the natural rate',
+            'Good answers explain the part played by expectations and label both curves'])
+
+    # =============================== ESSAYS ===============================
+    T.essay(UN, (1890, '15 on types of unemployment including real wage (untested); 25 on unemployment caused by technology needs a match of policy to cause'), 'AQA 2024 P2 Q11–Q12 (shape)', ('09', '10'),
+            'In 1930 John Maynard Keynes warned of a new disease called "technological unemployment". Nearly a hundred years later, computer programs write reports, answer customers and check contracts. Some economists expect them to replace millions of office workers. Others point out that the tractor and the cash machine were expected to do the same, and that more people are in work today than ever before.',
+            'Explain the main causes of unemployment in an economy.',
+            ['Define unemployment: people without a job who want one and are looking for it',
+             'Cyclical: a fall in AD lowers the demand for labour (AD/AS diagram)',
+             'Structural: the skills or location of workers do not match vacancies; decline of industries, new technology',
+             'Frictional: time spent moving between jobs; depends on information and benefits',
+             'Seasonal: tourism, farming',
+             'Real wage: wages held above the market level (labour market diagram)',
+             'Demand-side against supply-side causes; the natural rate includes structural and frictional but not cyclical unemployment',
+             'Causes overlap: long cyclical unemployment can become structural',
+             'Good answers explain how each cause leads to unemployment and do not only list types'],
+            'Evaluate policies that a government could use to deal with unemployment caused by new technology.',
+            ['Nature of the problem: structural, concentrated in certain jobs and ages; technology also raises productivity, lowers prices and creates new jobs',
+             'So how large is the lasting problem? The past suggests that total employment recovers, but some groups lose for good',
+             'Retraining and lifelong learning: aimed at the cause; costly, slow, less effective for older workers; hard to know which skills will be needed',
+             'Education: general skills that machines lack',
+             'Mobility: housing and transport; regional policy to bring new firms to areas that lose jobs',
+             'Income support during retraining: generous benefits with conditions (Danish model); risk of weaker incentives',
+             'Wage subsidies or lower taxes on employment: keep labour attractive compared with machines; deadweight',
+             'Taxing robots or slowing change: protects jobs now but lowers productivity and competitiveness',
+             'Shorter working week: shares work, but raises costs unless pay falls',
+             'Demand management: new industries need customers; no cure for a mismatch of skills',
+             'Government failure and opportunity cost, with high public debt',
+             'Evaluation: a package of training, mobility and support is better than trying to stop the technology; speed of change decides how much is needed',
+             'An overall assessment of the policies'],
+            'Keynes used the phrase in Economic Possibilities for our Grandchildren (1930).')
+    T.essay(CI, (1880, '15 on world events and UK inflation (commodity prices untested); 25 on what policy can do about imported inflation'), 'AQA 2019 P2 Q13 (shape)', ('11', '12'),
+            'The UK imports about 40% of its food and much of its energy. In 2022, after Russia invaded Ukraine, inflation in the UK reached 11.1%, the highest for forty years. In 2026 another conflict pushed up the price of oil and gas. The energy price cap for January to March 2027 was set about 26% higher than the one before, and the Bank of England expected inflation to peak at around 4% in the middle of the year.',
+            'Explain how events in the rest of the world can affect the rate of inflation in the UK.',
+            ['Commodity prices: oil, gas, metals and food are costs for UK firms; SRAS shifts left (diagram)',
+             'Some imports are bought by households directly, such as fuel and food, and raise the CPI at once',
+             'Growth in large economies raises demand for commodities; wars and poor harvests reduce supply',
+             'Demand: faster growth abroad raises UK exports and AD (demand-pull)',
+             'Exchange rate: higher interest rates abroad may lower the pound, making imports dearer',
+             'Prices of manufactured imports: globalisation and Chinese production held them down for years; broken supply chains raised them in 2021',
+             'Second-round effects through wages and expectations',
+             'It works in both directions: a world recession or cheap oil lowers UK inflation',
+             'Good answers separate cost-push from demand-pull effects and use a diagram'],
+            'Evaluate the view that there is little that UK policy makers can do about inflation that is caused by events abroad.',
+            ['Context: energy and food shocks in 2022 and 2026; the Bank\'s 2% target',
+             'For the view: Bank Rate cannot change the world price of gas; raising it cuts output when incomes are already squeezed',
+             'It takes up to two years to work, by when the shock may have passed',
+             'Against: monetary policy can stop second-round effects and keep expectations near 2%; without action a price shock can become a wage-price spiral',
+             'Higher Bank Rate may raise the pound and lower import prices',
+             'Fiscal: price caps, subsidies for bills and tax cuts on fuel lower measured inflation; costly, weaken the incentive to save energy, add to AD',
+             'Aimed help for poor households protects those who lose most without holding down prices for all',
+             'Supply side: home-produced renewable energy, insulation, storage, more varied suppliers: less exposed to the next shock, but slow',
+             'Trade: lower tariffs reduce import prices a little',
+             'Evidence: countries with different energy supplies had very different inflation in 2022',
+             'It depends on the size and length of the shock, on expectations and on spare capacity',
+             'Evaluation: policy cannot prevent the first rise in prices but decides how long it lasts and who pays; long-run energy policy can make the country less exposed',
+             'An overall assessment of whether there is little that policy makers can do'],
+            'Checked 23 Dec 2026: Bank of England minutes, December 2026 (Ofgem cap up about 26% to £2 166; CPI expected to peak at around 4% in mid-2027). CPI inflation peaked at 11.1% in October 2022.')
+    T.essay(OB, (1920, '15 is known ground; 25 asks for the long-run view (LRPC, LRAS), where 2023 answers listed conflicts and did not reconcile them'), 'AQA 2023 P2 Q12', ('13', '14'),
+            'A finance minister once said that managing the economy was like having four plates and three hands. Growth, jobs, prices and the balance of payments cannot all be watched at once. Some economists disagree. They say that the conflicts last only for a few years, and that in the end low inflation, high employment and steady growth go together.',
+            'Explain how a government\'s macroeconomic objectives may conflict with each other in the short run.',
+            ['State the main objectives: growth, low unemployment, stable prices, stable current account; also the budget and income distribution',
+             'Unemployment and inflation: short-run Phillips curve; tight labour markets raise wages (diagram)',
+             'Growth and inflation: AD rises along SRAS towards capacity (diagram)',
+             'Growth and the current account: higher incomes raise imports',
+             'Inflation and growth: higher interest rates reduce investment',
+             'Growth and the environment or equality',
+             'Budget balance and employment: higher taxes and lower spending cut AD',
+             'The conflict depends on spare capacity: with a large negative output gap growth and inflation need not conflict',
+             'Good answers explain the mechanism for two or three conflicts and use a diagram'],
+            'Assess the view that there is no conflict between the main macroeconomic objectives in the long run.',
+            ['Meaning of the long run: wages, prices and expectations have adjusted; capacity can change',
+             'For: the long-run Phillips curve is vertical (diagram): unemployment returns to its natural rate whatever the inflation rate, so low inflation costs no jobs',
+             'Low, stable inflation helps growth: certainty raises investment; competitiveness improves the current account',
+             'Supply-side improvements shift LRAS right: more output and jobs, lower prices, more exports',
+             'Many rich countries had steady growth, low inflation and falling unemployment between 1995 and 2007',
+             'Against: hysteresis. High unemployment used to cut inflation may last, so short-run choices have long-run effects',
+             'Growth may still damage the environment and use up resources',
+             'Growth may bring more inequality, as gains go to those with skills and capital',
+             'Ageing populations put lasting pressure on the budget',
+             'A country that grows faster than its partners may have a deficit for many years',
+             'Shocks keep coming: the long run is a series of short runs in which governments must choose',
+             'Supply-side policies can have conflicts of their own (cost, equity) and may not succeed',
+             'Evaluation: there is little conflict between inflation and employment in the long run, but conflicts with equality and the environment remain and need policy',
+             'An overall assessment of whether there is no conflict between the main objectives in the long run'],
+            'The quotation is illustrative.')
+
+    # =============================== CONTEXTS ===============================
+    ys = list(range(2016, 2026))
+    f1 = chart('Inflation and the central bank\'s interest rate in Nishima, 2016 to 2025 (%)', ys, [('Inflation', [F(x, 10) for x in (14, 9, 5, -3, -8, -11, -9, -6, -5, -4)]), ('Interest rate', [F(x, 10) for x in (20, 15, 10, 5, 0, 0, 0, 0, 0, 0)])], '%', ymin=-2, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), show=[(0, 5)], half=True)
+    f2 = chart('Real GDP of Nishima, 2016 to 2025 (index, 2016 = 100)', ys, [('Real GDP', [F(x, 10) for x in (1000, 1018, 1027, 1019, 1008, 1003, 1006, 1011, 1015, 1021)])], 'Index (2016 = 100)', ymin=98, fmt_=lambda v: '%.1f' % v, fig=2, show=[(0, 2), (0, 5)], half=True)
+    T.context(CQ, (1880, '02 real interest rate from two series; 04 is 2019 P2 Q14 with extracts: many could not separate low inflation from falling prices in 2025'), 'AQA 2019 P2 Q14 with 2025 P2 Q12', 'The country where nothing gets dearer', [f1, f2],
+              ('Waiting for a better price', ["A bowl of noodles near the main station in Nishima costs less than it did in 2016. So do a train ticket, a television and a flat. Visitors are delighted. The owner of the noodle bar is not. Her rent is fixed and so is the payment on the loan that she took out to buy her kitchen. Each year she has to sell more bowls to cover them. 'My debt does not know that prices are falling,' she says.",
+                                            "Shoppers have become patient. A new phone will be cheaper in the spring, so why buy one in the autumn? Car makers have stopped launching new models, because nobody hurries to buy them. Pay has not gone up for seven years. Firms do not like to cut wages, so when prices fall they hire fewer people instead, and young workers are taken on for a few months at a time.",
+                                            "The central bank cut its interest rate to zero and has nothing left to cut. A borrower who pays nothing for a loan still loses, since the money that has to be paid back will be worth more than the money that was lent. Banks have plenty of cash, but few customers with a good reason to borrow it. The bank's governor says that she can stop a car that goes too fast, but that she cannot push one with a rope."]),
+              ('Is it really so bad?', ["Not everyone in Nishima is unhappy. Pensioners, who are a third of the population, find that their savings buy a little more each year. Exports have become more competitive. An economist at the national university points out that output has begun to grow again, slowly, and that income per head has risen, because the population is falling. 'A stable price level was once the dream of every government,' she says. 'We are less than half a per cent away from it.'",
+                                     "She compares the country with its neighbour to the south, where prices rose by 70% last year. There the poor spend their pay on the day they receive it, shops change their price labels every morning, and people who had saved for thirty years have lost almost everything. Investors have moved their money abroad. No one there would call Nishima unlucky.",
+                                     "Her critics reply that a slow illness is still an illness. For ten years young people in Nishima have found it hard to start a career, buy a home or have children. The government has borrowed more than twice the country's yearly income to keep the economy moving, and each year of falling prices makes that debt heavier. A little inflation, they say, is like oil in a machine. It lets wages and prices adjust without anyone having to take a cut."]),
+              'Using the data in Extract A (Figure 2), calculate the percentage change in real GDP between 2018 and 2021. Give your answer to one decimal place.',
+              calc2(chg(F(1027), F(1003)), '(100.3 − 102.7) ÷ 102.7 × 100 = %s%%' % fmt(pct(F(1027), F(1003)), 2, True), 'the right method with a slip in rounding or no minus sign; −2.4 (index points) scores 0'),
+              'Explain how the data in Extract A show that the central bank may have found it hard to raise spending in Nishima.',
+              ['A central bank cuts its interest rate to encourage borrowing and spending. What matters is the real rate: the interest rate minus inflation',
+               'Figure 1: the rate was cut from 2.0% in 2016 to zero in 2020 and has stayed there, so it cannot be cut further',
+               'Inflation was −1.1% in 2021, so the real interest rate was about +1.1% although the nominal rate was zero',
+               'In 2016 the real rate was lower: 2.0 − 1.4 = 0.6%, so policy became tighter while the economy was weakening',
+               'Figure 2: real GDP fell from 102.7 in 2018 to 100.3 in 2021 and was only 102.1 in 2025',
+               'Good answers work out a real rate, or explain why zero is a limit'],
+              ('B', 'Shoppers have become patient', 'With the help of a diagram, explain how expectations of falling prices may reduce real output.'),
+              ['Diagram: AD shifts left from AD1 to AD2: the price level falls from P1 to P2 and real output from Y1 to Y2',
+               'Consumers delay buying goods that will be cheaper later, especially durable goods ([[B:why buy one in the autumn]]), so consumption falls',
+               'Firms expect lower revenue and put off investment ([[B:stopped launching new models]])',
+               'The real value of debts rises, so borrowers spend less ([[B:My debt does not know that prices are falling]])',
+               'Real interest rates are higher, because money repaid is worth more ([[B:A borrower who pays nothing for a loan still loses]])',
+               'Money wages do not fall easily, so firms cut jobs, and incomes and AD fall again',
+               'The fall in AD lowers prices further: a deflationary spiral',
+               'Good answers show how expectations feed the process'],
+              ('C', 'A little inflation, they say, is like oil in a machine', 'Using the data in the extracts and your knowledge of economics, evaluate the view that inflation is always preferable to deflation.'),
+              ['Definitions: inflation, deflation, disinflation. Context: prices fell every year from 2019 (Extract A)',
+               'For the view: deflation delays spending ([[B:Shoppers have become patient]]) and raises real debt, for firms, families and the government ([[C:makes that debt heavier]])',
+               'Interest rates cannot go far below zero, so monetary policy loses its power',
+               'Rigid wages: deflation leads to job losses; low inflation lets real wages adjust ([[C:without anyone having to take a cut]])',
+               'Real GDP in 2025 was only 2.1% higher than in 2016',
+               'Against: high inflation is far worse than mild deflation: 70% in the neighbouring country destroys savings and investment ([[C:have lost almost everything]])',
+               'Benefits of falling prices: savers and pensioners gain ([[C:their savings buy a little more]]), exports become more competitive',
+               'Cause matters: deflation from higher productivity raises real incomes (LRAS right); from weak demand it means unemployment',
+               'GDP per head may do better than total GDP when the population falls ([[C:income per head has risen]])',
+               'Size and expectations matter: 0.4% deflation, 2% inflation and 70% inflation are different problems',
+               'Policy: central banks know how to reduce inflation, though at a cost; escaping deflation is harder',
+               'Evaluation: low, stable inflation is preferable to deflation caused by weak demand; but high inflation is worse than either, so "always" is wrong',
+               'An overall assessment of whether inflation is always preferable to deflation'],
+              'Nishima and its neighbour are illustrative. Compare Japan, where consumer prices fell or hardly rose for most of the period from 1999 to 2012.')
+
+    f1 = chart('Unemployment in Westmark by age, 2016 to 2025 (%)', ys, [('Aged 16 to 24', [F(x, 10) for x in (142, 138, 131, 129, 188, 201, 212, 224, 231, 236)]), ('Aged 25 to 64', [F(x, 10) for x in (51, 49, 46, 44, 66, 61, 55, 52, 50, 49)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(1, 3)], half=True)
+    f2 = chart('Job vacancies in Westmark by the qualification needed, 2016 and 2025 (thousands)', ['None', 'School', 'Technical', 'Degree'], [('2016', [F(x) for x in (118, 146, 97, 121)]), ('2025', [F(x) for x in (41, 88, 214, 203)])], 'Thousands', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, fig=2, show=[(0, 2), (1, 2)], half=True)
+    T.context(UN, (1910, '01 a ratio of two rates and its change; 02 structural reading of vacancies; 04 low unemployment as a priority: 2024 P2 Q12, where the benefits were often forgotten'), 'AQA 2024 P2 Q11–Q12 with 2023 P2 Q07', 'A generation at the job centre', [f1, f2],
+              ('No experience, no job', ["Amira is twenty-three and has applied for two hundred and twelve jobs. Most of the replies came from a computer. In Westmark the shops, call centres and offices where young people used to start their working lives now need far fewer of them. Tills have been replaced by scanners, and letters that a junior clerk would once have written are written by software in a second.",
+                                       "At the same time the country has more than two hundred thousand vacancies for electricians, technicians and nurses. The colleges that train them lost a third of their funding between 2016 and 2021. Employers say that they would take on beginners if someone else taught them the basics, and that at the minimum wage a beginner costs almost as much as an experienced worker.",
+                                       "Young people who are out of work for a year do not simply lose a year's pay. Studies that follow them for decades find that they earn less at forty, are ill more often and are more likely to lose their next job. When the recession of 2020 ended, older workers were soon back at their desks. The young were not, and those who left school in that year are still the group most likely to be without a job."]),
+              ('How far should a government go?', ["The opposition has promised a job, a training place or a college course to everyone under twenty-five who has been out of work for four months. It would cost 0.8% of national income a year. The money would come back, it claims, in taxes paid and benefits saved, and in towns where young people have something to do. No other objective matters if a fifth of a generation is wasted.",
+                                                "The finance minister disagrees. Westmark already borrows 5% of its income each year. Places paid for by the state often turn into work that nobody needs, she says, and firms may let one worker go to take on another who comes with a grant. The best help for the young is an economy with low inflation and steady growth, because then firms will hire without being paid to do so.",
+                                                "The central bank has its own worry. Inflation is 4% and pay in technical jobs is rising by 9% a year. If the government spends its way to lower unemployment now, it may only push up the wages of people who already have the skills that everyone wants. 'We do not have too few jobs,' its governor said. 'We have the wrong people for the jobs we have. Money alone will not change that by next year.'"]),
+              'Using the data in Extract A (Figure 1), calculate the ratio of the unemployment rate for those aged 16 to 24 to the rate for those aged 25 to 64 in 2025. Give your answer to two decimal places.',
+              calc2('4.82 to 1', '23.6 ÷ 4.9 = 4.816', 'the right method with a slip in rounding; 0.21 (the wrong way round) scores 0'),
+              'Explain how the data in Extract A show that much of the unemployment among young people may be structural.',
+              ['Structural unemployment is caused by a mismatch between the skills or location of workers and the jobs available',
+               'Figure 1: unemployment among those aged 25 to 64 went back to 4.9% by 2025, close to its level before 2020, so demand has recovered',
+               'But for those aged 16 to 24 it went on rising, from 14.2% in 2016 to 23.6% in 2025',
+               'Figure 2: vacancies that need no qualification fell from 118 000 to 41 000',
+               'Vacancies for people with technical qualifications rose from 97 000 to 214 000, so there are jobs but not for those without skills',
+               'Good answers explain why the two age groups show that lack of demand is not the main cause'],
+              ('B', 'someone else taught them the basics', 'With the help of a diagram, explain how a government subsidy to employers who train young workers may reduce unemployment.'),
+              ['Diagram: demand for young workers shifts right from D1 to D2 (or their cost to firms falls), so employment rises from Q1 to Q2; an AD/AS diagram with LRAS shifting right is also credited',
+               'Beginners produce little at first, so their MRP is below the wage ([[B:costs almost as much as an experienced worker]])',
+               'The subsidy lowers the cost to the firm, so it is worth employing more of them',
+               'Market failure: firms train too few because others gain from trained workers (positive externality)',
+               'Training raises skills and later MRP, so workers can fill the vacancies ([[B:electricians, technicians and nurses]])',
+               'Structural unemployment and the natural rate fall; it avoids the lasting harm of early unemployment ([[B:they earn less at forty]])',
+               'Good answers link the subsidy to the decision of the firm and then to unemployment'],
+              ('C', 'No other objective matters if a fifth of a generation is wasted', "Using the data in the extracts and your knowledge of economics, assess the view that reducing unemployment should be the government's most important macroeconomic objective."),
+              ['Definitions: macroeconomic objectives, types of unemployment. Context: 23.6% of young people unemployed, but only 4.9% of older workers (Extract A)',
+               'For: lost output inside the PPF; lower incomes and tax revenue, higher benefits; poverty and inequality',
+               'Lasting harm to health and earnings ([[B:they earn less at forty]]); hysteresis raises the natural rate',
+               'Higher employment helps other objectives: growth and the budget ([[C:in taxes paid and benefits saved]])',
+               'Against: inflation of 4%, with pay for technicians up 9%; extra demand may raise prices and not jobs (short-run Phillips curve)',
+               'In the long run demand cannot keep unemployment below the natural rate (LRPC)',
+               'High inflation would harm investment and competitiveness, and so jobs later',
+               'Public finances: a deficit of 5% limits what can be spent ([[C:already borrows 5% of its income]])',
+               'Policies may be wasteful: deadweight and displacement ([[C:take on another who comes with a grant]])',
+               'The type of unemployment matters: structural, so training and apprenticeships are needed, not more AD ([[C:the wrong people for the jobs we have]])',
+               'Supply-side policy for the young need not conflict with low inflation: it relieves shortages of skills',
+               'Priorities change: in a recession jobs come first, in a boom inflation',
+               'Evaluation: in Westmark youth unemployment deserves priority because its costs last for decades, but through supply-side measures, with inflation kept under control',
+               'An overall assessment of whether reducing unemployment should be the most important objective'],
+              'Westmark is illustrative.')

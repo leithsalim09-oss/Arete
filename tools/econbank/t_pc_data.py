@@ -8,7 +8,7 @@ Areté illustrative data and says so. Every figure quoted in a scheme is compute
 to sit away from a .5 boundary. Every Figure is a drawn chart."""
 from fractions import Fraction as F
 from core import pct, fmt, money, num, lib, svg_chart
-from t_el_data import safe, table
+from t_el_data import safe, table, READ
 
 T = 'Production, costs and revenue'
 note = lib.note
@@ -17,10 +17,9 @@ EXPL = ('Leith writes the answer by hand; Claude or Codex marks it. 01 is point-
         '02 gets one exact mark from the level descriptors (no ticking rows). The 0-mark rows are AQA-style indicative content. ')
 
 def item(B, diagram, sub, rating, src, title, figs, p01, p02):
-    figs = figs + ['Figure 1 is shown below.']
     q = title + '\n\nStudy Extract A and then answer both parts which follow.\n\nExtract A\n\n' + '\n\n'.join(figs)
     assert diagram and 'Figure 1' in p01[0] + p02[0]
-    B.exam(T, sub, q, parts=[('01', p01[0], p01[1]), ('02', p02[0], lib.L4() + [note(x) for x in p02[1]])],
+    B.exam(T, sub, q, parts=[('01', p01[0], p01[1]), ('02', p02[0], lib.L4() + [note(x) for x in p02[1]] + [note(READ)])],
            source=src, rating=rating, explanation=EXPL + p02[2], tpl='pc_data', detail='Section A · Extract A (01 and 02)', diagram=diagram)
 
 def register(B):
@@ -62,7 +61,7 @@ def register(B):
                     'Bakers         | ' + ' | '.join('%5d' % (k + 1) for k in range(len(tp))),
                     'Loaves per day | ' + ' | '.join('%5s' % num(t) for t in tp), '', ILL + '. Each baker is paid £%d a day' % wage])
     fig = svg_chart('Marginal cost of a loaf: the wage of each extra baker divided by the extra loaves they produce (pence)', [ORD(k + 1) for k in range(len(mp))],
-                    [('Marginal cost', [float(m) for m in mcl])], kind='bar', ylabel='Pence per loaf', source=ILL, label_fmt=lambda v: '%.1f' % v)
+                    [('Marginal cost', [float(m) for m in mcl])], kind='bar', ylabel='Pence per loaf', source=ILL, label_fmt=lambda v: '%.1f' % v, show=[(0, 2)])   # the lowest, quoted in 02
     assert all(mp[k] > mp[k - 1] for k in (1, 2)) and all(mp[k] < mp[k - 1] for k in range(3, 7))
     item(B, fig, 'Diminishing marginal returns', 1620, 'AQA 2019 P1 Q01–Q02 (shape)', 'A bakery',
          [t1],
@@ -88,7 +87,7 @@ def register(B):
                [[2023, num(810), 4], [2024, num(860), 3], [2025, num(market), 3]], ILL)
     fig = svg_chart('Long-run average cost of a solar panel by size of factory (£ per panel)', ['%s' % num(c) for c in cap],
                     [('Average cost', [float(a) for a in ac])], kind='line', ymin=100, ylabel='£ per panel', source=ILL, xlabel='Factory capacity (thousand panels a year)',
-                    label_fmt=lambda v: '%g' % v)
+                    label_fmt=lambda v: '%g' % v, show=[(0, 3)])   # 01 reads the 400 thousand value
     mes = cap[ac.index(min(ac))]
     assert mes == 400 and ac.count(min(ac)) == 2
     item(B, fig, 'Economies of scale', 1720, 'AQA 2019 P1 Q01–Q02 (shape)', 'Solar panels',
@@ -167,7 +166,7 @@ def register(B):
     t1 = table('Table 1: A furniture workshop, January to June 2025. In April each worker stopped making whole chairs and began to do one stage of the work (cutting, joining, sanding or finishing)',
                ['Month', 'Chairs made', 'Workers'], [[m, num(o), num(w)] for m, o, w in zip(months, output, workers)], ILL)
     fig = svg_chart('Share of working days lost to sickness absence at the workshop, January to June 2025 (%)', months, [('Absence', [float(a) for a in absence])],
-                    kind='bar', ylabel='Per cent of working days', source=ILL, label_fmt=lambda v: '%.1f' % v)
+                    kind='bar', ylabel='Per cent of working days', source=ILL, label_fmt=lambda v: '%.1f' % v, show=[(0, 2)])   # March, quoted in 02
     item(B, fig, 'Specialisation and the division of labour', 1600, 'AQA 2019 P1 Q01–Q02 (shape)', 'The division of labour in a workshop',
          [t1],
          ('Using the data in Extract A (Table 1), calculate the percentage change in output per worker between March and June 2025. Give your answer to one decimal place.',

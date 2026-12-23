@@ -1,0 +1,397 @@
+"""Income and wealth distribution (spec 4.1.7.1 to 4.1.7.3). The spec rules out working out a Gini coefficient, so every question
+here only reads or interprets one.
+
+Real shapes: 2018 P1 Q11 and Q12, Nov 2020 P1 Q12, 2022 P1 Q13 and Q14, in-work poverty 2023 P1 Q05 to Q08, 2022 P3 MCQ 16 and 17,
+2023 P3 MCQ 27 and 2025 P3 MCQ 23. Wealth, and equality against equity, have not been set on their own yet."""
+from topic import *
+
+DI, LG, PV, RD = ('Income, wealth and equity', 'Lorenz curve and Gini coefficient', 'Poverty', 'Redistribution policies')
+AX = ('Cumulative share of households (%)', 'Cumulative share of income (%)')
+
+def lorenz(curves, alt, guides=(), areas=(), eq=True):
+    """curves: (function on 0..100, label, x of the label, y of the label)"""
+    ls = [([(0, 0), (100, 100)], '')] + [(curve(f, 0, 100), '') for f, *_ in curves]
+    return sketch(ls, *AX, alt, guides=[(100, 100, '100', '100')] + list(guides), areas=areas,
+                  notes=([(33, 53, 'Line of equality')] if eq else []) + [(x, y, lab) for _, lab, x, y in curves if lab])
+
+pw = lambda g: (lambda p: 100 * (p / 100) ** g)
+
+def register(B):
+    T = Topic(B, 'Income and wealth distribution', 'iw')
+
+    # =============================== INCOME, WEALTH AND EQUITY ===============================
+    T.mc(DI, (1560, 'income against wealth'), 'AQA 2018 P1 Q12 (MCQ shape)', 'Which one of the following is part of a person\'s wealth and not of their income?', 'The value of the house that they own', ['Dividends from their shares', 'Rent that a tenant pays them', 'The interest on their savings', 'Their wage for the month'],
+         'Wealth is a stock: what someone owns at one moment, less what they owe. Income is a flow over a period of time. A house or a share is wealth, and the rent or the dividend that it brings is income.')
+    T.mc(DI, (1590, 'why wealth is more unequal'), 'AQA 2018 P1 Q12 (MCQ shape)', 'In most countries wealth is distributed more unequally than income. Which one of the following helps to explain this?', 'Wealth can be saved up and passed on to children', ['Everyone receives some income, so nobody has any wealth', 'Income is never taxed', 'Only people with high wages can own a house', 'Wealth is measured each month and income is not'],
+         'People with high incomes save more, the savings earn a return, and families may pass on what they own. Over many years small gaps become large. Many households have an income but own very little, and some owe more than they own.')
+    T.mc(DI, (1630, 'cause of pre-tax inequality: 2022 P1 Q13'), 'AQA 2022 P1 Q13 (MCQ shape)', 'Which change is most likely to make the distribution of pre-tax incomes more unequal?', 'New technology raises the demand for highly skilled workers only', ['More workers train for skilled jobs', 'The government raises income tax on the rich', 'The minimum wage rises faster than other wages', 'The rents and profits of the rich fall'],
+         'Skilled workers already earn more, and higher demand raises their pay further. Training more people raises the supply of skilled labour and narrows the gap. Income tax changes what people keep, not their pre-tax income.')
+    T.mc(DI, (1640, 'equality against equity: never set'), 'Spec 4.1.7.1 (MCQ shape)', 'A council gives every child in the town exactly the same amount for school transport. Children who live far from school say that this is unfair. Which statement is correct?', 'The payment is equal, but it may not be equitable', ['The payment is both unequal and inequitable', 'The payment is equitable, but it is not equal', 'The payment must be equitable because it is equal'],
+         'Equality means that all get the same. Equity means fairness, and whether equal shares are fair depends on needs and on people\'s views. Here the children have different needs, so many would say that a fair payment would be unequal.')
+    T.mc(DI, (1620, 'value judgement in equity'), 'Spec 4.1.7.1 (MCQ shape)', 'Which one of the following is a judgement about equity?', 'A nurse deserves to earn as much as a banker', ['Bankers earn four times as much as nurses', 'Higher pay for nurses would raise public spending', 'The gap between the two has grown since 2010', 'The number of nurses rises when their pay rises'],
+         'Equity is about what is fair, so it needs a value judgement: people may disagree and no data can settle it. The others are positive statements about inequality or its effects, which could be tested.')
+    T.mc(DI, (1650, 'benefit of some inequality'), 'Spec 4.1.7.1 (MCQ shape)', 'Which argument supports the view that some inequality of income is good for an economy?', 'Higher pay is a reason to train and to take risks', ['People with low incomes spend most of what they earn', 'Poor children often leave school with few skills', 'Rich people can influence the government', 'Very unequal societies may have more crime'],
+         'If all incomes were the same, there would be little financial reason to study for years or to start a firm. The other statements are true or possible, but they are costs of inequality or have no link with incentives.')
+    T.mc(DI, (1660, 'cost of inequality for growth'), 'Spec 4.1.7.1 (MCQ shape)', 'How may a very unequal distribution of income reduce economic growth in the long run?', 'Talented children from poor families cannot afford to stay in education', ['High pay attracts skilled workers from abroad', 'Rich households save more, which pays for investment', 'The hope of high profit leads people to start firms', 'Workers accept jobs in regions where wages are higher'],
+         'The economy loses skills that it could have had, so labour productivity is lower than it need be. The other three are ways in which inequality might increase growth.')
+    T.mc(DI, (1610, 'who gains from dearer houses'), 'AQA 2018 P1 Q12 (MCQ shape)', 'House prices and rents double in ten years, while wages do not change. Whose position becomes worse?', 'People who rent and want to buy', ['Landlords who own several flats', 'People who own their home without a loan', 'People who will inherit a house', 'People with a mortgage at a fixed rate'],
+         'Owners become wealthier, including those with a mortgage, since the house is worth more and the loan is not. Tenants pay more each month and find it harder to save, while the price that they need to reach moves away.')
+    T.mc(DI, (1720, 'link from wealth to income inequality: 2022 P1 Q13 report says few made it'), 'AQA 2022 P1 Q13 (MCQ shape)', 'The share of national income that is paid as profit, rent and interest rises, and the share paid as wages falls. What is the most likely effect on the distribution of household income?', 'It becomes more unequal, because most assets are owned by a few households', ['It becomes less unequal, because the poor receive most of the interest', 'It becomes less unequal, because wages are lower', 'It becomes more unequal, because the poor pay more income tax', 'It does not change, because total income is the same'],
+         'Profit, rent and interest go to the people who own shares, property and savings. Ownership is very concentrated, so more income goes to those who were already well off. In 2022 few students saw that unequal wealth is a cause of unequal income.')
+    T.num(DI, (1740, 'net wealth with a mortgage: the percentage gain is larger than the rise in the price'), 'AQA 2018 P1 Q12 (MCQ shape)', 'A couple own a house worth £300 000 with a mortgage of £200 000. They also have savings of £50 000. House prices rise by 10%.\n\nBy how much does their wealth rise?', 20, [10, F(60, 7), 30, 12], lambda v: ('%s%%' % fmt(v, 1)).replace('.0%', '%'),
+          'Wealth is what they own less what they owe: 300 + 50 − 200 = £150 thousand. The house gains £30 000, and the loan does not change: 30 ÷ 150 × 100 = 20%. People who own houses with a loan gain more than the percentage rise in prices, but would lose more in a fall.')
+    T.mc(DI, (1730, 'one year against a lifetime: listed in the 2018 P1 Q12 mark scheme'), 'AQA 2018 P1 Q12 (MCQ shape)', 'In two countries the distribution of income in any one year is the same. In X most people stay in the same income group all their lives. In Y most people are poor when young and well off later.\n\nWhich statement is correct?', 'Lifetime incomes are more equal in Y than in X', ['Lifetime incomes are equal in X and unequal in Y', 'Lifetime incomes must be the same in both', 'There is no inequality in Y in any year', 'X has more social mobility than Y'],
+         'Data for one year mix people at different stages of life. In Y a student with a low income will have a high one later, so inequality over a lifetime is smaller. In X there is little mobility, and those who are poor stay poor.')
+    a, b = F(60) * F(105, 100) ** 10, F(40) * F(102, 100) ** 10
+    T.num(DI, (1920, 'compound growth of two groups and then a share: beyond any calculation set on wealth'), 'AQA 2018 P1 Q12 (MCQ shape)', 'The richest tenth of households in a country own 60% of all wealth. Their wealth grows by 5% a year and that of everyone else by 2% a year.\n\nWhat share of all wealth will the richest tenth own after ten years, to the nearest whole number?', a / (a + b) * 100, [61, 78, 90, 98], lambda v: fmt(v, 0) + '%',
+          'If total wealth is 100, the richest tenth own 60 × 1.05¹⁰ = 97.7 after ten years, and the others 40 × 1.02¹⁰ = 48.8. The share is 97.7 ÷ 146.5 × 100 = 67%. Adding 3% a year to 60% is wrong, because the total grows as well. Higher returns on large fortunes make inequality grow by itself.')
+
+    # =============================== LORENZ CURVE AND GINI ===============================
+    T.mc(LG, (1570, 'what the curve shows'), 'AQA 2018 P1 Q11 (MCQ shape)', 'What does a Lorenz curve for income show?', 'The share of all income that goes to each share of households', ['How average income changes over time', 'How much tax is paid at each level of income', 'The number of households below the poverty line', 'The rise in income when output increases'],
+         'Households are lined up from the poorest to the richest. The curve shows, for example, that the poorest 40% receive 18% of all income. It says nothing about how high average income is.')
+    f = lorenz([(pw(2.36), 'Lorenz curve', 84, 40)], 'Lorenz curve: the poorest 60% of households receive 30% of income', guides=[(60, 30, '60', '30')])
+    T.num(LG, (1650, 'share of the rich from one point: a subtraction on both axes'), 'AQA 2023 P3 MCQ 27 (shape)', 'Figure 1 shows a Lorenz curve.\n\nWhat share of income do the richest 40% of households receive?', 70, [30, 40, 60], lambda v: num(v) + '%',
+          'The curve passes through the point (60, 30), so the poorest 60% receive 30% of all income. The rest, 100 − 30 = 70%, goes to the other 40% of households. Reading 30% gives the share of the poorest 60%.', f)
+    T.mc(LG, (1600, 'the extreme of complete inequality'), 'AQA 2018 P1 Q11 (MCQ shape)', 'In an imaginary country one household has all the income and the others have none. The Gini coefficient is close to', '1', ['0', '0.5', '−1'],
+         'The Gini coefficient lies between 0, where all have the same, and 1, where one household has everything. It is sometimes written as a percentage, from 0 to 100. A higher number always means more inequality.')
+    f = lorenz([(pw(1.7), 'L₂', 60, 32), (pw(3.2), 'L₁', 80, 34)], 'Two Lorenz curves: L2 lies closer to the line of equality than L1')
+    T.mc(LG, (1630, '2023 P3 Q27 twin'), 'AQA 2023 P3 MCQ 27', 'Figure 1 shows the Lorenz curve of a country, which moves from L₁ to L₂.\n\nWhat has happened?', 'Income has become more equal and the Gini coefficient has fallen', ['Income has become more equal and the Gini coefficient has risen', 'Income has become less equal and the Gini coefficient has fallen', 'Income has become less equal and the Gini coefficient has risen'],
+         'L₂ is closer to the line of equality, so each share of the poorest households receives more of the total. The area between the curve and the line is smaller, and so is the Gini coefficient. In 2023 some students read the coefficient backwards.', f)
+    T.mc(LG, (1640, 'what a rise in the Gini does and does not say'), 'AQA 2023 P3 Q31 (MCQ shape)', 'The Gini coefficient of a country rises from 0.31 to 0.38 in ten years. What can be concluded?', 'Income is shared less equally than it was', ['Average income has fallen', 'Income is shared more equally than it was', 'More people cannot afford food', 'The rich pay less tax than they did'],
+         'A higher coefficient means more inequality and nothing else. All groups may have become better off, with the rich gaining most, or the poor may have lost. Data on average income and poverty are needed as well.')
+    g = pw(2.2)
+    f = lorenz([(g, '', 0, 0)], 'Lorenz diagram: area A lies between the line of equality and the curve, area B lies under the curve', eq=False,
+               areas=[(curve(g, 0, 100) + [(0, 0)], 'A', 55, 41, '#ddd'), (curve(g, 0, 100) + [(100, 0)], 'B', 76, 22, '#f2f2f2')])
+    T.mc(LG, (1660, 'areas behind the coefficient, named and not worked out'), 'AQA 2018 P1 Q11 (MCQ shape)', 'Figure 1 shows a Lorenz curve and two areas, A and B.\n\nHow is the Gini coefficient defined?', 'A ÷ (A + B)', ['A ÷ B', 'B ÷ (A + B)', 'B ÷ A'],
+         'It compares the area between the curve and the line of equality with the whole triangle under the line. If the curve lies on the line, A is zero and so is the coefficient. You need to know what the coefficient means, but you will not be asked to work one out.', f)
+    X, Y = (lambda p: 0.6 * p + 40 * (p / 100) ** 8), pw(2)
+    f = lorenz([(X, 'X', 90, 60), (Y, 'Y', 38, 6)], 'Lorenz curves of countries X and Y that cross: X is closer to the line of equality on the left and further from it on the right')
+    T.mc(LG, (1780, 'crossing curves: each end has to be read separately, and no paper has shown it'), 'AQA 2023 P3 MCQ 27 (shape)', 'Figure 1 shows the Lorenz curves of two countries, X and Y.\n\nWhich statement is correct?', 'The poorest fifth of households have a larger share of income in X', ['Average income is higher in X than in Y', 'Income is shared more equally in X at every point', 'The richest tenth of households have a larger share of income in Y'],
+         'On the left X is closer to the line of equality, so its poor have a larger share. On the right X is further away and rises steeply at the end, so its richest tenth also have a larger share. The middle groups do better in Y. One number such as the Gini coefficient would hide this.', f)
+    T.mc(LG, (1590, 'curve before and after tax'), 'AQA 2018 P1 Q11 (MCQ shape)', 'A country has progressive taxes and pays benefits to the poor. Compared with the Lorenz curve for income before taxes and benefits, the curve for income after them is', 'closer to the line of equality', ['a straight line along the horizontal axis', 'above the line of equality', 'further from the line of equality', 'in exactly the same place'],
+         'Taxes take a larger share from high incomes and benefits add to low ones, so the poorer groups receive more of the total. The curve can never be above the line, since the poorest cannot have more than an equal share.')
+    T.mc(LG, (1670, 'relative measure: equal percentage rise'), 'AQA 2023 P3 Q31 (MCQ shape)', 'Every household\'s income rises by 10%. What happens to the Lorenz curve?', 'It does not move', ['It becomes a straight line', 'It moves away from the line of equality', 'It moves towards the line of equality'],
+         'Each group has the same share of a larger total, so the curve and the Gini coefficient do not change. The gap in pounds between rich and poor does grow by 10%, and some people would call that more inequality.')
+    T.mc(LG, (1720, 'relative measure: equal amount, the reverse of the last trap'), 'AQA 2023 P3 Q31 (MCQ shape)', 'Every household in a country receives an extra £2 000 a year. What happens to the Gini coefficient for income?', 'It falls, because the poor gain a larger percentage', ['It does not change, because all gain the same amount', 'It rises, because the rich save more of the money', 'It rises, because total income is higher'],
+         'The gain is 20% for a household on £10 000 but only 2% for one on £100 000. So the share of the poor in total income rises and the curve moves towards the line of equality, although the gap in pounds has not changed.')
+    T.num(LG, (1760, 'from cumulative shares to the average income of one group: three steps'), 'AQA 2023 P3 MCQ 27 (shape)', 'The table gives points on the Lorenz curve of a country.\n\n' + tab(['Households', '20%', '40%', '60%', '80%', '90%'], ['Income', '6%', '17%', '33%', '56%', '72%']) + '\n\nAverage household income is £30 000. What is the average income of the richest tenth?', 84000, [216000, 66000, 24000, 108000], lambda v: money(v, 0),
+          'The poorest 90% receive 72%, so the richest 10% receive 28% of all income. That is 2.8 times an equal share: 2.8 × 30 000 = £84 000. The figures are cumulative, so 72% is not the share of the top group.')
+    T.num(LG, (1920, 'share and mean combined at two dates: inequality rises while the poor gain, which one number hides'), 'AQA 2023 P3 Q31 (MCQ shape)', 'In 2015 the poorest 40% of households had 20% of all income, and average household income was £24 000. In 2025 they had 16%, and average income was £33 000. Both averages are in 2025 prices.\n\nBy how much did the average real income of the poorest 40% change?', 10, [-20, F(75, 2), F(35, 2), -4], lambda v: ('%s%%' % fmt(v, 1, True)).replace('.0%', '%'),
+          'In 2015 the group had 20 ÷ 40 = 0.5 of an average income: £12 000. In 2025 it had 16 ÷ 40 = 0.4 of it: 0.4 × 33 000 = £13 200. The change is 1 200 ÷ 12 000 × 100 = +10%. Its share fell by a fifth, so inequality rose, but its real income rose too. Whether it is better off depends on what you think matters.')
+
+    # =============================== POVERTY ===============================
+    T.mc(PV, (1570, '2022 P3 Q16 twin: over 65% right'), 'AQA 2022 P3 MCQ 16', 'A household is in relative poverty if its income is', 'well below the income of a typical household', ['below the average wage', 'lower than it was the year before', 'too low to buy enough food to live', 'too low to pay income tax'],
+         'Relative poverty compares a household with others in the same country at the same time. The usual line in the UK is 60% of median income. Not having enough for food and shelter is absolute poverty.')
+    T.mc(PV, (1580, 'absolute poverty'), 'AQA 2022 P3 MCQ 16 (shape)', 'Which statement describes absolute poverty?', 'A family cannot afford enough food, water and shelter', ['A family earns less than its neighbours', 'A family has 55% of median income', 'A family owns no shares or property', 'A family pays a higher rate of tax than others'],
+         'Absolute poverty is measured against basic human needs, so the standard does not rise when others become richer. It is possible to be in relative poverty in a rich country and still have enough to eat.')
+    T.num(PV, (1630, 'poverty line from the median and not the mean'), 'AQA 2022 P3 MCQ 16 (shape)', 'In a country the mean household income is £38 000 and the median is £30 000. The poverty line is 60% of median income.\n\nBelow which income is a household in relative poverty?', 18000, [22800, 12000, 15200, 30000], lambda v: money(v, 0),
+          '60% of the median: 0.6 × 30 000 = £18 000. The mean is pulled up by a few very high incomes, which is why the median is used. 40% of the median (£12 000) is the distance to the line, and not the line itself.')
+    T.mc(PV, (1740, 'one measure falls and the other does not: the idea that generic answers miss'), 'AQA 2025 P3 MCQ 23 (shape)', 'The real income of every household in a country doubles. What happens to the number of households in poverty?', 'Absolute poverty falls and relative poverty does not change', ['Absolute poverty does not change and relative poverty falls', 'Both absolute and relative poverty fall', 'Neither absolute nor relative poverty changes'],
+         'Everyone can buy more, so fewer fall below a fixed standard. But the median has doubled too, and with it the line that depends on the median. The same households are still below it. Growth alone cannot remove relative poverty.')
+    T.mc(PV, (1660, '2025 P3 Q23 twin: dearer necessities'), 'AQA 2025 P3 MCQ 23', 'The prices of food and energy rise much faster than other prices. Why is this likely to hurt poor households more than rich ones?', 'They spend a larger share of their income on necessities', ['Their demand for food is more price elastic', 'They have larger savings in the bank', 'They pay higher prices for the same goods by law', 'They pay more income tax'],
+         'A family that spends half its income on food and heating loses more, in percentage terms, than one that spends a tenth. The average rate of inflation hides this. Poor families also have few savings and little else to cut.')
+    T.mc(PV, (1760, 'relative poverty falling in a recession: against first instinct'), 'AQA 2023 P1 Q06 (MCQ shape)', 'In a deep recession wages fall, but benefits do not change. The number of people in relative poverty falls. What is the best explanation?', 'The median fell, so the poverty line fell', ['Absolute poverty always falls in a recession', 'More people found well-paid work', 'The poor became better off than before', 'The rich became poor'],
+         'Many workers lost income, and so the middle of the distribution fell. People on benefits kept the same income but are now nearer to the middle, and some have risen above the new line. Nobody poor is better off. This is a weakness of the measure.')
+    T.mc(PV, (1600, 'in-work poverty: 2023 P1 Q08'), 'AQA 2023 P1 Q08 (MCQ shape)', 'Which one of the following is a likely cause of in-work poverty?', 'Few hours of work a week at a low wage', ['A low state pension', 'A long period without a job', 'Retiring at the age of 55', 'Unemployment benefits that end after six months'],
+         'In-work poverty means that at least one person in the household has a job, but its income is still below the line. Short hours, low hourly pay, high rents and children to support can all cause it. In 2023 many answers wrote about poverty in general.')
+    T.mc(PV, (1640, 'long-run effect on the economy'), 'Spec 4.1.7.2 (MCQ shape)', 'A large number of children in a country grow up in poverty. What is a likely effect on the economy in the long run?', 'Lower labour productivity', ['A fall in public spending on health', 'A higher rate of saving', 'A larger supply of skilled labour', 'Less need for government spending on benefits'],
+         'Children who are hungry, ill or often moved from home to home tend to learn less at school. As adults they earn and produce less. The government collects less tax and spends more on health and benefits.')
+    T.num(PV, (1680, 'income after housing costs against a line'), 'AQA 2023 P1 Q06 (MCQ shape)', 'A family has £400 a week and pays £150 of it in rent. The median income after housing costs is £500 a week, and the poverty line is 60% of this.\n\nHow far is the family below the poverty line?', 50, [150, 250, 100, 200], lambda v: '£%s a week' % num(v),
+          'The line is 0.6 × 500 = £300. After rent the family has 400 − 150 = £250, which is £50 below it. Before rent it would be above the line. UK data are given before and after housing costs, and poverty is usually higher after them because rents take a large share of low incomes.')
+    T.mc(PV, (1670, 'fixed line against a moving one'), 'Spec 4.1.7.2 (MCQ shape)', 'A government keeps its poverty line at 60% of the median income of 2010 and raises it only for inflation. What does this line show best?', 'Whether the poor can buy more than they could in 2010', ['How far the poor are behind the median today', 'How many people cannot buy enough food', 'Whether income has become more equal'],
+         'The line stands for a fixed amount of goods, so fewer people below it means that low incomes have risen in real terms. It does not follow the present median, so it says little about the gap between the poor and the rest.')
+    T.num(PV, (1920, 'benefit and a moving poverty line in one table: the median has to be found again'), 'AQA 2022 P3 MCQ 16 (shape)', 'The table shows the yearly incomes of nine households. The poverty line is 60% of the median.\n\n' + tab(['Household', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'], ['Income (£000)', 8, 11, 14, 17, 25, 28, 34, 45, 90]) + '\n\nThe government gives £3 000 each to A, B, C and D. In the same year the income of each of the others rises by 20%. How many households are then in relative poverty?', 3, [2, 4, 1], lambda v: num(v),
+          'The median household is E, whose income rises from £25 000 to £30 000. So the line rises from £15 000 to £18 000. A to D now have £11 000, £14 000, £17 000 and £20 000, and three of them are below it. With the old line the answer would be 2. The benefit raised the living standards of the poor but did not reduce relative poverty.')
+
+    # =============================== REDISTRIBUTION ===============================
+    T.mc(RD, (1570, 'progressive tax'), 'AQA 2022 P3 MCQ 17 (shape)', 'A tax is progressive if people with higher incomes pay', 'a larger percentage of their income', ['a smaller percentage of their income', 'the same amount as everyone else', 'the same percentage of their income', 'the tax before everyone else does'],
+         'What matters is the share of income and not the amount in pounds. Even with a regressive tax the rich may pay more pounds. Progressive taxes make income after tax more equal than income before it.')
+    T.mc(RD, (1650, '2022 P3 Q17 twin: 40% right with a harder table'), 'AQA 2022 P3 MCQ 17', 'The table shows the amount of tax paid at three levels of income under four different taxes.\n\n' + tab(['Income', 'Tax W', 'Tax X', 'Tax Y', 'Tax Z'], ['£10 000', '£500', '£800', '£1 000', '£0'], ['£20 000', '£2 000', '£1 400', '£2 000', '£1 000'], ['£50 000', '£8 000', '£2 500', '£5 000', '£9 000']) + '\n\nWhich tax is regressive?', 'Tax X', ['Tax W', 'Tax Y', 'Tax Z'],
+         'With X people pay 8%, 7% and 5% of their income, so the share falls as income rises. The rich still pay more in pounds, which is the usual trap. W and Z are progressive, and Y is proportional at 10%.')
+    T.mc(RD, (1600, 'policy for wealth'), 'AQA 2018 P1 Q12 (MCQ shape)', 'Which policy would reduce inequality of wealth most directly?', 'A higher tax on large inheritances', ['A higher minimum wage', 'A higher rate of VAT', 'A lower tax on profits from selling shares', 'More unemployment benefit'],
+         'Inherited wealth passes from one generation to the next. A tax on it takes from the largest fortunes. Minimum wages and benefits work on income, and poor families rarely have enough left to build up wealth.')
+    T.mc(RD, (1610, 'case for means testing'), 'AQA 2023 P1 Q08 (MCQ shape)', 'What is the main argument for paying a benefit only to people with low incomes?', 'It costs less to give the same help to the poor', ['Everyone who needs it always claims it', 'It is cheaper to run than a payment to all', 'It never affects the incentive to work', 'It treats rich and poor in the same way'],
+         'Money does not go to people who can manage without it. But forms have to be filled in and incomes checked, some people do not claim, and the benefit is lost as earnings rise. A universal benefit avoids these problems at a much higher cost.')
+    T.num(RD, (1760, 'marginal rate with tax and then a taper on what is left: the order matters'), 'AQA 2023 P1 Q08 (MCQ shape)', 'Maya earns another £100 a week. She pays 28% of it in income tax and National Insurance. Her benefit is then cut by 55p for each £1 of what is left.\n\nHow much better off is she?', F(324, 10), [17, 72, F(396, 10)], lambda v: money(v, 2) if v.denominator != 1 else money(v, 0),
+          'After tax she has £72. The benefit falls by 0.55 × 72 = £39.60, so she keeps 72 − 39.60 = £32.40. Taking 28% and 55% both from £100 gives £17, which is wrong because the cut depends on pay after tax. She loses about 68p of each extra pound, which may discourage longer hours.')
+    T.mc(RD, (1650, 'benefits in kind'), 'AQA Nov 2020 P1 Q12 (MCQ shape)', 'How do free schools and health care make living standards more equal?', 'They are worth more to a poor family as a share of its income', ['Only poor families may use them', 'They are paid for by the poor', 'They raise the cash income of poor families', 'They reduce the pre-tax incomes of the rich'],
+         'Schooling that costs £8 000 a year is a third of a low income but a small part of a high one. All may use it, and richer people pay most of the tax. In UK data such benefits in kind narrow the gap considerably, although they do not appear in cash income.')
+    T.mc(RD, (1690, 'limit of a minimum wage: Nov 2020 P3 report'), 'AQA Nov 2020 P3 Q33 (MCQ shape)', 'Why may a higher minimum wage do little for many of the poorest households?', 'Nobody in the household has a job', ['It is paid only to people over 65', 'It raises the wages of high earners most', 'Their wages are already far above it', 'They would have to pay it to others'],
+         'Pensioners, carers and people who are ill or unemployed gain nothing from higher wages. Some low-paid workers also live with someone who earns well. Benefits can be aimed at household income, and a wage cannot.')
+    T.mc(RD, (1640, 'unintended consequence of high tax rates'), 'AQA Nov 2020 P1 Q12 (MCQ shape)', 'A government raises the top rate of income tax from 45% to 60%, and collects less money than before. What is the most likely explanation?', 'Some high earners worked less, left or avoided the tax', ['High earners pay a smaller share of tax by law', 'Income tax is a regressive tax', 'Low earners refused to pay their tax', 'The tax was not paid by anybody'],
+         'If the tax base shrinks enough, a higher rate brings in less, as the Laffer curve suggests. Whether this happens depends on the rate at the start and on how easy it is to move or to change the form of income. At lower rates a rise usually brings in more.')
+    T.mc(RD, (1610, 'moral and political views'), 'Spec 4.1.7.3 (MCQ shape)', 'Which statement is a moral argument against redistribution, and not an economic one?', 'People have a right to keep what they have earned', ['Benefits may reduce the number of hours worked', 'High taxes may lead skilled workers to emigrate', 'It costs money to run a benefit system', 'Lower profits may reduce investment'],
+         'The right to keep one\'s earnings is a value judgement, and data cannot show it to be true or false. The others are claims about effects, which can be tested. Good answers separate the two and then use both.')
+    T.mc(RD, (1710, 'horizontal equity between taxes and benefits; equity applied to a policy'), 'Spec 4.1.7.3 (MCQ shape)', 'Two families have the same income and the same needs. One receives a benefit and the other does not, because it lives in a different town. Why do economists criticise this?', 'People in the same position are not treated in the same way', ['The benefit goes to people who are too rich', 'The benefit is means-tested', 'The first family will pay less income tax', 'The two families have different needs'],
+         'This is a question of equity. Most people think that it is fair to treat those in the same position alike, and also to give more to those who need more. Here only the first idea is broken, since needs and income are the same.')
+    T.num(RD, (1910, 'who gains from a flat tax paid back equally: the answer is the mean, and the median is the trap'), 'AQA Nov 2020 P1 Q12 (MCQ shape)', 'A country has five equal groups of households with these average incomes.\n\n' + tab(['Group', '1', '2', '3', '4', '5'], ['Income (£000)', 10, 20, 30, 50, 90]) + '\n\nThe government taxes all income at 25% and pays the money back in equal amounts to every household. At which income does a household neither gain nor lose?', 40000, [30000, 10000, 25000, 50000], lambda v: money(v, 0),
+          'Average income is 200 ÷ 5 = £40 thousand, so the average tax, and the payment to each household, is £10 000. A household pays exactly £10 000 in tax if its income is £40 000. Groups 1 to 3 gain, although group 3 is in the middle. A tax at one rate for all can redistribute if the money is shared equally.')
+
+    # =============================== EXTRACT A PAIRS ===============================
+    f = chart('Share of all income and of all wealth by fifth of households in one country, 2025 (%)', ['Poorest fifth', 'Second', 'Third', 'Fourth', 'Richest fifth'], [('Income', [F(x) for x in (7, 12, 17, 23, 41)]), ('Wealth', [F(x) for x in (1, 4, 11, 23, 61)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
+    T.pair(DI, (1710, '01 a ratio of two sums; 02 compares two distributions and a change over time'), 'AQA 2018 P1 Q12 (data shape)', 'Two ladders',
+           [table('Table 1: Housing in the same country', ['Measure', '2005', '2025'], [['Owners 25–34', '58%', '39%'], ['Owners over 65', '71%', '79%'], ['Price ÷ income', '5.1', '8.3']])], f,
+           'Using the data in Extract A (Figure 1), calculate how many times greater the wealth of the richest fifth is than the wealth of the poorest two fifths together. Give your answer to one decimal place.',
+           calc2('12.2 times', '61 ÷ (1 + 4) = 12.2', 'the right method with a slip, or 61 ÷ 1 = 61 or 61 ÷ 4 = 15.3 (one fifth left out)'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that wealth is distributed more unequally than income and that young people may find it hard to build up wealth.',
+           ['Income is a flow and wealth is a stock of assets less debts',
+            'Figure 1: the richest fifth have 41% of income but 61% of wealth; the poorest fifth have 7% and 1%',
+            'So wealth is shared less equally, and its Lorenz curve would lie further from the line of equality',
+            'Table 1: 39% of people aged 25 to 34 own a home, down from 58%, while ownership among those over 65 rose from 71% to 79%',
+            'The price of a home rose from 5.1 to 8.3 times yearly income, so it takes longer to save for one',
+            'Good answers note that older people have had longer to save, so part of the gap in wealth is due to age'])
+    f = chart('Gini coefficient for income before and after taxes and benefits in four countries, 2025', ['P', 'Q', 'R', 'S'], [('Before', [F(x, 100) for x in (48, 46, 51, 39)]), ('After', [F(x, 100) for x in (28, 38, 32, 31)])], 'Gini coefficient', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(4)] + [(1, i) for i in range(4)])
+    T.pair(LG, (1710, '01 % change in a coefficient that is given; 02 reads before and after across countries, where some read the Gini backwards (2023 P3)'), 'AQA 2023 P3 Q31 (data shape)', 'Before and after',
+           [table('Table 1: The same four countries', ['Country', 'Taxes (% of GDP)', 'Cash benefits (% of GDP)', 'Top rate of income tax'], [['P', 45, 21, '56%'], ['Q', 27, 9, '37%'], ['R', 46, 24, '50%'], ['S', 31, 11, '42%']])], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the Gini coefficient of country P that results from taxes and benefits. Give your answer to one decimal place.',
+           calc2(chg(48, 28), '(0.28 − 0.48) ÷ 0.48 × 100 = %s%%' % fmt(pct(F(48), F(28)), 2, True), 'the right method with a slip in rounding or no minus sign; −0.20 alone scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that governments can have a large effect on the distribution of income.',
+           ['A lower Gini coefficient means that income is shared more equally',
+            'Figure 1: it is lower after taxes and benefits in every country, so all four systems redistribute',
+            'The fall is 0.20 in P and 0.19 in R, but only 0.08 in Q and S',
+            'Table 1: P and R raise 45% and 46% of GDP in taxes and pay 21% and 24% in cash benefits; Q and S raise and pay far less',
+            'R has the most unequal incomes before tax (0.51) but ends with less inequality than Q (0.32 against 0.38)',
+            'Good answers note that S ends close to R with much lower taxes, because its incomes are more equal at the start: government is not the only influence'])
+    f = chart('Share of people in poverty in one country by two measures, 2015 to 2025 (%)', list(range(2015, 2026)), [('Absolute', [F(x, 10) for x in (190, 183, 175, 168, 161, 158, 150, 144, 139, 132, 126)]), ('Relative', [F(x, 10) for x in (190, 191, 194, 193, 197, 188, 195, 199, 203, 206, 210)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 10), (1, 10)])
+    T.pair(PV, (1730, '01 the poverty line has to be built from the median first; 02 both measures must be defined, the fault that the 2023 P1 Q6 report names'), 'AQA 2023 P1 Q05–Q06', 'Better off and further behind',
+           [table('Table 1: The same country (2025 prices)', ['Year', 'Median income (£ a week)', 'Income of the poorest fifth (£ a week)'], [['2015', 480, 252], ['2025', 640, 301]])], f,
+           'The line for relative poverty is 60% of median income. Using the data in Extract A (Table 1), calculate the change in the poverty line between 2015 and 2025, in £ a week.',
+           calc2('+£96 a week', '0.6 × 640 − 0.6 × 480 = 384 − 288 = £96', 'one of the two lines right, or 60% of £160 with no unit'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that poverty may fall by one measure and rise by another.',
+           ['Absolute poverty is measured against a fixed standard; relative poverty against the present median (60%)',
+            'Figure 1: both start at 19.0% in 2015; by 2025 the absolute rate is 12.6% and the relative rate 21.0%',
+            'Table 1: the real income of the poorest fifth rose by 19%, from £252 to £301, so more of them pass the fixed line',
+            'The median rose by 33%, from £480 to £640, so the relative line rose faster than low incomes',
+            'The poorest had 53% of the median in 2015 and 47% in 2025',
+            'Good answers conclude that the poor can buy more but are further behind the typical household'])
+    f = chart('Taxes paid and benefits received by households in one country, 2025 (£000 a year)', ['Poorest fifth', 'Second', 'Third', 'Fourth', 'Richest fifth'], [('Taxes', [F(x) for x in (4, 6, 10, 16, 34)]), ('Benefits', [F(x) for x in (18, 17, 14, 10, 7)])], '£000 a year', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
+    T.pair(RD, (1900, '01 joins a table to two bars and has a base that is easy to mistake; 02 must hold a regressive part and a progressive whole together'), 'AQA 2022 P1 Q14 (data shape)', 'Give and take',
+           [table('Table 1: Income and tax in the same country, 2025 (tax as % of income including benefits)', ['Measure', 'Poorest fifth', 'Third fifth', 'Richest fifth'], [['Own income', '£11 000', '£36 000', '£112 000'], ['Direct tax', '5%', '12%', '23%'], ['Indirect tax', '9%', '8%', '6%']])], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the percentage change in the income of the poorest fifth that results from taxes and benefits. Give your answer to one decimal place.',
+           calc2(chg(11, 25), '11 − 4 + 18 = 25; (25 − 11) ÷ 11 × 100 = %s%%' % fmt(pct(F(11), F(25)), 2, True), 'income after taxes and benefits right (£25 000), or the right method with a slip'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the system reduces inequality although some taxes are regressive.',
+           ['A tax is regressive if its share of income falls as income rises, and progressive if it rises',
+            'Table 1: indirect taxes take 9% from the poorest fifth but 6% from the richest: regressive',
+            'Direct taxes take 5% and 23%: strongly progressive. Together the shares are 14%, 20% and 29%',
+            'Figure 1: the poorest fifth receive £14 000 more than they pay, and the richest pay £27 000 more than they receive',
+            'So the ratio of richest to poorest falls from about 10 to 1 (112 ÷ 11) to about 3 to 1 (85 ÷ 25)',
+            'Good answers look at taxes and benefits together and not at one tax alone'])
+
+    # =============================== NINE-MARKERS ===============================
+    T.nine(DI, (1730, 'two labour markets in one answer; the 2022 P1 Q13 report found demand and supply factors confused'), 'AQA 2022 P1 Q13 (9-mark shape)', 'The machine that reads',
+           '''At a law firm in Leeds a computer now reads contracts. It takes four minutes over a job that used to keep three clerks busy for a week. Two of them have left, and the third makes the coffee.
+           The people who can teach the machine are harder to find. There are perhaps a few hundred in the country. One of them, aged twenty-six, was offered three jobs on the same day. She took the one that came with a flat. Her pay is nine times that of the clerk, and last year it was six times.''',
+           'Her pay is nine times that of the clerk', 'With the help of a diagram, explain how new technology may make the distribution of income more unequal.',
+           'two labour markets: demand for skilled labour shifts right with inelastic supply, so the wage rises a lot; demand for clerks shifts left, so their wage and employment fall',
+           ['The demand for labour depends on its marginal revenue product (derived demand)',
+            'Technology raises the MRP of workers with the right skills: their demand curve shifts right ([[offered three jobs on the same day]])',
+            'Supply is inelastic because training takes years ([[perhaps a few hundred in the country]]), so most of the effect is on the wage',
+            'It replaces other workers: demand for clerks shifts left ([[Two of them have left]]) and their wage falls or stays low',
+            'The gap widens ([[last year it was six times]]), so the distribution of pre-tax income becomes more unequal',
+            'Owners of the technology earn more profit, which goes mainly to households with wealth',
+            'In the long run more people learn the skills, supply shifts right and the gap may narrow',
+            'Good answers show both markets, or one market with a clear link to the other, and keep demand and supply factors apart'])
+    T.nine(LG, (1700, 'Lorenz diagram: 2018 P1 Q11 as a nine-marker'), 'AQA 2018 P1 Q11 (9-mark shape)', 'A line that ought to be straight',
+           '''On the wall of the finance ministry in Tamria hangs a curve in a gold frame. If everybody had the same, it would be a straight line. In 2015 it hung like a washing line in the rain.
+           That year the poorest half of the people had 14% of all income. Then the government began to pay a sum for every child, and paid for it with a new tax on incomes above 90 000 crowns. In 2025 the poorest half had 23%. The minister has had the picture drawn again and says that he will not be happy until he can use a ruler.''',
+           'In 2025 the poorest half had 23%', 'With the help of a diagram, explain how these changes would affect the Lorenz curve and the Gini coefficient.',
+           'Lorenz diagram: line of equality, a curve for 2015 through (50, 14) and one for 2025 through (50, 23), closer to the line; both axes labelled as cumulative percentages',
+           ['Axes: cumulative share of households, from the poorest, and cumulative share of income',
+            'Line of equality: each share of households has the same share of income ([[it would be a straight line]])',
+            'In 2015 the curve passes through 50% of households and 14% of income ([[had 14% of all income]]); in 2025 through 23%',
+            'The benefit raises low incomes ([[pay a sum for every child]]), and the tax lowers high incomes after tax ([[a new tax on incomes above 90 000 crowns]])',
+            'So the curve for income after taxes and benefits moves towards the line of equality',
+            'Gini = area between the line and the curve ÷ the whole triangle: the area is smaller, so the coefficient falls towards 0',
+            'It says nothing about average income, which could have risen or fallen',
+            'Good answers label both axes fully and say that a lower coefficient means less inequality'])
+    T.nine(PV, (1770, 'supply shock, inelastic demand and shares of spending have to be joined into a poverty argument'), 'AQA 2025 P3 MCQ 23 (9-mark shape)', 'The price of a loaf',
+           '''After two dry summers the price of flour in Orsova rose by 60%. Bread followed. In the hills above the town the Marin family spend 45 of every 100 lei on food. They have stopped buying meat and shoes. They have not stopped buying bread.
+           In the town the Petrescus spend 11 of every 100. Mrs Petrescu read about the price of flour in the newspaper but had not noticed it in the shop.''',
+           'the Marin family spend 45 of every 100 lei on food', 'With the help of a diagram, explain why a rise in the price of food may increase poverty.',
+           'market for food: supply shifts left with inelastic demand, so the price rises a lot and quantity falls a little; spending on food (P × Q) rises',
+           ['Bad harvests shift supply left ([[two dry summers]]), so the price rises (diagram)',
+            'Demand for basic food is price inelastic ([[They have not stopped buying bread]]), so quantity falls only a little and total spending rises',
+            'Poor families spend a much larger share of income on food (45% against 11%), so their real income falls by more',
+            'Example: if food prices rise by 40%, the Marins need 18% more income to buy the same, and the Petrescus about 4%',
+            'Less is left for other needs ([[stopped buying meat and shoes]]): more people fall below an absolute standard',
+            'If benefits and wages rise only with average inflation, the poor fall behind',
+            'Measured relative poverty may not show this, since it uses money incomes and one price index for all',
+            'Some gain: farmers who sell food may be poor themselves',
+            'Good answers link the diagram to real income and not only to the price'])
+
+    # =============================== ESSAYS ===============================
+    T.essay(DI, (1910, '15 on wealth and not income, a gap in past papers; the 25 takes up 2018 P1 Q12 from the other side'), 'AQA 2018 P1 Q11–Q12 (shape)', ('09', '10'),
+            'In Great Britain the wealthiest 1% of households own about a tenth of all household wealth, as much as the less wealthy half of the country put together. Half of all households had less than £293 700, including their pensions. Property makes up 40% of the total and private pensions 35%.',
+            'Explain why wealth is usually distributed more unequally than income.',
+            ['Definitions: wealth is a stock of assets less debts; income is a flow',
+             'Lorenz curves: the one for wealth lies further from the line of equality (diagram)',
+             'Saving: high earners save a larger share of their income',
+             'Returns: assets earn rent, interest and dividends, which can be saved again: growth on growth',
+             'Large fortunes may earn higher returns, as their owners can take risks and pay for advice',
+             'Inheritance and gifts pass wealth from one generation to the next',
+             'House prices: owners gain, tenants do not; region matters',
+             'Age: people save during their working lives, so older households own more even if lifetime incomes are equal',
+             'Taxes and benefits reduce income inequality, while wealth is taxed lightly in many countries',
+             'Some households have more debts than assets, which cannot happen in the same way with income',
+             'Good answers explain two or three causes in depth and link income to wealth'],
+            'Assess the view that a more equal distribution of wealth would benefit the UK economy.',
+            ['Meaning of benefit: growth, efficiency, stability, equity',
+             'For: more people could pay for training or start a firm; banks lend to those who have assets',
+             'More equal chances for children; more social mobility and better use of talent',
+             'People with little wealth spend most of a gain, so AD may be higher; savings make them less exposed to shocks',
+             'Less power for a few over politics and markets',
+             'Unequal wealth causes unequal income, through rent, interest and dividends',
+             'Against: the hope of building up wealth is an incentive to work, save and take risks',
+             'Saving by the rich pays for investment; they may move money abroad',
+             'It depends on how it is done: a wealth tax is costly to run, as assets must be valued and some owners have little cash; inheritance tax is easier but often avoided',
+             'Making it easier to build up wealth (homes, pensions, education) raises the bottom without taking from the top',
+             'Much inequality of wealth is due to age, so complete equality would be neither possible nor fair',
+             'Equity is a value judgement: wealth that was earned and wealth that was inherited may be seen differently',
+             'Evaluation: a somewhat more equal distribution, reached through wider ownership and taxes on inheritance, is likely to help; the gain falls and the cost rises the further it goes',
+             'An overall assessment of whether the economy would benefit'],
+            'Checked 23 Dec 2026: ONS, Household total wealth in Great Britain, April 2020 to March 2022 (latest). The ONS suspended the survey\'s accreditation in June 2025 because of concerns about the quality of the data.')
+    T.essay(PV, (1870, '15 on the two kinds of poverty; the 25 needs growth set against redistribution, and generic poverty answers were the fault in 2023'), 'AQA 2023 P1 Q08 (essay shape)', ('11', '12'),
+            'In the year to March 2025 one person in five in the UK, and 27% of children, lived in a household with less than 60% of median income after housing costs. In the same year median income rose by 5% in real terms. In April 2026 the government removed the rule that had limited some benefits to the first two children in a family.',
+            'Explain why absolute poverty may fall while relative poverty rises.',
+            ['Absolute poverty: not enough for basic needs, or below a line fixed in real terms',
+             'Relative poverty: income below a share of the present median, 60% in the UK',
+             'Economic growth raises most incomes in real terms, so fewer are below a fixed line',
+             'If middle incomes grow faster than low ones, the relative line rises faster than low incomes',
+             'Numerical example with a median and one low income',
+             'Causes of slower growth at the bottom: falling demand for unskilled labour; benefits tied to prices and not to wages; few hours of work',
+             'Lorenz curve moves out while average income rises (diagram)',
+             'The reverse in a recession: the median falls, relative poverty may fall and absolute poverty rise',
+             'Housing costs: may rise faster for the poor',
+             'Good answers define both and use a simple example'],
+            'Evaluate the view that economic growth is the best way to reduce poverty in the UK.',
+            ['Meaning of poverty: relative or absolute; the answer depends on it',
+             'For: growth creates jobs and raises wages, mainly by higher demand for labour (diagram)',
+             'It brings tax revenue that can pay for benefits and services without higher tax rates',
+             'In the long run it has done more for living standards than redistribution; countries that became rich did so by growing',
+             'Against: relative poverty does not fall if all incomes grow at the same rate',
+             'The gains may go to skilled workers, owners of assets or a few regions',
+             'Many poor households cannot work: age, illness, care; and many already work',
+             'Growth is slow in the UK and cannot be ordered by a government',
+             'Alternatives: cash benefits act at once and can be aimed at families, e.g. the end of the two-child limit in April 2026; but they cost money and may weaken incentives',
+             'Minimum wage; childcare; training; cheaper housing: some raise growth as well',
+             'The two depend on each other: growth pays for benefits, and healthy, well-taught children raise future growth',
+             'Evaluation: growth is necessary for lasting falls in absolute poverty but not sufficient for relative poverty; the kind of growth and the way that it is shared matter most',
+             'An overall assessment of whether growth is the best way'],
+            'Checked 23 Dec 2026: DWP, Households below average income, year to March 2025 (published March 2026): 20% of individuals and 27% of children in relative low income after housing costs; median income up 5% in real terms. The two-child limit in Universal Credit ended in April 2026.')
+    T.essay(RD, (1890, '15 on equality and equity, never set; the 25 is Nov 2020 P1 Q12, where answers were one-sided and ignored the costs of intervention'), 'AQA Nov 2020 P1 Q12 (shape)', ('13', '14'),
+            'In the year to March 2025 the richest fifth of UK households had an average income of £121 800 before taxes and benefits, about 12 times that of the poorest fifth. After all taxes and benefits, including the value of schools and the NHS, the gap was about three to one. Some people think that this is still far too much. Others point out that the richest already pay a large part of all tax.',
+            'Explain the difference between equality and equity in the distribution of income.',
+            ['Equality: how evenly income is shared; can be measured (Lorenz curve, Gini) and is a positive idea',
+             'Equity: whether the distribution is fair; a normative idea that needs a value judgement',
+             'An equal distribution may be seen as unfair, e.g. the same pay for long and for short hours',
+             'An unequal one may be seen as fair if it reflects effort, skill or risk',
+             'Or as unfair if it comes from discrimination, inheritance or market power',
+             'Different needs: a disabled person may need a higher income for the same standard of living',
+             'Same treatment for people in the same position; different treatment for different positions',
+             'Example: a flat charge is equal but takes a larger share from the poor',
+             'Equality of opportunity against equality of outcome',
+             'Good answers define both, use examples and explain why economists can measure one but not the other'],
+            'Assess the view that the UK government should do more to redistribute income from rich to poor.',
+            ['Starting point: taxes and benefits already cut the gap from about 12 to 1 to about 3 to 1',
+             'For: £1 is worth more to a poor family than to a rich one (diminishing marginal utility), so total welfare may rise',
+             'Less poverty means better health, education and productivity; less spending later',
+             'Pre-tax inequality is partly due to market failure: monopsony, discrimination, unequal schooling',
+             'Poor households spend more of extra income, so AD may rise',
+             'Against: higher taxes weaken incentives to work, save and invest; high earners may leave or avoid tax (Laffer curve)',
+             'Means-tested benefits create high marginal rates: a poverty trap',
+             'Opportunity cost and administration; government failure: money may not reach those in need',
+             'Moral views: a right to keep earnings, against a duty to help',
+             'How matters: more income tax at the top, taxes on wealth or land, higher benefits, services in kind: effects on incentives differ',
+             'Alternative: reduce pre-tax gaps through education, minimum wages and competition; slower but with less loss of incentive',
+             'Size of the effects is uncertain: evidence on how far people change their hours is mixed',
+             'Evaluation: there is a strong case for more help for children, where the return is high, and a weaker one for much higher rates at the top; the answer depends on values as well as on evidence, and this should be said',
+             'An overall assessment of whether the government should do more'],
+            'Checked 23 Dec 2026: ONS, Effects of taxes and benefits on UK household income, year ending March 2025: £121 800 and £10 500 before taxes and benefits; £90 000 and £27 000 after them, including benefits in kind.')
+
+    # =============================== CONTEXTS ===============================
+    f1 = chart('Norhaven: house prices and average earnings, 2005 to 2025 (index, 2005 = 100)', [2005, 2009, 2013, 2017, 2021, 2025], [('House prices', [F(x) for x in (100, 118, 141, 178, 226, 263)]), ('Earnings', [F(x) for x in (100, 109, 116, 125, 137, 154)])], 'Index (2005 = 100)', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 2)], half=True)
+    f2 = chart('Norhaven: share of all household wealth, 2005 and 2025 (%)', ['Richest 10%', 'Next 40%', 'Other 50%'], [('2005', [F(x) for x in (44, 45, 11)]), ('2025', [F(x) for x in (57, 38, 5)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, fig=2, show=[(0, i) for i in range(3)] + [(1, i) for i in range(3)], half=True)
+    T.context(DI, (1920, '02 has to link two figures; 04 asks for the best policy on wealth, where answers slide back to income (2018 P1 Q12)'), 'AQA 2023 P1 Q05–Q08 (context shape)', 'The keys to the house', [f1, f2],
+              ('Two friends', ["Marta and Ines met on their first day at the hospital in Norhaven, where both are nurses. They are forty-one, work the same shifts and earn the same to the last crown. In 2009 Marta's parents gave her the deposit for a small flat. Ines had no such parents, and rented. She meant to buy in a year or two, as soon as she had saved enough.",
+                               "Marta's flat is now worth more than twice what she paid for it. In some years it has earned more than she has, she says, and it has never worked a night shift. Ines has moved six times. Her rent takes 40% of what she earns, and the deposit that she needs has grown faster than her savings. If she ever buys, she will still be paying for it when she is seventy.",
+                               "Hardly any homes have been built in Norhaven for twenty years. There is the sea on one side and a forest on the other, and the people who own a view do not wish to lose it. Meanwhile two universities have opened, and interest rates were low for most of the time. Investors from other cities now buy one home in five, often without having seen it."]),
+              ('Taxing the walls', ["A new party on the city council wants a tax of 1% a year on all wealth above two million crowns. It would touch one household in thirty. The money would go into a fund that gives every citizen 20 000 crowns at the age of twenty-five. 'Marta was lucky with her parents,' says the party's leader. 'We want everyone to have lucky parents.'",
+                                  "The finance department is less cheerful. Somebody would have to put a price on every painting, farm and family firm, every year. Four of the nine countries nearby that once had such a tax have given it up, because it raised little and some of the richest people moved. An old widow in a large house may have wealth of three million and an income that barely pays for the heating.",
+                                  "There are other ideas. Inheritances above a million crowns could be taxed at 30% and not at 10%, since the dead do not move abroad. The city could allow new homes at the edge of the forest. Or it could leave things as they are. The owners of the hospital's best clinic say that they worked eighty hours a week for thirty years, and ask who exactly has been harmed by that."]),
+              'Using the data in Extract A (Figure 1), calculate the percentage change in house prices in Norhaven between 2013 and 2025. Give your answer to one decimal place.',
+              calc2(chg(141, 263), '(263 − 141) ÷ 141 × 100 = %s%%' % fmt(pct(F(141), F(263)), 2, True), 'the right method with a slip in rounding, or no % sign; 122 or 122% (index points) scores 0'),
+              'Explain how the data in Extract A show that rising house prices may have made the distribution of wealth in Norhaven more unequal.',
+              ['Wealth is the value of what people own less what they owe; a home is the largest asset of many households',
+               'Figure 1: house prices rose by 163% between 2005 and 2025 but earnings by only 54%',
+               'So those who already owned a home gained, and it became harder to buy one from earnings',
+               'Figure 2: the share of the richest 10% rose from 44% to 57% of all wealth, while that of the other half fell from 11% to 5%',
+               'The next 40% also lost share (45% to 38%), so the gains went mainly to the very top',
+               'Good answers link the two figures and note that they show a connection but not a proof: shares and inheritance may matter as well'],
+              ('B', 'Hardly any homes have been built in Norhaven for twenty years', 'With the help of a diagram, explain how a rise in the demand for housing may increase inequality of wealth.'),
+              ['Diagram: inelastic supply of housing; demand shifts right; the price rises a lot and quantity a little',
+               'Reasons for higher demand: [[B:two universities have opened]], low interest rates, investors',
+               'Supply is inelastic because land is limited and owners oppose building ([[B:the sea on one side and a forest on the other]])',
+               'Owners gain wealth without working ([[B:it has never worked a night shift]])',
+               'Tenants pay higher rents, so they save less ([[B:Her rent takes 40% of what she earns]]), and the deposit moves away from them',
+               'So two people with the same income end up with very different wealth',
+               'It is passed on: parents who own can help their children ([[B:gave her the deposit]])',
+               'Good answers link inelastic supply to the size of the rise in price and then to those who own and those who do not'],
+              ('C', 'There are other ideas', 'Using the data in the extracts and your knowledge of economics, evaluate the view that a tax on wealth is the best way to reduce inequality in Norhaven.'),
+              ['Context: the richest 10% own 57% of wealth, and house prices have risen three times as much as earnings (Extract A)',
+               'For a wealth tax: acts directly on the cause; touches few people ([[C:one household in thirty]])',
+               'The money gives everybody a start ([[C:20 000 crowns at the age of twenty-five]]): more equal opportunity, more mobility',
+               'Much wealth is unearned: luck with parents or with house prices, so a tax may be seen as fair',
+               'Against: costly to value assets each year ([[C:every painting, farm and family firm]])',
+               'The rich may move or hide their wealth; evidence from other countries ([[C:have given it up]]); revenue may be small',
+               'Some are rich in assets and poor in income ([[C:An old widow]])',
+               'Less incentive to save and to build up a firm; a sense of unfairness ([[C:eighty hours a week for thirty years]])',
+               'Inheritance tax: harder to escape by moving, does not tax a person\'s own effort, aims at chances; but gifts before death avoid it',
+               'More homes: supply shifts right, prices and rents fall or rise more slowly: deals with the cause of the gap between Marta and Ines; opposed by owners and slow; loss of forest (externality)',
+               'Equality against equity: how much inequality is fair is a value judgement',
+               'Evaluation: with supply so inelastic, more homes together with a higher inheritance tax are likely to do more, and with fewer side effects, than a yearly tax in one city that people can leave',
+               'An overall assessment of whether a wealth tax is the best way'],
+              'Norhaven is illustrative.')
+
+    f1 = chart('Share of children in relative poverty in Calderland, 2016 to 2025 (%)', list(range(2016, 2026)), [('With a working parent', [F(x) for x in (17, 17, 18, 19, 20, 20, 22, 23, 24, 25)]), ('No working parent', [F(x) for x in (58, 57, 57, 55, 56, 54, 55, 54, 53, 54)])], '%', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 4)], half=True)
+    f2 = chart('Calderland: use of an extra €100 earned by a lone parent of two, 2025 (€)', ['Tax', 'Lost benefit', 'Childcare', 'Kept'], [('Working 16 hours a week', [F(x) for x in (12, 38, 26, 24)]), ('Working 30 hours a week', [F(x) for x in (28, 41, 22, 9)])], '€', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, fig=2, show=[(0, i) for i in range(4)] + [(1, i) for i in range(4)], half=True)
+    T.context(RD, (1880, '03 puts the poverty trap on a labour supply diagram; 04 keeps to children and compares cash with services, where 2023 P1 Q08 answers became generic'), 'AQA 2023 P1 Q05–Q08', 'Four hours more', [f1, f2],
+              ('The sum on the fridge', ["Dana Kovar works sixteen hours a week in a bakery in the south of Calderland. In March her manager offered her twenty. She took the letter home and did the sum on the back of it. There would be more tax and less housing benefit, and somebody would have to be paid to fetch the twins from school. What was left came to €2.90 for each extra hour. She said no. The letter is still on the fridge.",
+                                         "'They think that I don't want to work,' she says. 'I would love to work. I cannot afford it.' Her manager has offered the hours to four other mothers, and three of them gave the same answer. He has now raised the wage for the afternoon shift by a tenth, which has put five cents on a loaf.",
+                                         "Benefits in Calderland are paid only to families with low incomes, and each has rules of its own. One is cut when earnings rise, another ends completely on the day when they pass a certain amount. Each rule was sensible when it was made. Nobody had added them up until a student did so last year for her degree. She found families that would be worse off after a rise in pay. The ministry thanked her and said that it would look into the matter when there was time."]),
+              ('Cash or a hot lunch', ["One child in three in Calderland is poor. All parties say that this is too many, and there the agreement ends. The government wants to pay parents an extra €60 a month for every child. The money would arrive in weeks, and parents know better than a ministry whether a child needs shoes or a bed. When a neighbouring country did the same, child poverty fell by a fifth in two years.",
+                                      "The opposition would rather spend the money on places in nurseries and a hot lunch for every pupil. A nursery helps the child and lets the mother take the four hours more. Studies that followed children for thirty years found that those who had been to a good nursery earned more and were ill less often. But thirty years is a long time to wait for lunch, and there are not enough trained staff even for the nurseries that are open.",
+                                      "Either plan would cost €3 billion a year, about as much as the police. A third group asks why the taxpayer should make up for wages that are too low. Let the employers pay, it says, and raise the minimum wage by 15%. The bakers have replied that they would be glad to, if someone would tell their customers."]),
+              'Using the data in Extract A (Figure 1), calculate the percentage change in the poverty rate of children with a working parent between 2020 and 2025. Give your answer to one decimal place.',
+              calc2(chg(20, 25), '(25 − 20) ÷ 20 × 100 = 25%', 'the right method with a slip, or 5 percentage points; 5% scores 0'),
+              'Explain how the data in Extract A show that some parents may gain little from working longer hours.',
+              ['The gain from extra work is what is left after tax, lost benefits and costs such as childcare',
+               'Figure 2: a parent on 16 hours keeps €24 of an extra €100, and one on 30 hours only €9',
+               'Lost benefit is the largest part in both cases (€38 and €41); tax takes €12 and €28',
+               'So up to 91% of extra pay is lost: a poverty trap',
+               'Figure 1: poverty among children with a working parent rose from 17% to 25%, so work protects families less than before',
+               'Good answers link the two figures, and note that poverty is still far higher (54%) where no parent works'],
+              ('B', 'I cannot afford it', 'With the help of a diagram, explain how the loss of benefits as earnings rise may affect the market for part-time labour.'),
+              ['Diagram: supply of labour lies further left than it would without the loss of benefits; the wage is higher and employment lower',
+               'The decision to work depends on what people keep, and not on the wage before tax ([[B:came to €2.90 for each extra hour]])',
+               'With high marginal rates, leisure or time with children is cheap in terms of money given up, so fewer hours are offered ([[B:three of them gave the same answer]])',
+               'Employers have to raise the wage to find staff ([[B:raised the wage for the afternoon shift by a tenth]]) (diagram)',
+               'Costs rise and prices follow ([[B:five cents on a loaf]])',
+               'If a benefit ends completely at one amount, a rise in pay can leave a family worse off ([[B:worse off after a rise in pay]])',
+               'The size depends on the elasticity of supply: parents of small children respond more',
+               'Good answers explain the poverty trap and then carry it into the diagram'],
+              ('C', 'One child in three in Calderland is poor', 'Using the data in the extracts and your knowledge of economics, evaluate the view that higher cash benefits are the best way to reduce child poverty.'),
+              ['Context: poverty is rising among children with a working parent (17% to 25%) and is 54% where nobody works (Extract A)',
+               'For cash: quick ([[C:The money would arrive in weeks]]), raises income directly, reaches families that cannot work',
+               'Parents know their needs, so cash gives more utility than goods ([[C:whether a child needs shoes or a bed]])',
+               'Evidence: [[C:child poverty fell by a fifth in two years]]',
+               'If it is paid for every child and not cut with earnings, it does not add to the poverty trap; but then it also goes to rich families',
+               'Against: opportunity cost ([[C:€3 billion a year]]); does not deal with causes; may not all be spent on children',
+               'If it is means-tested, marginal rates rise above the 76% and 91% in Figure 2',
+               'Childcare and lunches: benefit in kind; positive externalities and higher human capital in the long run ([[C:earned more and were ill less often]])',
+               'It lets parents work more, since childcare takes €22 to €26 of each extra €100',
+               'But slow, limited by staff ([[C:not enough trained staff]]), and it does not pay the rent',
+               'Higher minimum wage: costs the taxpayer little, but nothing for families without work, much is lost in tax and benefits, and jobs or prices may suffer ([[C:tell their customers]])',
+               'Reform of the rules so that families keep more of what they earn',
+               'Evaluation: cash is best for a quick fall, above all where nobody works; for lasting change childcare is needed, and its effect depends on staff. A mixture, with a universal or slowly withdrawn payment, fits the data best',
+               'An overall assessment of whether cash benefits are the best way'],
+              'Calderland is illustrative.')
