@@ -10,8 +10,45 @@
   const MIN = 60000, HOUR = 3600000;
 
   /* ---------- deck options (one preset for every deck, Anki's defaults) ---------- */
-  F.DEF = { newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
-  F.prefs = () => Object.assign({}, F.DEF, A.state.cardPrefs || {});
+  // newBy: new cards a day for each subject (the paces agreed in December 2026: Comp Sci first). newPerDay is for any
+  // deck that is not a subject's.
+  F.DEF = { newBy: { cs: 15, econ: 10, maths: 5 }, newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
+  F.prefs = () => { const p = Object.assign({}, F.DEF, A.state.cardPrefs || {}); p.newBy = Object.assign({}, F.DEF.newBy, (A.state.cardPrefs || {}).newBy || {}); return p; };
+  // the new cards a day for a deck: its subject's own number, else newPerDay
+  F.newLimit = (deck, p) => {
+    p = p || F.prefs(); const top = String(deck || '').split('::')[0], s = (A.state.subjects || []).find((x) => x.name === top);
+    return s && p.newBy[s.id] != null ? p.newBy[s.id] : p.newPerDay;
+  };
+
+  /* ---------- exams: a card's next exam is the soonest one (with topics) that has the card's topic ---------- */
+  const examTs = (e) => { const d = new Date(e.date + 'T12:00:00'); return F.dayStart(d.getTime()); };
+  F.examDays = (c, now) => {
+    if (!A.focusExams || !c.subjectId) return Infinity;
+    const t0 = F.dayStart(now), e = A.focusExams().find((x) => x.subjectId === c.subjectId && (x.topicIds || []).indexOf(c.topicId) >= 0);
+    return e ? Math.round((examTs(e) - t0) / A.DAY) : Infinity;
+  };
+  // a review never jumps over the card's next exam: it lands 2 days before it instead (only when that is 1 day away or
+  // more), so every card is seen once more just before the exam. Plain Anki intervals take over again after it.
+  const EXAM_GAP = 2;
+  F.examCap = (c, now) => { const d = F.examDays(c, now); return d - EXAM_GAP >= 1 ? d - EXAM_GAP : Infinity; };
+
+  /* ---------- siblings (a reversed card's two sides, a cloze's numbers) wait for tomorrow once one is studied ---------- */
+  F.buried = (now) => {
+    now = now || Date.now();
+    const t0 = F.dayStart(now), cards = A.state.cards || [], nidOf = {}, hot = new Set(), out = new Set();
+    cards.forEach((c) => { if (c.nid) nidOf[c.id] = c.nid; });
+    (A.state.revlog || []).forEach((r) => { if (r.t >= t0 && r.t <= now && r.q !== 'cram' && nidOf[r.c]) hot.add(r.c); });
+    const nids = {}; hot.forEach((id) => { nids[nidOf[id]] = (nids[nidOf[id]] || new Set()).add(id); });
+    cards.forEach((c) => { if (c.nid && (c.queue === 'learn' || c.queue === 'relearn')) nids[c.nid] = (nids[c.nid] || new Set()).add(c.id); });
+    cards.forEach((c) => { const n = c.nid && nids[c.nid]; if (n && (c.queue === 'new' || c.queue === 'review') && !n.has(c.id)) out.add(c.id); });
+    return out;
+  };
+  // new cards come in exam order: the soonest exam's topics first, then cards tagged for the February mock, then the
+  // order they were added in (spec order, deck by deck)
+  F.newOrder = (cards, now) => {
+    const k = new Map(cards.map((c) => [c.id, [F.examDays(c, now), (c.tags || []).indexOf('feb-mock') >= 0 ? 0 : 1, c.pos || 0]]));
+    return cards.slice().sort((a, b) => { const x = k.get(a.id), y = k.get(b.id); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+  };
 
   /* ---------- days roll over at 4am, like Anki ---------- */
   F.dayStart = (ts) => { const d = new Date(ts ?? Date.now()); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
@@ -52,7 +89,8 @@
     const p = F.prefs(), q = c.queue || 'new';
     now = now || Date.now();
     const cap = (n) => Math.min(p.maxIvl, Math.max(p.minIvl, n));
-    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
+    const exam = F.examCap(c, now);
+    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); if (ivl > exam) ivl = exam; return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
     if (q === 'new' || q === 'learn' || q === 'relearn') {
       const re = q === 'relearn', steps = (re ? p.relearn : p.steps).filter((x) => x > 0), step = q === 'new' ? 0 : Math.min(c.step || 0, Math.max(0, steps.length - 1));
       const ease = c.ease || p.startEase;
@@ -117,15 +155,15 @@
   // Daily limits apply to each subject (top-level deck) and to the deck itself, so a topic never shows more
   // than its subject has left, and "all decks" is the sum of the subjects: the numbers always add up.
   const own = (deck, now) => {
-    const p = F.prefs(), cards = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended');
+    const p = F.prefs(), bur = F.buried(now), mine = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended'), cards = mine.filter((c) => !bur.has(c.id));
     const log = todayLog(deck, now), newDone = log.filter((r) => r.q === 'new').length, revDone = log.filter((r) => r.q === 'review').length;
     const end = F.dayAdd(now, 1);
     const nw = cards.filter((c) => c.queue === 'new').length, rv = cards.filter((c) => c.queue === 'review' && c.due <= now).length;
     return {
-      new: Math.max(0, Math.min(nw, p.newPerDay - newDone)),
+      new: Math.max(0, Math.min(nw, F.newLimit(deck, p) - newDone)),
       learn: cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn') && c.due < end).length,
       review: Math.max(0, Math.min(rv, p.revPerDay - revDone)),
-      total: cards.length, studied: log.length
+      total: mine.length, studied: log.length
     };
   };
   F.tops = () => Array.from(new Set(F.all().map((c) => c.deck.split('::')[0])));
@@ -155,13 +193,13 @@
     now = now || Date.now();
     const p = F.prefs();
     if (s.sprint || s.cram) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
-    const cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended');
+    const bur = F.buried(now), cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended' && !bur.has(c.id));
     const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
     if (learning.length && learning[0].due <= now) return learning[0];
     const cn = F.counts(s.deck, now);
     const room = {}, ok = (c, k) => { const t = c.deck.split('::')[0]; if (!room[t]) room[t] = F.counts(s.deck && s.deck.split('::')[0] === t ? s.deck : t, now); return room[t][k] > 0; };
     const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now && ok(c, 'review')).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
-    const news = cn.new ? cards.filter((c) => c.queue === 'new' && ok(c, 'new')).sort((a, b) => a.pos - b.pos) : [];
+    const news = cn.new ? F.newOrder(cards.filter((c) => c.queue === 'new' && ok(c, 'new')), now) : [];
     if (reviews.length && news.length) {
       // spread new cards evenly through the reviews
       const every = Math.max(1, Math.floor(cn.review / cn.new));
@@ -418,7 +456,7 @@
   F.sprintIds = (deck) => {
     const due = A.dueCards((c) => F.inDeck(c, deck)).map((c) => c.id);
     const room = Math.min(F.counts(deck).new, Math.max(0, 20 - due.length));
-    const nw = F.all().filter((c) => c.queue === 'new' && F.inDeck(c, deck)).sort((a, b) => a.pos - b.pos).slice(0, room).map((c) => c.id);
+    const bur = F.buried(), nw = F.newOrder(F.all().filter((c) => c.queue === 'new' && F.inDeck(c, deck) && !bur.has(c.id))).slice(0, room).map((c) => c.id);
     return due.concat(nw).slice(0, 20);
   };
 
