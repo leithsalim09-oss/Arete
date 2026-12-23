@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+Increasing sequence,u_(n+1) > u_n for all n,Basic,maths formula feb-mock
+Decreasing sequence,u_(n+1) < u_n for all n,Basic,maths formula feb-mock
+Periodic sequence of order k,u_(n+k) = u_n for all n,Basic,maths formula feb-mock

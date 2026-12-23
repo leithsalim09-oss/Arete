@@ -1,0 +1,8 @@
+#separator:comma
+Front,Back,Type,Tags
+y = ax^n as a straight line,log y = n log x + log a,Basic,maths formula feb-mock
+y = ax^n: plot log y against log x. Gradient and intercept,"Gradient n
+Intercept log a",Basic,maths formula feb-mock
+y = kb^x as a straight line,log y = x log b + log k,Basic,maths formula feb-mock
+y = kb^x: plot log y against x. Gradient and intercept,"Gradient log b
+Intercept log k",Basic,maths formula feb-mock

@@ -1,0 +1,6 @@
+#separator:comma
+Front,Back,Type,Tags
+"Circle with centre (a, b) and radius r",(x - a)^2 + (y - b)^2 = r^2,Basic,maths formula feb-mock
+The angle in a semicircle,A right angle,Basic,maths formula feb-mock
+The perpendicular from the centre to a chord,Bisects the chord,Basic,maths formula feb-mock
+A tangent and the radius at the point of contact,Are perpendicular,Basic,maths formula feb-mock

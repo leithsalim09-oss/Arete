@@ -1,0 +1,6 @@
+#separator:comma
+Front,Back,Type,Tags
+tan x,sin x/cos x,Basic,maths formula feb-mock
+cos^2 A + sin^2 A,1,Basic,maths formula feb-mock
+sec^2 A,1 + tan^2 A,Basic,maths formula feb-mock
+cosec^2 A,1 + cot^2 A,Basic,maths formula feb-mock

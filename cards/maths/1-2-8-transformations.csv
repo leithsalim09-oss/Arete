@@ -1,0 +1,8 @@
+#separator:comma
+Front,Back,Type,Tags
+y = f(x) + a,"Translation by the vector (0, a)",Basic,maths formula feb-mock
+y = f(x + a),"Translation by the vector (-a, 0)",Basic,maths formula feb-mock
+y = af(x),"Vertical stretch, scale factor a",Basic,maths formula feb-mock
+y = f(ax),"Horizontal stretch, scale factor 1/a",Basic,maths formula feb-mock
+y = -f(x),Reflection in the x-axis,Basic,maths formula feb-mock
+y = f(-x),Reflection in the y-axis,Basic,maths formula feb-mock
