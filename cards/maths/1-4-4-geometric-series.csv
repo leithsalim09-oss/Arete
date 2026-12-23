@@ -1,0 +1,4 @@
+#separator:comma
+Front,Back,Type,Tags
+nth term of a geometric sequence,u_n = ar^(n-1),Basic,maths formula feb-mock
+Common ratio from consecutive terms,r = u_(n+1)/u_n,Basic,maths formula feb-mock

@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+Form of (px + q)/((ax + b)(cx + d)),A/(ax + b) + B/(cx + d),Basic,maths formula feb-mock
+Form of (px^2 + qx + r)/((ax + b)(cx + d)^2),A/(ax + b) + B/(cx + d) + C/(cx + d)^2,Basic,maths formula feb-mock
+"Before partial fractions, when the degree of the numerator is at least the degree of the denominator",Divide first,Basic,maths formula feb-mock
