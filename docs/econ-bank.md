@@ -301,6 +301,20 @@ Untested points covered: real wage unemployment, voluntary and involuntary unemp
 
 Facts to check again each year: the energy price cap and the Bank's inflation forecast in the essay on inflation from abroad.
 
+### Economic growth (23 Dec 2026, 57 questions, 296 marks; B 33, A 15, A* 9)
+
+Spec 4.2.3.1. The February mock bank already has the essay on output gaps and on growth against the environment.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Causes of economic growth | 9 MCQ, 1 data pair, 1 nine-marker | 2023 P2 Q13, 2022 P2 Q13 |
+| The economic cycle | 9 MCQ, 1 data pair, 1 essay pair | 2025 P3 Q11 (just over 25%), 2022 P3 Q22 (39%), 2024 P2 Q9 |
+| Output gaps | 9 MCQ, 1 data pair, 1 nine-marker | Nov 2021 P3 Q22 and Q25, 2023 P3 Q11, 2022 P2 Q11 |
+| Costs, benefits and sustainability | 9 MCQ, 1 data pair, 1 essay pair, 1 context | 2023 P2 Q14 |
+| Shocks and instability | 9 MCQ, 1 nine-marker, 1 essay pair, 1 context | 2024 P2 Q9; debt, bubbles, animal spirits and herding are untested |
+
+Facts to check again each year: UK household income per head (ONS), the 2020 fall in GDP after revisions, and the line on AI investment.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
