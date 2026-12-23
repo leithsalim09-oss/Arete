@@ -382,6 +382,22 @@ Spec 4.1.7.1 to 4.1.7.3. No question asks for a Gini coefficient to be worked ou
 Facts to check again each year: ONS effects of taxes and benefits (year to March 2025), ONS household wealth (April 2020 to
 March 2022, accreditation suspended June 2025), DWP poverty rates (year to March 2025), two-child limit (ended April 2026).
 
+## 9, 15 and 25-mark questions at every rank
+
+Topic practice gives one 9, 15 or 25-mark question at the rank that was picked. The pairs and contexts above are nearly all rated A, and a part of one takes the rating of the whole. So each topic also has questions that stand alone (`tools/econbank/x_<topic>.py`), each with a rating of its own and the paper or report behind it in `rate`.
+
+What each rank means here:
+- **B (1550 to 1690):** one idea with one clear diagram or list, and a familiar case. In the reports this kind gets the best marks (2023 P1 Q13, 2025 P1 Q9, 2023 P1 Q4).
+- **A (1700 to 1890):** the usual question of a paper.
+- **A\* (1900 to 2040):** two markets, two effects that pull against each other, a condition that decides the answer, or a claim with "always" or "never" in it. The reports show that these separate the strongest (2022 P1 Q9, 2025 P1 Q11, Nov 2020 P2 Q14).
+
+The questions are new, not old ones with a new label. The 15 and 25-mark ones begin with "Essay", so the sheet sets them as Section B. They have 15 or 25 marks and not 40, so the mock never picks them.
+
+| Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
+|---|---|---|---|
+| Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
+<!-- ranks -->
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
