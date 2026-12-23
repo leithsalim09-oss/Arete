@@ -285,6 +285,22 @@ contexts and the essays on the current account deficit and on comparative advant
 Facts to recheck: UK trade and current account (House of Commons Library SN02815; ONS Q3 2026), the pound against the dollar,
 euro membership (21 since January 2026), aid cuts.
 
+### Macroeconomic objectives and policy (23 Dec 2026, 57 questions, 296 marks; B 35, A 13, A* 9)
+
+Spec 4.2.1.1 and 4.2.3.2 to 4.2.3.4.
+
+| Sub-topic | Questions | Real shapes |
+|---|---|---|
+| Objectives and conflicts | 9 MCQ, 1 essay pair | Nov 2021 P3 Q4, 2022 P2 Q5 and Q8, 2023 P2 Q12 |
+| Types and causes of unemployment | 9 MCQ, 1 data pair, 1 nine-marker, 1 essay pair, 1 context | 2025 P3 Q5, 2024 P2 Q11 and Q12, 2023 P2 Q7 |
+| Causes of inflation | 9 MCQ, 1 data pair, 1 nine-marker, 1 essay pair | 2019 P2 Q13, 2022 P3 Q10 (19%), 2023 P3 Q12 |
+| Consequences of inflation and deflation | 9 MCQ, 1 data pair, 1 context | 2025 P3 Q29, 2019 P2 Q14, 2025 P2 Q12 |
+| The Phillips curve | 9 MCQ, 1 data pair, 1 nine-marker | 2023 P3 Q16 (32%), 2022 P2 Q6 |
+
+Untested points covered: real wage unemployment, voluntary and involuntary unemployment, disinflation against deflation, world commodity prices, how other economies affect UK inflation. Claimant count against the Labour Force Survey is in Measures of economic performance.
+
+Facts to check again each year: the energy price cap and the Bank's inflation forecast in the essay on inflation from abroad.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
