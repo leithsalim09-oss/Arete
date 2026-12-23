@@ -6,7 +6,7 @@
   V.$ = (s, r = document) => r.querySelector(s);
   V.$$ = (s, r = document) => [...r.querySelectorAll(s)];
   V.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  V.img = (name) => `v4/img/${name}.webp?v=${name === 'desk' ? 3 : 2}`;
+  V.img = (name) => `v4/img/${name}.webp?v=2`;
   V.mmss = (t) => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600); return (h ? h + ':' + String(Math.floor(t % 3600 / 60)).padStart(2, '0') : Math.floor(t / 60)) + ':' + String(t % 60).padStart(2, '0'); };
   V.rk = (g) => `<span class="rk" data-g="${g || ''}">${g || '–'}</span>`;
   V.plural = A.plural;
