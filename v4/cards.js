@@ -108,7 +108,7 @@
     const { s, c } = now(), t = Date.now(); let hint = -1;
     if (s.flipped && c.type === 'scheme') { const k = s.got.filter(Boolean).length; hint = k === c.points.length ? 2 : k ? 1 : 0; }
     $('#rate').innerHTML = s.flipped ? ['Again', 'Hard', 'Good', 'Easy'].map((n, i) => `<button data-act="grade" data-g="${i}"${i === hint && s.got.some(Boolean) ? ' class="hint"' : ''}>${n}<small>${F.label(c, i, t)}</small></button>`).join('') : '<button class="go" data-act="flip">Show answer</button>';
-    const top = $('#show'), up = $('#flip').classList.contains('turned'); if (top) { top.textContent = up ? 'See my writing' : 'Show answer'; top.className = up ? 'ghost' : 'go'; }
+    const top = $('#show'), up = $('#flip').classList.contains('turned'); if (top) { top.textContent = up ? ((V.book('cards').pads[c.id] || []).length ? 'See my writing' : 'See the question') : 'Show answer'; top.className = up ? 'ghost' : 'go'; }
     const b = s.flipped ? $('#rate button:nth-child(3)') : [top, $('#rate button')].find((x) => x && x.offsetParent); if (b) b.focus({ preventScroll: true });
   };
   const onStudy = () => V.key() === 'study' && $('#flip');
