@@ -1,0 +1,413 @@
+"""Supply-side policies (spec 4.2.5.2).
+
+Real shapes: Nov 2021 P3 MCQ 2, 2022 P3 MCQ 18, 2023 P3 MCQ 28, 2025 P3 MCQ 26, 2022 P2 Q12, 2024 P2 Q04 and Q07, 2025 P2 Q11 and
+Nov 2021 P2 Q07. Examiners in four sittings reported students who could not tell free-market from interventionist policies.
+The February mock bank already has the essay on raising productivity by free-market or interventionist policies."""
+from topic import *
+
+SI, FM, IV, NR, EF = ('Policies and improvements', 'Free-market policies', 'Interventionist policies', 'Unemployment and incentives to work', 'Effects on the economy')
+XL, YL = 'Real national output', 'Price level'
+p1 = lambda v: fmt(v, 1) + '%'
+s1p = lambda v: fmt(v, 1, True) + '%'
+def line(a, b, x0, x1): return [(x0, a + b * x0), (x1, a + b * x1)]
+def ad(k, lab, **o): return (line(k, -1, max(8, k - 92), min(88, k - 8)), lab)
+def lr(x, lab): return ([(x, 0), (x, 92)], lab, -12, -6)
+y6 = [2020, 2021, 2022, 2023, 2024, 2025]
+
+def register(B):
+    T = Topic(B, 'Supply-side policies', 'ss')
+
+    # =============================== POLICIES AND IMPROVEMENTS ===============================
+    T.mc(SI, (1610, 'policy against improvement, a distinction in the spec that has not been set as an MCQ'), 'Spec 4.2.5.2 (MCQ shape)', 'Which one of the following is a supply-side improvement but not a supply-side policy?', 'A firm invents a faster way to pack its goods', ['A government builds new technical colleges', 'A government cuts the rate of corporation tax', 'A government pays for research at universities', 'A government removes rules on opening hours'],
+         'A policy is something the government does. An improvement is any change that raises productive potential, and most improvements come from private firms and workers: better methods, new products, training on the job. Policies try to encourage them.')
+    f = sketch([lr(42, 'LRAS₁'), lr(62, 'LRAS₂'), ad(96, 'AD')], XL, YL, 'AD/LRAS diagram: LRAS shifts right from LRAS1 to LRAS2 along AD', guides=[(42, 54, 'Y₁', 'P₁'), (62, 34, 'Y₂', 'P₂')], pts=[(42, 54, 'E₁', 8, -4), (62, 34, 'E₂', 8, -4)])
+    T.mc(SI, (1600, '2023 P3 Q28 set-up: what shifts LRAS right'), 'AQA 2023 P3 MCQ 28 (shape)', 'Figure 1 shows a change in an economy from E₁ to E₂.\n\nWhat is the most likely cause?', 'Workers\' skills have improved', ['Exports have fallen', 'Interest rates have been cut', 'The government has raised the state pension', 'The price of imported oil has risen for a month'],
+         'LRAS has moved right, so the economy can produce more at full capacity. Better skills raise output per worker. Lower interest rates and higher pensions change demand, and a brief rise in the price of oil would affect short-run costs.', f)
+    T.mc(SI, (1580, 'supply-side against demand-side policy'), 'AQA 2022 P3 MCQ 18 (shape)', 'Which one of the following is a supply-side policy?', 'Grants for firms that train apprentices', ['A cut in Bank Rate to encourage borrowing', 'A one-off cash payment to all households', 'A rise in VAT to reduce a budget deficit', 'A sale of foreign currency to raise the exchange rate'],
+         'Supply-side policies aim to raise the economy\'s productive potential by improving the quantity, quality or use of factors of production. The others are aimed at demand, the public finances or the exchange rate.')
+    T.mc(SI, (1650, 'Nov 2021 P3 Q2 twin: micro and macro effects'), 'Nov 2021 P3 MCQ 02', 'A government ends the rules that allowed only 50 firms to run taxis in its capital. Which statement about this policy is correct?', 'It affects one market and may also raise productivity in the economy as a whole',
+         ['It affects aggregate demand but has no effect on costs', 'It affects one market, so it is not a supply-side policy', 'It is a fiscal policy because the government decided on it', 'It is interventionist because it changes a market'],
+         'Supply-side policies often work in one market and have macroeconomic effects through costs, competition and mobility. Cheaper and quicker taxis help other firms. Removing rules leaves more to market forces, so the policy is a free-market one.')
+    T.num(SI, (1660, 'output from two sources of change, by multiplying'), 'AQA 2023 P3 MCQ 28 (shape)', 'After a reform a country has 5% more workers, and output per worker is 4% higher.\n\nTo one decimal place, by how much does its potential output rise?', F(92, 10), [9, 1, 20, F(96, 10), 5], p1,
+          '1.05 × 1.04 = 1.092, a rise of 9.2%. The first is a change in the quantity of labour and the second a change in its productivity. Adding the two gives 9.0%, which leaves out the extra output of the new workers.')
+    T.mc(SI, (1640, 'time lags'), 'AQA 2024 P2 Q04 (MCQ shape)', 'Why do governments that face an election within a year often prefer a tax cut to better primary schools as a way of raising growth?', 'The schools will not affect output until the pupils start work',
+         ['Better schools reduce aggregate demand at once', 'Better schools are not a supply-side policy', 'Education has no effect on productivity', 'Tax cuts have no effect on the budget balance'],
+         'A pupil who starts primary school now will join the labour force more than ten years later. A tax cut may raise spending within months. Many supply-side policies have long time lags, so they are easily put off, even when their benefits are large.')
+    T.mc(SI, (1670, 'why a supply-side policy may fail in a slump'), 'AQA 2022 P2 Q12 (MCQ shape)', 'An economy has high unemployment because aggregate demand is very low. Its government spends heavily on retraining. Why may unemployment stay high for now?', 'Firms will not hire even skilled workers unless they can sell more',
+         ['Retraining lowers the productivity of workers', 'Retraining reduces the government\'s spending', 'Skilled workers always prefer to be unemployed', 'The natural rate of unemployment will rise'],
+         'With a large negative output gap the shortage is of customers and not of skills. Raising LRAS makes the gap larger until demand recovers. Supply-side and demand-side policies are often needed together.')
+    T.mc(SI, (1700, 'which measure is on both sides: government spending as supply-side policy'), 'AQA 2025 P2 Q11 (MCQ shape)', 'A student says: "Lowering firms\' energy bills for a year by paying part of them is a supply-side policy, because it cuts costs." Why might an economist disagree?', 'It lowers costs for a time but does not raise productive potential',
+         ['It affects firms and not households', 'It is paid for by the government and not by firms', 'It raises costs in the long run', 'Only free-market measures are supply-side policies'],
+         'Supply-side policies are meant to raise what the economy can produce. A temporary subsidy moves SRAS and leaves LRAS where it was. The 2025 report noted many answers that used general "cut firms\' costs" measures. Many supply-side policies are paid for by the government.')
+    g1 = F(102, 100) ** 10
+    T.num(SI, (1920, 'compounding two growth paths over ten years and comparing them: harder than any growth item set'), 'AQA 2025 P2 Q05 (MCQ shape)', 'A country\'s potential output is £2 000 billion and grows by 1.5% a year. Reforms would raise its growth to 2.0% a year.\n\nTo the nearest billion, how much higher would potential output be after ten years with the reforms than without them?', (g1 - F(1015, 1000) ** 10) * 2000, [100, 10, 438, 321], lambda v: '£%s billion' % fmt(v, 0),
+          'With reforms: 2 000 × 1.020¹⁰ = £2 438 billion. Without: 2 000 × 1.015¹⁰ = £2 321 billion. The difference is £117 billion. Multiplying 0.5% by ten years gives £100 billion, which leaves out growth on growth. A small change in the growth rate matters a great deal over a long time.')
+
+    # =============================== FREE-MARKET ===============================
+    T.mc(FM, (1690, 'telling the two groups apart: the most repeated fault in the reports'), 'AQA 2022 P2 Q12 (MCQ shape)', 'Which one of the following is a free-market supply-side policy?', 'Selling a state-owned postal service to private owners', ['Grants for research into new medicines', 'More places at state technical colleges', 'State investment in a new airport', 'Subsidies for firms that move to poor regions'],
+         'Free-market policies reduce the role of the state so that prices, profit and competition do more: privatisation, deregulation, lower taxes and more flexible labour markets. The other four use public money to correct what markets do badly, so they are interventionist.')
+    T.mc(FM, (1620, 'deregulation defined and applied'), 'Spec 4.2.5.2 (MCQ shape)', 'How is deregulation most likely to increase an economy\'s productive potential?', 'New firms can enter markets, so there is more pressure to be efficient',
+         ['Fewer inspectors means that unemployment rises', 'Firms can agree on prices with their rivals', 'Government spending on enforcement rises', 'Prices rise, which gives firms more revenue'],
+         'Rules can act as barriers to entry. When they are removed, more competition pushes firms to cut waste and try new methods. The risk is that some rules protected workers, customers or the environment.')
+    T.mc(FM, (1630, 'privatisation and incentives'), 'Spec 4.2.5.2 (MCQ shape)', 'Supporters of privatisation argue that a private owner will run a firm more efficiently than the state because the private owner', 'keeps the profit from lower costs',
+         ['can borrow at a lower rate of interest than the government', 'does not need to attract customers', 'is always a monopolist', 'must follow the wishes of voters'],
+         'The profit motive rewards those who cut waste. A state firm\'s losses are met by taxpayers, so the pressure is weaker. If the privatised firm faces no competition, it may raise profit by raising prices instead. Governments can usually borrow more cheaply than firms.')
+    T.mc(FM, (1660, 'income tax cuts: substitution or income effect'), 'AQA 2019 P2 Q08 (MCQ shape)', 'Income tax is cut to encourage people to work longer hours. Why might some people choose to work less?', 'They can earn the same income as before in fewer hours',
+         ['Each extra hour of work now brings in less', 'Leisure now costs them less than before', 'Lower taxes always raise the price level', 'The government will spend less on services'],
+         'Two effects pull in different directions. An hour of leisure now costs more in lost pay, which encourages work. But people are better off and can afford more leisure. Which effect is stronger differs between people, so the size of the supply-side gain is uncertain.')
+    T.mc(FM, (1650, 'labour market reform and its cost'), 'Spec 4.2.5.2 (MCQ shape)', 'A government makes it easier for firms to dismiss workers. Which argument supports the view that this may raise employment?', 'Firms will be more willing to take on workers when demand is uncertain',
+         ['Firms will spend more on training their workers', 'Trade unions will have more power over pay', 'Workers will feel more secure and spend more', 'Workers will stay longer with the same firm'],
+         'If it is costly to dismiss staff, firms are cautious about hiring. Easier rules lower that risk. The drawback is that workers feel less secure, and firms may train them less because they do not expect them to stay.')
+    T.num(FM, (1690, 'return on an investment after tax: how a tax cut changes which projects pay'), 'AQA 2024 P2 Q07 (MCQ shape)', 'A machine costs £400 000 and is expected to bring in a profit of £40 000 a year before tax. Corporation tax is cut from 25% to 15%.\n\nBy how much does the yearly return after tax rise, as a percentage of the cost?', 1, [10, F(85, 10), F(75, 10), F(4, 10), F(6, 10)], lambda v: fmt(v, 1) + ' percentage points',
+          'After tax at 25% the profit is £30 000: a return of 7.5%. At 15% it is £34 000: 8.5%. The rise is 1.0 percentage point. If the firm\'s finance costs 8%, the machine now pays. If it has no customers for the output, the tax cut will make no difference.')
+    T.mc(FM, (1700, 'tax rate cut or allowance: which gives a stronger incentive per pound of revenue'), 'AQA 2025 P3 MCQ 26 (shape)', 'A government can afford to give up £2 billion in tax. It wants the largest possible rise in new investment. Which change is likely to work best?', 'Letting firms take the cost of new machines off their taxable profit at once',
+         ['A cut in the tax on dividends paid from past profits', 'A cut in the tax on the sale of existing houses', 'A cut in VAT on restaurant meals', 'A lower corporation tax rate on all profits, old and new'],
+         'An allowance for new machines goes only to firms that invest. A lower rate also rewards profits from investments made years ago, which cannot be increased now, so much of the money has no effect on new projects. The others change demand or the price of existing assets.')
+    T.mc(FM, (1670, 'privatised monopoly problem'), 'Spec 4.2.5.2 (MCQ shape)', 'A government sells its water company to private owners. Why might efficiency not improve?', 'Customers cannot switch to another supplier',
+         ['Private firms are not allowed to make a profit', 'Private owners have no reason to cut costs', 'The government must keep half of the shares', 'Water has a high price elasticity of demand'],
+         'A water company is a natural monopoly. Without competition the owners can raise prices, let service get worse or pay out profits that should have gone on new pipes. This is why privatised utilities have regulators. The gain comes from competition and not only from ownership.')
+    T.mc(FM, (1910, 'second-order effects of a benefit cut on the tax base, labour supply and AD; needs a judgement on which claim the data support, a common failing in 25s'), 'AQA 2022 P2 Q12 (MCQ shape)', 'A country cut its top rate of income tax from 60% to 40%. Over the next three years the reported income of the highest earners rose by 30%, total hours worked did not change, and tax revenue from this group fell. Which conclusion do the facts best support?', 'People reported more income but did not work more',
+         ['The cut paid for itself through higher revenue', 'The cut raised potential output by 30%', 'The highest earners left the country after the cut', 'The tax rate had been above the one that raises most revenue'],
+         'Reported income can rise because less is hidden or moved abroad. With no change in hours there is little sign of a larger labour supply. For revenue to be the same, income would have had to rise by 50% (60 ÷ 40 = 1.5), so with a rise of 30% revenue fell: 60% was not above the revenue-maximising rate.')
+
+    # =============================== INTERVENTIONIST ===============================
+    T.mc(IV, (1590, 'the other half of the distinction'), 'AQA 2022 P2 Q12 (MCQ shape)', 'Which one of the following is an interventionist supply-side policy?', 'Building faster railways with public money', ['Cutting the top rate of income tax', 'Reducing the legal power of trade unions', 'Removing limits on who may open a pharmacy', 'Selling the national airline to private investors'],
+         'Interventionist policies use the state to provide or pay for what markets supply too little of, such as infrastructure, education and research. The other four give more freedom to firms and workers and rely on incentives and competition.')
+    T.mc(IV, (1650, 'market failure behind training'), 'AQA 2024 P2 Q04 (MCQ shape)', 'Why might firms spend less on training than is best for the economy?', 'Trained workers may leave to work for rival firms',
+         ['Training always lowers a firm\'s output', 'Training is a public good', 'Trained workers are paid less than untrained ones', 'Workers do not value training'],
+         'The firm pays, but some of the benefit goes to other employers, so training has positive externalities. Each firm would rather take workers trained by others. This is a case for subsidies or for a levy on all firms, as with the UK\'s apprenticeship levy.')
+    T.mc(IV, (1660, 'R&D spillovers and patents'), 'Nov 2021 P2 Q07 (MCQ shape)', 'Many governments pay part of the cost of firms\' research. What is the best economic reason?', 'Other firms and society gain from the knowledge that is created',
+         ['Firms do not care about their profits', 'Research has no opportunity cost', 'Research is certain to lead to new products', 'The government can then sell the products abroad'],
+         'New ideas spread, so the social benefit of research is greater than the private benefit to the firm that pays for it. Without help firms would do too little. Patents are another answer, but they give the inventor a monopoly for a time.')
+    T.mc(IV, (1640, 'government failure in industrial policy'), 'Spec 4.2.5.2 (MCQ shape)', 'A government gives £500 million to a maker of electric vans, which goes out of business two years later. Critics say that governments should not "pick winners". What do they mean?', 'Governments are not good at judging which firms will succeed',
+         ['Firms that succeed should pay more tax', 'Governments should help only firms that make losses', 'Only firms with many voters as workers should be helped', 'Subsidies should be given to consumers and not to firms'],
+         'Private investors risk their own money and have reason to study a firm carefully. Officials risk taxpayers\' money and may be influenced by lobbying or by votes. Supporters reply that private lenders avoid long-term and risky projects that would benefit everyone.')
+    RD = [('Korea', '4.96'), ('USA', '3.45'), ('Germany', '3.13'), ('UK', '2.68'), ('France', '2.18'), ('Italy', '1.37')]
+    SRC = 'Source: OECD, in UK Innovation Report 2026'
+    T.num(IV, (1670, 'real data: money needed to reach a target share of GDP'), 'AQA 2023 P2 Q01 (MCQ shape)', 'In 2023 spending on research and development was 2.68% of GDP in the UK and 3.45% in the USA. UK GDP was about £2 700 billion.\n\nHow much more would the UK have had to spend in that year to match the share in the USA?', F(77, 100) * 27, [F(345, 100) * 27, F(268, 100) * 27, F(77, 1000) * 27], lambda v: '£%s billion' % fmt(v, 1),
+          'The gap is 3.45 − 2.68 = 0.77 percentage points, and 0.77% of £2 700 billion is £20.8 billion. This is spending by firms, universities and the government together. The total needed, £93.2 billion, includes what was already being spent.')
+    T.mc(IV, (1620, 'regional policy'), 'Spec 4.2.5.2 (MCQ shape)', 'A government gives grants to firms that open factories in a region where a coal mine has closed. What supply-side benefit might this bring?', 'It makes use of workers who would otherwise be unemployed',
+         ['It increases the occupational mobility of miners at once', 'It makes the government\'s budget balance at once', 'It reduces the need for roads in the region', 'It removes the need for firms to compete'],
+         'Workers who have lost jobs in one place often cannot move because of housing and family. Taking jobs to them raises the use of labour and lowers the natural rate of unemployment. The danger is that firms leave when the grants end, or would have come anyway.')
+    T.mc(IV, (1650, 'health as a supply-side matter: inactivity'), 'AQA 2024 P2 Q04 (MCQ shape)', 'Why might shorter hospital waiting lists count as a supply-side improvement?', 'Fewer people will be unable to work because of illness',
+         ['Doctors will have more leisure time', 'Hospitals will employ fewer nurses', 'More people will retire early', 'Spending on health will be lower'],
+         'Better health raises both the number of people able to work and their output per hour. Long-term sickness has been a main reason for economic inactivity in the UK. The same spending also adds to aggregate demand, so its first effect is on both sides of the economy.')
+    T.mc(IV, (1720, 'subsidy against tax credit under uncertainty: which policy avoids picking winners'), 'AQA 2025 P2 Q11 (MCQ shape)', 'A government wants to raise private research without having to choose which firms to support. Which policy fits this aim best?', 'A tax credit for every firm that spends money on research',
+         ['A grant to the largest firm in each industry', 'A new state-owned research company', 'A loan to a firm that is close to a discovery', 'A tariff on imports of high-technology goods'],
+         'With a tax credit any firm can claim, and the firms themselves decide what is worth studying. The drawback is that some of the money goes to research that would have been done anyway. The other policies need officials to choose a firm or an industry.')
+    T.num(IV, (1930, 'net benefit with deadweight: only part of the output is caused by the policy; an evaluation point turned into a calculation'), 'AQA 2022 P2 Q12 (MCQ shape)', 'A government spends £600 million on grants to firms that take on apprentices. The firms take on 80 000. Research shows that 50 000 of them would have been taken on without the grants.\n\nWhat was the cost to the government of each extra apprentice?', 20000, [7500, 12000, 4615, 60000], lambda v: '£' + num(v),
+          'Only 80 000 − 50 000 = 30 000 are the result of the policy: £600 million ÷ 30 000 = £20 000 each. Dividing by all 80 000 gives £7 500, which makes the policy look much cheaper than it was. Money paid for what would have happened anyway is called deadweight.')
+
+    # =============================== UNEMPLOYMENT AND INCENTIVES ===============================
+    T.mc(NR, (1660, '2022 P3 Q18 twin'), 'AQA 2022 P3 MCQ 18', 'Which policy is most likely to lower the natural rate of unemployment?', 'Courses in computing for former steel workers', ['A cut in Bank Rate during a recession', 'A cut in VAT to raise consumer spending', 'A higher tax on imported steel for one year', 'A rise in unemployment benefits'],
+         'The natural rate is made up mainly of structural and frictional unemployment. Retraining deals with the mismatch between the skills people have and the jobs on offer. Lower interest rates and VAT cuts raise demand and reduce cyclical unemployment, which is not part of the natural rate.')
+    T.mc(NR, (1690, 'NRU is never cyclical: 2024 P2 Q11 error'), 'AQA 2024 P2 Q11 (MCQ shape)', 'An economy is at its natural rate of unemployment of 5%. Its government raises aggregate demand to bring unemployment down to 3% and keep it there. What is the likely result in the long run?', 'Higher inflation, with unemployment back near 5%',
+         ['Higher inflation, with unemployment at 3%', 'Lower inflation, with unemployment at 3%', 'Lower inflation, with unemployment back near 5%', 'No change in inflation, with unemployment at 3%'],
+         'With no spare workers firms bid up wages and prices. Once workers expect the higher inflation, their real wages are no lower for firms than before and unemployment goes back to its natural rate. To lower that rate for good the government needs supply-side policies.')
+    T.num(NR, (1700, 'replacement ratio: the gain from work after loss of benefits'), 'Spec 4.2.5.2 (MCQ shape)', 'An unemployed person receives £160 a week in benefits. A job is available at £340 a week. Tax and travel would take £70 of this, and all the benefits would be lost.\n\nHow much better off each week would the person be in work?', 110, [180, 270, 340, 20, 50], lambda v: '£%d' % v,
+          'Income in work is 340 − 70 = £270. That is £270 − £160 = £110 a week more than on benefits, or less than £3 an hour for a 40-hour week. Policies to "make work pay" raise this gap by taxing low pay less, by cutting benefits or by letting people keep part of them when they start work.')
+    T.mc(NR, (1620, 'geographical immobility'), 'AQA 2022 P3 MCQ 18 (shape)', 'Vacancies in the south of a country cannot be filled, while many people are unemployed in the north. Which policy deals most directly with this problem?', 'Building more homes that workers can afford in the south',
+         ['Cutting the minimum wage in the south', 'Raising income tax in the north', 'Raising interest rates in the whole country', 'Training workers in the south'],
+         'Workers cannot take the jobs because they cannot afford to live near them: they are geographically immobile. More homes lower rents. Moving firms to the north, or better transport, would also help. Training solves a shortage of skills, which is a different problem.')
+    T.mc(NR, (1640, 'better information cuts frictional unemployment'), 'AQA 2024 P2 Q11 (MCQ shape)', 'A new website matches job seekers with vacancies within hours. Which type of unemployment is it most likely to reduce?', 'Frictional', ['Cyclical', 'Real wage', 'Structural'],
+         'Frictional unemployment is the time spent between jobs. Better information shortens the search. It does not give people new skills (structural), raise demand (cyclical) or change pay (real wage).')
+    T.mc(NR, (1670, 'benefit cut: aim and risk'), 'AQA 2022 P2 Q12 (MCQ shape)', 'A government limits unemployment benefits to six months. Which outcome would show that the policy has worked as a supply-side policy?', 'More people move into jobs, and vacancies are filled faster',
+         ['Fewer people claim benefits, and more are economically inactive', 'Government spending falls, and employment does not change', 'Household spending falls, and firms cut prices', 'More people become self-employed with no customers'],
+         'The aim is a larger effective supply of labour. If people only stop claiming and also stop looking for work, public spending falls but the economy produces no more. The number of claimants alone does not show whether the policy has worked.')
+    T.mc(NR, (1650, 'childcare and participation'), 'Spec 4.2.5.2 (MCQ shape)', 'How could free childcare raise an economy\'s productive potential?', 'More parents would be able to join the labour force',
+         ['Childcare workers would leave the labour force', 'Families would have more children to look after', 'It would reduce the government\'s spending', 'It would reduce the number of vacancies in nurseries'],
+         'Parents who could not earn enough to cover the cost of childcare can now work, or work longer hours, so the quantity of labour rises. It costs the government money. If the staff and nursery places are not there, waiting lists will grow instead.')
+    T.mc(NR, (1730, 'uses participation and unemployment together; unemployment may rise at first when reform works'), 'AQA 2024 P2 Q11 (MCQ shape)', 'A reform persuades 200 000 people who had not been looking for work to look for a job. In its first year the unemployment rate goes up. What is the best interpretation?', 'The labour force has grown faster than employment so far',
+         ['Aggregate demand must have fallen', 'The natural rate of unemployment cannot fall in future', 'The reform has reduced the supply of labour', 'The reform has raised the number of people who are inactive'],
+         'People who start to look for work move from inactive to unemployed until they find a job. The supply of labour has increased, which is what the reform was for. A better test is the employment rate over several years.')
+    T.num(NR, (1940, 'marginal gain from extra hours when tax and a benefit taper apply, before and after a reform: 2019 P2 Q5 with several more steps'), 'AQA 2019 P2 Q05 (MCQ shape)', 'A worker is paid £13 an hour and pays 28% of extra earnings in tax and national insurance. For each extra £1 of earnings after tax, benefits fall by 60p. A reform cuts this taper to 45p.\n\nBy how much does the reform raise what the worker keeps from one more hour of work?', F(13) * F(72, 100) * F(15, 100), [F(195, 100), F(374, 100), F(515, 100), F(94, 100), F(105, 100)], lambda v: money(v, 2),
+          'After tax an extra hour brings in 13 × 0.72 = £9.36. Before the reform the worker keeps 40% of it, £3.74. After it, 55%, £5.15. The gain is £1.40 an hour. The worker still faces an effective tax rate of about 60%, so the incentive to work more is better but weak.')
+
+    # =============================== EFFECTS ===============================
+    T.mc(EF, (1650, '2023 P3 Q28 twin'), 'AQA 2023 P3 MCQ 28', 'Successful supply-side policies shift a country\'s LRAS curve to the right. Which effect is most likely if aggregate demand does not change?', 'A better balance of trade as its goods become more competitive',
+         ['A fall in potential output', 'A rise in cyclical unemployment to a permanently high level', 'A rise in the natural rate of unemployment', 'A rise in the price level'],
+         'With more capacity and lower unit costs, prices rise more slowly than in other countries. Exports become more competitive and home goods replace some imports. The natural rate of unemployment should fall and potential output rises.')
+    T.mc(EF, (1690, '2025 P3 Q26 twin with the reasoning reversed'), 'AQA 2025 P3 MCQ 26', 'Tax breaks help manufacturers to buy new machines. Why might the balance of trade get worse at first?', 'Many of the machines are imported',
+         ['Exports rise as soon as the tax is cut', 'Manufacturers pay less corporation tax', 'New machines raise costs per unit', 'The exchange rate always falls when investment rises'],
+         'Buying foreign machines adds to imports now. Later, lower unit costs should raise exports and replace some imports, so the balance improves. Whether a policy works may depend on how long you wait before judging it.')
+    T.mc(EF, (1610, 'why supply-side growth need not cause inflation'), 'AQA 2025 P2 Q11 (MCQ shape)', 'Why can supply-side policies allow an economy to grow faster without higher inflation?', 'Capacity rises, so extra demand can be met without shortages',
+         ['Demand falls as output rises', 'Higher productivity raises costs per unit', 'The central bank must cut interest rates', 'The money supply becomes smaller'],
+         'Demand-pull inflation comes from demand that runs ahead of capacity. If capacity grows, demand can grow too. Better productivity also holds down unit costs, so cost-push pressure is weaker. This is why such policies are said to reduce conflicts between objectives.')
+    T.mc(EF, (1660, 'income distribution as a cost of free-market reform'), 'AQA 2022 P2 Q12 (MCQ shape)', 'Lower taxes on high incomes, weaker unions and lower benefits raise a country\'s growth rate. Which objective is most likely to suffer?', 'A more equal distribution of income',
+         ['A higher rate of employment', 'A stronger balance of trade', 'A stable price level', 'Greater competitiveness'],
+         'The rewards go first to high earners and owners, while people on benefits or low pay may lose. Supporters argue that everyone gains later from growth and jobs. The choice depends on value judgements as well as on evidence.')
+    T.mc(EF, (1640, 'AD effect of interventionist policy'), 'AQA 2024 P2 Q07 (MCQ shape)', 'A government pays for a ten-year programme of road building in an economy that is already at full capacity. What problem is most likely in the first few years?', 'Demand-pull inflation, because demand rises before capacity does',
+         ['Deflation, because roads lower transport costs', 'Higher cyclical unemployment', 'Lower interest rates, as the government borrows more', 'Lower wages for construction workers'],
+         'Spending on the roads is part of aggregate demand now, but the roads add to capacity only when they are finished. With no spare workers, wages and prices are bid up. The same programme in a slump would cause little inflation.')
+    T.num(EF, (1680, 'unit cost from wage and productivity growth'), 'AQA 2023 P3 MCQ 28 (shape)', 'In one year wages in a country rise by 6% and output per worker rises by 6%. In a rival country wages rise by 2% and output per worker does not change.\n\nWhat happens to unit labour costs in each country?', 0, [6, 12, -6], lambda v: {0: 'No change in the first; a rise of 2% in the second', -6: 'A fall of 6% in the first; a rise of 2% in the second'}.get(v) or 'A rise of %s%% in the first; a rise of 2%% in the second' % num(v),
+          'Unit labour cost = wage per worker ÷ output per worker. In the first country 1.06 ÷ 1.06 = 1, so there is no change, although workers are paid 6% more. In the rival the cost of labour in each unit rises by 2%. Productivity growth lets a country raise real wages and stay competitive.')
+    T.mc(EF, (1700, 'conflict among objectives in the short run'), 'AQA 2023 P2 Q12 (MCQ shape)', 'Which one of the following is the best example of a supply-side policy that eases a conflict between objectives?', 'Training that lets firms fill vacancies without raising pay sharply',
+         ['Higher interest rates that lower inflation and output', 'Higher public sector pay that raises spending', 'Import controls that protect jobs and raise prices', 'Tax rises that cut the deficit and raise unemployment'],
+         'Low unemployment usually brings faster wage growth. With more skilled workers, employment can rise with less pressure on pay, so unemployment and inflation can both be low. In the other examples one objective improves and another suffers.')
+    T.mc(EF, (1650, 'environment as a cost of deregulation'), 'AQA 2022 P2 Q12 (MCQ shape)', 'A government scraps limits on pollution from factories to lower their costs. Measured GDP rises. Why may economic welfare still fall?', 'External costs rise and are not taken off GDP',
+         ['Firms\' private costs rise', 'GDP includes the harm caused by pollution', 'Productivity cannot rise when costs fall', 'The factories will employ fewer workers'],
+         'The limits made firms take account of harm to others. Without them the market produces too much pollution. Not every rule holds the economy back: some correct a market failure, so deregulation has to be judged case by case.')
+    T.mc(EF, (1920, 'judging a policy with data that point in different directions and a demand change at the same time: attribution, the step missing from most Level 4 evaluation'), 'AQA 2024 P2 Q04 (MCQ shape)', 'After a government cut business taxes, real GDP grew by 4% in a year. Over the same year output per hour did not change, unemployment fell from 9% to 6%, and inflation rose from 1% to 3%. What do the data suggest?', 'Growth came mainly from higher demand and not from higher capacity',
+         ['Growth came mainly from a rightward shift in LRAS', 'Growth was the result of higher productivity', 'The natural rate of unemployment fell by three percentage points', 'The tax cut reduced aggregate demand'],
+         'A supply-side success should show in higher output per hour and little pressure on prices. Here productivity is flat, spare workers were taken on and inflation rose, which is what a move along SRAS from a rise in AD looks like. Tax cuts can act on demand first. Any effect on capacity would come later.')
+
+    # =============================== EXTRACT A PAIRS ===============================
+    f = chart('Spending on research and development, 2023 (% of GDP)', [a for a, _ in RD], [('R&D', [F(b) for _, b in RD])], '% of GDP', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(6)], source=SRC)
+    T.pair(IV, (1720, '01 a share turned into money: the base is the trap; 02 a supply-side argument from real data'), 'Nov 2021 P2 Q05 and Q07', 'The price of new ideas',
+           [table('Table 1: Two illustrative firms', ['Firm', 'R&D (£m)', 'Sales (£m)', 'New products'], [['A', 12, 400, 9], ['B', 3, 380, 2]])], f,
+           'The GDP of Germany was about €4 200 billion in 2023. Using the data in Extract A (Figure 1), calculate how much more Germany spent on research and development than it would have done at the UK\'s share of GDP. Give your answer in € billion to one decimal place.',
+           calc2('€18.9 billion', '3.13 − 2.68 = 0.45 percentage points; 0.45% × 4 200 = €18.9 billion', 'the right gap (0.45 percentage points) with a slip after it, or no € sign or units'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the UK may need policies to raise spending on research and development.',
+           ['R&D leads to new products and methods, which raise productivity and shift LRAS right',
+            'Figure 1: the UK spends 2.68% of GDP, less than Germany (3.13%), the USA (3.45%) and Korea (4.96%)',
+            'Korea spends almost twice the UK\'s share, so UK firms may fall behind in new technology',
+            'Table 1: Firm A spends four times as much on R&D as Firm B with similar sales and launched nine new products against two',
+            'Markets supply too little R&D because rivals gain from the ideas, which is a reason for tax credits or grants',
+            'Good answers note that the UK is ahead of France and Italy, and that what is discovered matters as well as what is spent'],
+           'R&D shares: OECD figures for 2023 in the UK Innovation Report 2026 (University of Cambridge), checked 23 Dec 2026. Table 1 is illustrative.')
+    nt = [F(x, 10) for x in (84, 81, 76, 69, 62, 57)]
+    f = chart('Unemployment and unfilled vacancies in one country, 2020 to 2025 (% of labour force)', y6, [('Unemployment', nt), ('Vacancies', [F(x, 10) for x in (41, 40, 37, 33, 29, 26)])], '% of labour force', ymin=0, fmt_=lambda v: '%.1f' % v)
+    T.pair(NR, (1740, '01 a fall in percentage terms, unit and sign (2025 P2 Q1); 02 reading both vacancies and unemployment as structural, which few could do in 2024 P2 Q11'), 'AQA 2024 P2 Q11 (data shape)', 'Jobs without workers, workers without jobs',
+           [table('Table 1: The same country', ['Year', 'Adults in training (000)', 'Long-term jobless (000)', 'Inflation (%)'], [['2020', 120, 640, '2.1'], ['2025', 410, 290, '2.2']])], f,
+           'Using the data in Extract A (Table 1), calculate the percentage change in the number of long-term unemployed people between 2020 and 2025. Give your answer to one decimal place.',
+           calc2(chg(640, 290), '(290 − 640) ÷ 640 × 100 = %s%%' % fmt(pct(F(640), F(290)), 2, True), 'the right method with a slip in rounding or no minus sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that a training programme may have lowered the natural rate of unemployment.',
+           ['The natural rate consists mainly of structural and frictional unemployment, when there are jobs but workers do not match them',
+            'Figure 1: in 2020 unemployment was 8.4% while 4.1% of jobs were vacant, so lack of demand was not the only problem',
+            'Table 1: adults in training rose from 120 000 to 410 000',
+            'Figure 1: by 2025 both unemployment (5.7%) and vacancies (2.6%) had fallen: workers were filling jobs that had stayed empty',
+            'Long-term unemployment, which often means out-of-date skills, more than halved',
+            'Inflation hardly changed (2.1% and 2.2%), which suggests lower unemployment without excess demand',
+            'Good answers note that other policies or migration could explain part of the change'])
+    f = chart('Output per hour before and after privatisation of a railway, 2018 to 2025 (index, 2018 = 100)', list(range(2018, 2026)), [('Railway', [F(x) for x in (100, 101, 101, 109, 118, 124, 127, 128)]), ('Whole economy', [F(x) for x in (100, 102, 103, 105, 107, 109, 111, 113)])], 'Index (2018 = 100)', ymin=95, fmt_=lambda v: '%d' % v, show=[(0, 2), (1, 2)])
+    T.pair(FM, (1910, '01 a difference between two percentage changes measured off the base year, in percentage points: 2025 P2 Q5 with a non-base start; 02 asks for one side of a mixed record'), 'AQA 2025 P2 Q05–Q06 (shape)', 'On the right track?',
+           [table('Table 1: The same railway', ['Year', 'Workers (000)', 'Average fare (£)', 'Trains on time (%)'], [['2020', 48, '14.20', 81], ['2025', 37, '19.10', 88]])], f,
+           'The railway was privatised at the end of 2020. Using the data in Extract A (Figure 1), calculate the difference between the percentage growth of output per hour on the railway and in the whole economy from 2020 to 2025. Give your answer to one decimal place.',
+           calc2('17.0 percentage points', 'railway: 128 ÷ 101 = 1.2673 (+26.73%); economy: 113 ÷ 103 = 1.0971 (+9.71%); difference = 17.02 percentage points (17.0% also allowed)', 'one of the two growth rates right; OR 17 found from 27 − 10 index points scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that privatisation may have improved the efficiency of the railway.',
+           ['Privatisation gives owners a profit motive to cut costs, because they keep the gains',
+            'Figure 1: output per hour was flat before the sale (100 to 101) and rose to 128 by 2025, much faster than in the whole economy',
+            'Table 1: the same railway is run by 37 000 workers and not 48 000, so labour productivity rose',
+            'Trains on time rose from 81% to 88%, so the gain was not made by letting service get worse',
+            'Good answers note that new trains or signals ordered earlier could be part of the reason',
+            'Fares rose by about 35%, so passengers may not have shared in the gains; this limits the claim but does not contradict it'])
+    f = chart('Tax on business profits and business investment in one country, 2020 to 2025', y6, [('Tax rate (%)', [F(x) for x in (28, 28, 20, 20, 20, 20)]), ('Investment (% of GDP)', [F(x, 10) for x in (94, 92, 98, 110, 114, 115)])], '%', ymin=0, fmt_=lambda v: ('%.1f' % v).replace('.0', '') if v >= 20 else '%.1f' % v, show=[(1, 1)])
+    T.pair(EF, (1730, '01 share of GDP to money in two years; 02 link from tax to investment to growth'), 'AQA 2024 P2 Q07 (data shape)', 'A lower rate, a higher crane count',
+           [table('Table 1: The same country', ['Year', 'GDP (£bn)', 'Exports (£bn)', 'Profits tax revenue (£bn)'], [['2021', 600, 150, 18], ['2025', 720, 205, 17]])], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the increase in business investment between 2021 and 2025. Give your answer in £ billion to one decimal place.',
+           calc2('£27.6 billion', '2021: 9.2% × 600 = £55.2 billion; 2025: 11.5% × 720 = £82.8 billion; 82.8 − 55.2 = £27.6 billion', 'one of the two values right, or no units'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the cut in the tax on profits may have strengthened the supply side of the economy.',
+           ['A lower tax on profits raises the return after tax, so more investment projects are worthwhile and firms keep more profit to pay for them',
+            'Figure 1: after the rate was cut from 28% to 20% in 2022, investment rose from 9.2% to 11.5% of GDP',
+            'More capital raises productivity and shifts LRAS right',
+            'Table 1: GDP rose from £600 billion to £720 billion and exports from £150 billion to £205 billion, which fits better competitiveness',
+            'Revenue from the tax hardly fell (£18 billion to £17 billion) although the rate fell by more than a quarter, because profits grew',
+            'Good answers note that GDP is not said to be in real terms, and that a recovery in demand may explain part of the rise'])
+
+    # =============================== NINE-MARKERS ===============================
+    T.nine(IV, (1710, 'Nov 2021 P2 Q7 twin: LRAS from R&D'), 'Nov 2021 P2 Q07', 'The seed that likes salt',
+           '''Beside a university greenhouse in the east of the country is a field of wheat growing in soil that the sea ruined seventy years ago. The government paid for the first ten years of the work, when no company would touch it.
+           Three seed companies now sell the new wheat. Farmers on the coast get twice as much grain from each hectare, and a start-up firm next door is using the same idea to grow tomatoes.''',
+           'The government paid for the first ten years of the work', "With the help of a diagram, explain how government support for research may increase a country's long-run economic growth.",
+           'LRAS shifts right from LRAS1 to LRAS2 and real output rises from Y1 to Y2 (or a PPF shifts outwards)',
+           ['Research creates new products and methods, so more can be made from the same factors of production ([[twice as much grain from each hectare]])',
+            'Productivity rises and potential output increases: LRAS shifts right (diagram)',
+            'Market failure: the results help others who did not pay, so firms do too little ([[when no company would touch it]])',
+            'Spillovers: other firms use the idea in new ways ([[grow tomatoes]])',
+            'New industries attract investment and skilled jobs, adding to capital and labour',
+            'Lower costs improve competitiveness, so exports may rise as well',
+            'Good answers explain why the state has a part to play and how the discovery becomes growth'])
+    T.nine(NR, (1730, 'labour market or AD/AS diagram; NRU analysis was weak in 2024 P2 Q11'), 'AQA 2024 P2 Q11 (9-mark shape)', 'From coal face to call centre',
+           '''Two years after the last pit closed, eleven hundred men in the valley were still without work. There were jobs in the city, forty minutes away: for nurses, programmers and electricians. 'They want certificates,' said one of the men. 'I have thirty years and a bad back.'
+           The council has now opened a college in the old pit offices, with free courses and a free bus to the city. In its first year 260 men qualified as electricians.''',
+           'eleven hundred men in the valley were still without work', 'With the help of a diagram, explain how training schemes can reduce the natural rate of unemployment.',
+           'labour market: the effective supply of labour (ASL) moves right towards the total labour force (LF), narrowing the gap that is the natural rate; or LRAS shifts right',
+           ['The natural rate is the unemployment that remains when the labour market is in balance: mostly structural and frictional',
+            'Structural: the industry has gone and the workers\' skills do not match the vacancies ([[They want certificates]])',
+            'Training gives them skills that are in demand, so occupational mobility rises ([[260 men qualified as electricians]])',
+            'The bus makes them more mobile geographically ([[a free bus to the city]])',
+            'Diagram: more of the labour force is able and willing to work at each real wage, so the gap between ASL and LF narrows',
+            'Vacancies are filled, so output rises and employers do not have to raise pay to compete for scarce skills',
+            'Good answers do not describe a rise in AD, which would reduce cyclical unemployment'])
+    T.nine(FM, (1770, 'supply shift from deregulation in one market linked to the whole economy: 2021 P3 Q2 idea, needing both levels'), 'Nov 2021 P3 MCQ 02 (9-mark shape)', 'The bus that was not allowed to stop',
+           '''Until 2023 only the national railway could carry passengers between cities. Buses that tried to compete were fined. When the law was changed, sixty companies started new routes within a year.
+           A seat to the capital now costs a third of what it did. Students go home more often, a bakery sends its cakes to four cities on the night bus, and the railway has replaced its oldest trains and cut its fares.''',
+           'When the law was changed, sixty companies started new routes', "With the help of a diagram, explain how deregulation of a market may improve an economy's performance.",
+           'market for travel: supply shifts right from S1 to S2, the price falls from P1 to P2 and quantity rises; or LRAS shifts right in the whole economy',
+           ['Deregulation removes rules that limit competition: here a legal barrier to entry ([[Buses that tried to compete were fined]])',
+            'New firms enter, so supply rises and the price falls (diagram) ([[a third of what it did]])',
+            'The old monopoly has to become more efficient: lower x-inefficiency ([[replaced its oldest trains and cut its fares]])',
+            'Transport is a cost for other firms, so their costs fall and they can reach new markets ([[a bakery sends its cakes to four cities]])',
+            'Workers can travel further to jobs, so labour is more mobile',
+            'For the whole economy productivity and LRAS rise, and inflation is lower',
+            'Good answers link the change in one market to macroeconomic performance'])
+
+    # =============================== ESSAYS ===============================
+    T.essay(FM, (1880, '15 explains two related policies; 25 judges privatisation with evidence on both sides, where answers in four sittings mixed up free-market and interventionist'), 'AQA 2022 P2 Q12 (shape)', ('09', '10'),
+            'In the 1980s and 1990s British governments sold the telephone company, the gas and electricity industries, the water companies in England and Wales and the railways. Many other countries did the same. Since 2025 most passenger train operators have been returning to public ownership as their contracts end, and polls show that many people would like the water companies to follow. In telephones, where dozens of firms now compete, hardly anyone wants to go back.',
+            'Explain how privatisation and deregulation may improve the supply side of an economy.',
+            ['Define both: transfer of ownership from the state to the private sector; removal of rules that restrict competition',
+             'Privatisation: profit motive and shareholders reward lower costs; managers are free from political control; access to private finance for investment',
+             'Deregulation: lower barriers to entry, more firms, lower prices, less x-inefficiency (supply and demand diagram)',
+             'Dynamic efficiency: rivals develop new products, as in telecoms',
+             'Effects on other industries: energy, transport and communications are costs for every firm, so LRAS rises (diagram)',
+             'Competitiveness: lower costs improve exports',
+             'The two work best together: selling a monopoly without opening the market may change little',
+             'Good answers explain the mechanism, from ownership or entry to incentives to productivity'],
+            'Evaluate the view that privatisation has been good for the UK economy.',
+            ['Criteria: productivity, prices, quality, investment, public finances, equity',
+             'For: telecoms and airlines became much more productive as competition and technology arrived',
+             'Taxpayers no longer cover the losses of these firms; receipts from sales lowered borrowing at the time',
+             'Private finance paid for investment that governments had put off',
+             'Against: natural monopolies such as water have no competition; high debts and dividends with leaks and sewage spills suggest weak incentives',
+             'Regulators have less information than firms (asymmetric information, regulatory capture)',
+             'Railways: passenger numbers rose strongly, but subsidies remained high and responsibilities were split',
+             'The state lost future profits; some firms were sold too cheaply',
+             'Distribution: many jobs were lost in some regions; many small shareholders sold quickly',
+             'Hard to say what would have happened otherwise: technology improved everywhere, including in countries with state firms',
+             'Alternatives: regulated private monopoly, not-for-profit firms, public ownership with targets',
+             'Evaluation: good where competition was possible (telecoms, airlines), much less clear in natural monopolies. Competition and regulation matter more than ownership',
+             'An overall assessment of whether privatisation has been good for the UK economy'],
+            'Background facts are general knowledge. South Western Railway was the first train operator to return under the Passenger Railway Services (Public Ownership) Act 2024, in May 2025.')
+    T.essay(NR, (1910, '15 on the NRU, weakly answered in 2024 P2 Q11; 25 on incentives against skills, the free-market or interventionist distinction that students miss'), 'AQA 2024 P2 Q11 (shape)', ('11', '12'),
+            'At the end of 2026 unemployment in the UK was 4.7%, and about one in five people aged 16 to 64 was neither in work nor looking for it. Employers in construction, care and engineering still said that they could not find workers. Some politicians believe that benefits are too generous and that work does not pay. Others say that people need health care, skills and a bus that runs on time.',
+            'Explain how supply-side policies can reduce unemployment.',
+            ['Types that supply-side policies can reduce: structural, frictional and real wage unemployment, that is the natural rate',
+             'Skills: education, apprenticeships and retraining raise occupational mobility',
+             'Mobility: housing and transport let people reach jobs',
+             'Information: job centres and websites shorten the search',
+             'Incentives: lower tax on low pay, or changes to benefits, widen the gap between income in and out of work',
+             'Firms: lower employment taxes and easier hiring rules raise the demand for labour',
+             'Regional policy takes jobs to workers',
+             'Diagram: LRAS shifts right, or the gap between the labour force and effective supply narrows',
+             'Good answers match each policy to a type of unemployment and do not use demand-side policies'],
+            'Assess the view that lower benefits and lower income tax are the best way to get more people into work.',
+            ['Context: unemployment is 4.7%, but inactivity of about 21% is the larger group; vacancies need particular skills',
+             'For: a larger gap between income in and out of work raises the incentive to take a job and shortens the search',
+             'Lower income tax raises the reward for extra hours and may bring second earners and older workers back',
+             'Lower benefit spending improves the public finances',
+             'Against: many people who are inactive are ill, caring or studying; lower benefits do not make them able to work',
+             'Vacancies need qualifications that the unemployed may not have: a skills problem, not an incentive problem',
+             'Poverty rises, which can harm health and children\'s later productivity; high tapers may matter more than the level of benefits',
+             'Income effect: tax cuts may lead some to work less; most of the gain goes to those already in work, at a high cost in revenue',
+             'If aggregate demand is weak, more job seekers will only compete for the same jobs',
+             'Alternatives: health care, childcare, training, transport: slower and costly but aimed at the causes',
+             'Evidence is mixed: strict conditions move some people into work, often into low-paid and short jobs',
+             'Evaluation: incentives help those who are close to working; for the larger inactive group interventionist policies are likely to do more',
+             'An overall assessment of whether lower benefits and lower income tax are the best way to get more people into work'],
+            'Checked 23 Dec 2026: unemployment 4.7% and inactivity 20.9% (ONS, August to October 2026).')
+    T.essay(EF, (1860, '15 supply-side and inflation or trade as in 2025 P2 Q11; 25 "no conflict" claim: the word "only" has to be answered'), 'AQA 2025 P2 Q11 (shape)', ('13', '14'),
+            'Governments want growth, low unemployment, stable prices and a sound balance of payments. Policies that raise demand usually help with the first two and harm the last two. Supply-side policies are often described as the exception, because they can improve all four at once. If that were the whole story, every government would have solved its problems long ago.',
+            'Explain how supply-side policies may improve the current account of the balance of payments.',
+            ['Current account: trade in goods and services, primary and secondary income',
+             'Price competitiveness: higher productivity lowers unit costs, so export prices rise more slowly than those of rivals; effect depends on elasticities',
+             'Non-price competitiveness: R&D, design and skills improve quality and reliability',
+             'Import substitution: home firms win back customers',
+             'Capacity: firms can meet export orders without shortages when home demand is high',
+             'Specific policies: training, infrastructure such as ports, tax credits for research and investment, more competition',
+             'LRAS diagram: output rises and the price level falls relative to other countries',
+             'Foreign direct investment may bring export industries',
+             'Good answers use two or three specific policies and follow each through to exports or imports'],
+            'Evaluate the view that supply-side policies are the only way for a government to achieve all its macroeconomic objectives at once.',
+            ['Objectives: growth, low unemployment, stable inflation, balance of payments; also fair distribution, the environment and balanced public finances',
+             'For: shifts LRAS right (diagram): output and employment rise while price pressure falls, and competitiveness improves',
+             'Demand-side policies face trade-offs: the short-run Phillips curve, and growth that sucks in imports',
+             'Supply-side policy improves the trade-off and lowers the natural rate of unemployment',
+             'Against: without enough demand new capacity is not used; demand policy is needed in a slump',
+             'Time lags: education and infrastructure take ten years or more; costs come first',
+             'Conflicts of their own: lower taxes and spending on infrastructure widen the budget deficit; deregulation may harm the environment; lower benefits raise inequality',
+             'Interventionist policies raise AD first, so they may add to inflation when the economy is at capacity',
+             'Success is uncertain: government failure, deadweight',
+             'External shocks such as energy prices can upset every objective whatever the policy',
+             'Other policies help: a credible central bank can keep inflation expectations low; exchange rates can correct trade',
+             'Evaluation: the best way to ease conflicts in the long run, but not the only policy needed and never enough alone',
+             'An overall assessment of whether supply-side policies are the only way to achieve all the objectives at once'],
+            'No live figures are used.')
+
+    # =============================== CONTEXTS ===============================
+    ys = list(range(2017, 2026))
+    f1 = chart('Output per hour in two countries, 2017 to 2025 (US$ at purchasing power parity)', ys, [('Norland', [F(x, 10) for x in (520, 523, 525, 524, 528, 530, 531, 533, 535)]), ('Sudland', [F(x, 10) for x in (410, 421, 433, 438, 452, 467, 480, 494, 508)])], 'US$ per hour', ymin=35, fmt_=lambda v: '%.1f' % v, half=True)
+    f2 = chart('Business investment in the same countries, average 2017 to 2025 (% of GDP)', ['Machines', 'Training', 'R&D'], [('Norland', [F(x, 10) for x in (71, 9, 14)]), ('Sudland', [F(x, 10) for x in (104, 17, 26)])], '% of GDP', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, fig=2, show=[(0, 1), (1, 1)], half=True)
+    T.context(FM, (1900, '01 two growth rates and a difference in percentage points (2025 P2 Q5); 04 the free-market programme judged against alternatives, the comparison that weak answers in 2022 P2 Q12 could not make'), 'AQA 2024 P2 Q01–Q04 (shape)', 'Cutting the red tape', [f1, f2],
+              ('Why has Norland stopped growing?', ["Twenty years ago a worker in Norland produced far more in an hour than one in neighbouring Sudland. The gap has almost gone. Norland's factories use machines that are on average fifteen years old. Its firms can find cheap workers easily, so they hire another pair of hands when they might have bought a robot. Managers say that they would like to invest more but do not know what taxes and rules will look like in five years' time.",
+                                                 "It takes eleven years to build a railway in Norland and four in Sudland. A company that wants to put up a warehouse must get permission from nine different offices. Shops may not open on Sundays, only members of an association may sell spectacles, and a hairdresser needs three hundred hours of classes before touching a customer's head. Each of these rules was made for a reason, but nobody can remember all of them.",
+                                                 "Sudland went another way. It raised the school leaving age, gave firms money for every worker they trained, and built a fast network of trains and cables. Taxes are higher there. The results took ten years to appear, and for a long time the opposition asked where the money had gone."]),
+              ('The prime minister\'s bonfire', ["Norland's new prime minister has promised 'a bonfire of rules and a cut in every tax'. The top rate of income tax will fall from 50% to 38%, the tax on profits will be halved, and firms with fewer than fifty workers will be free of most employment laws. The state bank and the ports will be sold. 'Government does not create wealth,' she told her party. 'It gets out of the way of people who do.'",
+                                               "Business leaders cheered, and share prices jumped by 6%. Economists were less sure. The tax cuts will cost 3% of national income a year, and the government has not said what it will stop doing to pay for them. If lenders lose confidence, interest rates will rise and investment will become more expensive and not cheaper. Something of the kind happened in the United Kingdom in the autumn of 2022.",
+                                               "Trade unions fear a race to the bottom. If it is easier to dismiss workers, they argue, firms will have even less reason to train them or to buy machines. A professor in the capital offered a different comparison. 'Some red tape ties up the economy,' he said, 'and some of it holds the roof on. The trick is knowing which is which. As for tax, Sudland's firms pay more of it and invest more too. Perhaps they know what they are getting for it.'"]),
+              'Using the data in Extract A (Figure 1), calculate the difference between the percentage growth of output per hour in Sudland and in Norland between 2017 and 2025. Give your answer to one decimal place.',
+              calc2('21.0 percentage points', 'Sudland: (50.8 − 41.0) ÷ 41.0 × 100 = 23.90%; Norland: (53.5 − 52.0) ÷ 52.0 × 100 = 2.88%; difference = 21.02 percentage points (21.0% also allowed)', 'one of the two growth rates right'),
+              'Explain how the data in Extract A show that low investment may have held back productivity in Norland.',
+              ['Productivity is output per hour; workers with more capital and better skills produce more',
+               'Figure 1: output per hour in Norland rose only from $52.0 to $53.5 between 2017 and 2025, but in Sudland from $41.0 to $50.8',
+               'Figure 2: Norland\'s firms invest a smaller share of GDP in machines, training and R&D',
+               'Training is 0.9% of GDP in Norland and 1.7% in Sudland; investment in machines is about 7% against more than 10%',
+               'New machines often bring new technology, so low investment also slows the spread of ideas',
+               'Good answers note that Sudland started from a lower level, so part of its growth may be catching up'],
+              ('B', 'A company that wants to put up a warehouse must get permission from nine different offices', "With the help of a diagram, explain how reducing regulation may increase a country's productive potential."),
+              ['Diagram: LRAS shifts right from LRAS1 to LRAS2 (or a PPF shifts outwards), raising potential output from Y1 to Y2',
+               'Rules cost time and money, so some projects are never started; fewer rules lower the cost of investment ([[B:eleven years to build a railway]])',
+               'More investment adds to the capital stock and raises output per hour',
+               'Rules can protect existing firms: removing them lets new ones in, and competition raises efficiency ([[B:only members of an association may sell spectacles]])',
+               'Shops and machines can be used for more hours ([[B:may not open on Sundays]])',
+               'Workers can move into new jobs more easily ([[B:three hundred hours of classes]])',
+               'Good answers explain the link from a rule to costs or entry and then to capacity'],
+              ('C', 'It gets out of the way of people who do', "Using the data in the extracts and your knowledge of economics, evaluate the view that tax cuts and deregulation are the best way to improve Norland's economic performance."),
+              ['Definitions: free-market and interventionist supply-side policies, productivity, LRAS',
+               'Context: output per hour up 3% in eight years against 24% in Sudland; low investment (Extract A)',
+               'For tax cuts: higher return on investment, incentives to work, attraction of foreign firms',
+               'For deregulation: lower costs, faster building, more competition ([[B:nine different offices]]); costs the government little',
+               'Privatisation of ports and bank may raise efficiency if there is competition',
+               'Against: tax cuts of 3% of GDP widen the deficit; higher interest rates may cancel the gain ([[C:interest rates will rise]])',
+               'Easier dismissal may lower training and investment further ([[C:even less reason to train them]])',
+               'Some rules correct market failures ([[C:some of it holds the roof on]]), such as safety or pollution',
+               'Inequality: most gains from a lower top rate go to the rich',
+               'Alternative: Sudland\'s interventionist policies raised investment and productivity ([[B:gave firms money for every worker they trained]]), though they took ten years and needed higher taxes',
+               'Cause and effect: Sudland may be growing faster because it was catching up',
+               'Uncertainty about future policy may be a larger barrier than the tax rate ([[B:do not know what taxes and rules will look like]])',
+               'Evaluation: simpler planning and more competition are cheap and well aimed; large unfunded tax cuts are risky. A mixture with training and infrastructure is more likely to work',
+               'An overall assessment of whether tax cuts and deregulation are the best way to improve Norland\'s performance'],
+              'Norland and Sudland are illustrative. The UK event in Extract C is the reaction to the tax cuts announced in September 2022.')
+
+    f1 = chart('World production of batteries by country, 2015 and 2025 (% of total)', ['China', 'Korea', 'EU', 'USA', 'Other'], [('2015', [F(x) for x in (48, 19, 3, 13, 17)]), ('2025', [F(x) for x in (72, 6, 9, 8, 5)])], '% of total', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (1, 0), (0, 2), (1, 2)], half=True)
+    f2 = chart('Cost of a battery, 2015 to 2025 (US$ per unit of energy stored)', list(range(2015, 2026)), [('Cost', [F(x) for x in (400, 330, 260, 210, 180, 155, 150, 160, 140, 115, 100)])], 'US$', ymin=0, fmt_=lambda v: '%d' % v, fig=2, half=True)
+    T.context(IV, (1920, '03 R&D or scale to LRAS; 04 industrial policy: the 2025 P3 investigation theme, where 25s needed budget, comparative advantage and government failure weighed together'), 'AQA 2025 P3 Q33 with 2024 P2 Q04', 'The battery race', [f1, f2],
+              ('How to win an industry', ["Twenty years ago most of the world's best batteries came from Japan and Korea. China's government decided that it wanted the industry. It gave cheap land and loans to dozens of firms, paid part of the price of every electric car, and allowed foreign car makers to sell in China only if they used local batteries. Many of the firms failed. The ones that lived grew very large.",
+                                         "Size brought lower costs. A plant that doubles its output learns to waste less material, buys more cheaply and can afford its own scientists. Suppliers of chemicals and machines moved in next door, and engineers who left one firm took what they knew to the next. In ten years the price of a battery fell by three quarters, which helped car buyers everywhere, including in countries that make no batteries at all.",
+                                         "It is not clear how much the policy cost. One estimate puts it at more than $200 billion. Some of the factories were never needed, and half of them now stand idle or work at well below capacity. Nor is it certain that the money was the cause. China would have had a large market, cheap electricity and many engineers without it."]),
+              ('Should Europe follow?', ["European governments have woken up late. A plan now before ministers would spend €80 billion over ten years on battery plants, with grants, cheap loans and a tariff on imports from China. Supporters say that without it Europe will depend on one country for a product that it needs in every car, and later in every house. An industry that has to compete from the first day with firms ten times its size will never start.",
+                                       "The first attempts have not been happy ones. A Swedish company that had raised more than $10 billion from governments, banks and car makers went bankrupt in 2025, before it had learned to produce in large numbers. Critics say that ministers like to be photographed with new factories, and are slow to stop paying for old ones. If buying cheap Chinese batteries lets Europe build cheaper cars, a tariff may destroy more jobs than it saves.",
+                                       "There is a third way, according to a group of economists in Brussels. They would leave the making of today's batteries to others and spend the money on research, on training engineers and on a grid that lets any firm build a plant quickly. 'We do not know what the next battery will be made of,' they write. 'We do know that somebody clever will have to invent it.'"]),
+              'Using the data in Extract A (Figure 2), calculate the percentage change in the cost of a battery between 2015 and 2025. Give your answer to the nearest whole number.',
+              calc2('−75%', '(100 − 400) ÷ 400 × 100 = −75%', 'the right method with no minus sign or "fall", or one slip'),
+              'Explain how the data in Extract A show that support from the Chinese government may have helped its battery industry to become more competitive.',
+              ['An industry is more competitive when it can sell at a lower price or a better quality than its rivals and so gains market share',
+               'Figure 1: China\'s share of world production rose from 48% in 2015 to 72% in 2025',
+               'Korea\'s share fell from 19% to about 6% and that of the USA from 13% to 8%',
+               'Figure 2: over the same years the cost of a battery fell from $400 to $100, which fits economies of scale in large plants',
+               'Support for land, loans and buyers let Chinese firms grow large enough to reach low costs',
+               'Good answers note that China already had almost half of the market in 2015, and that the cost shown is a world figure'],
+              ('B', 'Size brought lower costs', 'With the help of a diagram, explain how government support for a new industry may lead to lower prices for consumers.'),
+              ['Diagram: LRAC falling as output rises from Q1 to Q2, with average cost falling from C1 to C2; or supply shifting right and the price falling; or LRAS shifting right',
+               'Support (grants, loans, a guaranteed market) lets firms expand sooner than they could with their own funds ([[B:cheap land and loans]])',
+               'Internal economies of scale: purchasing, technical and managerial ([[B:buys more cheaply]])',
+               'External economies: suppliers and skilled workers gather in one place ([[B:moved in next door]])',
+               'Learning by doing and R&D lower costs further',
+               'Competition between many firms passes the lower costs on in lower prices ([[B:dozens of firms]])',
+               'Good answers link the support to scale and then to price, and use the diagram for one step of the argument'],
+              ('C', 'European governments have woken up late', 'Using the data in the extracts and your knowledge of economics, assess the view that governments should give financial support to new industries such as battery making.'),
+              ['Definitions: industrial policy, interventionist supply-side policy, infant industry, comparative advantage',
+               'For: infant industry argument, because new firms cannot match the costs of large rivals at first ([[C:firms ten times its size]]); China\'s share rose to 72% (Extract A)',
+               'Positive externalities: knowledge spreads to other firms ([[B:took what they knew to the next]]), and cleaner transport',
+               'Security of supply: dependence on one country is risky ([[C:depend on one country]])',
+               'Jobs, multiplier and exports in regions with old car plants',
+               'Against: opportunity cost of €80 billion with high public debt',
+               'Government failure: picking losers and not stopping ([[C:slow to stop paying for old ones]]); the Swedish example',
+               'Tariffs raise costs for car makers and invite retaliation ([[C:a tariff may destroy more jobs than it saves]])',
+               'Comparative advantage: buying cheaply from China leaves resources for what Europe does better; world prices have fallen by 75%',
+               'Waste: idle plants in China ([[B:half of them now stand idle]]); success may be due to other advantages',
+               'Alternative: support for research, skills and infrastructure that any firm can use ([[C:somebody clever will have to invent it]])',
+               'Design matters: time limits, targets, competition between firms for the money',
+               'Evaluation: support is justified where there are clear spillovers or security reasons and a plan to end it; copying a mature industry late is the weakest case',
+               'An overall assessment of whether governments should give financial support to new industries such as battery making'],
+              'Extract A and the European plan are illustrative. The Swedish company is Northvolt, which filed for bankruptcy in Sweden in March 2025.')

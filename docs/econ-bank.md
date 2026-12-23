@@ -254,6 +254,21 @@ fiscal rules, so the essays here are on a wealth tax, fiscal against monetary po
 Facts to recheck: income tax bands (gov.uk, 2026–27; thresholds frozen until 2031), OBR October 2026 figures for receipts,
 spending, borrowing, debt and debt interest. `uk_tax()` in `t_fp.py` works out the tax from the bands.
 
+### Supply-side policies (23 Dec 2026, 57 questions, 296 marks; B 34, A 14, A* 9)
+
+Spec 4.2.5.2. The February mock bank already has the essay on productivity by free-market or interventionist policies.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Policies and improvements | Policy or improvement, LRAS figure, supply or demand side, micro and macro, two sources of growth, lags, slump, temporary subsidy. A*: ten years of faster growth | Nov 2021 P3 MCQ 02, 2023 P3 MCQ 28, 2025 P2 Q11 |
+| Free-market policies | Which group, deregulation, privatisation (2), income effect, hiring rules, return after tax, tax allowance; bus 9-marker. A*: tax cut evidence, railway pair, Norland context | 2022 P2 Q12, 2024 P2 Q01 to Q04, 2025 P2 Q05 |
+| Interventionist policies | Which group, training, R&D, picking winners, R&D share, regions, health, tax credit; real R&D pair; wheat 9-marker. A*: deadweight, battery context | Nov 2021 P2 Q07, 2025 P3 Q33 |
+| Unemployment and incentives to work | Retraining, natural rate, gain from work, mobility, information, benefits, childcare, participation; vacancies pair; training 9-marker. A*: taper reform, essay pair | 2022 P3 MCQ 18, 2024 P2 Q11 |
+| Effects on the economy | Trade (2), inflation, inequality, full capacity, unit costs, conflicts, environment; profits tax pair; essay pair. A*: demand or capacity | 2023 P3 MCQ 28, 2025 P3 MCQ 26, 2024 P2 Q07 |
+
+Also an essay pair on privatisation (free-market). Facts to recheck: OECD R&D shares for 2023, train operators in public
+ownership, ONS unemployment and inactivity.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
