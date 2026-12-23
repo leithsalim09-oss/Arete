@@ -35,7 +35,7 @@ def register(B):
             'Good answers calculate the gap and explain both effects'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(GA, (1940, 'a policy mistake made because potential output is not known: the positive gap essay of 2022 P2 (Q11) was one of the worst answered'), 'AQA 2022 P2 Q11 (harder, 9-mark)', 'A mistake about a line',
+    T.nine(GA, (1940, 'a gap that was not there: 2022 P2 Q11 on output gaps was one of the worst answered 15s'), 'AQA 2022 P2 Q11 (harder, 9-mark)', 'A mistake about a line',
            '''In 2016 real output in Zenda stood 5% below the line that it had followed since 1990. The government spent an extra 30 billion, so that it might return to it. Output rose by 1%. Prices rose by 9%.
            Nobody had stolen the money. But between 2012 and 2016 a fifth of the country's engineers had left it, two shipyards had been cut up for scrap, and hardly a machine had been bought. A young woman in the statistics office had drawn another line, lower than the first and less steep. It was in a drawer.''',
            'Output rose by 1%. Prices rose by 9%', 'With the help of a diagram, explain why an attempt to close an output gap may lead to inflation instead of higher output.',
@@ -49,7 +49,7 @@ def register(B):
             'Signs that could have been read: wages, vacancies, use of capacity',
             'Right policy: rebuild capacity (supply side) and not demand',
             'Good answers show two LRAS lines and explain why the estimate was wrong'], own=True)
-    T.nine(CO, (1920, 'sustainability shown by a boundary that later moves inwards: a dynamic use of the simplest diagram'), 'AQA 2025 P2 Q12 (9-mark shape)', 'The richest island in the ocean',
+    T.nine(CO, (1920, 'a boundary that moves inwards as resources run out: Nov 2020 P1 Q11 surprisingly few used the PPF to show several features'), 'AQA 2025 P2 Q12 (9-mark shape)', 'The richest island in the ocean',
            '''In 1980 no people on earth had a higher income per head than those of Tamana, and none paid less tax. The island was made of phosphate. It was dug up, put on ships and spread on the fields of other countries.
            The money bought cars, although there is one road, and an airline. By 2004 four fifths of the island had been dug away. Nothing grows on what is left. The cars are still there. Tamana's real GDP grew by 6% a year for two decades, and there has never been a finance minister who was criticised for it.''',
            "Tamana's real GDP grew by 6% a year for two decades", 'With the help of a diagram, explain why a high rate of economic growth may not be sustainable.',
@@ -91,7 +91,7 @@ def register(B):
            'Good answers cover all three groups and explain at least one link in full'])
 
     # ------------------------------- 15 marks, A*
-    T.one(CA, (1930, 'why growth from capital alone runs out and what does not: theory beyond the list of causes that made 2023 P2 Q13 accessible'), 'AQA 2023 P2 Q13 (harder)', 15,
+    T.one(CA, (1930, 'why investment alone runs out: 2023 P2 Q13 weak answers did not separate short and long run; here a level must be separated from a rate of growth as well'), 'AQA 2023 P2 Q13 (harder)', 15,
           'Give a farmer a tractor, and he will produce far more. Give him a second one, and he may lend it to his brother-in-law. The Soviet Union built more steelworks than any other country, and in the end it was not enough.',
           'Explain why a high rate of investment may not lead to lasting economic growth.',
           ['Investment raises capital per worker, so output per worker and potential output rise (LRAS shifts right)',
@@ -104,7 +104,7 @@ def register(B):
            'Poor countries with little capital can grow fast by investing: catching up',
            'New machines often carry new knowledge, so the two cannot be fully separated',
            'Good answers explain diminishing returns to capital and separate a level from a rate of growth'])
-    T.one(SH, (1910, 'traces one shock through several channels with feedback: weaker answers keep to a single link, as with bank credit in 2023 P2 (Q7)'), 'AQA 2023 P2 Q07 (15-mark shape)', 15,
+    T.one(SH, (1910, 'one shock through several channels: 2023 P2 Q7 most wrongly treated credit as an aggregate supply factor, and few in Nov 2020 P2 Q13 reached firms and investment'), 'AQA 2023 P2 Q07 (15-mark shape)', 15,
           'In 2007 some people in Ohio could not pay for their houses. In 2009 a factory in Stuttgart, which had never lent anybody anything, was working three days a week.',
           'Explain how a financial shock in one country can cause a recession in others.',
           ['House prices fall and loans go bad: losses for banks at home and for banks abroad that had bought the loans',
@@ -152,7 +152,7 @@ def register(B):
            'An overall assessment of whether a government should always act'])
 
     # ------------------------------- 25 marks, A*
-    T.one(CA, (1930, 'UK productivity since 2008: many explanations that must be ranked and not listed'), 'AQA 2025 P2 Q12 (shape)', 25,
+    T.one(CA, (1930, 'causes of slow growth that must be ranked: 2024 P2 Q4 some could not link productivity to living standards or offered no alternatives'), 'AQA 2025 P2 Q12 (shape)', 25,
           'Between 1971 and 2007 an hour of work in Britain produced about 2% more each year. Since then it has hardly been half a per cent. It has been called a puzzle, and there are now more solutions than there were years in it.',
           'Assess the view that low investment is the main reason why the UK economy has grown so slowly since 2008.',
           ['Investment in the UK has been among the lowest of the G7 as a share of GDP for decades: less capital per worker: LRAS grows slowly (diagram)',
@@ -170,7 +170,7 @@ def register(B):
            'Judgement: low investment explains much of the gap in level with France and Germany, but only part of the slowdown; "main" is hard to defend without the common slowdown in productivity',
            'An overall assessment of whether low investment is the main reason'],
           'ONS: output per hour grew by about 2% a year from 1971 to 2007 and by roughly 0.5% a year or less since then.')
-    T.one(CO, (1950, 'absolute limits against technical progress: needs evidence, elasticities and a careful definition of growth'), 'AQA 2025 P2 Q12 (shape)', 25,
+    T.one(CO, (1950, 'limits to growth: 2023 P2 Q14 was often one-sided, with narrow definitions and little on the environment'), 'AQA 2025 P2 Q12 (shape)', 25,
           'Real GDP in Britain is about 80% larger than it was in 1990. The country releases about half as much carbon as it did then. In the world as a whole both have gone up.',
           'Assess the view that economic growth cannot continue for ever on a planet with limited resources.',
           ['Growth is of the value of output and not of its weight: better medicine or software uses few materials',

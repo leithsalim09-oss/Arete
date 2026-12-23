@@ -36,7 +36,7 @@ def register(B):
             'Good answers explain the change in the incentive with the figures and then use the diagram'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(EF, (1930, 'the timing of two shifts from one policy, AD first and LRAS later: the price level goes up and then down'), 'AQA 2022 P2 Q11 (9-mark shape)', 'Before the trains run',
+    T.nine(EF, (1930, 'two shifts in order of time: 2023 P2 Q11 SRAS confused with productive capacity, and 2022 P2 Q12 weak on the limits of infrastructure'), 'AQA 2022 P2 Q11 (9-mark shape)', 'Before the trains run',
            '''For seven years the people of Kestria have been building a railway through the mountains. It has taken forty thousand workers and most of the country's cement. A flat in the capital costs a third more than it did, and nobody can find a plumber.
            The opposition calls the railway the cause of inflation. The minister of transport calls it the cure. The first train will run in the spring. From then on, a lorry load that takes two days will take five hours. An old economist wrote that both of them were right, and asked them to look at the calendar.''',
            'both of them were right, and asked them to look at the calendar', 'With the help of a diagram, explain why a supply-side policy may first raise the price level and later lower it.',
@@ -50,7 +50,7 @@ def register(B):
             'The size of the first effect depends on spare capacity: in a recession it would be small',
             'Risk: if few people use the line, only the first effect remains',
             'Good answers put the two shifts in order of time and use one diagram with three price levels'], own=True)
-    T.nine(UN, (1950, 'income and substitution effects against each other: the usual claim that lower tax means more work is not certain'), 'AQA 2024 P2 Q14 (9-mark shape)', 'The dentist and the waiter',
+    T.nine(UN, (1950, 'income against substitution effect: 2023 P1 Q7 expected only more labour supply from stronger incentives; here the effects work against each other'), 'AQA 2024 P2 Q14 (9-mark shape)', 'The dentist and the waiter',
            '''When income tax in Arrol was cut from 40% to 25%, the treasury expected everyone to work more.
            Dr Maas, a dentist, had worked fifty hours a week for years. She found that she could now have the same income from forty, bought a rowing boat and closed on Fridays. Her nephew, a waiter, had thought that a second evening was not worth the trouble. Now he thinks it is. After a year the treasury added up all the hours that had been worked in the country. The total had changed by so little that it was checked for mistakes.''',
            'The total had changed by so little that it was checked for mistakes', 'With the help of a diagram, explain why a cut in income tax may not increase the total supply of labour.',
@@ -93,7 +93,7 @@ def register(B):
           'Malcom McLean, a trucker from North Carolina, launched container shipping in 1956.')
 
     # ------------------------------- 15 marks, A*
-    T.one(EF, (1920, 'distribution as well as output: how the same policies change who gets what'), 'AQA Nov 2020 P2 Q04 (15-mark shape)', 15,
+    T.one(EF, (1920, 'free-market policies traced to growth and to inequality: Nov 2020 P2 Q4 was disappointing, many not knowing what they are and with weak links to individuals'), 'AQA Nov 2020 P2 Q04 (15-mark shape)', 15,
           'In the ten years after 1979 the income of the richest tenth of people in Britain rose by more than half. That of the poorest tenth hardly changed. Output per worker rose as well.',
           'Explain how free-market supply-side policies may increase both economic growth and inequality.',
           ['Free-market policies: lower top rates of tax, lower benefits, weaker unions, deregulation, privatisation',
@@ -108,7 +108,7 @@ def register(B):
            'So the same incentive does both: a gap in rewards is how the policy is meant to work',
            'Good answers follow one policy through to both results instead of listing two sets of effects'],
           'The income figures are rounded from Institute for Fiscal Studies data for the 1980s (before housing costs).')
-    T.one(UN, (1940, 'the natural rate itself is hard: 2024 P2 Q11 on it was weakly answered; here the question is why the rate moves over time'), 'AQA 2024 P2 Q11 (harder)', 15,
+    T.one(UN, (1940, 'why the natural rate moves: 2024 P2 Q11 some included cyclical unemployment; here hysteresis has to link the two correctly'), 'AQA 2024 P2 Q11 (harder)', 15,
           'In 1970 most economists in Britain thought that unemployment could not stay below 3% without rising inflation. In 1985 they said 9%. In 2019 it was under 4%, and prices were hardly moving.',
           'Explain what determines the natural rate of unemployment and why it may change over time.',
           ['Natural rate: unemployment when the labour market is in equilibrium: those without work are between jobs (frictional) or do not fit the vacancies (structural); inflation is then stable',
@@ -157,7 +157,7 @@ def register(B):
            'An overall assessment of whether cutting income tax is the best way to increase growth'])
 
     # ------------------------------- 25 marks, A*
-    T.one(FM, (1940, 'free-market supply-side policy was answered disappointingly in Nov 2020 P2 (Q4); here lasting effects must be separated from other causes'), 'AQA Nov 2020 P2 Q04 (harder)', 25,
+    T.one(FM, (1940, 'free-market policies over the long run: Nov 2020 P2 Q4 had a mean almost 4 marks below the other 25 of its section'), 'AQA Nov 2020 P2 Q04 (harder)', 25,
           'After 1979 Britain sold its telephone company, its steelworks and its railways, and halved the highest rate of income tax. Those who approve point to what happened to productivity. Those who do not approve point to what happened to Consett, where there had been a steelworks.',
           'Assess the view that free-market supply-side policies are the most effective way to raise long-run economic growth.',
           ['How they work: price signals and competition put resources to better use; incentives raise labour supply and investment: LRAS shifts right (diagram)',
@@ -174,7 +174,7 @@ def register(B):
            'Judgement: most effective where markets had been blocked; for a rich, open economy interventionist policy for skills and research probably matters more',
            'An overall assessment of whether free-market policies are the most effective way'],
           'The top rate of UK income tax on earnings was cut from 83% to 60% in 1979 and to 40% in 1988. The Consett steelworks closed in 1980.')
-    T.one(EF, (1910, 'supply-side policy against inflation, where the time scale decides: candidates tend to treat every objective alike'), 'AQA 2025 P2 Q12 (shape)', 25,
+    T.one(EF, (1910, 'two policies on different time scales: 2023 P2 Q12 weak answers solved one problem by creating another, and Nov 2020 P2 Q12 left out how aims go together'), 'AQA 2025 P2 Q12 (shape)', 25,
           'An economy that can produce more has less reason to raise its prices. Nobody disputes this. What is disputed is whether it is of any use to a government whose inflation is 9% this morning.',
           'Assess the view that supply-side policies are a better way to control inflation than monetary policy.',
           ['Supply-side policy: LRAS shifts right, so the same AD means a lower price level (diagram), with higher output instead of lower',

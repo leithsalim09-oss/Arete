@@ -38,7 +38,7 @@ def register(B):
             'Good answers explain the shift and then follow it to the price'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(CO, (1940, 'shut-down decision: a loss is not a reason to stop while price covers average variable cost, which most intuition denies'), 'AQA 2025 P1 Q07 (shape)', 'Open in February',
+    T.nine(CO, (1940, 'the shut-down rule: 2025 P1 Q11, lowest mean of the 15s, reports costs left vague instead of fixed, variable, average and marginal'), 'AQA 2025 P1 Q07 (shape)', 'Open in February',
            '''The Pier Hotel at Sandsea has 50 rooms. Rent, insurance and the loan cost £1,000 a day, whether anyone comes or not. Cleaning a room and giving breakfast cost £20.
            In February the manager lets 40 rooms at £35. An accountant from the city worked out that each guest costs £45 and brings in £35. He advised the owner to close until Easter, and to save £400 a day. The owner, who left school at fifteen, asked him what would happen to the rent. The hotel was open all winter.''',
            'The hotel was open all winter', 'With the help of a diagram, explain why a firm may continue to produce in the short run although it is making a loss.',
@@ -52,7 +52,7 @@ def register(B):
             'In the long run all costs are variable: if the price stays below AC over the year, the firm leaves',
             'The accountant\'s mistake: he treated fixed cost as if it could be saved',
             'Good answers compare both losses with figures and separate short run from long run'], own=True)
-    T.nine(PF, (1920, 'economic profit with opportunity cost in a full cost diagram: the profit MCQ of 2025 P3 (Q8) was right for only about 30%'), 'AQA 2025 P3 MCQ 08 (9-mark shape)', 'Forty thousand a year',
+    T.nine(PF, (1920, 'profit with opportunity cost: only about 30% were right on economic profit in 2025 P3 Q8, and 2025 P1 Q12 profit was misread as abnormal profit'), 'AQA 2025 P3 MCQ 08 (9-mark shape)', 'Forty thousand a year',
            '''Mr Abel's bookshop is full on Saturdays. After paying for the books, the heating and his assistant he has £40,000 left at the end of the year, and he pays tax on it as a profit.
            The shop belongs to him. The bank next door has offered £30,000 a year for the use of it. A publisher would employ him at £38,000. 'I am a businessman who makes forty thousand a year,' he tells his daughter, who studies economics. She says that he is a man with an expensive hobby, and that she hopes that he will keep it.''',
            'a man with an expensive hobby', 'With the help of a diagram, explain the difference between accounting profit and economic profit, and why it matters for the decision to stay in a market.',
@@ -95,7 +95,7 @@ def register(B):
            'Good answers develop two or three ways with a chain to output per worker'])
 
     # ------------------------------- 15 marks, A*
-    T.one(DR, (1930, 'the link from marginal product to marginal cost, and the line between diminishing returns and diseconomies: abstract theory of the kind with the lowest 15-mark mean in 2025 P1 (Q11)'), 'AQA 2025 P1 Q11 (shape)', 15,
+    T.one(DR, (1930, 'two U-shapes with two causes: 2024 P1 Q13 reports diseconomies of scale confused with diminishing returns even in the 15 with the highest mean'), 'AQA 2025 P1 Q11 (shape)', 15,
           'A third cook in a small kitchen is a help. A fourth stands in the way. If the kitchen were twice as large, there would be room for all of them, and for a new set of problems.',
           'Explain why the short-run and long-run average cost curves of a firm may both be U-shaped, but for different reasons.',
           ['Short run: at least one factor is fixed, e.g. the kitchen; long run: all factors can change',
@@ -108,7 +108,7 @@ def register(B):
            'LRAC as the envelope of short-run curves, one for each size of kitchen (diagram)',
            'In many industries LRAC falls and is then flat over a wide range (L-shaped)',
            'Good answers keep the two causes strictly apart and derive the short-run curve from marginal product'])
-    T.one(RV, (1910, 'connects demand, elasticity, MR and the best output in one argument with figures: each part is known, the whole seldom shown'), 'AQA 2025 P1 Q11 (shape)', 15,
+    T.one(RV, (1910, 'AR, MR and TR derived and linked to elasticity: 2025 P1 Q11 (lowest mean) and 2023 P1 Q9 lost marks for inaccurate diagrams and shaky definitions'), 'AQA 2025 P1 Q11 (shape)', 15,
           'A singer can fill a hall of 500 at £40 and a hall of 1,000 at £30. She would be paid more for singing to the thousand. Each of the second five hundred, she has worked out, was worth £20 to her, although each of them paid thirty.',
           'Explain the relationship between average revenue, marginal revenue and total revenue for a firm that faces a downward-sloping demand curve.',
           ['Average revenue = total revenue ÷ quantity = price: the AR curve is the demand curve',
@@ -155,7 +155,7 @@ def register(B):
            'An overall assessment of whether a firm should make only one product'])
 
     # ------------------------------- 25 marks, A*
-    T.one(PF, (1920, 'profit at a level and over time: the theory of entry, risk and innovation must be weighed against market power with no data to lean on'), 'AQA 2025 P1 Q12 (shape)', 25,
+    T.one(PF, (1920, 'what supernormal profit shows: 2025 P1 Q12 had the lowest 25-mark mean, many believing that maximising profit means abnormal profit'), 'AQA 2025 P1 Q12 (shape)', 25,
           'A pill that costs 20 pence to make is sold for £30. The company says that nine out of ten medicines that it tries never reach a patient, and that somebody has to pay for those. A government has offered it cost plus a tenth.',
           'Assess the view that supernormal profit is a sign that something has gone wrong in a market.',
           ['Normal profit: the least that keeps a firm in the market; supernormal profit: anything above it (diagram)',
@@ -171,7 +171,7 @@ def register(B):
            'Judgement: short-lived profit is how markets work; lasting profit without risk or innovation is a sign of failure',
            'An overall assessment of whether supernormal profit is a sign that something has gone wrong'],
           'The figures are illustrative.')
-    T.one(PV, (1930, 'productivity against employment, wages and measurement across sectors, with a trap in the word "always"; close in kind to 2024 P1 Q10, where few reached Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
+    T.one(PV, (1930, 'productivity, wages and demand joined: 2025 P1 Q11 (lowest mean) few defined productivity, and 2024 P1 Q10 had few Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
           'A string quartet needs four people and twenty-five minutes to play a piece by Haydn. It needed exactly the same in 1790. The four players earn a great deal more than their predecessors did.',
           'Assess the view that a firm whose productivity does not grow must sooner or later close.',
           ['Rivals with rising productivity have falling costs and can cut prices: the firm makes a loss (diagram: AC of the rivals shifts down, price falls below the AC of the firm)',

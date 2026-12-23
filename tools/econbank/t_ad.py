@@ -328,7 +328,7 @@ def register(B):
              'Evaluation: "always" is wrong. The effect depends on spare capacity, on what is bought and on the time period; in a deep recession it is likely, in a boom it is not',
              'An overall assessment of whether an increase in AD always leads to an increase in real national output'],
             'Unemployment in the United States reached about 25% in 1933. Both episodes are standard textbook examples.')
-    T.essay(EQ, (1920, '15 on shocks from both sides (Nov 2020 P2 Q11: supply side much weaker); 25 a policy choice where every option has a cost'), 'Nov 2020 P2 Q11–Q12 (shape)', ('13', '14'),
+    T.essay(EQ, (1880, '15 on shocks from both sides (Nov 2020 P2 Q11: supply side much weaker); 25 a policy choice where every option has a cost'), 'Nov 2020 P2 Q11–Q12 (shape)', ('13', '14'),
             'Since 2020 the UK economy has been hit by a pandemic, by two sharp rises in the price of energy, and by new barriers to world trade. Some of these shocks cut spending, some raised costs and some did both. In December 2026 the Bank of England was split five votes to four on whether to raise interest rates because of the latest rise in energy prices.',
             'Explain how demand-side shocks and supply-side shocks can each affect output and the price level.',
             ['A shock is a sudden, unexpected event that shifts AD or AS',

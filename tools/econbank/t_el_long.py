@@ -6,7 +6,7 @@ AQA 2019 P1 Q13-Q14 (minimum price and PED/PES), Nov 2021 P1 Q11-Q12 (cross elas
 fluctuations), and for spec points no paper has set as an essay (factors affecting PED, YED and PES, spec 4.1.3.2 and
 4.1.3.4) the 15-mark "Explain the factors ..." shape of 2023 P1 Q11. Quote line numbers are computed from the extract."""
 import re
-from core import lib
+from core import lib, cite
 
 T = 'Elasticity'
 note = lib.note
@@ -18,7 +18,7 @@ def nine(B, sub, rating, src, title, lines, phrase, cmd, diagram, points, note_=
     ref = lib.lines_of(lines, phrase)
     q = title + '\n\nStudy Extract B and then answer the question which follows.\n\nExtract B\n\n' + lib.numbered(lines) + '\n\n' + SRC
     stem = "Extract B (%s) states that '%s'.\n\n%s" % (ref, phrase, cmd)
-    at = lambda t: re.sub(r'\[\[(.+?)\]\]', lambda m: lib.lines_of(lines, m.group(1)), t)  # [[phrase]] -> its computed line numbers
+    at = lambda t: cite(t, lambda p: lib.lines_of(lines, p))  # [[phrase]] -> its computed line numbers
     B.exam(T, sub, q, parts=[('03', stem, lib.L9() + [note('Suggested diagram: ' + at(diagram))] + [note(at(p)) for p in points])],
            source=src, rating=rating, explanation=EXPL9 + note_, tpl='el_nine', detail='Section A · 9-mark')
 
