@@ -404,6 +404,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Aggregate demand and supply | 2, 2, 2 | 5, 1, 2 | 3, 4, 5 |
 | Measures of economic performance | 2, 2, 2 | 4, 1, 2 | 3, 4, 5 |
 | Financial markets and monetary policy | 2, 2, 2 | 5, 1, 2 | 3, 4, 5 |
+| Fiscal policy | 2, 2, 2 | 3, 1, 1 | 4, 4, 6 |
 <!-- ranks -->
 
 ## Review log
