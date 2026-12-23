@@ -26,7 +26,7 @@
 
   /* ---------- the frame ---------- */
   const steps = (r) => `<div class="steps">${[0, 1, 2].map((i) => { const d = r && r.res[i]; return `<div class="${d ? (d.adv ? 'safe' : 'out') : r && r.seg === i && !r.done ? 'cur' : ''}">Q${i + 1}<b>${d ? (d.dnf ? 'DNF' : 'P' + d.pos) : r && r.seg === i && !r.done ? 'Now' : ''}</b></div>`; }).join('')}</div>`;
-  const top = (r, id) => `<div class="qtop"><a class="ghost" href="#/">Leave</a><h1>${esc(V.tname(id))}</h1>${steps(r)}</div>`;
+  const top = (r, id) => `<div class="qtop"><a class="ghost" href="#/">Leave</a>${r && r.phase === 'lap' && !r.done ? `<button class="ghost qsplitb" data-act="v4qsplit">${splitOn() ? 'Show the race' : 'Split view'}</button>` : ''}<h1>${esc(V.tname(id))}</h1>${steps(r)}</div>`;
   const row = (c) => `<div class="r${c.you ? ' me' : ''}" data-n="${esc(c.id || 'you')}" style="--c:${c.you ? '#f7d6cf' : c.c}"><b></b><i></i><span>${esc(c.name)}</span><em></em></div>`;
   const car = (c) => Object.assign({}, c, { c: (A.TEAMS[(A.driverById(c.id) || { team: 'arete' }).team] || [])[1] || '#8a8780' });
   const frame = (r, cars, clock, state, sheet, side, cls = '') => {
@@ -79,7 +79,7 @@
   const lap = (r) => {
     const g = X.G(r), i = r.run.cur, q = g.qs[i], last = i === g.qs.length - 1, one = solo(r), cut = X.cutTime(r) * A.qx.factor();
     return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '0:00', r.attempt ? 'Second lap running' : 'Lap running',
-      `<div class="qsplit"><div class="qq">${V.question(q, i + 1)}</div><div class="qw"><div class="pad"><p>Write here with a pen or mouse, or use paper</p></div><div class="sheetact">${V.TOOLS}<button class="plain" data-act="v4taller">Add more lines</button><button class="plain" data-act="v4qsplit" id="qsplitb">${splitOn() ? 'Show the race' : 'Split view'}</button>${one ? '<button class="plain secb" data-act="v4split"></button>' : ''}<button class="go" data-act="rkDone">${last ? 'Finish the lap' : 'Next question'}</button></div></div></div>`,
+      `<div class="qsplit"><div class="qq">${V.question(q, i + 1)}</div><div class="qw"><div class="pad"><p>Write here with a pen or mouse, or use paper</p></div><div class="sheetact">${V.TOOLS}<button class="plain" data-act="v4taller">Add more lines</button><button class="plain qsplitb" data-act="v4qsplit">${splitOn() ? 'Show the race' : 'Split view'}</button>${one ? '<button class="plain secb" data-act="v4split"></button>' : ''}<button class="go" data-act="rkDone">${last ? 'Finish the lap' : 'Next question'}</button></div></div></div>`,
       `${one ? '<button class="go secb" data-act="v4split"></button>' : ''}<h2 id="proj"></h2><p class="soft">The grey car is on ${g.cut ? 'the cut' : 'pole pace'}, ${short(cut)}. Time limit ${short(g.limit)}.</p>`);
   };
   const progress = (r, S, T, e) => { const n = S.length, len = N / n, k = T.length, from = k ? T[k - 1] : 0; return k >= n ? N - 1 : k * len + (len - 8) * (1 - Math.exp(-1.6 * (e - from) / S[k].par)); };
@@ -103,7 +103,7 @@
   A.acts.v4qsplit = () => {
     const on = !splitOn(); try { localStorage.setItem('arete-qsplit', on ? '1' : ''); } catch (_) {}
     const l3 = $('.lap3'); if (l3) l3.classList.toggle('split', on);
-    const b = $('#qsplitb'); if (b) b.textContent = on ? 'Show the race' : 'Split view';
+    $$('.qsplitb').forEach((b) => { b.textContent = on ? 'Show the race' : 'Split view'; });
   };
   A.acts.v4split = () => { const r = R(); if (!r || r.phase !== 'lap') return; const c = (r.run.cuts = r.run.cuts || []); if (c.length < 2) c.push(X.elapsed(r)); };
 
