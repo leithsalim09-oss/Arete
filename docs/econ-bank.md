@@ -173,6 +173,23 @@ road charging, obesity and flood defences, so those are not repeated.
 Facts to recheck: MMR uptake (2025 to 2026 figures), storm overflow spills (2025), and the BBC charter, which ends in
 December 2027.
 
+### Government intervention (23 Dec 2026, 59 questions, 306 marks; B 36, A 13, A* 10)
+
+Spec 4.1.8.7 to 4.1.8.10. No detailed competition law. The February mock bank already has the soft drinks levy, resale
+price caps, road charging and rent controls, so those are not repeated. Who pays a tax is covered in Elasticity.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Indirect taxes and subsidies (4.1.8.9) | Tax and subsidy figures, who gains, specific or ad valorem, inelastic demand, VAT on repairs, size of the ideal tax, free bus travel; electric car grants pair; heat pumps 9-marker. A*: tax when external cost rises, budget cost of a target | Nov 2021 P3 MCQ 09 and 18, 2025 P3 MCQ 06, 2023 P1 Q01 to Q04 |
+| Price controls (4.1.8.9) | Maximum and minimum prices from figures (2), a control that does not bind, illegal markets, minimum unit price (MCQ and 9-marker), linear floor. A*: change in consumer surplus | 2025 P3 MCQ 14, 2024 P1 Q04 |
+| Regulation, permits and state provision (4.1.8.9) | Fewer permits, who trades, bans, property rights, state provision (2), labels; permits pair and 9-marker; tobacco ban essay pair. A*: what trading saves | 2025 P3 MCQ 28, 2022 P3 MCQ 07, 2018 P1 Q10 |
+| Competition policy (4.1.8.7) | Aim, triggers, mergers (2), cartel (2); funeral prices pair; broadband merger 9-marker. A*: merger with a cost saving, vets context | 2025 P3 MCQ 27, 2022 P1 Q05 to Q08 |
+| Public ownership and privatisation (4.1.8.8) | Definitions (2), natural monopoly, private monopoly, regulatory capture, price cap; buses context. A*: profit under a price cap, natural monopoly essay pair | 2019 P1 Q05 to Q08, 2023 P1 Q14, 2024 P1 Q14, 2023 P3 MCQ 24 |
+| Government failure (4.1.8.10) | Definition, causes from examples (3), administrative cost, fly-tipping (MCQ and pair). A*: a tax set too high, essay pair | 2022 P1 Q12 |
+
+Facts to recheck: Scottish minimum unit price (65p), Boiler Upgrade Scheme grants, the tobacco sales ban (starts 1 January
+2027), the £2 bus fare cap (2027), Ofwat's replacement and the vets remedies.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
