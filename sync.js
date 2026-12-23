@@ -132,6 +132,7 @@
         if (S.s.dirty || force) again = (await pushRow(uid)) === 'again';
       } else {
         const unseen = !S.s.remoteTs; // this device has never synced with this row
+        if (document.hidden) { setStatus('pending'); S.busy = false; return; } // leaving: only uploads; the rest waits until the app is open again
         if (!hasAnything() || (!S.s.dirty && !unseen)) {
           if (midRun()) { setStatus('pending', 'Will update when you finish'); S.busy = false; return; }
           applyRemote(row);
@@ -177,7 +178,11 @@
   S.start = () => {
     if (!S.signedIn()) return;
     S.sync();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) S.sync(); });
+    // leaving the app (switching away, locking the iPad, closing the tab): upload straight away rather than after the
+    // usual 2 second wait, because a phone or tablet may stop the app before then
+    const leave = () => { if (S.s.dirty) { clearTimeout(S.timer); S.sync(); } };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) S.sync(); else leave(); });
+    window.addEventListener('pagehide', leave);
     window.addEventListener('online', () => S.sync());
     window.addEventListener('offline', () => setStatus('offline'));
     setInterval(() => { if (!document.hidden) S.sync(); }, 60000);

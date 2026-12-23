@@ -10,8 +10,45 @@
   const MIN = 60000, HOUR = 3600000;
 
   /* ---------- deck options (one preset for every deck, Anki's defaults) ---------- */
-  F.DEF = { newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
-  F.prefs = () => Object.assign({}, F.DEF, A.state.cardPrefs || {});
+  // newBy: new cards a day for each subject (the paces agreed in December 2026: Comp Sci first). newPerDay is for any
+  // deck that is not a subject's.
+  F.DEF = { newBy: { cs: 15, econ: 10, maths: 5 }, newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
+  F.prefs = () => { const p = Object.assign({}, F.DEF, A.state.cardPrefs || {}); p.newBy = Object.assign({}, F.DEF.newBy, (A.state.cardPrefs || {}).newBy || {}); return p; };
+  // the new cards a day for a deck: its subject's own number, else newPerDay
+  F.newLimit = (deck, p) => {
+    p = p || F.prefs(); const top = String(deck || '').split('::')[0], s = (A.state.subjects || []).find((x) => x.name === top);
+    return s && p.newBy[s.id] != null ? p.newBy[s.id] : p.newPerDay;
+  };
+
+  /* ---------- exams: a card's next exam is the soonest one (with topics) that has the card's topic ---------- */
+  const examTs = (e) => { const d = new Date(e.date + 'T12:00:00'); return F.dayStart(d.getTime()); };
+  F.examDays = (c, now) => {
+    if (!A.focusExams || !c.subjectId) return Infinity;
+    const t0 = F.dayStart(now), e = A.focusExams().find((x) => x.subjectId === c.subjectId && (x.topicIds || []).indexOf(c.topicId) >= 0);
+    return e ? Math.round((examTs(e) - t0) / A.DAY) : Infinity;
+  };
+  // a review never jumps over the card's next exam: it lands 2 days before it instead (only when that is 1 day away or
+  // more), so every card is seen once more just before the exam. Plain Anki intervals take over again after it.
+  const EXAM_GAP = 2;
+  F.examCap = (c, now) => { const d = F.examDays(c, now); return d - EXAM_GAP >= 1 ? d - EXAM_GAP : Infinity; };
+
+  /* ---------- siblings (a reversed card's two sides, a cloze's numbers) wait for tomorrow once one is studied ---------- */
+  F.buried = (now) => {
+    now = now || Date.now();
+    const t0 = F.dayStart(now), cards = A.state.cards || [], nidOf = {}, hot = new Set(), out = new Set();
+    cards.forEach((c) => { if (c.nid) nidOf[c.id] = c.nid; });
+    (A.state.revlog || []).forEach((r) => { if (r.t >= t0 && r.t <= now && r.q !== 'cram' && nidOf[r.c]) hot.add(r.c); });
+    const nids = {}; hot.forEach((id) => { nids[nidOf[id]] = (nids[nidOf[id]] || new Set()).add(id); });
+    cards.forEach((c) => { if (c.nid && (c.queue === 'learn' || c.queue === 'relearn')) nids[c.nid] = (nids[c.nid] || new Set()).add(c.id); });
+    cards.forEach((c) => { const n = c.nid && nids[c.nid]; if (n && (c.queue === 'new' || c.queue === 'review') && !n.has(c.id)) out.add(c.id); });
+    return out;
+  };
+  // new cards come in exam order: the soonest exam's topics first, then cards tagged for the February mock, then the
+  // order they were added in (spec order, deck by deck)
+  F.newOrder = (cards, now) => {
+    const k = new Map(cards.map((c) => [c.id, [F.examDays(c, now), (c.tags || []).indexOf('feb-mock') >= 0 ? 0 : 1, c.pos || 0]]));
+    return cards.slice().sort((a, b) => { const x = k.get(a.id), y = k.get(b.id); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+  };
 
   /* ---------- days roll over at 4am, like Anki ---------- */
   F.dayStart = (ts) => { const d = new Date(ts ?? Date.now()); if (d.getHours() < 4) d.setDate(d.getDate() - 1); d.setHours(4, 0, 0, 0); return d.getTime(); };
@@ -52,7 +89,8 @@
     const p = F.prefs(), q = c.queue || 'new';
     now = now || Date.now();
     const cap = (n) => Math.min(p.maxIvl, Math.max(p.minIvl, n));
-    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
+    const exam = F.examCap(c, now);
+    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); if (ivl > exam) ivl = exam; return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
     if (q === 'new' || q === 'learn' || q === 'relearn') {
       const re = q === 'relearn', steps = (re ? p.relearn : p.steps).filter((x) => x > 0), step = q === 'new' ? 0 : Math.min(c.step || 0, Math.max(0, steps.length - 1));
       const ease = c.ease || p.startEase;
@@ -117,15 +155,15 @@
   // Daily limits apply to each subject (top-level deck) and to the deck itself, so a topic never shows more
   // than its subject has left, and "all decks" is the sum of the subjects: the numbers always add up.
   const own = (deck, now) => {
-    const p = F.prefs(), cards = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended');
+    const p = F.prefs(), bur = F.buried(now), mine = F.all().filter((c) => F.inDeck(c, deck) && c.queue !== 'suspended'), cards = mine.filter((c) => !bur.has(c.id));
     const log = todayLog(deck, now), newDone = log.filter((r) => r.q === 'new').length, revDone = log.filter((r) => r.q === 'review').length;
     const end = F.dayAdd(now, 1);
     const nw = cards.filter((c) => c.queue === 'new').length, rv = cards.filter((c) => c.queue === 'review' && c.due <= now).length;
     return {
-      new: Math.max(0, Math.min(nw, p.newPerDay - newDone)),
+      new: Math.max(0, Math.min(nw, F.newLimit(deck, p) - newDone)),
       learn: cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn') && c.due < end).length,
       review: Math.max(0, Math.min(rv, p.revPerDay - revDone)),
-      total: cards.length, studied: log.length
+      total: mine.length, studied: log.length
     };
   };
   F.tops = () => Array.from(new Set(F.all().map((c) => c.deck.split('::')[0])));
@@ -155,13 +193,13 @@
     now = now || Date.now();
     const p = F.prefs();
     if (s.sprint || s.cram) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
-    const cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended');
+    const bur = F.buried(now), cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended' && !bur.has(c.id));
     const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
     if (learning.length && learning[0].due <= now) return learning[0];
     const cn = F.counts(s.deck, now);
     const room = {}, ok = (c, k) => { const t = c.deck.split('::')[0]; if (!room[t]) room[t] = F.counts(s.deck && s.deck.split('::')[0] === t ? s.deck : t, now); return room[t][k] > 0; };
     const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now && ok(c, 'review')).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
-    const news = cn.new ? cards.filter((c) => c.queue === 'new' && ok(c, 'new')).sort((a, b) => a.pos - b.pos) : [];
+    const news = cn.new ? F.newOrder(cards.filter((c) => c.queue === 'new' && ok(c, 'new')), now) : [];
     if (reviews.length && news.length) {
       // spread new cards evenly through the reviews
       const every = Math.max(1, Math.floor(cn.review / cn.new));
@@ -387,7 +425,7 @@
   // Puts every card back to new and clears all review history. The cards, decks and images stay.
   F.resetAll = () => {
     const cards = F.all();
-    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now() }); delete c._was; });
+    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() }); delete c._was; });
     A.state.revlog = [];
     A.ui.review = null; // its undo history could bring old progress back
     return cards.length;
@@ -418,7 +456,7 @@
   F.sprintIds = (deck) => {
     const due = A.dueCards((c) => F.inDeck(c, deck)).map((c) => c.id);
     const room = Math.min(F.counts(deck).new, Math.max(0, 20 - due.length));
-    const nw = F.all().filter((c) => c.queue === 'new' && F.inDeck(c, deck)).sort((a, b) => a.pos - b.pos).slice(0, room).map((c) => c.id);
+    const bur = F.buried(), nw = F.newOrder(F.all().filter((c) => c.queue === 'new' && F.inDeck(c, deck) && !bur.has(c.id))).slice(0, room).map((c) => c.id);
     return due.concat(nw).slice(0, 20);
   };
 
@@ -431,12 +469,12 @@
     const p = F.prefs();
     if (s.cram) {
       // Redo: the schedule is left alone, but a card you miss comes back later in this redo and is due tomorrow
-      if (g === 0) { s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) c.due = F.dayAdd(now, 1); }
+      if (g === 0) { s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) { c.due = F.dayAdd(now, 1); c.sched = now; } }
       c.mod = now;
     } else {
       const ch = F.next(c, g, now, true);
       Object.assign(c, ch);
-      c.reps = (c.reps || 0) + 1; c.mod = now;
+      c.reps = (c.reps || 0) + 1; c.mod = now; c.sched = now;
       if (q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
     }
     A.state.revlog = A.state.revlog || [];
@@ -470,7 +508,7 @@
     const s = A.ui.review;
     if (!s || !s.undo.length) { A.toast('Nothing to undo'); return; }
     const u = s.undo.pop(), i = A.state.cards.findIndex((x) => x.id === u.card.id);
-    u.card.mod = Date.now(); // newer than the answer it undoes, so a sync merge keeps the undone card
+    u.card.mod = u.card.sched = Date.now(); // newer than the answer it undoes, so a sync merge keeps the undone card
     if (i >= 0) A.state.cards[i] = u.card;
     A.state.revlog = (A.state.revlog || []).filter((r) => r.id !== u.log);
     s.sinceNew = u.sinceNew; s.list = u.list; s.n = Math.max(0, s.n - 1);
@@ -577,9 +615,12 @@
 
 /* Merging cards from two copies of the save (this device and the cloud), card by card, so studying on the phone and
    the laptop before they sync loses nothing. The newest change to each card wins (cards carry "mod"), deleted cards
-   stay deleted (cardDel), review history and images are joined. */
+   stay deleted (cardDel), review history and images are joined. A card's progress (its schedule) is merged on its own:
+   it comes from the copy that was last studied ("sched", else more reviews), so Claude resending a card's wording on
+   one device never undoes a review made on another. */
 (function () {
   const A = window.A;
+  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched'];
   A.mergeCards = (a, b) => {
     a = a || {}; b = b || {};
     const del = Object.assign({}, a.cardDel || {}), bd = b.cardDel || {};
@@ -592,7 +633,14 @@
       if ((c.created || 0) < resetAt) return;
       if (del[c.id] && del[c.id] >= stamp(c)) return;
       const o = by[c.id];
-      if (!o || stamp(c) > stamp(o) || (stamp(c) === stamp(o) && (c.reps || 0) > (o.reps || 0))) by[c.id] = c;
+      if (!o) { by[c.id] = c; return; }
+      const content = stamp(c) > stamp(o) || (stamp(c) === stamp(o) && (c.reps || 0) > (o.reps || 0)) ? c : o;
+      const sc = (x) => [x.sched || 0, x.reps || 0, stamp(x)], a1 = sc(c), b1 = sc(o);
+      const progress = a1[0] !== b1[0] ? (a1[0] > b1[0] ? c : o) : a1[1] !== b1[1] ? (a1[1] > b1[1] ? c : o) : content;
+      if (progress === content) { by[c.id] = content; return; }
+      const m = Object.assign({}, content);
+      SCHED.forEach((k) => { if (progress[k] === undefined) delete m[k]; else m[k] = progress[k]; });
+      by[c.id] = m;
     });
     // the same card added on two devices (e.g. both pulled the same Claude inbox row) has two ids: keep the studied one
     const key = (c) => [c.deck, c.type, c.cloze || '', String(c.front || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase()].join('|'), byKey = {};

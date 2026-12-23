@@ -1,0 +1,6 @@
+#separator:comma
+Front,Back,Type,Tags
+"Area under a curve from x = a to x = b, y >= 0",int_a^b y dx,Basic,maths formula feb-mock
+"Area between curves, y_1 above y_2, from x = a to x = b",int_a^b (y_1 - y_2) dx,Basic,maths formula feb-mock
+A region below the x-axis gives an integral that is,Negative: take its modulus for the area,Basic,maths formula feb-mock
+Area under a parametric curve,∫ y dx/dt dt with t limits,Basic,maths formula feb-mock
