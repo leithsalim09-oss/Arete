@@ -5168,6 +5168,460 @@ window.ARETE_STRETCH = {
      "why": "The shortest distance is found with two inequalities and no calculus on the distance at all."
     }
    ]
+  },
+  {
+   "key": "vectors",
+   "name": "Vectors",
+   "onMock": true,
+   "questions": [
+    {
+     "id": "st-905cccdd7b",
+     "topics": [
+      "1.10.4",
+      "1.10.2",
+      "1.2.3"
+     ],
+     "title": "One seventh of a triangle",
+     "rank": "S",
+     "marks": 13,
+     "q": "In triangle OAB, the position vectors of A and B relative to O are a and b.\nP lies on OA with OP : PA = 1 : 2\nQ lies on AB with AQ : QB = 1 : 2\nR lies on BO with BR : RO = 1 : 2\nThe line OQ meets BP at X and meets AR at Y. The lines AR and BP meet at Z.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find, in terms of a and b, vec(OQ), vec(BP) and vec(AR).",
+       "scheme": [
+        [
+         "B1",
+         "vec(OQ) = a + (1/3)(b - a) = (2/3)a + (1/3)b"
+        ],
+        [
+         "B1",
+         "vec(BP) = (1/3)a - b"
+        ],
+        [
+         "B1",
+         "vec(AR) = (2/3)b - a"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that OX : XY : YQ = 3 : 3 : 1",
+       "scheme": [
+        [
+         "M1",
+         "vec(OX) = p((2/3)a + (1/3)b) = b + q((1/3)a - b)"
+        ],
+        [
+         "M1",
+         "a and b are not parallel, so (2/3)p = (1/3)q and (1/3)p = 1 - q"
+        ],
+        [
+         "A1",
+         "q = 2p, so p = 3/7"
+        ],
+        [
+         "M1",
+         "vec(OY) = s((2/3)a + (1/3)b) = a + r((2/3)b - a), so (2/3)s = 1 - r and (1/3)s = (2/3)r"
+        ],
+        [
+         "A1",
+         "s = 2r, so s = 6/7"
+        ],
+        [
+         "A1*",
+         "vec(OX) = (3/7)vec(OQ) and vec(OY) = (6/7)vec(OQ), so OX : XY : YQ = 3 : 3 : 1, cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Hence prove that the area of triangle XYZ is exactly one seventh of the area of triangle OAB.",
+       "scheme": [
+        [
+         "M1",
+         "area OAQ = (1/3) area OAB, as AQ = (1/3)AB, and area OAY = (6/7) area OAQ"
+        ],
+        [
+         "A1",
+         "area OAY = (2/7) area OAB"
+        ],
+        [
+         "M1",
+         "the same argument from the other two corners gives area ABZ = area BOX = (2/7) area OAB"
+        ],
+        [
+         "A1",
+         "these three triangles and XYZ fill OAB without overlapping, so area XYZ = 1 - 3(2/7) = 1/7 of area OAB"
+        ]
+       ]
+      }
+     ],
+     "why": "Two separate comparisons of coefficients, then an area argument that uses the symmetry of the construction.",
+     "bold": "ab"
+    },
+    {
+     "id": "st-4e65df35bc",
+     "topics": [
+      "1.10.3",
+      "1.10.1",
+      "1.10.4",
+      "1.2.2"
+     ],
+     "title": "The nearest point on a line in three dimensions",
+     "rank": "S",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nRelative to a fixed origin O, the point A has position vector -3i + 5j + k and the point B has position vector 3i + 2j + 7k\nThe point P lies on the straight line through A and B, with vec(AP) = t(2i - j + 2k), where t is a real number.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that every such point P is on the line AB, and state the value of t when P is at B.",
+       "scheme": [
+        [
+         "M1",
+         "vec(AB) = 6i - 3j + 6k = 3(2i - j + 2k), so AP is parallel to AB and shares the point A"
+        ],
+        [
+         "A1",
+         "t = 3"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that OP^2 = 9(t - 1)^2 + 26, and hence find the position vector of the point F on the line that is closest to O.",
+       "scheme": [
+        [
+         "M1",
+         "vec(OP) = (2t - 3)i + (5 - t)j + (1 + 2t)k"
+        ],
+        [
+         "A1",
+         "OP^2 = 9t^2 - 18t + 35"
+        ],
+        [
+         "A1*",
+         "= 9(t - 1)^2 + 26, cso"
+        ],
+        [
+         "A1",
+         "least when t = 1: vec(OF) = -i + 4j + 3k"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the exact area of triangle OAB.",
+       "scheme": [
+        [
+         "M1",
+         "OF is the shortest distance from O to the line, so OF is perpendicular to AB"
+        ],
+        [
+         "M1",
+         "(1/2) x 9 x sqrt(26)"
+        ],
+        [
+         "A1",
+         "(9/2) sqrt(26)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The point O is reflected in the line AB to give the point E. Find the position vector of E.",
+       "scheme": [
+        [
+         "M1",
+         "F is the midpoint of OE, so vec(OE) = 2vec(OF)"
+        ],
+        [
+         "A1",
+         "-2i + 8j + 6k"
+        ]
+       ]
+      },
+      {
+       "label": "e",
+       "q": "C is the point on the line AB, other than B, for which OC = OB. Find the position vector of C and state the name given to the quadrilateral OBEC.",
+       "scheme": [
+        [
+         "M1",
+         "OP^2 = 62 gives (t - 1)^2 = 4, so t = -1"
+        ],
+        [
+         "A1",
+         "vec(OC) = -5i + 6j - k"
+        ],
+        [
+         "B1",
+         "a rhombus, as F is the midpoint of both diagonals and they are perpendicular"
+        ]
+       ]
+      }
+     ],
+     "why": "The shortest distance in 3D is done by completing the square, since the scalar product is not on the specification."
+    },
+    {
+     "id": "st-f7544bbb3b",
+     "topics": [
+      "1.10.4",
+      "1.10.2",
+      "1.10.1",
+      "1.5.0"
+     ],
+     "title": "Seven lines through one point",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nOABC is a tetrahedron. The position vectors of A, B and C relative to O are a, b and c.\nThe point D has position vector (1/3)(a + b + c) and the point G has position vector (1/4)(a + b + c).",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that G lies on the line OD and on the line that joins the midpoint of OA to the midpoint of BC.",
+       "scheme": [
+        [
+         "B1",
+         "vec(OG) = (3/4)vec(OD), so G is on OD"
+        ],
+        [
+         "M1",
+         "the midpoints are M = (1/2)a and N = (1/2)(b + c), and vec(MN) = (1/2)(b + c - a)"
+        ],
+        [
+         "A1",
+         "vec(MG) = (1/4)(b + c - a) = (1/2)vec(MN), so G is the midpoint of MN"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "E is the point with position vector (1/3)(b + c). Show that G lies on AE, and find the ratio AG : GE.",
+       "scheme": [
+        [
+         "M1",
+         "vec(AE) = (1/3)(b + c) - a and vec(AG) = (1/4)(b + c) - (3/4)a"
+        ],
+        [
+         "A1",
+         "vec(AG) = (3/4)vec(AE), so G is on AE and AG : GE = 3 : 1"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "In a particular tetrahedron\na = 3 sqrt(2)(i + j), b = 3 sqrt(2)(i + k), c = 3 sqrt(2)(j + k)\nShow that every edge has length 6, and that G is the same distance from O and from A.",
+       "scheme": [
+        [
+         "M1",
+         "OA = 3 sqrt(2) x sqrt(2) = 6, and the same for OB and OC"
+        ],
+        [
+         "A1",
+         "vec(AB) = 3 sqrt(2)(-j + k) has length 6, and the same for BC and CA"
+        ],
+        [
+         "M1",
+         "vec(OG) = (1/4)(6 sqrt(2))(i + j + k) = ((3 sqrt(2))/2)(i + j + k), with length ((3 sqrt(2))/2) x sqrt(3)"
+        ],
+        [
+         "A1",
+         "vec(AG) = ((3 sqrt(2))/2)(-i - j + k), which has the same length, (3 sqrt(6))/2"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Hence find the exact value of cos(OGA), and the size of angle OGA to the nearest 0.1 degrees.",
+       "scheme": [
+        [
+         "M1",
+         "cosine rule in triangle OGA: (27/2 + 27/2 - 36)/(2 x 27/2)"
+        ],
+        [
+         "A1",
+         "-1/3"
+        ],
+        [
+         "A1",
+         "109.5 degrees"
+        ]
+       ]
+      }
+     ],
+     "why": "A general proof in three vectors, then an angle in 3D that has to come from the cosine rule.",
+     "bold": "abc"
+    },
+    {
+     "id": "st-d2b026ff98",
+     "topics": [
+      "1.10.4",
+      "1.10.1",
+      "1.2.2",
+      "1.3.0"
+     ],
+     "title": "A force you can adjust",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nTwo forces act on a particle:\nP = c(3i + 4j) newtons and Q = (10i - 5j) newtons\nwhere c is a real constant that can be positive or negative. The resultant of P and Q is R newtons.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that the square of the magnitude of R is 25c^2 + 20c + 125",
+       "scheme": [
+        [
+         "M1",
+         "R = (3c + 10)i + (4c - 5)j"
+        ],
+        [
+         "A1*",
+         "(3c + 10)^2 + (4c - 5)^2 = 25c^2 + 20c + 125, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the value of c for which the magnitude of R is least, and show that R is then perpendicular to P.",
+       "scheme": [
+        [
+         "M1",
+         "25(c + 2/5)^2 + 121"
+        ],
+        [
+         "A1",
+         "c = -2/5, with least magnitude 11"
+        ],
+        [
+         "M1",
+         "R = (44/5)i - (33/5)j, which has gradient -3/4, and P has gradient 4/3"
+        ],
+        [
+         "A1",
+         "(-3/4) x (4/3) = -1, so R is perpendicular to P"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the values of c for which the magnitude of R is sqrt(265)",
+       "scheme": [
+        [
+         "M1",
+         "25c^2 + 20c - 140 = 0, so 5c^2 + 4c - 28 = 0"
+        ],
+        [
+         "A1",
+         "c = 2 or c = -14/5"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the exact positive value of c for which R bisects the angle between P and Q, explaining your reasoning.",
+       "scheme": [
+        [
+         "M1",
+         "P, Q and R are two sides and a diagonal of a parallelogram. The diagonal bisects the angle exactly when the parallelogram is a rhombus, so P and Q must have equal magnitudes"
+        ],
+        [
+         "M1",
+         "5c = sqrt(10^2 + 5^2)"
+        ],
+        [
+         "A1",
+         "c = sqrt(5)"
+        ]
+       ]
+      }
+     ],
+     "why": "The last part is one line of working once a rhombus is spotted, and very long if it is not.",
+     "bold": "PQR"
+    },
+    {
+     "id": "st-60446bd2ad",
+     "topics": [
+      "1.10.4",
+      "1.10.0",
+      "1.10.3",
+      "1.1.0"
+     ],
+     "title": "Joining the midpoints",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nABCD is a quadrilateral. The position vectors of A, B, C and D are a, b, c and d.\nK, L, M and N are the midpoints of AB, BC, CD and DA.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Prove that KLMN is always a parallelogram.",
+       "scheme": [
+        [
+         "M1",
+         "vec(KL) = (1/2)(b + c) - (1/2)(a + b) = (1/2)(c - a)"
+        ],
+        [
+         "A1",
+         "vec(NM) = (1/2)(c + d) - (1/2)(d + a) = (1/2)(c - a)"
+        ],
+        [
+         "A1",
+         "vec(KL) = vec(NM), so one pair of opposite sides is equal and parallel, and KLMN is a parallelogram"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Prove that KLMN is a rhombus if and only if the diagonals of ABCD have equal length.",
+       "scheme": [
+        [
+         "M1",
+         "KL has length (1/2)AC, and in the same way vec(LM) = (1/2)(d - b) has length (1/2)BD"
+        ],
+        [
+         "A1",
+         "a parallelogram is a rhombus exactly when two adjacent sides are equal: KL = LM if and only if AC = BD"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "In one case A is the origin, B has position vector 6i + 2j and C has position vector 8i + 6j\nGiven that KLMN is a square and that ABCD is convex, find the position vector of D.",
+       "scheme": [
+        [
+         "M1",
+         "BD must have the same length as AC, which is 10, and be perpendicular to AC"
+        ],
+        [
+         "A1",
+         "vec(BD) = -6i + 8j or vec(BD) = 6i - 8j"
+        ],
+        [
+         "M1",
+         "D is 0i + 10j or 12i - 6j. In a convex quadrilateral B and D are on opposite sides of AC, whose equation is y = (3/4)x"
+        ],
+        [
+         "A1",
+         "B is below this line, so D must be above it: D has position vector 0i + 10j"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the area of ABCD.",
+       "scheme": [
+        [
+         "M1",
+         "the diagonals are perpendicular, so the area is (1/2) × AC × BD"
+        ],
+        [
+         "A1",
+         "50"
+        ]
+       ]
+      }
+     ],
+     "why": "Two general proofs, then a square that has to be translated into a condition on the diagonals.",
+     "bold": "abcd"
+    }
+   ]
   }
  ]
 };
