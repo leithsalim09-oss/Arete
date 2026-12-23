@@ -341,6 +341,20 @@ Spec 4.1.2.1 to 4.1.2.4. The equi-marginal principle is not required, so nothing
 
 Facts to check again each year: pension saving under automatic enrolment (DWP), rules on "buy now, pay later" (in force since 15 July 2026).
 
+### Market structures (23 Dec 2026, 58 questions, 297 marks; B 34, A 16, A* 8)
+
+Spec 4.1.5.1, 4.1.5.2, 4.1.5.4, 4.1.5.5 and 4.1.5.8 to 4.1.5.10. The cost and revenue curves come from `firm.py`, so MC always cuts AC at its minimum.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Firms' objectives | 9 MCQ, 1 data pair, 1 essay pair | 2023 P3 Q14 and Q15, 2025 P3 Q15, 2025 P1 Q12 |
+| Monopolistic competition | 9 MCQ, 1 nine-marker | 2022 P3 Q24, 2023 P1 Q9 |
+| Oligopoly | 9 MCQ, 1 data pair, 1 nine-marker, 1 essay pair, 1 context | 2022 P1 Q5 to Q8, 2025 P1 Q10; concentration ratio sums, cartels, price leadership and pay-off tables are untested |
+| Contestability and competition | 10 MCQ, 1 data pair, 1 nine-marker, 1 context | 2023 P1 Q13, 2023 P3 Q9; hit and run and sunk costs as a diagram are untested |
+| Efficiency | 9 MCQ, 1 data pair, 1 essay pair | 2023 P1 Q9 and Q10, 2025 P3 Q19 and Q27 |
+
+Facts to check again each year: the UK mobile phone merger and its conditions.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
