@@ -1,7 +1,8 @@
 """Ratings and sub-topics for the Economics pack: one entry per question, each judged on its own (Leith, 23 Dec 2026).
 
-This file is the only place a question's difficulty is set: gen.py overwrites the first-guess number a topic module
-passes, and refuses to build if any question has no entry or an entry matches no question.
+Elasticity and Production, costs and revenue: this file is the only place a question's difficulty is set. gen.py
+overwrites the first-guess number a topic module passes, and refuses to build if any question has no entry or an entry
+matches no question. Topics written with topic.py carry each rating and its evidence beside the question instead.
 
 Bands: B 1550-1690, A 1700-1890, A* 1900-2040. A* means only the strongest candidates get near full marks.
 Evidence, from docs/econ-examiner-reports.md and docs/papers/econ/report-*.md:
@@ -130,6 +131,8 @@ RANKS = [
     ('el_essay', 'breakfast cereals', 1840, 'no report (Nov 2021); 15 accessible; 25 "always" with costs and rivals'),
     ('el_essay', 'fuel duty', 1800, '15 a list of determinants (like 2025 P1 Q9, highest 15 mean); 25 an accessible policy'),
     ('el_essay', 'cocoa, coffee, wheat', 1930, '2023 P3 B32 twin: only a small minority analysed why inelasticity makes prices swing; 25 on buffer stocks'),
+    ('el_ctx', 'Capping bus fares', 1820, '40-mark context, 2024 P1 Q01-Q04 shape: one-step % change, inelastic-demand 9-marker (2024 Q3, the easier 9-marker), 25 "is the best way" with PED, XED and YED to weigh; 25-mark means 40-48%'),
+    ('el_ctx', 'Household energy', 1840, '40-mark context: 01 is two steps with a pence-to-pounds conversion (2-mark full marks about 55% or lower); 9 on inelastic curves (2025 Q3); 25 "only reliable way" needs short vs long run and equity'),
     # ================= Production, costs and revenue: multiple choice =================
     ('pc_dmr', 'car wash', 1620, '2023 P3 Q13 twin: neither easy nor demanding'),
     ('pc_dmr', 'bakery', 1630, '2023 P3 Q13 twin; total output flat at the end'),
@@ -186,6 +189,8 @@ RANKS = [
     ('pc_astar_env', 'SRAC1', 1920, 'tangency is not SRAC\'s minimum; the picture invites the wrong reading (2025 P3 Q12 and Q25 pattern)'),
     ('pc_astar_mr', '401', 1900, 'the loss on earlier units is left out, as the cost of capital was in 2025 P3 Q8 (about 30%)'),
     # ================= Production, costs and revenue: written =================
+    ('pc_ctx', 'Craft breweries', 1830, '40-mark context, 2025 P1 Q05-Q08 shape: index 01 (2023 P1 Q1: over half scored 0); 9 twins the MES 9-marker (2025 Q7, fewer Level 3s); 25 weighs cost against price premium'),
+    ('pc_ctx', 'The four-day week', 1870, '40-mark context: 01 % change of an index (2022 P1 Q5: almost 40% used the wrong base); 9 "how and to what extent" (2024 Q7: few answered it) needs unit labour cost; 25 on productivity, close to 2025 Q11 (lowest 15 mean)'),
     ('pc_data', 'A car plant', 1800, '01 an index of output per worker: two divisions and an index (2023 P1 Q1: over half scored 0)'),
     ('pc_data', 'A bakery', 1650, '01 one division; 02 reading marginal products'),
     ('pc_data', 'Solar panels', 1800, '01 "lower than" with a tempting base (2022 P1 Q5: almost 40% used the wrong base); 02 MES (2025 P1 Q7)'),
@@ -219,10 +224,18 @@ def _match(it, needle):
     text = it['q'] + (''.join(it['options']) if it['tpl'] == 'pc_trfig' else '')   # the two TR figures share a stem
     return all(n in text for n in needle) if isinstance(needle, tuple) else needle in text
 
-def apply(items):
-    """set every question's sub-topic and rating; every question must match exactly one entry and every entry one question"""
+def apply(items, rated):
+    """set every question's sub-topic and rating; every question must match exactly one entry and every entry one question.
+    rated: topics written with topic.py give each question's rating and evidence beside the question itself"""
     used = [0] * len(RANKS)
+    by_topic = {}
     for it in items:
+        own = rated.get((it['topic'], it['q']))
+        if own:
+            assert len(own) == 1, ('two questions share a stem', it['q'][:80])
+            it['difficulty'] = own[0][0]
+            by_topic.setdefault(it['topic'], {}).setdefault(it['subtopic'], []).append(own[0][0])
+            continue
         it['subtopic'] = SUBTOPIC_BY_TPL.get(it['tpl'], SUBTOPIC[it['topic']][it['subtopic']])
         hits = [k for k, (tpl, needle, _, _) in enumerate(RANKS) if tpl == it['tpl'] and _match(it, needle)]
         assert len(hits) == 1, ('rank entry', it['tpl'], it['q'][:80], hits)
@@ -230,6 +243,8 @@ def apply(items):
         r = RANKS[k][2]
         assert 1550 <= r <= 2040 and not 1690 < r < 1700 and not 1890 < r < 1900, r
         it['difficulty'] = r
+    for topic, subs in by_topic.items():
+        for sub, rs in subs.items(): assert max(rs) >= 1900, ('no A* question in this sub-topic', topic, sub)
     present = {it['tpl'] for it in items}      # a branch may carry only some topics' modules
     assert all(u == 1 for k, u in enumerate(used) if RANKS[k][0] in present), [RANKS[k][:2] for k, u in enumerate(used) if u != 1 and RANKS[k][0] in present]
     assert all(RANKS[k][0] in present for k in range(len(RANKS)) if RANKS[k][0].split('_')[0] in {t.split('_')[0] for t in present}), 'an entry for a question that no longer exists'
