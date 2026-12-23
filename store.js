@@ -397,7 +397,8 @@
   }));
   let lastSaveWarn = 0;
   const warn = (msg) => { if (Date.now() - lastSaveWarn > 60000 && A.toast) { lastSaveWarn = Date.now(); A.toast(msg); } };
-  let pending = null, writing = false;
+  let pending = null, writing = false, fails = 0, idle = [];
+  const settle = () => { const w = idle; idle = []; w.forEach((f) => f()); };
   const writeBig = (json) => {
     pending = json;
     if (writing) return; // the write in progress picks up the newest copy when it finishes
@@ -405,18 +406,29 @@
     const next = () => {
       const j = pending; pending = null;
       idbPut(j).then(() => {
+        fails = 0;
         if (!big) {
           // the old, out of date copy goes, so it can never be loaded instead, and the small saves get their room back
           big = true;
           try { localStorage.removeItem(KEY); localStorage.setItem(FLAG, 'idb'); } catch (e) { /* the missing save is enough */ }
           try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* optional */ }
         }
-      }).catch(() => warn('This device could not save. Your latest answers may be lost on reload (cloud sync still uploads them).'))
-        .then(() => { if (pending) next(); else writing = false; });
+      }).catch(() => {
+        // a failed write (often the iPad putting the app to sleep part way) is tried again, so the newest answers are
+        // never left unsaved just because nothing else changed afterwards
+        if (!pending) pending = j;
+        fails++;
+        if (fails >= 3) warn('This device could not save. Your latest answers may be lost on reload (cloud sync still uploads them).');
+      }).then(() => {
+        if (pending) { if (fails) setTimeout(next, Math.min(5000, 400 * fails)); else next(); }
+        else { writing = false; settle(); }
+      });
     };
     next();
   };
   A.savedIn = () => (big ? 'indexeddb' : 'localstorage');
+  // resolves once the save on this device has finished writing (at once in localStorage), for a reload to wait on
+  A.saveSettled = () => new Promise((ok) => { if (!writing) ok(); else { idle.push(ok); setTimeout(ok, 4000); } });
 
   A.load = (raw) => {
     try {
