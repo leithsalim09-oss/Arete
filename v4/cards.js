@@ -108,11 +108,13 @@
     const { s, c } = now(), t = Date.now(); let hint = -1;
     if (s.flipped && c.type === 'scheme') { const k = s.got.filter(Boolean).length; hint = k === c.points.length ? 2 : k ? 1 : 0; }
     $('#rate').innerHTML = s.flipped ? ['Again', 'Hard', 'Good', 'Easy'].map((n, i) => `<button data-act="grade" data-g="${i}"${i === hint && s.got.some(Boolean) ? ' class="hint"' : ''}>${n}<small>${F.label(c, i, t)}</small></button>`).join('') : '<button class="go" data-act="flip">Show answer</button>';
-    const b = $(s.flipped ? '#rate button:nth-child(3)' : '#rate button'); if (b) b.focus({ preventScroll: true });
+    const top = $('#show'), up = $('#flip').classList.contains('turned'); if (top) { top.textContent = up ? 'See my writing' : 'Show answer'; top.className = up ? 'ghost' : 'go'; }
+    const b = s.flipped ? $('#rate button:nth-child(3)') : [top, $('#rate button')].find((x) => x && x.offsetParent); if (b) b.focus({ preventScroll: true });
   };
   const onStudy = () => V.key() === 'study' && $('#flip');
   const turn = () => { const { s } = now(); if (flying) return; const up = $('#flip').classList.toggle('turned'); if (up && !s.flipped) { s.flipped = true; F.keep(); } if (s.flipped) rates(); };
-  const oldFlip = A.acts.flip, oldTick = A.acts.tick, answer = F.answer;
+  const oldFlip = A.acts.flip, oldTick = A.acts.tick, grade = F.answer;
+  const answer = (g) => { const s = A.ui.review; if (s && s.cur && s.flipped && !s.done) { const b = V.book('cards'); delete b.pads[s.cur]; delete b.tall[s.cur]; } grade(g); }; // done with the card, so its writing goes
   A.acts.flip = (el) => { if (onStudy()) turn(); else oldFlip(el); };
   A.acts.tick = (el) => {
     if (!onStudy()) { oldTick(el); return; }
@@ -126,10 +128,11 @@
     const a = f.animate([{ transform: getComputedStyle(f).transform }, { transform: `translateX(${(g < 2 ? -1 : 1) * Math.min(innerWidth * 0.31, 560)}px) rotateY(180deg) scale(.36)`, opacity: 0.2 }], { duration: 280, easing: 'ease-in', fill: 'forwards' });
     a.onfinish = a.oncancel = () => { if (!flying) return; flying = false; answer(g); };
   };
-  // tap to turn it over, or drag it right for Good and left for Again
+  // tap to turn it over, or drag it right for Good and left for Again. With a pencil in use, or on a tablet's question side,
+  // the pencil and the hand never turn or drag the card: only the buttons do
   const grab = (f) => {
     let from = null, dx = 0;
-    f.onpointerdown = (e) => { if (e.target.closest('button, a')) return; from = e.clientX; dx = 0; };
+    f.onpointerdown = (e) => { if (e.target.closest('button, a') || (e.pointerType !== 'mouse' && (e.pointerType === 'pen' || V.hasPen() || (innerWidth > 760 && !f.classList.contains('turned'))))) return; from = e.clientX; dx = 0; };
     f.onpointermove = (e) => { if (from === null) return; dx = e.clientX - from; if (f.classList.contains('turned') && Math.abs(dx) > 6) { if (!f.classList.contains('drag')) { f.classList.add('drag'); try { f.setPointerCapture(e.pointerId); } catch (_) { /* already lifted */ } } f.style.transform = `translateX(${dx}px) rotate(${dx / 50}deg) rotateY(180deg)`; } };
     f.onpointerup = () => { if (from === null) return; from = null; f.classList.remove('drag'); f.style.transform = ''; if (Math.abs(dx) < 8) { if (!String(getSelection())) turn(); } else if (f.classList.contains('turned') && Math.abs(dx) > 110) F.answer(dx > 0 ? 2 : 0); };
     f.onpointercancel = () => { from = null; f.classList.remove('drag'); f.style.transform = ''; };
@@ -149,7 +152,7 @@
         return fin(`${ok} of ${all} <i>remembered</i>`, clock + (mins && mins < 720 ? `One you were learning comes back in ${V.plural(mins, 'minute')}.` : ''), `${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">Next: ${esc(nx.long)}</button>` : ''}${back}${s.undo.length ? '<button class="ghost" data-act="fcUndo">Undo last answer</button>' : ''}`);
       }
       const f = F.faces(c), cn = s.sprint || s.cram ? null : F.counts(s.deck), left = cn ? cn.new + cn.learn + cn.review : s.list.length, deck = V.bare(c.deck.split('::').slice(1).pop() || c.deck);
-      return `<div class="study"><div class="sttop"><button class="ghost" data-act="fcClose">Close</button><div><b style="width:${s.n + left ? 100 * s.n / (s.n + left) : 0}%"></b></div>${s.sprint ? '<span id="rv-time">0:00</span>' : ''}<span>${left} left</span><button class="ghost" data-act="fcUndo"${s.undo.length ? '' : ' disabled'}>Undo</button></div>
+      return `<div class="study"><div class="sttop"><button class="ghost" data-act="fcClose">Close</button><div><b style="width:${s.n + left ? 100 * s.n / (s.n + left) : 0}%"></b></div>${s.sprint ? '<span id="rv-time">0:00</span>' : ''}<span>${left} left</span><button class="ghost" data-act="fcUndo"${s.undo.length ? '' : ' disabled'}>Undo</button><button class="go" id="show" data-act="flip">Show answer</button></div>
         <div class="table"><div class="heap l" aria-hidden="true">${'<i class="pk down"></i>'.repeat(Math.min(5, Math.max(0, left - 1)))}</div><div class="heap r" aria-hidden="true">${`<i class="pk">${corners(c)}</i>`.repeat(Math.min(5, s.n - s.again))}</div>
           <div class="flip${s.flipped ? ' turned' : ''}" id="flip"><div>${corners(c)}<p class="dn">${esc(deck)}</p><div class="fc-face ask">${f.front}</div><div class="pad jot"><p>Write your answer here with your pencil</p></div></div>
           <div class="bk">${corners(c)}<p class="dn">${c.type === 'scheme' ? V.plural(c.points.length, 'mark') + ', tap the ones you had' : esc(deck)}</p><div class="ans">${c.type === 'scheme' ? `<ul>${c.points.map((p, i) => `<li><button data-act="tick" data-i="${i}" aria-pressed="${!!s.got[i]}">${esc(p)}</button></li>`).join('')}</ul>` : ''}${f.back ? `<div class="fc-face">${f.back}</div>` : ''}</div></div></div></div>

@@ -42,11 +42,14 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 
   /* ---------- one writing area ---------- */
+  // true once a pencil has written on this device: from then on a hand on a card is a resting hand
+  V.hasPen = () => { try { return !!localStorage.getItem('arete-pen'); } catch (_) { return false; } };
   // opt.jot: pen only, so a tap still turns the card. opt.read: shows the ink, no writing.
   V.pad = (host, book, key, opt = {}) => {
     if (!host || host.querySelector(':scope > canvas')) return;
     const c = document.createElement('canvas'), x = c.getContext('2d'), k = Math.min(2, devicePixelRatio || 1), S = (book.pads[key] = book.pads[key] || []);
-    let cur = null, pen = false;
+    let cur = null, pen = false, id = 0; // id: the pointer that is writing, so a resting hand never joins the line or ends it
+    if (V.hasPen()) document.body.classList.add('haspen');
     host.append(c); if (book.tall[key]) host.style.height = book.tall[key] + 'px';
     const hint = $('p', host); if (hint && S.length) hint.hidden = true;
     const scale = () => host.clientWidth / 1000;
@@ -71,16 +74,17 @@
     if (!opt.read) {
       const ok = (e) => e.pointerType === 'pen' || (!opt.jot && (e.pointerType === 'mouse' || tool.finger));
       c.onpointerdown = (e) => {
+        if (cur && e.pointerId !== id) { if (e.pointerType !== 'pen' || pen) { e.stopPropagation(); return; } if (!cur.rub) { S.splice(S.indexOf(cur), 1); draw(); } } // the pencil takes over from a hand that landed first
         pen = e.pointerType === 'pen'; if (!ok(e) || (e.button > 0 && e.button !== 5)) return;
-        if (pen) document.body.classList.add('haspen');
+        if (pen) { document.body.classList.add('haspen'); try { localStorage.setItem('arete-pen', '1'); } catch (_) { /* storage full */ } }
         e.stopPropagation(); fit();
         try { c.setPointerCapture(e.pointerId); } catch (_) { /* already lifted */ }
         if (hint) hint.hidden = true;
-        cur = [at(e)];
+        id = e.pointerId; cur = [at(e)];
         if (tool.rub || e.buttons === 32) { cur.rub = true; rub(cur[0]); } else { S.push(cur); tool.last.push(host); }
       };
       c.onpointermove = (e) => {
-        if (!cur) return;
+        if (!cur || e.pointerId !== id) return;
         e.stopPropagation(); const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
         (all.length ? all : [e]).forEach((v) => {
           const q = at(v); if (cur.rub) { rub(q); return; }
@@ -88,7 +92,7 @@
           q[2] = r1(l[2] * 0.6 + q[2] * 0.4, 100); cur.push(q); seg(cur, cur.length - 1);
         });
       };
-      c.onpointerup = c.onpointercancel = (e) => { if (!cur) return; e.stopPropagation(); if (!cur.rub && cur.length < 3) draw(); cur = null; save(book); };
+      c.onpointerup = c.onpointercancel = (e) => { if (!cur || e.pointerId !== id) return; e.stopPropagation(); if (!cur.rub && cur.length < 3) draw(); cur = null; save(book); };
       // Safari pans with the Pencil unless the touch is stopped here
       const stop = (e) => { if (pen || cur || [...e.changedTouches].some((q) => q.touchType === 'stylus') || (tool.finger && !opt.jot)) e.preventDefault(); };
       c.addEventListener('touchstart', stop, { passive: false }); c.addEventListener('touchmove', stop, { passive: false });
