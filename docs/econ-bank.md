@@ -238,6 +238,22 @@ gilt yield (about 5%), OBR debt interest, mortgage refinancing figures (Financia
 
 `core.svg_chart` now stands bars on zero, so negative values hang below it, and keeps low labels off the axis.
 
+### Fiscal policy (23 Dec 2026, 56 questions, 295 marks; B 33, A 13, A* 10)
+
+Spec 4.2.5.1. The February mock bank already has the UK public finances context and the essay on cyclical deficits and the
+fiscal rules, so the essays here are on a wealth tax, fiscal against monetary policy, and spending cuts against tax rises.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Taxes and government spending | Direct tax, transfers, capital spending, principles of taxation (2), purpose, UK spending figure, corporation tax on profits. A*: poverty trap, essay pair on principles and a wealth tax | 2025 P3 MCQ 06, 2023 P2 Q04, 2025 P2 Q10 |
+| Progressive, proportional and regressive taxes | Average rates (3), bands, VAT, fiscal drag, a package; real English income tax pair; flat tax 9-marker. A*: average rate over three real bands, tax system context | 2022 P3 MCQ 17, 2019 P2 Q05 to Q08 |
+| Budget balance and national debt | Stock and flow, debt from balances, debt ratio, recession, OBR, foreign debt, opportunity cost, surplus; UK finances pair; recession 9-marker. A*: largest deficit for a steady ratio, essay pair, borrow and build context | 2023 P3 MCQ 17 and 30, 2025 P2 Q09, Nov 2021 P2 Q01 to Q04, 2024 P2 Q14 |
+| Cyclical and structural deficits | Definition, split, stabilisers, booms, right policy, causes, measurement, figure. A*: adjustment needed, recovery pair | 2024 P2 Q14, 2019 P2 Q07 |
+| Effects of fiscal policy | AD left figure, stance, supply side, crowding out, multiplier, low earners, growth, Laffer; crowding in pair; railway 9-marker; essay pair. A*: equal rise in tax and spending | 2022 P3 MCQ 06, 2024 P2 Q07, 2023 P3 MCQ 10 |
+
+Facts to recheck: income tax bands (gov.uk, 2026–27; thresholds frozen until 2031), OBR October 2026 figures for receipts,
+spending, borrowing, debt and debt interest. `uk_tax()` in `t_fp.py` works out the tax from the bands.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
