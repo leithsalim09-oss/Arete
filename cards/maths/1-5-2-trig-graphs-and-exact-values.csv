@@ -1,0 +1,20 @@
+#separator:comma
+Front,Back,Type,Tags
+"sin, cos and tan of π/6","sin = 1/2
+cos = sqrt(3)/2
+tan = 1/sqrt(3)",Basic,maths formula feb-mock
+"sin, cos and tan of π/4","sin = sqrt(2)/2
+cos = sqrt(2)/2
+tan = 1",Basic,maths formula feb-mock
+"sin, cos and tan of π/3","sin = sqrt(3)/2
+cos = 1/2
+tan = sqrt(3)",Basic,maths formula feb-mock
+"sin, cos and tan of π/2","sin = 1
+cos = 0
+tan is undefined",Basic,maths formula feb-mock
+"sin, cos and tan of 0","sin = 0
+cos = 1
+tan = 0",Basic,maths formula feb-mock
+Period of sin x and cos x,2π,Basic,maths formula feb-mock
+Period of tan x,π,Basic,maths formula feb-mock
+Asymptotes of y = tan x,x = π/2 + nπ,Basic,maths formula feb-mock
