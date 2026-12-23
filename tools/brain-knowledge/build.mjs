@@ -112,6 +112,7 @@ const FILES = {
     [P + 'school-oct-2026.md', 'School Maths test October 2026', MATHS, 'Leith\'s school Year 2 test, October 2026.'],
     [P + 'school-nov-2026.md', 'School Maths test November 2026', MATHS, 'Leith\'s school Year 2 test, November 2026.'],
     ['docs/dec-assessment-2026.md', 'School Maths assessment 10 December 2026', MATHS, 'The 10 Dec 2026 school assessment: question shapes.'],
+    ['docs/maths-cards.md', 'Maths flashcards: formulas to memorise', MATHS, 'The 51 Maths formula decks (199 cards, 23 Dec 2026): what is carded, what the formulae booklet gives so is left out, and how to change a card.'],
   ],
   cs: [
     ['docs/cs-replication.md', 'Eduqas CS Component 1 replication guide', CS, 'Master guide for Component 1 (programming and system development). Read first.'],
