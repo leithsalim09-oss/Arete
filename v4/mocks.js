@@ -65,7 +65,7 @@
     const L = list(k), any = L.some((x) => x.pri), stats = L.some((x) => x.w);
     return `<ol>${l.map((x) => {
       const i = L.indexOf(x), g = A.topicGrade(x.id), sec = !any ? (i ? '' : 'Topics') : i === 0 && x.pri ? 'Priority' : !x.pri && (i === 0 || L[i - 1].pri) ? 'Also on the paper' : '';
-      return `${sec ? `<li class="sec">${sec}${i === 0 && stats ? '<b>Marks a paper</b>' : ''}</li>` : ''}<li class="ct${key(x) === picked ? ' on' : ''}${x.has ? '' : ' none'}" data-n="${esc(key(x))}"><button class="nm" data-act="v4row"${x.has ? '' : ' disabled'}>${V.rk(g ? g.g : '')}<span>${esc(x.n)}</span></button><i></i><em>${x.has ? (x.w ? Math.round(x.w * 10) / 10 : '') : 'No questions yet'}</em>${x.has ? `<div class="mk">${V.marksFor(k).map((m) => `<button data-act="v4sit" data-m="${m}" aria-label="${m} marks on ${esc(x.n)}">${m}</button>`).join('')}<small>marks</small></div>` : ''}</li>`;
+      return `${sec ? `<li class="sec">${sec}${i === 0 && stats ? '<b>Marks a paper</b>' : ''}</li>` : ''}<li class="ct${key(x) === picked ? ' on' : ''}${x.has ? '' : ' none'}" data-n="${esc(key(x))}"><button class="nm" data-act="v4row"${x.has ? '' : ' disabled'}>${V.rk(g ? g.g : '')}<span>${esc(x.n)}</span></button><i></i><em>${x.has ? (x.w ? Math.round(x.w * 10) / 10 : '') : 'No questions yet'}</em>${x.has ? `<div class="mk">${V.marksFor(k).map((m) => `<button data-act="v4sit" data-m="${m}"${V.mkHas(k, x.id, m) ? '' : ' disabled'} aria-label="${m === 'mcq' ? 'Multiple choice' : m + ' marks'} on ${esc(x.n)}">${V.mkLabel(m)}</button>`).join('')}<small>${k === 'econ' ? '' : 'marks'}</small></div>` : ''}</li>`;
     }).join('')}</ol>`;
   };
   const fill = () => {
@@ -152,7 +152,7 @@
     lift(k); history.pushState(null, '', '#/test?exam=' + encodeURIComponent(exam(k).id)); // so the browser's own Back shuts the book
   };
   A.acts.v4row = (el) => { picked = el.closest('.ct').dataset.n; $$('.ct').forEach((c) => c.classList.toggle('on', c.dataset.n === picked)); };
-  A.acts.v4sit = (el) => { const [id, sub] = el.closest('.ct').dataset.n.split('|'); V.drill(open, id, +el.dataset.m, V.rank(), sub); };
+  A.acts.v4sit = (el) => { const [id, sub] = el.closest('.ct').dataset.n.split('|'); V.drill(open, id, el.dataset.m === 'mcq' ? 'mcq' : +el.dataset.m, V.rank(), sub); };
   A.acts.v4mock = (el) => { V.rank(); if (!A.paperInProgress() || confirm('A paper is already running. Throw it away and start this one?')) A.acts.tMock2(el); };
   A.acts.v4turn = (el) => { if (!$('.lf')) flip(+el.dataset.d); };
   document.addEventListener('click', (e) => {
