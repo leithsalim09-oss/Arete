@@ -418,8 +418,11 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Income and wealth distribution | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 <!-- ranks -->
 
+Every spec point in docs/econ-spec.md has at least one question. Five have multiple choice only and no written question yet: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
+
 ## Review log
 
+- **23 Dec 2026, difficulty pass (all 19 topics):** 230 written questions added at B, A and A\*, each with its own rating. The evidence for every A\* was checked a second time against the examiner reports after the third review below. Not yet read by anyone else: the extracts and mark schemes.
 - **23 Dec 2026, third review (the other 17 topics, and the contexts of Elasticity and Production):** every question read
   with its key, scheme and figure; no wrong key found.
   - *Ranks:* 12 contexts and essay pairs went from A* to A (1880), because their only evidence was that the angle was
