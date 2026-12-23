@@ -1,0 +1,49 @@
+"""Builds the built-in Economics question pack packs-econ.js: python3 tools/econbank/gen.py (from the repo root).
+Standard library only, deterministic: the same code always gives the same questions and ids.
+How the questions are made and checked: docs/econ-bank.md."""
+import re, json, os, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from core import Bank, text_key, marks
+import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, ranks
+
+MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar]
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+OUT = os.path.join(ROOT, 'packs-econ.js')
+
+def old_ids(path):
+    if not os.path.exists(path): return {}
+    s = open(path).read()
+    return {text_key(it): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
+
+def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
+
+def main():
+    B = Bank()
+    for m in MODULES: m.register(B)
+    B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
+    ranks.apply(B.items)   # every question's rating and sub-topic, judged one by one (ranks.py)
+    for it in B.items:   # a question that says Figure always has a real chart
+        text = ' '.join([it['q']] + [p['q'] for p in it.get('parts', [])])
+        assert ('Figure' not in text) or it.get('diagram'), it['q'][:80]
+    TROW = re.compile(r'^[^|\n]{1,14} \| .*\|')   # diagrams.js and exam-math.js draw a table only from rows like this
+    for it in B.items:
+        for text in [it['q']] + [p['q'] for p in it.get('parts', [])]:
+            for line in text.split('\n'):
+                assert ' | ' not in line or TROW.match(line.strip()), ('row would not render as a table', line)
+    keys = collections.Counter((it['topic'], 'ABCD'[it['answer']]) for it in B.items if it['type'] == 'mcq')
+    old = old_ids(OUT)
+    for it in B.items: it['id'] = old.get(text_key(it), it['id'])
+    assert len({it['id'] for it in B.items}) == len(B.items)
+    total, kinds = collections.Counter(), collections.Counter()
+    for it in B.items:
+        total[it['topic']] += 1
+        kinds[(it['type'] if it['type'] == 'mcq' else it.get('detail', 'exam'), rank(it['difficulty']))] += 1
+    body = json.dumps(B.items, separators=(',', ':'), ensure_ascii=False)
+    with open(OUT, 'w') as f:
+        f.write('/* Built-in Economics question pack "econ": %d AQA-style questions made by tools/econbank/gen.py. Do not edit by hand. */\n' % len(B.items))
+        f.write('(function () { const A = window.A; A.SEEDS = A.SEEDS || {}; A.SEEDS.packs = A.SEEDS.packs || {}; A.SEEDS.packs["econ"] = %s; })();\n' % body)
+    for k in sorted(total): print('%4d  %s   keys %s' % (total[k], k, ' '.join('%s%d' % (l, keys[(k, l)]) for l in 'ABCD')))
+    for k in sorted(kinds): print('      %-34s %-3s %d' % (k[0], k[1], kinds[k]))
+    print('total', len(B.items), 'marks', sum(it.get('marks') or sum(marks(p['scheme']) for p in it['parts']) if it.get('parts') else it.get('marks') or marks(it['scheme']) for it in B.items))
+
+if __name__ == '__main__': main()
