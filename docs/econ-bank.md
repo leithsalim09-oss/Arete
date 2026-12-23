@@ -412,6 +412,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 | Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 | Economic methodology and the economic problem | 3, 2, 2 | 4, 2, 3 | 2, 3, 4 |
+| Individual economic decision making | 2, 2, 2 | 5, 2, 2 | 2, 3, 5 |
 <!-- ranks -->
 
 ## Review log
