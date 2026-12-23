@@ -1,11 +1,12 @@
 # Replicating AQA A level Economics (7136) questions 1:1
 
 This is the master guide for writing Areté Economics questions that are indistinguishable from real AQA questions. It
-is built from every Economics paper and mark scheme Leith has sent (16 papers, 13 mark schemes, list in
-`docs/sources.md`). The evidence, question by question with mark scheme answers, is in `docs/papers/econ/`.
+is built from every Economics paper and mark scheme Leith has sent (17 question papers, 15 mark schemes, the 4 Paper 3
+Inserts and the AQA 7136 specification; list in `docs/sources.md`). The evidence, question by question with mark scheme answers, is in `docs/papers/econ/`.
 
-**Every Economics question-writing session reads, in order:** this file, then the `docs/papers/econ/` files for the
-paper and topics it is writing for. Each question names the real question it twins in `source` (for example
+**Every Economics question-writing session reads, in order:** this file, then `docs/econ-spec.md` (the whole spec
+mapped to Areté topics, what is never required, and the spec points no real paper has tested yet), then the
+`docs/papers/econ/` files for the paper and topics it is writing for. Each question names the real question it twins in `source` (for example
 `"source":"AQA 2023 P1 Q07"`) and must pass the checklist in section 10.
 
 **Examiner reports (15 Dec 2026):** what real candidates got wrong and what the top levels did, from 14 AQA
@@ -81,6 +82,25 @@ A scenario ("You are an economist working for an organisation that ... You have 
 this investigation, you are to provide answers to three questions."), Extracts A to C (data and text) for Q31 and Q32,
 and a news report Extract D (E in Nov 2021) for Q33.
 
+**The Insert** (all four held: Nov 2021, 2022, 2023, 2025) is a separate booklet: a cover with the investigation title,
+"Questions 31 to 33" and a bullet list of every extract title, a blank page, then the extracts, "END OF EXTRACTS".
+Text extracts have line numbers on the right (1, then every 5th line) and end "Source: News reports, [month] [year
+before the exam]". The pattern in all four:
+
+- **Extract A:** 7 to 16 lines of text setting the scene (size of the industry or country, structure, recent trend),
+  sometimes with a small table.
+- **Extract B (the Q31 data):** mostly data: two to five figures (tables far more than charts; 2022 had two bar charts
+  and a table), often with a 3 to 5-line text intro. Each figure has a numbered title with units and years, a "Source:"
+  line (ONS, World Bank, UNDP, SMMT, BEIS, Statista, a data site "accessed [month year]") and notes defining units or
+  odd values. Data compares 3 or more countries or firms, or runs 4 to 9 years. In Nov 2021 the data extract was C.
+- **Extract C (supports Q32):** about 18 to 26 lines of text (standard print) giving the causes or mechanism Q32 asks to explain (tea price
+  elasticities and shocks; aircraft demand drivers; trade factors for cars).
+- **Extract D, the "news report" for Q33:** about 17 to 25 lines in standard print (2025's gigafactory extract is the longest), built two-sided (the case for the policy, then its costs
+  or risks), often ending on a question or an unresolved debate.
+
+The Q32 extract nearly lists the scheme's relevant issues (Nov 2021 Extract D lines up with the Q32 scheme point by
+point), so a twin's Extract C must contain every mechanism its scheme rewards.
+
 | Q | Marks | Stem template | Mark scheme |
 | --- | --- | --- | --- |
 | 31 | 10 | "To what extent, if at all, do the data suggest that ...? You must use the data in Extract B to support your assessment." | 3 levels: 1–3, 4–7, 8–10. Level 3 needs at least three well-developed issues, effective data use, some limits of the data and a supported final judgement |
@@ -102,14 +122,17 @@ judgements). How they fall by question type, as the grids show:
 - At least a fifth of the marks across the A level test quantitative skills (the 2-markers, MCQ calculations, data use
   in the 4, 10 and 25-markers).
 
-The specification's exact AO percentages are not in the files Leith sent; ask for the AQA 7136 specification if a
-session needs them.
+The specification's weightings (A level, approximate % of the whole qualification): AO1 20–23, AO2 26–29, AO3 26–29,
+AO4 22–25. Per paper, Papers 1 and 2 are AO1 5–8, AO2 7–10, AO3 9–11, AO4 7–10; Paper 3 is AO1 7–10, AO2 9–12, AO3
+6–9, AO4 5–8. Quantitative skills are at least 20% of A level marks. Details and the full content map:
+`docs/econ-spec.md`.
 
 ## 4. How the mark schemes work
 
 Every mark scheme uses the same grids; only the "Relevant issues" or "Areas for discussion" list changes.
 
-**2-mark calculations.** 2 for the right answer to the asked accuracy with the right units. 1 for: right answer, wrong
+**2-mark calculations.** 2 for the right answer to the asked accuracy with the right units (Nov 2021 P1: the $ or £
+sign is required for 2). 1 for: right answer, wrong
 rounding; right answer, wrong units (an index written as %, a % difference written without "percentage points" or
 %); right method, wrong answer. Tolerances are given for chart readings (±2 pp, ±50 GWh, ±100 000). When a percentage
 change and a percentage-point difference could both be meant, the scheme allows both.
@@ -125,13 +148,17 @@ change and a percentage-point difference could both be meant, the scheme allows 
 
 The "Relevant issues" list always starts with the meaning of the key term, then 4 to 8 data points quoted with both
 endpoints and a change ("from 31% to 27%", "+76.3%"), comparisons across countries or groups, and one line on why the
-data shows the claim. Good answers use two or three pieces of data, compare, and link to theory.
+data shows the claim. Good answers use two or three pieces of data, compare, and link to theory. The list may read
+the data both ways (Nov 2021 P1 Q06: larger negative gaps **and** smaller positive gaps for older workers both show
+the claim).
 
 **9-mark.** Level 3 (7–9): well organised, develops one or more key issues, sound knowledge, good application or data
 use, clear chain of reasoning, a relevant diagram, accurate and used at the top of the level. Level 2 (4–6):
 reasonable, may be confused in places, may include a diagram. Level 1 (1–3): brief, very limited application, diagram
 unused or inaccurate. The scheme names a **"Suggested diagram"** and says other diagrams consistent with the
-explanation are credited. P2 2022 Q03 warns that an AD shift alone does not explain why FDI raises exports.
+explanation are credited. P2 2022 Q03 warns that an AD shift alone does not explain why FDI raises exports. Nov 2021 P1 Q07 expects a labour
+**demand** diagram (lower perceived MRP of workers with foreign qualifications) and credits a supply-shift diagram only
+if the answer explains why supply differs.
 
 **15-mark.** Level 3 (11–15): well organised, develops a **selection** of key issues, sound knowledge with few errors,
 good application, well-focused analysis. Level 2 (6–10): relevant but some weaknesses, analysis not fully developed.
@@ -187,7 +214,7 @@ judgement. The scheme states the conclusion good answers are "likely" to reach, 
 | Supply-side policies | 4 papers: interventionist vs free market, productivity, inflation |
 | Aggregate demand (multiplier, accelerator, consumption, saving) | 4 papers |
 
-### Paper 3 (MCQ topics over 3 keyed papers)
+### Paper 3 (MCQ topics over 4 keyed papers: Nov 2021, 2022, 2023, 2025)
 
 Every paper has: an elasticity calculation, a PPF or opportunity cost item, a behavioural item (nudge, bias, default
 or mandated choice), a perfect competition / monopoly diagram item, a labour market item, an index-number or real-GDP
@@ -247,6 +274,11 @@ supply diagram, and an output gap or economic cycle item.
 - **MCQ:** one correct option and three distractors built from wrong methods or neighbouring concepts (section 6).
 - Diagrams: only Economics can carry a drawn diagram in Areté (see `docs/chatgpt-readme.md`).
 - `source`: name the twin, for example `"AQA 2022 P2 Q03"` or `"AQA 2025 P3 MCQ 30"`.
+- **Whole-spec coverage** (Leith, 22 Dec 2026: cover the whole spec in true exam-board style, not a twin of every past
+  question): `docs/econ-spec.md` section 4 lists the spec points no real paper has tested. For those, write in the
+  shape of a real question on a neighbouring point and say so in `source`, for example
+  `"AQA style, spec 4.1.4.2, shape of 2023 P1 Q09"`. Never set what the spec says is not required (Gini
+  calculation, multiplier from withdrawals, credit multiplier, accelerator or ratio calculations).
 - Leith said to hold off writing new questions for now (14 Dec 2026): this guide is ready for when he says go.
 - 15 Dec 2026: Leith asked for a small sample for the February 2027 mock, to be checked by ChatGPT before the rest is
   written: `docs/econ-mock-sample.md` (readable) and `docs/econ-mock-sample.json` (the exact items sent through the
@@ -276,6 +308,8 @@ supply diagram, and an output gap or economic cycle item.
 
 ## 11. Gaps (ask Leith)
 
-See `docs/sources.md`. Missing: question papers for 2022 P1 and 2019 P2; mark schemes for 2019 P1, Nov 2021 P1,
-2024 P2 and Nov 2021 P3; every Paper 3 Insert (Section B extracts) for Nov 2021, 2022, 2023 and 2025; the AQA 7136
-specification (for AO weightings and the full content list).
+See `docs/sources.md`. Still missing (23 Dec 2026): the June 2019 Paper 2 question paper; mark schemes for June 2019
+Paper 1 and June 2024 Paper 2; the standard-print June 2025 Paper 3 Insert (we hold only the large-print one, whose
+line numbers differ); the June 2023 Insert's Figure 6 (removed for copyright). Everything else now held: all four
+Paper 3 Inserts, the June 2022 Paper 1 question paper, the November 2021 Paper 1 and Paper 3 mark schemes and the
+specification (`docs/econ-spec.md`).

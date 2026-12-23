@@ -46,7 +46,9 @@ These belong to Leith's main Areté project, which writes them as built-in packs
 - **Maths Statistics (2.x) and Mechanics (3.x).** Only the older generated packs exist here (mostly below B, not
   1:1 Edexcel). Write 1:1 Edexcel Paper 2 twins at B, A and A*, from the Paper 2 notes in the Brain.
 - **Economics, every topic.** Only the February mock options and a few questions exist (see bank_summary). Twin the
-  AQA papers to the standard in [[Economics mock sample: the minimum standard]].
+  AQA papers to the standard in [[Economics mock sample: the minimum standard]], and use
+  [[AQA Economics specification mapped to Areté topics]] to cover every spec point (its section 4 lists the points no
+  real paper has tested yet).
 
 Leith can change any of this. Follow his word over this note, and post his change as a dated note so the other
 Claudes see it.

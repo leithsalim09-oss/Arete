@@ -2,7 +2,7 @@
 
 Every resource Leith sends is broken down into Areté knowledge the day it arrives, and added to this list. A
 question-writing session reads `docs/edexcel-replication.md` and the `docs/papers/` files for its topics first. Last
-checked 22 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
+checked 23 December 2026. Original files are in project files `resources/maths/`, `resources/econ/` and
 `resources/cs/`.
 
 ## Broken down
@@ -35,6 +35,8 @@ checked 22 December 2026. Original files are in project files `resources/maths/`
 | AQA Economics Paper 1 (7136/1): June 2018 QP + MS, June 2019 QP, Nov 2021 QP, June 2022 MS, June 2023 QP + MS, June 2024 QP + MS | 14 Dec 2026 | `docs/papers/econ/p1-2018.md`, `p1-2019.md`, `p1-2021-nov.md`, `p1-2022.md`, `p1-2023.md`, `p1-2024.md` |
 | AQA Economics Paper 2 (7136/2): June 2019 MS, Nov 2021 QP + MS, June 2022 QP + MS, June 2023 QP + MS, June 2024 QP, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p2-2019.md`, `p2-2021-nov.md`, `p2-2022.md`, `p2-2023.md`, `p2-2024.md`, `p2-2025.md` |
 | AQA Economics Paper 3 (7136/3): Nov 2021 QP, June 2022 QP + MS, June 2023 QP + MS, June 2025 QP + MS | 14 Dec 2026 | `docs/papers/econ/p3-2021-nov.md`, `p3-2022.md`, `p3-2023.md`, `p3-2025.md` |
+| AQA Economics, sent 23 Dec 2026: Nov 2021 Paper 1 MS, Nov 2021 Paper 3 MS, June 2022 Paper 1 QP; Paper 3 Inserts for Nov 2021, June 2022, June 2023 (copyright-reduced, Figure 6 removed) and June 2025 (modified large-print version) | 23 Dec 2026 | `docs/papers/econ/p1-2021-nov.md`, `p3-2021-nov.md`, `p1-2022.md`, `p3-2022.md`, `p3-2023.md`, `p3-2025.md`; Insert pattern in `docs/econ-replication.md` section 2 |
+| AQA AS and A-level Economics specification 7135/7136, version 1.3 (29 June 2022) | 23 Dec 2026 | `docs/econ-spec.md` (every spec point mapped to Areté topics and real questions, AO weightings, untested points) |
 | AQA Economics examiner reports (Reports on the Examination): Papers 1, 2, 3 for Nov 2020, June 2022, 2023, 2025; Papers 1, 2 for June 2024 (14 reports) | 15 Dec 2026 | `docs/econ-examiner-reports.md` (master), `docs/papers/econ/report-p1-2020-nov.md` to `report-p3-2025.md` |
 | Leith's question-writing tips (his ChatGPT chat) | 9 Dec 2026 | Project memory, `docs/edexcel-replication.md` |
 | Edexcel June 2018 Paper 2 (question paper) | 17 Dec 2026 | `docs/papers/2018-p2.md` |
@@ -55,8 +57,9 @@ checked 22 December 2026. Original files are in project files `resources/maths/`
 All eight Comp Sci Component 1 papers together: `docs/cs-replication.md` (master guide). All five Component 2
 papers: `docs/cs-c2-replication.md`.
 
-All sixteen AQA Economics papers and thirteen mark schemes together: `docs/econ-replication.md` (master guide:
-formats, command words, level grids, topic frequency, MCQ archetypes, checklist). The fourteen examiner reports
+All seventeen AQA Economics question papers, fifteen mark schemes and four Paper 3 Inserts together:
+`docs/econ-replication.md` (master guide: formats, command words, level grids, topic frequency, MCQ archetypes,
+Insert pattern, checklist). The specification mapped to Areté topics: `docs/econ-spec.md`. The fourteen examiner reports
 together: `docs/econ-examiner-reports.md` (how to teach from them, misconceptions by topic, what each question type
 rewards, traps for papers).
 
@@ -84,11 +87,11 @@ Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every reso
 - Leith's marked school scripts (to see where he loses marks).
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
 - Any Paper 3 (Statistics and Mechanics).
-- Economics (AQA): question paper for June 2022 Paper 1 and June 2019 Paper 2 (only their mark schemes came); mark
-  schemes for June 2019 Paper 1, Nov 2021 Paper 1, June 2024 Paper 2 and Nov 2021 Paper 3; the Paper 3 Inserts
-  (Section B extracts) for Nov 2021, 2022, 2023 and 2025; the AQA 7136 specification. Examiner reports not sent: June 2024 Paper 3
-  and any 2018, 2019 or Nov 2021 report. Papers known only from their reports: Nov 2020 Papers 1 to 3, June 2025
-  Paper 1 (not needed for teaching).
+- Economics (AQA): question paper for June 2019 Paper 2 (only its scheme came); mark schemes for June 2019 Paper 1
+  and June 2024 Paper 2; the standard-print June 2025 Paper 3 Insert (only the large-print version came, its line
+  numbers differ); an uncut June 2023 Insert (Figure 6, the tea price chart, is removed in the copy sent). Examiner
+  reports not sent: June 2024 Paper 3 and any 2018, 2019 or Nov 2021 report. Papers known only from their reports:
+  Nov 2020 Papers 1 to 3, June 2025 Paper 1 (not needed for teaching).
 - Computer Science: June 2026 question papers and schemes for both components (only the examiner report, which
   lists the questions), per-paper grade boundaries, Component 1 mark schemes for June 2018,
   June 2019, Oct 2020 and June 2022, examiner reports for Autumn 2021 and June 2025. Drive has a CS P Cubed Paper 1
