@@ -45,13 +45,19 @@
   A.acts.v4rank = (el) => { try { localStorage.setItem('arete.testRank', el.dataset.g4); } catch (e) { /* blocked */ } V.$$('[data-g4]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g4 === el.dataset.g4)); };
   A.acts.v4drill = (el) => V.drill(A.topic(el.dataset.t).subject.id, el.dataset.t, mval(el.dataset.m), V.rank());
 
+  // harder than A*, on a page of its own that saves nothing (docs/maths-stretch.md)
+  const stretchLink = (id) => {
+    const at = A.topic(id), code = at && at.subject.id === 'maths' ? (/^[\d.]+(?= )/.exec(at.topic.name) || [''])[0] : '', n = (window.ARETE_STRETCH_TOPICS || {})[code];
+    return n ? `<a href="stretch.html?from=${encodeURIComponent(id)}&name=${encodeURIComponent(V.bare(at.topic.name))}#${code}">Stretch</a>` : '';
+  };
+
   /* ---------- the page ---------- */
   let sid = 'maths', chosen = '';
   const card = () => {
     const l = topicsOf(sid), t = l.find((x) => x.id === chosen), g = t.g, qs = A.paperPool({ subjectId: sid, topicIds: [t.id] }), has = qs.reduce((a, q) => a + A.qMarks(q), 0), st = A.tstate(t.id), cards = A.fc.topicCards(t.id).length;
     const say = [t.say ? 'Worth ' + t.say.replace(/^under 1 mark/, 'under a mark').replace(/, \d+ of \d+ papers$/, '') + '.' : '', g ? (g.next ? `${V.plural(Math.max(1, Math.round(A.GRADE_FLOOR[g.next] - g.r)), 'point')} to ${g.next}.` : 'Top grade.') : 'No grade yet.', st.last ? 'Practised ' + A.ago(st.last) + '.' : ''].filter(Boolean).join(' ');
     return `<div class="tnow">${V.rk(g ? g.g : '')}<h2>${esc(t.n)}</h2><p>${esc(say)}</p>${has ? `${V.gseg()}<div class="mks">${V.marksFor(sid).map((m) => `<button data-act="v4drill" data-t="${esc(t.id)}" data-m="${m}"${V.mkHas(sid, t.id, m) ? '' : ' disabled'}>${V.mkLabel(m)}<small>${m === 'mcq' ? V.MCQ_SET + ' questions' : 'marks'}</small></button>`).join('')}</div>` : '<p>No paper questions on this yet.</p>'}
-      <p class="tl4">${A.state.questions.some((q) => q.topicId === t.id) ? `<button data-act="qtStart" data-t="${esc(t.id)}" data-z="standard">Qualify</button>` : ''}${cards ? `<a href="#/cards/topic?id=${encodeURIComponent(t.id)}">${V.plural(cards, 'card')}</a>` : ''}<a href="#/book?topic=${encodeURIComponent(t.id)}">Topic page</a></p></div>
+      <p class="tl4">${A.state.questions.some((q) => q.topicId === t.id) ? `<button data-act="qtStart" data-t="${esc(t.id)}" data-z="standard">Qualify</button>` : ''}${cards ? `<a href="#/cards/topic?id=${encodeURIComponent(t.id)}">${V.plural(cards, 'card')}</a>` : ''}<a href="#/book?topic=${encodeURIComponent(t.id)}">Topic page</a>${stretchLink(t.id)}</p></div>
       <div class="tbest"><h3>Biggest gaps</h3>${gaps(l).slice(0, 4).map((b) => `<button data-act="v4spoke" data-id="${esc(b.id)}">${V.rk(b.g ? b.g.g : '')}${esc(b.n)}</button>`).join('')}</div>`;
   };
   const choose = (id, focus) => {

@@ -10,12 +10,12 @@ const server = http.createServer((req, res) => {
 });
 global.window = {}; require('../../maths-stretch.js');
 const all = window.ARETE_STRETCH.topics.flatMap((t) => t.questions);
-const texts = all.flatMap((q) => [q.q, ...q.parts.map((p) => p.q)]).filter((s) => s.length > 40).map((s) => s.slice(-60));
+const texts = all.flatMap((q) => [q.q.replace(/^In this question you must[^]*?not acceptable\.\n*/, ''), ...q.parts.map((p) => p.q)]).filter((s) => s.length > 90);
 
 (async () => {
   assert.equal(new Set(all.map((q) => q.id)).size, all.length, 'ids are unique');
   all.forEach((q) => assert.equal(q.marks, q.parts.reduce((n, p) => n + p.scheme.filter((r) => r[0]).length, 0), q.title + ': marks add up'));
-  for (const f of ['index.html', 'sw.js']) assert.ok(!fs.readFileSync(path.join(root, f), 'utf8').includes('maths-stretch.js'), f + ' does not load the set');
+  assert.ok(!fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('maths-stretch.js'), 'the app does not load the set');
   await new Promise((ok) => server.listen(0, ok));
   const url = `http://localhost:${server.address().port}/`, browser = await chromium.launch();
   try {
@@ -31,6 +31,11 @@ const texts = all.flatMap((q) => [q.q, ...q.parts.map((p) => p.q)]).filter((s) =
     assert.equal(app.loaded, false, 'the app never loads the set');
     assert.ok(app.set > 50, 'papers were really made');
     for (const k of ['bank', 'seeds', 'pool', 'quali', 'papers']) assert.deepEqual(app[k], [], k);
+    // the way in: the Stretch link on a topic opens that topic's questions, and Back returns to the topic
+    const id = await page.evaluate(() => A.subject('maths').topics.find((t) => t.name.startsWith('1.8.4 ')).id);
+    await page.goto(url + 'index.html#/wheel?t=' + id); await page.click('#tsel a:has-text("Stretch")'); await page.waitForSelector('article');
+    assert.equal(await page.locator('article').count(), all.filter((q) => q.topics.includes('1.8.4')).length);
+    await page.click('#back'); await page.waitForSelector('#tsel h2'); assert.ok(page.url().endsWith('#/wheel?t=' + id));
     // the stretch page: every topic opened, every scheme opened, nothing saved
     const saved = () => page.evaluate(async () => JSON.stringify([Object.entries(localStorage).sort(), indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name + d.version).sort() : []]));
     await page.goto(url + 'stretch.html'); const before = await saved(); let shown = 0;

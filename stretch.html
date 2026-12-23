@@ -13,12 +13,13 @@
   body { margin: 0; background: #10181c; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
   main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
   h1 { font-size: 26px; margin: 0 0 4px; }
+  .back { display: inline-block; margin-bottom: 14px; color: var(--text); padding: 6px 0; }
   .lead { color: var(--soft); margin: 0 0 18px; }
   nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   nav a { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
   nav a[aria-current] { background: var(--text); color: #10181c; }
   button { font: inherit; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-  nav a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
   .ms { margin: 1em 0 0 -2.3em; border-bottom: 1px solid #bbb; padding-bottom: .8em; }
   .ms summary { cursor: pointer; font: 600 14px/1.6 system-ui, sans-serif; padding: 4px 0; }
   .ms h3 { font: 700 1em var(--edx-serif); margin: 1em 0 .2em; }
@@ -29,11 +30,12 @@
   .ed-question .ppr-part b.ed-vec { font-family: inherit; font-weight: 700; color: inherit; }
   .ppr-qt:empty { display: none; } .ppr-qt:empty + .ppr-part { margin-top: 0; }
   @media (max-width: 600px) { .ms { margin-left: -1.9em; } }
-  @media print { main { max-width: none; padding: 0; } .ms:not([open]) { display: none; } }
+  @media print { .back, h1, .lead, nav { display: none; } main { max-width: none; padding: 0; } .ms:not([open]) { display: none; } }
 </style>
 </head>
 <body>
 <main>
+  <a class="back" id="back" href="index.html#/wheel?s=maths">Back to Topics</a>
   <h1>Maths stretch set</h1>
   <p class="lead">Pure questions harder than a normal A*, on the 9MA0 specification. Nothing here counts towards ratings or papers.</p>
   <nav id="topics" aria-label="Topics"></nav>
@@ -59,11 +61,15 @@
       <div class="ed-total">(Total for Question ${n} is ${q.marks} marks)</div>
       <details class="ms"><summary>Mark scheme</summary>${scheme(q)}<div class="why ed-text">${row(q.why, q.bold)}</div></details>
     </article>`;
+  const query = new URLSearchParams(location.search), from = query.get('from');
   function draw() {
-    const t = T.find((x) => '#' + x.key === location.hash) || T[0];
+    // #1.8.4 is one Areté topic: the questions that use it, those mainly about it first. #integration is a whole section.
+    const code = (/^#(\d[\d.]*)$/.exec(location.hash) || [])[1], uses = code ? T.flatMap((x) => x.questions).filter((q) => q.topics.includes(code)) : [];
+    const t = uses.length ? { name: query.get('name') || 'Questions using ' + code, onMock: true, questions: uses.filter((q) => q.topics[0] === code).concat(uses.filter((q) => q.topics[0] !== code)) }
+      : T.find((x) => '#' + x.key === location.hash) || T[0];
     document.getElementById('topics').innerHTML = T.map((x) => `<a href="#${x.key}"${x === t ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('');
     const total = t.questions.reduce((s, q) => s + q.marks, 0);
-    document.getElementById('sheet').innerHTML = `<div class="ed-wrap"><div class="ed-tools"><span><b>${esc(t.name)}</b> · ${t.questions.length} questions · ${total} marks${t.onMock ? '' : ' · not on the February mock'}</span>
+    document.getElementById('sheet').innerHTML = `<div class="ed-wrap"><div class="ed-tools"><span><b>${esc(t.name)}</b> · ${t.questions.length} question${t.questions.length === 1 ? '' : 's'} · ${total} marks${t.onMock ? '' : ' · not on the February mock'}</span>
       <span class="ed-btns"><button id="all">Open all mark schemes</button><button id="print">Print</button></span></div>
       <section class="ppr ed-sheet">${t.questions.map((q, i) => question(q, i + 1)).join('')}</section></div>`;
     document.getElementById('print').onclick = () => window.print();
@@ -73,6 +79,7 @@
       e.target.textContent = open ? 'Close all mark schemes' : 'Open all mark schemes';
     };
   }
+  if (from) document.getElementById('back').href = 'index.html#/wheel?t=' + encodeURIComponent(from);
   window.addEventListener('hashchange', () => { draw(); window.scrollTo(0, 0); });
   draw();
 })();

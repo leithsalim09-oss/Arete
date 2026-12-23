@@ -1,4 +1,4 @@
-"""Rebuild maths-stretch.js, the Maths stretch set. Run from the repo root: python3 tools/stretch/build.py
+"""Rebuild maths-stretch.js, the Maths stretch set, and stretch-topics.js, how many questions each Arete topic has in it. Run from the repo root: python3 tools/stretch/build.py
 Needs mpmath. Every question's second solve runs first, and one that disagrees with its mark scheme stops the build."""
 import importlib, json, os, re, sys
 
@@ -25,4 +25,11 @@ with open(out, 'w', encoding='utf-8') as f:
     f.write('/* Maths stretch set: harder than A*. Made by tools/stretch/build.py, do not edit by hand. Read only by stretch.html.\n'
             '   Never load this in index.html or add it to A.SEEDS: these questions must not reach ratings or papers (docs/maths-stretch.md). */\n'
             'window.ARETE_STRETCH = ' + json.dumps({'topics': topics}, ensure_ascii=False, indent=1) + ';\n')
+count = {}
+for t in topics:
+    for q in t['questions']:
+        for code in q['topics']: count[code] = count.get(code, 0) + 1
+with open(os.path.join(HERE, '..', '..', 'stretch-topics.js'), 'w', encoding='utf-8') as f:
+    f.write('/* How many Maths stretch questions use each topic. Made by tools/stretch/build.py. Numbers only: the app uses it to show a link. */\n'
+            'window.ARETE_STRETCH_TOPICS = ' + json.dumps(dict(sorted(count.items(), key=lambda kv: [int(n) for n in kv[0].split('.')]))) + ';\n')
 print(sum(len(t['questions']) for t in topics), 'questions written')

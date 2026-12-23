@@ -7,14 +7,16 @@ Pure questions **harder than a normal Edexcel A\***, using only what is on the 9
 
 - `maths-stretch.js`: the questions and mark schemes. The one file, made by the build below.
 - `stretch.html`: the page that shows them on the exam sheet, one topic at a time, with a mark scheme under each question
-  and a Print button. On the live site it is `/stretch.html`. Nothing in the app links to it.
+  and a Print button. In the app, a Maths topic on the Topics wheel has a **Stretch** link when any question uses that topic. It
+  opens `stretch.html#1.8.4`: the questions that use the topic, those mainly about it first.
+- `stretch-topics.js`: how many questions use each topic, numbers only, so the wheel knows where to show the link.
 - `tools/stretch/`: one module per topic, `lib.py` (the format and the checks) and `build.py`.
 
 ## Why it cannot touch ratings or papers
 
 Papers, Qualifying, the bank and topic grades only see questions in `A.SEEDS.packs` or saved in the app's state
 (`store.js`). `maths-stretch.js` sets `window.ARETE_STRETCH` instead, `index.html` does not load it, and `stretch.html` loads
-no state, so it has nothing to save. Keep it that way: never add this file to `index.html`, `sw.js` or `A.SEEDS`, and never
+no state, so it has nothing to save. Keep it that way: never add `maths-stretch.js` to `index.html` or `A.SEEDS` (`sw.js` only keeps a copy for offline), and never
 use these questions to calibrate difficulty.
 
 ## The level
