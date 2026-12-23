@@ -87,3 +87,18 @@ upgrade in store.js (`resetRatings1`, flag `ratingsReset1`) moves `state.ratings
 promotion history) to `state.ratingsBackup = { at, ratings }` and starts every topic unrated. Not touched: cards (a topic's
 deck can still give it a grade), questions, papers, qualifying results, championship points. To restore, copy
 `ratingsBackup.ratings` back to `ratings`.
+
+### Economics practice by kind of question (23 Dec 2026)
+
+Leith: "change it so its mcq 9 15 25". For Economics the topic buttons (Mocks book and the topic wheel) are kinds of
+question, not paper lengths: **MCQ** gives a set of about 10 multiple choice questions, **9**, **15** and **25** each give
+exactly one question of that size (`V.marksFor`, `V.drill` in v4, `kind` in `A.paperPool`). A kind with nothing in the bank
+for that topic is shown but cannot be pressed. Before this a 15 could open a 40-mark context, because a short paper took the
+shortest question left.
+
+The 9, 15 and 25-mark parts of longer Economics questions (40-mark contexts and essay pairs) are also questions in their own
+right, with the same extracts: store.js `partQuestions` builds them on every load (pack `econ-parts`, id
+`pk_part_<question>_<part>`, `partOf`). Only a kind drill uses them. Qualifying, mixed papers, mocks and sub-topic stats never
+see them, and only their progress is saved. A part takes its whole question's rating. The difficulty buttons pick by rating:
+MCQs run from B to A*, but almost every written Economics question is rated A today, so C, B and S written questions are
+the nearest the bank has until more are written. An S drill of one kind is a single question.
