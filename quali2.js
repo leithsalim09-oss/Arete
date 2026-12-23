@@ -151,7 +151,9 @@
   const qLabel = (q) => { const t = A.topic(q.topicId); return `${esc(t ? t.topic.name : '')}${q.subtopic ? '. ' + esc(q.subtopic) : ''}${q.detail ? ' (' + esc(q.detail) + ')' : ''}. ${A.styleOf(q) === 'exam' ? 'Exam style' : 'Skill'}`; };
   // the question itself, shared with ranked.js: laid out exactly like a Topic paper question (A.paperQ in papers.js)
   A.qBody = (q, n) => `<div class="qhead"><span class="mono">${qLabel(q)}</span></div><div class="ppr ppr-solo">${A.paperQ(q, n || 1)}</div>`;
-  A.qSchemeRows = (q, ticks, live, attrs) => A.qRows(q).map((r, i) => {
+  // fix (optional, Economics papers: aqa-sheet.js schemeFix) shows part labels and extract names as the paper numbers them
+  A.qSchemeRows = (q, ticks, live, attrs, fix) => A.qRows(q).map((r, i) => {
+    if (fix) r = [r[0], fix.text(r[1]), r[2] ? fix.label(r[2]) : ''];
     const m = rowMarks(r), on = !!ticks[i];
     return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(/^ALT\s+\d+$/i.test(r[0]) ? r[0].replace(/^ALT\s+/i, '') : r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</div>`;
   }).join('');

@@ -5,6 +5,9 @@ Built-in pack `packs-econ.js`, made by `python3 tools/econbank/gen.py` (standard
 One topic per pull request. Like every pack, these questions are invisible to the connector's `bank_summary` and
 `arete_overview`.
 
+In papers (Race sim, Test area drills and mocks) these questions are set on the AQA sheet (`aqa-sheet.js`, rules in
+`docs/exam-sheet.md`): AQA numbering, [n marks], extracts lettered through the paper, and the multiple choice as Section A.
+
 Separate from the February mock options in `econ-bank/` (whole 40-mark contexts and essay pairs, sent through the
 connector). This pack is topic practice: Paper 3 multiple choice, Paper 1 Section A parts on their own extract, and
 Section B essay pairs.
