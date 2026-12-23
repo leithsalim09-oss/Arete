@@ -107,12 +107,13 @@
   };
 
   /* ---------- go ---------- */
-  A.load();
-  if (A.hasData()) { A.snapshot(); A.save(); }
-  A.applyTheme();
-  window.addEventListener('hashchange', () => A.v4.go(A.render)); // Home's tiles grow into their pages (v4/core.js)
-  A.render();
-  if (A.sync) A.sync.start();
+  A.boot(() => {
+    if (A.hasData()) { A.snapshot(); A.save(); }
+    A.applyTheme();
+    window.addEventListener('hashchange', () => A.v4.go(A.render)); // Home's tiles grow into their pages (v4/core.js)
+    A.render();
+    if (A.sync) A.sync.start();
+  });
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('sw.js').then((reg) => {

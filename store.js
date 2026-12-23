@@ -377,9 +377,50 @@
   };
   A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
-  A.load = () => {
+  // The save normally lives in localStorage. Safari on iPad allows only about 5 MB there (the Brain's exam knowledge alone
+  // is over 2 MB once saved), so when a save no longer fits it moves to IndexedDB, which has far more room, and stays
+  // there. FLAG marks that. A missing localStorage save is also looked for in IndexedDB.
+  const FLAG = 'ascent.v1.where';
+  let big = false, saveOff = false;
+  const idbOpen = () => new Promise((ok, no) => {
+    const r = indexedDB.open('arete-state', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
+  });
+  const idbGet = () => idbOpen().then((db) => new Promise((ok, no) => {
+    const g = db.transaction('kv').objectStore('kv').get(KEY);
+    g.onsuccess = () => { ok(g.result); db.close(); }; g.onerror = () => { no(g.error); db.close(); };
+  }));
+  const idbPut = (json) => idbOpen().then((db) => new Promise((ok, no) => {
+    const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(json, KEY);
+    t.oncomplete = () => { ok(); db.close(); }; t.onerror = t.onabort = () => { no(t.error); db.close(); };
+  }));
+  let lastSaveWarn = 0;
+  const warn = (msg) => { if (Date.now() - lastSaveWarn > 60000 && A.toast) { lastSaveWarn = Date.now(); A.toast(msg); } };
+  let pending = null, writing = false;
+  const writeBig = (json) => {
+    pending = json;
+    if (writing) return; // the write in progress picks up the newest copy when it finishes
+    writing = true;
+    const next = () => {
+      const j = pending; pending = null;
+      idbPut(j).then(() => {
+        if (!big) {
+          // the old, out of date copy goes, so it can never be loaded instead, and the small saves get their room back
+          big = true;
+          try { localStorage.removeItem(KEY); localStorage.setItem(FLAG, 'idb'); } catch (e) { /* the missing save is enough */ }
+          try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* optional */ }
+        }
+      }).catch(() => warn('This device could not save. Your latest answers may be lost on reload (cloud sync still uploads them).'))
+        .then(() => { if (pending) next(); else writing = false; });
+    };
+    next();
+  };
+  A.savedIn = () => (big ? 'indexeddb' : 'localstorage');
+
+  A.load = (raw) => {
     try {
-      const raw = localStorage.getItem(KEY);
+      if (raw === undefined) raw = localStorage.getItem(KEY);
       if (raw) A.state = Object.assign(A.blank(), JSON.parse(raw));
     } catch (e) { /* ignore a broken save */ }
     if (!A.state) A.state = A.blank();
@@ -388,14 +429,34 @@
     if (rc || a || si || b || c || m || d || e || f || g || h || i || j || k) A.save();
     A.mergePacks(A.state);
   };
-  let lastSaveWarn = 0;
+  // load the save, from IndexedDB when it lives there, then run go()
+  A.boot = (go) => {
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); big = localStorage.getItem(FLAG) === 'idb'; } catch (e) { /* blocked */ }
+    if (raw && !big) { A.load(raw); go(); return; }
+    if (typeof indexedDB === 'undefined') { A.load(raw); go(); return; }
+    idbGet().then((v) => {
+      if (v) { big = true; A.load(v); return; }
+      if (big && !raw) saveOff = true; // the save should be there but is not: never write a blank one over it
+      A.load(raw);
+    }).catch(() => {
+      if (big) saveOff = true; // could not read it this time: leave it alone rather than overwrite it
+      A.load(raw);
+    }).then(() => {
+      go();
+      if (saveOff && A.toast) A.toast('Areté could not open the saved data on this device. Close the app fully and open it again.');
+    });
+  };
   A.save = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(A.persistable(A.state))); return true; }
-    catch (e) {
-      // storage full or blocked: say so, because anything answered since will be gone when the page reloads (cloud sync still uploads it)
-      if (Date.now() - lastSaveWarn > 60000 && A.toast) { lastSaveWarn = Date.now(); A.toast('This device could not save (storage is full). Free some space or delete some card images, or your latest answers may be lost on reload.'); }
-      return false;
+    if (saveOff) return false;
+    let json;
+    try { json = JSON.stringify(A.persistable(A.state)); } catch (e) { return false; }
+    if (!big) {
+      try { localStorage.setItem(KEY, json); return true; }
+      catch (e) { if (typeof indexedDB === 'undefined') { warn('This device could not save (storage is full). Your latest answers may be lost on reload (cloud sync still uploads them).'); return false; } }
     }
+    writeBig(json);
+    return true;
   };
   A.reset = (next) => { A.state = A.upgrade(next) || A.blank(); A.save(); };
 

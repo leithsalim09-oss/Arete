@@ -1,6 +1,6 @@
 # Saved data: topics and upgrades
 
-Areté saves everything in one object (`localStorage` key `ascent.v1`, synced to Supabase as `ascent_data.data`).
+Areté saves everything in one object (`localStorage` key `ascent.v1`, synced to Supabase as `ascent_data.data`). When that object no longer fits in localStorage (Safari on iPad allows about 5 MB, and the Brain's exam knowledge notes alone take over 2 MB), it moves to IndexedDB (database `arete-state`, store `kv`, key `ascent.v1`), the localStorage copy is removed and `ascent.v1.where` is set to `idb`. It stays there from then on. `A.boot` in store.js picks the right place on start.
 Each subject in `subjects` carries its own `topics` list, so changing the defaults in `data.js` only affects new
 installs. Existing saves are changed by upgrade steps in `store.js` (`A.upgrade`), which run on load, on restoring
 a backup and on pulling data from the cloud. Every upgrade must be safe to run more than once.
