@@ -206,6 +206,20 @@ MPC. The February mock bank already has the saving ratio essay.
 
 Facts to recheck: Bank Rate and the MPC vote (17 December 2026), CPI inflation, the Ofgem price cap, ONS investment growth.
 
+### Measures of economic performance (23 Dec 2026, 57 questions, 296 marks; B 32, A 16, A* 9)
+
+Spec 4.2.1.2 to 4.2.1.4. Uses of index numbers and the CPI, with no technical detail of how the CPI or RPI is built.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Economic indicators (4.2.1.2) | Real GDP, unemployment rate, survey or claimant count, output per hour, growth or level (words and figure), which indicator, current account; jobs pair; productivity 9-marker. A*: new unemployment rate, essay pair on indicators, population growth context | 2022 P3 MCQ 23, Nov 2021 P3 MCQ 17, 2023 P3 MCQ 04, 2024 P2 Q01 to Q04 |
+| Index numbers (4.2.1.3) | Index from values and back, % change off the base, new base year, weights, two indices, real wage index. A*: weights backwards | 2022 P3 MCQ 04, Nov 2021 P2 Q05, 2022 P2 Q01 |
+| Measuring inflation (4.2.1.2, 4.2.1.3) | From the CPI, disinflation or deflation (2), weights, average family, CPI and RPI, basket, base effect, two households. A*: real pay over two years, real pay pair, essay pair on measuring inflation | 2025 P2 Q12, 2025 P3 MCQ 16, 2024 P1 Q01 |
+| National income and living standards (4.2.1.4) | Distribution, unpaid work, regrettable spending, HDI (2, real data), leisure, income sent abroad, informal economy; real HDI pair, essay pair; Lorenz 9-marker. A*: real GDP per head from three rates, HDI context | 2025 P3 MCQ 12, 2019 P2 Q01 to Q04, 2025 P2 Q13 |
+| Comparing countries (4.2.1.4) | Why PPP, PPP rate, income at PPP, currency falls, size or income per head, combined average; two countries pair; exchange rate 9-marker. A*: real income ratio | 2022 P3 MCQ 05, 2025 P3 MCQ 30, 2025 P2 Q05 |
+
+Facts to recheck: UNDP Human Development Report 2026 table, ONS CPI for November 2026 (3.6%, housing 5.3%, food 1.5%), GDP per head.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
