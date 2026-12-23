@@ -7,7 +7,7 @@ that has never been examined still gets questions, written in the shape of the n
 This map takes every bullet of the 9MA0 spec (issue 4, `docs/maths-spec.md`) for each Pure Paper 1 topic, in mock
 importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.js`) has on it. Counts are mock questions
 (B 1550 to 1699, A 1700 to 1899, A* 1900+). "Spec fill" families are in `tools/bankgen/t_mockspec.py` (17 Dec) and
-`t_mockspec2.py` (22 Dec, `docs/mock-bank/spec-fill.md`). Left off the mock and not mapped here: 1.7.5, 1.8.6, 1.1.0.
+`t_mockspec2.py` (22 Dec, `docs/mock-bank/spec-fill.md`). 1.1.0, 1.7.5, 1.8.0 and 1.8.6 are not on Leith's February mock but are in the real exam; they were rebuilt on 23 Dec 2026 (table at the end).
 
 ## Live topics (rebuilt from real questions)
 
@@ -119,6 +119,10 @@ importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.j
 | 1.10.0 Vectors in 2D and 3D | 44 (all B) | spec 10.1 / 10.3 fill: 3D combinations and magnitudes, pa + qb, parallel with unknowns, zero component, 2D parallel of given magnitude (PR 192) |
 | 1.10.2 Vector operations | 49 (41/8/0) | spec 10.3 / 10.5 fill: |a + λb|, ratio points, C on AB, non-parallel a and b, lines meeting at X |
 | 1.9.4 Numerical methods in context | 47 (23/24/0) | spec 9.4 / 9.5 fill: Newton-Raphson and iteration in context, trapezium distance, profit maximum |
+| 1.1.0 Methods of proof | 113 (51/59/3) | 1.1 deduction, exhaustion, counter example, contradiction (√p, primes, logs) | 9 new real shapes (2019 P1 Q10, 2020 Nov P1 Q16, 2021 Nov P1 Q15, 2022 P1 Q7, 2022 P2 Q11, 2023 P1 Q14, 2023 P2 Q15, 2025 P1 Q8, 2026 P1 Q15); 5 more live in 1.2.2, 1.2.5, 1.2.6, 1.4.3, 1.7.4 | counter examples, deductions, student's-start contradictions (23 Dec) |
+| 1.7.5 Constructing differential equations | 77 (26/44/7) | 7.6 construct DEs in pure maths and in context (kinematics, population, price and demand) | 6 real shapes (2018 P2 Q10, 2020 Nov P1 Q14, 2021 Nov P2 Q14, 2023 P2 Q11, 2024 P1 Q14, 2025 P2 Q10) | cooling, fish population, demand, boat, curve with gradient ∝ xy (26) |
+| 1.8.6 Differential equations | 78 (30/25/23) | 8.8 separable first order DEs, general and particular solutions, common factor; 8.9 interpret in context | 5 real shapes (2018 P1 Q10, 2019 P2 Q14, 2022 P2 Q14, 2024 P2 Q12, 2026 P1 Q14); 2024 P1 Q7 lives in 1.6.1 | particular solutions (27), Newton's cooling solved and interpreted (8) |
+| 1.8.0 Fundamental theorem | 61 (40/21/0) | 8.1 integration as the reverse of differentiation (curve from f'(x) lives in 1.8.1) | none (never examined alone) | differentiate then hence integrate: chain, product, trig, ln (capped at A) |
 | | | 6.6 deriving the log form, two points on a line of best fit, ln y against x | inside 1.6.1 shapes | 26 spec fill |
 
 ## Topics not rebuilt yet (next, in mock order)
@@ -128,3 +132,5 @@ question. Each will be rebuilt the same way: every real question shape (`docs/pu
 every spec bullet with no real question gets a spec-fill family, B, A and A* only, SymPy-checked.
 
 The never-examined ones (1.10.0, 1.10.2, 1.9.4) are now done too, so every Pure Paper topic in the mock order is rebuilt.
+On 23 Dec 2026 the four topics left off the February mock (1.1.0, 1.7.5, 1.8.0, 1.8.6) were rebuilt as well, so all of
+Pure is now 1:1 rebuilt. They stay off the February mock's topic list (`mocks.js` NOT_ON_MOCK).
