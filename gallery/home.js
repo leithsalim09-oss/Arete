@@ -26,7 +26,7 @@ const covers=[
  '<img class="flash-photo" src="gallery/flashcards.webp?v=aces" alt="" draggable="false">',
  datebook,
  '<img class="brain-photo" src="gallery/brain.webp?v=neural1" alt="" draggable="false">',
- '<img class="driverPhoto" src="gallery/driver-night.webp" alt="" draggable="false">',
+ '<img class="driverPhoto" src="gallery/driver-night.webp?v=2" alt="" draggable="false">',
  '<img class="bounty-photo" src="gallery/bounty.webp" alt="" draggable="false">'
 ]
 window.drawCover=i=>'<div class="crop crop'+i+'" aria-hidden="true"><div class="still">'+(typeof covers[i]==='function'?covers[i]():covers[i])+'</div></div>'

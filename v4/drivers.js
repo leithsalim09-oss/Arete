@@ -47,7 +47,7 @@
   A.routes.drivers = {
     render() {
       const e = nextRace();
-      return `<div class="bg"><img src="gallery/driver-night.webp" alt=""></div><div class="roll" id="roll" tabindex="0" aria-label="Championship, first to last"></div>
+      return `<div class="bg"><img src="gallery/driver-night.webp?v=2" alt=""></div><div class="roll" id="roll" tabindex="0" aria-label="Championship, first to last"></div>
         <aside class="dinfo"><div id="duel" aria-live="polite"></div>${e ? `<div class="whatif"><label for="finish"><strong id="fpos"></strong><span id="fsay" aria-live="polite"></span></label><input id="finish" type="range" min="0" max="${A.DRIVERS.length + 1}" step="1" value="0" aria-label="Your finishing position in the ${esc(e.name)}"></div>` : ''}<a class="ghost" href="#/drivers/all">Teams and driver form</a></aside>`;
     },
     mount() {
