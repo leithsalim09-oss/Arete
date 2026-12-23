@@ -36,7 +36,10 @@ only while the date still equals it, so changing the date in Telos clears it).
 
 The topics are ordered by how often each is set on real AQA Papers 1 and 2 (docs/econ-replication.md section 5): topics on
 every paper first. The order is stored on the exam (`order`, from `ordered: true` in mocks.js). `noMcq` keeps multiple choice
-out of "Sit the whole mock" (papers.js `A.paperPool` filter); topic drills still take it, for the finals' Paper 3. Fixed on
+out of "Sit the whole mock" (papers.js `A.paperPool` filter); topic drills still take it, for the finals' Paper 3.
+`pairs` makes "Sit the whole mock" one 40-mark Section A context and one 40-mark Section B essay pair from the mock bank
+(packs-econ-mock.js, econ-bank/README.md), one micro and one macro, least recently sat first (test.js `pairPlan`). If the bank
+cannot make a pair it falls back to the normal mixed paper. Fixed on
 23 Dec 2026 (flag `ctg9`): the entry had kept its first list (market structures in, elasticity and the labour market out),
 because it was not marked `fix`.
 
