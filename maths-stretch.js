@@ -4007,6 +4007,633 @@ window.ARETE_STRETCH = {
      "why": "Neither sum is a standard series until the terms are grouped by the period."
     }
    ]
+  },
+  {
+   "key": "coordinate",
+   "name": "Coordinate geometry",
+   "onMock": true,
+   "questions": [
+    {
+     "id": "st-063712f3a4",
+     "topics": [
+      "1.3.1",
+      "1.3.0",
+      "1.5.0"
+     ],
+     "title": "A belt round two wheels",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe circle C_1 has centre O and radius 3\nThe circle C_2 has centre (13, 0) and radius 8\nThe line l has positive gradient, touches both circles, and has both circles on the same side of it.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that the distance between the two points at which l touches the circles is 12",
+       "scheme": [
+        [
+         "M1",
+         "the radii to the points of contact are both perpendicular to l, so they are parallel. Drawing a line through O parallel to l makes a right-angled triangle with hypotenuse 13 and one side 8 - 3 = 5"
+        ],
+        [
+         "A1*",
+         "sqrt(13^2 - 5^2) = 12"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find an equation for l, giving your answer in the form ay = bx + c, where a, b and c are integers.",
+       "scheme": [
+        [
+         "M1",
+         "the angle between l and the x-axis has tangent 5/12, so y = (5/12)x + k"
+        ],
+        [
+         "M1",
+         "the distance from O to l is 3: the perpendicular from O has equation y = -(12/5)x and meets l where x = -(60/169)k, y = (144/169)k"
+        ],
+        [
+         "A1",
+         "this distance is (12/13)k = 3, so k = 13/4"
+        ],
+        [
+         "A1",
+         "12y = 5x + 39"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the coordinates of the point where l meets the other line that touches both circles in the same way.",
+       "scheme": [
+        [
+         "M1",
+         "by symmetry in the x-axis the two lines meet on the x-axis, so y = 0"
+        ],
+        [
+         "A1",
+         "(-39/5, 0)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "A belt passes tightly round the outside of both circles. Show that its length is 24 + 11pi + 10 arcsin(5/13)",
+       "scheme": [
+        [
+         "B1",
+         "the two straight pieces have total length 24"
+        ],
+        [
+         "M1",
+         "the belt touches C_2 over an angle pi + 2phi and C_1 over an angle pi - 2phi, where sin phi = 5/13"
+        ],
+        [
+         "M1",
+         "arcs 8(pi + 2phi) + 3(pi - 2phi)"
+        ],
+        [
+         "A1*",
+         "= 11pi + 10phi, so the length is 24 + 11pi + 10 arcsin(5/13), cso"
+        ]
+       ]
+      }
+     ],
+     "why": "No points of contact are given, and the two arcs are different fractions of a circle."
+    },
+    {
+     "id": "st-c50fcf91dc",
+     "topics": [
+      "1.3.1",
+      "1.2.2",
+      "1.1.0"
+     ],
+     "title": "A constant ratio of distances",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nA is the point (-3, 0) and B is the point (3, 0).\nThe point P(x, y) moves so that PA = k PB, where k is a constant and k > 1",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Given that k = 2, show that P moves on a circle, and find its centre and radius.",
+       "scheme": [
+        [
+         "M1",
+         "(x + 3)^2 + y^2 = 4((x - 3)^2 + y^2)"
+        ],
+        [
+         "A1",
+         "3x^2 - 30x + 3y^2 + 27 = 0, so x^2 - 10x + y^2 + 9 = 0"
+        ],
+        [
+         "A1",
+         "(x - 5)^2 + y^2 = 16: centre (5, 0), radius 4"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that, for any k > 1, P moves on a circle with centre (3(k^2 + 1)/(k^2 - 1), 0) and radius 6k/(k^2 - 1)",
+       "scheme": [
+        [
+         "M1",
+         "(k^2 - 1)x^2 - 6(k^2 + 1)x + (k^2 - 1)y^2 + 9(k^2 - 1) = 0"
+        ],
+        [
+         "A1",
+         "x^2 - 6((k^2 + 1)/(k^2 - 1))x + y^2 + 9 = 0"
+        ],
+        [
+         "M1",
+         "completes the square: radius^2 = 9(k^2 + 1)^2/((k^2 - 1)^2) - 9"
+        ],
+        [
+         "A1*",
+         "9((k^2 + 1)^2 - (k^2 - 1)^2)/((k^2 - 1)^2) = 36k^2/((k^2 - 1)^2), so the radius is 6k/(k^2 - 1), cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "D is the circle with diameter AB. The circle in part (b) meets D at the point Q.\nProve that, for every value of k, the tangents to the two circles at Q are perpendicular.",
+       "scheme": [
+        [
+         "M1",
+         "D has centre O and radius 3. If the other circle has centre M and radius r, then OM^2 = 9(k^2 + 1)^2/((k^2 - 1)^2)"
+        ],
+        [
+         "A1",
+         "from part (b), OM^2 = r^2 + 9 = MQ^2 + OQ^2"
+        ],
+        [
+         "M1",
+         "by the converse of Pythagoras, angle OQM is a right angle"
+        ],
+        [
+         "A1",
+         "each tangent at Q is perpendicular to the radius there, and the radii OQ and MQ are perpendicular, so the tangents are perpendicular"
+        ]
+       ]
+      }
+     ],
+     "why": "A locus done with a letter, then a proof that never needs the coordinates of Q."
+    },
+    {
+     "id": "st-cc745c5fed",
+     "topics": [
+      "1.3.0",
+      "1.7.2",
+      "1.2.10"
+     ],
+     "title": "Two cushions",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nA snooker table has two of its edges along the positive x-axis and the positive y-axis. The units are feet.\nA small ball at A(1, 5) is to be hit so that it ends at B(7, 3).\nWhenever the ball meets an edge, it leaves at the same angle to the edge as it arrived.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "The ball travels from A to a point P on the x-axis and then to B. Find the coordinates of P and the total distance travelled.",
+       "scheme": [
+        [
+         "M1",
+         "reflects B in the x-axis to B'(7, -3). Equal angles at the edge mean that A, P and B' lie on a straight line"
+        ],
+        [
+         "M1",
+         "AB' has gradient -8/6, so y - 5 = -(4/3)(x - 1)"
+        ],
+        [
+         "A1",
+         "y = 0 gives P(19/4, 0)"
+        ],
+        [
+         "A1",
+         "distance AB' = sqrt(6^2 + 8^2) = 10 feet"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that, of all the paths from A to B that travel by way of a point on the x-axis, the path in part (a) is the shortest.",
+       "scheme": [
+        [
+         "M1",
+         "for any point X on the x-axis, XB = XB', so AX + XB = AX + XB'"
+        ],
+        [
+         "A1",
+         "this is at least the straight line distance AB' = 10, with equality only when X is on AB', that is when X is P"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The ball is hit from A so that it meets the y-axis at Q, then the x-axis at R, and then travels to B. Find the coordinates of Q and R, and the exact total distance travelled.",
+       "scheme": [
+        [
+         "M1",
+         "reflects A in the y-axis to A'(-1, 5) and B in the x-axis to B'(7, -3), so A', Q, R and B' lie on a straight line"
+        ],
+        [
+         "A1",
+         "gradient -1: y = 4 - x"
+        ],
+        [
+         "A1",
+         "Q(0, 4) and R(4, 0)"
+        ],
+        [
+         "A1",
+         "distance A'B' = sqrt(8^2 + 8^2) = 8 sqrt(2) feet"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Give one reason why a real ball may not follow this model.",
+       "scheme": [
+        [
+         "B1",
+         "a valid reason, for example the ball is not a point so its centre never reaches the edge, or spin and friction change the angle at which it leaves"
+        ]
+       ]
+      }
+     ],
+     "why": "Straight-line geometry only, but nothing works until both ends of the path have been reflected."
+    },
+    {
+     "id": "st-0f2af2fbcf",
+     "topics": [
+      "1.3.2",
+      "1.7.4",
+      "1.8.2",
+      "1.5.5"
+     ],
+     "title": "The path of a point on a wheel",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has parametric equations\nx = theta - sin theta, y = 1 - cos theta, 0 <= theta <= 2pi\nC is the path of a point P on the edge of a wheel of radius 1 that rolls along the x-axis. When P has parameter theta, the centre of the wheel is at (theta, 1).",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that dy/dx = cot(theta/2)",
+       "scheme": [
+        [
+         "M1",
+         "dy/dx = sin theta/(1 - cos theta)"
+        ],
+        [
+         "M1",
+         "= (2 sin(theta/2) cos(theta/2))/(2 sin^2 (theta/2))"
+        ],
+        [
+         "A1*",
+         "= cot(theta/2), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Prove that the tangent to C at P always passes through the highest point of the wheel.",
+       "scheme": [
+        [
+         "B1",
+         "the highest point is H(theta, 2)"
+        ],
+        [
+         "M1",
+         "the gradient of PH is (2 - (1 - cos theta))/(theta - (theta - sin theta)) = (1 + cos theta)/sin theta"
+        ],
+        [
+         "A1",
+         "= (2 cos^2 (theta/2))/(2 sin(theta/2) cos(theta/2)) = cot(theta/2), the gradient of the tangent at P, so the tangent passes through H"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Show that the area between C and the x-axis is exactly three times the area of the wheel.",
+       "scheme": [
+        [
+         "M1",
+         "∫ y (dx/dtheta) dtheta = int_0^(2pi) (1 - cos theta)^2 dtheta"
+        ],
+        [
+         "M1",
+         "= int_0^(2pi) (3/2 - 2 cos theta + (1/2) cos 2theta) dtheta"
+        ],
+        [
+         "A1",
+         "[3theta/2 - 2 sin theta + (1/4) sin 2theta] from 0 to 2pi = 3pi, which is 3 x pi(1^2)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the exact area of the finite region enclosed by C and the line y = 3/2",
+       "scheme": [
+        [
+         "M1",
+         "1 - cos theta = 3/2 gives theta = 2pi/3 and theta = 4pi/3"
+        ],
+        [
+         "M1",
+         "∫ (y - 3/2)(dx/dtheta) dtheta = ∫ (-1/2 - cos theta)(1 - cos theta) dtheta"
+        ],
+        [
+         "A1",
+         "= ∫ (cos^2 theta - (1/2) cos theta - 1/2) dtheta = (1/4) sin 2theta - (1/2) sin theta"
+        ],
+        [
+         "A1",
+         "from 2pi/3 to 4pi/3: (3 sqrt(3))/8 - (-(3 sqrt(3))/8) = (3 sqrt(3))/4"
+        ]
+       ]
+      }
+     ],
+     "why": "A geometric fact about the wheel is proved from the gradient, then an area is cut off by a line that is not an axis."
+    },
+    {
+     "id": "st-426a0c2d0f",
+     "topics": [
+      "1.3.2",
+      "1.3.1",
+      "1.5.5",
+      "1.5.6",
+      "1.1.0"
+     ],
+     "title": "A circle with one point missing",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has parametric equations\nx = (1 - t^2)/(1 + t^2), y = 2t/(1 + t^2), t ∈ ℝ",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that every point of C lies on the circle x^2 + y^2 = 1, and find the coordinates of the one point of the circle that is not on C.",
+       "scheme": [
+        [
+         "M1",
+         "((1 - t^2)^2 + 4t^2)/((1 + t^2)^2) = ((1 + t^2)^2)/((1 + t^2)^2) = 1"
+        ],
+        [
+         "M1",
+         "x = -1 would need 1 - t^2 = -1 - t^2, which is impossible"
+        ],
+        [
+         "A1",
+         "(-1, 0)"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the coordinates of the points where C meets the line x + y = 7/5",
+       "scheme": [
+        [
+         "M1",
+         "5(1 - t^2 + 2t) = 7(1 + t^2), so 6t^2 - 5t + 1 = 0"
+        ],
+        [
+         "A1",
+         "t = 1/2 or t = 1/3"
+        ],
+        [
+         "A1",
+         "(3/5, 4/5) and (4/5, 3/5)"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Deduce that there are infinitely many points on the circle x^2 + y^2 = 1 for which both coordinates are rational.",
+       "scheme": [
+        [
+         "M1",
+         "if t is rational then 1 - t^2, 2t and 1 + t^2 are rational and 1 + t^2 != 0, so x and y are rational"
+        ],
+        [
+         "A1",
+         "different values of t give different points, as t = y/(1 + x), and there are infinitely many rational values of t"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The substitution t = tan(theta/2) gives cos theta = (1 - t^2)/(1 + t^2) and sin theta = 2t/(1 + t^2)\nA student uses it to solve 2 sin theta - cos theta = 1 for 0 <= theta < 2pi, and finds only one solution.\nFind the student's solution to 3 significant figures, and explain why there is another, stating its value.",
+       "scheme": [
+        [
+         "M1",
+         "4t - (1 - t^2) = 1 + t^2, so t = 1/2"
+        ],
+        [
+         "A1",
+         "theta = 2 arctan(1/2) = 0.927"
+        ],
+        [
+         "B1",
+         "the substitution never gives the point (-1, 0), as tan(theta/2) is not defined at theta = pi"
+        ],
+        [
+         "B1",
+         "theta = pi does satisfy the equation, 2(0) - (-1) = 1, so it is the other solution"
+        ]
+       ]
+      }
+     ],
+     "why": "The missing point in part (a) is exactly the solution that goes missing in part (d)."
+    },
+    {
+     "id": "st-010bea33d3",
+     "topics": [
+      "1.3.3",
+      "1.3.2",
+      "1.2.3",
+      "1.2.4"
+     ],
+     "title": "Paths that cross and ships that do not",
+     "rank": "S",
+     "marks": 14,
+     "q": "The positions of two ships are modelled by parametric equations, where the units are km and t hours is the time after noon.\nShip A: x = 1 + 6t, y = 2 + 8t\nShip B: x = 31 - 4t, y = 13t - 3",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that the paths of the ships cross, but that the ships do not collide.",
+       "scheme": [
+        [
+         "M1",
+         "different times are needed for the paths: 1 + 6t = 31 - 4s and 2 + 8t = 13s - 3"
+        ],
+        [
+         "M1",
+         "solves 6t + 4s = 30 and 8t - 13s = -5"
+        ],
+        [
+         "A1",
+         "t = 37/11 and s = 27/11, both positive, so the paths cross"
+        ],
+        [
+         "A1",
+         "ship A is there 10/11 hours after ship B, so they do not collide"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the exact least distance between the ships, and the time at which it occurs.",
+       "scheme": [
+        [
+         "M1",
+         "D^2 = (30 - 10t)^2 + (5t - 5)^2"
+        ],
+        [
+         "A1",
+         "= 125t^2 - 650t + 925"
+        ],
+        [
+         "M1",
+         "= 125(t - 2.6)^2 + 80"
+        ],
+        [
+         "A1",
+         "least distance sqrt(80) = 4 sqrt(5) km"
+        ],
+        [
+         "A1",
+         "at 2.36 pm"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Each ship can detect the other when they are no more than 10 km apart. Find the length of time, in minutes, for which they can detect each other.",
+       "scheme": [
+        [
+         "M1",
+         "125t^2 - 650t + 925 <= 100, so 5t^2 - 26t + 33 <= 0"
+        ],
+        [
+         "A1",
+         "(5t - 11)(t - 3) <= 0, so 2.2 <= t <= 3"
+        ],
+        [
+         "A1",
+         "48 minutes"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Ship B is delayed, but once it sets off it follows the same path at the same speed. Find, to the nearest minute, the delay that would cause the ships to collide.",
+       "scheme": [
+        [
+         "M1",
+         "ship B must reach the crossing point at the same time as ship A, so the delay is 37/11 - 27/11 hours"
+        ],
+        [
+         "A1",
+         "(10/11) x 60 = 55 minutes (nearest minute)"
+        ]
+       ]
+      }
+     ],
+     "why": "Two parameters are needed where only one letter is given, and the paths and the ships have to be kept apart."
+    },
+    {
+     "id": "st-13272ead5d",
+     "topics": [
+      "1.3.1",
+      "1.2.2",
+      "1.2.3",
+      "1.8.2"
+     ],
+     "title": "Tangent to a circle and a parabola",
+     "rank": "S",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe circle C has equation x^2 + y^2 = 8\nThe curve P has equation y^2 = 16x\nThe line l with equation y = mx + c, where m > 0, is a tangent to both C and P.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that c = 4/m",
+       "scheme": [
+        [
+         "M1",
+         "(mx + c)^2 = 16x, so m^2 x^2 + (2mc - 16)x + c^2 = 0"
+        ],
+        [
+         "M1",
+         "equal roots: (2mc - 16)^2 = 4m^2 c^2"
+        ],
+        [
+         "A1*",
+         "-64mc + 256 = 0, so mc = 4 and c = 4/m, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that c^2 = 8(1 + m^2), and hence find an equation for l.",
+       "scheme": [
+        [
+         "M1",
+         "x^2 + (mx + c)^2 = 8 has equal roots: 4m^2 c^2 = 4(1 + m^2)(c^2 - 8)"
+        ],
+        [
+         "A1*",
+         "m^2 c^2 = c^2 - 8 + m^2 c^2 - 8m^2, so c^2 = 8(1 + m^2), cso"
+        ],
+        [
+         "M1",
+         "16/m^2 = 8(1 + m^2), so m^4 + m^2 - 2 = 0"
+        ],
+        [
+         "A1",
+         "(m^2 + 2)(m^2 - 1) = 0, so m = 1 as m > 0"
+        ],
+        [
+         "A1",
+         "y = x + 4"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The other common tangent to C and P is the reflection of l in the x-axis. The four points at which the two lines touch C and P are the vertices of a quadrilateral. Find its area.",
+       "scheme": [
+        [
+         "M1",
+         "l touches C where 2x^2 + 8x + 8 = 0 and touches P where x^2 - 8x + 16 = 0"
+        ],
+        [
+         "A1",
+         "(-2, 2) and (4, 8), with reflections (-2, -2) and (4, -8)"
+        ],
+        [
+         "A1",
+         "a trapezium of area (1/2)(4 + 16) x 6 = 60"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the exact area of the finite region enclosed by P and the two common tangents.",
+       "scheme": [
+        [
+         "M1",
+         "above the x-axis this is the triangle under l from (-4, 0) to (4, 8), less the area under P from x = 0 to x = 4"
+        ],
+        [
+         "M1",
+         "int_0^4 4x^(1/2) dx = [(8/3)x^(3/2)] from 0 to 4 = 64/3"
+        ],
+        [
+         "A1",
+         "2(32 - 64/3) = 64/3"
+        ]
+       ]
+      }
+     ],
+     "why": "One line has to satisfy two tangency conditions at once, each of which is a discriminant with two unknowns."
+    }
+   ]
   }
  ]
 };
