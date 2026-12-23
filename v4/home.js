@@ -5,16 +5,16 @@
 
   /* ---------- the cards due today, subject by subject ---------- */
   const due = (deck) => { const c = F.readyCounts(deck); return c.new + c.learn + c.review; };
-  // how many of today's cards each deck has. New cards come in the order they were added, up to the daily limit
+  // how many of today's cards each deck has. New cards come in exam order (F.newOrder), up to the daily limit
   const dueList = () => {
-    const now = Date.now(), all = F.all().filter((c) => c.queue !== 'suspended');
+    const now = Date.now(), bur = F.buried(now), all = F.all().filter((c) => c.queue !== 'suspended' && !bur.has(c.id));
     const row = (s) => {
       const by = {}, put = (c) => { const n = V.tname(c.topicId) || V.bare(c.deck.split('::').pop()); by[n] = (by[n] || 0) + 1; };
       new Set(all.filter((c) => c.subjectId === s.id).map((c) => c.deck.split('::')[0])).forEach((top) => {
         const n = F.readyCounts(top), l = all.filter((c) => c.subjectId === s.id && F.inDeck(c, top)), until = now + F.prefs().learnAhead * 60000;
         l.filter((c) => /learn$/.test(c.queue) && c.due <= until).forEach(put);
         l.filter((c) => c.queue === 'review' && c.due <= now).sort((a, b) => a.due - b.due).slice(0, n.review).forEach(put);
-        l.filter((c) => c.queue === 'new').sort((a, b) => a.pos - b.pos).slice(0, n.new).forEach(put);
+        F.newOrder(l.filter((c) => c.queue === 'new'), now).slice(0, n.new).forEach(put);
       });
       const decks = Object.entries(by).sort((a, b) => b[1] - a[1]);
       return { s, decks, n: decks.reduce((a, x) => a + x[1], 0) };

@@ -122,10 +122,10 @@
     let plan;
     if (pri.length && rest.length) {
       // priority topics get 60% of the marks, the rest of the paper's topics 40%
-      const a = A.paperPlan({ subjectId: e.subjectId, topicIds: pri, marks: Math.round(marks * 0.6), grade: rank() }), b = A.paperPlan({ subjectId: e.subjectId, topicIds: rest, marks: Math.round(marks * 0.4), grade: rank() });
+      const a = A.paperPlan({ subjectId: e.subjectId, topicIds: pri, marks: Math.round(marks * 0.6), grade: rank(), noMcq: e.noMcq }), b = A.paperPlan({ subjectId: e.subjectId, topicIds: rest, marks: Math.round(marks * 0.4), grade: rank(), noMcq: e.noMcq });
       const qs = a.qs.concat(b.qs.filter((q) => a.qs.indexOf(q) < 0)).sort((x, y) => A.qRating(x) - A.qRating(y)), tot = marksOf(qs);
       plan = { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: a.rank || b.rank, R: a.R, on: a.on + b.on };
-    } else plan = A.paperPlan({ subjectId: e.subjectId, topicIds: e.topicIds, marks, grade: rank() });
+    } else plan = A.paperPlan({ subjectId: e.subjectId, topicIds: e.topicIds, marks, grade: rank(), noMcq: e.noMcq });
     if (!plan.qs.length) { A.toast('No questions for these topics yet'); return; }
     const ids = []; plan.qs.forEach((q) => { if (ids.indexOf(q.topicId) < 0) ids.push(q.topicId); });
     A.startPaper(plan, { subjectId: e.subjectId, topicIds: ids, shape: 'mock:' + e.id, grade: rank() });

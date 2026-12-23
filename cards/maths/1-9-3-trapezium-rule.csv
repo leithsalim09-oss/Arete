@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+Trapezium rule on a convex curve,Overestimate,Basic,maths formula feb-mock
+Trapezium rule on a concave curve,Underestimate,Basic,maths formula feb-mock
+Make the trapezium rule more accurate,Use more strips,Basic,maths formula feb-mock
