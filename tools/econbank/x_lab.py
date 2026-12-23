@@ -35,7 +35,7 @@ def register(B):
             'Good answers explain why supply, and not demand, has shifted'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(NM, (1950, 'a minimum wage inside the monopsony diagram: the Nov 2020 P1 Q7 report says that many struggled even with the plain version'), 'AQA Nov 2020 P1 Q07 (shape)', 'The only mill in the valley',
+    T.nine(NM, (1950, 'a minimum wage inside the monopsony diagram: Nov 2020 P1 Q7 reports that many did not know the diagram, and 2022 P1 Q3 that the monopsony version was often confused'), 'AQA Nov 2020 P1 Q07 (shape)', 'The only mill in the valley',
            '''The mill at Stenner is the only large employer for thirty miles. For years it paid £9 an hour and complained that it could not find enough people. The manager said that he would gladly take on another twenty, but that to attract them he would have to pay everyone more.
            When the government set a legal minimum of £11, the local paper expected dismissals. A year later the mill employed 340 people, and not 310 as before. The manager has not explained it. His accountant says that it is quite simple, but has not been asked.''',
            'to attract them he would have to pay everyone more', 'With the help of a diagram, explain how a minimum wage may raise both the wage and the level of employment in a labour market of this kind.',
@@ -48,7 +48,7 @@ def register(B):
             'Evidence: [[340 people, and not 310 as before]] at £11 instead of £9',
             'Condition: the minimum must not be set so far above the competitive wage that MRP cuts it at a lower employment',
             'Good answers explain why the MCL curve changes, and do not only draw a line above the old wage'], own=True)
-    T.nine(WA, (1920, 'the same event shifts supply in one labour market and demand in another: needs two diagrams with opposite results'), 'AQA 2025 P1 Q07 (9-mark shape)', 'The new people at Harrowmouth',
+    T.nine(WA, (1920, 'two labour markets with opposite results, and no curve named: 2024 P1 Q7 explanations of a change in the wage were usually wrong and few dealt with to what extent'), 'AQA 2025 P1 Q07 (9-mark shape)', 'The new people at Harrowmouth',
            '''Six thousand people from abroad came to live in Harrowmouth between 2021 and 2024. Most were young, and most found work in kitchens, on building sites and in care homes.
            A man who had washed dishes there for eleven years told the council that his pay had not gone up since they came. At the same meeting the owner of a language school said that she had never paid her teachers so well, and an architect said that she could not find an assistant at any price. Nobody at the meeting thought that all three could be right.''',
            'Nobody at the meeting thought that all three could be right', 'With the help of a diagram, explain how an increase in immigration may lower the wages of some workers and raise the wages of others.',
@@ -89,7 +89,7 @@ def register(B):
            'Good answers read both changes in quantity from the diagram and explain them'])
 
     # ------------------------------- 15 marks, A*
-    T.one(DE, (1910, 'needs four determinants applied to labour as a derived demand, and links to other markets that few candidates make'), 'AQA 2025 P1 Q11 (shape)', 15,
+    T.one(DE, (1910, 'elasticity of labour demand: 2022 P1 Q13 names its role as a confusion even in the 15 with the highest mean'), 'AQA 2025 P1 Q11 (shape)', 15,
           'In 2024 the pay of care workers and the pay of airline pilots both went up by about a tenth. Some homes for the elderly closed. No aeroplane stayed on the ground.',
           'Explain why a rise in wages may cause a large fall in employment in one industry but only a small fall in another.',
           ['Elasticity of demand for labour: the response of the quantity of labour demanded to a change in the wage rate',
@@ -102,7 +102,7 @@ def register(B):
            'The rise may itself come from higher demand or productivity; then employment need not fall at all',
            'Good answers explain why each factor works and apply several to the same pair of industries'],
           'The pay figures are illustrative.')
-    T.one(WA, (1930, 'MRP theory and its limits in one answer: abstract theory essays have the lowest 15-mark means (2025 P1 Q11)'), 'AQA 2025 P1 Q11 (shape)', 15,
+    T.one(WA, (1930, 'theory of MRP and its limits: 2023 P1 Q11 had the most Level 2s of the 15s for listing instead of developing, and 2025 P1 Q11 on theory the lowest mean'), 'AQA 2025 P1 Q11 (shape)', 15,
           'According to the theory, a firm goes on employing people until the last one adds as much to its revenue as to its costs. A hospital manager who was told this asked how much revenue a night nurse adds.',
           'Explain how marginal productivity theory can be used to explain wages, and why it may be difficult to apply in practice.',
           ['Marginal physical product, marginal revenue and marginal revenue product: MRP = MPP × MR',
@@ -149,7 +149,7 @@ def register(B):
            'An overall assessment of whether it should continue to rise faster than average wages'])
 
     # ------------------------------- 25 marks, A*
-    T.one(WA, (1930, 'an "always" claim that has to be tested against theory, market power and unpaid benefits together; few Level 5 answers are given to absolutes of this kind (2024 P1 Q10)'), 'AQA 2024 P1 Q10 (shape)', 25,
+    T.one(WA, (1930, 'an always claim tested on power, discrimination and value: 2023 P1 Q12 on monopsony separates by asking for whom, 2022 P1 Q13 had few links beyond simple MRP'), 'AQA 2024 P1 Q10 (shape)', 25,
           'The chief executive of a large company earns in three days what the average member of the staff earns in a year. Asked about this in Parliament, one of them replied that people are paid what they are worth. Her cleaner was not asked.',
           'Assess the view that wages always reflect the value of what workers produce.',
           ['In a competitive market wage = MRP: firms that pay less lose staff, and those that pay more lose money (diagram)',
@@ -165,7 +165,7 @@ def register(B):
            'What would test the claim: whether wages rise when workers can move more easily',
            'Judgement: productivity sets limits within which wages lie, but power, information and rules decide where; so "always" cannot be defended',
            'An overall assessment of whether wages always reflect the value of what workers produce'])
-    T.one(NM, (1910, 'compares two policies with different incidence and incentives, of which most candidates know only one well'), 'AQA 2025 P1 Q14 (shape, harder)', 25,
+    T.one(NM, (1910, 'two policies with different targets: 2023 P1 Q8 on poverty in work had generic answers that missed who is helped by which policy'), 'AQA 2025 P1 Q14 (shape, harder)', 25,
           'Most people in Britain who are poor live in a home where somebody works. There are two ways to help them. One is to make the employer pay more. The other is for the state to add to their wages. The first costs the Treasury nothing, or so it seems.',
           'Assess the view that a higher minimum wage is a better way than benefits for working people to reduce poverty.',
           ['Minimum wage: raises pay without direct public spending; may raise employment under monopsony, and reduces it in competitive markets (diagram)',
