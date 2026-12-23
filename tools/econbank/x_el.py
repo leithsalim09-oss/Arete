@@ -35,7 +35,7 @@ def register(B):
             'Good answers draw both supply curves with the same shift and name reasons for the difference'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(PS, (1930, 'elasticity over time in both directions, as the shortage nine of 2024 P1 Q7, where the explanation was usually wrong; here momentary, short and long run are needed'), 'AQA 2024 P1 Q07 (harder)', 'Forty hotels',
+    T.nine(PS, (1930, 'supply over time, in both directions: 2024 P1 Q3 some shifted supply when told about PES, and Q7 explanations of a shortage were usually wrong'), 'AQA 2024 P1 Q07 (harder)', 'Forty hotels',
            '''In 2015 a film was made on the island of Sorrel, and a year later a hundred thousand people wanted to sleep there. There were beds for nine thousand. A room that had been £60 went to £210.
            A bank offered loans to anyone who would build. By 2021 forty hotels had opened, and by then the film had been forgotten. A room is now £35. 'I should have sold in 2016,' says Mrs Tully, whose family has had an inn there since the time of her grandmother. Hotels, she says, are slow to come and slower to go away.''',
            'Hotels, she says, are slow to come and slower to go away', 'With the help of a diagram, explain why the price of hotel rooms rose so sharply and later fell below its starting level.',
@@ -48,7 +48,7 @@ def register(B):
             'Supply does not shift back: hotels are sunk costs, and stay open as long as the price covers variable cost ([[slower to go away]]): inelastic downwards',
             'With more beds and the old demand the price falls below the start ([[A room is now £35]])',
             'Good answers separate short and long run, show both shifts, and explain why supply reacts differently upwards and downwards'], own=True)
-    T.nine(US, (1950, 'incidence of a subsidy or benefit with inelastic supply: the gain goes to those who were not meant to have it'), 'AQA 2025 P1 Q03 (harder)', 'Whom the money was for',
+    T.nine(US, (1950, 'who gains from a subsidy when supply is inelastic: Nov 2020 P1 Q9 few handled the surpluses, and 2024 P1 Q3 some confused PES with PED'), 'AQA 2025 P1 Q03 (harder)', 'Whom the money was for',
            '''The parliament of Casterwick voted to give every tenant £100 a month towards the rent. There are forty thousand flats to let in the city, and there were forty thousand the year after. Nobody may build on the hills.
            Before the vote a flat cost £700. Within a year it cost £795. The tenants wrote to thank the parliament. Then they worked out what they were now paying, and wrote again. The landlords did not write.''',
            'Before the vote a flat cost £700. Within a year it cost £795', 'With the help of a diagram, explain why a subsidy to tenants may benefit landlords more than tenants.',
@@ -64,7 +64,7 @@ def register(B):
             'Good answers measure both shares on the diagram and explain them by elasticity, not by greed'], own=True)
 
     # ------------------------------- 15 marks, B
-    T.one(PD, (1640, 'determinants of PED with a definition and examples; factor lists are what candidates answer best, e.g. 2025 P1 Q13'), 'AQA 2025 P1 Q13 (shape)', 15,
+    T.one(PD, (1640, 'determinants of PED with a definition and examples; a list of factors like 2025 P1 Q13, which was well answered'), 'AQA 2025 P1 Q13 (shape)', 15,
           'When the price of salt doubles, people go on buying salt. When one airline to Rome doubles its fares, its aeroplanes fly empty.',
           'Explain the main factors that affect the price elasticity of demand for a product.',
           ['PED = % change in quantity demanded ÷ % change in price; elastic above 1, inelastic below 1 (ignoring the sign)',
@@ -91,7 +91,7 @@ def register(B):
            'Good answers link the sign and the size to a decision'])
 
     # ------------------------------- 15 marks, A*
-    T.one(US, (1910, 'uses both PED and PES for incidence, revenue and welfare loss at once; the tax and surplus 15 of Nov 2020 P1 (Q9) was answered weakly'), 'AQA Nov 2020 P1 Q09 (harder)', 15,
+    T.one(US, (1910, 'incidence, revenue and welfare loss from both elasticities: Nov 2020 P1 Q9 most drew the tax but few handled the surpluses'), 'AQA Nov 2020 P1 Q09 (harder)', 15,
           'In 1696 a tax was put on windows in England, and people bricked up their windows. A tax on salt had more success. Everybody hated both.',
           'Explain how the price elasticities of demand and supply affect the results of an indirect tax.',
           ['Tax shifts supply up by its amount; price rises, quantity falls (diagram)',
@@ -103,7 +103,7 @@ def register(B):
            'So taxes on inelastic goods are efficient but often regressive, as salt is a larger share of a poor family\'s spending',
            'Over time elasticities rise: revenue falls and the burden shifts',
            'Good answers use relative elasticities, not only PED, and link them to at least two of incidence, revenue and welfare loss'])
-    T.one(XD, (1920, 'turns XED round: from a number to how a market should be defined, with the traps in the estimate'), 'AQA Nov 2021 P1 Q11 (harder)', 15,
+    T.one(XD, (1920, 'XED used to define a market, with its traps: 2024 P1 Q3 confused kinds of related goods, and 2025 P1 Q11 shows theory without definitions at the lowest mean'), 'AQA Nov 2021 P1 Q11 (harder)', 15,
           'In the 1950s an American court had to decide whether a company that made three quarters of the country\'s cellophane was a monopoly. The company said that it had hardly a fifth of the market. The market, it explained, was wrapping.',
           'Explain how cross elasticity of demand can show whether firms are competitors, and why the results may mislead.',
           ['XED = % change in quantity demanded of A ÷ % change in price of B',
@@ -152,7 +152,7 @@ def register(B):
           'Smoking: 46% of adults in Great Britain in 1974 (ONS), and between 10% and 11% in the UK in 2024. The price is a rounded figure.')
 
     # ------------------------------- 25 marks, A*
-    T.one(YD, (1910, 'YED carried to the level of a country: micro theory for a macro question, against a deterministic claim'), 'AQA 2025 P2 Q14 (micro tools)', 25,
+    T.one(YD, (1910, 'YED at the level of a country: 2025 P2 Q14 on development strategies was found hard; the claim decides must be tested against other causes'), 'AQA 2025 P2 Q14 (micro tools)', 25,
           'As people grow richer they do not drink much more coffee. They do fly more often, buy better machines and see more doctors. A country that sells coffee may be told that the reason for its poverty is a number, and that the number is 0.4.',
           'Assess the view that the income elasticity of demand for a country\'s exports decides how fast it can grow.',
           ['YED below 1: demand grows more slowly than world income; above 1: faster',
@@ -169,7 +169,7 @@ def register(B):
            'Judgement: it has influence, stronger for large producers of a single crop, but it does not decide',
            'An overall assessment of whether YED for exports decides how fast a country can grow'],
           'The value of 0.4 is illustrative.')
-    T.one(PD, (1930, 'asks how far a known tool can be trusted: strong candidates must judge the estimate and not only use it, as in the lowest 25-mark mean of 2025 P1 (Q12)'), 'AQA 2025 P1 Q12 (shape)', 25,
+    T.one(PD, (1930, 'how far an estimate can guide a firm: 2025 P1 Q12 on what firms aim at had the lowest 25-mark mean and most Levels 1 and 2'), 'AQA 2025 P1 Q12 (shape)', 25,
           'A chain of bakeries was told that the price elasticity of demand for its bread was −0.6. It raised its prices by 10%, and then by 10% again. The first time sales fell by 6%. The second time they fell by 25%. The consultants had already been paid.',
           'Assess the view that estimates of elasticity are of little use to firms when they decide on prices.',
           ['Theory: inelastic demand: a higher price raises revenue and, as fewer units are made, profit too',

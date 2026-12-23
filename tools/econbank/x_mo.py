@@ -37,7 +37,7 @@ def register(B):
             'Good answers explain the role of productivity and show both effects on the diagram'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(PC, (1950, 'the long-run Phillips curve with expectations in several steps; the diagram must have three curves and the reason why they move'), 'AQA 2024 P2 Q11 (9-mark shape)', 'The same price for less',
+    T.nine(PC, (1950, 'three curves with expectations: 2024 P2 Q12 most stopped at the short-run Phillips curve, and Q11 some put cyclical unemployment into the natural rate'), 'AQA 2024 P2 Q11 (9-mark shape)', 'The same price for less',
            '''In 2010 the government of Tessany let inflation rise from 2% to 5%, and unemployment fell from 6% to 4%. It was re-elected.
            Two years later workers asked for 5% before they talked about anything else, and unemployment was back at 6%. The government let inflation go to 8%. Unemployment fell to 4% for a year. In 2016 inflation was 8% and unemployment 6%, and an old man in the ministry of finance drew three curves on a napkin. 'We have paid for the same thing twice,' he said, 'and it has been taken back both times.' ''',
            'it has been taken back both times', 'With the help of a diagram, explain why a government may not be able to keep unemployment low by accepting higher inflation.',
@@ -52,7 +52,7 @@ def register(B):
             'To lower the natural rate itself supply-side policies are needed',
             'If people form expectations quickly, even the short-run gain is small',
             'Good answers explain each movement on the diagram by expectations, in the right order'], own=True)
-    T.nine(CD, (1920, 'inflation as a transfer between groups, with real interest calculated: most answers would only name losers'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Two brothers and a house',
+    T.nine(CD, (1920, 'real interest and unexpected inflation: 2023 P2 Q8 students named inequality as an effect but did not analyse why'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Two brothers and a house',
            '''In 2020 Emil lent his brother Jonas 200,000 crowns to buy a house. They agreed on interest of 3% a year, to be paid each January, and the whole sum back after five years.
            Nobody expected what followed. In each of those years prices rose by about 10%, and so did Jonas's wages. In 2025 he handed over the 200,000, as agreed to the last crown. Emil thanked him, went to look at a house like the one that his brother had bought, and came home again. They have not quarrelled, but they do not talk about money.''',
            'In 2025 he handed over the 200,000, as agreed to the last crown', 'With the help of a diagram, explain how unexpected inflation redistributes income and wealth between lenders and borrowers.',
@@ -94,7 +94,7 @@ def register(B):
            'Good answers develop two or three costs and cover both households and firms'])
 
     # ------------------------------- 15 marks, A*
-    T.one(CD, (1930, 'good and bad deflation have to be told apart by cause, a point most answers would miss by treating falling prices as one thing'), 'AQA 2023 P2 Q11 (shape)', 15,
+    T.one(CD, (1930, 'deflation by cause: 2023 P2 Q11 some thought a leftward shift of SRAS was an increase, and Nov 2020 P2 Q11 the supply side was much weaker than the demand side'), 'AQA 2023 P2 Q11 (shape)', 15,
           'The price of a computer has fallen in almost every year for half a century, and nobody has complained. In the 1930s the price of nearly everything fell for four years, and people have not stopped writing about it.',
           'Explain why the effects of deflation on an economy depend on its cause.',
           ['Deflation: a sustained fall in the general price level, not in one price',
@@ -107,7 +107,7 @@ def register(B):
            'Low inflation with some falling prices (computers) is not deflation at all',
            'In practice both causes may be at work, as in Japan after 1995',
            'Good answers use two diagrams and trace what happens to output, debt and real interest in each case'])
-    T.one(PC, (1910, 'what shifts the short-run curve and what moves along it, used to read data in which there seems to be no curve at all'), 'AQA 2024 P2 Q11 (shape)', 15,
+    T.one(PC, (1910, 'why the curve moves: Nov 2020 P2 Q11 most wrote only on demand even for supply shocks, and 2024 P2 Q12 most kept to the short-run curve'), 'AQA 2024 P2 Q11 (shape)', 15,
           'A student was told that inflation and unemployment move in opposite directions. She looked at the figures for the 1970s, and they had gone up together. She looked at those for 2015 to 2019. One had fallen by two points, and the other had hardly moved.',
           'Explain why the relationship between inflation and unemployment may not be stable over time.',
           ['Short-run Phillips curve: lower unemployment, more pressure on wages, higher inflation: a movement along it is caused by changes in AD (diagram)',
@@ -155,7 +155,7 @@ def register(B):
            'An overall assessment of whether more government spending is the best way'])
 
     # ------------------------------- 25 marks, A*
-    T.one(OB, (1940, 'one target or several: a comparison of regimes; reconciling conflicts was the hard 25 of 2023 P2 (Q12)'), 'AQA 2023 P2 Q12 (shape)', 25,
+    T.one(OB, (1940, 'one aim above the others: 2022 P2 Q8 weak answers wrote on control and not on importance, and 2023 P2 Q12 only listed conflicts'), 'AQA 2023 P2 Q12 (shape)', 25,
           'The Bank of England has one main aim, inflation of 2%. The Federal Reserve in Washington has two, stable prices and as many jobs as possible. In 2022 both of them had inflation of about 9%.',
           'Assess the view that a government should give priority to low inflation over all its other macroeconomic objectives.',
           ['For: stable prices are a condition for the others: planning, investment, saving, competitiveness',
@@ -173,7 +173,7 @@ def register(B):
            'Judgement: priority for inflation makes sense for the central bank and in high inflation, not as a general rule for a government',
            'An overall assessment of whether low inflation should have priority over all other objectives'],
           'CPI inflation in 2022: average 9.1% in the UK and 8.0% in the USA, where it peaked at 9.1% in June.')
-    T.one(CI, (1920, 'monetary against supply explanations of the same inflation, to be tested on evidence; 2024 P2 Q10 on money and inflation was in the same field'), 'AQA 2024 P2 Q10 (shape)', 25,
+    T.one(CI, (1920, 'causes of the same inflation weighed on evidence: 2024 P2 Q10 only the strongest used the quantity theory, and 2023 P2 Q11 some could not explain why SRAS shifts'), 'AQA 2024 P2 Q10 (shape)', 25,
           'In 2021 prices began to rise in almost every rich country at once. Some economists had been watching the price of gas. Others had been watching what governments had spent in the year before. In 2023 both groups published books to say that they had been right.',
           'Assess the view that inflation is mainly caused by governments and central banks and not by events outside their control.',
           ['Demand side: cheap money, QE and large deficits raise AD beyond capacity (diagram): policy as the cause',
