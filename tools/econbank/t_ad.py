@@ -445,4 +445,4 @@ def register(B):
                'Better policies: general support such as skills, planning, power supply and stable rules, and bank regulation to limit risky lending',
                'Evaluation: depends on spare capacity, on whether productivity gains appear and on who carries the risk',
                'An overall assessment of whether governments should encourage an investment boom because more investment always benefits an economy'],
-              'The country and its figures are illustrative. Checked 23 Dec 2026: the Bank of England says that UK growth in the third quarter of 2026 (0.7%) was partly due to AI-related investment.')
+              'The country and its figures are illustrative. Checked 23 Dec 2026: the Bank of England says that UK growth in the third quarter of 2026 (0.6% after the ONS revision of 22 December) was partly due to AI-related investment.')

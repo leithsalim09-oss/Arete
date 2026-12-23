@@ -241,7 +241,7 @@ def register(B):
 
     # =============================== ESSAYS ===============================
     T.essay(LV, (1850, '15 on comparing over time (2025 P2 Q13 asked about countries); 25 "best single indicator" is a judgement most can start and few finish'), 'AQA 2025 P2 Q13–Q14 (shape)', ('09', '10'),
-            'Real GDP per head in the UK was about 1.7% higher in the autumn of 2026 than a year before. In the same months surveys found that many people felt worse off. Iceland, Norway and other Nordic countries came top of the United Nations\' Human Development Index for 2026, although several countries have higher incomes. Economists have been arguing about how to measure living standards for as long as they have measured GDP.',
+            'Real GDP in the UK was 1.8% higher in July to September 2026 than a year before, but real household income per head did not grow at all in those three months. In the same months surveys found that many people felt worse off. Iceland, Norway and other Nordic countries came top of the United Nations\' Human Development Index for 2026, although several countries have higher incomes. Economists have been arguing about how to measure living standards for as long as they have measured GDP.',
             'Explain why national income data may give a misleading picture of changes in living standards over time.',
             ['Define living standards: the well-being of people, material and otherwise. National income: the value of output or incomes in a year',
              'Inflation: nominal figures exaggerate the change, so real values are needed, and a price index is itself imperfect',
@@ -266,7 +266,7 @@ def register(B):
              'For comparing countries it must be at PPP',
              'Evaluation: probably the best single number for changes in output and material living standards in one country over a few years; less good for rich countries and for quality of life. A small set of indicators is better than any one',
              'An overall assessment of whether real GDP per head is the best single indicator of living standards'],
-            'Checked 23 Dec 2026: ONS first estimate, GDP per head up 1.7% on a year earlier in July to September 2026. UNDP, Human Development Report 2026: Iceland 0.975, Norway 0.973, UK 0.948, USA 0.940.')
+            'Checked 23 Dec 2026: ONS figures as revised on 22 December, GDP up 1.8% on a year earlier in July to September 2026, with no growth in real household disposable income per head in the quarter. UNDP, Human Development Report 2026: Iceland 0.975, Norway 0.973, UK 0.948, USA 0.940.')
     T.essay(PR, (1930, '15 and 25 on measuring inflation: never set as an essay (spec 4.2.1.3), and it must avoid the usual causes and policies of inflation'), 'Spec 4.2.1.3 (essay shape)', ('11', '12'),
             'Every month price collectors and shop scanners record the prices of around 760 goods and services. The result is a single number, which decides how much benefits and many pensions rise, guides the Bank of England and is argued over in every pay dispute. In November 2026 that number was 3.6%. The cost of housing, which includes rent and energy, had risen by 5.3%, and food by 1.5%.',
             'Explain how a consumer price index is used to measure inflation, and why the result may not be accurate for every household.',

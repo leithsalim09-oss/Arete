@@ -295,7 +295,7 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
                 if len(series) > 1 and si == 0 and float(v) < float(series[1][1][i]): dy = 15
                 if len(series) > 1 and si == 1 and float(v) > float(series[0][1][i]): dy = -8
                 if dy == 15 and Y(v) + dy > Y0 - 2:   # no room above the axis: beside the first point, over any other
-                    dx, anchor, dy = (-7, 'end', 4) if i == 0 else (0, 'middle', -8)
+                    dx, anchor, dy = (-7, 'end', 4) if i == 0 and Y(v) < Y0 - 6 else (0, 'middle', -8)
                 if (si, i) in lab: o.append('<text x="%.1f" y="%.1f" text-anchor="%s" font-size="11">%s</text>' % (Xc(i) + dx, Y(v) + dy, anchor, esc(lf(v))))
     if len(series) > 1:
         ly = 18 + 16 * len(tl) + 2

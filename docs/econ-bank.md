@@ -204,7 +204,7 @@ MPC. The February mock bank already has the saving ratio essay.
 | Long-run aggregate supply (4.2.2.6) | Causes, vertical curve, LRAS left figure, Keynesian AS (figure and words), banks, temporary shock; shrinking workforce 9-marker. A*: potential output from three rates, essay pair on the two curves | Nov 2021 P2 Q07, Nov 2021 P3 MCQ 12, 2022 P3 MCQ 12 |
 | Macroeconomic equilibrium and shocks (4.2.2.2) | Long-run adjustment, two shifts (figure and words), world slowdown, tax cut, positive supply shock. A*: rise in output with sloping SRAS, essay pair on shocks | Nov 2021 P3 MCQ 30, 2025 P3 MCQ 04, Nov 2020 P2 Q11 |
 
-Facts to recheck: Bank Rate and the MPC vote (17 December 2026), CPI inflation, the Ofgem price cap, ONS investment growth.
+Facts to recheck: Bank Rate and the MPC vote (17 December 2026), CPI inflation, the Ofgem price cap, ONS investment growth, UK growth in Q3 2026 (0.6% after revision).
 
 ### Measures of economic performance (23 Dec 2026, 57 questions, 296 marks; B 32, A 16, A* 9)
 
@@ -218,7 +218,7 @@ Spec 4.2.1.2 to 4.2.1.4. Uses of index numbers and the CPI, with no technical de
 | National income and living standards (4.2.1.4) | Distribution, unpaid work, regrettable spending, HDI (2, real data), leisure, income sent abroad, informal economy; real HDI pair, essay pair; Lorenz 9-marker. A*: real GDP per head from three rates, HDI context | 2025 P3 MCQ 12, 2019 P2 Q01 to Q04, 2025 P2 Q13 |
 | Comparing countries (4.2.1.4) | Why PPP, PPP rate, income at PPP, currency falls, size or income per head, combined average; two countries pair; exchange rate 9-marker. A*: real income ratio | 2022 P3 MCQ 05, 2025 P3 MCQ 30, 2025 P2 Q05 |
 
-Facts to recheck: UNDP Human Development Report 2026 table, ONS CPI for November 2026 (3.6%, housing 5.3%, food 1.5%), GDP per head.
+Facts to recheck: UNDP Human Development Report 2026 table, ONS CPI for November 2026 (3.6%, housing 5.3%, food 1.5%), GDP growth to Q3 2026 (1.8%).
 
 ### Financial markets and monetary policy (23 Dec 2026, 60 questions, 307 marks; B 34, A 16, A* 10)
 
@@ -268,6 +268,22 @@ Spec 4.2.5.2. The February mock bank already has the essay on productivity by fr
 
 Also an essay pair on privatisation (free-market). Facts to recheck: OECD R&D shares for 2023, train operators in public
 ownership, ONS unemployment and inactivity.
+
+### The international economy (23 Dec 2026, 70 questions, 325 marks; B 42, A 18, A* 10)
+
+Spec 4.2.6.1 to 4.2.6.5, the widest section in the spec. The February mock bank already has the US tariffs and falling yen
+contexts and the essays on the current account deficit and on comparative advantage and trade with the EU.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Globalisation (4.2.6.1) | Definition, causes, supply chains, spillovers, transfer pricing, losers, reshoring, openness, migration; FDI 9-marker; essay pair on causes and multinationals. A*: value added in a phone, peak globalisation pair | 2023 P2 Q09, 2024 P2 Q08, 2025 P2 Q05 to Q07 |
+| Trade and protectionism (4.2.6.2) | Comparative advantage, terms of trade, specialisation, tariff figure, quota, export subsidy, customs union, Single Market, trade diversion, WTO, infant industry, steel; tariff 9-marker; essay pair. A*: tariff and foreign receipts | 2023 P3 MCQ 22, 2025 P3 MCQ 24 and 25, 2022 P3 MCQ 13, 2022 P2 Q07 |
+| The balance of payments (4.2.6.3) | Placing items (2), UK balance, FDI or portfolio, switching and reducing, J-curve, growth, financing, imbalances; real UK pair; VAT 9-marker. A*: depreciation and the balance, essay pair on surpluses | 2023 P3 MCQ 21, Nov 2021 P3 MCQ 29, 2022 P2 Q09 |
+| Exchange rate systems (4.2.6.4) | Demand figure, real change in the pound, export prices, defending a rate, inflation, floating, currency union (2), managed rate, import content; depreciation 9-marker. A*: real competitiveness, currency pair, euro context | 2019 P2 Q09 and Q10, 2023 P3 MCQ 23, 2025 P2 Q01 to Q04, Nov 2020 P2 Q10 |
+| Economic growth and development (4.2.6.5) | Growth or development, features, primary products, property rights, corruption, human capital, strategies, aid, microfinance, population; schooling pair; well 9-marker. A*: aid, debt and coffee, aid or trade context | 2022 P2 Q01 to Q04, 2025 P2 Q14 |
+
+Facts to recheck: UK trade and current account (House of Commons Library SN02815; ONS Q3 2026), the pound against the dollar,
+euro membership (21 since January 2026), aid cuts.
 
 ## Review log
 
