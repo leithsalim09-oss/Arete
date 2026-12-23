@@ -55,10 +55,10 @@
       return `<div class="wall" id="wall">
         ${tile('wR', 'papers', run ? 'papers/' + (run.phase === 'mark' ? 'mark' : 'sit') : 'papers', photo(V.img('desk')), '<h2>Race sim</h2>', raceTile())}
         ${tile('wC', 'cards', 'cards', photo(V.img('flashcards-tile')), `<div class="chd"><h2>Cards</h2><span>${n ? n + ' today' : 'Done for today'}</span></div><ul class="wdue">${dueList()}</ul>`, '')}
-        ${tile('wM', 'mocks', 'test', photo(V.img('books-all')), '<h2>Mocks</h2>', e ? inDays(V.daysTo(e.date)) : 'Practise by topic')}
-        ${tile('wS', 'season', 'season', photo(V.img('circuit')) + lap(), seasonTile(), '')}
+        ${tile('wM', 'mocks', 'test', photo(V.img('books-tile')), '<h2>Mocks</h2>', e ? inDays(V.daysTo(e.date)) : 'Practise by topic')}
+        ${tile('wS', 'season', 'season', photo(V.img('circuit-tile')) + lap(), seasonTile(), '')}
         ${tile('wT', 'topics', 'wheel?s=' + sid, `<div class="wtree">${V.wheelSvg(sid, true)}</div>`, '<h2>Topics</h2>', `Your ${A.subject(sid).name} wheel is ${V.full(sid)}% full`)}
-        ${tile('wD', 'drivers', 'drivers', photo('gallery/driver-night.webp'), `<h2>${esc(d[0])}</h2>`, d[1])}
+        ${tile('wD', 'drivers', 'drivers', photo('gallery/driver-night.webp?v=2'), `<h2>${esc(d[0])}</h2>`, d[1])}
         ${tile('wB', 'brain', 'brain', photo(V.img('brain')), '<h2>Brain</h2>', notes ? V.plural(notes, 'note') : 'Your notes')}
       </div>`;
     }
