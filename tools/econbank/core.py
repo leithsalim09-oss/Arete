@@ -265,6 +265,7 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
         o.append('<text x="%.1f" y="%.1f" text-anchor="end">%s</text>' % (X0 - 6, Y(t) + 4, esc(('%g' % t) if t < 1000 else '{:,}'.format(int(t)).replace(',', ' '))))
     o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#000"/>' % (X0, Y0, X1, Y0))
     o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#000"/>' % (X0, Y0, X0, Y1))
+    if top < 0 < bot: o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#000"/>' % (X0, Y(0), X1, Y(0)))
     for i, c in enumerate(cats): o.append('<text x="%.1f" y="%.1f" text-anchor="middle">%s</text>' % (Xc(i), Y0 + 16, esc(c)))
     if xlabel: o.append('<text x="%.1f" y="%.1f" text-anchor="middle">%s</text>' % ((X0 + X1) / 2, Y0 + 34, esc(xlabel)))
     o.append('<text x="12" y="%.1f" text-anchor="middle" transform="rotate(-90 12 %.1f)">%s</text>' % ((Y0 + Y1) / 2, (Y0 + Y1) / 2, esc(ylabel)))
@@ -276,8 +277,9 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
             off = 0 if len(series) == 1 else (-bw / 2 if si == 0 else bw / 2)
             for i, v in enumerate(vs):
                 x = Xc(i) + off - bw / 2
-                o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#000"/>' % (x, Y(v), bw, Y0 - Y(v), fill))
-                if (si, i) in lab: o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="11">%s</text>' % (x + bw / 2, Y(v) - 4, esc(lf(v))))
+                base = Y(max(top, min(0, bot)))   # bars stand on zero, so a negative value hangs below it
+                o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#000"/>' % (x, min(Y(v), base), bw, abs(base - Y(v)), fill))
+                if (si, i) in lab: o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="11">%s</text>' % (x + bw / 2, Y(v) + (13 if v < 0 else -4), esc(lf(v))))
         else:
             d = 'M' + ' L'.join('%.1f %.1f' % (Xc(i), Y(v)) for i, v in enumerate(vs))
             o.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.8"%s/>' % (d, stroke, dash))
@@ -292,6 +294,8 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
                     elif prev > float(v) > nxt: dx, anchor, dy = 6, 'start', -6    # falling through: above right
                 if len(series) > 1 and si == 0 and float(v) < float(series[1][1][i]): dy = 15
                 if len(series) > 1 and si == 1 and float(v) > float(series[0][1][i]): dy = -8
+                if dy == 15 and Y(v) + dy > Y0 - 2:   # no room above the axis: beside the first point, over any other
+                    dx, anchor, dy = (-7, 'end', 4) if i == 0 else (0, 'middle', -8)
                 if (si, i) in lab: o.append('<text x="%.1f" y="%.1f" text-anchor="%s" font-size="11">%s</text>' % (Xc(i) + dx, Y(v) + dy, anchor, esc(lf(v))))
     if len(series) > 1:
         ly = 18 + 16 * len(tl) + 2

@@ -220,6 +220,24 @@ Spec 4.2.1.2 to 4.2.1.4. Uses of index numbers and the CPI, with no technical de
 
 Facts to recheck: UNDP Human Development Report 2026 table, ONS CPI for November 2026 (3.6%, housing 5.3%, food 1.5%), GDP per head.
 
+### Financial markets and monetary policy (23 Dec 2026, 60 questions, 307 marks; B 34, A 16, A* 10)
+
+Spec 4.2.4.1 to 4.2.4.4. No credit multiplier, no liquidity or capital ratio calculations, regulators by role only. The
+February mock bank already has the essay on the Bank of England's role and QE.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Money and financial markets (4.2.4.1) | Functions, characteristics, liquidity, narrow and broad money, money and capital markets (2), MV = PQ (2), role of markets; essay pair on finance for firms. A*: MV = PQ with three changes, money growth pair | 2022 P3 MCQ 10, Nov 2021 P2 Q13 |
+| Bonds and shares (4.2.4.1) | Yield, price from yield, inverse link, debt or equity (2), risk, who loses, return; safe haven 9-marker. A*: price fall from two yields, bond pair, essay pair on yields | 2022 P3 MCQ 25, 2025 P3 MCQ 17, Nov 2021 P2 Q01 to Q04 |
+| Commercial and investment banks (4.2.4.2) | Which bank does what, liabilities, liquid assets, profit against liquidity, credit creation (2), spread, maturity mismatch; small loans pair; credit 9-marker. A*: net interest income | Nov 2021 P3 MCQ 07, 2022 P3 MCQ 26, 2025 P3 MCQ 18, 2023 P2 Q07 |
+| Monetary policy (4.2.4.3) | MPC, transmission (3), QE, forward guidance, Funding for Lending, real rate, forecasts; real UK pair; loan 9-marker; real UK Bank Rate context. A*: real Bank Rate figure, essay pair on tools and the 2% target | 2023 P3 MCQ 06 and 18, Nov 2021 P3 MCQ 14, 2019 P2 Q11, 2023 P2 Q05 to Q08 |
+| Regulation and financial stability (4.2.4.4) | Moral hazard, systemic risk, bank run, regulators, capital, costs of rules, crisis to jobs, deposit insurance; externality 9-marker. A*: bond losses and a run, bank failure context | 2023 P3 MCQ 29, 2022 P3 MCQ 11, 2019 P2 Q12 |
+
+Facts to recheck: Bank Rate and the MPC vote (17 December 2026), CPI (ONS D7G7) and unemployment (ONS MGSX) series, ten-year
+gilt yield (about 5%), OBR debt interest, mortgage refinancing figures (Financial Stability Report, November 2026).
+
+`core.svg_chart` now stands bars on zero, so negative values hang below it, and keeps low labels off the axis.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the

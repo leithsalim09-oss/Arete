@@ -4,10 +4,10 @@ How the questions are made and checked: docs/econ-bank.md."""
 import re, json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx, t_pd, t_lm, t_mf, t_gi, t_ad, t_ep, ranks
+import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx, t_pd, t_lm, t_mf, t_gi, t_ad, t_ep, t_fm, ranks
 
 MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx,
-           t_pd, t_lm, t_mf, t_gi, t_ad, t_ep]
+           t_pd, t_lm, t_mf, t_gi, t_ad, t_ep, t_fm]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-econ.js')
 
