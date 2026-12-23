@@ -246,8 +246,13 @@
       if (s.flipped && c.type === 'scheme') { const k = s.got.filter(Boolean).length; sug = k === c.points.length ? 2 : k === 0 ? 0 : 1; }
       const now = Date.now();
       const grades = s.flipped ? `<div class="grades fc-grades">${[['Again', 'var(--down)'], ['Hard', 'var(--yellow)'], ['Good', 'var(--up)'], ['Easy', 'var(--blue)']].map((g, i) => `<button data-act="grade" data-g="${i}" style="border-color:${g[1]};color:${g[1]};${i === sug ? 'box-shadow:0 0 0 3px ' + g[1] + '55' : ''}"><span>${F.label(c, i, now)}</span>${g[0]}</button>`).join('')}</div>` : `<button class="btn" style="min-height:56px;font-size:17px" data-act="flip">Show answer</button>`;
-      return `<section style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="icon-btn" data-act="fcClose" aria-label="End this session">&times;</button><span class="label" style="flex:1;color:${A.color(c.subjectId)}">${s.cram ? esc(s.cram) + '. ' : ''}${esc(c.deck.replace(/::/g, ' / '))}${t && c.deck.indexOf(t.topic.name) < 0 ? '. ' + esc(t.topic.name) : ''}</span>${cnt}<button class="btn ghost sm" data-act="fcUndo" ${s.undo.length ? '' : 'disabled'} title="Undo (Z)">Undo</button></section>
-        <section class="panel revcard"><div class="fc-face fc-front">${faces.front}</div>${body}</section>${grades}
+      // the card animates in when it is new and turns over when the answer shows, but not on other re-renders (ticking a point)
+      const seen = A.ui.fcShown || {}, anim = seen.id !== c.id ? 'fcx-in' : s.flipped && !seen.flipped ? 'fcx-turn' : '';
+      A.ui.fcShown = { id: c.id, flipped: !!s.flipped };
+      const leftN = cn ? cn.new + cn.learn + cn.review : s.list.length, doneShare = s.n + leftN ? s.n / (s.n + leftN) : 0;
+      return `<div class="fcx-run" style="--c:${A.color(c.subjectId)}"><i style="width:${Math.round(doneShare * 100)}%"></i></div>
+        <section style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="icon-btn" data-act="fcClose" aria-label="End this session">&times;</button><span class="label" style="flex:1;color:${A.color(c.subjectId)}">${s.cram ? esc(s.cram) + '. ' : ''}${esc(c.deck.replace(/::/g, ' / '))}${t && c.deck.indexOf(t.topic.name) < 0 ? '. ' + esc(t.topic.name) : ''}</span>${cnt}<button class="btn ghost sm" data-act="fcUndo" ${s.undo.length ? '' : 'disabled'} title="Undo (Z)">Undo</button></section>
+        <section class="panel revcard fcx-card ${anim}" style="--c:${A.color(c.subjectId)}"><div class="fc-face fc-front">${faces.front}</div>${body}</section>${grades}
         <p class="mono muted" style="font-size:11px;text-align:center">SPACE shows the answer, then 1 AGAIN, 2 HARD, 3 GOOD, 4 EASY. Z undoes.</p>`;
     },
     mount() {
