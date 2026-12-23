@@ -1,0 +1,366 @@
+[
+ {
+  "type": "scheme",
+  "front": "Name three features used to place a market on the spectrum from perfect competition to monopoly.",
+  "points": [
+   "The number of firms",
+   "How differentiated the products are",
+   "How easy it is to enter the market"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "structures"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "At what output does a firm maximise profit?",
+  "back": "Where marginal cost equals marginal revenue, MC = MR, in every market structure.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "objectives"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five objectives firms may pursue other than profit maximisation.",
+  "points": [
+   "Survival",
+   "Growth",
+   "Sales revenue maximisation",
+   "Market share",
+   "Quality"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "structures",
+   "objectives"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define satisficing.",
+  "back": "Making enough profit to keep shareholders content rather than maximising profit, so managers can pursue their own goals.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "objectives"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Explain the divorce of ownership from control.",
+  "back": "In large companies shareholders own the firm but managers run it. Managers may pursue their own aims, such as growth and high salaries, instead of maximising profit for shareholders: the principal-agent problem.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "objectives"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four features of monopolistic competition.",
+  "points": [
+   "Many firms",
+   "Differentiated products",
+   "Low barriers to entry and exit",
+   "Each firm has some price-making power"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "structures",
+   "monopolistic"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain why, in long-run equilibrium, monopolistically competitive markets are neither productively nor allocatively efficient. [15 marks]",
+  "points": [
+   "Productive efficiency needs output at minimum AC; allocative efficiency needs P = MC",
+   "Products are differentiated, so each firm faces a downward-sloping demand curve",
+   "Short-run supernormal profit attracts new firms because barriers to entry are low",
+   "Entry shifts each firm's demand curve left until it is tangent to the AC curve: normal profit",
+   "The tangency is on the falling part of AC, so output is below minimum AC: productively inefficient, with excess capacity",
+   "The firm produces where MC = MR, and since price is above MR, price is above MC: allocatively inefficient",
+   "Diagram: AR tangent to AC, with MC = MR at a lower output than minimum AC"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "structures",
+   "monopolistic",
+   "twin-2023-p1-q09"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five features of oligopoly.",
+  "points": [
+   "A few large firms dominate the market",
+   "High barriers to entry",
+   "Interdependence: each firm must consider rivals' reactions",
+   "Non-price competition",
+   "A high concentration ratio"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define a concentration ratio.",
+  "back": "The combined market share of the largest firms in a market. A five-firm ratio is the share of the five biggest firms.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "Six supermarkets have market shares of 27%, 16%, 14%, 12%, 10% and 8%. Calculate the four-firm concentration ratio. [2 marks]",
+  "points": [
+   "27 + 16 + 14 + 12",
+   "69%"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between collusive and non-collusive oligopoly?",
+  "back": "In collusive oligopoly firms cooperate to fix prices and output to raise joint profit. In non-collusive oligopoly firms compete, so prices are stable but price wars can break out.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define a cartel.",
+  "back": "A formal agreement between firms to fix prices and limit output. Cartels are illegal in the UK.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain how the kinked demand curve model shows that prices are sticky in oligopoly.",
+  "points": [
+   "If one firm raises its price, rivals do not follow, so it loses many customers: demand above P* is elastic",
+   "If one firm cuts its price, rivals follow, so it gains few customers: demand below P* is inelastic",
+   "So any price change cuts revenue, and the price stays at P*",
+   "The MR curve has a vertical gap at Q*, so MC can change within the gap while price and output stay the same",
+   "The model shows interdependence but does not explain how P* was set in the first place"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "structures",
+   "oligopoly"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Kinked demand curve: demand is elastic above the current price P* and inelastic below it, so the price stays at P* and output at Q*",
+   "xLabel": "Quantity",
+   "yLabel": "Price",
+   "curves": [
+    {
+     "id": "D1",
+     "label": "Elastic",
+     "pts": [
+      [
+       44,
+       58
+      ],
+      [
+       8,
+       74
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "D2",
+     "label": "Inelastic",
+     "pts": [
+      [
+       44,
+       58
+      ],
+      [
+       62,
+       8
+      ]
+     ],
+     "color": "#B9ADFF"
+    }
+   ],
+   "points": [
+    {
+     "label": "Kink",
+     "at": [
+      44,
+      58
+     ],
+     "guides": true,
+     "yTick": "P*",
+     "xTick": "Q*"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define price leadership.",
+  "back": "When one dominant firm sets its price and the other firms in the market follow it, without a formal agreement.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define a contestable market.",
+  "back": "A market where new firms can enter and leave easily because there are low barriers to entry and no sunk costs, so existing firms face the threat of competition.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "contestability"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define sunk costs.",
+  "back": "Costs that cannot be recovered if a firm leaves the market. Example: advertising spending.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "contestability"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Define hit-and-run competition.",
+  "back": "When a firm enters a market to take a share of supernormal profit and leaves before incumbents can respond, which is possible only when there are no sunk costs.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "contestability"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain how market contestability affects the performance of an industry. [15 marks]",
+  "points": [
+   "A contestable market has low barriers to entry and exit and no sunk costs",
+   "The threat of entry matters, even if there are few firms",
+   "Supernormal profit would attract hit-and-run entrants",
+   "So incumbents keep prices close to average cost and make only normal profit",
+   "They must keep costs down, so they are productively efficient",
+   "Prices close to marginal cost improve allocative efficiency",
+   "Firms keep innovating to stay ahead of potential entrants",
+   "Example: low-cost airlines entering routes once landing slots became available"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "structures",
+   "contestability",
+   "twin-2023-p1-q13"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between static and dynamic efficiency?",
+  "back": "Static efficiency is efficiency at a point in time: productive and allocative efficiency. Dynamic efficiency is improvement over time from investment, innovation and new technology.",
+  "tags": [
+   "econ",
+   "def",
+   "structures",
+   "efficiency"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ }
+]
