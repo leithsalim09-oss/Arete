@@ -4,7 +4,7 @@ import importlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-ORDER = ['t_integration', 't_differentiation', 't_algebra', 't_trigonometry', 't_sequences', 't_coordinate', 't_exponentials', 't_vectors', 't_numerical', 't_proof']
+ORDER = ['t_integration', 't_differentiation', 't_algebra', 't_trigonometry', 't_sequences', 't_coordinate', 't_exponentials', 't_vectors', 't_numerical', 't_proof', 't_equations']
 
 topics, seen, bad = [], set(), 0
 spec = open(os.path.join(HERE, '..', '..', 'docs', 'maths-spec.md'), encoding='utf-8').read()
