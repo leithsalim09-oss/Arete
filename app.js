@@ -125,7 +125,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (fresh || !navigator.serviceWorker.controller) return;
       fresh = true;
-      window.addEventListener('hashchange', () => location.reload(), { once: true });
+      window.addEventListener('hashchange', () => { (A.saveSettled ? A.saveSettled() : Promise.resolve()).then(() => location.reload()); }, { once: true }); // never mid-write
     });
   }
 })();

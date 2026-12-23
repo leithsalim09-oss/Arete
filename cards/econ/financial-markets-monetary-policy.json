@@ -1,0 +1,390 @@
+[
+ {
+  "type": "scheme",
+  "front": "Name the four functions of money.",
+  "points": [
+   "Medium of exchange",
+   "Store of value",
+   "Unit of account",
+   "Standard of deferred payment"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "monetary",
+   "money"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between narrow money and broad money?",
+  "back": "Narrow money is notes, coins and bank balances that can be spent at once. Broad money is narrow money plus less liquid deposits such as savings accounts.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "money"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Define the money market, the capital market and the foreign exchange market.",
+  "back": "The money market lends and borrows for the short term, under a year. The capital market raises long-term finance through shares and bonds. The foreign exchange market trades currencies.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "markets"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between debt finance and equity finance?",
+  "back": "Debt is borrowing, through loans and bonds, that must be repaid with interest. Equity is selling shares, which gives the buyer part ownership and a share of profits.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "markets"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "cloze",
+  "front": "Bond yield = {{c1::annual coupon}} ÷ {{c2::market price of the bond}} × 100. When a bond's price rises, its yield {{c3::falls}}.",
+  "tags": [
+   "econ",
+   "method",
+   "monetary",
+   "bonds"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "A bond with a face value of £100 pays a coupon of £5 a year. Its market price falls to £80. Calculate its yield.",
+  "points": [
+   "Yield = 5 ÷ 80 × 100",
+   "6.25%"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "monetary",
+   "bonds"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "Name three roles of commercial banks.",
+  "points": [
+   "Accept deposits",
+   "Lend to households and firms",
+   "Run the payments system"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "monetary",
+   "banks"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "How do commercial banks create money?",
+  "back": "A new loan creates a new deposit, so bank lending adds to the money supply.",
+  "tags": [
+   "econ",
+   "chain",
+   "monetary",
+   "banks"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Which three aims must a commercial bank balance?",
+  "back": "Liquidity, profitability and security.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "banks"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain the conflict between liquidity and profitability for a commercial bank.",
+  "points": [
+   "Liquid assets such as cash earn little",
+   "Loans earn the most but are the least liquid",
+   "So more lending raises profit but raises the risk of running out of cash"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "monetary",
+   "banks"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five functions of the Bank of England.",
+  "points": [
+   "Setting monetary policy",
+   "Banker to the government",
+   "Banker to the commercial banks",
+   "Lender of last resort",
+   "Regulating banks to keep the financial system stable"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "monetary",
+   "central-bank"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Who sets Bank Rate in the UK and what is its target?",
+  "back": "The Monetary Policy Committee of the Bank of England, nine members, sets Bank Rate to meet the government's target of 2% CPI inflation.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "central-bank"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "How does a rise in Bank Rate reduce consumption?",
+  "points": [
+   "Borrowing is dearer and saving more rewarding",
+   "Higher mortgage payments cut disposable income",
+   "Falling house prices cut household wealth"
+  ],
+  "tags": [
+   "econ",
+   "chain",
+   "monetary",
+   "transmission"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "How does a rise in Bank Rate affect investment?",
+  "back": "Investment falls because projects cost more to finance.",
+  "tags": [
+   "econ",
+   "chain",
+   "monetary",
+   "transmission"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "How does a rise in Bank Rate work through the exchange rate?",
+  "points": [
+   "Hot money flows in, so the pound appreciates",
+   "Exports become dearer and imports cheaper, so net exports fall",
+   "Cheaper imports also cut cost-push inflation"
+  ],
+  "tags": [
+   "econ",
+   "chain",
+   "monetary",
+   "transmission"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: how long does a change in Bank Rate take to have its full effect on inflation?",
+  "back": "Up to about two years: a time lag.",
+  "tags": [
+   "econ",
+   "eval",
+   "monetary",
+   "transmission"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Define quantitative easing.",
+  "back": "The central bank creates new money to buy assets, mainly government bonds, from financial institutions, to raise the money supply and lower long-term interest rates.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "qe"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain how quantitative easing can raise aggregate demand.",
+  "points": [
+   "The Bank of England creates money to buy bonds",
+   "Bond prices rise, so yields and long-term interest rates fall",
+   "Asset prices and wealth rise",
+   "Consumption and investment rise, so AD shifts right"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "monetary",
+   "qe"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "UK example of quantitative easing.",
+  "back": "The Bank of England began QE in March 2009 and had bought £895bn of assets by the end of 2021. It cut Bank Rate to 0.1% in March 2020.",
+  "tags": [
+   "econ",
+   "example",
+   "monetary",
+   "qe"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Define forward guidance.",
+  "back": "When the central bank tells markets how it expects to set interest rates in future, to shape expectations and borrowing decisions now.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "central-bank"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "What was the Funding for Lending Scheme?",
+  "back": "A Bank of England scheme from 2012 that gave banks cheap funding if they increased lending to households and firms.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "central-bank"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "scheme",
+  "front": "Name the three UK financial regulators and what each does.",
+  "points": [
+   "Prudential Regulation Authority: keeps each bank and insurer safe",
+   "Financial Policy Committee: watches for risks to the whole financial system",
+   "Financial Conduct Authority: protects consumers and keeps markets fair"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "monetary",
+   "regulation"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Why can banks fail?",
+  "back": "Banks borrow short and lend long: deposits can be withdrawn at once but loans are tied up for years. If many depositors withdraw at once, the bank runs out of liquidity. If many loans go bad, it runs out of capital.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "regulation"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Define moral hazard in the banking system.",
+  "back": "When banks take bigger risks because they expect the state to rescue them if they fail.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "regulation"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ },
+ {
+  "type": "basic",
+  "front": "Define systemic risk.",
+  "back": "The risk that the failure of one bank spreads to others and the whole financial system, cutting lending in the real economy.",
+  "tags": [
+   "econ",
+   "def",
+   "monetary",
+   "regulation"
+  ],
+  "subject": "econ",
+  "topic": "Financial markets and monetary policy",
+  "deck": "Economics::Financial markets and monetary policy"
+ }
+]

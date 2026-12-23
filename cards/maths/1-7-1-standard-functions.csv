@@ -1,0 +1,8 @@
+#separator:comma
+Front,Back,Type,Tags
+d/dx x^n,nx^(n-1),Basic,maths formula feb-mock
+d/dx sin kx,k cos kx,Basic,maths formula feb-mock
+d/dx cos kx,-k sin kx,Basic,maths formula feb-mock
+d/dx ln x,1/x,Basic,maths formula feb-mock
+d/dx a^x,a^x ln a,Basic,maths formula feb-mock
+d/dx a^(kx),ka^(kx) ln a,Basic,maths formula feb-mock
