@@ -368,6 +368,20 @@ Spec 4.1.5.3, 4.1.5.6, 4.1.5.7 and 4.1.5.11. The February mock bank has the tick
 
 Facts to check again each year: Google's strategic market status in the UK (CMA, October 2025).
 
+### Income and wealth distribution (23 Dec 2026, 58 questions, 297 marks; B 32, A 18, A* 8)
+
+Spec 4.1.7.1 to 4.1.7.3. No question asks for a Gini coefficient to be worked out: the spec rules it out. The last topic of the 18.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Income, wealth and equity | 12 MCQ, 1 data pair, 1 nine-marker, 1 essay pair, 1 context | 2018 P1 Q12, 2022 P1 Q13; wealth and equity were untested |
+| Lorenz curve and Gini coefficient | 12 MCQ, 1 data pair, 1 nine-marker | 2018 P1 Q11, 2023 P3 Q27 and Q31 |
+| Poverty | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair | 2022 P3 Q16, 2025 P3 Q23, 2023 P1 Q05 to Q08 |
+| Redistribution policies | 11 MCQ, 1 data pair, 1 essay pair, 1 context | Nov 2020 P1 Q12, 2022 P1 Q14, 2022 P3 Q17 |
+
+Facts to check again each year: ONS effects of taxes and benefits (year to March 2025), ONS household wealth (April 2020 to
+March 2022, accreditation suspended June 2025), DWP poverty rates (year to March 2025), two-child limit (ended April 2026).
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
