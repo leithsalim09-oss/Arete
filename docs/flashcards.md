@@ -11,6 +11,9 @@ Comp Sci Component 2 decks (exam cards with mark points, method cloze, essay pla
 Maths decks (formulas and identities to memorise, nothing the formulae booklet prints) are described in
 `docs/maths-cards.md` and built by `tools/maths_cards.py` into `cards/maths/`.
 
+Economics decks (definitions, scheme cards for chains and essay plans, diagrams, one deck per topic) are described in
+`docs/econ-cards.md` and built by `tools/econcards/build.py` into `cards/econ/`.
+
 ## Decks follow the specification (December 2026)
 
 - **One deck per spec topic**: `Subject::Topic`, e.g. `Comp Sci::Data representation`, with optional sub-decks

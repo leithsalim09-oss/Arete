@@ -1,0 +1,57 @@
+from kit import *
+
+TOPIC = 'Market structures'
+SLUG = 'market-structures'
+T = 'structures'
+
+_kink = axes('Kinked demand curve: demand is elastic above the current price P* and inelastic below it, so the price stays at P* and output at Q*',
+             'Quantity', 'Price',
+             [line('D1', 'Elastic', (44, 58), (8, 74), C_D), line('D2', 'Inelastic', (44, 58), (62, 8), C_NEW)],
+             [at('Kink', (44, 58), 'P*', 'Q*')])
+
+CARDS = [
+    S('Name three features used to place a market on the spectrum from perfect competition to monopoly.', ['The number of firms', 'How differentiated the products are', 'How easy it is to enter the market'], 'econ', 'recall', T),
+    B('At what output does a firm maximise profit?', 'Where marginal cost equals marginal revenue, MC = MR, in every market structure.', 'econ', 'def', T, 'objectives'),
+    S('Name five objectives firms may pursue other than profit maximisation.', ['Survival', 'Growth', 'Sales revenue maximisation', 'Market share', 'Quality'], 'econ', 'recall', T, 'objectives'),
+    B('Define satisficing.', 'Making enough profit to keep shareholders content rather than maximising profit, so managers can pursue their own goals.', 'econ', 'def', T, 'objectives'),
+    B('Explain the divorce of ownership from control.', 'In large companies shareholders own the firm but managers run it. Managers may pursue their own aims, such as growth and high salaries, instead of maximising profit for shareholders: the principal-agent problem.', 'econ', 'def', T, 'objectives'),
+    S('Name four features of monopolistic competition.', ['Many firms', 'Differentiated products', 'Low barriers to entry and exit', 'Each firm has some price-making power'], 'econ', 'recall', T, 'monopolistic'),
+    S('Explain why, in long-run equilibrium, monopolistically competitive markets are neither productively nor allocatively efficient. [15 marks]',
+      ['Productive efficiency needs output at minimum AC; allocative efficiency needs P = MC',
+       'Products are differentiated, so each firm faces a downward-sloping demand curve',
+       'Short-run supernormal profit attracts new firms because barriers to entry are low',
+       'Entry shifts each firm\'s demand curve left until it is tangent to the AC curve: normal profit',
+       'The tangency is on the falling part of AC, so output is below minimum AC: productively inefficient, with excess capacity',
+       'The firm produces where MC = MR, and since price is above MR, price is above MC: allocatively inefficient',
+       'Diagram: AR tangent to AC, with MC = MR at a lower output than minimum AC'],
+      'econ', 'exam', T, 'monopolistic', 'twin-2023-p1-q09'),
+    S('Name five features of oligopoly.', ['A few large firms dominate the market', 'High barriers to entry', 'Interdependence: each firm must consider rivals\' reactions',
+                                           'Non-price competition', 'A high concentration ratio'], 'econ', 'recall', T, 'oligopoly'),
+    B('Define a concentration ratio.', 'The combined market share of the largest firms in a market. A five-firm ratio is the share of the five biggest firms.', 'econ', 'def', T, 'oligopoly'),
+    S('Six supermarkets have market shares of 27%, 16%, 14%, 12%, 10% and 8%. Calculate the four-firm concentration ratio. [2 marks]',
+      ['27 + 16 + 14 + 12', '69%'], 'econ', 'calc', T, 'oligopoly'),
+    B('What is the difference between collusive and non-collusive oligopoly?', 'In collusive oligopoly firms cooperate to fix prices and output to raise joint profit. In non-collusive oligopoly firms compete, so prices are stable but price wars can break out.', 'econ', 'def', T, 'oligopoly'),
+    B('Define a cartel.', 'A formal agreement between firms to fix prices and limit output. Cartels are illegal in the UK.', 'econ', 'def', T, 'oligopoly'),
+    S('With the help of a diagram, explain how the kinked demand curve model shows that prices are sticky in oligopoly.',
+      ['If one firm raises its price, rivals do not follow, so it loses many customers: demand above P* is elastic',
+       'If one firm cuts its price, rivals follow, so it gains few customers: demand below P* is inelastic',
+       'So any price change cuts revenue, and the price stays at P*',
+       'The MR curve has a vertical gap at Q*, so MC can change within the gap while price and output stay the same',
+       'The model shows interdependence but does not explain how P* was set in the first place'],
+      'econ', 'diagram', T, 'oligopoly', dia=_kink),
+    B('Define price leadership.', 'When one dominant firm sets its price and the other firms in the market follow it, without a formal agreement.', 'econ', 'def', T, 'oligopoly'),
+    B('Define a contestable market.', 'A market where new firms can enter and leave easily because there are low barriers to entry and no sunk costs, so existing firms face the threat of competition.', 'econ', 'def', T, 'contestability'),
+    B('Define sunk costs.', 'Costs that cannot be recovered if a firm leaves the market. Example: advertising spending.', 'econ', 'def', T, 'contestability'),
+    B('Define hit-and-run competition.', 'When a firm enters a market to take a share of supernormal profit and leaves before incumbents can respond, which is possible only when there are no sunk costs.', 'econ', 'def', T, 'contestability'),
+    S('Explain how market contestability affects the performance of an industry. [15 marks]',
+      ['A contestable market has low barriers to entry and exit and no sunk costs',
+       'The threat of entry matters, even if there are few firms',
+       'Supernormal profit would attract hit-and-run entrants',
+       'So incumbents keep prices close to average cost and make only normal profit',
+       'They must keep costs down, so they are productively efficient',
+       'Prices close to marginal cost improve allocative efficiency',
+       'Firms keep innovating to stay ahead of potential entrants',
+       'Example: low-cost airlines entering routes once landing slots became available'],
+      'econ', 'exam', T, 'contestability', 'twin-2023-p1-q13'),
+    B('What is the difference between static and dynamic efficiency?', 'Static efficiency is efficiency at a point in time: productive and allocative efficiency. Dynamic efficiency is improvement over time from investment, innovation and new technology.', 'econ', 'def', T, 'efficiency'),
+]

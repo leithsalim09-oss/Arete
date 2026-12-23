@@ -1,0 +1,689 @@
+[
+ {
+  "type": "basic",
+  "front": "Why is the demand for labour a derived demand?",
+  "back": "Firms demand labour for the output it produces, so demand for labour depends on demand for the final good.",
+  "tags": [
+   "econ",
+   "def",
+   "labour"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "cloze",
+  "front": "MRP = {{c1::MPP}} × {{c2::MR}}",
+  "tags": [
+   "econ",
+   "method",
+   "labour",
+   "mrp"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Define marginal revenue product of labour.",
+  "back": "The extra revenue a firm earns from employing one more worker.",
+  "tags": [
+   "econ",
+   "def",
+   "labour",
+   "mrp"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Why does the MRP curve of labour slope downwards?",
+  "back": "Diminishing marginal returns: each extra worker adds less output than the one before, so MPP and MRP fall.",
+  "tags": [
+   "econ",
+   "def",
+   "labour",
+   "mrp"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Name three causes of a rightward shift in the demand curve for labour.",
+  "points": [
+   "A rise in demand for the final good, raising its price and MRP",
+   "A rise in labour productivity",
+   "A rise in the price of capital that can replace labour"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "labour"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain four factors that determine the elasticity of demand for labour.",
+  "points": [
+   "PED of the final good: more elastic product demand makes labour demand more elastic",
+   "Share of labour in total costs: a larger share makes labour demand more elastic",
+   "Ease of substituting capital for labour: easier substitution makes labour demand more elastic",
+   "Time period: labour demand is more elastic in the long run"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "labour"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain the determinants of the supply of labour to an industry. [15 marks]",
+  "points": [
+   "The wage rate: a higher wage causes an extension along the labour supply curve",
+   "Monetary factors shift supply: wages in other industries, overtime and bonuses",
+   "Non-monetary factors shift supply: working conditions, job satisfaction and fringe benefits such as pensions",
+   "Training and qualifications needed: long training cuts supply, as for doctors",
+   "Size of the working population and migration shift supply",
+   "Geographical and occupational mobility: immobile workers cannot move into the industry",
+   "Out-of-work benefits change the incentive to work",
+   "Each factor shown as a shift of the labour supply curve and its effect on the wage and employment"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "labour",
+   "twin-2023-p1-q11"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain how advances in technology are likely to lead to rising wages in some industries. [9 marks]",
+  "points": [
+   "Labour demand is derived from demand for the product",
+   "MRP = MPP × MR",
+   "New technology raises the marginal physical product of skilled workers who use it",
+   "So MRP rises and labour demand shifts right from MRP1 to MRP2",
+   "At the old wage W1 there is a shortage of workers, so firms bid up the wage",
+   "The wage rises from W1 to W2 and employment from L1 to L2",
+   "The rise is larger where labour supply is inelastic because the skills take years to learn"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "labour",
+   "twin-2018-p1-q07"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Demand for labour shifts right from MRP1 to MRP2, the wage rises from W1 to W2 and employment from L1 to L2",
+   "xLabel": "Quantity of labour",
+   "yLabel": "Wage",
+   "curves": [
+    {
+     "id": "S",
+     "label": "S",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "D1",
+     "label": "MRP1",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "D2",
+     "label": "MRP2",
+     "pts": [
+      [
+       26,
+       90
+      ],
+      [
+       90,
+       33.8
+      ]
+     ],
+     "color": "#B9ADFF"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "S",
+      "D1"
+     ],
+     "guides": true,
+     "yTick": "W1",
+     "xTick": "L1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "S",
+      "D2"
+     ],
+     "guides": true,
+     "yTick": "W2",
+     "xTick": "L2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "D1",
+     "to": "D2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Define a monopsony in the labour market.",
+  "back": "A market with a single dominant buyer of labour.",
+  "tags": [
+   "econ",
+   "def",
+   "labour",
+   "monopsony"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain why a monopsony employer pays a lower wage and employs fewer workers than a competitive labour market. [9 marks]",
+  "points": [
+   "A monopsony is a single dominant buyer of labour, so it is a wage maker",
+   "To hire one more worker it must raise the wage for all workers, so MCL lies above ACL",
+   "It hires where MCL = MRP, at L1",
+   "It pays the wage on the ACL curve at L1, which is W1",
+   "A competitive market would employ L2 at wage W2, where ACL = MRP",
+   "So the monopsony pays a lower wage W1 and employs fewer workers L1",
+   "Example: the NHS is the dominant employer of nurses in the UK"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "labour",
+   "monopsony"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Monopsony: employment where MCL meets MRP at L1, the wage W1 is read off the ACL curve, below the competitive wage W2 and employment L2",
+   "xLabel": "Quantity of labour",
+   "yLabel": "Wage",
+   "curves": [
+    {
+     "id": "ACL",
+     "label": "ACL = S",
+     "pts": [
+      [
+       8,
+       10
+      ],
+      [
+       80,
+       52.9
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "MCL",
+     "label": "MCL",
+     "pts": [
+      [
+       8,
+       10
+      ],
+      [
+       60,
+       90
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "MRP",
+     "label": "MRP = D",
+     "pts": [
+      [
+       8,
+       90
+      ],
+      [
+       80,
+       30
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "",
+     "at": [
+      41.7,
+      61.9
+     ],
+     "guides": false
+    },
+    {
+     "label": "M",
+     "at": [
+      41.7,
+      30.1
+     ],
+     "guides": true,
+     "yTick": "W1",
+     "xTick": "L1"
+    },
+    {
+     "label": "C",
+     "intersect": [
+      "ACL",
+      "MRP"
+     ],
+     "guides": true,
+     "yTick": "W2",
+     "xTick": "L2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain how a trade union might achieve higher pay for its members in a competitive labour market. [9 marks]",
+  "points": [
+   "A trade union bargains collectively for higher pay",
+   "It threatens strikes to raise the wage to Wu, above the competitive wage We",
+   "The wage floor makes labour supply horizontal at Wu up to Ls",
+   "Firms move up the MRP curve and employ fewer workers, Ld instead of Le",
+   "There is excess supply of labour from Ld to Ls, so some workers are unemployed",
+   "The job loss is smaller when labour demand is inelastic"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "labour",
+   "unions",
+   "shape-2022-p1-q03"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Union in a competitive labour market: the union wage Wu above the competitive wage We, employment falls from Le to Ld and there is excess supply Ld to Ls",
+   "xLabel": "Quantity of labour",
+   "yLabel": "Wage",
+   "curves": [
+    {
+     "id": "S",
+     "label": "S",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "D",
+     "label": "D = MRP",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       80,
+       22.6
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "Wu",
+     "label": "Wu",
+     "pts": [
+      [
+       0,
+       64
+      ],
+      [
+       88,
+       64
+      ]
+     ],
+     "color": "#FFB020",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "label": "E",
+     "intersect": [
+      "S",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "We",
+     "xTick": "Le"
+    },
+    {
+     "label": "",
+     "intersect": [
+      "Wu",
+      "D"
+     ],
+     "guides": true,
+     "xTick": "Ld"
+    },
+    {
+     "label": "",
+     "intersect": [
+      "Wu",
+      "S"
+     ],
+     "guides": true,
+     "xTick": "Ls"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain how a trade union can raise both the wage and employment in a monopsony labour market.",
+  "points": [
+   "The union sets a wage floor above the monopsony wage",
+   "Up to the supply curve the MCL becomes horizontal at the union wage",
+   "The firm hires where the new MCL meets MRP, so employment rises",
+   "At most the union can move wage and employment to the competitive level, where ACL = MRP",
+   "This is bilateral monopoly: a monopoly seller of labour facing a monopsony buyer"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "labour",
+   "unions",
+   "monopsony"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five sources of trade union power.",
+  "points": [
+   "A high share of the workforce in the union",
+   "Inelastic demand for the labour",
+   "Workers whose skills are hard to replace",
+   "Legal rights to strike",
+   "Public support for the workers"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "labour",
+   "unions"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Example of union bargaining in the UK public sector.",
+  "back": "In December 2022 the Royal College of Nursing held the first national strike in its history.",
+  "tags": [
+   "econ",
+   "example",
+   "labour",
+   "unions"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "What is the UK National Living Wage from April 2026?",
+  "back": "£12.71 an hour for workers aged 21 and over.",
+  "tags": [
+   "econ",
+   "example",
+   "labour",
+   "nmw"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain two benefits and two costs of raising the national minimum wage.",
+  "points": [
+   "Benefit: it raises the incomes of the lowest paid and cuts in-work poverty",
+   "Benefit: a higher wage raises the incentive to work and can raise productivity",
+   "Cost: it raises firms' labour costs, so they may employ fewer workers, especially the young and low skilled",
+   "Cost: firms may pass higher costs on as higher prices"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "labour",
+   "nmw"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "Plan: evaluate the view that raising the national minimum wage always causes unemployment. [25 marks]",
+  "points": [
+   "Analysis: a minimum wage above equilibrium causes excess supply of labour on a diagram",
+   "Analysis: it raises incomes for the low paid and cuts in-work poverty",
+   "Evaluation: job losses depend on the elasticity of labour demand; inelastic demand means few jobs lost",
+   "Evaluation: in a monopsony a minimum wage can raise both the wage and employment",
+   "Evaluation: it depends on the size of the rise relative to the market wage and on the state of the economy",
+   "Evaluation: the Low Pay Commission sets rises to avoid large job losses",
+   "Conclusion: it does not always cause unemployment; a moderate rise in a monopsony market can raise employment"
+  ],
+  "tags": [
+   "econ",
+   "essay",
+   "labour",
+   "nmw"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Define wage discrimination.",
+  "back": "When workers with the same productivity are paid different wages because of a characteristic such as gender or ethnicity.",
+  "tags": [
+   "econ",
+   "def",
+   "labour",
+   "discrimination"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain how employers not recognising foreign qualifications may lead to some ethnic groups receiving lower pay. [9 marks]",
+  "points": [
+   "Employers wrongly perceive the workers' marginal revenue product as lower",
+   "So the demand for these workers' labour is lower than for equally skilled workers",
+   "On the diagram the labour demand curve is further left, at MRP1 instead of MRP2",
+   "With the same supply of labour, the equilibrium wage is lower, W1 instead of W2",
+   "Fewer of these workers are employed, L1 instead of L2",
+   "Workers may take jobs below their skill level, so their skills are wasted"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "labour",
+   "discrimination",
+   "twin-2021-nov-p1-q07"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Perceived MRP is lower for the group: demand MRP1 instead of MRP2, so the wage is W1 not W2 and employment L1 not L2",
+   "xLabel": "Quantity of labour",
+   "yLabel": "Wage",
+   "curves": [
+    {
+     "id": "S",
+     "label": "S",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "D1",
+     "label": "MRP1",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "D2",
+     "label": "MRP2",
+     "pts": [
+      [
+       26,
+       90
+      ],
+      [
+       90,
+       33.8
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "S",
+      "D1"
+     ],
+     "guides": true,
+     "yTick": "W1",
+     "xTick": "L1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "S",
+      "D2"
+     ],
+     "guides": true,
+     "yTick": "W2",
+     "xTick": "L2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Define occupational immobility of labour.",
+  "back": "When workers cannot move easily between jobs because they lack the skills needed.",
+  "tags": [
+   "econ",
+   "def",
+   "labour"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Define geographical immobility of labour.",
+  "back": "When workers cannot move easily between areas to find work, because of high housing costs.",
+  "tags": [
+   "econ",
+   "def",
+   "labour"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ }
+]

@@ -1,0 +1,700 @@
+[
+ {
+  "type": "basic",
+  "front": "Define a specific indirect tax.",
+  "back": "A fixed amount of tax on each unit sold. Example: fuel duty.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Define an ad valorem indirect tax.",
+  "back": "A tax charged as a percentage of the price. Example: VAT at 20%.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain how an indirect tax can correct the overconsumption of a demerit good.",
+  "points": [
+   "The tax raises firms' costs, so supply shifts up from S1 to S1 + tax",
+   "The price rises from P1 to P2 and quantity falls from Q1 to Q2",
+   "Set equal to the marginal external cost, the tax internalises the externality and moves output to the social optimum",
+   "If demand is price inelastic, consumption falls only a little and most of the tax falls on consumers"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "intervention",
+   "tax"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Indirect tax: supply shifts up from S1 to S1 + tax, price rises from P1 to P2, quantity falls from Q1 to Q2; the tax per unit is the vertical gap between the curves",
+   "xLabel": "Quantity",
+   "yLabel": "Price",
+   "curves": [
+    {
+     "id": "S1",
+     "label": "S1",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "S2",
+     "label": "S1 + tax",
+     "pts": [
+      [
+       8,
+       32
+      ],
+      [
+       82,
+       98
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "S1",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Q1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "S2",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Q2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "S1",
+     "to": "S2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of an indirect tax used to correct market failure in the UK.",
+  "back": "The Soft Drinks Industry Levy from April 2018, 18p a litre on drinks with 5g of sugar per 100ml and 24p on drinks with 8g. Many producers cut the sugar in their drinks before it began.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain how a subsidy can correct the underconsumption of a merit good.",
+  "points": [
+   "The subsidy cuts firms' costs, so supply shifts down from S1 to S1 − subsidy",
+   "The price falls from P1 to P2 and quantity rises from Q1 to Q2",
+   "Set equal to the marginal external benefit, it moves consumption to the social optimum",
+   "It has an opportunity cost: the money could have been spent elsewhere"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "intervention",
+   "subsidy"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Subsidy: supply shifts down from S1 to S1 − subsidy, price falls from P1 to P2 and quantity rises from Q1 to Q2",
+   "xLabel": "Quantity",
+   "yLabel": "Price",
+   "curves": [
+    {
+     "id": "S1",
+     "label": "S1",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "S2",
+     "label": "S1 − subsidy",
+     "pts": [
+      [
+       22,
+       6
+      ],
+      [
+       78,
+       55.6
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "S1",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Q1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "S2",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Q2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "S1",
+     "to": "S2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain the effects of a maximum price set below the equilibrium price.",
+  "points": [
+   "A maximum price is a legal ceiling set below the equilibrium price",
+   "Quantity demanded rises to Qd and quantity supplied falls to Qs",
+   "This creates excess demand from Qs to Qd, a shortage",
+   "The good must be rationed by queues and waiting lists",
+   "A black market may form where the good is sold above the maximum price"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "intervention",
+   "price-controls"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Maximum price Pmax below the equilibrium price Pe: quantity supplied falls to Qs, quantity demanded rises to Qd, excess demand Qs to Qd",
+   "xLabel": "Quantity",
+   "yLabel": "Price",
+   "curves": [
+    {
+     "id": "S",
+     "label": "S",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "Pmax",
+     "label": "Pmax",
+     "pts": [
+      [
+       0,
+       32
+      ],
+      [
+       86,
+       32
+      ]
+     ],
+     "color": "#FFB020",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "label": "E",
+     "intersect": [
+      "S",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "Pe",
+     "xTick": "Qe"
+    },
+    {
+     "label": "",
+     "intersect": [
+      "Pmax",
+      "S"
+     ],
+     "guides": true,
+     "xTick": "Qs"
+    },
+    {
+     "label": "",
+     "intersect": [
+      "Pmax",
+      "D"
+     ],
+     "guides": true,
+     "xTick": "Qd"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of a maximum price in the UK.",
+  "back": "The Ofgem energy price cap, which limits the unit rates and standing charges suppliers can charge households on default tariffs, in place since January 2019.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "price-controls"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain the effects of a minimum price set above the equilibrium price.",
+  "points": [
+   "A minimum price is a legal floor set above the equilibrium price",
+   "Quantity demanded falls to Qd and quantity supplied rises to Qs",
+   "This creates excess supply from Qd to Qs",
+   "Consumption of a demerit good falls, by more when demand is price elastic",
+   "Producers earn more on each unit, so firms gain revenue when demand is inelastic"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "intervention",
+   "price-controls"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Minimum price Pmin above the equilibrium price Pe: quantity demanded falls to Qd, quantity supplied rises to Qs, excess supply Qd to Qs",
+   "xLabel": "Quantity",
+   "yLabel": "Price",
+   "curves": [
+    {
+     "id": "S",
+     "label": "S",
+     "pts": [
+      [
+       8,
+       12
+      ],
+      [
+       92,
+       86
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "D",
+     "label": "D",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "Pmin",
+     "label": "Pmin",
+     "pts": [
+      [
+       0,
+       66
+      ],
+      [
+       86,
+       66
+      ]
+     ],
+     "color": "#FFB020",
+     "dashed": true
+    }
+   ],
+   "points": [
+    {
+     "label": "E",
+     "intersect": [
+      "S",
+      "D"
+     ],
+     "guides": true,
+     "yTick": "Pe",
+     "xTick": "Qe"
+    },
+    {
+     "label": "",
+     "intersect": [
+      "Pmin",
+      "D"
+     ],
+     "guides": true,
+     "xTick": "Qd"
+    },
+    {
+     "label": "",
+     "intersect": [
+      "Pmin",
+      "S"
+     ],
+     "guides": true,
+     "xTick": "Qs"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of a minimum price in the UK.",
+  "back": "Minimum unit pricing for alcohol in Scotland: 50p a unit from May 2018, raised to 65p in September 2024.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "price-controls"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "How do tradable pollution permits work?",
+  "back": "The government caps total pollution and issues permits to pollute. Firms that cut pollution cheaply sell spare permits to firms that cannot, so pollution is cut at the lowest cost. The cap is lowered over time.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "permits"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of a tradable pollution permit scheme.",
+  "back": "The UK Emissions Trading Scheme, which replaced the EU scheme from January 2021.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "permits"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Define government failure.",
+  "back": "When government intervention leads to a misallocation of resources and a net welfare loss.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "gov-failure"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five causes of government failure.",
+  "points": [
+   "Imperfect information",
+   "Unintended consequences",
+   "Administrative costs",
+   "Conflicting objectives",
+   "Regulatory capture"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "intervention",
+   "gov-failure"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of government failure in the UK.",
+  "back": "HS2: its cost rose far above early estimates and the leg north of Birmingham was cancelled in October 2023.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "gov-failure"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Define regulatory capture.",
+  "back": "When a regulator acts in the interests of the firms it regulates rather than consumers.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "regulation"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "What does the Competition and Markets Authority do?",
+  "back": "It investigates mergers and markets, blocks mergers that would reduce competition substantially, and acts against cartels and abuse of market power.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "competition"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of the CMA blocking a merger.",
+  "back": "In April 2019 the CMA blocked the merger of Sainsbury's and Asda because it would have led to higher prices and lower quality for shoppers.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "competition"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Define privatisation.",
+  "back": "The transfer of a firm or industry from the public sector to the private sector.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Define nationalisation.",
+  "back": "The transfer of a firm or industry from the private sector to the public sector.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Define deregulation.",
+  "back": "Removing rules that restrict competition, so new firms can enter a market. Example: bus services outside London in 1986.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "UK examples of privatisation and of a return to public ownership.",
+  "back": "Privatisation: BT in 1984 and water in England and Wales in 1989. Public ownership: rail franchises are returning to public ownership as their contracts end, starting with South Western Railway in May 2025.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "Plan: discuss the view that privatisation is always beneficial because it leads to improvements in efficiency. [25 marks]",
+  "points": [
+   "Analysis: the profit motive gives private owners an incentive to cut costs, raising productive efficiency",
+   "Analysis: shareholders and the threat of takeover push managers to perform",
+   "Analysis: firms can raise private finance for investment, raising dynamic efficiency",
+   "Evaluation: privatising a natural monopoly creates a private monopoly, not competition",
+   "Evaluation: gains depend on regulation; Ofwat failed to stop water firms raising debt and under-investing",
+   "Evaluation: regulatory capture and asymmetric information weaken price caps",
+   "Evaluation: public ownership can take account of externalities and social aims",
+   "Conclusion: not always; it works best where the market can be made contestable and regulation is strong"
+  ],
+  "tags": [
+   "econ",
+   "essay",
+   "intervention",
+   "ownership",
+   "twin-2023-p1-q14"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "scheme",
+  "front": "Plan: evaluate the view that a tax is the best way to reduce the consumption of sugary drinks. [25 marks]",
+  "points": [
+   "Analysis: the tax shifts supply up, raises price and cuts quantity towards the social optimum",
+   "Analysis: the revenue can fund healthy schemes",
+   "Evaluation: demand is price inelastic, so consumption falls little and the tax is regressive",
+   "Evaluation: the Soft Drinks Industry Levy made producers cut sugar before it began, so it worked through reformulation",
+   "Evaluation: alternatives: nudges, advertising bans, education to correct information failure",
+   "Evaluation: setting the tax equal to the external cost needs information the government lacks: government failure",
+   "Conclusion: a tax works best combined with information and regulation; the best policy depends on how inelastic demand is"
+  ],
+  "tags": [
+   "econ",
+   "essay",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ }
+]

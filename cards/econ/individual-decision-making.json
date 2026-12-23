@@ -1,0 +1,229 @@
+[
+ {
+  "type": "basic",
+  "front": "What does traditional economic theory assume about consumers?",
+  "back": "Consumers are rational: they have full information and choose to maximise their utility.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define marginal utility.",
+  "back": "The extra satisfaction gained from consuming one more unit of a good.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "State the law of diminishing marginal utility and what it explains.",
+  "back": "Each extra unit consumed gives less extra satisfaction than the one before. It explains why the demand curve slopes downwards: consumers buy more only at a lower price.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define bounded rationality.",
+  "back": "People try to make rational choices but are limited by the information they have, their ability to process it and the time available.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define bounded self-control.",
+  "back": "People lack the self-control to act in their own long-term interest, so they overconsume goods like junk food and undersave for retirement.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define a rule of thumb.",
+  "back": "A simple shortcut used to make a decision quickly instead of working out the best choice. Example: always buying the same brand.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "biases"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define anchoring.",
+  "back": "When people rely too heavily on the first piece of information they see. Example: a high original price makes a discount look like a bargain.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "biases"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define availability bias.",
+  "back": "When people judge how likely an event is by how easily examples come to mind. Example: buying travel insurance after a news story about a plane crash.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "biases"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "How do social norms affect decisions?",
+  "back": "People copy what others around them do, so behaviour depends on what is seen as normal. Example: recycling more when told most neighbours recycle.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "biases"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "How do altruism and fairness challenge the rational consumer model?",
+  "back": "People give money to charity and reject offers they see as unfair even when this leaves them worse off, so they do not act only in their own self-interest.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define choice architecture.",
+  "back": "The way choices are presented to people, which affects the decisions they make.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "nudges"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define a nudge.",
+  "back": "A change in choice architecture that steers people towards a better choice while every option stays available and incentives barely change.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "nudges"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define default choice and give a UK example.",
+  "back": "The option that applies if a person does nothing. Example: workplace pension auto-enrolment from 2012, where workers are enrolled unless they opt out.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "nudges"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "Define restricted choice and mandated choice.",
+  "back": "Restricted choice limits the number of options to make deciding easier. Mandated choice forces people to make a decision, such as stating whether they want to be an organ donor.",
+  "tags": [
+   "econ",
+   "def",
+   "behavioural",
+   "nudges"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "UK example of changing the default to nudge behaviour.",
+  "back": "Organ donation in England became opt-out in May 2020, so adults are treated as donors unless they record a decision not to be.",
+  "tags": [
+   "econ",
+   "example",
+   "behavioural",
+   "nudges"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain how rules of thumb and irrationality can affect consumers' demand for goods and services. [15 marks]",
+  "points": [
+   "Traditional theory assumes rational consumers who maximise utility with full information",
+   "Bounded rationality: consumers lack the time and information, so they use rules of thumb",
+   "Rules of thumb such as buying the usual brand make demand less responsive to price, so PED is lower",
+   "Anchoring: a high reference price makes consumers demand more of a discounted good",
+   "Availability bias: recent vivid events raise demand for goods like insurance",
+   "Social norms: consumers buy what others buy, so demand for fashionable goods rises",
+   "Bounded self-control: demand for demerit goods such as junk food is higher than is in consumers' interest",
+   "Firms use framing and choice architecture to exploit these biases and raise demand"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "behavioural",
+   "twin-2019-p1-q09"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ }
+]

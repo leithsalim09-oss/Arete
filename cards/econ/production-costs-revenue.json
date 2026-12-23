@@ -1,0 +1,341 @@
+[
+ {
+  "type": "basic",
+  "front": "Define labour productivity.",
+  "back": "Output per worker over a period of time.",
+  "tags": [
+   "econ",
+   "def",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "A factory with 40 workers produces 2600 units a week. After new machines, 36 workers produce 2700 units. Calculate the percentage change in labour productivity to one decimal place. [2 marks]",
+  "points": [
+   "Productivity rises from 2600 ÷ 40 = 65 to 2700 ÷ 36 = 75 units per worker",
+   "Change = 10 ÷ 65 × 100 = 15.4%"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Define the division of labour.",
+  "back": "Splitting production into separate tasks, each done by a different worker who specialises in it.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "specialisation"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "Name three benefits and two costs of the division of labour.",
+  "points": [
+   "Benefit: workers become skilled at their task, raising productivity",
+   "Benefit: no time is lost moving between tasks",
+   "Benefit: machines can be used for repetitive tasks",
+   "Cost: repetitive work lowers motivation",
+   "Cost: production stops if one stage fails"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "costs",
+   "specialisation"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Why does specialisation need money as a medium of exchange?",
+  "back": "Specialists produce only one thing and must trade for everything else. Money avoids the need for a double coincidence of wants under barter.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "specialisation"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between the short run and the long run?",
+  "back": "In the short run at least one factor of production is fixed. In the long run all factors are variable.",
+  "tags": [
+   "econ",
+   "def",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "State the law of diminishing marginal returns.",
+  "back": "In the short run, as more of a variable factor is added to a fixed factor, the marginal product of the variable factor eventually falls.",
+  "tags": [
+   "econ",
+   "def",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Define increasing, constant and decreasing returns to scale.",
+  "back": "When all inputs rise by a given percentage, output rises by a larger percentage with increasing returns, by the same percentage with constant returns and by a smaller percentage with decreasing returns.",
+  "tags": [
+   "econ",
+   "def",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "cloze",
+  "front": "Average cost = {{c1::total cost ÷ output}}. Marginal cost = {{c2::change in total cost ÷ change in output}}. Total cost = {{c3::fixed cost + variable cost}}.",
+  "tags": [
+   "econ",
+   "method",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "A firm's total cost is £500 at 100 units and £560 at 110 units. Calculate the marginal cost of each of the extra units and the average cost at 110 units.",
+  "points": [
+   "Marginal cost = 60 ÷ 10 = £6 a unit",
+   "Average cost = 560 ÷ 110 = £5.09"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "costs"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "Name five internal economies of scale.",
+  "points": [
+   "Technical: larger, more efficient machines",
+   "Purchasing: bulk-buying discounts",
+   "Financial: cheaper borrowing for large firms",
+   "Managerial: specialist managers",
+   "Risk-bearing: spreading risk across many products and markets"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "costs",
+   "scale"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Define external economies of scale.",
+  "back": "Falls in a firm's average costs that come from the growth of the whole industry. Example: a pool of skilled workers when firms cluster in one area.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "scale"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "Name three causes of diseconomies of scale.",
+  "points": [
+   "Communication problems in a large firm",
+   "Coordination and control problems",
+   "Lower worker motivation"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "costs",
+   "scale"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "With the help of a diagram, explain the shape of the long-run average cost curve and the minimum efficient scale.",
+  "points": [
+   "LRAC falls at first as output rises because of economies of scale",
+   "The minimum efficient scale is the lowest output at which long-run average cost is minimised",
+   "LRAC may then be flat over a range of output, with constant returns to scale",
+   "At high output LRAC rises because of diseconomies of scale",
+   "A high MES compared with market size means only a few firms survive, so the industry is concentrated"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "costs",
+   "scale"
+  ],
+  "diagram": {
+   "type": "svg",
+   "alt": "Long-run average cost curve: LRAC falls as output rises because of economies of scale, is flat from the minimum efficient scale MES, then rises because of diseconomies of scale",
+   "svg": "<svg viewBox=\"0 0 380 290\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56\" y1=\"246\" x2=\"56\" y2=\"14\" stroke=\"#8DA3AB\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"246\" x2=\"360\" y2=\"246\" stroke=\"#8DA3AB\" stroke-width=\"1.5\"/><text x=\"12\" y=\"130\" fill=\"#8DA3AB\" font-size=\"12\" font-family=\"Inter, sans-serif\" transform=\"rotate(-90 12 130)\" text-anchor=\"middle\">Average cost</text><text x=\"208\" y=\"276\" fill=\"#8DA3AB\" font-size=\"12\" font-family=\"Inter, sans-serif\" text-anchor=\"middle\">Output</text><path d=\"M76 40 Q130 170 180 170 L260 170 Q300 170 340 80\" fill=\"none\" stroke=\"#E7EEF0\" stroke-width=\"2.4\"/><line x1=\"180\" y1=\"170\" x2=\"180\" y2=\"246\" stroke=\"#8DA3AB\" stroke-dasharray=\"3 3\"/><text x=\"180\" y=\"260\" fill=\"#E7EEF0\" font-size=\"12\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\">MES</text><text x=\"342\" y=\"74\" fill=\"#E7EEF0\" font-size=\"13\" font-family=\"Inter, sans-serif\" text-anchor=\"end\">LRAC</text><text x=\"96\" y=\"200\" fill=\"#8DA3AB\" font-size=\"11\" font-family=\"Inter, sans-serif\">Economies</text><text x=\"96\" y=\"213\" fill=\"#8DA3AB\" font-size=\"11\" font-family=\"Inter, sans-serif\">of scale</text><text x=\"276\" y=\"200\" fill=\"#8DA3AB\" font-size=\"11\" font-family=\"Inter, sans-serif\">Diseconomies</text><text x=\"276\" y=\"213\" fill=\"#8DA3AB\" font-size=\"11\" font-family=\"Inter, sans-serif\">of scale</text></svg>"
+  },
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain, using examples, how the existence of economies and diseconomies of scale affect firms' average costs of production. [15 marks]",
+  "points": [
+   "Economies of scale are falls in long-run average cost as output rises",
+   "Technical: a large car maker uses automated production lines, spreading their cost over more units",
+   "Purchasing: Tesco buys in bulk and gets lower prices per unit from suppliers",
+   "Financial: large firms borrow at lower interest rates because they are seen as less risky",
+   "External economies: firms in the same area share skilled labour and suppliers",
+   "Diseconomies of scale are rises in long-run average cost as output rises",
+   "Poor communication and coordination in very large firms raise average cost",
+   "Diagram: LRAC falls to the MES, then rises with diseconomies",
+   "Diseconomies of scale are not diminishing returns: they happen in the long run when all factors vary"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "costs",
+   "scale",
+   "twin-2024-p1-q13"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Why is the average revenue curve the demand curve?",
+  "back": "Average revenue is total revenue divided by quantity, which equals the price, and the demand curve shows the price at each quantity.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "revenue"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "cloze",
+  "front": "Total revenue = {{c1::price × quantity}}. Marginal revenue = {{c2::change in total revenue ÷ change in quantity}}. Total revenue is at its maximum when marginal revenue is {{c3::zero}}.",
+  "tags": [
+   "econ",
+   "method",
+   "costs",
+   "revenue"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between normal and supernormal profit?",
+  "back": "Normal profit is the minimum profit needed to keep a firm in the industry, where total revenue equals total cost including opportunity cost. Supernormal profit is any profit above that.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "profit"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain the role of profit in a market economy. [15 marks]",
+  "points": [
+   "Profit is total revenue minus total cost",
+   "Signal: high profits show which goods consumers want",
+   "Incentive: supernormal profit attracts new firms into a market, raising supply",
+   "Losses signal firms to leave, freeing resources for other uses",
+   "Profit is a reward for enterprise and risk-taking",
+   "Retained profit is the main source of finance for investment, raising productivity",
+   "Profit funds research and development, raising dynamic efficiency",
+   "So profit allocates resources to where they are most valued"
+  ],
+  "tags": [
+   "econ",
+   "exam",
+   "costs",
+   "profit",
+   "twin-2018-p1-q13"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between invention and innovation?",
+  "back": "Invention is creating a new idea. Innovation is putting an invention into commercial use.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "technology"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Define creative destruction.",
+  "back": "When new technology and innovation create new products and markets while destroying old ones. Example: streaming replacing DVD rental.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "technology"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ }
+]
