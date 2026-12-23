@@ -3,6 +3,7 @@
 (function () {
   const A = window.A, V = A.v4, esc = A.esc, $ = V.$, $$ = V.$$, X = A.rkx, F = (t) => A.qx.fmtT(t);
   const PART = ['Set it up', 'Work it through', 'Finish it'], HUE = { p1: '#b35cff', p2: '#2fbf6b', p3: '#e8bd2e' };
+  const splitOn = () => { try { return !!localStorage.getItem('arete-qsplit'); } catch (_) { return false; } };
   const R = () => A.ui.rk, short = (t) => F(t).replace(/\.\d$/, '');
 
   /* ---------- sectors: one per question, or three stages of a single question that you end yourself ---------- */
@@ -78,12 +79,13 @@
   const lap = (r) => {
     const g = X.G(r), i = r.run.cur, q = g.qs[i], last = i === g.qs.length - 1, one = solo(r), cut = X.cutTime(r) * A.qx.factor();
     return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '0:00', r.attempt ? 'Second lap running' : 'Lap running',
-      `${V.question(q, i + 1)}<div class="pad"><p>Write here with a pen or mouse, or use paper</p></div><div class="sheetact">${V.TOOLS}<button class="plain" data-act="v4taller">Add more lines</button><button class="go" data-act="rkDone">${last ? 'Finish the lap' : 'Next question'}</button></div>`,
-      `${one ? '<button class="go" data-act="v4split" id="split"></button>' : ''}<h2 id="proj"></h2><p class="soft">The grey car is on ${g.cut ? 'the cut' : 'pole pace'}, ${short(cut)}. Time limit ${short(g.limit)}.</p>`);
+      `<div class="qsplit"><div class="qq">${V.question(q, i + 1)}</div><div class="qw"><div class="pad"><p>Write here with a pen or mouse, or use paper</p></div><div class="sheetact">${V.TOOLS}<button class="plain" data-act="v4taller">Add more lines</button><button class="plain" data-act="v4qsplit" id="qsplitb">${splitOn() ? 'Show the race' : 'Split view'}</button>${one ? '<button class="plain secb" data-act="v4split"></button>' : ''}<button class="go" data-act="rkDone">${last ? 'Finish the lap' : 'Next question'}</button></div></div></div>`,
+      `${one ? '<button class="go secb" data-act="v4split"></button>' : ''}<h2 id="proj"></h2><p class="soft">The grey car is on ${g.cut ? 'the cut' : 'pole pace'}, ${short(cut)}. Time limit ${short(g.limit)}.</p>`);
   };
   const progress = (r, S, T, e) => { const n = S.length, len = N / n, k = T.length, from = k ? T[k - 1] : 0; return k >= n ? N - 1 : k * len + (len - 8) * (1 - Math.exp(-1.6 * (e - from) / S[k].par)); };
   const runLap = (r) => {
     const S = sectors(r), g = X.G(r), f = A.qx.factor(), rivals = X.rivalTimes(r), cut = X.cutTime(r) * f; let seen = -1;
+    const l3 = $('.lap3'); if (l3) l3.classList.toggle('split', splitOn());
     drawMap(S.length); V.pad($('#sheet .pad'), book(r), padKey(r, r.run.cur)); V.tools();
     $('#cars').innerHTML = rivals.slice(0, 5).map((c) => `<circle r="4.5" fill="${car(c).c}" stroke="#101011" stroke-width="1.5"/>`).join('');
     const beat = () => {
@@ -91,11 +93,17 @@
       const e = X.elapsed(r), T = splits(r), now = e / f, list = rivals.concat([{ you: true, t: now }]).sort((a, b) => a.t - b.t), pos = 1 + list.findIndex((c) => c.you), out = g.cut && pos > g.cut;
       $('#clock').textContent = V.mmss(e); order(list, g.cut, (c, i) => (c.you ? V.mmss(now) : i ? (c.t < now ? '−' : '+') + Math.abs(c.t - now).toFixed(1) : V.mmss(c.t)));
       const p = $('#proj'); p.textContent = out ? `P${pos}, below the cut` : `P${pos} with full marks`; p.style.color = out ? '#ff9a94' : '';
-      if (T.length !== seen) { seen = T.length; sect(S, T, null, true); const b = $('#split'); if (b) { b.textContent = `End sector ${seen + 1}`; b.hidden = seen > 1; } }
+      if (T.length !== seen) { seen = T.length; sect(S, T, null, true); $$('.secb').forEach((b) => { b.textContent = `End sector ${seen + 1}`; b.hidden = seen > 1; }); }
       const d = progress(r, S, T, e); put($('#me'), d); put($('#gh'), Math.min(N - 1, e / cut * N)); $('#drv').setAttribute('d', path(0, Math.max(3, Math.round(d)))); $$('#cars circle').forEach((c, i) => put(c, ((now + (i + 1) * 47) / rivals[i].t % 1) * (N - 1)));
       if (e >= g.limit) X.dnf(r);
     };
     beat(); A.ui.intervals.push(setInterval(beat, 200));
+  };
+  // split view: the question on the left, room to write on the right, and the live race hidden (the clock keeps running)
+  A.acts.v4qsplit = () => {
+    const on = !splitOn(); try { localStorage.setItem('arete-qsplit', on ? '1' : ''); } catch (_) {}
+    const l3 = $('.lap3'); if (l3) l3.classList.toggle('split', on);
+    const b = $('#qsplitb'); if (b) b.textContent = on ? 'Show the race' : 'Split view';
   };
   A.acts.v4split = () => { const r = R(); if (!r || r.phase !== 'lap') return; const c = (r.run.cuts = r.run.cuts || []); if (c.length < 2) c.push(X.elapsed(r)); };
 
