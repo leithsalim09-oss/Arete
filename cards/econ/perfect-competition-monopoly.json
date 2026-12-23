@@ -60,25 +60,28 @@
   "deck": "Economics::Perfect competition and monopoly"
  },
  {
-  "type": "scheme",
-  "front": "Explain how perfect competition should lead to outcomes which are both productively and allocatively efficient. [15 marks]",
-  "points": [
-   "Productive efficiency is producing at minimum average cost; allocative efficiency is where P = MC",
-   "Assumptions: many firms, identical products, perfect information, free entry and exit",
-   "Each firm is a price taker, so its demand curve is horizontal and P = AR = MR",
-   "Firms maximise profit where MC = MR, and since P = MR, price equals marginal cost: allocatively efficient",
-   "In the short run firms can make supernormal profit, which attracts new entrants",
-   "Market supply rises and the price falls until firms make normal profit",
-   "In the long run P = AC at the lowest point of the AC curve: productively efficient",
-   "Firms that do not minimise costs make losses and leave",
-   "Diagrams: the industry with supply shifting right, and the firm with P = MC = AC"
-  ],
+  "type": "basic",
+  "front": "Why is perfect competition allocatively efficient?",
+  "back": "Firms are price takers, so P = MR, and they produce where MC = MR, so P = MC.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "pc-monopoly",
-   "pc",
-   "twin-2021-nov-p1-q09"
+   "pc"
+  ],
+  "subject": "econ",
+  "topic": "Perfect competition and monopoly",
+  "deck": "Economics::Perfect competition and monopoly"
+ },
+ {
+  "type": "basic",
+  "front": "Why is perfect competition productively efficient in the long run?",
+  "back": "Entry drives the price down to the lowest point of the AC curve, where firms make normal profit.",
+  "tags": [
+   "econ",
+   "chain",
+   "pc-monopoly",
+   "pc"
   ],
   "subject": "econ",
   "topic": "Perfect competition and monopoly",
@@ -120,22 +123,17 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain why prices of goods supplied by a monopoly are likely to be higher than in markets which are more competitive. [9 marks]",
+  "front": "How does a monopoly set its output and price?",
   "points": [
-   "A monopoly is the only supplier, protected by barriers to entry, so it is a price maker",
-   "It faces the downward-sloping market demand curve, so MR lies below AR",
-   "It maximises profit where MC = MR, producing Qm",
+   "It produces where MC = MR, at Qm",
    "It charges the price on the AR curve at Qm, which is Pm",
-   "A competitive industry would produce where MC = AR, at Qc and the lower price Pc",
-   "So the monopoly restricts output and raises the price",
-   "Barriers to entry stop new firms entering, so the high price lasts into the long run"
+   "Competition would give the higher output Qc and the lower price Pc"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "pc-monopoly",
-   "monopoly",
-   "twin-2021-nov-p1-q03"
+   "monopoly"
   ],
   "diagram": {
    "type": "axes",
@@ -226,14 +224,29 @@
  },
  {
   "type": "scheme",
-  "front": "Name three benefits and three costs of monopoly.",
+  "front": "Name three benefits of monopoly.",
   "points": [
-   "Benefit: economies of scale can lower average costs",
-   "Benefit: supernormal profit funds research and development, raising dynamic efficiency",
-   "Benefit: a natural monopoly avoids wasteful duplication of infrastructure",
-   "Cost: higher prices and lower output than competition",
-   "Cost: allocative inefficiency and a deadweight welfare loss",
-   "Cost: less incentive to cut costs, so productive inefficiency"
+   "Economies of scale can lower average costs",
+   "Supernormal profit funds research and development",
+   "A natural monopoly avoids wasteful duplication of infrastructure"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "pc-monopoly",
+   "monopoly"
+  ],
+  "subject": "econ",
+  "topic": "Perfect competition and monopoly",
+  "deck": "Economics::Perfect competition and monopoly"
+ },
+ {
+  "type": "scheme",
+  "front": "Name three costs of monopoly.",
+  "points": [
+   "Higher prices and lower output than competition",
+   "Allocative inefficiency and a deadweight welfare loss",
+   "Less incentive to cut costs, so productive inefficiency"
   ],
   "tags": [
    "econ",

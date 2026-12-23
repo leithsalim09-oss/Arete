@@ -15,22 +15,33 @@
  },
  {
   "type": "scheme",
-  "front": "Explain the main causes of globalisation. [15 marks]",
+  "front": "Name five causes of globalisation.",
   "points": [
-   "Lower transport costs: containerisation cut the cost of shipping goods",
-   "Better communication: the internet lets firms run supply chains across countries",
-   "Trade liberalisation: the WTO and trade agreements cut tariffs",
-   "Freer capital flows let multinationals invest abroad through FDI",
-   "Growth of emerging economies such as China, which joined the WTO in 2001",
-   "Multinationals locate production where costs are lowest",
-   "Each cause cuts the cost of trading and investing across borders, so trade grows faster than world output"
+   "Lower transport costs from containerisation",
+   "Better communication through the internet",
+   "Trade liberalisation through the WTO",
+   "Freer movement of capital",
+   "Growth of emerging economies such as China"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "international",
-   "globalisation",
-   "twin-2023-p2-q09"
+   "globalisation"
+  ],
+  "subject": "econ",
+  "topic": "The international economy",
+  "deck": "Economics::The international economy"
+ },
+ {
+  "type": "basic",
+  "front": "When did China join the WTO?",
+  "back": "2001.",
+  "tags": [
+   "econ",
+   "example",
+   "international",
+   "globalisation"
   ],
   "subject": "econ",
   "topic": "The international economy",
@@ -84,15 +95,12 @@
  },
  {
   "type": "scheme",
-  "front": "Name four benefits and three costs of international trade.",
+  "front": "Name four benefits of international trade.",
   "points": [
-   "Benefit: specialisation by comparative advantage raises world output",
-   "Benefit: economies of scale from selling to bigger markets",
-   "Benefit: more competition lowers prices and raises efficiency",
-   "Benefit: more choice for consumers",
-   "Cost: structural unemployment in industries that lose to imports",
-   "Cost: dependence on other countries for key goods",
-   "Cost: environmental damage from transport"
+   "Specialisation by comparative advantage raises world output",
+   "Economies of scale from bigger markets",
+   "More competition lowers prices",
+   "More choice for consumers"
   ],
   "tags": [
    "econ",
@@ -106,20 +114,35 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain the effects of a tariff on imports.",
+  "front": "Name three costs of international trade.",
   "points": [
-   "The tariff raises the domestic price from Pw to Pw + t",
-   "Domestic producers expand output from Q1 to Q2",
-   "Domestic demand contracts from Q4 to Q3",
-   "Imports fall from Q1Q4 to Q2Q3",
-   "The government gains tariff revenue on the remaining imports",
-   "Consumers lose surplus and there are deadweight losses from less efficient domestic production"
+   "Structural unemployment in industries that lose to imports",
+   "Dependence on other countries for key goods",
+   "Environmental damage from transport"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "international",
-   "protectionism"
+   "trade"
+  ],
+  "subject": "econ",
+  "topic": "The international economy",
+  "deck": "Economics::The international economy"
+ },
+ {
+  "type": "scheme",
+  "front": "What does a tariff do to the domestic price, domestic output and imports?",
+  "points": [
+   "The price rises from Pw to Pw + t",
+   "Domestic output rises from Q1 to Q2 and demand falls from Q4 to Q3",
+   "Imports fall from Q1Q4 to Q2Q3"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "international",
+   "protection"
   ],
   "diagram": {
    "type": "axes",
@@ -229,6 +252,25 @@
     }
    ]
   },
+  "subject": "econ",
+  "topic": "The international economy",
+  "deck": "Economics::The international economy"
+ },
+ {
+  "type": "scheme",
+  "front": "Who gains and who loses from a tariff?",
+  "points": [
+   "Domestic producers gain",
+   "The government gains tariff revenue",
+   "Consumers lose consumer surplus",
+   "There is a deadweight loss"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "international",
+   "protection"
+  ],
   "subject": "econ",
   "topic": "The international economy",
   "deck": "Economics::The international economy"
@@ -404,22 +446,17 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how a depreciation of the pound may cause inflation. [9 marks]",
+  "front": "How can a depreciation of the pound cause inflation?",
   "points": [
-   "A depreciation makes imports dearer in pounds",
-   "Imported raw materials and energy cost more, so SRAS shifts left from SRAS1 to SRAS2: cost-push inflation",
-   "Imported consumer goods in the CPI basket cost more, raising the price level directly",
-   "Exports become cheaper abroad and imports dearer, so net exports rise",
-   "AD shifts right from AD1 to AD2: demand-pull inflation",
-   "The price level rises from P1 to P2",
-   "The rise is larger if demand for imports is price inelastic"
+   "Imported raw materials cost more, so SRAS shifts left: cost-push",
+   "Net exports rise, so AD shifts right: demand-pull",
+   "The price level rises from P1 to P2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "international",
-   "exchange-rates",
-   "twin-2024-p2-q03"
+   "exchange"
   ],
   "diagram": {
    "type": "axes",
@@ -520,6 +557,20 @@
     }
    ]
   },
+  "subject": "econ",
+  "topic": "The international economy",
+  "deck": "Economics::The international economy"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: when does a depreciation cause more inflation?",
+  "back": "When demand for imports is price inelastic.",
+  "tags": [
+   "econ",
+   "eval",
+   "international",
+   "exchange"
+  ],
   "subject": "econ",
   "topic": "The international economy",
   "deck": "Economics::The international economy"

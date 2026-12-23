@@ -98,23 +98,42 @@
   "deck": "Economics::Market structures"
  },
  {
-  "type": "scheme",
-  "front": "Explain why, in long-run equilibrium, monopolistically competitive markets are neither productively nor allocatively efficient. [15 marks]",
-  "points": [
-   "Productive efficiency needs output at minimum AC; allocative efficiency needs P = MC",
-   "Products are differentiated, so each firm faces a downward-sloping demand curve",
-   "Short-run supernormal profit attracts new firms because barriers to entry are low",
-   "Entry shifts each firm's demand curve left until it is tangent to the AC curve: normal profit",
-   "The tangency is on the falling part of AC, so output is below minimum AC: productively inefficient, with excess capacity",
-   "The firm produces where MC = MR, and since price is above MR, price is above MC: allocatively inefficient",
-   "Diagram: AR tangent to AC, with MC = MR at a lower output than minimum AC"
-  ],
+  "type": "basic",
+  "front": "What happens in monopolistic competition in the long run?",
+  "back": "Low barriers let new firms enter, so each firm's demand curve shifts left until AR is tangent to AC: normal profit.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "structures",
-   "monopolistic",
-   "twin-2023-p1-q09"
+   "monopolistic"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Why is monopolistic competition productively inefficient in the long run?",
+  "back": "The tangency is on the falling part of AC, so output is below minimum AC: excess capacity.",
+  "tags": [
+   "econ",
+   "chain",
+   "structures",
+   "monopolistic"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "Why is monopolistic competition allocatively inefficient in the long run?",
+  "back": "Firms produce where MC = MR, and price is above MR, so price is above MC.",
+  "tags": [
+   "econ",
+   "chain",
+   "structures",
+   "monopolistic"
   ],
   "subject": "econ",
   "topic": "Market structures",
@@ -156,7 +175,7 @@
  },
  {
   "type": "scheme",
-  "front": "Six supermarkets have market shares of 27%, 16%, 14%, 12%, 10% and 8%. Calculate the four-firm concentration ratio. [2 marks]",
+  "front": "Six supermarkets have market shares of 27%, 16%, 14%, 12%, 10% and 8%. Calculate the four-firm concentration ratio.",
   "points": [
    "27 + 16 + 14 + 12",
    "69%"
@@ -201,13 +220,11 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how the kinked demand curve model shows that prices are sticky in oligopoly.",
+  "front": "Why does the kinked demand curve make prices sticky?",
   "points": [
-   "If one firm raises its price, rivals do not follow, so it loses many customers: demand above P* is elastic",
-   "If one firm cuts its price, rivals follow, so it gains few customers: demand below P* is inelastic",
-   "So any price change cuts revenue, and the price stays at P*",
-   "The MR curve has a vertical gap at Q*, so MC can change within the gap while price and output stay the same",
-   "The model shows interdependence but does not explain how P* was set in the first place"
+   "Raise the price: rivals do not follow, so demand is elastic",
+   "Cut the price: rivals follow, so demand is inelastic",
+   "Any price change cuts revenue, so the price stays at P*"
   ],
   "tags": [
    "econ",
@@ -271,6 +288,20 @@
  },
  {
   "type": "basic",
+  "front": "Evaluation: what is the main weakness of the kinked demand curve model?",
+  "back": "It does not explain how the price P* was set in the first place.",
+  "tags": [
+   "econ",
+   "eval",
+   "structures",
+   "oligopoly"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
   "front": "Define price leadership.",
   "back": "When one dominant firm sets its price and the other firms in the market follow it, without a formal agreement.",
   "tags": [
@@ -326,24 +357,28 @@
   "deck": "Economics::Market structures"
  },
  {
-  "type": "scheme",
-  "front": "Explain how market contestability affects the performance of an industry. [15 marks]",
-  "points": [
-   "A contestable market has low barriers to entry and exit and no sunk costs",
-   "The threat of entry matters, even if there are few firms",
-   "Supernormal profit would attract hit-and-run entrants",
-   "So incumbents keep prices close to average cost and make only normal profit",
-   "They must keep costs down, so they are productively efficient",
-   "Prices close to marginal cost improve allocative efficiency",
-   "Firms keep innovating to stay ahead of potential entrants",
-   "Example: low-cost airlines entering routes once landing slots became available"
-  ],
+  "type": "basic",
+  "front": "Why do firms in a contestable market make only normal profit?",
+  "back": "Supernormal profit would attract hit-and-run entrants, so incumbents keep prices close to average cost.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "structures",
-   "contestability",
-   "twin-2023-p1-q13"
+   "contestability"
+  ],
+  "subject": "econ",
+  "topic": "Market structures",
+  "deck": "Economics::Market structures"
+ },
+ {
+  "type": "basic",
+  "front": "How does contestability affect efficiency?",
+  "back": "The threat of entry forces firms to keep costs down and prices near marginal cost.",
+  "tags": [
+   "econ",
+   "chain",
+   "structures",
+   "contestability"
   ],
   "subject": "econ",
   "topic": "Market structures",

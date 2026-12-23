@@ -84,14 +84,11 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain what a production possibility frontier shows.",
+  "front": "On a PPF, what does a point on the curve, inside it and outside it show?",
   "points": [
-   "The PPF shows the maximum combinations of two goods an economy can produce with its resources and technology",
-   "Point A on the frontier is productively efficient: all resources are fully used",
-   "Point U inside the frontier shows unemployed resources",
-   "Point X outside cannot be reached with current resources",
-   "Moving along the frontier shows the opportunity cost of producing more of one good",
-   "An outward shift from PPF1 to PPF2 shows economic growth"
+   "On the curve: productively efficient, all resources used",
+   "Inside: unemployed resources",
+   "Outside: cannot be reached with current resources"
   ],
   "tags": [
    "econ",
@@ -103,6 +100,32 @@
    "alt": "Production possibility frontier between capital goods and consumer goods: point A on the frontier is productively efficient, point U inside shows unemployed resources, point X outside cannot be reached now, and PPF2 shows economic growth",
    "svg": "<svg viewBox=\"0 0 380 290\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56\" y1=\"246\" x2=\"56\" y2=\"14\" stroke=\"#8DA3AB\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"246\" x2=\"360\" y2=\"246\" stroke=\"#8DA3AB\" stroke-width=\"1.5\"/><text x=\"12\" y=\"130\" fill=\"#8DA3AB\" font-size=\"12\" font-family=\"Inter, sans-serif\" transform=\"rotate(-90 12 130)\" text-anchor=\"middle\">Capital goods</text><text x=\"208\" y=\"276\" fill=\"#8DA3AB\" font-size=\"12\" font-family=\"Inter, sans-serif\" text-anchor=\"middle\">Consumer goods</text><path d=\"M56 70 Q230 70 250 246\" fill=\"none\" stroke=\"#E7EEF0\" stroke-width=\"2.4\"/><path d=\"M56 30 Q290 30 320 246\" fill=\"none\" stroke=\"#B9ADFF\" stroke-width=\"2.4\"/><text x=\"236\" y=\"236\" fill=\"#E7EEF0\" font-size=\"13\" font-family=\"Inter, sans-serif\" text-anchor=\"end\">PPF1</text><text x=\"314\" y=\"236\" fill=\"#B9ADFF\" font-size=\"13\" font-family=\"Inter, sans-serif\" text-anchor=\"end\">PPF2</text><circle cx=\"192\" cy=\"114\" r=\"4.5\" fill=\"#F0A89F\"/><circle cx=\"130\" cy=\"180\" r=\"4.5\" fill=\"#F0A89F\"/><circle cx=\"250\" cy=\"92\" r=\"4.5\" fill=\"#F0A89F\"/><text x=\"198\" y=\"106\" fill=\"#F7D6CF\" font-size=\"13\" font-family=\"Inter, sans-serif\">A</text><text x=\"138\" y=\"174\" fill=\"#F7D6CF\" font-size=\"13\" font-family=\"Inter, sans-serif\">U</text><text x=\"258\" y=\"86\" fill=\"#F7D6CF\" font-size=\"13\" font-family=\"Inter, sans-serif\">X</text></svg>"
   },
+  "subject": "econ",
+  "topic": "Economic methodology and the economic problem",
+  "deck": "Economics::Economic methodology and the economic problem"
+ },
+ {
+  "type": "basic",
+  "front": "What does an outward shift of the PPF show?",
+  "back": "Economic growth.",
+  "tags": [
+   "econ",
+   "def",
+   "method"
+  ],
+  "subject": "econ",
+  "topic": "Economic methodology and the economic problem",
+  "deck": "Economics::Economic methodology and the economic problem"
+ },
+ {
+  "type": "basic",
+  "front": "What does a movement along the PPF show?",
+  "back": "The opportunity cost of producing more of one good.",
+  "tags": [
+   "econ",
+   "def",
+   "method"
+  ],
   "subject": "econ",
   "topic": "Economic methodology and the economic problem",
   "deck": "Economics::Economic methodology and the economic problem"

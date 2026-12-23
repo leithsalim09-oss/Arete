@@ -204,23 +204,28 @@
   "deck": "Economics::Individual economic decision making"
  },
  {
-  "type": "scheme",
-  "front": "Explain how rules of thumb and irrationality can affect consumers' demand for goods and services. [15 marks]",
-  "points": [
-   "Traditional theory assumes rational consumers who maximise utility with full information",
-   "Bounded rationality: consumers lack the time and information, so they use rules of thumb",
-   "Rules of thumb such as buying the usual brand make demand less responsive to price, so PED is lower",
-   "Anchoring: a high reference price makes consumers demand more of a discounted good",
-   "Availability bias: recent vivid events raise demand for goods like insurance",
-   "Social norms: consumers buy what others buy, so demand for fashionable goods rises",
-   "Bounded self-control: demand for demerit goods such as junk food is higher than is in consumers' interest",
-   "Firms use framing and choice architecture to exploit these biases and raise demand"
-  ],
+  "type": "basic",
+  "front": "How do rules of thumb affect price elasticity of demand?",
+  "back": "Consumers keep buying their usual brand, so demand responds less to price: PED is lower.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "behavioural",
-   "twin-2019-p1-q09"
+   "biases"
+  ],
+  "subject": "econ",
+  "topic": "Individual economic decision making",
+  "deck": "Economics::Individual economic decision making"
+ },
+ {
+  "type": "basic",
+  "front": "How does bounded self-control affect demand for demerit goods?",
+  "back": "Demand is higher than is in consumers' own interest.",
+  "tags": [
+   "econ",
+   "chain",
+   "behavioural",
+   "biases"
   ],
   "subject": "econ",
   "topic": "Individual economic decision making",

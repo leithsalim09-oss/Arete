@@ -29,16 +29,15 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how an indirect tax can correct the overconsumption of a demerit good.",
+  "front": "What does an indirect tax do to supply, price and quantity?",
   "points": [
-   "The tax raises firms' costs, so supply shifts up from S1 to S1 + tax",
-   "The price rises from P1 to P2 and quantity falls from Q1 to Q2",
-   "Set equal to the marginal external cost, the tax internalises the externality and moves output to the social optimum",
-   "If demand is price inelastic, consumption falls only a little and most of the tax falls on consumers"
+   "Supply shifts up from S1 to S1 + tax",
+   "The price rises from P1 to P2",
+   "Quantity falls from Q1 to Q2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "intervention",
    "tax"
   ],
@@ -129,6 +128,34 @@
  },
  {
   "type": "basic",
+  "front": "What size of tax moves output to the social optimum?",
+  "back": "A tax equal to the marginal external cost.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why may a tax barely cut consumption of a demerit good?",
+  "back": "Demand is price inelastic, so quantity falls only a little.",
+  "tags": [
+   "econ",
+   "eval",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
   "front": "Example of an indirect tax used to correct market failure in the UK.",
   "back": "The Soft Drinks Industry Levy from April 2018, 18p a litre on drinks with 5g of sugar per 100ml and 24p on drinks with 8g. Many producers cut the sugar in their drinks before it began.",
   "tags": [
@@ -143,16 +170,15 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how a subsidy can correct the underconsumption of a merit good.",
+  "front": "What does a subsidy do to supply, price and quantity?",
   "points": [
-   "The subsidy cuts firms' costs, so supply shifts down from S1 to S1 − subsidy",
-   "The price falls from P1 to P2 and quantity rises from Q1 to Q2",
-   "Set equal to the marginal external benefit, it moves consumption to the social optimum",
-   "It has an opportunity cost: the money could have been spent elsewhere"
+   "Supply shifts down from S1 to S1 − subsidy",
+   "The price falls from P1 to P2",
+   "Quantity rises from Q1 to Q2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "intervention",
    "subsidy"
   ],
@@ -242,20 +268,46 @@
   "deck": "Economics::Government intervention"
  },
  {
+  "type": "basic",
+  "front": "What size of subsidy moves consumption to the social optimum?",
+  "back": "A subsidy equal to the marginal external benefit.",
+  "tags": [
+   "econ",
+   "def",
+   "intervention",
+   "subsidy"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: what is the main cost of a subsidy?",
+  "back": "Its opportunity cost: the money could have been spent elsewhere.",
+  "tags": [
+   "econ",
+   "eval",
+   "intervention",
+   "subsidy"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
   "type": "scheme",
-  "front": "With the help of a diagram, explain the effects of a maximum price set below the equilibrium price.",
+  "front": "What does a maximum price below equilibrium cause?",
   "points": [
-   "A maximum price is a legal ceiling set below the equilibrium price",
    "Quantity demanded rises to Qd and quantity supplied falls to Qs",
-   "This creates excess demand from Qs to Qd, a shortage",
-   "The good must be rationed by queues and waiting lists",
-   "A black market may form where the good is sold above the maximum price"
+   "Excess demand from Qs to Qd",
+   "Rationing by queues and a black market"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "intervention",
-   "price-controls"
+   "prices"
   ],
   "diagram": {
    "type": "axes",
@@ -361,19 +413,17 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain the effects of a minimum price set above the equilibrium price.",
+  "front": "What does a minimum price above equilibrium cause?",
   "points": [
-   "A minimum price is a legal floor set above the equilibrium price",
    "Quantity demanded falls to Qd and quantity supplied rises to Qs",
-   "This creates excess supply from Qd to Qs",
-   "Consumption of a demerit good falls, by more when demand is price elastic",
-   "Producers earn more on each unit, so firms gain revenue when demand is inelastic"
+   "Excess supply from Qd to Qs",
+   "Consumption falls, by more when demand is price elastic"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "intervention",
-   "price-controls"
+   "prices"
   ],
   "diagram": {
    "type": "axes",
@@ -652,24 +702,84 @@
   "deck": "Economics::Government intervention"
  },
  {
-  "type": "scheme",
-  "front": "Plan: discuss the view that privatisation is always beneficial because it leads to improvements in efficiency. [25 marks]",
-  "points": [
-   "Analysis: the profit motive gives private owners an incentive to cut costs, raising productive efficiency",
-   "Analysis: shareholders and the threat of takeover push managers to perform",
-   "Analysis: firms can raise private finance for investment, raising dynamic efficiency",
-   "Evaluation: privatising a natural monopoly creates a private monopoly, not competition",
-   "Evaluation: gains depend on regulation; Ofwat failed to stop water firms raising debt and under-investing",
-   "Evaluation: regulatory capture and asymmetric information weaken price caps",
-   "Evaluation: public ownership can take account of externalities and social aims",
-   "Conclusion: not always; it works best where the market can be made contestable and regulation is strong"
-  ],
+  "type": "basic",
+  "front": "Why should privatisation raise productive efficiency?",
+  "back": "The profit motive gives private owners an incentive to cut costs.",
   "tags": [
    "econ",
-   "essay",
+   "chain",
    "intervention",
-   "ownership",
-   "twin-2023-p1-q14"
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why may privatising a natural monopoly not raise efficiency?",
+  "back": "It creates a private monopoly, not competition, so any gain depends on regulation.",
+  "tags": [
+   "econ",
+   "eval",
+   "intervention",
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Example of weak regulation after privatisation.",
+  "back": "Ofwat failed to stop water companies taking on large debts and under-investing.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "ownership"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why may a tax on sugary drinks barely cut consumption?",
+  "back": "Demand is price inelastic, so quantity falls little, and the tax is regressive.",
+  "tags": [
+   "econ",
+   "eval",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "How did the Soft Drinks Industry Levy cut sugar intake?",
+  "back": "Producers cut the sugar in their drinks before it began in April 2018, to avoid the levy.",
+  "tags": [
+   "econ",
+   "example",
+   "intervention",
+   "tax"
+  ],
+  "subject": "econ",
+  "topic": "Government intervention",
+  "deck": "Economics::Government intervention"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why is it hard to set a tax equal to the external cost?",
+  "back": "The government lacks the information to value the external cost: government failure.",
+  "tags": [
+   "econ",
+   "eval",
+   "intervention",
+   "tax"
   ],
   "subject": "econ",
   "topic": "Government intervention",
@@ -677,19 +787,15 @@
  },
  {
   "type": "scheme",
-  "front": "Plan: evaluate the view that a tax is the best way to reduce the consumption of sugary drinks. [25 marks]",
+  "front": "Name three alternatives to a tax on sugary drinks.",
   "points": [
-   "Analysis: the tax shifts supply up, raises price and cuts quantity towards the social optimum",
-   "Analysis: the revenue can fund healthy schemes",
-   "Evaluation: demand is price inelastic, so consumption falls little and the tax is regressive",
-   "Evaluation: the Soft Drinks Industry Levy made producers cut sugar before it began, so it worked through reformulation",
-   "Evaluation: alternatives: nudges, advertising bans, education to correct information failure",
-   "Evaluation: setting the tax equal to the external cost needs information the government lacks: government failure",
-   "Conclusion: a tax works best combined with information and regulation; the best policy depends on how inelastic demand is"
+   "Nudges",
+   "Advertising bans",
+   "Education about the health risks"
   ],
   "tags": [
    "econ",
-   "essay",
+   "recall",
    "intervention",
    "tax"
   ],

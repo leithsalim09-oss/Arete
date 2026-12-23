@@ -68,7 +68,7 @@
  },
  {
   "type": "scheme",
-  "front": "Real GDP was £250bn in 2015 and £286.3bn in 2018. With 2015 as the base year, calculate the index of real GDP in 2018 to one decimal place. [2 marks]",
+  "front": "Real GDP was £250bn in 2015 and £286.3bn in 2018. With 2015 as the base year, calculate the index of real GDP in 2018 to one decimal place.",
   "points": [
    "286.3 ÷ 250 × 100",
    "114.5"
@@ -99,7 +99,7 @@
  },
  {
   "type": "scheme",
-  "front": "A worker's pay rose from £30 000 to £33 000 while the price index rose from 100 to 115. Calculate the percentage change in real pay to one decimal place. [2 marks]",
+  "front": "A worker's pay rose from £30 000 to £33 000 while the price index rose from 100 to 115. Calculate the percentage change in real pay to one decimal place.",
   "points": [
    "Real pay = 33 000 ÷ 115 × 100 = £28 696",
    "Change = (28 696 − 30 000) ÷ 30 000 × 100 = −4.3%"
@@ -169,22 +169,18 @@
  },
  {
   "type": "scheme",
-  "front": "Explain the main limitations of using national income data to assess differences in living standards between countries. [15 marks]",
+  "front": "Name five limitations of GDP per capita for comparing living standards between countries.",
   "points": [
-   "GDP per capita is an average, so it hides the distribution of income: a high Gini coefficient means many are poor",
-   "The hidden economy is not recorded, so GDP understates output where it is large",
-   "Non-market output such as housework and subsistence farming is left out, which is larger in developing countries",
-   "Exchange rates distort comparisons, so PPP exchange rates are needed",
-   "GDP ignores the quality of life: leisure time, life expectancy, education and pollution",
-   "Output that harms welfare, such as cleaning up pollution, still adds to GDP",
-   "Data quality differs between countries"
+   "It hides the distribution of income",
+   "The hidden economy is not recorded",
+   "Non-market output is left out",
+   "Exchange rates distort comparisons",
+   "It ignores quality of life"
   ],
   "tags": [
    "econ",
-   "exam",
-   "measures",
-   "living-standards",
-   "twin-2025-p2-q13"
+   "recall",
+   "measures"
   ],
   "subject": "econ",
   "topic": "Measures of economic performance",

@@ -74,10 +74,10 @@
   "type": "scheme",
   "front": "Explain four factors that determine the elasticity of demand for labour.",
   "points": [
-   "PED of the final good: more elastic product demand makes labour demand more elastic",
-   "Share of labour in total costs: a larger share makes labour demand more elastic",
-   "Ease of substituting capital for labour: easier substitution makes labour demand more elastic",
-   "Time period: labour demand is more elastic in the long run"
+   "More elastic demand for the final good makes labour demand more elastic",
+   "A larger share of labour in total costs makes it more elastic",
+   "Capital that is easy to substitute for labour makes it more elastic",
+   "Labour demand is more elastic in the long run"
   ],
   "tags": [
    "econ",
@@ -90,22 +90,33 @@
  },
  {
   "type": "scheme",
-  "front": "Explain the determinants of the supply of labour to an industry. [15 marks]",
+  "front": "Name five factors that shift the supply of labour to an industry.",
   "points": [
-   "The wage rate: a higher wage causes an extension along the labour supply curve",
-   "Monetary factors shift supply: wages in other industries, overtime and bonuses",
-   "Non-monetary factors shift supply: working conditions, job satisfaction and fringe benefits such as pensions",
-   "Training and qualifications needed: long training cuts supply, as for doctors",
-   "Size of the working population and migration shift supply",
-   "Geographical and occupational mobility: immobile workers cannot move into the industry",
-   "Out-of-work benefits change the incentive to work",
-   "Each factor shown as a shift of the labour supply curve and its effect on the wage and employment"
+   "Wages in other industries",
+   "Working conditions and job satisfaction",
+   "Training and qualifications needed",
+   "Size of the working population and migration",
+   "Out-of-work benefits"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "labour",
-   "twin-2023-p1-q11"
+   "supply"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Why does long training cut the supply of labour to a job?",
+  "back": "Few workers can enter the job quickly. Example: doctors.",
+  "tags": [
+   "econ",
+   "chain",
+   "labour",
+   "supply"
   ],
   "subject": "econ",
   "topic": "The labour market",
@@ -113,21 +124,17 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how advances in technology are likely to lead to rising wages in some industries. [9 marks]",
+  "front": "How does new technology raise wages in some industries?",
   "points": [
-   "Labour demand is derived from demand for the product",
-   "MRP = MPP × MR",
-   "New technology raises the marginal physical product of skilled workers who use it",
-   "So MRP rises and labour demand shifts right from MRP1 to MRP2",
-   "At the old wage W1 there is a shortage of workers, so firms bid up the wage",
-   "The wage rises from W1 to W2 and employment from L1 to L2",
-   "The rise is larger where labour supply is inelastic because the skills take years to learn"
+   "It raises the MPP of skilled workers who use it",
+   "MRP rises, so labour demand shifts right from MRP1 to MRP2",
+   "The wage rises from W1 to W2 and employment from L1 to L2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "labour",
-   "twin-2018-p1-q07"
+   "demand"
   ],
   "diagram": {
    "type": "axes",
@@ -216,6 +223,20 @@
  },
  {
   "type": "basic",
+  "front": "Evaluation: when does a rise in labour demand raise wages most?",
+  "back": "When labour supply is inelastic because the skills take years to learn.",
+  "tags": [
+   "econ",
+   "eval",
+   "labour",
+   "demand"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
   "front": "Define a monopsony in the labour market.",
   "back": "A market with a single dominant buyer of labour.",
   "tags": [
@@ -230,19 +251,15 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain why a monopsony employer pays a lower wage and employs fewer workers than a competitive labour market. [9 marks]",
+  "front": "Why does a monopsony pay a lower wage and employ fewer workers?",
   "points": [
-   "A monopsony is a single dominant buyer of labour, so it is a wage maker",
-   "To hire one more worker it must raise the wage for all workers, so MCL lies above ACL",
-   "It hires where MCL = MRP, at L1",
-   "It pays the wage on the ACL curve at L1, which is W1",
-   "A competitive market would employ L2 at wage W2, where ACL = MRP",
-   "So the monopsony pays a lower wage W1 and employs fewer workers L1",
-   "Example: the NHS is the dominant employer of nurses in the UK"
+   "To hire one more worker it must raise the wage for all, so MCL lies above ACL",
+   "It hires where MCL = MRP, at L1, and pays W1 from the ACL curve",
+   "A competitive market would employ L2 at W2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "labour",
    "monopsony"
   ],
@@ -334,22 +351,32 @@
   "deck": "Economics::The labour market"
  },
  {
+  "type": "basic",
+  "front": "UK example of a monopsony employer.",
+  "back": "The NHS, the dominant employer of nurses.",
+  "tags": [
+   "econ",
+   "example",
+   "labour",
+   "monopsony"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how a trade union might achieve higher pay for its members in a competitive labour market. [9 marks]",
+  "front": "What happens when a union raises the wage above equilibrium in a competitive labour market?",
   "points": [
-   "A trade union bargains collectively for higher pay",
-   "It threatens strikes to raise the wage to Wu, above the competitive wage We",
-   "The wage floor makes labour supply horizontal at Wu up to Ls",
-   "Firms move up the MRP curve and employ fewer workers, Ld instead of Le",
-   "There is excess supply of labour from Ld to Ls, so some workers are unemployed",
-   "The job loss is smaller when labour demand is inelastic"
+   "Employment falls from Le to Ld",
+   "Excess supply of labour from Ld to Ls",
+   "Fewer jobs are lost when labour demand is inelastic"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "labour",
-   "unions",
-   "shape-2022-p1-q03"
+   "unions"
   ],
   "diagram": {
    "type": "axes",
@@ -444,10 +471,8 @@
   "front": "Explain how a trade union can raise both the wage and employment in a monopsony labour market.",
   "points": [
    "The union sets a wage floor above the monopsony wage",
-   "Up to the supply curve the MCL becomes horizontal at the union wage",
-   "The firm hires where the new MCL meets MRP, so employment rises",
-   "At most the union can move wage and employment to the competitive level, where ACL = MRP",
-   "This is bilateral monopoly: a monopoly seller of labour facing a monopsony buyer"
+   "MCL becomes horizontal at the union wage",
+   "The firm hires where this MCL meets MRP, so employment rises"
   ],
   "tags": [
    "econ",
@@ -512,10 +537,10 @@
   "type": "scheme",
   "front": "Explain two benefits and two costs of raising the national minimum wage.",
   "points": [
-   "Benefit: it raises the incomes of the lowest paid and cuts in-work poverty",
-   "Benefit: a higher wage raises the incentive to work and can raise productivity",
-   "Cost: it raises firms' labour costs, so they may employ fewer workers, especially the young and low skilled",
-   "Cost: firms may pass higher costs on as higher prices"
+   "Benefit: higher incomes for the low paid",
+   "Benefit: a stronger incentive to work",
+   "Cost: higher labour costs can cut jobs for the young and low skilled",
+   "Cost: firms may pass the cost on as higher prices"
   ],
   "tags": [
    "econ",
@@ -528,22 +553,42 @@
   "deck": "Economics::The labour market"
  },
  {
-  "type": "scheme",
-  "front": "Plan: evaluate the view that raising the national minimum wage always causes unemployment. [25 marks]",
-  "points": [
-   "Analysis: a minimum wage above equilibrium causes excess supply of labour on a diagram",
-   "Analysis: it raises incomes for the low paid and cuts in-work poverty",
-   "Evaluation: job losses depend on the elasticity of labour demand; inelastic demand means few jobs lost",
-   "Evaluation: in a monopsony a minimum wage can raise both the wage and employment",
-   "Evaluation: it depends on the size of the rise relative to the market wage and on the state of the economy",
-   "Evaluation: the Low Pay Commission sets rises to avoid large job losses",
-   "Conclusion: it does not always cause unemployment; a moderate rise in a monopsony market can raise employment"
-  ],
+  "type": "basic",
+  "front": "Evaluation: when does a higher minimum wage cause few job losses?",
+  "back": "When demand for labour is inelastic.",
   "tags": [
    "econ",
-   "essay",
+   "eval",
    "labour",
-   "nmw"
+   "minimum-wage"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: how can a minimum wage raise employment?",
+  "back": "In a monopsony labour market it can raise both the wage and employment.",
+  "tags": [
+   "econ",
+   "eval",
+   "labour",
+   "minimum-wage"
+  ],
+  "subject": "econ",
+  "topic": "The labour market",
+  "deck": "Economics::The labour market"
+ },
+ {
+  "type": "basic",
+  "front": "What does the Low Pay Commission do?",
+  "back": "It recommends minimum wage rises that avoid large job losses.",
+  "tags": [
+   "econ",
+   "def",
+   "labour",
+   "minimum-wage"
   ],
   "subject": "econ",
   "topic": "The labour market",
@@ -565,21 +610,17 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how employers not recognising foreign qualifications may lead to some ethnic groups receiving lower pay. [9 marks]",
+  "front": "How does discrimination lower a group's pay on a labour market diagram?",
   "points": [
-   "Employers wrongly perceive the workers' marginal revenue product as lower",
-   "So the demand for these workers' labour is lower than for equally skilled workers",
-   "On the diagram the labour demand curve is further left, at MRP1 instead of MRP2",
-   "With the same supply of labour, the equilibrium wage is lower, W1 instead of W2",
-   "Fewer of these workers are employed, L1 instead of L2",
-   "Workers may take jobs below their skill level, so their skills are wasted"
+   "Employers perceive the group's MRP as lower",
+   "Labour demand is further left, MRP1 instead of MRP2",
+   "The wage is W1 instead of W2 and employment L1 instead of L2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "labour",
-   "discrimination",
-   "twin-2021-nov-p1-q07"
+   "discrimination"
   ],
   "diagram": {
    "type": "axes",

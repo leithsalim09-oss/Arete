@@ -51,22 +51,26 @@
   "deck": "Economics::Supply-side policies"
  },
  {
-  "type": "scheme",
-  "front": "Explain how supply-side policies can help to achieve a low, stable rate of inflation. [15 marks]",
-  "points": [
-   "Supply-side policies raise the productive capacity of the economy, shifting LRAS right",
-   "Training raises labour productivity, so unit labour costs fall and SRAS shifts right",
-   "Deregulation and privatisation raise competition, so firms cut costs and prices",
-   "Infrastructure spending cuts transport costs for firms",
-   "With more capacity, AD can grow without creating a positive output gap, so demand-pull inflation stays low",
-   "Lower costs reduce cost-push inflation",
-   "Diagram: LRAS shifts right, so the price level falls and real output rises"
-  ],
+  "type": "basic",
+  "front": "How do supply-side policies help keep inflation low?",
+  "back": "They shift LRAS right, so AD can grow without creating a positive output gap.",
   "tags": [
    "econ",
-   "exam",
-   "supply-side",
-   "twin-2025-p2-q11"
+   "chain",
+   "supply-side"
+  ],
+  "subject": "econ",
+  "topic": "Supply-side policies",
+  "deck": "Economics::Supply-side policies"
+ },
+ {
+  "type": "basic",
+  "front": "How does training reduce cost-push inflation?",
+  "back": "It raises labour productivity, so unit labour costs fall.",
+  "tags": [
+   "econ",
+   "chain",
+   "supply-side"
   ],
   "subject": "econ",
   "topic": "Supply-side policies",
@@ -74,18 +78,16 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain the Laffer curve.",
+  "front": "What does the Laffer curve show?",
   "points": [
-   "At a zero tax rate, tax revenue is zero",
-   "As the rate rises, revenue rises up to a maximum at t*",
-   "Above t*, higher rates reduce the incentive to work, invest and declare income, so revenue falls",
-   "So cutting a tax rate that is above t* can raise tax revenue"
+   "Tax revenue rises with the tax rate up to a maximum at t*",
+   "Above t*, higher rates cut the incentive to work and declare income, so revenue falls",
+   "So cutting a rate above t* can raise revenue"
   ],
   "tags": [
    "econ",
    "diagram",
-   "supply-side",
-   "free-market"
+   "supply-side"
   ],
   "diagram": {
    "type": "svg",
@@ -100,18 +102,17 @@
   "type": "scheme",
   "front": "Name six evaluation points for any supply-side policy.",
   "points": [
-   "Time lags: training and infrastructure take years to raise LRAS",
-   "Cost: the opportunity cost of spending, and lost revenue from tax cuts",
-   "Supply-side policies also affect AD, which can raise inflation in the short run",
-   "Without enough AD, extra capacity is not used",
-   "Government failure: projects can overrun and pick the wrong industries",
-   "Effects are hard to measure because many factors change at once"
+   "Time lags",
+   "Opportunity cost",
+   "They also shift AD",
+   "Extra capacity is unused without enough AD",
+   "Government failure",
+   "Effects are hard to measure"
   ],
   "tags": [
    "econ",
-   "essay",
-   "supply-side",
-   "evaluation"
+   "eval",
+   "supply-side"
   ],
   "subject": "econ",
   "topic": "Supply-side policies",
@@ -188,22 +189,13 @@
   "deck": "Economics::Supply-side policies"
  },
  {
-  "type": "scheme",
-  "front": "Plan: evaluate the view that supply-side improvements in the UK economy can best be achieved through the use of interventionist policies. [25 marks]",
-  "points": [
-   "Analysis: interventionist policies such as training and infrastructure fix market failures, since firms underinvest in training",
-   "Analysis: free-market policies such as tax cuts raise incentives to work and invest, shifting LRAS right",
-   "Evaluation: interventionist policies take years to work and cost public money",
-   "Evaluation: free-market policies can widen inequality and may not work: corporation tax cuts did not raise UK investment much",
-   "Evaluation: some free-market policies need intervention, such as laws to reform unions",
-   "Evaluation: effectiveness depends on the problem: low UK productivity suggests skills and infrastructure gaps",
-   "Conclusion: a mix works best; interventionist policies suit the UK's low investment and skills gaps"
-  ],
+  "type": "basic",
+  "front": "Why do firms underinvest in training?",
+  "back": "Trained workers can leave for rival firms, so the firm does not get the full benefit.",
   "tags": [
    "econ",
-   "essay",
-   "supply-side",
-   "twin-2022-p2-q12"
+   "chain",
+   "supply-side"
   ],
   "subject": "econ",
   "topic": "Supply-side policies",

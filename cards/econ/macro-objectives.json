@@ -103,23 +103,33 @@
  },
  {
   "type": "scheme",
-  "front": "Explain the factors which determine the natural rate of unemployment. [15 marks]",
+  "front": "Name five factors that determine the natural rate of unemployment.",
   "points": [
-   "The NRU is the unemployment left when the labour market is in equilibrium: frictional plus structural",
-   "Occupational immobility: workers lack the skills for the jobs available",
-   "Geographical immobility: high housing costs stop workers moving to where jobs are",
-   "Information: poor information about vacancies lengthens job search, raising frictional unemployment",
-   "Benefits: generous out-of-work benefits reduce the incentive to take a job",
-   "Labour market rigidities: high minimum wages and union power cause real wage unemployment",
-   "The pace of structural change: technology destroys jobs faster than workers retrain",
-   "Supply-side policies such as training lower the NRU"
+   "Occupational immobility",
+   "Geographical immobility",
+   "Poor information about vacancies",
+   "Generous out-of-work benefits",
+   "Labour market rigidities"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "objectives",
-   "unemployment",
-   "twin-2024-p2-q11"
+   "unemployment"
+  ],
+  "subject": "econ",
+  "topic": "Macroeconomic objectives and policy",
+  "deck": "Economics::Macroeconomic objectives and policy"
+ },
+ {
+  "type": "basic",
+  "front": "How can a government lower the natural rate of unemployment?",
+  "back": "Supply-side policies such as training.",
+  "tags": [
+   "econ",
+   "chain",
+   "objectives",
+   "unemployment"
   ],
   "subject": "econ",
   "topic": "Macroeconomic objectives and policy",
@@ -246,19 +256,12 @@
   "deck": "Economics::Macroeconomic objectives and policy"
  },
  {
-  "type": "scheme",
-  "front": "With the help of a diagram, explain the short-run and long-run Phillips curves.",
-  "points": [
-   "The short-run Phillips curve shows an inverse relationship between unemployment and inflation",
-   "Higher AD cuts unemployment but raises inflation, a movement along SRPC1",
-   "Workers then expect higher inflation and bargain for higher wages, so the SRPC shifts up to SRPC2",
-   "Unemployment returns to the natural rate with higher inflation",
-   "The long-run Phillips curve is vertical at the natural rate of unemployment",
-   "So in the long run there is no trade-off: only supply-side policies can cut unemployment permanently"
-  ],
+  "type": "basic",
+  "front": "What does the short-run Phillips curve show?",
+  "back": "An inverse relationship between unemployment and inflation.",
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "objectives",
    "phillips"
   ],
@@ -267,6 +270,34 @@
    "alt": "Phillips curves: the short-run Phillips curve SRPC1 slopes down; higher expected inflation shifts it up to SRPC2; the long-run Phillips curve LRPC is vertical at the natural rate of unemployment",
    "svg": "<svg viewBox=\"0 0 380 290\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56\" y1=\"246\" x2=\"56\" y2=\"14\" stroke=\"#8DA3AB\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"246\" x2=\"360\" y2=\"246\" stroke=\"#8DA3AB\" stroke-width=\"1.5\"/><text x=\"12\" y=\"130\" fill=\"#8DA3AB\" font-size=\"12\" font-family=\"Inter, sans-serif\" transform=\"rotate(-90 12 130)\" text-anchor=\"middle\">Inflation rate</text><text x=\"208\" y=\"276\" fill=\"#8DA3AB\" font-size=\"12\" font-family=\"Inter, sans-serif\" text-anchor=\"middle\">Unemployment rate</text><path d=\"M80 60 Q130 210 330 232\" fill=\"none\" stroke=\"#E7EEF0\" stroke-width=\"2.4\"/><path d=\"M110 20 Q160 170 350 192\" fill=\"none\" stroke=\"#B9ADFF\" stroke-width=\"2.4\"/><line x1=\"190\" y1=\"20\" x2=\"190\" y2=\"246\" stroke=\"#7FD4B5\" stroke-width=\"2.4\"/><text x=\"296\" y=\"222\" fill=\"#E7EEF0\" font-size=\"13\" font-family=\"Inter, sans-serif\">SRPC1</text><text x=\"300\" y=\"176\" fill=\"#B9ADFF\" font-size=\"13\" font-family=\"Inter, sans-serif\">SRPC2</text><text x=\"196\" y=\"30\" fill=\"#7FD4B5\" font-size=\"13\" font-family=\"Inter, sans-serif\">LRPC</text><text x=\"190\" y=\"260\" fill=\"#E7EEF0\" font-size=\"12\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\">NRU</text></svg>"
   },
+  "subject": "econ",
+  "topic": "Macroeconomic objectives and policy",
+  "deck": "Economics::Macroeconomic objectives and policy"
+ },
+ {
+  "type": "basic",
+  "front": "Why does the short-run Phillips curve shift up?",
+  "back": "Workers expect higher inflation and bargain for higher wages.",
+  "tags": [
+   "econ",
+   "chain",
+   "objectives",
+   "phillips"
+  ],
+  "subject": "econ",
+  "topic": "Macroeconomic objectives and policy",
+  "deck": "Economics::Macroeconomic objectives and policy"
+ },
+ {
+  "type": "basic",
+  "front": "What does the vertical long-run Phillips curve show?",
+  "back": "In the long run there is no trade-off: unemployment returns to the natural rate whatever the inflation rate.",
+  "tags": [
+   "econ",
+   "def",
+   "objectives",
+   "phillips"
+  ],
   "subject": "econ",
   "topic": "Macroeconomic objectives and policy",
   "deck": "Economics::Macroeconomic objectives and policy"

@@ -96,7 +96,7 @@
  },
  {
   "type": "scheme",
-  "front": "The price of a cinema ticket rises from £8.00 to £10.00 and weekly tickets sold fall from 2000 to 1700. Calculate the price elasticity of demand. [2 marks]",
+  "front": "The price of a cinema ticket rises from £8.00 to £10.00 and weekly tickets sold fall from 2000 to 1700. Calculate the price elasticity of demand.",
   "points": [
    "% change in quantity = −300 ÷ 2000 × 100 = −15%; % change in price = 2 ÷ 8 × 100 = +25%",
    "PED = −15 ÷ 25 = −0.6"
@@ -146,9 +146,9 @@
   "type": "scheme",
   "front": "Explain three factors that determine the price elasticity of demand for a good.",
   "points": [
-   "Number and closeness of substitutes: more close substitutes make demand more elastic",
-   "Proportion of income spent on the good: a larger share makes demand more elastic",
-   "Time period: demand is more elastic in the long run because consumers have time to find substitutes"
+   "More close substitutes make demand more elastic",
+   "A larger share of income spent on the good makes demand more elastic",
+   "Demand is more elastic in the long run"
   ],
   "tags": [
    "econ",
@@ -204,25 +204,56 @@
   "deck": "Economics::Elasticity"
  },
  {
-  "type": "scheme",
-  "front": "Explain how the concept of cross elasticity of demand can be used to understand the relationship between markets. [15 marks]",
-  "points": [
-   "XED is the responsiveness of demand for one good to a change in the price of another",
-   "Formula: % change in quantity demanded of A ÷ % change in price of B",
-   "Positive XED means substitutes: a rise in the price of cigarettes raises demand for vapes",
-   "The closer the substitutes, the higher the positive XED",
-   "Negative XED means complements: a rise in the price of games consoles cuts demand for games",
-   "A large negative value means the goods are strongly complementary",
-   "An XED of zero means the markets are unrelated",
-   "Firms use XED to predict how rivals' price changes will affect their sales and to price complements together",
-   "Regulators use XED to define the market: close substitutes are in the same market"
-  ],
+  "type": "basic",
+  "front": "What does a high positive XED between two goods show?",
+  "back": "They are close substitutes.",
   "tags": [
    "econ",
-   "exam",
+   "def",
    "elasticity",
-   "xed",
-   "twin-2021-nov-p1-q11"
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "What does a large negative XED between two goods show?",
+  "back": "They are strong complements.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "How do firms use cross elasticity of demand?",
+  "back": "To predict how a rival's price change will affect their own sales.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "How do regulators use cross elasticity of demand?",
+  "back": "To define a market: goods with a high positive XED are close substitutes in the same market.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "xed"
   ],
   "subject": "econ",
   "topic": "Elasticity",
@@ -232,10 +263,10 @@
   "type": "scheme",
   "front": "Explain four factors that determine the price elasticity of supply of a good.",
   "points": [
-   "Spare capacity: firms with spare capacity can raise output quickly, so supply is more elastic",
-   "Level of stocks: large stocks let firms supply more at once, so supply is more elastic",
-   "Time period: supply is more elastic in the long run because firms can add capacity",
-   "Factor mobility: if factors can move easily into the industry, supply is more elastic"
+   "Spare capacity makes supply more elastic",
+   "Large stocks make supply more elastic",
+   "Supply is more elastic in the long run",
+   "Mobile factors of production make supply more elastic"
   ],
   "tags": [
    "econ",
@@ -249,21 +280,17 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain why a rise in student numbers has caused large increases in rents for student accommodation. [9 marks]",
+  "front": "Why does a rise in student numbers cause a large rise in rents?",
   "points": [
-   "More students raise demand for rooms, so demand shifts right from D1 to D2",
-   "At the old rent P1 there is excess demand",
-   "Rents rise to ration the rooms and give landlords an incentive to supply more",
-   "Supply of student rooms is price inelastic because new halls take years to plan and build",
-   "So quantity rises only a little from Q1 to Q2 and the rent rises a lot from P1 to P2",
-   "In the long run supply becomes more elastic as new rooms are built, so rents rise less"
+   "Demand for rooms shifts right from D1 to D2",
+   "Supply is price inelastic because new halls take years to build",
+   "So the rent rises a lot, from P1 to P2, and quantity rises a little"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "elasticity",
-   "pes",
-   "shape-2024-p1-q03"
+   "pes"
   ],
   "diagram": {
    "type": "axes",
@@ -351,25 +378,28 @@
   "deck": "Economics::Elasticity"
  },
  {
-  "type": "scheme",
-  "front": "Explain how the impact of a minimum price is affected by its price elasticity of demand and its price elasticity of supply. [15 marks]",
-  "points": [
-   "A minimum price is a legal floor set above the equilibrium price",
-   "It causes excess supply: quantity supplied rises and quantity demanded falls",
-   "If demand is price inelastic, consumption falls only a little and spending on the good rises",
-   "Example: minimum unit pricing for alcohol in Scotland, 50p a unit from 2018, raised to 65p in 2024",
-   "If demand is price elastic, consumption falls a lot, so the policy is more effective at cutting use",
-   "If supply is price elastic, producers expand output a lot, so the surplus is large",
-   "If supply is price inelastic, output rises little, so the surplus is small",
-   "The surplus is largest when both demand and supply are elastic"
-  ],
+  "type": "basic",
+  "front": "How does price inelastic demand change the effect of a minimum price on a demerit good?",
+  "back": "Consumption falls only a little, so spending on the good rises.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "elasticity",
-   "ped",
-   "pes",
-   "twin-2019-p1-q13"
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "When is the surplus from a minimum price largest?",
+  "back": "When both demand and supply are price elastic.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "pes"
   ],
   "subject": "econ",
   "topic": "Elasticity",

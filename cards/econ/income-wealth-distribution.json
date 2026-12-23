@@ -59,24 +59,17 @@
  },
  {
   "type": "scheme",
-  "front": "Explain how the Lorenz curve and Gini coefficient may be used to illustrate increasing income inequality in a country. [15 marks]",
+  "front": "How does a Lorenz diagram show rising inequality?",
   "points": [
-   "The Lorenz curve plots the cumulative % of income against the cumulative % of households, poorest first",
-   "The 45 degree line of equality shows a perfectly equal distribution",
-   "The further the Lorenz curve bows away from the line of equality, the more unequal incomes are",
-   "Diagram: line of equality, Lorenz curve L1, area A between them, area B under L1",
-   "The Gini coefficient is A ÷ (A + B), between 0 for perfect equality and 1 for perfect inequality",
-   "Rising inequality: the Lorenz curve shifts out from L1 to L2, so area A grows",
-   "So the Gini coefficient rises",
-   "Example reading: the poorest 50% receiving a smaller share of income than before",
-   "The Gini is a single number, so different shapes of Lorenz curve can give the same Gini"
+   "The Lorenz curve moves further from the line of equality, from L1 to L2",
+   "Area A grows",
+   "So the Gini coefficient rises"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "income",
-   "lorenz",
-   "twin-2018-p1-q11"
+   "lorenz"
   ],
   "diagram": {
    "type": "svg",
@@ -88,24 +81,48 @@
   "deck": "Economics::Income and wealth distribution"
  },
  {
+  "type": "basic",
+  "front": "Evaluation: what is a weakness of the Gini coefficient?",
+  "back": "It is a single number, so different shapes of Lorenz curve can give the same Gini.",
+  "tags": [
+   "econ",
+   "eval",
+   "income",
+   "lorenz"
+  ],
+  "subject": "econ",
+  "topic": "Income and wealth distribution",
+  "deck": "Economics::Income and wealth distribution"
+ },
+ {
   "type": "scheme",
-  "front": "Explain the main causes of inequality in the distribution of pre-tax incomes. [15 marks]",
+  "front": "Name five causes of inequality in pre-tax incomes.",
   "points": [
-   "Wages differ because marginal revenue product differs between workers",
-   "Skilled workers are scarce and highly productive, so they earn more than unskilled workers",
-   "Differences in education and training",
-   "Discrimination lowers the wages of some groups",
-   "Trade unions raise wages for members; monopsony employers push wages down",
-   "Geographical and occupational immobility keep some workers in low-paid areas and jobs",
-   "Wealth produces income from rent, interest and dividends, so unequal wealth creates unequal income",
-   "Unemployment and part-time work reduce some households' incomes"
+   "Differences in marginal revenue product",
+   "Differences in education and skills",
+   "Discrimination",
+   "Immobility of labour",
+   "Unequal wealth producing rent, interest and dividends"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "income",
-   "causes",
-   "twin-2022-p1-q13"
+   "causes"
+  ],
+  "subject": "econ",
+  "topic": "Income and wealth distribution",
+  "deck": "Economics::Income and wealth distribution"
+ },
+ {
+  "type": "basic",
+  "front": "Why do skilled workers earn more than unskilled workers?",
+  "back": "Their skills are scarce and they are more productive, so their MRP is higher.",
+  "tags": [
+   "econ",
+   "chain",
+   "income",
+   "causes"
   ],
   "subject": "econ",
   "topic": "Income and wealth distribution",
@@ -161,18 +178,15 @@
  },
  {
   "type": "scheme",
-  "front": "Give three benefits and three costs of reducing inequality.",
+  "front": "Name three benefits of reducing inequality.",
   "points": [
-   "Benefit: higher spending, because poorer households have a higher marginal propensity to consume",
-   "Benefit: less relative poverty, so better health and education",
-   "Benefit: more social cohesion and less crime",
-   "Cost: higher taxes reduce the incentive to work and invest",
-   "Cost: benefits can create a poverty trap",
-   "Cost: some inequality gives incentives to take risks and gain skills"
+   "Higher spending, because poorer households have a higher marginal propensity to consume",
+   "Less relative poverty, so better health and education",
+   "More social cohesion and less crime"
   ],
   "tags": [
    "econ",
-   "eval",
+   "recall",
    "income",
    "policy"
   ],
@@ -182,23 +196,56 @@
  },
  {
   "type": "scheme",
-  "front": "Assess the view that, in the UK, the consequences of wealth inequality are more damaging than the consequences of income inequality. [25 marks]",
+  "front": "Name three costs of reducing inequality.",
   "points": [
-   "Wealth is a stock of assets; income is a flow; wealth is far more unequally distributed than income",
-   "Wealth produces income from rent, interest and dividends, so wealth inequality feeds income inequality",
-   "Wealth passes between generations through inheritance, so it cuts social mobility",
-   "Rising house prices let owners gain while young people are locked out of owning a home",
-   "Income inequality hits living standards now: relative poverty, worse health and education",
-   "Income inequality lowers consumption because poorer households have a higher MPC",
-   "Evaluation: income can be redistributed quickly through tax and benefits; wealth taxes are hard to collect",
-   "Evaluation: much UK wealth is housing and pensions, which are illiquid and spread over a lifetime",
-   "Judgement: wealth inequality is more damaging in the long run because it is self-reinforcing and inherited"
+   "Higher taxes reduce the incentive to work and invest",
+   "Benefits can create a poverty trap",
+   "Less reward for taking risks and gaining skills"
   ],
   "tags": [
    "econ",
-   "essay",
+   "recall",
    "income",
-   "twin-2018-p1-q12"
+   "policy"
+  ],
+  "subject": "econ",
+  "topic": "Income and wealth distribution",
+  "deck": "Economics::Income and wealth distribution"
+ },
+ {
+  "type": "basic",
+  "front": "Why does wealth inequality feed income inequality?",
+  "back": "Wealth produces income from rent, interest and dividends.",
+  "tags": [
+   "econ",
+   "chain",
+   "income"
+  ],
+  "subject": "econ",
+  "topic": "Income and wealth distribution",
+  "deck": "Economics::Income and wealth distribution"
+ },
+ {
+  "type": "basic",
+  "front": "Why does wealth inequality cut social mobility?",
+  "back": "Wealth passes between generations through inheritance.",
+  "tags": [
+   "econ",
+   "chain",
+   "income"
+  ],
+  "subject": "econ",
+  "topic": "Income and wealth distribution",
+  "deck": "Economics::Income and wealth distribution"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why is income inequality easier to reduce than wealth inequality?",
+  "back": "Income can be redistributed quickly through tax and benefits, but wealth taxes are hard to collect.",
+  "tags": [
+   "econ",
+   "eval",
+   "income"
   ],
   "subject": "econ",
   "topic": "Income and wealth distribution",
