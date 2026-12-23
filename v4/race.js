@@ -25,7 +25,7 @@
     // the topic holding each subject back the most, next exam first
     A.focusExams().map((e) => e.subjectId).filter((s, i, a) => a.indexOf(s) === i).forEach((sid) => {
       if (out.length > 2) return;
-      const e = V.examFor(sid), m = [40, 25, 20].find((k) => V.weakest(e, k).length), id = m && V.weakest(e, m)[0]; if (!id) return;
+      const e = V.examFor(sid), m = (sid === 'econ' ? [40, 25, 15] : [40, 25, 20]).find((k) => V.weakest(e, k).length && (sid !== 'econ' || V.mkHas(sid, V.weakest(e, k)[0], k))), id = m && V.weakest(e, m)[0]; if (!id) return;
       const g = A.topicGrade(id), next = A.nextPaperGrade([id]);
       out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. Pass it to reach ${V.an(next)}.` : `No grade yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
     });
