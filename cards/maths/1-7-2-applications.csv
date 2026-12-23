@@ -1,0 +1,8 @@
+#separator:comma
+Front,Back,Type,Tags
+Stationary point,dy/dx = 0,Basic,maths formula feb-mock
+d^2y/dx^2 > 0 at a stationary point,Minimum,Basic,maths formula feb-mock
+d^2y/dx^2 < 0 at a stationary point,Maximum,Basic,maths formula feb-mock
+f is increasing when,f'(x) >= 0,Basic,maths formula feb-mock
+f is decreasing when,f'(x) <= 0,Basic,maths formula feb-mock
+Gradient of the normal when the tangent has gradient m,-1/m,Basic,maths formula feb-mock

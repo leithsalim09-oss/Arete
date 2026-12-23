@@ -1,0 +1,9 @@
+#separator:comma
+Front,Back,Type,Tags
+(x - a)(x - b) < 0 with a < b,a < x < b,Basic,maths formula feb-mock
+(x - a)(x - b) > 0 with a < b,x < a or x > b,Basic,maths formula feb-mock
+x < a or x > b in set notation,{x : x < a} ∪ {x : x > b},Basic,maths formula feb-mock
+a < x < b in set notation,{x : x > a} ∩ {x : x < b},Basic,maths formula feb-mock
+Multiplying or dividing an inequality by a negative number,Reverse the inequality sign,Basic,maths formula feb-mock
+Boundary line of a region for < or >,Dotted line,Basic,maths formula feb-mock
+Boundary line of a region for <= or >=,Solid line,Basic,maths formula feb-mock

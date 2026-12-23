@@ -1,0 +1,10 @@
+#separator:comma
+Front,Back,Type,Tags
+Roots of ax^2 + bx + c = 0,x = (-b +/- sqrt(b^2 - 4ac))/(2a),Basic,maths formula feb-mock
+The discriminant of ax^2 + bx + c,b^2 - 4ac,Basic,maths formula feb-mock
+Two distinct real roots,b^2 - 4ac > 0,Basic,maths formula feb-mock
+One repeated root,b^2 - 4ac = 0,Basic,maths formula feb-mock
+No real roots,b^2 - 4ac < 0,Basic,maths formula feb-mock
+Real roots,b^2 - 4ac >= 0,Basic,maths formula feb-mock
+Complete the square: x^2 + bx + c,(x + b/2)^2 - b^2/4 + c,Basic,maths formula feb-mock
+Turning point of y = a(x + p)^2 + q,"(-p, q)",Basic,maths formula feb-mock

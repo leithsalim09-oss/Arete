@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+"f is continuous on [a, b] and f(a), f(b) have opposite signs",There is a root between a and b,Basic,maths formula feb-mock
+A sign change does not prove a root when,f is not continuous between the values,Basic,maths formula feb-mock
+No sign change but roots between the values when,There is an even number of roots between them,Basic,maths formula feb-mock
