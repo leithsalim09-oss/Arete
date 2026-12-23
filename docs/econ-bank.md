@@ -66,8 +66,29 @@ By type: 52 multiple choice (1 mark, keys A 13, B 13, C 13, D 13), 6 Extract A p
 Extract B, 4 essay pairs (15 + 25). The 2022 P3 MCQ 08 prices (£30 to £25) and the 2023 P3 MCQ 03 cashew numbers are
 not reused.
 
+### Production, costs and revenue (23 Dec 2026, 71 questions, 305 marks; B 46, A 24, A* 1)
+
+Spec 4.1.4.1 to 4.1.4.8. Profit maximisation (MC = MR, 4.1.5.2) and market-structure diagrams are left to their own
+topics: market structures are not in the February mock.
+
+| Spec point | Questions | Real shapes |
+| --- | --- | --- |
+| 4.1.4.1 Productivity (never set in a micro setting) | 3 MCQs on % change in output per worker; 01 index of output per worker (car plant); 01 % change in productivity (workshop) | 2025 P3 MCQ 07, 2023 P1 Q01 (shape) |
+| 4.1.4.2 Specialisation, division of labour, money (never set) | 3 MCQs; 02 advantage and disadvantage from data; 15 + 25 essay pair | 2023 P1 Q11–Q12 (shape) |
+| 4.1.4.3 Short and long run; diminishing returns; returns to scale | 4 marginal-product tables, 4 returns-to-scale MCQs, short-run definition; bakery 01/02; fruit pickers 9-marker | 2023 P3 MCQ 13, 2025 P3 MCQ 07 |
+| 4.1.4.4 Costs from a table (never set), cost curves, factor prices and choice of inputs | 8 cost-table MCQs (MC, ATC, AVC, AFC, lowest ATC); fixed vs variable; why MC rises; dearer labour; 3 short-run cost-curve figures (shut-down) | 2023 P3 MCQ 13 (shape), 2019 P1 Q11 |
+| 4.1.4.5 Economies and diseconomies, MES, LRAC, industry structure | 2 LRAC figures, 3 MCQs; car plant and solar panel 01/02; bus merger, tech cluster and aircraft 9-markers; 15 + 25 essay pair | 2019 P1 Q07, Nov 2021 P1 Q13, 2024 P1 Q13 |
+| 4.1.4.6 AR, MR, TR from data and curves | 3 MR and 3 TR-maximum demand schedules, 2 TR figures, price taker's AR = MR, MR below AR; theme park 9-marker | 2023 P3 MCQ 14, Nov 2021 P3 MCQ 16 |
+| 4.1.4.7 Profit, normal and supernormal, role of profit | 3 economic-profit MCQs, 2 profit tables, 2 concept MCQs; coffee shops 01/02; 15 + 25 essay pair | 2025 P3 MCQ 08, Nov 2021 P1 Q01, 2018 P1 Q13–Q14 |
+| 4.1.4.8 Invention, innovation, creative destruction | 3 MCQs; recorded music 01/02; robots 9-marker; 15 + 25 essay pair | Nov 2021 P3 MCQ 23, 2018 P1 Q07, Nov 2021 P1 Q09–Q10 |
+
+By type: 55 multiple choice (keys A 14, B 14, C 13, D 14), 6 Extract A pairs, each with a drawn Figure 1, 6 nine-mark
+parts, 4 essay pairs. Every value table is laid out so the app draws it as a table (a short row label and at least
+three columns); `gen.py` checks this for every row.
+
 ## Adding a topic
 
-Write `tools/econbank/t_<topic>.py` with a `register(B)` function, add it to `MODULES` in `gen.py`, run it, bump
+Write `tools/econbank/t_<topic>.py` with a `register(B)` function (multiple choice through `B.mcqv` with a pool of
+wrong options, so the keys can be balanced), add it to `MODULES` in `gen.py`, run it, bump
 `VERSION` in `sw.js`, and add the topic above with its spec coverage. Keep ids stable: `gen.py` keeps the id an older
 pack gave the same question text.
