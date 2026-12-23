@@ -462,7 +462,7 @@ window.ARETE_STRETCH = {
      ],
      "title": "Two regions with a moving boundary",
      "rank": "S",
-     "marks": 10,
+     "marks": 14,
      "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curves with equations\ny = sin 2x and y = k cos x, 0 <= x <= pi/2\nwhere k is a constant and 0 < k < 2, meet at the point where x = alpha and at the point where x = pi/2\nThe region R_1 is bounded by the two curves and the y-axis.\nThe region R_2 is the finite region enclosed by the two curves between x = alpha and x = pi/2",
      "parts": [
       {
@@ -522,9 +522,31 @@ window.ARETE_STRETCH = {
          "k = 2/3 only, since 0 < k < 2"
         ]
        ]
+      },
+      {
+       "label": "d",
+       "q": "As k varies, the total area of R_1 and R_2 changes. Find the least possible value of this total area.\nShow also that, for the value of k that gives this least total, the region that lies above the x-axis and below both curves has area 3/4",
+       "scheme": [
+        [
+         "M1",
+         "k^2/4 + 1 - k + k^2/4 = (1/2)(k - 1)^2 + 1/2"
+        ],
+        [
+         "A1",
+         "least total area 1/2, when k = 1"
+        ],
+        [
+         "M1",
+         "the area under y = sin 2x is int_0^(pi/2) sin 2x dx = 1, and the region below both curves is what is left when R_2 is removed"
+        ],
+        [
+         "A1*",
+         "1 - (1 - 1/2)^2 = 3/4, cso"
+        ]
+       ]
       }
      ],
-     "why": "The limit alpha is never found as an angle: everything has to be carried through sin alpha = k/2."
+     "why": "The limit alpha is never found as an angle: everything has to be carried through sin alpha = k/2. The last region is never integrated directly."
     },
     {
      "id": "st-9210e4270a",
@@ -1793,7 +1815,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "roots of opposite sign need the product k + 3 < 0"
+         "the graph of y = x^2 - kx + (k + 3) crosses the positive x-axis exactly once if it is below the axis at x = 0: k + 3 < 0"
         ],
         [
          "A1",
@@ -1884,7 +1906,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. Their sum is 5, so they are not both less than -2"
+         "both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. The graph of the quadratic is symmetrical about w = 5/2, so they are not both less than -2"
         ],
         [
          "M1",
@@ -2035,7 +2057,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "x and y are the roots of z^2 - 5z + 6 = 0 or of z^2 - 6z + 5 = 0"
+         "y = 5 - x gives x(5 - x) = 6, so x^2 - 5x + 6 = 0, and y = 6 - x gives x^2 - 6x + 5 = 0"
         ],
         [
          "A1",
@@ -2071,7 +2093,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "x and y are real roots of z^2 - sz + (11 - s) = 0, so s^2 - 4(11 - s) >= 0"
+         "y = s - x and xy = 11 - s give x^2 - sx + (11 - s) = 0, which has a real root x, so s^2 - 4(11 - s) >= 0"
         ],
         [
          "A1",
@@ -2365,7 +2387,7 @@ window.ARETE_STRETCH = {
      ],
      "title": "Against the current",
      "rank": "S",
-     "marks": 11,
+     "marks": 14,
      "q": "A boat travels a fixed distance D km up a river, directly against a current of constant speed c km per hour.\nThe boat has speed v km per hour relative to the water, where v > c.\nA model assumes that the boat uses fuel at a rate of kv^3 litres per hour, where k is a positive constant.",
      "parts": [
       {
@@ -2435,9 +2457,27 @@ window.ARETE_STRETCH = {
          "it predicts fuel use growing without limit as v -> c, because the journey time becomes infinite. A real boat could not run for that long, and the current is not exactly constant"
         ]
        ]
+      },
+      {
+       "label": "e",
+       "q": "In a refined model the boat uses fuel at a rate of kv^n litres per hour, where n is a constant and n > 1\nFind, in terms of n and c, the value of v for which the fuel used against the current is least. Given that this speed is only 25% greater than the speed of the current, find the value of n.",
+       "scheme": [
+        [
+         "M1",
+         "dF/dv = (kD(nv^(n-1) (v - c) - v^n))/((v - c)^2) = 0, so n(v - c) = v"
+        ],
+        [
+         "A1",
+         "v = nc/(n - 1), and dF/dv changes from negative to positive there"
+        ],
+        [
+         "A1",
+         "n/(n - 1) = 5/4, so n = 5"
+        ]
+       ]
       }
      ],
-     "why": "There are no numbers at all, and the return journey has no turning point, so a different argument is needed."
+     "why": "There are almost no numbers, the return journey has no turning point, and at the end even the power is a letter."
     },
     {
      "id": "st-35423e1511",
@@ -2502,7 +2542,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "x^3 - cx^2 + k = 0 has roots 2c/3, 2c/3 and r, and the sum of the roots is c, so r = -c/3"
+         "x^3 - cx^2 + k = (x - 2c/3)^2 (x - r), and comparing the x^2 terms gives -c = -4c/3 - r, so r = -c/3"
         ],
         [
          "A1",
@@ -3135,7 +3175,7 @@ window.ARETE_STRETCH = {
      ],
      "title": "When does it have a solution?",
      "rank": "S",
-     "marks": 12,
+     "marks": 14,
      "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe equation cos 2x + a sin x = 3a - 17, where a is a constant, is to be solved for 0 <= x < 2pi",
      "parts": [
       {
@@ -3194,19 +3234,27 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "d",
-       "q": "Given instead that the two solutions differ by 2pi/3, find the two possible values of a.",
+       "q": "Given instead that the equation has exactly two solutions and that one of them is 7/5 of the other, find the exact values of a.",
        "scheme": [
         [
          "M1",
-         "solutions beta and pi - beta, or pi + beta and 2pi - beta, differ by pi - 2beta = 2pi/3, so beta = pi/6"
+         "the solutions are in the ratio 5 : 7 and have sum pi or 3pi"
         ],
         [
          "A1",
-         "sin x = 1/2 gives a = 7"
+         "5pi/12 and 7pi/12, or 5pi/4 and 7pi/4 (both pairs are possible, as the second pair lies between pi and 2pi)"
         ],
         [
          "A1",
-         "sin x = -1/2 gives a = 5"
+         "sin(5pi/4) = -sqrt(2)/2 gives a = 6 - sqrt(2)"
+        ],
+        [
+         "M1",
+         "sin(5pi/12) = sin(pi/4 + pi/6) = (sqrt(6) + sqrt(2))/4"
+        ],
+        [
+         "A1",
+         "a = 6 + (sqrt(6) + sqrt(2))/2"
         ]
        ]
       }
@@ -4483,11 +4531,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "D^2 = (30 - 10t)^2 + (5t - 5)^2"
-        ],
-        [
-         "A1",
-         "= 125t^2 - 650t + 925"
+         "D^2 = (30 - 10t)^2 + (5t - 5)^2 = 125t^2 - 650t + 925"
         ],
         [
          "M1",
@@ -4505,38 +4549,36 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "c",
-       "q": "Each ship can detect the other when they are no more than 10 km apart. Find the length of time, in minutes, for which they can detect each other.",
+       "q": "Ship B sets off T hours late instead, where 0 <= T <= 2, but then follows the same path at the same speed. Ship A is not delayed.\nShow that the least distance between the ships after ship B sets off is 4 sqrt(5) |1 - (11/10)T| km, and hence find the set of values of T for which the ships come within 2 sqrt(5) km of each other.",
        "scheme": [
         [
          "M1",
-         "125t^2 - 650t + 925 <= 100, so 5t^2 - 26t + 33 <= 0"
+         "replaces t by t - T for ship B: D^2 = (30 + 4T - 10t)^2 + (5t - 5 - 13T)^2"
         ],
         [
          "A1",
-         "(5t - 11)(t - 3) <= 0, so 2.2 <= t <= 3"
+         "= 125t^2 - (650 + 210T)t + 185T^2 + 370T + 925"
         ],
-        [
-         "A1",
-         "48 minutes"
-        ]
-       ]
-      },
-      {
-       "label": "d",
-       "q": "Ship B is delayed, but once it sets off it follows the same path at the same speed. Find, to the nearest minute, the delay that would cause the ships to collide.",
-       "scheme": [
         [
          "M1",
-         "ship B must reach the crossing point at the same time as ship A, so the delay is 37/11 - 27/11 hours"
+         "completes the square: 125(t - (65 + 21T)/25)^2 + 185T^2 + 370T + 925 - (1/5)(65 + 21T)^2"
+        ],
+        [
+         "A1*",
+         "what is left is (484/5)T^2 - 176T + 80 = 80(1 - (11/10)T)^2. It is reached at t = (65 + 21T)/25, which is after ship B sets off as t > T for 0 <= T <= 2, cso"
+        ],
+        [
+         "M1",
+         "|1 - (11/10)T| < 1/2"
         ],
         [
          "A1",
-         "(10/11) x 60 = 55 minutes (nearest minute)"
+         "5/11 < T < 15/11"
         ]
        ]
       }
      ],
-     "why": "Two parameters are needed where only one letter is given, and the paths and the ships have to be kept apart."
+     "why": "Two parameters are needed where only one letter is given, then the square is completed with a second letter in it and a modulus comes out."
     },
     {
      "id": "st-13272ead5d",
@@ -4767,7 +4809,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "with u = e^x, u^2 - cu + k = 0 has roots u_1 and u_2 with u_1 u_2 = k"
+         "with u = e^x, u^2 - cu + k = (u - u_1)(u - u_2), so u_1 u_2 = k"
         ],
         [
          "A1",
@@ -4912,7 +4954,7 @@ window.ARETE_STRETCH = {
      ],
      "title": "Two models through the same points",
      "rank": "S",
-     "marks": 12,
+     "marks": 14,
      "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nA scientist measures a quantity y for two values of x and finds that y = 8 when x = 2 and y = 32 when x = 4\nShe considers two models:\nModel P: y = ax^n\nModel Q: y = kb^x",
      "parts": [
       {
@@ -4925,15 +4967,11 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "Model P: 32/8 = (4/2)^n"
+         "divides the two values: 4 = 2^n for Model P, or 4 = b^2 with b > 0 for Model Q"
         ],
         [
          "A1",
          "n = 2 and a = 2"
-        ],
-        [
-         "M1",
-         "Model Q: 32/8 = b^(4 - 2), with b > 0"
         ],
         [
          "A1",
@@ -4979,16 +5017,28 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "d",
-       "q": "A third measurement gives y = 190 when x = 10. State, with a reason, which model is better.",
+       "q": "In general, suppose that the curves y = ax^n and y = kb^x, where a, n and k are positive and b > 1, meet at the points where x = p and x = q, with 0 < p < q\nShow that the ratio of ax^n to kb^x is greatest when x = (q - p)/(ln q - ln p)",
        "scheme": [
         [
-         "B1",
-         "Model P gives 200 and Model Q gives 2048, so Model P is far closer to 190"
+         "M1",
+         "the log of the ratio is ln a + n ln x - ln k - x ln b, with derivative n/x - ln b"
+        ],
+        [
+         "A1",
+         "this is positive and then negative, so the ratio is greatest at x = n/(ln b)"
+        ],
+        [
+         "M1",
+         "the ratio is 1 at p and at q, so n ln p - p ln b = n ln q - q ln b"
+        ],
+        [
+         "A1*",
+         "n(ln q - ln p) = (q - p) ln b, so n/(ln b) = (q - p)/(ln q - ln p), cso"
         ]
        ]
       }
      ],
-     "why": "Fitting the constants is routine. Proving that there is no third crossing point, and handling 2 to an awkward power, is not."
+     "why": "Fitting the constants is routine. Proving that there is no third crossing point, and then finding the greatest ratio for any two curves of these kinds, is not."
     },
     {
      "id": "st-5450b2741c",
@@ -5018,7 +5068,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "the sum 2k and the product k + 6 must both be positive"
+         "both positive: the smaller root k - sqrt(k^2 - k - 6) must be more than 0, so k > 0 and k + 6 > 0"
         ],
         [
          "A1",
@@ -5032,7 +5082,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "roots in u of opposite sign: k + 6 < 0"
+         "exactly one positive root u: u^2 - 2ku + k + 6 is negative at u = 0, so k + 6 < 0"
         ],
         [
          "A1",
@@ -5050,7 +5100,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "one value of u is 3 times the other: 4u = 2k and 3u^2 = k + 6"
+         "one value of u is 3 times the other: comparing (u - r)(u - 3r) with the quadratic gives 4r = 2k and 3r^2 = k + 6"
         ],
         [
          "A1",
@@ -5068,7 +5118,7 @@ window.ARETE_STRETCH = {
        "scheme": [
         [
          "M1",
-         "3^(x_1) x 3^(x_2) = k + 6, so x_1 + x_2 = log_3 (k + 6)"
+         "(u - u_1)(u - u_2) = u^2 - 2ku + k + 6 gives 3^(x_1) x 3^(x_2) = k + 6, so x_1 + x_2 = log_3 (k + 6)"
         ],
         [
          "A1",
@@ -5344,24 +5394,24 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "e",
-       "q": "C is the point on the line AB, other than B, for which OC = OB. Find the position vector of C and state the name given to the quadrilateral OBEC.",
+       "q": "D is the point on the line AB for which angle AOD is a right angle. Find the position vector of D.",
        "scheme": [
         [
          "M1",
-         "OP^2 = 62 gives (t - 1)^2 = 4, so t = -1"
+         "Pythagoras in triangle AOD, with AD = 3t: OA^2 + OD^2 = AD^2, so 35 + 9t^2 - 18t + 35 = 9t^2"
         ],
         [
          "A1",
-         "vec(OC) = -5i + 6j - k"
+         "t = 35/9"
         ],
         [
-         "B1",
-         "a rhombus, as F is the midpoint of both diagonals and they are perpendicular"
+         "A1",
+         "(1/9)(43i + 10j + 79k)"
         ]
        ]
       }
      ],
-     "why": "The shortest distance in 3D is done by completing the square, since the scalar product is not on the specification."
+     "why": "The shortest distance in 3D is done by completing the square, and the right angle by Pythagoras, since the scalar product is not on the specification."
     },
     {
      "id": "st-f7544bbb3b",
@@ -5596,7 +5646,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "D is 0i + 10j or 12i - 6j. In a convex quadrilateral B and D are on opposite sides of AC, whose equation is y = (3/4)x"
+         "D is 10j or 12i - 6j. In a convex quadrilateral B and D are on opposite sides of AC, whose equation is y = (3/4)x"
         ],
         [
          "A1",
@@ -6657,7 +6707,7 @@ window.ARETE_STRETCH = {
      ],
      "title": "Fishing a lake",
      "rank": "S",
-     "marks": 13,
+     "marks": 14,
      "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe number of fish in a lake, P thousand, t years after fishing begins is modelled by\ndP/dt = (1/10)(P(10 - P) - H)\nwhere the constant H measures how heavily the lake is fished.",
      "parts": [
       {
@@ -6688,11 +6738,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "(1/6)(ln(P - 2) - ln(8 - P)) = t/10 + k"
-        ],
-        [
-         "A1",
-         "t = 0, P = 4 gives k = (1/6) ln(1/2)"
+         "(1/6)(ln(P - 2) - ln(8 - P)) = t/10 + k, where t = 0 and P = 4 give k = (1/6) ln(1/2)"
         ],
         [
          "M1",
@@ -6724,20 +6770,28 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "d",
-       "q": "Find the greatest value of H for which a constant, non-zero number of fish is possible.",
+       "q": "Find the greatest value of H for which a constant number of fish is possible.\nProve that, if H is greater than this and there are P_0 thousand fish at the start, there will be no fish left after at most (10P_0)/(H - 25) years.",
        "scheme": [
         [
          "M1",
-         "P(10 - P) = H needs real roots: 100 - 4H >= 0"
+         "dP/dt = (1/10)(25 - H - (P - 5)^2)"
         ],
         [
          "A1",
-         "H = 25"
+         "this can be zero only if H <= 25, so the greatest value is H = 25"
+        ],
+        [
+         "M1",
+         "if H > 25 then, since (P - 5)^2 >= 0, dP/dt <= -(H - 25)/10 for every P"
+        ],
+        [
+         "A1",
+         "so after t years P is at most P_0 - (H - 25)t/10, which reaches 0 when t = (10P_0)/(H - 25), so there are no fish left by then"
         ]
        ]
       }
      ],
-     "why": "The same equation gives survival or extinction depending on the start, and the modulus in the logs changes with it."
+     "why": "The same equation gives survival or extinction depending on the start, and the modulus in the logs changes with it. The last part bounds the time without solving the equation."
     },
     {
      "id": "st-9dec939af3",
@@ -6770,7 +6824,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "A1*",
-         "using y = A, when t = 0, c = ln(A - R), so y = R + (A - R)e^(-kt), cso"
+         "t = 0 and y = A give c = ln(A - R), so y = R + (A - R)e^(-kt), cso"
         ]
        ]
       },

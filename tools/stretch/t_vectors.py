@@ -43,7 +43,7 @@ A1 these three triangles and XYZ fill OAB without overlapping, so area XYZ = 1 -
 def c():
     A, B, F = (-3, 5, 1), (3, 2, 7), (-1, 4, 3); P = lambda t: tuple(a + t * d for a, d in zip(A, (2, -1, 2)))
     t = min((m(i) / 1000 for i in range(-3000, 5000)), key=lambda t: norm(P(t))); eq(t, 1); eq(norm(P(1)), sqrt(26)); assert P(1) == F and P(3) == B
-    eq(norm(P(3)), sqrt(62)); eq(norm(P(-1)), sqrt(62)); assert P(-1) == (-5, 6, -1)
+    D = P(m(35) / 9); eq(sum(x * y for x, y in zip(A, D)), 0); [eq(9 * x, y) for x, y in zip(D, (43, 10, 79))]
     a, b, c_ = norm(A), norm(B), m(9); s = (a + b + c_) / 2; eq(sqrt(s * (s - a) * (s - b) * (s - c_)), m(9) / 2 * sqrt(26))
 S(['1.10.3', '1.10.1', '1.10.4', '1.2.2'], 'The nearest point on a line in three dimensions', SHOW + '''Relative to a fixed origin O, the point A has position vector -3i + 5j + k and the point B has position vector 3i + 2j + 7k
 The point P lies on the straight line through A and B, with vec(AP) = t(2i - j + 2k), where t is a real number.''', [
@@ -62,11 +62,11 @@ A1 (9/2) sqrt(26)'''),
  ('The point O is reflected in the line AB to give the point E. Find the position vector of E.', '''
 M1 F is the midpoint of OE, so vec(OE) = 2vec(OF)
 A1 -2i + 8j + 6k'''),
- ('C is the point on the line AB, other than B, for which OC = OB. Find the position vector of C and state the name given to the quadrilateral OBEC.', '''
-M1 OP^2 = 62 gives (t - 1)^2 = 4, so t = -1
-A1 vec(OC) = -5i + 6j - k
-B1 a rhombus, as F is the midpoint of both diagonals and they are perpendicular''')],
- 'The shortest distance in 3D is done by completing the square, since the scalar product is not on the specification.', c)
+ ('D is the point on the line AB for which angle AOD is a right angle. Find the position vector of D.', '''
+M1 Pythagoras in triangle AOD, with AD = 3t: OA^2 + OD^2 = AD^2, so 35 + 9t^2 - 18t + 35 = 9t^2
+A1 t = 35/9
+A1 (1/9)(43i + 10j + 79k)''')],
+ 'The shortest distance in 3D is done by completing the square, and the right angle by Pythagoras, since the scalar product is not on the specification.', c)
 
 
 def c():
@@ -143,7 +143,7 @@ A1 a parallelogram is a rhombus exactly when two adjacent sides are equal: KL = 
 Given that KLMN is a square and that ABCD is convex, find the position vector of D.''', '''
 M1 BD must have the same length as AC, which is 10, and be perpendicular to AC
 A1 vec(BD) = -6i + 8j or vec(BD) = 6i - 8j
-M1 D is 0i + 10j or 12i - 6j. In a convex quadrilateral B and D are on opposite sides of AC, whose equation is y = (3/4)x
+M1 D is 10j or 12i - 6j. In a convex quadrilateral B and D are on opposite sides of AC, whose equation is y = (3/4)x
 A1 B is below this line, so D must be above it: D has position vector 0i + 10j'''),
  ('Find the area of ABCD.', '''
 M1 the diagonals are perpendicular, so the area is (1/2) × AC × BD

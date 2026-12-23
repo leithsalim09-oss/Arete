@@ -55,7 +55,7 @@ A1 from (a), g(theta) <= -2, with equality when s = -1, which sin theta can be
 A1 g(theta) <= -2, as g(theta) takes every value below -2 when s -> 1'''),
  ('Find the set of values of k for which the equation e^(2t) + 3 = k(e^t - 1) has exactly one real root t.', '''
 M1 x = e^t > 0, so exactly one positive root of x^2 - kx + (k + 3) = 0 is needed (x = 1 is never a root, as 1 + 3 != 0)
-M1 roots of opposite sign need the product k + 3 < 0
+M1 the graph of y = x^2 - kx + (k + 3) crosses the positive x-axis exactly once if it is below the axis at x = 0: k + 3 < 0
 A1 k < -3
 M1 equal positive roots need k = 6 or k = -2 from (a): k = 6 gives x = 3, but k = -2 gives x = -1
 A1 at k = -3 the roots are 0 and -3, neither positive, so k = -3 is not included
@@ -87,7 +87,7 @@ A1 x = (3 + sqrt(5))/2 and x = (3 - sqrt(5))/2'''),
 M1 x^2 - wx + 1 = 0 has discriminant w^2 - 4
 A1 two distinct real roots exactly when w^2 > 4, so |w| > 2 (and x = 0 is never a root)'''),
  ('Find the set of values of k for which f(x) = 0 has four distinct real roots.', '''
-M1 both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. Their sum is 5, so they are not both less than -2
+M1 both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. The graph of the quadratic is symmetrical about w = 5/2, so they are not both less than -2
 M1 both more than 2: 25 - 4(k - 2) > 0 and the quadratic is positive at w = 2, where it is k - 8
 A1 8 < k < 33/4
 M1 one more than 2 and one less than -2: the quadratic is negative at w = -2, where it is k + 12 (it is then negative at w = 2 as well)
@@ -138,7 +138,7 @@ x^2 y + xy^2 = 30''', [
  ('By writing s = x + y and p = xy, find all the pairs (x, y).', '''
 M1 s + p = 11 and sp = 30
 A1 s = 5, p = 6 or s = 6, p = 5
-M1 x and y are the roots of z^2 - 5z + 6 = 0 or of z^2 - 6z + 5 = 0
+M1 y = 5 - x gives x(5 - x) = 6, so x^2 - 5x + 6 = 0, and y = 6 - x gives x^2 - 6x + 5 = 0
 A1 (2, 3), (3, 2), (1, 5) and (5, 1)'''),
  ('Hence solve the simultaneous equations\n2^a + 3^b + 2^a 3^b = 11\n4^a 3^b + 2^a 9^b = 30\ngiving any answers that are not integers as exact logarithms.', '''
 M1 with x = 2^a and y = 3^b these are the equations in (a)
@@ -146,7 +146,7 @@ A1 (x, y) = (2, 3) gives a = 1, b = 1
 A1 (3, 2) gives a = log_2 3, b = log_3 2
 A1 (1, 5) gives a = 0, b = log_3 5, and (5, 1) gives a = log_2 5, b = 0'''),
  ('Suppose instead only that x and y are positive real numbers with x + y + xy = 11. Find the exact least possible value of x + y and the exact greatest possible value of xy.', '''
-M1 x and y are real roots of z^2 - sz + (11 - s) = 0, so s^2 - 4(11 - s) >= 0
+M1 y = s - x and xy = 11 - s give x^2 - sx + (11 - s) = 0, which has a real root x, so s^2 - 4(11 - s) >= 0
 A1 s^2 + 4s - 44 >= 0
 dM1 (s + 2)^2 >= 48 and s > 0, so s >= 4sqrt(3) - 2
 A1 least value of x + y is 4sqrt(3) - 2, when x = y
@@ -241,6 +241,7 @@ def c():
     v = min((cc + m(i) / 1000 for i in range(1, 20000)), key=C); eq(v, 1.5 * cc, 1e-6); eq(C(v), 27 * k * cc ** 2 * D / 4, 1e-6)
     R = lambda v: k * v ** 3 * D / (v + cc); assert all(R(6 + m(i + 1) / 10) > R(6 + m(i) / 10) for i in range(200))
     eq(C(m(6)) / R(m(6)), 5)
+    eq(min((cc + m(i) / 1000 for i in range(1, 9000)), key=lambda v: v ** 5 / (v - cc)), 1.25 * cc)
 S(['1.2.10', '1.7.2', '1.7.3'], 'Against the current', '''A boat travels a fixed distance D km up a river, directly against a current of constant speed c km per hour.
 The boat has speed v km per hour relative to the water, where v > c.
 A model assumes that the boat uses fuel at a rate of kv^3 litres per hour, where k is a positive constant.''', [
@@ -258,8 +259,13 @@ M1 here F = (kDv^3)/(v + c), with dF/dv = kDv^2 (2v + 3c)/(v + c)^2
 A1 this is positive for all v > 0, so F is least at the smallest allowed speed, v = 3c/2
 A1* ((27/8)kDc^3)/(5c/2) = (27/20)kDc^2, which is one fifth of (27/4)kDc^2'''),
  ('Give one reason why the model may not be suitable when v is only slightly greater than c.', '''
-B1 it predicts fuel use growing without limit as v -> c, because the journey time becomes infinite. A real boat could not run for that long, and the current is not exactly constant''')],
- 'There are no numbers at all, and the return journey has no turning point, so a different argument is needed.', c)
+B1 it predicts fuel use growing without limit as v -> c, because the journey time becomes infinite. A real boat could not run for that long, and the current is not exactly constant'''),
+ ('''In a refined model the boat uses fuel at a rate of kv^n litres per hour, where n is a constant and n > 1
+Find, in terms of n and c, the value of v for which the fuel used against the current is least. Given that this speed is only 25% greater than the speed of the current, find the value of n.''', '''
+M1 dF/dv = (kD(nv^(n-1) (v - c) - v^n))/((v - c)^2) = 0, so n(v - c) = v
+A1 v = nc/(n - 1), and dF/dv changes from negative to positive there
+A1 n/(n - 1) = 5/4, so n = 5''')],
+ 'There are almost no numbers, the return journey has no turning point, and at the end even the power is a letter.', c)
 
 
 def c():
@@ -282,7 +288,7 @@ M1 two more points are needed, so 4c^3/27 > k
 A1 c > (27k/4)^(1/3) oe'''),
  ('Given that l is a tangent to C, find, in terms of c only, the coordinates of the point where l touches C and of the point where l meets C again.', '''
 B1 it touches at (2c/3, c/3)
-M1 x^3 - cx^2 + k = 0 has roots 2c/3, 2c/3 and r, and the sum of the roots is c, so r = -c/3
+M1 x^3 - cx^2 + k = (x - 2c/3)^2 (x - r), and comparing the x^2 terms gives -c = -4c/3 - r, so r = -c/3
 A1 (-c/3, 4c/3)'''),
  ('The tangent to C at the point P, where x = p and p > 0, meets the x-axis at A and the y-axis at B. Show that P divides AB in the same ratio for every value of p, and state the ratio AP : PB.', '''
 M1 y - k/p^2 = -(2k/p^3)(x - p)

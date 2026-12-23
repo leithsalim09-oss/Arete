@@ -76,6 +76,7 @@ def c():
     s = lambda t: (8 * mp.exp(m(3) * t / 5) + 4) / (mp.exp(m(3) * t / 5) + 2)
     for t in (m(1), m(4)): eq(rk(f, 4, 0, t), s(t), 1e-8)
     T0 = m(5) / 3 * ln(m(7) / 4); assert abs(rk(f, 1, 0, T0)) < 1e-8; assert mp.nstr(T0, 3) == '0.933'
+    for H, p0 in ((26, 9), (30, 6), (60, 12)): assert rk(lambda t, P: (P * (10 - P) - H) / 10, p0, 0, m(10 * p0) / (H - 25) * m('.2'), 400) < p0 - m('.2') * p0 + 1e-9
 S(['1.8.6', '1.2.9', '1.2.2', '1.2.10'], 'Fishing a lake', SHOW + '''The number of fish in a lake, P thousand, t years after fishing begins is modelled by
 dP/dt = (1/10)(P(10 - P) - H)
 where the constant H measures how heavily the lake is fished.''', [
@@ -85,18 +86,20 @@ A1* = -(P - 2)(P - 8) = (P - 2)(8 - P), which gives the result
 B1 P = 2 and P = 8'''),
  ('Given that H = 16 and that P = 4 when t = 0, show that P = (8e^(0.6t) + 4)/(e^(0.6t) + 2)', '''
 B1 1/((P - 2)(8 - P)) = (1/6)(1/(P - 2) + 1/(8 - P))
-M1 (1/6)(ln(P - 2) - ln(8 - P)) = t/10 + k
-A1 t = 0, P = 4 gives k = (1/6) ln(1/2)
+M1 (1/6)(ln(P - 2) - ln(8 - P)) = t/10 + k, where t = 0 and P = 4 give k = (1/6) ln(1/2)
 M1 (P - 2)/(8 - P) = (1/2)e^(0.6t)
 A1* 2P - 4 = 8e^(0.6t) - Pe^(0.6t), so P = (8e^(0.6t) + 4)/(e^(0.6t) + 2), cso'''),
  ('Given instead that H = 16 and that P = 1 when t = 0, find how long it takes for the lake to have no fish left, giving your answer to the nearest month.', '''
 M1 P < 2, so the integral uses ln(2 - P): (2 - P)/(8 - P) = (1/7)e^(0.6t)
 M1 P = 0 gives e^(0.6t) = 7/4
 A1 t = (5/3) ln(7/4) = 0.933 years, so 11 months'''),
- ('Find the greatest value of H for which a constant, non-zero number of fish is possible.', '''
-M1 P(10 - P) = H needs real roots: 100 - 4H >= 0
-A1 H = 25''')],
- 'The same equation gives survival or extinction depending on the start, and the modulus in the logs changes with it.', c)
+ ('''Find the greatest value of H for which a constant number of fish is possible.
+Prove that, if H is greater than this and there are P_0 thousand fish at the start, there will be no fish left after at most (10P_0)/(H - 25) years.''', '''
+M1 dP/dt = (1/10)(25 - H - (P - 5)^2)
+A1 this can be zero only if H <= 25, so the greatest value is H = 25
+M1 if H > 25 then, since (P - 5)^2 >= 0, dP/dt <= -(H - 25)/10 for every P
+A1 so after t years P is at most P_0 - (H - 25)t/10, which reaches 0 when t = (10P_0)/(H - 25), so there are no fish left by then''')],
+ 'The same equation gives survival or extinction depending on the start, and the modulus in the logs changes with it. The last part bounds the time without solving the equation.', c)
 
 
 def c():
@@ -109,7 +112,7 @@ Time t is measured in minutes.''', [
 B1 dy/dt = -k(y - R), with k > 0
 M1 int 1/(y - R) dy = int (-k) dt
 A1 ln(y - R) = -kt + c, since y > R
-A1* using y = A, when t = 0, c = ln(A - R), so y = R + (A - R)e^(-kt), cso'''),
+A1* t = 0 and y = A give c = ln(A - R), so y = R + (A - R)e^(-kt), cso'''),
  ('''When milk at M °C is added, the temperature of the mixture is 0.9 x (temperature of the coffee) + 0.1M
 Two people each have a cup of coffee at 90 °C in a room at 20 °C, and each has milk at 5 °C. Black coffee would cool from 90 °C to 55 °C in 10 minutes. The value of k is the same with or without milk.
 Anna adds milk at once and then waits 10 minutes. Bob waits 10 minutes and then adds milk. Find the final temperature of each drink.''', '''

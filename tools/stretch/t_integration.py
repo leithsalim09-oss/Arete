@@ -148,6 +148,7 @@ def c():
         a = mp.asin(mp.mpf(k) / 2); f = lambda x: k * mp.cos(x) - mp.sin(2 * x)
         eq(quad(f, 0, a), mp.mpf(k) ** 2 / 4); eq(-quad(f, a, pi / 2), (1 - mp.mpf(k) / 2) ** 2)
     k = mp.mpf(2) / 3; eq((1 - k / 2) ** 2, 4 * k * k / 4)
+    eq(quad(lambda x: min(mp.sin(2 * x), mp.cos(x)), 0, pi / 6, pi / 2), .75); eq(min(k * k / 4 + (1 - k / 2) ** 2 for k in (m / 500 for m in range(1, 1000))), .5)
 S(['1.8.2', '1.8.1', '1.5.6', '1.5.5'], 'Two regions with a moving boundary', SHOW + '''The curves with equations
 y = sin 2x and y = k cos x, 0 <= x <= pi/2
 where k is a constant and 0 < k < 2, meet at the point where x = alpha and at the point where x = pi/2
@@ -165,8 +166,14 @@ M1 int_alpha^(pi/2) (sin 2x - k cos x) dx = [-(1/2) cos 2x - k sin x] from alpha
 A1 (1/2 - k) - (-(1/2)(1 - k^2/2) - k^2/2) = 1 - k + k^2/4
 M1 1 - k + k^2/4 = k^2, so 3k^2 + 4k - 4 = 0
 dM1 (3k - 2)(k + 2) = 0
-A1 k = 2/3 only, since 0 < k < 2''')],
- 'The limit alpha is never found as an angle: everything has to be carried through sin alpha = k/2.', c)
+A1 k = 2/3 only, since 0 < k < 2'''),
+ ('''As k varies, the total area of R_1 and R_2 changes. Find the least possible value of this total area.
+Show also that, for the value of k that gives this least total, the region that lies above the x-axis and below both curves has area 3/4''', '''
+M1 k^2/4 + 1 - k + k^2/4 = (1/2)(k - 1)^2 + 1/2
+A1 least total area 1/2, when k = 1
+M1 the area under y = sin 2x is int_0^(pi/2) sin 2x dx = 1, and the region below both curves is what is left when R_2 is removed
+A1* 1 - (1 - 1/2)^2 = 3/4, cso''')],
+ 'The limit alpha is never found as an angle: everything has to be carried through sin alpha = k/2. The last region is never integrated directly.', c)
 
 
 def c():

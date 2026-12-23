@@ -37,6 +37,11 @@ A question is typically 10 to 14 marks. Schemes follow `docs/mark-schemes.md`.
 2. `check` in the topic module gets the same answers another way: numerical integration, root finding, brute force over
    integers, or simulating the model. `build.py` runs every check first and writes nothing if one disagrees.
 
+**Checked on 23 Dec 2026** by a second Claude: all 78 questions worked again from the question alone, every answer matched
+in SymPy, and the wording compared with the Brampton papers (only stock exam phrases are shared). Seven questions that were
+no harder than a real A\* got a harder last part (two regions, against the current, when does it have a solution, ships, two
+models, nearest point, fishing). Schemes no longer use the sum or product of roots, which is Further Maths.
+
 To change a question: edit its module, run `python3 tools/stretch/build.py` (needs `mpmath`), open `stretch.html`.
 
 ## Topics
@@ -46,14 +51,14 @@ One pull request per topic of the 9MA0 specification, February mock topics first
 
 | Topic | Questions | Marks | Areté topics used |
 |---|---|---|---|
-| Integration | 10 | 121 | 1.2.2, 1.2.5, 1.2.7, 1.2.9, 1.3.1, 1.3.2, 1.4.2, 1.4.4, 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.6.3, 1.6.4, 1.7.2, 1.7.3, 1.7.4, 1.8.1, 1.8.2, 1.8.3, 1.8.4, 1.8.5, 1.8.7 |
+| Integration | 10 | 125 | 1.2.2, 1.2.5, 1.2.7, 1.2.9, 1.3.1, 1.3.2, 1.4.2, 1.4.4, 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.6.3, 1.6.4, 1.7.2, 1.7.3, 1.7.4, 1.8.1, 1.8.2, 1.8.3, 1.8.4, 1.8.5, 1.8.7 |
 | Differentiation | 9 | 108 | 1.1.0, 1.2.2, 1.2.4, 1.2.5, 1.2.6, 1.2.10, 1.3.0, 1.3.1, 1.3.2, 1.4.4, 1.5.0, 1.5.3, 1.5.4, 1.5.5, 1.6.1, 1.6.3, 1.7.0, 1.7.1, 1.7.2, 1.7.3, 1.7.4, 1.8.0 |
-| Algebra and functions | 10 | 126 | 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.2.6, 1.2.7, 1.2.8, 1.2.9, 1.2.10, 1.4.1, 1.4.2, 1.5.5, 1.5.6, 1.6.0, 1.6.4, 1.7.2, 1.7.3, 1.8.5 |
-| Trigonometry | 9 | 107 | 1.1.0, 1.2.1, 1.2.2, 1.2.4, 1.2.5, 1.2.10, 1.3.1, 1.4.2, 1.4.3, 1.4.6, 1.5.0, 1.5.1, 1.5.3, 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.5.8 |
+| Algebra and functions | 10 | 129 | 1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.2.6, 1.2.7, 1.2.8, 1.2.9, 1.2.10, 1.4.1, 1.4.2, 1.5.5, 1.5.6, 1.6.0, 1.6.4, 1.7.2, 1.7.3, 1.8.5 |
+| Trigonometry | 9 | 109 | 1.1.0, 1.2.1, 1.2.2, 1.2.4, 1.2.5, 1.2.10, 1.3.1, 1.4.2, 1.4.3, 1.4.6, 1.5.0, 1.5.1, 1.5.3, 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.5.8 |
 | Sequences and series | 8 | 94 | 1.1.0, 1.2.3, 1.2.4, 1.2.5, 1.2.10, 1.4.0, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.6, 1.5.2, 1.6.4 |
 | Coordinate geometry | 7 | 87 | 1.1.0, 1.2.2, 1.2.3, 1.2.4, 1.2.10, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.5.0, 1.5.5, 1.5.6, 1.7.2, 1.7.4, 1.8.2 |
-| Exponentials and logarithms | 6 | 71 | 1.1.0, 1.2.2, 1.2.4, 1.2.7, 1.2.10, 1.3.0, 1.4.4, 1.6.0, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.6.5, 1.6.6, 1.7.2, 1.8.2, 1.8.7 |
+| Exponentials and logarithms | 6 | 73 | 1.1.0, 1.2.2, 1.2.4, 1.2.7, 1.2.10, 1.3.0, 1.4.4, 1.6.0, 1.6.1, 1.6.2, 1.6.3, 1.6.4, 1.6.5, 1.6.6, 1.7.2, 1.8.2, 1.8.7 |
 | Vectors | 5 | 61 | 1.1.0, 1.2.2, 1.2.3, 1.3.0, 1.5.0, 1.10.0, 1.10.1, 1.10.2, 1.10.3, 1.10.4 |
 | Numerical methods | 5 | 61 | 1.2.1, 1.2.2, 1.2.4, 1.4.1, 1.4.2, 1.5.0, 1.5.1, 1.5.6, 1.6.4, 1.7.3, 1.8.2, 1.9.0, 1.9.1, 1.9.2, 1.9.3, 1.9.4 |
 | Proof | 4 | 49 | 1.1.0, 1.2.1, 1.2.2, 1.2.4, 1.2.5, 1.4.3 |
-| Differential equations | 5 | 63 | 1.1.0, 1.2.2, 1.2.5, 1.2.9, 1.2.10, 1.3.0, 1.6.1, 1.7.3, 1.7.4, 1.7.5, 1.8.0, 1.8.2, 1.8.6 |
+| Differential equations | 5 | 64 | 1.1.0, 1.2.2, 1.2.5, 1.2.9, 1.2.10, 1.3.0, 1.6.1, 1.7.3, 1.7.4, 1.7.5, 1.8.0, 1.8.2, 1.8.6 |

@@ -47,7 +47,7 @@
 (function () {
   const A = window.A, esc = A.esc, T = window.ARETE_STRETCH.topics;
   // cao, oe and cso are words in a mark scheme, not letters for numbers
-  const row = (s, bold) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/°<i>C<\/i>/g, '°C').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)')
+  const row = (s, bold) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/°<i>C<\/i>/g, '°C').replace(/\b(?:ABCD|KLMN|OABC)\b/g, '<i>$&</i>').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)')
     .replace(bold ? new RegExp('<i>([' + bold + '])</i>', 'g') : /(?!)/, '<b class="ed-vec">$1</b>'); // letters that name vectors
   const marksOf = (pt) => pt.scheme.filter((r) => r[0]).length;
   const scheme = (q) => q.parts.map((pt) => (q.parts.length > 1 ? `<h3>(${esc(pt.label)})</h3>` : '') +

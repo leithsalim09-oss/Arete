@@ -148,7 +148,9 @@ def c():
     A = lambda t: (1 + 6 * t, 2 + 8 * t); B = lambda t: (31 - 4 * t, 13 * t - 3)
     d = lambda t: mp.hypot(A(t)[0] - B(t)[0], A(t)[1] - B(t)[1])
     t = min((m(i) / 1000 for i in range(6000)), key=d); eq(t, 2.6, 1e-9); eq(d(t), 4 * sqrt(5))
-    eq(d(m('2.2')), 10); eq(d(m(3)), 10)
+    for T in (m(0), m('.4'), m(10) / 11, m('1.7')):
+        g = lambda t: mp.hypot(A(t)[0] - B(t - T)[0], A(t)[1] - B(t - T)[1])
+        lo = min((T + m(i) / 2000 for i in range(12000)), key=g); assert lo > T; eq(g(lo), 4 * sqrt(5) * abs(1 - m(11) * T / 10), 1e-3) if T != m(10) / 11 else eq(g(m(37) / 11), 0)
     p, q = A(m(37) / 11), B(m(27) / 11); eq(p[0], q[0]); eq(p[1], q[1])
 S(['1.3.3', '1.3.2', '1.2.3', '1.2.4'], 'Paths that cross and ships that do not', '''The positions of two ships are modelled by parametric equations, where the units are km and t hours is the time after noon.
 Ship A: x = 1 + 6t, y = 2 + 8t
@@ -159,19 +161,19 @@ M1 solves 6t + 4s = 30 and 8t - 13s = -5
 A1 t = 37/11 and s = 27/11, both positive, so the paths cross
 A1 ship A is there 10/11 hours after ship B, so they do not collide'''),
  ('Find the exact least distance between the ships, and the time at which it occurs.', '''
-M1 D^2 = (30 - 10t)^2 + (5t - 5)^2
-A1 = 125t^2 - 650t + 925
+M1 D^2 = (30 - 10t)^2 + (5t - 5)^2 = 125t^2 - 650t + 925
 M1 = 125(t - 2.6)^2 + 80
 A1 least distance sqrt(80) = 4 sqrt(5) km
 A1 at 2.36 pm'''),
- ('Each ship can detect the other when they are no more than 10 km apart. Find the length of time, in minutes, for which they can detect each other.', '''
-M1 125t^2 - 650t + 925 <= 100, so 5t^2 - 26t + 33 <= 0
-A1 (5t - 11)(t - 3) <= 0, so 2.2 <= t <= 3
-A1 48 minutes'''),
- ('Ship B is delayed, but once it sets off it follows the same path at the same speed. Find, to the nearest minute, the delay that would cause the ships to collide.', '''
-M1 ship B must reach the crossing point at the same time as ship A, so the delay is 37/11 - 27/11 hours
-A1 (10/11) x 60 = 55 minutes (nearest minute)''')],
- 'Two parameters are needed where only one letter is given, and the paths and the ships have to be kept apart.', c)
+ ('''Ship B sets off T hours late instead, where 0 <= T <= 2, but then follows the same path at the same speed. Ship A is not delayed.
+Show that the least distance between the ships after ship B sets off is 4 sqrt(5) |1 - (11/10)T| km, and hence find the set of values of T for which the ships come within 2 sqrt(5) km of each other.''', '''
+M1 replaces t by t - T for ship B: D^2 = (30 + 4T - 10t)^2 + (5t - 5 - 13T)^2
+A1 = 125t^2 - (650 + 210T)t + 185T^2 + 370T + 925
+M1 completes the square: 125(t - (65 + 21T)/25)^2 + 185T^2 + 370T + 925 - (1/5)(65 + 21T)^2
+A1* what is left is (484/5)T^2 - 176T + 80 = 80(1 - (11/10)T)^2. It is reached at t = (65 + 21T)/25, which is after ship B sets off as t > T for 0 <= T <= 2, cso
+M1 |1 - (11/10)T| < 1/2
+A1 5/11 < T < 15/11''')],
+ 'Two parameters are needed where only one letter is given, then the square is completed with a second letter in it and a modulus comes out.', c)
 
 
 def c():

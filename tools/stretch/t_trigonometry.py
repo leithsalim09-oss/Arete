@@ -192,7 +192,10 @@ B1 a valid assumption, for example the floats are treated as particles so the ro
 def c():
     def sols(a): return [x for x in roots(lambda x: cos(2 * x) + a * sin(x) - 3 * a + 17, -.05, 2 * pi - .05, 1500)]
     for a, n in ((3.9, 0), (4.5, 2), (5, 2), (6, 2), (7.5, 2), (8.1, 0)): assert len(sols(m(a))) == n, (a, len(sols(m(a))))
-    s = sols(m(5)); eq(s[1] - s[0], 2 * pi / 3); eq(sum(s), 3 * pi); eq(sum(sols(m(7))), pi)
+    eq(sum(sols(m(5))), 3 * pi)
+    for a in (6 - sqrt(2), 6 + (sqrt(6) + sqrt(2)) / 2): s = sols(a); assert len(s) == 2; eq(s[1] / s[0], m(7) / 5)
+    # no other value of a gives this ratio
+    rt = lambda a: (lambda s: s[1] / s[0] - 1.4)(sorted(sols(a))); assert sum(rt(m(p)) * rt(m(q)) < 0 for p, q in ((4.02, 5), (5, 5.7), (6.02, 7), (7, 7.98))) == 2; eq(sum(sols(m(7))), pi)
 S(['1.5.6', '1.5.4', '1.2.2', '1.2.4'], 'When does it have a solution?', SHOW + '''The equation cos 2x + a sin x = 3a - 17, where a is a constant, is to be solved for 0 <= x < 2pi''', [
  ('Show that the equation can be written as (sin x - 3)(2 sin x + 6 - a) = 0', '''
 M1 1 - 2 sin^2 x + a sin x = 3a - 17
@@ -206,10 +209,12 @@ A1 exactly one solution when sin x = 1 or sin x = -1: a = 8 or a = 4'''),
 M1 two solutions x_1 and x_2 with sin x > 0 have sum pi, and with sin x < 0 they are pi + beta and 2pi - beta, with sum 3pi
 M1 -1 < (a - 6)/2 < 0
 A1 4 < a < 6, where a = 6 is left out because its solutions 0 and pi have sum pi'''),
- ('Given instead that the two solutions differ by 2pi/3, find the two possible values of a.', '''
-M1 solutions beta and pi - beta, or pi + beta and 2pi - beta, differ by pi - 2beta = 2pi/3, so beta = pi/6
-A1 sin x = 1/2 gives a = 7
-A1 sin x = -1/2 gives a = 5''')],
+ ('Given instead that the equation has exactly two solutions and that one of them is 7/5 of the other, find the exact values of a.', '''
+M1 the solutions are in the ratio 5 : 7 and have sum pi or 3pi
+A1 5pi/12 and 7pi/12, or 5pi/4 and 7pi/4 (both pairs are possible, as the second pair lies between pi and 2pi)
+A1 sin(5pi/4) = -sqrt(2)/2 gives a = 6 - sqrt(2)
+M1 sin(5pi/12) = sin(pi/4 + pi/6) = (sqrt(6) + sqrt(2))/4
+A1 a = 6 + (sqrt(6) + sqrt(2))/2''')],
  'The factorisation has a letter in it, and the last two parts work backwards from the solutions to the constant.', c)
 
 

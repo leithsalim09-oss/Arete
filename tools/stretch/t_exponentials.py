@@ -47,7 +47,7 @@ M1 dy/dx = e^x - k e^(-x) = 0, so e^(2x) = k
 A1 e^x = sqrt(k), and d^2y/dx^2 = e^x + k e^(-x) > 0, so this is a minimum
 A1* y = sqrt(k) + k/sqrt(k) = 2sqrt(k), cso'''),
  ('Show that the x-coordinate of the midpoint of AB does not depend on c.', '''
-M1 with u = e^x, u^2 - cu + k = 0 has roots u_1 and u_2 with u_1 u_2 = k
+M1 with u = e^x, u^2 - cu + k = (u - u_1)(u - u_2), so u_1 u_2 = k
 A1 x_1 + x_2 = ln u_1 + ln u_2 = ln k, so the midpoint has x-coordinate (1/2) ln k, whatever the value of c'''),
  ('Given that k = 4 and that AB has length ln 9, find the value of c.', '''
 M1 ln u_1 - ln u_2 = ln 9, so u_1 = 9u_2
@@ -93,16 +93,17 @@ def c():
     p = lambda x: 2 * x ** 2; q = lambda x: 2 * m(2) ** x
     eq(p(m(2)), q(m(2))); eq(p(m(4)), q(m(4)))
     r = roots(lambda x: ln(p(x)) - ln(q(x)), .1, 60, 2000); assert len(r) == 2
-    k = max((m(i) / 2000 for i in range(4000, 8000)), key=lambda x: p(x) / q(x)); eq(k, 2 / ln(2), 1e-3); eq(p(2 / ln(2)) / q(2 / ln(2)), 4 / (e * ln(2)) ** 2)
+    k = max((m(i) / 2000 for i in range(4000, 8000)), key=lambda x: p(x) / q(x)); eq(k, 2 / ln(2), 1e-3);
+    P_, Q_, B_ = m('1.5'), m(6), m('1.7'); n_ = (Q_ - P_) * ln(B_) / ln(Q_ / P_); g = lambda x: x ** n_ / B_ ** x; eq(g(P_), g(Q_)); eq(max((m(i) / 2000 for i in range(3000, 12000)), key=g), (Q_ - P_) / ln(Q_ / P_), 1e-3)
+    eq(p(2 / ln(2)) / q(2 / ln(2)), 4 / (e * ln(2)) ** 2)
 S(['1.6.5', '1.6.3', '1.7.2', '1.2.10'], 'Two models through the same points', SHOW + '''A scientist measures a quantity y for two values of x and finds that y = 8 when x = 2 and y = 32 when x = 4
 She considers two models:
 Model P: y = ax^n
 Model Q: y = kb^x''', [
  ('For each model, state what should be plotted to give a straight line, and find the values of the constants.', '''
 B1 Model P: log y against log x. Model Q: log y against x
-M1 Model P: 32/8 = (4/2)^n
+M1 divides the two values: 4 = 2^n for Model P, or 4 = b^2 with b > 0 for Model Q
 A1 n = 2 and a = 2
-M1 Model Q: 32/8 = b^(4 - 2), with b > 0
 A1 b = 2 and k = 2'''),
  ('Show that, for x > 0, the two models give the same value of y only when x = 2 and x = 4', '''
 M1 2x^2 = 2 x 2^x gives 2 ln x - x ln 2 = 0. Let g(x) = 2 ln x - x ln 2
@@ -112,9 +113,13 @@ A1 so g increases and then decreases and has at most two roots, and x = 2 and x 
 M1 the ratio is x^2/2^x, whose log is g(x), so it is greatest at x = 2/(ln 2) (= 2.885...)
 M1 2^x = e^(x ln 2), which is e^2 when x = 2/(ln 2)
 A1* (4/((ln 2)^2))/e^2 = 4/((e ln 2)^2), cso'''),
- ('A third measurement gives y = 190 when x = 10. State, with a reason, which model is better.', '''
-B1 Model P gives 200 and Model Q gives 2048, so Model P is far closer to 190''')],
- 'Fitting the constants is routine. Proving that there is no third crossing point, and handling 2 to an awkward power, is not.', c)
+ ('''In general, suppose that the curves y = ax^n and y = kb^x, where a, n and k are positive and b > 1, meet at the points where x = p and x = q, with 0 < p < q
+Show that the ratio of ax^n to kb^x is greatest when x = (q - p)/(ln q - ln p)''', '''
+M1 the log of the ratio is ln a + n ln x - ln k - x ln b, with derivative n/x - ln b
+A1 this is positive and then negative, so the ratio is greatest at x = n/(ln b)
+M1 the ratio is 1 at p and at q, so n ln p - p ln b = n ln q - q ln b
+A1* n(ln q - ln p) = (q - p) ln b, so n/(ln b) = (q - p)/(ln q - ln p), cso''')],
+ 'Fitting the constants is routine. Proving that there is no third crossing point, and then finding the greatest ratio for any two curves of these kinds, is not.', c)
 
 
 def c():
@@ -126,18 +131,18 @@ S(['1.6.4', '1.6.0', '1.2.2', '1.2.4', '1.6.3'], 'Real roots of an exponential e
  ('Find the set of values of k for which the equation has two distinct real roots.', '''
 M1 with u = 3^x, u^2 - 2ku + k + 6 = 0 must have two distinct positive roots
 M1 4k^2 - 4(k + 6) > 0, so (k - 3)(k + 2) > 0
-M1 the sum 2k and the product k + 6 must both be positive
+M1 both positive: the smaller root k - sqrt(k^2 - k - 6) must be more than 0, so k > 0 and k + 6 > 0
 A1 k > 3'''),
  ('Find the set of values of k for which the equation has exactly one real root.', '''
-M1 roots in u of opposite sign: k + 6 < 0
+M1 exactly one positive root u: u^2 - 2ku + k + 6 is negative at u = 0, so k + 6 < 0
 A1 k < -6, or equal positive roots: k = 3 (k = -2 gives u = -2, which is rejected)
 A1 k = -6 gives u = 0 or u = -12, so no real root x: the answer is k < -6 or k = 3'''),
  ('Given that the two real roots differ by 1, find the exact value of k.', '''
-M1 one value of u is 3 times the other: 4u = 2k and 3u^2 = k + 6
+M1 one value of u is 3 times the other: comparing (u - r)(u - 3r) with the quadratic gives 4r = 2k and 3r^2 = k + 6
 A1 3k^2 - 4k - 24 = 0
 A1 k = (2 + 2 sqrt(19))/3, rejecting the negative value as k > 3'''),
  ('Prove that when there are two distinct real roots, their sum is greater than 2', '''
-M1 3^(x_1) x 3^(x_2) = k + 6, so x_1 + x_2 = log_3 (k + 6)
+M1 (u - u_1)(u - u_2) = u^2 - 2ku + k + 6 gives 3^(x_1) x 3^(x_2) = k + 6, so x_1 + x_2 = log_3 (k + 6)
 A1 k > 3, so x_1 + x_2 > log_3 9 = 2''')],
  'Roots in u and roots in x behave differently, and a boundary value has to be thrown out in each of the first two parts.', c)
 
