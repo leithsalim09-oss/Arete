@@ -3,7 +3,7 @@
 (function () {
   const A = window.A, V = A.v4, esc = A.esc, $ = V.$, $$ = V.$$, X = A.rkx, F = (t) => A.qx.fmtT(t);
   const PART = ['Set it up', 'Work it through', 'Finish it'], HUE = { p1: '#b35cff', p2: '#2fbf6b', p3: '#e8bd2e' };
-  const splitOn = () => { try { return !!localStorage.getItem('arete-qsplit'); } catch (_) { return false; } };
+  const splitOn = V.splitOn;
   const R = () => A.ui.rk, short = (t) => F(t).replace(/\.\d$/, '');
 
   /* ---------- sectors: one per question, or three stages of a single question that you end yourself ---------- */
@@ -101,7 +101,7 @@
   };
   // split view: the question on the left, room to write on the right, and the live race hidden (the clock keeps running)
   A.acts.v4qsplit = () => {
-    const on = !splitOn(); try { localStorage.setItem('arete-qsplit', on ? '1' : ''); } catch (_) {}
+    const on = !splitOn(); V.setSplit(on);
     const l3 = $('.lap3'); if (l3) l3.classList.toggle('split', on);
     $$('.qsplitb').forEach((b) => { b.textContent = on ? 'Show the race' : 'Split view'; });
   };

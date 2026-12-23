@@ -1641,3 +1641,20 @@ a.stat:hover { color: #fff; background: #ffffff08; }
   .lap3.split .qq { position:static;max-height:none;overflow:visible;border:0;padding:0 }
   .lap3.split .qw .pad { margin-top:18px }
 }
+/* Race sim and Mocks split view: each question (with its extracts) on the left, its writing space on the right */
+.psq, .psw { display:contents }
+.ed-wrap.pgrid.split { max-width:min(1480px,100%) }
+.sheets.pgrid.split .leaf { grid-template-columns:minmax(0,1400px) }
+.pgrid.split .psh { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 32px;align-items:start }
+.pgrid.split .psq { display:block;min-width:0;position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;padding-right:16px;border-right:1px solid #dcdcdc }
+.pgrid.split .psw { display:block;min-width:0 }
+.pgrid.split .psw .padbox { margin:0 }
+.pgrid.split .psw .pad { margin-top:0;min-height:calc(100vh - 150px) }
+@media(max-width:760px) {
+  .pgrid.split .psh { display:block }
+  .pgrid.split .psq { position:static;max-height:none;overflow:visible;border:0;padding:0 }
+}
+.pgrid.split .ed-question.psh:not(.aq-question) { padding-left:0 }
+.pgrid.split .ed-question:not(.aq-question)>.psq { padding-left:2.3em }
+.pgrid.split .psq .ed-number { top:0 }
+@media(max-width:760px) { .pgrid.split .ed-question.psh:not(.aq-question) { padding-left:1.9em } .pgrid.split .ed-question:not(.aq-question)>.psq { padding-left:0 } }
