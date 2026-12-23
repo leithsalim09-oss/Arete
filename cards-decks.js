@@ -71,9 +71,10 @@
     const ex = A.examDateOf(s);
     if (!ex) return '<p class="note">Add this subject\'s exam in Telos to see the date every deck should be at S.</p>';
     const sBy = dayBefore(ex), learnBy = new Date(sBy.getTime() - 30 * A.DAY), unseen = cards.filter((c) => c.queue === 'new').length;
-    const days = Math.max(0, Math.ceil((learnBy.getTime() - Date.now()) / A.DAY));
-    const pace = unseen && days ? ` That is about ${Math.ceil(unseen / days)} new ${Math.ceil(unseen / days) === 1 ? 'card' : 'cards'} a day for the ${unseen} not learned yet.` : unseen ? ` ${unseen} cards are not learned yet and the learn-by date has passed.` : '';
-    return `<p class="note">Every deck at S by <b>${fmt(sBy)}</b>, the day before the exam. A new card takes about a month of reviews to be memorised, so learn every card by about <b>${fmt(learnBy)}</b>.${pace}</p>`;
+    const days = Math.max(0, Math.ceil((learnBy.getTime() - Date.now()) / A.DAY)), per = unseen && days ? Math.ceil(unseen / days) : 0;
+    const item = (k, v, title) => `<div title="${title}"><span class="label">${k}</span><b>${v}</b></div>`;
+    // a new card takes about a month of reviews to be memorised, so every card should be learned a month before the S date
+    return `<div class="fcx-sline">${item('Every deck at S by', fmt(sBy), 'The day before the exam')}${item('Learn every card by', fmt(learnBy), 'A new card takes about a month of reviews to be memorised')}${item('Pace needed', per ? per + ' new a day' : unseen ? 'Overdue' : 'All learned', unseen + ' cards not learned yet')}</div>`;
   };
 
   /* ---------- the Cards tab ---------- */
@@ -94,31 +95,70 @@
       const subs = F.subjects(), sel = A.subject(q.s || A.ui.fcSubject) || subs[0];
       A.ui.fcSubject = sel.id;
       const live = A.ui.review && !A.ui.review.done ? A.ui.review : (F.peek ? F.peek() : null);
-      const scards = cards.filter((c) => c.subjectId === sel.id);
-      const groups = {}, gorder = [];
-      // Maths cards are only formulas and identities to memorise, so Maths lists just the topics that have cards
-      const few = sel.id === 'maths', has = new Set(scards.map((c) => c.topicId));
-      sel.topics.filter((t) => !few || has.has(t.id)).forEach((t) => { const k = t.group || ''; if (!groups[k]) { groups[k] = []; gorder.push(k); } groups[k].push(t); });
-      let atS = 0, withCards = 0;
-      const row = (t) => {
-        const tc = scards.filter((c) => c.topicId === t.id), gr = F.deckGrade(tc);
-        if (gr) { withCards++; if (gr.g === 'S') atS++; }
-        const cn = tc.length ? F.counts(F.deckFor(sel.id, t.id)) : null;
-        return `<a class="line" href="#/cards/topic?id=${t.id}" style="text-decoration:none;color:inherit;gap:12px;align-items:center">${badge(gr && gr.g)}<span style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:600">${esc(t.name)}</span>${gr ? bar(gr.prog, sel.color) : ''}<span class="mono muted" style="font-size:11px">${gr ? gr.mature + ' OF ' + gr.total + ' MEMORISED' : 'NO CARDS YET'}</span></span>${cn ? `<span class="fc-nums">${num(cn.new, 'new')}${num(cn.learn, 'learn')}${num(cn.review, 'review')}</span>` : ''}</a>`;
+      const left = all.new + all.learn + all.review;
+
+      /* today and the last 14 days, from the review log */
+      const log = A.state.revlog || [], t0 = F.dayStart(), DAYS = 14, perDay = new Array(DAYS).fill(0);
+      log.forEach((r) => { const d = Math.floor((t0 - F.dayStart(r.t)) / A.DAY + 0.5); if (d >= 0 && d < DAYS) perDay[DAYS - 1 - d]++; });
+      const doneToday = perDay[DAYS - 1], peak = Math.max(1, ...perDay);
+      let streak = 0; for (let i = DAYS - (doneToday ? 1 : 2); i >= 0 && perDay[i]; i--) streak++;
+      const dayName = (i) => new Date(t0 - (DAYS - 1 - i) * A.DAY).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+      const week = perDay.map((n, i) => `<i class="${i === DAYS - 1 ? 'now' : ''}" style="height:${n ? Math.max(8, Math.round((n / peak) * 100)) : 3}%" title="${dayName(i)}: ${n} ${n === 1 ? 'card' : 'cards'}"></i>`).join('');
+
+      /* every deck's grade, for the ladder */
+      const LADDER = ['E', 'D', 'C', 'B', 'A', 'A*', 'S'], ladder = {};
+      LADDER.forEach((g) => { ladder[g] = 0; });
+      const grades = {};
+      A.state.subjects.forEach((s) => s.topics.forEach((t) => { const tc = cards.filter((c) => c.topicId === t.id); const gr = F.deckGrade(tc); if (gr) { grades[t.id] = gr; ladder[gr.g]++; } }));
+      const decksAll = Object.keys(grades).length;
+
+      const scards = cards.filter((c) => c.subjectId === sel.id), has = new Set(scards.map((c) => c.topicId));
+      const groups = {}, gorder = [], empty = [];
+      sel.topics.forEach((t) => { if (!has.has(t.id)) { empty.push(t); return; } const k = t.group || ''; if (!groups[k]) { groups[k] = []; gorder.push(k); } groups[k].push(t); });
+      const few = sel.id === 'maths';
+      let atS = 0; Object.keys(grades).forEach((id) => { if (has.has(id) && grades[id].g === 'S') atS++; });
+      const pill = (n, k, w) => `<span class="fcx-pill" data-k="${k}"${n ? '' : ' data-zero'}><b>${n}</b> ${w}</span>`;
+      const tile = (t) => {
+        const gr = grades[t.id], cn = F.counts(F.deckFor(sel.id, t.id)), due = cn.new + cn.learn + cn.review;
+        return `<a class="fcx-deck" href="#/cards/topic?id=${t.id}" style="--c:${sel.color}">
+          <span class="fcx-deck-top">${badge(gr.g)}<span class="fcx-due">${due ? `${cn.new ? `<span data-k="new">${cn.new} new</span>` : ''}${cn.learn ? `<span data-k="learn">${cn.learn} learning</span>` : ''}${cn.review ? `<span data-k="review">${cn.review} due</span>` : ''}` : '<span class="muted">Nothing due</span>'}</span></span>
+          <span class="fcx-deck-name">${t.group && !few ? `<small>${esc(t.group)}</small>` : ''}${esc(t.name)}</span>
+          <span class="fcx-deck-foot"><span class="fcx-meter"><i style="width:${Math.round(gr.prog * 100)}%"></i></span><span class="fcx-deck-meta"><span>${gr.mature} of ${gr.total} memorised</span><span>${Math.round(gr.prog * 100)}%</span></span><span class="fcx-next">${esc(gr.next)}</span></span></a>`;
       };
-      const body = gorder.map((k) => `${k ? `<div class="label" style="font-size:11px;margin-top:10px">${esc(k)}</div>` : ''}${groups[k].map(row).join('')}`).join('');
+      // one grid in spec order: a few decks per group left big gaps when every group had its own row
+      const body = gorder.length ? `<div class="fcx-grid">${gorder.map((k) => groups[k].map(tile).join('')).join('')}</div>` : '';
       const unsorted = scards.filter((c) => !sel.topics.some((t) => t.id === c.topicId));
-      const scn = F.counts(sel.name), wrong = F.wrongIds(scards);
-      const tabs = subs.map((s) => `<a class="btn ${s.id === sel.id ? '' : 'ghost'} sm" href="#/cards?s=${s.id}" style="${s.id === sel.id ? 'background:' + s.color + ';border-color:' + s.color + ';color:#03080B' : 'color:' + s.color}" aria-current="${s.id === sel.id ? 'page' : 'false'}">${esc(s.name)}</a>`).join('');
-      return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em">Cards</div><h1 class="h1" style="margin-top:6px">${all.new + all.learn + all.review} to study today</h1><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${ready.new + ready.learn + ready.review ? '' : 'disabled'}>Study all</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button><a class="btn ghost" href="#/cards/manage">Manage cards</a></div></section>
+      const scn = F.counts(sel.name), wrong = F.wrongIds(scards), sdue = scn.new + scn.learn + scn.review;
+      const tabs = subs.map((s) => { const c = F.counts(s.name), n = c.new + c.learn + c.review, on = s.id === sel.id; return `<a class="fcx-tab" href="#/cards?s=${s.id}" style="--c:${s.color}" aria-current="${on ? 'page' : 'false'}"><span class="fcx-dot"></span>${esc(s.name)}${n ? `<span class="fcx-tab-n">${n}</span>` : ''}</a>`; }).join('');
+      const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+      const shareDone = doneToday + left ? doneToday / (doneToday + left) : 1;
+
+      return `<section class="fcx-hero">
+          <img class="fcx-photo" src="gallery/flashcards.webp" alt="" draggable="false"><span class="fcx-shade"></span>
+          <div class="fcx-hero-in">
+            <div class="fcx-cap">Cards · ${today}</div>
+            <h1 class="fcx-title">${left ? `${left} <i>to study today</i>` : `All done <i>for today</i>`}</h1>
+            <div class="fcx-pills">${pill(all.new, 'new', 'new')}${pill(all.learn, 'learn', 'learning')}${pill(all.review, 'review', 'to review')}</div>
+            <div class="fcx-today"><span class="fcx-meter"><i style="width:${Math.round(shareDone * 100)}%"></i></span><span class="mono">${doneToday} DONE TODAY${streak > 1 ? ' · ' + streak + ' DAY STREAK' : ''}</span></div>
+            <div class="fcx-actions"><button class="btn" data-act="fcStudy" data-deck="" ${ready.new + ready.learn + ready.review ? '' : 'disabled'}>${live ? 'Study all' : left ? 'Start studying' : 'Study all'}</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button><a class="btn ghost" href="#/cards/manage">Manage cards</a></div>
+          </div>
+        </section>
+        ${live ? `<a class="fcx-live" href="#/cards/study"><span>You have a cards session open${live.n ? ', ' + live.n + ' answered' : ''}</span><b>Carry on →</b></a>` : ''}
         ${waiting ? `<div class="study-tip">${later} learning ${later === 1 ? 'card is' : 'cards are'} due later. Next review at ${new Date(waiting.due).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' })}.</div>` : ''}
-        ${live ? `<a class="cardlink" href="#/cards/study" style="flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-color:var(--accent)"><span style="font-size:15px;font-weight:600">You have a cards session open${live.n ? ', ' + live.n + ' answered' : ''}</span><span style="font-size:14px;font-weight:700;color:var(--accent)">Carry on</span></a>` : ''}
         ${oldOnes ? `<div class="study-tip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><span>${oldOnes} old ${oldOnes === 1 ? 'card was' : 'cards were'} replaced by corrected ones and ${oldOnes === 1 ? 'is' : 'are'} tagged delete-me.</span><button class="btn sm" data-act="fcDelOld">Delete ${oldOnes === 1 ? 'it' : 'them'}</button></div>` : ''}
-        <nav style="display:flex;flex-wrap:wrap;gap:8px" aria-label="Subjects">${tabs}</nav>
-        <section class="panel col" style="gap:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end"><div><h2 class="h3" style="color:${sel.color}">${esc(sel.name)}</h2><div class="mono muted" style="font-size:12px;margin-top:4px">${scards.length} CARDS. ${atS} OF ${few ? withCards : sel.topics.length} DECKS AT S</div></div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-act="fcStudy" data-deck="${esc(sel.name)}" ${scn.new + scn.learn + scn.review ? '' : 'disabled'}>Study ${esc(sel.name)} (${scn.new + scn.learn + scn.review})</button><button class="btn ghost sm" data-act="fcRedo" data-subject="${sel.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></div></div>
-          ${sLine(sel, scards)}${few ? `${body ? '' : '<p class="note">No Maths cards yet.</p>'}` : ''}${body}${unsorted.length ? `<div class="label" style="font-size:11px;margin-top:10px">Not in a topic</div><p class="note">${unsorted.length} ${unsorted.length === 1 ? 'card has' : 'cards have'} no topic. Open Manage cards, Browse, and edit them to pick one.</p>` : ''}</section>`;
+        <section class="fcx-strip">
+          <div class="fcx-box"><div class="fcx-box-h"><span class="label">Last 14 days</span><span class="mono muted">${perDay.reduce((a, b) => a + b, 0)} REVIEWS</span></div><div class="fcx-bars">${week}</div></div>
+          <div class="fcx-box"><div class="fcx-box-h"><span class="label">Deck grades</span><span class="mono muted">${decksAll} ${decksAll === 1 ? 'DECK' : 'DECKS'} · GOAL ALL S</span></div><div class="fcx-ladder">${LADDER.map((g) => `<div${ladder[g] ? '' : ' data-zero'}><b>${ladder[g]}</b>${`<span class="rk" data-g="${g}">${g}</span>`}</div>`).join('')}</div></div>
+        </section>
+        <nav class="fcx-tabs" aria-label="Subjects">${tabs}</nav>
+        <section class="fcx-subject" style="--c:${sel.color}">
+          <div class="fcx-sub-h"><div><h2 class="fcx-sub-name">${esc(sel.name)}</h2><div class="mono muted fcx-sub-meta">${scards.length} CARDS · ${has.size} ${has.size === 1 ? 'DECK' : 'DECKS'} · ${atS} AT S</div></div>
+            <div class="fcx-sub-act"><button class="btn sm" data-act="fcStudy" data-deck="${esc(sel.name)}" ${sdue ? '' : 'disabled'}>Study ${esc(sel.name)}${sdue ? ' (' + sdue + ')' : ''}</button><button class="btn ghost sm" data-act="fcRedo" data-subject="${sel.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></div></div>
+          ${sLine(sel, scards)}
+          ${body || `<div class="fcx-none"><p>No ${esc(sel.name)} cards yet.</p><p class="note">${few ? 'Maths cards are only formulas and identities, so only topics with cards show here.' : 'Ask Claude to make the cards after a lesson and they land here, one deck per topic.'}</p></div>`}
+          ${unsorted.length ? `<p class="note">${unsorted.length} ${unsorted.length === 1 ? 'card has' : 'cards have'} no topic. Open Manage cards, Browse, and edit them to pick one.</p>` : ''}
+          ${empty.length && !few ? `<details class="fcx-empty"><summary><span class="label">No cards yet</span><span class="mono muted">${empty.length} ${empty.length === 1 ? 'TOPIC' : 'TOPICS'}</span></summary><div>${empty.map((t) => `<a href="#/cards/topic?id=${t.id}">${esc(t.name)}</a>`).join('')}</div></details>` : ''}
+        </section>`;
     }
   };
 
