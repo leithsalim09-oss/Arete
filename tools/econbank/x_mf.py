@@ -92,7 +92,7 @@ def register(B):
            'Good answers keep the two reasons, information and externalities, apart and use a diagram'])
 
     # ------------------------------- 15 marks, A
-    T.one(IN, (1840, 'usual length and depth, on a cause that candidates revise least: immobility of factors'), 'AQA 2022 P1 Q11 (shape)', 15,
+    T.one(IN, (1840, 'usual length and depth, on one cause of failure, factor immobility, with the chain from closure to misallocation left to the candidate'), 'AQA 2022 P1 Q11 (shape)', 15,
           'When the steelworks at Redcar closed in 2015, about 2,000 people lost their jobs. There were vacancies for engineers in Bristol, for nurses in Leeds and for software developers almost everywhere.',
           'Explain how the immobility of factors of production can lead to market failure.',
           ['In theory prices and wages move resources from where demand falls to where it rises',
@@ -186,7 +186,7 @@ def register(B):
           'Fee rules as in 2026: free tuition for eligible Scottish students in Scotland; income-contingent loans in England.')
 
     # ------------------------------- 25 marks, A*
-    T.one(PU, (1930, 'has to test one solution against several kinds of common resource and an "always" claim; property rights are a weak point in the reports'), 'AQA 2024 P1 Q10 (shape)', 25,
+    T.one(PU, (1930, 'has to test one solution against several kinds of common resource and an "always" claim; 2024 P1 Q10, worded in the same way, had few answers at Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
           'In 1968 a biologist described a field on which every farmer may graze as many cows as he likes, and how it ends. His answer was that the field should have an owner. Forty years later a political scientist won the Nobel Prize for Economics. She had visited real fields, and had found many without an owner on which the grass was doing well.',
           'Assess the view that giving private property rights is always the best way to prevent the overuse of common resources.',
           ['Common resource: rival but not excludable; each user counts only his own cost, so use goes beyond the optimum (diagram)',
