@@ -7,7 +7,7 @@
    See docs/test-area.md. */
 (function () {
   const A = window.A;
-  const FLAG = 'ctg9'; // ctg9: Economics topics from the corrected school guidance (23 Dec 2026). ctg8: 1.8.7 split from 1.8.4
+  const FLAG = 'ctg10'; // ctg10: the Econ mock sits as one context + one essay pair (23 Dec 2026). ctg9: Economics topics from the corrected school guidance (23 Dec 2026). ctg8: 1.8.7 split from 1.8.4
   const byCode = (s, c) => s.topics.find((t) => t.name.split(' ')[0] === c);
   const byName = (s, n) => s.topics.find((t) => t.name === n);
 
@@ -37,7 +37,7 @@
     // spec 3.1.3 (with elasticity), 3.1.6, 3.1.8, 3.2.2 to 3.2.6. Market structures, perfect competition and monopoly (3.1.5) are out.
     // One 40-mark micro section and one 40-mark macro section, no multiple choice. Order: how often each topic is set on real
     // AQA Papers 1 and 2 (docs/econ-replication.md section 5), every paper first.
-    { ctg: 'econ-feb', fix: true, ordered: true, noMcq: true, subjectId: 'econ', name: 'Economics mock', date: '2027-02-09', placeholder: false, target: 'A*', marks: 80, paper: 'Mock paper',
+    { ctg: 'econ-feb', fix: true, ordered: true, noMcq: true, pairs: true, subjectId: 'econ', name: 'Economics mock', date: '2027-02-09', placeholder: false, target: 'A*', marks: 80, paper: 'Mock paper',
       note: 'Target A*. 2 hours, 80 marks, no multiple choice. One 40-mark micro section and one 40-mark macro section, either can come first. The data section: one of two contexts (2, 4, 9, 25). The essay section: one of three essays (15 + 25). The two 25 markers are 50 of the 80 marks.',
       leftOff: 'Not on the February list, so not here: market structures, perfect competition and monopoly, production and costs, income and wealth, behavioural economics, the economic problem and measuring macro performance.',
       parts: [{ a: 'Data section: one of two contexts (2, 4, 9, 25)', b: '40 marks' }, { a: 'Essay section: one of three essays (15 + 25)', b: '40 marks' }, { a: 'One section is micro, the other macro', b: '' }, { a: 'Time', b: '2 hours' }],
@@ -68,6 +68,7 @@
         Object.assign(have, { name: c.name, marks: c.marks, paper: c.paper, note: c.note, leftOff: c.leftOff });
         if (c.parts) have.parts = c.parts;
         if (c.noMcq) have.noMcq = true; else delete have.noMcq;
+        if (c.pairs) have.pairs = true; else delete have.pairs;
         if (c.fix) { have.topicIds = topicIds; have.priorityIds = priorityIds; if (stats) have.stats = stats; if (stats || c.ordered) have.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0)); }
         return;
       }
@@ -76,6 +77,7 @@
       if (stats || c.ordered) e.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0));
       if (c.parts) e.parts = c.parts;
       if (c.noMcq) e.noMcq = true;
+      if (c.pairs) e.pairs = true;
       if (c.target) e.target = c.target;
       st.exams.push(e);
     });
