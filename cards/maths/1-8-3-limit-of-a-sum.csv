@@ -1,0 +1,3 @@
+#separator:comma
+Front,Back,Type,Tags
+The limit as δx -> 0 of the sum of y δx from x = a to x = b,int_a^b y dx,Basic,maths formula feb-mock
