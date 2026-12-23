@@ -398,6 +398,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
 | Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
+| The labour market | 2, 2, 2 | 6, 1, 3 | 2, 4, 4 |
 <!-- ranks -->
 
 ## Review log
