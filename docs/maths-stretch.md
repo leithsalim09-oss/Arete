@@ -1,0 +1,49 @@
+# Maths stretch set
+
+Pure questions **harder than a normal Edexcel A\***, using only what is on the 9MA0 specification. Leith asked for them on
+23 Dec 2026, "in their own separate file, so they never affect my ratings or show up in normal papers".
+
+## Where it is
+
+- `maths-stretch.js`: the questions and mark schemes. The one file, made by the build below.
+- `stretch.html`: the page that shows them on the exam sheet, one topic at a time, with a mark scheme under each question
+  and a Print button. On the live site it is `/stretch.html`. Nothing in the app links to it.
+- `tools/stretch/`: one module per topic, `lib.py` (the format and the checks) and `build.py`.
+
+## Why it cannot touch ratings or papers
+
+Papers, Qualifying, the bank and topic grades only see questions in `A.SEEDS.packs` or saved in the app's state
+(`store.js`). `maths-stretch.js` sets `window.ARETE_STRETCH` instead, `index.html` does not load it, and `stretch.html` loads
+no state, so it has nothing to save. Keep it that way: never add this file to `index.html`, `sw.js` or `A.SEEDS`, and never
+use these questions to calibrate difficulty.
+
+## The level
+
+The rank is **S** on every question: above the A\* band (1900 to 2040), which the bank itself never goes past. The guide is
+the 2025 Brampton Manor mock (`docs/brampton-mocks.md`), whose two S questions are a standard topic with an unusual twist
+and a long chain. No Brampton question, set-up or set of numbers is reused. What makes these hard:
+
+- two or three topics in one question, where the join is not pointed out
+- letters instead of numbers, so a result has to be proved in general
+- "find" where Edexcel would give the form, and few stepping stones
+- a last part that needs the earlier result read in a new way
+
+Each question ends with one line saying what makes it harder. `topics` lists the Areté codes it uses, main one first.
+A question is typically 10 to 14 marks. Schemes follow `docs/mark-schemes.md`.
+
+## Solved twice
+
+1. The mark scheme is worked by hand, line by line.
+2. `check` in the topic module gets the same answers another way: numerical integration, root finding, brute force over
+   integers, or simulating the model. `build.py` runs every check first and writes nothing if one disagrees.
+
+To change a question: edit its module, run `python3 tools/stretch/build.py` (needs `mpmath`), open `stretch.html`.
+
+## Topics
+
+One pull request per topic of the 9MA0 specification, February mock topics first, in the order the mock weights them
+(`mocks.js`). Proof and differential equations are left off that mock, so they come last.
+
+| Topic | Questions | Marks | Areté topics used |
+|---|---|---|---|
+| Integration | 10 | 121 | 1.2.2, 1.2.5, 1.2.7, 1.2.9, 1.3.1, 1.3.2, 1.4.2, 1.4.4, 1.5.4, 1.5.5, 1.5.6, 1.5.7, 1.6.3, 1.6.4, 1.7.2, 1.7.3, 1.7.4, 1.8.1, 1.8.2, 1.8.3, 1.8.4, 1.8.5, 1.8.7 |
