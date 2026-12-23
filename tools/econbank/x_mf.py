@@ -36,7 +36,7 @@ def register(B):
             'Good answers go from the two properties to the free rider and then to the missing market'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(EX, (1960, 'two market failures that work against each other: a monopoly that pollutes. AQA has set each diagram alone, never both'), 'AQA 2023 P1 Q03 (harder)', 'One cement works or twelve',
+    T.nine(EX, (1960, 'monopoly and pollution on one diagram: 2023 P1 Q3 mislabelled curves led to confused explanations with one failure, and 2024 P1 Q11 many could not explain the surpluses'), 'AQA 2023 P1 Q03 (harder)', 'One cement works or twelve',
            '''There is only one cement works on the island of Fara. It sells at whatever price suits it, and builders complain. It also covers the nearest village in dust.
            A minister proposed to divide the works among twelve owners who would compete with each other. Cement would be cheaper, she said, and more would be sold. Everyone was pleased except the village. A retired teacher there wrote to ask whether anybody had worked out how much more dust there would be, and whether the bad company they had might be better than the good one they were promised.''',
            'whether the bad company they had might be better than the good one they were promised', 'With the help of a diagram, explain why breaking up a monopoly that causes pollution may not improve the allocation of resources.',
@@ -50,7 +50,7 @@ def register(B):
             'It depends on the size of the external cost and on how far the monopoly restricts output',
             'A tax equal to the external cost together with competition would deal with both',
             'Good answers have three outputs on one diagram and compare the two areas of welfare loss'], own=True)
-    T.nine(IN, (1930, 'a market that unravels: the process matters and not one shift, and the standard diagram has to be used more than once'), 'AQA 2024 P1 Q07 (harder)', 'Why nobody sells a good one',
+    T.nine(IN, (1930, 'asymmetric information as a process: 2024 P1 Q9 reports that many slid into an externality diagram and did not link information to market failure'), 'AQA 2024 P1 Q07 (harder)', 'Why nobody sells a good one',
            '''The buyers at Colm's yard cannot tell a sound used van from a bad one. The sellers can. A sound van is worth £6,000 and a bad one £2,000, and once there were as many of one as of the other, so the buyers offered £4,000.
            'At that price I kept mine,' says Aoife, whose van had never broken down. So did others like her. After a year the buyers noticed how many bad ones they were getting. They offer £2,500 now. Colm has not seen a sound van since Easter, though half the town is driving one.''',
            'Colm has not seen a sound van since Easter', 'With the help of a diagram, explain how asymmetric information may cause a market for goods of high quality to disappear.',
@@ -107,7 +107,7 @@ def register(B):
           'About 2,200 jobs were lost when SSI closed the Redcar steelworks in October 2015.')
 
     # ------------------------------- 15 marks, A*
-    T.one(EX, (1930, 'an idea that runs against what most candidates write, that the best level of pollution is zero; needs marginal analysis and not a list'), 'AQA 2022 P1 Q09 (harder)', 15,
+    T.one(EX, (1930, 'marginal reasoning against the belief that no pollution is best: 2022 P1 Q9 many drew one diagram and ran out of things to say; 2025 P1 Q11 costs were left vague'), 'AQA 2022 P1 Q09 (harder)', 15,
           'A river could be made as clean as it was before there were any people. It would be necessary to close the farms, the laundry, the brewery and the town.',
           'Explain why the socially optimal level of pollution is unlikely to be zero.',
           ['Pollution is a by-product of goods that people want: zero pollution would mean giving these up',
@@ -120,7 +120,7 @@ def register(B):
            'Exception: where even small amounts do great or lasting harm, the optimum may be zero or near it',
            'The optimum moves with technology, income and knowledge, and it is hard to measure',
            'Good answers use "marginal" correctly and do not say that the remaining pollution is harmless'])
-    T.one(PR, (1910, 'separates efficiency from equity in the same mechanism; 2022 P1 Q9 on the price mechanism had the lowest mean of the 15s'), 'AQA 2022 P1 Q09 (shape)', 15,
+    T.one(PR, (1910, 'the price mechanism judged on two criteria: 2022 P1 Q9 had the lowest mean of the 15s'), 'AQA 2022 P1 Q09 (shape)', 15,
           'In the winter of 1963 the price of coal in London doubled. Power stations burned less, miners worked on Sundays, and an old woman in Hackney went to bed at four in the afternoon to keep warm.',
           'Explain how the price mechanism may allocate resources efficiently but not fairly.',
           ['Rationing: the higher price limits demand to what there is; those with other options use less',
@@ -186,7 +186,7 @@ def register(B):
           'Fee rules as in 2026: free tuition for eligible Scottish students in Scotland; income-contingent loans in England.')
 
     # ------------------------------- 25 marks, A*
-    T.one(PU, (1930, 'has to test one solution against several kinds of common resource and an "always" claim; 2024 P1 Q10, worded in the same way, had few answers at Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
+    T.one(PU, (1930, 'one solution against several resources, with always: 2024 P1 Q10, best policy for one problem, had few Levels 4 and 5 for answers without theoretical rigour'), 'AQA 2024 P1 Q10 (shape)', 25,
           'In 1968 a biologist described a field on which every farmer may graze as many cows as he likes, and how it ends. His answer was that the field should have an owner. Forty years later a political scientist won the Nobel Prize for Economics. She had visited real fields, and had found many without an owner on which the grass was doing well.',
           'Assess the view that giving private property rights is always the best way to prevent the overuse of common resources.',
           ['Common resource: rival but not excludable; each user counts only his own cost, so use goes beyond the optimum (diagram)',
@@ -203,7 +203,7 @@ def register(B):
            'Judgement: property rights work well for some resources and not at all for others, so "always" fails; the best way depends on these conditions',
            'An overall assessment of whether private property rights are always the best way'],
           'The biologist is Garrett Hardin (1968); the political scientist is Elinor Ostrom, who won the prize in 2009.')
-    T.one(CO, (1920, 'turns on what the term market failure means, so it needs a line between efficiency and value judgements that few candidates draw'), 'AQA 2022 P1 Q12 (shape)', 25,
+    T.one(CO, (1920, 'turns on the meaning of market failure: 2022 P1 Q11 many could define it but not distinguish its forms, and Nov 2020 P1 Q12 on inequality was often one-sided'), 'AQA 2022 P1 Q12 (shape)', 25,
           'Some textbooks give an unequal distribution of income as an example of market failure, beside pollution and lighthouses. Others leave it out and say that it is a matter for politics.',
           'Assess the view that an unequal distribution of income and wealth is a form of market failure.',
           ['Market failure: the market leads to a misallocation of resources, i.e. marginal social benefit is not equal to marginal social cost',

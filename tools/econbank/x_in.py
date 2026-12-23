@@ -35,7 +35,7 @@ def register(B):
             'Good answers label the axes with one currency priced in the other'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(BP, (1940, 'the J-curve: the first effect goes against the final one, and needs elasticities over time (Marshall–Lerner)'), 'AQA 2022 P2 Q07 (harder)', 'Worse before better',
+    T.nine(BP, (1940, 'first effect against the final one: 2022 P2 Q13 many read value as price only, which is the error that hides the J-curve'), 'AQA 2022 P2 Q07 (harder)', 'Worse before better',
            '''In March the peso of Marabi lost a quarter of its value. The minister of finance said that this would cure the trade deficit, since imports would be dearer and exports cheaper. In June the deficit was larger than ever. The minister resigned.
            The oil for the summer had been ordered in January, in dollars. The buyers of Marabi's coffee had fixed their quantities for the year. By the following March foreign shops were asking for more coffee than ever, a factory for bicycles had opened to replace those from China, and trade was in balance. The new minister was thanked for this.''',
            'In June the deficit was larger than ever', "With the help of a diagram, explain why a fall in a country's exchange rate may at first make its trade deficit larger.",
@@ -49,7 +49,7 @@ def register(B):
             'Diagram: the J-curve, first down and then up',
             'The improvement needs spare capacity; higher import prices may raise wages and undo the gain',
             'Good answers explain the first stage by elasticities and time, and do not only draw the curve'], own=True)
-    T.nine(TR, (1920, 'comparative advantage where one side is better at everything: needs opportunity costs from figures and a gain shown for both'), 'AQA 2025 P2 Q03 (harder)', 'The surgeon who could type',
+    T.nine(TR, (1920, 'comparative advantage from figures with terms of trade: 2022 P2 Q14 only the best used it, weak answers wrote on globalisation'), 'AQA 2025 P2 Q03 (harder)', 'The surgeon who could type',
            '''In one day a worker in Hyland can make 12 radios or 6 coats. In Lowland a worker can make 2 radios or 4 coats.
            'We are better at both,' said a member of Hyland's parliament. 'There is nothing that we could want from them.' The year after, a trader offered Hyland one coat for each radio and a half, and as many as they wanted. The parliament asked its economist whether this could be a trick. She answered with the story of a surgeon who types faster than her secretary, and does not type.''',
            'There is nothing that we could want from them', 'With the help of a diagram, explain why two countries can both gain from trade even if one of them is more productive in every industry.',
@@ -65,7 +65,7 @@ def register(B):
             'Good answers calculate all the opportunity costs needed and show why the price suits both'], own=True)
 
     # ------------------------------- 15 marks, B
-    T.one(TR, (1650, 'benefits of trade with simple theory and examples; the trade 25 in 2022 P2 (Q14) was among the best answered'), 'AQA 2022 P2 Q14 (15-mark shape)', 15,
+    T.one(TR, (1650, 'benefits of trade with simple theory and examples; the 2022 P2 report (Q14) calls the trade 25 broad, with something for every candidate to use'), 'AQA 2022 P2 Q14 (15-mark shape)', 15,
           'An English breakfast may contain tea from Kenya, bacon from Denmark and tomatoes from Morocco. Without trade it would be porridge.',
           'Explain the main benefits of international trade.',
           ['Specialisation: each country makes what it makes at the lowest opportunity cost (comparative advantage)',
@@ -91,7 +91,7 @@ def register(B):
            'Good answers develop two or three factors with a chain and an example, and see how they are linked'])
 
     # ------------------------------- 15 marks, A*
-    T.one(ER, (1940, 'the choice of three with a mechanism for each; the currency union 25 had the lowest mean of Nov 2020 P2 (Q14, 9.52)'), 'AQA Nov 2020 P2 Q14 (15-mark shape)', 15,
+    T.one(ER, (1940, 'a fixed rate and the loss of the interest rate: Nov 2020 P2 Q14 (mean 9.52, lowest) even focused answers missed independent monetary policy'), 'AQA Nov 2020 P2 Q14 (15-mark shape)', 15,
           'In September 1992 the British government promised to hold the pound above 2.77 marks. It spent billions in one day, and raised its interest rate twice before tea. By the evening it had given up. A year later the economy was growing.',
           'Explain how a government can keep its exchange rate fixed, and why it may have to give up control over its interest rate to do so.',
           ['Fixed rate: the central bank promises to buy and sell its currency at a set price or within a band',
@@ -106,7 +106,7 @@ def register(B):
            'A country can have only two of three: fixed rate, free flow of capital, its own interest rate',
            'Good answers use the currency diagram and explain the conflict between the aims abroad and at home'],
           'Black Wednesday, 16 September 1992: the lower limit was 2.7780 marks to the pound; Bank Rate was raised from 10% to 12%, and a rise to 15% was announced.')
-    T.one(BP, (1910, 'the accounts must balance: links the current account to flows of capital and to saving at home, which few candidates see as one'), 'AQA 2024 P2 Q13 (shape)', 15,
+    T.one(BP, (1910, 'the accounts of the balance of payments joined: Nov 2020 P2 Q10 (mean 10.39) students struggled with deficits and some confused the current account with the budget'), 'AQA 2024 P2 Q13 (shape)', 15,
           'Britain has bought more from the world than it has sold to it in almost every year since the middle of the 1980s. People in other countries now own more than half of the shares on the London stock market, some of its water companies and a good many football clubs.',
           'Explain how a country can have a current account deficit for many years, and what the consequences of this may be.',
           ['Current account: trade in goods and services, primary income, secondary income',
@@ -156,7 +156,7 @@ def register(B):
           'The two cases are illustrative.')
 
     # ------------------------------- 25 marks, A*
-    T.one(ER, (1950, 'builds on the currency union essay with the lowest mean of its paper (Nov 2020 P2 Q14, 9.52): the choice of system depends on the country'), 'AQA Nov 2020 P2 Q14 (shape)', 25,
+    T.one(ER, (1950, 'choice of exchange rate system with always: Nov 2020 P2 Q14 mean 9.52, and 2022 P2 Q10 weak answers missed the main arguments'), 'AQA Nov 2020 P2 Q14 (shape)', 25,
           'Denmark ties its currency to the euro. Sweden, across the bridge, lets its own go up and down. Argentina tied its peso to the dollar in 1991 to stop inflation of more than 1,000%, and gave it up ten years later in the middle of a bank crisis. Denmark and Sweden are both among the richest countries in the world.',
           'Assess the view that a floating exchange rate is always better for an economy than a fixed one.',
           ['Floating: set by the market; adjusts by itself to trade deficits and shocks (diagram)',
@@ -174,7 +174,7 @@ def register(B):
            'Judgement: floating suits most large economies; for small open ones with similar cycles a fixed rate can be as good: "always" cannot be upheld',
            'An overall assessment of whether a floating rate is always better than a fixed one'],
           'Argentina\'s peso was fixed at one dollar from April 1991 to January 2002; inflation had been above 2,000% in 1990.')
-    T.one(DV, (1930, 'development strategies were found hard in 2025 P2 (Q14); this sets two against each other and asks for conditions'), 'AQA 2025 P2 Q14 (shape)', 25,
+    T.one(DV, (1930, 'infant industries with conditions: 2022 P2 Q9 many stopped at protection, and 2025 P2 Q14 on development strategies was found hard'), 'AQA 2025 P2 Q14 (shape)', 25,
           'In 1960 South Korea was about as poor as Ghana. Its government chose industries, protected them from imports, and took the help away from any firm that could not sell abroad. Ghana\'s government chose industries and protected them as well.',
           'Assess the view that a developing country should protect its new industries from foreign competition.',
           ['Infant industry argument: new firms have high average costs; with time and scale they fall below those of rivals (diagram: LRAC, or a tariff that is later removed)',

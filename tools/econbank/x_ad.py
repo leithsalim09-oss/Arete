@@ -36,7 +36,7 @@ def register(B):
             'Good answers explain why costs move SRAS and not LRAS or AD'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(CF, (1950, 'the paradox of thrift: a plan that defeats itself, so the circular flow has to be followed for more than one round'), 'AQA 2024 P2 Q13 (9-mark shape)', 'Everybody puts a little by',
+    T.nine(CF, (1950, 'the circular flow followed for several rounds: 2024 P2 Q13 many could not say how the multiplier starts or how the shift happens'), 'AQA 2024 P2 Q13 (9-mark shape)', 'Everybody puts a little by',
            '''In the autumn the newspapers of Vesland were full of bad news from abroad, and every family decided to put a tenth more in the bank. It was sensible. The government praised them.
            By spring four restaurants in the capital had closed, a factory for kitchens was working three days a week, and the banks, who had expected to see a great deal of money, counted what they had. It was a little less than the year before. The governor of the central bank read the figure twice. No one had broken their promise, his staff told him.''',
            'It was a little less than the year before', 'With the help of a diagram, explain why a decision by all households to save more may not increase the total amount saved in an economy.',
@@ -51,7 +51,7 @@ def register(B):
             'What is sensible for one family is not so for all at once: a fallacy of composition',
             'In the long run, or if lower interest rates raise investment, more saving can support growth',
             'Good answers separate the wish to save from the amount that is saved'], own=True)
-    T.nine(EQ, (1920, 'one cause moves AD and SRAS at once, so output is uncertain; candidates tend to give one of the two (2022 P2 Q7: weak answers reversed the direction)'), 'AQA 2022 P2 Q07 (harder)', 'The strong krona',
+    T.nine(EQ, (1920, 'AD and SRAS moved by one cause: 2024 P2 Q3 and 2025 P2 Q3 only the better answers did both, and here the sum is uncertain'), 'AQA 2022 P2 Q07 (harder)', 'The strong krona',
            '''In one year the krona rose by 20% against all other currencies. Lars Holm makes skis and sells nine pairs in every ten abroad. He has told forty people not to come back after the summer.
            His sister builds boats for people in her own town. The engines come from Japan and the timber from Canada, and she has never paid so little for them. She has cut her prices and needs two more carpenters. At Christmas they agreed not to talk about the krona. Each of them thought that the other could not have understood it.''',
            'In one year the krona rose by 20% against all other currencies', 'With the help of a diagram, explain why a rise in the exchange rate will lower the price level but may either raise or lower real output.',
@@ -95,7 +95,7 @@ def register(B):
            'Good answers name all six and explain the process of change with an example'])
 
     # ------------------------------- 15 marks, A*
-    T.one(MU, (1940, 'both ideas together, with why one makes the other unstable; the accelerator was the weaker half of 2024 P2 Q13'), 'AQA 2024 P2 Q13 (harder)', 15,
+    T.one(MU, (1940, 'the accelerator, which few knew in 2024 P2 Q13, joined to the multiplier, which some merged with it'), 'AQA 2024 P2 Q13 (harder)', 15,
           'Sales of bread in Ardal have risen by 10, by 10 and then by 5 thousand loaves in the last three years. In those years the town\'s bakers bought ten new ovens, ten new ovens, and five. The oven factory is closing. The bakers cannot understand it, as they have never sold so much bread.',
           'Explain how the multiplier and the accelerator can together make changes in national income larger.',
           ['Accelerator: net investment depends on the change in output and not on its level',
@@ -107,7 +107,7 @@ def register(B):
            'So a slower rise in demand can be enough to start a recession: the cycle',
            'Limits: spare capacity, stocks, imports, expectations; firms wait until they are sure; machines cannot be sold as quickly as they are bought',
            'Good answers use a number or an example to show that investment depends on the change in output'])
-    T.one(EQ, (1910, 'the self-correction argument in both directions, close to the output gap essay that was among the worst answered of 2022 P2 (Q11)'), 'AQA 2022 P2 Q11 (shape)', 15,
+    T.one(EQ, (1910, 'the way back from an output gap: 2022 P2 Q11 was one of the worst answered 15s, with positive and negative gaps mixed up'), 'AQA 2022 P2 Q11 (shape)', 15,
           'A country has just come out of a slump. A tenth of its workers have no job. An economist on the radio says that nothing needs to be done, as wages and prices will bring the country back to full employment. She does not say when.',
           'Explain how an economy with a negative output gap might return to its normal level of output without help from the government, and why this may take a long time.',
           ['Negative output gap: actual output below potential, AD and SRAS cross to the left of LRAS (diagram)',
@@ -155,7 +155,7 @@ def register(B):
            'An overall assessment of whether education and training is the most important way'])
 
     # ------------------------------- 25 marks, A*
-    T.one(LR, (1950, 'hysteresis: has to break the usual rule that demand has no effect in the long run; few models are available to lean on'), 'AQA 2024 P2 Q10 (shape)', 25,
+    T.one(LR, (1950, 'demand with effects on supply: 2023 P2 Q11 reports SRAS confused with productive capacity; here the claim no effect needs both kept apart over time'), 'AQA 2024 P2 Q10 (shape)', 25,
           'In the textbook a recession is like a swimmer who goes under and comes up again in the same place. In 2008 output in the United Kingdom fell by about 6%. Ten years later it was still far below the line that it had followed for half a century before.',
           'Assess the view that changes in aggregate demand have no effect on the level of output in the long run.',
           ['Standard view: with vertical LRAS a rise in AD changes only the price level in the long run (diagram), since wages and expectations adjust',
@@ -172,7 +172,7 @@ def register(B):
            'Judgement: the view is a useful rule for small changes near full capacity, but not for long slumps, which has consequences for policy',
            'An overall assessment of whether AD has no effect on output in the long run'],
           'UK real GDP fell by about 6% from peak to trough in 2008 to 2009 (ONS).')
-    T.one(CF, (1910, 'saving is a leakage and a source of investment: both must be weighed over time, where most answers give only one'), 'AQA 2024 P2 Q10 (shape)', 25,
+    T.one(CF, (1910, 'saving as a leakage and as a source of investment: Nov 2020 P2 Q12, the best 25 of its paper, was still weak on how aims can go together'), 'AQA 2024 P2 Q10 (shape)', 25,
           'Households in Germany have saved more than a tenth of their income for as long as anyone can remember. Households in the United Kingdom have often saved half as much. Each country has at times been told to be more like the other.',
           'Assess the view that a high level of saving by households is bad for an economy.',
           ['Short run: saving is a withdrawal; a rise shifts AD left, with lower output and employment (diagram)',
