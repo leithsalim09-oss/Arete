@@ -156,6 +156,23 @@ care workers, youth wages, resident doctors, the gender pay gap essay and migrat
 Facts to recheck: the National Living Wage (£12.71 from April 2026, £13.21 from April 2027), union membership (2025
 statistics) and the ONS pay gap (2026 provisional).
 
+### Market failure (23 Dec 2026, 62 questions, 309 marks; B 37, A 14, A* 11)
+
+Spec 4.1.8.1 to 4.1.8.6. Policies are left to Government intervention. The February mock bank already has disposable vapes,
+road charging, obesity and flood defences, so those are not repeated.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| The price mechanism (4.1.8.1) | The three functions from examples (3), the chain from demand to resources, advantages, paying blood donors. A*: a blood market where payment puts off volunteers, essay pair on the functions and on a market in organs | 2022 P1 Q09, 2019 P1 Q04 |
+| Complete and partial market failure (4.1.8.2) | Definition, two cases to classify, what is not a market failure, over-production; training pair. A*: a monopoly that also pollutes, essay pair on which failure is most serious (clothing) | 2022 P1 Q11 |
+| Public goods and common resources (4.1.8.3) | Definition, free riders, best example, quasi-public goods, excludable through technology, commons (2); fishing pair; groundwater 9-marker. A*: adding up benefits, too many boats, essay pair on technology and broadcasting | Nov 2021 P3 MCQ 08 and Q32, 2025 P1 Q09 |
+| Externalities (4.1.8.4) | Name it from a figure (2), welfare loss area, optimum from a figure and from tables (2), linear cases (2), property rights, social cost; cement pair; flight path 9-marker; river pollution context. A*: size of the welfare loss, two externalities at once | Nov 2021 P3 MCQ 03, 2022 P3 MCQ 07, 2023 P3 MCQ 20, 2018 P1 Q09, 2023 P1 Q01 to Q04 |
+| Merit and demerit goods (4.1.8.5) | Value judgement, over-consumption, figure, externality without a demerit good; slot games pair; swimming 9-marker; vaccination context. A*: poor information and an externality separated | 2020 P1 Q13, 2022 P1 Q10, 2024 P1 Q09 and Q10 |
+| Information failure and other causes (4.1.8.6) | Asymmetric and imperfect information, guarantees, immobility, monopoly (figure and words); cosmetic dentistry 9-marker. A*: sellers withdraw in rounds | Nov 2021 P3 MCQ 11, 2024 P1 Q09, 2022 P3 MCQ 30 |
+
+Facts to recheck: MMR uptake (2025 to 2026 figures), storm overflow spills (2025), and the BBC charter, which ends in
+December 2027.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
