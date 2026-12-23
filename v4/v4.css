@@ -1431,6 +1431,7 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .ed-tools { color: var(--soft); }
 .ed-question { scroll-margin-top: 96px; }
 .padbox { margin: 1em 0 0 -2.3em; }
+.aq-question .padbox { margin: 1em 0 0; }
 .more { display: block; margin: 6px 0 0 auto; min-height: 34px; font: 14px 'DM Sans'; color: #5b5e66; text-decoration: underline; text-underline-offset: 4px; }
 .leaf .paper { scroll-margin-top: 96px; }
 .leaf { scroll-margin-top: 96px; }
@@ -1443,6 +1444,8 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .paper .ppr-tot { width: 100%; text-align: right; }
 .paper .ed-question.ppr-q { padding: 0 0 0 2.3em; background: none; }
 .paper .ed-question .ed-number { top: 0; }
+.paper .aq-question.ppr-q { padding: 0; font: 16px/1.42 Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.paper .aq-sec { margin-top: 0; }
 .paper .ed-lines { display: none; }
 .paper .ed-total { border-bottom: 0; }
 .paper .dia { background: none; border-color: #0003; }
@@ -1619,3 +1622,39 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 @media (max-width: 760px) {
   #show { display: none; }
 }
+/* Economics pages on the desk: AQA's "Do not write outside the box", not Edexcel's hatched strip */
+.leaf .paper.aq-paper:after { content: "Do not write outside the box"; writing-mode: horizontal-tb; background: #fff; border-left: 1px solid #000; font: italic 10px/1.2 Arial, sans-serif; color: #000; padding: 10px 3px 0; letter-spacing: 0; }
+
+/* qualifying split view: question on the left, writing on the right, the live race hidden */
+.qsplit, .qq, .qw { display:contents }
+.sheetact .secb { display:none }
+.lap3.split { display:block }
+.lap3.split>.tw, .lap3.split>.lm { display:none }
+.lap3.split .sheetact .secb:not([hidden]) { display:inline-flex }
+.lap3.split .sheet3 { padding-top:24px }
+.lap3.split .qsplit { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 30px;align-items:start }
+.lap3.split .qq { display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:14px;border-right:1px solid #e3e3e3 }
+.lap3.split .qw { display:flex;flex-direction:column;min-width:0 }
+.lap3.split .qw .pad { margin-top:0 }
+@media(max-width:760px) {
+  .lap3.split .qsplit { display:block }
+  .lap3.split .qq { position:static;max-height:none;overflow:visible;border:0;padding:0 }
+  .lap3.split .qw .pad { margin-top:18px }
+}
+/* Race sim and Mocks split view: each question (with its extracts) on the left, its writing space on the right */
+.psq, .psw { display:contents }
+.ed-wrap.pgrid.split { max-width:min(1480px,100%) }
+.sheets.pgrid.split .leaf { grid-template-columns:minmax(0,1400px) }
+.pgrid.split .psh { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 32px;align-items:start }
+.pgrid.split .psq { display:block;min-width:0;position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;padding-right:16px;border-right:1px solid #dcdcdc }
+.pgrid.split .psw { display:block;min-width:0 }
+.pgrid.split .psw .padbox { margin:0 }
+.pgrid.split .psw .pad { margin-top:0;min-height:calc(100vh - 150px) }
+@media(max-width:760px) {
+  .pgrid.split .psh { display:block }
+  .pgrid.split .psq { position:static;max-height:none;overflow:visible;border:0;padding:0 }
+}
+.pgrid.split .ed-question.psh:not(.aq-question) { padding-left:0 }
+.pgrid.split .ed-question:not(.aq-question)>.psq { padding-left:2.3em }
+.pgrid.split .psq .ed-number { top:0 }
+@media(max-width:760px) { .pgrid.split .ed-question.psh:not(.aq-question) { padding-left:1.9em } .pgrid.split .ed-question:not(.aq-question)>.psq { padding-left:0 } }

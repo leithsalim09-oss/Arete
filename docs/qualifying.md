@@ -39,3 +39,9 @@ If there are not enough ready questions to fill the lap, resting ones fill the g
 ## Saved fields
 
 On each question: `lastSeen` (time answered), `lastScore`, `miss` (true when under 70%), `missN` (misses in a row) and `lap` (the topic's lap count when it was last answered). The lap count per topic is `state.lapN`. Questions saved before these fields existed rest by days only. The rules live in `bank.js` (`A.missDue`, `A.MISS_LAPS`, `A.MISS_DAYS`) and `quali2.js` (`fresh`, `notReady`, used by `A.rankedPlan`).
+
+## Split view
+
+On a lap, **Split view** (in the top bar beside Leave, and beside Add more lines) puts the question on the left and the writing space on the right, and hides the live race (timing tower, track map, projected position). The clock still runs. The question stays in place while you scroll down the writing. On a one-question session the End sector button moves into the bar under the writing. **Show the race** turns it off. The choice is remembered on the device (`localStorage` key `arete-qsplit`). Code: `v4/quali.js` (`A.acts.v4qsplit`), styles at the end of `v4/v4.css`.
+
+Race sim and Mocks (`#/papers/sit`, `v4/race.js`) have the same switch in the timer bar: **Split view** puts each question (with its extracts, tables and figures for an Economics context) on the left and its writing space on the right; the question column stays in view and scrolls on its own while you write. **One column** turns it off. Qualifying, Race sim and Mocks share the one setting (`V.splitOn` / `V.setSplit` in `v4/core.js`). The marking page is unchanged.
