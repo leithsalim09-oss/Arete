@@ -190,6 +190,22 @@ price caps, road charging and rent controls, so those are not repeated. Who pays
 Facts to recheck: Scottish minimum unit price (65p), Boiler Upgrade Scheme grants, the tobacco sales ban (starts 1 January
 2027), the £2 bus fare cap (2027), Ofwat's replacement and the vets remedies.
 
+### Aggregate demand and supply (23 Dec 2026, 62 questions, 309 marks; B 33, A 18, A* 11)
+
+Spec 4.2.2.1 to 4.2.2.6. No national accounts construction, no accelerator calculations, and the multiplier only from the
+MPC. The February mock bank already has the saving ratio essay.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| National income and the circular flow (4.2.2.1) | Real from nominal (2), value added, injections, equilibrium from a table, direction of change, full employment income; money and real income pair. A*: value added with trade | 2022 P3 MCQ 23, 2023 P3 MCQ 05 |
+| Components of aggregate demand (4.2.2.3) | AD from data, what counts as G, shift or movement, wealth, investment (2), exchange rate, saving ratio, precautionary saving; investment pair and essay pair; house prices 9-marker. A*: weighted growth of AD | Nov 2021 P2 Q11 and Q12, 2023 P2 Q07 |
+| The multiplier and accelerator (4.2.2.3, 4.2.2.4) | Multiplier forwards (2) and backwards, why the MPC matters, rounds, accelerator; MPC pair; film studio 9-marker. A*: slower growth, tax cut or spending, a missed target, data centres context | 2019 P2 Q03, 2023 P3 MCQ 10, 2025 P3 MCQ 10, Nov 2021 P3 MCQ 19 |
+| Short-run aggregate supply (4.2.2.5) | Causes (list and figure), effects, productivity, taxes on costs or profits, slope; energy pair; labour costs 9-marker; energy shock context. A*: unit labour costs | 2023 P2 Q11, 2024 P2 Q03 and Q07 |
+| Long-run aggregate supply (4.2.2.6) | Causes, vertical curve, LRAS left figure, Keynesian AS (figure and words), banks, temporary shock; shrinking workforce 9-marker. A*: potential output from three rates, essay pair on the two curves | Nov 2021 P2 Q07, Nov 2021 P3 MCQ 12, 2022 P3 MCQ 12 |
+| Macroeconomic equilibrium and shocks (4.2.2.2) | Long-run adjustment, two shifts (figure and words), world slowdown, tax cut, positive supply shock. A*: rise in output with sloping SRAS, essay pair on shocks | Nov 2021 P3 MCQ 30, 2025 P3 MCQ 04, Nov 2020 P2 Q11 |
+
+Facts to recheck: Bank Rate and the MPC vote (17 December 2026), CPI inflation, the Ofgem price cap, ONS investment growth.
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
