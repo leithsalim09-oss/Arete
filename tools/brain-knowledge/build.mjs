@@ -112,6 +112,7 @@ const FILES = {
     [P + 'school-oct-2026.md', 'School Maths test October 2026', MATHS, 'Leith\'s school Year 2 test, October 2026.'],
     [P + 'school-nov-2026.md', 'School Maths test November 2026', MATHS, 'Leith\'s school Year 2 test, November 2026.'],
     ['docs/dec-assessment-2026.md', 'School Maths assessment 10 December 2026', MATHS, 'The 10 Dec 2026 school assessment: question shapes.'],
+    ['docs/maths-cards.md', 'Maths flashcards: formulas to memorise', MATHS, 'The 51 Maths formula decks (199 cards, 23 Dec 2026): what is carded, what the formulae booklet gives so is left out, and how to change a card.'],
   ],
   cs: [
     ['docs/cs-replication.md', 'Eduqas CS Component 1 replication guide', CS, 'Master guide for Component 1 (programming and system development). Read first.'],
@@ -129,6 +130,7 @@ const FILES = {
   econ: [
     ['docs/econ-replication.md', 'AQA Economics replication guide', ECON, 'Master guide: paper formats, command words, level grids, topic frequency, MCQ design. Read first.'],
     ['docs/econ-spec.md', 'AQA Economics specification mapped to Areté topics', ECON, 'Every 7136 spec point paraphrased, mapped to the Areté topic and the real questions that tested it, what is never required, AO weightings, and the spec points no paper has tested yet. Read second, before writing any Economics question.'],
+    ['docs/econ-cards.md', 'Economics flashcards: format and decks', ECON, 'The 19 Economics decks (354 cards, 23 Dec 2026): the card rule, card types, twin tags, essay plans, diagrams, pace (about 10 new a day, mock decks first) and how to change a card.'],
     ['docs/econ-mock-sample.md', 'Economics mock sample: the minimum standard', ECON, 'The approved revision 2 sample (micro context + macro essay pair): Leith set its level as the MINIMUM for every Economics question.'],
     ['docs/econ-examiner-reports.md', 'AQA Economics examiner reports: how to teach and mark', ECON, 'From 14 AQA examiner reports: habits that move answers up a level, Level 4 and 5 evaluation, misconceptions by topic, diagram rules, what each question type rewards. Read before teaching any topic.'],
     ...[['p1-2020-nov', 'November 2020 Paper 1'], ['p1-2022', 'June 2022 Paper 1'], ['p1-2023', 'June 2023 Paper 1'], ['p1-2024', 'June 2024 Paper 1'], ['p1-2025', 'June 2025 Paper 1'],

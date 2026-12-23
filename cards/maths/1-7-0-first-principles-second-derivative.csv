@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+f is convex when,f''(x) > 0,Basic,maths formula feb-mock
+f is concave when,f''(x) < 0,Basic,maths formula feb-mock
+A point of inflection is where,f''(x) changes sign,Basic,maths formula feb-mock
