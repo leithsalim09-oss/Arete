@@ -410,6 +410,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Elasticity | 2, 2, 2 | 9, 3, 5 | 2, 3, 3 |
 | Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
 | Macroeconomic objectives and policy | 2, 2, 2 | 3, 2, 2 | 4, 3, 5 |
+| Economic growth | 2, 2, 2 | 3, 2, 2 | 4, 3, 5 |
 <!-- ranks -->
 
 ## Review log
