@@ -415,6 +415,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Individual economic decision making | 2, 2, 2 | 5, 2, 2 | 2, 3, 5 |
 | Market structures | 2, 2, 2 | 5, 3, 4 | 2, 2, 3 |
 | Perfect competition and monopoly | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Income and wealth distribution | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 <!-- ranks -->
 
 ## Review log
