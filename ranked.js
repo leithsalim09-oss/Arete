@@ -273,6 +273,9 @@
     r.ai = surv; r.seg++; beginRun(r, 0); window.scrollTo(0, 0); A.render();
   };
 
+  // what the V4 Qualifying page (v4/quali.js) draws from
+  A.rkx = { G, elapsed, cutTime, rivalTimes, liveNow, liveState, canRetry, bestTry, marksNow, penSec, dnf };
+
   /* ---------- pole and knocked-out animations ---------- */
   let confRaf = null, confTimer = null;
   function confetti(cv) {

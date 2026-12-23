@@ -1,19 +1,21 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v214';
-const FILES = ['./', 'index.html', 'cg100.html', 'calculator.js', 'calculator.css', 'styles.css', 'manifest.webmanifest', 'icon-192-v3.png',
+const VERSION = 'arete-v215';
+const FILES = ['./', 'index.html', 'cg100.html', 'calculator.js', 'calculator.css', 'styles.css', 'sheet.css', 'manifest.webmanifest', 'icon-192-v3.png',
   'util.js', 'data.js', 'lessons.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'brain-knowledge.json', 'hub.js', 'roster.js', 'diagrams.js', 'question-math.js', 'exam-math.js', 'vendor/fonts/SourceSans3-400.ttf', 'vendor/fonts/SourceSans3-700.ttf', 'vendor/fonts/SourceSans3-italic-400.ttf', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'races.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'packs-maths-mock.js', 'packs-cs.js', 'app.js',
   'externality.svg', 'cards.css', 'bounty.css', 'bounty.js', 'gallery/bounty.webp',
+  'v4/v4.css', 'v4/circuit.js', 'v4/core.js', 'v4/today.js', 'v4/wheel.js', 'v4/home.js', 'v4/season.js', 'v4/pen.js', 'v4/cards.js', 'v4/mocks.js', 'v4/race.js', 'v4/quali.js', 'v4/drivers.js', 'v4/im-fell-double-pica.woff2',
+  'v4/img/circuit.webp?v=1', 'v4/img/desk.webp?v=1', 'v4/img/flashcards.webp?v=1', 'v4/img/flashcards-tile.webp?v=1', 'v4/img/books-all.webp?v=1', 'v4/img/brain.webp?v=1', 'v4/img/cover-maths.webp?v=1', 'v4/img/cover-cs.webp?v=1', 'v4/img/cover-econ.webp?v=1', 'v4/img/glow-maths.webp?v=1', 'v4/img/glow-cs.webp?v=1', 'v4/img/glow-econ.webp?v=1', 'v4/img/open-maths.webp?v=1', 'v4/img/open-cs.webp?v=1', 'v4/img/open-econ.webp?v=1', 'v4/img/mark-maths.webp?v=1', 'v4/img/mark-cs.webp?v=1', 'v4/img/mark-econ.webp?v=1',
   'vault/load.js',
   'vault/src/memory.js',
   'vault/workspace.js',
   'vault/style.css',
   'vault/neural.css',
-  'gallery/brain.webp?v=neural1', 'gallery/datebook.webp', 'gallery/flashcards.webp',
+  'gallery/brain.webp?v=neural1', 'gallery/datebook.webp', 'gallery/flashcards.webp?v=aces',
   'gallery/bricolage-grotesque.woff2',
   'gallery/dm-sans.woff2',
   'gallery/driver-night.webp',
   'gallery/home.css?v=115',
-  'gallery/home.js?v=116',
+  'gallery/home.js?v=117',
   'gallery/ibm-plex-mono.woff2',
   'gallery/instrument-serif.woff2',
   'gallery/instrument.woff2',
@@ -51,7 +53,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return; // fonts etc. go straight to the network
   // Versioned with the app. Avoid re-downloading the renderer and fonts on each visit.
-  if (['vendor/katex/', 'vault/', 'gallery/'].some(folder => url.href.startsWith(new URL(folder, self.registration.scope).href))) {
+  if (['vendor/katex/', 'vault/', 'gallery/', 'v4/img/'].some(folder => url.href.startsWith(new URL(folder, self.registration.scope).href))) {
     e.respondWith(caches.match(e.request, { cacheName: VERSION }).then(hit => hit || fetch(e.request)));
     return;
   }

@@ -13,11 +13,21 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192-v3.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="gallery/home.css?v=115">
-<link rel="stylesheet" href="bounty.css">
+<link rel="stylesheet" href="styles.css" data-look="old">
+<link rel="stylesheet" href="sheet.css">
+<link rel="stylesheet" href="gallery/home.css?v=115" data-look="old">
+<link rel="stylesheet" href="bounty.css" data-look="old">
 <link rel="stylesheet" href="calculator.css">
-<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="cards.css" data-look="old">
+<link rel="stylesheet" href="v4/v4.css" data-look="v4">
+<script>
+// the two looks never apply together (v4/core.js switches them). This picks the right one before anything is drawn.
+(function () {
+  var p = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
+  var v4 = /^(|home|season|cards|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days)$/.test(p);
+  document.querySelectorAll('link[data-look]').forEach(function (l) { l.media = (l.dataset.look === 'v4') === v4 ? 'all' : 'not all'; });
+})();
+</script>
 </head>
 <body>
 <div id="app"></div>
@@ -66,9 +76,21 @@
 <script src="packs-maths-mock.js"></script>
 <script src="packs-cs.js"></script>
 <script src="vault/load.js"></script>
-<script src="gallery/home.js?v=116"></script>
+<script src="gallery/home.js?v=117"></script>
 <script src="bounty.js"></script>
 <script src="calculator.js"></script>
+<script src="v4/circuit.js"></script>
+<script src="v4/core.js"></script>
+<script src="v4/today.js"></script>
+<script src="v4/wheel.js"></script>
+<script src="v4/home.js"></script>
+<script src="v4/season.js"></script>
+<script src="v4/pen.js"></script>
+<script src="v4/cards.js"></script>
+<script src="v4/mocks.js"></script>
+<script src="v4/race.js"></script>
+<script src="v4/quali.js"></script>
+<script src="v4/drivers.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

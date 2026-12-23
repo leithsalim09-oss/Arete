@@ -6,6 +6,7 @@ You answer questions, your rating moves (a chess-style rating that also tracks h
 
 ## What is in this version
 
+- **The look (V4)**: Home is a wall of photo tiles; Season, Cards, Mocks, Race sim, Qualifying, Topics, Drivers and Every today are full pages with today's work in the top row. How it is built and which older pages are still there: `docs/v4.md`
 - **Home**: overall rating, rank, projected grade, subject ratings, focus time, next best move
 - **Sessions**: pure focus time. Book a ticket, start the clock, and a car runs laps with purple, green and yellow sector colours. Pit stop pauses it. Sessions never change your rating
 - **Qualifying**: Ranked weekends only, started only from the Start buttons on Home, in Today's Qualifying. Three knockout segments (Q1, Q2, Q3) on one topic against 21 simulated rivals and your ghost. Your topic rating moves. Normal laps were removed in December 2026; Topic papers are the exam-like practice. Card sprints are on the Cards page

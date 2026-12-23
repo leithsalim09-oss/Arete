@@ -1,6 +1,6 @@
 # The maths exam sheet
 
-Maths papers, drills, mocks and single maths questions (Qualifying, Ranked, the mark scheme page) are drawn as a page of an Edexcel 9MA0 question paper. The goal is a 1:1 look with the real booklet (`resources/maths` papers in the project files). Code: `exam-math.js` (the type), `papers.js` (`mathsQuestion`, `mathsSheet`, `examCover`), `styles.css` (`.ed-*`).
+Maths papers, drills, mocks and single maths questions (Qualifying, Ranked, the mark scheme page) are drawn as a page of an Edexcel 9MA0 question paper. The goal is a 1:1 look with the real booklet (`resources/maths` papers in the project files). Code: `exam-math.js` (the type), `papers.js` (`mathsQuestion`, `mathsSheet`, `examCover`), `sheet.css` (`.ed-*`, loaded on every page).
 
 ## Rules taken from the real papers
 

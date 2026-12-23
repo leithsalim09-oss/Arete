@@ -46,7 +46,7 @@
 
   // Keep the question currently at the top in view as the paper changes width.
   function resizePaper(open) {
-    const anchor = Array.from(document.querySelectorAll('.ppr-q')).find(
+    const anchor = Array.from(document.querySelectorAll('.ppr-q, [data-leaf]')).find(
       (q) => q.getBoundingClientRect().bottom > 80,
     );
     const before = anchor?.getBoundingClientRect().top;
