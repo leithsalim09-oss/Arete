@@ -863,6 +863,785 @@ window.ARETE_STRETCH = {
      "why": "No substitution is given and nothing says the two curves meet twice. The last part needs the picture: a different curve sets each end of the range."
     }
    ]
+  },
+  {
+   "key": "differentiation",
+   "name": "Differentiation",
+   "onMock": true,
+   "questions": [
+    {
+     "id": "st-3c2c0252c4",
+     "topics": [
+      "1.7.0",
+      "1.6.1",
+      "1.8.0"
+     ],
+     "title": "First principles without a formula",
+     "rank": "S",
+     "marks": 12,
+     "q": "The function f is defined for all real x, is never zero, and satisfies\nf(x + h) = f(x) f(h) for all real x and h\nGiven also that (f(h) - 1)/h -> 3 as h -> 0",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that f(0) = 1",
+       "scheme": [
+        [
+         "M1",
+         "puts h = 0: f(x) = f(x) f(0)"
+        ],
+        [
+         "A1*",
+         "f(x) is not zero, so dividing by f(x) gives f(0) = 1"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Use differentiation from first principles to show that f'(x) = 3f(x)",
+       "scheme": [
+        [
+         "M1",
+         "(f(x + h) - f(x))/h = (f(x) f(h) - f(x))/h"
+        ],
+        [
+         "A1",
+         "= f(x) x (f(h) - 1)/h"
+        ],
+        [
+         "A1*",
+         "as h -> 0 this tends to f(x) x 3, so f'(x) = 3f(x), cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "By differentiating f(x) e^(-3x), prove that f(x) = e^(3x)",
+       "scheme": [
+        [
+         "M1",
+         "d/dx (f(x) e^(-3x)) = f'(x) e^(-3x) - 3f(x) e^(-3x)"
+        ],
+        [
+         "A1",
+         "= 3f(x) e^(-3x) - 3f(x) e^(-3x) = 0, so f(x) e^(-3x) is a constant"
+        ],
+        [
+         "A1*",
+         "at x = 0 the constant is f(0) = 1, so f(x) = e^(3x), cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The function g is defined for all real x and satisfies\ng(x + h) = g(x) + g(h) + 4xh for all real x and h\nGiven that g(h)/h -> 5 as h -> 0, find g(x).",
+       "scheme": [
+        [
+         "M1",
+         "(g(x + h) - g(x))/h = (g(h) + 4xh)/h = g(h)/h + 4x"
+        ],
+        [
+         "A1",
+         "as h -> 0, g'(x) = 5 + 4x"
+        ],
+        [
+         "M1",
+         "g(x) = 5x + 2x^2 + c, and x = h = 0 gives g(0) = 2g(0), so g(0) = 0"
+        ],
+        [
+         "A1",
+         "g(x) = 2x^2 + 5x"
+        ]
+       ]
+      }
+     ],
+     "why": "There is no expression to expand. The limit has to be taken using only the rule the function obeys."
+    },
+    {
+     "id": "st-5536486c89",
+     "topics": [
+      "1.7.4",
+      "1.3.0",
+      "1.3.1"
+     ],
+     "title": "A tilted oval between two circles",
+     "rank": "S",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation x^2 + xy + y^2 = 12",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that dy/dx = -(2x + y)/(x + 2y)",
+       "scheme": [
+        [
+         "M1",
+         "2x + (y + x dy/dx) + 2y dy/dx = 0"
+        ],
+        [
+         "A1*",
+         "(x + 2y) dy/dx = -(2x + y), so dy/dx = -(2x + y)/(x + 2y), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the greatest value of y on C.",
+       "scheme": [
+        [
+         "M1",
+         "dy/dx = 0 gives y = -2x"
+        ],
+        [
+         "dM1",
+         "x^2 - 2x^2 + 4x^2 = 12, so x^2 = 4"
+        ],
+        [
+         "A1",
+         "y = 4, at (-2, 4)"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The normal to C at the point P passes through the origin O. Find the coordinates of all the possible positions of P.",
+       "scheme": [
+        [
+         "M1",
+         "the normal at (x, y) has gradient y/x, so dy/dx = -x/y"
+        ],
+        [
+         "A1",
+         "y(2x + y) = x(x + 2y), so y^2 = x^2"
+        ],
+        [
+         "M1",
+         "y = x gives 3x^2 = 12, and y = -x gives x^2 = 12"
+        ],
+        [
+         "A1",
+         "(2, 2) and (-2, -2)"
+        ],
+        [
+         "A1",
+         "(2 sqrt(3), -2 sqrt(3)) and (-2 sqrt(3), 2 sqrt(3))"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The tangents to C at these points form a rectangle. Find its exact area.",
+       "scheme": [
+        [
+         "M1",
+         "OP is perpendicular to each tangent, so the sides are twice the distances OP: 2 x 2 sqrt(2) and 2 x 2 sqrt(6)"
+        ],
+        [
+         "A1",
+         "4 sqrt(2) x 4 sqrt(6) = 32 sqrt(3)"
+        ]
+       ]
+      },
+      {
+       "label": "e",
+       "q": "Deduce the greatest possible value and the least possible value of x^2 + y^2 for points on C.",
+       "scheme": [
+        [
+         "M1",
+         "where OP is greatest or least, a circle with centre O touches C, so the normal to C passes through O"
+        ],
+        [
+         "A1",
+         "greatest 24, least 8"
+        ]
+       ]
+      }
+     ],
+     "why": "The condition \"normal passes through O\" has to be turned into algebra, then used again to bound a second expression."
+    },
+    {
+     "id": "st-8024db560b",
+     "topics": [
+      "1.7.4",
+      "1.5.5",
+      "1.4.4",
+      "1.3.2"
+     ],
+     "title": "A spiral with a constant angle",
+     "rank": "S",
+     "marks": 10,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has parametric equations\nx = e^t cos t, y = e^t sin t, t ∈ ℝ\nThe point P on C has parameter t, and O is the origin.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that dy/dx = tan(t + pi/4)",
+       "scheme": [
+        [
+         "M1",
+         "dx/dt = e^t cos t - e^t sin t and dy/dt = e^t sin t + e^t cos t"
+        ],
+        [
+         "A1",
+         "dy/dx = (sin t + cos t)/(cos t - sin t)"
+        ],
+        [
+         "M1",
+         "divides top and bottom by cos t: (tan t + 1)/(1 - tan t)"
+        ],
+        [
+         "A1*",
+         "= (tan t + tan(pi/4))/(1 - tan t tan(pi/4)) = tan(t + pi/4), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Hence show that the acute angle between OP and the tangent to C at P is the same for every point P on C, and state this angle.",
+       "scheme": [
+        [
+         "M1",
+         "the gradient of OP is e^t sin t/(e^t cos t) = tan t, so OP is at angle t to the x-axis"
+        ],
+        [
+         "A1",
+         "the tangent is at angle t + pi/4 to the x-axis, so the angle between them is always pi/4"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The points on C with t < 0 at which the tangent is parallel to the x-axis are, in order of decreasing t, P_1, P_2, P_3, ...\nFind the exact value of OP_1 + OP_2 + OP_3 + ...",
+       "scheme": [
+        [
+         "M1",
+         "tan(t + pi/4) = 0 with t < 0 gives t = -pi/4, -5pi/4, -9pi/4, ..."
+        ],
+        [
+         "B1",
+         "OP = sqrt(e^(2t) cos^2 t + e^(2t) sin^2 t) = e^t"
+        ],
+        [
+         "A1",
+         "the distances are e^(-pi/4), e^(-5pi/4), ..., a geometric series with first term e^(-pi/4) and common ratio e^(-pi)"
+        ],
+        [
+         "A1",
+         "sum to infinity = e^(-pi/4)/(1 - e^(-pi)) oe"
+        ]
+       ]
+      }
+     ],
+     "why": "An angle property proved from a derivative, then a geometric series made of distances along the spiral."
+    },
+    {
+     "id": "st-00f2aa3ed6",
+     "topics": [
+      "1.7.3",
+      "1.7.2",
+      "1.5.0",
+      "1.5.4"
+     ],
+     "title": "The fastest moment of an opening angle",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nIn triangle ABC, AB = 5 cm and AC = 8 cm.\nAngle BAC is theta radians, 0 < theta < pi, and theta increases at a constant rate of 0.1 radians per second.\nThe length of BC is x cm.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find the exact rate at which x is increasing at the instant when theta = pi/3",
+       "scheme": [
+        [
+         "M1",
+         "x^2 = 89 - 80 cos theta, so 2x dx/dtheta = 80 sin theta"
+        ],
+        [
+         "A1",
+         "x = 7 when theta = pi/3"
+        ],
+        [
+         "M1",
+         "dx/dt = (40 sin theta/x) x 0.1"
+        ],
+        [
+         "A1",
+         "(2 sqrt(3))/7 cm per second oe"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that dx/dtheta is greatest when 40 cos^2 theta - 89 cos theta + 40 = 0",
+       "scheme": [
+        [
+         "M1",
+         "(dx/dtheta)^2 = 1600 sin^2 theta/(89 - 80 cos theta), which is greatest when dx/dtheta is greatest since dx/dtheta > 0"
+        ],
+        [
+         "M1",
+         "quotient rule, top equal to zero: 2 sin theta cos theta (89 - 80 cos theta) - 80 sin^3 theta = 0"
+        ],
+        [
+         "A1",
+         "sin theta is not 0, so 178 cos theta - 160 cos^2 theta = 80(1 - cos^2 theta)"
+        ],
+        [
+         "A1*",
+         "80 cos^2 theta - 178 cos theta + 80 = 0, so 40 cos^2 theta - 89 cos theta + 40 = 0, cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Hence find the greatest rate at which x increases, and show that triangle ABC is right-angled at that instant.",
+       "scheme": [
+        [
+         "M1",
+         "(8 cos theta - 5)(5 cos theta - 8) = 0"
+        ],
+        [
+         "A1",
+         "cos theta = 5/8, rejecting 8/5 as it is more than 1"
+        ],
+        [
+         "M1",
+         "x^2 = 89 - 50 = 39 and sin theta = sqrt(39)/8, so dx/dt = 0.1 x 40 x (sqrt(39)/8)/sqrt(39)"
+        ],
+        [
+         "A1",
+         "0.5 cm per second"
+        ],
+        [
+         "A1",
+         "AB^2 + BC^2 = 25 + 39 = 64 = AC^2, so angle ABC is a right angle"
+        ]
+       ]
+      }
+     ],
+     "why": "The rate itself has to be maximised, so a connected-rates answer becomes the thing you differentiate."
+    },
+    {
+     "id": "st-6719f9667e",
+     "topics": [
+      "1.7.2",
+      "1.7.3",
+      "1.5.3",
+      "1.2.10"
+     ],
+     "title": "Round the corner",
+     "rank": "S",
+     "marks": 13,
+     "q": "Two corridors meet at a right angle. One corridor is 8 m wide and the other is 1 m wide.\nA thin straight pole is held horizontally. It touches the inside corner, and its ends touch the outer walls of the two corridors.\nThe pole makes an angle theta with the walls of the 1 m corridor, 0 < theta < pi/2",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Given that the length of the pole in this position is L m, show that L = 1/sin theta + 8/cos theta",
+       "scheme": [
+        [
+         "M1",
+         "the part of the pole in the 1 m corridor spans its full width, so its length is 1/sin theta"
+        ],
+        [
+         "A1*",
+         "the part in the 8 m corridor spans its full width, so its length is 8/cos theta, and L = 1/sin theta + 8/cos theta, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find, in the form a sqrt(b), the least value of L as theta varies. Justify that it is a minimum.",
+       "scheme": [
+        [
+         "M1",
+         "dL/dtheta = -cosec theta cot theta + 8 sec theta tan theta"
+        ],
+        [
+         "A1",
+         "= -cos theta/sin^2 theta + 8 sin theta/cos^2 theta"
+        ],
+        [
+         "M1",
+         "8 sin^3 theta = cos^3 theta, so tan theta = 1/2"
+        ],
+        [
+         "M1",
+         "sin theta = 1/sqrt(5) and cos theta = 2/sqrt(5), so L = sqrt(5) + 4 sqrt(5)"
+        ],
+        [
+         "A1",
+         "5 sqrt(5)"
+        ],
+        [
+         "B1",
+         "dL/dtheta < 0 when tan theta < 1/2 and dL/dtheta > 0 when tan theta > 1/2, so it is a minimum"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "A pole of length 11 m is carried horizontally along one corridor. Determine whether it can be taken round the corner into the other corridor.",
+       "scheme": [
+        [
+         "M1",
+         "to get round, there must be room for the pole at every angle theta, so its length must be no more than the least value of L"
+        ],
+        [
+         "A1",
+         "5 sqrt(5) = 11.18... > 11, so it can"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Suppose instead that the corridors are a^3 metres wide and b^3 metres wide, where a and b are positive constants. Show that the longest pole that can be carried round the corner has length (a^2 + b^2)^(3/2) metres.",
+       "scheme": [
+        [
+         "M1",
+         "L = a^3/sin theta + b^3/cos theta has its minimum where b^3 sin^3 theta = a^3 cos^3 theta, so tan theta = a/b"
+        ],
+        [
+         "A1",
+         "sin theta = a/sqrt(a^2 + b^2) and cos theta = b/sqrt(a^2 + b^2)"
+        ],
+        [
+         "A1*",
+         "L = (a^2 + b^2) sqrt(a^2 + b^2) = (a^2 + b^2)^(3/2), cso"
+        ]
+       ]
+      }
+     ],
+     "why": "A minimum answers a question about a maximum, and then the whole thing is repeated with letters."
+    },
+    {
+     "id": "st-9a935101c4",
+     "topics": [
+      "1.7.2",
+      "1.2.5",
+      "1.2.6",
+      "1.2.4"
+     ],
+     "title": "How many normals?",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = x^2\nThe normal to C at the point (t, t^2) passes through the point A(a, b).",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that 2t^3 + (1 - 2b)t - a = 0",
+       "scheme": [
+        [
+         "M1",
+         "the gradient of the normal is -1/(2t), so b - t^2 = -(a - t)/(2t)"
+        ],
+        [
+         "A1*",
+         "2bt - 2t^3 = -a + t, so 2t^3 + (1 - 2b)t - a = 0, which also holds for the normal x = 0 at t = 0, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Given that A is the point (4, 7/2), find the coordinates of every point on C whose normal passes through A.",
+       "scheme": [
+        [
+         "M1",
+         "2t^3 - 6t - 4 = 0, so t^3 - 3t - 2 = 0"
+        ],
+        [
+         "M1",
+         "t = 2 is a root: (t - 2)(t^2 + 2t + 1) = 0"
+        ],
+        [
+         "A1",
+         "(2, 4) and (-1, 1) only, since t = -1 is a repeated root"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Prove that exactly three normals to C pass through A(a, b) if and only if b > 1/2 and 27a^2 < 2(2b - 1)^3",
+       "scheme": [
+        [
+         "M1",
+         "let g(t) = 2t^3 + (1 - 2b)t - a, so g'(t) = 6t^2 - (2b - 1)"
+        ],
+        [
+         "A1",
+         "if b <= 1/2 then g'(t) >= 0, so g is increasing and has only one root"
+        ],
+        [
+         "A1",
+         "if b > 1/2, g has turning points at t = s and t = -s, where s^2 = (2b - 1)/6"
+        ],
+        [
+         "M1",
+         "g(s) = 2s^3 - 6s^3 - a = -4s^3 - a, and g(-s) = 4s^3 - a"
+        ],
+        [
+         "M1",
+         "there are three distinct roots exactly when the turning points are on opposite sides of the t-axis: -4s^3 < a < 4s^3, so a^2 < 16s^6"
+        ],
+        [
+         "A1*",
+         "16s^6 = 16(2b - 1)^3/216 = 2(2b - 1)^3/27, so 27a^2 < 2(2b - 1)^3, cso"
+        ]
+       ]
+      }
+     ],
+     "why": "Counting normals becomes counting the roots of a cubic with two letters in it."
+    },
+    {
+     "id": "st-227e5f88e4",
+     "topics": [
+      "1.7.3",
+      "1.7.2",
+      "1.6.3",
+      "1.1.0",
+      "1.2.6"
+     ],
+     "title": "Which is bigger?",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = (ln x)/x, x > 0",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find f'(x), and hence show that f(x) <= 1/e for all x > 0",
+       "scheme": [
+        [
+         "M1",
+         "f'(x) = (x(1/x) - ln x)/x^2"
+        ],
+        [
+         "A1",
+         "f'(x) = (1 - ln x)/x^2"
+        ],
+        [
+         "A1*",
+         "f is increasing for 0 < x < e and decreasing for x > e, so the greatest value of f is f(e) = 1/e, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Without using a calculator to evaluate either number, determine which of e^pi and pi^e is greater.",
+       "scheme": [
+        [
+         "M1",
+         "pi is not e, so f(pi) < f(e): (ln pi)/pi < 1/e"
+        ],
+        [
+         "A1",
+         "e ln pi < pi, so ln(pi^e) < ln(e^pi) and e^pi is greater"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the set of values of the constant k for which the equation ln x = kx has exactly two real roots.",
+       "scheme": [
+        [
+         "M1",
+         "the roots are where y = f(x) meets the line y = k"
+        ],
+        [
+         "A1",
+         "f(x) -> 0 from above as x -> ∞, and f(x) -> -∞ as x -> 0"
+        ],
+        [
+         "A1",
+         "0 < k < 1/e"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Prove that a = 2, b = 4 is the only solution of a^b = b^a in which a and b are positive integers with a < b.",
+       "scheme": [
+        [
+         "M1",
+         "taking logs, b ln a = a ln b, so f(a) = f(b)"
+        ],
+        [
+         "A1",
+         "f increases up to x = e and then decreases, so a < e < b and a = 1 or a = 2"
+        ],
+        [
+         "A1",
+         "a = 1 gives f(b) = 0, so b = 1, which is not greater than a"
+        ],
+        [
+         "A1",
+         "a = 2: f is decreasing for x > e, so f(b) = f(2) for at most one b > e, and 2^4 = 4^2 shows that it is b = 4"
+        ]
+       ]
+      }
+     ],
+     "why": "One graph has to answer a comparison, a root count and a proof about integers."
+    },
+    {
+     "id": "st-cfc8333f27",
+     "topics": [
+      "1.7.3",
+      "1.5.3",
+      "1.5.5"
+     ],
+     "title": "An inverse sine that turns back",
+     "rank": "S",
+     "marks": 10,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe function f is defined by\nf(x) = arcsin(2x sqrt(1 - x^2)), 0 < x < 1",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Given that y = arcsin u, show that dy/du = 1/sqrt(1 - u^2) for -1 < u < 1",
+       "scheme": [
+        [
+         "M1",
+         "u = sin y, so du/dy = cos y"
+        ],
+        [
+         "A1*",
+         "cos y = sqrt(1 - sin^2 y), positive since -pi/2 < y < pi/2, so dy/du = 1/sqrt(1 - u^2), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that, when x is not 1/sqrt(2), f'(x) is either 2/sqrt(1 - x^2) or -2/sqrt(1 - x^2), stating the values of x for which each is true.",
+       "scheme": [
+        [
+         "M1",
+         "with u = 2x sqrt(1 - x^2), du/dx = 2 sqrt(1 - x^2) - 2x^2/sqrt(1 - x^2)"
+        ],
+        [
+         "A1",
+         "du/dx = 2(1 - 2x^2)/sqrt(1 - x^2)"
+        ],
+        [
+         "M1",
+         "1 - u^2 = 1 - 4x^2 + 4x^4 = (1 - 2x^2)^2"
+        ],
+        [
+         "A1",
+         "sqrt(1 - u^2) = |1 - 2x^2|, not simply 1 - 2x^2"
+        ],
+        [
+         "A1",
+         "f'(x) = 2/sqrt(1 - x^2) for 0 < x < 1/sqrt(2), and f'(x) = -2/sqrt(1 - x^2) for 1/sqrt(2) < x < 1"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Hence, or otherwise, solve the equation f(x) = pi/3",
+       "scheme": [
+        [
+         "M1",
+         "with x = sin theta, 0 < theta < pi/2, f(x) = arcsin(sin 2theta), which is 2theta up to theta = pi/4 and pi - 2theta after that"
+        ],
+        [
+         "A1",
+         "2theta = pi/3 gives x = 1/2"
+        ],
+        [
+         "A1",
+         "pi - 2theta = pi/3 gives theta = pi/3, so x = sqrt(3)/2"
+        ]
+       ]
+      }
+     ],
+     "why": "The square root of a square hides a modulus. Missing it loses half the function and one of the two answers."
+    },
+    {
+     "id": "st-fd2fe0fc3f",
+     "topics": [
+      "1.7.0",
+      "1.7.2",
+      "1.7.3",
+      "1.2.2"
+     ],
+     "title": "Every curve in the family",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nFor each positive constant k, the curve C_k has equation\ny = x^2 e^(-kx), x > 0",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that, as k varies, the maximum points of the curves C_k all lie on the curve with equation y = x^2/e^2",
+       "scheme": [
+        [
+         "M1",
+         "dy/dx = 2x e^(-kx) - kx^2 e^(-kx) = x e^(-kx) (2 - kx)"
+        ],
+        [
+         "A1",
+         "dy/dx changes from positive to negative at x = 2/k, so the maximum point has kx = 2"
+        ],
+        [
+         "A1*",
+         "there y = x^2 e^(-2) = x^2/e^2, whatever the value of k, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that each curve C_k has exactly two points of inflection, and find, in terms of k, their x-coordinates.",
+       "scheme": [
+        [
+         "M1",
+         "d^2y/dx^2 = e^(-kx) (2 - 2kx) - k e^(-kx) (2x - kx^2)"
+        ],
+        [
+         "A1",
+         "= e^(-kx) (k^2 x^2 - 4kx + 2)"
+        ],
+        [
+         "M1",
+         "kx = (4 +/- sqrt(8))/2"
+        ],
+        [
+         "A1",
+         "x = (2 + sqrt(2))/k and x = (2 - sqrt(2))/k"
+        ],
+        [
+         "A1",
+         "the quadratic has two distinct positive roots, so d^2y/dx^2 changes sign at each and both are points of inflection"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the equations of the two curves on which the points of inflection lie as k varies.",
+       "scheme": [
+        [
+         "M1",
+         "replaces kx in e^(-kx) by 2 + sqrt(2) or 2 - sqrt(2)"
+        ],
+        [
+         "A1",
+         "y = e^{-2-sqrt(2)} x^2 and y = e^{-2+sqrt(2)} x^2"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "For one value of k, the curve C_k is concave on an interval of length 1 and nowhere else. Find the exact area of the triangle whose vertices are the origin and the feet of the perpendiculars from the maximum point to the axes.",
+       "scheme": [
+        [
+         "M1",
+         "concave between the points of inflection: (2 sqrt(2))/k = 1, so k = 2 sqrt(2)"
+        ],
+        [
+         "A1",
+         "the maximum point is (1/sqrt(2), 1/(2e^2))"
+        ],
+        [
+         "A1",
+         "area = (1/2) x (1/sqrt(2)) x 1/(2e^2) = sqrt(2)/(8e^2) oe"
+        ]
+       ]
+      }
+     ],
+     "why": "The constant is never given. The trick is to eliminate k by treating kx as one number."
+    }
+   ]
   }
  ]
 };

@@ -3,7 +3,7 @@
 Each topic module calls S(...) once per question. The mark scheme is the first solve, worked by hand. `check` is the second:
 it gets the same answers a different way (numerical integration, root finding, brute force) and compares them, so a slip in
 the scheme stops the build. See docs/maths-stretch.md."""
-import hashlib, re
+import hashlib, math, re
 import mpmath as mp
 
 mp.mp.dps = 30
@@ -14,7 +14,10 @@ CODES = {'M1', 'dM1', 'ddM1', 'A1', 'A1*', 'A1ft', 'B1', 'B1ft', '-'}
 def plain(s):
     """Shorthand used in the topic modules -> the spelling A.mathHtml draws (docs/question-format.md)."""
     s = re.sub(r'\bint (?=\S)', '∫ ', s)
-    s = s.replace('-> infinity', '-> ∞').replace(' in R\n', ' ∈ ℝ\n')
+    s = re.sub(r'-> (-?)infinity', r'-> \1∞', s)
+    s = re.sub(r' in R(?=\n|,|$)', ' ∈ ℝ', s)
+    # x^3/8 is drawn as the power 3/8: it has to be written (1/8)x^3 or x^(3/8)
+    for p, q in re.findall(r'\^(\d+)/(\d+)', s): assert int(p) >= int(q) or math.gcd(int(p), int(q)) > 1, s
     s = re.sub(r'(?<![\w)^])(\d+)sqrt\((\w+)\)/(\d+)', r'(\1 sqrt(\2))/\3', s)
     return re.sub(r'(\d)sqrt\(', r'\1 sqrt(', s)
 
