@@ -387,7 +387,7 @@
   // Puts every card back to new and clears all review history. The cards, decks and images stay.
   F.resetAll = () => {
     const cards = F.all();
-    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now() }); delete c._was; });
+    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() }); delete c._was; });
     A.state.revlog = [];
     A.ui.review = null; // its undo history could bring old progress back
     return cards.length;
@@ -431,12 +431,12 @@
     const p = F.prefs();
     if (s.cram) {
       // Redo: the schedule is left alone, but a card you miss comes back later in this redo and is due tomorrow
-      if (g === 0) { s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) c.due = F.dayAdd(now, 1); }
+      if (g === 0) { s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) { c.due = F.dayAdd(now, 1); c.sched = now; } }
       c.mod = now;
     } else {
       const ch = F.next(c, g, now, true);
       Object.assign(c, ch);
-      c.reps = (c.reps || 0) + 1; c.mod = now;
+      c.reps = (c.reps || 0) + 1; c.mod = now; c.sched = now;
       if (q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
     }
     A.state.revlog = A.state.revlog || [];
@@ -470,7 +470,7 @@
     const s = A.ui.review;
     if (!s || !s.undo.length) { A.toast('Nothing to undo'); return; }
     const u = s.undo.pop(), i = A.state.cards.findIndex((x) => x.id === u.card.id);
-    u.card.mod = Date.now(); // newer than the answer it undoes, so a sync merge keeps the undone card
+    u.card.mod = u.card.sched = Date.now(); // newer than the answer it undoes, so a sync merge keeps the undone card
     if (i >= 0) A.state.cards[i] = u.card;
     A.state.revlog = (A.state.revlog || []).filter((r) => r.id !== u.log);
     s.sinceNew = u.sinceNew; s.list = u.list; s.n = Math.max(0, s.n - 1);
@@ -577,9 +577,12 @@
 
 /* Merging cards from two copies of the save (this device and the cloud), card by card, so studying on the phone and
    the laptop before they sync loses nothing. The newest change to each card wins (cards carry "mod"), deleted cards
-   stay deleted (cardDel), review history and images are joined. */
+   stay deleted (cardDel), review history and images are joined. A card's progress (its schedule) is merged on its own:
+   it comes from the copy that was last studied ("sched", else more reviews), so Claude resending a card's wording on
+   one device never undoes a review made on another. */
 (function () {
   const A = window.A;
+  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched'];
   A.mergeCards = (a, b) => {
     a = a || {}; b = b || {};
     const del = Object.assign({}, a.cardDel || {}), bd = b.cardDel || {};
@@ -592,7 +595,14 @@
       if ((c.created || 0) < resetAt) return;
       if (del[c.id] && del[c.id] >= stamp(c)) return;
       const o = by[c.id];
-      if (!o || stamp(c) > stamp(o) || (stamp(c) === stamp(o) && (c.reps || 0) > (o.reps || 0))) by[c.id] = c;
+      if (!o) { by[c.id] = c; return; }
+      const content = stamp(c) > stamp(o) || (stamp(c) === stamp(o) && (c.reps || 0) > (o.reps || 0)) ? c : o;
+      const sc = (x) => [x.sched || 0, x.reps || 0, stamp(x)], a1 = sc(c), b1 = sc(o);
+      const progress = a1[0] !== b1[0] ? (a1[0] > b1[0] ? c : o) : a1[1] !== b1[1] ? (a1[1] > b1[1] ? c : o) : content;
+      if (progress === content) { by[c.id] = content; return; }
+      const m = Object.assign({}, content);
+      SCHED.forEach((k) => { if (progress[k] === undefined) delete m[k]; else m[k] = progress[k]; });
+      by[c.id] = m;
     });
     // the same card added on two devices (e.g. both pulled the same Claude inbox row) has two ids: keep the studied one
     const key = (c) => [c.deck, c.type, c.cloze || '', String(c.front || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase()].join('|'), byKey = {};

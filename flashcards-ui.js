@@ -68,7 +68,7 @@
 
   /* ---------- actions on the Cards page ---------- */
   A.acts.fcStudy = (el) => F.start(el.dataset.deck || '', false);
-  A.acts.fcSuspend = (el) => { const c = F.all().find((x) => x.id === el.dataset.id); if (!c) return; if (c.queue === 'suspended') { c.queue = c._was || (c.reps ? 'review' : 'new'); } else { c._was = c.queue; c.queue = 'suspended'; } c.mod = Date.now(); A.save(); A.render(); };
+  A.acts.fcSuspend = (el) => { const c = F.all().find((x) => x.id === el.dataset.id); if (!c) return; if (c.queue === 'suspended') { c.queue = c._was || (c.reps ? 'review' : 'new'); } else { c._was = c.queue; c.queue = 'suspended'; } c.mod = c.sched = Date.now(); A.save(); A.render(); };
   A.acts.fcDel = (el) => { if (!confirm('Delete this card and its progress?')) return; F.remove((c) => c.id === el.dataset.id); A.save(); if (/^#\/cards\/edit/.test(location.hash)) location.hash = '#/cards'; else A.render(); };
   A.acts.delCard = A.acts.fcDel;
   A.acts.fcDelDeck = (el) => {
@@ -206,7 +206,7 @@
   A.acts.fcForget = (el) => {
     const c = F.all().find((x) => x.id === el.dataset.id);
     if (!c || !confirm('Reset this card to new? Its review history stays, its interval is lost.')) return;
-    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now() });
+    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() });
     A.save(); A.render(); A.toast('Card reset to new');
   };
 

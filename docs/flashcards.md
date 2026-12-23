@@ -72,6 +72,19 @@ Every card carries `mod` (last change). Deleted card ids are kept in `cardDel` f
 this device have both changed, cards are merged card by card (`A.mergeCards`: newest change wins, deleted stays
 deleted, review history and images are joined) whichever copy you keep for everything else.
 Every edit, suspend, reset, undo and delete changes `mod` or writes a `cardDel` entry, so none of them is lost or brought back by a merge. The same card added on two devices (same deck, type and front) is kept once, the studied copy winning. A conflict while a study session is open waits until the session ends instead of asking mid-session.
+A card's progress is merged on its own (since 23 Dec 2026). Every answer, undo, suspend and reset also writes `sched`
+(when the schedule last changed). In a merge the wording, deck and tags come from the newest `mod`, but `queue, ivl,
+ease, step, due, reps, lapses, _was, sched` come from the copy with the newest `sched` (older cards without it: more
+`reps`). So Claude resending or rewording a card on one device never undoes a review made on another before they synced.
+
+### When progress is saved
+
+- Every answer is saved on the device at once (localStorage, or IndexedDB once the save outgrows it, PR 205). A failed
+  IndexedDB write is tried again rather than dropped, and an app update waits for the write to finish before it reloads.
+- The open study session (place in the deck, undo history) is kept in localStorage `arete-card-session` after every
+  answer and flip, so a reload, the app closing or an update carries on. It is per device and per day (4am rollover).
+- The cloud copy is uploaded 2 seconds after a change, and straight away when you leave the app (switch away, lock the
+  screen, close the tab), so the next device has it.
 
 ### The December 2026 reset
 
@@ -163,7 +176,7 @@ The connector (`supabase/functions/arete-mcp`) has an `add_cards` tool. Claude s
 
 ## Stored data (inside the synced app state)
 
-- `cards[]`: `{ id, nid, deck, mod, type: basic|reverse|cloze|scheme, cloze, front, back, points[], tags[], html, diagram, diagramSide, subjectId, topicId, queue: new|learn|relearn|review|suspended, due (ms; reviews are due from 4am that day), ivl (days), ease (2.5 = 250%), step, reps, lapses, pos, created }`
+- `cards[]`: `{ id, nid, deck, mod, sched, type: basic|reverse|cloze|scheme, cloze, front, back, points[], tags[], html, diagram, diagramSide, subjectId, topicId, queue: new|learn|relearn|review|suspended, due (ms; reviews are due from 4am that day), ivl (days), ease (2.5 = 250%), step, reps, lapses, pos, created }`
 - `revlog[]`: one entry per answer `{ c: card id, t, g: 0-3, q: queue before, ivl, last, ms }`, kept for 60 days (at most 4000).
 - `media{}`: image file name (lower case) to a data URL.
 - `cardPrefs`: deck options, or null for Anki's defaults.
