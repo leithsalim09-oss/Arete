@@ -4,9 +4,10 @@ How the questions are made and checked: docs/econ-bank.md."""
 import re, json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx, ranks
+import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx, t_pd, ranks
 
-MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx]
+MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx,
+           t_pd]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-econ.js')
 
@@ -22,7 +23,7 @@ def main():
     B = Bank()
     for m in MODULES: m.register(B)
     B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
-    ranks.apply(B.items)   # every question's rating and sub-topic, judged one by one (ranks.py)
+    ranks.apply(B.items, B.rated)   # every question's rating and sub-topic, judged one by one (ranks.py)
     for it in B.items:   # never point at the figure (Leith, 23 Dec 2026): AQA does not
         assert 'shown below' not in it['q'] + ''.join(p['q'] for p in it.get('parts', [])), it['q'][:80]
     for it in B.items:   # a question that says Figure always has a real chart
@@ -45,7 +46,11 @@ def main():
     with open(OUT, 'w') as f:
         f.write('/* Built-in Economics question pack "econ": %d AQA-style questions made by tools/econbank/gen.py. Do not edit by hand. */\n' % len(B.items))
         f.write('(function () { const A = window.A; A.SEEDS = A.SEEDS || {}; A.SEEDS.packs = A.SEEDS.packs || {}; A.SEEDS.packs["econ"] = %s; })();\n' % body)
-    for k in sorted(total): print('%4d  %s   keys %s' % (total[k], k, ' '.join('%s%d' % (l, keys[(k, l)]) for l in 'ABCD')))
+    for k in sorted(total):
+        print('%4d  %s   keys %s' % (total[k], k, ' '.join('%s%d' % (l, keys[(k, l)]) for l in 'ABCD')))
+        bands = collections.Counter(rank(it['difficulty']) for it in B.items if it['topic'] == k)
+        print('      B %d, A %d, A* %d, marks %d, mcq %d' % (bands['B'], bands['A'], bands['A*'], sum(sum(marks(p['scheme']) for p in it['parts']) if it.get('parts') else it['marks'] for it in B.items if it['topic'] == k),
+              sum(1 for it in B.items if it['topic'] == k and it['type'] == 'mcq')))
     for k in sorted(kinds): print('      %-34s %-3s %d' % (k[0], k[1], kinds[k]))
     print('total', len(B.items), 'marks', sum(it.get('marks') or sum(marks(p['scheme']) for p in it['parts']) if it.get('parts') else it.get('marks') or marks(it['scheme']) for it in B.items))
 

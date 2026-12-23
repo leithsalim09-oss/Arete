@@ -19,7 +19,7 @@ def rank_ok(r):
 
 class Bank:
     def __init__(self):
-        self.items, self.seen, self.pending = [], set(), []
+        self.items, self.seen, self.pending, self.rated = [], set(), [], {}   # rated: (topic, question) -> ratings with evidence (topic.py)
 
     def _add(self, it):
         it['q'] = it['q'].strip()
@@ -55,7 +55,7 @@ class Bank:
                 pos = min(p['variants'], key=lambda k: (used[k], (k - p['order']) % 4))
                 used[pos] += 1
                 p['pick'] = pos
-            n = len(ps)
+            _even(ps, used)
             assert max(used.values()) - min(used[k] for k in range(4)) <= 1, (topic, dict(used))
         for p in sorted(self.pending, key=lambda p: p['order']):
             opts, ans = p['variants'][p['pick']]
@@ -74,6 +74,23 @@ class Bank:
         if detail: it['detail'] = detail
         if diagram: it['diagram'] = diagram
         return self._add(it)
+
+def _even(ps, used):
+    """if the greedy pass leaves the letters uneven, move questions along a chain of allowed letters from the most used to
+    the least used (topics that already come out even are untouched, so their options and ids never change)"""
+    while max(used[k] for k in range(4)) - min(used[k] for k in range(4)) > 1:
+        moved = False
+        for lo in sorted(range(4), key=lambda k: used[k]):
+            prev, queue = {lo: None}, [lo]        # breadth-first back from the least-used letter
+            while queue and not moved:
+                k = queue.pop(0)
+                if used[k] - used[lo] > 1:
+                    while prev[k]: p, nxt = prev[k]; p['pick'] = nxt; used[k] -= 1; used[nxt] += 1; k = nxt
+                    moved = True; break
+                for p in ps:
+                    if k in p['variants'] and p['pick'] not in prev: prev[p['pick']] = (p, k); queue.append(p['pick'])
+            if moved: break
+        assert moved, ('keys cannot be spread evenly: give some questions more wrong options', dict(used))
 
 def check_rows(rows):
     assert rows and all(isinstance(r, list) and len(r) == 2 and isinstance(r[1], str) and r[1].strip() for r in rows), rows

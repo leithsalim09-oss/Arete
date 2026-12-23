@@ -1,7 +1,8 @@
 """Ratings and sub-topics for the Economics pack: one entry per question, each judged on its own (Leith, 23 Dec 2026).
 
-This file is the only place a question's difficulty is set: gen.py overwrites the first-guess number a topic module
-passes, and refuses to build if any question has no entry or an entry matches no question.
+Elasticity and Production, costs and revenue: this file is the only place a question's difficulty is set. gen.py
+overwrites the first-guess number a topic module passes, and refuses to build if any question has no entry or an entry
+matches no question. Topics written with topic.py carry each rating and its evidence beside the question instead.
 
 Bands: B 1550-1690, A 1700-1890, A* 1900-2040. A* means only the strongest candidates get near full marks.
 Evidence, from docs/econ-examiner-reports.md and docs/papers/econ/report-*.md:
@@ -223,10 +224,18 @@ def _match(it, needle):
     text = it['q'] + (''.join(it['options']) if it['tpl'] == 'pc_trfig' else '')   # the two TR figures share a stem
     return all(n in text for n in needle) if isinstance(needle, tuple) else needle in text
 
-def apply(items):
-    """set every question's sub-topic and rating; every question must match exactly one entry and every entry one question"""
+def apply(items, rated):
+    """set every question's sub-topic and rating; every question must match exactly one entry and every entry one question.
+    rated: topics written with topic.py give each question's rating and evidence beside the question itself"""
     used = [0] * len(RANKS)
+    by_topic = {}
     for it in items:
+        own = rated.get((it['topic'], it['q']))
+        if own:
+            assert len(own) == 1, ('two questions share a stem', it['q'][:80])
+            it['difficulty'] = own[0][0]
+            by_topic.setdefault(it['topic'], {}).setdefault(it['subtopic'], []).append(own[0][0])
+            continue
         it['subtopic'] = SUBTOPIC_BY_TPL.get(it['tpl'], SUBTOPIC[it['topic']][it['subtopic']])
         hits = [k for k, (tpl, needle, _, _) in enumerate(RANKS) if tpl == it['tpl'] and _match(it, needle)]
         assert len(hits) == 1, ('rank entry', it['tpl'], it['q'][:80], hits)
@@ -234,6 +243,8 @@ def apply(items):
         r = RANKS[k][2]
         assert 1550 <= r <= 2040 and not 1690 < r < 1700 and not 1890 < r < 1900, r
         it['difficulty'] = r
+    for topic, subs in by_topic.items():
+        for sub, rs in subs.items(): assert max(rs) >= 1900, ('no A* question in this sub-topic', topic, sub)
     present = {it['tpl'] for it in items}      # a branch may carry only some topics' modules
     assert all(u == 1 for k, u in enumerate(used) if RANKS[k][0] in present), [RANKS[k][:2] for k, u in enumerate(used) if u != 1 and RANKS[k][0] in present]
     assert all(RANKS[k][0] in present for k in range(len(RANKS)) if RANKS[k][0].split('_')[0] in {t.split('_')[0] for t in present}), 'an entry for a question that no longer exists'

@@ -128,6 +128,17 @@ by opportunity cost, returns to scale against economies of scale, marginal cost 
 revenue when the price is cut on every unit). Every value table is laid out so the app draws it as a table (a short row label and at least
 three columns); `gen.py` checks this for every row.
 
+### Price determination in a competitive market (23 Dec 2026, 56 questions, 303 marks; B 32, A 16, A* 8)
+
+Spec 4.1.3.1, 4.1.3.3, 4.1.3.5 and 4.1.3.6. Elasticity sums stay in Elasticity.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Demand (4.1.3.1) | Movement or shift from a figure, complements and substitutes (3), inferior goods, diminishing marginal utility, market demand by adding across (2); copper (real price, derived demand); pet food 9-marker; housing essay pair. A*: price and quantity both rise; copper in real terms | 2023 P3 MCQ 01, 2024 P1 Q01 and Q03 |
+| Supply (4.1.3.3) | Shift from a figure, why supply slopes up, supply as the MC curve (3), subsidy as a vertical shift, expectations. A*: industry supply from two kinds of firm | Nov 2021 P3 MCQ 27, 2023 P3 MCQ 13 |
+| Market equilibrium (4.1.3.5) | Excess demand and supply from tables and figures, both curves shifting (4), order of adjustment, linear equations (3), assumptions; strawberries and bike hire pairs; eggs and air fryers 9-markers; gas essay pair; lithium context. A*: a capped price after a supply cut; why a shortage ends | Nov 2021 P3 MCQ 24, 2025 P3 MCQ 14, 2019 P1 Q01 to Q04, 2025 P1 Q03 |
+| Related markets (4.1.3.6, never set alone) | Joint, composite, derived demand and joint supply; land for wheat or solar; cement and blocks pair; rapeseed 9-marker; used cars context. A*: pies and bread, beef and leather, the ethanol essay pair | 2025 P3 MCQ 09, 2023 P3 MCQ 19, Nov 2021 P1 Q11 |
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
@@ -139,6 +150,13 @@ three columns); `gen.py` checks this for every row.
   not show, and stimulus facts that sound precise but have no source.
 
 ## Adding a topic
+
+From the third topic on, topics are written with `tools/econbank/topic.py`: one file `t_<topic>.py` holding everything
+(multiple choice, Extract A pairs, nine-markers, essay pairs and the two contexts). Each question carries its rating and
+the evidence for it in the call itself, `ranks.apply` refuses a question without one and refuses a sub-topic with no A*
+question, and the sub-topics are the spec bullets. Then run `python3 tools/econbank/gen.py`, and
+`node tools/econbank/check.cjs "<topic name>" <folder>`, which puts every question through the app's own code in a
+headless browser and saves pictures of the topic's figures to look at. The older way, still used by the first two topics:
 
 Write `tools/econbank/t_<topic>.py` with a `register(B)` function, and `t_<topic>_ctx.py` with two full 40-mark
 contexts through `ctx.context` (check every real fact on the day and date it in the explanation), (multiple choice through `B.mcqv` with a pool of
