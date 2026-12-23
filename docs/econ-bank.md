@@ -393,7 +393,7 @@ What each rank means here:
 
 The questions are new, not old ones with a new label. The 15 and 25-mark ones begin with "Essay", so the sheet sets them as Section B. They have 15 or 25 marks and not 40, so the mock never picks them.
 
-The drill does not always keep to the rank yet: for a single question `A.paperPlan` first looks 90 to 175 points above the start of the grade, and otherwise takes any question from 125 below it to 175 above it. So an A\* drill can still serve a question rated 1775 or more. That is a matter for `papers.js`, not for the ratings.
+The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paperPlan` in papers.js) until every one at that grade has been sat in the last 14 days, and only then from the nearest.
 
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
@@ -422,7 +422,11 @@ Every spec point in docs/econ-spec.md has at least one question. Five have multi
 
 ## Review log
 
-- **23 Dec 2026, difficulty pass (all 19 topics):** 230 written questions added at B, A and A\*, each with its own rating. The evidence for every A\* was checked a second time against the examiner reports after the third review below. Not yet read by anyone else: the extracts and mark schemes.
+- **23 Dec 2026, fourth review (the 230 standalone 9, 15 and 25-mark questions):** every question, extract and scheme
+  read, and the calculations worked again. No wrong economics or arithmetic found, and no rank changed: the B ones are one
+  idea with one diagram, and the A* ones need two markets, two opposing effects or a condition. Fixed in the app: a drill
+  set at A* used to give an A* question only about a third of the time, and now every drill gives the rank picked.
+- **23 Dec 2026, difficulty pass (all 19 topics):** 230 written questions added at B, A and A\*, each with its own rating. The evidence for every A\* was checked a second time against the examiner reports after the third review below.
 - **23 Dec 2026, third review (the other 17 topics, and the contexts of Elasticity and Production):** every question read
   with its key, scheme and figure; no wrong key found.
   - *Ranks:* 12 contexts and essay pairs went from A* to A (1880), because their only evidence was that the angle was
@@ -437,7 +441,7 @@ Every spec point in docs/econ-spec.md has at least one question. Five have multi
     context, so it is now about growth as a way to close a deficit.
   - *In the app:* the MCQ, 9, 15 and 25 buttons return only that kind in every topic. "Sit the whole mock" now draws from
     this bank as well as the mock pack: one four-part context and one two-part essay, one micro and one macro.
-  - *Gap:* there is no B written question except one 9-marker. New 9, 15 and 25-mark questions at B are the next job.
+  - *Gap:* there was no B written question except one 9-marker (filled by the difficulty pass).
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
   evidence in `ranks.py` and kept; every A* answer re-worked by hand and right. Fixed: four explanation slips (an option
   count of "four" where there were three, twice; a garbled returns-to-scale sentence; a repeated phrase in the real-income

@@ -112,6 +112,9 @@
     const free = (q, rep) => !used.has(q) && (fams[famOf(q)] || 0) < (rep ? FAM_MAX : 1) && (!capOn || q.type !== 'mcq' || mcqM + A.qMarks(q) <= mcqCap);
     const fresh = (q, rep) => free(q, rep) && !recent(q);
     let sCover = null;
+    // a drill of one Economics kind (9, 15, 25) is a single question, so it comes from the grade picked, not from the
+    // ladder around it. Once every one at the grade was sat recently, the usual filling below takes over.
+    if (f.kind && f.kind !== 'mcq' && g !== 'S' && GRADE_R[g]) mixed.forEach((q) => { if (total < target - 1 && fresh(q, true) && A.gradeFor(A.qRating(q)) === g && total + A.qMarks(q) <= target + 2) take(q); });
     if (g === 'S') sCover = sFill();
     // each part of the ladder first takes one question per family; only if the window runs dry does a second of a family go in
     else [false, true].forEach((rep) => {
