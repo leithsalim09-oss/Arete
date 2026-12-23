@@ -1,0 +1,4 @@
+#separator:comma
+Front,Back,Type,Tags
+Position vector of the midpoint of AB,(a + b)/2,Basic,maths formula feb-mock
+Position vector of P on AB with AP : PB = m : n,a + m(b - a)/(m + n),Basic,maths formula feb-mock

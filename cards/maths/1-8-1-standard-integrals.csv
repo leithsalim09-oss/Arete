@@ -1,0 +1,12 @@
+#separator:comma
+Front,Back,Type,Tags
+∫ x^n dx,x^(n+1)/(n+1) + c,Basic,maths formula feb-mock
+∫ cos kx dx,1/k sin kx + c,Basic,maths formula feb-mock
+∫ sin kx dx,-1/k cos kx + c,Basic,maths formula feb-mock
+∫ e^(kx) dx,1/k e^(kx) + c,Basic,maths formula feb-mock
+∫ 1/x dx,ln|x| + c,Basic,maths formula feb-mock
+∫ 1/(ax + b) dx,1/a ln|ax + b| + c,Basic,maths formula feb-mock
+∫ (ax + b)^n dx,(ax + b)^(n+1)/(a(n + 1)) + c,Basic,maths formula feb-mock
+∫ cos^2 x dx,x/2 + sin 2x/4 + c,Basic,maths formula feb-mock
+∫ sin^2 x dx,x/2 - sin 2x/4 + c,Basic,maths formula feb-mock
+∫ tan^2 x dx,tan x - x + c,Basic,maths formula feb-mock

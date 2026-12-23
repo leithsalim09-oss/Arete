@@ -1,0 +1,11 @@
+#separator:comma
+Front,Back,Type,Tags
+Sine rule,a/sin A = b/sin B = c/sin C,Basic,maths formula feb-mock
+Cosine rule for a,a^2 = b^2 + c^2 - 2bc cos A,Basic,maths formula feb-mock
+Cosine rule for angle A,cos A = (b^2 + c^2 - a^2)/(2bc),Basic,maths formula feb-mock
+"Area of a triangle with sides a, b and included angle C",1/2 ab sin C,Basic,maths formula feb-mock
+"Sine rule second angle: if sin B = k gives B = θ, the obtuse solution is",180° - θ,Basic,maths formula feb-mock
+π radians,180°,Basic,maths formula feb-mock
+"Arc length, radius r, angle θ radians",s = rθ,Basic,maths formula feb-mock
+"Sector area, radius r, angle θ radians",A = 1/2 r^2 θ,Basic,maths formula feb-mock
+"Segment area, radius r, angle θ radians",1/2 r^2(θ - sin θ),Basic,maths formula feb-mock
