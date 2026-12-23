@@ -23,7 +23,7 @@ function datebook(){
 const covers=[
  '<div class="original-photo"></div>',
  '<div class="bound">'+info.map(([key,name,board,sub,vol],i)=>'<div class="volume v'+i+'"><span>'+vol+'</span><strong>'+name+'</strong><b>'+stamp+'</b></div>').join('')+'</div>',
- '<img class="flash-photo" src="gallery/flashcards.webp" alt="" draggable="false">',
+ '<img class="flash-photo" src="gallery/flashcards.webp?v=aces" alt="" draggable="false">',
  datebook,
  '<img class="brain-photo" src="gallery/brain.webp?v=neural1" alt="" draggable="false">',
  '<img class="driverPhoto" src="gallery/driver-night.webp" alt="" draggable="false">',
@@ -139,7 +139,7 @@ const person=()=> A.state.name && A.state.name!=='You'?A.state.name.trim():''
 const initials=()=>person()?person().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase():'⚙'
 function header(home){
 return `<header class="mast"><a href="#/" class="mark" aria-label="Areté home">${seal} Areté</a>
-${home?'':'<a href="#/" class="return">← &nbsp; Workspace</a>'}
+${home?'':'<a href="#/" class="return">← &nbsp; Home</a>'}
 <div class="utility">${home ? A.calculatorButton?.() || '' : ''}${A.sync?.dotHtml()||""}${clock.until?'<a href="#/focus" data-face>'+fmt(remain())+'</a>':''}<button id="find" data-act="findPage" aria-label="Search destinations">${loupe}<span>Search</span><kbd>/</kbd></button><a href="#/settings" aria-label="Settings" class="owner" title="Settings">${e(initials())}</a></div></header>`
 }
 function tile(i,seq,tiles){
@@ -159,7 +159,7 @@ function workspace(){
  ${A.sync&&!A.sync.signedIn()?'<a class="sign-link" href="#/settings?sync=1">Sign in to sync across devices ↗</a>':''}
  </main>`
 }
-const links=()=>[['Calculator · FX-CG100','cg100'],...data().map(([title,,path])=>[title,path]),['Subject ratings','topics'],['Question bank','questions'],['Lyceum','lyceum'],['Exam countdown','countdown'],['Settings','settings'],['Overview','overview'],['Focus timer','focus'],['Pit wall','pitwall'],['Race Simulator','papers'],['Manage cards','cards/manage'],['Telos','telos'],['Workspace','']]
+const links=()=>[['Calculator · FX-CG100','cg100'],...data().map(([title,,path])=>[title,path]),['Subject ratings','topics'],['Question bank','questions'],['Lyceum','lyceum'],['Exam countdown','countdown'],['Settings','settings'],['Overview','overview'],['Focus timer','focus'],['Pit wall','pitwall'],['Race Simulator','papers'],['Manage cards','cards/manage'],['Telos','telos'],['Home','']]
 function palette(){
  const dialog=document.createElement('dialog');dialog.className='lookup'
  dialog.innerHTML='<div>'+loupe+'<input placeholder="Where do you want to go?" aria-label="Search pages and topics" autocomplete="off"><button>Esc</button></div><section></section>'
@@ -217,6 +217,6 @@ A.routes.focus={render:()=>`<section class="froom">${photo(0)}<div><span id="foc
  window.addEventListener('hashchange',()=>document.querySelectorAll('dialog.entry-goals,dialog.lookup').forEach(d=>d.close()))
  document.addEventListener('keydown',ev=>{
   if(ev.defaultPrevented||ev.target.closest('input,textarea,select,[contenteditable],dialog,#vault')||$('dialog[open]'))return
-  if(ev.key==='/'||((ev.ctrlKey||ev.metaKey)&&ev.key==='k')){ev.preventDefault();palette()}
+  if(ev.key==='/'||((ev.ctrlKey||ev.metaKey)&&ev.key==='k')){ev.preventDefault();A.acts.findPage()}
  })
 })()

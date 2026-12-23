@@ -107,7 +107,7 @@
       .sort((a, b) => (ord.length ? at(a.id) - at(b.id) : (b.pri - a.pri) || a.ready - b.ready));
   };
   const statLine = (z) => (z.stat ? `<div class="mono muted" style="font-size:11px;letter-spacing:0.04em">${esc(z.stat.toUpperCase())}</div>` : '');
-  const href = (id, tab) => '#/test?exam=' + id + (tab && tab !== 'drills' ? '&tab=' + tab : '');
+  const href = (id, tab) => '#/test/list?exam=' + id + (tab && tab !== 'drills' ? '&tab=' + tab : '');
   A.acts.tTab = (el) => { location.hash = href(el.dataset.e, el.dataset.v); };
 
   const startDrill = (e, tid, marks, sub = '') => {
@@ -256,7 +256,7 @@
       if (input.value) params.set('find', input.value); else params.delete('find');
       if (sort.value === 'syllabus') params.set('order', sort.value); else params.delete('order');
       const query = params.toString().replace(/\+/g, '%20');
-      history.replaceState(history.state, '', '#/test' + (query ? '?' + query : ''));
+      history.replaceState(history.state, '', '#/test/list' + (query ? '?' + query : ''));
     };
     input.oninput = () => { filter(); update(); };
     sort.onchange = () => { arrange(); update(); };

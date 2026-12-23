@@ -134,7 +134,7 @@
       const shareDone = doneToday + left ? doneToday / (doneToday + left) : 1;
 
       return `<section class="fcx-hero">
-          <img class="fcx-photo" src="gallery/flashcards.webp" alt="" draggable="false"><span class="fcx-shade"></span>
+          <img class="fcx-photo" src="gallery/flashcards.webp?v=aces" alt="" draggable="false"><span class="fcx-shade"></span>
           <div class="fcx-hero-in">
             <div class="fcx-cap">Cards · ${today}</div>
             <h1 class="fcx-title">${left ? `${left} <i>to study today</i>` : `All done <i>for today</i>`}</h1>
