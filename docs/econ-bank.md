@@ -139,6 +139,23 @@ Spec 4.1.3.1, 4.1.3.3, 4.1.3.5 and 4.1.3.6. Elasticity sums stay in Elasticity.
 | Market equilibrium (4.1.3.5) | Excess demand and supply from tables and figures, both curves shifting (4), order of adjustment, linear equations (3), assumptions; strawberries and bike hire pairs; eggs and air fryers 9-markers; gas essay pair; lithium context. A*: a capped price after a supply cut; why a shortage ends | Nov 2021 P3 MCQ 24, 2025 P3 MCQ 14, 2019 P1 Q01 to Q04, 2025 P1 Q03 |
 | Related markets (4.1.3.6, never set alone) | Joint, composite, derived demand and joint supply; land for wheat or solar; cement and blocks pair; rapeseed 9-marker; used cars context. A*: pies and bread, beef and leather, the ethanol essay pair | 2025 P3 MCQ 09, 2023 P3 MCQ 19, Nov 2021 P1 Q11 |
 
+### The labour market (23 Dec 2026, 57 questions, 299 marks; B 32, A 14, A* 11)
+
+Spec 4.1.6.1 to 4.1.6.7. No individual labour supply and no backward-bending curve. The February mock bank already has
+care workers, youth wages, resident doctors, the gender pay gap essay and migration, so those are not repeated.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Demand for labour (4.1.6.1) | MRP and the hiring rule from a table (3), derived demand, shifts, elasticity, productivity figure; productivity and pay pair; translators 9-marker; AI and graduate jobs context. A*: price and wage change together | Nov 2021 P3 MCQ 01, 2023 P3 MCQ 26, 2018 P1 Q05 to Q08 |
+| Supply of labour (4.1.6.2) | Shift from a figure, non-monetary factors, immobility (2), cost of living, elasticity, benefits; chefs 9-marker. A*: size of the labour force from two rates | Nov 2021 and 2022 P3 MCQ 27, 2022 P3 MCQ 30, 2025 P3 MCQ 21, 2023 P1 Q07 |
+| Wages in a competitive market (4.1.6.3) | Adjustment, wage taker, relative wages, linear equations (2); lorry drivers pair; footballers and paramedics essay pair. A*: real weekly pay | 2023 P3 MCQ 25, 2024 P1 Q07 |
+| Monopsony and trade unions (4.1.6.4, 4.1.6.5) | Monopsony figures (3), wage from a table through MCL (2), union wage, union power, membership calculation; warehouse 9-marker; train drivers context. A*: union in a monopsony, MCL tables, essay pair | 2022 P3 MCQ 28, 2023 P1 Q12, 2024 P1 Q05 to Q08 |
+| The national minimum wage (4.1.6.6) | Excess supply figure, elasticity, floor below equilibrium, who pays, real rise; small hotels 9-marker. A*: earnings with an elasticity, minimum wage in a monopsony | Nov 2021 P3 MCQ 15, 2019 P1 Q14, 2024 P1 Q07 |
+| Wage discrimination (4.1.6.7) | Best example, conditions, pay gap, prejudice and MRP, cost to the employer; pay and qualifications pair. A*: a pay gap with equal pay in every job, essay pair | 2025 P3 MCQ 22, Nov 2021 P1 Q05 to Q08 |
+
+Facts to recheck: the National Living Wage (£12.71 from April 2026, £13.21 from April 2027), union membership (2025
+statistics) and the ONS pay gap (2026 provisional).
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
