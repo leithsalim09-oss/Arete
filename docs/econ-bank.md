@@ -355,6 +355,19 @@ Spec 4.1.5.1, 4.1.5.2, 4.1.5.4, 4.1.5.5 and 4.1.5.8 to 4.1.5.10. The cost and re
 
 Facts to check again each year: the UK mobile phone merger and its conditions.
 
+### Perfect competition and monopoly (23 Dec 2026, 56 questions, 295 marks; B 32, A 16, A* 8)
+
+Spec 4.1.5.3, 4.1.5.6, 4.1.5.7 and 4.1.5.11. The February mock bank has the ticket pricing context. Natural monopoly and public ownership as an essay is in Government intervention.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Perfect competition | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair, 1 context | Nov 2021 P1 Q9, 2023 P3 Q8, 2022 P3 Q20, 2025 P3 Q19 |
+| Monopoly | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair, 1 context | Nov 2021 P1 Q3 and Q10, 2022 P3 Q19 |
+| Price discrimination | 11 MCQ, 1 data pair, 1 nine-marker, 1 essay pair | 2024 P1 Q12, 2022 P3 Q9, 2025 P3 Q20 |
+| Consumer and producer surplus | 11 MCQ, 1 data pair | 2024 P1 Q11 (lowest 15-mark mean), Nov 2021 P3 Q9 |
+
+Facts to check again each year: Google's strategic market status in the UK (CMA, October 2025).
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
