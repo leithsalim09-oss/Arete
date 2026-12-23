@@ -84,9 +84,11 @@
     }
   };
   // a short paper on one topic, opened straight away
+  // Economics is practised by kind of question (V.marksFor): 'mcq' is a set of multiple choice, 9, 15 or 25 one question of that size
   V.drill = (sid, id, marks, grade, sub) => {
     if (A.paperInProgress() && !confirm('A paper is already running. Throw it away and start this one?')) return;
-    const pl = A.paperPlan({ subjectId: sid, topicIds: [id], sub: sub || '', marks, grade });
+    const kind = sid === 'econ' ? marks : '', n = kind === 'mcq' ? V.MCQ_SET : +marks;
+    const pl = A.paperPlan({ subjectId: sid, topicIds: [id], sub: sub || '', marks: n, grade, kind });
     if (!pl.qs.length) { A.toast('No questions for this topic yet'); return; }
     pl.qs.sort((a, b) => A.qRating(a) - A.qRating(b));
     A.startPaper(pl, { subjectId: sid, topicIds: [id], sub: sub || '', shape: 'drill', grade });
