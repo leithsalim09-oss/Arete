@@ -1,12 +1,12 @@
 """Builds the built-in Economics question pack packs-econ.js: python3 tools/econbank/gen.py (from the repo root).
 Standard library only, deterministic: the same code always gives the same questions and ids.
 How the questions are made and checked: docs/econ-bank.md."""
-import json, os, sys, collections
+import re, json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import t_el_mcq, t_el_data, t_el_long
+import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, ranks
 
-MODULES = [t_el_mcq, t_el_data, t_el_long]
+MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-econ.js')
 
@@ -21,9 +21,15 @@ def main():
     B = Bank()
     for m in MODULES: m.register(B)
     B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
+    ranks.apply(B.items)   # every question's rating and sub-topic, judged one by one (ranks.py)
     for it in B.items:   # a question that says Figure always has a real chart
         text = ' '.join([it['q']] + [p['q'] for p in it.get('parts', [])])
         assert ('Figure' not in text) or it.get('diagram'), it['q'][:80]
+    TROW = re.compile(r'^[^|\n]{1,14} \| .*\|')   # diagrams.js and exam-math.js draw a table only from rows like this
+    for it in B.items:
+        for text in [it['q']] + [p['q'] for p in it.get('parts', [])]:
+            for line in text.split('\n'):
+                assert ' | ' not in line or TROW.match(line.strip()), ('row would not render as a table', line)
     keys = collections.Counter((it['topic'], 'ABCD'[it['answer']]) for it in B.items if it['type'] == 'mcq')
     old = old_ids(OUT)
     for it in B.items: it['id'] = old.get(text_key(it), it['id'])

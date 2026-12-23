@@ -223,7 +223,7 @@ def nice_ticks(lo, hi, n=5):
     while t <= b + 1e-9: ticks.append(round(t, 6)); t += step
     return ticks
 
-def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, label_fmt=None, w=560, h=360, fig='Figure 1'):
+def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, label_fmt=None, w=560, h=360, fig='Figure 1', xlabel=None):
     """A real chart for an AQA-style 'Figure': black on white, title and source inside, every value labelled so a
     question can be answered from the figure alone. series: [(name, values)] (one or two). kind: 'line' or 'bar'."""
     vals = [float(v) for _, vs in series for v in vs]
@@ -232,7 +232,7 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
     if ticks[0] > lo: ticks = [lo] + ticks
     top, bot = ticks[0], ticks[-1]
     tl = _wrap('%s: %s' % (fig, title), 78)
-    L, R, T, B = 64, 18, 22 + 16 * len(tl) + (20 if len(series) > 1 else 0), 66
+    L, R, T, B = 64, 18, 22 + 16 * len(tl) + (20 if len(series) > 1 else 0), 66 + (18 if xlabel else 0)
     X0, X1, Y0, Y1 = L, w - R, h - B, T
     Y = lambda v: Y0 - (float(v) - top) * (Y0 - Y1) / (bot - top)
     n = len(cats); slot = (X1 - X0) / n
@@ -246,6 +246,7 @@ def svg_chart(title, cats, series, *, kind='line', ylabel, source, ymin=None, la
     o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#000"/>' % (X0, Y0, X1, Y0))
     o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#000"/>' % (X0, Y0, X0, Y1))
     for i, c in enumerate(cats): o.append('<text x="%.1f" y="%.1f" text-anchor="middle">%s</text>' % (Xc(i), Y0 + 16, esc(c)))
+    if xlabel: o.append('<text x="%.1f" y="%.1f" text-anchor="middle">%s</text>' % ((X0 + X1) / 2, Y0 + 34, esc(xlabel)))
     o.append('<text x="12" y="%.1f" text-anchor="middle" transform="rotate(-90 12 %.1f)">%s</text>' % ((Y0 + Y1) / 2, (Y0 + Y1) / 2, esc(ylabel)))
     styles = [('#000', '', '#555'), ('#000', ' stroke-dasharray="6 4"', '#fff')]
     for si, (name, vs) in enumerate(series):
