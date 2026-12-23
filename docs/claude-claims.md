@@ -36,12 +36,12 @@ how many questions you sent at each rank, which real questions you twinned, the 
 
 These belong to Leith's main Areté project, which writes them as built-in packs in the repo:
 
-- **Maths Pure, every 1.x topic.** The Pure mock bank is being rebuilt topic by topic in mock order (3,130 questions
-  so far, see the ledger). Don't add connector questions to any 1.x topic unless Leith asks you to.
+- **Maths Pure, every 1.x topic.** The whole Pure mock order is rebuilt as 1:1 twins plus spec-fill questions
+  (22 Dec 2026, see the ledger for counts). Don't add connector questions to any 1.x topic unless Leith asks you to.
 - **Computer Science, every topic.** The bank is built (1,499 questions) and the Component 2 flashcards are done.
   Only the assembly deck is left, and it comes after a lesson.
 
-## Open for claims (22 Dec 2026)
+## Open for claims (23 Dec 2026)
 
 - **Maths Statistics (2.x) and Mechanics (3.x).** Only the older generated packs exist here (mostly below B, not
   1:1 Edexcel). Write 1:1 Edexcel Paper 2 twins at B, A and A*, from the Paper 2 notes in the Brain.
