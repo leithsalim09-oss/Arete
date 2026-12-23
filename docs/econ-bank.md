@@ -24,6 +24,10 @@ Section B essay pairs.
 - **A "Figure" is always a real chart** (Leith, 23 Dec 2026): any question whose text says Figure carries a drawn,
   black-on-white chart (`svg_chart` for data, `svg_plot` for diagrams), with every value labelled so the question can be
   answered from it. Tables stay as text tables. `gen.py` refuses to build if a Figure has no chart.
+- **Real facts are checked on the day** (review, 23 Dec 2026). A stimulus that states a current policy (a tax rate, a
+  freeze, a cap) is checked against the official source when written, and the item's explanation says what was checked,
+  on which date, and when to recheck. Example: the fuel duty essay said "frozen since 2011 and cut by 5p in 2022", which
+  missed the Budget 2026 extension of the cut to 30 June 2027 (HMRC policy paper, 10 Dec 2026); now fixed.
 - Ranks B, A and A* only (1550 to 2040). `source` names the real question; "(shape)" means the shape is borrowed for a
   spec point that question did not test. Every extract and data set is labelled Areté illustrative; real facts in essay
   stimuli are named and dated in the item's explanation.

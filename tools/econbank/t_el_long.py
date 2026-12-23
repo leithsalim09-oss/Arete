@@ -200,7 +200,8 @@ def register(B):
           'Twins the Nov 2021 P1 essay 2 (cross elasticity, then a judgement). The 15-marker extends Q11 to YED, a 4.1.3.2 point no essay has set.')
 
     essay(B, 'Determinants of PED', 1880, 'AQA 2023 P1 Q11–Q12 (shape)', ('09', '10'),
-          'UK fuel duty has been frozen since 2011 and was cut by 5p a litre in 2022. The government says this has '
+          'The main rate of UK fuel duty has not risen since 2011. It was cut by 5p a litre in March 2022, and at Budget '
+          '2026 the government extended the cut to the end of June 2027. The government says this has '
           'helped households and firms with the cost of driving. Environmental groups argue that higher fuel duty is '
           'needed to cut emissions and congestion, though motoring groups say drivers have little choice but to keep '
           'driving.',
@@ -219,7 +220,7 @@ def register(B):
             'Alternatives: road pricing, regulation (the phase-out of new petrol and diesel cars), subsidies for public transport and EVs, information and nudges',
             'Political and government failure: the long freeze shows the difficulty of raising it; the EV transition shrinks the tax base',
             'An overall assessment of whether raising fuel duty is the right policy, and in what form']),
-          'Factors affecting PED (spec 4.1.3.2) have not had their own essay; this borrows the 15-mark "Explain the determinants of ..." shape of 2023 P1 Q11. The stimulus facts are real (fuel duty frozen since 2011, cut by 5p a litre in March 2022).')
+          'Factors affecting PED (spec 4.1.3.2) have not had their own essay; this borrows the 15-mark "Explain the determinants of ..." shape of 2023 P1 Q11. The stimulus facts are real and were checked on 23 Dec 2026: the main rate has not risen since 2011; the 5p cut of March 2022 (unleaded 52.95p a litre) was extended at Budget 2026 to 30 June 2027, with the full rate plus RPI due back on 1 July 2027 (HMRC policy paper "Extension to the cut in Fuel Duty rates to July 2027", 10 Dec 2026). Recheck before reuse after June 2027.')
 
     essay(B, 'Price elasticity of supply: determinants', 1910, 'AQA 2023 P3 Q32 (shape)', ('11', '12'),
           'The world prices of farm products such as cocoa, coffee, wheat and olive oil swing far more than the prices of '
