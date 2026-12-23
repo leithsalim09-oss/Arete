@@ -66,7 +66,7 @@ def register(B):
 
     # ------------------------------- 15 marks, B
     T.one(RE, (1650, 'a choice of policies that can each be explained with one diagram; candidates may pick those they know'), 'AQA 2023 P1 Q04 (15-mark shape)', 15,
-          'Cars make a noise, take up space and leave something in the air. In London a driver pays £15 or more to enter the centre by day. In Paris some streets are closed to cars altogether.',
+          'Cars make a noise, take up space and leave something in the air. In London a driver pays £18 to enter the centre by day. In Paris some streets are closed to cars altogether.',
           'Explain two ways in which a government can reduce the negative externalities caused by cars.',
           ['Negative externalities: congestion, pollution, noise; MSC above MPC, so too many journeys (diagram)',
            'Tax or road charge: raises the private cost to the level of the social cost, so that quantity falls to the optimum',
@@ -77,7 +77,7 @@ def register(B):
            'Information or permits as other choices',
            'Good answers develop two policies fully, each with a chain from the policy to the quantity',
            'More than two policies: only the best two count'],
-          'The London charge was raised from £15 to £18 a day in January 2026.')
+          'The London charge went up from £15 to £18 a day in January 2026 (checked 23 December 2026).')
     T.one(CP, (1690, 'asks for reasons and tools of competition policy at the level of the textbook; no judgement is needed, which is what made the 25 of 2023 P1 Q10 hard'), 'AQA 2023 P1 Q10 (15-mark shape)', 15,
           'In 2007 two British airlines were found to have agreed with each other on the extra charge for fuel. One of them had to pay £121.5 million. The other had told the authorities about it and paid nothing.',
           'Explain how competition policy can be used to protect the interests of consumers.',
@@ -139,7 +139,7 @@ def register(B):
            'An overall assessment of whether a maximum price should be introduced'],
           'The Housing (Scotland) Act 2025 provides for areas in which rent rises are limited.')
     T.one(PO, (1670, 'like the privatisation and public ownership 25s of 2023 P1 Q14 and 2024 P1 Q14, which had the highest means of their papers'), 'AQA 2023 P1 Q14 (shape)', 25,
-          'You can send a letter from Cornwall to Shetland for the same price as one to the next street. Royal Mail was sold to private owners in 2013. A stamp for a first-class letter then cost 60 pence. It now costs more than two and a half times as much.',
+          'You can send a letter from Cornwall to Shetland for the same price as one to the next street. Royal Mail was sold to private owners in 2013. A stamp for a first-class letter then cost 60 pence. In 2026 it cost three times as much.',
           'Evaluate the view that a postal service should be owned by the government.',
           ['For: the state can keep the same price for all places, though some letters make a loss: equity',
            'External benefits for old people, small firms and villages',
@@ -153,7 +153,7 @@ def register(B):
            'Alternative: a private owner with rules on price and delivery',
            'Judgement: good regulation matters more than who owns the firm; the case for the state is stronger for letters than for parcels',
            'An overall assessment of whether the postal service should be owned by the government'],
-          'Royal Mail was floated in October 2013. First-class stamp: 60p in 2013, £1.70 from April 2025. Check today\'s price on royalmail.com before using it.')
+          'Royal Mail was floated in October 2013. First-class stamp: 60p in 2013, £1.80 from April 2026 (checked 23 December 2026).')
 
     # ------------------------------- 25 marks, A*
     T.one(CP, (1940, 'competition policy had the lowest mean of its paper (2023 P1 Q10), and "always" has to be tested against economies of scale and innovation'), 'AQA 2023 P1 Q10 (shape)', 25,
