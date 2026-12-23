@@ -28,7 +28,11 @@
     if (f.shape && A.testShapes) { const sh = A.testShapes.get(f.shape); return A.state.questions.filter((q) => q.subjectId === 'maths' && A.fmtOf(q) === 'exam' && q.type !== 'trace' && sh.match(q)); }
     const ids = tidsOf(f), one = ids.length === 1;
     // Economics papers take multiple choice too: 30 of the 80 marks on AQA Paper 3 (docs/exam-sheet.md). noMcq: a mock with none (mocks.js)
-    return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: f.subjectId === 'econ' ? '' : 'exam', style: 'exam' })
+    // kind (Economics practice): 'mcq' for multiple choice only, or 9, 15 or 25 for questions of exactly that many marks,
+    // the parts of longer questions included (store.js partQuestions)
+    const k = f.kind;
+    return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: f.subjectId === 'econ' ? '' : 'exam', style: k === 'mcq' ? '' : 'exam', parts: !!k && k !== 'mcq' })
+      .filter((q) => (!k || (k === 'mcq' ? q.type === 'mcq' : q.type !== 'mcq' && A.qMarks(q) === +k)))
       .filter((q) => q.type !== 'trace' && !(f.noMcq && q.type === 'mcq') && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
   };
   A.paperSources = (subjectId, topicId) => {
@@ -156,7 +160,11 @@
         });
       });
       const missing = [], none = [];
+      // one Economics question of a kind (9, 15, 25) is one question, not one per sub-topic: the hardest group first
+      const single = f.kind && f.kind !== 'mcq';
+      if (single) groups.sort((x, y) => (y.top.length ? 1 : 0) - (x.top.length ? 1 : 0) || Math.random() - 0.5);
       groups.forEach((gr) => {
+        if (single && chosen.length) return;
         const list = gr.top.length ? gr.top : gr.rest;
         if (!list.length) { none.push(gr.label); return; }
         if (!gr.top.length) missing.push(gr.label);
