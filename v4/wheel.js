@@ -32,18 +32,25 @@
 
   /* ---------- how hard, and how long: shared with Mocks ---------- */
   const GR = ['C', 'B', 'A', 'A*', 'S'];
-  V.marksFor = (sid) => (sid === 'econ' ? [15, 25, 40] : [10, 20, 40]);
+  // Economics: a kind of question, like the AQA papers (Leith, 23 Dec 2026). Others: a paper of that many marks
+  V.marksFor = (sid) => (sid === 'econ' ? ['mcq', 9, 15, 25] : [10, 20, 40]);
+  V.MCQ_SET = 10;
+  V.mkLabel = (m) => (m === 'mcq' ? 'MCQ' : String(m));
+  V.mkUnit = (sid) => (sid === 'econ' ? 'MCQ or marks' : 'marks');
+  // a kind with nothing in the bank for this topic is shown but cannot be pressed
+  V.mkHas = (sid, id, m) => sid !== 'econ' || A.paperPool({ subjectId: sid, topicIds: [id], kind: m }).length > 0;
+  const mval = (v) => (v === 'mcq' ? v : +v);
   V.rank = () => { let g = 'A'; try { g = localStorage.getItem('arete.testRank') || 'A'; if (!GR.includes(g)) { g = 'A'; localStorage.setItem('arete.testRank', g); } } catch (e) { /* blocked */ } return g; };
   V.gseg = () => { const g = V.rank(); return `<div class="gseg" role="group" aria-label="Difficulty">${GR.map((x) => `<button data-act="v4rank" data-g4="${x}" aria-pressed="${x === g}">${x}</button>`).join('')}</div>`; };
   A.acts.v4rank = (el) => { try { localStorage.setItem('arete.testRank', el.dataset.g4); } catch (e) { /* blocked */ } V.$$('[data-g4]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g4 === el.dataset.g4)); };
-  A.acts.v4drill = (el) => V.drill(A.topic(el.dataset.t).subject.id, el.dataset.t, +el.dataset.m, V.rank());
+  A.acts.v4drill = (el) => V.drill(A.topic(el.dataset.t).subject.id, el.dataset.t, mval(el.dataset.m), V.rank());
 
   /* ---------- the page ---------- */
   let sid = 'maths', chosen = '';
   const card = () => {
     const l = topicsOf(sid), t = l.find((x) => x.id === chosen), g = t.g, qs = A.paperPool({ subjectId: sid, topicIds: [t.id] }), has = qs.reduce((a, q) => a + A.qMarks(q), 0), st = A.tstate(t.id), cards = A.fc.topicCards(t.id).length;
     const say = [t.say ? 'Worth ' + t.say.replace(/^under 1 mark/, 'under a mark').replace(/, \d+ of \d+ papers$/, '') + '.' : '', g ? (g.next ? `${V.plural(Math.max(1, Math.round(A.GRADE_FLOOR[g.next] - g.r)), 'point')} to ${g.next}.` : 'Top grade.') : 'No grade yet.', st.last ? 'Practised ' + A.ago(st.last) + '.' : ''].filter(Boolean).join(' ');
-    return `<div class="tnow">${V.rk(g ? g.g : '')}<h2>${esc(t.n)}</h2><p>${esc(say)}</p>${has ? `${V.gseg()}<div class="mks">${V.marksFor(sid).map((m) => `<button data-act="v4drill" data-t="${esc(t.id)}" data-m="${m}">${m}<small>marks</small></button>`).join('')}</div>` : '<p>No paper questions on this yet.</p>'}
+    return `<div class="tnow">${V.rk(g ? g.g : '')}<h2>${esc(t.n)}</h2><p>${esc(say)}</p>${has ? `${V.gseg()}<div class="mks">${V.marksFor(sid).map((m) => `<button data-act="v4drill" data-t="${esc(t.id)}" data-m="${m}"${V.mkHas(sid, t.id, m) ? '' : ' disabled'}>${V.mkLabel(m)}<small>${m === 'mcq' ? V.MCQ_SET + ' questions' : 'marks'}</small></button>`).join('')}</div>` : '<p>No paper questions on this yet.</p>'}
       <p class="tl4">${A.state.questions.some((q) => q.topicId === t.id) ? `<button data-act="qtStart" data-t="${esc(t.id)}" data-z="standard">Qualify</button>` : ''}${cards ? `<a href="#/cards/topic?id=${encodeURIComponent(t.id)}">${V.plural(cards, 'card')}</a>` : ''}<a href="#/book?topic=${encodeURIComponent(t.id)}">Topic page</a></p></div>
       <div class="tbest"><h3>Biggest gaps</h3>${gaps(l).slice(0, 4).map((b) => `<button data-act="v4spoke" data-id="${esc(b.id)}">${V.rk(b.g ? b.g.g : '')}${esc(b.n)}</button>`).join('')}</div>`;
   };

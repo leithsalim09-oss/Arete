@@ -17,7 +17,7 @@
 
   /* ---------- what kind of question, and the order a paper puts them in ---------- */
   const hasExtract = (q) => /\bExtracts? [A-H]\b/.test(q.q || '');
-  AQ.kind = (q) => (q.type === 'mcq' ? 'mcq' : hasExtract(q) ? 'context' : q.parts && q.parts.length > 1 ? 'essay' : 'written');
+  AQ.kind = (q) => (q.type === 'mcq' ? 'mcq' : hasExtract(q) ? 'context' : (q.parts && q.parts.length > 1) || /^Essay\b/.test(q.q || '') ? 'essay' : 'written'); // one part of an essay pair is still an essay
   const RANK = { mcq: 0, context: 1, written: 1, essay: 2 };
   // multiple choice first (Paper 3 Section A), then the data contexts, then the essays (Paper 1 and 2), each kind keeping its order
   AQ.order = (qs) => qs.map((q, i) => [q, i]).sort((a, b) => RANK[AQ.kind(a[0])] - RANK[AQ.kind(b[0])] || a[1] - b[1]).map((z) => z[0]);
