@@ -1,0 +1,9 @@
+#separator:comma
+Front,Back,Type,Tags
+a^m x a^n,a^(m+n),Basic,maths formula feb-mock
+a^m ÷ a^n,a^(m-n),Basic,maths formula feb-mock
+(a^m)^n,a^(mn),Basic,maths formula feb-mock
+a^0,1,Basic,maths formula feb-mock
+a^-n,1/a^n,Basic,maths formula feb-mock
+a^(1/n),the nth root of a,Basic,maths formula feb-mock
+a^(m/n),"the nth root of a, raised to the power m",Basic,maths formula feb-mock

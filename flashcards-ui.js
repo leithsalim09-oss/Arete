@@ -27,7 +27,7 @@
       return `<section style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="label" style="letter-spacing:0.2em"><a href="#/cards" style="color:inherit">Cards</a></div><h1 class="h1" style="margin-top:6px">Manage cards</h1><p class="note">${all.new + all.learn + all.review} to study today.</p><div class="fc-nums" style="margin-top:8px">${num(all.new, 'new')}<span class="mono muted">NEW</span>${num(all.learn, 'learn')}<span class="mono muted">LEARNING</span>${num(all.review, 'review')}<span class="mono muted">TO REVIEW</span></div></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-act="fcStudy" data-deck="" ${all.new + all.learn + all.review ? '' : 'disabled'}>Study all decks</button><button class="btn ghost" data-act="sprint" ${F.sprintIds('').length ? '' : 'disabled'}>Card sprint</button>${cards.length ? '<a class="btn ghost" href="#/cards/reset" style="color:var(--down)">Reset all cards</a>' : ''}</div></section>
         <section class="row" style="align-items:flex-start">
-          <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Delete removes a deck, its subdecks, their progress and images only they use. Limits: ${p.newPerDay} new and ${p.revPerDay} reviews a day per deck. Days start at 4am.</p>${cards.length ? '<div><a class="btn ghost sm" href="#/cards/reset" style="color:var(--down)">Reset all cards</a></div>' : ''}</div>
+          <div class="panel col" style="flex:3 1 380px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">Decks</h2><span class="fc-nums mono muted" style="font-size:11px"><span style="color:${QC.new}">NEW</span><span style="color:${QC.learn}">LEARN</span><span style="color:${QC.review}">DUE</span></span></div>${deckRows || '<p class="note">No decks yet. Add a card or import a CSV below.</p>'}<p class="note">${cards.length} cards. Tap a deck to study it. Delete removes a deck, its subdecks, their progress and images only they use. New cards a day: ${F.subjects().map((x) => esc(x.name) + ' ' + (p.newBy[x.id] != null ? p.newBy[x.id] : p.newPerDay)).join(', ')}. Up to ${p.revPerDay} reviews a day per subject. Days start at 4am.</p>${cards.length ? '<div><a class="btn ghost sm" href="#/cards/reset" style="color:var(--down)">Reset all cards</a></div>' : ''}</div>
           <div class="panel col" style="flex:2 1 280px"><h2 class="label">Today</h2><div class="fc-nums"><span><span class="mono" style="font-size:30px;font-weight:700">${all.studied}</span> <span class="mono muted">STUDIED</span></span><span><span class="mono" style="font-size:30px;font-weight:700">${ret ? ret.pct + '%' : '--'}</span> <span class="mono muted">RETENTION, 30 DAYS</span></span></div>
             <div class="label" style="font-size:11px">Reviews due, next 7 days</div><div class="fc-fore" role="img" aria-label="Reviews due over the next 7 days: ${fc.join(', ')}">${fc.map((n, i) => `<div><i style="height:${Math.round((n / mx) * 60)}px"></i><span class="mono">${n}</span><span class="mono muted">${i ? '+' + i : 'TODAY'}</span></div>`).join('')}</div></div>
         </section>
@@ -50,7 +50,7 @@
             <label class="f">Add images<input type="file" name="files" multiple accept="image/*"></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn sm ghost" type="submit">Add images</button><span class="note" id="fc-imgmsg"></span></div></form>
         </section>
         <details class="panel"><summary class="label" style="cursor:pointer">Deck options (Anki defaults)</summary>
-          <form data-form="fcPrefs" style="display:flex;flex-direction:column;gap:14px;margin-top:14px"><div class="fr">${opt('newPerDay', 'New cards a day', p.newPerDay)}${opt('revPerDay', 'Maximum reviews a day', p.revPerDay)}${opt('steps', 'Learning steps (minutes)', p.steps.join(' '), 'e.g. 1 10')}${opt('gradIvl', 'Graduating interval (days)', p.gradIvl)}${opt('easyIvl', 'Easy interval (days)', p.easyIvl)}</div>
+          <form data-form="fcPrefs" style="display:flex;flex-direction:column;gap:14px;margin-top:14px"><div class="fr">${F.subjects().map((x) => opt('new_' + x.id, 'New ' + x.name + ' cards a day', p.newBy[x.id] != null ? p.newBy[x.id] : p.newPerDay)).join('')}${opt('newPerDay', 'New cards a day, other decks', p.newPerDay)}${opt('revPerDay', 'Maximum reviews a day', p.revPerDay)}${opt('steps', 'Learning steps (minutes)', p.steps.join(' '), 'e.g. 1 10')}${opt('gradIvl', 'Graduating interval (days)', p.gradIvl)}${opt('easyIvl', 'Easy interval (days)', p.easyIvl)}</div>
             <div class="fr">${opt('relearn', 'Relearning steps (minutes)', p.relearn.join(' '))}${opt('leech', 'Leech threshold (lapses)', p.leech)}${opt('maxIvl', 'Maximum interval (days)', p.maxIvl)}${opt('startEase', 'Starting ease', p.startEase)}${opt('easyBonus', 'Easy bonus', p.easyBonus)}${opt('hardIvl', 'Hard interval', p.hardIvl)}${opt('ivlMod', 'Interval modifier', p.ivlMod)}</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" type="submit">Save options</button><button class="btn ghost sm" type="button" data-act="fcPrefsReset">Back to defaults</button></div></form></details>
         <section class="panel" id="fc-browse"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end"><h2 class="label">Browse</h2>
@@ -68,7 +68,7 @@
 
   /* ---------- actions on the Cards page ---------- */
   A.acts.fcStudy = (el) => F.start(el.dataset.deck || '', false);
-  A.acts.fcSuspend = (el) => { const c = F.all().find((x) => x.id === el.dataset.id); if (!c) return; if (c.queue === 'suspended') { c.queue = c._was || (c.reps ? 'review' : 'new'); } else { c._was = c.queue; c.queue = 'suspended'; } c.mod = Date.now(); A.save(); A.render(); };
+  A.acts.fcSuspend = (el) => { const c = F.all().find((x) => x.id === el.dataset.id); if (!c) return; if (c.queue === 'suspended') { c.queue = c._was || (c.reps ? 'review' : 'new'); } else { c._was = c.queue; c.queue = 'suspended'; } c.mod = c.sched = Date.now(); A.save(); A.render(); };
   A.acts.fcDel = (el) => { if (!confirm('Delete this card and its progress?')) return; F.remove((c) => c.id === el.dataset.id); A.save(); if (/^#\/cards\/edit/.test(location.hash)) location.hash = '#/cards'; else A.render(); };
   A.acts.delCard = A.acts.fcDel;
   A.acts.fcDelDeck = (el) => {
@@ -107,7 +107,8 @@
   A.forms.fcPrefs = (f) => {
     const n = (k, lo, hi) => { const v = Number(f[k].value); return isFinite(v) ? A.clamp(v, lo, hi) : F.DEF[k]; };
     const st = (k) => f[k].value.split(/[\s,]+/).map(Number).filter((x) => isFinite(x) && x > 0);
-    A.state.cardPrefs = { newPerDay: Math.round(n('newPerDay', 0, 9999)), revPerDay: Math.round(n('revPerDay', 0, 99999)), steps: st('steps'), relearn: st('relearn'), gradIvl: Math.round(n('gradIvl', 1, 365)), easyIvl: Math.round(n('easyIvl', 1, 365)), leech: Math.round(n('leech', 1, 99)), maxIvl: Math.round(n('maxIvl', 1, 36500)), startEase: n('startEase', 1.3, 5), easyBonus: n('easyBonus', 1, 5), hardIvl: n('hardIvl', 1, 3), ivlMod: n('ivlMod', 0.1, 5), minIvl: 1, learnAhead: 20 };
+    const newBy = {}; F.subjects().forEach((x) => { if (f['new_' + x.id]) { const v = Number(f['new_' + x.id].value); newBy[x.id] = isFinite(v) ? Math.round(A.clamp(v, 0, 9999)) : F.DEF.newBy[x.id]; } });
+    A.state.cardPrefs = { newBy, newPerDay: Math.round(n('newPerDay', 0, 9999)), revPerDay: Math.round(n('revPerDay', 0, 99999)), steps: st('steps'), relearn: st('relearn'), gradIvl: Math.round(n('gradIvl', 1, 365)), easyIvl: Math.round(n('easyIvl', 1, 365)), leech: Math.round(n('leech', 1, 99)), maxIvl: Math.round(n('maxIvl', 1, 36500)), startEase: n('startEase', 1.3, 5), easyBonus: n('easyBonus', 1, 5), hardIvl: n('hardIvl', 1, 3), ivlMod: n('ivlMod', 0.1, 5), minIvl: 1, learnAhead: 20 };
     A.save(); A.render(); A.toast('Deck options saved');
   };
   A.acts.fcPrefsReset = () => { A.state.cardPrefs = null; A.save(); A.render(); A.toast('Back to Anki defaults'); };
@@ -206,7 +207,7 @@
   A.acts.fcForget = (el) => {
     const c = F.all().find((x) => x.id === el.dataset.id);
     if (!c || !confirm('Reset this card to new? Its review history stays, its interval is lost.')) return;
-    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now() });
+    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() });
     A.save(); A.render(); A.toast('Card reset to new');
   };
 

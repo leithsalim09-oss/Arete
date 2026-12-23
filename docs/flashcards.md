@@ -8,6 +8,12 @@ and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan b
 Comp Sci Component 2 decks (exam cards with mark points, method cloze, essay plans) are written to the format in
 `docs/cs-c2-cards.md`, as CSV files in `cards/cs/`.
 
+Maths decks (formulas and identities to memorise, nothing the formulae booklet prints) are described in
+`docs/maths-cards.md` and built by `tools/maths_cards.py` into `cards/maths/`.
+
+Economics decks (definitions, scheme cards for chains and essay plans, diagrams, one deck per topic) are described in
+`docs/econ-cards.md` and built by `tools/econcards/build.py` into `cards/econ/`.
+
 ## Decks follow the specification (December 2026)
 
 - **One deck per spec topic**: `Subject::Topic`, e.g. `Comp Sci::Data representation`, with optional sub-decks
@@ -54,6 +60,26 @@ leaky one drags it. Papers still decide the grade ladder once a topic has one.
 The new and review limits apply to each subject (top-level deck) and to the deck you study, so a topic never offers
 more than its subject has left today, and "Study all" is the sum of the subjects.
 
+### How Today picks cards (23 Dec 2026)
+
+Leith asked for Today's algorithm to be checked ("make sure today algorithm is good"). The Anki scheduler is kept as it
+is. Four things were added on top (`flashcards.js`, checks in `tools/checks/study.cjs`):
+
+- **New cards a day per subject** (`cardPrefs.newBy`, `F.newLimit`): Comp Sci 15, Economics 10, Maths 5 by default, the
+  paces agreed with ChatGPT. Before this one number (`newPerDay`, set to 100 on Leith's device) applied to every
+  subject, so Today could offer 300 new cards. Change them in Manage cards, Deck options. `newPerDay` is now only for
+  decks that are not a subject's.
+- **Exam order for new cards** (`F.newOrder`): the topics of the soonest exam that has them come first, then cards
+  tagged `feb-mock`, then the order they were added in (spec order, deck by deck). So the Comp Sci test topics come
+  before the rest of Component 2, and the mock decks before the rest of Economics and Maths.
+- **Siblings wait for tomorrow** (`F.buried`): once a reversed card's one side (or one cloze number) is studied today, or
+  while it is still learning, its other new or review cards are left for the next day, like Anki's "bury siblings".
+  A redo does not bury.
+- **No review jumps over its exam** (`F.examCap`): a review interval that would pass the card's next exam (the soonest
+  exam with the card's topic) lands 2 days before it instead, so every card is seen once more just before the exam.
+  Hard, Good and Easy can then show the same interval. When the exam is 2 days away or less the normal interval is
+  used, and normal Anki spacing carries on after the exam.
+
 ### Sessions survive a reload
 
 The study session is kept in `localStorage` (`arete-card-session`) after every answer, so a reload, the phone closing
@@ -66,6 +92,19 @@ Every card carries `mod` (last change). Deleted card ids are kept in `cardDel` f
 this device have both changed, cards are merged card by card (`A.mergeCards`: newest change wins, deleted stays
 deleted, review history and images are joined) whichever copy you keep for everything else.
 Every edit, suspend, reset, undo and delete changes `mod` or writes a `cardDel` entry, so none of them is lost or brought back by a merge. The same card added on two devices (same deck, type and front) is kept once, the studied copy winning. A conflict while a study session is open waits until the session ends instead of asking mid-session.
+A card's progress is merged on its own (since 23 Dec 2026). Every answer, undo, suspend and reset also writes `sched`
+(when the schedule last changed). In a merge the wording, deck and tags come from the newest `mod`, but `queue, ivl,
+ease, step, due, reps, lapses, _was, sched` come from the copy with the newest `sched` (older cards without it: more
+`reps`). So Claude resending or rewording a card on one device never undoes a review made on another before they synced.
+
+### When progress is saved
+
+- Every answer is saved on the device at once (localStorage, or IndexedDB once the save outgrows it, PR 205). A failed
+  IndexedDB write is tried again rather than dropped, and an app update waits for the write to finish before it reloads.
+- The open study session (place in the deck, undo history) is kept in localStorage `arete-card-session` after every
+  answer and flip, so a reload, the app closing or an update carries on. It is per device and per day (4am rollover).
+- The cloud copy is uploaded 2 seconds after a change, and straight away when you leave the app (switch away, lock the
+  screen, close the tab), so the next device has it.
 
 ### The December 2026 reset
 
@@ -76,8 +115,8 @@ are deleted once (`cardsResetAt`), and any card made before that moment is dropp
 
 - **Decks.** Every card is in a deck. `::` makes subdecks, e.g. `Economics::Supply side`. Tapping a deck studies it and its subdecks.
 - **Three queues**, shown as three numbers like Anki: **new** (blue), **learning** (red), **to review** (green).
-- **Daily limits** per subject and per deck you study: 20 new cards and 200 reviews a day by default. Days roll over at 4am, like Anki.
-- **Order.** Learning cards that are due come first. Reviews and new cards are then mixed, with new cards spread evenly through the reviews. When nothing else is left, a learning card due in the next 20 minutes is shown early (Anki's "learn ahead limit").
+- **Daily limits** per subject and per deck you study: new cards a day set per subject (Comp Sci 15, Economics 10, Maths 5) and 200 reviews a day by default. Days roll over at 4am, like Anki.
+- **Order.** Learning cards that are due come first. Reviews and new cards are then mixed, with new cards spread evenly through the reviews. New cards come in exam order (see How Today picks cards). When nothing else is left, a learning card due in the next 20 minutes is shown early (Anki's "learn ahead limit").
 - **Buttons.** Again, Hard, Good, Easy, with the next interval written above each one. Keys: Space shows the answer (and then means Good), 1 to 4 grade, Z undoes the last answer.
 - **Scheduler.** Anki's SM-2 scheduler with Anki's default options:
   - Learning steps `1m 10m`. New card: Again 1m, Hard 6m, Good 10m, Easy 4d. Good on the last step graduates to 1 day.
@@ -157,7 +196,7 @@ The connector (`supabase/functions/arete-mcp`) has an `add_cards` tool. Claude s
 
 ## Stored data (inside the synced app state)
 
-- `cards[]`: `{ id, nid, deck, mod, type: basic|reverse|cloze|scheme, cloze, front, back, points[], tags[], html, diagram, diagramSide, subjectId, topicId, queue: new|learn|relearn|review|suspended, due (ms; reviews are due from 4am that day), ivl (days), ease (2.5 = 250%), step, reps, lapses, pos, created }`
+- `cards[]`: `{ id, nid, deck, mod, sched, type: basic|reverse|cloze|scheme, cloze, front, back, points[], tags[], html, diagram, diagramSide, subjectId, topicId, queue: new|learn|relearn|review|suspended, due (ms; reviews are due from 4am that day), ivl (days), ease (2.5 = 250%), step, reps, lapses, pos, created }`
 - `revlog[]`: one entry per answer `{ c: card id, t, g: 0-3, q: queue before, ivl, last, ms }`, kept for 60 days (at most 4000).
 - `media{}`: image file name (lower case) to a data URL.
 - `cardPrefs`: deck options, or null for Anki's defaults.
