@@ -143,21 +143,16 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain why a higher rate of economic growth is likely to reduce the budget deficit. [9 marks]",
+  "front": "Why does faster economic growth reduce the budget deficit?",
   "points": [
-   "Growth means AD shifts right from AD1 to AD2, so real GDP rises from Y1 to Y2",
-   "Higher incomes and profits raise income tax and corporation tax receipts",
-   "Higher spending raises VAT receipts",
-   "More jobs mean fewer people claim unemployment benefits, so welfare spending falls",
-   "These are automatic stabilisers, so the cyclical deficit shrinks",
-   "A structural deficit stays unless the government changes spending and taxes"
+   "Income tax, corporation tax and VAT receipts rise",
+   "Fewer people claim unemployment benefits",
+   "So the cyclical deficit shrinks"
   ],
   "tags": [
    "econ",
-   "exam",
-   "fiscal",
-   "deficit",
-   "twin-2019-p2-q07"
+   "diagram",
+   "fiscal"
   ],
   "diagram": {
    "type": "axes",
@@ -245,23 +240,44 @@
   "deck": "Economics::Fiscal policy"
  },
  {
+  "type": "basic",
+  "front": "Evaluation: why may growth not remove a budget deficit?",
+  "back": "Growth cuts only the cyclical deficit. A structural deficit stays until the government changes spending and taxes.",
+  "tags": [
+   "econ",
+   "eval",
+   "fiscal"
+  ],
+  "subject": "econ",
+  "topic": "Fiscal policy",
+  "deck": "Economics::Fiscal policy"
+ },
+ {
+  "type": "basic",
+  "front": "When does the national debt as a percentage of GDP rise?",
+  "back": "When the debt grows faster than nominal GDP.",
+  "tags": [
+   "econ",
+   "def",
+   "fiscal"
+  ],
+  "subject": "econ",
+  "topic": "Fiscal policy",
+  "deck": "Economics::Fiscal policy"
+ },
+ {
   "type": "scheme",
-  "front": "Explain factors that may lead to an increase in a country's national debt as a percentage of GDP. [15 marks]",
+  "front": "Name four causes of a rise in the national debt as a percentage of GDP.",
   "points": [
-   "The debt ratio is national debt divided by nominal GDP, so it rises if debt grows faster than GDP",
-   "A recession cuts tax revenue and raises benefit spending, so the deficit and the debt rise",
-   "Falling GDP in a recession also shrinks the denominator, raising the ratio",
-   "Extra spending in a crisis: furlough during the pandemic from 2020 raised borrowing",
-   "Higher interest rates raise debt interest payments, adding to the deficit",
-   "An ageing population raises pension and health spending",
-   "Low inflation means nominal GDP grows slowly"
+   "A recession",
+   "Crisis spending such as the furlough scheme from 2020",
+   "Higher interest rates raising debt interest payments",
+   "An ageing population raising pension and health spending"
   ],
   "tags": [
    "econ",
-   "exam",
-   "fiscal",
-   "deficit",
-   "twin-2025-p2-q09"
+   "recall",
+   "fiscal"
   ],
   "subject": "econ",
   "topic": "Fiscal policy",
@@ -300,24 +316,52 @@
   "deck": "Economics::Fiscal policy"
  },
  {
-  "type": "scheme",
-  "front": "Plan: evaluate the view that increasing taxation is the best way to reduce a budget deficit. [25 marks]",
-  "points": [
-   "Analysis: higher taxes raise revenue directly; a rise in progressive income tax also reduces inequality",
-   "Analysis: it cuts AD, so demand-pull inflation falls",
-   "Evaluation: higher taxes reduce incentives to work and invest; the Laffer curve shows revenue can fall if rates are too high",
-   "Evaluation: tax rises cut AD and growth, so revenue from other taxes falls and the deficit may shrink less",
-   "Evaluation: if the deficit is cyclical, growth will cut it without tax rises",
-   "Evaluation: the alternative is cutting spending, which hits public services and also cuts AD",
-   "Evaluation: indirect tax rises such as VAT are regressive and raise inflation",
-   "Conclusion: it depends on whether the deficit is cyclical or structural and on the tax chosen"
-  ],
+  "type": "basic",
+  "front": "Evaluation: why may raising tax rates fail to raise revenue?",
+  "back": "Higher rates cut the incentive to work and invest, so revenue can fall: the Laffer curve.",
   "tags": [
    "econ",
-   "essay",
-   "fiscal",
-   "deficit",
-   "twin-2024-p2-q14"
+   "eval",
+   "fiscal"
+  ],
+  "subject": "econ",
+  "topic": "Fiscal policy",
+  "deck": "Economics::Fiscal policy"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why may a tax rise cut the budget deficit by less than expected?",
+  "back": "It cuts AD and growth, so receipts from other taxes fall.",
+  "tags": [
+   "econ",
+   "eval",
+   "fiscal"
+  ],
+  "subject": "econ",
+  "topic": "Fiscal policy",
+  "deck": "Economics::Fiscal policy"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: why does a cyclical deficit not need tax rises?",
+  "back": "Growth will cut it through automatic stabilisers.",
+  "tags": [
+   "econ",
+   "eval",
+   "fiscal"
+  ],
+  "subject": "econ",
+  "topic": "Fiscal policy",
+  "deck": "Economics::Fiscal policy"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: what is the drawback of raising VAT to cut a deficit?",
+  "back": "VAT is regressive and raises inflation.",
+  "tags": [
+   "econ",
+   "eval",
+   "fiscal"
   ],
   "subject": "econ",
   "topic": "Fiscal policy",

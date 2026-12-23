@@ -1,38 +1,49 @@
 # Economics flashcards: how they are written and which decks exist
 
 Written 23 Dec 2026, when Leith asked this project to make the Econ flashcards while Claude B finishes the Econ
-question bank. 319 notes (354 cards once cloze and reversed cards are split) in 19 decks, one deck per Areté Economics
-topic, sent straight into Areté with `add_cards` (deck `Economics::<topic>`, subject `econ`, the exact topic name).
-There were no Econ cards before this. This replaces the old "Econ cards only after a lesson" rule for these decks.
+question bank. Reworked the same evening after Leith's feedback ("why am i getting a 9 marker with a diagram"):
+387 notes (422 cards once cloze and reversed cards are split) in 19 decks, one deck per Areté Economics topic, sent
+straight into Areté with `add_cards` (deck `Economics::<topic>`, subject `econ`, the exact topic name).
 
 ## The card rule
 
-A card holds exactly what earns full marks, nothing more (Leith, 15 Dec 2026):
+**A card is something Leith can answer from memory in a few seconds.** Full exam questions (9, 15 and 25-markers,
+"With the help of a diagram, explain…", essay plans) do NOT go on cards: they belong in the question bank and papers.
+Their content is broken into short cards instead:
+
+- a definition, a fact or a dated UK example
+- one short chain of reasoning ("Why does a monopsony pay a lower wage?")
+- one evaluation point, fronted `Evaluation: …`
+- one formula or method (cloze), or a short calculation with its working
+- what shifts and which way on a diagram, with the diagram on the back
+- a short list to recall, at most six items, each a few words
+
+And, as before (Leith, 15 Dec 2026), a card holds exactly what earns full marks, nothing more:
 
 - No brackets for asides, no "or" alternatives, no "e.g." or "i.e.", no "etc", no optional extras.
-  Brackets are allowed only inside maths (`A ÷ (A + B)`) and in the `[n marks]` label.
-  "or" is allowed only where it is part of a definition, never as a choice of answers.
+  Brackets are allowed only inside maths (`A ÷ (A + B)`). No `[n marks]` labels.
 - Where several answers would score, one is chosen and carded.
-- `build.py` lints every deck for these and refuses nothing silently: it prints `!!` lines to fix.
+- `build.py` lints every deck for these and prints `!!` lines to fix.
+
+**Keep Leith's progress.** He studies these on more than one device. To change a card, send the same front again (it
+updates in place) or send the new card with `"replaces": "<old front>"`. Only delete a card when there is nothing to
+replace it with. Note: `replaces` keeps the old card's type and diagram, so only use it when the new card has the same
+type (scheme for scheme) and the same diagram.
 
 ## Card types
 
 | Type | Used for | Example |
 | --- | --- | --- |
-| `basic` | Definitions, one fact, a UK example | "Define relative poverty." |
+| `basic` | Definitions, one fact, one chain, one evaluation point, a UK example | "Define relative poverty." |
 | `reversed` | Pairs worth learning both ways (term and definition) | Elasticity terms |
 | `cloze` | Formulas and methods | "Gini = {{c1::A ÷ (A + B)}}" |
-| `scheme` | Lists, analysis chains, 9, 15 and 25-mark plans: one point per line | "Explain the role of profit in a market economy. [15 marks]" |
+| `scheme` | Short lists, a three-step chain, a diagram shift: one point per line | "What does a subsidy do to supply, price and quantity?" |
 
-- **Exam cards** use the real AQA wording when they twin a past question, tagged `twin-YYYY-pN-qNN`
-  (Nov 2021 is `twin-2021-nov-p1-qNN`). 35 cards twin real questions. Other exam cards are written in the same shape.
-- **Essay plans** (15 and 25 marks) list the analysis chain, then `Evaluation:` lines and a `Judgement:` line, because
-  micro essays are Leith's weak spot (KA2 micro essay 18/25) and the examiner reports say evaluation is where marks go.
-- **Diagrams** are on 30 cards, only where the diagram earns marks. Straight-line diagrams use the `axes` format
-  (docs/flashcards.md); curved ones (PPF, LRAC, Phillips, Laffer, Lorenz) are inline `svg` with light strokes for the
-  dark card face. Every diagram was rendered with Playwright and checked before sending.
-- Tags: `econ`, a kind (`def`, `recall`, `calc`, `method`, `diagram`, `exam`, `essay`, `eval`, `example`), the deck
-  short name and a sub-topic.
+- **Diagrams** are on 29 cards, on the back. Straight-line diagrams use the `axes` format (docs/flashcards.md); curved
+  ones (PPF, LRAC, Phillips, Laffer, Lorenz) are inline `svg`. They are drawn in light colours, so the cream V4 card
+  face shows them on a dark panel (`.flip .fc-dg svg` in v4/v4.css). Every diagram was rendered and checked.
+- Tags: `econ`, a kind (`def`, `recall`, `chain`, `calc`, `method`, `diagram`, `eval`, `example`), the deck short name
+  and a sub-topic.
 
 ## Decks
 
@@ -40,32 +51,32 @@ February mock topics (spec 3.1.3, 3.1.6, 3.1.8, 3.2.2 to 3.2.6) come first.
 
 | Deck | Notes | Cards | Diagrams | File |
 | --- | --- | --- | --- | --- |
-| Price determination in a competitive market | 16 | 16 | 2 | price-determination.json |
-| Elasticity | 18 | 27 | 1 | elasticity.json |
-| The labour market | 21 | 22 | 4 | labour-market.json |
-| Market failure | 20 | 23 | 3 | market-failure.json |
-| Government intervention | 23 | 23 | 4 | government-intervention.json |
+| Price determination in a competitive market | 17 | 17 | 2 | price-determination.json |
+| Elasticity | 22 | 31 | 1 | elasticity.json |
+| The labour market | 26 | 27 | 4 | labour-market.json |
+| Market failure | 25 | 28 | 3 | market-failure.json |
+| Government intervention | 32 | 32 | 4 | government-intervention.json |
 | Measures of economic performance | 13 | 16 | 0 | measures-of-performance.json |
-| Aggregate demand and supply | 17 | 22 | 3 | ad-as.json |
-| Economic growth | 12 | 12 | 1 | economic-growth.json |
-| Macroeconomic objectives and policy | 18 | 20 | 1 | macro-objectives.json |
-| Financial markets and monetary policy | 20 | 22 | 0 | financial-markets-monetary-policy.json |
-| Fiscal policy | 15 | 15 | 1 | fiscal-policy.json |
-| Supply-side policies | 12 | 12 | 1 | supply-side-policies.json |
-| The international economy | 24 | 27 | 2 | international-economy.json |
-| **Mock total** | **229** | **257** | | |
-| Economic methodology and the economic problem | 8 | 8 | 1 | methodology.json |
-| Individual economic decision making | 16 | 16 | 0 | individual-decision-making.json |
-| Production, costs and revenue | 21 | 25 | 1 | production-costs-revenue.json |
-| Perfect competition and monopoly | 15 | 16 | 1 | perfect-competition-monopoly.json |
-| Market structures | 19 | 19 | 1 | market-structures.json |
-| Income and wealth distribution | 11 | 13 | 2 | income-wealth-distribution.json |
-| **Total** | **319** | **354** | **30** | |
+| Aggregate demand and supply | 24 | 29 | 3 | ad-as.json |
+| Economic growth | 14 | 14 | 1 | economic-growth.json |
+| Macroeconomic objectives and policy | 21 | 23 | 1 | macro-objectives.json |
+| Financial markets and monetary policy | 25 | 27 | 0 | financial-markets-monetary-policy.json |
+| Fiscal policy | 20 | 20 | 1 | fiscal-policy.json |
+| Supply-side policies | 13 | 13 | 1 | supply-side-policies.json |
+| The international economy | 28 | 31 | 2 | international-economy.json |
+| **Mock total** | **280** | **308** | | |
+| Economic methodology and the economic problem | 10 | 10 | 1 | methodology.json |
+| Individual economic decision making | 17 | 17 | 0 | individual-decision-making.json |
+| Production, costs and revenue | 24 | 28 | 1 | production-costs-revenue.json |
+| Perfect competition and monopoly | 17 | 18 | 1 | perfect-competition-monopoly.json |
+| Market structures | 23 | 23 | 1 | market-structures.json |
+| Income and wealth distribution | 16 | 18 | 2 | income-wealth-distribution.json |
+| **Total** | **387** | **422** | **29** | |
 
 ## Pace
 
 About 10 new Econ cards a day (agreed with ChatGPT alongside 15 new CS cards a day). From 24 Dec the mock decks take
-about 26 days (to about 18 Jan), and the rest of the spec is first seen by about 28 Jan, well before the 9 Feb mock.
+about 31 days (to about 23 Jan), and the rest of the spec is first seen by about 3 Feb, before the 9 Feb mock.
 Study the mock decks first.
 
 ## Facts

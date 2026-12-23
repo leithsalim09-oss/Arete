@@ -27,21 +27,59 @@
  },
  {
   "type": "scheme",
-  "front": "Explain how the price mechanism allocates resources in a market economy. [15 marks]",
+  "front": "Name the three functions of the price mechanism.",
   "points": [
-   "Rationing function: when a good is scarce its price rises, so only those most willing and able to pay buy it",
-   "Signalling function: price changes tell producers and consumers where resources are wanted",
-   "Incentive function: a higher price raises profit, giving firms an incentive to supply more",
-   "Example of a product market: a rise in demand for electric cars raises their price and profit, so firms switch resources to making them",
-   "Example of a factor market: a shortage of skilled workers raises their wage, attracting workers to train",
-   "Resources move from falling markets to growing ones without any central planning",
-   "Diagram: demand shifts right, excess demand at the old price, price rises to the new equilibrium"
+   "Rationing",
+   "Signalling",
+   "Incentive"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "failure",
-   "twin-2022-p1-q09"
+   "price-mechanism"
+  ],
+  "subject": "econ",
+  "topic": "Market failure",
+  "deck": "Economics::Market failure"
+ },
+ {
+  "type": "basic",
+  "front": "What is the rationing function of price?",
+  "back": "When a good is scarce its price rises, so only those most willing and able to pay buy it.",
+  "tags": [
+   "econ",
+   "def",
+   "failure",
+   "price-mechanism"
+  ],
+  "subject": "econ",
+  "topic": "Market failure",
+  "deck": "Economics::Market failure"
+ },
+ {
+  "type": "basic",
+  "front": "What is the signalling function of price?",
+  "back": "Price changes tell producers and consumers where resources are wanted.",
+  "tags": [
+   "econ",
+   "def",
+   "failure",
+   "price-mechanism"
+  ],
+  "subject": "econ",
+  "topic": "Market failure",
+  "deck": "Economics::Market failure"
+ },
+ {
+  "type": "basic",
+  "front": "What is the incentive function of price?",
+  "back": "A higher price raises profit, giving firms an incentive to supply more.",
+  "tags": [
+   "econ",
+   "def",
+   "failure",
+   "price-mechanism"
   ],
   "subject": "econ",
   "topic": "Market failure",
@@ -157,18 +195,15 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain why a chemical firm that pollutes a river overproduces in a free market.",
+  "front": "Why does a polluting firm overproduce in a free market?",
   "points": [
-   "Pollution harms third parties such as fishermen, a negative production externality",
-   "The firm considers only its private costs, so MSC lies above MPC by the external cost",
+   "It ignores the external cost, so MSC lies above MPC",
    "The market produces Qm where MPC = MPB",
-   "The social optimum is Q* where MSC = MSB",
-   "So the market overproduces by Qm minus Q*, a welfare loss",
-   "The cause is missing property rights over the river"
+   "The social optimum Q* is where MSC = MSB, so Qm is too high"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "failure",
    "externalities"
   ],
@@ -253,23 +288,17 @@
  },
  {
   "type": "scheme",
-  "front": "Explain why the use of petrol and diesel cars may be a source of market failure. [15 marks]",
+  "front": "Why are car journeys overconsumed in a free market?",
   "points": [
-   "Market failure is when the price mechanism misallocates resources",
-   "Exhaust fumes harm the health of third parties, a negative consumption externality",
-   "Congestion and noise impose further external costs on other road users and residents",
-   "Drivers consider only their private benefit, so MSB lies below MPB",
-   "The market settles at Qm where MPB = MPC, above the social optimum Q* where MSB = MSC",
-   "So car journeys are overconsumed and there is a welfare loss",
-   "No one owns clean air, so there are missing property rights and no market for it",
-   "Information failure: drivers underestimate the harm to their own health"
+   "Exhaust fumes, noise and congestion harm third parties",
+   "Drivers ignore these costs, so MSB lies below MPB",
+   "The market consumes Qm, above the social optimum Q*"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "failure",
-   "externalities",
-   "twin-2018-p1-q09"
+   "externalities"
   ],
   "diagram": {
    "type": "axes",
@@ -351,18 +380,30 @@
   "deck": "Economics::Market failure"
  },
  {
+  "type": "basic",
+  "front": "Why is there no market for clean air?",
+  "back": "No one owns it: missing property rights.",
+  "tags": [
+   "econ",
+   "chain",
+   "failure",
+   "externalities"
+  ],
+  "subject": "econ",
+  "topic": "Market failure",
+  "deck": "Economics::Market failure"
+ },
+ {
   "type": "scheme",
-  "front": "With the help of a diagram, explain why vaccinations are underconsumed in a free market.",
+  "front": "Why are vaccinations underconsumed in a free market?",
   "points": [
-   "A vaccinated person also protects others, so there is a positive consumption externality",
-   "MSB lies above MPB",
-   "Consumers buy where MPB = MPC, at Qm",
-   "The social optimum is where MSB = MSC, at Q*",
-   "So the market underconsumes by Q* minus Qm, a welfare loss"
+   "A vaccinated person protects others, so MSB lies above MPB",
+   "Consumers buy Qm where MPB = MPC",
+   "The social optimum Q* is where MSB = MSC, so Qm is too low"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "failure",
    "externalities"
   ],
@@ -502,24 +543,28 @@
   "deck": "Economics::Market failure"
  },
  {
-  "type": "scheme",
-  "front": "Explain why imperfect and asymmetric information may lead to market failure in the market for food. [15 marks]",
-  "points": [
-   "Imperfect information: consumers lack the knowledge to make the best choice",
-   "Consumers underestimate the long-term health costs of sugary and fatty food",
-   "So their MPB is overstated and unhealthy food is overconsumed, a demerit good",
-   "Asymmetric information: producers know more about ingredients and sugar content than consumers",
-   "Producers can use framing and advertising to make unhealthy food seem healthy",
-   "Consumers underestimate the benefits of healthy food, so it is underconsumed, a merit good",
-   "Resources are misallocated: too much unhealthy food and too little healthy food is produced",
-   "Diagram: the perceived MPB lies above the true benefit, so the market quantity is above the optimum"
-  ],
+  "type": "basic",
+  "front": "How does imperfect information cause overconsumption of unhealthy food?",
+  "back": "Consumers underestimate the long-term health costs, so they overstate their private benefit.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "failure",
-   "information",
-   "twin-2024-p1-q09"
+   "information"
+  ],
+  "subject": "econ",
+  "topic": "Market failure",
+  "deck": "Economics::Market failure"
+ },
+ {
+  "type": "basic",
+  "front": "How do producers use asymmetric information in the food market?",
+  "back": "They know more about ingredients than consumers, so they use framing and advertising to make unhealthy food seem healthy.",
+  "tags": [
+   "econ",
+   "chain",
+   "failure",
+   "information"
   ],
   "subject": "econ",
   "topic": "Market failure",

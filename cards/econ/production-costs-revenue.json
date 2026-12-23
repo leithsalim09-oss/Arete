@@ -14,7 +14,7 @@
  },
  {
   "type": "scheme",
-  "front": "A factory with 40 workers produces 2600 units a week. After new machines, 36 workers produce 2700 units. Calculate the percentage change in labour productivity to one decimal place. [2 marks]",
+  "front": "A factory with 40 workers produces 2600 units a week. After new machines, 36 workers produce 2700 units. Calculate the percentage change in labour productivity to one decimal place.",
   "points": [
    "Productivity rises from 2600 ÷ 40 = 65 to 2700 ÷ 36 = 75 units per worker",
    "Change = 10 ÷ 65 × 100 = 15.4%"
@@ -196,15 +196,9 @@
   "deck": "Economics::Production, costs and revenue"
  },
  {
-  "type": "scheme",
-  "front": "With the help of a diagram, explain the shape of the long-run average cost curve and the minimum efficient scale.",
-  "points": [
-   "LRAC falls at first as output rises because of economies of scale",
-   "The minimum efficient scale is the lowest output at which long-run average cost is minimised",
-   "LRAC may then be flat over a range of output, with constant returns to scale",
-   "At high output LRAC rises because of diseconomies of scale",
-   "A high MES compared with market size means only a few firms survive, so the industry is concentrated"
-  ],
+  "type": "basic",
+  "front": "Define the minimum efficient scale.",
+  "back": "The lowest output at which long-run average cost is minimised.",
   "tags": [
    "econ",
    "diagram",
@@ -221,25 +215,56 @@
   "deck": "Economics::Production, costs and revenue"
  },
  {
-  "type": "scheme",
-  "front": "Explain, using examples, how the existence of economies and diseconomies of scale affect firms' average costs of production. [15 marks]",
-  "points": [
-   "Economies of scale are falls in long-run average cost as output rises",
-   "Technical: a large car maker uses automated production lines, spreading their cost over more units",
-   "Purchasing: Tesco buys in bulk and gets lower prices per unit from suppliers",
-   "Financial: large firms borrow at lower interest rates because they are seen as less risky",
-   "External economies: firms in the same area share skilled labour and suppliers",
-   "Diseconomies of scale are rises in long-run average cost as output rises",
-   "Poor communication and coordination in very large firms raise average cost",
-   "Diagram: LRAC falls to the MES, then rises with diseconomies",
-   "Diseconomies of scale are not diminishing returns: they happen in the long run when all factors vary"
-  ],
+  "type": "basic",
+  "front": "Why does the LRAC curve fall and then rise?",
+  "back": "It falls because of economies of scale and rises because of diseconomies of scale.",
   "tags": [
    "econ",
-   "exam",
+   "chain",
    "costs",
-   "scale",
-   "twin-2024-p1-q13"
+   "scale"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "What does a high minimum efficient scale compared with market size mean?",
+  "back": "Only a few firms can survive, so the industry is concentrated.",
+  "tags": [
+   "econ",
+   "chain",
+   "costs",
+   "scale"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between diseconomies of scale and diminishing returns?",
+  "back": "Diseconomies of scale happen in the long run, when all factors vary. Diminishing returns happen in the short run, with a fixed factor.",
+  "tags": [
+   "econ",
+   "def",
+   "costs",
+   "scale"
+  ],
+  "subject": "econ",
+  "topic": "Production, costs and revenue",
+  "deck": "Economics::Production, costs and revenue"
+ },
+ {
+  "type": "basic",
+  "front": "Example of a purchasing economy of scale.",
+  "back": "Tesco buys in bulk and pays suppliers less per unit.",
+  "tags": [
+   "econ",
+   "example",
+   "costs",
+   "scale"
   ],
   "subject": "econ",
   "topic": "Production, costs and revenue",
@@ -288,23 +313,18 @@
  },
  {
   "type": "scheme",
-  "front": "Explain the role of profit in a market economy. [15 marks]",
+  "front": "Name four roles of profit in a market economy.",
   "points": [
-   "Profit is total revenue minus total cost",
-   "Signal: high profits show which goods consumers want",
-   "Incentive: supernormal profit attracts new firms into a market, raising supply",
-   "Losses signal firms to leave, freeing resources for other uses",
-   "Profit is a reward for enterprise and risk-taking",
-   "Retained profit is the main source of finance for investment, raising productivity",
-   "Profit funds research and development, raising dynamic efficiency",
-   "So profit allocates resources to where they are most valued"
+   "A signal of what consumers want",
+   "An incentive for firms to enter a market",
+   "A reward for enterprise and risk-taking",
+   "A source of finance for investment"
   ],
   "tags": [
    "econ",
-   "exam",
+   "recall",
    "costs",
-   "profit",
-   "twin-2018-p1-q13"
+   "profit"
   ],
   "subject": "econ",
   "topic": "Production, costs and revenue",

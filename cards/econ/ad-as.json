@@ -65,19 +65,15 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how a fall in interest rates affects real GDP and the price level. [9 marks]",
+  "front": "How does a fall in interest rates shift AD?",
   "points": [
-   "Borrowing is cheaper and saving earns less, so consumption rises",
-   "Investment rises because projects are cheaper to finance",
-   "Lower rates cut mortgage payments, raising disposable income",
-   "Consumption and investment are components of AD, so AD shifts right from AD1 to AD2",
-   "The multiplier makes the final rise in AD larger than the first rise in spending",
-   "Real GDP rises from Y1 to Y2 and the price level rises from P1 to P2",
-   "The closer the economy is to full capacity, the more of the rise is in prices rather than output"
+   "Borrowing is cheaper and saving earns less, so consumption and investment rise",
+   "AD shifts right from AD1 to AD2",
+   "Real GDP rises from Y1 to Y2 and the price level rises from P1 to P2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "adas"
   ],
   "diagram": {
@@ -167,6 +163,32 @@
  },
  {
   "type": "basic",
+  "front": "Why does a fall in interest rates raise consumption by homeowners?",
+  "back": "Lower mortgage payments raise their disposable income.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: when does a rise in AD mainly raise prices rather than real GDP?",
+  "back": "When the economy is close to full capacity, because there are few spare resources.",
+  "tags": [
+   "econ",
+   "eval",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
   "front": "Define the multiplier.",
   "back": "The process by which an initial change in an injection leads to a larger final change in national income.",
   "tags": [
@@ -194,7 +216,7 @@
  },
  {
   "type": "scheme",
-  "front": "The marginal propensity to consume is 0.6. Government spending rises by £10bn. Calculate the final change in national income. [2 marks]",
+  "front": "The marginal propensity to consume is 0.6. Government spending rises by £10bn. Calculate the final change in national income.",
   "points": [
    "Multiplier = 1 ÷ (1 − 0.6) = 2.5",
    "Change in national income = 2.5 × £10bn = £25bn"
@@ -224,24 +246,52 @@
   "deck": "Economics::Aggregate demand and supply"
  },
  {
-  "type": "scheme",
-  "front": "Explain how the multiplier and accelerator affect the overall level of economic activity. [15 marks]",
-  "points": [
-   "The multiplier: an injection becomes income for others, who spend part of it, so national income rises by more than the injection",
-   "The size of the multiplier depends on the MPC: a higher MPC gives a larger multiplier",
-   "Withdrawals of saving, tax and imports make each round of spending smaller",
-   "The accelerator: investment depends on the rate of change of national income",
-   "When output growth rises, firms need more capital, so investment rises sharply",
-   "The two interact: higher investment has a multiplier effect, raising growth, which raises investment again",
-   "They work in reverse in a downturn, so they make the economic cycle more volatile",
-   "Diagram: AD shifts right by more than the initial injection"
-  ],
+  "type": "basic",
+  "front": "Why does an injection raise national income by more than the injection?",
+  "back": "It becomes income for others, who spend part of it, so spending passes round in rounds: the multiplier.",
   "tags": [
    "econ",
-   "exam",
-   "adas",
-   "multiplier",
-   "twin-2024-p2-q13"
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "What makes the multiplier larger?",
+  "back": "A higher marginal propensity to consume, because less of each round leaks out in saving, tax and imports.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "How do the multiplier and accelerator work together?",
+  "back": "Higher investment has a multiplier effect that raises growth, and faster growth raises investment again through the accelerator.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Why do the multiplier and accelerator make the economic cycle more volatile?",
+  "back": "They also work in reverse, so a small fall in spending becomes a large fall in output.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
   ],
   "subject": "econ",
   "topic": "Aggregate demand and supply",
@@ -281,23 +331,16 @@
  },
  {
   "type": "scheme",
-  "front": "Explain the possible causes of a shift in the short-run aggregate supply curve to the left. [15 marks]",
+  "front": "What does a leftward shift of SRAS do to the price level and real GDP?",
   "points": [
-   "SRAS shows output firms supply at each price level with costs fixed",
-   "A rise in world oil and gas prices raises energy costs for firms",
-   "A depreciation of the pound makes imported raw materials dearer",
-   "Wage rises above productivity growth raise unit labour costs",
-   "Higher indirect taxes on firms raise costs of supplying goods",
-   "Supply shocks such as broken supply chains cut output at each price level",
-   "Each cost rise is a decrease in SRAS from SRAS1 to SRAS2",
-   "The price level rises from P1 to P2 and real GDP falls from Y1 to Y2: cost-push inflation"
+   "The price level rises from P1 to P2",
+   "Real GDP falls from Y1 to Y2",
+   "This is cost-push inflation"
   ],
   "tags": [
    "econ",
-   "exam",
-   "adas",
-   "sras",
-   "twin-2023-p2-q11"
+   "diagram",
+   "adas"
   ],
   "diagram": {
    "type": "axes",
@@ -385,6 +428,19 @@
   "deck": "Economics::Aggregate demand and supply"
  },
  {
+  "type": "basic",
+  "front": "Why do wage rises above productivity growth shift SRAS left?",
+  "back": "They raise unit labour costs.",
+  "tags": [
+   "econ",
+   "chain",
+   "adas"
+  ],
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
   "type": "scheme",
   "front": "Name six determinants of LRAS.",
   "points": [
@@ -407,19 +463,16 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how investment in education and training can increase long-run aggregate supply.",
+  "front": "How does investment in education and training shift LRAS?",
   "points": [
-   "Training raises workers' skills and labour productivity",
-   "More output can be produced with the same resources, so the productive capacity of the economy rises",
-   "LRAS shifts right from LRAS1 to LRAS2",
-   "Potential output rises from Y1 to Y2 and the price level falls from P1 to P2",
-   "The effect takes years to come through, a time lag"
+   "It raises skills and labour productivity",
+   "Productive capacity rises, so LRAS shifts right from LRAS1 to LRAS2",
+   "Potential output rises from Y1 to Y2"
   ],
   "tags": [
    "econ",
-   "exam",
-   "adas",
-   "lras"
+   "diagram",
+   "adas"
   ],
   "diagram": {
    "type": "axes",
@@ -502,6 +555,19 @@
     }
    ]
   },
+  "subject": "econ",
+  "topic": "Aggregate demand and supply",
+  "deck": "Economics::Aggregate demand and supply"
+ },
+ {
+  "type": "basic",
+  "front": "Evaluation: what is the main drawback of education and training as a way to raise LRAS?",
+  "back": "A long time lag: training takes years to raise productivity.",
+  "tags": [
+   "econ",
+   "eval",
+   "adas"
+  ],
   "subject": "econ",
   "topic": "Aggregate demand and supply",
   "deck": "Economics::Aggregate demand and supply"

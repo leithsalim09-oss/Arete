@@ -118,19 +118,15 @@
  },
  {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how the price mechanism responds to a fall in the supply of coffee beans after poor harvests. [9 marks]",
+  "front": "What happens to price and quantity when supply falls?",
   "points": [
-   "Poor harvests cut output, so supply shifts left from S1 to S2",
-   "At the old price P1 there is now excess demand",
-   "The price rises to ration the scarce coffee to those most willing and able to pay",
-   "The higher price signals scarcity and gives producers an incentive to supply more along S2",
-   "Quantity demanded contracts along D as the price rises",
-   "The new equilibrium is E2, at a higher price P2 and a lower quantity Q2",
-   "Demand for coffee is price inelastic, so the price rises a lot and quantity falls only a little"
+   "Supply shifts left from S1 to S2",
+   "Excess demand at the old price, so the price rises",
+   "New equilibrium at a higher price P2 and a lower quantity Q2"
   ],
   "tags": [
    "econ",
-   "exam",
+   "diagram",
    "price"
   ],
   "diagram": {
@@ -219,21 +215,30 @@
   "deck": "Economics::Price determination in a competitive market"
  },
  {
+  "type": "basic",
+  "front": "Why does a fall in the supply of coffee raise its price a lot?",
+  "back": "Demand for coffee is price inelastic.",
+  "tags": [
+   "econ",
+   "chain",
+   "price"
+  ],
+  "subject": "econ",
+  "topic": "Price determination in a competitive market",
+  "deck": "Economics::Price determination in a competitive market"
+ },
+ {
   "type": "scheme",
-  "front": "With the help of a diagram, explain how cheaper transportation and a construction boom have led to growth in the market for sand. [9 marks]",
+  "front": "Demand and supply both shift right. What happens to quantity and price?",
   "points": [
-   "Cheaper transport cuts firms' costs, so supply shifts right from S1 to S2",
-   "Sand has a derived demand: a construction boom raises demand for sand, so demand shifts right from D1 to D2",
-   "At the old price there is excess demand, because demand has shifted further than supply",
-   "The price rises, rationing sand and giving suppliers an incentive to expand output",
-   "The new equilibrium E2 has a higher quantity Q2, so the market grows",
-   "The price rises to P2 because the demand shift is larger than the supply shift"
+   "Quantity rises",
+   "The price rises if demand shifts more than supply",
+   "The price falls if supply shifts more than demand"
   ],
   "tags": [
    "econ",
-   "exam",
-   "price",
-   "twin-2019-p1-q03"
+   "diagram",
+   "price"
   ],
   "diagram": {
    "type": "axes",
