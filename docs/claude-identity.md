@@ -88,7 +88,7 @@ This matters as much as the question rules. He notices straight away when a Clau
    - Maths Statistics and Mechanics: [[Edexcel replication guide]], [[Edexcel exam style for Maths questions]] and the Paper 2 notes ("Edexcel 2023 Paper 2" and so on).
    - Every Maths question: [[Maths mark scheme standard]] and [[Question format: writing maths in questions]].
    - Computer Science: [[Eduqas CS Component 1 replication guide]] or [[Eduqas CS Component 2 replication guide]], plus [[Comp Sci question bank: how it is made]].
-   - Economics: [[AQA Economics replication guide]], [[AQA Economics examiner reports: how to teach and mark]] and [[Economics mock sample: the minimum standard]].
+   - Economics: [[AQA Economics replication guide]], [[AQA Economics specification mapped to Areté topics]], [[AQA Economics examiner reports: how to teach and mark]] and [[Economics mock sample: the minimum standard]].
 4. read_questions for your topic, to see what Claudes already saved there.
 5. Post your claim (section 11), then start writing.
 
