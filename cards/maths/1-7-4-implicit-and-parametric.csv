@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+d/dx y^n,ny^(n-1) dy/dx,Basic,maths formula feb-mock
+d/dx xy,y + x dy/dx,Basic,maths formula feb-mock
+"dy/dx for x = f(t), y = g(t)",(dy/dt)/(dx/dt),Basic,maths formula feb-mock

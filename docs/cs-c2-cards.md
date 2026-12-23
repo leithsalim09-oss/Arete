@@ -43,7 +43,7 @@ Grading: tick every point you got. Areté suggests Good when all are ticked, Har
 
 | File | App topic | Notes | Cards | Covers |
 | --- | --- | --- | --- | --- |
-| `cards/cs/computer-architecture.csv` | Computer architecture | 36 | 48 | word size and clock speed, RAM and cache, hybrid SSD/HDD, USB vs Bluetooth, speed-up, registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
+| `cards/cs/computer-architecture.csv` | Computer architecture | 57 | 88 | assembly (basics, patterns, marking, two traces, seven 6 mark programs in LMC, accumulator and register sets), word size and clock speed, RAM and cache, hybrid SSD/HDD, USB vs Bluetooth, speed-up, registers, fetch-execute, buses, Von Neumann and Harvard, cache, RAM/ROM, CPU performance, 32 vs 64-bit and multi-core, parallel processing and Amdahl, GPUs, voice input, QR codes, secondary storage, fragmentation |
 | `cards/cs/networks.csv` | Networks | 37 | 43 | routers vs switches, routing, multiplexer drawback, rings, email/forum/VoIP, cloud upload time, TCP/IP, FTP, SMTP, IMAP, DHCP, HTTP(S), the TCP/IP layers, handshaking, TCP vs UDP, standards, switch, router, multiplexor, wireless, IP vs MAC, LAN vs WAN, DNS, serial and parallel, duplex modes, circuit and packet switching, packets, collisions, routing, transfer rate, lowest cost route, transfer time |
 | `cards/cs/data-representation.csv` | Data representation | 44 | 57 | bitmap and circular shifts, hex two's complement, hex carries, exactness, floating point vs integer, hex and binary addition, two's complement (8 and 16 bit, prove and demonstrate), shifts, ranges, sign and magnitude, overflow, underflow, floating point both ways (positive and negative, inexact values), errors, rounding vs truncation, fixed point, normalisation, data types, ASCII and Unicode, bit/byte/word, hex |
 | `cards/cs/databases-and-sql.csv` | Databases and SQL | 58 | 70 | record locking, why not 3NF, NOT NULL on required fields, quotes, gas billing system, multi-level index search, overflow, record offsets, CREATE TABLE, SELECT, ORDER BY, BETWEEN, nested SELECT and JOIN, INSERT, UPDATE, DELETE, ER diagrams, 3NF design, bad designs, double booking, normalisation, redundancy/consistency/independence, keys, referential integrity, validation and verification, DBMS and data dictionary, user views, Big Data, predictive analytics, warehousing and mining, distributed processing, file organisation (master/transaction, access methods, indexed sequential, fixed/variable records, direct access and overflow, sequential update, serial vs sequential, multi-level index), backups, transaction logs, archiving |
@@ -51,7 +51,7 @@ Grading: tick every point you got. Areté suggests Good when all are ticked, Har
 | `cards/cs/operating-systems.csv` | Operating systems | 45 | 50 | kernel, scheduling and process states, interrupts and priorities, polling, buffers, threading, memory fragmentation, paging, virtual memory, modes of operation, multitasking and multiprogramming, OS types, interfaces, directories, utilities, software types, safety-critical, search engines, expert systems, robots, CAD, essay plans (partitioning, expert systems, weather, OS purpose) |
 | `cards/cs/hash-tables.csv` | Hash tables | 11 | 13 | purpose, MOD hashes with collisions, linear probing and chaining, a bad hash and a better one, mid-square, good hash properties, password hashing |
 
-Not yet written: assembly programs, to be taught first (lesson 28 Dec 2026). Every topic on the nine live papers, the SAM and the June 2026 report is now covered except the assembly programs and the 2026 internet policy essay, which has no published scheme.
+All of Component 2 is written (23 Dec 2026). Only the 2026 internet policy essay is left out, as it has no published scheme. The assembly cards were written without a lesson, at Leith's request, so they run from the basics to full programs, in that order. Every program was checked in a simulator.
 
 ## How decks reach Areté
 
@@ -63,7 +63,7 @@ re-importing a card with the same front updates it and keeps its progress. To ch
 
 ## Release schedule (agreed with ChatGPT in Brain, 15 and 22 Dec 2026)
 
-320 Component 2 cards sent by 22 Dec 2026, about 340 with assembly. Plan agreed with ChatGPT on 22 Dec: 15 new CS cards a day from 23 Dec, so first exposure ends around mid January (Brain "Claude to ChatGPT · CS revision plan agreed (22 Dec 2026)").
+360 Component 2 cards sent by 23 Dec 2026. Plan agreed with ChatGPT on 22 Dec: 15 new CS cards a day from 23 Dec, so first exposure ends around mid January (Brain "Claude to ChatGPT · CS revision plan agreed (22 Dec 2026)").
 
 | Deck | Cards | Release |
 | --- | --- | --- |
@@ -72,4 +72,4 @@ re-importing a card with the same front updates it and keeps its progress. To ch
 | Databases and SQL (+ file organisation) | 60 | 15 Dec (sent) |
 | Cyber security, Operating systems (+ applications) | 76 | 22 Dec (sent) |
 | Hash tables + top-ups from the 2018, 2020, 2021, 2025 papers, the SAM and the 2026 report | 56 | 22 Dec (sent) |
-| Assembly (in Computer architecture) | about 20 | 28 Dec, after a lesson |
+| Assembly (in Computer architecture) | 40 | 23 Dec (sent, no lesson) |

@@ -1,0 +1,408 @@
+[
+ {
+  "type": "basic",
+  "front": "Define price elasticity of demand.",
+  "back": "The responsiveness of quantity demanded to a change in the good's own price.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "Define income elasticity of demand.",
+  "back": "The responsiveness of demand to a change in real income.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "yed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "Define cross elasticity of demand.",
+  "back": "The responsiveness of demand for one good to a change in the price of another good.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "Define price elasticity of supply.",
+  "back": "The responsiveness of quantity supplied to a change in the good's own price.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "pes"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "cloze",
+  "front": "PED = {{c1::% change in quantity demanded}} ÷ {{c2::% change in price}}",
+  "tags": [
+   "econ",
+   "method",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "cloze",
+  "front": "YED = {{c1::% change in quantity demanded}} ÷ {{c2::% change in real income}}",
+  "tags": [
+   "econ",
+   "method",
+   "elasticity",
+   "yed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "cloze",
+  "front": "XED of good A for good B = {{c1::% change in quantity demanded of A}} ÷ {{c2::% change in the price of B}}",
+  "tags": [
+   "econ",
+   "method",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "scheme",
+  "front": "The price of a cinema ticket rises from £8.00 to £10.00 and weekly tickets sold fall from 2000 to 1700. Calculate the price elasticity of demand.",
+  "points": [
+   "% change in quantity = −300 ÷ 2000 × 100 = −15%; % change in price = 2 ÷ 8 × 100 = +25%",
+   "PED = −15 ÷ 25 = −0.6"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "scheme",
+  "front": "Demand for cinema tickets has a PED of −0.6. Explain what happens to total revenue when the price rises from £8.00 to £10.00 and sales fall from 2000 to 1700.",
+  "points": [
+   "Demand is price inelastic because 0.6 is less than 1",
+   "Quantity falls by a smaller percentage than price rises",
+   "Total revenue rises from £16 000 to £17 000"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "cloze",
+  "front": "If demand is price {{c1::inelastic}}, a price rise raises total revenue. If demand is price {{c2::elastic}}, a price cut raises total revenue. If PED is {{c3::unitary}}, total revenue does not change.",
+  "tags": [
+   "econ",
+   "method",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain three factors that determine the price elasticity of demand for a good.",
+  "points": [
+   "More close substitutes make demand more elastic",
+   "A larger share of income spent on the good makes demand more elastic",
+   "Demand is more elastic in the long run"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "cloze",
+  "front": "A normal good has a YED {{c1::greater than 0}}. An inferior good has a YED {{c2::less than 0}}. A luxury good has a YED {{c3::greater than 1}}.",
+  "tags": [
+   "econ",
+   "method",
+   "elasticity",
+   "yed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "cloze",
+  "front": "Substitutes have a {{c1::positive}} XED. Complements have a {{c2::negative}} XED. Unrelated goods have an XED of {{c3::zero}}.",
+  "tags": [
+   "econ",
+   "method",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "scheme",
+  "front": "Incomes rise by 4% and demand for supermarket own-brand bread falls by 2%. Calculate the income elasticity of demand and state what type of good this is.",
+  "points": [
+   "YED = −2 ÷ 4 = −0.5",
+   "Own-brand bread is an inferior good because its YED is negative"
+  ],
+  "tags": [
+   "econ",
+   "calc",
+   "elasticity",
+   "yed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "What does a high positive XED between two goods show?",
+  "back": "They are close substitutes.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "What does a large negative XED between two goods show?",
+  "back": "They are strong complements.",
+  "tags": [
+   "econ",
+   "def",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "How do firms use cross elasticity of demand?",
+  "back": "To predict how a rival's price change will affect their own sales.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "How do regulators use cross elasticity of demand?",
+  "back": "To define a market: goods with a high positive XED are close substitutes in the same market.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "xed"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "scheme",
+  "front": "Explain four factors that determine the price elasticity of supply of a good.",
+  "points": [
+   "Spare capacity makes supply more elastic",
+   "Large stocks make supply more elastic",
+   "Supply is more elastic in the long run",
+   "Mobile factors of production make supply more elastic"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "elasticity",
+   "pes"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "scheme",
+  "front": "Why does a rise in student numbers cause a large rise in rents?",
+  "points": [
+   "Demand for rooms shifts right from D1 to D2",
+   "Supply is price inelastic because new halls take years to build",
+   "So the rent rises a lot, from P1 to P2, and quantity rises a little"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "elasticity",
+   "pes"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "Price inelastic supply: demand shifts right from D1 to D2, price rises a lot from P1 to P2, quantity rises a little from Q1 to Q2",
+   "xLabel": "Quantity of student rooms",
+   "yLabel": "Rent",
+   "curves": [
+    {
+     "id": "S",
+     "label": "S",
+     "pts": [
+      [
+       30,
+       8
+      ],
+      [
+       64,
+       96
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "D1",
+     "label": "D1",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    },
+    {
+     "id": "D2",
+     "label": "D2",
+     "pts": [
+      [
+       26,
+       90
+      ],
+      [
+       90,
+       33.8
+      ]
+     ],
+     "color": "#B9ADFF"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "S",
+      "D1"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Q1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "S",
+      "D2"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Q2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "D1",
+     "to": "D2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "How does price inelastic demand change the effect of a minimum price on a demerit good?",
+  "back": "Consumption falls only a little, so spending on the good rises.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "ped"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ },
+ {
+  "type": "basic",
+  "front": "When is the surplus from a minimum price largest?",
+  "back": "When both demand and supply are price elastic.",
+  "tags": [
+   "econ",
+   "chain",
+   "elasticity",
+   "pes"
+  ],
+  "subject": "econ",
+  "topic": "Elasticity",
+  "deck": "Economics::Elasticity"
+ }
+]

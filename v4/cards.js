@@ -21,7 +21,7 @@
   const withCards = () => F.subjects().filter((s) => F.all().some((c) => c.subjectId === s.id && c.queue !== 'suspended'));
   const layOut = (s) => {
     const now = Date.now(), all = F.all().filter((c) => c.subjectId === s.id && c.queue !== 'suspended'), due = new Set();
-    all.filter((c) => c.queue === 'new').sort((a, b) => a.pos - b.pos).slice(0, F.counts(s.name, now).new).forEach((c) => due.add(c.id));
+    (() => { const b = F.buried(now); return F.newOrder(all.filter((c) => c.queue === 'new' && !b.has(c.id)), now); })().slice(0, F.counts(s.name, now).new).forEach((c) => due.add(c.id));
     all.forEach((c) => { if (c.queue === 'review' ? c.due <= now : c.queue !== 'new' && c.due < F.dayAdd(now, 1)) due.add(c.id); });
     const known = (c) => c.queue === 'review';
     const pile = (id, name, href, deck, l) => {

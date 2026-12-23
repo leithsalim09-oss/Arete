@@ -7,7 +7,7 @@
    See docs/test-area.md. */
 (function () {
   const A = window.A;
-  const FLAG = 'ctg8'; // ctg8: 1.8.7 Integration by parts split from 1.8.4 (22 Dec 2026)
+  const FLAG = 'ctg9'; // ctg9: Economics topics from the corrected school guidance (23 Dec 2026). ctg8: 1.8.7 split from 1.8.4
   const byCode = (s, c) => s.topics.find((t) => t.name.split(' ')[0] === c);
   const byName = (s, n) => s.topics.find((t) => t.name === n);
 
@@ -33,12 +33,16 @@
   const mathsCodes = () => IMPORTANCE.map((x) => x[0]).filter((c) => NOT_ON_MOCK.indexOf(c) < 0);
 
   A.MOCKS = [
-    { ctg: 'econ-feb', subjectId: 'econ', name: 'Economics mock', date: '2027-02-09', placeholder: false, target: 'A*', marks: 80, paper: 'Mock paper',
-      note: 'Target A*. 2 hours, 80 marks, no multiple choice. Section A is one of two data contexts (2, 4, 9, 25). Section B is one of three essays (15 + 25). Practise the 9, 15 and 25 markers.',
-      leftOff: 'Not on the February list, so not here: elasticity, costs, the labour market, income and wealth and the rest.',
-      parts: [{ a: 'Section A: one data context (2, 4, 9, 25)', b: '40 marks' }, { a: 'Section B: one essay (15 + 25)', b: '40 marks' }, { a: 'Time', b: '2 hours' }],
-      topics: (s) => ['Price determination in a competitive market', 'Perfect competition and monopoly', 'Market structures', 'Market failure', 'Government intervention', 'Aggregate demand and supply',
-        'Measures of economic performance', 'Economic growth', 'Macroeconomic objectives and policy', 'Financial markets and monetary policy', 'Fiscal policy', 'Supply-side policies', 'The international economy'].map((n) => byName(s, n)) },
+    // Economics: the school's corrected guidance (Brain note "Economics mock · February 2027 · corrected school guidance", 23 Dec 2026):
+    // spec 3.1.3 (with elasticity), 3.1.6, 3.1.8, 3.2.2 to 3.2.6. Market structures, perfect competition and monopoly (3.1.5) are out.
+    // One 40-mark micro section and one 40-mark macro section, no multiple choice. Order: how often each topic is set on real
+    // AQA Papers 1 and 2 (docs/econ-replication.md section 5), every paper first.
+    { ctg: 'econ-feb', fix: true, ordered: true, noMcq: true, subjectId: 'econ', name: 'Economics mock', date: '2027-02-09', placeholder: false, target: 'A*', marks: 80, paper: 'Mock paper',
+      note: 'Target A*. 2 hours, 80 marks, no multiple choice. One 40-mark micro section and one 40-mark macro section, either can come first. The data section: one of two contexts (2, 4, 9, 25). The essay section: one of three essays (15 + 25). The two 25 markers are 50 of the 80 marks.',
+      leftOff: 'Not on the February list, so not here: market structures, perfect competition and monopoly, production and costs, income and wealth, behavioural economics, the economic problem and measuring macro performance.',
+      parts: [{ a: 'Data section: one of two contexts (2, 4, 9, 25)', b: '40 marks' }, { a: 'Essay section: one of three essays (15 + 25)', b: '40 marks' }, { a: 'One section is micro, the other macro', b: '' }, { a: 'Time', b: '2 hours' }],
+      topics: (s) => ['The labour market', 'Market failure', 'Government intervention', 'Fiscal policy', 'The international economy', 'Macroeconomic objectives and policy',
+        'Economic growth', 'Price determination in a competitive market', 'Elasticity', 'Financial markets and monetary policy', 'Supply-side policies', 'Aggregate demand and supply'].map((n) => byName(s, n)) },
     { ctg: 'maths-mid', fix: true, subjectId: 'maths', name: 'Maths mock', date: '2027-02-10', marks: 100, paper: 'Pure Paper 1',
       note: 'Pure Paper 1, 100 marks in 2 hours, in the week of 8 to 12 Feb. It is nearly all of the pure topics, ordered by how much they are worth. Priority first: the topics from another school\'s mid-year mock and every topic on the 2026 paper. The mock gives the priority topics 60% of its marks.',
       leftOff: 'Left off this paper, so not here: differential equations, proof, one more topic still to be named, and the statistics and mechanics chapters.',
@@ -62,12 +66,16 @@
         if (have.placeholder && have.placeholder === have.date) have.date = c.date;
         have.placeholder = '';
         Object.assign(have, { name: c.name, marks: c.marks, paper: c.paper, note: c.note, leftOff: c.leftOff });
-        if (c.fix) { have.topicIds = topicIds; have.priorityIds = priorityIds; if (stats) { have.stats = stats; have.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0)); } }
+        if (c.parts) have.parts = c.parts;
+        if (c.noMcq) have.noMcq = true; else delete have.noMcq;
+        if (c.fix) { have.topicIds = topicIds; have.priorityIds = priorityIds; if (stats) have.stats = stats; if (stats || c.ordered) have.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0)); }
         return;
       }
       const e = { id: A.uid(), subjectId: c.subjectId, name: c.name, date: c.date, test: true, ctg: c.ctg, topicIds, priorityIds, marks: c.marks, paper: c.paper, note: c.note, leftOff: c.leftOff };
-      if (stats) { e.stats = stats; e.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0)); }
+      if (stats) e.stats = stats;
+      if (stats || c.ordered) e.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0));
       if (c.parts) e.parts = c.parts;
+      if (c.noMcq) e.noMcq = true;
       if (c.target) e.target = c.target;
       st.exams.push(e);
     });
