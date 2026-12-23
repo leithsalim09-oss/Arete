@@ -315,6 +315,19 @@ Spec 4.2.3.1. The February mock bank already has the essay on output gaps and on
 
 Facts to check again each year: UK household income per head (ONS), the 2020 fall in GDP after revisions, and the line on AI investment.
 
+### Economic methodology and the economic problem (23 Dec 2026, 52 questions, 291 marks; B 31, A 14, A* 7)
+
+Spec 4.1.1.1 to 4.1.1.5. AQA has never set a whole context or essay on this section, so those borrow neighbouring shapes.
+
+| Sub-topic | Questions | Real shapes |
+| --- | --- | --- |
+| Economic methodology | 10 MCQ, 1 data pair, 1 essay pair, 1 context | 2022 P3 Q1, 2025 P3 Q3 |
+| Economic activity and resources | 9 MCQ, 1 data pair, 1 nine-marker | 2023 P3 Q2 (28%); what, how and for whom are untested |
+| Scarcity, choice and opportunity cost | 10 MCQ, 1 data pair, 1 essay pair, 1 context | 2025 P3 Q8 (about 30%), 2023 P3 Q22 (31%) |
+| Production possibility diagrams | 11 MCQ, 1 data pair, 2 nine-markers, 1 essay pair | Nov 2021 P3 Q6, 2022 P3 Q3, 2025 P3 Q2 |
+
+Facts to check again each year: UK defence spending plans (IFS, June 2026).
+
 ## Review log
 
 - **23 Dec 2026, second review (Elasticity re-rank and Production, costs and revenue):** ranks checked against the
