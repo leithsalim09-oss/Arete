@@ -408,6 +408,7 @@ The drill does not always keep to the rank yet: for a single question `A.paperPl
 | Supply-side policies | 2, 2, 2 | 3, 2, 2 | 4, 3, 5 |
 | The international economy | 2, 2, 2 | 5, 2, 2 | 4, 3, 5 |
 | Elasticity | 2, 2, 2 | 9, 3, 5 | 2, 3, 3 |
+| Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
 <!-- ranks -->
 
 ## Review log
