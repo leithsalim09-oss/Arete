@@ -40,7 +40,7 @@ def register(B):
          'Prices pass on information automatically, so what consumers are willing to pay for gets produced: consumer sovereignty. Goods go to those able to pay, not those in most need, and the market ignores external costs and public goods.')
     T.mc(PM, (1660, 'extending the price mechanism (spec 4.1.8.1), never tested as an item'), 'Spec 4.1.8.1 (MCQ shape)', 'Some countries pay people who give blood; the UK relies on unpaid donors. Which one of the following is an economic argument against paying donors?',
          'People may hide health problems in order to be paid', ['A price would give people an incentive to give blood', 'A price would signal when stocks of blood are low', 'Hospitals would have to compete for donors', 'The supply of blood would become more elastic'],
-         'Payment attracts people for whom the money matters most, and they know more about their health than the buyer does: asymmetric information. Payment may also put off those who give out of kindness. The first two wrong answers are arguments for a market in blood.')
+         'Payment attracts people for whom the money matters most, and they know more about their health than the buyer does: asymmetric information. Payment may also put off those who give out of kindness. That a price rewards donors and signals shortages are arguments for a market in blood.')
     # A*: crowding out
     pr, paid, vol = [0, 10, 20, 30, 40], [0, 9, 20, 34, 50], [48, 40, 36, 33, 31]; dem = [70, 66, 62, 58, 54]
     tot = [a + b for a, b in zip(paid, vol)]; k = min(i for i in range(5) if tot[i] >= dem[i])
@@ -384,7 +384,7 @@ def register(B):
              'Evaluation: excludability removes one reason for public funding but leaves others. The answer depends on how large the external benefits are, and on what the market would fail to provide',
              'An overall assessment of whether broadcasting still needs public funding'],
             'Checked 23 Dec 2026: the BBC\'s Royal Charter runs to 31 December 2027. Recheck if a new funding model is announced.')
-    T.essay(MF, (1900, '15 on two named causes; 25 asks for a judgement between causes of market failure, not policies: a less rehearsed task'), 'AQA 2022 P1 Q11 (shape)', ('13', '14'),
+    T.essay(MF, (1880, '15 on two named causes; 25 asks for a judgement between causes of market failure, not policies: a less rehearsed task'), 'AQA 2022 P1 Q11 (shape)', ('13', '14'),
             'A shirt that costs £4 may have used 2 700 litres of water, much of it polluted by dye. The buyer may not know this, may not care, or may not be told. A few very large online firms now sell a growing share of the clothes bought in the UK, and most of what they sell is thrown away within a few years. Economists disagree about which market failure matters most.',
             'Explain how negative externalities and imperfect information can each cause market failure in the market for clothing.',
             ['Market failure: resources are misallocated in a free market; here too many clothes are made and bought',
