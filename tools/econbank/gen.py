@@ -1,19 +1,23 @@
 """Builds the built-in Economics question pack packs-econ.js: python3 tools/econbank/gen.py (from the repo root).
 Standard library only, deterministic: the same code always gives the same questions and ids.
 How the questions are made and checked: docs/econ-bank.md."""
-import re, json, os, sys, collections
+import re, json, os, sys, collections, importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, ranks
+import t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx, t_pd, t_lm, t_mf, t_gi, t_ad, t_ep, t_fm, t_fp, t_ss, t_ie, t_mo, t_eg, t_me, t_bd, t_ms, t_pm, t_iw, ranks
 
-MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar]
+MODULES = [t_el_mcq, t_el_data, t_el_long, t_el_astar, t_el_ctx, t_pc_mcq, t_pc_data, t_pc_long, t_pc_astar, t_pc_ctx,
+           t_pd, t_lm, t_mf, t_gi, t_ad, t_ep, t_fm, t_fp, t_ss, t_ie, t_mo, t_eg, t_me, t_bd, t_ms, t_pm, t_iw]
+# the 9, 15 and 25-mark questions at B, A and A* of each topic (x_<topic>.py)
+MODULES += [importlib.import_module(f[:-3]) for f in sorted(os.listdir(os.path.dirname(os.path.abspath(__file__)))) if f.startswith('x_') and f.endswith('.py')]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-econ.js')
 
 def old_ids(path):
     if not os.path.exists(path): return {}
     s = open(path).read()
-    return {text_key(it): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
+    # the data pairs once ended 'Figure 1 is shown below.' (Leith, 23 Dec 2026: never write that); they keep their ids
+    return {text_key(dict(it, q=it['q'].replace('\n\nFigure 1 is shown below.', ''))): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
 
 def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
 
@@ -21,7 +25,9 @@ def main():
     B = Bank()
     for m in MODULES: m.register(B)
     B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
-    ranks.apply(B.items)   # every question's rating and sub-topic, judged one by one (ranks.py)
+    ranks.apply(B.items, B.rated)   # every question's rating and sub-topic, judged one by one (ranks.py)
+    for it in B.items:   # never point at the figure (Leith, 23 Dec 2026): AQA does not
+        assert 'shown below' not in it['q'] + ''.join(p['q'] for p in it.get('parts', [])), it['q'][:80]
     for it in B.items:   # a question that says Figure always has a real chart
         text = ' '.join([it['q']] + [p['q'] for p in it.get('parts', [])])
         assert ('Figure' not in text) or it.get('diagram'), it['q'][:80]
@@ -42,7 +48,11 @@ def main():
     with open(OUT, 'w') as f:
         f.write('/* Built-in Economics question pack "econ": %d AQA-style questions made by tools/econbank/gen.py. Do not edit by hand. */\n' % len(B.items))
         f.write('(function () { const A = window.A; A.SEEDS = A.SEEDS || {}; A.SEEDS.packs = A.SEEDS.packs || {}; A.SEEDS.packs["econ"] = %s; })();\n' % body)
-    for k in sorted(total): print('%4d  %s   keys %s' % (total[k], k, ' '.join('%s%d' % (l, keys[(k, l)]) for l in 'ABCD')))
+    for k in sorted(total):
+        print('%4d  %s   keys %s' % (total[k], k, ' '.join('%s%d' % (l, keys[(k, l)]) for l in 'ABCD')))
+        bands = collections.Counter(rank(it['difficulty']) for it in B.items if it['topic'] == k)
+        print('      B %d, A %d, A* %d, marks %d, mcq %d' % (bands['B'], bands['A'], bands['A*'], sum(sum(marks(p['scheme']) for p in it['parts']) if it.get('parts') else it['marks'] for it in B.items if it['topic'] == k),
+              sum(1 for it in B.items if it['topic'] == k and it['type'] == 'mcq')))
     for k in sorted(kinds): print('      %-34s %-3s %d' % (k[0], k[1], kinds[k]))
     print('total', len(B.items), 'marks', sum(it.get('marks') or sum(marks(p['scheme']) for p in it['parts']) if it.get('parts') else it.get('marks') or marks(it['scheme']) for it in B.items))
 

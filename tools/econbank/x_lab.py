@@ -1,0 +1,183 @@
+"""The labour market: 9, 15 and 25-mark questions at B and A* (t_lab.py has the ones at A)."""
+from topic import *
+
+WA, DE, DI, MO, SU, NM = ('Wages in a competitive market', 'Demand for labour', 'Wage discrimination', 'Monopsony and trade unions', 'Supply of labour', 'The national minimum wage')
+
+def register(B):
+    T = Topic(B, 'The labour market', 'xlab')
+
+    # ------------------------------- 9 marks, B
+    T.nine(DE, (1650, 'one shift of labour demand from a stated cause; demand for labour was well answered in 2025 P1 Q13'), 'AQA 2025 P1 Q13 (9-mark shape)', 'A stadium by the river',
+           '''Work on the new stadium at Penby began in the spring. It needs forty miles of cable, and the builders want it finished within two years.
+           Dan Ropley is an electrician. Until last year he waited for the telephone to ring. In March three firms offered him work in one morning, and the last of them offered £28 an hour, when he had been used to £21. His cousin has given up a job in a warehouse to come back to the trade.''',
+           'In March three firms offered him work in one morning', 'With the help of a diagram, explain how the building of the stadium is likely to affect the wages of electricians in the area.',
+           'demand for labour shifts right from D1 to D2 along an unchanged supply curve; the wage rises from W1 to W2 and employment from Q1 to Q2',
+           ['Derived demand: electricians are wanted because the stadium is ([[forty miles of cable]])',
+            'More electricians are wanted at every wage, so the demand curve for labour shifts right',
+            'At the old wage there is excess demand; firms compete for the same people ([[three firms offered him work in one morning]])',
+            'The wage rises, here from [[£21]] to [[£28 an hour]]',
+            'The higher wage draws workers from other jobs ([[given up a job in a warehouse]]): a movement along the supply curve',
+            'New equilibrium with a higher wage and more electricians employed',
+            'The rise is larger if supply is inelastic, since training takes years; it may end with the project',
+            'Good answers label the axes as the wage rate and the quantity of labour'], own=True)
+    T.nine(SU, (1670, 'one shift of labour supply, as in the chefs question but to the right; the chain to the wage is short'), 'AQA 2024 P1 Q03 (labour market shape)', 'Free lessons, large lorries',
+           '''Four years ago Karrow was short of lorry drivers, and supermarkets paid a bonus of £3,000 to anyone who would sign on. The licence cost £2,500 and took months, which most young people could not afford.
+           Then the government made the course free. Thirty thousand people passed it in two years. There is no bonus now. A driver who joined in the good days says that the new ones are paid less than he was, and that the supermarkets no longer remember his birthday.''',
+           'Thirty thousand people passed it in two years', 'With the help of a diagram, explain how free training is likely to affect the wages and employment of lorry drivers.',
+           'supply of labour shifts right from S1 to S2 along an unchanged demand curve; the wage falls and employment rises',
+           ['Supply of labour to an occupation: the number of people willing and able to do the work at each wage',
+            'The cost of training was a barrier ([[most young people could not afford]]); without it more people can enter',
+            'Supply shifts right; the demand for drivers has not changed',
+            'At the old wage there is excess supply of drivers, so firms can fill their posts for less ([[There is no bonus now]])',
+            'As the wage falls, it pays firms to employ more drivers: a movement along the demand curve',
+            'New equilibrium: lower wage, higher employment ([[the new ones are paid less than he was]])',
+            'Wages may not fall much if contracts are fixed or if demand is elastic',
+            'Good answers explain why supply, and not demand, has shifted'], own=True)
+
+    # ------------------------------- 9 marks, A*
+    T.nine(NM, (1950, 'a minimum wage inside the monopsony diagram: Nov 2020 P1 Q7 reports that many did not know the diagram, and 2022 P1 Q3 that the monopsony version was often confused'), 'AQA Nov 2020 P1 Q07 (shape)', 'The only mill in the valley',
+           '''The mill at Stenner is the only large employer for thirty miles. For years it paid £9 an hour and complained that it could not find enough people. The manager said that he would gladly take on another twenty, but that to attract them he would have to pay everyone more.
+           When the government set a legal minimum of £11, the local paper expected dismissals. A year later the mill employed 340 people, and not 310 as before. The manager has not explained it. His accountant says that it is quite simple, but has not been asked.''',
+           'to attract them he would have to pay everyone more', 'With the help of a diagram, explain how a minimum wage may raise both the wage and the level of employment in a labour market of this kind.',
+           'monopsony: MCL above ACL (supply), MRP; employment Q1 at wage W1; a minimum wage between W1 and the competitive wage gives a horizontal MCL up to the supply curve, and employment rises to Q2',
+           ['Monopsony: one dominant buyer of labour ([[the only large employer for thirty miles]]), which faces the whole upward-sloping supply curve',
+            'The marginal cost of labour is above the average cost, because a higher wage has to be paid to all ([[he would have to pay everyone more]])',
+            'The firm employs where MCL = MRP and pays the wage on the supply curve: both wage and employment are below the competitive level',
+            'With a legal minimum the wage no longer rises with each extra worker: MCL is equal to the minimum wage up to the supply curve',
+            'So the reason for holding back employment has gone; the firm takes on workers as long as MRP is at least the minimum wage',
+            'Evidence: [[340 people, and not 310 as before]] at £11 instead of £9',
+            'Condition: the minimum must not be set so far above the competitive wage that MRP cuts it at a lower employment',
+            'Good answers explain why the MCL curve changes, and do not only draw a line above the old wage'], own=True)
+    T.nine(WA, (1920, 'two labour markets with opposite results, and no curve named: 2024 P1 Q7 explanations of a change in the wage were usually wrong and few dealt with to what extent'), 'AQA 2025 P1 Q07 (9-mark shape)', 'The new people at Harrowmouth',
+           '''Six thousand people from abroad came to live in Harrowmouth between 2021 and 2024. Most were young, and most found work in kitchens, on building sites and in care homes.
+           A man who had washed dishes there for eleven years told the council that his pay had not gone up since they came. At the same meeting the owner of a language school said that she had never paid her teachers so well, and an architect said that she could not find an assistant at any price. Nobody at the meeting thought that all three could be right.''',
+           'Nobody at the meeting thought that all three could be right', 'With the help of a diagram, explain how an increase in immigration may lower the wages of some workers and raise the wages of others.',
+           'two diagrams: supply of labour shifts right in one occupation so its wage falls; demand for labour shifts right in another so its wage rises',
+           ['Workers who do the same jobs as the newcomers are substitutes for them ([[in kitchens, on building sites and in care homes]])',
+            'There the supply of labour shifts right, so the wage falls or grows less than it would have done ([[his pay had not gone up since they came]])',
+            'Other workers are complements: more builders on site make an architect more productive, so her MRP rises',
+            'Newcomers are also consumers, so they raise the derived demand for teachers, shop staff and houses',
+            'There the demand for labour shifts right and the wage rises ([[never paid her teachers so well]])',
+            'Size depends on elasticities, on how fast firms invest, and on how many workers move to other occupations',
+            'So the three statements do not contradict each other: they come from different labour markets',
+            'Good answers use a separate diagram for each and explain why a curve shifts in it'], own=True)
+
+    # ------------------------------- 15 marks, B
+    T.one(SU, (1640, 'factors that every candidate can name and develop; 2025 P1 Q13, its twin on demand for labour, was well answered'), 'AQA 2025 P1 Q13 (shape)', 15,
+          'Fewer people apply to become teachers than thirty years ago. The pay is one reason. Another, say those who have left, is what happens to a teacher\'s Sunday evening.',
+          'Explain the main factors that affect the supply of labour to an occupation.',
+          ['Supply of labour to an occupation: the number of workers willing and able to work in it at each wage rate',
+           'The wage: a higher wage attracts more workers: a movement along the curve (diagram)',
+           'Wages in other occupations: if these rise, supply shifts left',
+           'Non-monetary benefits: hours, holidays, security, status, pleasure in the work, danger',
+           'Qualifications and the length and cost of training',
+           'Size and age of the working population; migration',
+           'Rules on entry, e.g. a licence; trade unions in some cases',
+           'Mobility: whether workers can move to where the jobs are',
+           'Good answers develop two or three factors with an example and separate a shift from a movement'])
+    T.one(NM, (1690, 'the standard diagram with excess supply; 2025 P1 Q14 on the minimum wage had the most Level 5 answers of the paper'), 'AQA 2025 P1 Q14 (15-mark shape)', 15,
+          'A national minimum wage is a wage that the law does not allow employers to go below. The United Kingdom has had one since 1999. It did not affect surgeons.',
+          'Explain how the introduction of a national minimum wage may affect wages and employment in a competitive labour market.',
+          ['A minimum wage only has an effect if it is above the equilibrium wage, which is why it does not affect surgeons',
+           'Diagram: legal minimum above the equilibrium of demand and supply',
+           'Those who keep their jobs earn more',
+           'Quantity of labour demanded falls, as some workers now cost more than they add to revenue',
+           'Quantity of labour supplied rises, as more people want to work at the higher wage',
+           'The result is an excess supply of labour: unemployment',
+           'How much depends on the elasticity of demand for labour, e.g. low where labour is a small part of costs',
+           'Hours, training and prices may change instead of the number of jobs',
+           'Good answers read both changes in quantity from the diagram and explain them'])
+
+    # ------------------------------- 15 marks, A*
+    T.one(DE, (1910, 'elasticity of labour demand: 2022 P1 Q13 names its role as a confusion even in the 15 with the highest mean'), 'AQA 2025 P1 Q11 (shape)', 15,
+          'In 2024 the pay of care workers and the pay of airline pilots both went up by about a tenth. Some homes for the elderly closed. No aeroplane stayed on the ground.',
+          'Explain why a rise in wages may cause a large fall in employment in one industry but only a small fall in another.',
+          ['Elasticity of demand for labour: the response of the quantity of labour demanded to a change in the wage rate',
+           'Share of labour in total costs: high in care homes, low in airlines, where fuel and aircraft count for more',
+           'Elasticity of demand for the product: if higher costs can be passed on to customers, few jobs are lost; since demand for labour is derived',
+           'How easily capital can replace labour: a machine for sorting parcels, but no aeroplane without a pilot',
+           'Time: more can be changed in the long run, so demand is more elastic',
+           'Diagram: the same rise in the wage with a steep and a flat demand curve',
+           'Where the payer is the state with a fixed budget, as in much of the care sector, a higher wage cannot be passed on, so services close',
+           'The rise may itself come from higher demand or productivity; then employment need not fall at all',
+           'Good answers explain why each factor works and apply several to the same pair of industries'],
+          'The pay figures are illustrative.')
+    T.one(WA, (1930, 'theory of MRP and its limits: 2023 P1 Q11 had the most Level 2s of the 15s for listing instead of developing, and 2025 P1 Q11 on theory the lowest mean'), 'AQA 2025 P1 Q11 (shape)', 15,
+          'According to the theory, a firm goes on employing people until the last one adds as much to its revenue as to its costs. A hospital manager who was told this asked how much revenue a night nurse adds.',
+          'Explain how marginal productivity theory can be used to explain wages, and why it may be difficult to apply in practice.',
+          ['Marginal physical product, marginal revenue and marginal revenue product: MRP = MPP × MR',
+           'Diminishing returns: MRP falls as more workers are employed with fixed capital, so it gives the demand curve for labour (diagram)',
+           'A profit-maximising firm employs up to the point where MRP = MCL; in a competitive market MCL is equal to the wage',
+           'Differences in wages follow from productivity, from the price of the product, and from supply',
+           'Difficulty: in teams nobody can measure what one person adds',
+           'Difficulty: many public services are not sold, so there is no revenue, as with the night nurse',
+           'Difficulty: firms may not maximise profit, and wages are set by bargaining, custom or law',
+           'Cause may run the other way: better pay can make people more productive',
+           'The theory explains demand only; the wage needs supply too',
+           'Good answers derive the curve step by step and then say which step fails in which case'])
+
+    # ------------------------------- 25 marks, B
+    T.one(WA, (1660, 'a debate that every candidate knows, answered with one supply and demand diagram and a view on fairness'), 'AQA 2022 P1 Q14 (shape)', 25,
+          'A leading footballer may earn more in a week than a nurse earns in ten years. Millions of people pay to watch him. Nobody has ever paid to watch a nurse.',
+          'Evaluate the view that top footballers are paid too much.',
+          ['Demand: the footballer adds a lot to the revenue of the club through tickets, television and shirts: high MRP',
+           'Supply: very few people have the talent, so supply is inelastic (diagram); compare nurses, where supply is larger',
+           'Demand for labour is derived: it rises with television income',
+           'So the wage can be explained by the market, and clubs pay it by choice',
+           'Careers are short and risky; high earners pay a lot of tax',
+           'Against: wages do not reflect the value to society; nurses create benefits that are not paid for in a market',
+           'Inequality; young people may give up school for a career that few reach',
+           'Clubs make losses to pay the wages, so they may go beyond what the player adds',
+           'Possible policies: higher income tax, a limit on wages in the league; players may move abroad',
+           '"Too much" depends on whether we mean the market or fairness',
+           'Judgement: the pay is explained by demand and supply; whether it is fair is a value judgement, which taxes can deal with better than a limit',
+           'An overall assessment of whether top footballers are paid too much'])
+    T.one(NM, (1690, 'close to 2025 P1 Q14, which had more Level 5 answers than any other 25 on its paper'), 'AQA 2025 P1 Q14 (shape)', 25,
+          'In Britain the legal minimum wage has risen faster than other wages for most of the last ten years. People who clean offices are glad of it. Some owners of small cafés say that they now open on five days and not on seven.',
+          'Evaluate the view that the national minimum wage should continue to rise faster than average wages.',
+          ['For: higher income for the lowest paid, less inequality and poverty at work',
+           'Staff stay longer and work better; firms have a reason to train them and to invest',
+           'Where employers have monopsony power, employment need not fall',
+           'Less spending on benefits and more tax revenue for the government',
+           'Against: above equilibrium the quantity of labour demanded falls (diagram); young and unskilled workers are hit first',
+           'Higher costs for small firms and care homes; higher prices',
+           'Workers just above the minimum want the difference back, so costs rise further',
+           'It does not help people without work, and some low earners live in rich households',
+           'The effect depends on how high it already is compared with the typical wage: the risk grows with each rise',
+           'Alternatives: benefits for working families, training',
+           'Judgement: further rises can be right if they are gradual and are checked against employment, but not as a fixed rule',
+           'An overall assessment of whether it should continue to rise faster than average wages'])
+
+    # ------------------------------- 25 marks, A*
+    T.one(WA, (1930, 'an always claim tested on power, discrimination and value: 2023 P1 Q12 on monopsony separates by asking for whom, 2022 P1 Q13 had few links beyond simple MRP'), 'AQA 2024 P1 Q10 (shape)', 25,
+          'The chief executive of a large company earns in three days what the average member of the staff earns in a year. Asked about this in Parliament, one of them replied that people are paid what they are worth. Her cleaner was not asked.',
+          'Assess the view that wages always reflect the value of what workers produce.',
+          ['In a competitive market wage = MRP: firms that pay less lose staff, and those that pay more lose money (diagram)',
+           'Evidence for it: over time and between countries wages follow productivity; skills are rewarded',
+           'Monopsony: the wage is below MRP; the gap depends on how easily workers can leave',
+           'Trade unions can close this gap, or go beyond it',
+           'Discrimination: equal work, unequal wage',
+           'At the top: pay is set by committees with poor information (principal and agent), and one person\'s contribution cannot be separated from the firm\'s',
+           'MRP itself depends on the price of the product and not on its value to society: external benefits of care and teaching are missing from it',
+           'The supply side: the same work is worth less at the margin when many can do it; so pay reflects scarcity and not importance',
+           'Work outside markets, such as care at home, has value and no wage',
+           'Distinguish value to the firm, to the customer and to society: the claim is roughly true of the first in competitive markets, and not of the third',
+           'What would test the claim: whether wages rise when workers can move more easily',
+           'Judgement: productivity sets limits within which wages lie, but power, information and rules decide where; so "always" cannot be defended',
+           'An overall assessment of whether wages always reflect the value of what workers produce'])
+    T.one(NM, (1910, 'two policies with different targets: 2023 P1 Q8 on poverty in work had generic answers that missed who is helped by which policy'), 'AQA 2025 P1 Q14 (shape, harder)', 25,
+          'Most people in Britain who are poor live in a home where somebody works. There are two ways to help them. One is to make the employer pay more. The other is for the state to add to their wages. The first costs the Treasury nothing, or so it seems.',
+          'Assess the view that a higher minimum wage is a better way than benefits for working people to reduce poverty.',
+          ['Minimum wage: raises pay without direct public spending; may raise employment under monopsony, and reduces it in competitive markets (diagram)',
+           'It goes to workers and not to households: some low earners have partners on high pay, and parents who work few hours stay poor',
+           'Who pays: firms through profit, consumers through prices, workers through fewer jobs or hours; poor families buy many of these goods',
+           'Benefits for working people depend on household income and children, so they reach the poor more exactly',
+           'They raise labour supply for those without work, but as income rises they are withdrawn, so that effective marginal tax rates are high: poverty trap',
+           'Part of the benefit may go to employers, since higher labour supply holds wages down: a minimum wage limits this',
+           'Benefits cost tax revenue, with an opportunity cost; a higher minimum wage saves some of it',
+           'For families on benefits much of a rise in the minimum wage is lost through withdrawal',
+           'So the two are complements more than alternatives',
+           'It depends on the cause of poverty: low hourly pay, few hours, high rents or many children',
+           'Judgement: benefits are better aimed at poverty, the minimum wage at low pay and employer power; a mix is best',
+           'An overall assessment of whether a higher minimum wage is the better way'],
+          'Most people in poverty in the UK live in a household where someone works (DWP, Households below average income).')

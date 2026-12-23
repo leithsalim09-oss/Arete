@@ -1,0 +1,410 @@
+"""Market structures (spec 4.1.5.1, 4.1.5.2, 4.1.5.4, 4.1.5.5 and 4.1.5.8 to 4.1.5.10). Perfect competition, monopoly, price
+discrimination and surplus are in t_pm.py.
+
+Real shapes: Nov 2021 P3 MCQ 21, 2022 P3 MCQ 24, 2023 P3 MCQ 9 and 15, 2025 P3 MCQ 15, supermarket context 2022 P1 Q05 to Q08, and the
+Paper 1 essays on monopolistic competition (2023 Q09), contestability (2023 Q13), oligopoly (2025 Q10) and objectives (2025
+Q12). The February mock bank already has the ticket pricing context."""
+from topic import *
+from firm import Firm, draw
+
+OB, MO, OL, CT, EF = ("Firms' objectives", 'Monopolistic competition', 'Oligopoly', 'Contestability and competition', 'Efficiency')
+p1 = lambda v: fmt(v, 1) + '%'
+
+def kink(mcs, guides, alt):
+    """AR kinked at (46, 56): slope -0.3 above and -1.2 below; MR gap from 42.2 to 0.8"""
+    up, dn = (lambda q: 69.8 - 0.3 * q), (lambda q: 111.2 - 1.2 * q)
+    ls = [([(0, up(0)), (46, 56), (84, dn(84))], 'AR'), ([(0, 69.8), (46, 69.8 - 0.6 * 46)], '', 0, 0), ([(46, 42.2), (46, 0.8)], 'MR', 5, -4, True)]
+    for h, lab in mcs: ls.append(([(12, h - 10), (46, h), (80, h + 16)], lab))
+    return sketch(ls, 'Output', 'Price, costs, revenue', alt, guides=guides)
+
+def full():
+    """a firm with four different special outputs: W lowest AC, X profit maximum, Y price = MC, Z revenue maximum"""
+    f = Firm(24, 0.0062, 36, 90, 0.608); x = f.best(); lo, hi = 36, 90
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f.mc(mid) < f.ar(mid) else (lo, mid)
+    z = f.a / (2 * f.b)
+    alt = 'Cost and revenue diagram of a firm: AC is lowest at output W, MC cuts MR at X, MC cuts AR at Y, MR is zero at Z'
+    return (f, alt), [(36, 24, 'W', None), (x, f.mr(x), 'X', None), (lo, f.ar(lo), 'Y', None), (z, f.ar(z), 'Z', None)]
+
+def register(B):
+    T = Topic(B, 'Market structures', 'ms')
+
+    # =============================== OBJECTIVES ===============================
+    T.mc(OB, (1570, 'profit-maximising rule'), 'AQA 2025 P1 Q12 (MCQ shape)', 'A firm wants to make as much profit as possible. It should produce the output at which', 'marginal cost equals marginal revenue', ['average cost is lowest', 'average revenue is highest', 'marginal revenue is zero', 'total revenue is highest'],
+         'As long as an extra unit adds more to revenue than to cost, producing it raises profit. Profit is greatest where the two are equal and marginal cost is rising. Total revenue is highest where marginal revenue is zero, which is a larger output.')
+    T.mc(OB, (1640, '2023 P3 Q15 and 2025 P3 Q15 twin'), 'AQA 2025 P3 MCQ 15', 'In many large companies the shareholders own the firm but managers run it. Why may this lead to profit that is lower than it could be?', 'Managers may follow aims of their own, such as a larger firm', ['Managers always know less than shareholders about the firm', 'Managers are not allowed to own shares', 'Shareholders decide the price of every product', 'Shareholders do not want dividends'],
+         'This is the divorce of ownership from control. Managers may care about status, growth or an easy life, and shareholders cannot see everything that they do. The managers have more information about the firm, not less.')
+    T.mc(OB, (1600, 'satisficing'), 'AQA 2023 P3 MCQ 15 (shape)', 'The managers of a firm aim for a profit that is large enough to keep shareholders quiet, and then use the rest of their effort on other things. This is called', 'satisficing', ['price leadership', 'productive efficiency', 'profit maximisation', 'vertical integration'],
+         'Satisficing means reaching a level that is good enough and not the best possible. It may happen when owners cannot easily judge what the firm could have earned, or when managers have to satisfy several groups at once.')
+    T.mc(OB, (1630, 'solution to the principal-agent problem'), 'AQA 2025 P1 Q12 (MCQ shape)', 'Which change would do most to make managers act in the interests of shareholders?', 'Paying part of their salary in shares that they must keep', ['Allowing them to choose the members of the board', 'Giving shareholders less information', 'Paying the same salary whatever the profit', 'Spreading the shares among more small owners'],
+         'If managers own shares, higher profit makes them richer too, so their interests are closer to those of the owners. With thousands of small shareholders nobody has much reason to watch the managers, which makes the problem worse.')
+    t = tab(['Output', '1', '2', '3', '4', '5'], ['Revenue (£)', '50', '90', '120', '140', '150'], ['Total cost (£)', '40', '65', '85', '108', '135'])
+    T.num(OB, (1640, 'profit-maximising output from totals'), 'AQA 2025 P3 MCQ 08 (shape)', 'The table shows a firm\'s total revenue and total cost.\n\n' + t + '\n\nWhich output should it produce to maximise profit?', 3, [1, 2, 4, 5], lambda v: num(v),
+          'Profits are £10, £25, £35, £32 and £15, so the best output is 3. The fourth unit adds £20 to revenue but £23 to cost. Revenue is highest at 5, but the extra units cost more than they bring in.')
+    four = full()
+    f = draw(*four[0], mr_at=(54, 14), guides=four[1])
+    T.mc(OB, (1720, 'revenue-maximising output among four close ones: 2023 P3 Q14 idea in a full diagram'), 'AQA 2023 P3 MCQ 14 (shape)', 'Figure 1 shows a firm\'s costs and revenue.\n\nAt which output is the firm\'s total revenue greatest?', 'Z', ['W', 'X', 'Y'],
+         'Total revenue stops growing where marginal revenue is zero: output Z, where MR meets the horizontal axis. Average cost is lowest at W. Profit is greatest at X, where MC = MR, and price equals marginal cost at Y.', f)
+    T.mc(OB, (1610, 'survival and other objectives'), 'AQA 2019 P1 Q12 (MCQ shape)', 'A new firm sells its product for less than average cost for its first two years. Which objective best explains this?', 'Gaining market share', ['Maximising short-run profit', 'Minimising output', 'Paying high dividends', 'Satisficing'],
+         'Low prices attract customers who may stay later, and large sales may lead to economies of scale. The firm gives up profit now in the hope of more in the future. So the objective may still be long-run profit, with market share as the way to reach it.')
+    T.mc(OB, (1580, 'spectrum of market structures'), 'Spec 4.1.5.1 (MCQ shape)', 'Which list puts the market structures in order, from the most competitive to the least?', 'Perfect competition, monopolistic competition, oligopoly, monopoly', ['Monopolistic competition, perfect competition, monopoly, oligopoly', 'Oligopoly, monopolistic competition, perfect competition, monopoly', 'Perfect competition, monopoly, monopolistic competition, oligopoly', 'Perfect competition, oligopoly, monopolistic competition, monopoly'],
+         'The number of firms falls and barriers to entry rise along the list. In the first many firms sell an identical product. In the second many sell products that differ a little. In the third a few large firms dominate, and in the last there is one.')
+    t = tab(['Output', '100', '200', '300', '400', '500'], ['Price (£)', '20', '18', '16', '14', '12'], ['Total cost (£)', '1 500', '2 500', '3 300', '4 200', '5 300'])
+    T.num(OB, (1910, 'constrained objective: two maximum rules in one table, the output is neither the profit nor the revenue maximum'), 'AQA 2019 P1 Q12 (MCQ shape)', 'The table shows the price and total cost of a firm at different outputs.\n\n' + t + '\n\nThe managers want the highest possible revenue, but the shareholders will replace them if profit is less than £1 000. Which output will the managers choose?', 400, [200, 300, 500], lambda v: num(v),
+          'Revenue: £2 000, £3 600, £4 800, £5 600 and £6 000. Profit: £500, £1 100, £1 500, £1 400 and £700. The highest revenue is at 500, but profit there is too low. The best that the managers can do is 400. Profit is greatest at 300. Freedom from the shareholders costs them £100 and brings customers a lower price.')
+
+    # =============================== MONOPOLISTIC COMPETITION ===============================
+    T.mc(MO, (1570, 'characteristics'), 'AQA 2023 P1 Q09 (MCQ shape)', 'Which market is closest to monopolistic competition?', 'Hairdressers in a large city', ['Mains water in one region', 'The makers of large passenger aircraft', 'The world market for copper', 'Two supermarkets in a small town'],
+         'There are many hairdressers, each a little different in style and place, and it is easy to open or close one. Copper is the same whoever sells it, so that is closer to perfect competition. A few aircraft makers are an oligopoly, and mains water is a natural monopoly.')
+    fs = Firm(36, 0.015, 60, 86, 0.6); q = fs.best(); P = fs.ar(q); C = fs.ac(q)
+    f = draw(fs, 'Cost and revenue diagram: MC cuts MR at output Q; price P on AR is above average cost C', guides=[(q, P, 'Q', 'P'), (q, C, 'Q', 'C')])
+    T.mc(MO, (1690, '2022 P3 Q24 twin: over 65% right'), 'AQA 2022 P3 MCQ 24', 'Figure 1 shows a firm in monopolistic competition in the short run.\n\nWhat is likely to happen in the long run?', 'New firms enter and AR shifts to the left', ['Existing firms leave and AR shifts to the right', 'New firms enter and AC shifts to the right', 'New firms enter and AR shifts to the right', 'Nothing, because barriers to entry are high'],
+         'Price P is above average cost C, so the firm makes supernormal profit. Entry is easy, and new firms take some of its customers. Its AR curve moves left and becomes more elastic until only normal profit is left.', f)
+    T.mc(MO, (1630, 'why long-run profit is normal'), 'AQA 2023 P1 Q09 (MCQ shape)', 'Why do firms in monopolistic competition earn only normal profit in the long run?', 'There are low barriers to entry', ['The government limits their prices', 'Their demand curves are perfectly elastic', 'Their products are identical', 'They produce at the lowest average cost'],
+         'Supernormal profit attracts new firms until it has gone. The demand curve still slopes down, since each product is a little different, so firms do not end up at the lowest point of the average cost curve.')
+    fl = Firm(36, 0.015, 60).tangent(40)
+    f = draw(fl, 'Cost and revenue diagram in long-run equilibrium: AR touches AC at output Q1, to the left of the lowest point of AC at Q2', mr_at=(54, 10), guides=[(40, fl.ar(40), 'Q₁', 'P'), (60, 36, 'Q₂', None)])
+    T.mc(MO, (1760, '2023 P1 Q09 in one item: both kinds of efficiency on the tangency diagram'), 'AQA 2023 P1 Q09 (MCQ shape)', 'Figure 1 shows a firm in monopolistic competition that produces Q₁ in the long run.\n\nWhich statement about the firm is correct?', 'It is neither productively nor allocatively efficient', ['It is allocatively but not productively efficient', 'It is both productively and allocatively efficient', 'It is productively but not allocatively efficient', 'It makes supernormal profit because P is above MC'],
+         'Average cost is lowest at Q₂, so at Q₁ the firm is not productively efficient. Price is above marginal cost at Q₁, so it is not allocatively efficient either. Its profit is normal, because P equals average cost. In 2023 inaccurate diagrams were the main reason for weak answers.', f)
+    T.mc(MO, (1580, 'non-price competition'), 'Spec 4.1.5.4 (MCQ shape)', 'Which one of the following is an example of non-price competition?', 'A cafe stays open later than its rivals', ['A cafe cuts the price of coffee', 'A cafe gives a free drink with every tenth coffee', 'A cafe offers students 10% off', 'A cafe raises its prices less than its rivals do'],
+         'Opening hours, quality, design and advertising attract customers without a lower price. A discount and a free tenth cup are both ways to charge less for each cup.')
+    T.mc(MO, (1660, 'entry changes elasticity as well as position'), 'AQA 2023 P1 Q09 (MCQ shape)', 'More pizza restaurants open in a town. How is the demand curve of an existing pizza restaurant likely to change?', 'It shifts to the left and becomes more elastic', ['It shifts to the left and becomes less elastic', 'It shifts to the right and becomes less elastic', 'It shifts to the right and becomes more elastic', 'It does not shift, but becomes vertical'],
+         'Customers are shared among more restaurants, so each sells less at any price. There are also more close substitutes, so a rise in price loses more customers. Strong brands and loyal customers make the change smaller.')
+    T.mc(MO, (1600, 'difference from perfect competition'), 'Spec 4.1.5.4 (MCQ shape)', 'What is the main difference between monopolistic competition and perfect competition?', 'Products are differentiated in monopolistic competition', ['Entry is blocked in monopolistic competition', 'Firms are larger in perfect competition', 'Firms maximise profit only in perfect competition', 'There is only one firm in monopolistic competition'],
+         'In both there are many firms and easy entry. But a firm with a product that is slightly different can raise its price without losing every customer, so it has some price-making power. In perfect competition a firm is a price taker.')
+    T.mc(MO, (1670, 'benefit to set against inefficiency'), 'AQA 2023 P1 Q09 (MCQ shape)', 'Firms in monopolistic competition do not produce at the lowest average cost. What do consumers get in return?', 'A greater variety of products', ['Lower prices than in perfect competition', 'Prices equal to marginal cost', 'Products that never change', 'Supernormal profit in the long run'],
+         'If all cafes were the same and fewer in number, each could be busier and cheaper to run. But people like to choose among different places and tastes. The extra cost can be seen as the price of variety, so the outcome need not be bad for welfare.')
+    T.num(MO, (1920, 'long-run number of firms from the normal profit condition: fixed cost, contribution and market share together, in no paper'), 'AQA 2023 P1 Q09 (MCQ shape)', 'People in a town spend £1.8 million a year in cafes, and the cafes share this equally. Each has fixed costs of £90 000 a year, including normal profit, and its variable costs are 40% of its revenue. There are 8 cafes, and entry is free.\n\nHow many more cafes will open before profit is normal?', 4, [12, 2, 20, 7], lambda v: num(v),
+          'After variable costs a cafe keeps 60% of its revenue. To cover £90 000 it needs revenue of 90 000 ÷ 0.6 = £150 000. The town can support 1 800 000 ÷ 150 000 = 12 cafes, so 4 more will open. Dividing by £90 000 gives 20, because it leaves out variable costs.')
+
+    # =============================== OLIGOPOLY ===============================
+    T.mc(OL, (1570, 'interdependence'), 'AQA 2022 P1 Q07 (MCQ shape)', 'What does it mean to say that firms in an oligopoly are interdependent?', 'Each must think about how its rivals will react', ['Each buys its materials from the others', 'Each has the same costs as the others', 'They are owned by the same people', 'They have all agreed on one price'],
+         'With only a few large firms, a price cut by one takes many customers from the others, so they are likely to respond. A small firm in perfect competition can ignore its rivals, and a pure monopoly has none.')
+    T.num(OL, (1650, 'concentration ratio: spec says calculate, and no paper has asked for it'), 'Spec 4.1.5.5 (MCQ shape)', 'The table shows the yearly sales of the firms in a market.\n\n' + tab(['Firm', 'P', 'Q', 'R', 'S', 'Others'], ['Sales (£m)', '240', '180', '90', '60', '180']) + '\n\nWhat is the three-firm concentration ratio?', 68, [80, 76, 51, 85, 24], lambda v: num(v) + '%',
+          'Total sales are 240 + 180 + 90 + 60 + 180 = £750 million. The three largest firms sell 240 + 180 + 90 = £510 million: 510 ÷ 750 × 100 = 68%. "Others" are many small firms, so they are part of the total but are not counted as one of the three.')
+    T.mc(OL, (1650, 'collusion against cooperation'), 'Spec 4.1.5.5 (MCQ shape)', 'Which one of the following is cooperation between firms that is likely to benefit consumers?', 'Phone makers agree to use the same type of charger', ['Airlines agree to keep fares above a certain level', 'Builders agree in advance who will win a contract', 'Dairies agree to supply different regions', 'Oil producers agree to reduce output'],
+         'A common charger saves money and waste, and the firms still compete on price and quality. The other agreements all reduce competition in order to raise prices. They are collusion and are usually against the law.')
+    f = kink([(20, 'MC₁'), (34, 'MC₂')], [(46, 56, 'Q', 'P')], 'Kinked demand curve: AR has a kink at output Q and price P; MR has a vertical gap at Q; MC1 and the higher MC2 both pass through the gap')
+    T.mc(OL, (1730, 'use of the kink and not only its shape: the 2022 P1 Q07 fault'), 'AQA 2022 P1 Q07 (MCQ shape)', 'Figure 1 shows a firm in an oligopoly. Its marginal cost rises from MC₁ to MC₂.\n\nWhat happens to its price and output, according to this model?', 'Neither changes', ['The price falls and output rises', 'The price rises and output does not change', 'The price rises and output falls'],
+         'Both marginal cost curves pass through the gap in MR, so MC = MR at the same output Q and the price stays at P. This is one explanation for prices that do not move often. It does not say how the price came to be P in the first place.', f)
+    T.mc(OL, (1670, 'assumptions behind the kink'), 'AQA 2022 P1 Q07 (MCQ shape)', 'What does the kinked demand curve assume about a firm\'s rivals?', 'They match a price cut but ignore a price rise', ['They ignore both price cuts and price rises', 'They ignore a price cut but match a price rise', 'They leave the market if the price is cut', 'They match both price cuts and price rises'],
+         'If the firm raises its price alone, it loses many customers: demand is elastic above the kink. If it cuts its price, all follow, and it gains few: demand is inelastic below the kink. So it does not pay to move in either direction.')
+    T.mc(OL, (1600, 'price leadership'), 'Spec 4.1.5.5 (MCQ shape)', 'Whenever the largest bank changes its mortgage rate, the others make the same change within days, without any agreement. This is an example of', 'price leadership', ['a cartel', 'a price war', 'limit pricing', 'price discrimination'],
+         'The smaller firms follow the leader because they expect it to know the market, or because they fear a price war. No agreement is made, so it is hard to prove that competition law has been broken. A cartel is a formal agreement.')
+    T.mc(OL, (1660, 'instability of cartels'), 'Spec 4.1.5.5 (MCQ shape)', 'Why do cartels often break down?', 'Each member can gain by secretly selling more than agreed', ['Consumers refuse to buy from a cartel', 'Members always make losses', 'The agreed price is below marginal cost', 'The cartel raises the output of the industry'],
+         'The agreed price is well above marginal cost, so each extra unit sold brings a good profit. If one firm cheats it gains. If all cheat, output rises and the price falls. Cartels last longer if there are few members, prices can be seen by all and cheats are punished.')
+    T.mc(OL, (1760, 'pay-off table: interdependence with a dominant choice, untested shape'), 'Spec 4.1.5.5 (MCQ shape)', 'Two firms, X and Y, each choose a high or a low price at the same time. The table shows the profits (X, Y) in £ million.\n\n' + tab(['Choice', 'Y high', 'Y low'], ['X high', '9, 9', '2, 12'], ['X low', '12, 2', '5, 5']) + '\n\nThey cannot make an agreement. What is the most likely result?', 'Both choose a low price and earn £5 million', ['Both choose a high price and earn £9 million', 'X chooses high and Y chooses low', 'X chooses low and Y chooses high'],
+         'Whatever Y does, X earns more with a low price: 12 rather than 9, or 5 rather than 2. The same is true for Y. So both choose low, although both would be better off with high prices. This shows why firms are tempted to collude, and why an agreement is hard to keep.')
+    T.num(OL, (1910, 'gain from cheating against punishment over time: the pay-off matrix carried into later years, beyond anything AQA has set'), 'Spec 4.1.5.5 (MCQ shape)', 'Each member of a cartel makes £10 million a year. A firm that cheats makes £18 million in the first year. The others then start a price war, and it makes £4 million in every later year.\n\nWhat is the smallest number of years over which keeping to the agreement is more profitable than cheating?', 3, [2, 4, 5, 1], lambda v: '%s years' % num(v) if v != 1 else '1 year',
+          'After two years the honest firm has £20 million and the cheat £22 million. After three years they have £30 million and £26 million. So a firm that looks three years ahead keeps its word. Firms that fear for their survival look less far ahead, and cartels often fail in a recession.')
+
+    # =============================== CONTESTABILITY ===============================
+    T.mc(CT, (1590, 'definition of a contestable market'), 'AQA 2023 P1 Q13 (MCQ shape)', 'A perfectly contestable market is one in which', 'firms can enter and leave without loss', ['all firms sell at the same price', 'no firm makes any profit', 'one firm has over 25% of sales', 'there are many small firms'],
+         'What matters is freedom to enter and leave, and not how many firms there are at the moment. A market with one firm can be contestable if others could come in tomorrow at no disadvantage.')
+    T.mc(CT, (1620, 'sunk cost'), 'Spec 4.1.5.9 (MCQ shape)', 'Which one of the following is a sunk cost for a new airline?', 'A television campaign to make its name known', ['Aircraft leased by the month', 'Aircraft that can be sold to other airlines', 'An office with a rent deposit that is paid back', 'Fuel that is bought but not yet used'],
+         'A sunk cost cannot be recovered if the firm leaves. Money spent on advertising has gone. The aircraft, the deposit and the fuel can be returned or sold. High sunk costs make entry risky, so the market is less contestable.')
+    T.mc(CT, (1650, 'hit and run'), 'Spec 4.1.5.9 (MCQ shape)', 'What is hit-and-run competition?', 'A firm enters to take supernormal profit and leaves when it has gone', ['A firm cuts its price below cost to drive out rivals', 'A firm leaves the market because of a supply shock', 'A large firm buys a small rival and then closes it', 'Two firms agree to enter different markets'],
+         'It is possible only if there are no large sunk costs. The threat alone may keep prices down, because the firms in the market know that high profits would bring others in at once.')
+    T.mc(CT, (1690, 'limit pricing'), 'AQA 2023 P1 Q13 (MCQ shape)', 'A monopolist sets a price below the one that would maximise its profit now, because it fears that new firms will enter. This is called', 'limit pricing', ['a price war', 'price discrimination', 'price leadership', 'revenue maximisation'],
+         'A high price would bring high profit for a short time and then rivals. By charging less it makes entry unattractive and keeps its customers. So consumers may gain from competition that never actually arrives.')
+    T.mc(CT, (1620, '2023 P3 Q9 twin'), 'AQA 2023 P3 MCQ 09', 'A firm that had led the camera market for a century closed within ten years after telephones with good cameras appeared. This is an example of', 'creative destruction', ['a sunk cost', 'diseconomies of scale', 'price leadership', 'static efficiency'],
+         'New products and methods destroy old ones and the firms that depend on them. High profits attract innovators, so even a dominant position may not last. This kind of competition is about new products and not only about price.')
+    T.mc(CT, (1710, 'performance depends on the threat of entry and not on concentration'), 'AQA 2023 P1 Q13 (MCQ shape)', 'Only one firm runs a coach service between two cities, but any coach company could start one next week using coaches that it already has. How is the firm likely to behave?', 'It charges a price close to average cost', ['It charges the price that a monopolist would charge', 'It cuts its price below average variable cost', 'It reduces the number of services to raise the price', 'It spends heavily on barriers that rivals cannot see'],
+         'The market is highly concentrated but also contestable, since coaches can be moved to another route at little cost. If the firm charged a monopoly price, another would enter at once. A high concentration ratio does not always mean a lack of competition.')
+    T.mc(CT, (1640, 'policy that raises contestability'), 'AQA 2023 P1 Q13 (MCQ shape)', 'Which change would make the market for home broadband more contestable?', 'New firms may use the existing cables for a fair fee', ['All firms must sign customers up for five years', 'Each firm has to lay cables of its own', 'New firms must pay for a costly licence', 'The largest firm may buy its rivals'],
+         'Laying cables is a huge sunk cost. If a new firm can rent space on them, it can enter with little to lose. Long contracts and expensive licences keep new firms out.')
+    T.mc(CT, (1600, 'non-price benefits of competition'), 'Spec 4.1.5.8 (MCQ shape)', 'Which one of the following is a long-run benefit of competition and not a short-run one?', 'New products are developed', ['Firms cut prices to match a rival', 'Shops put on special offers', 'Shops stay open an hour longer', 'Staff are more polite to customers'],
+         'Research and new equipment take years to give results. In the long run competition works through better products and lower costs, and not only through lower prices. Rivalry in price and service can begin the next day.')
+    T.num(CT, (1700, 'hit-and-run profit with a sunk cost worked out as purchase less resale'), 'Spec 4.1.5.9 (MCQ shape)', 'A firm could enter a market for one year. It would earn revenue of £2.4 million and pay running costs of £1.7 million. It would have to buy equipment for £1.5 million, which it could sell for £1.1 million at the end.\n\nWhat profit would it make?', 300000, [700000, -800000, -400000, 1800000], lambda v: ('A loss of ' if v < 0 else '') + money(abs(v), 0),
+          'Revenue less running costs is £0.7 million. The sunk cost is only what cannot be recovered: 1.5 − 1.1 = £0.4 million. Profit is £0.3 million, so entry pays. If the equipment could not be sold, the firm would lose £0.8 million and stay out.')
+    T.num(CT, (1920, 'limit price from the entrant\'s cost and its expectation of the price after entry: two steps and a subtle direction'), 'AQA 2023 P1 Q13 (MCQ shape)', 'A new firm could sell 20 000 units a year. Its fixed costs would be £180 000 a year and its average variable cost £11. It expects that the market price will fall by £3 as soon as it enters.\n\nWhat is the highest price that the existing firm can charge now without making entry worth while?', 23, [20, 17, 14, 11], lambda v: money(v, 0),
+          'The new firm\'s average cost is 180 000 ÷ 20 000 + 11 = £20. It will enter only if the price after entry is above £20, so the present price must be above 20 + 3 = £23. The existing firm can charge up to £23. The more the price is expected to fall, the higher the price that is safe.')
+
+    # =============================== EFFICIENCY ===============================
+    T.mc(EF, (1570, 'productive efficiency'), 'AQA 2023 P1 Q09 (MCQ shape)', 'A firm is productively efficient when it produces', 'at the lowest point of its average total cost curve', ['an output at which price equals marginal cost', 'as much as its machines can make', 'the output that gives the highest profit', 'the output that gives the highest revenue'],
+         'At this output it uses the fewest resources for each unit. That says nothing about whether people want so many units, which is allocative efficiency (price equals marginal cost).')
+    T.mc(EF, (1590, 'allocative efficiency'), 'AQA 2023 P1 Q09 (MCQ shape)', 'In a market without externalities the price of a good is £12, and the marginal cost of making it is £7. What does this show?', 'Too little of the good is produced', ['The firm is allocatively efficient', 'The firm is making a loss', 'The firm is productively efficient', 'Too much of the good is produced'],
+         'Someone values another unit at £12, and the resources to make it are worth only £7, so society would gain if more were made. Allocative efficiency is reached when price has fallen to marginal cost. Market power is the usual reason for such a gap.')
+    T.mc(EF, (1600, 'dynamic efficiency'), 'Spec 4.1.5.10 (MCQ shape)', 'Which one of the following is most closely linked to dynamic efficiency?', 'Spending on research that lowers costs over ten years', ['Producing where price equals marginal cost', 'Producing at the lowest average cost with present machines', 'Selling all units before the end of the day', 'Setting the same price as every other firm'],
+         'Static efficiency is about making the best use of today\'s resources and technology. Dynamic efficiency is about improving products and methods over time through research, investment and new skills.')
+    f = draw(*four[0], mr_at=(54, 14), guides=four[1])
+    T.mc(EF, (1740, 'allocatively efficient output in a full diagram: the reader must go to AR and not to MR'), 'AQA 2025 P3 MCQ 19 (shape)', 'Figure 1 shows a firm\'s costs and revenue.\n\nAt which output is the firm allocatively efficient?', 'Y', ['W', 'X', 'Z'],
+         'Allocative efficiency needs price to equal marginal cost, and price is read from AR. MC meets AR at Y. At X marginal cost equals marginal revenue, which maximises profit. W is productively efficient, and at Z revenue is at its maximum.', f)
+    t = tab(['Output', '10', '20', '30', '40', '50'], ['Total cost (£)', '400', '620', '810', '1 040', '1 400'])
+    T.num(EF, (1650, 'productively efficient output from total cost'), 'AQA 2025 P3 MCQ 19 (shape)', 'The table shows a firm\'s total cost.\n\n' + t + '\n\nAt which output is the firm productively efficient?', 40, [10, 20, 30, 50], lambda v: num(v),
+          'Average costs are £40, £31, £27, £26 and £28, so the lowest is at 40 units. Total cost is lowest at 10, but each unit then costs the most. The smallest rise in total cost (£190) is from 20 to 30, which is about marginal cost.')
+    T.mc(EF, (1660, 'static against dynamic trade-off'), 'AQA 2023 P1 Q10 (MCQ shape)', 'Why may a firm with market power be more dynamically efficient than one in perfect competition?', 'It has supernormal profit to spend on research', ['It always produces at the lowest average cost', 'It cannot keep the gains from new ideas', 'It must charge a price equal to marginal cost', 'It never has to think about other firms'],
+         'In perfect competition firms make only normal profit in the long run, and rivals can copy a new idea at once. A firm with market power has the money and can keep the gains. It may also grow lazy, so the threat of competition still matters.')
+    T.mc(EF, (1680, 'efficiency claims need a cost comparison'), 'AQA 2023 P1 Q10 (MCQ shape)', 'Two firms with average costs of £9 merge, and the average cost of the new firm is £6. It raises the price from £10 to £11. What happened to efficiency?', 'Productive efficiency improved, but allocative efficiency got worse', ['Both productive and allocative efficiency got worse', 'Both productive and allocative efficiency improved', 'Productive efficiency got worse, but allocative efficiency improved', 'Neither changed, because the firm is larger'],
+         'Each unit uses fewer resources than before: £6 and not £9. But the price has moved further above cost, so fewer people buy a good that is now cheaper to make. Competition authorities have to weigh one effect against the other.')
+    T.mc(EF, (1650, '2025 P3 Q27 idea: evidence of poor performance'), 'AQA 2025 P3 MCQ 27 (shape)', 'Which evidence would best suggest that a market is not working well for consumers?', 'Profits have been far above normal for ten years', ['Firms often change their products', 'Prices have fallen in line with costs', 'Several small firms have entered', 'Two firms with the highest costs have closed'],
+         'Lasting supernormal profit suggests that something keeps other firms out. In a competitive market it would attract entry and disappear. Closing the least efficient firms and changing products are what one expects when competition works. High profit for a short time may be a reward for a good idea.')
+    T.num(EF, (1950, 'static loss against dynamic gain with compounding: the year in which the cheaper monopoly overtakes'), 'AQA 2023 P1 Q10 (MCQ shape)', 'In a competitive industry price equals average cost, which stays at £50. If one firm took over the industry, it would charge 25% more than its average cost, but its research would lower that cost by 3% every year, starting from £50 now.\n\nAfter how many full years would the monopoly\'s price first be below £50?', 8, [7, 9, 5, 25], lambda v: '%s years' % num(v),
+          'The monopoly\'s price starts at 1.25 × 50 = £62.50 and falls by 3% a year. It is below £50 when 0.97 to the power n is less than 0.80. 0.97⁷ = 0.808 and 0.97⁸ = 0.784, so it takes 8 years. Until then consumers pay more, and afterwards less. Dividing 25 by 3 gives 8.3 and suggests 9, because it mixes a rise from one base with a fall from another.')
+
+    # =============================== EXTRACT A PAIRS ===============================
+    y = list(range(2016, 2026))
+    f = chart('Pay of the chief executive and dividends per share of one company, 2016 to 2025 (index, 2016 = 100)', y, [('Chief executive\'s pay', [F(x) for x in (100, 112, 131, 149, 158, 187, 204, 226, 241, 263)]), ('Dividend per share', [F(x) for x in (100, 104, 105, 101, 92, 90, 88, 91, 87, 85)])], 'Index (2016 = 100)', ymin=0, fmt_=lambda v: '%d' % v)
+    T.pair(OB, (1720, '01 % change from a table; 02 divorce of ownership from control read from data'), 'AQA 2025 P1 Q12 (data shape)', 'Whose company is it?',
+           [table('Table 1: The same company', ['Measure', '2016', '2025'], [['Sales (£m)', 1240, 2310], ['Profit (£m)', 186, 171], ['Staff at HQ', 310, 890], ['Largest owner', '34% of shares', '3% of shares']])], f,
+           'Using the data in Extract A (Table 1), calculate the percentage change in the company\'s sales between 2016 and 2025. Give your answer to one decimal place.',
+           calc2(chg(1240, 2310), '(2 310 − 1 240) ÷ 1 240 × 100 = %s%%' % fmt(pct(F(1240), F(2310)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the managers may not have been maximising profit.',
+           ['The divorce of ownership from control: shareholders own the firm but managers run it and may have other aims',
+            'Table 1: sales rose by 86% but profit fell from £186 million to £171 million, which suggests an aim of growth and not of profit',
+            'Staff at head office rose from 310 to 890, nearly three times as many: a larger organisation gives managers status',
+            'Figure 1: the chief executive\'s pay rose by 163% while the dividend for each share fell by 15%',
+            'The largest owner held 34% of the shares in 2016 but only 3% in 2025, so nobody has a strong reason to watch the managers',
+            'Good answers note that lower profit may have other causes, such as higher costs, or that growth may raise profit later'])
+    f = chart('Shares of the market for home delivery of meals in one country, 2020 and 2025 (%)', ['A', 'B', 'C', 'D', 'Others'], [('2020', [F(x) for x in (24, 19, 16, 13, 28)]), ('2025', [F(x) for x in (41, 27, 14, 6, 12)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
+    T.pair(OL, (1700, '01 the change in a concentration ratio: calculation never set; 02 evidence of less competition (2022 P1 Q06 turned round)'), 'AQA 2022 P1 Q05–Q06', 'Dinner by bicycle',
+           [table('Table 1: The same market', ['Year', 'Fee to customers', 'Share of price paid by restaurants (%)', 'New firms'], [['2020', '£2.10', 14, 9], ['2025', '£3.90', 26, 1]])], f,
+           'Using the data in Extract A (Figure 1), calculate the change in the three-firm concentration ratio between 2020 and 2025. Give your answer in percentage points.',
+           calc2('+23 percentage points', '2020: 24 + 19 + 16 = 59%; 2025: 41 + 27 + 14 = 82%; 82 − 59 = 23', 'one of the two ratios right, or 23 given as %'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market may have become less competitive.',
+           ['In a competitive market no firm has much power over price, and new firms can enter',
+            'Figure 1: the two largest firms had 43% of the market in 2020 and 68% in 2025; the share of small firms fell from 28% to 12%',
+            'Table 1: nine firms entered in 2020 but only one in 2025, which suggests higher barriers to entry',
+            'The fee to customers rose from £2.10 to £3.90 (86%), and restaurants pay 26% of the price and not 14%',
+            'So the large firms seem able to raise prices on both sides of the market',
+            'Good answers use a concentration ratio and an effect on price, and note that costs may have risen too'])
+    f = chart('Average one-way fare on an air route, 2018 to 2025 (£)', list(range(2018, 2026)), [('Average fare', [F(x) for x in (142, 146, 151, 88, 84, 86, 91, 138)])], '£', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 2), (0, 3), (0, 6)])
+    T.pair(CT, (1740, '01 % change with a sign; 02 contestability inferred from entry and exit, more subtle than a count of firms'), 'AQA 2023 P1 Q13 (data shape)', 'Four years of cheap flights',
+           [table('Table 1: The same route', ['Year', 'Airlines', 'Passengers (000)', 'Free landing slots'], [['2020', 1, 310, 24], ['2024', 2, 495, 20], ['2025', 1, 352, 0]])], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the average fare between 2020 and 2021. Give your answer to one decimal place.',
+           calc2(chg(151, 88), '(88 − 151) ÷ 151 × 100 = %s%%' % fmt(pct(F(151), F(88)), 2, True), 'the right method with a slip in rounding or no minus sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the route became less contestable in 2025.',
+           ['A contestable market is one that firms can enter and leave without great loss, so that high prices attract entry',
+            'Figure 1: while a second airline flew the route fares fell from £151 in 2020 to between £84 and £91',
+            'Table 1: in 2025 there was one airline again and the fare rose from £91 to £138',
+            'The number of free landing slots at the airport fell from 20 to 0, so another airline could not enter',
+            'In 2020 there was also one airline, but 24 slots were free, and entry followed the high fares',
+            'Good answers explain that it is the threat of entry that has gone, and not only the rival'])
+    f = chart('Prices, unit cost and number of models in two industries in 2025 (index, 2015 = 100)', ['Prices', 'Unit cost', 'Models'], [('Few firms', [F(x) for x in (91, 74, 160)]), ('Many firms', [F(x) for x in (98, 97, 110)])], 'Index in 2025 (2015 = 100)', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(3)] + [(1, i) for i in range(3)])
+    T.pair(EF, (1910, '01 the change in the ratio of price to cost from two indices, which has to be divided; 02 dynamic against allocative efficiency from mixed evidence'), 'AQA 2023 P1 Q10 (data shape)', 'Few and clever, many and cheap',
+           [table('Table 1: The two industries in 2025', ['Measure', 'Few firms', 'Many firms'], [['Firms', 4, 260], ['Research', '9% of sales', '0.4% of sales'], ['Profit', '21% of sales', '3% of sales']])], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the ratio of price to unit cost in the industry with few firms between 2015 and 2025. Give your answer to one decimal place.',
+           calc2('+%s%%' % fmt((F(91, 74) - 1) * 100, 1), '91 ÷ 74 = %s, a rise of %s%%' % (fmt(F(91, 74), 4), fmt((F(91, 74) - 1) * 100, 2)), 'the right method with a slip in rounding; 91 − 74 = 17 scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that an industry with few firms may be more dynamically efficient.',
+           ['Dynamic efficiency: costs fall and products improve over time through research and investment',
+            'Table 1: the four large firms spend 9% of sales on research, the 260 small ones only 0.4%',
+            'Figure 1: unit cost fell by 26% in the industry with few firms and by 3% in the other',
+            'The number of models rose by 60% and by 10%, so there was more innovation',
+            'Profits of 21% of sales can pay for research; with 3% there is little to spend',
+            'Good answers note that price fell by only 9% while unit cost fell by 26%, so consumers received only part of the gain: allocative efficiency may have become worse'])
+
+    # =============================== NINE-MARKERS ===============================
+    T.nine(MO, (1720, 'long-run tangency diagram: 2023 P1 Q09, where nearly 40% reached Level 3'), 'AQA 2023 P1 Q09 (9-mark shape)', 'Forty kinds of bread',
+           '''When Anya opened her bakery there was one other in the street, and people queued round the corner. She took three holidays in the first year.
+           Now there are eleven. One sells only rye, one bakes with a gas flame that you can watch from the pavement, and one has a cat. Anya's ovens stand cold in the afternoon. 'I still pay myself a wage,' she says, 'but it is no more than I would get in an office.' ''',
+           'Now there are eleven', 'With the help of a diagram, explain why firms in monopolistic competition may earn only normal profit in the long run.',
+           'long-run equilibrium: AR touches AC at Q1 (to the left of the lowest point of AC), where MC = MR and price equals average cost',
+           ['Monopolistic competition: many firms, products that differ a little ([[One sells only rye]]), low barriers to entry',
+            'In the short run a firm may make supernormal profit: price above average cost ([[people queued round the corner]])',
+            'The profit attracts new firms ([[there are eleven]]), as nothing stops them',
+            'Customers are shared, so each firm\'s AR and MR shift left and become more elastic',
+            'Entry goes on until AR touches AC: price = average cost, normal profit (diagram)',
+            'Normal profit just covers the opportunity cost ([[no more than I would get in an office]])',
+            'The firm does not produce at the lowest average cost: spare capacity ([[ovens stand cold in the afternoon]])',
+            'If too many enter, losses drive some out and AR shifts back'])
+    T.nine(OL, (1810, '2022 P1 Q07: many could draw the kink but not use it, and few explained interdependence'), 'AQA 2022 P1 Q07', 'The price on the corner',
+           '''Two petrol stations face each other across a roundabout. On Monday the price at both was 141.9p. On Tuesday Halley's put its price up by two pence. By lunch time its pumps were empty and there was a line of cars on the other side. On Wednesday it was back at 141.9p.
+           In the spring it had tried the other direction and cut its price by three pence. The rival did the same within the hour. Neither sold much more than usual, and the manager was asked by head office not to do it again.''',
+           'The rival did the same within the hour', 'With the help of a diagram, explain why prices in an oligopoly may not change often.',
+           'kinked demand curve: AR elastic above P and inelastic below it, with a kink at Q and a vertical gap in MR through which MC passes',
+           ['Oligopoly: a few firms that are interdependent: each has to allow for the reaction of the other',
+            'If one firm raises its price, the others do not follow, so it loses many customers: demand is elastic above the present price ([[its pumps were empty]])',
+            'If it cuts its price, the others follow ([[did the same within the hour]]), so it gains few: demand is inelastic below the price',
+            'Total revenue falls in both cases, so it is best to leave the price alone',
+            'Diagram: kink at P and gap in MR. If MC moves within the gap, price and output do not change',
+            'Firms then compete in other ways: loyalty cards, shops, quality',
+            'The model does not explain how the price was set, and prices do change when costs change for all firms together',
+            'Good answers explain the reactions of rivals and use the diagram, and do not only draw it'])
+    T.nine(CT, (1780, 'hit-and-run and sunk costs as a diagram question: listed in the spec notes as never set'), 'AQA 2018 P1 Q03 (9-mark shape)', 'The ferry with a rival in the harbour',
+           '''For thirty years only one company has carried cars to the island of Sarn. The fare is £38. It could be more, for the next ferry is two hundred miles away.
+           'We looked at £60,' the manager admits. 'But there are a dozen ships of this kind for hire in the port of Lisle. Anyone could bring one here for a summer and take it away again in September.' Nobody has ever done so. The company makes a fair living, he says, and sleeps well.''',
+           'there are a dozen ships of this kind for hire', 'With the help of a diagram, explain how the threat of entry may affect the price that a monopoly charges.',
+           'monopoly diagram with two prices: the profit-maximising price Pm (MC = MR) and a lower limit price PL at or near average cost, where output is larger',
+           ['Contestable market: low barriers to entry and exit; sunk costs are small because ships can be hired ([[there are a dozen ships of this kind for hire]])',
+            'A profit-maximising monopoly would produce where MC = MR and charge Pm ([[We looked at £60]]), making supernormal profit',
+            'The profit would attract a rival that could enter for a short time and leave ([[take it away again in September]]): hit and run',
+            'So the firm sets a lower price, close to average cost ([[The fare is £38]]): limit pricing',
+            'Diagram: output is larger and profit smaller than at Pm',
+            'Consumers gain although there is still one firm ([[Nobody has ever done so]])',
+            'If entry needed large sunk costs, the threat would be empty and the price could be higher',
+            'Good answers show both prices on the diagram and explain why the lower one is chosen'])
+
+    # =============================== ESSAYS ===============================
+    T.essay(OB, (1880, '15 on the principal-agent problem; 25 follows 2025 P1 Q12, which had the lowest mean of the 25s, but asks what firms should do'), 'AQA 2025 P1 Q11–Q12 (shape)', ('09', '10'),
+            'In 2022 the founder of the outdoor clothing company Patagonia gave the firm away. Its profits now go to a trust that works to protect the environment. Most large companies have thousands of shareholders, many of them pension funds, who expect a return on their money. In 1970 the economist Milton Friedman argued that the only social responsibility of a business is to increase its profits within the rules of the game.',
+            'Explain why the managers of a large company may not maximise its profit.',
+            ['Profit maximisation: MC = MR (diagram); usual assumption',
+             'Divorce of ownership from control: many small shareholders, managers run the firm',
+             'Asymmetric information: owners cannot see what profit was possible',
+             'Managers\' own aims: pay, status, security; often linked to size, so growth or sales revenue (MR = 0)',
+             'Satisficing: enough profit to keep owners content; many groups to please',
+             'They may not know MC and MR exactly',
+             'Other objectives: survival, market share, quality, social aims set by the owners themselves',
+             'Short-run profit may be given up for long-run profit',
+             'Limits: takeovers, share options, bonuses and competition push managers back towards profit',
+             'Good answers explain the cause and at least one other objective, with a diagram'],
+            'Evaluate the view that firms should aim only to maximise profit.',
+            ['Meaning: should they, not do they: a normative question; better for whom?',
+             'For: profit is a signal that a firm makes what people value at a cost below that value; losses waste resources',
+             'It gives an incentive to cut costs and innovate; pays for investment; supports pensions and tax revenue',
+             'One clear aim makes it easier to judge managers; many aims let them do as they like',
+             'Democratic governments, and not managers, should deal with social problems',
+             'Against: externalities: a firm may gain by polluting; the price does not show all costs (diagram)',
+             'Market power: maximum profit means a higher price and lower output than in a competitive market (diagram)',
+             'Short-term profit may harm workers, customers and the firm itself in the long run',
+             'Social aims may attract staff and customers, so they may even raise profit',
+             'Owners may choose other aims for their own firm, as Patagonia\'s did',
+             'It depends on competition, regulation and the time horizon: where rules are good, seeking profit serves society better',
+             'Evaluation: long-run profit within strong rules on competition and the environment is a good guide for most firms; where markets fail, profit alone is a poor one',
+             'An overall assessment of whether firms should aim only at profit'],
+            'Patagonia\'s ownership was transferred in September 2022. Friedman\'s article appeared in the New York Times Magazine in 1970.')
+    T.essay(OL, (1890, '15 on collusion and competition in an oligopoly; 25 weighs entry against regulation. The 2025 P1 Q10 report warns against leaning on the kinked curve'), 'AQA 2025 P1 Q10 (shape)', ('11', '12'),
+            'In May 2025 two of the four companies that ran mobile phone networks in the UK completed a merger. The competition authority had at first feared higher bills. It allowed the deal after the companies promised to spend £11 billion on the network over ten years and to keep some cheap tariffs for a time. There are now three networks, although dozens of smaller brands rent space on them.',
+            'Explain why firms in an oligopoly sometimes compete strongly and sometimes work together.',
+            ['Oligopoly: a few large firms, high concentration ratio, barriers, interdependence',
+             'Reasons to collude: joint profits are highest if they act like a monopoly (diagram); less uncertainty',
+             'Forms: cartels, secret price agreements, price leadership without agreement',
+             'Reasons to compete: each can gain by cutting its price; cheating (pay-off matrix)',
+             'Price wars: when demand falls or a new firm enters',
+             'Kinked demand curve: stable prices, so competition in quality and advertising',
+             'Collusion is easier with few firms, similar costs, stable demand and prices that all can see',
+             'Law: fines and rewards for the first to confess make it riskier',
+             'Cooperation can be legal and useful: common standards',
+             'Good answers use interdependence to explain both kinds of behaviour'],
+            'Assess the view that consumers in an oligopoly are protected better by the entry of new firms than by regulation.',
+            ['What consumers need: low prices, quality, choice and new products',
+             'For entry: more competition lowers prices (diagram), forces cost cuts and brings new ideas; no regulator has to know the right price',
+             'Even the threat of entry limits prices (contestability)',
+             'Examples: discount supermarkets; low-cost airlines',
+             'Limits: barriers such as networks, economies of scale and brands; entry may never come or may take many years',
+             'With large economies of scale more firms mean higher average costs',
+             'Large firms may buy or drive out new ones',
+             'For regulation: merger control, price caps, fines for collusion act where entry is impossible',
+             'Conditions can be set, e.g. investment and cheap tariffs in the 2025 mobile merger',
+             'Limits: poor information, regulatory capture, cost, promises that are hard to enforce; caps may reduce investment',
+             'The two work together: regulation can open a market, e.g. rules that let small brands rent space on a network, or make it easy to switch',
+             'Evaluation: where entry is realistic it protects consumers better and for longer; in network industries regulation that makes entry possible is needed first',
+             'An overall assessment of whether entry protects consumers better than regulation'],
+            'Checked 23 Dec 2026: Vodafone and Three completed their UK merger on 31 May 2025; the CMA cleared it in December 2024 with commitments on network investment (£11 billion) and on tariffs.')
+    T.essay(EF, (1870, '15 is close to 2025 P1 Q11 (lowest 15 mean, weak definitions); 25 weighs variety against efficiency'), 'AQA 2023 P1 Q09 and 2025 P1 Q11 (shape)', ('13', '14'),
+            'A town of 40 000 people may have thirty hairdressers, twenty cafes and a dozen nail bars. Many have empty chairs for half the day. An engineer who was asked to design the town would have built three of each, larger and always busy. Yet when small shops close, people say that the town has lost something.',
+            'Explain the difference between productive, allocative and dynamic efficiency.',
+            ['Productive: lowest average cost, given present technology (diagram: lowest point of AC)',
+             'Allocative: price = MC; resources go to what people value most (diagram)',
+             'Static efficiency covers both at a point in time',
+             'Dynamic: improvements in products and costs over time (LRAC shifts down); research, investment, skills',
+             'A firm can have one without another: a monopoly may be dynamically but not allocatively efficient',
+             'Perfect competition: productive and allocative efficiency in the long run, but little research',
+             'Monopolistic competition: neither productive nor allocative efficiency in the long run',
+             'With externalities price = MC is not enough for allocative efficiency',
+             'Good answers define each precisely, use a diagram and give an example'],
+            'Assess the view that monopolistic competition is a waste of resources.',
+            ['Model: many firms, differentiated products, easy entry; long-run tangency (diagram)',
+             'For the view: price above MC, so output is too low: allocatively inefficient',
+             'Average cost above the minimum: excess capacity, e.g. empty chairs',
+             'Money spent on advertising and packaging that only moves customers between firms',
+             'Small firms miss economies of scale; normal profit leaves little for research',
+             'Against: variety has value: people are different and choose among styles, places and times',
+             'So the comparison with identical products is unfair: the higher cost buys something',
+             'Prices are kept close to cost by entry; no supernormal profit in the long run',
+             'The markup is small if demand is elastic, so the loss is small as well',
+             'Low barriers bring new ideas and give people the chance to start a business',
+             'Advertising can inform',
+             'Compare with real alternatives: oligopoly with lower costs but more market power',
+             'Evaluation: inefficient against the model of perfect competition, but not a waste if consumers value variety; the case is weaker where differences are only in the packaging',
+             'An overall assessment of whether it is a waste of resources'],
+            'The town is illustrative.')
+
+    # =============================== CONTEXTS ===============================
+    f1 = chart('Average monthly mobile phone bill in Verland and in similar countries, 2018 to 2025 (€)', list(range(2018, 2026)), [('Verland', [F(x, 10) for x in (212, 204, 197, 188, 201, 226, 243, 251)]), ('Similar countries', [F(x, 10) for x in (209, 203, 198, 193, 190, 186, 183, 181)])], '€ a month', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 3), (1, 3)], half=True)
+    f2 = chart('Verland: investment in networks and average download speed, 2021 and 2025', ['Investment', 'Speed'], [('2021', [F(x) for x in (62, 48)]), ('2025', [F(x) for x in (97, 131)])], '€ per customer a year; Mbit/s', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, fig=2, show=[(0, 0), (0, 1), (1, 0), (1, 1)], half=True)
+    T.context(OL, (1910, '02 needs a comparison country; 04 weighs price against investment in a merger: 2025 P1 Q10 answers asserted effects without evidence'), 'AQA 2022 P1 Q05–Q08 (shape)', 'When four became three', [f1, f2],
+              ('Three phone calls', ["In the autumn of 2021 the second and the fourth largest mobile phone companies in Verland became one. Nothing changed that winter. Then in April the largest company raised its prices by 6%. Within nine days the other two had done the same. Nobody had met in a hotel room or signed a piece of paper, and nobody could show that a law had been broken.",
+                                   "The company that had disappeared used to be known for a cat in dark glasses and for unlimited calls at €12 a month. It had never made much money. But whenever the others thought of putting up their prices, they had to ask what the cat would do. A former director of one of them says that this was the first question at every meeting. 'Then one day,' he recalls, 'we did not have to ask it any more.'",
+                                   "With three companies it is easier to keep an eye on the others. Each knows that if it cuts its prices the rest will follow by the weekend, and that nobody will end up with more customers than before. So they compete with other things: a free film service, a prettier shop, a telephone that folds in half. A fifth of all the advertisements on television in Verland last year were for phone companies."]),
+              ('Faster, dearer, better?', ["The companies have a different story. A mobile network, they say, costs the same to build whether it has two million customers or six. Four networks in a small country meant four masts on every hill and none in the valleys. Since the merger they have spent more than ever before. A farmer in the north can now send a film to her daughter from the top of a tractor.",
+                                         "Customers agree that the signal is better. Whether they wanted to pay for it is another matter. A pensioner who only makes calls has gained nothing from a faster network and pays €60 a year more. In a country next door, where there are still four companies, speeds have risen almost as much and bills have gone down.",
+                                         "The competition authority is asking what to do now. It cannot put an egg back into its shell. It could make the three rent space on their masts to new brands at a price that it sets. It could put a cap on bills, though it does not know what a gigabyte costs and would have to ask the companies. Or it could wait. Calls by satellite may be only a few years away, one adviser points out, and then the masts may matter no more than the telephone boxes did."]),
+              'Using the data in Extract A (Figure 1), calculate the percentage change in the average monthly bill in Verland between 2021 and 2025. Give your answer to one decimal place.',
+              calc2(chg(F(188), F(251)), '(25.1 − 18.8) ÷ 18.8 × 100 = %s%%' % fmt(pct(F(188), F(251)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+              'Explain how the data in Extract A show that the merger may have made consumers in Verland worse off.',
+              ['A merger that reduces the number of firms may give those that remain more power over price',
+               'Figure 1: before the merger in 2021 bills in Verland were falling and were close to those in similar countries (€18.80 against €19.30)',
+               'After it they rose by 33.5% to €25.10, while bills in similar countries fell to €18.10',
+               'So a customer in Verland pays €7.00 a month, or €84 a year, more than one in a similar country',
+               'Figure 2: speed rose from 48 to 131 Mbit/s and investment by 56%, so some of the higher bill pays for a better service',
+               'Good answers use the similar countries as a comparison and notice the evidence on quality'],
+              ('B', 'what the cat would do', 'With the help of a diagram, explain how interdependence may affect prices in an oligopoly.'),
+              ['Diagram: kinked demand curve with a stable price P and a gap in MR; or a pay-off table; or a move from the competitive price to a joint profit-maximising price',
+               'Interdependence: the result of each firm\'s decision depends on what the others do ([[B:they had to ask what the cat would do]])',
+               'A price cut is matched, so it brings few customers ([[B:the rest will follow by the weekend]])',
+               'So firms avoid price cuts and compete in other ways ([[B:a free film service]])',
+               'Price leadership: the largest firm moves first and the others follow without agreement ([[B:Within nine days]])',
+               'With fewer firms it is easier to watch the others and to follow',
+               'A firm that does not play along ([[B:unlimited calls at €12 a month]]) keeps prices down for all',
+               'Good answers link the reactions of rivals to the level or the stability of the price'],
+              ('C', 'The competition authority is asking what to do now', 'Using the data in the extracts and your knowledge of economics, evaluate the view that a merger between large firms in an oligopoly is always against the interests of consumers.'),
+              ['Context: from four firms to three; bills up 33.5% since 2021 while they fell elsewhere (Extract A)',
+               'For the view: higher concentration, less competition, higher price and lower output (diagram); easier price leadership ([[B:Within nine days]])',
+               'Loss of a firm that kept prices low ([[B:unlimited calls at €12 a month]])',
+               'Benefits may stay with shareholders; advertising is no gain for users',
+               'Against: economies of scale: a network has high fixed costs ([[C:four masts on every hill]]); lower average cost may be passed on',
+               'Dynamic efficiency: investment per customer up from €62 to €97 and speed from 48 to 131',
+               'New areas are covered ([[C:A farmer in the north]])',
+               'But speeds rose almost as much in the country with four firms ([[C:speeds have risen almost as much]]), so the merger may not be the cause',
+               'Consumers differ: users of data gain, those who only make calls lose ([[C:pays €60 a year more]])',
+               'Conditions can protect consumers: access for small brands, promises on tariffs; a price cap needs information ([[C:would have to ask the companies]])',
+               'A merger may save a failing firm that would have closed in any case ([[B:It had never made much money]])',
+               'Technology may end the market power later ([[C:Calls by satellite]])',
+               'Evaluation: here the evidence suggests that most consumers lost, but "always" is too strong: it depends on economies of scale, on entry and on the conditions set',
+               'An overall assessment of whether such mergers are always against consumers\' interests'],
+              'Verland is illustrative.')
+
+    f1 = chart('Average fare for the coach journey from Port Ellin to the capital, 2016 to 2025 ($)', y, [('Average fare', [F(x) for x in (31, 32, 33, 34, 18, 16, 17, 19, 20, 21)])], '$', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 3), (0, 5)], half=True)
+    f2 = chart('Market shares on the route, 2019 to 2025 (%)', ['2019', '2021', '2023', '2025'], [('Redline', [F(x) for x in (100, 52, 71, 88)]), ('Other firms', [F(x) for x in (0, 48, 29, 12)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, fig=2, show=[(0, i) for i in range(4)] + [(1, i) for i in range(4)], half=True)
+    T.context(CT, (1880, '02 is the puzzle that concentration rises and the fare stays low; 04 compares actual with potential competition: 2023 P1 Q13 raised to a judgement'), 'AQA 2023 P1 Q13 (context shape)', 'The coach that nobody saw coming', [f1, f2],
+              ('Open road', ["Until 2020 a company called Redline had the road from Port Ellin to the capital to itself. It had a licence from the government that said so. The coaches were old, the last one left at six in the evening, and the ticket cost $34. Then the licence was abolished. Anyone with a safe coach and a trained driver could now carry passengers where they liked.",
+                             "Within a month there were three new firms. None of them bought a single coach. They hired them by the week from companies that carry skiers in winter and have nothing to do in summer. They sold seats through a telephone application that belongs to somebody else and stopped at a petrol station instead of paying for a place at the terminal. When one of them gave up after five months, it had lost little more than the cost of painting its name on the side.",
+                             "Redline was not asleep. It halved its fares, bought coaches with sockets and wide seats, and put on a night service. The new firms had been earning good money at $18. At $16 it was less amusing. Two of them moved their coaches to the coast, where the fares were still high. Only one of them is left today."]),
+              ('One firm again, or nearly', ["To the minister of transport the figures look alarming. Redline again carries nearly nine passengers in ten. A member of parliament has asked for the licence to be brought back, this time with a price written on it, before the company starts to behave as it did in the old days.",
+                                          "Redline's manager says that she would love to charge $34 and does not dare. The coaches that left could be back by Friday. 'I do not have one competitor,' she says. 'I have thirty, and I cannot see any of them.' The fare has gone up by a dollar a year since 2022, but fuel and wages have risen faster. Her profit, she adds, is just enough to stop the owners from putting their money into something else.",
+                                          "Not everyone is so calm. The city has decided to close the petrol station stop for reasons of safety, and Redline owns the only terminal. It has begun to give passengers a free journey after nine paid ones, but only if all nine were on its own coaches. The telephone application has been bought by a firm in which Redline has a share. Each of these things may be harmless, says an economist at the university. Together they look like someone quietly putting a lock on an open door."]),
+              'Using the data in Extract A (Figure 1), calculate the percentage change in the average fare between 2019 and 2021. Give your answer to one decimal place.',
+              calc2(chg(34, 16), '(16 − 34) ÷ 34 × 100 = %s%%' % fmt(pct(F(34), F(16)), 2, True), 'the right method with a slip in rounding or no minus sign'),
+              'Explain how the data in Extract A show that a market with one large firm may still be competitive.',
+              ['In a contestable market the threat of entry may keep the price low even if there are few firms',
+               'Figure 2: Redline had 100% of the market in 2019 and still 88% in 2025, so concentration is high in both years',
+               'Figure 1: but the fare was $34 in 2019 and only $21 in 2025, 38% lower',
+               'As Redline\'s share rose from 52% to 88% between 2021 and 2025, the fare rose by only $5',
+               'So the fare does not depend mainly on the number of firms; what changed is that others can now enter',
+               'Good answers explain why entry matters and note that the slow rise in the fare may be a warning'],
+              ('B', 'it had lost little more than the cost of painting its name on the side', 'With the help of a diagram, explain how low sunk costs may affect the profit made by the firms in a market.'),
+              ['Diagram: a firm with supernormal profit (AR above AC at the output where MC = MR); entry shifts its AR to the left until it touches AC: normal profit. A diagram with a limit price near AC is also credited',
+               'Sunk costs are costs that cannot be recovered on leaving, such as advertising or special equipment',
+               'Here they were low: coaches were hired and seats sold through another firm\'s application ([[B:They hired them by the week]])',
+               'So entry is not risky: a firm can come in when profits are high and leave when they have gone ([[B:moved their coaches to the coast]]): hit and run',
+               'Entry takes customers and pushes down the price ([[B:It halved its fares]])',
+               'Supernormal profit cannot last; even the threat is enough to keep it low',
+               'With high sunk costs new firms would hesitate, and the profit could remain',
+               'Good answers link sunk costs to the risk of entry and then to profit'],
+              ('C', 'I have thirty, and I cannot see any of them', 'Using the data in the extracts and your knowledge of economics, assess the view that the threat of new competitors matters more for consumers than the number of firms in a market.'),
+              ['Context: one firm with 88% of the market but a fare 38% below that of 2019 (Extract A)',
+               'For the view: contestability: high prices would bring entry, so Redline limits its price ([[C:does not dare]])',
+               'Profit is about normal ([[C:just enough to stop the owners]]); quality improved: new coaches and a night service ([[B:sockets and wide seats]])',
+               'In 2019 one firm with a legal monopoly charged $34; with free entry it charges $21: the number of firms is the same but behaviour is not',
+               'One large firm may have lower costs (economies of scale), so many firms could be worse',
+               'Against: actual rivals brought the largest fall in the fare ($34 to $16), and the fare has risen as they left ([[C:gone up by a dollar a year]])',
+               'A threat has to be believable: barriers are being built: terminal, loyalty scheme, application ([[C:quietly putting a lock on an open door]])',
+               'Redline cut its price quickly when others entered, which may put off firms from trying again',
+               'Collusion is also less likely with many firms; consumers have more choice',
+               'In markets with high sunk costs, such as railways or phone networks, the threat is weak and the number of firms matters more',
+               'Policy: not a licence, but open access to the terminal and rules on loyalty schemes, so that the market stays contestable',
+               'Evaluation: the threat matters more where entry is quick and cheap, as here; it has to be protected, or the number of firms becomes the only defence',
+               'An overall assessment of whether the threat matters more than the number of firms'],
+              'Port Ellin is illustrative.')

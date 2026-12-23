@@ -25,12 +25,13 @@ def table(title, head, rows, source):
     line = lambda r: ' | '.join(str(c).ljust(w[i]) if i == 0 else str(c).rjust(w[i]) for i, c in enumerate(r))
     return '\n'.join([title, '', line(head)] + [line(r) for r in rows] + ['', source])
 
+READ = 'Values read from the figure, where it does not label them, may be approximate: credit any reasonable reading'
+
 def item(B, diagram, sub, rating, src, title, figs, p01, p02):
-    """figs: the text parts of Extract A (tables). diagram: the chart for Figure 1, drawn for real; the text says where it is."""
-    if diagram: figs = figs + ['Figure 1 is shown below.']
+    """figs: the text parts of Extract A (tables). diagram: the chart for Figure 1, drawn for real under the text (it carries its own title)."""
     q = title + '\n\nStudy Extract A and then answer both parts which follow.\n\nExtract A\n\n' + '\n\n'.join(figs)
-    assert ('Figure' in q) == bool(diagram), title   # a question that says Figure always has a real chart
-    B.exam(T, sub, q, parts=[('01', p01[0], p01[1]), ('02', p02[0], lib.L4() + [note(x) for x in p02[1]])],
+    assert ('Figure' not in p01[0] + p02[0]) or diagram, title   # a question that says Figure always has a real chart
+    B.exam(T, sub, q, parts=[('01', p01[0], p01[1]), ('02', p02[0], lib.L4() + [note(x) for x in p02[1]] + ([note(READ)] if diagram else []))],
            source=src, rating=rating, explanation=EXPL + p02[2], tpl='el_data', detail='Section A · Extract A (01 and 02)', diagram=diagram)
 
 def register(B):
@@ -127,7 +128,7 @@ def register(B):
                [[y, fmt(p / 10, 1), '' if i == 0 else fmt(pct(petrol[i - 1], p), 1, True)] for i, (y, p) in enumerate(zip(yrs, petrol))], ILL + ', modelled on government fuel price data')
     fig = svg_chart('New car registrations in the UK by fuel type, 2021 to 2024 (thousands)', [str(y) for y in yrs],
                     [('Petrol cars', [float(a / 10) for a in pet_cars]), ('Battery electric cars', [float(b / 10) for b in evs])],
-                    kind='bar', ylabel='Thousands', source=ILL + ', modelled on SMMT data', label_fmt=lambda v: '%g' % v)
+                    kind='bar', ylabel='Thousands', source=ILL + ', modelled on SMMT data', label_fmt=lambda v: '%g' % v, show=[(0, 1)])   # 01 reads petrol cars in 2022
     assert all((a / 10).denominator == 1 and (b / 10).denominator == 1 for a, b in zip(pet_cars, evs))
 
     item(B, fig, 'Cross elasticity of demand', 1720, 'AQA 2019 P1 Q01–Q02 (shape)', 'Petrol prices and the car market',
@@ -156,7 +157,7 @@ def register(B):
     perms = [36100, 33900, 35200, 34800, 30200, 28900]
     fig = svg_chart('New homes completed and planning permissions granted in the region, 2019 to 2024', [str(y) for y in yrs],
                     [('Completions', [float(c * 10) for c in comp]), ('Planning permissions granted', [float(x) for x in perms])],
-                    kind='line', ymin=20000, ylabel='Number of homes', source=ILL, label_fmt=lambda v: num(int(v)))
+                    kind='line', ymin=20000, ylabel='Number of homes', source=ILL, label_fmt=lambda v: num(int(v)), show=[(0, 3)])   # 01 reads completions in 2022
 
     item(B, fig, 'Price elasticity of supply: calculation', 1740, 'AQA 2024 P1 Q01–Q02 (shape)', 'Housing supply',
          [t1],
