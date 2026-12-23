@@ -1,0 +1,6 @@
+#separator:comma
+Front,Back,Type,Tags
+sqrt(ab),sqrt(a) sqrt(b),Basic,maths formula feb-mock
+sqrt(a/b),sqrt(a)/sqrt(b),Basic,maths formula feb-mock
+"To rationalise 1/sqrt(a), multiply top and bottom by",sqrt(a),Basic,maths formula feb-mock
+"To rationalise 1/(a + sqrt(b)), multiply top and bottom by",a - sqrt(b),Basic,maths formula feb-mock

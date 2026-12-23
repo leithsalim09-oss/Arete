@@ -1,0 +1,304 @@
+[
+ {
+  "type": "basic",
+  "front": "Define economic growth.",
+  "back": "An increase in the real GDP of an economy over time.",
+  "tags": [
+   "econ",
+   "def",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "basic",
+  "front": "What is the difference between short-run and long-run economic growth?",
+  "back": "Short-run growth is a rise in actual output, using spare capacity, caused by a rise in AD. Long-run growth is a rise in the productive potential of the economy, shown by LRAS shifting right.",
+  "tags": [
+   "econ",
+   "def",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "basic",
+  "front": "Define a recession.",
+  "back": "Two consecutive quarters of negative real GDP growth.",
+  "tags": [
+   "econ",
+   "def",
+   "growth",
+   "cycle"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "basic",
+  "front": "Define a positive output gap.",
+  "back": "When actual output is above potential output, so resources are overused and inflation tends to rise.",
+  "tags": [
+   "econ",
+   "def",
+   "growth",
+   "cycle"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "basic",
+  "front": "Define a negative output gap.",
+  "back": "When actual output is below potential output, so there is spare capacity and unemployment.",
+  "tags": [
+   "econ",
+   "def",
+   "growth",
+   "cycle"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "Name the four phases of the economic cycle.",
+  "points": [
+   "Boom",
+   "Downturn",
+   "Recession",
+   "Recovery"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "growth",
+   "cycle"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four indicators used to judge where an economy is in the economic cycle.",
+  "points": [
+   "Real GDP growth",
+   "Unemployment",
+   "Inflation",
+   "Business and consumer confidence"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "growth",
+   "cycle"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "basic",
+  "front": "What causes short-run economic growth?",
+  "back": "A rise in AD that uses spare capacity.",
+  "tags": [
+   "econ",
+   "def",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "Name three causes of long-run economic growth.",
+  "points": [
+   "More factors of production, such as net migration",
+   "Better skills from education and training",
+   "Investment in capital and new technology"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "How does research and development raise long-run growth?",
+  "points": [
+   "New technology raises the productivity of labour and capital",
+   "LRAS shifts right from LRAS1 to LRAS2",
+   "Potential output rises from Y1 to Y2"
+  ],
+  "tags": [
+   "econ",
+   "diagram",
+   "growth"
+  ],
+  "diagram": {
+   "type": "axes",
+   "alt": "R&D raises productivity: LRAS shifts right from LRAS1 to LRAS2, potential output rises from Y1 to Y2",
+   "xLabel": "Real GDP",
+   "yLabel": "Price level",
+   "curves": [
+    {
+     "id": "L1",
+     "label": "LRAS1",
+     "pts": [
+      [
+       50,
+       4
+      ],
+      [
+       50,
+       96
+      ]
+     ],
+     "color": "#7FD4B5"
+    },
+    {
+     "id": "L2",
+     "label": "LRAS2",
+     "pts": [
+      [
+       72,
+       4
+      ],
+      [
+       72,
+       96
+      ]
+     ],
+     "color": "#B9ADFF"
+    },
+    {
+     "id": "AD",
+     "label": "AD",
+     "pts": [
+      [
+       8,
+       86
+      ],
+      [
+       92,
+       12
+      ]
+     ],
+     "color": "#E7EEF0"
+    }
+   ],
+   "points": [
+    {
+     "label": "E1",
+     "intersect": [
+      "L1",
+      "AD"
+     ],
+     "guides": true,
+     "yTick": "P1",
+     "xTick": "Y1"
+    },
+    {
+     "label": "E2",
+     "intersect": [
+      "L2",
+      "AD"
+     ],
+     "guides": true,
+     "yTick": "P2",
+     "xTick": "Y2"
+    }
+   ],
+   "shifts": [
+    {
+     "from": "L1",
+     "to": "L2"
+    }
+   ]
+  },
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four benefits of economic growth.",
+  "points": [
+   "Higher real incomes and living standards",
+   "Lower unemployment",
+   "Higher tax revenue for public services",
+   "More profit for firms to invest"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four costs of economic growth.",
+  "points": [
+   "Pollution and depletion of resources",
+   "Inflation if growth exceeds the trend rate",
+   "Wider inequality",
+   "A current account deficit as imports rise"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "basic",
+  "front": "Define sustainable growth.",
+  "back": "Growth that meets the needs of the present without reducing the ability of future generations to meet their own needs.",
+  "tags": [
+   "econ",
+   "def",
+   "growth"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ },
+ {
+  "type": "scheme",
+  "front": "Name four causes of economic instability.",
+  "points": [
+   "Rapid growth of credit and debt",
+   "Asset price bubbles",
+   "Speculation",
+   "Animal spirits and herding behaviour"
+  ],
+  "tags": [
+   "econ",
+   "recall",
+   "growth",
+   "cycle"
+  ],
+  "subject": "econ",
+  "topic": "Economic growth",
+  "deck": "Economics::Economic growth"
+ }
+]
