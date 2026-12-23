@@ -293,7 +293,7 @@ def register(B):
              'Evaluation: good as a target, less good as a guide to who is suffering. A better answer may be to publish more detail beside it than to replace it',
              'An overall assessment of whether a single measure of inflation is a poor basis for economic policy'],
             'Checked 23 Dec 2026: CPI inflation was 3.6% in November 2026, with housing and household services up 5.3% and food up 1.5%. The CPI, CPIH and RPI baskets together have 760 items in 2026.')
-    T.essay(IN, (1910, '15 a survey of indicators with a use for each; 25 "most important" on productivity, linked to 2024 P2 Q4, where many could not link it to living standards'), 'AQA 2024 P2 Q01–Q04 (essay shape)', ('13', '14'),
+    T.essay(IN, (1880, '15 a survey of indicators with a use for each; 25 "most important" on productivity, linked to 2024 P2 Q4, where many could not link it to living standards'), 'AQA 2024 P2 Q01–Q04 (essay shape)', ('13', '14'),
             '"Productivity isn\'t everything," wrote the American economist Paul Krugman, "but in the long run it is almost everything." A finance minister who is asked how the economy is doing will usually talk about something else: growth last quarter, inflation last month, the number of people in work, or the trade figures.',
             'Explain how the main indicators of economic performance can be used to judge how well an economy is doing.',
             ['Performance is judged against the objectives: growth, low and stable inflation, low unemployment, a satisfactory current account',

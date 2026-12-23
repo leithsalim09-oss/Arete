@@ -34,7 +34,7 @@ def register(B):
             'Good answers keep the shift of demand apart from the extension of supply'], own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(EQ, (1910, 'both curves move and only one of the two results is certain: a step beyond the single shifts AQA sets, which already produced muddled shifts in 2024 P1 Q3'), 'AQA 2024 P1 Q03 (shape)', 'The quiet years of the oat',
+    T.nine(EQ, (1910, 'both curves move and only one result is certain. Even with one shift, 2024 P1 Q3 answers that stopped at price and quantity stalled, and some shifted the wrong curve'), 'AQA 2024 P1 Q03 (shape)', 'The quiet years of the oat',
            '''Between 2018 and 2024 the number of people in Dalmark who put oat milk in their coffee rose from one in twenty to one in four. Mills and bottling lines were built from one end of the country to the other. New machines cut the cost of a carton by a third.
            A student looked up the price of a carton for her essay and thought that she had made a mistake. It had hardly moved in six years. 'Nothing happened,' she wrote. Her teacher drew a line under the sentence and put a question mark beside it.''',
            'It had hardly moved in six years', 'With the help of a diagram, explain why the price of a good may stay the same although both demand and supply have changed.',
@@ -46,7 +46,7 @@ def register(B):
             'The two are linked: the first rise in demand and in profit is a signal to invest in new mills, so supply follows with a lag. The price may have risen for a time in between',
             'So a price that has not changed is not evidence that nothing has happened ([[Nothing happened]]): the quantity sold is many times larger',
             'Good answers separate the effect of each shift, say which result is certain and which is not, and use the diagram for both'], own=True)
-    T.nine(RE, (1930, 'joint supply and then a second market: two diagrams and a direction that most candidates get wrong (joint supply was a trap in 2023 P3 Q19)'), 'AQA 2023 P3 MCQ 19 (9-mark shape)', 'What the sheep is for',
+    T.nine(RE, (1930, 'joint supply across two markets. 2024 P1 Q3: links between goods were misnamed (derived for joint demand) and curves shifted the wrong way in one market; here a movement in one has to become a shift in the other'), 'AQA 2023 P3 MCQ 19 (9-mark shape)', 'What the sheep is for',
            '''On the hills above Garth sheep are kept for their meat. The wool has to come off once a year in any case, and the farmers sell it for whatever they can get.
            Since 2021 more and more restaurants have put lamb on the menu, and the price of a lamb has gone up by 40%. There are now half as many sheep again on the hill. The man who buys wool for a carpet factory in the valley has never eaten lamb and does not intend to. But he has noticed that he pays less for a kilo than he used to, and he would like to know whom to thank.''',
            'he pays less for a kilo than he used to', 'With the help of a diagram, explain how a rise in the demand for lamb may lead to a fall in the price of wool.',
@@ -88,7 +88,7 @@ def register(B):
           'The prices and firms in the stimulus are illustrative.')
 
     # ------------------------------- 15 marks, A*
-    T.one(RE, (1910, 'three kinds of link between markets that candidates confuse with each other (derived with joint demand in 2024 P1 Q3), all to be traced to prices'), 'AQA 2024 P1 Q03 and Q13 (shape)', 15,
+    T.one(RE, (1910, 'three links between markets to be kept apart: 2024 P1 Q3 reports derived demand confused with joint demand'), 'AQA 2024 P1 Q03 and Q13 (shape)', 15,
           'When people began to buy more electric cars, the price of lithium rose, the price of used petrol cars changed, and owners of lithium mines looked for more geologists. Copper is dug from the same rock as cobalt. The same tonne of copper can go into a car, a power line or a roof.',
           'Explain how joint demand, composite demand and derived demand can each cause a change in one market to spread to others.',
           ['Joint demand: goods used together, e.g. electric cars and chargers; more of one raises demand for the other: shift right (diagram)',
@@ -100,7 +100,7 @@ def register(B):
            'Chargers and cars are joint and not derived demand: neither is an input of the other',
            'Joint supply, e.g. copper and cobalt, works from the supply side and is a different link',
            'Good answers define each kind exactly, use a separate market for each and carry the change through to a price'])
-    T.one(EQ, (1930, 'abstract: conditions of a model and what each one does. Few answers go beyond a list, as with the technology essay of 2025 P1 Q11, lowest mean of the 15s'), 'AQA 2025 P1 Q11 (shape)', 15,
+    T.one(EQ, (1930, 'the model itself, not one shift: 2022 P1 Q9 had the lowest mean because many drew one shift and ran out of things to say'), 'AQA 2025 P1 Q11 (shape)', 15,
           'The diagram of demand and supply is the first that most students of economics learn. It has no advertising in it, no bargaining and no queue. A market trader who was shown it said that she had never seen such a place, but that it did tell her what would happen to the price of cherries.',
           'Explain the assumptions on which the model of demand and supply is based and how prices may be determined when they do not hold.',
           ['The model assumes many buyers and sellers, so that nobody can set the price alone',
@@ -149,7 +149,7 @@ def register(B):
            'An overall assessment of whether the price should be left to market forces'])
 
     # ------------------------------- 25 marks, A*
-    T.one(EQ, (1920, 'has to separate what prices do from whether the result is fair, and to deal with "never": absolutes were what most 25s failed on in 2024 P1 Q12'), 'AQA 2024 P1 Q12 (shape)', 25,
+    T.one(EQ, (1920, 'a claim with never in it, efficiency against fairness: 2025 P1 Q4 on a maximum price had fewer Level 5s, many ignoring the shortage and following the lead of the question'), 'AQA 2024 P1 Q12 (shape)', 25,
           'After a hurricane in 2004 a man drove eight hundred miles to Florida with a lorry full of ice and electric generators, and sold them for four times the usual price. He was arrested. The generators were kept as evidence. Most states of the USA have laws against raising prices in an emergency, and most economists who are asked about them say that they do harm.',
           'Assess the view that raising the price of essential goods in an emergency is never justified.',
           ['Demand shifts right and supply left at the same time, and in the first days supply is almost fixed (diagram)',
@@ -167,7 +167,7 @@ def register(B):
            'Judgement: a limited rise can be justified where goods can be brought in, if the poor are helped directly; where supply is fixed, rationing is better',
            'An overall assessment of whether raising the price is never justified'],
           'The case is an account of real events that economists often discuss (Hurricane Charley, Florida, 2004, and later storms); the details of the seller are illustrative.')
-    T.one(RE, (1940, 'effects that run through several markets, with an uncertain sum: harder than any 25 AQA has set on price, where the difficulty has been one market at a time'), 'AQA 2025 P1 Q04 (shape)', 25,
+    T.one(RE, (1940, 'effects through several markets with an uncertain sum: 2025 P1 Q4 on food prices had fewer Level 5s for theory without context and for taking the lead of the question'), 'AQA 2025 P1 Q04 (shape)', 25,
           'About a third of the maize grown in the USA is turned into fuel for cars. The law requires oil companies to mix it with petrol. Farmers in Iowa are in favour. In 2007 there were protests in Mexico City about the price of tortillas, which are made of maize.',
           'Evaluate the view that governments should not encourage the use of food crops to make fuel.',
           ['Composite demand: maize for food, for animals and for fuel; the rule shifts demand for maize to the right (diagram)',
