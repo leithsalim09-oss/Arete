@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths stretch set · Areté</title>
+<!-- A page of its own (docs/maths-stretch.md). It shows maths-stretch.js with the app's exam sheet type, loads none of the
+     app's data and saves nothing, so working through it cannot change a rating, a paper or a day's grade. -->
+<link rel="stylesheet" href="sheet.css">
+<style>
+  :root { --text: #e8edef; --soft: #a9b8be; --line: #33434a; --mathf: 'Times New Roman', Times, serif; --mono: ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10181c; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .back { display: inline-block; margin-bottom: 14px; color: var(--text); padding: 6px 0; }
+  .lead { color: var(--soft); margin: 0 0 18px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  nav a { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+  nav a[aria-current] { background: var(--text); color: #10181c; }
+  button { font: inherit; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+  .ms { margin: 1em 0 0 -2.3em; border-bottom: 1px solid #bbb; padding-bottom: .8em; }
+  .ms summary { cursor: pointer; font: 600 14px/1.6 system-ui, sans-serif; padding: 4px 0; }
+  .ms h3 { font: 700 1em var(--edx-serif); margin: 1em 0 .2em; }
+  .ms-row { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: .5em; padding: .3em 0; border-top: 1px solid #e2e2e2; }
+  .ms-row > b { font-weight: 700; }
+  .ms .ed-disp { text-align: left; white-space: normal; margin: 0; }
+  .ms .why { color: #555; margin: 1em 0 0; font-style: italic; }
+  .ed-question .ppr-part b.ed-vec { font-family: inherit; font-weight: 700; color: inherit; }
+  .ppr-qt:empty { display: none; } .ppr-qt:empty + .ppr-part { margin-top: 0; }
+  @media (max-width: 600px) { .ms { margin-left: -1.9em; } }
+  @media print { .back, h1, .lead, nav { display: none; } main { max-width: none; padding: 0; } .ms:not([open]) { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="index.html#/wheel?s=maths">Back to Topics</a>
+  <h1>Maths stretch set</h1>
+  <p class="lead">Pure questions harder than a normal A*, on the 9MA0 specification. Nothing here counts towards ratings or papers.</p>
+  <nav id="topics" aria-label="Topics"></nav>
+  <div id="sheet"></div>
+</main>
+<script src="util.js"></script>
+<script src="diagrams.js"></script>
+<script src="exam-math.js"></script>
+<script src="maths-stretch.js"></script>
+<script>
+(function () {
+  const A = window.A, esc = A.esc, T = window.ARETE_STRETCH.topics;
+  // cao, oe and cso are words in a mark scheme, not letters for numbers
+  const row = (s, bold) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/°<i>C<\/i>/g, '°C').replace(/\b(?:ABCD|KLMN|OABC)\b/g, '<i>$&</i>').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)')
+    .replace(bold ? new RegExp('<i>([' + bold + '])</i>', 'g') : /(?!)/, '<b class="ed-vec">$1</b>'); // letters that name vectors
+  const marksOf = (pt) => pt.scheme.filter((r) => r[0]).length;
+  const scheme = (q) => q.parts.map((pt) => (q.parts.length > 1 ? `<h3>(${esc(pt.label)})</h3>` : '') +
+    pt.scheme.map((r) => `<div class="ms-row"><b>${esc(r[0])}</b><div class="ed-text">${row(r[1], q.bold)}</div></div>`).join('')).join('');
+  const question = (q, n) => `<article class="ed-question ppr-q" id="${q.id}">
+      <b class="ed-number">${n}.</b>
+      <div class="ppr-qt ed-text">${row(q.q, q.bold)}</div>
+      ${q.parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">${q.parts.length > 1 ? '(' + esc(pt.label) + ')' : ''}</span><div class="math ed-text">${row(pt.q, q.bold)}</div><div class="ed-marks">(${marksOf(pt)})</div></div>`).join('')}
+      <div class="ed-total">(Total for Question ${n} is ${q.marks} marks)</div>
+      <details class="ms"><summary>Mark scheme</summary>${scheme(q)}<div class="why ed-text">${row(q.why, q.bold)}</div></details>
+    </article>`;
+  const query = new URLSearchParams(location.search), from = query.get('from');
+  function draw() {
+    // #1.8.4 is one Areté topic: the questions that use it, those mainly about it first. #integration is a whole section.
+    const code = (/^#(\d[\d.]*)$/.exec(location.hash) || [])[1], uses = code ? T.flatMap((x) => x.questions).filter((q) => q.topics.includes(code)) : [];
+    const t = uses.length ? { name: query.get('name') || 'Questions using ' + code, onMock: true, questions: uses.filter((q) => q.topics[0] === code).concat(uses.filter((q) => q.topics[0] !== code)) }
+      : T.find((x) => '#' + x.key === location.hash) || T[0];
+    document.getElementById('topics').innerHTML = T.map((x) => `<a href="#${x.key}"${x === t ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('');
+    const total = t.questions.reduce((s, q) => s + q.marks, 0);
+    document.getElementById('sheet').innerHTML = `<div class="ed-wrap"><div class="ed-tools"><span><b>${esc(t.name)}</b> · ${t.questions.length} question${t.questions.length === 1 ? '' : 's'} · ${total} marks${t.onMock ? '' : ' · not on the February mock'}</span>
+      <span class="ed-btns"><button id="all">Open all mark schemes</button><button id="print">Print</button></span></div>
+      <section class="ppr ed-sheet">${t.questions.map((q, i) => question(q, i + 1)).join('')}</section></div>`;
+    document.getElementById('print').onclick = () => window.print();
+    document.getElementById('all').onclick = (e) => {
+      const ds = [...document.querySelectorAll('.ms')], open = !ds.every((d) => d.open);
+      ds.forEach((d) => { d.open = open; });
+      e.target.textContent = open ? 'Close all mark schemes' : 'Open all mark schemes';
+    };
+  }
+  if (from) document.getElementById('back').href = 'index.html#/wheel?t=' + encodeURIComponent(from);
+  window.addEventListener('hashchange', () => { draw(); window.scrollTo(0, 0); });
+  draw();
+})();
+</script>
+</body>
+</html>
