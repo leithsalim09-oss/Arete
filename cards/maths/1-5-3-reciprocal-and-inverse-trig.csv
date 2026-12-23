@@ -1,0 +1,11 @@
+#separator:comma
+Front,Back,Type,Tags
+sec x,1/cos x,Basic,maths formula feb-mock
+cosec x,1/sin x,Basic,maths formula feb-mock
+cot x,cos x/sin x,Basic,maths formula feb-mock
+Domain and range of y = arcsin x,"Domain: -1 <= x <= 1
+Range: -π/2 <= y <= π/2",Basic,maths formula feb-mock
+Domain and range of y = arccos x,"Domain: -1 <= x <= 1
+Range: 0 <= y <= π",Basic,maths formula feb-mock
+Domain and range of y = arctan x,"Domain: all real x
+Range: -π/2 < y < π/2",Basic,maths formula feb-mock

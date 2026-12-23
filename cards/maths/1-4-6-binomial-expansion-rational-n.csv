@@ -1,0 +1,4 @@
+#separator:comma
+Front,Back,Type,Tags
+(a + bx)^n written to use the (1 + x)^n expansion,a^n(1 + bx/a)^n,Basic,maths formula feb-mock
+(a + bx)^n with n not a positive integer is valid for,|x| < |a/b|,Basic,maths formula feb-mock

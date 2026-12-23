@@ -1,0 +1,5 @@
+#separator:comma
+Front,Back,Type,Tags
+|xi + yj + zk|,sqrt(x^2 + y^2 + z^2),Basic,maths formula feb-mock
+Unit vector in the direction of a,a/|a|,Basic,maths formula feb-mock
+Angle θ between xi + yj and i,tan θ = y/x,Basic,maths formula feb-mock
