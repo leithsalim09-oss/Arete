@@ -28,9 +28,17 @@ only while the date still equals it, so changing the date in Telos clears it).
 
 | Key | Exam | Date | Marks | Topics |
 |---|---|---|---|---|
-| `econ-feb` | Economics mock | Tue 9 Feb 2027 (all mocks are 8 to 12 Feb) | 80, 2 h, target A* | Price determination; Perfect competition and monopoly; Market structures; Market failure; Government intervention; AD and AS; Measures of economic performance; Economic growth; Macro objectives and policy; Financial markets and monetary policy; Fiscal policy; Supply-side policies; The international economy |
+| `econ-feb` | Economics mock | Tue 9 Feb 2027 (all mocks are 8 to 12 Feb; the school now says Econ is likely Thu 11 Feb, provisional) | 80, 2 h, target A*, no multiple choice (`noMcq`) | From the school's corrected guidance (Brain note "Economics mock · February 2027 · corrected school guidance"): spec 3.1.3 with elasticity, 3.1.6, 3.1.8, 3.2.2 to 3.2.6. In order: The labour market; Market failure; Government intervention; Fiscal policy; The international economy; Macro objectives and policy; Economic growth; Price determination; Elasticity; Financial markets and monetary policy; Supply-side policies; AD and AS. Market structures and perfect competition and monopoly (3.1.5) are out |
 | `maths-mid` | Maths mock | Wed 10 Feb 2027 (a day picked in the week) | 100, 2 h | Pure Paper 1: every pure topic (1.2 to 1.10) except 1.7.5, 1.8.6 and proof, 58 topics, ordered by importance. One more topic is still to be left out |
 | `cs-mock` | Computer Science mock | Thu 11 Feb 2027 (a day picked in the week) | 100, 2 h 45 | Eduqas Component 2, matched from the spec: Computer architecture, Networks, Data representation, Databases and SQL, Operating systems, Hash tables, Cyber security (see below) |
+
+### Economics: order and no multiple choice
+
+The topics are ordered by how often each is set on real AQA Papers 1 and 2 (docs/econ-replication.md section 5): topics on
+every paper first. The order is stored on the exam (`order`, from `ordered: true` in mocks.js). `noMcq` keeps multiple choice
+out of "Sit the whole mock" (papers.js `A.paperPool` filter); topic drills still take it, for the finals' Paper 3. Fixed on
+23 Dec 2026 (flag `ctg9`): the entry had kept its first list (market structures in, elasticity and the labour market out),
+because it was not marked `fix`.
 
 ### Computer Science: Component 2
 

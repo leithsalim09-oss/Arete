@@ -1,0 +1,4 @@
+#separator:comma
+Front,Back,Type,Tags
+A ln|p| - B ln|q| as one log,ln|p^A/q^B|,Basic,maths formula feb-mock
+∫ 1/(b - ax) dx,-1/a ln|b - ax| + c,Basic,maths formula feb-mock

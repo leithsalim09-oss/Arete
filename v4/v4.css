@@ -1658,3 +1658,5 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .pgrid.split .ed-question:not(.aq-question)>.psq { padding-left:2.3em }
 .pgrid.split .psq .ed-number { top:0 }
 @media(max-width:760px) { .pgrid.split .ed-question.psh:not(.aq-question) { padding-left:1.9em } .pgrid.split .ed-question:not(.aq-question)>.psq { padding-left:0 } }
+/* Card diagrams are drawn for a dark background, so give them a dark panel on the cream card face */
+.flip .fc-dg svg { display:block;width:100%;max-width:440px;height:auto;margin:0 auto;background:#1b1c20;border-radius:14px }

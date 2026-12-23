@@ -87,8 +87,10 @@
   const macro = 'PLWeicFreBUYDlaLppnRTZpwgBASflf4lU';
   const economics = [
     ['price-determination-in-a-competitive-market', 'Demand and supply diagrams', 'PLWeicFreBUYCuNX9eIFvxSXfvqmQZ56GV'],
+    ['elasticity', 'PED and total revenue', '', 'GNpF29Z-qko'],
     ['perfect-competition-and-monopoly', 'Market structure diagrams', 'PLWeicFreBUYAkFuVvehYzvo6oZnRCcHUc'],
     ['market-structures', 'Market structures · diagrams', 'PLWeicFreBUYAkFuVvehYzvo6oZnRCcHUc'],
+    ['the-labour-market', 'Labour market', 'PLWeicFreBUYCs7NjXgFhQpoEDvnryFip2'],
     ['market-failure', 'Market failure diagrams', 'PLWeicFreBUYBRcEEeVbCYFxKqrYEBT4WK'],
     ['government-intervention', 'Price controls and intervention diagrams', 'PLWeicFreBUYCuNX9eIFvxSXfvqmQZ56GV'],
     ['aggregate-demand-and-supply', 'AD and AS diagrams', 'PLWeicFreBUYAFmz0NbEJkb1Lk6T6lY_a3'],

@@ -1,0 +1,10 @@
+#separator:comma
+Front,Back,Type,Tags
+Asymptotes of y = k/x,x = 0 and y = 0,Basic,maths formula feb-mock
+Asymptotes of y = k/x^2,x = 0 and y = 0,Basic,maths formula feb-mock
+Asymptotes of y = k/(x + a) + b,x = -a and y = b,Basic,maths formula feb-mock
+y is proportional to x,y = kx,Basic,maths formula feb-mock
+y is inversely proportional to x,y = k/x,Basic,maths formula feb-mock
+Graph of y = |f(x)| from y = f(x),Reflect the parts below the x-axis in the x-axis,Basic,maths formula feb-mock
+Graph of y = f(|x|) from y = f(x),Keep the part where x >= 0 and reflect it in the y-axis,Basic,maths formula feb-mock
+Solve |f(x)| = g(x),"Solve f(x) = g(x) and -f(x) = g(x), then reject any solution where g(x) < 0",Basic,maths formula feb-mock

@@ -1,0 +1,4 @@
+#separator:comma
+Front,Back,Type,Tags
+nth term of an arithmetic sequence,u_n = a + (n - 1)d,Basic,maths formula feb-mock
+u_n from the sums S_n and S_(n-1),u_n = S_n - S_(n-1),Basic,maths formula feb-mock

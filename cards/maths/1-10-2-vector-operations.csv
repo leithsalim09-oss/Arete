@@ -1,0 +1,4 @@
+#separator:comma
+Front,Back,Type,Tags
+a is parallel to b,a = λb,Basic,maths formula feb-mock
+"A, B and C are collinear",vec(AB) = λ vec(BC) with B a shared point,Basic,maths formula feb-mock

@@ -1,0 +1,9 @@
+#separator:comma
+Front,Back,Type,Tags
+x = a^n,n = log_a x,Basic,maths formula feb-mock
+ln x is the log to base,e,Basic,maths formula feb-mock
+e^(ln x),x,Basic,maths formula feb-mock
+ln(e^x),x,Basic,maths formula feb-mock
+log_a a,1,Basic,maths formula feb-mock
+log_a 1,0,Basic,maths formula feb-mock
+y = ln x: x-intercept and asymptote,"(1, 0) and x = 0",Basic,maths formula feb-mock

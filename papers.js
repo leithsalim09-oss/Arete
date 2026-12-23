@@ -27,9 +27,9 @@
     // a Test area shape (test.js): written maths questions of that shape, Skill and Exam style alike
     if (f.shape && A.testShapes) { const sh = A.testShapes.get(f.shape); return A.state.questions.filter((q) => q.subjectId === 'maths' && A.fmtOf(q) === 'exam' && q.type !== 'trace' && sh.match(q)); }
     const ids = tidsOf(f), one = ids.length === 1;
-    // Economics papers take multiple choice too: 30 of the 80 marks on AQA Paper 3 (docs/exam-sheet.md)
+    // Economics papers take multiple choice too: 30 of the 80 marks on AQA Paper 3 (docs/exam-sheet.md). noMcq: a mock with none (mocks.js)
     return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: f.subjectId === 'econ' ? '' : 'exam', style: 'exam' })
-      .filter((q) => q.type !== 'trace' && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
+      .filter((q) => q.type !== 'trace' && !(f.noMcq && q.type === 'mcq') && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
   };
   A.paperSources = (subjectId, topicId) => {
     const c = {};
