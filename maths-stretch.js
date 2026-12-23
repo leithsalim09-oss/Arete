@@ -1642,6 +1642,895 @@ window.ARETE_STRETCH = {
      "why": "The constant is never given. The trick is to eliminate k by treating kx as one number."
     }
    ]
+  },
+  {
+   "key": "algebra",
+   "name": "Algebra and functions",
+   "onMock": true,
+   "questions": [
+    {
+     "id": "st-73b8139cdb",
+     "topics": [
+      "1.2.6",
+      "1.2.4",
+      "1.2.3"
+     ],
+     "title": "Two moduli and a turning line",
+     "rank": "S",
+     "marks": 12,
+     "q": "f(x) = |x - 1| + |x - 4|, x ∈ ℝ",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Sketch the graph of y = f(x), showing the coordinates of the points where the gradient changes.",
+       "scheme": [
+        [
+         "M1",
+         "f(x) = 5 - 2x for x < 1, 3 for 1 <= x <= 4, and 2x - 5 for x > 4"
+        ],
+        [
+         "A1",
+         "a flat-bottomed V shape through (0, 5), with a horizontal section"
+        ],
+        [
+         "A1",
+         "corners at (1, 3) and (4, 3)"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Solve the inequality f(x) < x + 1",
+       "scheme": [
+        [
+         "M1",
+         "3 = x + 1 gives x = 2 on the flat section, and 2x - 5 = x + 1 gives x = 6 on the right-hand branch"
+        ],
+        [
+         "A1",
+         "5 - 2x = x + 1 gives x = 4/3, which is not less than 1, so there is no solution on the left-hand branch"
+        ],
+        [
+         "A1",
+         "2 < x < 6"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The line with equation y = kx, where k is a constant, meets the graph of y = f(x) at exactly one point. Find all the possible values of k.",
+       "scheme": [
+        [
+         "M1",
+         "the line passes through O, and passes through the corner (4, 3) when k = 3/4"
+        ],
+        [
+         "A1",
+         "k = 3/4 is a value: the line meets the graph only at that corner"
+        ],
+        [
+         "M1",
+         "compares k with the branch gradients 2 and -2: when 3/4 < k < 2 the line also meets the right-hand branch, giving two points"
+        ],
+        [
+         "A1",
+         "when k >= 2 it no longer meets the right-hand branch, leaving one point"
+        ],
+        [
+         "A1",
+         "when k < -2 it meets only the left-hand branch, at x = 5/(k + 2)"
+        ],
+        [
+         "A1",
+         "k = 3/4, k >= 2 or k < -2"
+        ]
+       ]
+      }
+     ],
+     "why": "Three separate reasons give the answer, and the parallel cases k = 2 and k = -2 behave differently."
+    },
+    {
+     "id": "st-4815e76ffd",
+     "topics": [
+      "1.2.2",
+      "1.2.7",
+      "1.2.4",
+      "1.6.0"
+     ],
+     "title": "The gap in a range",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = (x^2 + 3)/(x - 1), x ∈ ℝ, x != 1",
+     "parts": [
+      {
+       "label": "a",
+       "q": "By treating f(x) = k as a quadratic equation in x, find the range of f.",
+       "scheme": [
+        [
+         "M1",
+         "x^2 - kx + (k + 3) = 0"
+        ],
+        [
+         "M1",
+         "real roots need k^2 - 4(k + 3) >= 0"
+        ],
+        [
+         "A1",
+         "(k - 6)(k + 2) >= 0"
+        ],
+        [
+         "A1",
+         "f(x) <= -2 or f(x) >= 6"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find the range of the function g(theta) = (sin^2 theta + 3)/(sin theta - 1), where sin theta != 1",
+       "scheme": [
+        [
+         "M1",
+         "g(theta) = f(s) with s = sin theta and -1 <= s < 1, so s - 1 < 0 and g(theta) < 0"
+        ],
+        [
+         "A1",
+         "from (a), g(theta) <= -2, with equality when s = -1, which sin theta can be"
+        ],
+        [
+         "A1",
+         "g(theta) <= -2, as g(theta) takes every value below -2 when s -> 1"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the set of values of k for which the equation e^(2t) + 3 = k(e^t - 1) has exactly one real root t.",
+       "scheme": [
+        [
+         "M1",
+         "x = e^t > 0, so exactly one positive root of x^2 - kx + (k + 3) = 0 is needed (x = 1 is never a root, as 1 + 3 != 0)"
+        ],
+        [
+         "M1",
+         "roots of opposite sign need the product k + 3 < 0"
+        ],
+        [
+         "A1",
+         "k < -3"
+        ],
+        [
+         "M1",
+         "equal positive roots need k = 6 or k = -2 from (a): k = 6 gives x = 3, but k = -2 gives x = -1"
+        ],
+        [
+         "A1",
+         "at k = -3 the roots are 0 and -3, neither positive, so k = -3 is not included"
+        ],
+        [
+         "A1",
+         "k < -3 or k = 6"
+        ]
+       ]
+      }
+     ],
+     "why": "The same quadratic is read three ways. Swapping x for sin theta or e^t changes which roots are allowed."
+    },
+    {
+     "id": "st-327077b6f9",
+     "topics": [
+      "1.2.5",
+      "1.2.2",
+      "1.2.4"
+     ],
+     "title": "A quartic that reads the same backwards",
+     "rank": "S",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = x^4 - 5x^3 + kx^2 - 5x + 1, where k is a constant",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Given that w = x + 1/x, show that, for x != 0, f(x) = x^2 (w^2 - 5w + k - 2)",
+       "scheme": [
+        [
+         "M1",
+         "f(x) = x^2 (x^2 + 1/x^2 - 5(x + 1/x) + k)"
+        ],
+        [
+         "A1*",
+         "w^2 = x^2 + 2 + 1/x^2, so f(x) = x^2 (w^2 - 5w + k - 2), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Hence solve f(x) = 0 when k = 8, giving your answers in exact form.",
+       "scheme": [
+        [
+         "M1",
+         "w^2 - 5w + 6 = 0, so w = 2 or w = 3"
+        ],
+        [
+         "M1",
+         "x^2 - 2x + 1 = 0 and x^2 - 3x + 1 = 0"
+        ],
+        [
+         "A1",
+         "x = 1 (repeated)"
+        ],
+        [
+         "A1",
+         "x = (3 + sqrt(5))/2 and x = (3 - sqrt(5))/2"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Show that, for a real number w, the equation x + 1/x = w has two distinct real roots if and only if |w| > 2",
+       "scheme": [
+        [
+         "M1",
+         "x^2 - wx + 1 = 0 has discriminant w^2 - 4"
+        ],
+        [
+         "A1",
+         "two distinct real roots exactly when w^2 > 4, so |w| > 2 (and x = 0 is never a root)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the set of values of k for which f(x) = 0 has four distinct real roots.",
+       "scheme": [
+        [
+         "M1",
+         "both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. Their sum is 5, so they are not both less than -2"
+        ],
+        [
+         "M1",
+         "both more than 2: 25 - 4(k - 2) > 0 and the quadratic is positive at w = 2, where it is k - 8"
+        ],
+        [
+         "A1",
+         "8 < k < 33/4"
+        ],
+        [
+         "M1",
+         "one more than 2 and one less than -2: the quadratic is negative at w = -2, where it is k + 12 (it is then negative at w = 2 as well)"
+        ],
+        [
+         "A1",
+         "k < -12"
+        ],
+        [
+         "A1",
+         "k < -12 or 8 < k < 33/4"
+        ]
+       ]
+      }
+     ],
+     "why": "The last part needs the position of both roots of a quadratic in w, not just that they are real."
+    },
+    {
+     "id": "st-0506b9b2c2",
+     "topics": [
+      "1.2.7",
+      "1.4.1",
+      "1.2.5"
+     ],
+     "title": "A function with period three",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = (x - 3)/(x + 1), x ∈ ℝ, x != 1, x != -1",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that ff(x) = (x + 3)/(1 - x)",
+       "scheme": [
+        [
+         "M1",
+         "ff(x) = ((x - 3)/(x + 1) - 3)/((x - 3)/(x + 1) + 1) = (x - 3 - 3(x + 1))/(x - 3 + (x + 1))"
+        ],
+        [
+         "A1*",
+         "(-2x - 6)/(2x - 2) = (x + 3)/(1 - x), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that fff(x) = x, and hence write down f^-1(x).",
+       "scheme": [
+        [
+         "M1",
+         "fff(x) = f((x + 3)/(1 - x)) = (x + 3 - 3(1 - x))/(x + 3 + (1 - x))"
+        ],
+        [
+         "A1",
+         "= 4x/4 = x"
+        ],
+        [
+         "B1",
+         "f^-1(x) = ff(x) = (x + 3)/(1 - x)"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "A sequence is defined by u_1 = 5 and u_(n+1) = f(u_n). Find the value of u_2028",
+       "scheme": [
+        [
+         "M1",
+         "the sequence has order 3 and 2028 = 3 x 676, so u_2028 = u_3 = ff(5)"
+        ],
+        [
+         "A1",
+         "8/(-4) = -2"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Solve the equation x + f(x) + ff(x) = 0, and show that f maps the set of solutions onto itself.",
+       "scheme": [
+        [
+         "M1",
+         "x(x + 1)(x - 1) + (x - 3)(x - 1) - (x + 3)(x + 1) = 0"
+        ],
+        [
+         "A1",
+         "x^3 - 9x = 0"
+        ],
+        [
+         "A1",
+         "x = 0, x = 3 or x = -3"
+        ],
+        [
+         "A1",
+         "f(0) = -3, f(-3) = 3 and f(3) = 0, so f maps {−3, 0, 3} onto itself"
+        ]
+       ]
+      },
+      {
+       "label": "e",
+       "q": "Prove that the graph of y = f(x) does not meet the line y = x",
+       "scheme": [
+        [
+         "M1",
+         "(x - 3)/(x + 1) = x gives x^2 + 3 = 0"
+        ],
+        [
+         "A1",
+         "x^2 + 3 >= 3 > 0 for all real x, so there are no real roots and the graph never meets the line"
+        ]
+       ]
+      }
+     ],
+     "why": "The inverse comes free from the cycle, and the cycle has to be used on a term number in the thousands."
+    },
+    {
+     "id": "st-76e804ad0d",
+     "topics": [
+      "1.2.3",
+      "1.2.2",
+      "1.6.4",
+      "1.2.0"
+     ],
+     "title": "Sum and product",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe real numbers x and y satisfy the simultaneous equations\nx + y + xy = 11\nx^2 y + xy^2 = 30",
+     "parts": [
+      {
+       "label": "a",
+       "q": "By writing s = x + y and p = xy, find all the pairs (x, y).",
+       "scheme": [
+        [
+         "M1",
+         "s + p = 11 and sp = 30"
+        ],
+        [
+         "A1",
+         "s = 5, p = 6 or s = 6, p = 5"
+        ],
+        [
+         "M1",
+         "x and y are the roots of z^2 - 5z + 6 = 0 or of z^2 - 6z + 5 = 0"
+        ],
+        [
+         "A1",
+         "(2, 3), (3, 2), (1, 5) and (5, 1)"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Hence solve the simultaneous equations\n2^a + 3^b + 2^a 3^b = 11\n4^a 3^b + 2^a 9^b = 30\ngiving any answers that are not integers as exact logarithms.",
+       "scheme": [
+        [
+         "M1",
+         "with x = 2^a and y = 3^b these are the equations in (a)"
+        ],
+        [
+         "A1",
+         "(x, y) = (2, 3) gives a = 1, b = 1"
+        ],
+        [
+         "A1",
+         "(3, 2) gives a = log_2 3, b = log_3 2"
+        ],
+        [
+         "A1",
+         "(1, 5) gives a = 0, b = log_3 5, and (5, 1) gives a = log_2 5, b = 0"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Suppose instead only that x and y are positive real numbers with x + y + xy = 11. Find the exact least possible value of x + y and the exact greatest possible value of xy.",
+       "scheme": [
+        [
+         "M1",
+         "x and y are real roots of z^2 - sz + (11 - s) = 0, so s^2 - 4(11 - s) >= 0"
+        ],
+        [
+         "A1",
+         "s^2 + 4s - 44 >= 0"
+        ],
+        [
+         "dM1",
+         "(s + 2)^2 >= 48 and s > 0, so s >= 4 sqrt(3) - 2"
+        ],
+        [
+         "A1",
+         "least value of x + y is 4 sqrt(3) - 2, when x = y"
+        ],
+        [
+         "A1",
+         "xy = 11 - s, so its greatest value is 13 - 4 sqrt(3)"
+        ]
+       ]
+      }
+     ],
+     "why": "A quadratic is built whose roots are the unknowns, then its discriminant gives an exact bound."
+    },
+    {
+     "id": "st-c9451124a1",
+     "topics": [
+      "1.2.8",
+      "1.2.6",
+      "1.5.5",
+      "1.5.6"
+     ],
+     "title": "Every cubic is a moved cubic",
+     "rank": "S",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = x^3 - 3x, x ∈ ℝ",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that 2x^3 - 12x^2 + 18x + 1 can be written as a f(x + b) + c, where a, b and c are integers to be found.",
+       "scheme": [
+        [
+         "B1",
+         "a = 2, from the x^3 terms"
+        ],
+        [
+         "M1",
+         "x^2 terms: 6b = -12, so b = -2"
+        ],
+        [
+         "A1",
+         "2f(x - 2) = 2(x^3 - 6x^2 + 12x - 8) - 6(x - 2) = 2x^3 - 12x^2 + 18x - 4"
+        ],
+        [
+         "A1",
+         "c = 5, so it is 2f(x - 2) + 5"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Hence describe a sequence of transformations that maps the graph of y = f(x) onto the graph of y = 2x^3 - 12x^2 + 18x + 1, and find the set of values of k for which 2x^3 - 12x^2 + 18x + 1 = k has three distinct real roots.",
+       "scheme": [
+        [
+         "B1",
+         "translation by 2 units in the positive x direction"
+        ],
+        [
+         "B1",
+         "stretch parallel to the y-axis, scale factor 2, then translation by 5 units in the positive y direction, in that order"
+        ],
+        [
+         "M1",
+         "f has turning points at (-1, 2) and (1, -2), which move to y = 2(2) + 5 and y = 2(-2) + 5"
+        ],
+        [
+         "A1",
+         "1 < k < 9"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Show that f(2 cos theta) = 2 cos 3theta",
+       "scheme": [
+        [
+         "M1",
+         "8 cos^3 theta - 6 cos theta = 2(4 cos^3 theta - 3 cos theta)"
+        ],
+        [
+         "A1*",
+         "cos 3theta = cos 2theta cos theta - sin 2theta sin theta = 4 cos^3 theta - 3 cos theta, so f(2 cos theta) = 2 cos 3theta, cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Hence find, in exact form, the three real roots of x^3 + 6x^2 + 9x + 1 = 0",
+       "scheme": [
+        [
+         "M1",
+         "x^3 + 6x^2 + 9x + 1 = f(x + 2) - 1, so f(x + 2) = 1"
+        ],
+        [
+         "M1",
+         "x + 2 = 2 cos theta gives cos 3theta = 1/2"
+        ],
+        [
+         "A1",
+         "3theta = pi/3, 5pi/3, 7pi/3 for 0 <= theta <= pi"
+        ],
+        [
+         "A1",
+         "x = 2 cos(pi/9) - 2, x = 2 cos(5pi/9) - 2 and x = 2 cos(7pi/9) - 2"
+        ]
+       ]
+      }
+     ],
+     "why": "A cubic with no rational roots is solved exactly by moving it onto a triple-angle formula."
+    },
+    {
+     "id": "st-604d6f0f18",
+     "topics": [
+      "1.2.9",
+      "1.4.2",
+      "1.2.4",
+      "1.8.5"
+     ],
+     "title": "Terms that cancel in threes",
+     "rank": "S",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = (3x + 2)/(x(x + 1)(x + 2)), x > 0",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Express f(x) in partial fractions.",
+       "scheme": [
+        [
+         "M1",
+         "3x + 2 = A(x + 1)(x + 2) + Bx(x + 2) + Cx(x + 1)"
+        ],
+        [
+         "A1",
+         "two of A = 1, B = 1, C = -2"
+        ],
+        [
+         "A1",
+         "f(x) = 1/x + 1/(x + 1) - 2/(x + 2)"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "By writing out the first few terms and the last few terms, show that\nsum_(r=1)^n f(r) = 2 - 1/(n + 1) - 2/(n + 2)",
+       "scheme": [
+        [
+         "M1",
+         "r = 1: 1 + 1/2 - 2/3; r = 2: 1/2 + 1/3 - 2/4; r = 3: 1/3 + 1/4 - 2/5; and so on to r = n: 1/n + 1/(n + 1) - 2/(n + 2)"
+        ],
+        [
+         "A1",
+         "each of 1/3, 1/4, ..., 1/n appears with total coefficient 1 + 1 - 2 = 0"
+        ],
+        [
+         "A1",
+         "what is left is 1 + 1/2 + 1/2 from the start and 1/(n + 1) - 2/(n + 1) - 2/(n + 2) from the end"
+        ],
+        [
+         "A1*",
+         "2 - 1/(n + 1) - 2/(n + 2), cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Find the least value of n for which this sum is greater than 1.99",
+       "scheme": [
+        [
+         "M1",
+         "1/(n + 1) + 2/(n + 2) < 0.01, so 100(3n + 4) < (n + 1)(n + 2)"
+        ],
+        [
+         "A1",
+         "n^2 - 297n - 398 > 0"
+        ],
+        [
+         "A1",
+         "n > 298.3..., so n = 299"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the exact value of int_1^2 f(x) dx, giving your answer as a single logarithm.",
+       "scheme": [
+        [
+         "M1",
+         "[ln x + ln(x + 1) - 2 ln(x + 2)] from 1 to 2 = (ln 2 + ln 3 - 2 ln 4) - (ln 2 - 2 ln 3)"
+        ],
+        [
+         "A1",
+         "ln(27/16)"
+        ]
+       ]
+      }
+     ],
+     "why": "Three fractions overlap at once, so the leftovers at each end have to be tracked carefully."
+    },
+    {
+     "id": "st-4b261f8013",
+     "topics": [
+      "1.2.1",
+      "1.2.0",
+      "1.2.5",
+      "1.2.2"
+     ],
+     "title": "Roots inside roots",
+     "rank": "S",
+     "marks": 11,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nIn this question a^(1/3) means the real cube root of a.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Find integers p and q, with q < 0, such that sqrt(17 - 12 sqrt(2)) = p + q sqrt(2)",
+       "scheme": [
+        [
+         "M1",
+         "p^2 + 2q^2 = 17 and 2pq = -12"
+        ],
+        [
+         "A1",
+         "p = 3, q = -2 or p = -3, q = 2 from integer pairs with pq = -6"
+        ],
+        [
+         "A1",
+         "the root is positive and 3 - 2 sqrt(2) = 0.17... > 0, so p = 3, q = -2"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "x = (7 + 5 sqrt(2))^(1/3) + (7 - 5 sqrt(2))^(1/3)\nWithout finding either cube root, show that x^3 + 3x - 14 = 0, and hence show that x = 2",
+       "scheme": [
+        [
+         "M1",
+         "(A + B)^3 = A^3 + B^3 + 3AB(A + B), with A^3 + B^3 = 14"
+        ],
+        [
+         "A1",
+         "AB = (49 - 50)^(1/3) = -1"
+        ],
+        [
+         "A1",
+         "x^3 = 14 - 3x, so x^3 + 3x - 14 = 0"
+        ],
+        [
+         "M1",
+         "(x - 2)(x^2 + 2x + 7) = 0"
+        ],
+        [
+         "A1*",
+         "x^2 + 2x + 7 has discriminant 4 - 28 < 0, so x = 2 is the only real root, cso"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Use the same method to find the exact value of (20 + 14 sqrt(2))^(1/3) + (20 - 14 sqrt(2))^(1/3)",
+       "scheme": [
+        [
+         "M1",
+         "AB = (400 - 392)^(1/3) = 2, so x^3 = 40 + 6x"
+        ],
+        [
+         "A1",
+         "x^3 - 6x - 40 = (x - 4)(x^2 + 4x + 10) = 0"
+        ],
+        [
+         "A1",
+         "x^2 + 4x + 10 has discriminant 16 - 40 < 0, so the value is 4"
+        ]
+       ]
+      }
+     ],
+     "why": "Surds are handled by building the cubic they satisfy, which is the reverse of the usual direction."
+    },
+    {
+     "id": "st-354fd7aacf",
+     "topics": [
+      "1.2.10",
+      "1.7.2",
+      "1.7.3"
+     ],
+     "title": "Against the current",
+     "rank": "S",
+     "marks": 11,
+     "q": "A boat travels a fixed distance D km up a river, directly against a current of constant speed c km per hour.\nThe boat has speed v km per hour relative to the water, where v > c.\nA model assumes that the boat uses fuel at a rate of kv^3 litres per hour, where k is a positive constant.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that, according to the model, the fuel used on the journey is F = (kDv^3)/(v - c) litres.",
+       "scheme": [
+        [
+         "M1",
+         "speed over the ground is v - c, so the time taken is D/(v - c) hours"
+        ],
+        [
+         "A1*",
+         "F = kv^3 x D/(v - c) = (kDv^3)/(v - c)"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Show that F is least when v is 50% greater than the speed of the current, and find the least value of F in terms of k, D and c.",
+       "scheme": [
+        [
+         "M1",
+         "dF/dv = (kD(3v^2 (v - c) - v^3))/((v - c)^2)"
+        ],
+        [
+         "A1",
+         "= kDv^2 (2v - 3c)/(v - c)^2"
+        ],
+        [
+         "A1",
+         "dF/dv = 0 when v = 3c/2, with dF/dv < 0 for c < v < 3c/2 and dF/dv > 0 for v > 3c/2, so F is least there"
+        ],
+        [
+         "M1",
+         "((27/8)kDc^3)/(c/2)"
+        ],
+        [
+         "A1",
+         "(27/4)kDc^2"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The boat returns the same distance with the current behind it. For safety it must have v >= 3c/2 on this journey as well. Show that the least fuel it can use on the return journey is exactly one fifth of the least fuel for the outward journey.",
+       "scheme": [
+        [
+         "M1",
+         "here F = (kDv^3)/(v + c), with dF/dv = kDv^2 (2v + 3c)/(v + c)^2"
+        ],
+        [
+         "A1",
+         "this is positive for all v > 0, so F is least at the smallest allowed speed, v = 3c/2"
+        ],
+        [
+         "A1*",
+         "((27/8)kDc^3)/(5c/2) = (27/20)kDc^2, which is one fifth of (27/4)kDc^2"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Give one reason why the model may not be suitable when v is only slightly greater than c.",
+       "scheme": [
+        [
+         "B1",
+         "it predicts fuel use growing without limit as v -> c, because the journey time becomes infinite. A real boat could not run for that long, and the current is not exactly constant"
+        ]
+       ]
+      }
+     ],
+     "why": "There are no numbers at all, and the return journey has no turning point, so a different argument is needed."
+    },
+    {
+     "id": "st-35423e1511",
+     "topics": [
+      "1.2.6",
+      "1.7.2",
+      "1.2.4",
+      "1.2.5"
+     ],
+     "title": "A line and an inverse square",
+     "rank": "S",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = k/x^2, x != 0, where k is a positive constant.\nThe line l has equation y = c - x, where c is a positive constant.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that l meets C at exactly one point with x < 0",
+       "scheme": [
+        [
+         "M1",
+         "the x-coordinates satisfy x^2 (c - x) = k. Let h(x) = cx^2 - x^3"
+        ],
+        [
+         "A1",
+         "for x < 0, h'(x) = 2cx - 3x^2 < 0, so h is decreasing, falling from very large values to 0 at x = 0"
+        ],
+        [
+         "A1",
+         "so h(x) takes the positive value k exactly once for x < 0"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "Find, in terms of k, the set of values of c for which l meets C at three distinct points.",
+       "scheme": [
+        [
+         "M1",
+         "for x > 0, h'(x) = x(2c - 3x) = 0 at x = 2c/3"
+        ],
+        [
+         "A1",
+         "the greatest value of h for x > 0 is 4c^3/27"
+        ],
+        [
+         "M1",
+         "two more points are needed, so 4c^3/27 > k"
+        ],
+        [
+         "A1",
+         "c > (27k/4)^(1/3) oe"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Given that l is a tangent to C, find, in terms of c only, the coordinates of the point where l touches C and of the point where l meets C again.",
+       "scheme": [
+        [
+         "B1",
+         "it touches at (2c/3, c/3)"
+        ],
+        [
+         "M1",
+         "x^3 - cx^2 + k = 0 has roots 2c/3, 2c/3 and r, and the sum of the roots is c, so r = -c/3"
+        ],
+        [
+         "A1",
+         "(-c/3, 4c/3)"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The tangent to C at the point P, where x = p and p > 0, meets the x-axis at A and the y-axis at B. Show that P divides AB in the same ratio for every value of p, and state the ratio AP : PB.",
+       "scheme": [
+        [
+         "M1",
+         "y - k/p^2 = -(2k/p^3)(x - p)"
+        ],
+        [
+         "A1",
+         "A is (3p/2, 0) and B is (0, 3k/p^2)"
+        ],
+        [
+         "A1",
+         "the x-coordinates 3p/2, p, 0 are in steps of p/2 and p, so AP : PB = 1 : 2 whatever the value of p"
+        ]
+       ]
+      }
+     ],
+     "why": "Two letters throughout, and the number of intersections has to be argued from a graph you invent yourself."
+    }
+   ]
   }
  ]
 };
