@@ -116,8 +116,22 @@
     plan.qs.sort((a, b) => A.qRating(a) - A.qRating(b));
     A.startPaper(plan, { subjectId: e.subjectId, topicIds: [tid], sub, shape: 'drill', grade: 'any' });
   };
+  // Economics mock (mocks.js `pairs`): one 40-mark data context and one 40-mark essay pair, one micro and one macro, like
+  // the school's paper. Options come from the mock bank (packs-econ-mock.js); ones not sat for longest go first.
+  const pairPlan = (e) => {
+    const pool = A.paperPool({ subjectId: e.subjectId, topicIds: e.topicIds, noMcq: true }).filter((q) => A.qMarks(q) === 40);
+    const kind = (q) => (/^Context\b/.test(q.q) ? 'A' : /^Essay\b/.test(q.q) ? 'B' : ''), half = (q) => ((A.topic(q.topicId) || {}).topic || {}).group === 'Macroeconomics' ? 'macro' : 'micro';
+    const fresh = (l) => l.map((q) => ({ q, k: (q.paperAt || 0) + Math.random() * 864e5 })).sort((x, y) => x.k - y.k).map((z) => z.q);
+    const A1 = fresh(pool.filter((q) => kind(q) === 'A')), B1 = fresh(pool.filter((q) => kind(q) === 'B'));
+    const a = A1[0], b = a && B1.find((q) => half(q) !== half(a));
+    if (!a || !b) return null;
+    const qs = [a, b], tot = marksOf(qs), avg = (A.qRating(a) + A.qRating(b)) / 2;
+    return { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: A.gradeFor(avg), R: 0, on: 0 };
+  };
   // the mock: one paper over every topic of the exam, its marks and the subject's own pace (papers.js A.PAPER_PACE)
   const startMock = (e) => {
+    const paired = e.pairs && pairPlan(e);
+    if (paired) { A.startPaper(paired, { subjectId: e.subjectId, topicIds: paired.qs.map((q) => q.topicId), shape: 'mock:' + e.id, grade: rank() }); return; }
     const marks = e.marks || 100, pri = (e.priorityIds || []).filter((id) => (e.topicIds || []).indexOf(id) >= 0), rest = (e.topicIds || []).filter((id) => pri.indexOf(id) < 0);
     let plan;
     if (pri.length && rest.length) {
