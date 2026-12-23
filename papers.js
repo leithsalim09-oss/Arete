@@ -19,14 +19,16 @@
   const mins = (ms) => Math.round(ms / 60000);
 
   /* ---------- which questions can go in a paper ---------- */
-  // Exam style written questions only (types exam and self, see A.styleOf). Skill drills and trace tables stay in Qualifying.
+  // Exam style written questions only (types exam and self, see A.styleOf), and in Economics the AQA multiple choice as well.
+  // Skill drills and trace tables stay in Qualifying.
   // f.topicIds (several topics) or f.topicId (one). sub and source only apply to a one-topic paper.
   const tidsOf = (f) => (f.topicIds && f.topicIds.length ? f.topicIds : f.topicId ? [f.topicId] : []);
   A.paperPool = (f) => {
     // a Test area shape (test.js): written maths questions of that shape, Skill and Exam style alike
     if (f.shape && A.testShapes) { const sh = A.testShapes.get(f.shape); return A.state.questions.filter((q) => q.subjectId === 'maths' && A.fmtOf(q) === 'exam' && q.type !== 'trace' && sh.match(q)); }
     const ids = tidsOf(f), one = ids.length === 1;
-    return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: 'exam', style: 'exam' })
+    // Economics papers take multiple choice too: 30 of the 80 marks on AQA Paper 3 (docs/exam-sheet.md)
+    return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: f.subjectId === 'econ' ? '' : 'exam', style: 'exam' })
       .filter((q) => q.type !== 'trace' && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
   };
   A.paperSources = (subjectId, topicId) => {
@@ -55,6 +57,8 @@
   const famOf = (q) => (q.tpl ? (q.pack || '') + ':' + q.tpl : 'q:' + q.id);
   A.paperFamily = famOf;
   const FAM_MAX = 2;
+  // multiple choice is at most this share of an Economics paper's marks while written questions are left (Paper 3: 30 of 80)
+  A.MCQ_SHARE = 0.375;
   const RECENT_DAYS = 14;
   // the grade a score earns on a paper of grade g: the pass mark gives g, every 15% below it drops one grade
   A.paperEarned = (g, pc) => {
@@ -95,10 +99,13 @@
     const R = g === 'mine' ? Math.round(myR(ids)) : GRADE_R[g];
     const slots = R ? slotsFor(g, R) : [{ lo: -1e9, hi: 1e9, share: 1 }];
     const lo = slots[0].lo, hi = slots[slots.length - 1].hi, inGrade = (q) => { const r = A.qRating(q); return r >= lo && r <= hi; };
-    const chosen = [], used = new Set(), fams = {}; let total = 0, upTo = 0;
-    const take = (q) => { chosen.push(q); used.add(q); fams[famOf(q)] = (fams[famOf(q)] || 0) + 1; total += A.qMarks(q); };
+    const chosen = [], used = new Set(), fams = {}; let total = 0, upTo = 0, mcqM = 0;
+    const take = (q) => { chosen.push(q); used.add(q); fams[famOf(q)] = (fams[famOf(q)] || 0) + 1; total += A.qMarks(q); if (q.type === 'mcq') mcqM += A.qMarks(q); };
+    // an Economics paper keeps multiple choice to its Paper 3 share until the written questions run out (capOn false)
+    let capOn = g !== 'S' && pool.some((q) => q.type === 'mcq') && pool.some((q) => q.type !== 'mcq');
+    const mcqCap = Math.max(1, Math.round(target * A.MCQ_SHARE));
     // never more than FAM_MAX of one family: past that the paper is shorter, and the page says the bank is thin
-    const free = (q, rep) => !used.has(q) && (fams[famOf(q)] || 0) < (rep ? FAM_MAX : 1);
+    const free = (q, rep) => !used.has(q) && (fams[famOf(q)] || 0) < (rep ? FAM_MAX : 1) && (!capOn || q.type !== 'mcq' || mcqM + A.qMarks(q) <= mcqCap);
     const fresh = (q, rep) => free(q, rep) && !recent(q);
     let sCover = null;
     if (g === 'S') sCover = sFill();
@@ -113,11 +120,14 @@
     // short at this grade: the nearest questions by rating fill the rest, new families first. Questions not sat
     // recently all come before recent ones, and inside 100-point bands of distance the order rotates (mixed is
     // shuffled and puts the longest unseen first), so the same few nearest questions are not picked every time.
-    if (!sCover && total < target - 1) {
+    const nearest = () => {
       const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
       const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: Math.floor(dist(q) / 100) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
       [0, 1].forEach((t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - 1 && total + m <= target + 2) take(z.q); })));
-    }
+    };
+    if (!sCover && total < target - 1) nearest();
+    // the written questions ran out: multiple choice fills the rest rather than leave the paper short
+    if (!sCover && total < target - 1 && capOn) { capOn = false; nearest(); }
     // still well short, because the questions left are long: add the shortest one that is left
     if (!sCover && total < target * 0.85) {
       const left = mixed.filter((q) => free(q, true)).sort((a, b) => A.qMarks(a) - A.qMarks(b));
@@ -366,6 +376,8 @@
   // starts a paper from a plan; sprints (sprints.js) pass sprintId, so the result scores against the rivals
   A.startPaper = (plan, f) => {
     const now = Date.now(); plan.qs.forEach((q) => { q.paperAt = now; }); A.save();
+    // an Economics paper runs like AQA's: multiple choice (Section A), then data contexts, then essays (aqa-sheet.js)
+    if (f.subjectId === 'econ' && A.aqa) plan = Object.assign({}, plan, { qs: A.aqa.order(plan.qs) });
     A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', shape: f.shape || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '',
       ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: now, end: 0, phase: 'sit', ticks: {} };
     keep(); location.hash = '#/papers/sit';
@@ -409,6 +421,7 @@
   // An actual mock (the Test area's mocks) opens with the front cover. Drills and practice papers start at question 1.
   const isMock = (p) => p.shape === 'mock' || /^mock:/.test(p.shape || '');
   const mockName = (p) => { const id = /^mock:(.+)$/.exec(p.shape || ''); const e = id && (A.state.exams || []).find((x) => x.id === id[1]); return e ? e.name : 'Mock'; };
+  A.paperIsMock = isMock; A.paperMockName = mockName; // the AQA sheet's cover (aqa-sheet.js)
   const examCover = (p, qs) => `<section class="ed-cover" aria-label="Front cover">
       <div class="edc-box">
         <div class="edc-check">Please check the examination details below before entering your candidate information</div>
@@ -439,14 +452,18 @@
       ${qs.map((q, i) => mathsQuestion(q, i + 1, A.qMarks(q))).join('')}
       <footer>TOTAL FOR PAPER IS ${p.marks} MARK${p.marks === 1 ? '' : 'S'}</footer>
     </section></div>`;
-  const qBlock = (q, n) => {
+  // info: the question's place in an Economics paper (A.aqa.plan); without it an Economics question stands on its own
+  const qBlock = (q, n, info) => {
     const total = A.qMarks(q);
     if (q.subjectId === "maths") return mathsQuestion(q, n, total);
+    if (q.subjectId === 'econ' && A.aqa) return A.aqa.question(q, info, { pick: info && info.paper ? ((A.ui.paper || {}).picks || {})[q.id] : undefined });
     const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.questionMath(A.stripMarks(pt.q), q.subjectId)}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
     return `<article class="ppr-q"><div class="ppr-qn">${n}.</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
       <div class="ppr-qt">${A.questionMath(A.stripMarks(q.q), q.subjectId)}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
       <div class="ppr-tot">(Total for Question ${n} is ${plural(total, 'mark')})</div></div></article>`;
   };
+  // where each question of an Economics paper sits (numbers, sections, extract letters), or null for other subjects
+  A.paperPlanInfo = (p, qs) => (p.subjectId === 'econ' && A.aqa ? A.aqa.plan(qs) : null);
   A.paperSel = sel; A.paperKeep = keep; // the V4 Race sim (v4/race.js) draws its own picker and marks one question at a time
   A.paperQ = qBlock; // Ranked laps and the stewards use the same layout (quali2.js A.qBody, ranked.js)
   const noPaper = '<section class="panel"><h2 class="label">No paper running</h2><a class="btn" href="#/papers">Back to Topic papers</a></section>';
@@ -464,7 +481,7 @@
       if (!p) return noPaper;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
       const qs = qsOf(p);
-      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
+      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : p.subjectId === 'econ' && A.aqa ? A.aqa.sheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
         <ul class="ppr-rules"><li>Answer every question. Work on paper and show your working.</li><li>The marks for each question and part are in brackets.</li><li>When you finish, or the time runs out, open the mark scheme and mark your own answers.</li></ul>
         ${qs.map((q, i) => qBlock(q, i + 1)).join('')}<div class="ppr-end mono muted">END OF PAPER. TOTAL ${p.marks} MARKS</div></section>`;
       return `${timerBar(p)}${sheet}
@@ -472,7 +489,12 @@
     },
     mount() { const p = P(); if (!p) return; tickClock(p); A.ui.intervals.push(setInterval(() => tickClock(p), 500)); }
   };
-  A.acts.pFinish = () => { const p = P(); if (!p) return; p.end = Date.now(); p.phase = 'mark'; keep(); location.hash = '#/papers/mark'; };
+  A.acts.pFinish = () => {
+    const p = P(); if (!p) return; p.end = Date.now(); p.phase = 'mark';
+    // multiple choice answered by filling a circle (aqa-sheet.js) is marked now; an unanswered one is left for you to tick
+    qsOf(p).forEach((q) => { const k = (p.picks || {})[q.id]; if (q.type === 'mcq' && k != null) p.ticks[q.id] = k === q.answer ? { 0: true } : {}; });
+    keep(); location.hash = '#/papers/mark';
+  };
 
   /* ---------- the mark scheme, ticked by you ---------- */
   const qGot = (p, q) => A.earned(q, p.ticks[q.id] || {});
@@ -481,12 +503,12 @@
       const p = P();
       if (!p) return noPaper;
       if (p.phase !== 'mark') { location.replace('#/papers/sit'); return ''; }
-      const qs = qsOf(p), got = qs.reduce((a, q) => a + qGot(p, q), 0);
+      const qs = qsOf(p), got = qs.reduce((a, q) => a + qGot(p, q), 0), plan = A.paperPlanInfo(p, qs);
       const blocks = qs.map((q, i) => {
-        const g = qGot(p, q), m = A.qMarks(q);
-        return `<article class="panel" style="gap:12px"><div class="qhead"><span class="mono">QUESTION ${i + 1}${q.subtopic ? '. ' + esc(q.subtopic.toUpperCase()) : ''}${q.source ? '. ' + esc(q.source.toUpperCase()) : ''}</span><span class="tag2 ${g >= m ? 'ok' : ''}">${g} of ${plural(m, 'mark')}</span></div>
-          <details><summary class="note" style="cursor:pointer">Show the question again</summary><div style="margin-top:10px">${qBlock(q, i + 1)}</div></details>
-          <div style="display:flex;flex-direction:column;gap:8px">${A.qSchemeRows(q, p.ticks[q.id] || {}, 'pTick', ` data-q="${esc(q.id)}"`)}</div>
+        const g = qGot(p, q), m = A.qMarks(q), info = plan && plan[i];
+        return `<article class="panel" style="gap:12px"><div class="qhead"><span class="mono">QUESTION ${info ? A.aqa.numLabel(info) : i + 1}${q.subtopic ? '. ' + esc(q.subtopic.toUpperCase()) : ''}${q.source ? '. ' + esc(q.source.toUpperCase()) : ''}</span><span class="tag2 ${g >= m ? 'ok' : ''}">${g} of ${plural(m, 'mark')}</span></div>
+          <details><summary class="note" style="cursor:pointer">Show the question again</summary><div style="margin-top:10px">${qBlock(q, i + 1, info)}</div></details>
+          <div style="display:flex;flex-direction:column;gap:8px">${A.qSchemeRows(q, p.ticks[q.id] || {}, 'pTick', ` data-q="${esc(q.id)}"`, info && A.aqa.schemeFix(info))}</div>
           ${q.explanation ? `<div class="note" style="margin:0">${A.questionMath(q.explanation, q.subjectId)}</div>` : ''}
           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost sm" data-act="pAll" data-q="${esc(q.id)}">Full marks</button><button class="btn ghost sm" data-act="pNone" data-q="${esc(q.id)}">No marks</button></div></article>`;
       }).join('');

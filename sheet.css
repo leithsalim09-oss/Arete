@@ -236,3 +236,93 @@ table.trace input, input.ok, input.bad { min-height: 0; width: 90px; padding: 6p
 .qtab { border-collapse: collapse; margin: 8px auto; white-space: normal; }
 .qtab th, .qtab td { border: 1px solid currentColor; padding: 3px 10px; text-align: center; font-weight: normal; }
 .qtab th { font-style: italic; }
+
+/* Economics exam sheet: the AQA 7136 page (aqa-sheet.js, docs/exam-sheet.md). Arial, boxed question numbers, [n marks],
+   extracts with line numbers at the right, multiple choice with a circle to fill. Shares .ed-wrap's tools and print. */
+.aq-wrap .ed-sheet, .aq-question.ppr-q, .aq-cover { --aq-sans: Arial, 'Liberation Sans', Helvetica, sans-serif; font: 16px/1.42 var(--aq-sans); color: #000; }
+.aq-wrap .ed-sheet { padding: 34px calc(7% + 22px) 30px 5%; }
+.aq-wrap .ed-sheet::before { inset: 14px 7% 14px 2.2%; border: 1px solid #000; border-radius: 0; }
+.aq-wrap .ed-sheet > aside { inset: 14px 0 auto auto; width: 7%; background: none; border: 0; color: #000; font: italic 10px/1.15 var(--aq-sans); justify-content: flex-start; text-align: center; }
+.aq-wrap .ed-sheet > aside span { writing-mode: horizontal-tb; white-space: normal; padding: 0 2px; }
+.aq-question.ed-question.ppr-q { padding: 18px 0 0; overflow-wrap: break-word; }
+.aq-question p { margin: 0 0 .62em; }
+.aq-question b, .aq-cover b { font-weight: 700; }
+.aq-ctx { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; margin-bottom: .9em; }
+.aq-sec { text-align: center; margin: 1.4em 0 .4em; }
+.aq-sec:first-of-type, aside + .aq-sec { margin-top: .2em; }
+.aq-sec h2 { font: 700 1.1em var(--aq-sans); margin: 0 0 .7em; color: #000; letter-spacing: 0; text-transform: none; }
+.aq-sec p { margin: 0 0 .7em; } .aq-sec .aq-mcqi { text-align: left; margin-top: 1em; }
+.aq-title { font-weight: 700; }
+.aq-xh { font: 700 1em var(--aq-sans); margin: .9em 0 .5em; color: #000; }
+.aq-cap { font-weight: 700; margin-top: .7em; }
+.aq-src { text-align: right; font-size: .74em; margin-top: .3em; }
+.aq-x { margin: .2em 0 .5em; }
+.aq-x > div { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em; }
+.aq-x > div i { font-style: normal; text-align: right; }
+.aq-tab { border-collapse: collapse; margin: .5em 0 .3em; font-size: .94em; }
+.aq-tab th, .aq-tab td { border: 1px solid #000; padding: 3px 12px; text-align: left; vertical-align: top; }
+.aq-tab th { font-weight: 700; } .aq-tab td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.aq-tab.across th, .aq-tab.across td { text-align: center; }
+.aq-fig { margin: .9em 0; padding: 0; border: 0; background: #fff; text-align: center; }
+.aq-fig figcaption { font: 700 1em var(--aq-sans); color: #000; padding: 0 0 .5em; }
+.aq-fig svg { display: inline-block; width: auto; max-width: 100%; height: auto; max-height: 380px; }
+.aq-fig.ed-dark svg { filter: invert(1) grayscale(1); }
+.aq-part { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); margin-top: 1.1em; }
+.aq-num { display: inline-flex; align-self: start; margin-top: -.05em; }
+.aq-num b { display: grid; place-items: center; width: 1.45em; height: 1.4em; border: 1.3px solid #000; font-weight: 700; line-height: 1; }
+.aq-num b + b { margin-left: -1.3px; }
+.aq-marks { text-align: right; font-weight: 700; margin-top: .2em; }
+.aq-opts { display: grid; gap: .5em; margin: .9em 0 .2em; }
+.aq-question .aq-opt { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 2.2em; align-items: center; gap: .7em; max-width: 36em; width: 100%;
+  margin: 0; padding: 2px 0; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #000; font: inherit; text-align: left; cursor: pointer; }
+.aq-question .aq-opt:disabled { cursor: default; opacity: 1; }
+.aq-opt > b { font-weight: 700; }
+.aq-circ { position: relative; width: 1.9em; height: 1.35em; border: 1px solid #000; justify-self: end; }
+.aq-circ::after { content: ""; position: absolute; left: .55em; right: .55em; top: .3em; bottom: .3em; border: 1px solid #000; border-radius: 50%; }
+.aq-opt.on .aq-circ::after { background: #000; }
+.aq-question .aq-opt:not(:disabled):hover .aq-circ { outline: 2px solid #8aa; outline-offset: 1px; }
+.aq-lines { margin: .5em 0 0 3.5em; }
+.aq-wrap .ed-sheet > footer.aq-end { text-align: center; font-weight: 700; border: 0; margin-top: 2em; }
+/* one question on its own: Ranked, the stewards, the mark scheme page */
+.ppr-solo > .aq-question.ppr-q, details > div > .aq-question.ppr-q { padding: 20px 22px 16px; border-radius: 3px; }
+/* the front cover: actual mocks only. AQA's own logo and codes are left off */
+.aq-cover { background: #fff; padding: 26px 6% 22px; margin-bottom: 18px; border-radius: 2px; font-size: 15px; line-height: 1.3; }
+.aqc-board { font-size: 2.1em; font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px; }
+.aqc-cand { border: 1px solid #000; padding: 10px 16px 6px; font-size: .9em; }
+.aqc-cand p { margin: 0 0 8px; }
+.aqc-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 8px; }
+.aqc-boxes { display: inline-flex; } .aqc-boxes i { width: 30px; height: 30px; border: 1px solid #000; margin-left: -1px; }
+.aqc-nums > span:nth-child(3) { margin-left: auto; }
+.aqc-line { display: grid; grid-template-columns: 9.5em 1fr; align-items: end; margin-top: 8px; } .aqc-line i { border-bottom: 1px solid #000; height: 1.1em; }
+.aqc-decl { margin-left: 9.5em; font-size: .9em; padding-top: 1px; }
+.aqc-level { font-size: 2em; margin-top: 14px; } .aqc-subj { font-size: 2em; font-weight: 700; } .aqc-paper { font-size: 1.25em; margin: 6px 0 12px; }
+.aqc-when { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; border-top: 3px solid #000; padding-top: 12px; font-size: 1.2em; }
+.aqc-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; margin-top: 12px; align-items: start; }
+.aqc-inst h3 { font: 700 1em var(--aq-sans); margin: 10px 0 2px; color: #000; }
+.aqc-inst p { margin: 0; } .aqc-inst ul { margin: 0; padding-left: 1.1em; list-style: disc; } .aqc-inst li { margin: 1px 0; }
+.aqc-exam { border-collapse: collapse; font-size: .82em; margin-top: 14px; min-width: 130px; }
+.aqc-exam th, .aqc-exam td { border: 1px solid #000; padding: 3px 10px; text-align: center; font-weight: 400; }
+.aqc-exam td + td { background: #ddd; print-color-adjust: exact; -webkit-print-color-adjust: exact; min-width: 50px; }
+.aqc-exam tr:nth-child(2) td + td { background: none; }
+.aqc-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 1px solid #000; margin-top: 26px; padding-top: 8px; }
+.aqc-foot b { font-size: 1.6em; } .aqc-small { font-size: .62em; }
+@media screen and (max-width: 650px) {
+  .aq-wrap .ed-sheet { padding: 16px 10px 18px; }
+  .aq-question.ppr-q, .aq-wrap .ed-sheet { font-size: 15px; }
+  .aq-part { grid-template-columns: 3em minmax(0, 1fr); } .aq-lines { margin-left: 0; }
+  .aq-tab th, .aq-tab td { padding: 3px 6px; }
+  .aq-cover { padding: 14px 10px; font-size: 12px; } .aqc-body { grid-template-columns: 1fr; } .aqc-boxes i { width: 22px; height: 24px; }
+}
+@media print {
+  /* the box round every question page is fixed to the page; the cover is white over the whole page, so it has none */
+  .aq-cover { position: relative; z-index: 3; margin: -12mm -6mm 0 -12mm; padding: 14mm 16mm 0 18mm; min-height: 0; height: 262mm; overflow: hidden; break-after: page; font-size: 11pt; }
+  .aq-wrap .ed-sheet { padding: 3mm 22mm 3mm 6mm; }
+  .aq-wrap .ed-sheet::before { position: fixed; inset: 0 17mm 0 0; border: 1px solid #000; border-radius: 0; }
+  .aq-wrap .ed-sheet::after { content: "Do not write outside the box"; position: fixed; right: 0; top: 0; bottom: auto; width: 15mm; writing-mode: horizontal-tb; z-index: 1;
+    display: block; text-align: center; font: italic 7pt Arial, sans-serif; color: #000; background: none; }
+  .aq-question.ppr-q, .aq-wrap .ed-sheet { font-size: 11pt; }
+  .aq-part, .aq-opts, .aq-fig, .aq-tab, .aq-ctx, .aq-xh, .aq-cap { break-inside: avoid; }
+  .aq-ctx, .aq-xh, .aq-cap, .aq-sec { break-after: avoid; }
+  .aq-sec.b { break-before: page; }
+  .aq-fig svg { max-height: 95mm; }
+}

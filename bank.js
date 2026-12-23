@@ -65,7 +65,8 @@
     if (q.type === 'trace') return q.marks || 1;
     return 1;
   };
-  A.qRows = (q) => (q.parts && q.parts.length ? q.parts.reduce((a, p) => a.concat(p.scheme.map((r) => [r[0], r[1], p.label])), []) : (q.scheme || []).map((r) => (Array.isArray(r) ? [r[0], r[1], ''] : [q.type === 'self' ? '1' : '', String(r), ''])));
+  // a multiple choice question in a paper has one row: the key, worth its mark (papers.js ticks it from the circle filled in)
+  A.qRows = (q) => (q.type === 'mcq' && Array.isArray(q.options) ? [['1', 'Answer: ' + 'ABCDEFGH'[q.answer] + '. ' + (q.options[q.answer] || ''), '']] : q.parts && q.parts.length ? q.parts.reduce((a, p) => a.concat(p.scheme.map((r) => [r[0], r[1], p.label])), []) : (q.scheme || []).map((r) => (Array.isArray(r) ? [r[0], r[1], ''] : [q.type === 'self' ? '1' : '', String(r), ''])));
 
   const BAND_BY_NAME = {}; A.BANDS.forEach((b) => { BAND_BY_NAME[b.id] = b.opp; BAND_BY_NAME[b.name.toLowerCase()] = b.opp; });
 
