@@ -125,57 +125,63 @@ def register(B):
           'Prices are 1.15³ = 1.521 times and rents 1.03³ = 1.093 times their first level. For the old ratio prices must be 1.093 ÷ 1.521 = 0.7185 of their present level, a fall of 28.2%. The ratio has risen by 39.2%, but a smaller percentage fall undoes it, because it is taken from a higher level. A fall of 34.2% would bring prices back to where they began.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    f = chart('Investment as a percentage of GDP in two countries, 2005 to 2025', list(range(2005, 2030, 5)), [('Bardia', [F(x) for x in (18, 22, 27, 29, 30)]), ('Corvina', [F(x) for x in (21, 19, 18, 16, 17)])], '% of GDP', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 2), (1, 2)])
-    T.pair(CA, (1700, '01 % change from an index table; 02 link from investment to growth with a second factor in the data'), 'AQA 2024 P2 Q05–Q06', 'Bardia builds',
-           [table('Table 1: The two countries', ['Measure', 'Bardia', 'Corvina'], [['GDP 2005 ($bn)', 240, 310], ['GDP 2025 ($bn)', 562, 417], ['Patents 2025', '9 400', '2 100']], source='Source: Areté illustrative data (GDP at constant prices)')], f,
-           'Using the data in Extract A (Table 1), calculate the percentage change in the real GDP of Bardia between 2005 and 2025. Give your answer to one decimal place.',
-           calc2(chg(240, 562), '(562 − 240) ÷ 240 × 100 = %s%%' % fmt(pct(F(240), F(562)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+    yI = [2000, 2005, 2010, 2015, 2020, 2025]
+    f = chart('Real income per person in China and Pakistan (US$ thousand, adjusted for differences in prices)', yI, [('China', [F(x, 10) for x in (40, 63, 104, 148, 191, 250)]), ('Pakistan', [F(x, 10) for x in (36, 41, 40, 44, 50, 56)])], 'US$ thousand', ymin=0, fmt_=lambda v: '%.1f' % v if v % 1 else '%d' % v, show=[(0, 0), (1, 0), (0, 5), (1, 5)], source='Source: UN Development Programme, 2026')
+    T.pair(CA, (1700, '01 % change read from a figure; 02 link from investment to growth across two countries'), 'AQA 2024 P2 Q05–Q06', 'Two countries, one starting line',
+           [table('Table 1: Investment as a share of GDP (%)', ['Year', 'China', 'Pakistan'], [['2019', '43.2', '11.5'], ['2023', '42.9', '8.8']], source='Source: Penn World Table, from the Federal Reserve Bank of St Louis. Adjusted for differences in prices')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in real income per person in Pakistan between 2000 and 2025. Give your answer to one decimal place.',
+           calc2(chg(36, 56), '(5.6 − 3.6) ÷ 3.6 × 100 = %s%%' % fmt(pct(F(36), F(56)), 2, True), 'the right method with a slip in rounding, or no % sign; reading China instead of Pakistan scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that investment may be a cause of long-run economic growth.',
            ['Investment is spending on new capital. It raises the capital stock and productivity, so LRAS shifts right',
-            'Figure 1: investment in Bardia rose from 18% of GDP in 2005 to 30% in 2025, while in Corvina it fell from 21% to 17%',
-            'Table 1: real GDP grew by 134% in Bardia but by only 35% in Corvina',
-            'So the country that invested more, and raised its investment, grew much faster over a long period',
-            'Patents (9 400 against 2 100) suggest that new capital also brought new technology',
-            'Good answers use both countries and note that fast growth may itself encourage firms to invest'])
-    qs = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8']
-    f = chart('Real GDP of one country in eight quarters (index, first quarter = 100)', qs, [('Real GDP', [F(x, 10) for x in (1000, 1008, 1013, 996, 971, 958, 967, 981)])], 'Index (Q1 = 100)', ymin=94, fmt_=lambda v: '%.1f' % v, show=[(0, 2), (0, 5)])
-    T.pair(EC, (1710, '01 peak to trough, where the peak has to be found; 02 indicators over the cycle'), 'AQA 2024 P2 Q05–Q06', 'Two years in eight quarters',
-           [table('Table 1: The same country', ['Quarter', 'Jobless (%)', 'Inflation (%)', 'Car sales (000)'], [['Q3', '4.1', '3.8', 212], ['Q6', '6.6', '1.5', 148], ['Q8', '6.9', '1.3', 171]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in real GDP from its highest to its lowest level. Give your answer to one decimal place.',
-           calc2(chg(F(1013), F(958)), '(95.8 − 101.3) ÷ 101.3 × 100 = %s%%' % fmt(pct(F(1013), F(958)), 2, True), 'the right method with a slip in rounding or no minus sign; −5.5 (index points) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the economy went through a recession and began to recover.',
-           ['A recession is usually defined as two or more quarters in a row of falling real GDP',
-            'Figure 1: real GDP fell in quarters 4, 5 and 6, from 101.3 to 95.8',
-            'Table 1: over the same time unemployment rose from 4.1% to 6.6%, inflation fell from 3.8% to 1.5% and car sales fell by 30%',
-            'In quarters 7 and 8 real GDP rose, to 98.1, and car sales recovered to 171 000: a recovery',
-            'Unemployment was still rising in Q8 (6.9%), because it lags behind output',
-            'Good answers use the definition and explain why one indicator moves later than the others'])
+            'Figure 1: in 2000 real income per person was almost the same: about $4 000 in China and $3 600 in Pakistan',
+            'By 2025 it was $25 000 in China, more than six times as much, but only $5 600 in Pakistan',
+            'Table 1: China invested over 40% of its GDP, while Pakistan invested 11.5% in 2019 and 8.8% in 2023',
+            'So the country that invested far more grew much faster over a long period, as new factories, roads and machines raised output per worker',
+            'Good answers use both countries and note that fast growth may itself encourage firms to invest, and that other things differ too, such as education, exports and political stability'],
+           'Real data, checked 24 Dec 2026: UNDP, Human Development Report 2026 (gross national income per person); Penn World Table shares of gross capital formation (FRED).')
+    Yr = [2007, 2008, 2009, 2010, 2011, 2012]
+    f = chart('Real GDP of the UK, 2007 to 2012 (£ billion, 2024 prices)', Yr, [('Real GDP', [F(x) for x in (2374, 2374, 2267, 2323, 2347, 2386)])], '£ billion', ymin=2200, fmt_=num, show=[(0, i) for i in range(6)], source='Source: ONS')
+    T.pair(EC, (1710, '01 peak to trough, where the peak has to be found; 02 indicators over the cycle'), 'AQA 2024 P2 Q05–Q06', 'After the crash',
+           [table('Table 1: The UK, 2007 to 2012 (%)', ['Year'] + Yr, [['Jobless', '5.3', '5.7', '7.6', '7.9', '8.1', '7.9'], ['Inflation', '2.3', '3.6', '2.2', '3.3', '4.5', '2.8']], source='Source: ONS')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in real GDP from 2008 to its lowest level. Give your answer to one decimal place.',
+           calc2(chg(F(2374), F(2267)), '(2 267 − 2 374) ÷ 2 374 × 100 = %s%%' % fmt(pct(F(2374), F(2267)), 2, True), 'the right method with a slip in rounding or no minus sign; −£107 billion scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the UK economy went through a recession and began to recover.',
+           ['A recession is usually defined as two or more quarters in a row of falling real GDP. A fall over a whole year is strong evidence of one',
+            'Figure 1: real GDP did not grow in 2008 and fell by £107 billion in 2009',
+            'Table 1: unemployment rose from 5.3% in 2007 to 7.6% in 2009, as firms sold less and needed fewer workers',
+            'Inflation fell from 3.6% to 2.2% in 2009, which fits weak demand',
+            'From 2010 real GDP rose each year and by 2012 it was above its level before the crisis: a recovery',
+            'Good answers explain why unemployment went on rising until 2011 (8.1%): it lags behind output, because firms wait before they hire. They may add that inflation of 4.5% in 2011 came from costs and not from strong demand'],
+           'Real data, checked 24 Dec 2026: ONS series ABMI (real GDP), MGSX (unemployment) and D7G7 (inflation).')
     y7 = list(range(2019, 2026))
-    act = [F(x) for x in (802, 771, 806, 845, 878, 884, 891)]; pot = [F(x) for x in (800, 814, 828, 841, 854, 868, 882)]
-    f = chart('Actual and potential output in one country, 2019 to 2025 (£ billion)', y7, [('Actual', act), ('Potential', pot)], '£ billion', ymin=740, fmt_=lambda v: '%d' % v, show=[(0, 1), (1, 1), (0, 4), (1, 4)])
+    act = [F(x, 10) for x in (207, 203, 216, 221, 227, 234, 239)]; pot = [F(x, 10) for x in (206, 210, 214, 219, 225, 231, 236)]
+    f = chart('Actual and potential output of the United States (US$ trillion, 2017 prices)', y7, [('Actual', act), ('Potential', pot)], 'US$ trillion', ymin=19, fmt_=lambda v: '%.1f' % v if v % 1 else '%d' % v, show=[(0, 1), (1, 1), (0, 3), (1, 3)], source='Source: US Bureau of Economic Analysis; Congressional Budget Office')
     T.pair(OG, (1720, '01 gap as % of potential, with a sign; 02 the positive gap that 2022 answers confused with other balances'), 'AQA 2022 P2 Q11 (data shape)', 'Running hot',
-           [table('Table 1: The same country', ['Year', 'Jobless (%)', 'Pay growth (%)', 'Inflation (%)'], [['2020', '7.4', '1.1', '0.7'], ['2023', '3.3', '6.4', '5.2'], ['2025', '3.9', '4.3', '3.1']])], f,
+           [table('Table 1: The United States', ['Year', 'Unemployment (%)', 'Inflation (%)'], [['2020', '8.1', '1.2'], ['2022', '3.6', '8.0'], ['2025', '4.3', '2.6']], source='Source: US Bureau of Labor Statistics')], f,
            'Using the data in Extract A (Figure 1), calculate the output gap in 2020 as a percentage of potential output. Give your answer to one decimal place.',
-           calc2(chg(814, 771), '(771 − 814) ÷ 814 × 100 = %s%%' % fmt(pct(F(814), F(771)), 2, True), 'the right method with a slip in rounding or no minus sign; −5.6 (divided by actual output) earns 1 mark'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the economy had a positive output gap in 2023.',
+           calc2(chg(F(210), F(203)), '(20.3 − 21.0) ÷ 21.0 × 100 = %s%%' % fmt(pct(F(210), F(203)), 2, True), 'the right method with a slip in rounding or no minus sign; −3.4 (divided by actual output) earns 1 mark'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the economy had a positive output gap in 2022.',
            ['A positive output gap exists when actual output is above potential output',
-            'Figure 1: in 2023 actual output was £878 billion and potential output £854 billion, a gap of +£24 billion (2.8%)',
-            'Table 1: unemployment was only 3.3%, down from 7.4% in 2020, so firms were short of workers',
-            'Pay growth rose from 1.1% to 6.4%, as firms competed for staff',
-            'Inflation went from 0.7% to 5.2%: demand was greater than normal capacity',
-            'Good answers link each indicator to the shortage of resources, and note that by 2025 the gap was smaller and inflation was falling'])
-    f = chart('Real GDP and carbon emissions in one country, 2000 to 2025 (index, 2000 = 100)', list(range(2000, 2030, 5)), [('Real GDP', [F(x) for x in (100, 114, 121, 135, 142, 156)]), ('Carbon emissions', [F(x) for x in (100, 98, 87, 76, 61, 55)])], 'Index (2000 = 100)', ymin=40, fmt_=lambda v: '%d' % v)
+            'Figure 1: in 2022 actual output was $22.1 trillion and potential output $21.9 trillion, a gap of +$0.2 trillion (about 1%)',
+            'Table 1: unemployment was only 3.6%, down from 8.1% in 2020, so firms were short of workers',
+            'Inflation rose from 1.2% to 8.0%: demand was greater than normal capacity, so firms could raise prices',
+            'This is a change from 2020, when output was below potential and there was spare capacity',
+            'Good answers note that part of the inflation came from dearer oil and gas, not from demand, and that potential output can only be estimated'],
+           'Real data, checked 24 Dec 2026: FRED series GDPC1 and GDPPOT (averages of four quarters); US Bureau of Labor Statistics.')
+    Ys = [1990, 2000, 2010, 2015, 2020, 2025]
+    f = chart('Real GDP and carbon dioxide emissions of the UK, 1990 to 2025 (index, 1990 = 100)', Ys, [('Real GDP', [F(x, 10) for x in (1000, 1280, 1490, 1645, 1611, 1887)]), ('Emissions', [F(x, 10) for x in (1000, 945, 850, 702, 542, 531)])], 'Index (1990 = 100)', ymin=0, fmt_=lambda v: '%.1f' % v, source='Source: ONS; Global Carbon Project')
     T.pair(CB, (1900, '01 emissions per unit of output as a ratio of indices, then a change: few got full marks on the 2024 P1 index item; 02 sustainability with missing evidence to spot'), 'AQA 2023 P2 Q14 (data shape)', 'More from less',
-           [table('Table 1: The same country', ['Year', 'Renewables (% of power)', 'Imported goods (% of GDP)', 'Forest (million ha)'], [['2000', 4, 17, '3.1'], ['2025', 47, 26, '3.6']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in carbon emissions per unit of real GDP between 2000 and 2025. Give your answer to one decimal place.',
-           calc2(s1p((F(55, 156) - 1) * 100), '55 ÷ 156 = %s, a change of %s%%' % (fmt(F(55, 156), 4), fmt((F(55, 156) - 1) * 100, 2, True)), 'the right method with a slip in rounding or no minus sign; −45% (total emissions) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that growth in this country may have become more sustainable.',
+           [table('Table 1: The UK', ['Year', 'Renewables (% of electricity)', 'Coal (% of electricity)', 'Emissions including imports (m tonnes)'], [['1990', '1.8', '64.6', 667], ['2024', '50.6', '0.7', 494]], source='Source: Our World in Data; Global Carbon Project. The last column adds the emissions from making imported goods and leaves out those from making exports')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in carbon dioxide emissions per unit of real GDP between 1990 and 2025. Give your answer to one decimal place.',
+           calc2(s1p((F(531, 1887) - 1) * 100), '53.1 ÷ 188.7 = %s, a change of %s%%' % (fmt(F(531, 1887), 4), fmt((F(531, 1887) - 1) * 100, 2, True)), 'the right method with a slip in rounding or no minus sign; −46.9% (total emissions) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that growth in the UK may have become more sustainable.',
            ['Sustainable growth meets the needs of people today without harming the ability of future generations to meet theirs',
-            'Figure 1: real GDP rose by 56% from 2000 to 2025 while carbon emissions fell by 45%, so the two are no longer linked',
-            'Table 1: renewable sources went from 4% to 47% of power, so growth depends less on fuels that will run out',
-            'The area of forest grew from 3.1 to 3.6 million hectares, which stores carbon and protects other species',
-            'So each pound of output does much less damage than before',
-            'Good answers notice that imported goods rose from 17% to 26% of GDP, so some emissions may only have moved abroad'])
+            'Figure 1: real GDP rose by 88.7% from 1990 to 2025 while carbon dioxide emissions fell by 46.9%, so the two are no longer linked',
+            'Table 1: renewable sources went from 1.8% to 50.6% of electricity and coal from 64.6% to almost nothing, so growth depends less on fuels that will run out',
+            'So each pound of output does much less damage to the climate than before',
+            'Emissions that count imported goods also fell, from 667 to 494 million tonnes',
+            'Good answers notice that this fall (about 26%) is much smaller than the fall inside the UK, so part of the pollution has moved abroad with the factories, and may add that sustainability is about more than carbon'],
+           'Real data, checked 24 Dec 2026: ONS series ABMI (real GDP); Global Carbon Project and Our World in Data (emissions, consumption-based emissions to 2024, shares of electricity).')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(CA, (1700, 'long-run growth on AD/AS or a PPB: 2023 P2 Q13 in short form'), 'AQA 2023 P2 Q13 (9-mark shape)', 'Fast internet reaches Africa',
