@@ -7,67 +7,71 @@ def register(B):
     T = Topic(B, 'Supply-side policies', 'xss')
 
     # ------------------------------- 9 marks, B
-    T.nine(IV, (1640, 'one shift of LRAS from a policy that raises productivity; the chain was usually understood in Nov 2020 P2 Q3'), 'AQA Nov 2020 P2 Q03 (shape)', 'Evening classes in Vael',
-           '''Six years ago the government of Vael opened a technical college in every town and let anyone attend for nothing. Two hundred thousand people have been.
-           Pieter Haas went on Tuesdays and learnt to run a computer-controlled lathe. He used to make eleven parts in an hour and now makes thirty. His firm has begun to sell to Germany. It has not raised its prices for four years, he says, though it has raised his wages twice.''',
-           'He used to make eleven parts in an hour and now makes thirty', "With the help of a diagram, explain how spending on training is likely to affect an economy's long-run aggregate supply.",
+    T.nine(IV, (1640, 'one shift of LRAS from a policy that raises productivity; the chain was usually understood in Nov 2020 P2 Q3'), 'AQA Nov 2020 P2 Q03 (shape)', 'A course for every adult',
+           """Every adult in Singapore can get money from the government to pay for a training course. In 2025 some 606,000 people took part, in a country of six million. They learned to run automated machines, to look after old people or to use artificial intelligence at work. Many employers send their staff as well. A government study followed young technicians who had trained while they worked. Two years later they were earning about 11% more than similar people who had not. Its authors concluded that the courses had taught skills which employers value.""",
+           'skills which employers value', "With the help of a diagram, explain how spending on training is likely to affect an economy's long-run aggregate supply.",
            'LRAS shifts right from LRAS1 to LRAS2 (or the PPF moves outwards); potential output rises from Y1 to Y2 and the price level falls or rises less',
            ['Supply-side policy: aims to raise the productive capacity of the economy; here an interventionist one',
-            'Training raises human capital and so labour productivity ([[eleven parts in an hour and now makes thirty]])',
+            'Training raises human capital and so labour productivity ([[to run automated machines]])',
             'The same number of workers can produce more: potential output rises',
             'LRAS shifts right (diagram): higher real output at full employment',
-            'Lower costs for each unit: less pressure on prices ([[has not raised its prices for four years]])',
-            'More competitive abroad ([[begun to sell to Germany]])',
-            'Higher wages without inflation, since output per worker has risen by more',
+            'Lower costs for each unit: less pressure on prices, and exports are more competitive',
+            'Higher wages without inflation, if output per worker has risen by as much ([[earning about 11% more]])',
+            'Workers can move into growing industries, so there is less structural unemployment',
             'It takes years, and it works only if the skills are wanted',
-            'Good answers move from skills to productivity and then to LRAS'], own=True)
-    T.nine(UN, (1670, 'incentives to work with a diagram of one labour market or of LRAS; the numbers are given'), 'AQA 2024 P2 Q11 (9-mark shape)', 'What was left on Friday',
-           '''Until last year a cleaner in Dorn who took a full-time job lost her benefits and paid income tax from the first crown. She was eleven crowns a week better off than if she had stayed at home. The bus cost nine.
-           Now the first 300 crowns of a week's pay are free of tax, and a part of the benefit is kept. The same cleaner is ninety crowns better off. In twelve months sixty thousand people who were not looking for work have started to look, and the hospitals have filled posts that had been empty since the spring.''',
-           'sixty thousand people who were not looking for work have started to look', "With the help of a diagram, explain how stronger incentives to work may increase an economy's output.",
+            'Good answers move from skills to productivity and then to LRAS'],
+           real='Checked 24 Dec 2026: participants in 2025 (SkillsFuture Singapore, February 2026) and the wage premium of about 11% for technical graduates on the work-study certificate (Ministry of Trade and Industry, 2024).',
+           facts="SkillsFuture Singapore and Singapore's Ministry of Trade and Industry", own=True)
+    T.nine(UN, (1670, 'incentives to work with a diagram of one labour market or of LRAS; the numbers are given'), 'AQA 2024 P2 Q11 (9-mark shape)', 'Making work pay',
+           """Until late 2021 a parent on Universal Credit who took more hours at work lost 63p of benefit for every extra £1 of pay. After bus fares and child care there was often nothing left. In the autumn budget the government cut this rate to 55p and let families with children earn £500 a year more before they lost anything. Nearly two million working families gained about £1,000 a year on average. Child care has since become cheaper as well: from September 2025 working parents in England can have 30 free hours a week from the age of nine months. Hospitals and care homes, which had many empty posts, hope to fill some of them.""",
+           'lost 63p of benefit for every extra £1 of pay', "With the help of a diagram, explain how stronger incentives to work may increase an economy's output.",
            'labour supply shifts right in the labour market, or LRAS shifts right from LRAS1 to LRAS2 with real output rising from Y1 to Y2',
-           ['Before: little gain from work ([[eleven crowns a week better off]]): an unemployment trap',
-            'Lower tax and slower loss of benefits raise the reward for work ([[ninety crowns better off]])',
-            'More people join the labour force: the supply of labour increases ([[sixty thousand people]])',
+           ['Before: little gain from extra work ([[there was often nothing left]]): an unemployment trap',
+            'A slower loss of benefits raises the reward for work: 45p kept from each pound instead of 37p ([[cut this rate to 55p]])',
+            'More people join the labour force or work longer: the supply of labour increases; cheaper child care removes another cost ([[30 free hours a week]])',
             'More workers mean a higher potential output: LRAS shifts right (diagram)',
-            'Firms fill vacancies more easily ([[the hospitals have filled posts]]), so wages rise more slowly and costs fall',
+            'Firms fill vacancies more easily ([[many empty posts]]), so wages rise more slowly and costs fall',
             'Voluntary unemployment falls; actual output rises if there are jobs',
             'The extra income is spent, so AD rises as well',
-            'Good answers explain the change in the incentive with the figures and then use the diagram'], own=True)
+            'Good answers explain the change in the incentive with the figures and then use the diagram'],
+           real='Figures from general knowledge, rounded. Universal Credit taper cut from 63% to 55% and work allowances raised by £500 a year in the budget of October 2021.',
+           facts='HM Treasury, 2021, and the Department for Education', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(EF, (1930, 'two shifts in order of time: 2023 P2 Q11 SRAS confused with productive capacity, and 2022 P2 Q12 weak on the limits of infrastructure'), 'AQA 2022 P2 Q11 (9-mark shape)', 'Before the trains run',
-           '''For seven years the people of Kestria have been building a railway through the mountains. It has taken forty thousand workers and most of the country's cement. A flat in the capital costs a third more than it did, and nobody can find a plumber.
-           The opposition calls the railway the cause of inflation. The minister of transport calls it the cure. The first train will run in the spring. From then on, a lorry load that takes two days will take five hours. An old economist wrote that both of them were right, and asked them to look at the calendar.''',
-           'both of them were right, and asked them to look at the calendar', 'With the help of a diagram, explain why a supply-side policy may first raise the price level and later lower it.',
+    T.nine(EF, (1930, 'two shifts in order of time: 2023 P2 Q11 SRAS confused with productive capacity, and 2022 P2 Q12 weak on the limits of infrastructure'), 'AQA 2022 P2 Q11 (9-mark shape)', 'Germany repairs its railways',
+           """After years of delay Germany is repairing itself. In 2025 its parliament agreed to borrow €500 billion over twelve years for railways, bridges, power lines and schools. Long stretches of main line are being closed for months and rebuilt. Builders and engineers were already scarce, so firms compete for them and for concrete and steel. Some economists therefore warn that the programme will first push up prices and only later hold them down. When the work is done, trains should run on time, lorries will no longer make detours around weak bridges, and goods will reach the ports more cheaply.""",
+           'the programme will first push up prices and only later hold them down', 'With the help of a diagram, explain why a supply-side policy may first raise the price level and later lower it.',
            'AD shifts right first with LRAS unchanged, so the price level rises from P1 to P2; later LRAS (and SRAS) shift right, so the price level falls to P3 and output rises',
-           ['During building: government investment is part of AD, which shifts right ([[forty thousand workers]])',
-            'No train runs yet, so capacity is unchanged; at full employment the project takes workers and cement from others: the price level rises ([[nobody can find a plumber]])',
-            'After opening: transport costs fall ([[two days will take five hours]]): SRAS shifts right',
+           ['During building: government investment is part of AD, which shifts right ([[€500 billion over twelve years]])',
+            'The lines are not ready yet, so capacity is unchanged; if builders are fully employed, the programme takes workers and materials from others: the price level rises ([[Builders and engineers were already scarce]])',
+            'After opening: transport costs fall ([[goods will reach the ports more cheaply]]): SRAS shifts right',
             'Firms reach larger markets and workers more jobs: productivity rises and LRAS shifts right',
             'With building finished, AD may fall back',
             'So the price level falls, or rises more slowly, while output is higher (diagram with both stages)',
             'The size of the first effect depends on spare capacity: in a recession it would be small',
-            'Risk: if few people use the line, only the first effect remains',
-            'Good answers put the two shifts in order of time and use one diagram with three price levels'], own=True)
-    T.nine(UN, (1950, 'income against substitution effect: 2023 P1 Q7 expected only more labour supply from stronger incentives; here the effects work against each other'), 'AQA 2024 P2 Q14 (9-mark shape)', 'The dentist and the waiter',
-           '''When income tax in Arrol was cut from 40% to 25%, the treasury expected everyone to work more.
-           Dr Maas, a dentist, had worked fifty hours a week for years. She found that she could now have the same income from forty, bought a rowing boat and closed on Fridays. Her nephew, a waiter, had thought that a second evening was not worth the trouble. Now he thinks it is. After a year the treasury added up all the hours that had been worked in the country. The total had changed by so little that it was checked for mistakes.''',
-           'The total had changed by so little that it was checked for mistakes', 'With the help of a diagram, explain why a cut in income tax may not increase the total supply of labour.',
+            'Risk: if the money goes to projects of little use, only the first effect remains',
+            'Good answers put the two shifts in order of time and use one diagram with three price levels'],
+           real='Figures from general knowledge, rounded. The special fund of €500 billion for infrastructure and climate was approved in March 2025.',
+           facts='the German government, 2025', own=True)
+    T.nine(UN, (1950, 'income against substitution effect: 2023 P1 Q7 expected only more labour supply from stronger incentives; here the effects work against each other'), 'AQA 2024 P2 Q14 (9-mark shape)', 'A tax cut and two kinds of worker',
+           """Between January and April 2024 the UK government cut the main rate of employees' national insurance from 12% to 8%. It said that this would reward work. Some people did react as it had hoped. For a waiter who had thought that an extra evening was not worth the trouble, the gain in pay could be enough to change this. But a well-paid dentist could now earn the same as before in fewer hours, and might prefer a free Friday afternoon. Forecasters expected the total number of hours worked in the country to rise by less than 1%. Most people cannot choose their hours at all.""",
+           'the total number of hours worked in the country to rise by less than 1%', 'With the help of a diagram, explain why a cut in income tax may not increase the total supply of labour.',
            'individual labour supply curve that rises and then bends back, with the waiter on the lower part and the dentist on the upper; or labour supply hardly shifting and LRAS almost unchanged',
-           ['A cut in tax raises the wage after tax for an hour of work: 60 to 75 in every 100, a quarter more',
-            'Substitution effect: leisure costs more in lost income, so people work more ([[not worth the trouble. Now he thinks it is]])',
-            'Income effect: people are better off at the same hours and may want more leisure, so they work less ([[the same income from forty]])',
+           ['A cut in tax raises the wage after tax for an hour of work: with income tax of 20% a worker keeps 72p instead of 68p of an extra pound, about 6% more',
+            'Substitution effect: leisure costs more in lost income, so people work more ([[an extra evening was not worth the trouble]])',
+            'Income effect: people are better off at the same hours and may want more leisure, so they work less ([[the same as before in fewer hours]])',
             'At low incomes the substitution effect is usually larger, at high incomes the income effect may be',
             'Diagram: the supply curve of an individual bends back at a high wage',
-            'Across the country the two may cancel out, so labour supply and LRAS hardly change',
-            'Many have fixed hours and cannot choose; the cut may still draw in people without work, who feel no income effect',
+            'Across the country the two may largely cancel out, so labour supply and LRAS hardly change',
+            'Many have fixed hours ([[cannot choose their hours at all]]); the cut may still draw in people without work, who feel no income effect',
             'So the effect depends on who gets the cut: more likely to work if it is aimed at low earners',
-            'Good answers name both effects, say who is on which side and draw the conclusion for the total'], own=True)
+            'Good answers name both effects, say who is on which side and draw the conclusion for the total'],
+           real='Figures from general knowledge, rounded. National insurance fell from 12% to 10% in January and to 8% in April 2024. The waiter and the dentist are examples; the dentist gains only on earnings up to £50,270.',
+           facts='HM Treasury and the Office for Budget Responsibility, 2024', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(PI, (1650, 'examples of policies with one common diagram; candidates may choose those they know best'), 'AQA 2023 P2 Q13 (shape)', 15,
-          'Some governments build roads and colleges. Others cut taxes and close half of their offices. Each says that it is helping firms to produce more.',
+          'Output per hour grew by about 2% a year in the UK before 2008 and by about half of one per cent a year since. Ministers of every party have promised to change this. Some want to spend more on railways, colleges and research. Others would rather cut taxes and rules. Both say that they are helping firms to produce more.',
           'Explain how supply-side policies can increase the productive capacity of an economy.',
           ['Supply-side policies aim to raise the quantity or quality of factors of production, or how well markets work',
            'Productive capacity: potential output, shown by LRAS or by the PPF (diagram: shift to the right)',
@@ -77,9 +81,10 @@ def register(B):
            'Free-market: lower taxes on profit encourage investment; deregulation and privatisation increase competition',
            'Trade union reform and more flexible contracts make labour more mobile',
            'Effects take time, and they need enough demand to be used',
-           'Good answers develop two or three policies with a chain up to LRAS'])
+           'Good answers develop two or three policies with a chain up to LRAS'],
+          'Checked 24 Dec 2026: Resolution Foundation, October 2025: 2.2% a year before the financial crisis and 0.5% in the decade after it.')
     T.one(PI, (1690, 'one distinction of the specification, policies against improvements, with examples; needs care but no evaluation'), 'AQA 2025 P2 Q13 (shape)', 15,
-          'No minister ordered anyone to invent the shipping container. A lorry driver from North Carolina became tired of waiting for his truck to be unloaded.',
+          'In 1956 an American lorry driver, Malcom McLean, sent the first containers by ship, because he was tired of waiting for lorries to be unloaded. Loading costs fell by more than 90%. No government had asked him to do it. In South Korea, by contrast, the state built ports and paid for technical schools. Both changes made firms far more productive.',
           'Explain, using examples, the difference between supply-side policies and supply-side improvements in the private sector.',
           ['Supply-side improvement: any change that raises productivity or capacity, whoever causes it',
            'Supply-side policy: a government measure with this aim, e.g. free training, lower tax on investment',
@@ -90,11 +95,11 @@ def register(B):
            'Policies can fail to lead to any improvement, e.g. training that nobody needs',
            'Private firms may invest too little where others gain too, as in basic research, which is a reason for policy',
            'Good answers define both, give an example of each and explain how they are linked'],
-          'Malcom McLean, a trucker from North Carolina, launched container shipping in 1956.')
+          "Malcom McLean's first container ship sailed in April 1956. The fall in loading costs is the figure usually quoted, from $5.86 a ton to $0.16.")
 
     # ------------------------------- 15 marks, A*
     T.one(EF, (1920, 'free-market policies traced to growth and to inequality: Nov 2020 P2 Q4 was disappointing, many not knowing what they are and with weak links to individuals'), 'AQA Nov 2020 P2 Q04 (15-mark shape)', 15,
-          'In the ten years after 1979 the income of the richest tenth of people in Britain rose by more than half. That of the poorest tenth hardly changed. Output per worker rose as well.',
+          'In the ten years after 1979 the UK cut its top rate of income tax from 83% to 40%, reduced the power of trade unions and sold many state-owned firms. Output per worker rose. The income of the richest tenth of people rose by more than half, while that of the poorest tenth hardly changed. Some call the policies a success, while others remember who paid for it.',
           'Explain how free-market supply-side policies may increase both economic growth and inequality.',
           ['Free-market policies: lower top rates of tax, lower benefits, weaker unions, deregulation, privatisation',
            'Growth: stronger incentives to work, save and invest; more competition; firms can change faster: LRAS shifts right (diagram)',
@@ -109,7 +114,7 @@ def register(B):
            'Good answers follow one policy through to both results instead of listing two sets of effects'],
           'The income figures are rounded from Institute for Fiscal Studies data for the 1980s (before housing costs).')
     T.one(UN, (1940, 'why the natural rate moves: 2024 P2 Q11 some included cyclical unemployment; here hysteresis has to link the two correctly'), 'AQA 2024 P2 Q11 (harder)', 15,
-          'In 1970 most economists in Britain thought that unemployment could not stay below 3% without rising inflation. In 1985 they said 9%. In 2019 it was under 4%, and prices were hardly moving.',
+          'In the 1980s many economists thought that unemployment in the UK could not fall below about 9% without rising inflation. In 2019 it was under 4%, and prices were rising by less than 2% a year. In October 2026 it was 4.7%, and firms in building and care still could not find workers. Some economists doubt that a natural rate can be measured at all.',
           'Explain what determines the natural rate of unemployment and why it may change over time.',
           ['Natural rate: unemployment when the labour market is in equilibrium: those without work are between jobs (frictional) or do not fit the vacancies (structural); inflation is then stable',
            'Diagram: labour demand, labour supply (those who accept work) and the labour force; or a vertical long-run Phillips curve',
@@ -121,11 +126,11 @@ def register(B):
            'Fall later: weaker unions, reform of benefits, better matching through the internet, more flexible contracts',
            'It cannot be observed; estimates follow the actual rate, which makes them doubtful as a guide',
            'Good answers explain through which part of the labour market each factor works, and why the rate moves'],
-          'UK unemployment was 3.8% in 2019. The estimates for earlier years are rounded from the literature.')
+          'UK unemployment was 3.8% in 2019 and 4.7% in August to October 2026 (ONS). The estimates for earlier years are rounded from the literature.')
 
     # ------------------------------- 25 marks, B
     T.one(IV, (1670, 'one well-known policy with clear benefits, costs and alternatives'), 'AQA 2022 P2 Q14 (shape)', 25,
-          'A high-speed railway from London to Birmingham was going to cost £33 billion and go on to Manchester. The part to Manchester has been given up. The part to Birmingham alone may now cost £100 billion and may not open before 2039.',
+          'In 2012 a high-speed railway from London to Birmingham and Manchester was going to cost £33 billion. The part to Manchester has been given up. The part to Birmingham may now cost £100 billion and may not open before 2036. Some say that good transport is the base of every rich economy. However, others think that the same money would do more if it went on training or local roads.',
           'Evaluate the view that spending on roads and railways is the best way for a government to improve the economy.',
           ['Infrastructure: lower transport costs, easier travel to work, larger markets: productivity rises',
            'LRAS shifts right (diagram); AD rises while it is being built: jobs and the multiplier',
@@ -138,10 +143,12 @@ def register(B):
            'Alternatives: education, research, lower taxes, repairs of what is there',
            'It depends on where the bottleneck is: in a country with crowded trains it helps more than in one without skilled workers',
            'Judgement: one of the best ways if projects are well chosen; small ones often do more for each pound than large ones',
+           'Examples: HS2, against the Elizabeth line in London, which opened late but carries far more passengers than expected; Spain, which built high-speed lines and airports that are little used; repairs to local roads, which often bring large benefits for each pound',
+           'Government failure: large projects are often started with costs that are too low and are then hard to stop',
            'An overall assessment of whether spending on roads and railways is the best way'],
           'HS2: about £33 billion in the plan of 2012; the northern leg was cancelled in October 2023. The reset of 2026 put the cost at up to £102.7 billion and the opening between 2036 and 2039 (checked 23 December 2026). The two costs are in prices of different years.')
     T.one(FM, (1690, 'a familiar argument on tax cuts, narrower than the disappointing 25 on free-market policies in Nov 2020 P2 (Q4)'), 'AQA Nov 2020 P2 Q04 (easier)', 25,
-          'A chancellor who cuts taxes says that people will work harder. A nurse who was asked about this said that she already worked every hour that the hospital would give her.',
+          'The basic rate of income tax in the UK has been 20% since 2008, but the thresholds have been frozen, so more people pay tax and more of them pay 40%. Some politicians say that lower rates would make people work harder and start firms. Others point out that a nurse cannot simply choose to work more hours, and that schools and hospitals need the money.',
           'Evaluate the view that cutting income tax is the best way to increase economic growth.',
           ['Lower income tax: people keep more of each extra pound: a reason to work longer, to take a job, to start a firm',
            'Labour supply rises: LRAS shifts right (diagram)',
@@ -154,11 +161,13 @@ def register(B):
            'Alternatives: training, infrastructure, help for investment, child care',
            'It depends on how high the tax was at the start and on which rate is cut',
            'Judgement: cuts at low incomes may bring some people into work, but education and investment probably do more in the long run',
-           'An overall assessment of whether cutting income tax is the best way to increase growth'])
+           'Examples: Kansas cut income tax in 2012, grew more slowly than its neighbours and put taxes up again in 2017; Ireland grew fast with low tax on company profits, but also with good schools and access to the EU; Denmark is rich with some of the highest income taxes in the world',
+           'An overall assessment of whether cutting income tax is the best way to increase growth'],
+          'Checked 24 Dec 2026: thresholds are frozen until 2031 (gov.uk).')
 
     # ------------------------------- 25 marks, A*
     T.one(FM, (1940, 'free-market policies over the long run: Nov 2020 P2 Q4 had a mean almost 4 marks below the other 25 of its section'), 'AQA Nov 2020 P2 Q04 (harder)', 25,
-          'After 1979 Britain sold its telephone company, its steelworks and its railways, and halved the highest rate of income tax. Those who approve point to what happened to productivity. Those who do not approve point to what happened to Consett, where there had been a steelworks.',
+          'After 1979 the UK sold its telephone company, steelworks and railways and halved its highest rate of income tax. Productivity grew faster than in France or Germany for a time. However, towns such as Consett, which lost its steelworks in 1980, took many years to recover. South Korea grew much faster over the same period with a state that chose industries and lent them money.',
           'Assess the view that free-market supply-side policies are the most effective way to raise long-run economic growth.',
           ['How they work: price signals and competition put resources to better use; incentives raise labour supply and investment: LRAS shifts right (diagram)',
            'They cost the state little and avoid the choice of winners by officials',
@@ -172,10 +181,11 @@ def register(B):
            'Starting point: the first cut from 83% matters more than the next from 40%; deregulation helps where rules were heavy, and hurt where they were light (banks before 2008)',
            'The two kinds of policy are complements: competition gives the reason to innovate, public investment the means',
            'Judgement: most effective where markets had been blocked; for a rich, open economy interventionist policy for skills and research probably matters more',
+           'Examples: UK in the 1980s; India after 1991, where fewer licences and lower tariffs were followed by much faster growth; South Korea and Finland, where the state paid for skills and research; Kansas (2012), where tax cuts brought no visible growth',
            'An overall assessment of whether free-market policies are the most effective way'],
           'The top rate of UK income tax on earnings was cut from 83% to 60% in 1979 and to 40% in 1988. The Consett steelworks closed in 1980.')
     T.one(EF, (1910, 'two policies on different time scales: 2023 P2 Q12 weak answers solved one problem by creating another, and Nov 2020 P2 Q12 left out how aims go together'), 'AQA 2025 P2 Q12 (shape)', 25,
-          'An economy that can produce more has less reason to raise its prices. Nobody disputes this. What is disputed is whether it is of any use to a government whose inflation is 9% this morning.',
+          'UK inflation reached 11.1% in October 2022. The Bank of England raised its interest rate from 0.1% to 5.25%, and inflation was back at 2% by May 2024. Families paid for this with dearer mortgages. Some economists argue that the real cure was more energy, more homes and more workers. Others reply that none of these could have been ready in time.',
           'Assess the view that supply-side policies are a better way to control inflation than monetary policy.',
           ['Supply-side policy: LRAS shifts right, so the same AD means a lower price level (diagram), with higher output instead of lower',
            'So no conflict between low inflation and employment; the long-run Phillips curve moves left',
@@ -189,4 +199,5 @@ def register(B):
            'One-off rises in LRAS lower the price level, not inflation for ever',
            'The two answer different questions: monetary policy controls inflation, supply-side policy lowers the cost of controlling it',
            'Judgement: monetary policy is better for control in the short and medium run, but the results are better when supply grows',
+           'Examples: the UK, 2021 to 2024, where higher rates and cheaper gas worked together; the USA, which released oil from its reserves in 2022; the fall in the price of computers and clothes after 1995, a gain in supply that lasted for years; Turkey, where inflation passed 80% when rates were cut',
            'An overall assessment of whether supply-side policies are the better way to control inflation'])
