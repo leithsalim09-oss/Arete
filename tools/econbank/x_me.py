@@ -7,78 +7,83 @@ def register(B):
     T = Topic(B, 'Measures of economic performance', 'xme')
 
     # ------------------------------- 9 marks, B
-    T.nine(EI, (1640, 'one point inside a boundary and one move towards it; the diagram is the first of the course'), 'AQA Nov 2020 P2 Q03 (shape)', 'Work for eighty thousand',
-           '''In 2019 one worker in eight in Torvia had no job. The cranes in the harbour stood still for three days of the week.
-           By 2024 the number without a job had fallen by eighty thousand, and the cranes were working at night. No new factories had been built, and the population was the same as before. The newspapers gave the credit to the government. The government gave it to the people. Real GDP had gone up by 7%.''',
-           'the number without a job had fallen by eighty thousand', "With the help of a diagram, explain how a fall in unemployment is likely to affect a country's real GDP.",
+    T.nine(EI, (1640, 'one point inside a boundary and one move towards it; the diagram is the first of the course'), 'AQA Nov 2020 P2 Q03 (shape)', 'Spain goes back to work',
+           """In 2013 more than one worker in four in Spain had no job, the worst figure for decades. Building sites stood empty, and many hotels closed for part of the year. Since then unemployment has fallen almost every year. In October 2026 it was 10.3%, still one of the highest rates in the European Union. Real GDP has grown faster than in Germany, France or Italy in recent years, helped by tourism and by workers from abroad. Some economists say that most of this growth came from putting unused people and buildings back to work. They argue that new skills and machines will be needed to keep it going.""",
+           'Since then unemployment has fallen almost every year', "With the help of a diagram, explain how a fall in unemployment is likely to affect a country's real GDP.",
            'production possibility boundary with a point inside it moving towards the boundary (or AD shifting right along SRAS): output rises with no shift of the boundary',
            ['Unemployment: people able and willing to work who cannot find a job; labour that is not used',
-            'So output is below what is possible: a point inside the boundary',
-            'When they find work, more goods and services are produced: real GDP rises ([[gone up by 7%]])',
-            'The economy moves from a point inside towards the boundary; the boundary does not move ([[No new factories had been built]])',
+            'So output is below what is possible: a point inside the boundary ([[Building sites stood empty]])',
+            'When they find work, more goods and services are produced: real GDP rises',
+            'The economy moves from a point inside towards the boundary; this alone does not move the boundary ([[putting unused people and buildings back to work]])',
             'New workers spend their wages, so AD rises and others are employed as well',
-            'Capital is used more too ([[the cranes were working at night]])',
-            'Once full employment is reached, more growth needs a shift of the boundary',
-            'Good answers separate short-run growth from long-run growth'], own=True)
-    T.nine(IN, (1680, 'links the word inflation to a shift of AD; the diagram is standard and the extract gives the cause'), 'AQA 2025 P2 Q03 (shape)', 'The year of the festival',
-           '''Last year Costa Lira held a world fair. The state spent 4 billion pesos on it, and two million visitors came with money of their own.
-           There was not one empty bed in the country, and not one idle builder. The consumer price index, which had stood at 100 in the January before, was at 109 by the following January. A waiter explained this to a journalist. 'When the chair is taken,' he said, 'people begin to bid for it.' ''',
-           'was at 109 by the following January', "With the help of a diagram, explain how a rise in aggregate demand is likely to affect a country's rate of inflation.",
+            'Workers from abroad are different: they add to the labour force and shift the boundary outwards',
+            'Once full employment is reached, more growth needs a shift of the boundary ([[new skills and machines]])',
+            'Good answers separate short-run growth from long-run growth'],
+           real='Checked 24 Dec 2026: 10.3% in October 2026 (Eurostat, in press reports). The rate was about 26% in 2013.',
+           facts='Eurostat, 2026', own=True)
+    T.nine(IN, (1680, 'links the word inflation to a shift of AD; the diagram is standard and the extract gives the cause'), 'AQA 2025 P2 Q03 (shape)', 'The Beyoncé effect',
+           """Forty-six thousand people a night filled a stadium in Stockholm in May 2023, when the singer Beyoncé opened her world tour there. Fans came from all over the world. Hotels were full, and some charged several times their usual price. Swedish consumer prices were 9.7% higher that month than a year earlier, which was more than economists had expected. One of them, Michael Grahn of Danske Bank, estimated that the concerts had added about 0.2 percentage points to inflation. Other causes were larger, such as dearer food and a weak currency. A few weeks later, when the visitors had gone, hotel prices fell back.""",
+           'Hotels were full, and some charged several times their usual price', "With the help of a diagram, explain how a rise in aggregate demand is likely to affect a country's rate of inflation.",
            'AD shifts right from AD1 to AD2 where SRAS is steep; the price level rises from P1 to P2 with only a small rise in output',
-           ['Inflation: a sustained rise in the general price level; from 100 to 109 the rate is 9%',
-            'Government spending and exports of services (visitors) are parts of AD: it shifts right ([[4 billion pesos]]; [[two million visitors]])',
-            'There is little spare capacity ([[not one empty bed]]; [[not one idle builder]]), so SRAS is steep',
-            'Firms cannot produce much more, so they raise prices; workers ask for higher wages',
-            'The price level rises from P1 to P2: demand-pull inflation',
+           ['Inflation: a sustained rise in the general price level, measured in Sweden by a consumer price index',
+            'Spending by foreign visitors is an export of services and so part of AD: it shifts right ([[Fans came from all over the world]])',
+            'There is little spare capacity ([[Hotels were full]]), so SRAS is steep',
+            'Firms cannot produce much more, so they raise prices: demand-pull inflation, from P1 to P2',
             'With spare capacity output would rise more and prices less',
-            'When the fair is over AD may fall back, and inflation with it',
-            'Good answers use the index to work out the rate of inflation and explain why SRAS is steep'], own=True)
+            'The effect on the whole index is small, because hotels have a small weight ([[about 0.2 percentage points]])',
+            'It is also short: AD falls back when the visitors leave, so a single event raises prices for a time but does not cause lasting inflation',
+            'Good answers explain why SRAS is steep and keep the price of one service apart from the general price level'],
+           real='Checked 24 Dec 2026: 9.7% in May 2023 and the estimate by Michael Grahn: RTÉ and AFP, 15 June 2023. The size of the audience is approximate.',
+           facts='Statistics Sweden and Danske Bank, 2023', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(NI, (1920, 'price level times output read off the diagram: 2022 P2 Q13 many did not know that value means price times quantity'), 'AQA 2022 P2 Q07 (harder)', 'A record year',
-           ''''For the first time in our history,' said the president of Meridia, 'this nation has produced goods and services worth more than a trillion pesos.' The hall rose to its feet.
-           In the ten months before, the price of imported wheat and fuel had doubled. Two bakeries in five had closed. Families bought fewer shoes. The head of the statistics office, who had sent the figure to the president, had sent a second page as well. It had one line on it, and it was not read out.''',
-           'worth more than a trillion pesos', "With the help of a diagram, explain how a country's nominal GDP may rise while its real GDP falls.",
+    T.nine(NI, (1920, 'price level times output read off the diagram: 2022 P2 Q13 many did not know that value means price times quantity'), 'AQA 2022 P2 Q07 (harder)', 'Bigger in euros, smaller in fact',
+           """The value of everything that Germany produced rose by 6.3% in 2023, to a record of more than €4 trillion. Yet the country's statistics office announced that the economy had shrunk. Measured at constant prices, GDP was 0.3% smaller than in the year before, and later revisions made the fall larger. Energy had become much dearer after Russia cut its supplies of gas, and factories that use a lot of energy, such as chemical works, produced less. Prices rose in shops, on building sites and in restaurants. Households paid more and took home less.""",
+           'The value of everything that Germany produced rose by 6.3% in 2023', "With the help of a diagram, explain how a country's nominal GDP may rise while its real GDP falls.",
            'SRAS shifts left from SRAS1 to SRAS2; the price level rises from P1 to P2 and real output falls from Y1 to Y2; nominal GDP = P × Y is the area of the rectangle, larger if P rises by a greater percentage than Y falls',
-           ['Nominal GDP: output at the prices of the year; real GDP: output at constant prices',
-            'Higher costs of imported goods ([[the price of imported wheat and fuel had doubled]]) shift SRAS left',
-            'The price level rises and real output falls (diagram; [[Two bakeries in five had closed]])',
+           ['Nominal GDP: output at the prices of the year; real GDP: output at constant prices ([[Measured at constant prices]])',
+            'Higher costs of energy ([[Energy had become much dearer]]) shift SRAS left',
+            'The price level rises and real output falls (diagram; [[produced less]])',
             'Nominal GDP = price level × real output: the rectangle under the point of equilibrium',
-            'If prices rise by a larger percentage than output falls, the rectangle grows: e.g. prices up 15% and output down 4% gives about 10% more',
-            'So the president\'s figure is true, and still says nothing about how much was produced',
-            'The second page probably gave real GDP, nominal GDP divided by a price index',
+            'If prices rise by a larger percentage than output falls, the rectangle grows',
+            'Here 1.063 ÷ 0.997 = 1.066, so the price level of all output rose by about 6.6%',
+            'So a record nominal GDP says nothing about how much was produced',
             'Real GDP per head is needed to say anything about living standards',
-            'Good answers use the diagram to show both measures and not only the shift'], own=True)
-    T.nine(CC, (1960, 'wages in one market explaining prices in another: 2022 P1 Q13 confusions of demand and supply factors in wage gaps; here the step to purchasing power has to follow'), 'AQA 2025 P1 Q07 (macro, harder)', 'The price of a haircut',
-           '''A haircut in Oslo costs £45. In Hanoi it costs £3. The two barbers use the same scissors and take the same twenty-five minutes, and a traveller who tried both could not tell which was better.
-           A telephone costs the same in both cities. If the barber in Oslo were paid what the barber in Hanoi is paid, he would leave at once to work on an oil platform or in a shipyard, where a worker produces forty times as much as in a workshop in Hanoi. So his customers must pay him enough to stay. The traveller thought that this was hard on the customers.''',
-           'his customers must pay him enough to stay', 'With the help of a diagram, explain why services such as haircuts are cheaper in countries with low productivity, and what this means for comparing incomes.',
-           'labour market for barbers in the rich country: supply lies far to the left (or the wage floor is set by other industries), giving a high wage; in the poor country supply is large and the wage low',
-           ['Barbers are equally productive in both countries ([[take the same twenty-five minutes]])',
+            'Good answers use the diagram to show both measures and not only the shift'],
+           real='Checked 24 Dec 2026: Destatis, 15 January 2024: nominal GDP +6.3%, real GDP −0.3%. The fall is now put at 0.9% (Destatis, 15 January 2026).',
+           facts='Destatis, 2024', own=True)
+    T.nine(CC, (1960, 'wages in one market explaining prices in another: 2022 P1 Q13 confusions of demand and supply factors in wage gaps; here the step to purchasing power has to follow'), 'AQA 2025 P1 Q07 (macro, harder)', 'The price of a burger',
+           """The Economist magazine compares the price of a Big Mac around the world. At the start of 2025 one cost $7.99 in Switzerland, $5.73 in the UK and $2.62 in India. The recipe is the same, but most of the price is for rent and staff, not for food that is traded between countries. Swiss restaurants have to pay well, because their workers could earn high wages in banks, medicine factories or engineering firms. Services such as haircuts and bus rides are cheaper still in India. India's income per head in 2025 was about $2,700 at market exchange rates, but almost $12,000 when differences in prices were allowed for.""",
+           'Swiss restaurants have to pay well', 'With the help of a diagram, explain why services such as restaurant meals and haircuts are cheaper in countries with low productivity, and what this means for comparing incomes.',
+           'labour market for service workers in the rich country: supply lies far to the left (or the wage is set by other industries), giving a high wage; in the poor country supply is large and the wage low',
+           ['Restaurant workers and barbers are about equally productive in both countries ([[The recipe is the same]])',
             'But wages depend on what the worker could earn elsewhere: opportunity cost',
-            'In the rich country productivity in other industries is high ([[forty times as much]]), so few would cut hair for a low wage: supply of barbers lies to the left (diagram)',
-            'So the wage and the price of a haircut are high; in the poor country they are low',
-            'Goods that are traded cost much the same everywhere ([[A telephone costs the same in both cities]]); haircuts cannot be imported',
-            'So a given sum in pounds buys more in the poor country',
-            'Market exchange rates reflect traded goods, so they understate real incomes in poor countries',
-            'Purchasing power parity corrects for this: the gap in living standards is smaller than it seems, though still large',
-            'Good answers link wages to productivity elsewhere and then draw the conclusion for comparisons'], own=True)
+            'In the rich country productivity in other industries is high ([[banks, medicine factories or engineering firms]]), so few would work in a restaurant for a low wage: supply lies to the left (diagram)',
+            'So the wage and the price of the service are high; in the poor country they are low',
+            'Goods that are traded cost much the same everywhere; haircuts cannot be imported',
+            'So a given sum in dollars buys more in the poor country',
+            'Market exchange rates reflect traded goods, so they understate real incomes in poor countries ([[about $2,700]])',
+            'Purchasing power parity corrects for this: the gap in living standards is smaller than it seems, though still large ([[almost $12,000]])',
+            'Good answers link wages to productivity elsewhere and then draw the conclusion for comparisons'],
+           real='Checked 24 Dec 2026: Big Mac prices from a published table for January 2025; India: $2,670 to $2,702 at market rates and 11,748 to 11,853 international dollars at purchasing power parity in 2025 (IMF and World Bank estimates).',
+           facts='The Economist, the IMF and the World Bank', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(IX, (1660, 'definition, method and uses with a small calculation; no theory beyond the first weeks'), 'AQA P2 (15-mark shape)', 15,
-          'In 2015 a loaf cost £1.00 and a tank of petrol £55. Ten years later they cost £1.40 and £68. It is not easy to see at once which had gone up more.',
+          'The Office for National Statistics collects the prices of around 760 goods and services and turns them into one index, the Consumer Prices Index. In November 2026 it was 3.6% higher than a year earlier. Food prices had risen by only 1.5%, but the cost of housing, water and energy had risen by 5.3%. Some say that one number hides too much, while others argue that economists could not work without it.',
           'Explain how index numbers are calculated and why economists use them.',
           ['Index number: shows a value as a percentage of the value in a base year, which is set at 100',
            'Calculation: value in the year ÷ value in the base year × 100',
-           'Loaf: 1.40 ÷ 1.00 × 100 = 140; petrol: 68 ÷ 55 × 100 = 123.6 to one decimal place; so the loaf rose more',
+           'Example: a loaf that rises from £1.00 to £1.40 has an index of 140; petrol that rises from 110p to 136p has 136 ÷ 110 × 100 = 123.6; so the loaf rose more',
            'Use: comparing changes in things with different units or sizes',
            'Use: seeing percentage changes from the base year at once',
            'Use: putting many prices together in one number, e.g. the CPI, with weights',
            'Changes between two other years need a calculation: from 120 to 126 is 5% and not 6%',
            'An index says nothing about the level: a higher index does not mean a higher price',
-           'Good answers use an example with numbers and explain two or more uses'])
+           'Good answers use an example with numbers and explain two or more uses'],
+          'Checked 24 Dec 2026: ONS, Consumer price inflation, November 2026.')
     T.one(CC, (1690, 'three parts of a known index and simple limits; description with some comparison'), 'AQA 2025 P2 Q13 (shape)', 15,
-          'People in Qatar have on average a higher income than people in Japan. People in Japan live longer, and spend more years at school.',
+          'In the Human Development Index for 2026 the UK had a value of 0.948 and the United States 0.940, although income per head is much higher in the United States. Iceland came first with 0.975. Some economists prefer the index because it includes health and education. Others argue that it hides as much as it shows.',
           'Explain why the Human Development Index may give a better picture of living standards than real GDP per head alone.',
           ['Real GDP per head: output, adjusted for prices, divided by the population: average income only',
            'HDI: combines income per head, life expectancy, and years of schooling, from 0 to 1',
@@ -89,11 +94,11 @@ def register(B):
            'The HDI leaves these out as well, so it is better but not complete',
            'It also depends on the weights chosen for its parts',
            'Good answers explain what each part adds and use an example'],
-          'UNDP data: income per head is higher in Qatar; life expectancy and mean years of schooling are higher in Japan.')
+          'Checked 24 Dec 2026: United Nations Development Programme, Human Development Report 2026.')
 
     # ------------------------------- 15 marks, A*
     T.one(IX, (1940, 'weights and base years with a worked example: 2025 P1 Q11 had the lowest mean for terms left undefined and vague'), 'AQA 2025 P1 Q11 (macro shape)', 15,
-          'Two statisticians in the same office used the same prices. One found that the cost of living had risen by 20% in ten years, and the other found 12%. Neither had made a mistake.',
+          "In 2026 food made up 11% of the UK's Consumer Prices Index and transport 14%. The Office for National Statistics changes these weights every year, using what households spent two years before. Poorer households spend a larger share of their income on food and energy. Some argue that the index therefore shows the inflation of nobody in particular. However, changing the weights too often would make years harder to compare.",
           'Explain how the choice of weights and of the base year can affect what a price index shows.',
           ['A weighted index multiplies each price index by the share of spending on that good and adds the results',
            'Weights from the first year: goods that have become dear keep a large weight, although people now buy less of them: it overstates the rise',
@@ -105,12 +110,13 @@ def register(B):
            'A base year that was unusual, e.g. with very cheap oil, makes all later years look dear',
            'Weights are averages: a household that spends more on food than the average has its own rate',
            'New goods and better quality are hard to include',
-           'Good answers use numbers to show how the result changes'])
+           'Good answers use numbers to show how the result changes'],
+          'Checked 24 Dec 2026: ONS, Consumer price inflation, updating weights: 2026 (food 109.6 and transport 141.0 parts per thousand).')
     T.one(CC, (1910, 'purchasing power parity: 2024 P2 Q11 and 2023 P2 Q9 lost marks for features instead of reasons; here both the method and its limits must be explained'), 'AQA 2024 P2 Q11 (shape)', 15,
-          'At the market rate of exchange the income of the average person in India is about a thirtieth of that of the average American. Measured by what it will buy, it is about an eighth.',
+          "India's income per head in 2025 was about $2,700 at market exchange rates but almost $12,000 at purchasing power parity. Measured in this second way China has had the largest economy in the world for about ten years, while at market rates the United States is still far ahead. Some economists say that purchasing power parity gives a truer picture. Others point out that it depends on uncertain estimates of prices.",
           'Explain why economists use purchasing power parity exchange rates to compare countries, and why such comparisons may still be misleading.',
           ['Market exchange rates are set by trade in goods and by flows of money between countries, not by prices in shops at home',
-           'They can change by a fifth in a year although nobody\'s life has changed',
+           "They can change by a fifth in a year although nobody's life has changed",
            'Services that are not traded are cheap in poor countries, so market rates understate real income there',
            'PPP: the rate at which the same basket costs the same in both countries',
            'Example: a basket for $10 in the USA and 200 rupees in India gives 20 rupees to the dollar, against a market rate of 80 or more',
@@ -120,11 +126,11 @@ def register(B):
            'Problem: averages hide inequality; unpaid and unrecorded work is larger in poor countries',
            'For debts in dollars or for buying imports the market rate is the right one',
            'Good answers explain how PPP is worked out with an example and separate its limits from those of GDP itself'],
-          'World Bank data for 2024, rounded: India about $2,700 a head at market rates and $11,000 at PPP; USA about $86,000.')
+          'Checked 24 Dec 2026: India: IMF and World Bank estimates for 2025. China passed the USA in GDP at purchasing power parity in about 2014 to 2016, depending on the source.')
 
     # ------------------------------- 25 marks, B
     T.one(NI, (1680, 'a debate that every candidate can enter, with limits of GDP that are learnt as a list'), 'AQA 2023 P2 Q13 (25-mark shape)', 25,
-          'People in Britain are about three times as rich as their grandparents were in 1960. They have more to eat, larger televisions and warmer houses. Asked if they are happy, they give much the same answers.',
+          'Real GDP per head in the UK grew by 0.9% in 2025. Over the long run growth has brought better homes, food and health care. However, extra output can also bring pollution, longer working hours and gains that go mainly to the rich. Costa Rica has about a third of the income per head of the United States, but its people live longer.',
           'Evaluate the view that a rise in real GDP per head always makes people better off.',
           ['Real GDP per head: average output or income after inflation',
            'More income means more goods, better homes and food: higher material living standards',
@@ -138,27 +144,31 @@ def register(B):
            'Other measures: HDI, life expectancy, surveys of well-being',
            'It depends on the level of income at the start, on how it is shared and on how it was produced',
            'Judgement: usually true for poor countries and often for rich ones, but not always',
+           'Examples: life expectancy in the USA fell between 2014 and 2017 while real GDP per head rose; in India the top tenth receive about 58% of national income, so an average says little about most people; growth in China since 1980 has taken hundreds of millions out of extreme poverty',
+           '"Always" is the weak point: one country in which most people did not gain is enough to disprove it',
            'An overall assessment of whether a rise in real GDP per head always makes people better off'],
-          'UK real GDP per head was roughly two and a half to three times its 1960 level by 2024 (ONS).')
+          'Checked 24 Dec 2026: ONS, Blue Book 2026; United Nations Development Programme, Human Development Report 2026.')
     T.one(EI, (1690, 'a comparison of indicators that candidates know well; the claim gives a clear side to argue against'), 'AQA 2024 P2 Q14 (shape, easier)', 25,
-          'In a village in Spain where half the men had no work, the new mayor was asked what he would do about inflation. He said that he would think about it when somebody there had money to spend.',
+          'Unemployment in the UK was 4.7% in the three months to October 2026. That is low compared with Spain, where it was 10.3%, but higher than in Japan. Politicians like to point to the number of people in work. However, real wages and output per hour have grown very slowly in the UK since 2008, and more than a fifth of adults of working age are neither in work nor looking for it.',
           'Evaluate the view that low unemployment is the best sign that an economy is doing well.',
           ['Unemployment: people who want work and cannot find it; it is linked to output, incomes and poverty',
            'Low unemployment: more output, higher tax revenue, fewer benefits (diagram: closer to the PPF)',
-           'It affects health, crime and families, so it tells us more about people\'s lives than many figures',
+           "It affects health, crime and families, so it tells us more about people's lives than many figures",
            'But it can be low while wages and productivity are low',
            'It leaves out those who have given up looking and those who want more hours',
            'Very low unemployment may lead to inflation',
            'Other indicators: growth of real GDP per head, inflation, current account, inequality, productivity',
            'An economy can do well on one and badly on another',
-           'What counts most depends on the problem of the time: in the village it is work, elsewhere it may be prices',
+           'What counts most depends on the problem of the time: in Spain or Greece after 2010 it was work, in the UK since 2008 it has been productivity, and in 2022 it was inflation',
            'Long-run living standards depend more on productivity',
            'Judgement: an important sign, but only together with growth and inflation does it show how well an economy is doing',
-           'An overall assessment of whether low unemployment is the best sign'])
+           'Examples: Japan has had unemployment below 3% for many years together with very slow growth; the UK had low unemployment in 2022 while inflation reached 11.1%; Spain has grown faster than Germany recently in spite of higher unemployment',
+           'An overall assessment of whether low unemployment is the best sign'],
+          'Checked 24 Dec 2026: ONS (UK) and Eurostat (Spain).')
 
     # ------------------------------- 25 marks, A*
     T.one(NI, (1930, 'criteria for a measure of success: 2023 P2 Q14 and 2024 P2 Q4 had living standards equated with income and narrow definitions'), 'AQA 2024 P2 Q10 (shape)', 25,
-          'When a forest is cut down, GDP goes up. When a father stays at home to look after his children, it goes down. In 2019 New Zealand published a budget that began with well-being, and put GDP further back.',
+          'In 2019 New Zealand published the first budget in the world that was built around well-being, with aims such as better mental health and less child poverty. A new government later moved the focus back to growth and public debt. GDP leaves out unpaid work, pollution and how income is shared. However, tax revenue and jobs depend on it, and it can be measured every three months.',
           'Assess the view that governments should stop using real GDP as their main measure of economic success.',
           ['What GDP was made for: to measure market output and to manage demand; it does this fairly well',
            'What it leaves out: unpaid work, leisure, inequality, loss of natural capital, health',
@@ -172,10 +182,11 @@ def register(B):
            'Changes to GDP: real income per head, income of the median household, output less the loss of capital and nature',
            'It depends on the use: for interest rates GDP, for the aims of society a wider set',
            'Judgement: GDP should remain a tool but not the goal: a few fixed measures next to it, chosen in advance',
+           "Examples: New Zealand's Wellbeing Budget (2019); Bhutan's Gross National Happiness; the ONS publishes measures of well-being beside GDP; Ireland uses its own measure (GNI*), because foreign companies make its GDP look much too high",
            'An overall assessment of whether governments should stop using real GDP as their main measure'],
-          'New Zealand\'s first Wellbeing Budget was presented on 30 May 2019.')
+          "New Zealand's first Wellbeing Budget was published in May 2019; a new government took office in November 2023.")
     T.one(EI, (1910, 'data that are later revised as a basis for policy: 2022 P2 Q8 weak answers wrote on methods and not on the question; the output gap was among the worst answered topics (2022 P2 Q11)'), 'AQA 2025 P2 Q12 (shape)', 25,
-          'In September 2023 the Office for National Statistics changed its mind about 2021. The economy had not been smaller than before the pandemic, as everybody had believed for two years, but larger. The decisions that had been made in those two years could not be revised.',
+          'In September 2023 the Office for National Statistics changed its estimate for the end of 2021: the UK economy had not been 1.2% smaller than before the pandemic but 0.6% larger. Its Labour Force Survey lost its status as accredited statistics after too few people answered it. Some say that policy is being made in the dark. Others argue that uncertain data are better than none.',
           'Assess the view that economic data are too unreliable to be a sound basis for economic policy.',
           ['Main data: real GDP, CPI, unemployment, productivity, balance of payments, each with its own source of error',
            'First estimates of GDP use part of the information and are revised, sometimes by more than the growth they report',
@@ -189,5 +200,6 @@ def register(B):
            'Ways to deal with it: small steps, publishing ranges, waiting for more than one figure; but waiting has a cost, since policy works with a lag',
            'Rules that need less exact data, e.g. an inflation target, are safer than fine-tuning of output',
            'Judgement: data are uncertain but usable if policy takes account of the uncertainty; the claim is strongest for the output gap and weakest for inflation',
+           'Examples: the revision of UK GDP in September 2023; Greece reported a deficit in 2009 that was later found to be more than twice as large; the Bank of England uses its own surveys and company visits to check official figures',
            'An overall assessment of whether economic data are too unreliable for policy'],
-          'On 1 September 2023 the ONS revised the level of UK GDP in the fourth quarter of 2021 from 1.2% below its pre-pandemic level to 0.6% above it.')
+          'Checked 24 Dec 2026: ONS, Labour Force Survey quality update, October 2026, and the ONS revisions of 1 September 2023.')

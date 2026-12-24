@@ -8,67 +8,70 @@ def register(B):
     T = Topic(B, 'Aggregate demand and supply', 'xad')
 
     # ------------------------------- 9 marks, B
-    T.nine(AD, (1650, 'one component of AD and one shift; the chain has two links, like the accessible macro nines (Nov 2020 P2 Q3)'), 'AQA Nov 2020 P2 Q03 (shape)', 'A little more in the envelope',
-           '''From April the people of Norrland have paid less income tax. For a family on an average wage it comes to 80 krona a week.
-           Mrs Lund, who sells beds in Tromsund, had kept the same sofa in her window for two years. It was sold on the third of May. By June she had asked her supplier for thirty more, and he had asked his men to work on Saturdays. The finance minister, who had not bought a sofa, said that the plan was working. Nothing else in the budget had been changed.''',
-           'he had asked his men to work on Saturdays', 'With the help of a diagram, explain how a cut in income tax is likely to affect real output and the price level.',
+    T.nine(AD, (1650, 'one component of AD and one shift; the chain has two links, like the accessible macro nines (Nov 2020 P2 Q3)'), 'AQA Nov 2020 P2 Q03 (shape)', 'A tax cut in India',
+           """In its budget of February 2025 the Indian government raised the income at which people begin to pay income tax to 1.2 million rupees a year for most earners. The change was expected to cost the government about 1 trillion rupees in tax revenue. The finance minister said that it would leave more money in the hands of the middle class. Consumption makes up around 60% of India's GDP, and spending in cities had been weak. Makers of cars, clothes and household goods welcomed the news and planned to raise output. Some economists warned that food prices could start to rise faster again.""",
+           'it would leave more money in the hands of the middle class', 'With the help of a diagram, explain how a cut in income tax is likely to affect real output and the price level.',
            'AD shifts right from AD1 to AD2 along an upward-sloping SRAS; real output rises from Y1 to Y2 and the price level from P1 to P2',
-           ['Disposable income: income after tax; it rises by [[80 krona a week]] for an average family',
-            'Part of it is spent, so consumption rises ([[It was sold on the third of May]])',
-            'Consumption is the largest part of AD = C + I + G + (X − M), so AD shifts right',
-            'Firms meet the demand by producing more ([[asked her supplier for thirty more]]): a movement along SRAS',
-            'Output and employment rise; costs such as overtime rise too, so the price level goes up',
+           ['Disposable income: income after tax; it rises by the tax that people no longer pay ([[about 1 trillion rupees]] in total)',
+            'Part of it is spent, so consumption rises',
+            'Consumption is the largest part of AD = C + I + G + (X − M) ([[around 60%]]), so AD shifts right',
+            'Firms meet the demand by producing more ([[planned to raise output]]): a movement along SRAS',
+            'Output and employment rise; costs rise too as resources become scarcer, so the price level goes up ([[prices could start to rise faster]])',
             'New equilibrium at P2 and Y2',
-            'The effect is smaller if families save the money or buy imports, larger with the multiplier',
-            'Good answers label the axes price level and real national output, not price and quantity'], own=True)
-    T.nine(SR, (1670, 'one shift of SRAS to the right from a stated fall in costs, the mirror of the best known supply shock'), 'AQA 2023 P2 Q11 (9-mark shape)', 'Cheaper oil for Halden',
-           '''Halden has no oil of its own. Last winter the world price fell from $110 a barrel to $60 and stayed there.
-           Lorry firms cut their charges in February. The bakery at Orre, which heats its ovens with oil, took back the price rise of the year before and hired two people for a night shift. The statistics office reports that prices in general have hardly moved for six months and that output has grown by 2%. It says that wages, taxes and interest rates have not changed.''',
-           'the world price fell from $110 a barrel to $60', "With the help of a diagram, explain how a fall in the price of oil is likely to affect an economy's price level and real output.",
+            'The effect is smaller if families save the money or buy imports, larger with the multiplier and if there is spare capacity',
+            'Good answers label the axes price level and real national output, not price and quantity'],
+           real='Checked 24 Dec 2026: Government of India, Budget press release, 1 February 2025: no income tax up to 12 lakh (1.2 million) rupees under the new system, at a cost of about 1 lakh crore (1 trillion) rupees. The share of consumption is rounded.',
+           facts='the Government of India, 2025', own=True)
+    T.nine(SR, (1670, 'one shift of SRAS to the right from a stated fall in costs, the mirror of the best known supply shock'), 'AQA 2023 P2 Q11 (9-mark shape)', 'When oil became cheap',
+           """Japan has almost no oil of its own and imports nearly all that it uses. Between the summer of 2014 and January 2016 the world price of oil fell from more than $110 to about $30 a barrel, as American producers increased their output and world demand slowed. Costs fell for Japanese airlines, factories and power stations. Petrol and electricity became cheaper. Consumer price inflation, which the central bank was trying to raise to 2%, fell back towards zero. Some economists said that cheap oil was like a tax cut for a country such as Japan. Others worried that prices would start to fall in general.""",
+           'the world price of oil fell from more than $110 to about $30 a barrel', "With the help of a diagram, explain how a fall in the price of oil is likely to affect an economy's price level and real output.",
            'SRAS shifts right from SRAS1 to SRAS2 along an unchanged AD curve; the price level falls from P1 to P2 and real output rises from Y1 to Y2',
            ['Oil is an input for almost every firm: transport, heating, materials',
-            'Lower costs of production at every price level, so SRAS shifts right',
-            'Firms cut prices or raise them less ([[Lorry firms cut their charges]])',
-            'With a lower price level the quantity of real output demanded rises: a movement along AD',
-            'Output and employment rise ([[hired two people for a night shift]]; [[output has grown by 2%]])',
-            'In practice prices rise more slowly instead of falling ([[prices in general have hardly moved]])',
-            'For a country without oil a lower import bill leaves households more to spend, which adds to AD as well',
-            'Good answers explain why costs move SRAS and not LRAS or AD'], own=True)
+            'Lower costs of production at every price level ([[Costs fell for Japanese airlines, factories and power stations]]), so SRAS shifts right',
+            'Firms cut prices or raise them less',
+            'With a lower price level the quantity of real output demanded rises: a movement along AD, so output and employment rise',
+            'In practice inflation falls instead of the price level ([[fell back towards zero]])',
+            'For a country without oil a lower import bill leaves households and firms more to spend, which adds to AD as well ([[like a tax cut]])',
+            'If people begin to expect falling prices they may delay spending, which works the other way',
+            'Good answers explain why costs move SRAS and not LRAS or AD'],
+           real='Brent crude stood above $110 a barrel in June 2014 and fell below $30 in January 2016. Japanese inflation, without the effect of the 2014 rise in consumption tax, fell close to zero in 2015.',
+           facts='world oil prices, 2014 to 2016', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(CF, (1950, 'the circular flow followed for several rounds: 2024 P2 Q13 many could not say how the multiplier starts or how the shift happens'), 'AQA 2024 P2 Q13 (9-mark shape)', 'Everybody puts a little by',
-           '''In the autumn the newspapers of Vesland were full of bad news from abroad, and every family decided to put a tenth more in the bank. It was sensible. The government praised them.
-           By spring four restaurants in the capital had closed, a factory for kitchens was working three days a week, and the banks, who had expected to see a great deal of money, counted what they had. It was a little less than the year before. The governor of the central bank read the figure twice. No one had broken their promise, his staff told him.''',
-           'It was a little less than the year before', 'With the help of a diagram, explain why a decision by all households to save more may not increase the total amount saved in an economy.',
+    T.nine(CF, (1950, 'the circular flow followed for several rounds: 2024 P2 Q13 many could not say how the multiplier starts or how the shift happens'), 'AQA 2024 P2 Q13 (9-mark shape)', "China's careful savers",
+           """Chinese households save a much larger share of their income than those in other large economies. Economists at the International Monetary Fund point to weak public pensions and health care, which lead families to save for hard times. Since 2021 there has been another reason to be careful. House prices have fallen by about a fifth, and in the first five months of 2026 investment in property was 16% lower than a year earlier. Families who feel poorer spend less. Shops and builders then cut jobs or wages. The government wants people to spend more, because it fears that if everyone tries to save, incomes will fall and there will be less to save from.""",
+           'if everyone tries to save, incomes will fall and there will be less to save from', 'With the help of a diagram, explain why a decision by all households to save more may not increase the total amount saved in an economy.',
            'AD shifts left from AD1 to AD2 along SRAS (or a circular flow with a larger withdrawal); real national income falls from Y1 to Y2 by more than the first fall in consumption',
            ['Saving is a withdrawal from the circular flow of income',
             'When all save a larger share, consumption falls: AD shifts left (diagram)',
-            'Firms sell less, cut output, hours and jobs ([[working three days a week]]): incomes fall',
+            'Firms sell less, cut output, hours and jobs ([[cut jobs or wages]]): incomes fall',
             'Lower incomes lead to a further fall in spending: the multiplier works downwards',
             'Total saving = the share saved × income: the share rises but income falls',
-            'If investment does not rise, saving has to end up equal to it (in a simple economy), so income falls until that is so',
-            'If firms react to weak sales by investing less, total saving can even fall ([[a little less than the year before]])',
-            'What is sensible for one family is not so for all at once: a fallacy of composition',
-            'In the long run, or if lower interest rates raise investment, more saving can support growth',
-            'Good answers separate the wish to save from the amount that is saved'], own=True)
-    T.nine(EQ, (1920, 'AD and SRAS moved by one cause: 2024 P2 Q3 and 2025 P2 Q3 only the better answers did both, and here the sum is uncertain'), 'AQA 2022 P2 Q07 (harder)', 'The strong krona',
-           '''In one year the krona rose by 20% against all other currencies. Lars Holm makes skis and sells nine pairs in every ten abroad. He has told forty people not to come back after the summer.
-           His sister builds boats for people in her own town. The engines come from Japan and the timber from Canada, and she has never paid so little for them. She has cut her prices and needs two more carpenters. At Christmas they agreed not to talk about the krona. Each of them thought that the other could not have understood it.''',
-           'In one year the krona rose by 20% against all other currencies', 'With the help of a diagram, explain why a rise in the exchange rate will lower the price level but may either raise or lower real output.',
+            'If investment does not rise, saving has to end up equal to it (in a simple economy), so income falls until that is so. Here investment in property is falling as well ([[16% lower than a year earlier]])',
+            'What is sensible for one family is not so for all at once: a fallacy of composition, the paradox of thrift',
+            'In the long run, or if lower interest rates raise investment or exports, more saving can support growth',
+            'Good answers separate the wish to save from the amount that is saved'],
+           real='Checked 24 Dec 2026: saving and its causes: IMF working paper 2025/259. Nominal house price index down about 22% from 2021 to early 2026 (Bank for International Settlements) and property investment down 16.2% in January to May 2026 (National Bureau of Statistics), both reported by Asia Times.',
+           facts='the IMF and the Bank for International Settlements', own=True)
+    T.nine(EQ, (1920, 'AD and SRAS moved by one cause: 2024 P2 Q3 and 2025 P2 Q3 only the better answers did both, and here the sum is uncertain'), 'AQA 2022 P2 Q07 (harder)', 'The Swiss franc shock',
+           """On 15 January 2015 the Swiss National Bank stopped holding down the value of the franc. The currency jumped within minutes, and a year later it was still about 10% stronger against the euro. Swiss goods became dearer abroad. Exports of goods fell by about 3% in 2015, and watchmakers and hotels complained of lost business. But Swiss firms import many of their materials and parts, and these became cheaper. So did foreign goods in the shops. Consumer prices fell by 1.1% in 2015. Many had expected a recession. The economy continued to grow, although more slowly than the year before.""",
+           'The currency jumped within minutes', 'With the help of a diagram, explain why a rise in the exchange rate will lower the price level but may either raise or lower real output.',
            'AD shifts left and SRAS shifts right; the price level falls for certain, and real output depends on which shift is larger',
            ['A stronger currency makes exports dearer for foreigners and imports cheaper at home',
-            'Net exports (X − M) fall, so AD shifts left ([[sells nine pairs in every ten abroad]]; [[forty people not to come back]])',
-            'Imported materials and parts cost less, so SRAS shifts right ([[she has never paid so little for them]])',
-            'Both shifts push the price level down: this result is certain',
+            'Net exports (X − M) fall, so AD shifts left ([[Exports of goods fell by about 3%]])',
+            'Imported materials and parts cost less, so SRAS shifts right ([[these became cheaper]])',
+            'Both shifts push the price level down: this result is certain ([[Consumer prices fell by 1.1%]])',
             'They push real output in opposite directions: lower through AD, higher through SRAS (diagram with both)',
-            'Which is larger depends on the share of exports in output, on the price elasticities, and on how much firms rely on imported inputs',
+            'Which is larger depends on the share of exports in output, on the price elasticities, and on how much firms rely on imported inputs. In Switzerland output still grew, but [[more slowly than the year before]]',
             'Time matters: export orders react with a delay, costs of materials sooner',
-            'So Lars and his sister may both be right about their own firms',
-            'Good answers show both shifts and say what is certain and what is not'], own=True)
+            'Demand for some exports, such as medicines, is price inelastic, so AD falls less',
+            'Good answers show both shifts and say what is certain and what is not'],
+           real='Checked 24 Dec 2026: exports down 3% in the first eleven months of 2015, inflation of −1.1%, growth of about 1% and a franc about 10% stronger against the euro (CNBC, 15 January 2016).',
+           facts='CNBC and the Swiss National Bank, 2016', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(AD, (1640, 'a list of influences on the best known component of AD; causes of growth, another list, was the most popular 15 of 2023 P2 (Q13)'), 'AQA 2023 P2 Q13 (shape)', 15,
-          'Consumption makes up about three fifths of all spending in the United Kingdom. It goes up in most years. In 2020 it fell by more than a tenth, although most people\'s incomes did not.',
+          'Spending by households grew by only 1.0% in real terms in the UK in 2025. Households saved 9.6% of their disposable income, more than in most years before the pandemic. Some economists say that high interest rates and worries about jobs have made people careful. Others point out that spending always follows income in the end.',
           'Explain the main factors that affect the level of consumption in an economy.',
           ['Consumption: spending by households on goods and services; the largest component of AD',
            'Disposable income: income after taxes and benefits; most important in the long run',
@@ -80,9 +83,9 @@ def register(B):
            'Special events: in 2020 shops were closed, so households could not spend',
            'A rise in consumption shifts AD right (diagram)',
            'Good answers develop two or three factors with a chain to consumption and AD'],
-          'UK household consumption fell by about 13% in 2020 (ONS).')
+          'Checked 24 Dec 2026: ONS, Blue Book 2026.')
     T.one(CF, (1690, 'describes the model step by step; needs exact terms but no judgement about size'), 'AQA 2024 P2 Q13 (easier)', 15,
-          'The wages that a baker pays on Friday come back to her over the counter on Saturday. Not all of them, however. Some go to the bank, some to the government, and some to a man in Italy who makes shoes.',
+          'The UK government is expected to spend about £133 billion more than it receives in 2026 to 2027, and in 2025 the country bought more from abroad than it sold. At the same time households saved almost a tenth of their income. Some argue that high saving holds the economy back. However, what is saved by one group may be borrowed and spent by another.',
           'Explain how injections and withdrawals affect the circular flow of income.',
           ['Circular flow: households supply labour and other factors to firms and get incomes; they spend them on output (diagram)',
            'Income = output = expenditure',
@@ -92,23 +95,25 @@ def register(B):
            'Equilibrium: planned injections = planned withdrawals',
            'As income rises, withdrawals rise with it, which brings the flow back to equilibrium',
            'Example: more exports raise income and so jobs, spending and imports',
-           'Good answers name all six and explain the process of change with an example'])
+           'Good answers name all six and explain the process of change with an example'],
+          'Checked 24 Dec 2026: borrowing forecast from the Office for Budget Responsibility, October 2026; saving ratio of 9.6% in 2025 from the ONS.')
 
     # ------------------------------- 15 marks, A*
     T.one(MU, (1940, 'the accelerator, which few knew in 2024 P2 Q13, joined to the multiplier, which some merged with it'), 'AQA 2024 P2 Q13 (harder)', 15,
-          'Sales of bread in Ardal have risen by 10, by 10 and then by 5 thousand loaves in the last three years. In those years the town\'s bakers bought ten new ovens, ten new ovens, and five. The oven factory is closing. The bakers cannot understand it, as they have never sold so much bread.',
+          'Business investment in the UK is much less stable than consumption. In the summer of 2026 it was 5.5% higher than a year before, mainly because of new buildings. In the recession of 2009 it fell by more than 10%, while consumption fell by far less. Some economists argue that swings in investment cause booms and recessions, while others say that firms simply react to changes in demand.',
           'Explain how the multiplier and the accelerator can together make changes in national income larger.',
           ['Accelerator: net investment depends on the change in output and not on its level',
-           'In the example sales still rise, but by less, so investment falls by half',
+           'Example: a firm needs £2 of machines for each £1 of output. If output grows by £10m and then by only £5m, net investment falls from £20m to £10m although output is still rising',
            'Reason: a fixed amount of capital is needed for each unit of output; new machines are only needed when output grows',
            'Multiplier: a change in an injection such as investment changes national income by a multiple, through rounds of spending; 1 ÷ (1 − MPC), or 1 over the marginal propensity to withdraw',
            'Upwards: a rise in income raises investment, which raises income through the multiplier, and so on (AD shifts further right)',
            'It ends when growth slows, e.g. at full capacity: then investment falls, and the multiplier works downwards',
            'So a slower rise in demand can be enough to start a recession: the cycle',
            'Limits: spare capacity, stocks, imports, expectations; firms wait until they are sure; machines cannot be sold as quickly as they are bought',
-           'Good answers use a number or an example to show that investment depends on the change in output'])
+           'Good answers use a number or an example to show that investment depends on the change in output'],
+          'Checked 24 Dec 2026: business investment in July to September 2026 from the ONS (revised figures, 22 December 2026). In 2020 consumption fell sharply as well, because shops were closed.')
     T.one(EQ, (1910, 'the way back from an output gap: 2022 P2 Q11 was one of the worst answered 15s, with positive and negative gaps mixed up'), 'AQA 2022 P2 Q11 (shape)', 15,
-          'A country has just come out of a slump. A tenth of its workers have no job. An economist on the radio says that nothing needs to be done, as wages and prices will bring the country back to full employment. She does not say when.',
+          'Unemployment in Greece reached 27% in 2013, after a deep recession. Wages were cut and prices fell, and exports and tourism slowly recovered. By October 2026 unemployment was 7.7%, but it had taken more than twelve years. Some economists say that this shows that economies recover by themselves. Others argue that waiting did lasting damage.',
           'Explain how an economy with a negative output gap might return to its normal level of output without help from the government, and why this may take a long time.',
           ['Negative output gap: actual output below potential, AD and SRAS cross to the left of LRAS (diagram)',
            'High unemployment holds wages down; lower wages mean lower costs',
@@ -120,11 +125,12 @@ def register(B):
            'Firms with low confidence do not invest even at low interest rates',
            'The Keynesian AS curve is horizontal at low output, so there is no way back by falling prices',
            'Long unemployment destroys skills, so that LRAS itself may shift left to meet the lower output',
-           'Good answers follow the process on one diagram and then say which step may fail'])
+           'Good answers follow the process on one diagram and then say which step may fail'],
+          'Checked 24 Dec 2026: unemployment of 7.7% in October 2026 from Eurostat. The peak in 2013 was between 27% and 28%.')
 
     # ------------------------------- 25 marks, B
     T.one(AD, (1670, 'a familiar claim on one component with clear points on both sides; Nov 2020 P2 Q12, the best answered macro 25, was of this kind'), 'AQA Nov 2020 P2 Q12 (shape)', 25,
-          'Before Christmas the television shows pictures of crowded shops, and a reporter says that this is good for the economy. In January the same reporter interviews people about their debts.',
+          "Household spending makes up about three fifths of the UK's GDP. When it rises, shops and factories take on staff. In November 2026, however, inflation was 3.6%, and the Bank of England had raised its interest rate to 4% to slow spending down. Some say that the economy needs more spending. Others argue that spending which is paid for by borrowing, or which goes on imports, does little good.",
           'Evaluate the view that a rise in consumer spending is always good for an economy.',
           ['Consumption is the largest part of AD: more of it shifts AD right, with higher real output and more jobs (diagram)',
            'The multiplier: shop workers spend their wages as well',
@@ -137,10 +143,13 @@ def register(B):
            'Environmental costs; well-being may not rise',
            'It depends on where the economy is in the cycle and on how the spending is paid for',
            'Judgement: helpful when there is spare capacity and incomes rise with it, harmful when it comes from debt at full capacity, so not always good',
-           'An overall assessment of whether a rise in consumer spending is always good'])
+           'Examples: when shops reopened in 2021, UK spending jumped and inflation reached 11.1% in October 2022, partly because supply could not keep up; rising household debt in Britain and the USA before 2008 was followed by a deep recession; weak spending in China since 2021 has held back growth',
+           '"Always" is the weak point: the same rise in spending is helpful in a recession and harmful in a boom',
+           'An overall assessment of whether a rise in consumer spending is always good'],
+          'Checked 24 Dec 2026: inflation from the ONS and Bank Rate from the Bank of England.')
     T.one(LR, (1690, 'links the standard list of causes of LRAS to one policy area that all candidates know'), 'AQA 2023 P2 Q13 (25-mark shape)', 25,
-          'Two countries had the same income per head in 1980. One of them spent its money on schools and colleges. The other cut taxes. Today one is much richer than the other, and both of their former prime ministers say that this proves them right.',
-          'Evaluate the view that better education and training is the most important way to increase an economy\'s long-run aggregate supply.',
+          'In 1960 South Korea was one of the poorest countries in the world. It spent heavily on schools and universities, and today it has one of the best educated young populations and an income per head close to that of the UK. However, it also invested a very large share of its GDP in factories, ports and research. UK productivity has grown by only about 0.5% a year since 2008, and economists disagree about what would help most.',
+          "Evaluate the view that better education and training is the most important way to increase an economy's long-run aggregate supply.",
           ['LRAS: the output an economy can produce when all factors are fully used; depends on quantity and quality of factors',
            'Education raises human capital and so productivity: LRAS shifts right (diagram)',
            'More people can work, and those who lose a job can find another: less structural unemployment',
@@ -152,11 +161,14 @@ def register(B):
            'What matters most depends on what the country lacks: a poor country may need basic schools, a rich one investment',
            'AD has to grow as well, or the new capacity is not used',
            'Judgement: education is probably the strongest long-run cause but works only together with investment',
-           'An overall assessment of whether education and training is the most important way'])
+           "Examples: South Korea combined education with very high investment; Germany's apprenticeships give skills that firms ask for; the UK's apprenticeship levy, paid by large employers since 2017, was followed by fewer apprentices starting at the lowest level",
+           'Government failure: ministers may choose the wrong skills, and money may pay for training that firms would have done anyway',
+           'An overall assessment of whether education and training is the most important way'],
+          'Checked 24 Dec 2026: UK productivity growth of 0.5% a year in the decade after 2008, compared with 2.2% in the decade before: Resolution Foundation, Trend setters, October 2025.')
 
     # ------------------------------- 25 marks, A*
     T.one(LR, (1950, 'demand with effects on supply: 2023 P2 Q11 reports SRAS confused with productive capacity; here the claim no effect needs both kept apart over time'), 'AQA 2024 P2 Q10 (shape)', 25,
-          'In the textbook a recession is like a swimmer who goes under and comes up again in the same place. In 2008 output in the United Kingdom fell by about 6%. Ten years later it was still far below the line that it had followed for half a century before.',
+          'UK real GDP fell by about 6% in the recession of 2008 and 2009. Output per hour had grown by 2.2% a year in the ten years before, but it grew by only 0.5% a year in the ten years after. In the standard model a fall in demand has no lasting effect on output. Some economists, however, argue that long recessions destroy skills and investment for good.',
           'Assess the view that changes in aggregate demand have no effect on the level of output in the long run.',
           ['Standard view: with vertical LRAS a rise in AD changes only the price level in the long run (diagram), since wages and expectations adjust',
            'Output in the long run depends on technology, capital and labour',
@@ -170,10 +182,11 @@ def register(B):
            'Limit: demand can help supply only while there is slack; beyond it comes inflation',
            'So the size and length of the change matter: short ups and downs leave few traces, deep slumps do',
            'Judgement: the view is a useful rule for small changes near full capacity, but not for long slumps, which has consequences for policy',
+           'Examples: UK output stayed below its pre-2008 trend; Greece lost a quarter of its GDP after 2008 and many young workers emigrated; after the short slump of 2020 the USA, with large support for demand, returned to its earlier trend within about two years',
            'An overall assessment of whether AD has no effect on output in the long run'],
-          'UK real GDP fell by about 6% from peak to trough in 2008 to 2009 (ONS).')
+          'Checked 24 Dec 2026: productivity figures from the Resolution Foundation, Trend setters, October 2025.')
     T.one(CF, (1910, 'saving as a leakage and as a source of investment: Nov 2020 P2 Q12, the best 25 of its paper, was still weak on how aims can go together'), 'AQA 2024 P2 Q10 (shape)', 25,
-          'Households in Germany have saved more than a tenth of their income for as long as anyone can remember. Households in the United Kingdom have often saved half as much. Each country has at times been told to be more like the other.',
+          'Households in the euro area saved 14.4% of their disposable income at the end of 2025. In the UK the figure for the whole year was 9.6%, and in 2020, during the pandemic, it was 16.5%. Some economists say that high saving weakens demand and slows growth. Others argue that countries that save more can invest more without borrowing from abroad.',
           'Assess the view that a high level of saving by households is bad for an economy.',
           ['Short run: saving is a withdrawal; a rise shifts AD left, with lower output and employment (diagram)',
            'The multiplier is smaller when the marginal propensity to save is higher',
@@ -187,4 +200,6 @@ def register(B):
            'Policy: lower interest rates or a larger budget deficit can offset higher saving',
            'It depends on the output gap, on what the saving pays for and on how open the economy is',
            'Judgement: harmful in a slump, helpful in the long run where it leads to productive investment; the change and its timing matter more than the level',
-           'An overall assessment of whether high saving is bad for an economy'])
+           'Examples: high saving in Germany went with large trade surpluses and weak growth at home; high saving in China paid for very fast investment, and later for too many empty flats; low saving in the UK and the USA before 2008 went with rising household debt',
+           'An overall assessment of whether high saving is bad for an economy'],
+          'Checked 24 Dec 2026: Eurostat, April 2026 (fourth quarter of 2025), and the ONS, Blue Book 2026.')

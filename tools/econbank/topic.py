@@ -12,7 +12,10 @@ from t_el_data import safe
 
 note = lib.note
 ILL = 'Source: Areté illustrative data'
-def xs(text): return lib.ILLUS_X + (', 2026' if re.search(r'\b202[67]\b', text) else ', 2025')   # an extract is never older than what it reports
+def xs(text, facts=''):
+    """facts: who published the figures, when an extract reports a real market or country (they are then checked, and dated in real)"""
+    if facts: return 'Source: Areté extract, using figures from ' + facts
+    return lib.ILLUS_X + (', 2026' if re.search(r'\b202[67]\b', text) else ', 2025')   # an extract is never older than what it reports
 READ = 'Values read from a figure, where it does not label them, may be approximate: credit any reasonable reading'
 E_PAIR = ('Leith writes the answer by hand; Claude or Codex marks it. 01 is point-marked (2 for the right answer to the accuracy asked; 1 for a slip). '
           '02 gets one exact mark from the level descriptors (no ticking rows). The 0-mark rows are AQA-style indicative content. ')
@@ -104,12 +107,12 @@ class Topic:
         self.B.exam(self.name, sub, q, parts=[('01', q1, s1), ('02', q2, lib.L4() + [note(x) for x in s2] + ([note(READ)] if fig else []))],
                     source=src, rating=self._rate(q, rate), explanation=E_PAIR + real, tpl=self.p + '_data', detail='Section A · Extract A (01 and 02)', diagram=fig)
 
-    def nine(self, sub, rate, src, title, text, quote, cmd, diagram, points, real='', own=False):
+    def nine(self, sub, rate, src, title, text, quote, cmd, diagram, points, real='', own=False, facts=''):
         """own: a family of its own, so that sitting one does not push the others to the back of the queue"""
         ls = _wrap(' '.join(text.split()), 84)
         assert 4 <= len(ls) <= 14, (title, len(ls))
         at = lambda t: cite(t, lambda p: lib.lines_of(ls, p))
-        q = title + '\n\nStudy Extract B and then answer the question which follows.\n\nExtract B\n\n' + lib.numbered(ls) + '\n\n' + xs(text)
+        q = title + '\n\nStudy Extract B and then answer the question which follows.\n\nExtract B\n\n' + lib.numbered(ls) + '\n\n' + xs(text, facts)
         assert 'diagram' in cmd
         stem = "Extract B (%s) states that '%s'.\n\n%s" % (lib.lines_of(ls, quote), quote, cmd)
         self.B.exam(self.name, sub, q, parts=[('03', stem, lib.L9() + [note('Suggested diagram: ' + at(diagram))] + [note(at(p)) for p in points])],
@@ -132,7 +135,7 @@ class Topic:
         self.B.exam(self.name, sub, stim, parts=[(labels[0], q15, lib.L15() + [note(x) for x in p15]), (labels[1], q25, lib.L25(data=False) + [note(x) for x in p25])],
                     source=src, rating=self._rate(stim, rate), explanation=lib.ESS_EXPL + real, tpl=self.p + '_essay', detail='Section B · essay pair')
 
-    def context(self, sub, rate, src, title, figs, b, c, q1, s1, q2, s2, q3, s3, q4, s4, real):
+    def context(self, sub, rate, src, title, figs, b, c, q1, s1, q2, s2, q3, s3, q4, s4, real, facts=''):
         """figs: the two figures of Extract A. b, c: (heading, [paragraphs]). q3, q4: (extract letter, quotation, question)."""
         ls = {}
         for x, paras in (('B', b[1]), ('C', c[1])):
@@ -144,7 +147,7 @@ class Topic:
         body = 'Context 1: ' + title
         assert 'diagram' in q3[2]
         ea = svg_extract(figs)
-        src_line = xs(' '.join(b[1] + c[1]) + ea['alt'])
+        src_line = xs(' '.join(b[1] + c[1]) + ea['alt'], facts)
         full = lambda head, x: ('Extract %s: %s' % (x, head), ls[x], src_line)
         before = len(self.B.items)
         _ctx.context(self.B, self.name, sub, title=title, extract_a=ea, extracts=[full(b[0], 'B'), full(c[0], 'C')],
