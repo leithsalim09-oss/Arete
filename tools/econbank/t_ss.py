@@ -182,7 +182,7 @@ def register(B):
     T.pair(FM, (1910, '01 a difference between two percentage changes measured off the base year, in percentage points: 2025 P2 Q5 with a non-base start; 02 asks for one side of a mixed record'), 'AQA 2025 P2 Q05–Q06 (shape)', 'On the right track?',
            [table('Table 1: Rail passenger journeys in Great Britain (millions)', ['Year', '1988/89', '1994/95', '2001/02', '2010/11', '2019/20'], [['Journeys', '822', '735', '964', '1 351', '1 739']], source='Source: Office of Rail and Road. Private companies began to run passenger trains in 1996 and ran all of them by 1997')], f,
            'Using the data in Extract A (Figure 1), calculate the difference between the percentage growth of rail journeys and of real GDP from 1994 to 2019. Give your answer to one decimal place.',
-           calc2('65.8 percentage points', 'journeys: 215 ÷ 91 = +136.26%; GDP: 179 ÷ 105 = +70.48%; difference = 65.79 percentage points', 'one of the two growth rates right; OR the difference in index points, which scores 0'),
+           calc2('65.8 percentage points', 'journeys: 215 ÷ 91 = +136.26%; GDP: 179 ÷ 105 = +70.48%; difference = 65.79 percentage points', 'one of the two growth rates right; the difference in index points scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that privatisation may have improved the performance of the railway.',
            ['Privatisation gives owners a profit motive to win customers and cut costs, because they keep the gains',
             'Table 1: before privatisation the number of journeys was falling, from 822 million in 1988/89 to 735 million in 1994/95',
