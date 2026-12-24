@@ -7,66 +7,70 @@ def register(B):
     T = Topic(B, 'Fiscal policy', 'xfi')
 
     # ------------------------------- 9 marks, B
-    T.nine(EF, (1650, 'one policy change and one shift of AD to the left, with the chain laid out in the extract'), 'AQA Nov 2020 P2 Q03 (shape)', 'The bridge that was not built',
-           '''In the budget of 2024 the government of Olmark cut its spending by a tenth. The new bridge at Tann was to have employed nine hundred people. The drawings were put in a cupboard.
-           Teachers got no pay rise. Rosa Quint, whose café is beside the place where the bridge would have been, had ordered two hundred chairs. She sent them back. The factory that makes the chairs has asked its staff to stay at home on Fridays. The budget of Olmark is now almost in balance.''',
-           'The factory that makes the chairs has asked its staff to stay at home on Fridays', "With the help of a diagram, explain how a cut in government spending is likely to affect a country's real output and employment.",
+    T.nine(EF, (1650, 'one policy change and one shift of AD to the left, with the chain laid out in the extract'), 'AQA Nov 2020 P2 Q03 (shape)', 'Argentina stops building',
+           """When Javier Milei became president of Argentina in December 2023 he promised to end the budget deficit at once. State spending was cut by 27% in 2024. Of about 2,400 public building projects, only 300 were still being paid for by February. At least 50,000 builders had lost their jobs by then, and one road company sent home 600 of its 1,000 workers. Shops and cafés near the empty sites lost customers. Real GDP fell by 1.8% in 2024, although it began to grow again before the end of the year. The deficit was gone, and inflation had come down.""",
+           'one road company sent home 600 of its 1,000 workers', "With the help of a diagram, explain how a cut in government spending is likely to affect a country's real output and employment.",
            'AD shifts left from AD1 to AD2 along SRAS; real output falls from Y1 to Y2 and the price level from P1 to P2',
            ['Government spending (G) is a part of AD = C + I + G + (X − M)',
-            'Less spending on projects and pay lowers AD at once: it shifts left ([[nine hundred people]])',
-            'Those who lose income spend less, and so do their suppliers ([[She sent them back]]): the multiplier works downwards',
-            'Firms cut output and hours ([[stay at home on Fridays]]): real output falls to Y2',
-            'Demand for labour is derived, so employment falls: cyclical unemployment',
+            'Less spending on projects and pay lowers AD at once: it shifts left ([[only 300 were still being paid for]])',
+            'Those who lose income spend less, and so others lose income too ([[Shops and cafés near the empty sites lost customers]]): the multiplier works downwards',
+            'Firms cut output and jobs: real output falls to Y2 ([[Real GDP fell by 1.8%]])',
+            'Demand for labour is derived, so employment falls: cyclical unemployment ([[At least 50,000 builders]])',
             'The price level falls, or rises more slowly',
-            'The effect is smaller if interest rates are cut or exports rise at the same time',
-            'Good answers explain the multiplier with the café and the factory'], own=True)
-    T.nine(PR, (1680, 'a tax that takes a larger share from the poor, shown on a simple Lorenz curve; arithmetic is given in the extract'), 'AQA 2022 P1 Q14 (9-mark shape)', 'The same bread for everybody',
-           '''In Porto Sal there is a tax of 20% on food. Ines cleans offices and earns 10,000 pesos a year. She spends 6,000 of them on food before tax, so she pays 1,200 in tax. The man whose office she cleans earns 100,000. He eats well, spends 15,000 on food and pays 3,000.
-           'He pays more than twice as much as I do,' says Ines, 'and I am told that this is why it is fair.' She has worked out the two percentages on the back of an envelope and keeps it in her bag.''',
-           'She has worked out the two percentages on the back of an envelope', 'With the help of a diagram, explain how a tax on food is likely to affect the distribution of income.',
+            'The effect is smaller if confidence, exports or lending recover at the same time ([[began to grow again]])',
+            'Good answers explain the multiplier with the builders and the cafés'],
+           real='Checked 24 Dec 2026: Buenos Aires Times and Buenos Aires Herald. The cafés near the sites are illustrative.',
+           facts='press reports and INDEC, 2024 and 2025', own=True)
+    T.nine(PR, (1680, 'a tax that takes a larger share from the poor, shown on a simple Lorenz curve; arithmetic is given in the extract'), 'AQA 2022 P1 Q14 (9-mark shape)', 'Tax on food in Denmark',
+           """Shoppers in Denmark pay value added tax of 25% on everything they buy, including food. Few countries in Europe tax food so heavily. Take two families. The first has 200,000 kroner a year and spends 40,000 of them on food before tax, so it pays 10,000 in tax. The second has 1,000,000 kroner, eats better food and spends 80,000 on it, so it pays 20,000. The richer family pays twice as much money, but a much smaller share of what it earns. After several years of rising food prices, the Danish government has agreed to lower the tax from 2028.""",
+           'The richer family pays twice as much money, but a much smaller share of what it earns', 'With the help of a diagram, explain how a tax on food is likely to affect the distribution of income.',
            'Lorenz curve of income after tax moves further away from the line of equality than the one before tax',
            ['Regressive tax: takes a smaller percentage of income as income rises',
-            'Ines pays 1,200 ÷ 10,000 = 12% of her income, her employer 3,000 ÷ 100,000 = 3%',
+            'The first family pays 10,000 ÷ 200,000 = 5% of its income, the second 20,000 ÷ 1,000,000 = 2%',
             'Food is a necessity: the poor spend a larger share of their income on it',
             'So income after tax is more unequal than before: the share of the poorest falls',
             'Lorenz curve: moves away from the line of equality (diagram); the Gini coefficient rises',
-            'The rich pay more in money ([[He pays more than twice as much as I do]]) but less as a share',
+            'The rich pay more in money ([[twice as much money]]) but less as a share',
             'What the revenue is spent on matters too: benefits for the poor may offset the tax',
-            'Good answers use the percentages and explain what the diagram shows'], own=True)
+            'Good answers use the percentages and explain what the diagram shows'],
+           real='Checked 24 Dec 2026: the rate of 25% and the plan for 2028. The two families are examples.',
+           facts='The Local Denmark, January 2026', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(CS, (1950, 'one deficit, two causes: Nov 2020 P2 Q9 had a mean of 6.85, and 2024 P2 Q14 only the strongest saw that cyclical or structural decides the policy'), 'AQA Nov 2020 P2 Q09 (9-mark shape)', 'Two patients with one temperature',
-           '''Astel and Borun are the same size. Last year each government spent 5% of GDP more than it received in taxes.
-           In Astel a quarter of the factories were shut and output was far below what it had been. In Borun every factory was open, and firms were advertising abroad for workers. A journalist wrote that the two finance ministers had been equally careless. An economist replied that he had read two thermometers and had not looked at the patients. In three years' time, she said, one of the two deficits would have gone by itself.''',
-           'one of the two deficits would have gone by itself', 'With the help of a diagram, explain why two countries with the same budget deficit may need different policies.',
-           'budget balance against real GDP: an upward-sloping line for each country; or AD/AS with Astel left of LRAS and Borun at or beyond it; the structural deficit is what is left at normal output',
+    T.nine(CS, (1950, 'one deficit, two causes: Nov 2020 P2 Q9 had a mean of 6.85, and 2024 P2 Q14 only the strongest saw that cyclical or structural decides the policy'), 'AQA Nov 2020 P2 Q09 (9-mark shape)', 'The same deficit, twelve years apart',
+           """The United States government spent far more than it raised in taxes in 2012: its deficit was 6.6% of GDP. In 2024 the figure was almost the same, 6.2%. But the two economies behind the figures were very different. In 2012 about 8% of workers had no job, and many factories and offices were still empty after the financial crisis. Three years later, with more people in work, the deficit had fallen to 2.4%. In 2024 only about 4% were unemployed, and firms complained that they could not find staff. That deficit has hardly fallen since.""",
+           'the two economies behind the figures were very different', 'With the help of a diagram, explain why the same budget deficit may need different policies at different times.',
+           'budget balance against real GDP: an upward-sloping line for each year; or AD/AS with 2012 left of LRAS and 2024 at or beyond it; the structural deficit is what is left at normal output',
            ['Budget deficit: spending above tax revenue in a year',
             'Cyclical part: in a recession tax revenue falls and spending on benefits rises (automatic stabilisers)',
             'Structural part: what is left when output is at its normal level',
-            'Astel: large negative output gap ([[a quarter of the factories were shut]]): much of the deficit is cyclical; when output recovers it disappears',
-            'Borun: at or above capacity ([[advertising abroad for workers]]): the deficit is structural, and may be even larger than 5% at normal output',
-            'Astel: raising taxes now would lower AD and output, and so revenue: the deficit might not fall',
-            'Borun: lower spending or higher taxes would reduce both the deficit and inflationary pressure',
-            'Difficulty: normal output cannot be observed, so the split is an estimate',
-            'Good answers place each country on the diagram and draw the policy from its position'], own=True)
-    T.nine(TG, (1930, 'the Laffer curve with a condition: 2024 P2 Q14 most mentioned disincentives; the better answers told taxes and cases apart'), 'AQA 2024 P2 Q14 (9-mark shape)', 'Less for more',
-           '''In 1974 a surgeon in Hallam paid 83 pence in tax on the last pound that he earned. He operated on four days a week and played golf on the fifth. When the rate was cut to 40, he gave up golf, and he paid more tax in total than before.
-           His daughter is a surgeon too. A politician has now promised to cut the rate from 40 to 30, for the same reason, and has shown her the figures for her father. She already works on five days. She said that she would be glad of the money, but that he should not expect any of it back.''',
-           'he should not expect any of it back', 'With the help of a diagram, explain why a cut in the rate of income tax may raise tax revenue in some cases and reduce it in others.',
+            '2012: large negative output gap ([[many factories and offices were still empty]]): much of the deficit is cyclical; when output recovers it shrinks ([[the deficit had fallen to 2.4%]])',
+            '2024: near or at capacity ([[they could not find staff]]): the deficit is mostly structural ([[has hardly fallen since]])',
+            '2012: raising taxes sharply would lower AD and output, and so revenue: the deficit might not fall by much',
+            '2024: lower spending or higher taxes would reduce both the deficit and inflationary pressure',
+            'Difficulty: normal output cannot be observed, so the split is an estimate; some of the fall after 2012 came from decisions on tax and spending as well',
+            'Good answers place each year on the diagram and draw the policy from its position'],
+           real='Checked 24 Dec 2026: deficits of 6.6% (2012), 2.4% (2015), 6.2% (2024) and 5.8% (2025) of GDP, from FRED series FYFSGDA188S. US unemployment was 8.1% in 2012 and 4.0% in 2024.',
+           facts='the US Office of Management and Budget', own=True)
+    T.nine(TG, (1930, 'the Laffer curve with a condition: 2024 P2 Q14 most mentioned disincentives; the better answers told taxes and cases apart'), 'AQA 2024 P2 Q14 (9-mark shape)', 'Two tax cuts, two results',
+           """In 1978 the highest earners in the UK paid 83 pence in tax on the last pound of their wages. The rate was cut to 60% in 1979 and to 40% in 1988, and many economists believe that the first cut cost the government little or nothing. In 2012 the American state of Kansas tried the same idea. It cut its top rate from 6.45% to 4.9% and stopped taxing many small businesses. The governor said that growth would follow. Growth stayed below that of neighbouring states, and the state ran short of money for schools and health care. In 2017 it put taxes up again.""",
+           'the state ran short of money for schools and health care', 'With the help of a diagram, explain why a cut in the rate of income tax may raise tax revenue in some cases and reduce it in others.',
            'Laffer curve: tax revenue against the tax rate, zero at 0% and at 100%, with a maximum at T*; a cut from a rate above T* raises revenue and a cut from below T* lowers it',
            ['Revenue = rate × the income that is taxed: a cut lowers the first and may raise the second',
             'At 0% and at 100% there is no revenue; in between there is a rate T* at which it is highest (diagram)',
             'Above T*: the worker keeps so little of an extra pound (17p at 83%) that a cut has a strong effect on work and on avoidance',
-            'From 83% to 40% the worker keeps 60p instead of 17p: more than three times as much ([[he gave up golf]])',
-            'From 40% to 30% it is 70p instead of 60p: a sixth more, so incentives change little ([[She already works on five days]])',
-            'So revenue falls by almost the full cut in the rate',
-            'Income effect: a richer worker may even choose to work less',
+            'From 83% to 60% the worker keeps 40p instead of 17p: more than twice as much ([[cost the government little or nothing]])',
+            'In Kansas a worker kept about 95 cents instead of 94 of each dollar after state tax, so incentives hardly changed ([[from 6.45% to 4.9%]])',
+            'So revenue fell by almost the full cut in the rate',
+            'Income effect: a richer worker may even choose to work less; some wages may have been relabelled as business income, which was no longer taxed ([[stopped taxing many small businesses]])',
             'The place of T* depends on how easily people can change hours, move or avoid tax; it is not known exactly',
-            'Good answers place both cuts on the curve and explain why the responses differ'], own=True)
+            'Good answers place both cuts on the curve and explain why the responses differ'],
+           real='Checked 24 Dec 2026: Kansas: Brookings Institution, June 2017. UK top rates on earnings: 83% until 1979, 60% until 1988, then 40%.',
+           facts='HMRC and the Brookings Institution', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(TG, (1650, 'reasons for government spending that can be taken from any part of the course; a list with examples'), 'AQA 2023 P2 Q13 (shape)', 15,
-          'Out of every £10 that is spent in Britain, the government spends more than four. Some of it goes to nurses, some to soldiers, some to people over sixty-six, and some to those who once lent it money.',
+          'Public spending in the UK is about 45% of GDP. The largest items are pensions and benefits, health and education, and about £109 billion a year goes on interest. Some people say that the government does too much. Others ask for more nurses, soldiers and railways.',
           'Explain the main reasons why governments spend money.',
           ['Public goods, e.g. defence and street lighting, which markets do not provide because of free riders',
            'Merit goods, e.g. health and education, which would be under-consumed: positive externalities',
@@ -77,23 +81,24 @@ def register(B):
            'Types: current spending, capital spending, transfer payments',
            'Spending has an opportunity cost and must be paid for by taxes or loans',
            'Good answers develop two or three reasons with an economic argument and an example'],
-          'UK public spending was about 45% of GDP in 2025 to 2026 (OBR).')
+          'UK public spending was about 45% of GDP, and debt interest £109 billion, in 2025–26 (OBR, October 2026).')
     T.one(PR, (1690, 'three terms with an example each and one numerical check: 2022 P1 Q13 shows that lists with clear examples are answered best'), 'AQA 2022 P1 Q13 (shape)', 15,
-          'A duke and a gardener buy the same bottle of wine and pay the same tax on it. On the way home the duke remembers that he also pays income tax.',
+          'Income tax in the UK takes nothing from the first £12,570 that a person earns and 45% of anything above £125,140. Duty on a bottle of wine is the same for everyone who buys it. In Hungary everybody pays income tax at the single rate of 15%. Each of the three systems has been called fair.',
           'Explain, using examples, the difference between progressive, proportional and regressive taxes.',
           ['The difference lies in the average rate of tax: tax paid as a percentage of income',
            'Progressive: the percentage rises with income, e.g. UK income tax with an allowance and higher rates',
            'Example: £2,000 on an income of £20,000 is 10%; £20,000 on £80,000 is 25%',
-           'Proportional: the same percentage at every income, e.g. a flat tax of 20% without an allowance',
-           'Regressive: the percentage falls as income rises, e.g. duty on wine: £3 is a larger share of the gardener\'s income than of the duke\'s',
+           'Proportional: the same percentage at every income, e.g. a flat tax without an allowance, close to the system in Hungary',
+           'Regressive: the percentage falls as income rises, e.g. duty on wine: £3 is a larger share of a low income than of a high one',
            'A tax that takes more money from the rich can still be regressive',
            'Effect: progressive taxes make the distribution of income after tax more equal (Lorenz diagram), regressive ones less equal',
            'Effect on incentives: high marginal rates may reduce the wish to work',
-           'Good answers use numbers and refer to percentages of income'])
+           'Good answers use numbers and refer to percentages of income'],
+          'Checked 24 Dec 2026: UK rates for 2026–27 (gov.uk). Hungary has had a flat rate since 2011 (16% at first, 15% since 2016), with exemptions for some families.')
 
     # ------------------------------- 15 marks, A*
     T.one(CS, (1930, 'goes beyond Nov 2020 P2 Q9 (mean 6.85, causes not explained) to why the two parts are hard to measure'), 'AQA Nov 2020 P2 Q09 (harder)', 15,
-          'In 2007 the British government believed that its borrowing was small and would soon be paid off by good years. In 2009 it found out that some of the good years had not been as good as they looked.',
+          'In 2007 the UK government borrowed less than 3% of GDP and believed that its finances were sound. Two years later it was borrowing about 10%. Some said that the recession had caused nearly all of the increase. However, economists later decided that the good years before 2008 had not been as good as they looked, and that part of the deficit would have been there anyway.',
           'Explain the difference between a cyclical and a structural budget deficit, and why it may be difficult to tell how large each of them is.',
           ['Cyclical: caused by the economic cycle: in a downturn tax revenue falls and benefit spending rises without any decision; it goes when output is back to normal',
            'Structural: remains when output is at its normal (potential) level; caused by decisions on tax and spending or by long-run changes such as ageing',
@@ -105,10 +110,11 @@ def register(B):
            'A long recession may lower potential output, so that a cyclical deficit turns into a structural one',
            'Some revenue follows house and share prices and not GDP, e.g. stamp duty, which hides the structural part in a boom',
            'It matters since the wrong split leads to cuts that are not needed, or to none when they are',
-           'Good answers define the terms by the level of output and explain the problem of potential output'])
+           'Good answers define the terms by the level of output and explain the problem of potential output'],
+          'UK public sector net borrowing was about 2.5% to 3% of GDP in 2007–08 and about 10% in 2009–10 (OBR).')
     T.one(BU, (1910, 'stock, flow and growth together: Nov 2020 P2 Q10 (mean 10.39) students struggled with the concepts, and 2025 P2 reports national debt confused with other debts'), 'AQA Nov 2020 P2 Q10 (15-mark shape)', 15,
-          'In 1946 the British government owed two and a half times as much as the country produced in a year. By 1974 it owed half as much as the country produced. In most of the years between it had gone on borrowing.',
-          'Explain why a government\'s debt may fall as a percentage of GDP although it has a budget deficit.',
+          'The UK government owed about 250% of GDP in 1946 and about 50% in the mid-1970s. In most of the years between it had gone on borrowing. Today the debt is close to 100% of GDP, and some people say that it can only fall if the government stops borrowing altogether. Others point to what happened after the war.',
+          "Explain why a government's debt may fall as a percentage of GDP although it has a budget deficit.",
           ['Deficit: a flow, borrowing in one year; debt: a stock, the total owed',
            'Any deficit adds to the debt in money',
            'The ratio is debt ÷ nominal GDP: it falls if nominal GDP grows by a larger percentage than the debt',
@@ -123,7 +129,7 @@ def register(B):
 
     # ------------------------------- 25 marks, B
     T.one(TG, (1680, 'a tax change that every candidate can picture, with simple effects on prices, health, fairness and revenue'), 'AQA 2023 P1 Q04 (macro shape)', 25,
-          'There is no value added tax on a cake in Britain, but there is on a chocolate biscuit. Children\'s shoes are free of it and those of their parents are not. The government would collect billions more if everything were taxed alike.',
+          "There is no value added tax on most food in the UK, but there is a tax of 20% on hot meals, crisps and chocolate biscuits. Charging it on all food would raise many billions of pounds a year. Some economists say that the present rules help the rich as well as the poor and lead to endless arguments about what a cake is. However, food takes a much larger share of a poor family's income.",
           'Evaluate the view that value added tax should be charged on food.',
           ['VAT: an indirect tax on spending, 20% on most goods; most food is taxed at zero',
            'For: a large and safe revenue, since demand for food is inelastic (diagram)',
@@ -137,10 +143,12 @@ def register(B):
            'Alternatives: tax only unhealthy food, or raise income tax for high earners',
            'It depends on how the revenue is used',
            'Judgement: not without full compensation for poor households; the zero rate helps the poor, though in a costly way',
+           "Examples: Denmark taxes food at 25% but has generous benefits, and it plans to lower the tax from 2028; New Zealand taxes all food at 15% and keeps its system simple; the UK's plan to tax hot pasties in 2012 was dropped after two months of protest",
+           'Government failure: every exception creates a border to argue about, as with cakes and biscuits, and compensation may miss some poor families',
            'An overall assessment of whether VAT should be charged on food'],
           'VAT rules: HMRC, food products (cakes are zero-rated, chocolate-covered biscuits standard-rated).')
     T.one(BU, (1690, 'the usual household comparison, with standard points on both sides; simpler than the deficit 25 of Nov 2020 P2 Q10, as one side can be won with AD alone'), 'AQA Nov 2020 P2 Q10 (easier)', 25,
-          'A family that spends more than it earns will sooner or later have a visit from somebody with a list of the furniture. The British government has spent more than it received in almost every year since 1970.',
+          'The UK government has spent more than it received in all but a handful of years since 1970. In 2026–27 it expects to borrow £133 billion, and interest costs it more than £100 billion a year. Some argue that a state, like a family, must live within its means. Others say that no family can raise taxes or build a railway.',
           'Evaluate the view that a government should never spend more than it receives in taxes.',
           ['Budget deficit: spending above revenue; it is paid for by borrowing and adds to the national debt',
            'For the view: interest has to be paid each year: opportunity cost, e.g. hospitals',
@@ -153,12 +161,14 @@ def register(B):
            'Debt can fall as a share of GDP even with a small deficit',
            'It depends on the size of the deficit, what it pays for and the state of the economy',
            'Judgement: large deficits in good years are unwise, but "never" would make recessions worse and stop useful investment',
+           'Examples: Germany wrote a strict limit on borrowing into its constitution in 2009 and loosened it in 2025 to pay for defence and railways; Norway runs surpluses thanks to oil; the UK borrowed about 15% of GDP in 2020–21 to protect jobs',
+           '"Never" is the weak point: one recession or one useful railway is enough to test it',
            'An overall assessment of whether a government should never spend more than it receives'],
-          'The UK has had a budget surplus in only a handful of years since 1970, most recently 2000 to 2001.')
+          'The UK has had a budget surplus in only a handful of years since 1970, most recently 2000 to 2001. Borrowing and interest: OBR, October 2026.')
 
     # ------------------------------- 25 marks, A*
     T.one(EF, (1940, 'an always claim on cuts in a recession: Nov 2020 P2 Q10 had a mean of 10.39, many writing on methods and not on effects'), 'AQA Nov 2020 P2 Q10 (shape)', 25,
-          'In 1981, in the middle of a recession, the British government raised taxes. Three hundred and sixty-four economists wrote to The Times to say that it would make the recession deeper. In the same year output began to rise. The economists have not changed their minds, and nor has anyone else.',
+          'In 1981, in the middle of a recession, the UK government raised taxes. A letter to The Times signed by 364 economists said that it would make the recession deeper, but output began to rise in the same year. After 2010 Greece cut its deficit too, and its real GDP fell by about a quarter. Some draw a rule from the first case and some from the second.',
           'Assess the view that cutting a budget deficit during a recession always makes the recession worse.',
           ['Lower G or higher T: AD shifts left, output falls by a multiple (diagram with Keynesian AS or a flat SRAS)',
            'The multiplier may be larger in a recession: spare capacity, households short of cash, interest rates that cannot fall further',
@@ -172,10 +182,12 @@ def register(B):
            'Conclusion from the cases: monetary policy, the exchange rate and trade partners decide the outcome',
            'Sometimes there is no choice, if no one will lend',
            'Judgement: usually it makes a recession worse, above all when rates are near zero; it need not when monetary policy can offset it; so "always" is too strong',
+           'Examples: UK (1981); Greece (2010 to 2016); Ireland, which cut spending from 2009 and recovered through exports; Argentina, where GDP fell by 1.8% in 2024 after deep cuts and then grew again',
+           '"Always" is the weak point: one recovery that would not have come without the cuts is enough to disprove it, but it is hard to show',
            'An overall assessment of whether cutting a deficit in a recession always makes it worse'],
           'The letter of the 364 economists was published in The Times on 30 March 1981.')
     T.one(BU, (1920, 'rules for borrowing: Nov 2020 P2 Q10 (mean 10.39) struggled with why a deficit matters at all, and 2024 P2 Q14 only the strongest used the structural deficit'), 'AQA 2025 P2 Q12 (shape)', 25,
-          'Since 1997 British governments have made about ten sets of rules to limit their own borrowing. More than half of the rules were broken, or were given up when it was clear that they would be.',
+          'Since 1997 UK governments have made ten sets of rules to limit their own borrowing, and more than half of the rules were broken or given up. Germany wrote a strict limit into its constitution in 2009. Its debt fell, but its railways and bridges were neglected, and in 2025 it loosened the rule. Some say that rules protect future taxpayers. Others say that they stop useful investment.',
           'Assess the view that strict fiscal rules do more harm than good to an economy.',
           ['Fiscal rule: a limit that the government sets for itself, e.g. on the deficit or on debt as a share of GDP',
            'Purpose: governments gain votes from spending now and leave the cost to others: deficit bias',
@@ -187,7 +199,8 @@ def register(B):
            'Without rules: markets are the judge, and may react late and suddenly, as in autumn 2022',
            'Rules that adjust for the cycle are better in theory, but the output gap is uncertain and can be bent',
            'An independent body, such as the Office for Budget Responsibility, can check without setting policy',
-           'Countries differ: in the euro area rules protect others from one country\'s debt; a country with its own currency has more freedom',
+           "Countries differ: in the euro area rules protect others from one country's debt; a country with its own currency has more freedom",
            'Judgement: well-designed rules with room for recessions and investment do more good than harm, strict ones the reverse; design matters more than whether there is a rule',
+           'Examples: Germany\'s "debt brake" (2009, loosened in 2025); the UK after the budget of September 2022, when yields jumped and the Office for Budget Responsibility had not been asked for a forecast; the euro area\'s 3% limit, which France and Germany broke in 2003',
            'An overall assessment of whether strict fiscal rules do more harm than good'],
           'Institute for Government: ten sets with 28 rules since 1997; 11 of the 26 before the present set were met or on course to be (checked 23 December 2026).')
