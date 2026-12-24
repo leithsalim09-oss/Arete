@@ -1,6 +1,6 @@
 # Cards you play
 
-Since December 2026 the Comp Sci and Maths decks are cards you play: you answer on the card, and Areté marks it.
+Since December 2026 the decks are cards you play: you answer on the card, and Areté marks it.
 How to write one: `docs/play-card-format.md`. Everything else about flashcards (queues, limits, sync, the ordinary cards
 that still exist) is in `docs/flashcards.md`.
 
@@ -41,5 +41,5 @@ halves the wait. Good or Easy moves a card up the ladder, Again moves it down.
 
 1. Edit or add a `play/cards-*.js` file. Keep a card's `id` for ever: its progress hangs on it.
 2. `node tools/play/check.js` (needs Playwright) marks a right and a wrong answer to every case of every card.
-3. `node tools/play/build.js`.
+3. `node tools/play/build.js`. An old card with no new version is set aside, unless it is listed in `tools/play/waiting.json`.
 4. New file: add it to `FILES` in `sw.js`. Always bump `VERSION`.

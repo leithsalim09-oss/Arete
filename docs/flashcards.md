@@ -8,7 +8,7 @@ and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan b
 Comp Sci Component 2 decks (exam cards with mark points, method cloze, essay plans) are written to the format in
 `docs/cs-c2-cards.md`, as CSV files in `cards/cs/`.
 
-The Comp Sci and Maths decks are now cards you play, which Areté marks: see `docs/play-cards.md`.
+The Comp Sci, Economics and Maths decks are now cards you play, which Areté marks: see `docs/play-cards.md`.
 
 Maths decks (formulas and identities to memorise, nothing the formulae booklet prints) are described in
 `docs/maths-cards.md` and built by `tools/maths_cards.py` into `cards/maths/`.
