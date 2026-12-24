@@ -426,9 +426,36 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 | Income and wealth distribution | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 <!-- ranks -->
 
-Every spec point in docs/econ-spec.md has at least one question. Five have multiple choice only and no written question yet: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
+Every spec point in docs/econ-spec.md has at least one question. The five that had multiple choice only until 24 Dec 2026 now have a written question or a written part each: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
 
 ## Review log
+
+- **24 Dec 2026, seventh review (the other 11 topics, PRs 289 and 291 to 300, and real data in the short questions, PRs 301 to
+  309, 311 and 313):** every new extract, introduction, data table and scheme read; calculations redone; the main figures checked
+  against their publishers. No rating was changed by the review.
+  - *Facts put right:* extreme poverty in Ethiopia (42% in 2025 in the World Bank's October 2026 estimate, not 45%) and who pays for its
+    December 2025 health agreement; the fall in aid in 2025 (23%, not "a fifth"); children in temporary accommodation in England
+    (178,690 in June 2026, not "more than 130,000"); CPRE's finding on solar farms (59% of the largest farms, not two thirds of the
+    land); the gap between UK output per hour and that of France and Germany; the source of Ireland's lending figures (BIS).
+  - *Recheck before use:* the UK growth rate at the end of 2026 (ONS revises it), Ethiopia's poverty estimates, the tobacco sales
+    ban (from 1 January 2027), and figures marked as general knowledge.
+- **24 Dec 2026, sixth review (real markets and examples: financial markets, fiscal policy; PRs 285 and 287):** every new
+  extract, introduction and scheme read, and the main figures checked against their publishers.
+  - *Facts put right:* cash payments in the UK (8% in 2025, UK Finance, not "one in seven"); finance as a share of UK
+    output (8%, House of Commons Library, not 9%); Argentina's GDP in 2024 (revised to -1.3%, not -1.8%); HS2 jobs (more
+    than 33,000, December 2026 report to Parliament).
+  - *Leftovers:* two source notes still said that the company or country was illustrative although both are now the UK.
+  - *Recheck before use:* the December 2026 interest rate vote and Bank Rate, Denmark's food tax (due 2028), HS2's cost
+    and dates, and Kenya's debt (the Treasury's own series differs by about a point in some years).
+- **24 Dec 2026, real markets and examples (the other 13 topics; PRs 285, 287, 289 and 291 on):** the invented places and
+  people of the difficulty pass and of the older contexts are gone from the 9, 15 and 25-mark questions and the contexts of these topics. Contexts,
+  9-mark extracts and essay introductions now rest on real cases (Austria's mobile merger, FlixBus, Humira, dairy farms in
+  the USA, house prices and child poverty in the UK). What was checked and when, what is from general knowledge and which
+  numbers are only an example is in each explanation. `gen.py` now refuses a 25-mark scheme without an "Examples" row and an
+  overall assessment. No rating was changed. A rewritten extract or context is a new question with a new id; essays keep theirs.
+  - *Watch for:* a scheme line that still speaks of the old introduction (two were found and put right at the end), and
+    figures marked as general knowledge, which nobody has yet checked at the source. The two-part Extract A questions (2 and 4 marks) got real
+    data later the same day (PRs 301 on), except in Production, costs and revenue, where they are still labelled as illustrative.
 
 - **24 Dec 2026, fifth review (real markets and examples: price determination, labour market, market failure, government
   intervention, aggregate demand and supply, measures of performance; PRs 277 and 279 to 283):** every new extract,

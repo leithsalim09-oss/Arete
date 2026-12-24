@@ -7,80 +7,86 @@ def register(B):
     T = Topic(B, 'Income and wealth distribution', 'xiw')
 
     # ------------------------------- 9 marks, B
-    T.nine(LO, (1640, 'reads one Lorenz curve from two numbers in the extract: definition, diagram and meaning'), 'AQA 2022 P1 Q13 (9-mark, easier)', 'Two islands and one pie',
-           '''On the island of Vest the poorest half of the people have 40% of all income. On the island of Ost, which can be seen from there on a clear day, they have 15%.
-           Both islands have the same average income, and both governments mention this in their brochures. A visitor who had been to both said that on Vest he had seen nobody very rich and nobody hungry. On Ost, he said, he had been taken to lunch at the yacht club, and had then lost his way to the hotel.''',
-           'which can be seen from there on a clear day, they have 15%', 'With the help of a diagram, explain how a Lorenz curve can be used to compare the distribution of income in the two islands.',
-           'Lorenz diagram: line of equality at 45 degrees; the curve of Vest passes through (50, 40) and that of Ost through (50, 15), further from the line',
+    T.nine(LO, (1640, 'reads one Lorenz curve from two numbers in the extract: definition, diagram and meaning'), 'AQA 2022 P1 Q13 (9-mark, easier)', 'Two countries, two curves',
+           """Slovenia is one of the most equal countries in the world. The poorest 40% of its people receive about 25% of all income. South Africa is often called the most unequal. There the poorest 40% receive about 7%, although the average income is far higher than in most of Africa. In South Africa large houses with swimming pools stand a few minutes' drive from huts without running water. The government has paid grants to millions of poor families since the end of apartheid. Critics say that this treats the symptoms, and that too many people have no job. Others answer that without the grants the gap would be wider still.""",
+           'the poorest 40% receive about 7%', 'With the help of a diagram, explain how a Lorenz curve can be used to compare the distribution of income in the two countries.',
+           'Lorenz diagram: line of equality at 45 degrees; the curve of Slovenia passes through (40, 25) and that of South Africa through (40, 7), further from the line',
            ['Axes: cumulative percentage of the population from poorest to richest; cumulative percentage of income',
             'Line of equality: every tenth of the people has a tenth of the income',
-            'Vest: 50% of people have 40% of income: curve close to the line; Ost: 15%: curve far below it',
-            'The further from the line, the more unequal: Ost is more unequal',
-            'Gini coefficient: area between line and curve divided by the whole area under the line: higher for Ost',
-            'The same average income hides the difference ([[Both islands have the same average income]])',
-            'The evidence of the visitor fits ([[nobody very rich and nobody hungry]])',
-            'Good answers explain one point on each curve in words and link the distance to inequality'], own=True)
-    T.nine(IW, (1690, 'wage differences by education with one labour diagram: 2022 P1 Q13, the 15 with the highest mean, was answered in this way'), 'AQA 2022 P1 Q13 (9-mark shape)', 'Two sisters',
-           '''Ada and Grace Morrow grew up in the same bedroom. Ada left school at sixteen and works in a warehouse, where eighty people asked for the last vacancy. She earns £24,000.
-           Grace studied for seven years and is a vet for horses. In the whole county there are four of them. She earns £68,000, and is telephoned at night by people who own racing stables. At Christmas Ada carries the heavier boxes, and Grace pays for lunch.''',
-           'where eighty people asked for the last vacancy', 'With the help of a diagram, explain why differences in skills may lead to differences in income.',
-           'two labour markets: supply of warehouse workers far to the right and demand lower, wage 24,000; supply of vets far to the left and steep with high demand, wage 68,000',
+            'Slovenia: 40% of people have 25% of income: curve close to the line; South Africa: 7%: curve far below it',
+            'The further from the line, the more unequal: South Africa is more unequal',
+            'Gini coefficient: area between line and curve divided by the whole area under the line: higher for South Africa',
+            'An average income hides the difference ([[the average income is far higher]])',
+            'Taxes and grants move the curve towards the line ([[paid grants to millions of poor families]])',
+            'Good answers explain one point on each curve in words and link the distance to inequality'],
+           real='Income shares are World Bank estimates from general knowledge, rounded. The survey for South Africa is from 2014.',
+           facts='the World Bank', own=True)
+    T.nine(IW, (1690, 'wage differences by education with one labour diagram: 2022 P1 Q13, the 15 with the highest mean, was answered in this way'), 'AQA 2022 P1 Q13 (9-mark shape)', 'Waiters and doctors',
+           """In the UK a full-time waiter earned about £24,000 in 2025, and a senior hospital doctor about £100,000. Almost anybody can learn to wait at tables in a few weeks, and restaurants usually have many people to choose from. To become a senior doctor takes ten years or more of study and training. The number of places at medical schools is limited, and hospitals often fail to fill their posts. Doctors' unions say that pay has fallen behind prices since 2008. Trade unions in restaurants say that their members work just as hard, and that the country could not do without them either.""",
+           'hospitals often fail to fill their posts', 'With the help of a diagram, explain why differences in skills may lead to differences in income.',
+           'two labour markets: supply of waiters far to the right and demand lower, wage about 24,000; supply of doctors far to the left and steep with high demand, wage about 100,000',
            ['Income from work depends on demand for and supply of labour in each occupation',
-            'Warehouse: few qualifications needed: large supply ([[eighty people asked for the last vacancy]]): low wage',
-            'Vet: seven years of study: small, inelastic supply ([[there are four of them]])',
-            'Demand is high: high marginal revenue product: valuable horses and customers who can pay',
+            'Waiters: few qualifications needed: large, elastic supply ([[many people to choose from]]): low wage, close to the minimum wage',
+            'Doctors: long training and few places: small, inelastic supply ([[ten years or more of study and training]])',
+            'Demand is high: high marginal revenue product, or a high value placed on health by the state',
             'Diagram: two markets with different equilibrium wages',
-            'Part of the difference makes up for years without income and for work at night',
+            'Part of the difference makes up for years without full income and for responsibility',
             'Skills themselves depend on family, school and money: so inequality can be passed on',
-            'Good answers explain both supply and demand and use the figures'], own=True)
+            'Pay is not only a matter of supply and demand: the NHS is almost the only employer of doctors (monopsony), and unions bargain',
+            'Good answers explain both supply and demand and use the figures'],
+           real='Earnings are from general knowledge, rounded (ONS, Annual Survey of Hours and Earnings).',
+           facts='ONS earnings data', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(LO, (1930, 'two Lorenz curves that cross with the same Gini: a limit of the measure that has to be found and drawn, beyond 2022 P1 Q13, where few went past wages'), 'AQA 2022 P1 Q13 (harder, 9-mark)', 'The same number twice',
-           '''A magazine wrote that Aland and Beland were equally unequal. In both the Gini coefficient was 0.36.
-           In Aland the poorest fifth had 9% of all income. In Beland they had 4%. In Aland the richest fifth had 48%, and in Beland 40%. A reader sent these figures to the editor, and asked which of the two he would prefer if he did not know whether he would be born rich or poor. The editor answered that the magazine did not print opinions. It had printed one, the reader wrote back, but it had been hidden in a number.''',
-           'it had been hidden in a number', 'With the help of a diagram, explain why two countries with the same Gini coefficient may have different distributions of income.',
-           'two Lorenz curves that cross: Aland higher at the bottom, through (20, 9) and (80, 52); Beland through (20, 4) and (80, 60); the areas between each curve and the line of equality are equal',
+    T.nine(LO, (1930, 'two Lorenz curves that cross with the same Gini: a limit of the measure that has to be found and drawn, beyond 2022 P1 Q13, where few went past wages'), 'AQA 2022 P1 Q13 (harder, 9-mark)', 'The same Gini, a different country',
+           """The Gini coefficient is the best-known measure of inequality. In Brazil it was 0.511 in 2025, and in the UK it is about 0.35. Some economists warn that a single number can mislead, and they use an example. In countries A and B the Gini coefficient is 0.36. In A the poorest fifth of the people have 9% of all income and the richest fifth 48%. In B the poorest fifth have only 4%, and the richest fifth 40%. A newspaper would report that both are equally unequal. A family at the bottom would rather live in A, and one in the middle in B. Statistical offices therefore often publish other measures as well.""",
+           'both are equally unequal', 'With the help of a diagram, explain why two countries with the same Gini coefficient may have different distributions of income.',
+           'two Lorenz curves that cross: A higher at the bottom, through (20, 9) and (80, 52); B through (20, 4) and (80, 60); the areas between each curve and the line of equality are equal',
            ['Gini = area between the line of equality and the Lorenz curve ÷ whole area below the line',
             'It puts the whole curve into one number, so different curves can have the same area',
-            'Aland: poorest fifth 9%, richest 48%, so the poorest 80% have 52%: inequality lies at the top',
-            'Beland: poorest fifth 4%, richest 40%, so the poorest 80% have 60%: inequality lies at the bottom',
+            'A: poorest fifth 9%, richest 48%, so the poorest 80% have 52%: inequality lies at the top',
+            'B: poorest fifth 4%, richest 40%, so the poorest 80% have 60%: inequality lies at the bottom',
             'The curves cross (diagram): neither country is more equal at every point',
             'Policy differs: higher tax at the top or higher benefits at the bottom',
             'To prefer one means to weigh the poor against the middle: a value judgement; the Gini reacts most to changes in the middle',
-            'So use it together with shares, poverty rates or ratios such as top to bottom fifth',
+            'So use it together with shares, poverty rates or ratios such as the richest 10% to the poorest 40%',
             'It also says nothing about average income or about whether people change places',
-            'Good answers work out the points at 20% and 80% and explain the crossing'], own=True)
-    T.nine(RE, (1920, 'a transfer that helps and a change in behaviour that takes part of it back: Nov 2020 P1 Q12 left out the costs of intervention, such as disincentives'), 'AQA Nov 2020 P1 Q12 (9-mark shape)', 'A bucket with a hole',
-           '''The parliament of Cordova took 10 billion crowns from the rich and gave it to the poor. That at least was what it had voted for.
-           The tax was put on profits and high salaries. It brought in 8 billion, since some of those concerned had moved their firms across the border, and some their weekends into the middle of the week. Offices to test who was poor cost 1 billion. The poor received 7. Some of them, whose benefit fell with every crown that they earned, now worked a little less. The Gini coefficient went from 0.45 to 0.39. National income went down by a half of one per cent.''',
-           'National income went down by a half of one per cent', 'With the help of a diagram, explain why redistribution may involve a trade-off between equality and efficiency.',
+            'Good answers work out the points at 20% and 80% and explain the crossing'],
+           real='Checked 24 Dec 2026: the figure for Brazil is from the statistical office IBGE, December 2026. The UK figure is rounded. Countries A and B are an example.',
+           facts='IBGE, Brazil', own=True)
+    T.nine(RE, (1920, 'a transfer that helps and a change in behaviour that takes part of it back: Nov 2020 P1 Q12 left out the costs of intervention, such as disincentives'), 'AQA Nov 2020 P1 Q12 (9-mark shape)', 'Norway taxes the rich',
+           """Norway is one of the most equal countries in the world. It has a yearly tax on wealth, and in 2022 the government raised it for the largest fortunes to 1.1%. The tax on dividends went up as well. The money was to help to pay for childcare, hospitals and benefits. In the same year more than thirty very rich Norwegians moved abroad, most of them to Switzerland. They included some of the largest taxpayers in the country. Business leaders warned that firms would now invest elsewhere. The government answered that those who had become rich with the help of Norway's schools and roads should pay their share, and that most rich people had stayed.""",
+           'more than thirty very rich Norwegians moved abroad', 'With the help of a diagram, explain why redistribution may involve a trade-off between equality and efficiency.',
            'Lorenz curve moving towards the line of equality, together with a production possibility boundary or LRAS shifting slightly inwards (or a curve of total income against equality that falls)',
-           ['Redistribution: taxes on high incomes and transfers to low ones: the Lorenz curve moves towards the line ([[from 0.45 to 0.39]])',
-            'Leak 1: less revenue than planned: 8 instead of 10: avoidance, moving, fewer hours ([[their weekends into the middle of the week]])',
-            'Leak 2: cost of running the system: 1 billion',
-            'Leak 3: benefits that fall with income weaken the reason to work',
-            'So the poor receive 7 while national income falls: output is given up for equality (diagram)',
-            'Whether it is worth it is a value judgement: a crown means more to the poor than to the rich',
-            'The trade-off is not a law: money for health and schools of poor children may raise output later, and the leaks depend on design',
-            'Cheaper forms: taxes on land, which cannot move, or benefits that are withdrawn slowly',
-            'Good answers trace at least two leaks to incentives and show both sides on a diagram'], own=True)
+           ['Redistribution: taxes on the rich and transfers or services for others: the Lorenz curve moves towards the line',
+            'Leak 1: less revenue than planned: some leave or avoid the tax ([[moved abroad]])',
+            'Leak 2: weaker incentives to save, invest and start firms ([[firms would now invest elsewhere]])',
+            'Leak 3: cost of running the system; benefits that fall with income weaken the reason to work',
+            'So the poor may receive less than the rich give up, and output may fall: output is given up for equality (diagram)',
+            'Whether it is worth it is a value judgement: £1 means more to the poor than to the rich',
+            'The trade-off is not a law: money for childcare, health and schools may raise output later ([[help to pay for childcare]]), and Norway is both equal and rich',
+            'The size of the leaks depends on design: taxes on land cannot be escaped by moving',
+            'Good answers trace at least two leaks to incentives and show both sides on a diagram'],
+           real="From general knowledge, rounded. Norway's wealth also comes from oil and gas, so it proves little about taxes.",
+           facts='press reports, 2022 and 2023', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(IW, (1650, 'stock and flow with examples and sources: definitions carry most of the answer'), 'AQA 2022 P1 Q13 (easier)', 15,
-          'A retired teacher owns a house worth £900,000 and lives on £200 a week. The young lawyer next door earns ten times as much and owns a bicycle.',
+          'In Great Britain the typical household that owns its home outright has wealth of about £650,000. The typical household that rents has about £41,000. Income is shared less unevenly. Many of the owners are pensioners who live on a modest income, while some tenants are young lawyers who earn a great deal and own very little.',
           'Explain the difference between income and wealth and the main reasons why wealth is unevenly distributed.',
           ['Income: a flow over a period: wages, rent, interest, profit, benefits',
            'Wealth: a stock at a point in time: houses, pensions, shares, savings, minus debts',
-           'The two can differ, as with the neighbours',
+           'The two can differ, as with the pensioner in a valuable house and the young lawyer in a rented flat',
            'Wealth creates income: rent, dividends; and income can be saved to build wealth',
            'Inheritance: passed on in families',
            'Age: savings and paid-off houses grow over a lifetime',
            'High earners can save more; the poor cannot save at all',
            'Rising house and share prices help those who already own them',
            'Diagram: Lorenz curve of wealth further from the line than that of income',
-           'Good answers define both with examples and develop two or three reasons'])
+           'Good answers define both with examples and develop two or three reasons'],
+          'Checked 24 Dec 2026: ONS, Household total wealth in Great Britain, April 2020 to March 2022: £647,400 and £40,800.')
     T.one(PO, (1690, 'two definitions and a few causes, with chains that are short: like the list of causes in 2022 P1 Q13'), 'AQA 2022 P1 Q13 (shape)', 15,
-          'In some countries to be poor means to have nothing to eat. In others it means that your children say that they do not like birthday parties.',
+          'The World Bank counts people as extremely poor if they live on less than three dollars a day. About 800 million do so, most of them in Africa south of the Sahara. Hardly anybody in the UK is as poor as that. Yet one person in five there counts as poor in official figures, because their household has less than 60% of the median income after housing costs.',
           'Explain what is meant by absolute and relative poverty, and the main causes of poverty in a rich country.',
           ['Absolute poverty: income too low for basic needs: food, shelter, safe water',
            'Relative poverty: income far below what is usual in the country, e.g. below 60% of the median',
@@ -90,11 +96,12 @@ def register(B):
            'Few qualifications: low marginal revenue product (diagram: labour market with a low wage)',
            'Old age, illness, care for children: cannot work full time',
            'High rents; benefits that are low or not claimed',
-           'Good answers define both and develop two causes with a chain'])
+           'Good answers define both and develop two causes with a chain'],
+          'UK figure checked 23 Dec 2026: DWP, year to March 2025. The World Bank line ($3.00 a day in 2021 prices) and the number of people are from general knowledge, rounded.')
 
     # ------------------------------- 15 marks, A*
     T.one(PO, (1910, 'traps as a system of feedback from several markets: 2022 P1 Q13 few linked wealth to income, and Nov 2020 P1 Q12 answers were one-sided'), 'AQA 2022 P1 Q13 (harder)', 15,
-          'A study followed children for forty years. Of those who were born into the poorest fifth of families, a third were in the poorest fifth when they were grown up. If birth did not matter, it would have been a fifth.',
+          'The OECD has estimated that it would take about five generations before the descendants of a poor family in the UK earned the average income. In Denmark it would take two, and in Brazil nine. The UK has spent large sums on schools in poor areas, and some of them now have excellent results. Even so, what parents earn still says a good deal about what their children will earn.',
           'Explain how poverty can be passed on from one generation to the next.',
           ['Poverty limits what parents can invest in children: books, space, tutoring, healthy food',
            'So less human capital: lower productivity, lower MRP and wage (diagram: demand for low-skilled labour)',
@@ -106,13 +113,13 @@ def register(B):
            'Poverty trap: extra earnings lost through benefits and tax reduce the gain from more work or training',
            'Local areas: if jobs leave, services and tax revenue follow',
            'These causes strengthen each other, so one measure alone may do little',
-           'It is a tendency and not a fate: two thirds of the children did leave the poorest fifth',
-           'Good answers explain a chain that ends where it began and use the figures with care'],
-          'The study is illustrative; figures of this size are found in research on social mobility in the UK and the USA.')
+           'It is a tendency and not a fate: many children from poor families do well, and the figures for Denmark suggest that policy matters',
+           'Good answers explain a chain that ends where it began and use the comparison between countries with care'],
+          'Estimates from the OECD report "A Broken Social Elevator?" (2018), from general knowledge.')
     T.one(LO, (1930, 'measuring inequality: the choice of income, unit and time changes the result, an abstract task like 2022 P1 Q9 (lowest mean), where many ran out of things to say'), 'AQA 2022 P1 Q09 (abstract, harder)', 15,
-          'By one set of figures the United Kingdom is one of the most unequal countries in Europe. By another it has hardly changed since 1990. A pensioner, a student and a banker between two jobs all count as poor on the day of the survey.',
+          'In the year to March 2025 the richest fifth of UK households had about twelve times the income of the poorest fifth before taxes and benefits. After them the gap was about three to one. Some newspapers call the UK one of the most unequal countries in Europe. Others point out that inequality of income has hardly changed since 1990.',
           'Explain why different measures of the distribution of income may give different pictures of inequality.',
-          ['Which income: before or after taxes and benefits, before or after housing costs: the Gini falls sharply after redistribution',
+          ['Which income: before or after taxes and benefits (about 12 to 1 against 3 to 1), before or after housing costs',
            'Which unit: persons or households; adjusted for the size of the household or not',
            'Which period: one week or a life: students and pensioners are poor for a time; lifetime income is more equal',
            'Which measure: Gini uses the whole curve, most weight in the middle; the share of the top 1% may rise while the Gini stays (diagram: Lorenz curves that cross)',
@@ -122,11 +129,12 @@ def register(B):
            'Base year: from 1979 inequality rose strongly, from 1990 hardly',
            'So a claim about inequality is complete only with the measure, the income and the period',
            'The choice of measure can itself be guided by values',
-           'Good answers explain with an example how at least two choices change the picture'])
+           'Good answers explain with an example how at least two choices change the picture'],
+          'Checked 23 Dec 2026: ONS, Effects of taxes and benefits, year ending March 2025: £121,800 and £10,500 before, £90,000 and £27,000 after, including services in kind.')
 
     # ------------------------------- 25 marks, B
     T.one(RE, (1670, 'a policy choice with simple effects on incentives and fairness: 2022 P1 Q14 on reducing inequality was accessible, with the highest mean'), 'AQA 2022 P1 Q14 (shape)', 25,
-          'A footballer pays 45 pence in tax on the last pound that he earns. In 1979 he would have paid 83. In Monaco he would pay nothing, and some of his friends have moved there.',
+          'Somebody in England who earns more than £125,140 a year pays 45 pence of tax on each extra pound. In 1979 the top rate on earnings was 83 pence. The top 1% of taxpayers now pay more than a quarter of all income tax. Many people think that they could pay more, since the gap between rich and poor is wide. Others fear that some of them would work less or move to countries such as Dubai or Italy.',
           'Evaluate the view that the rich should pay higher taxes to reduce inequality.',
           ['Progressive tax: takes a larger share of higher incomes',
            'Direct effect: income after tax becomes more equal (Lorenz diagram: curve moves towards the line)',
@@ -139,10 +147,11 @@ def register(B):
            'Other ways: higher minimum wage, better education, more jobs',
            'It depends on how high the rates already are and on what is done with the money',
            'Judgement: somewhat higher taxes on high incomes or wealth can reduce inequality, but only together with help for low earners',
+           'Examples: Norway, where rich people left after the wealth tax rose in 2022; France, which charged 75% on very high salaries from 2013 and gave it up after two years; Denmark, with high taxes and high employment; the UK, where the top rate went from 50% to 45% in 2013',
            'An overall assessment of whether the rich should pay higher taxes'],
-          'UK top rate of income tax: 83% on earnings until 1979, 45% in 2026 to 2027 above £125,140.')
+          'UK top rate of income tax: 83% on earnings until 1979, 45% in 2026 to 2027 above £125,140. The share of the top 1% is from general knowledge, rounded.')
     T.one(PO, (1690, 'one well-known benefit with clear arguments on both sides and an easy alternative'), 'AQA 2022 P1 Q14 (easier)', 25,
-          'At one time every family in Britain got the same child benefit, the duke and the dustman. Then it was taken away from those who earn more. A duke who was asked about it said that he had not noticed.',
+          'Until 2013 every family in the UK with children received child benefit, however rich it was. Now it is taken back step by step from families in which somebody earns more than £60,000. In 2024 the government also stopped paying the winter fuel payment to most pensioners. After many complaints it gave the payment back to about three quarters of them in 2025.',
           'Evaluate the view that benefits should be paid only to people who are poor.',
           ['Means-tested benefits: only below a certain income; universal benefits: for all in a group',
            'For: money goes where it is needed: more for each poor family from the same budget',
@@ -155,12 +164,13 @@ def register(B):
            'Universal benefits are simple, reach everyone and have wide support; the rich pay them back through tax',
            'It depends on the benefit: pensions, child benefit, housing',
            'Judgement: a mixture: universal for children, tests for others, with a slow withdrawal',
+           'Examples: child benefit since 2013; the winter fuel payment (2024 and 2025); the state pension, paid to rich and poor; Universal Credit, which falls by 55 pence for each extra pound earned after tax; the NHS, free for all',
            'An overall assessment of whether benefits should go only to the poor'],
-          'Since January 2013 child benefit has been clawed back by a tax charge from higher earners; the threshold has been £60,000 since April 2024.')
+          'Since January 2013 child benefit has been clawed back by a tax charge from higher earners; the threshold has been £60,000 since April 2024. The winter fuel payment has been taken back from pensioners with more than £35,000 a year since 2025.')
 
     # ------------------------------- 25 marks, A*
     T.one(IW, (1940, 'inequality and growth in both directions with conflicting evidence: Nov 2020 P1 Q12 answers were often one-sided and bland, leaving out the costs of intervention'), 'AQA Nov 2020 P1 Q12 (harder)', 25,
-          'Denmark is one of the most equal countries in the world and one of the richest. Singapore is one of the richest as well, and is not one of the most equal. Each of them has been held up as proof.',
+          'Denmark is one of the most equal countries in the world and also one of the richest, with a Gini coefficient of about 0.28. Singapore is richer still. Its coefficient is about 0.44 before taxes and benefits and about 0.36 after them. Both countries have grown fast in the last thirty years. Politicians on the left like to talk about the first, and those on the right about the second.',
           'Assess the view that an economy has to accept inequality if it wants to grow.',
           ['For: differences in reward give reasons to learn, work, take risks and start firms: LRAS shifts right (diagram)',
            'The rich save more: money for investment (less important where capital comes from abroad)',
@@ -174,9 +184,11 @@ def register(B):
            'Policy that does both: early education, health, competition; policy with a trade-off: very high marginal rates',
            'Distribution before tax can be changed by skills and not only by transfers',
            'Judgement: some inequality comes with growth, but there is no fixed price: a country can choose among several levels at the same rate of growth',
-           'An overall assessment of whether an economy has to accept inequality if it wants to grow'])
+           'Examples: Denmark and Singapore; China since 1980, where growth and inequality rose together while hundreds of millions left poverty; South Africa, very unequal and growing slowly; Brazil, where the poorest gained from Bolsa Família and growth in the 2000s',
+           'An overall assessment of whether an economy has to accept inequality if it wants to grow'],
+          'Gini coefficients are from general knowledge, rounded. They are not measured in quite the same way in the two countries.')
     T.one(RE, (1920, 'a radical reform to be judged by cost, incentives and targeting at once: 2023 P1 Q8 on policies against poverty lost marks for generic answers'), 'AQA 2023 P1 Q08 (essay, harder)', 25,
-          'Suppose that every adult in the country were given £800 a month, whether they worked or not, and that all other benefits were abolished. Finland tried something of the kind with two thousand people for two years. They were a little happier, and worked about as much as before.',
+          'In 2017 and 2018 Finland paid 2,000 unemployed people €560 a month without any conditions. They could keep the money if they found a job. At the end they were happier than others and worked slightly more, though the difference was small. Supporters want such a payment for everybody, for example £800 a month for each adult in the UK. Critics ask who would pay for it.',
           'Assess the view that a universal basic income would be a better way to reduce poverty than the present system of benefits.',
           ['Basic income: paid to all, without a test and without conditions; the present system: mostly tested against income',
            'Poverty trap: it is not withdrawn when people earn, so the gain from work is larger than under a test at the bottom (diagram: labour supply or budget line)',
@@ -191,5 +203,6 @@ def register(B):
            'Trade-off between three aims: high enough to end poverty, affordable, and good incentives: two are possible at a time',
            'Value judgement: a right for all, or help for those in need?',
            'Judgement: at a sum that a country can afford it would not end poverty, and at one that would end it, it could hardly be afforded; reform of present benefits is likely to do more per pound',
+           'Examples: the Finnish trial (2017 to 2018); Alaska, which has paid every inhabitant a yearly share of its oil income since 1982; a study in the USA with 1,000 people on $1,000 a month, who worked slightly less (2024); Universal Credit in the UK',
            'An overall assessment of whether a basic income would be a better way'],
-          'Finland paid €560 a month to 2,000 unemployed people in 2017 and 2018. UK adults: about 54 to 55 million (ONS). Spending on benefits and pensions in Great Britain is above £300 billion a year (DWP).')
+          'Finland paid €560 a month to 2,000 unemployed people in 2017 and 2018. UK adults: about 54 to 55 million (ONS). Spending on benefits and pensions in Great Britain is above £300 billion a year (DWP). Other figures from general knowledge.')

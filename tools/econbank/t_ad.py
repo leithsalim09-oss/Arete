@@ -169,59 +169,66 @@ def register(B):
 
     # =============================== EXTRACT A PAIRS ===============================
     y6 = [2020, 2021, 2022, 2023, 2024, 2025]
-    ng, rg = [F(x) for x in (820, 871, 948, 1012, 1067, 1123)], [F(x) for x in (820, 858, 881, 879, 893, 912)]
-    f = chart('Nominal and real GDP of one country, 2020 to 2025 (£ billion)', y6, [('Nominal GDP', ng), ('Real GDP (2020 prices)', rg)], '£ billion', ymin=750, fmt_=lambda v: num(v))
+    Yn = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    ng, rg = [F(x) for x in (2263, 2132, 2333, 2591, 2766, 2905, 3048)], [F(x) for x in (2263, 2036, 2209, 2320, 2331, 2357, 2385)]
+    f = chart('Nominal and real GDP of the UK, 2019 to 2025 (£ billion)', Yn, [('Nominal GDP', ng), ('Real GDP (2019 prices)', rg)], '£ billion', ymin=1800, fmt_=num, source='Source: ONS')
     T.pair(NI, (1740, '01 price index from nominal and real GDP: an unfamiliar use of a known idea (index questions: over half scored 0 on 2023 P1 Q1)'), 'AQA 2022 P2 Q01–Q02 (shape)', 'Money and real income',
-           [table('Table 1: The same country, 2020 to 2025', ['Year'] + y6, [['Population (m)', '18.0', '18.2', '18.5', '18.9', '19.3', '19.7'], ['Jobless (%)', 6.1, 5.2, 4.4, 4.6, 4.7, 4.5]])], f,
-           'Using the data in Extract A (Figure 1), calculate the price level in 2025 as an index number, with 2020 as the base year. Give your answer to one decimal place.',
-           calc2('123.1', '1 123 ÷ 912 × 100 = %s' % fmt(F(1123, 912) * 100, 3), 'the right method with a slip in rounding, or an added % sign; 23.1 (the change in prices) also earns 1 mark'),
+           [table('Table 1: The UK, 2019 to 2025', ['Year'] + Yn, [['People (m)', '66.6', '66.7', '67.0', '67.6', '68.5', '69.3', '69.5'], ['Jobless (%)', '3.8', '4.6', '4.6', '3.8', '4.1', '4.3', '4.9']], source='Source: ONS; World Bank')], f,
+           'Using the data in Extract A (Figure 1), calculate the price level in 2025 as an index number, with 2019 as the base year. Give your answer to one decimal place.',
+           calc2('127.8', '3 048 ÷ 2 385 × 100 = %s' % fmt(F(3048, 2385) * 100, 2), 'the right method with a slip in rounding, or an added % sign; 27.8 (the change in prices) also earns 1 mark'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that rising nominal GDP may give a misleading picture of living standards.',
            ['Nominal GDP is measured at current prices, so it rises with inflation as well as with output; real GDP removes the effect of prices',
-            'Nominal GDP rose from £820 billion to £1 123 billion (%s), but real GDP only from £820 billion to £912 billion (%s)' % (chg(ng[0], ng[-1]), chg(rg[0], rg[-1])),
-            'In 2023 nominal GDP rose by £64 billion while real GDP fell slightly: people paid more for less',
-            'Population rose from 18.0 to 19.7 million, so real GDP per head rose by only about %s: £45 600 to £46 300' % ('%s%%' % fmt(pct(F(820) / 18, F(912, 1) / F(197, 10)), 1)),
+            'Nominal GDP rose from £2 263 billion to £3 048 billion (%s), but real GDP only from £2 263 billion to £2 385 billion (%s)' % (chg(ng[0], ng[-1]), chg(rg[0], rg[-1])),
+            'In 2023 nominal GDP rose by £175 billion while real GDP rose by only £11 billion: people paid much more for hardly any more output',
+            'Table 1: population rose from 66.6 to 69.5 million (%s), so real GDP per head rose by only about 1%% in six years: from about £34 000 to £34 300' % chg(666, 695),
             'So the average person was hardly better off in terms of goods and services',
-            'Good answers explain why living standards depend on real income per head, and may add that averages hide distribution'])
-    inv = [F(x, 10) for x in (62, 48, 71, 35, -12, 29)]; con_ = [F(x, 10) for x in (24, 21, 27, 16, 9, 15)]
-    f = chart('Growth of household consumption and of business investment in one economy, 2020 to 2025 (%)', y6, [('Investment', inv), ('Consumption', con_)], '% change on previous year', ymin=-4, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), show=[(0, 2), (0, 4), (1, 4)])
-    T.pair(AD, (1710, '01 growth applied to a level (one step, but growth not level is plotted: a documented confusion); 02 confidence and rates from data'), 'AQA 2024 P2 Q05–Q06 (shape)', 'Why firms stopped investing',
-           [table('Table 1: The same economy, 2020 to 2025', ['Year'] + y6, [['Bank rate (%)', '0.5', '0.5', '1.0', '3.5', '5.0', '4.25'], ['Confidence', 104, 106, 109, 97, 88, 95]], source='Confidence: index, long-run average = 100. ' + ILL)], f,
-           'Business investment was £160.0 billion in 2023. Using the data in Extract A (Figure 1), calculate business investment in 2024. Give your answer to one decimal place.',
-           calc2('£158.1 billion', '£160.0 billion × (1 − 0.012) = £158.08 billion', 'the right method with a slip in rounding or units; adding 1.2% (£161.9 billion) earns 1 mark if the method is shown'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that interest rates and confidence may affect business investment.',
-           ['Investment is spending on new capital. It depends on the cost of borrowing and on expected returns',
-            'Table 1: the bank rate rose from 1.0% in 2022 to 5.0% in 2024, making loans dearer; fewer projects are worthwhile',
-            'Business confidence fell from 109 to 88 in the same period, so firms expected lower sales',
-            'Figure 1: investment growth fell from 7.1% in 2022 to 3.5% in 2023 and −1.2% in 2024',
-            'In 2025 rates were cut to 4.25%, confidence rose to 95 and investment grew again by 2.9%',
-            'Consumption moved the same way but by less, so investment is the less stable part of AD',
-            'Good answers explain why each cause affects investment, and note that slower growth in consumption may itself have cut investment (the accelerator)'])
-    inc, cons_ = [F(x) for x in (400, 440, 480, 520, 560, 600)], [F(x) for x in (360, 390, 420, 450, 480, 510)]
-    f = chart('Disposable income and consumption in one economy, 2020 to 2025 (£ billion)', y6, [('Disposable income', inc), ('Consumption', cons_)], '£ billion', ymin=300, fmt_=lambda v: '%d' % v)
+            'Good answers explain why living standards depend on real income per head, and may add that averages hide distribution'],
+           'Real data, checked 24 Dec 2026: ONS series YBHA (nominal GDP), ABMI (real GDP, moved here from 2024 prices to 2019 prices) and MGSX (unemployment); World Bank (population).')
+    Yg = [2021, 2022, 2023, 2024, 2025]
+    f = chart('Growth of business investment and of real GDP in the UK, 2021 to 2025 (%)', Yg, [('Business investment', [F(x, 10) for x in (60, 63, 3, 12, 36)]), ('Real GDP', [F(x, 10) for x in (85, 50, 4, 11, 12)])], '% change on previous year', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1), (0, 2), (0, 3)], source='Source: ONS')
+    T.pair(AD, (1710, '01 growth applied to a level (one step, but growth not level is plotted: a documented confusion); 02 confidence and rates from data'), 'AQA 2024 P2 Q05–Q06 (shape)', 'When firms stop investing',
+           [table('Table 1: Bank Rate in the UK at the end of each year (%)', ['Year'] + Yg, [['Bank Rate', '0.25', '3.50', '5.25', '4.75', '3.75']], source='Source: Bank of England')], f,
+           'Business investment was £305.5 billion in 2023. Using the data in Extract A (Figure 1), calculate business investment in 2024. Give your answer to one decimal place.',
+           calc2('£309.2 billion', '£305.5 billion × 1.012 = £309.17 billion', 'the right method with a slip in rounding or units; £306.7 billion (adding 1.2 billion and not 1.2%) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that interest rates and the growth of demand may affect business investment.',
+           ['Investment is spending on new capital. It depends on the cost of borrowing and on the sales that firms expect',
+            'Table 1: Bank Rate rose from 0.25% at the end of 2021 to 5.25% at the end of 2023, making loans dearer; fewer projects are worthwhile',
+            'Figure 1: growth of business investment fell from 6.3% in 2022 to 0.3% in 2023',
+            'GDP growth also fell, from 5.0% to 0.4%, so firms expected weaker sales and had less need of new capital (the accelerator)',
+            'As Bank Rate was cut to 4.75% and then 3.75%, investment growth recovered to 1.2% and 3.6%, although GDP grew by only about 1% a year',
+            'Good answers explain why each cause affects investment, and note that it is hard to separate the two because higher interest rates also slow the growth of demand'],
+           'Real data, checked 24 Dec 2026: ONS series NPEL (business investment, chained volume) and ABMI (real GDP); Bank of England Bank Rate history.')
+    Yd = {2021: 1524871, 2022: 1613102, 2023: 1747166, 2024: 1867259, 2025: 1945314}; Cn = {2021: 1331408, 2022: 1555418, 2023: 1655276, 2024: 1708930, 2025: 1786378}
+    gbn = lambda x: F(round(F(x, 1000)))
+    dY, dC = [[gbn(d[y] - d[y - 1]) for y in (2022, 2023, 2024, 2025)] for d in (Yd, Cn)]
+    assert gbn(Yd[2025]) - gbn(Yd[2023]) == dY[2] + dY[3] == 198 and gbn(Cn[2025]) - gbn(Cn[2023]) == dC[2] + dC[3] == 131
+    f = chart('Disposable income and consumption of UK households (£ billion, current prices)', list(Yd), [('Disposable income', [gbn(v) for v in Yd.values()]), ('Consumption', [gbn(v) for v in Cn.values()])], '£ billion', ymin=1200, fmt_=lambda v: '1 %03d' % (v - 1000) if v < 2000 else '%d' % v, show=[(s, i) for s in (0, 1) for i in (0, 2, 4)], source='Source: Office for National Statistics')
     T.pair(MU, (1770, '01 MPC from changes and then the multiplier: two ideas for 2 marks; average instead of marginal is the trap'), 'AQA 2019 P2 Q01–Q03 (shape)', 'Spending the next pound',
-           [table('Table 1: Public works in the same economy', ['Year', '2023', '2024', '2025'], [['Works (£bn)', 5, 12, 12], ['Output (£bn)', 742, 768, 779], ['Jobless (%)', '8.4', '7.1', '6.6']])], f,
-           'Using the data in Extract A (Figure 1), calculate the size of the multiplier, using the marginal propensity to consume between 2020 and 2025.',
-           calc2('4', 'MPC = (510 − 360) ÷ (600 − 400) = 0.75; multiplier = 1 ÷ (1 − 0.75) = 4', 'the correct MPC (0.75) without the multiplier; OR a correct method with one slip. Using consumption ÷ income in one year (0.85 or 0.9) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that spending on public works may have had a multiplier effect.',
-           ['The multiplier: an injection raises national income by more than the injection itself, as each round of spending becomes income for others',
-            'Table 1: spending on works rose by £7 billion in 2024, and output rose by £26 billion, almost four times as much',
-            'Output went on rising in 2025 (by £11 billion) although spending on works did not, which fits later rounds of spending',
-            'Unemployment fell from 8.4% to 6.6%: firms hired more workers, who spent their wages',
-            'Figure 1: consumption rose with income by about 75p in each extra £1, so much of the extra income was passed on',
-            'Good answers note that output might have risen without the works, for example if exports grew'])
-    ec, pp_ = [F(x) for x in (100, 104, 163, 188, 151, 142)], [F(x, 10) for x in (12, 22, 81, 94, 41, 28)]
-    f = chart('Energy costs of firms in one country, 2020 to 2025 (index, 2020 = 100)', y6, [('Energy costs', ec)], 'Index (2020 = 100)', ymin=80, fmt_=lambda v: '%d' % v, show=[(0, 3)])
+           [table('Table 1: UK households, change on the year before (£ billion, current prices)', ['Year', '2022', '2023', '2024', '2025'], [['Income', *['%d' % v for v in dY]], ['Consumption', *['%d' % v for v in dC]]], source='Source: Office for National Statistics. Income is disposable income')], f,
+           'Using the data in Extract A (Figure 1), calculate the size of the multiplier, using the marginal propensity to consume between 2023 and 2025. Give your answer to the nearest whole number.',
+           calc2('3', 'MPC = (1 786 − 1 655) ÷ (1 945 − 1 747) = 131 ÷ 198 = 0.66; multiplier = 1 ÷ (1 − 0.66) = %s' % fmt(1 / (1 - F(131, 198)), 2), 'the correct MPC (0.66) without the multiplier; OR a correct method with one slip. Using consumption ÷ income in one year (0.95 or 0.92) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the size of the multiplier in the UK may be difficult to predict.',
+           ['The multiplier: an injection raises national income by more than the injection itself. Its size depends on the marginal propensity to consume (MPC), the share of extra income that is spent',
+            'Table 1: in 2024 income rose by £120 billion but consumption by only £54 billion, so about 45p of each extra £1 was spent',
+            'In 2025 income rose by £78 billion and consumption by £77 billion, so almost all of it was spent',
+            'In 2022 consumption rose by £224 billion, far more than the £88 billion rise in income, as people spent again after the lockdowns: the change in spending was not caused by income alone',
+            'So an estimate of the multiplier from one year could be far too low or too high for the next',
+            'Good answers add that taxes and imports are also withdrawals, so the true multiplier is smaller than 1 ÷ (1 − MPC) suggests'],
+           'Real data, checked 24 Dec 2026: Office for National Statistics, series QWND (gross disposable income, including charities) and ABJQ (household consumption).')
+    Yg = [2021, 2022, 2023, 2024, 2025]
+    f = chart('World price of natural gas in Europe, 2021 to 2025 (index, 2021 = 100)', Yg, [('Natural gas', [100, 250, 81, 68, 74])], 'Index (2021 = 100)', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)], source='Source: World Bank')
     T.pair(SR, (1680, '01 a one-step % change from an index that is not at its base (points are the trap)'), 'AQA 2023 P1 Q01–Q02 (shape)', 'When energy costs jump',
-           [table('Table 1: The same country, 2020 to 2025 (%)', ['Year'] + y6, [['Inflation', '1.2', '2.2', '8.1', '9.4', '4.1', '2.8'], ['GDP growth', '1.6', '2.4', '0.3', '−0.6', '0.9', '1.5']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in firms\' energy costs between 2023 and 2025. Give your answer to one decimal place.',
-           calc2(chg(ec[3], ec[5]), '(142 − 188) ÷ 188 × 100 = %s%%' % fmt(pct(ec[3], ec[5]), 3), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; 46 (index points) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the country may have suffered a supply-side shock.',
+           [table('Table 1: The UK economy, 2021 to 2025 (%)', ['Year'] + Yg, [['Inflation', '2.6', '9.1', '7.3', '2.5', '3.4'], ['GDP growth', '8.5', '5.0', '0.4', '1.1', '1.2']], source='Source: ONS. GDP growth in 2021 was high because the economy was recovering from the pandemic')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the price of natural gas between 2022 and 2025. Give your answer to one decimal place.',
+           calc2(chg(250, 74), '(74 − 250) ÷ 250 × 100 = %s%%' % fmt(pct(250, 74), 2), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; 176 (index points) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the UK may have suffered a supply-side shock in 2022.',
            ['A supply-side shock is a sudden change in costs or in the ability to produce; here it shifts SRAS to the left',
-            'Figure 1: energy costs rose from 104 in 2021 to 188 in 2023, an increase of about 81%',
-            'Table 1: inflation rose from 2.2% to 9.4% while growth fell from 2.4% to −0.6%',
-            'Higher inflation together with lower output is what a leftward shift of SRAS gives. A demand shock would move the two in the same direction',
-            'As energy costs fell back in 2024 and 2025, inflation fell and growth returned',
-            'Good answers use the direction of both inflation and growth to tell a supply shock from a demand shock'])
+            'Figure 1: the price of gas rose from 100 to 250 in a year, two and a half times as high. Gas heats buildings and is used to make electricity and many goods, so costs rose across the economy',
+            'Table 1: inflation rose from 2.6% in 2021 to 9.1% in 2022, and growth fell from 5.0% in 2022 to 0.4% in 2023',
+            'Higher inflation together with weaker output is what a leftward shift of SRAS gives. A demand shock would move the two in the same direction',
+            'After gas fell back (81 in 2023, 68 in 2024), inflation fell to 2.5%, with a delay because energy contracts and pay take time to adjust',
+            'Good answers use the direction of both inflation and growth to tell a supply shock from a demand shock, and may note that growth in 2021 and 2022 was also affected by the recovery from the pandemic'],
+           'Real data, checked 24 Dec 2026: World Bank Pink Sheets (natural gas, Europe, yearly average); ONS series D7G7 (inflation) and ABMI (GDP growth).')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(AD, (1720, 'AD left through the wealth effect; one clear shift, 2023 P2 Q7 type'), 'AQA 2023 P2 Q07 (shape)', "China's property slump",
