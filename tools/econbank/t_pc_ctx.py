@@ -89,6 +89,7 @@ def register(B):
               'o duty relief for small brewers lowers their costs, but tapers as output rises, which may stop them growing to a more efficient size (Extract C)',
               'Demand side: craft beer may be income elastic (a luxury), so in a squeeze drinkers switch to cheaper beers; tastes may change back',
               'Evaluation: depends on the size of the cost gap compared with the price premium, on the segment of the market, on access to pubs and shops, on the time period, and on whether "survive" means staying independent; "cannot" should be challenged, since some small brewers survive and grow while many close',
+              'Examples: Camden Town Brewery, bought by the owner of Budweiser in 2015, and Beavertown, bought by Heineken; independent bookshops, which have grown in number in spite of Amazon; small bakeries beside factory bread; the many craft breweries that have closed since 2022',
               'An overall assessment of whether small breweries can survive against large brewers']),
         source='AQA 2025 P1 Q05–Q08 (shape)', rating=1830, tpl='pc_ctx',
         real='Real, checked 23 Dec 2026 on gov.uk (HMRC Beer Manual BEER4010): Small Producer Relief, which replaced Small Brewers Relief in August 2023, gives small producers a lower rate of duty that tapers away as production rises. Recheck from 1 February 2027, when the relief changes. All figures are illustrative. '
@@ -172,6 +173,7 @@ def register(B):
               'Market failure arguments: firms under-invest in training because trained workers may leave (positive externalities, free riding); short-termism and limited access to finance hold back investment',
               'Government failure arguments: tax reliefs for investment cost revenue and may reward investment that would have happened anyway; information problems in choosing which skills to fund',
               'Evaluation: depends on the type of firm and sector, on whether the gains last, on the time period, and on combining a shorter week with investment; "best" and "simplest" should be challenged: the root causes named in Extract C need investment and skills',
+              'Examples: Microsoft Japan (2019), which reported higher sales per worker in a one-month trial; the Icelandic public sector trials of 2015 to 2019; Belgium, where workers may fit full-time hours into four days; Germany and Denmark, with short hours and high output per hour but also more capital per worker',
               'An overall assessment of whether a four-day week is the best way for UK firms to raise labour productivity']),
         source='AQA 2024 P1 Q05–Q08 (shape)', rating=1870, tpl='pc_ctx',
         real='Real, checked 23 Dec 2026: the 2022 UK four-day week trial (61 companies, around 2,900 staff, 56 continued; Autonomy and 4 Day Week Global report, February 2023); full expensing for companies, made permanent in 2023 (gov.uk policy paper); Germany and Denmark\'s short hours and high output per hour (OECD). All figures are illustrative. '

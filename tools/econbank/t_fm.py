@@ -163,44 +163,49 @@ def register(B):
 
     # =============================== EXTRACT A PAIRS ===============================
     y6 = [2020, 2021, 2022, 2023, 2024, 2025]
-    g = [F(x, 10) for x in (12, 15, 34, 46, 52, 50)]
-    f = chart('Yield on ten-year government bonds in one country, 2020 to 2025 (%)', y6, [('Yield', g)], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(6)])
+    y6 = [2020, 2021, 2022, 2023, 2024, 2025]
+    g = [F(x, 100) for x in (37, 79, 245, 407, 414, 458)]
+    f = chart('Yield on ten-year UK government bonds (average for the year, %)', y6, [('Yield', g)], '%', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(6)], source='Source: OECD')
     T.pair(BO, (1910, '01 turns a yield into a price twice and finds the change: the method of 2022 P3 Q25 backwards, which few would see unprompted; 02 needs the inverse relation'), 'Nov 2021 P2 Q01–Q02 (shape)', 'When a safe asset loses money',
-           [table('Table 1: The same country, 2020 and 2025', ['Year', 'Central bank rate (%)', 'Government debt (% of GDP)', 'Debt interest (% of tax revenue)'], [['2020', '0.25', 84, '4.1'], ['2025', '4.50', 99, '9.8']])], f,
+           [table('Table 1: Bank Rate at the end of each year (%)', ['Year'] + y6, [['Bank Rate', '0.10', '0.25', '3.50', '5.25', '4.75', '3.75']], source='Source: Bank of England')], f,
            'A bond with no maturity date pays £50 a year. Using the data in Extract A (Figure 1), calculate the percentage change in its price between 2021 and 2025 if its yield was the same as that of ten-year bonds. Give your answer to one decimal place.',
-           calc2('−70.0%', '2021: 50 ÷ 0.015 = £3 333.33; 2025: 50 ÷ 0.050 = £1 000; (1 000 − 3 333.33) ÷ 3 333.33 × 100 = −70.0%', 'one correct price; OR the right method with no minus sign or "fall"'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the government may have found it harder to manage its finances by 2025.',
-           ['The yield is what the government must pay on new borrowing; when old bonds mature they are replaced at the new rate',
-            'Figure 1: the yield rose from 1.2% in 2020 to 5.0% in 2025, about four times as high',
-            'Table 1: debt rose from 84% to 99% of GDP, so the higher rate applies to a larger sum',
-            'Debt interest took 9.8% of tax revenue in 2025 against 4.1% in 2020, leaving less for services or tax cuts',
-            'The rise in the central bank rate (0.25% to 4.50%) explains part of the rise in yields; worries about the debt may explain some of the rest',
-            'Good answers explain the link between yields and interest payments and note that old debt keeps its old rate until it matures'])
-    f = chart('Interest rates charged by banks and the central bank rate in one country, 2020 to 2025 (%)', y6, [('Small business loans', [F(x, 10) for x in (45, 46, 61, 88, 92, 86)]), ('Central bank rate', [F(x, 10) for x in (5, 5, 20, 45, 45, 30)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 0), (1, 0), (0, 4), (1, 4), (0, 5), (1, 5)])
-    T.pair(BK, (1720, '01 a difference in percentage points, a unit error in 2022 P2 reports; 02 weighs evidence on lending'), 'AQA 2023 P2 Q05–Q06 (shape)', 'The loan that never came',
-           [table('Table 1: Banks and small firms in the same country', ['Year', 'New loans to small firms (£bn)', 'Applications refused (%)', 'Loans not repaid (%)'], [['2021', 58, 19, '1.6'], ['2023', 47, 31, '2.9'], ['2025', 41, 38, '3.8']])], f,
-           'Using the data in Extract A (Figure 1), calculate how much the gap between the interest rate on small business loans and the central bank rate changed between 2020 and 2025. Give your answer in percentage points.',
-           calc2('1.6 percentage points', '2020: 4.5 − 0.5 = 4.0; 2025: 8.6 − 3.0 = 5.6; 5.6 − 4.0 = 1.6 percentage points (wider)', 'both gaps right but no final answer; OR 1.6 given as %'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that commercial banks may have become less willing to take risks.',
-           ['Banks balance profit against security: a loan that is not repaid is a loss',
-            'Table 1: loans not repaid rose from 1.6% to 3.8% between 2021 and 2025, so lending had become riskier',
-            'Applications refused doubled from 19% to 38% and new loans fell from £58 billion to £41 billion',
-            'Figure 1: the central bank rate fell by 1.5 points in 2025 but the rate on small business loans by only 0.6, so banks kept a larger margin to cover risk',
-            'Banks may prefer safer uses for their funds, such as mortgages and government bonds',
-            'Good answers note that lending may also have fallen because firms wanted to borrow less'])
-    m, pz = [F(x, 10) for x in (62, 145, 98, 12, 21, 43)], [F(x, 10) for x in (8, 21, 74, 86, 41, 24)]
-    f = chart('Growth of broad money and inflation in one country, 2020 to 2025 (% a year)', y6, [('Broad money', m), ('Inflation', pz)], '% a year', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1), (1, 3), (0, 3)])
+           calc2(chg(1 / g[1], 1 / g[5]), '2021: 50 ÷ 0.0079 = £%s; 2025: 50 ÷ 0.0458 = £%s; the change is %s%% of the 2021 price' % (fmt(50 / g[1] * 100, 2), fmt(50 / g[5] * 100, 2), fmt((g[1] / g[5] - 1) * 100, 2)), 'one correct price; OR the right method with no minus sign or "fall"'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that changes in Bank Rate may affect the price of government bonds, but are not the only cause.',
+           ['The price of a bond and its yield move in opposite directions, because the yearly payment on an existing bond is fixed',
+            'Table 1: Bank Rate rose from 0.10% at the end of 2020 to 5.25% at the end of 2023. New bonds and savings accounts then paid more, so people would buy old bonds only at a lower price',
+            'Figure 1: over the same years the yield on ten-year bonds rose from 0.37% to 4.07%, which means that their price fell',
+            'But Bank Rate was cut from 5.25% to 3.75% by the end of 2025 while the yield went on rising to 4.58%, so bond prices kept falling',
+            'Something else was therefore at work, such as expected inflation, more government borrowing or sales of bonds by the Bank of England',
+            'Good answers explain that a ten-year yield depends on what people expect Bank Rate to be over ten years, not only on its level today'],
+           'Real data, checked 24 Dec 2026: ten-year gilt yields (OECD series), Bank Rate history (Bank of England).')
+    f = chart('Average interest rate on new bank loans to UK firms, December of each year (%)', [2020, 2023, 2025], [('Small and medium-sized firms', [F(x, 100) for x in (232, 746, 614)]), ('All firms', [F(x, 100) for x in (186, 678, 564)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v if v % 1 else '%d' % v, show=[(s, i) for s in (0, 1) for i in range(3)], source='Source: Bank of England')
+    T.pair(BK, (1720, '01 a difference in percentage points, a unit error in 2022 P2 reports; 02 weighs evidence on lending'), 'AQA 2023 P2 Q05–Q06 (shape)', 'What a small firm pays to borrow',
+           [table('Table 1: Bank Rate and bank lending to small and medium-sized firms in the UK, December of each year (%)', ['Year', 'Bank Rate', 'Growth of lending'], [['2020', '0.10', '25.6'], ['2023', '5.25', '−5.0'], ['2025', '3.75', '2.2']], source='Source: Bank of England. Growth of lending: change in the total owed over the past year')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate how much the gap between the interest rate on loans to small and medium-sized firms and Bank Rate changed between 2023 and 2025. Give your answer in percentage points.',
+           calc2('+0.18 percentage points', '2023: 7.46 − 5.25 = 2.21; 2025: 6.14 − 3.75 = 2.39; 2.39 − 2.21 = 0.18 percentage points (wider)', 'both gaps right but no final answer; OR 0.18 given as %'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that commercial banks may see lending to small and medium-sized firms as risky.',
+           ['Banks balance profit against security: a loan that is not repaid is a loss, so they charge more when the risk is higher',
+            'Figure 1: smaller firms paid more than the average firm in every year shown, for example 7.46% against 6.78% in December 2023',
+            'The rate they paid was more than two percentage points above Bank Rate each time. This gap must cover the bank\'s costs, its profit and the risk of default',
+            'Between 2023 and 2025 Bank Rate was cut by 1.50 points but the rate for smaller firms fell by only 1.32, so banks kept a wider gap',
+            'Table 1: lending fell by 5.0% in 2023, which may show that banks were less willing to lend when interest rates were high and defaults more likely',
+            'Good answers note that lending may also have fallen because firms wanted to borrow less, and that the 25.6% growth in 2020 came from government-backed loans in the pandemic, which carried little risk for banks'],
+           'Real data, checked 24 Dec 2026: Bank of England, Money and Credit, December 2020, December 2023 and December 2025. The part played by government-backed loans in 2020 is general knowledge.')
+    m, pz = [F(x, 10) for x in (245, 124, -10, -24, 34, 40)], [F(x, 10) for x in (12, 47, 80, 41, 29, 26)]
+    neg1 = lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v)
+    f = chart('Growth of broad money and inflation in the United States, 2020 to 2025 (% a year)', y6, [('Broad money', m), ('Inflation', pz)], '% a year', ymin=-5, fmt_=neg1, show=[(0, 1), (1, 1), (1, 2), (0, 3)], source='Source: US Federal Reserve; Bureau of Labor Statistics')
     T.pair(MA, (1920, '01 compounding growth rates over two years, with the documented failure to use a new base; 02 needs the lag between money and prices and its limits'), 'AQA 2022 P2 Q05–Q06 (shape)', 'Does money cause inflation?',
-           [table('Table 1: The same country (% change on previous year)', ['Year', 'Real GDP', 'Broad money', 'Energy prices'], [['2020', '−6.2', '6.2', '−8'], ['2021', '5.1', '14.5', '12'], ['2022', '3.0', '9.8', '61'], ['2023', '0.4', '1.2', '9'], ['2024', '0.9', '2.1', '−14'], ['2025', '1.4', '4.3', '−3']])], f,
-           'Using the data in Extract A (Table 1), calculate the percentage increase in broad money over the two years 2021 and 2022 together. Give your answer to one decimal place.',
-           calc2('25.7%', '1.145 × 1.098 = %s, a rise of %s%%' % (fmt(F(1145 * 1098, 10 ** 6), 4), fmt((F(1145 * 1098, 10 ** 6) - 1) * 100, 2)), 'the right method with a slip in rounding; adding the two rates (24.3%) scores 0'),
+           [table('Table 1: The United States (% change on previous year)', ['Year', 'Real GDP', 'Broad money', 'World oil price'], [['2020', '−2.1', '24.5', '−35'], ['2021', '6.2', '12.4', '69'], ['2022', '2.5', '−1.0', '42'], ['2023', '2.9', '−2.4', '−18'], ['2024', '2.8', '3.4', '−2'], ['2025', '2.2', '4.0', '−14']], source='Source: US Federal Reserve; World Bank; Energy Information Administration. Broad money (M2) is measured in December of each year')], f,
+           'Using the data in Extract A (Table 1), calculate the percentage increase in broad money over the two years 2020 and 2021 together. Give your answer to one decimal place.',
+           calc2('39.9%', '1.245 × 1.124 = %s, a rise of %s%%' % (fmt(F(1245 * 1124, 10 ** 6), 4), fmt((F(1245 * 1124, 10 ** 6) - 1) * 100, 2)), 'the right method with a slip in rounding; adding the two rates (36.9%) scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that fast growth of the money supply may cause inflation.',
            ['If money grows faster than real output, more money chases each good and prices rise (MV = PQ with V steady)',
-            'In 2021 broad money grew by 14.5% while real GDP grew by 5.1%',
-            'Figure 1: inflation rose from 2.1% in 2021 to 7.4% in 2022 and a peak of 8.6% in 2023, about two years after the peak in money growth',
-            'When money growth fell to 1.2% in 2023, inflation dropped to 4.1% and then 2.4%',
+            'In 2020 broad money grew by 24.5% while real GDP fell by 2.1%, and in 2021 it grew by another 12.4%',
+            'Figure 1: inflation rose from 1.2% in 2020 to 4.7% in 2021 and a peak of 8.0% in 2022, about two years after the peak in money growth',
+            'When the money supply fell slightly in 2022 and 2023, inflation dropped to 4.1% and then 2.9%',
             'A time lag is what the theory predicts, because spending takes time to change',
-            'Good answers note that energy prices rose by 61% in 2022, so some of the inflation was cost-push: two things moving together do not prove a cause'])
+            'Good answers note that the price of oil rose by 69% in 2021 and 42% in 2022, so some of the inflation was cost-push: two things moving together do not prove a cause'],
+           'Real data, checked 24 Dec 2026: Federal Reserve M2 through FRED (December on December); Bureau of Labor Statistics (consumer prices, yearly average); World Bank (real GDP, worked out from GDP and its deflator); EIA (Brent crude, yearly average).')
     f = chart('Unemployment in the UK, October to December each year (%)', Y7, [('Unemployment', UR)], '% of labour force', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(7)], source='Source: ONS')
     T.pair(MP, (1730, '01 a mean, as Nov 2021 P2 Q1; 02 real UK data, supporting a statement about policy with two sources'), 'Nov 2021 P2 Q01 and Q06', 'Time to cut?',
            [table('Table 1: Bank Rate and CPI inflation in the UK, end of year (%)', ['Year'] + Y7, [['Bank Rate', '0.75', '0.10', '0.25', '3.50', '5.25', '4.75', '3.75'], ['Inflation', '1.3', '0.6', '5.4', '10.5', '4.0', '2.5', '3.4']], source='Source: Bank of England; ONS')], f,

@@ -174,59 +174,68 @@ def register(B):
           'Free market: Q = 40. Social optimum: 100 − Q = 30 + Q, so Q = 35. Loss without the tax: ½ × 5 × £10 = £25 thousand. With the tax 100 − Q = 50 + Q, so Q = 25. There, benefit is £75 and social cost £55, a gap of £20, so the loss is ½ × 10 × £20 = £100 thousand. The loss is £75 thousand larger: government failure, although the product really did cause an external cost.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    yrs = [2016, 2018, 2020, 2022, 2024, 2026]
-    tp, ft = [F(x) for x in (62, 60, 57, 49, 45, 42)], [F(x) for x in (31, 38, 47, 64, 83, 97)]
-    f = chart('Commercial waste at official tips (thousand tonnes) and reports of fly-tipping (hundreds) in one county, 2016 to 2026', yrs, [('Waste at official tips', tp), ('Fly-tipping reports', ft)], 'Thousand tonnes; hundreds', ymin=0, fmt_=lambda v: '%d' % v)
-    T.pair(GF, (1700, '01 revenue in two years and a difference: two products and units; 02 unintended consequence explained from data'), 'AQA 2022 P1 Q01–Q02 (shape)', 'The price of dumping',
-           [table('Table 1: Tax on waste at official tips', ['Year'] + yrs, [['Tax (£/t)', 84, 89, 94, 99, 126, 130]])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in tax revenue from waste at official tips in the county between 2016 and 2026.',
-           calc2('+£252 000 (a rise of £252 000)', '62 000 × £84 = £5 208 000; 42 000 × £130 = £5 460 000; 5 460 000 − 5 208 000 = £252 000', 'the right method with one slip, or the wrong units (for example £252)'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the tax on waste may have led to government failure.',
+    yL = ['2015–16', '2018–19', '2021–22', '2024–25']
+    rL = [F(919), F(683), F(667), F(486)]; tL = [F(8260, 100), F(8895, 100), F(9670, 100), F(10370, 100)]
+    f = chart('Revenue from the UK tax on waste sent to landfill, years to March (£ million)', yL, [('Revenue', rL)], '£ million', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(4)], source='Source: HM Revenue and Customs')
+    T.pair(GF, (1700, '01 quantity in two years from revenue and a tax per unit, then a change: units; 02 unintended consequence explained from data'), 'AQA 2022 P1 Q01–Q02 (shape)', 'The price of dumping',
+           [table('Table 1: Tax on waste sent to landfill in the UK, standard rate (£ per tonne)', ['Year', '2015–16', '2018–19', '2021–22', '2024–25'], [['Tax', '82.60', '88.95', '96.70', '103.70']], source='Source: HM Revenue and Customs. The tax is paid on each tonne sent to landfill'),
+            table('Table 2: Fly-tipping in England (million cases dealt with by councils)', ['Year', '2023–24', '2024–25'], [['Cases', '1.15', '1.26']], source='Source: Department for Environment, Food and Rural Affairs. Fly-tipping: dumping waste illegally')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in the quantity of waste sent to landfill between 2015–16 and 2024–25. Assume that all of it paid the standard rate. Give your answer in million tonnes to one decimal place.',
+           calc2('−%s million tonnes (a fall of %s million tonnes)' % ((fmt(safe(rL[0] / tL[0] - rL[3] / tL[3], 1), 1),) * 2), 'quantity = revenue ÷ tax per tonne: 919 ÷ 82.60 = %sm; 486 ÷ 103.70 = %sm; the difference is %sm' % (fmt(rL[0] / tL[0], 2), fmt(rL[3] / tL[3], 2), fmt(rL[0] / tL[0] - rL[3] / tL[3], 2)), 'the right method with one slip in rounding or units; OR both quantities right without the change'),
+           'Explain how the data in Extract A (Table 1, Table 2 and Figure 1) show that the tax on waste may have led to government failure.',
            ['Government failure: intervention leaves resources worse allocated; here through an unintended consequence',
-            'Table 1: the tax rose from £84 to £130 a tonne. The aim was to make firms count the external cost of waste and produce less of it',
-            'Figure 1: waste at official tips fell from 62 000 to 42 000 tonnes, which looks like success',
-            'But reports of fly-tipping rose from 3 100 to 9 700, and rose faster after 2020 as the tax went up',
-            'Illegal dumping has higher external costs (polluted land, clean-up paid for by councils and farmers) than waste taken to a managed tip',
-            'Good answers note what is missing: how much waste was recycled, how large each dump was, and whether people have simply become more likely to report it'])
-    y5 = [2020, 2021, 2022, 2023, 2024, 2025]
-    reg_, pr_ = [F(x) for x in (11, 19, 31, 38, 37, 52)], [F(x, 10) for x in (364, 351, 372, 366, 341, 298)]
-    f = chart('Sales of electric cars in one country, 2020 to 2025 (thousands)', y5, [('Sales', reg_)], 'Thousands', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 3)])
-    T.pair(TX, (1690, '01 subsidy cost as price × quantity with units in thousands (a documented unit trap); 02 effect of a subsidy from data'), 'AQA 2023 P1 Q01–Q02 (shape)', 'Paying drivers to go electric',
-           [table('Table 1: Average price and government grant for a new electric car (£)', ['Year'] + y5, [['Price', '36 400', '35 100', '37 200', '36 600', '34 100', '29 800'], ['Grant', '3 000', '3 000', '3 000', '2 500', '0', '3 750']])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate how much the government spent on grants for electric cars in 2025.',
-           calc2('£195 million (£195 000 000)', '52 000 × £3 750 = £195 000 000', 'the right method with a slip in units, for example £195 000; reading the wrong year scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that government grants may have increased sales of electric cars.',
+            'Table 1: the tax rose from £82.60 to £103.70 a tonne. The aim was to make firms count the external cost of waste and send less of it to landfill',
+            'Figure 1: revenue fell from £919 million to £486 million although the tax was higher, so much less waste was taken to landfill, which looks like success',
+            'But councils dealt with 1.26 million cases of fly-tipping in 2024–25, up from 1.15 million a year before: the tax gives some people a reason to dump waste illegally',
+            'Illegal dumping has higher external costs (polluted land, clean-up paid for by councils and farmers) than waste taken to a managed site',
+            'Good answers note what is missing: how much waste was recycled or burned instead, and whether fly-tipping rose because of the tax, since most of it may be household waste'],
+           'Real data, checked 24 Dec 2026: HMRC landfill tax bulletin and rates; Defra fly-tipping statistics for England, 2024 to 2025. Some waste pays a lower rate, so the tonnes worked out here are lower than the true total.')
+    yH = ['2022–23', '2023–24', '2024–25', '2025–26']
+    nH, gH = [F(x) for x in (9952, 13835, 25207, 31104)], [F(x, 10) for x in (500, 884, 1888, 2331)]
+    f = chart('Heating systems installed with a government grant in England and Wales (thousands)', yH, [('Installed', [safe(x / 1000, 1) for x in nH])], 'Thousands', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v if v % 1 else '%d' % v, show=[(0, i) for i in range(4)], source='Source: Ofgem, 2026. Almost all are heat pumps')
+    T.pair(TX, (1690, '01 average subsidy as spending ÷ quantity in two years, with units in thousands and millions (a documented unit trap); 02 effect of a subsidy from data'), 'AQA 2023 P1 Q01–Q02 (shape)', 'Paying homes to change their heating',
+           [table('Table 1: The Boiler Upgrade Scheme', ['Year', '2022–23', '2023–24', '2024–25', '2025–26'], [['Grants (£m)', '50.0', '88.4', '188.8', '233.1']], source='Source: Ofgem, 2026. Grants (£m): total paid by the government. The grant for a heat pump rose from £5 000 to £7 500 in October 2023')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in the average grant paid for each heating system between 2022–23 and 2025–26. Give your answer to the nearest £10.',
+           calc2('+£%s (a rise of £%s)' % (('2 ' + str(int(round(float((F(2331, 10) / F(311, 10) - F(500, 10) / F(100, 10)) * 1000), -1)))[1:],) * 2), 'average = total ÷ number: 2025–26 = £233.1m ÷ 31 100 = £%d; 2022–23 = £50.0m ÷ 10 000 = £%d' % (round(float(F(233100000, 31100))), 5000), 'the right method with one slip in units or rounding; OR one correct average'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that a government grant may have increased the number of homes with low-carbon heating.',
            ['A grant is a subsidy: it lowers the price that buyers pay, or raises what sellers receive, so the quantity bought rises',
-            'Sales rose every year that a grant was paid, from 11 000 in 2020 to 38 000 in 2023',
-            'In 2024 there was no grant and sales slipped to 37 000, although the average price before the grant had fallen by £2 500',
-            'In 2025 a larger grant of £3 750 came with a rise to 52 000 (%s)' % chg(reg_[4], reg_[5]),
-            'The pattern fits: the change in 2024 and 2025 follows the change in the grant',
-            'Good answers note other causes: the price itself fell by £4 300 in 2025, and there may be more chargers and models. Some buyers would have bought anyway, so part of the grant had no effect'])
-    q_ = ['Steel', 'Power', 'Cement', 'Paper']
-    f = chart('Cost of cutting one more tonne of carbon dioxide, by industry (£)', q_, [('Cost per tonne', [F(x) for x in (95, 40, 70, 25)])], '£ per tonne', kind='bar', fmt_=lambda v: '%d' % v, show=[(0, 1), (0, 2)])
-    T.pair(RG, (1720, '01 what a firm saves by trading: needs a gap in price times a quantity; 02 reasons for trade from data'), 'AQA 2024 P1 Q01–Q02 (shape)', 'A market in pollution',
-           [table('Table 1: One firm in each industry, 2025 (thousand tonnes of CO2)', ['Industry'] + q_, [['Emissions', 80, 120, 60, 30], ['Permits', 60, 120, 50, 30]])], f,
-           'The price of a permit to emit one tonne is £55. Using the data in Extract A (Table 1 and Figure 1), calculate how much the steel firm saves by buying permits, compared with cutting its emissions to the level its own permits allow.',
-           calc2('£800 000', 'it needs 80 000 − 60 000 = 20 000 more permits; saving = 20 000 × (£95 − £55) = £800 000', 'the right method with one slip in units or arithmetic; OR the cost of the permits (£1.1 million) or of cutting (£1.9 million) worked out correctly'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that a market in pollution permits can reduce emissions at the lowest cost.',
-           ['A permit allows its owner to emit a set amount. The government fixes the total, and firms may trade',
-            'Figure 1: the cost of cutting a tonne varies from £25 in paper to £95 in steel',
-            'At a permit price of £55 paper (£25) and power (£40) gain by cutting emissions and selling permits; steel (£95) and cement (£70) gain by buying',
-            'Table 1: steel and cement have fewer permits than they need (20 000 and 10 000 tonnes short), so they are the likely buyers',
-            'So the cuts are made where they cost least, while the total is still limited',
-            'Good answers explain that trade helps both sides, and that the total falls only if the government issues fewer permits'])
-    f = chart('Combined market share of the four largest firms and average price of a funeral in one city, 2015 to 2025', [2015, 2017, 2019, 2021, 2023, 2025], [('Four-firm share (%)', [F(x) for x in (38, 47, 55, 66, 74, 81)]), ('Price (£ hundred)', [F(x, 10) for x in (284, 311, 348, 397, 451, 503)])], 'Per cent; £ hundred', ymin=20, fmt_=lambda v: '%g' % round(v, 1))
-    T.pair(CP, (1730, '01 real-terms change with prices: deflate by an index (2024 P1 Q1: under 10% full marks, here with both numbers given)'), 'AQA 2024 P1 Q01–Q02 (shape)', 'The price of a funeral',
-           [table('Table 1: Consumer prices and complaints', ['Year', '2015', '2020', '2025'], [['CPI', '100.0', '108.7', '137.5'], ['Complaints', 14, 41, 96]])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the price of a funeral in 2025 at 2015 prices. Give your answer to the nearest pound.',
-           calc2('£3 658', '£5 030 ÷ 137.5 × 100 = £3 658.18', 'the right method with a slip in rounding, or no pound sign; £2 840 × 1.375 = £3 905 answers a different question and scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the Competition and Markets Authority may need to investigate the market.',
+            'Figure 1: installations with a grant rose from 10.0 to 31.1 thousand a year between 2022–23 and 2025–26, about three times as many',
+            'Table 1: the grant rose from £5 000 to £7 500 in October 2023. In the first full year after that (2024–25) installations rose from 13.8 to 25.2 thousand (%s)' % chg(F(138), F(252)),
+            'So the biggest rise followed the larger grant, which is what a movement along the demand curve predicts when the price to the buyer falls',
+            'Heating without burning gas has external benefits (less carbon dioxide), so more installations may move the market towards the social optimum',
+            'Good answers note other causes, such as gas prices and more trained fitters, and that some homes would have changed anyway, so part of the £233.1 million had no effect'],
+           'Real data, checked 24 Dec 2026: Ofgem, Boiler Upgrade Scheme annual report, April 2025 to March 2026.')
+    inds = ['Power', 'Cement', 'Refining', 'Steel']
+    eA, eB = [F(x) for x in (962, 122, 117, 118)], [F(x) for x in (555, 78, 101, 86)]
+    f = chart('Carbon dioxide from four industries in the EU permit scheme (million tonnes)', inds, [('2019', eA), ('2025', eB)], 'Million tonnes', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(s, i) for s in (0, 1) for i in range(4)], source='Source: European Commission, 2026. Power includes other plants that burn fuel for energy')
+    T.pair(RG, (1720, '01 value of permits in two years, where price and quantity move in opposite directions; 02 what makes a permit market work, from data'), 'AQA 2024 P1 Q01–Q02 (shape)', 'A market in pollution',
+           [table('Table 1: Pollution permits and the cement industry in the EU', ['Year', '2024', '2025'], [['Permit price', '€65', '€74'], ['Cement CO2', '91', '78']], source='Source: European Securities and Markets Authority; European Commission. Permit price: average for one tonne of carbon dioxide. Cement CO2: million tonnes')], f,
+           'Firms need one permit for each tonne of carbon dioxide. Using the data in Extract A (Table 1), calculate the change in the total value of the permits needed by the cement industry between 2024 and 2025.',
+           calc2('−€143 million (a fall of €143 million)', '2024: 91m × €65 = €5 915m; 2025: 78m × €74 = €5 772m; 5 772 − 5 915 = −€143m', 'the right method with one slip in units or arithmetic; OR both values without the change'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that a market in pollution permits may reduce emissions.',
+           ['A permit allows its owner to emit a set amount. The government fixes the total number, and firms may trade them, so pollution has a price',
+            'Table 1: a permit cost about €74 a tonne in 2025, up from €65, so each tonne avoided saved a firm more money than before',
+            'Table 1: emissions from cement fell from 91 to 78 million tonnes in the same year (%s)' % chg(F(91), F(78)),
+            'Figure 1: emissions fell in all four industries between 2019 and 2025, for example by 42% in power (962 to 555 million tonnes)',
+            'The cuts were uneven: refining changed by only %s. Firms that can cut cheaply do so and sell permits; those that cannot buy them, so the total falls at a lower cost' % chg(eA[2], eB[2]),
+            'Good answers note that other causes are possible, such as lower output of cement and steel or subsidies for wind and solar power, and that some firms receive free permits'],
+           'Real data, checked 24 Dec 2026: European Commission, Climate Action Progress Report 2026 (emissions by sector); ESMA, Carbon Markets Report 2026 (average price of EU allowances).')
+    yF = [2004, 2007, 2010, 2013, 2016, 2019]; pF = [F(x) for x in (1835, 2288, 2713, 3225, 3649, 4115)]
+    f = chart('Average price of a simple funeral in the UK (£)', yF, [('Price', pF)], '£', ymin=0, fmt_=lambda v: '%d %03d' % divmod(int(v), 1000) if v >= 1000 else '%d' % v, source='Source: SunLife, Cost of Dying Report 2025')
+    T.pair(CP, (1730, '01 real-terms change with prices: deflate by an index (2024 P1 Q1: under 10% full marks), here from a base that is not 100'), 'AQA 2024 P1 Q01–Q02 (shape)', 'The price of a funeral',
+           [table('Table 1: Consumer prices index (2015 = 100)', ['Year', '2004', '2010', '2019'], [['CPI', '76.5', '89.4', '107.8']], source='Source: Office for National Statistics'),
+            table('Table 2: The UK funeral market before 2019', ['Fact', 'Measure', 'Value'], [['Size', 'Share of branches owned by the two largest firms', '30%'], ['Largest firm', 'Fees above those of other funeral directors', 'About £800'], ['Second largest', 'Fees above those of other funeral directors', 'About £1 400']], source='Source: Competition and Markets Authority, 2020')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the price of a funeral in 2019 at 2004 prices. Give your answer to the nearest pound.',
+           calc2('£2 920', '£4 115 ÷ 107.8 × 76.5 = £%s' % fmt(F(4115) / F(1078) * 765, 2), 'the right method with a slip in rounding, or no pound sign; dividing by 107.8 alone gives the price at 2015 prices (£3 817), which scores 1'),
+           'Explain how the data in Extract A (Table 1, Table 2 and Figure 1) show that the Competition and Markets Authority may have had good reason to investigate the market in 2019.',
            ['Competition authorities look for signs that firms have market power and are using it against consumers',
-            'Figure 1: the share of the four largest firms rose from 38% to 81%, so the market is now highly concentrated',
-            'The price rose from £2 840 to £5 030, by about 77%, while consumer prices rose by 37.5%: a real increase',
-            'Complaints rose from 14 to 96, which suggests worse service or less choice',
+            'Figure 1: the price rose from £1 835 to £4 115 between 2004 and 2019 (%s)' % chg(pF[0], pF[-1]),
+            'Table 1: consumer prices rose by only %s over the same years, so the real price of a funeral rose by about 59%%' % chg(F(765), F(1078)).lstrip('+'),
+            'Table 2: the two largest firms charged about £800 and £1 400 more than others and still kept customers, which would be hard in a competitive market',
             'Buyers are grieving, pressed for time and rarely shop around, so demand is inelastic and information poor: market power is easier to use',
-            'Good answers note that this is evidence for an investigation and not proof: costs may have risen, and one city may be served by firms from outside'])
+            'Good answers note that this is evidence for an investigation and not proof: the two largest firms own only 30% of branches, and costs or quality may differ'],
+           'Real data, checked 24 Dec 2026: SunLife (simple attended funeral), ONS series D7BT, and the final report summary of the CMA funerals market investigation (December 2020). The CMA opened it in March 2019.')
+    safe(F(4115) / F(1078) * 765, 0)
     safe(F(5030) / F(1375, 10) * 100, 0)
 
     # =============================== NINE-MARKERS ===============================

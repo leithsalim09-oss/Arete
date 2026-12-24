@@ -215,60 +215,65 @@ def register(B):
          'The tax raises the price of flights. Flights and trains are substitutes (competitive demand), so some travellers switch: demand for rail shifts right and fares tend to rise, unless there is plenty of spare capacity.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    yrs = list(range(2019, 2026))
-    straw_p = [F(x, 100) for x in (240, 252, 260, 318, 335, 296, 284)]; straw_q = [F(x) for x in (124, 126, 123, 104, 99, 113, 118)]
-    rev = [a * b for a, b in zip(straw_p, straw_q)]
-    f = chart('Average price of UK strawberries, 2019 to 2025 (£ per kilogram)', yrs, [('Price', straw_p)], '£ per kg', ymin=2, fmt_=lambda v: '%.2f' % v, show=[(0, 4)])
-    T.pair(EQ, (1720, 'revenue in two years then a % change (2024 P1 Q5 level, almost 60% full, with an extra step); 02 one claim'), 'AQA 2019 P1 Q01–Q02 (shape)', 'The market for strawberries',
-           [table('Table 1: UK strawberries sold, 2019 to 2025 (thousand tonnes)', ['Year'] + yrs, [['Sold'] + [num(x) for x in straw_q]])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the percentage change in the value of strawberry sales between 2019 and 2023. Give your answer to one decimal place.',
-           calc2(chg(rev[0], rev[4]), 'value = price × quantity: 2019 = £2.40 × 124 000 tonnes = £%sm; 2023 = £3.35 × 99 000 tonnes = £%sm; change = %s%%' % (fmt(rev[0], 2), fmt(rev[4], 2), fmt(pct(rev[0], rev[4]), 3)),
-                 'the right method with a slip in rounding or in one value; OR the answer without a percentage sign. The change in price alone (%s) or in quantity alone (%s) scores 0' % (chg(straw_p[0], straw_p[4]), chg(straw_q[0], straw_q[4]))),
-           'Explain how the data in Extract A show that a fall in supply was the main cause of the change in the strawberry market between 2021 and 2023.',
+    sv, sp = [F(x) for x in (471, 431, 454)], [F(x, 100) for x in (442, 437, 489)]; Y3 = [2023, 2024, 2025]
+    f = chart('Average farm gate price of UK strawberries, 2023 to 2025 (£ per kilogram)', Y3, [('Price', sp)], '£ per kg', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, 1)], source='Source: Defra')
+    T.pair(EQ, (1720, 'a quantity worked back from value and price in two years, then a % change (2024 P1 Q5 level, almost 60% full, with an extra step); 02 one claim'), 'AQA 2019 P1 Q01–Q02 (shape)', 'The market for strawberries',
+           [table('Table 1: UK strawberry crop, 2023 to 2025', ['Year'] + Y3, [['Value (£m)'] + sv], source='Source: Defra. In 2025 the area planted hardly changed, but the average yield per hectare fell by 3.5%')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the percentage change in the quantity of strawberries sold between 2023 and 2025. Give your answer to one decimal place.',
+           calc2(chg(sv[0] / sp[0], sv[2] / sp[2]), 'quantity = value ÷ price: 2023 = £471m ÷ £4.42 = %sm kg; 2025 = £454m ÷ £4.89 = %sm kg; change = %s%%' % (fmt(sv[0] / sp[0], 2), fmt(sv[2] / sp[2], 2), fmt(pct(sv[0] / sp[0], sv[2] / sp[2]), 3)),
+                 'the right method with a slip in rounding or in one quantity; OR the answer without a minus sign, the word "fall" or a percentage sign. The change in value alone (%s) or in price alone (%s) scores 0' % (chg(sv[0], sv[2]), chg(sp[0], sp[2]))),
+           'Explain how the data in Extract A show that a fall in supply was the main cause of the change in the strawberry market between 2024 and 2025.',
            ['If supply falls and demand does not, we expect a higher price and a smaller quantity: a movement up the demand curve',
-            'Figure 1: the price rose from £2.60 in 2021 to £3.35 per kg in 2023 (%s)' % chg(straw_p[2], straw_p[4]),
-            'Table 1: the quantity sold fell from %d to %d thousand tonnes over the same years (%s)' % (straw_q[2], straw_q[4], chg(straw_q[2], straw_q[4])),
+            'Figure 1: the price rose from £4.37 in 2024 to £4.89 per kg in 2025 (%s)' % chg(sp[1], sp[2]),
+            'The value of the crop rose by less (£431m to £454m, %s), so the quantity sold must have fallen: from about %s to %s million kg' % (chg(sv[1], sv[2]), fmt(sv[1] / sp[1], 0), fmt(sv[2] / sp[2], 0)),
             'Price and quantity moved in opposite directions, which is what a shift of supply along the demand curve produces. A rise in demand would have raised both',
-            'After 2023 the price fell and the quantity recovered: supply shifted back to the right',
-            'Good answers use both sources and say why the opposite movements point to supply'])
-    yrs2 = [2020, 2021, 2022, 2023, 2024, 2025]; cu = [F(x) for x in (4810, 6770, 7120, 6820, 7150, 7560)]; cpi = [F(x, 10) for x in (1000, 1026, 1119, 1201, 1231, 1273)]
-    real = cu[-1] / cpi[-1] * 100 / cu[0] * 100 - 100
-    f = chart('World output of electric cars, 2020 to 2025 (millions)', yrs2, [('Electric cars', [F(x, 10) for x in (31, 66, 102, 138, 171, 208)])], 'Millions', kind='bar', fmt_=lambda v: '%.1f' % v)
-    T.pair(DEM, (1900, '2024 P1 Q1 twin: a real-terms % change, under 10% full marks, the most failed calculation in any report'), 'AQA 2024 P1 Q01–Q02', 'The price of copper',
-           [table('Table 1: Price of copper (£ per tonne) and UK consumer price index (2020 = 100)', ['Year'] + yrs2, [['Copper'] + [num(x) for x in cu], ['Price index'] + ['%.1f' % float(x) for x in cpi]])], f,
-           'Using the data in Extract A (Table 1), calculate the percentage change in the price of copper, in real terms, between 2020 and 2025. Give your answer to one decimal place.',
-           calc2(fmt(safe(real, 1), 1, True) + '%', '%s ÷ 1.273 = %s in 2020 prices; (%s − 4 810) ÷ 4 810 × 100 = %s%%' % (num(cu[-1]), fmt(cu[-1] / F(1273, 1000), 1), fmt(cu[-1] / F(1273, 1000), 1), fmt(real, 3)),
-                 'the right method with a slip in rounding; OR the nominal change minus inflation (%s − 27.3 = %s). The nominal change (%s) on its own scores 0' % (fmt(pct(cu[0], cu[-1]), 1), fmt(pct(cu[0], cu[-1]) - F(273, 10), 1), chg(cu[0], cu[-1]))),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the demand for copper is likely to be a derived demand.',
-           ['Derived demand: a good is wanted because of the demand for what it is used to make. Copper is used in the motors and wiring of electric cars',
-            'Figure 1: output of electric cars rose from 3.1 million to 20.8 million, more than six times as many',
-            'Table 1: the price of copper rose from £4 810 to £7 560 a tonne over the same years (%s), faster than prices in general (27.3%%)' % chg(cu[0], cu[-1]),
-            'Both rose most quickly between 2020 and 2021: copper by %s and electric car output from 3.1 to 6.6 million' % chg(cu[0], cu[1]),
-            'The link: more cars need more copper, so demand for copper shifts right and its price rises',
-            'Good answers note that copper dipped in 2023 while car output kept rising, so other causes (supply, other uses of copper) also matter'])
-    f = chart('Quantity of rental bikes demanded and supplied in a city at different prices (thousand hires a day)', ['£1', '£2', '£3', '£4', '£5'], [('Demanded', [48, 40, 32, 24, 16]), ('Supplied', [12, 20, 28, 36, 44])], 'Thousand hires a day', xlabel='Price of a hire', show=[(0, 1), (1, 1)])
-    T.pair(EQ, (1660, '01 one ratio (2022 P1 Q1 shape, under half full marks); 02 needs excess demand explained'), 'AQA 2022 P1 Q01–Q02 (shape)', 'Bike hire in a city',
-           [table('Table 1: Bike hire at the current price of £2, by day', ['Day', 'Mon', 'Wed', 'Fri', 'Sat'], [['Hires (000)', 20, 20, 20, 20], ['Unmet (000)', 14, 17, 21, 28]]) + '\n\nUnmet = searches in the hire app at £2 that found no bike'], f,
-           'Using the data in Extract A (Table 1), calculate the number of unmet searches on Saturday for each bike hired on Saturday. Give your answer to one decimal place.',
-           calc2('1.4', '28 ÷ 20 = 1.4 unmet searches for each hire (1.4:1)', 'the ratio upside down but correctly worked (20 ÷ 28 = 0.7); OR the right method for another day'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market for bike hire is in disequilibrium.',
+            'Table 1 gives the cause: the yield per hectare fell by 3.5% while the area planted hardly changed',
+            'Good answers use both sources and may note the contrast with 2023 to 2024, when price and quantity both fell, which points to weaker demand'],
+           'Real data, checked 24 Dec 2026: Defra, Agriculture in the UK 2025, chapter 7 (value and farm gate price, 2025 provisional) and Horticulture statistics 2025 (area and yield).')
+    yrs2 = [2020, 2021, 2022, 2023, 2024, 2025]
+    io, us = [F(x, 10) for x in (1206, 1094, 1002)], [F(x, 10) for x in (1000, 1029, 1056)]
+    real = io[2] / us[2] * 100
+    f = chart('Floor space of new buildings started in China, 2023 to 2025 (million square metres)', Y3, [('New buildings started', [954, 739, 588])], 'Million square metres', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 1)], source='Source: National Bureau of Statistics of China')
+    T.pair(DEM, (1900, '2024 P1 Q1 twin: a real-terms % change, under 10% full marks, the most failed calculation in any report'), 'AQA 2024 P1 Q01–Q02', 'The price of iron ore',
+           [table('Table 1: World price of iron ore (US$ per tonne) and US consumer price index (2023 = 100)', ['Year'] + Y3, [['Iron ore', '120.6', '109.4', '100.2'], ['Price index', '100.0', '102.9', '105.6']], source='Source: World Bank; US Bureau of Labor Statistics. Iron ore is used to make steel, much of which goes into buildings')], f,
+           'Using the data in Extract A (Table 1), calculate the percentage change in the price of iron ore, in real terms, between 2023 and 2025. Give your answer to one decimal place.',
+           calc2(fmt(safe(pct(io[0], real), 1), 1, True) + '%', '100.2 ÷ 1.056 = $%s in 2023 prices; (%s − 120.6) ÷ 120.6 × 100 = %s%%' % (fmt(real, 2), fmt(real, 2), fmt(pct(io[0], real), 2)),
+                 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; OR the nominal change minus inflation (−16.9 − 5.6 = −22.5). The nominal change (−16.9%) on its own scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the demand for iron ore is likely to be a derived demand.',
+           ['Derived demand: a good is wanted because of the demand for what it is used to make. Iron ore is made into steel, and steel goes into buildings',
+            'Figure 1: new building in China fell from 954 to 588 million square metres (%s)' % chg(954, 588),
+            'Table 1: over the same years the price of iron ore fell from $120.6 to $100.2 a tonne (%s), while prices in general rose by 5.6%%' % chg(io[0], io[2]),
+            'Both fell in each year, 2024 and 2025',
+            'The link: fewer new buildings need less steel, so demand for iron ore shifts left and its price falls',
+            'Good answers note that the price fell by less than building did, so other uses of steel, other countries and the supply of ore also matter'],
+           'Real data, checked 24 Dec 2026: World Bank Pink Sheet, January 2026 (iron ore); BLS annual average CPI-U changes of 2.9% in 2024 and 2.6% in 2025, chained; National Bureau of Statistics of China, yearly real estate releases for 2023, 2024 and 2025.')
+    f = chart('Average weekly rent in England, 2023/24 (£)', ['Social rent', 'Affordable rent', 'Private rent'], [('Rent', [103, 141, 297])], '£ a week', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 1)], source='Source: Ministry of Housing; ONS (private rent, March 2024)')
+    T.pair(EQ, (1660, '01 one ratio (2022 P1 Q1 shape, under half full marks); 02 needs excess demand explained'), 'AQA 2022 P1 Q01–Q02 (shape)', 'Waiting for a council home',
+           [table('Table 1: Social housing in England, 2023/24 (thousands)', ['Thousands', 'Waiting list', 'Homes let', 'Homes added', 'Homes lost'], [['Number', '1 331', '260', '19.9', '20.6']], source='Source: Ministry of Housing; Shelter. Waiting list: households in 2024. Homes let: new lettings in the year')], f,
+           'Using the data in Extract A (Table 1), calculate the number of households on the waiting list for each social home let in the year. Give your answer to one decimal place.',
+           calc2('5.1', '1 331 ÷ 260 = 5.12 households for each home let (5.1:1)', 'the ratio upside down but correctly worked (260 ÷ 1 331 = 0.2); OR the right method with a slip in rounding'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market for social housing is in disequilibrium.',
            ['Disequilibrium: the quantity demanded and the quantity supplied are not equal at the current price',
-            'Figure 1: at £2, 40 thousand hires a day are demanded but only 20 thousand are supplied, excess demand of 20 thousand',
-            'Table 1: hires are stuck at 20 thousand every day, the most that is supplied at £2, while unmet searches run from 14 to 28 thousand',
-            'In equilibrium there would be no unmet demand. The two lines meet at a price between £3 and £4, so £2 is below the equilibrium price',
-            'If the price were free to move we would expect it to rise, cutting the quantity demanded and raising the quantity supplied'])
-    f = chart('Price of cement and price of concrete blocks, 2020 to 2025 (index, 2020 = 100)', yrs2, [('Cement', [100, 106, 131, 148, 151, 149]), ('Concrete blocks', [100, 109, 128, 141, 143, 140])], 'Index (2020 = 100)', ymin=90, show=[(0, 3), (1, 3)])
-    T.pair(REL, (1700, '01 index number change read as a % between two later years (points are the trap); 02 links two markets'), 'AQA 2019 P1 Q01–Q02 (shape)', 'Cement and concrete blocks',
-           [table('Table 1: New homes started in the UK, 2020 to 2025 (thousands)', ['Year'] + yrs2, [['Homes'] + [148, 189, 183, 142, 128, 139]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the price of cement between 2020 and 2023. Give your answer to the nearest whole number.',
-           calc2('+48%', '(148 − 100) ÷ 100 × 100 = 48%', 'the answer without a % sign (48 index points is right only because 2020 is the base year)'),
-           'Explain how the data in Extract A (Figure 1) show that cement is an important input in the production of concrete blocks.',
+            'Table 1: 1.33 million households were waiting but only 260 000 homes were let in the year, so there is excess demand',
+            'Figure 1: the average social rent was £103 a week against £297 for a private home, so the rent is held well below the market level',
+            'At a rent of about a third of the private rent more households want a social home, and the rent does not rise to clear the shortage: a queue does the rationing instead',
+            'Supply is not closing the gap: 19 900 homes were added and 20 600 were lost',
+            'Good answers explain that in a free market the excess demand would push the rent up, and may note that private rents include dearer homes and areas, so the two are not exactly alike'],
+           'Real data, checked 24 Dec 2026: Ministry of Housing, Social housing lettings 2024 to 2025 (lettings and average rents for 2023/24); Shelter, using the ministry\'s figures (waiting list, homes added and lost); ONS, average private rent in England in March 2024, £1,285 a month.')
+    Y5 = [2021, 2022, 2023, 2024, 2025]; gx, ux = [100, 250, 81, 68, 74], [100, 145, 74, 70, 87]
+    f = chart('World prices of natural gas in Europe and of urea fertiliser, 2021 to 2025 (index, 2021 = 100)', Y5, [('Natural gas', gx), ('Urea', ux)], 'Index (2021 = 100)', ymin=0, show=[(0, i) for i in range(1, 5)] + [(1, 1), (1, 4)], source='Source: World Bank')
+    T.pair(REL, (1700, '01 index number change read as a % between two later years (points are the trap); 02 links two markets'), 'AQA 2019 P1 Q01–Q02 (shape)', 'Natural gas and fertiliser',
+           [table('Table 1: World price of urea fertiliser (US$ per tonne)', ['Year'] + Y5, [['Urea', '483', '700', '358', '338', '423']], source='Source: World Bank. Urea is made from ammonia, and most ammonia is made from natural gas')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the price of natural gas between 2022 and 2024. Give your answer to the nearest whole number.',
+           calc2(chg(250, 68, 0), '(68 − 250) ÷ 250 × 100 = %s%%' % fmt(pct(250, 68), 1), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; 182 (index points) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that natural gas is an important input in the production of urea fertiliser.',
            ['An input is something used to make another good. If its price rises, the cost of making the other good rises and its supply shifts left, raising its price',
-            'Figure 1: cement rose from 100 to 148 between 2020 and 2023 and blocks from 100 to 141: large rises at the same time',
-            'Both rose fastest between 2021 and 2022: cement from 106 to 131 (%s), blocks from 109 to 128 (%s)' % (chg(106, 131), chg(109, 128)),
-            'Both then levelled off and fell slightly by 2025 (149 and 140)',
-            'Blocks rose by less than cement in total, as we expect when cement is only part of their cost',
-            'Good answers explain the link through costs and supply, and do not just say that the lines look alike'])
+            'Figure 1: between 2021 and 2022 gas rose from 100 to 250; Table 1: urea rose from $483 to $700 a tonne (%s) in the same year' % chg(483, 700),
+            'When gas fell to 81 in 2023, urea fell to $358 (%s); both fell a little more in 2024' % chg(700, 358),
+            'Both rose again in 2025: gas from 68 to 74, urea from $338 to $423',
+            'Urea rose by less than gas in 2022, as we expect when gas is only part of its cost',
+            'Good answers explain the link through costs and supply, do not just say that the lines look alike, and may note that urea rose faster than gas in 2025, so something else was at work too'],
+           'Real data, checked 24 Dec 2026: World Bank Pink Sheets of January 2024 and January 2026 (natural gas, Europe, and urea, yearly averages; index numbers worked out from them).')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(EQ, (1700, '2025 P1 Q3 shape: one supply shift with a diagram, the easier 9-marker of its paper'), 'AQA 2025 P1 Q03 (shape)', 'The price of eggs',

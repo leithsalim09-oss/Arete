@@ -7,39 +7,39 @@ def register(B):
     T = Topic(B, 'Individual economic decision making', 'xdm')
 
     # ------------------------------- 9 marks, B
-    T.nine(II, (1660, 'better information shifts demand once: short chain with the cause named'), 'AQA 2023 P1 Q03 (easier)', 'A label on a tin',
-           '''For years the people of Averne ate a cheap spread called Goldie. The tin had a picture of a cow on it. In 2023 a law was passed that the front of every packet must show, in large letters, how much sugar is in it. Goldie was 54% sugar. Few had known this.
-           In six months sales fell from 9 million tins a year to 6 million, and the price from £2.40 to £2.10. The cow is still there. She is now quite small.''',
-           'Few had known this', 'With the help of a diagram, explain how better information may affect the market for a product.',
+    T.nine(II, (1660, 'better information shifts demand once: short chain with the cause named'), 'AQA 2023 P1 Q03 (easier)', 'Warning labels in Chile',
+           """In 2016 Chile made food companies put black warning signs, like small stop signs, on the front of packets that were high in sugar, salt, fat or calories. Many parents were surprised to find them on breakfast cereals that they had thought were healthy. Studies found that families then bought about a quarter less of the drinks that carried a warning. Take one brand of cereal. If its sales fall from 9 million packets a year to 6 million, the maker may also have to cut its price, for example from £2.40 to £2.10.""",
+           'Many parents were surprised', 'With the help of a diagram, explain how better information may affect the market for a product.',
            'demand shifts left from D1 to D2 along an unchanged supply curve; the price falls from 2.40 to 2.10 and the quantity from 9 to 6 million',
-           ['Imperfect information: buyers did not know what they were buying ([[Few had known this]])',
+           ['Imperfect information: buyers did not know what they were buying ([[that they had thought were healthy]])',
             'So they overestimated the benefit: demand was higher than with full information',
             'The label gives the missing information; some buy less or choose other products',
-            'Demand shifts left (diagram); costs have not changed, so supply stays where it is',
+            'Demand shifts left (diagram); costs have hardly changed, so supply stays where it is',
             'Excess supply at £2.40; the price falls to £2.10 and quantity to 6 million',
             'Resources move to products that people really prefer: a better allocation',
             'Some still buy it: they know and like it, or do not read labels',
-            'Good answers explain why demand was too high at first and then follow the shift'], own=True)
-    T.nine(NU, (1690, 'one nudge and its effect on demand; the concept is defined by the case itself'), 'AQA 2024 P1 Q10 (9-mark shape)', 'Apples at the front',
-           '''At Thorne School the crisps used to lie beside the till and the apples in a basket behind a pillar. In September the cook exchanged them. Nothing else was changed. Both cost 60 pence, as before, and anybody who wanted crisps could walk to the pillar.
-           In one term the number of apples sold went up from 80 a day to 200. Sales of crisps fell by half. A father wrote to complain that his son was being forced to eat fruit. The cook sent him a drawing of the room.''',
-           'Nothing else was changed', 'With the help of a diagram, explain how a nudge may affect the demand for healthy food.',
+            'Good answers explain why demand was too high at first and then follow the shift'],
+           real='Figures from general knowledge, rounded. The fall in purchases was estimated for sweetened drinks; the sales and price of the cereal are an example. The law also limited advertising to children.',
+           facts='published studies of the Chilean law (the cereal brand is an example)', own=True)
+    T.nine(NU, (1690, 'one nudge and its effect on demand; the concept is defined by the case itself'), 'AQA 2024 P1 Q10 (9-mark shape)', 'What comes first in the canteen',
+           """Researchers have tested what happens when a school or workplace canteen changes the place of its food and nothing else. Take a school where crisps lie beside the till and apples at the back of the room. Both cost 60 pence. If the two change places, pupils who want crisps can still have them, but have to walk a few steps. In trials of this kind sales of fruit have often gone up, sometimes a great deal. In our example they rise from 80 apples a day to 200, while sales of crisps fall.""",
+           'pupils who want crisps can still have them', 'With the help of a diagram, explain how a nudge may affect the demand for healthy food.',
            'demand for apples shifts right from D1 to D2 at a constant price of 60p: quantity rises from 80 to 200',
            ['Nudge: a change in the way choices are presented that leads people towards one of them, without a ban or a change in price',
             'Prices are the same ([[Both cost 60 pence]]), so this is a shift of demand and not a movement along the curve',
             'Diagram: demand for apples shifts right, from 80 to 200 at 60p; demand for crisps shifts left',
             'Why it works: habit, little time to think, people take what is in front of them: bounded rationality',
-            'Free choice remains ([[anybody who wanted crisps could walk to the pillar]])',
+            'Free choice remains ([[have to walk a few steps]])',
             'It costs very little',
             'If crisps are a demerit good, consumption moves towards the social optimum',
             'The effect may fade when pupils are used to it',
-            'Good answers define a nudge and explain why demand shifts though price does not change'], own=True)
+            'Good answers define a nudge and explain why demand shifts though price does not change'],
+           real='The school and its sales are an example; trials of this kind have been run in canteens in several countries, with effects of different sizes.', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(BE, (1930, 'reference points and loss aversion give a demand curve with a bend: 2022 P1 Q7 many could draw a kink and not use it'), 'AQA 2022 P1 Q07 (behavioural)', 'Ten pence down, ten pence up',
-           '''The price of a loaf at Marten's has been £1.50 for as long as anybody can remember. In spring he cut it to £1.40. He sold 2% more, and nobody said anything. In the autumn he raised it to £1.60. He lost a fifth of his customers, and three of them came in to tell him why.
-           The bakery in the next town had charged £1.60 all along, for the same loaf, and was doing well. 'They are not poorer than they were,' said Mr Marten to his wife. 'It is ten pence.' She told him that it was not the ten pence.''',
-           'She told him that it was not the ten pence', 'With the help of a diagram, explain how the way in which people see gains and losses may affect the demand for a product when its price changes.',
+    T.nine(BE, (1930, 'reference points and loss aversion give a demand curve with a bend: 2022 P1 Q7 many could draw a kink and not use it'), 'AQA 2022 P1 Q07 (behavioural)', 'Why shoppers notice a price rise',
+           """Studies of supermarket sales have found that shoppers react more strongly to a rise in the price of a familiar product than to a cut of the same size. Take a bakery that has sold its loaf at £1.50 for years. When it cuts the price to £1.40, sales rise by only 2%. When it later charges £1.60, a fifth of its customers stop buying. Another bakery nearby has always charged £1.60 and keeps its customers. The ten pence matters less to people than the change from the price that they are used to.""",
+           'the change from the price that they are used to', 'With the help of a diagram, explain how the way in which people see gains and losses may affect the demand for a product when its price changes.',
            'demand curve with a kink at the usual price of 1.50: steep (inelastic) below it and flat (elastic) above it',
            ['Traditional theory: only the price matters, not what it used to be; demand is a smooth curve',
             'Behavioural: people judge a price against a reference point, here the usual £1.50 (anchoring)',
@@ -47,27 +47,28 @@ def register(B):
             'Cut of 6.7%: quantity up by 2%: PED about −0.3, inelastic',
             'Rise of 6.7%: quantity down by 20%: PED about −3, elastic',
             'So the demand curve has a kink at the reference price (diagram)',
-            'At the other bakery the reference is £1.60, so the same price causes no loss',
-            'For the firm: prices rarely change; it may make the loaf smaller instead, or call £1.60 the normal price and £1.50 an offer',
-            'Good answers calculate both elasticities and explain the kink by psychology and not by rivals'], own=True)
-    T.nine(RC, (1910, 'utility maximised over two goods and several units: marginal and total utility have to be kept apart, a kind of definition error that lowered marks in 2025 P1 Q11'), 'AQA 2025 P1 Q11 (9-mark shape)', 'The third cinema ticket',
-           '''Nadia has £40 a month to spend on pleasure. A visit to the cinema costs £10, and so does lunch with a friend. She used to go to the cinema four times.
-           Asked by her brother, who studies economics, she gave marks to each visit: 30 for the first, 22 for the second, 14 for the third and 6 for the fourth. A lunch would get 20, and a second lunch 12. 'So you like the cinema better,' he said. 'Yes,' she said, 'and I ought to go less often.' He asked her to say that again.''',
-           'and I ought to go less often', 'With the help of a diagram, explain how a consumer can increase total utility without spending more money.',
+            'At the other bakery the reference is £1.60 ([[has always charged £1.60]]), so the same price causes no loss',
+            'For the firm: prices rarely change; it may make the loaf smaller instead ("shrinkflation"), or call £1.60 the normal price and £1.50 an offer',
+            'Good answers calculate both elasticities and explain the kink by psychology and not by rivals'],
+           real='The bakery and its figures are an example. The finding goes back to work on eggs and orange juice in the 1990s (general knowledge); later studies found smaller differences.', own=True)
+    T.nine(RC, (1910, 'utility maximised over two goods and several units: marginal and total utility have to be kept apart, a kind of definition error that lowered marks in 2025 P1 Q11'), 'AQA 2025 P1 Q11 (9-mark shape)', 'Is the monthly pass worth it?',
+           """Several UK cinema chains sell monthly passes, and many members go so often that the last film gives them little pleasure. Take a student without a pass who has £40 a month to spend. A film costs £10, and so does a lunch with friends. On a scale of points she values her first film in a month at 30, the second at 22, the third at 14 and the fourth at 6. A first lunch would be worth 20 points to her and a second 12. At present she spends the whole £40 on four films.""",
+           'At present she spends the whole £40 on four films', 'With the help of a diagram, explain how a consumer can increase total utility without spending more money.',
            'marginal utility curve for cinema visits falling from 30 to 6, beside that for lunches falling from 20 to 12; the best plan is three visits and one lunch',
            ['Utility: satisfaction; total utility is the sum, marginal utility is the extra from one more unit',
             'Diminishing marginal utility: 30, 22, 14, 6 (diagram: downward-sloping MU curve)',
-            'Four visits: total 72',
-            'The fourth visit adds 6, the first lunch would add 20 for the same £10: the opportunity cost of the fourth visit is higher than its utility',
-            'Three visits and one lunch: 30 + 22 + 14 + 20 = 86: 14 more for the same money',
-            'A second lunch (12) instead of the third visit (14) would lower the total: so she stops there',
-            'So she compares at the margin: that the cinema gives more in total does not mean that all the money should go there',
-            'With a higher price for the cinema she would go less: this helps to explain why demand slopes down',
-            'Good answers use the figures to compare at the margin and separate total from marginal utility'], own=True)
+            'Four films: total 72',
+            'The fourth film adds 6, the first lunch would add 20 for the same £10: the opportunity cost of the fourth film is higher than its utility',
+            'Three films and one lunch: 30 + 22 + 14 + 20 = 86: 14 more for the same money',
+            'A second lunch (12) instead of the third film (14) would lower the total: so she stops there',
+            'So she compares at the margin: that films give more in total does not mean that all the money should go there',
+            'With a pass one more film costs nothing, so a member goes until marginal utility is close to zero ([[the last film gives them little pleasure]])',
+            'Good answers use the figures to compare at the margin and separate total from marginal utility'],
+           real='The student and her points are an example.', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(BE, (1650, 'biases with examples from daily life; better answers to Nov 2020 P1 Q13, the 15 with the highest mean, used the same ideas'), 'AQA Nov 2020 P1 Q13 (shape)', 15,
-          'In January the gym is full. In March it is not. The members go on paying until December.',
+          'Gyms in the UK sign up more new members in January than in any other month. By the spring many of them have stopped going, although they go on paying. A well-known study in the United States found that members with a monthly contract paid about $17 for each visit, when they could have bought single tickets for $10. Economists who study such decisions say that people do not always do what is best for them.',
           'Explain, using examples, how psychological biases can affect the decisions of consumers.',
           ['Traditional theory: rational consumers compare costs and benefits and maximise utility',
            'Bounded rationality: too little time and information to compare everything; rules of thumb',
@@ -77,9 +78,10 @@ def register(B):
            'Social norms: doing what others do',
            'Inertia: staying with the same bank or contract',
            'Effect: demand differs from what would be best for them (diagram: demand too high for membership)',
-           'Good answers develop two or three biases with an example and link them to a decision'])
+           'Good answers develop two or three biases with an example and link them to a decision'],
+          'DellaVigna and Malmendier, "Paying Not to Go to the Gym" (2006).')
     T.one(II, (1680, 'two kinds of information problem with examples from daily purchases; 2024 P1 Q9 on this was the most popular essay, though some mixed the two up'), 'AQA 2024 P1 Q09 (easier)', 15,
-          'The buyer of a melon knocks on it and listens. The buyer of a used car kicks a wheel. Neither is quite sure what he is hoping to learn.',
+          'Around seven or eight million used cars are sold in the UK each year, about four times as many as new ones. The seller usually knows how the car has been treated. The buyer often does not. Some buyers pay for an inspection or look up the history of the car online. Others trust the seller and regret it later.',
           'Explain why good information is important for consumers and how a lack of it may lead to poor decisions.',
           ['To choose well a consumer must know the price, the quality and the alternatives',
            'With full information demand shows the true benefit; markets then allocate resources well',
@@ -89,41 +91,43 @@ def register(B):
            'Good sellers lose if buyers cannot tell them from bad ones',
            'Finding information costs time, so it is reasonable not to know everything',
            'Help: labels, reviews, guarantees, tests, laws against false claims',
-           'Good answers explain both kinds with an example and link them to a wrong decision'])
+           'Good answers explain both kinds with an example and link them to a wrong decision'],
+          'Figures from general knowledge, rounded. ')
 
     # ------------------------------- 15 marks, A*
     T.one(NU, (1920, 'when and why nudges fail: 2024 P1 Q10 had few Levels 4 and 5 because answers were general and light on terms'), 'AQA 2024 P1 Q10 (15-mark shape)', 15,
-          'When a town in Sweden told households how much electricity their neighbours used, those who had used more cut down. Those who had used less began to use more.',
+          'When households in California were told how much electricity their neighbours used, those who had used more than the average cut down. Those who had used less began to use more, until a smiling face was added to their letter. In the UK, automatic enrolment has brought millions of people into pensions at work since 2012. However, large reviews of nudges have found that many have only a small effect, and some have none.',
           'Explain why nudges work well for some decisions and not for others.',
           ['Nudge: changes the setting of a choice without a ban or a real change in price',
            'Types: default options, framing, social norms, reminders, making something easy',
            'Works where the bias is inertia: pensions by default: most people agree but never got round to it',
            'Works where the choice is made once and lasts; less where it must be repeated every day against habit or addiction',
            'Fails where the reason is price or income: poor families buy cheap food because it is cheap',
-           'Social norms can pull in both directions: those below the average move up to it, as in the town (diagram: demand of one group shifts left, of the other right)',
+           'Social norms can pull in both directions: those below the average move up to it, as in California (diagram: demand of one group shifts left, of the other right)',
            'Effect fades as people get used to it, or if they feel that they are being steered',
            'Those with strong preferences simply opt out',
            'Firms use the same methods in the other direction, often with more money',
            'Good answers link each type of nudge to the bias that it uses, and explain success and failure from this'],
-          'The Swedish town is illustrative; the same effect was found in a study of households in California (Schultz and others, 2007).')
+          'The Californian study is Schultz and others (2007).')
     T.one(RC, (1930, 'the assumptions of rational choice and what each predicts: abstract, as in 2022 P1 Q9 (lowest mean), where many ran out of things to say'), 'AQA 2022 P1 Q09 (abstract, harder)', 15,
-          'A man drives across the city to save £10 on a pair of shoes that cost £30. A week later he does not drive across the city to save £10 on a car.',
+          'In a famous experiment by Daniel Kahneman and Amos Tversky most people said that they would drive for twenty minutes to save $5 on a calculator that cost $15. Yet most people would not make the same trip to save $5 on a jacket that cost $125.',
           'Explain what economists mean by rational behaviour, and why this example is hard to explain with it.',
           ['Rational: the consumer has consistent preferences, uses the information available and chooses what gives the highest utility for the income',
            'Decisions are made at the margin: go on as long as marginal benefit is above marginal cost',
            'Rational does not mean selfish or clever: tastes are taken as given',
-           'Example: benefit in both cases is £10, the cost, an hour and fuel, is the same: so he should drive both times or neither',
-           'Behavioural view: he sees £10 as a third of £30 but as nothing against the price of a car: relative thinking, framing, a reference point',
-           'Attempts to save the theory: he may enjoy the drive, or be in a hurry the second time; but such reasons can explain anything, which makes the theory impossible to test',
-           'Mental accounting: money for shoes and money for a car are kept in different boxes',
+           'Example: the benefit in both cases is $5 and the cost, twenty minutes and fuel, is the same: so a person should make the trip both times or neither',
+           'Behavioural view: people see $5 as a third of $15 but as very little against $125: relative thinking, framing, a reference point',
+           'Attempts to save the theory: some may enjoy the drive, or need the calculator at once; but such reasons can explain anything, which makes the theory impossible to test',
+           'Mental accounting: money for the calculator and money for the jacket are kept in different boxes',
            'What follows for demand: sellers show large items first and add small extras later',
            'The theory may still predict averages well when mistakes cancel out; here they go in one direction',
-           'Good answers set out the assumptions exactly and show which one the example breaks'])
+           'Good answers set out the assumptions exactly and show which one the example breaks'],
+          'Tversky and Kahneman (1981).')
 
     # ------------------------------- 25 marks, B
     T.one(NU, (1680, 'choose between known policies for a known problem: the best and the simplest arguments are the standard ones on taxes, rules and nudges'), 'AQA 2024 P1 Q10 (easier)', 25,
-          'The city of Lund wanted people to cycle. It painted green footprints on the pavement that led to the cycle racks. The city of Oslo took away the parking places.',
-          'Evaluate the view that governments should influence people\'s choices by nudges and not by taxes or bans.',
+          'In 2012 the UK began to enrol workers in pensions automatically, and the share who save has risen from about 55% to about 90% of those covered. In 2018 it put a tax on sugary drinks, and many producers cut the sugar in their recipes. From January 2027 nobody born after 2008 may be sold tobacco. Supporters of nudges say that they leave people free to choose. Others say that they are too weak for serious problems.',
+          "Evaluate the view that governments should influence people's choices by nudges and not by taxes or bans.",
           ['Nudge: change how a choice is presented, e.g. footprints, default options, fruit at the front',
            'For: cheap, quick, leaves people free to choose',
            'It does not hit the poor as taxes do',
@@ -135,27 +139,31 @@ def register(B):
            'For serious harm to others nudges are too weak, e.g. drink driving',
            'They can be combined: a tax and a clear label',
            'Judgement: nudges first for small personal choices, taxes and rules where the harm is large or falls on others',
+           'Government failure: officials may choose the wrong target, and taxes and bans may lead to illegal sales',
+           'Examples: pensions (2012); the soft drinks levy (2018); the plastic bag charge (2015); the smoking ban in public places (2007); calorie labels on menus (2022), with little effect in most studies; organ donation by presumed consent in Wales (2015) and England (2020)',
            'An overall assessment of whether governments should use nudges and not taxes or bans'],
-          'The examples of the two cities are illustrative.')
+          'Checked 23 Dec 2026: DWP figures for workplace pensions; the tobacco sales ban for people born from 1 January 2009 starts on 1 January 2027.')
     T.one(RC, (1690, 'advertising and choice: evidence known to everyone, with the traditional model as one side'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'A company that sells water in bottles spends more on telling people about the water than on the water.',
+          'People in the UK spend several billion pounds a year on bottled water, although tap water is safe and costs a tiny fraction of the price. In blind tests many cannot tell the two apart. Some economists say that buyers must have their reasons, such as taste or convenience, and that nobody else can judge what is best for them. Others see the power of advertising and habit.',
           'Evaluate the view that consumers always choose what is best for them.',
           ['Traditional view: consumers know what they want, compare prices and maximise utility',
            'Demand slopes down: people do react to prices in a sensible way (diagram)',
            'Those who choose badly learn from it, at least for things they buy often',
-           'Nobody else knows a person\'s tastes better',
+           "Nobody else knows a person's tastes better",
            'Against: imperfect information: long-term harm, hidden costs',
            'Advertising creates wants and brands: bottled water',
            'Habit, addiction, lack of self-control: smoking, gambling',
            'Too many choices: people take the first or the usual one',
            'Pressure from friends',
            'It depends on the product: better for bread than for pensions, which are bought once',
-           'Judgement: mostly true for small repeated purchases, often not for rare, complicated or addictive ones; so not always',
-           'An overall assessment of whether consumers always choose what is best for them'])
+           'Judgement: "always" is too strong: mostly true for small repeated purchases, often not for rare, complicated or addictive ones',
+           'Examples: bottled water; gym contracts that are hardly used; people who stay with the same insurer and pay more, a practice that the UK regulator limited in 2022; the switch to cheaper supermarkets in 2022 and 2023, which shows careful choice',
+           'An overall assessment of whether consumers always choose what is best for them'],
+          'Figures from general knowledge, rounded. ')
 
     # ------------------------------- 25 marks, A*
     T.one(BE, (1940, 'paternalism against freedom with government itself subject to bias: 2024 P1 Q10 on behavioural policy had few Levels 4 and 5 for want of theory'), 'AQA 2024 P1 Q10 (harder)', 25,
-          'If people make mistakes about their own lives, say some economists, the state should help them. Others ask who works for the state. People, as far as is known.',
+          "Psychologists have shown that people put off saving, copy each other and pay too much attention to the first price that they see. In the UK the regulator has limited what lenders may charge for payday loans since 2015 and has set a maximum stake for online slot machines since 2025. Some economists want governments to go further. Others point out that ministers and officials are human as well, and make mistakes of the same kind with other people's money.",
           'Assess the view that evidence of irrational behaviour by consumers justifies more government intervention in markets.',
           ['Evidence: present bias, inertia, loss aversion, framing: systematic mistakes that do not cancel out',
            'Then demand does not show true benefit: a new kind of market failure, a cost that people impose on themselves (diagram: demand above true marginal benefit)',
@@ -169,9 +177,11 @@ def register(B):
            'Unequal effects: a sugar tax helps those who misjudge and costs those who do not',
            'Tests on a small scale can show whether a measure works before it is made law',
            'Judgement: such evidence justifies intervention in some markets, where mistakes are large, lasting and exploited, and gentle means first; it is no general licence',
-           'An overall assessment of whether irrational behaviour justifies more intervention'])
+           "Examples: the cap on payday loans (2015); the limit on online slots (£5 a spin from 2025); automatic pension enrolment; Denmark's tax on fat (2011), dropped after a year; Prohibition in the USA (1920–33)",
+           'An overall assessment of whether irrational behaviour justifies more intervention'],
+          'Figures from general knowledge, rounded. ')
     T.one(II, (1920, 'information as the remedy is tested in markets where it fails: 2024 P1 Q9 many did not link information failure to market failure'), 'AQA 2024 P1 Q09 (25-mark shape)', 25,
-          'The conditions of use of a well-known music service are longer than Macbeth. In a survey nine users in ten said that they had read them.',
+          'A shopper can now compare the prices of a television in dozens of shops within a minute, and read what thousands of other buyers think of it. However, in 2023 the UK government estimated that more than one online review in ten was fake, and since April 2025 fake reviews have been banned. Many platforms also know far more about their users than the users know about them. Some economists believe that consumers have gained a great deal. Others are not so sure.',
           'Assess the view that digital technology has made markets work better for consumers by giving them more information.',
           ['Lower search costs: prices compared in seconds: demand for each seller more elastic, prices fall (diagram)',
            'Reviews reduce asymmetric information about hotels, repairs and used goods',
@@ -186,5 +196,7 @@ def register(B):
            'Policy: rules on rankings, reviews and data, the right to move data',
            'It depends on the good: clear gains for standard goods, less for complicated ones, and on who controls the information',
            'Judgement: better for prices of simple goods, not clearly for markets in which the platform is itself the seller of attention',
+           'Government failure: laws lag behind technology, and warnings about cookies are clicked away unread',
+           "Examples: price comparison sites for car insurance; the EU fine on Google (2017) for showing its own shopping service first; fake reviews, banned in the UK in 2025; Uber's changing prices; Open Banking (2018), which lets customers share their data with rivals",
            'An overall assessment of whether digital technology has made markets work better for consumers'],
-          'The survey figure is illustrative.')
+          'Figures from general knowledge, rounded. ')
