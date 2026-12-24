@@ -7,32 +7,34 @@ pi, sqrt, ln, e, m = mp.pi, mp.sqrt, mp.log, mp.e, mp.mpf
 
 
 def c():
-    f = lambda x: mp.exp(3 * x); g = lambda x: 2 * x * x + 5 * x
-    for a, b in ((.3, 1.1), (-2, .7)):
-        eq(f(a + b), f(a) * f(b)); eq(g(a + b), g(a) + g(b) + 4 * a * b)
-    eq(mp.diff(f, 0), 3); eq(mp.diff(g, 0), 5); eq(mp.diff(g, 1.7), 5 + 4 * m(1.7))
-S(['1.7.0', '1.6.1', '1.8.0'], 'First principles without a formula', '''The function f is defined for all real x, is never zero, and satisfies
-f(x + h) = f(x) f(h) for all real x and h
-Given also that (f(h) - 1)/h -> 3 as h -> 0''', [
- ('Show that f(0) = 1', '''
-M1 puts h = 0: f(x) = f(x) f(0)
-A1* f(x) is not zero, so dividing by f(x) gives f(0) = 1'''),
- ("Use differentiation from first principles to show that f'(x) = 3f(x)", '''
-M1 (f(x + h) - f(x))/h = (f(x) f(h) - f(x))/h
-A1 = f(x) x (f(h) - 1)/h
-A1* as h -> 0 this tends to f(x) x 3, so f'(x) = 3f(x), cso'''),
- ('By differentiating f(x) e^(-3x), prove that f(x) = e^(3x)', '''
-M1 d/dx (f(x) e^(-3x)) = f'(x) e^(-3x) - 3f(x) e^(-3x)
-A1 = 3f(x) e^(-3x) - 3f(x) e^(-3x) = 0, so f(x) e^(-3x) is a constant
-A1* at x = 0 the constant is f(0) = 1, so f(x) = e^(3x), cso'''),
- ('''The function g is defined for all real x and satisfies
-g(x + h) = g(x) + g(h) + 4xh for all real x and h
-Given that g(h)/h -> 5 as h -> 0, find g(x).''', '''
-M1 (g(x + h) - g(x))/h = (g(h) + 4xh)/h = g(h)/h + 4x
-A1 as h -> 0, g'(x) = 5 + 4x
-M1 g(x) = 5x + 2x^2 + c, and x = h = 0 gives g(0) = 2g(0), so g(0) = 0
-A1 g(x) = 2x^2 + 5x''')],
- 'There is no expression to expand. The limit has to be taken using only the rule the function obeys.', c)
+    f = lambda x: mp.tan(x) ** 2 - 4 * mp.tan(x)
+    x = m('.7'); eq(mp.diff(mp.tan, x), mp.sec(x) ** 2)
+    eq(mp.diff(f, x, 2), 2 * mp.sec(x) ** 2 * (3 * mp.tan(x) - 1) * (mp.tan(x) - 1), 1e-8)
+    r = roots(lambda x: mp.diff(f, x, 2), -1.5, 1.5, 400); assert len(r) == 2
+    eq(r[0], mp.atan(m(1) / 3), 1e-7); eq(r[1], pi / 4, 1e-7)
+    eq(-quad(f, 0, mp.atan(4)), 2 * ln(17) + mp.atan(4) - 4)
+S(['1.7.0', '1.5.5', '1.7.3', '1.8.2', '1.8.1'], 'First principles for tan x', SHOW + '''In this question x is measured in radians and -pi/2 < x < pi/2''', [
+ ('Given that (tan h)/h -> 1 as h -> 0, use differentiation from first principles to show that the derivative of tan x is sec^2 x', '''
+M1 (tan(x + h) - tan x)/h
+M1 tan(x + h) = (tan x + tan h)/(1 - tan x tan h)
+A1 the top becomes tan h + tan^2 x tan h, so the gradient of the chord is ((tan h)/h) x (1 + tan^2 x)/(1 - tan x tan h)
+M1 as h -> 0, (tan h)/h -> 1 and tan h -> 0, so 1 - tan x tan h -> 1
+A1* dy/dx = 1 + tan^2 x = sec^2 x, cso'''),
+ ('''The curve C has equation y = tan^2 x - 4 tan x
+Show that d^2y/dx^2 = 2(3 tan x - 1)(tan x - 1) sec^2 x''', '''
+M1 dy/dx = 2 tan x sec^2 x - 4 sec^2 x
+A1 = 2(tan x - 2)(1 + tan^2 x) = 2 tan^3 x - 4 tan^2 x + 2 tan x - 4
+M1 d^2y/dx^2 = (6 tan^2 x - 8 tan x + 2) sec^2 x
+A1* = 2(3 tan x - 1)(tan x - 1) sec^2 x, cso'''),
+ ('Find the exact range of values of x for which C is concave.', '''
+M1 sec^2 x > 0, so d^2y/dx^2 < 0 when 1/3 < tan x < 1
+A1 arctan(1/3) < x < pi/4'''),
+ ('The finite region R is bounded by C and the x-axis. Find the exact area of R.', '''
+B1 C meets the x-axis where tan x = 0 and tan x = 4, so at x = 0 and x = arctan 4
+M1 tan^2 x = sec^2 x - 1, so ∫ (tan^2 x - 4 tan x) dx = tan x - x - 4 ln(sec x)
+M1 with tan x = 4, sec^2 x = 17, so ln(sec x) = (1/2) ln 17
+A1 the integral is 4 - arctan 4 - 2 ln 17, which is negative as C is below the axis, so the area is 2 ln 17 + arctan 4 - 4''')],
+ 'First principles is asked for a function whose limit is not a standard one, and everything after it stays in terms of tan x.', c)
 
 
 def c():
@@ -47,7 +49,7 @@ M1 2x + (y + x dy/dx) + 2y dy/dx = 0
 A1* (x + 2y) dy/dx = -(2x + y), so dy/dx = -(2x + y)/(x + 2y), cso'''),
  ('Find the greatest value of y on C.', '''
 M1 dy/dx = 0 gives y = -2x
-dM1 x^2 - 2x^2 + 4x^2 = 12, so x^2 = 4
+dM1 x^2 - 2x^2 + 4x^2 = 12, so x^2 = 4 (needs the M1 for y = -2x)
 A1 y = 4, at (-2, 4)'''),
  ('The normal to C at the point P passes through the origin O. Find the coordinates of all the possible positions of P.', '''
 M1 the normal at (x, y) has gradient y/x, so dy/dx = -x/y
@@ -171,35 +173,41 @@ A1* 16s^6 = 16(2b - 1)^3/216 = 2(2b - 1)^3/27, so 27a^2 < 2(2b - 1)^3, cso''')],
 
 def c():
     f = lambda x: ln(x) / x
-    assert mp.exp(pi) > pi ** e; eq(f(e), 1 / e)
-    sols = [(a, b) for a in range(1, 60) for b in range(a + 1, 60) if a ** b == b ** a]; assert sols == [(2, 4)]
-    assert len(roots(lambda x: ln(x) - .3 * x, .01, 60)) == 2 and len(roots(lambda x: ln(x) - .4 * x, .01, 60)) == 0 and len(roots(lambda x: ln(x) + .4 * x, .01, 60)) == 1
-S(['1.7.3', '1.7.2', '1.6.3', '1.1.0', '1.2.6'], 'Which is bigger?', SHOW + '''f(x) = (ln x)/x, x > 0''', [
- ("Find f'(x), and hence show that f(x) <= 1/e for all x > 0", '''
-M1 f'(x) = (x(1/x) - ln x)/x^2
-A1 f'(x) = (1 - ln x)/x^2
-A1* f is increasing for 0 < x < e and decreasing for x > e, so the greatest value of f is f(e) = 1/e, cso'''),
- ('Without using a calculator to evaluate either number, determine which of e^pi and pi^e is greater.', '''
-M1 pi is not e, so f(pi) < f(e): (ln pi)/pi < 1/e
-A1 e ln pi < pi, so ln(pi^e) < ln(e^pi) and e^pi is greater'''),
- ('Find the set of values of the constant k for which the equation ln x = kx has exactly two real roots.', '''
-M1 the roots are where y = f(x) meets the line y = k
-A1 f(x) -> 0 from above as x -> infinity, and f(x) -> -infinity as x -> 0
-A1 0 < k < 1/e'''),
- ('Prove that a = 2, b = 4 is the only solution of a^b = b^a in which a and b are positive integers with a < b.', '''
-M1 taking logs, b ln a = a ln b, so f(a) = f(b)
-A1 f increases up to x = e and then decreases, so a < e < b and a = 1 or a = 2
-A1 a = 1 gives f(b) = 0, so b = 1, which is not greater than a
-A1 a = 2: f is decreasing for x > e, so f(b) = f(2) for at most one b > e, and 2^4 = 4^2 shows that it is b = 4''')],
- 'One graph has to answer a comparison, a root count and a proof about integers.', c)
+    eq(mp.findroot(lambda x: mp.diff(f, x), 2.5), e, 1e-9); eq(f(e), 1 / e)
+    r = mp.findroot(lambda x: mp.diff(f, x, 2), 4.4); eq(r, mp.exp(1.5), 1e-7); eq(f(r), 1.5 * mp.exp(-1.5), 1e-7)
+    n = lambda k: len(roots(lambda x: ln(x) - k * x, .01, 400, 9000))
+    assert [n(m('.1')), n(m('.36')), n(m('.38')), n(m('-.5'))] == [2, 2, 0, 1]
+    eq(quad(f, e, mp.exp(2), mp.exp(3)) / quad(f, 1, e), 8)
+S(['1.7.3', '1.7.2', '1.7.0', '1.6.3', '1.8.2'], 'A logarithm over x', SHOW + '''The curve C has equation y = (ln x)/x, x > 0''', [
+ ('Find dy/dx, and hence show that (ln x)/x <= 1/e for all x > 0', '''
+M1 dy/dx = (x(1/x) - ln x)/x^2
+A1 dy/dx = (1 - ln x)/x^2
+A1* dy/dx > 0 for 0 < x < e and dy/dx < 0 for x > e, so the greatest value of y is (ln e)/e = 1/e, cso'''),
+ ('Find the exact coordinates of the point of inflection of C, justifying that it is a point of inflection.', '''
+M1 d^2y/dx^2 = (x^2 (-1/x) - 2x(1 - ln x))/x^4
+A1 d^2y/dx^2 = (2 ln x - 3)/x^3
+A1 (e^(3/2), (3/2)e^(-3/2))
+B1 2 ln x - 3 is negative just before x = e^(3/2) and positive just after, so d^2y/dx^2 changes sign'''),
+ ('''The equation x = e^(kx), where k is a constant, is to be solved for real values of x.
+Find the set of values of k for which the equation has exactly two real roots, and the set of values of k for which it has no real roots.''', '''
+M1 e^(kx) > 0, so x > 0 and taking logs gives ln x = kx, that is (ln x)/x = k
+M1 compares the line y = k with C: y -> 0 from above as x -> infinity, and y decreases without limit as x -> 0
+A1 exactly two real roots when 0 < k < 1/e
+A1 no real roots when k > 1/e'''),
+ ('The region bounded by C, the x-axis and the line x = a, where a > e, is divided into two parts by the vertical line through the maximum point of C. The area of the right-hand part is 8 times the area of the left-hand part. Find the exact value of a.', '''
+M1 int (ln x)/x dx = (1/2)(ln x)^2, by reversing the chain rule or with u = ln x
+M1 the two areas are 1/2 and (1/2)(ln a)^2 - 1/2, so (ln a)^2 - 1 = 8
+A1 ln a = 3 as a > e, so a = e^3''')],
+ 'The equation in part (c) does not look like the curve until logs are taken, and it is then solved without finding a single root.', c)
 
 
 def c():
     f = lambda x: mp.asin(2 * x * sqrt(1 - x * x))
-    for x in (m('.2'), m('.6')): eq(mp.diff(f, x), 2 / sqrt(1 - x * x)); eq(f(x), 2 * mp.asin(x))
-    for x in (m('.8'), m('.95')): eq(mp.diff(f, x), -2 / sqrt(1 - x * x)); eq(f(x), pi - 2 * mp.asin(x))
-    r = roots(lambda x: f(x) - pi / 3, .01, .99); eq(r[0], .5); eq(r[1], sqrt(3) / 2); assert len(r) == 2
-S(['1.7.3', '1.5.3', '1.5.5'], 'An inverse sine that turns back', SHOW + '''The function f is defined by
+    for x in (m('.2'), m('.6')): eq(mp.diff(f, x), 2 / sqrt(1 - x * x), 1e-9)
+    for x in (m('.75'), m('.95')): eq(mp.diff(f, x), -2 / sqrt(1 - x * x), 1e-9)
+    assert max(f(m(i) / 1000) for i in range(1, 1000)) <= pi / 2 + m('1e-20'); eq(f(1 / sqrt(2)), pi / 2)
+    a = m('.5'); eq(a - f(a) / mp.diff(f, a), m(1) / 2 - sqrt(3) * pi / 12, 1e-9)
+S(['1.7.3', '1.5.3', '1.7.2', '1.2.6'], 'A maximum with no zero gradient', SHOW + '''The function f is defined by
 f(x) = arcsin(2x sqrt(1 - x^2)), 0 < x < 1''', [
  ('Given that y = arcsin u, show that dy/du = 1/sqrt(1 - u^2) for -1 < u < 1', '''
 M1 u = sin y, so du/dy = cos y
@@ -209,12 +217,16 @@ M1 with u = 2x sqrt(1 - x^2), du/dx = 2 sqrt(1 - x^2) - 2x^2/sqrt(1 - x^2)
 A1 du/dx = 2(1 - 2x^2)/sqrt(1 - x^2)
 M1 1 - u^2 = 1 - 4x^2 + 4x^4 = (1 - 2x^2)^2
 A1 sqrt(1 - u^2) = |1 - 2x^2|, not simply 1 - 2x^2
-A1 f'(x) = 2/sqrt(1 - x^2) for 0 < x < 1/sqrt(2), and f'(x) = -2/sqrt(1 - x^2) for 1/sqrt(2) < x < 1'''),
- ('Hence, or otherwise, solve the equation f(x) = pi/3', '''
-M1 with x = sin theta, 0 < theta < pi/2, f(x) = arcsin(sin 2theta), which is 2theta up to theta = pi/4 and pi - 2theta after that
-A1 2theta = pi/3 gives x = 1/2
-A1 pi - 2theta = pi/3 gives theta = pi/3, so x = sqrt(3)/2''')],
- 'The square root of a square hides a modulus. Missing it loses half the function and one of the two answers.', c)
+A1* f'(x) = 2/sqrt(1 - x^2) for 0 < x < 1/sqrt(2), and f'(x) = -2/sqrt(1 - x^2) for 1/sqrt(2) < x < 1, cso'''),
+ ("Hence find the exact coordinates of the maximum point on the curve y = f(x), and explain why this point cannot be found by solving f'(x) = 0", '''
+M1 f'(x) > 0 for x < 1/sqrt(2) and f'(x) < 0 for x > 1/sqrt(2), so f changes from increasing to decreasing at x = 1/sqrt(2)
+A1 (1/sqrt(2), pi/2)
+B1 neither 2/sqrt(1 - x^2) nor -2/sqrt(1 - x^2) is ever zero: the gradient jumps from positive to negative at a corner, where f'(x) is not defined'''),
+ ('The tangent to the curve y = f(x) at the point where x = 1/2 crosses the x-axis at the point A. Find the exact x-coordinate of A.', '''
+B1 f(1/2) = arcsin(sqrt(3)/2) = pi/3
+M1 1/2 < 1/sqrt(2), so the gradient is 2/sqrt(3/4) = 4/sqrt(3), and 0 - pi/3 = (4/sqrt(3))(x - 1/2)
+A1 x = 1/2 - (sqrt(3) pi)/12 oe''')],
+ 'A square root of a square has to be written as a modulus, which leaves a curve with a corner at its highest point.', c)
 
 
 def c():
