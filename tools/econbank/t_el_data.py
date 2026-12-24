@@ -147,4 +147,4 @@ def register(B):
            'The tax on each pack went up, so the number of packs sold must have fallen by enough to outweigh it',
            'Demand may have become more elastic, because vapes are now a close substitute for cigarettes and illegal cigarettes are cheaper',
            'Good answers separate the two causes: some of the fall is a shift of demand (fewer young people start to smoke), not a movement along the curve, and less smoking may be the main aim of the tax'],
-          'Real data, checked 24 Dec 2026: HMRC tobacco bulletin commentary, July 2026; ONS series CZMP (price of 20 cigarettes) and D7BT (CPI). That most of the price is tax is general knowledge.'))
+          'Real data, checked 24 Dec 2026: HMRC tobacco bulletin commentary, July 2026; ONS series CZMP (price of 20 cigarettes) and D7BT (CPI). Duty alone was about 61% of the price of one cheap brand in September 2025 (Action on Smoking and Health).'))
