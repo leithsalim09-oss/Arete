@@ -7,66 +7,66 @@ def register(B):
     T = Topic(B, 'Economic growth', 'xgr')
 
     # ------------------------------- 9 marks, B
-    T.nine(CA, (1640, 'one shift of the production possibility boundary from more labour and more capital, both named in the extract'), 'AQA Nov 2020 P2 Q03 (easier)', 'The new valley',
-           '''Until 2012 nobody lived in the upper valley of Lorne, since there was no road. Then the government of Karsk built one, and a dam that gives electricity to a million homes.
-           Thirty thousand families have come to the valley from abroad. They keep sheep and make window frames. Karsk now makes more cheese and more machines than it did, although there was no unemployment in the country before the road was built. The prime minister has been photographed beside the dam in four different coats.''',
-           'Karsk now makes more cheese and more machines than it did', "With the help of a diagram, explain how an increase in a country's resources is likely to affect its production possibilities.",
+    T.nine(CA, (1640, 'one shift of the production possibility boundary from more labour and more capital, both named in the extract'), 'AQA Nov 2020 P2 Q03 (easier)', 'More people, more ports',
+           """Australia had about 19 million people in 2000 and about 27 million in 2024. Most of the increase came from immigration, and many of the newcomers were of working age. Over the same years mining companies spent hundreds of billions of dollars on new mines, railways and ports in the west of the country. Unemployment had already been low, at around 6%, before most of this happened. Australia now produces several times as much iron ore as it did in 2000, and far more health care and restaurant meals as well.""",
+           'Australia now produces several times as much iron ore as it did in 2000', "With the help of a diagram, explain how an increase in a country's resources is likely to affect its production possibilities.",
            'production possibility boundary shifts outwards from PPB1 to PPB2; the economy moves from a point on the first to a point on the second, with more of both goods',
            ['Production possibility boundary: the most that can be produced with all resources in full use',
-            'More land can be used, because of the road; more labour ([[Thirty thousand families]]); more capital ([[a dam that gives electricity to a million homes]])',
+            'More labour ([[many of the newcomers were of working age]]); more capital ([[new mines, railways and ports]])',
             'So the boundary shifts outwards: long-run economic growth',
-            'There was no unemployment before, so more of both goods was not possible without new resources',
-            'The new point has more cheese and more machines',
+            'Few resources had been idle before ([[Unemployment had already been low]]), so much more of both kinds of output was not possible without new resources',
+            'The new point has more iron ore and more services',
             'The same can be shown as a shift of LRAS to the right',
-            'Output rises only if the new resources are used',
-            'Good answers separate a shift of the boundary from a movement towards it'], own=True)
-    T.nine(GA, (1680, 'a negative output gap read from a trend line: one diagram, with the figures given in words'), 'AQA 2022 P2 Q11 (easier, 9-mark)', 'Tables for two hundred',
-           '''The Hotel Miramar has tables for two hundred and has been laying them for ninety. It is the same all along the coast of Solara, and has been for two years.
-           Economists say that the country could produce goods and services worth 500 billion dinars a year, and that it is producing 460 billion. One worker in nine has nothing to do. The price of a dinner has not changed since the troubles began. The cook says that he could manage two hundred tomorrow, if they came.''',
-           'the country could produce goods and services worth 500 billion dinars a year', 'With the help of a diagram, explain what is meant by a negative output gap and how it is likely to affect unemployment and inflation.',
-           'actual GDP below trend GDP over time (or AD1 crossing SRAS to the left of LRAS): the gap is the distance between actual output 460 and potential 500',
+            'Output rises only if the new resources are used; output per head rises only if output grows faster than the population',
+            'Good answers separate a shift of the boundary from a movement towards it'],
+           real='Figures from general knowledge, rounded. ', own=True)
+    T.nine(GA, (1680, 'a negative output gap read from a trend line: one diagram, with the figures given in words'), 'AQA 2022 P2 Q11 (easier, 9-mark)', 'Greece with resources to spare',
+           """By 2013 real GDP in Greece had fallen by about a quarter in five years. More than one worker in four was unemployed, and many shops, building firms and factories used only part of their space and machines. Suppose that the country could have produced goods and services worth €210 billion with its workers and capital in normal use. It actually produced about €180 billion. Pay was falling, and consumer prices were slightly lower than a year before.""",
+           'the country could have produced goods and services worth €210 billion', 'With the help of a diagram, explain what is meant by a negative output gap and how it is likely to affect unemployment and inflation.',
+           'actual GDP below trend GDP over time (or AD1 crossing SRAS to the left of LRAS): the gap is the distance between actual output of 180 and potential output of 210',
            ['Output gap: the difference between actual and potential output, as a percentage of potential',
-            'Here (460 − 500) ÷ 500 = −8%: negative',
+            'Here (180 − 210) ÷ 210 = about −14%: negative',
             'Diagram: actual output below the trend line, or equilibrium to the left of LRAS',
-            'Cause: too little AD: resources are not used ([[tables for two hundred and has been laying them for ninety]])',
-            'Unemployment is high: cyclical ([[One worker in nine has nothing to do]])',
-            'Little pressure on prices: firms do not raise them and workers cannot ask for more ([[has not changed since the troubles began]])',
-            'Output can grow quickly without inflation if demand returns ([[he could manage two hundred tomorrow]])',
-            'Good answers calculate the gap and explain both effects'], own=True)
+            'Cause: too little AD: resources are not used ([[used only part of their space and machines]])',
+            'Unemployment is high: cyclical ([[More than one worker in four]])',
+            'Little pressure on prices: firms do not raise them and workers cannot ask for more ([[consumer prices were slightly lower]])',
+            'Output can grow quickly without inflation if demand returns',
+            'Good answers calculate the gap and explain both effects'],
+           real='Figures from general knowledge, rounded. Output of about €180 billion is the actual figure for 2013; the €210 billion is illustrative, though official estimates of the gap were of a similar size.', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(GA, (1940, 'a gap that was not there: 2022 P2 Q11 on output gaps was one of the worst answered 15s'), 'AQA 2022 P2 Q11 (harder, 9-mark)', 'A mistake about a line',
-           '''In 2016 real output in Zenda stood 5% below the line that it had followed since 1990. The government spent an extra 30 billion, so that it might return to it. Output rose by 1%. Prices rose by 9%.
-           Nobody had stolen the money. But between 2012 and 2016 a fifth of the country's engineers had left it, two shipyards had been cut up for scrap, and hardly a machine had been bought. A young woman in the statistics office had drawn another line, lower than the first and less steep. It was in a drawer.''',
-           'Output rose by 1%. Prices rose by 9%', 'With the help of a diagram, explain why an attempt to close an output gap may lead to inflation instead of higher output.',
+    T.nine(GA, (1940, 'a gap that was not there: 2022 P2 Q11 on output gaps was one of the worst answered 15s'), 'AQA 2022 P2 Q11 (harder, 9-mark)', 'How big was the gap?',
+           """At the start of 2021 official estimates put output in the United States about 3% below its potential. The government then passed a package of spending and payments to households worth about 8% of GDP, and the central bank kept interest rates close to zero. The economist Larry Summers warned that this was far more than was needed to fill the hole. More than two million older workers had retired early during the pandemic, immigration had fallen and parts from Asia were stuck in crowded ports. Output soon passed its old level, but by June 2022 consumer prices were 9% higher than a year earlier.""",
+           'consumer prices were 9% higher than a year earlier', 'With the help of a diagram, explain why an attempt to close an output gap may lead to inflation instead of higher output.',
            'AD/AS with LRAS1 (assumed) and LRAS2 (true, further left); AD shifts right from AD1 to AD2 beyond LRAS2: small rise in output, large rise in the price level',
-           ['Output gap = actual − potential output; potential output cannot be observed and is often taken from a past trend',
-            'The government believed in a gap of −5% and raised AD to close it',
-            'But potential output had fallen: less labour ([[a fifth of the country\'s engineers had left it]]) and less capital ([[two shipyards had been cut up for scrap]])',
-            'So LRAS had moved left (diagram): the true gap was small, about 1%',
-            'After that, AD beyond LRAS2 meets full capacity: a positive output gap: firms compete for workers and raise prices',
-            'Evidence: output up 1%, prices up 9%',
+           ['Output gap = actual − potential output; potential output cannot be observed and has to be estimated, often from a past trend',
+            'The government believed in a gap of about −3% ([[about 3% below its potential]]) and raised AD by far more ([[worth about 8% of GDP]])',
+            'Potential output had also fallen: less labour ([[had retired early]]) and broken supply chains ([[stuck in crowded ports]])',
+            'So LRAS (or SRAS) had moved left (diagram): the true gap was smaller than the estimate',
+            'Once AD goes beyond LRAS2 it meets full capacity: a positive output gap: firms compete for workers and raise prices',
             'Signs that could have been read: wages, vacancies, use of capacity',
-            'Right policy: rebuild capacity (supply side) and not demand',
-            'Good answers show two LRAS lines and explain why the estimate was wrong'], own=True)
-    T.nine(CO, (1920, 'a boundary that moves inwards as resources run out: Nov 2020 P1 Q11 surprisingly few used the PPF to show several features'), 'AQA 2025 P2 Q12 (9-mark shape)', 'The richest island in the ocean',
-           '''In 1980 no people on earth had a higher income per head than those of Tamana, and none paid less tax. The island was made of phosphate. It was dug up, put on ships and spread on the fields of other countries.
-           The money bought cars, although there is one road, and an airline. By 2004 four fifths of the island had been dug away. Nothing grows on what is left. The cars are still there. Tamana's real GDP grew by 6% a year for two decades, and there has never been a finance minister who was criticised for it.''',
-           "Tamana's real GDP grew by 6% a year for two decades", 'With the help of a diagram, explain why a high rate of economic growth may not be sustainable.',
+            'Dearer energy after the invasion of Ukraine also raised prices, so not all of the inflation came from demand',
+            'If capacity is the problem, supply-side measures are needed and not more demand',
+            'Good answers show two LRAS lines and explain why the estimate was wrong'],
+           real='Figures from general knowledge, rounded. Economists still disagree about how much of the inflation was caused by demand.', own=True)
+    T.nine(CO, (1920, 'a boundary that moves inwards as resources run out: Nov 2020 P1 Q11 surprisingly few used the PPF to show several features'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Nauru and its phosphate',
+           """In the 1970s Nauru, a Pacific island with fewer than 10,000 people, had one of the highest incomes per head in the world. Almost all of it came from phosphate, which was dug up and sold as fertiliser. There was no income tax, and the money paid for cars, an airline and buildings abroad, many of which were later sold at a loss. By the end of the 1990s the best deposits had gone, and so had most of the savings. About four fifths of the island had been mined and could hardly be used for anything else. Today Nauru depends on fishing licences and on payments from Australia.""",
+           'the best deposits had gone, and so had most of the savings', 'With the help of a diagram, explain why a high rate of economic growth may not be sustainable.',
            'production possibility boundary that shifts outwards at first (or a point high on PPB1) and later inwards to PPB2 as natural capital is used up; or a time path of real GDP that rises and falls',
            ['Sustainable growth: does not reduce what later generations can produce and consume',
             'Phosphate is a finite resource; selling it is counted as income, although it uses up wealth (natural capital)',
             'GDP does not subtract this loss, so growth looked better than it was',
-            'The money was spent on consumption ([[The money bought cars]]) and not on capital or skills that could replace the resource',
-            'So when the phosphate ended, the boundary shifted inwards (diagram)',
-            'External cost: land that cannot be used ([[Nothing grows on what is left]])',
-            'Alternative: save part of the income in a fund or invest in education, as Norway did with its oil',
+            'Much of the money was spent on consumption ([[the money paid for cars, an airline]]) or invested badly, and not in capital or skills that could replace the resource',
+            'So when the phosphate ran down, the boundary shifted inwards (diagram)',
+            'External cost: land that cannot be used ([[could hardly be used for anything else]])',
+            'Alternative: save the income in a well-run fund or invest in education, as Norway did with its oil',
             'Growth from new technology and skills does not run out in the same way',
-            'Good answers explain the difference between income and running down wealth and use the diagram over time'], own=True)
+            'Good answers explain the difference between income and running down wealth and use the diagram over time'],
+           real='Figures from general knowledge, rounded. ', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(CY, (1650, 'describes four phases with their signs: a diagram that all have drawn'), 'AQA 2023 P2 Q13 (shape)', 15,
-          'In a boom the man who mends the photocopier is hard to reach. In a recession he rings you.',
+          'Real GDP in the UK has grown by about 2% a year on average since 1950, but it has rarely grown by exactly that much. It rose by more than 5% in 1988 and fell in 1991, in 2008 and 2009 and, by about 10%, in 2020. Some of these recessions were short. Others left millions of people out of work for years.',
           'Explain the main features of the economic cycle.',
           ['Economic cycle: ups and downs of real GDP around its long-run trend (diagram with actual and trend)',
            'Boom: output above trend, low unemployment, rising inflation, high confidence, more imports',
@@ -76,9 +76,10 @@ def register(B):
            'Output gap: positive in a boom, negative in a recession',
            'Causes in short: changes in AD, investment, credit, shocks from abroad',
            'Cycles differ in length and depth',
-           'Good answers describe the phases with several indicators and use the diagram'])
+           'Good answers describe the phases with several indicators and use the diagram'],
+          'Figures from general knowledge, rounded. ')
     T.one(CO, (1690, 'benefits for three groups with short chains; a list with the usual diagram'), 'AQA 2023 P2 Q13 (easier)', 15,
-          'If an economy grows by 2% a year, its people are twice as rich after thirty-five years. If it grows by 1%, they have to wait for seventy.',
+          'Real income per head in the UK is about three times as high as it was in 1960. An economy that grows by 2% a year doubles in size in about 35 years, while one that grows by 1% needs about 70. Some people doubt that being richer has made the country happier. However, most governments still treat growth as one of their main aims.',
           'Explain the main benefits of economic growth for households, firms and the government.',
           ['Economic growth: rise in real GDP over time; in the long run a shift of LRAS or of the PPF (diagram)',
            'Households: higher real incomes, more goods and services, better housing and food',
@@ -88,24 +89,26 @@ def register(B):
            'More resources to deal with old problems, e.g. cleaner energy',
            'Small differences in the rate add up over decades',
            'The gains may not be shared equally',
-           'Good answers cover all three groups and explain at least one link in full'])
+           'Good answers cover all three groups and explain at least one link in full'],
+          'Figures from general knowledge, rounded. ')
 
     # ------------------------------- 15 marks, A*
     T.one(CA, (1930, 'why investment alone runs out: 2023 P2 Q13 weak answers did not separate short and long run; here a level must be separated from a rate of growth as well'), 'AQA 2023 P2 Q13 (harder)', 15,
-          'Give a farmer a tractor, and he will produce far more. Give him a second one, and he may lend it to his brother-in-law. The Soviet Union built more steelworks than any other country, and in the end it was not enough.',
+          'China has invested about 40% of its GDP in most years since 2005, twice as much as the UK. For a long time its economy grew by around 10% a year. Growth has since slowed to about 5%, although investment is still high. The Soviet Union also invested heavily, but its growth faded in the 1970s. Some economists conclude that there is a limit to what more machines and buildings can do.',
           'Explain why a high rate of investment may not lead to lasting economic growth.',
           ['Investment raises capital per worker, so output per worker and potential output rise (LRAS shifts right)',
            'Diminishing returns to capital: with the same number of workers and the same knowledge each new machine adds less (diagram: output against capital per worker, flattening)',
            'Part of investment only replaces what wears out; the larger the stock, the larger this part, until nothing is added',
            'So a higher rate of investment raises the level of output, and growth only for a time',
            'Lasting growth of output per worker needs technological progress, new skills and better organisation, which move the whole curve up',
-           'Quality: money may go into empty flats or loss-making steelworks: no signal from prices in a planned economy, or cheap credit in others',
+           'Quality: money may go into empty flats, as in some Chinese cities, or loss-making steelworks: no signal from prices in a planned economy, or cheap credit in others',
            'Investment lowers consumption today: opportunity cost',
            'Poor countries with little capital can grow fast by investing: catching up',
            'New machines often carry new knowledge, so the two cannot be fully separated',
-           'Good answers explain diminishing returns to capital and separate a level from a rate of growth'])
+           'Good answers explain diminishing returns to capital and separate a level from a rate of growth'],
+          'Figures from general knowledge, rounded. ')
     T.one(SH, (1910, 'one shock through several channels: 2023 P2 Q7 most wrongly treated credit as an aggregate supply factor, and few in Nov 2020 P2 Q13 reached firms and investment'), 'AQA 2023 P2 Q07 (15-mark shape)', 15,
-          'In 2007 some people in Ohio could not pay for their houses. In 2009 a factory in Stuttgart, which had never lent anybody anything, was working three days a week.',
+          'In 2007 many households in the United States stopped repaying their mortgages. Banks all over the world had bought these loans. By 2009 real GDP had fallen by more than 5% in Germany and by about 4% in the UK, and world trade in goods had dropped by about 12%, although neither German house prices nor German household debt had risen much before the crisis.',
           'Explain how a financial shock in one country can cause a recession in others.',
           ['House prices fall and loans go bad: losses for banks at home and for banks abroad that had bought the loans',
            'Banks do not know which others are weak, so they stop lending to each other: a loss of trust',
@@ -117,11 +120,11 @@ def register(B):
            'Multiplier and accelerator make the first fall larger; lower income means more bad loans: a feedback',
            'Policy can soften it: lower interest rates, fiscal stimulus, saving banks; with a fixed rate or high debt less is possible',
            'Good answers explain at least two channels step by step and show why the effect grows'],
-          'World trade in goods fell by about 12% in volume in 2009 (WTO).')
+          'World trade in goods fell by about 12% in volume in 2009 (WTO). Other figures from general knowledge, rounded.')
 
     # ------------------------------- 25 marks, B
     T.one(CO, (1670, 'growth against the environment: a debate known to all, with points on both sides in the stimulus'), 'AQA Nov 2020 P2 Q12 (shape)', 25,
-          'The air of Beijing was once so grey that people wore masks to go to school. In the same thirty years hundreds of millions of Chinese people stopped being poor.',
+          'Real income per head in China is more than ten times as high as it was in 1990, and hundreds of millions of people have escaped extreme poverty. The country has also become the largest producer of carbon dioxide in the world, and in 2013 the smog in Beijing was so thick that schools were closed. Some argue that growth on this scale does more harm than good. Others say that only a richer country can afford to clean up, and point out that the air in Beijing has improved a great deal since.',
           'Evaluate the view that economic growth does more harm than good.',
           ['Good: higher incomes, less poverty, longer lives (diagram: LRAS or PPF shifts outwards)',
            'More jobs; more tax revenue for schools and hospitals',
@@ -134,9 +137,12 @@ def register(B):
            'It depends on the level of income: for the poor the gains are far larger',
            'Policy matters: taxes on pollution, sharing of the gains',
            'Judgement: more good than harm for poor countries; for rich ones it depends on how growth is achieved',
-           'An overall assessment of whether growth does more harm than good'])
+           'Government failure: rules on pollution may exist on paper but not be enforced where officials are judged by growth',
+           'Examples: China since 1990; the UK, where emissions have halved since 1990 while real GDP rose by about 80%; the Amazon rainforest in Brazil; Botswana, which spent its diamond income on schools and roads',
+           'An overall assessment of whether growth does more harm than good'],
+          'Figures from general knowledge, rounded. ')
     T.one(CY, (1690, 'what to do in a recession: two known policies compared on one diagram'), 'AQA 2023 P2 Q13 (25-mark shape)', 25,
-          'When a recession came, one country cut its taxes and built schools. Its neighbour told people to be patient. Both recoveries were claimed as a success.',
+          'When the pandemic closed much of the economy in 2020, the UK government borrowed more than £300 billion in a year, partly to pay the wages of workers who had been sent home. Real GDP was back at its earlier level by about the end of 2021. In 1981, in the middle of another recession, the government had raised taxes instead, and 364 economists signed a letter to complain. Some economists believe that governments should always step in. Others say that this only stores up debt and inflation.',
           'Evaluate the view that a government should always act to end a recession.',
           ['Recession: falling real GDP, rising unemployment, a negative output gap',
            'Fiscal policy: lower taxes or higher spending; monetary policy: lower interest rates: AD shifts right (diagram)',
@@ -148,12 +154,15 @@ def register(B):
            'If the cause lies on the supply side, more AD brings inflation',
            'Some say that recessions clear out weak firms',
            'It depends on how deep the recession is, on its cause and on the debt at the start',
-           'Judgement: act in deep and long recessions caused by low demand; in short, mild ones the stabilisers may be enough: not always',
-           'An overall assessment of whether a government should always act'])
+           'Judgement: "always" is too strong: act in deep and long recessions caused by low demand; in short, mild ones the stabilisers may be enough',
+           'Government failure: lags, poor targeting and fraud (for example in the UK loan schemes of 2020)',
+           'Examples: the furlough scheme (2020–21); the fiscal stimulus in the USA in 2009; the UK Budget of 1981; Greece after 2010, which could not borrow and had to cut spending in a recession',
+           'An overall assessment of whether a government should always act'],
+          'Figures from general knowledge, rounded. ')
 
     # ------------------------------- 25 marks, A*
     T.one(CA, (1930, 'causes of slow growth that must be ranked: 2024 P2 Q4 some could not link productivity to living standards or offered no alternatives'), 'AQA 2025 P2 Q12 (shape)', 25,
-          'Between 1971 and 2007 an hour of work in Britain produced about 2% more each year. Since then it has hardly been half a per cent. It has been called a puzzle, and there are now more solutions than there were years in it.',
+          'Output per hour in the UK grew by about 2% a year between 1971 and 2007 and by roughly 0.5% a year since then. Investment has been among the lowest in the G7 as a share of GDP for most of the last thirty years. Some economists see this as the main reason for slow growth. However, others point to poor management, the shrinking of finance and North Sea oil, planning rules and Brexit.',
           'Assess the view that low investment is the main reason why the UK economy has grown so slowly since 2008.',
           ['Investment in the UK has been among the lowest of the G7 as a share of GDP for decades: less capital per worker: LRAS grows slowly (diagram)',
            'After 2008: weak demand, dear credit for small firms, uncertainty after 2016, cuts in public investment',
@@ -168,10 +177,11 @@ def register(B):
            'Measurement: free digital services may be missed, though this holds elsewhere as well',
            'What follows for policy: more public investment helps only if projects are good and can be built',
            'Judgement: low investment explains much of the gap in level with France and Germany, but only part of the slowdown; "main" is hard to defend without the common slowdown in productivity',
+           'Examples: HS2, where costs rose and most of the line was cancelled; Hinkley Point C, years late; the super-deduction (2021–23), which gave firms tax relief for new machines; the USA, where investment in technology and output per hour have grown much faster',
            'An overall assessment of whether low investment is the main reason'],
           'ONS: output per hour grew by about 2% a year from 1971 to 2007 and by roughly 0.5% a year or less since then.')
     T.one(CO, (1950, 'limits to growth: 2023 P2 Q14 was often one-sided, with narrow definitions and little on the environment'), 'AQA 2025 P2 Q12 (shape)', 25,
-          'Real GDP in Britain is about 80% larger than it was in 1990. The country releases about half as much carbon as it did then. In the world as a whole both have gone up.',
+          'Real GDP in the UK is about 80% higher than it was in 1990, but the country releases only about half as much greenhouse gas as it did then. In the world as a whole both output and emissions have risen. Some economists believe that new technology will allow growth to go on without using up the planet. Others argue that a finite world must sooner or later set a limit.',
           'Assess the view that economic growth cannot continue for ever on a planet with limited resources.',
           ['Growth is of the value of output and not of its weight: better medicine or software uses few materials',
            'For the view: energy, land and the atmosphere are finite; at 3% a year output is nineteen times larger after a century',
@@ -186,5 +196,7 @@ def register(B):
            'So the question is what grows and at which prices: taxes on carbon, protection of common resources',
            '"For ever" cannot be tested; for the next decades the choice of policy matters more than the limit',
            'Judgement: growth in the use of materials must end, growth in value need not; but only with strong policy, which has been missing at world level',
+           'Government failure: subsidies for fossil fuels and fishing fleets in many countries work in the wrong direction',
+           'Examples: the UK, which closed its last coal power station in 2024; the cod fishery off Newfoundland, which collapsed in 1992; the ozone layer, which is recovering after the Montreal Protocol of 1987; Nauru, whose phosphate ran out; the bet between Paul Ehrlich and Julian Simon on the prices of five metals from 1980 to 1990, which Simon won',
            'An overall assessment of whether growth cannot continue for ever'],
           'UK territorial greenhouse gas emissions were about 54% below 1990 in 2024 (DESNZ); real GDP was about 80% higher (ONS).')
