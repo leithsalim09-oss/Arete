@@ -129,7 +129,7 @@ def register(B):
 
     # ------------------------------- 25 marks, B
     T.one(SC, (1670, 'a public choice between two familiar uses, argued with opportunity cost only'), 'AQA 2023 P1 Q04 (shape)', 25,
-          "Councils in England have to make hard choices. More than 130,000 children live in temporary homes, and there are over a million households on waiting lists for social housing. At the same time hundreds of public swimming pools have closed since 2010. Suppose that a council has £10 million, enough either to repair the roof of the town's only pool or to build sixty homes.",
+          "Councils in England have to make hard choices. Nearly 180,000 children live in temporary homes, and there are over a million households on waiting lists for social housing. At the same time hundreds of public swimming pools have closed since 2010. Suppose that a council has £10 million, enough either to repair the roof of the town's only pool or to build sixty homes.",
           'Evaluate the view that the council should spend the money on homes and not on the swimming pool.',
           ['Scarcity: limited money, unlimited wants; a choice is needed',
            'Opportunity cost of the homes: the pool, and the reverse (diagram: PPF)',
@@ -145,7 +145,7 @@ def register(B):
            'Government failure: councils may act on short-term pressure or lack information about costs, and building projects often cost more than planned',
            'Examples: Vienna, where the city and housing associations own about half of all homes; the pools closed by councils since 2010; Birmingham City Council, which in 2023 could no longer balance its budget; leisure centres handed to charities to run',
            'An overall assessment of whether the money should be spent on homes'],
-          'Checked against general knowledge only: official figures put the number of children in temporary accommodation in England above 130,000 since 2023, and more than 1.2 million households on waiting lists. The council and its £10 million are an example.')
+          'Checked 24 Dec 2026: 178,690 children were in temporary accommodation in England on 30 June 2026 (Ministry of Housing, statutory homelessness statistics); about 1.3 million households were on waiting lists in 2024. The council and its £10 million are an example.')
     T.one(AC, (1690, 'environment as a scarce resource, with rules and prices as known answers'), 'AQA 2023 P1 Q04 (easier)', 25,
           'In February 2018 Cape Town limited each person to 50 litres of water a day, because its reservoirs were almost empty after three years of drought. Water use fell to about half of its earlier level, and the taps never had to be turned off. Israel took another road and now gets most of its drinking water from the sea. Some argue that the best answer to scarcity is to use less. Others put their trust in technology and prices.',
           'Evaluate the view that using less is the best way to deal with scarce natural resources.',

@@ -71,7 +71,7 @@ def register(B):
 
     # ------------------------------- 15 marks, B
     T.one(MF, (1640, 'functions and characteristics of money: taught early and learnt by all; description with examples'), 'AQA P2 (15-mark shape)', 15,
-          'Fewer than one in seven payments in the UK are now made in cash, and most people pay by card or phone. In Zimbabwe, by contrast, prices were doubling every day in 2008 and people gave up their own currency for US dollars. Some say that anything can be money if people trust it. Others argue that only some things do the job well.',
+          'Only about one in twelve payments in the UK is now made in cash, and most people pay by card or phone. In Zimbabwe, by contrast, prices were doubling every day in 2008 and people gave up their own currency for US dollars. Some say that anything can be money if people trust it. Others argue that only some things do the job well.',
           'Explain the functions of money in an economy.',
           ['Money: anything that is generally accepted as payment',
            'Medium of exchange: avoids barter, where each must want what the other has (double coincidence of wants)',
@@ -82,7 +82,7 @@ def register(B):
            'Characteristics that help: durable, portable, divisible, limited in supply, hard to copy',
            'Card and phone payments move bank deposits, which are money; the card itself is not money',
            'Good answers explain why each function matters for the economy, with an example'],
-          'UK Finance reported that 12% of payments were made in cash in 2023 and fewer since. Hyperinflation in Zimbabwe peaked in November 2008.')
+          'Checked 24 Dec 2026: UK Finance reported that 8% of payments were made in cash in 2025 (12% in 2023). Hyperinflation in Zimbabwe peaked in November 2008.')
     T.one(CB, (1690, 'two kinds of institution to be told apart by what they do; needs accuracy but little analysis'), 'AQA P2 (15-mark shape)', 15,
           "Lloyds has about 26 million customers in the UK, most of them households and small firms. Goldman Sachs earns most of its income from large companies, funds and governments. Since 2019 the UK's largest banks have had to keep the two kinds of business apart. Some argue that this makes the system safer, while others say that it only adds to costs.",
           'Explain the main functions of commercial banks and of investment banks.',

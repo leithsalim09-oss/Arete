@@ -1,0 +1,45 @@
+# Cards you play
+
+Since December 2026 the decks are cards you play: you answer on the card, and Areté marks it.
+How to write one: `docs/play-card-format.md`. Everything else about flashcards (queues, limits, sync, the ordinary cards
+that still exist) is in `docs/flashcards.md`.
+
+## Files
+
+- `play/cards-*.js`: the cards, a few topics to a file. A file loads the first time one of its cards is played.
+- `play-index.js`: made by `node tools/play/build.js`, never edited by hand. The name, topic, tier and old cards of every
+  card, so the app knows them without loading the files. `LIVE` in `build.js` says which subjects are switched on.
+- `play-cards.js`: puts the cards in the save, carries progress over, keeps the old cards, shows the card.
+- `play/index.html`, `card.js`, `card.css`, `kinds.js`, `engines.js`, `tables.js`: the page the card is on. It is laid over the
+  study screen as a frame, because its styles and the app's share names. It saves nothing itself.
+
+## What is in the save
+
+- `state.cards` holds one entry per card with `type: "play"`, `id: "play-<card id>"`, `pid`, and the same scheduling
+  fields as any card. `lv` is the step of the ladder it is on (J recognise it, Q recall it, K use it) and `seen` the
+  cases already had.
+- `state.cardsOld` holds the old cards the new ones replaced, with their progress. `#/cards/old` lists them and brings any
+  back (`kept` marks one that was brought back). Nothing is deleted.
+- `state.playGone`: cards deleted on purpose, so they are not made again. `state.cardNotes`: "Something wrong with this card?".
+
+`A.upgradeCards` does all of this each time a save is opened or arrives from the cloud, and gives the same result every
+time. A new card takes the progress of the old cards named in its `replaces` (the weakest one that had been studied).
+
+## Marking and dates
+
+Full marks and quick is Easy, full marks is Good, half or more is Hard, less is Again. A new card is back in 9 days, 4 days
+or 1 day; Again brings it back later in the session and then tomorrow. After that the usual intervals apply, except that Hard
+halves the wait. Good or Easy moves a card up the ladder, Again moves it down.
+
+- Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3.
+- Cards with `tier: 3` (after the mock) stay out of Today until the last February mock is over (`PC.mocksOver`). They are on the
+  Cards tab behind "After the mock".
+- "Play the whole topic" on a topic page goes through every card in it. Cards that are new or due count; the others keep
+  their dates, and one you miss comes back once at the end and again tomorrow.
+
+## Adding or changing cards
+
+1. Edit or add a `play/cards-*.js` file. Keep a card's `id` for ever: its progress hangs on it.
+2. `node tools/play/check.js` (needs Playwright) marks a right and a wrong answer to every case of every card.
+3. `node tools/play/build.js`. An old card with no new version is set aside, unless it is listed in `tools/play/waiting.json`.
+4. New file: add it to `FILES` in `sw.js`. Always bump `VERSION`.

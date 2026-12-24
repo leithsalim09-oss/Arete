@@ -17,12 +17,12 @@
 
   /* ---------- the table ---------- */
   const MOST = 60; // cards drawn in one column: a bigger deck shows an even sample
-  let sid = '', cols = [];
+  let sid = '', cols = [], after = false; // after: the table of cards that wait until the mocks are over
   const withCards = () => F.subjects().filter((s) => F.all().some((c) => c.subjectId === s.id && c.queue !== 'suspended'));
   const layOut = (s) => {
-    const now = Date.now(), all = F.all().filter((c) => c.subjectId === s.id && c.queue !== 'suspended'), due = new Set();
+    const now = Date.now(), held = A.playCards.holder(now), all = F.all().filter((c) => c.subjectId === s.id && c.queue !== 'suspended' && held(c) === after), due = new Set();
     (() => { const b = F.buried(now); return F.newOrder(all.filter((c) => c.queue === 'new' && !b.has(c.id)), now); })().slice(0, F.counts(s.name, now).new).forEach((c) => due.add(c.id));
-    all.forEach((c) => { if (c.queue === 'review' ? c.due <= now : c.queue !== 'new' && c.due < F.dayAdd(now, 1)) due.add(c.id); });
+    if (!after) all.forEach((c) => { if (c.queue === 'review' ? c.due <= now : c.queue !== 'new' && c.due < F.dayAdd(now, 1)) due.add(c.id); });
     const known = (c) => c.queue === 'review';
     const pile = (id, name, href, deck, l) => {
       const n = l.length, k = l.filter(known).length, step = n > MOST ? n / MOST : 1, pick = l.slice().sort((a, b) => known(a) - known(b) || a.pos - b.pos), show = Array.from({ length: Math.min(n, MOST) }, (_, i) => pick[Math.floor(i * step)]);
@@ -34,7 +34,7 @@
     const rest = all.filter((c) => !s.topics.some((t) => t.id === c.topicId));
     return rest.length ? out.concat(pile('', 'Other cards', '#/cards/manage', '', rest)) : out;
   };
-  const tableHtml = () => cols.map((k, i) => `<div class="cl7" data-i="${i}"><a class="rl7" href="${k.href}"><strong>${esc(k.name)}</strong><span>${k.k ? `${k.k} of ${k.n} known` : `${V.plural(k.n, 'card')}, not started`}</span></a><div class="fan7" role="button" tabindex="0" aria-label="${esc(k.name)}, ${k.due} due today">${k.show.map((x, j) => `<i class="pk${x.up ? '' : ' down'}${x.due ? ' due' : ''}">${j === k.show.length - 1 && x.up ? `${corners(x.c)}<p>${esc(plain(x.c))}</p>` : ''}</i>`).join('')}</div></div>`).join('');
+  const tableHtml = () => cols.map((k, i) => `<div class="cl7" data-i="${i}"><a class="rl7" href="${k.href}"><strong>${esc(k.name)}</strong><span>${k.k ? `${k.k} of ${k.n} known` : `${k.n} to learn`}</span></a><div class="fan7" role="button" tabindex="0" aria-label="${esc(k.name)}, ${k.due} due today">${k.show.map((x, j) => `<i class="pk${x.up ? '' : ' down'}${x.due ? ' due' : ''}">${j === k.show.length - 1 && x.up ? `${corners(x.c)}<p>${esc(plain(x.c))}</p>` : ''}</i>`).join('')}</div></div>`).join('');
   const spread = (first) => {
     const box = $('#spreads'); if (!box || !box.clientWidth) return;
     const most = Math.max(...cols.map((k) => k.show.length), 2);
@@ -73,24 +73,25 @@
   };
   A.acts.v4deal = () => V.deal();
   A.acts.v4deckSub = (el) => { sid = el.dataset.s; A.render(); };
+  A.acts.v4after = () => { after = !after; A.render(); };
 
   A.routes.cards = {
     render() {
       const S = withCards(), c = F.readyCounts(''), n = c.new + c.learn + c.review, open = F.peek();
       if (!S.length) return '<div class="bg felt"></div><div class="dside7"><h1>No cards <i>yet</i></h1><p class="soft">Ask Claude to make cards for a topic, or add your own.</p><p class="acts"><a class="go" href="#/cards/manage">Add a card</a></p></div>';
       if (!S.some((s) => s.id === sid)) sid = S[0].id;
-      const s = A.subject(sid); cols = layOut(s);
+      const s = A.subject(sid), held = A.playCards.holder(), wait = F.all().filter((x) => x.subjectId === sid && held(x)).length; if (!wait) after = false; cols = layOut(s);
       const parts = [c.new ? `${c.new} new` : '', c.learn ? `${c.learn} learning` : '', c.review ? `${c.review} to review` : ''].filter(Boolean).join(', ');
       return `<div class="bg felt"></div>
         <div class="dside7"><button class="stock" data-act="v4deal" aria-label="Deal today's cards"${n ? '' : ' disabled'}>${'<i class="pk down"></i>'.repeat(n ? 6 : 1)}</button><h1>${n ? `${V.plural(n, 'card')} <i>today</i>` : 'Done for <i>today</i>'}</h1><p class="soft">${n ? `${parts}, ${V.plural(V.cardMins(n), 'minute')}.` : 'Nothing is due.'}</p>
-          <p class="acts">${n ? `<button class="go" data-act="v4deal">${open && open.n && !open.cram ? 'Start again' : 'Deal today’s cards'}</button>` : `<button class="ghost" data-act="fcRedo" data-subject="${s.id}" data-mode="wrong">Redo the ones you missed</button>`}${open && open.n ? '<a class="ghost" href="#/cards/study">Carry on</a>' : ''}</p>
+          <p class="acts">${n ? `<button class="go" data-act="v4deal">${open && open.n && !open.cram ? 'Start again' : 'Deal today’s cards'}</button>` : `<button class="ghost" data-act="fcRedo" data-subject="${s.id}" data-mode="wrong">Redo the ones you missed</button>`}${open && open.n ? '<a class="ghost" href="#/cards/study">Carry on</a>' : ''}${wait ? `<button class="ghost" data-act="v4after" aria-pressed="${after}">${after ? 'Mock cards' : 'After the mock'}</button>` : ''}</p>
           ${S.length > 1 ? `<div class="seg" role="group" aria-label="Subject">${S.map((x) => `<button data-act="v4deckSub" data-s="${x.id}" aria-pressed="${x.id === sid}">${esc(x.name)}</button>`).join('')}</div>` : ''}
-          <ul class="ckey7"><li><i class="pk"></i>Face up, you know it</li><li><i class="pk down"></i>Face down, still to learn</li><li><i class="pk out"></i>Slid out, due today</li></ul>
+          <ul class="ckey7">${after ? '<li class="say7">These join Today once the February mocks are over.</li><li>Tap a topic’s name to play it now.</li>' : `<li><i class="pk"></i>Face up, you know it</li><li><i class="pk down"></i>Face down, still to learn</li><li><i class="pk out"></i>Slid out, due today</li><li class="tip7">Tap a topic’s name to play it all</li>`}</ul>
           <p class="tl4"><a href="#/cards/all">Every deck</a><a href="#/cards/manage">Add or edit cards</a></p></div>
         <div class="spreads7" id="spreads" style="--n:${Math.max(7, cols.length)}">${tableHtml()}</div><div class="peek7" id="peek" aria-hidden="true"></div>`;
     },
     mount() {
-      live = null; at = -1; const box = $('#spreads'); if (!box) return;
+      A.playCards.warm(); live = null; at = -1; const box = $('#spreads'); if (!box) return;
       V.listen(box, {
         pointermove: riffle, pointerleave: rest,
         click: (e) => { const f = e.target.closest('.fan7'); if (f) openDeck(f); },
@@ -141,7 +142,7 @@
   const fin = (title, note, acts) => `<div class="study"><div class="fin"><h1>${title}</h1>${note ? `<p class="soft">${note}</p>` : ''}<p class="acts">${acts}</p></div></div>`;
   A.routes['cards/study'] = {
     render() {
-      const r = now(), back = '<a class="ghost" href="#/cards">Back to the decks</a>';
+      A.playCards.settle(); const r = now(), back = '<a class="ghost" href="#/cards">Back to the decks</a>';
       if (!r) return fin('Nothing <i>to study</i>', '', '<a class="go" href="#/cards">Back to the decks</a>');
       let { s, c } = r;
       if (!s.done && !c) { F.advance(); s = A.ui.review; c = s.cur && F.all().find((x) => x.id === s.cur); }
@@ -149,8 +150,11 @@
         const all = s.again + s.hard + s.good + s.easy, ok = all - s.again, wait = F.all().filter((x) => F.inDeck(x, s.deck) && /learn/.test(x.queue)).sort((a, b) => a.due - b.due)[0], mins = wait && !s.sprint && !s.cram ? Math.max(1, Math.round((wait.due - Date.now()) / 60000)) : 0;
         const nx = V.legs().find((x) => x.score == null && x.k !== 'c');
         const clock = s.sprint ? `${A.time(s.end - s.start + s.again * 5000 + s.hard * 2000)} with penalties. ` : '';
+        A.playCards.hide();
         return fin(`${ok} of ${all} <i>remembered</i>`, clock + (mins && mins < 720 ? `One you were learning comes back in ${V.plural(mins, 'minute')}.` : ''), `${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">Next: ${esc(nx.long)}</button>` : ''}${back}${s.undo.length ? '<button class="ghost" data-act="fcUndo">Undo last answer</button>' : ''}`);
       }
+      if (A.playCards.is(c)) return '<div class="study"><div></div><div class="fin" id="playhost"></div><div></div></div>'; // the card is laid over this (play-cards.js)
+      A.playCards.hide();
       const f = F.faces(c), cn = s.sprint || s.cram ? null : F.counts(s.deck), left = cn ? cn.new + cn.learn + cn.review : s.list.length, deck = V.bare(c.deck.split('::').slice(1).pop() || c.deck);
       return `<div class="study"><div class="sttop"><button class="ghost" data-act="fcClose">Close</button><div><b style="width:${s.n + left ? 100 * s.n / (s.n + left) : 0}%"></b></div>${s.sprint ? '<span id="rv-time">0:00</span>' : ''}<span>${left} left</span><button class="ghost" data-act="fcUndo"${s.undo.length ? '' : ' disabled'}>Undo</button><button class="go" id="show" data-act="flip">Show answer</button></div>
         <div class="table"><div class="heap l" aria-hidden="true">${'<i class="pk down"></i>'.repeat(Math.min(5, Math.max(0, left - 1)))}</div><div class="heap r" aria-hidden="true">${`<i class="pk">${corners(c)}</i>`.repeat(Math.min(5, s.n - s.again))}</div>
@@ -159,6 +163,7 @@
         <div class="rate" id="rate"></div></div>`;
     },
     mount() {
+      if ($('#playhost')) { const { s, c } = now(); A.playCards.show(s, c); return; }
       const f = $('#flip'); flying = false; if (!f) { const b = $('.fin .go'); if (b) b.focus(); return; }
       const { s, c } = now();
       rates(); grab(f); V.pad($('.jot'), V.book('cards'), c.id, { jot: true });

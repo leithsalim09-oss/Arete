@@ -315,7 +315,7 @@ def register(B):
 
     # =============================== CONTEXTS ===============================
     ys = list(range(2003, 2012))
-    f1 = chart('Bank lending to households and firms in Ireland, 2003 to 2011 (€ billion)', ys, [('Lending', [F(x) for x in (124, 162, 211, 267, 311, 311, 286, 223, 199)])], '€ billion', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 4)], half=True, source='Central Bank of Ireland; World Bank')
+    f1 = chart('Bank lending to households and firms in Ireland, 2003 to 2011 (€ billion)', ys, [('Lending', [F(x) for x in (124, 162, 211, 267, 311, 311, 286, 223, 199)])], '€ billion', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 4)], half=True, source='Bank for International Settlements')
     f2 = chart('Growth of real GDP in Ireland, 2003 to 2011 (%)', ys, [('Real GDP', [F(x, 10) for x in (30, 67, 57, 50, 53, -45, -51, 17, 16)])], '% change on a year earlier', kind='bar', ymin=-6, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), fig=2, show=[(0, 4)], half=True, source='World Bank')
     T.context(SI, (1920, '01 a percentage change from a chart; 04 whether policy should lean against booms: no paper has asked it, and it needs monetary, regulatory and fiscal tools weighed'), 'AQA 2024 P2 Q09, 2025 P2 (shape)', 'Ireland\'s property boom', [f1, f2],
               ('How the boom ended', ["Ireland was one of the fastest-growing economies in the world in the 1990s, thanks mainly to exports by foreign firms that had set up there. After about 2002 the boom changed. Growth came more and more from building and selling homes. By 2006 the country, with little more than four million people, was completing about 90,000 homes a year, and around one worker in eight was employed in construction.",
@@ -359,7 +359,7 @@ def register(B):
                'Evaluation: credit limits and bank capital are better than higher interest rates; the case for acting is strong when lending grows much faster than incomes, as it did in Ireland',
                'An overall assessment of whether governments and central banks should act'],
               'Lending, growth, unemployment and the cost of the bank rescue were checked on 24 Dec 2026 (World Bank data read from FRED, and Irish official reports); house prices are from the Central Statistics Office. Homes built, jobs in construction and the mortgage rules are from general knowledge, rounded.',
-              facts='the World Bank, the Central Bank of Ireland and the Central Statistics Office')
+              facts='the Bank for International Settlements, the World Bank and the Central Statistics Office')
 
     f1 = chart('Real GDP per head in Viet Nam, 2005 to 2025 (US$ at constant prices)', ['2005', '2010', '2015', '2020', '2025'], [('Real GDP per head', [F(x) for x in (1610, 2028, 2578, 3303, 4308)])], 'US$', kind='bar', ymin=0, fmt_=lambda v: '{:,.0f}'.format(v), show=[(0, 2)], half=True, source='World Bank')
     f2 = chart('People in Viet Nam living in poverty, 2010 and 2020 (% of the population)', ['2010', '2020'], [('Below $3.20 a day', [F(168, 10), F(5)])], '% of population', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, fig=2, half=True, source='World Bank')

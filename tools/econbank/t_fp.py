@@ -214,10 +214,10 @@ def register(B):
 
     # =============================== NINE-MARKERS ===============================
     T.nine(FE, (1720, '2024 P2 Q7 twin with public spending: AD first and LRAS later'), 'AQA 2024 P2 Q07', 'A railway to Birmingham',
-           """About 34,000 people are working on HS2, the new railway between London and Birmingham, and more than 12,500 of them are in the West Midlands. Hotels, cafés and builders' merchants along the route have been busy for years. Investors have bought land near the new station in Birmingham, where thousands of homes and offices are planned. When the line opens, a journey that now takes about an hour and twenty minutes will take about fifty. That will not be soon. The government now expects the first trains between 2036 and 2039, and a cost of up to £102.7 billion.""",
+           """More than 33,000 jobs depend on the building of HS2, the new railway between London and Birmingham. Early in 2026 more than 12,500 people were working on it in the West Midlands. Hotels, cafés and builders' merchants along the route have been busy for years. Investors have bought land near the new station in Birmingham, where thousands of homes and offices are planned. When the line opens, a journey that now takes about an hour and twenty minutes will take about fifty. That will not be soon. The government now expects the first trains between 2036 and 2039, and a cost of up to £102.7 billion.""",
            'a journey that now takes about an hour and twenty minutes will take about fifty', 'With the help of a diagram, explain how government spending on infrastructure may affect real output in the short run and in the long run.',
            'AD shifts right from AD1 to AD2 and then LRAS shifts right from LRAS1 to LRAS2: real output rises from Y1 to Y2 and on to Y3',
-           ['Government investment is part of G, so AD rises as soon as work begins ([[About 34,000 people are working on HS2]])',
+           ['Government investment is part of G, so AD rises as soon as work begins ([[More than 33,000 jobs depend on the building of HS2]])',
             "Multiplier: wages are spent locally and become other people's incomes ([[have been busy for years]])",
             'Short run: output and employment rise along SRAS, and the price level may rise as well (diagram)',
             'Long run: faster journeys, and more room for goods trains on the old line, raise productivity ([[will take about fifty]])',
@@ -225,7 +225,7 @@ def register(B):
             'With more capacity, output can rise with less upward pressure on prices',
             'The two effects are years apart ([[between 2036 and 2039]])',
             'Good answers use one diagram for both stages and separate demand from supply'],
-           real='Checked 24 Dec 2026: government statement on the HS2 reset, May 2026, and Greater Birmingham Chambers, January 2026. Journey times are approximate. Hotels, cafés and merchants are described in general terms.',
+           real='Checked 24 Dec 2026: government statements on HS2, May and December 2026, and Greater Birmingham Chambers, January 2026. Journey times are approximate. Hotels, cafés and merchants are described in general terms.',
            facts='the Department for Transport and the Greater Birmingham Chambers of Commerce, 2026')
     T.nine(BD, (1740, '2019 P2 Q7 and 2023 P2 Q3 in reverse: a downturn and the budget; both sides of the budget are needed'), 'AQA 2023 P2 Q03', "Spain's sudden deficit",
            """In 2007 the Spanish government received more than it spent, and its finance ministry was proud of a surplus of almost 2% of GDP. Two years later it had a deficit of about 11%. The building boom had ended. Sales of homes, cars and furniture collapsed, and with them the taxes that they had brought in. The unemployment rate rose from 8% to 18%, and millions of people claimed benefits. The government did spend extra money on public works. But most of the change came without any decision at all, because incomes had fallen so fast.""",
@@ -338,7 +338,7 @@ def register(B):
                   'Evaluation: growth is the least painful way in the long run, but too slow and uncertain to rely on alone here; a gradual plan that protects public investment gives growth time to work',
                   'Examples: the UK after 1945, when growth and inflation cut the debt from about 250% to 50% of GDP in thirty years; the UK between 2010 and 2019, when spending cuts did most of the work; the USA in the late 1990s, where fast growth turned a deficit into a surplus',
                   'An overall assessment of whether faster growth is the best way for this government to reduce its deficit'],
-            'The country is illustrative. Compare the UK after 2010, when most of the reduction in the deficit was planned to come from spending.')
+            'Checked 24 Dec 2026: borrowing, debt and interest from the OBR, October 2026; unemployment from the ONS. Compare the UK after 2010, when most of the reduction in the deficit was planned to come from spending.')
 
     # =============================== CONTEXTS ===============================
     f1 = chart('Average rate of income tax on yearly earnings in England, 2026–27 (%)', ['£20k', '£40k', '£60k', '£100k', '£150k'], [('Average rate', av)], '% of earnings', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(5)], source=MOCK, half=True)
@@ -432,5 +432,5 @@ def register(B):
                'Examples: electricity in Kenya, a clear success, against its railway; HS2 in the UK, whose cost has risen to as much as £102.7 billion; Germany, which borrowed too little for its railways and loosened its rule in 2025',
                'Evaluation: borrowing is justified for well-chosen projects whose return is above the cost of finance, more so in a slump; not for all spending with the name of investment',
                'An overall assessment of whether governments should borrow to pay for infrastructure'],
-              'Real, checked 24 Dec 2026. Debt: the Star (Kenya), February 2026. Growth: IMF. Electricity: International Energy Agency. Railway: World Bank and Transparency International as reported by Citizen Digital, and AFP, March 2026. The bond of 2024 (yield 10.375%) and the one it replaced (6.875%): Reuters report on CNBC Africa. The protests of 2024: Economics Observatory. Nominal GDP (rounded) is from general knowledge.',
+              'Real, checked 24 Dec 2026. Debt: the Star (Kenya), February 2026 (reports from the Treasury of Kenya differ by a point or so in some years, for example 67.8% in June 2025). Growth: IMF. Electricity: International Energy Agency. Railway: World Bank and Transparency International as reported by Citizen Digital, and AFP, March 2026. The bond of 2024 (yield 10.375%) and the one it replaced (6.875%): Reuters report on CNBC Africa. The protests of 2024: Economics Observatory. Nominal GDP (rounded) is from general knowledge.',
               facts='the Star (Kenya) and the IMF')

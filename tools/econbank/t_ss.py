@@ -367,7 +367,7 @@ def register(B):
                'Good answers explain the link from a rule to costs or entry and then to capacity'],
               ('C', 'It should get out of the way of people who do', "Using the data in the extracts and your knowledge of economics, evaluate the view that tax cuts and deregulation are the best way to improve the UK's economic performance."),
               ['Definitions: free-market and interventionist supply-side policies, productivity, LRAS',
-               'Context: output per hour in the UK is about 14% below what it would need to be to match France and Germany on average, and investment is the lowest of the four (Extract A)',
+               'Context: output per hour in the UK would have to rise by about 14% to match the average of France and Germany, and investment is the lowest of the four (Extract A)',
                'For tax cuts: higher return on investment, incentives to work, attraction of foreign firms ([[C:from 19% to 25% in 2023]])',
                'For deregulation: lower costs, faster building, more competition; costs the government little ([[C:about 0.2% larger by 2029–30]])',
                'Privatisation may raise efficiency if there is competition, but the UK has little left to sell',

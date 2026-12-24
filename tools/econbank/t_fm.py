@@ -305,7 +305,7 @@ def register(B):
                   'An overall assessment of the consequences for the UK economy'],
             'Checked 23 Dec 2026: the ten-year gilt yield was about 5.03% on 21 December 2026. Debt interest figures: OBR, October 2026.')
     T.essay(MA, (1850, '15 on the role of financial markets with debt and equity (untested); 25 on whether a large financial sector helps, a topic with wide choice of evidence'), 'AQA Nov 2021 P2 Q13 (shape)', ('11', '12'),
-            'Banks, insurers and other financial firms produce about 9% of the output of the UK and sell far more to the rest of the world than they buy from it. They also pay a good deal of tax. However, in 2008 the banks had to be rescued with public money. And when the British chip designer Arm sold its shares to the public in 2023, it chose New York and not London. Some argue that a large financial sector serves itself better than it serves the rest of the economy.',
+            'Banks, insurers and other financial firms produce about 8% of the output of the UK and sell far more to the rest of the world than they buy from it. They also pay a good deal of tax. However, in 2008 the banks had to be rescued with public money. And when the British chip designer Arm sold its shares to the public in 2023, it chose New York and not London. Some argue that a large financial sector serves itself better than it serves the rest of the economy.',
             'Explain how financial markets help firms to raise money.',
             ['Financial markets bring together those with funds and those who need them: money market, capital market, foreign exchange market',
              'Bank loans: useful for small and medium sums; interest must be paid; security may be asked for',
@@ -331,7 +331,7 @@ def register(B):
                   'Evaluation: finance is essential, but "always" is too strong. What it finances and how well it is regulated matter more than how large it is',
                   'Examples: Iceland, whose banks grew to about ten times GDP and failed in October 2008; Ireland, where rescuing the banks cost €64 billion; Switzerland and Singapore, where a large financial sector goes with very high incomes; UK exports of financial services',
                   'An overall assessment of whether a large financial sector is always good for an economy'],
-            'The company is illustrative.')
+            'Checked 24 Dec 2026: finance and insurance made up 8% of UK output in 2025, with a trade surplus in financial services of £84 billion (House of Commons Library). Arm listed in New York in September 2023.')
     T.essay(MP, (1880, '15 on unconventional tools never set as a question (forward guidance, Funding for Lending); 25 on the target itself, needing trade-offs between objectives'), 'AQA 2022 P2 Q08 (essay shape)', ('13', '14'),
             'In 1997 the Chancellor gave the Bank of England the power to set interest rates. Since the end of 2003 its target has been CPI inflation of 2%. After the financial crisis, with Bank Rate at 0.5%, the Bank turned to other tools: it bought bonds, offered banks cheap funds if they lent more, and told the public how long it expected rates to stay low. At the end of 2026 inflation was 3.6%, and it had been above 2% for most of the previous five years.',
             'Explain how a central bank can try to increase aggregate demand when its interest rate is already close to zero.',

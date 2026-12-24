@@ -8,18 +8,18 @@ def register(B):
 
     # ------------------------------- 9 marks, B
     T.nine(EF, (1650, 'one policy change and one shift of AD to the left, with the chain laid out in the extract'), 'AQA Nov 2020 P2 Q03 (shape)', 'Argentina stops building',
-           """When Javier Milei became president of Argentina in December 2023 he promised to end the budget deficit at once. State spending was cut by 27% in 2024. Of about 2,400 public building projects, only 300 were still being paid for by February. At least 50,000 builders had lost their jobs by then, and one road company sent home 600 of its 1,000 workers. Shops and cafés near the empty sites lost customers. Real GDP fell by 1.8% in 2024, although it began to grow again before the end of the year. The deficit was gone, and inflation had come down.""",
+           """When Javier Milei became president of Argentina in December 2023 he promised to end the budget deficit at once. State spending was cut by 27% in 2024. Of about 2,400 public building projects, only 300 were still being paid for by February. At least 50,000 builders had lost their jobs by then, and one road company sent home 600 of its 1,000 workers. Shops and cafés near the empty sites lost customers. Real GDP fell by 1.3% in 2024, although it began to grow again before the end of the year. The deficit was gone, and inflation had come down.""",
            'one road company sent home 600 of its 1,000 workers', "With the help of a diagram, explain how a cut in government spending is likely to affect a country's real output and employment.",
            'AD shifts left from AD1 to AD2 along SRAS; real output falls from Y1 to Y2 and the price level from P1 to P2',
            ['Government spending (G) is a part of AD = C + I + G + (X − M)',
             'Less spending on projects and pay lowers AD at once: it shifts left ([[only 300 were still being paid for]])',
             'Those who lose income spend less, and so others lose income too ([[Shops and cafés near the empty sites lost customers]]): the multiplier works downwards',
-            'Firms cut output and jobs: real output falls to Y2 ([[Real GDP fell by 1.8%]])',
+            'Firms cut output and jobs: real output falls to Y2 ([[Real GDP fell by 1.3%]])',
             'Demand for labour is derived, so employment falls: cyclical unemployment ([[At least 50,000 builders]])',
             'The price level falls, or rises more slowly',
             'The effect is smaller if confidence, exports or lending recover at the same time ([[began to grow again]])',
             'Good answers explain the multiplier with the builders and the cafés'],
-           real='Checked 24 Dec 2026: Buenos Aires Times and Buenos Aires Herald. The cafés near the sites are illustrative.',
+           real='Checked 24 Dec 2026: Buenos Aires Times and Buenos Aires Herald; GDP from the national statistics office, March 2026 (first published as a fall of about 1.8%). The cafés near the sites are illustrative.',
            facts='press reports and INDEC, 2024 and 2025', own=True)
     T.nine(PR, (1680, 'a tax that takes a larger share from the poor, shown on a simple Lorenz curve; arithmetic is given in the extract'), 'AQA 2022 P1 Q14 (9-mark shape)', 'Tax on food in Denmark',
            """Shoppers in Denmark pay value added tax of 25% on everything they buy, including food. Few countries in Europe tax food so heavily. Take two families. The first has 200,000 kroner a year and spends 40,000 of them on food before tax, so it pays 10,000 in tax. The second has 1,000,000 kroner, eats better food and spends 80,000 on it, so it pays 20,000. The richer family pays twice as much money, but a much smaller share of what it earns. After several years of rising food prices, the Danish government has agreed to lower the tax from 2028.""",
@@ -182,7 +182,7 @@ def register(B):
            'Conclusion from the cases: monetary policy, the exchange rate and trade partners decide the outcome',
            'Sometimes there is no choice, if no one will lend',
            'Judgement: usually it makes a recession worse, above all when rates are near zero; it need not when monetary policy can offset it; so "always" is too strong',
-           'Examples: UK (1981); Greece (2010 to 2016); Ireland, which cut spending from 2009 and recovered through exports; Argentina, where GDP fell by 1.8% in 2024 after deep cuts and then grew again',
+           'Examples: UK (1981); Greece (2010 to 2016); Ireland, which cut spending from 2009 and recovered through exports; Argentina, where GDP fell by 1.3% in 2024 after deep cuts and then grew again',
            '"Always" is the weak point: one recovery that would not have come without the cuts is enough to disprove it, but it is hard to show',
            'An overall assessment of whether cutting a deficit in a recession always makes it worse'],
           'The letter of the 364 economists was published in The Times on 30 March 1981.')
