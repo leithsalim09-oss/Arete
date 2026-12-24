@@ -123,43 +123,45 @@ def register(B):
           'Competition: P = 20 and Q = 60, so consumer surplus is ½ × 60 × 60 = 1 800, and there is no producer surplus. Monopoly: 80 − 2Q = 16, so Q = 32 and P = 48. Consumer surplus is ½ × 32 × 32 = 512 and producer surplus 32 × 32 = 1 024, in total 1 536. The change is −264, or £264 000. The lower cost makes the loss smaller than the 450 that a monopoly with the old cost would cause, but does not remove it.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    y = list(range(2018, 2026))
-    f = chart('Market price of blueberries and average cost of a typical farm in one country, 2018 to 2025 (£ a kilo)', y, [('Market price', [F(x, 100) for x in (680, 710, 640, 590, 530, 500, 490, 495)]), ('Average cost', [F(x, 100) for x in (510, 512, 508, 506, 502, 498, 494, 492)])], '£ a kilo', ymin=4, fmt_=lambda v: '%.2f' % v, show=[(0, 1)])
-    T.pair(PC, (1720, '01 % change; 02 entry competing away profit, from three series'), 'AQA 2023 P3 MCQ 08 (Extract A shape)', 'The blue gold rush',
-           [table('Table 1: Blueberry farms in the same country', ['Year', 'Farms', 'Output (tonnes)', 'Largest farm (% of sales)'], [['2018', 140, 2100, '2.1'], ['2025', 390, 7300, '1.4']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the market price between 2018 and 2025. Give your answer to one decimal place.',
-           calc2(chg(F(680), F(495)), '(4.95 − 6.80) ÷ 6.80 × 100 = %s%%' % fmt(pct(F(680), F(495)), 2, True), 'the right method with a slip in rounding or no minus sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market for blueberries behaved like a perfectly competitive market.',
-           ['In perfect competition many small price takers sell the same product, and entry is free, so supernormal profit disappears in the long run',
-            'Figure 1: in 2018 the price was £6.80 and average cost £5.10, a supernormal profit of £1.70 a kilo',
-            'Table 1: the number of farms rose from 140 to 390 and output from 2 100 to 7 300 tonnes, so profit attracted entry',
-            'Greater supply pushed the price down to £4.95 in 2025, almost equal to average cost (£4.92): normal profit',
-            'No farm sold more than 2.1% of the total, so none could affect the price',
-            'Good answers follow the chain from profit to entry to price, and note that real farms may differ in quality or information'])
-    f = chart('Price of a medicine, 2017 to 2025 (£ a pack)', list(range(2017, 2026)), [('Price (£ a pack)', [F(x) for x in (94, 96, 98, 99, 41, 24, 17, 15, 14)])], '£ a pack', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 3), (0, 5)])
-    T.pair(MP, (1740, '01 total revenue in two years and a change: units; 02 effect of the end of a monopoly from price, quantity and entry'), 'Nov 2021 P1 Q03 (Extract A shape)', 'The day the patent ran out',
-           [table('Table 1: The same medicine', ['Year', 'Firms', 'Packs sold (million)', 'Cost to make a pack', 'Research (£m)'], [['2020', 1, '3.3', '£6', 88], ['2025', 7, '7.1', '£6', 31]])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in total spending on the medicine between 2020 and 2025. Give your answer in £ million to one decimal place.',
-           calc2('−£227.3 million', '2020: 99 × 3.3 = £326.7 million; 2025: 14 × 7.1 = £99.4 million; 99.4 − 326.7 = −227.3', 'one of the two totals right, or the right method with a slip or no unit'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the firm had monopoly power before the patent ended.',
+    f = chart('Land planted with blueberries in Peru, 2016 and 2021 (hectares)', ['2016', '2021'], [('Land planted', [F(3926), F(16566)])], 'Hectares', kind='bar', ymin=0, fmt_=lambda v: num(v), show=[(0, 0), (0, 1)], source='Source: Blue Book Services')
+    T.pair(PC, (1720, '01 average price from total revenue and volume, with units; 02 entry and expansion pushing the price down, from two sources'), 'AQA 2023 P3 MCQ 08 (Extract A shape)', 'The blue gold rush',
+           [table('Table 1: Exports of fresh blueberries from Peru', ['Measure', '2020', 'Change on 2019 (%)'], [['Volume', '155 600 tonnes', '+27.5'], ['Average price', 'not given', '−19.4'], ['Value', 'US$833 million', 'under +3']], source='Source: Agrodata Peru. The price in 2020 was the lowest since exports began')], f,
+           'Using the data in Extract A (Table 1), calculate the average price of blueberries exported from Peru in 2020, in US$ a kilo. Give your answer to the nearest cent. (1 tonne = 1 000 kilos.)',
+           calc2('$5.35 a kilo', '$833 million ÷ 155.6 million kilos = $5.353', 'the right method with a slip in units (for example $5 353, the price of a tonne) or in rounding'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market for blueberries has some features of perfect competition.',
+           ['In perfect competition there are many price takers, the product is the same, and entry is free, so high profit attracts new supply until it has gone',
+            'Figure 1: the land planted grew more than four times in five years, from 3,926 to 16,566 hectares, so nothing kept growers from entering or expanding',
+            'Table 1: exports rose by 27.5% in one year and the average price fell by 19.4%, as supply shifted to the right',
+            'Sellers had to take the lower price: revenue hardly changed although they sold over a quarter more',
+            'A blueberry from one farm is much like one from another, so no grower can charge more',
+            'Good answers name what does not fit: a few large companies export much of the crop, and it takes years and money to plant bushes, so entry is not free'],
+           'Real data, checked 24 Dec 2026: Agrodata Peru (exports in 2020), as reported by Blueberries Consulting; Blue Book Services (land planted).')
+    f = chart('Yearly spending by the NHS in England on the medicine adalimumab, before and after its patent ended in October 2018 (£ million)', ['Before (2018)', 'Expected by 2021'], [('Spending', [F(400), F(100)])], '£ million', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 1)], source='Source: NHS England, 2018. Figures are rounded')
+    T.pair(MP, (1740, '01 average spending for a patient in two years and a change: units; 02 effect of the end of a monopoly from spending and entry'), 'Nov 2021 P1 Q03 (Extract A shape)', 'The day the patent ran out',
+           [table('Table 1: Adalimumab in England', ['Measure', 'Before October 2018', 'From December 2018'], [['Suppliers', '1 (AbbVie)', '5'], ['Patients', '46 000', '46 000']], source='Source: NHS England, 2018. At least 80% of patients were to move to the cheapest suitable version within a year')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in average yearly spending for each patient. Assume that the number of patients does not change. Give your answer to the nearest pound.',
+           calc2('−£6 522', '£400 million ÷ 46 000 = £8 696; £100 million ÷ 46 000 = £2 174; the change is −£6 522', 'one of the two averages right, or the right method with a slip or no unit'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the first supplier had monopoly power before the patent ended.',
            ['Monopoly power is the ability to charge a price above the competitive level because rivals are kept out',
-            'Table 1: in 2020 there was only one firm. The patent stopped others from making the medicine',
-            'Figure 1: the price was £99, while a pack cost £6 to make, so it was more than 16 times the cost',
-            'After the patent ended the price fell to £24 by 2022 and to £14 by 2025, with seven firms',
-            'Table 1: quantity more than doubled, from 3.3 to 7.1 million packs, so output had been held back',
-            'Good answers note that the cost of research has to be covered as well, and that spending on it fell from £88 million to £31 million'])
-    f = chart('Average price paid for the same hotel room by type of customer, 2025 (£ a night)', ['Business', 'Family', 'Student', 'Last minute'], [('Price', [F(x) for x in (164, 112, 78, 59)])], '£ a night', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(4)])
-    T.pair(PD, (1720, '01 weighted mean price; 02 discrimination needs elasticity and equal cost, both in the data'), 'AQA 2024 P1 Q12 (data shape)', 'Room 214',
-           [table('Table 1: The same hotel in 2025', ['Customer', 'Nights sold', 'Price elasticity of demand', 'Cost of a night to the hotel'], [['Business', 9000, '−1.2', '£31'], ['Family', 6000, '−1.4', '£31'], ['Student', 2000, '−1.7', '£31'], ['Last minute', 3000, '−2.1', '£31']])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the average price of a night for all customers. Give your answer to the nearest penny.',
-           calc2(money(F(9000 * 164 + 6000 * 112 + 2000 * 78 + 3000 * 59, 20000), 2), '(9 000 × 164 + 6 000 × 112 + 2 000 × 78 + 3 000 × 59) ÷ 20 000 = 2 481 000 ÷ 20 000', 'the right method with one slip; £103.25 (the simple mean of the four prices) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the hotel practises price discrimination.',
+            'Table 1: until October 2018 there was one supplier. The patent stopped others from selling the medicine',
+            'Within weeks of its end there were five suppliers, so firms had been ready to enter: the law, and not a lack of interest, had kept them out',
+            'Figure 1: the NHS expected to spend about £100 million a year instead of £400 million on the same number of patients, a fall of three quarters',
+            'If rivals can supply it so much more cheaply, the old price must have been far above the cost of making it',
+            'Good answers note that the first firm also had to recover the cost of research, which its rivals did not, and that the second figure is a forecast'],
+           'Real data, checked 24 Dec 2026: NHS England, November 2018. In its first year the change saved £110 million (NHS England, 2019).')
+    f = chart('Prices of medicines in the United States compared with 33 other rich and middle-income countries, 2022 (other countries = 100)', ['All medicines', 'Brand names', 'Generics'], [('Price in the US', [F(278), F(422), F(67)])], 'Other countries = 100', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(3)], source='Source: RAND, 2024. Generics are copies made by many firms after a patent has ended')
+    T.pair(PD, (1720, '01 a ratio of two average prices built from shares; 02 discrimination inferred from separate markets and different buyers'), 'AQA 2024 P1 Q12 (data shape)', 'Same pill, another price',
+           [table('Table 1: Sales of medicines in the 34 countries, 2022', ['Market', 'Share of volume (%)', 'Share of spending (%)'], [['US', 24, 62], ['Other 33', 76, 38]], source='Source: RAND, 2024. Total spending was US$989 billion')], f,
+           'Using the data in Extract A (Table 1), calculate how many times higher average spending on each unit of medicine was in the US than in the other 33 countries. Give your answer to one decimal place.',
+           calc2('%s times' % fmt(safe(F(62, 24) / F(38, 76), 1), 1), '(62 ÷ 24) ÷ (38 ÷ 76) = 2.583 ÷ 0.5 = %s' % fmt(F(62, 24) / F(38, 76), 2), 'one of the two ratios right (2.58 or 0.5), or the right method with one slip'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the makers of brand-name medicines may practise price discrimination.',
            ['Price discrimination: different prices for the same product that are not due to differences in cost',
-            'Figure 1: the same room costs a business customer £164 and a last-minute customer £59',
-            'Table 1: a night costs the hotel £31 whoever stays, so costs do not explain the difference',
-            'The price is highest where demand is least elastic (business −1.2) and lowest where it is most elastic (last minute −2.1)',
-            'This raises profit: business customers stay although the price is high, and low prices fill rooms that would be empty',
-            'Good answers link price with elasticity across several groups and note that a room cannot easily be resold'])
+            'Figure 1: brand-name medicines cost more than four times as much in the US as in the other countries (422 against 100)',
+            'The same pill costs about the same to make wherever it is sold, so cost cannot explain such a gap',
+            'The markets are kept apart: rules on imports make it hard to buy where it is cheap and sell where it is dear',
+            'Demand is less elastic in the US, where many separate insurers buy. Elsewhere one large public buyer can often refuse a high price',
+            'Good answers use the generics as a test: where many firms make the same medicine, none has the power to set a high price, and the US price is lower (67). They may note that discounts to insurers make the true gap smaller'],
+           'Real data, checked 24 Dec 2026: RAND, International prescription drug price comparisons, 2024 (2022 data, prices before discounts).')
     f = chart('Monthly price of a gym and number of gym customers in one town, 2022 to 2025', ['2022', '2023', '2024', '2025'], [('Price (£)', [F(x) for x in (48, 50, 34, 30)]), ('Customers (hundred)', [F(x) for x in (21, 20, 28, 30)])], '£ or hundred', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(4)] + [(1, i) for i in range(4)])
     T.pair(CS, (1920, '01 the gain in consumer surplus as a trapezium: a rectangle and a triangle, the area that examiners say few can explain; 02 surplus and its two parts from data'), 'AQA 2024 P1 Q11 (data shape)', 'The second treadmill',
            [table('Table 1: Gyms in the same town', ['Year', 'Gyms', 'Cost of serving one customer a month', 'Profit of the first gym (£000 a month)'], [['2023', 1, '£22', 56], ['2025', 2, '£22', 11]])], f,
