@@ -158,46 +158,47 @@ def register(B):
             'Qatar has the highest income shown but an HDI below that of Norway, the UK and the USA, mainly because of schooling (13.3 years)',
             'Costa Rica has a third of the USA\'s income and a longer life expectancy (81.2 years)',
             'Good answers explain why life expectancy or schooling matters for living standards, and do not just list numbers'])
-    y6 = [2020, 2021, 2022, 2023, 2024, 2025]
-    pay, cpi_ = [F(x, 10) for x in (1000, 1041, 1102, 1178, 1243, 1296)], [F(x, 10) for x in (1000, 1025, 1118, 1200, 1232, 1274)]
-    f = chart('Average pay and consumer prices in one country, 2020 to 2025 (index, 2020 = 100)', y6, [('Average pay', pay), ('Consumer prices', cpi_)], 'Index (2020 = 100)', ymin=95, fmt_=lambda v: '%.1f' % v, show=[(0, 3), (1, 3)])
+    Yp = [2021, 2022, 2023, 2024, 2025]
+    f = chart('Average weekly pay and consumer prices in the UK, 2021 to 2025 (index, 2021 = 100)', Yp, [('Average pay', [F(x, 10) for x in (1000, 1062, 1136, 1197, 1255)]), ('Consumer prices', [F(x, 10) for x in (1000, 1091, 1171, 1200, 1241)])], 'Index (2021 = 100)', ymin=95, fmt_=lambda v: '%.1f' % v, show=[(0, 1), (1, 1), (0, 2), (1, 2)], source='Source: ONS')
     T.pair(PR, (1900, '01 real change from two indices: the most failed calculation in any report (2024 P1 Q1, under 10% full marks), between years that are not the base'), 'AQA 2024 P1 Q01–Q02 (shape)', 'The pay squeeze',
-           [table('Table 1: The same country, 2020 to 2025 (%)', ['Year'] + y6, [['Food prices', '1.1', '2.0', '12.4', '10.9', '2.1', '4.0'], ['All prices', '0.9', '2.5', '9.1', '7.3', '2.7', '3.4']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in average real pay between 2020 and 2023. Give your answer to one decimal place.',
-           calc2(p1(pct(1, F(1178, 1200))), '117.8 ÷ 120.0 = %s, a change of %s%%' % (fmt(F(1178, 1200), 4), fmt((F(1178, 1200) - 1) * 100, 2, True)), 'the right method with a slip in rounding or no minus sign; OR 117.8 − 120.0 = −2.2 (an approximation)'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that inflation may have reduced the living standards of low-paid workers.',
+           [table('Table 1: Inflation in the UK, 2021 to 2025 (%)', ['Year'] + Yp, [['Food prices', '0.3', '10.9', '14.5', '2.7', '4.2'], ['All prices', '2.6', '9.1', '7.3', '2.5', '3.4']], source='Source: ONS (consumer prices index; food includes soft drinks)')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in average real pay in the UK between 2022 and 2025. Give your answer to one decimal place.',
+           calc2(p1(pct(F(1062, 1091), F(1255, 1241))), '2022: 106.2 ÷ 109.1 = %s; 2025: 125.5 ÷ 124.1 = %s; change = %s%%' % (fmt(F(1062, 1091), 4), fmt(F(1255, 1241), 4), fmt(pct(F(1062, 1091), F(1255, 1241)), 2, True)), 'the right method with a slip in rounding; OR the growth of pay minus the growth of prices (18.2 − 13.7 = 4.5), an approximation. The growth of money pay alone (18.2%) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that inflation may have reduced the living standards of low-paid workers in 2022 and 2023.',
            ['Real pay is what money pay will buy. It falls when prices rise faster than pay',
-            'Figure 1: by 2022 prices had risen by 11.8% since 2020 but pay by only 10.2%, and in 2023 the gap was 2.2 points',
-            'Table 1: food prices rose by 12.4% in 2022 and 10.9% in 2023, faster than prices in general (9.1% and 7.3%)',
+            'Figure 1: by 2023 prices had risen by 17.1% since 2021 but average pay by only 13.6%, so real pay was about 3% lower',
+            'Table 1: food prices rose by 10.9% in 2022 and 14.5% in 2023, faster than prices in general (9.1% and 7.3%)',
             'Low-paid workers spend a larger share of income on food, so their own cost of living rose by more than the average',
-            'By 2025 average pay (129.6) had overtaken prices (127.4), so the squeeze was temporary for the average worker',
-            'Good answers note that the figure shows average pay: the pay of the low-paid may have moved differently, for example because of the minimum wage'])
-    emp, unm = [F(x, 10) for x in (241, 243, 247, 252, 256, 261)], [F(x, 100) for x in (118, 124, 131, 142, 149, 156)]
-    f = chart('People in work and people unemployed in one country, 2020 to 2025 (index, 2020 = 100)', y6, [('In work', [x / emp[0] * 100 for x in emp]), ('Unemployed', [x / unm[0] * 100 for x in unm])], 'Index (2020 = 100)', ymin=90, fmt_=lambda v: '%.1f' % v)
+            'By 2025 average pay (125.5) had overtaken prices (124.1), so the squeeze was temporary for the average worker',
+            'Good answers note that the figure shows average pay: the pay of the low-paid may have moved differently, for example because of the minimum wage'],
+           'Real data, checked 24 Dec 2026: ONS series KAB9 (average weekly earnings, total pay), D7G7 (all items) and D7G8 (food and non-alcoholic drinks).')
+    f = chart('People in work and people unemployed in the United States, 2022 to 2024 (index, 2022 = 100)', [2022, 2023, 2024], [('In work', [F(1000, 10), F(1017, 10), F(1019, 10)]), ('Unemployed', [F(1000, 10), F(1014, 10), F(1128, 10)])], 'Index (2022 = 100)', ymin=90, fmt_=lambda v: '%.1f' % v, source='Source: US Bureau of Labor Statistics')
     T.pair(IN, (1720, '01 a rate on the right base (Nov 2021 P3 Q17); 02 a surprising claim to support'), 'AQA 2023 P2 Q01–Q02 (shape)', 'More jobs, more jobless',
-           [table('Table 1: The same country, 2020 and 2025 (millions)', ['Year', 'In work', 'Unemployed', 'Inactive (16 to 64)'], [['2020', '24.10', '1.18', '7.90'], ['2025', '26.10', '1.56', '7.02']])], f,
-           'Using the data in Extract A (Table 1), calculate the unemployment rate in 2025. Give your answer to one decimal place.',
-           calc2('5.6%', '1.56 ÷ (26.10 + 1.56) × 100 = %s%%' % fmt(F(156, 2766) * 100, 3), 'the right method with a slip in rounding, or no % sign; dividing by those in work (6.0%) scores 0'),
+           [table('Table 1: The United States, 2022 and 2024', ['Year', 'In work (m)', 'Unemployed (m)', 'Real GDP (2022 = 100)'], [['2022', '158.3', '6.00', '100.0'], ['2024', '161.3', '6.76', '105.8']], source='Source: US Bureau of Labor Statistics; World Bank')], f,
+           'Using the data in Extract A (Table 1), calculate the unemployment rate in the United States in 2024. Give your answer to one decimal place.',
+           calc2('4.0%', '6.76 ÷ (161.3 + 6.76) × 100 = %s%%' % fmt(F(676, 16806) * 100, 3), 'the right method with a slip in rounding, or no % sign; dividing by those in work (4.2%) scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that a rise in unemployment does not always mean that the economy is performing badly.',
            ['The unemployed are people without a job who are looking for one. The number depends on how many people join the labour force as well as on how many lose jobs',
-            'Figure 1: the number unemployed rose by about 32% from 2020 to 2025',
-            'But over the same years the number in work rose from 24.10 to 26.10 million, an increase of 2 million',
-            'Table 1: the number who were inactive fell by 0.88 million, so more people wanted to work',
-            'More people in work and fewer inactive means more output and higher potential output, which are signs of a healthy economy',
-            'Good answers note that the unemployment rate did rise, from about 4.7% to 5.6%, and that the data say nothing about pay or hours'])
-    a_, b_ = [F(x) for x in (100, 103, 107, 110, 113, 117)], [F(x) for x in (100, 101, 102, 104, 105, 107)]
-    f = chart('Real GDP in two countries, 2020 to 2025 (index, 2020 = 100)', y6, [('Country A', a_), ('Country B', b_)], 'Index (2020 = 100)', ymin=95, fmt_=lambda v: '%d' % v)
+            'Figure 1: the number unemployed rose by 12.8% from 2022 to 2024',
+            'But over the same years the number in work rose from 158.3 to 161.3 million, an increase of 3 million, which is far more than the 0.76 million rise in unemployment',
+            'So the labour force (in work plus unemployed) grew by almost 4 million: more people wanted to work than before',
+            'Table 1: real GDP grew by 5.8% in the two years, a sign of a healthy economy',
+            'Good answers note that the unemployment rate did rise, from about 3.7% to 4.0%, and that the data say nothing about pay or hours'],
+           'Real data, checked 24 Dec 2026: Bureau of Labor Statistics, Current Population Survey, yearly averages; real GDP worked out from World Bank GDP and GDP deflator figures.')
+    Yc = [2019, 2021, 2023, 2025]; UNW = 'Source: UNDP, Human Development Report 2026; World Bank (population)'
+    f = chart('Total real national income in Canada and Italy, 2019 to 2025 (index, 2019 = 100)', Yc, [('Canada', [F(x, 10) for x in (1000, 1037, 1080, 1114)]), ('Italy', [F(x, 10) for x in (1000, 992, 1030, 1050)])], 'Index (2019 = 100)', ymin=90, fmt_=lambda v: '%.1f' % v, source=UNW)
     T.pair(PP, (1730, '01 turns an index into a value and then a per-head figure: two methods for 2 marks'), 'AQA 2019 P2 Q01–Q02 (shape)', 'Which economy did better?',
-           [table('Table 1: The same two countries', ['Country', 'Real GDP, 2020 ($bn)', 'Population, 2020 (m)', 'Population, 2025 (m)'], [['A', 600, '15.0', '17.6'], ['B', 900, '24.0', '24.2']])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate real GDP per head in Country A in 2025. Give your answer to the nearest dollar.',
-           calc2('$39 886', 'real GDP = $600bn × 1.17 = $702bn; $702bn ÷ 17.6m = $39 886', 'the correct real GDP ($702 billion) with a slip in the division or units; OR 2020 GDP divided by the 2025 population ($34 091)'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that average living standards may have risen faster in Country B.',
+           [table('Table 1: Canada and Italy', ['Country', 'Real income, 2019 ($bn)', 'Population, 2019 (m)', 'Population, 2025 (m)'], [['Canada', '2 082', '37.62', '41.65'], ['Italy', '3 002', '59.73', '58.92']], source=UNW + '. Real income: gross national income at purchasing power parity, 2021 prices')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate real income per head in Canada in 2025. Give your answer to the nearest dollar.',
+           calc2('$55 687', 'real income = $2 082bn × 1.114 = $2 319.3bn; $2 319.3bn ÷ 41.65m = $55 687', 'the correct total ($2 319 billion) with a slip in the division or units; OR 2019 income divided by the 2025 population ($49 988)'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that average living standards may have risen faster in Italy than in Canada.',
            ['Average living standards depend on real income per head, not on the size of the economy',
-            'Figure 1: total real GDP rose faster in A (17%) than in B (7%)',
-            'Table 1: A\'s population rose from 15.0 to 17.6 million (about 17%), as fast as its output, so real GDP per head hardly changed ($40 000 to about $39 900)',
-            'B\'s population rose by under 1%, so its real GDP per head rose by about 6% ($37 500 to about $39 800)',
-            'So the slower-growing economy gave its people the larger gain on average',
-            'Good answers explain why population matters, and add that averages say nothing about distribution or quality of life'])
+            'Figure 1: total real income rose faster in Canada (11.4%) than in Italy (5.0%)',
+            'Table 1: Canada\'s population rose from 37.62 to 41.65 million (10.7%), almost as fast as its income, so income per head hardly changed (about $55 300 to $55 700)',
+            'Italy\'s population fell by 1.4%, so its real income per head rose by about 6% (from about $50 300 to $53 500)',
+            'So the economy that grew more slowly gave its people the larger gain on average',
+            'Good answers explain why population matters, and add that Canada\'s income per head was still higher and that averages say nothing about distribution'],
+           'Real data, checked 24 Dec 2026: UNDP Human Development Report 2026 (gross national income per head at PPP, 2021 prices) multiplied by World Bank population figures.')
     assert abs(F(963, 1) / F(242, 10) * 1000 - 39793) < 2
 
     # =============================== NINE-MARKERS ===============================

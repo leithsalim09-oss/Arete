@@ -97,6 +97,7 @@ def register(B):
               'Market failure arguments: car use has negative externalities that are not priced, so buses are under-used; bus travel may be under-consumed by low-income groups (equity)',
               'Government failure arguments: the cost to taxpayers; poor targeting (deadweight); councils lack money and information to plan routes well; policies such as road pricing are unpopular',
               'Evaluation: depends on PED in the long run, whether the cap is combined with better services, where it applies (rural vs urban), how it is funded, and on the aim (more bus use vs help with living costs); the word "best" should be challenged: better services or higher driving costs may raise bus use more per pound',
+              'Examples: Germany\'s €49 monthly ticket (2023, dearer since), Luxembourg, where all public transport has been free since 2020, Greater Manchester\'s Bee Network, with buses under public control since 2023, and the London congestion charge (2003)',
               'An overall assessment of whether capping fares is the best way to increase bus use']),
         source='AQA 2024 P1 Q01–Q04 (shape)', rating=1820, tpl='el_ctx',
         real='Real, checked 23 Dec 2026 on gov.uk (national bus fare cap written statements): the £2 cap from January 2023, £3 from January 2025 and the return to £2 from January 2027 announced in July 2026, in England outside London; the fuel duty freeze. Recheck the cap if it changes again. All figures are illustrative. '
@@ -185,6 +186,7 @@ def register(B):
               'Market failure arguments: emissions are a negative externality; information failure about savings from insulation; cold homes impose costs on the NHS (Extract C)',
               'Government failure arguments: the Energy Price Guarantee cost tens of billions and blunted the price signal (Extract C); grants may go to households who would have insulated anyway; regulation needs enforcement',
               'Evaluation: depends on the time period (PED rises over time), on how the poorest are protected, and on whether prices are combined with grants and standards; "best" and "only" should be challenged',
+              'Examples: the Energy Price Guarantee (2022–23); Germany\'s 2022 plan, which paid households a lump sum based on past use so that each extra unit still cost the full price; the Boiler Upgrade Scheme grant of £7,500; Sweden\'s carbon tax (1991), with most homes now on heat pumps or district heating',
               'An overall assessment of whether higher prices are the best way to reduce household energy use']),
         source='AQA 2025 P1 Q01–Q04 (shape)', rating=1840, tpl='el_ctx',
         real='Real, checked 23 Dec 2026 on gov.uk: the Energy Price Guarantee (typical bill around £2,500 a year from October 2022) and the £400 Energy Bills Support Scheme discount; the Boiler Upgrade Scheme grant of £7,500 in England and Wales (£9,000 for some rural homes from 21 July 2026; recheck, it ends in 2028); the invasion in February 2022 and the 2050 net zero target. All figures are illustrative. '

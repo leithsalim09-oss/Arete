@@ -8,68 +8,68 @@ def register(B):
     T = Topic(B, 'Production, costs and revenue', 'xpr')
 
     # ------------------------------- 9 marks, B
-    T.nine(ES, (1660, 'a movement down the LRAC curve with the sources of the savings named in the extract; the 15 on this in 2024 P1 (Q13) had the highest mean'), 'AQA 2024 P1 Q13 (9-mark shape)', 'One more oven',
-           '''When Sadie Marsh began, she baked 200 pies a week in her own kitchen at £3 each. She bought flour in the supermarket.
-           Now she makes 40,000 in a building beside the motorway. The flour comes in a tanker at half the price. The oven cost £300,000 and never cools down. One woman does nothing but look after the oven, and another does nothing but argue with suppliers. A pie costs 90 pence to make. Sadie says that the first ones tasted better, and that nobody could have afforded them.''',
-           'A pie costs 90 pence to make', "With the help of a diagram, explain why a firm's average cost may fall as it grows.",
-           'downward-sloping part of the LRAC curve: average cost falls from £3 at Q1 to £0.90 at Q2',
+    T.nine(ES, (1660, 'a movement down the LRAC curve with the sources of the savings named in the extract; the 15 on this in 2024 P1 (Q13) had the highest mean'), 'AQA 2024 P1 Q13 (9-mark shape)', 'Why big bakeries bake cheap bread',
+           """Most bread in the UK is baked in a small number of very large factories, some of which make more than a million loaves a week. A craft baker in a high street might spend £1.80 on making a loaf, while a factory loaf might cost 60p. The factory buys flour by the tanker at a lower price. Its ovens cost millions of pounds but run day and night. It employs specialists who do nothing but keep the machines running or negotiate with suppliers. Craft bakers reply that their bread tastes better, and that some customers will pay more for it.""",
+           'a factory loaf might cost 60p', "With the help of a diagram, explain why a firm's average cost may fall as it grows.",
+           'downward-sloping part of the LRAC curve: average cost falls from £1.80 at Q1 to £0.60 at Q2',
            ['Economies of scale: long-run average cost falls as the scale of output rises',
-            'Purchasing: large orders at lower prices ([[at half the price]])',
-            'Technical: a large machine used all the time spreads its cost over many units ([[never cools down]]): £300,000 over a year\'s pies',
-            'Managerial: specialists ([[does nothing but look after the oven]])',
+            'Purchasing: large orders at lower prices ([[buys flour by the tanker]])',
+            'Technical: large machines used all the time spread their cost over many units ([[run day and night]])',
+            'Managerial: specialists ([[do nothing but keep the machines running]])',
             'Financial: larger firms borrow at lower rates',
-            'Diagram: a movement down along the LRAC curve, from £3 to 90p',
+            'Diagram: a movement down along the LRAC curve, from £1.80 to 60p',
             'In the long run all factors can change, including the building',
             'Beyond some size diseconomies may set in',
-            'Good answers develop two sources of savings with evidence and tie them to average, not total, cost'], own=True)
-    T.nine(TC, (1690, 'a shift of a cost curve and its effect on price: short chain, though the shift must be kept apart from a movement along'), 'AQA 2018 P1 Q07 (shape)', 'Milking at three in the morning',
-           '''Since 2022 the cows at Hollin Farm have been milked by a robot. A cow walks in when she feels like it, at three in the morning if she likes. The farm has the same number of cows and the same fields as before.
-           Three people used to do the milking, and now one looks at a screen. A litre costs 31 pence to produce instead of 38. The neighbours have ordered robots as well. In the shops the price of milk has begun to fall, and the farmer has not yet decided whether he is glad that he was first.''',
-           'A litre costs 31 pence to produce instead of 38', "With the help of a diagram, explain how new technology is likely to affect a farm's average cost and the price of its product.",
+            'Good answers develop two sources of savings with evidence and tie them to average, not total, cost'],
+           real='The costs of a loaf are an example. Large plant bakeries make about four fifths of the bread sold in the UK (general knowledge, rounded).', own=True)
+    T.nine(TC, (1690, 'a shift of a cost curve and its effect on price: short chain, though the shift must be kept apart from a movement along'), 'AQA 2018 P1 Q07 (shape)', 'Robots on dairy farms',
+           """More and more dairy farms in the UK are buying robots that milk their cows. The cows walk into the machine when they want to, day or night. On a typical farm that changes over, the number of cows and fields stays the same, but one person can do work that used to need three. The cost of producing a litre might fall from 38 pence to 31 pence, even after paying for the robot. As more farms follow, more milk is offered for sale at each price, and buyers can pay less for it.""",
+           'might fall from 38 pence to 31 pence', "With the help of a diagram, explain how new technology is likely to affect a farm's average cost and the price of its product.",
            'average cost curve shifts down from AC1 to AC2 at every output: from 38p to 31p; then market supply shifts right and the price falls',
            ['Technological change: new methods of production; here process innovation',
-            'Labour productivity rises: the same milk with fewer hours ([[now one looks at a screen]])',
-            'Average cost falls at the same size of farm ([[the same number of cows]]): the whole AC curve shifts down',
+            'Labour productivity rises: the same milk with fewer hours ([[work that used to need three]])',
+            'Average cost falls at the same size of farm ([[the number of cows and fields stays the same]]): the whole AC curve shifts down',
             'This is not a movement along the curve, since the scale has not changed',
             'At first profit per litre rises by 7p',
-            'Others copy it ([[The neighbours have ordered robots]]): market supply shifts right and the price falls',
+            'Others copy it ([[As more farms follow]]): market supply shifts right and the price falls',
             'So part of the gain goes to consumers; farms with old methods may have to leave',
             'The robot has a high fixed cost, so it pays only with enough cows',
-            'Good answers explain the shift and then follow it to the price'], own=True)
+            'Good answers explain the shift and then follow it to the price'],
+           real='The costs per litre are an example.', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(CO, (1940, 'the shut-down rule: 2025 P1 Q11, lowest mean of the 15s, reports costs left vague instead of fixed, variable, average and marginal'), 'AQA 2025 P1 Q07 (shape)', 'Open in February',
-           '''The Pier Hotel at Sandsea has 50 rooms. Rent, insurance and the loan cost £1,000 a day, whether anyone comes or not. Cleaning a room and giving breakfast cost £20.
-           In February the manager lets 40 rooms at £35. An accountant from the city worked out that each guest costs £45 and brings in £35. He advised the owner to close until Easter, and to save £400 a day. The owner, who left school at fifteen, asked him what would happen to the rent. The hotel was open all winter.''',
-           'The hotel was open all winter', 'With the help of a diagram, explain why a firm may continue to produce in the short run although it is making a loss.',
+    T.nine(CO, (1940, 'the shut-down rule: 2025 P1 Q11, lowest mean of the 15s, reports costs left vague instead of fixed, variable, average and marginal'), 'AQA 2025 P1 Q07 (shape)', 'Seaside hotels in winter',
+           """Many hotels in seaside towns stay open through the winter although they lose money every day. Take a hotel with 50 rooms. Rent, insurance and loan repayments cost £1,000 a day whether anyone stays or not. Cleaning a room and serving breakfast cost £20. In February the hotel lets 40 rooms a night at £35 each. Each guest therefore costs £45 on average but brings in only £35, a loss of £400 a day. Even so, the owner would lose more by closing until Easter.""",
+           'the owner would lose more by closing until Easter', 'With the help of a diagram, explain why a firm may continue to produce in the short run although it is making a loss.',
            'AC, AVC and MC curves with a price between minimum AVC and AC: at the price of 35, AVC is 20 and AC is 45; the loss is smaller than fixed cost',
            ['Fixed costs do not change with output and must be paid even at zero output: £1,000 a day',
             'Variable cost: £20 a room',
-            'Average total cost at 40 rooms: 1,000 ÷ 40 + 20 = £45; price £35; loss £10 × 40 = £400 a day',
+            'Average total cost at 40 rooms: 1,000 ÷ 40 + 20 = £45; price £35; loss £10 × 40 = £400 a day ([[a loss of £400 a day]])',
             'Closed: the loss is the whole of the fixed cost, £1,000 a day',
             'Each room brings £35 − £20 = £15 towards fixed costs: 40 × 15 = £600, so the loss is 600 smaller',
             'Rule: produce in the short run as long as price is at least average variable cost (diagram: P between AVC and AC)',
             'In the long run all costs are variable: if the price stays below AC over the year, the firm leaves',
-            'The accountant\'s mistake: he treated fixed cost as if it could be saved',
-            'Good answers compare both losses with figures and separate short run from long run'], own=True)
-    T.nine(PF, (1920, 'profit with opportunity cost: only about 30% were right on economic profit in 2025 P3 Q8, and 2025 P1 Q12 profit was misread as abnormal profit'), 'AQA 2025 P3 MCQ 08 (9-mark shape)', 'Forty thousand a year',
-           '''Mr Abel's bookshop is full on Saturdays. After paying for the books, the heating and his assistant he has £40,000 left at the end of the year, and he pays tax on it as a profit.
-           The shop belongs to him. The bank next door has offered £30,000 a year for the use of it. A publisher would employ him at £38,000. 'I am a businessman who makes forty thousand a year,' he tells his daughter, who studies economics. She says that he is a man with an expensive hobby, and that she hopes that he will keep it.''',
-           'a man with an expensive hobby', 'With the help of a diagram, explain the difference between accounting profit and economic profit, and why it matters for the decision to stay in a market.',
+            'Mistake to avoid: treating fixed cost as if it could be saved by closing',
+            'Good answers compare both losses with figures and separate short run from long run'],
+           real='The business and its figures are an example. ', own=True)
+    T.nine(PF, (1920, 'profit with opportunity cost: only about 30% were right on economic profit in 2025 P3 Q8, and 2025 P1 Q12 profit was misread as abnormal profit'), 'AQA 2025 P3 MCQ 08 (9-mark shape)', 'What does a bookshop really earn?',
+           """After falling for twenty years, the number of independent bookshops in the UK has recovered since 2016, although few of them make much money. Take an owner who runs a shop in a building that she owns herself. After paying for books, heating and an assistant she has £40,000 left at the end of the year. A coffee chain would pay her £30,000 a year in rent for the building, and she could earn £38,000 working for a publisher. On paper the shop makes a profit. An economist would say that it makes a loss.""",
+           'An economist would say that it makes a loss', 'With the help of a diagram, explain the difference between accounting profit and economic profit, and why it matters for the decision to stay in a market.',
            'cost and revenue diagram with AR below AC when opportunity costs are included in AC; or two AC curves, one without and one with opportunity costs, and AR between them',
            ['Accounting profit: revenue minus the costs that are paid: £40,000',
-            'Economic profit also subtracts opportunity costs: the rent he gives up (£30,000) and the salary he gives up (£38,000)',
+            'Economic profit also subtracts opportunity costs: the rent she gives up (£30,000) and the salary she gives up (£38,000)',
             '40,000 − 68,000 = −£28,000: an economic loss',
             'Normal profit: just covers opportunity cost and is part of average cost in the diagram',
             'Diagram: AR above the AC of the accounts, but below AC with opportunity cost',
             'A firm that aims at profit would leave: its resources earn more elsewhere',
-            'He stays because he enjoys it: satisfaction from the work may be worth £28,000 to him ([[expensive hobby]])',
+            'Why stay? The satisfaction of the work may be worth £28,000 a year to her: owners do not always maximise profit',
             'Entry and exit in a market follow economic and not accounting profit',
-            'Good answers calculate both, place normal profit in the cost curve and draw the conclusion'], own=True)
+            'Good answers calculate both, place normal profit in the cost curve and draw the conclusion'],
+           real='The business and its figures are an example. The Booksellers Association counted 867 independent bookshops in 2016 and over 1,000 in the years after 2022 (general knowledge, rounded).', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(CO, (1650, 'definitions with examples and one diagram: no more than the first lesson on costs'), 'AQA 2024 P1 Q13 (easier)', 15,
-          'An airline pays for its aeroplanes whether they fly or not. It pays for the coffee only if somebody drinks it.',
+          'An airline such as Ryanair has to pay for its aircraft and airport offices whether its flights are full or empty. The cost of fuel depends on how many flights it runs, and the cost of snacks on how many passengers buy them. Airlines therefore try to fill as many seats as they can, and keep each aircraft in the air for most of the day.',
           'Explain, using examples, the difference between fixed and variable costs and how average cost changes with output in the short run.',
           ['Fixed costs do not change with output in the short run: rent, leases, insurance',
            'Variable costs rise with output: materials, fuel, coffee',
@@ -81,7 +81,7 @@ def register(B):
            'Example: a lease of £10,000 for 100 passengers is £100 each, for 200 it is £50',
            'Good answers use an example with numbers and explain both parts of the U'])
     T.one(PV, (1680, 'a list of ways to raise productivity, each easy to develop; like the factor essays with high means (2023 P2 Q13)'), 'AQA 2025 P1 Q13 (shape)', 15,
-          'Two factories in the same town make the same bed. In one of them a worker finishes four a day, and in the other nine. The workers of the first are not lazy.',
+          'Workers in the UK produce 15% to 20% less in an hour than workers in Germany or the United States. There are large differences within the same industry as well: the best-run firms often produce twice as much per worker as the weakest. Some managers put this down to machines and training. Others point to the way that work is organised and to how staff are treated.',
           'Explain how a firm can increase the productivity of its workers.',
           ['Labour productivity: output per worker or per hour',
            'Training: skills, fewer mistakes: human capital',
@@ -92,11 +92,12 @@ def register(B):
            'Research and new methods',
            'Result: lower average cost (diagram: AC shifts down), more profit or lower prices',
            'It costs money and may take time; too much division makes work boring',
-           'Good answers develop two or three ways with a chain to output per worker'])
+           'Good answers develop two or three ways with a chain to output per worker'],
+          'Checked 24 Dec 2026: Conference Board figures for output per hour in 2024 put the UK at about 15% below Germany and 20% below the United States.')
 
     # ------------------------------- 15 marks, A*
     T.one(DR, (1930, 'two U-shapes with two causes: 2024 P1 Q13 reports diseconomies of scale confused with diminishing returns even in the 15 with the highest mean'), 'AQA 2025 P1 Q11 (shape)', 15,
-          'A third cook in a small kitchen is a help. A fourth stands in the way. If the kitchen were twice as large, there would be room for all of them, and for a new set of problems.',
+          "A restaurant that hires a second and a third cook can usually serve many more meals. If it keeps hiring without enlarging its kitchen, each extra cook adds less. A restaurant chain such as Nando's can open more and larger kitchens, and buy its chicken more cheaply. However, very large chains may become slow and hard to control, and some have had to close branches after growing too fast.",
           'Explain why the short-run and long-run average cost curves of a firm may both be U-shaped, but for different reasons.',
           ['Short run: at least one factor is fixed, e.g. the kitchen; long run: all factors can change',
            'Short run: adding workers first raises marginal product through specialisation, then lowers it: the law of diminishing returns',
@@ -109,7 +110,7 @@ def register(B):
            'In many industries LRAC falls and is then flat over a wide range (L-shaped)',
            'Good answers keep the two causes strictly apart and derive the short-run curve from marginal product'])
     T.one(RV, (1910, 'AR, MR and TR derived and linked to elasticity: 2025 P1 Q11 (lowest mean) and 2023 P1 Q9 lost marks for inaccurate diagrams and shaky definitions'), 'AQA 2025 P1 Q11 (shape)', 15,
-          'A singer can fill a hall of 500 at £40 and a hall of 1,000 at £30. She would be paid more for singing to the thousand. Each of the second five hundred, she has worked out, was worth £20 to her, although each of them paid thirty.',
+          'Concert promoters have to choose between a small hall with high prices and a large one with lower prices. Suppose that a singer can fill 500 seats at £40 each, or 1,000 seats at £30 each. The larger hall brings in more money in total. However, the extra 500 seats add much less than £30 each to revenue, because everyone in the hall now pays the lower price.',
           'Explain the relationship between average revenue, marginal revenue and total revenue for a firm that faces a downward-sloping demand curve.',
           ['Average revenue = total revenue ÷ quantity = price: the AR curve is the demand curve',
            'Marginal revenue: the change in total revenue from one more unit',
@@ -120,11 +121,12 @@ def register(B):
            'Link to elasticity: MR is positive where demand is elastic, zero at unit elasticity, negative where inelastic',
            'So a firm that maximises profit (MC = MR with MC above zero) sells on the elastic part',
            'Compare a price taker: AR = MR = P, since it can sell more without a lower price',
-           'Good answers explain why MR is below AR with numbers and place the three curves in one or two diagrams'])
+           'Good answers explain why MR is below AR with numbers and place the three curves in one or two diagrams'],
+          'The prices are an example.')
 
     # ------------------------------- 25 marks, B
     T.one(TC, (1680, 'winners and losers from new technology: every candidate has examples for both sides'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'There are now supermarkets in which nobody sits at a till. There were once people who lit the lamps in the street, and others who woke the first ones in the morning.',
+          'In 1900 about one worker in ten in the UK was employed in farming. Today it is about one in a hundred, and far more food is produced. Employment as a whole has never been higher. In recent years self-service tills have replaced thousands of supermarket cashiers, and artificial intelligence can now do part of the work of translators and programmers. Some economists see this as another step towards higher pay. Others fear that this time many workers will lose.',
           'Evaluate the view that new technology is always good for workers.',
           ['Higher productivity: more output per hour, so firms can pay higher wages (diagram: demand for labour shifts right)',
            'Lower costs and prices raise the real incomes of all',
@@ -136,27 +138,32 @@ def register(B):
            'More control by computers, less secure work',
            'In the long run total employment has grown in spite of machines',
            'It depends on whether the technology helps workers or replaces them, on training and on the speed of change',
-           'Judgement: good for most workers in the long run, but not for all and not always',
-           'An overall assessment of whether new technology is always good for workers'])
+           'Judgement: "always" is too strong: good for most workers in the long run, but not for all',
+           'Government failure: retraining schemes may teach skills that firms do not want, or start too late',
+           'Examples: cash machines, after which the number of bank clerks in the USA went on rising for decades; hand-loom weavers in the early 1800s, whose wages collapsed; Amazon warehouses, where robots and staff work side by side; coal mining in the UK, where whole towns lost their main employer',
+           'An overall assessment of whether new technology is always good for workers'],
+          'Figures from general knowledge, rounded. ')
     T.one(SP, (1690, 'specialisation of a whole firm or town, with risks that can be read from the stimulus; the division of labour itself is well known'), 'AQA 2023 P1 Q11 (25-mark shape)', 25,
-          'For a hundred years the town of Kirk Alloway made nothing but golf clubs. It made them better and cheaper than anyone else. Then somebody discovered carbon fibre.',
+          'For most of the twentieth century Kodak earned nearly all of its profit from photographic film, which it made better and more cheaply than almost anyone. When digital cameras arrived, it had little else to sell, and it filed for bankruptcy protection in 2012. Its rival Fujifilm had used its knowledge of film to move into cosmetics, medicines and office machines, and it survived. Some business leaders still argue that a firm does best by doing one thing well.',
           'Evaluate the view that a firm should concentrate on making only one product.',
           ['Specialisation: workers and machines do one thing: higher productivity, lower average cost (diagram: LRAC)',
            'Larger orders of the same materials: purchasing economies',
            'A strong name for quality; managers know their market',
            'Less time lost in changing machines',
-           'Against: risk: if demand falls, there is nothing else to sell, as in Kirk Alloway',
+           'Against: risk: if demand falls, there is nothing else to sell, as at Kodak',
            'Workers and machines cannot easily be used for other things',
            'Economies of scope: one network or brand can serve several products',
            'Different products have different seasons and cycles: steadier income',
            'It depends on how stable demand is, how large the market is and how quickly the technology changes',
            'Large firms can spread risks; small ones often have to specialise',
            'Judgement: concentrate at the start, and add related products when the firm has grown',
-           'An overall assessment of whether a firm should make only one product'])
+           'Examples: Kodak and Fujifilm; Ryanair, with one type of aircraft and one kind of service; Rolls-Royce, which left cars for engines; General Electric, which split into three firms in 2023–24 after decades of making almost everything; Amazon, whose cloud business grew out of its shop',
+           'An overall assessment of whether a firm should make only one product'],
+          'Figures from general knowledge, rounded. ')
 
     # ------------------------------- 25 marks, A*
     T.one(PF, (1920, 'what supernormal profit shows: 2025 P1 Q12 had the lowest 25-mark mean, many believing that maximising profit means abnormal profit'), 'AQA 2025 P1 Q12 (shape)', 25,
-          'A pill that costs 20 pence to make is sold for £30. The company says that nine out of ten medicines that it tries never reach a patient, and that somebody has to pay for those. A government has offered it cost plus a tenth.',
+          'Making one more pill of a new medicine may cost a few pence, while the price can be hundreds of pounds. The profits of large drug companies are often among the highest of any industry. The companies reply that about nine out of ten medicines that they test on people never reach the market, and that successes must pay for failures. Critics answer that patents let them charge far more than is needed to cover this risk.',
           'Assess the view that supernormal profit is a sign that something has gone wrong in a market.',
           ['Normal profit: the least that keeps a firm in the market; supernormal profit: anything above it (diagram)',
            'In a competitive market it is a signal: others enter, supply rises and it disappears: a sign that the market works',
@@ -169,10 +176,12 @@ def register(B):
            'Low profit is not a sign of health: a monopoly with waste (X-inefficiency) may show none',
            'What to look at: how long it lasts, where it comes from, and whether entry is possible',
            'Judgement: short-lived profit is how markets work; lasting profit without risk or innovation is a sign of failure',
+           'Government failure: a regulator that sets the price has less information than the firm, and a price that is too low may stop research',
+           "Examples: Covid vaccines (2021), with very high profits and very large benefits; Martin Shkreli's firm, which raised the price of Daraprim, an old medicine, by about 5,000% in 2015; NVIDIA since 2023, with high profits that attract rivals; UK water companies, monopolies whose profits are limited by a regulator",
            'An overall assessment of whether supernormal profit is a sign that something has gone wrong'],
-          'The figures are illustrative.')
+          'Figures from general knowledge, rounded. ')
     T.one(PV, (1930, 'productivity, wages and demand joined: 2025 P1 Q11 (lowest mean) few defined productivity, and 2024 P1 Q10 had few Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
-          'A string quartet needs four people and twenty-five minutes to play a piece by Haydn. It needed exactly the same in 1790. The four players earn a great deal more than their predecessors did.',
+          'A string quartet needs four people and about twenty-five minutes to play a piece by Haydn, exactly as it did in 1790. Yet the players earn far more than their predecessors did, because pay in the rest of the economy has gone up. The economist William Baumol pointed out in the 1960s that hairdressers, teachers and carers face the same problem. Some conclude that such firms cannot survive for ever. However, people in rich countries spend more on many of these services than ever before.',
           'Assess the view that a firm whose productivity does not grow must sooner or later close.',
           ['Rivals with rising productivity have falling costs and can cut prices: the firm makes a loss (diagram: AC of the rivals shifts down, price falls below the AC of the firm)',
            'Wages rise with productivity in the whole economy: a firm that does not keep up must still pay them or lose its staff',
@@ -186,4 +195,5 @@ def register(B):
            'For goods that are traded and alike, the view is close to the truth: steel, textiles',
            'It depends on trade, on substitutes, on elasticities and on how quickly wages elsewhere rise',
            'Judgement: true for goods with close substitutes made by others, not for services whose value lies in the labour itself: "must" goes too far',
+           'Examples: hairdressers, whose prices rise faster than inflation while their number has not fallen; Harris Tweed, still woven by hand under a legal protection; UK steel and textiles, which lost most of their jobs to more productive rivals; private care homes, many of which have closed because councils pay them too little',
            'An overall assessment of whether such a firm must sooner or later close'])

@@ -182,30 +182,35 @@ def register(B):
             'Figure 1: health and pensioners take £382 billion, and an ageing population pushes both up',
             'Good answers explain opportunity cost, or note that borrowing is expected to halve, which may leave more room later'],
            'OBR, Economic and fiscal outlook and Brief guide, October 2026, checked 23 Dec 2026.')
-    f = chart('Tax revenue and government spending in one country, 2020 to 2025 (% of GDP)', y6, [('Spending', [F(x, 10) for x in (421, 446, 432, 418, 409, 401)]), ('Tax revenue', [F(x, 10) for x in (398, 371, 383, 394, 402, 409)])], '% of GDP', ymin=34, fmt_=lambda v: '%.1f' % v, show=[(0, 1), (1, 1)])
+    Yu = [1992, 1994, 1996, 1998, 2000]
+    f = chart('Federal government revenue and spending in the United States, 1992 to 2000 (% of GDP)', Yu, [('Spending', [F(x, 10) for x in (212, 201, 193, 182, 175)]), ('Revenue', [F(x, 10) for x in (167, 173, 180, 190, 198)])], '% of GDP', ymin=14, fmt_=lambda v: '%.1f' % v, source='Source: US Office of Management and Budget; Federal Reserve Bank of St Louis')
     T.pair(CS, (1910, '01 a change in a balance that crosses from deficit to surplus: sign errors are the documented fault; 02 needs cyclical reasoning, a top-band idea in 2024 P2 Q14'), 'AQA 2023 P2 Q03 and 2024 P2 Q14 (shape)', 'The deficit that mended itself',
-           [table('Table 1: The same country, 2020 to 2025', ['Year'] + y6, [['Growth (%)', '1.4', '−4.8', '2.9', '3.4', '2.8', '2.3'], ['Jobless (%)', '4.6', '8.7', '7.4', '5.9', '4.8', '4.3']])], f,
-           'The country\'s GDP was £850 billion in 2021 and £1 020 billion in 2025. Using the data in Extract A (Figure 1), calculate the change in the government\'s budget balance between 2021 and 2025. Give your answer in £ billion to one decimal place.',
-           calc2('an improvement of £71.9 billion', '2021: (37.1 − 44.6)% × 850 = −£63.75 billion; 2025: (40.9 − 40.1)% × 1 020 = +£8.16 billion; 8.16 − (−63.75) = £71.91 billion', 'one of the two balances right; OR £55.6 billion (the signs were not used)'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that much of the budget deficit in 2021 may have been cyclical.',
+           [table('Table 1: The United States, 1991 to 2000', ['Year', '1991', '1992', '1994', '1996', '1998', '2000'], [['Growth (%)', '−0.1', '3.5', '4.0', '3.8', '4.5', '4.1'], ['Jobless (%)', '6.8', '7.5', '6.1', '5.4', '4.5', '4.0']], source='Source: World Bank; US Bureau of Labor Statistics')], f,
+           'The GDP of the United States was $6 520 billion in 1992 and $10 251 billion in 2000. Using the data in Extract A (Figure 1), calculate the change in the government\'s budget balance between 1992 and 2000. Give your answer in $ billion to one decimal place.',
+           calc2('an improvement of $529.2 billion', '1992: (16.7 − 21.2)% × 6 520 = −$293.40 billion; 2000: (19.8 − 17.5)% × 10 251 = +$235.77 billion; 235.77 − (−293.40) = $529.17 billion', 'one of the two balances right; OR $57.6 billion (the signs were not used)'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that much of the budget deficit in 1992 may have been cyclical.',
            ['A cyclical deficit is caused by a downturn and disappears as the economy recovers',
-            'Table 1: in 2021 real GDP fell by 4.8% and unemployment rose to 8.7%',
-            'Figure 1: in the same year spending rose to 44.6% of GDP and tax revenue fell to 37.1%, as the automatic stabilisers would predict',
-            'As growth returned (2.9%, then 3.4%) unemployment fell to 4.3%, and the balance moved from a deficit of 7.5% of GDP to a small surplus',
-            'Benefits fell and receipts rose as people found work',
-            'Good answers note that there was already a deficit of 2.3% in 2020, before the slump, and that changes in policy could explain part of the recovery'])
-    f = chart('Government investment and private investment in one country, 2020 to 2025 (£ billion)', y6, [('Government', [F(x) for x in (30, 34, 41, 47, 50, 52)]), ('Private', [F(x) for x in (96, 99, 108, 116, 121, 126)])], '£ billion', ymin=0, fmt_=lambda v: '%d' % v)
+            'Table 1: real GDP fell slightly in 1991, and unemployment reached 7.5% in 1992',
+            'Figure 1: in 1992 spending was 21.2% of GDP and revenue only 16.7%, as the automatic stabilisers would predict after a recession',
+            'As growth continued, unemployment fell every two years, to 4.0% in 2000, and a deficit of 4.5% of GDP became a surplus of 2.3%',
+            'Benefits fell and tax receipts rose as people found work and earned more',
+            'Good answers note that a surplus of 2.3% is more than a recovery alone would bring, so changes in policy, such as higher taxes and slower growth of spending, probably explain part of it'],
+           'Real data, checked 24 Dec 2026: OMB through FRED (federal outlays and receipts, financial years); World Bank (GDP and growth); Bureau of Labor Statistics (unemployment).')
+    Yv = [2013, 2016, 2019, 2022, 2025]
+    f = chart('Government investment and business investment in the UK, 2013 to 2025 (£ billion, 2024 prices)', Yv, [('Government', [F(x) for x in (59, 66, 74, 85, 99)]), ('Business', [F(x) for x in (233, 293, 298, 305, 320)])], '£ billion', ymin=0, fmt_=lambda v: '%d' % v, source='Source: ONS')
     T.pair(FE, (1720, '01 a ratio of two changes; 02 crowding in, the reverse of what students are taught to expect'), 'Nov 2021 P2 Q02 (shape)', 'Crowded out or crowded in?',
-           [table('Table 1: The same country, 2020 and 2025', ['Year', 'Bank rate (%)', 'Unemployment (%)', 'Goods moved by rail (m tonnes)'], [['2020', '1.0', '7.9', 61], ['2025', '1.5', '4.8', 94]])], f,
-           'Using the data in Extract A (Figure 1), calculate how much private investment rose for each extra £1 of government investment between 2020 and 2025. Give your answer to two decimal places.',
-           calc2('£1.36', '(126 − 96) ÷ (52 − 30) = 30 ÷ 22 = 1.3636', 'both changes right (£30 billion and £22 billion) with a slip in the division, or no £ sign'),
+           [table('Table 1: The UK', ['Year', '2013', '2019', '2025'], [['Bank Rate (%)', '0.50', '0.75', '3.75'], ['Jobless (%)', '7.6', '3.8', '4.9']], source='Source: Bank of England (end of year); ONS')], f,
+           'Using the data in Extract A (Figure 1), calculate how much business investment rose for each extra £1 of government investment between 2013 and 2025. Give your answer to two decimal places.',
+           calc2('£2.18', '(320 − 233) ÷ (99 − 59) = 87 ÷ 40 = 2.175', 'both changes right (£87 billion and £40 billion) with a slip in the division, or no £ sign'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that government investment may have encouraged private investment and not replaced it.',
            ['Crowding out means that government borrowing raises interest rates and leaves less for private firms',
-            'Figure 1: government investment rose from £30 billion to £52 billion while private investment rose too, from £96 billion to £126 billion',
-            'Table 1: the bank rate rose only from 1.0% to 1.5%, so borrowing did not become much dearer',
-            'Unemployment was 7.9% in 2020, so there were spare workers and savings to use',
-            'Goods moved by rail rose from 61 to 94 million tonnes: better transport lowers firms\' costs and makes new factories worthwhile',
-            'Good answers note that both may have risen because of the recovery, so the link is likely but not proved'])
+            'Figure 1: government investment rose from £59 billion to £99 billion while business investment rose too, from £233 billion to £320 billion',
+            'Both rose in every period shown, which is the opposite of crowding out',
+            'Table 1: from 2013 to 2019 Bank Rate hardly changed (0.50% to 0.75%), so borrowing did not become much dearer',
+            'Unemployment was 7.6% in 2013, so there were spare workers for both to use',
+            'Better roads, railways and hospitals lower firms\' costs and bring them orders, which makes new projects worthwhile',
+            'Good answers note that after 2019, when Bank Rate rose to 3.75% and unemployment was lower, business investment grew much more slowly (£298 billion to £320 billion), so some crowding out is possible, and that both may have risen because of the recovery'],
+           'Real data, checked 24 Dec 2026: ONS series DLWF (general government) and NPEL (business investment), chained volumes, and MGSX (unemployment); Bank of England Bank Rate history.')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(FE, (1720, '2024 P2 Q7 twin with public spending: AD first and LRAS later'), 'AQA 2024 P2 Q07', 'A railway to Birmingham',
