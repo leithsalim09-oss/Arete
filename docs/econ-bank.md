@@ -426,9 +426,19 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 | Income and wealth distribution | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 <!-- ranks -->
 
-Every spec point in docs/econ-spec.md has at least one question. Five have multiple choice only and no written question yet: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
+Every spec point in docs/econ-spec.md has at least one question. The five that had multiple choice only until 24 Dec 2026 now have a written question or a written part each: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
 
 ## Review log
+
+- **24 Dec 2026, real markets and examples (the other 13 topics; PRs 285, 287, 289 and 291 on):** the invented places and
+  people of the difficulty pass and of the older contexts are gone from the 9, 15 and 25-mark questions and the contexts of these topics. Contexts,
+  9-mark extracts and essay introductions now rest on real cases (Austria's mobile merger, FlixBus, Humira, dairy farms in
+  the USA, house prices and child poverty in the UK). What was checked and when, what is from general knowledge and which
+  numbers are only an example is in each explanation. `gen.py` now refuses a 25-mark scheme without an "Examples" row and an
+  overall assessment. No rating was changed. A rewritten extract or context is a new question with a new id; essays keep theirs.
+  - *Watch for:* a scheme line that still speaks of the old introduction (two were found and put right at the end), and
+    figures marked as general knowledge, which nobody has yet checked at the source. The two-part Extract A questions (2 and 4 marks) still use made-up
+    data, labelled as illustrative, in most topics; AQA uses real data there too.
 
 - **24 Dec 2026, fifth review (real markets and examples: price determination, labour market, market failure, government
   intervention, aggregate demand and supply, measures of performance; PRs 277 and 279 to 283):** every new extract,

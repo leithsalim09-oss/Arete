@@ -92,7 +92,7 @@ def register(B):
            'Survival: new firms or firms in a recession',
            'Growth and size: economies of scale, power, higher pay for managers',
            'Sales or revenue: a larger share of the market',
-           'Quality, reputation or winning, as with the football club',
+           'Quality, reputation or winning, as with many football clubs',
            'Social or environmental aims: charities, firms owned by the state or by their workers',
            'In large firms owners and managers are different people with different aims',
            'Objectives change with time: survival first, profit later',

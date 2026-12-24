@@ -89,7 +89,7 @@ def register(B):
           'Explain, using examples, why firms charge different prices to different customers for the same product.',
           ['Price discrimination: different prices for the same product for reasons that are not cost',
            'Aim: more revenue and profit by turning consumer surplus into revenue',
-           'Groups with different price elasticity: the traveller to the meeting has inelastic demand, the student elastic',
+           'Groups with different price elasticity: those who travel to work at peak times have inelastic demand, students elastic demand',
            'Higher price for the first, lower for the second (diagram: two markets)',
            'Condition: power over the price',
            'Condition: groups can be told apart, e.g. by a card or by the time of day',
