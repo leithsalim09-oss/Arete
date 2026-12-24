@@ -277,7 +277,7 @@
       }
       axesTo(-99);
       if (U.opt.axes !== 'Off') {
-        g.font = 'italic bold 16px Georgia, serif';
+        g.font = '17px LCDxs, LCDtext';
         g.lineWidth = 3;
         g.strokeStyle = '#fbfcfa';
         g.textAlign = 'center';
@@ -288,13 +288,13 @@
           g.fillText(n, p[0], p[1] + 4);
         }
         // the ends of the z axis, and a small set of axes in the corner
-        g.font = '500 13px LCDtext, sans-serif';
+        g.font = '17px LCDtext, sans-serif';
         for (const [z, v] of [[1, w.zmax], [-1, w.zmin]]) {
           const c = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([x, y]) => see([x, y, z])).sort((a, b) => a[0] - b[0])[0];
           g.fillText(String(+v.toPrecision(4)).replace('-', '−'), c[0] - 11, c[1] + 5);
         }
         const o = see([0, 0, 0]);
-        g.font = 'italic bold 14px Georgia, serif';
+        g.font = '17px LCDxs, LCDtext';
         for (const [n, v] of [['x', [0.5, 0, 0]], ['y', [0, 0.5, 0]], ['z', [0, 0, 0.5]]]) {
           const p = see(v),
             [dx, dy] = [p[0] - o[0], p[1] - o[1]].map((q) => q / this.zoom);

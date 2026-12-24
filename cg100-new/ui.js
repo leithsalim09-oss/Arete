@@ -4,8 +4,10 @@
     { Menu, Ask, Entry, Graph, esc, maths, value, dec, PEN, niceStep } = window.CGS;
   const $ = (id) => document.getElementById(id);
   const apps = (window.CGA = {});
-  const SHIFT = { x: '→', frac: 'mixed', '√': 'root', '^': 'logb', 'x²': 'log', exp: 'ln', ',': ':', sin: 'asin', cos: 'acos', tan: 'atan', '(': '=', 7: 'π', 8: '∠', 9: 'i', DEL: 'INS', AC: 'OFF', 4: '[', 5: ']', 1: 'r', 2: 'θ', '+': '°', '−': '−', 0: 'CLIP', '.': 'PASTE', FORMAT: 'FMENU', EXE: '≈', ALPHA: 'LOCK' };
+  const SHIFT = { x: '→', frac: 'mixed', '√': 'root', '^': 'logb', 'x²': 'log', exp: 'ln', ',': ':', sin: 'asin', cos: 'acos', tan: 'atan', '(': '=', 7: 'π', 8: '∠', 9: 'i', DEL: 'INS', AC: 'OFF', 4: '[', 5: ']', 1: 'r', 2: 'θ', '+': '°', '−': '−', 0: 'CLIP', '.': 'PASTE', '×10': 'CAPT', FORMAT: 'FMENU', EXE: '≈', ALPHA: 'LOCK' };
   const ALPHA = { x: 'A', frac: 'B', '√': 'C', '^': 'D', 'x²': 'E', exp: 'F', ',': 'G', sin: 'H', cos: 'I', tan: 'J', '(': 'K', ')': 'L', 7: 'M', 8: 'N', 9: 'O', 4: 'P', 5: 'Q', 6: 'R', '×': 'S', '÷': 'T', 1: 'U', 2: 'V', 3: 'W', '+': 'x', '−': 'Y', 0: 'Z', FORMAT: 'Ans' };
+  // on menus and the HOME screen the keys from x to ) pick options A to L without ALPHA
+  const LETTER = Object.fromEntries(['x', 'frac', '√', '^', 'x²', 'exp', ',', 'sin', 'cos', 'tan', '(', ')'].map((k, i) => [k, 'ABCDEFGHIJKL'[i]]));
   const HOME = ['Calculate', 'Statistics', 'Distribution', 'Spreadsheet', 'Graph&Table', 'Dyna Graph', 'Conic Graphs', '3D Graph', 'Recursion', 'Equation', 'Num Ineq', 'Python', 'Base-N', 'Financial', 'Geometry', 'Database', 'Prob Sim', 'E-CON5', 'Memory', 'System', 'Exam Mode'];
   // the UK order of the first twelve is from Casio's own UK picture
   const LAND = { International: [...HOME], 'United Kingdom': ['Calculate', 'Equation', 'Distribution', 'Statistics', 'Graph&Table', 'Num Ineq', 'Recursion', 'Conic Graphs', '3D Graph', 'Dyna Graph', 'Spreadsheet', 'Database', 'Geometry', 'Python', 'Base-N', 'Financial', 'Prob Sim', 'E-CON5', 'Memory', 'System', 'Exam Mode'] };
@@ -64,7 +66,9 @@
     }),
     fraction: () => tick('Fraction Result', ['d/c', 'a b/c'], () => (S.fraction === 'mixed' ? 'a b/c' : 'd/c'), (v) => ((S.fraction = v === 'd/c' ? 'improper' : 'mixed'), keep())),
     complex: () => tick('Complex Mode', ['Real', 'a+bi', 'r∠θ'], () => S.complex, (v) => ((S.complex = v), keep())),
-    format: () => tick('FORMAT Key', ['Decimal', 'Format Menu'], () => ui.opt.format, (v) => ((ui.opt.format = v), keep())),
+    format: () => ({ ...tick('FORMAT Key', ['√π ↔ Decimal', 'Format Menu'], () => (ui.opt.format === 'Decimal' ? '√π ↔ Decimal' : 'Format Menu'), (v) => ((ui.opt.format = v === 'Format Menu' ? v : 'Decimal'), keep())), right: ui.opt.format === 'Decimal' ? 'Toggle' : 'Menu' }),
+    simplify: () => tick('Simplify', ['Auto', 'Manual'], () => S.simplify, (v) => ((S.simplify = v), keep())),
+    x10: () => ({ ...tick('×10□ Key', ['Power', 'Sci Notation (line)', 'Sci Notation'], () => ({ Power: 'Power', Line: 'Sci Notation (line)', Sci: 'Sci Notation' })[S.x10], (v) => ((S.x10 = { Power: 'Power', 'Sci Notation': 'Sci' }[v] || 'Line'), keep())), right: S.x10 === 'Line' ? '×10' : '×10□' }),
     numbers: () => tick('Show Option Numbers', ['On', 'Off'], () => (ui.opt.numbers ? 'On' : 'Off'), (v) => ((ui.opt.numbers = v === 'On'), keep())),
     vwin: () => onoff('Show V-Win Settings', 'vwin'),
     q: () => tick('Q1Q3 Type', ['Standard', 'OnData'], () => S.q, (v) => ((S.q = v), keep())),
@@ -76,6 +80,8 @@
     axes: () => tick('Axes', ['On', 'Off', 'Scale'], () => ui.opt.axes, (v) => ((ui.opt.axes = v), keep())),
     union: () => tick('Ineq Region Type', ['Intersection', 'Union'], () => (ui.opt.union ? 'Union' : 'Intersection'), (v) => ((ui.opt.union = v === 'Union'), keep())),
   };
+  // the order they come in on the real menus
+  const ORDER = ['vwin', 'q', 'angle', 'coord', 'grid', 'axes', 'eq', 'complex', 'display', 'fraction', 'simplify', 'pi', 'x10', 'sigma', 'union', 'deriv', 'numbers', 'format'];
   const onoff = (t, k) => tick(t, ['On', 'Off'], () => (ui.opt[k] ? 'On' : 'Off'), (v) => ((ui.opt[k] = v === 'On'), keep()));
   function keep() {
     try {
@@ -95,18 +101,35 @@
   // ---------- CATALOG ----------
   // [name, what it inserts, commas]. Templates have no bracket.
   const CAT = {
-    'Function Analysis': [['1st Derivative(d/dx)', 'diff'], ['2nd Derivative(d²/dx²)', 'diff2'], ['Integration(∫)', 'int'], ['Summation(Σ)', 'sum'], ['Solve Equation(SolveN)', 'SolveN('], ['Solve Equation(Solve)', 'Solve(', 1], ['Remainder', 'Rmdr'], ['Integer Part of Quotient', 'Int÷'], ['Function Minimum', 'FMin(', 2], ['Function Maximum', 'FMax(', 2], ['Logarithm(logab)', 'logb'], ['Logarithm(log)', 'log('], ['Natural Log(ln)', 'ln(']],
-    Probability: [['Factorial(!)', '!'], ['Permutation(P)', 'nPr'], ['Combination(C)', 'nCr'], ['Random Number', 'Ran#'], ['Random Integer', 'RanInt#(', 1], ['Random Normal', 'RanNorm#(', 1], ['Random Binomial', 'RanBin#(', 1], ['Random List', 'RanList#(']],
-    'Numeric Calc': [['Absolute Value', 'abs'], ['Greatest Common Divisor', 'GCD(', 1], ['Least Common Multiple', 'LCM(', 1], ['Integer Part', 'Int('], ['Fraction Part', 'Frac('], ['Round', 'Rnd('], ['Largest Integer', 'Intg('], ['Round to a Set Place', 'RndFix(', 1], ['Modulo', 'MOD(', 1], ['Power Root(ˣ√)', 'root'], ['Cube Root', 'cbrt'], ['Mixed Fraction', 'mixed']],
-    Vector: [['Vector', 'Vct'], ['Dot Product', 'DotP(', 1], ['Cross Product', 'CrossP(', 1], ['Angle', 'Angle(', 1], ['Unit Vector', 'UnitV('], ['Norm', 'Norm(']],
-    Matrix: [['Matrix', 'Mat'], ['Inverse(⁻¹)', '⁻¹'], ['Determinant', 'Det('], ['Transpose', 'Trn('], ['Identity', 'Identity('], ['Row Echelon Form', 'Ref('], ['Reduced Row Echelon', 'Rref('], ['Augment', 'Augment(', 1], ['Dimension', 'Dim(']],
-    'Complex Number': [['Absolute Value', 'abs'], ['Argument', 'Arg('], ['Conjugate', 'Conjg('], ['Real Part', 'ReP('], ['Imaginary Part', 'ImP('], ['Imaginary Unit(i)', 'i'], ['Angle(∠)', '∠']],
-    Statistics: [['List Braces', '{'], ['List', 'List'], ['Dimension', 'Dim('], ['Sequence', 'Seq(', 4], ['Minimum', 'Min('], ['Maximum', 'Max('], ['Mean', 'Mean('], ['Median', 'Median('], ['Augment', 'Augment(', 1], ['Sum', 'Sum('], ['Product', 'Prod('], ['Cumulative Sum', 'Cuml('], ['Percentage', 'Percent('], ['Differences(ΔList)', 'ΔList('], ['Sample Std Deviation', 'StdDev('], ['Population Std Deviation', 'StdDevσ('], ['Sample Variance', 'Variance('], ['Population Variance', 'Varianceσ(']],
+    'Function Analysis': [['1st Derivative (d/dx)', 'diff'], ['2nd Derivative (d²/dx²)', 'diff2'], ['Integration (∫)', 'int'], ['Summation (Σ)', 'sum'], ['Solve Equation (SolveN)', 'SolveN('], ['Solve Equation (Solve)', 'Solve(', 1], ['Remainder of Integer÷Integer', 'Rmdr'], ['Integer Part of Int÷Int', 'Int÷'], ['Simplification', '▶Simp'], ['Function Minimum', 'FMin(', 2], ['Function Maximum', 'FMax(', 2]],
+    Probability: [['Factorial (!)', '!'], ['Permutation (P)', 'nPr'], ['Combination (C)', 'nCr'], ['Random Number (0 to 1)', 'Ran#'], ['Random Integer (n to m)', 'RanInt#(', 1], ['Random Number (Normal)', 'RanNorm#(', 1], ['Random Number (Binomial)', 'RanBin#(', 1], ['Random Num (0 to 1) to List', 'RanList#('], ['Random Sample from List', 'RanSamp#(', 1]],
+    'Numeric Calc': [['GCD', 'GCD(', 1], ['LCM', 'LCM(', 1], ['Absolute Value', 'abs'], ['Integer Part', 'Int('], ['Fraction Part', 'Frac('], ['Round Off', 'Rnd'], ['Largest Integer', 'Intg('], ['Round Internal', 'RndFix('], ['Division Remainder', 'MOD(', 1], ['Remainder Exponentiation', 'MOD_Exp(', 2]],
+    Vector: [['Vector', 'Vct'], ['Dot Product', 'DotP(', 1], ['Cross Product', 'CrossP(', 1], ['2-Vector Angle', 'Angle(', 1], ['Unit Vector', 'UnitV('], ['Vector Norm', 'Norm(']],
+    Matrix: [['Matrix', 'Mat'], ['Inverse Matrix', '⁻¹'], ['Determinant', 'Det('], ['Matrix Transpose', 'Trn('], ['Matrix Identity', 'Identity('], ['Row Echelon Form', 'Ref('], ['Reduced Row Echelon Form', 'Rref('], ['Matrix Augment', 'Augment(', 1], ['Dimensions', 'Dim(']],
+    'Complex Number': [['Norm of a Complex Number', 'abs'], ['Argument', 'Arg('], ['Complex Conjugate', 'Conjg('], ['Real Part', 'ReP('], ['Imaginary Part', 'ImP('], ['▶r∠θ', '▶r∠θ'], ['▶a+bi', '▶a+bi']],
+    Statistics: [['{}', '{'], ['List', 'List'], ['Dimensions', 'Dim('], ['Generate Sequence', 'Seq(', 4], ['Minimum', 'Min('], ['Maximum', 'Max('], ['Mean', 'Mean('], ['Median', 'Median('], ['Combine Lists', 'Augment(', 1], ['Sum of List Elements', 'Sum('], ['List Product', 'Prod('], ['Cumulative Frequency', 'Cuml('], ['Data Percentages', 'Percent('], ['List Data Diff', 'ΔList('], ['Sample Standard Deviation', 'StdDev('], ['Population Standard Deviation', 'StdDevσ('], ['Unbiased Variance', 'Variance('], ['Population Variance', 'Varianceσ('], ['List to Matrix', 'List→Mat(', 1], ['Matrix to List', 'Mat→List(', 1]],
     Distribution: [['Normal Probability P(t)', 'P('], ['Normal Probability Q(t)', 'Q('], ['Normal Probability R(t)', 'R('], null, ['Normal Probability Density', 'NormPD(', 2], ['Normal Cumulative Dist', 'NormCD(', 3], ['Inverse Normal Cumulative Dist', 'InvNormCD(', 2], ['Student-t Prob Density', 'tPD(', 1], ['Student-t Cumulative Dist', 'tCD(', 2], ['Inverse Student-t Cumulative Dist', 'InvTCD(', 1], ['χ² Probability Density', 'ChiPD(', 1], ['χ² Cumulative Dist', 'ChiCD(', 2], ['Inverse χ² Cumulative Dist', 'InvChiCD(', 1], ['F Probability Density', 'FPD(', 2], ['F Cumulative Dist', 'FCD(', 3], ['Inverse F Cumulative Dist', 'InvFCD(', 2], ['Binomial Probability', 'BinomialPD(', 2], ['Binomial Cumulative Dist', 'BinomialCD(', 3], ['Inverse Binomial Cumulative Dist', 'InvBinomialCD(', 2], ['Poisson Probability', 'PoissonPD(', 1], ['Poisson Cumulative Dist', 'PoissonCD(', 2], ['Inverse Poisson Cumulative Dist', 'InvPoissonCD(', 1], ['Geometric Probability', 'GeoPD(', 1], ['Geometric Cumulative Dist', 'GeoCD(', 2], ['Inverse Geometric Cumulative Dist', 'InvGeoCD(', 1], ['Hypergeometric Probability', 'HypergeoPD(', 3], ['Hypergeometric Cumulative Dist', 'HypergeoCD(', 4], ['Inverse Hypergeometric Cumulative', 'InvHypergeoCD(', 3]],
-    'Angle/Coord/Sexa': [['Degrees(°)', '°'], ['Radians(ʳ)', 'ʳ'], ['Gradians(ᵍ)', 'ᵍ'], ['Rectangular to Polar', 'Pol(', 1], ['Polar to Rectangular', 'Rec(', 1]],
+    'Angle/Coord/Sexa': [['Degrees', '°'], ['Radians', 'ʳ'], ['Gradians', 'ᵍ'], ['Rectangular to Polar', 'Pol(', 1], ['Polar to Rectangular', 'Rec(', 1], ['Degs Mins Secs', '°'], ['Decimal to Sexagesimal', '▶DMS']],
     'Hyperbolic Calc': [['sinh', 'sinh('], ['cosh', 'cosh('], ['tanh', 'tanh('], ['sinh⁻¹', 'asinh('], ['cosh⁻¹', 'acosh('], ['tanh⁻¹', 'atanh(']],
-    Symbol: ['=', '≠', '<', '>', '≤', '≥', '→', ',', '%', '{', '}', '[', ']', 'e', 'i', 'π', 'n', 't', 'r', 'θ'].map((s) => [s, s]),
+    'Engineer Symbol': [['Milli', 'm'], ['Micro', 'μ'], ['Nano', 'n'], ['Pico', 'p'], ['Femto', 'f'], ['Kilo', 'k'], ['Mega', 'M'], ['Giga', 'G'], ['Tera', 'T'], ['Peta', 'P'], ['Exa', 'E']].map(([n, c]) => [n, `⟪${c}⟫`]),
   };
+  const SYMBOL = ['=', '≠', '<', '>', '≤', '≥', '→', '~', ',', '%', '{', '}', '[', ']', '(', ')', ':', 'e', 'i', 'π', '∠', 'x²', '⁻¹', 'cbrt', 'root', 'n', 't', 'r', 'θ'].map((s) => [{ 'x²': '²', cbrt: '³√(' + ')', root: 'ˣ√' }[s] || s, s]);
+  // how each one is listed under All: the way it is typed, such as NormPD(,,)
+  const LINE = { diff: 'd/dx(,)', diff2: 'd²/dx²(,)', int: '∫(,,)', sum: 'Σ(,,,)', abs: 'Abs()', logb: 'logab(,)', nPr: 'P', nCr: 'C', 'asinh(': 'sinh⁻¹()', 'acosh(': 'cosh⁻¹()', 'atanh(': 'tanh⁻¹()', 'asin(': 'sin⁻¹()', 'acos(': 'cos⁻¹()', 'atan(': 'tan⁻¹()', 'StdDevσ(': 'StdDev_σ()', 'Varianceσ(': 'Variance_σ²()', '{': '{}' };
+  const everything = () => {
+    const extra = ['sin(', 'cos(', 'tan(', 'asin(', 'acos(', 'atan(', 'log(', 'ln(', 'logb', 'mixed', 'Ans'].map((w) => [w, w]);
+    const seen = {};
+    for (const [, what, n = 0] of [...Object.values(CAT).flat().filter(Boolean), ...extra]) {
+      const t = LINE[what] || (what === 'mixed' ? 'a b/c' : what.endsWith('(') ? what + ','.repeat(n) + ')' : what.replace(/[⟪⟫]/g, ''));
+      if (/^[A-Za-z]/.test(t)) seen[t] = [what, n];
+    }
+    const at = (l) => Object.entries(seen).filter(([t]) => t[0].toUpperCase() === l).sort(([a], [b]) => (a.toLowerCase() < b.toLowerCase() ? -1 : 1));
+    return [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l) => ({ t: l, title: 'Catalog > All > ' + l, em: l, sub: () => at(l).map(([t, s]) => ({ t, run: () => insert(s, t) })) })).concat({ t: 'Symbol', title: 'Catalog > All > Symbol', em: '', sub: () => SYMBOL.map(([t, s]) => ({ t, run: () => insert([s], t) })) });
+  };
+  const conversions = () => [
+    { t: '▶', run: () => insert(['⇨'], '▶') },
+    ...[...new Set(Object.values(C.UNIT).map((u) => u[0]))].map((kind) => ({ t: kind, title: 'Catalog > ' + kind, sub: () => Object.entries(C.UNIT).filter(([, u]) => u[0] === kind).map(([t]) => ({ t, run: () => insert([t], t) })) })),
+  ];
   function insert(spec, name) {
     const [what, commas = 0] = spec;
     const e = ui.app?.entry?.();
@@ -120,8 +143,10 @@
   const names = (k) => (k === 'List' ? [...Array.from({ length: 26 }, (_, i) => 'List' + (i + 1)), 'ListAns'] : [...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((l) => k + l), k + 'Ans']);
   const catalog = () =>
     ui.menu('Catalog', [
-      { t: 'History', right: ui.recent.length ? '›' : 'No Data', run: () => ui.recent.length && ui.menu('Catalog > History', ui.recent.map(([n, s]) => ({ t: n, run: () => insert(s, n) }))) },
+      { t: 'History (Pin)', right: ui.recent.length ? '›' : 'No Data', run: () => ui.recent.length && ui.menu('Catalog > History', ui.recent.map(([n, s]) => ({ t: n, run: () => insert(s, n) }))) },
       ...Object.entries(CAT).map(([k, l]) => ({ t: k, title: 'Catalog > ' + k, sub: () => l.filter(Boolean).map(([n, ...s]) => ({ t: n, run: () => insert(s, n) })) })),
+      { t: 'Unit Conversions', title: 'Catalog > Unit Conversions', sub: conversions },
+      { t: 'All', title: 'Catalog > All', sub: everything },
     ], { sel: 1 });
   const variables = () =>
     ui.menu('Variable', [
@@ -473,7 +498,7 @@
   // ---------- HOME ----------
   // drawn after the pictures in Casio's manual: n navy, b blue, o orange (f = filled)
   const ic = {
-    Calculate: '<path class="b" d="M13 4l8 8m0-8l-8 8" stroke-width="3"/><path class="k" d="M31 8h12" stroke-width="2.400"/><path class="k" d="M37 3.500v.1M37 12.500v.1" stroke-width="3.400"/><path class="k" d="M10.500 21.500h13M17 15v13" stroke-width="3.200"/><path class="y" d="M31 21.500h12" stroke-width="3.200"/>',
+    Calculate: '<path class="b" d="M13 4l8 8m0-8l-8 8" stroke-width="3"/><path class="k" d="M31 8h12" stroke-width="2.400"/><path class="k" d="M37 2v3M37 11v3" stroke-width="3"/><path class="k" d="M10.500 21.500h13M17 15v13" stroke-width="3.200"/><path class="y" d="M31 21.500h12" stroke-width="3.200"/>',
     Statistics: '<path class="bf" d="M17 12V1.500A10.500 10.500 0 0 0 10 20z"/><circle cx="17" cy="12" r="11"/><path d="M17 1v11h11M17 12l-7.500 8"/><path d="M24 30V17h27v13z" fill="var(--g)" stroke="none"/><path class="nf" d="M25 29v-9h6v9zM33 29V15h6v14zM41 29V9h6v20z"/><path d="M23 29.500h27" stroke-width="2"/>',
     Distribution: '<path class="of" d="M9 27q7-4 10-15v15z"/><path d="M4 25C17 22 15 4 24 4s7 18 20 21M24 1v27"/><path d="M0 28.500h48" stroke-width="2"/>',
     Spreadsheet: '<path class="bf" d="M13 10h9v6h-9z"/><path class="of" d="M33 16h9v6h-9z"/><path d="M5 3h38v26H5zM5 9.500h38M11 16h32M11 22.500h32M11.500 3v26M22 9.500V29M32.500 9.500V29" stroke-width="2"/>',
@@ -516,7 +541,7 @@
     if (a.bare) return battery + (a.head?.() ? `<span class="hint">${a.head()}</span>` : '');
     if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span>${a.noup ? '' : chevrons}`;
     if (a.money) return `${battery}<span style="margin-left:92px">${S.display}</span>${a.tab ? '<span class="sp" style="margin-left:auto;margin-right:78px">365</span>' : ''}`;
-    const key = ui.shift ? '<span class="sh">S</span>' : ui.alpha || ui.lock ? `<span class="al">A${ui.lock ? '🔒︎' : ''}</span>` : '';
+    const key = a.typing?.()?.mark ? '<span class="sh"><svg width="8" height="11" viewBox="0 0 8 11" fill="none" stroke="#000"><path d="M.5 2h7v8.5h-7z"/><path d="M2.5 1.5h3" stroke-width="3"/></svg></span>' : ui.shift ? '<span class="sh">S</span>' : ui.alpha || ui.lock ? `<span class="al">A${ui.lock ? '🔒︎' : ''}</span>` : '';
     return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}${a.sheet ? '<span style="margin-left:-5px">SHEET</span>' : ''}${a.hidden && a.tab === 1 ? chevrons : ''}`;
   }
   function tabs(a) {
@@ -584,7 +609,8 @@
     m.sel = ui.last = i;
     if (it.sub) {
       const items = (typeof it.sub === 'function' ? it.sub() : it.sub).filter(Boolean);
-      return items.length ? ui.menu(it.title || (items.some((x) => 'on' in x) ? it.t + ':' : it.t), items) : ui.msg('No Data');
+      const inside = ui.stack[0]?.stay ? 'Settings > ' + it.t : items.some((x) => 'on' in x) ? it.t + ':' : it.t;
+      return items.length ? ui.menu(it.title || inside, items) : ui.msg('No Data');
     }
     const settings = ui.stack[0]?.stay;
     ui.close(true);
@@ -640,7 +666,7 @@
         if (k === 'PageUp' || k === 'PageDown') return top.move(k === 'PageUp' ? -5 : 5);
         if (k === '←') return ui.stack.length > 1 && ui.close();
         if (k === 'OK' || k === 'EXE' || (k === '→k' && top.items[top.sel]?.sub)) return choose(top, top.sel);
-        const i = top.letter(k === 'x' ? 'X' : k);
+        const i = top.letter(LETTER[k] || k);
         if (i >= 0) return choose(top, i);
       }
       if (top instanceof Ask) {
@@ -673,12 +699,12 @@
         d = { '←': -1, '→k': 1, '↑': -4, '↓': 4, PageUp: -12, PageDown: 12 }[k];
       if (d) return (ui.home = Math.abs(d) === 1 ? (ui.home + d + n) % n : Math.max(0, Math.min(n - 1, ui.home + d)));
       if (k === 'OK' || k === 'EXE') return ui.start(HOME[ui.home]);
-      const i = '123456789ABCDEFGHIJKLMNOP'.indexOf(k);
-      if (k.length === 1 && i >= 0 && i < n) return ui.start(HOME[(ui.home = i)]);
+      const i = '123456789ABCDEFGHIJKLMNOP'.indexOf(LETTER[k] || k);
+      if (i >= 0 && i < n) return ui.start(HOME[(ui.home = i)]);
       return;
     }
     if (k === 'SETTINGS') {
-      ui.menu('Settings', (a.settings || ['angle', 'display', 'fraction', 'complex', 'format', 'numbers']).map((s) => common[s]()).filter(Boolean));
+      ui.menu('Settings', [...(a.settings || ['angle', 'display', 'fraction', 'complex', 'format', 'numbers'])].sort((p, q) => ORDER.indexOf(p) - ORDER.indexOf(q)).map((s) => common[s]()).filter(Boolean));
       return (ui.stack[0].stay = true);
     }
     if (k === 'CATALOG') return catalog();
@@ -688,7 +714,20 @@
       return items.length ? ui.menu('Tools', items) : ui.msg('No tools on this screen.');
     }
     const e = a.typing?.();
-    if (k === 'CLIP') return e && ((ui.clip = window.CGS.clone(e.root)), ui.msg('Copied the whole line. SHIFT then . pastes it.'));
+    if (k === 'CAPT') return ui.msg('Screen capture is not in the emulator.');
+    if (k === 'CLIP') return e && (e.mark = { path: e.path.map((p) => [...p]), i: e.i });
+    if (e?.mark) {
+      // SHIFT 0 starts a pick, the arrows stretch it, OK offers Copy and Cut
+      if (k === 'OK') {
+        const done = (cut) => () => {
+          const got = e.take(cut);
+          if (got.length) ui.clip = got;
+        };
+        return ui.menu('Clip:', [{ t: 'Copy', run: done(false) }, { t: 'Cut', run: done(true) }]);
+      }
+      if (k === 'Back' || k === 'AC') return (e.mark = null);
+      if (!['←', '→k', '↑', '↓'].includes(k)) e.mark = null;
+    }
     if (k === 'PASTE') return ui.clip && a.entry?.()?.put(...ui.clip);
     if (far && (k === '←' || k === '→k') && e) return e.home(k === '→k');
     if (a.key(k, far)) return;

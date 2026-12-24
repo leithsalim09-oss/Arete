@@ -10,7 +10,7 @@
   const INK = ['#1b1bd6', '#e0301e', '#0a8a3a', '#a01fb0'];
   const slots = (t) => (t.k === 'mat' ? t.r.flat() : t.r);
   const WIDE = { '→': '→', '×₁₀': '×<small>10</small>', 'Int÷': 'Int÷' };
-  const NAMES = { 'asin(': 'sin⁻¹(', 'acos(': 'cos⁻¹(', 'atan(': 'tan⁻¹(', 'asinh(': 'sinh⁻¹(', 'acosh(': 'cosh⁻¹(', 'atanh(': 'tanh⁻¹(', 'StdDevσ(': 'StdDev_σ(', 'Varianceσ(': 'Variance_σ²(', nPr: 'P', nCr: 'C', 'abs(': 'Abs(' };
+  const NAMES = { 'asin(': 'sin⁻¹(', 'acos(': 'cos⁻¹(', 'atan(': 'tan⁻¹(', 'asinh(': 'sinh⁻¹(', 'acosh(': 'cosh⁻¹(', 'atanh(': 'tanh⁻¹(', 'StdDevσ(': 'StdDev_σ(', 'Varianceσ(': 'Variance_σ²(', nPr: 'P', nCr: 'C', '⇨': '▶', ...Object.fromEntries([...'fpnμmkMGTPE'].map((c) => [`⟪${c}⟫`, c])), 'abs(': 'Abs(' };
   const cell = (c, cls = '') => `<b class="${cls}">${esc(c)}</b>`;
   function draw(row, cur, at = '', depth = 0) {
     const here = cur && cur.at === at;
@@ -18,15 +18,19 @@
     let out = '',
       d = depth;
     const caret = '<i class="caret"></i>';
+    const [lo, hi] = cur?.mark?.at === at ? cur.mark.to : [-1, -1]; // the stretch picked with SHIFT 0
     row.forEach((t, i) => {
+      if (i === hi) out += '</span>';
       if (here && cur.i === i) out += caret;
+      if (i === lo) out += '<span class="cl">';
       if (!isT(t)) {
         if (WIDE[t]) out += `<b class="w">${WIDE[t]}</b>`;
         else {
           const s = NAMES[t] || t;
           const last = s.at(-1);
-          for (const c of s.slice(0, s.length - ('()[]{}'.includes(last) ? 1 : 0))) out += cell(c, c === 'x' && s.length === 1 ? 'x' : /[A-Zyrθ]/.test(c) && s.length === 1 ? 'v' : '');
-          if ('([{'.includes(last)) out += `<b style="color:${INK[d++ % 4]}">${last}</b>`;
+          for (const c of s.slice(0, s.length - ('()[]{}'.includes(last) && !/^\[./.test(s) ? 1 : 0))) out += cell(c, c === 'x' && s.length === 1 ? 'x' : /[A-Zyrθ]/.test(c) && s.length === 1 ? 'v' : '');
+          if (/^\[./.test(s));
+          else if ('([{'.includes(last)) out += `<b style="color:${INK[d++ % 4]}">${last}</b>`;
           else if (')]}'.includes(last)) out += `<b style="color:${INK[Math.max(depth, --d) % 4]}">${last}</b>`;
           if (d < depth) d = depth;
         }
@@ -50,6 +54,7 @@
       };
       out += T[t.k]();
     });
+    if (hi === row.length) out += '</span>';
     if (here && cur.i === row.length) out += caret;
     return out;
   }
@@ -77,10 +82,33 @@
       return path.reduce((r, [n, s]) => slots(r[n])[s], this.root);
     }
     get cur() {
-      return { at: this.path.map(([n, s]) => `/${n}.${s}`).join(''), i: this.i };
+      const at = (path) => path.map(([n, s]) => `/${n}.${s}`).join('');
+      const m = this.mark && this.picked();
+      return { at: at(this.path), i: this.i, mark: m && { at: at(m.path), to: m.to } };
     }
     html(active = true) {
       return draw(this.root, active ? this.cur : null);
+    }
+    // what lies between the mark and the cursor, widened to whole fractions and powers when they are in different parts
+    picked() {
+      const a = [...this.mark.path, [this.mark.i]],
+        b = [...this.path, [this.i]];
+      let d = 0;
+      while (d < Math.min(a.length, b.length) - 1 && a[d][0] === b[d][0] && a[d][1] === b[d][1]) d++;
+      const ends = [a, b].map((p) => [p[d][0], p[d][0] + (p.length - 1 > d ? 1 : 0)]);
+      return { path: this.path.slice(0, d), to: [Math.min(ends[0][0], ends[1][0]), Math.max(ends[0][1], ends[1][1])] };
+    }
+    take(cut) {
+      const { path, to } = this.picked();
+      const row = this.rowAt(path),
+        got = clone(row.slice(...to));
+      if (cut) {
+        this.save();
+        row.splice(to[0], to[1] - to[0]);
+        [this.path, this.i] = [path, to[0]];
+      }
+      this.mark = null;
+      return got;
     }
     save() {
       this.past.push([clone(this.root), clone(this.path), this.i]);
@@ -98,14 +126,26 @@
     // text such as "NormCD(,)" goes in with the cursor on its first gap
     call(name, commas = 0) {
       this.save();
-      this.rowAt().splice(this.i, 0, name, ...Array(commas).fill(','), ')');
-      this.i++;
+      const held = this.held();
+      this.rowAt().splice(this.i, 0, name, ...held, ...Array(commas).fill(','), ')');
+      this.i += 1 + held.length;
+    }
+    // SHIFT DEL (INS) hands whatever follows the cursor to the next function typed
+    held() {
+      if (!this.grab) return [];
+      this.grab = false;
+      const row = this.rowAt();
+      let n = 1;
+      if (/^[0-9.]$/.test(row[this.i])) while (/^[0-9.]$/.test(row[this.i + n] ?? '')) n++;
+      else if (typeof row[this.i] === 'string' && row[this.i].endsWith('(')) n = this.pair(row, this.i) - this.i + 1 || 1;
+      return row.splice(this.i, n);
     }
     template(k, rows) {
       this.save();
-      const row = this.rowAt();
+      const row = this.rowAt(),
+        held = this.held();
       const t = { k, r: rows || Array.from({ length: BLANK[k] }, () => []) };
-      if (k === 'frac') {
+      if (k === 'frac' && !held.length) {
         // whatever is just before the cursor becomes the top of the fraction
         let from = this.i,
           depth = 0;
@@ -126,10 +166,11 @@
         if (t.r[0][0] === '(' && t.r[0].at(-1) === ')' && this.pair(t.r[0], 0) === t.r[0].length - 1) t.r[0] = t.r[0].slice(1, -1);
         if (!depth) this.i = from;
       }
-      row.splice(this.i, 0, t);
       const order = WALK[k] || [0];
+      if (held.length) t.r[order[0]] = held;
+      row.splice(this.i, 0, t);
       this.path.push([this.i, k === 'frac' && t.r[0].length ? 1 : order[0]]);
-      this.i = 0;
+      this.i = held.length && k !== 'frac' ? held.length : 0;
     }
     pair(row, open) {
       let d = 0;
@@ -231,8 +272,10 @@
     }
     // Keys that mean the same in every entry box. Returns false for keys the app must handle.
     key(k) {
+      if (!BLANK[k] && !/^(√|exp|\^|\(|a?(sin|cos|tan)|ln|log)$/.test(k)) this.grab = false;
       const plain = { '0': 1, '1': 1, '2': 1, '3': 1, '4': 1, '5': 1, '6': 1, '7': 1, '8': 1, '9': 1, '.': 1, '+': 1, '−': 1, '×': 1, '÷': 1, ')': 1, ',': 1, 'π': 1, i: 1, 'x': 1, '∠': 1, '!': 1, '=': 1, '[': 1, ']': 1, ':': 1, '→': 1, 'θ': 1, '°': 1, Ans: 1, '<': 1, '>': 1, '≤': 1, '≥': 1, e: 1, r: 1, n: 1 };
       if (plain[k] || /^[A-Z]$/.test(k)) return this.put(k), true;
+      if (k === 'INS') return (this.grab = this.i < this.rowAt().length), true;
       if (k === '(') return this.call('('), true;
       if (['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'ln', 'log'].includes(k)) return this.call(k + '('), true;
       if (k === 'x²') return this.put({ k: 'pow', r: [['2']] }), true;
@@ -242,8 +285,10 @@
         return this.template('pow'), true;
       }
       if (k === '×10') {
-        this.put('×₁₀');
-        return this.template('pow'), true;
+        if (C.S.x10 === 'Power') this.put('×', '1', '0');
+        else this.put('×₁₀');
+        if (C.S.x10 !== 'Line') this.template('pow');
+        return true;
       }
       if (k === '√') return this.template('sqrt'), true;
       if (BLANK[k]) return this.template(k), true;
@@ -292,7 +337,7 @@
       const n = this.rows(),
         ticks = this.items.some((i) => 'on' in i),
         many = this.items.length > n;
-      return `<div class="pop ${this.title.endsWith(':') ? 'q' : ''}"><h4>${esc(this.title)}</h4>${this.items
+      return `<div class="pop ${this.title.endsWith(':') ? 'q' : /^(Sett|Cata)/.test(this.title) ? 'tall' : ''}"><h4>${esc(this.title)}</h4>${this.items
         .slice(this.top, this.top + n)
         .map((it, j) => {
           const i = this.top + j;
@@ -601,7 +646,7 @@
       if (this.axes !== 'Scale') return;
       const lab = (v) => String(Number(v.toPrecision(5)));
       g.fillStyle = ink;
-      g.font = '9.5px LCDtext, CGtext, sans-serif';
+      g.font = '8.5px LCDtext, CGtext, sans-serif';
       const ly = Math.min(H - 2, Math.max(9, y0 + 10));
       g.textAlign = 'center';
       let end = -99;
@@ -629,7 +674,7 @@
       g.fillStyle = '#000';
       g.font = '17px LCDtext, CGtext, sans-serif';
       if (hasX && hasY && x0 > 12 && y0 < H - 6) ((g.textAlign = 'right'), g.fillText('O', x0 - 2, Math.min(H - 1, y0 + 15)));
-      g.font = 'bold 14.5px LCDtext, CGtext, sans-serif';
+      g.font = '17px LCDtext, CGtext, sans-serif';
       if (y0 > 14 && y0 < H) ((g.textAlign = 'right'), g.fillText('x', 383, y0 - 4));
       if (x0 > 0 && x0 < 372 && !this.noY) ((g.textAlign = 'left'), g.fillText('y', x0 + 5, 11));
     }
@@ -749,7 +794,7 @@
     text(s, x, y, c = '#000', align = 'left', big = false) {
       const g = this.g;
       g.save();
-      g.font = big ? '17px LCDmono, monospace' : '16px LCDtext, sans-serif';
+      g.font = big ? '17px LCDtext' : '17px LCDtext, sans-serif';
       if (big) g.letterSpacing = '1px';
       g.textAlign = align;
       g.lineJoin = 'round';

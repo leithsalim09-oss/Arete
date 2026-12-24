@@ -62,7 +62,7 @@
   // ---------- Calculate ----------
   const calc = (apps.Calculate = {
     pi: true, cx: true, tabs: ['Calculation', 'Vector', 'Matrix'], tab: 0,
-    settings: ['pi', 'angle', 'display', 'fraction', 'complex', 'format', 'numbers'],
+    settings: ['angle', 'complex', 'display', 'fraction', 'simplify', 'pi', 'x10', 'numbers', 'format'],
     hist: [], e: new Entry(), at: null, // at: which history line is highlighted
     stores: [null, new Store('Vct'), new Store('Mat')],
     wipe() {
@@ -96,14 +96,56 @@
         const editing = this.at === i * 2 && this.edit;
         return [
           `<div class="line ${on(0) || editing ? 'now' : ''} ${on(0) ? 'sel' : ''}"><span class="mono">${editing ? this.edit.html() : draw(h.row)}</span></div>`,
-          `<div class="line ans ${on(1) ? 'sel' : ''}">${h.err ? `<span class="err">${esc(h.err)}</span>` : value(h.v, modeOf(h))}</div>`,
+          `<div class="line ans ${on(1) ? 'sel' : ''}">${h.err ? `<span class="err">${esc(h.err)}</span>` : h.show && modeOf(h) !== 'dec' ? `<span class="mono">${draw(h.show)}</span>` : value(h.v, modeOf(h))}</div>`,
         ];
       });
-      return `<div class="hist">${lines.join('')}<div class="line ${this.at === null ? 'now' : ''}"><span class="mono">${this.at === null ? this.e.html() || '<i class="caret"></i>' : draw(this.e.root)}</span></div></div>`;
+      return `<div class="hist">${lines.join('')}<div class="line ${this.at === null ? 'now' : ''}"><span class="mono">${this.at === null ? this.e.html() || '<i class="caret"></i>' : draw(this.e.root)}</span></div>${this.bar()}</div>`;
+    },
+    // the scroll bar is always there on this screen
+    bar() {
+      const all = Math.max(7, this.hist.length * 2 + 1),
+        top = this.at === null ? all - 7 : Math.min(all - 7, Math.max(0, this.at - 3));
+      return `<div class="bar" style="top:${1 + (top / all) * 166}px;height:${(7 / all) * 166}px"></div>`;
+    },
+    // the unreduced fraction that SIMP works on, and what is shown for it
+    simp(h) {
+      const cut = h.row.indexOf('▶Simp'),
+        left = cut < 0 ? h.row : h.row.slice(0, cut),
+        num = (r) => r.length && r.every((c) => /^\d$/.test(c)) && Number(r.join(''));
+      const plain = left.length === 1 && left[0].k === 'frac' && left[0].r.map(num);
+      let f = plain && plain[0] && plain[1] ? plain : left[0] === 'Ans' && left.length === 1 ? this.raw : null;
+      const show = ([p, q], by) => [...(by ? ['F', '=', ...String(by), ','] : []), { k: 'frac', r: [[...String(p)], [...String(q)]] }];
+      h.show = null;
+      if (cut < 0) {
+        this.raw = C.S.simplify === 'Manual' && C.S.complex === 'Real' ? f : null;
+        if (this.raw) h.show = show(f);
+        return;
+      }
+      if (!f) {
+        const v = C.evaluate(left);
+        f = C.isNum(v) && v.real && C.fractionOf(v.f, 99999, 5e-13);
+        f = f && f.map(Number);
+      }
+      if (!f) throw new C.CalcError('Argument ERROR');
+      const [p, q] = f,
+        both = (n) => p % n === 0 && q % n === 0,
+        typed = h.row.slice(cut + 1);
+      let by = typed.length ? num(typed) : 2;
+      if (!typed.length) while (by <= Math.min(p, q) && !both(by)) by++;
+      if (!typed.length && !both(by)) by = 1;
+      if (!by || !both(by)) throw new C.CalcError('Argument ERROR');
+      this.raw = [p / by, q / by];
+      h.show = show(this.raw, by);
     },
     work(h) {
+      const END = { '▶DMS': 'dms', '▶r∠θ': 'polar', '▶a+bi': 'rect' };
       try {
-        h.v = C.evaluate(h.row);
+        const last = h.row.at(-1),
+          simp = h.row.indexOf('▶Simp');
+        const row = END[last] ? h.row.slice(0, -1) : simp >= 0 ? h.row.slice(0, simp) : h.row;
+        if (END[last]) h.mode = END[last];
+        h.v = last === 'Rnd' && h.row.length === 1 ? C.evaluate(['RndFix(', 'Ans', ',', C.S.display.startsWith('Fix') ? C.S.display.slice(3) : '9', ')']) : C.evaluate(row);
+        this.simp(h);
         h.err = null;
         C.VARS.Ans = C.isNum(h.v) ? h.v : C.VARS.Ans;
         if (h.v.mat) {
@@ -145,7 +187,6 @@
         else if (this.at % 2 && h.v && C.isNum(h.v)) {
           U.clip = C.show(h.v, modeOf(h));
           this.at = null;
-          U.msg('Answer copied. SHIFT then . pastes it.');
         }
         return true;
       }
@@ -179,7 +220,7 @@
         this.e = new Entry();
         return true;
       }
-      if (this.e.empty && this.hist.length && ['+', '−', '×', '÷', 'x²', '^', '!', 'frac'].includes(k) && !(k === '−' && U.negative)) this.e.put('Ans');
+      if (this.e.empty && this.hist.length && ['+', '−', '×', '÷', 'x²', '^', '!', 'frac', '▶Simp'].includes(k) && !(k === '−' && U.negative)) this.e.put('Ans');
       if (this.e.key(k)) return true;
       if (k === '↑' && this.hist.length) return (this.at = this.hist.length * 2 - 1), true;
       return ['↓', '←', '→k'].includes(k);
@@ -199,14 +240,15 @@
     format(h) {
       const set = (m) => () => (h.mode = m);
       U.menu('Format', [
-        { t: 'Standard ↔ Decimal', run: () => (h.mode = modeOf(h) === 'dec' ? 'std' : 'dec') },
-        { t: 'Improper ↔ Mixed Fraction', run: () => {
+        { t: '√π (Standard) ↔ Decimal', run: () => (h.mode = modeOf(h) === 'dec' ? 'std' : 'dec') },
+        { t: 'a b/c ↔ d/c', run: () => {
           this.toFraction(h);
           h.mode = h.mixed ? 'std' : 'mixed';
           h.mixed = !h.mixed;
         } },
         { t: 'Sexagesimal', run: set('dms') },
-        { t: 'Decimal', run: set('dec') },
+        { t: 'ENG Notation', run: () => (h.mode = 'eng' + (h.mode?.startsWith('eng') ? Number(h.mode.slice(3)) + 1 : 0)) },
+        { t: 'Reverse ENG Notation', run: () => (h.mode = 'eng' + (h.mode?.startsWith('eng') ? Number(h.mode.slice(3)) - 1 : -1)) },
       ]);
     },
     tools() {
@@ -237,9 +279,9 @@
 
   // ---------- a page of three or more large choices ----------
   const icon = {
-    sim: '<svg viewBox="0 0 74 40"><path d="M8 3Q4 3 4 9v6q0 5-3 5 3 0 3 5v6q0 6 4 6" fill="none" stroke="currentColor" stroke-width="1.6"/><g font-family="CGtext" font-weight="bold" font-size="16" fill="currentColor"><text x="10" y="17"><tspan fill="#5b9cf0">a</tspan>X+<tspan fill="#5b9cf0">b</tspan>y=<tspan fill="#5b9cf0">c</tspan></text><text x="10" y="35"><tspan fill="#5b9cf0">d</tspan>X+<tspan fill="#5b9cf0">e</tspan>y=<tspan fill="#5b9cf0">f</tspan></text></g></svg>',
-    poly: '<svg viewBox="0 0 74 40"><g font-family="CGtext" font-weight="bold" font-size="17" fill="currentColor"><text x="8" y="17"><tspan fill="#2f77e0">a</tspan>X<tspan font-size="10" dy="-6">2</tspan><tspan dy="6">+</tspan><tspan fill="#2f77e0">b</tspan>X</text><text x="14" y="35">+<tspan fill="#2f77e0">c</tspan>=0</text></g></svg>',
-    solve: '<svg viewBox="0 0 74 40"><text x="16" y="26" font-family="CGtext" font-weight="bold" font-size="18" fill="currentColor"><tspan fill="#2f77e0">a</tspan>X=<tspan fill="#2f77e0">b</tspan></text></svg>',
+    sim: '<svg viewBox="0 0 74 40"><path d="M8 3Q4 3 4 9v6q0 5-3 5 3 0 3 5v6q0 6 4 6" fill="none" stroke="currentColor" stroke-width="1.6"/><g font-family="LCDtext" font-size="16" fill="currentColor"><text x="10" y="17"><tspan fill="#5b9cf0">a</tspan>X+<tspan fill="#5b9cf0">b</tspan>y=<tspan fill="#5b9cf0">c</tspan></text><text x="10" y="35"><tspan fill="#5b9cf0">d</tspan>X+<tspan fill="#5b9cf0">e</tspan>y=<tspan fill="#5b9cf0">f</tspan></text></g></svg>',
+    poly: '<svg viewBox="0 0 74 40"><g font-family="LCDtext" font-size="17" fill="currentColor"><text x="8" y="17"><tspan fill="#2f77e0">a</tspan>X<tspan font-size="10" dy="-6">2</tspan><tspan dy="6">+</tspan><tspan fill="#2f77e0">b</tspan>X</text><text x="14" y="35">+<tspan fill="#2f77e0">c</tspan>=0</text></g></svg>',
+    solve: '<svg viewBox="0 0 74 40"><text x="16" y="26" font-family="LCDtext" font-size="18" fill="currentColor"><tspan fill="#2f77e0">a</tspan>X=<tspan fill="#2f77e0">b</tspan></text></svg>',
   };
   const choices = (title, items, sel, n = 3) => {
     const top = Math.max(0, Math.min(sel - (n - 1), items.length - n) < 0 ? 0 : Math.min(items.length - n, Math.max(0, sel - n + 1)));
@@ -305,7 +347,7 @@
     pi: true, cx: true, oneway: true, tab: 0, type: 0, n: [0, 0], sel: 0, hold: {},
     settings: ['pi', 'angle', 'display', 'fraction', 'complex', 'numbers'],
     get tabs() {
-      return this.type === 2 ? ['Equation', 'Setup', 'Result'] : ['Equation', this.type ? 'Degree' : 'Unknowns', 'Editor', 'Result'];
+      return this.type === 2 ? ['Type', 'Setup', 'Result'] : ['Type', this.type ? 'Degree' : 'Unknowns', 'Editor', 'Result'];
     },
     enter() {
       this.tab = 0;
