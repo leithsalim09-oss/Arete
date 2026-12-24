@@ -377,7 +377,7 @@ def register(B):
                   'Free markets also transmit shocks between markets, so doing nothing does not avoid knock-on effects',
                   'Evaluation: judge each case on whether the total gain in welfare exceeds the total loss, counting the related markets; the existence of side effects is a reason for care, not a reason never to act',
                   'An overall assessment of whether knock-on effects are a good enough reason not to intervene'],
-            'Real: ethanol blending rules exist in the USA, Brazil and India, and about a third or more of the US maize crop goes to ethanol in a typical year (US Department of Agriculture). Checked 23 Dec 2026 from general knowledge of these long-running policies, not a dated figure.')
+            'Checked 24 Dec 2026: ethanol took 36% of the maize used in the USA in 2024/25 (US Department of Agriculture). That the USA, Brazil and India have rules on blending ethanol is from general knowledge.')
     T.essay(DEM, (1840, '15 a list of determinants, developed (2025 P1 Q9 type, high mean); 25 "best way" with an alternative to weigh (2025 P1 Q4: fewer Level 5s)'), 'AQA 2025 P1 Q03–Q04 (essay shape)', ('13', '14'),
             'House prices in England have risen much faster than earnings since the late 1990s: an average home cost about four times average earnings then and close to eight times in recent years. Lower interest rates, a growing population and more people living alone have all been blamed, and so have strict planning rules. The government elected in 2024 set a target of 1.5 million new homes in England over the Parliament.',
             'Explain the main factors that affect the demand for houses in an area.',
