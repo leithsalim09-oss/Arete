@@ -19,6 +19,14 @@ def old_ids(path):
     # the data pairs once ended 'Figure 1 is shown below.' (Leith, 23 Dec 2026: never write that); they keep their ids
     return {text_key(dict(it, q=it['q'].replace('\n\nFigure 1 is shown below.', ''))): it['id'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1])}
 
+def old_by_question(path):
+    """an essay whose introduction is rewritten but whose question stays the same keeps its id, and so its history"""
+    if not os.path.exists(path): return {}
+    s, seen = open(path).read(), collections.defaultdict(list)
+    for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1]):
+        if it['type'] != 'mcq': seen[(it['topic'], it['parts'][-1]['q'])].append(it['id'])
+    return {k: v[0] for k, v in seen.items() if len(v) == 1}
+
 def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
 
 def main():
@@ -38,7 +46,8 @@ def main():
                 assert ' | ' not in line or TROW.match(line.strip()), ('row would not render as a table', line)
     keys = collections.Counter((it['topic'], 'ABCD'[it['answer']]) for it in B.items if it['type'] == 'mcq')
     old = old_ids(OUT)
-    for it in B.items: it['id'] = old.get(text_key(it), it['id'])
+    same = old_by_question(OUT)
+    for it in B.items: it['id'] = old.get(text_key(it)) or (it['type'] != 'mcq' and same.get((it['topic'], it['parts'][-1]['q']))) or it['id']
     assert len({it['id'] for it in B.items}) == len(B.items)
     total, kinds = collections.Counter(), collections.Counter()
     for it in B.items:
