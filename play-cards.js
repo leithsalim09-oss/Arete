@@ -1,7 +1,7 @@
 /* Cards you play: you answer, Areté marks it. The scheduler, the session and Today are flashcards.js; this file
    - gives every card in play-index.js a place in the save (type "play"), carrying progress over from the old cards it
      replaces, and sets those old cards aside (state.cardsOld) so any of them can be brought back;
-   - keeps after-the-mock cards out of Today until the February mocks are over;
+   - keeps out of Today the topics you have not switched on, and after-the-mock cards until the February mocks are over;
    - shows the card itself, a page of its own (play/index.html) laid over the study screen.
    How it works and how to add cards: docs/play-cards.md. */
 (function () {
@@ -21,7 +21,30 @@
     return A.dayKey(now || Date.now()) > last;
   };
   // a card Today must not offer: it waits for the mocks to finish, or this device's app is too old to know it
-  PC.holder = (now) => { const over = PC.mocksOver(now); return (c) => isPlay(c) && (!IDX[c.pid] || (!over && IDX[c.pid].tier > 2)); };
+  PC.waiting = (now) => {
+    const over = PC.mocksOver(now), T = A.state.cardTopics || {};
+    return (c) => isPlay(c) && !over && !!IDX[c.pid] && IDX[c.pid].tier > 2 && !(T[c.topicId] && T[c.topicId].on && allLate(c.topicId));
+  };
+  // topics with nothing for the February mock: switching one on brings its cards in early
+  const early = new Set(Object.values(IDX).filter((d) => d.tier < 3).map((d) => d.topicId)), late = new Set(Object.values(IDX).map((d) => d.topicId).filter((t) => !early.has(t)));
+  const allLate = (t) => late.has(t);
+
+  /* ---------- "I've learnt this": only topics that are on reach Today ---------- */
+  // Economics starts off (Leith, 24 Dec 2026: cards are for keeping a topic you have learnt, not for learning it). The
+  // other subjects start on. state.cardTopics holds only the topics somebody has switched. Progress is never touched.
+  const OFF = { econ: 1 };
+  const isOn = (T, subjectId, topicId) => { const e = T[topicId]; return e ? !!e.on : !(topicId && OFF[subjectId]); };
+  PC.topicOn = (subjectId, topicId) => isOn(A.state.cardTopics || {}, subjectId, topicId) && !(allLate(topicId) && !PC.mocksOver() && !(A.state.cardTopics || {})[topicId]);
+  PC.setTopic = (topicId, on) => { (A.state.cardTopics = A.state.cardTopics || {})[topicId] = { on: on ? 1 : 0, t: Date.now() }; };
+  // topics switched on by hand take turns, so one learnt today is not stuck behind the last one's cards
+  PC.chosen = (c) => { const e = (A.state.cardTopics || {})[c.topicId]; return !!(e && e.on); };
+  A.acts.fcLearnt = (el) => {
+    const tt = A.topic(el.dataset.topic); if (!tt) return; const on = !PC.topicOn(tt.subject.id, tt.topic.id), name = tt.topic.name;
+    PC.setTopic(tt.topic.id, on); A.save(); A.render();
+    A.toast(on ? name + ' is in Today now' : name + ' is out of Today. Its progress is kept');
+  };
+  // everything Today must not offer
+  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !isOn(T, c.subjectId, c.topicId) || wait(c); };
   PC.held = (c, now) => PC.holder(now)(c);
 
   /* ---------- the new cards join the save, the old ones are set aside ---------- */
@@ -89,6 +112,8 @@
     out.playGone = Object.assign({}, a.playGone || {}, b.playGone || {});
     const notes = Object.assign({}, a.cardNotes || {}); Object.keys(b.cardNotes || {}).forEach((k) => { if (!notes[k] || (b.cardNotes[k].t || 0) > (notes[k].t || 0)) notes[k] = b.cardNotes[k]; });
     out.cardNotes = notes;
+    const T = Object.assign({}, a.cardTopics || {}); Object.keys(b.cardTopics || {}).forEach((k) => { if (!T[k] || (b.cardTopics[k].t || 0) > (T[k].t || 0)) T[k] = b.cardTopics[k]; });
+    out.cardTopics = T;
     return out;
   };
 

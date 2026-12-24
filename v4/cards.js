@@ -20,21 +20,21 @@
   let sid = '', cols = [], after = false; // after: the table of cards that wait until the mocks are over
   const withCards = () => F.subjects().filter((s) => F.all().some((c) => c.subjectId === s.id && c.queue !== 'suspended'));
   const layOut = (s) => {
-    const now = Date.now(), held = A.playCards.holder(now), all = F.all().filter((c) => c.subjectId === s.id && c.queue !== 'suspended' && held(c) === after), due = new Set();
+    const now = Date.now(), held = A.playCards.holder(now), wait = A.playCards.waiting(now), all = F.all().filter((c) => c.subjectId === s.id && c.queue !== 'suspended' && wait(c) === after), due = new Set();
     (() => { const b = F.buried(now); return F.newOrder(all.filter((c) => c.queue === 'new' && !b.has(c.id)), now); })().slice(0, F.counts(s.name, now).new).forEach((c) => due.add(c.id));
-    if (!after) all.forEach((c) => { if (c.queue === 'review' ? c.due <= now : c.queue !== 'new' && c.due < F.dayAdd(now, 1)) due.add(c.id); });
+    all.forEach((c) => { if (held(c)) return; if (c.queue === 'review' ? c.due <= now : c.queue !== 'new' && c.due < F.dayAdd(now, 1)) due.add(c.id); });
     const known = (c) => c.queue === 'review';
     const pile = (id, name, href, deck, l) => {
       const n = l.length, k = l.filter(known).length, step = n > MOST ? n / MOST : 1, pick = l.slice().sort((a, b) => known(a) - known(b) || a.pos - b.pos), show = Array.from({ length: Math.min(n, MOST) }, (_, i) => pick[Math.floor(i * step)]);
       const top = pick.filter((c) => known(c) && due.has(c.id))[0]; // a card you know and owe today goes on top, where you can read it
       if (top) { const i = show.indexOf(top); if (i >= 0) show.splice(i, 1); else show.pop(); show.push(top); }
-      return { id, name, href, deck, n, k, due: l.filter((c) => due.has(c.id)).length, show: show.map((c) => ({ c, up: known(c), due: due.has(c.id) })) };
+      return { id, name, href, deck, n, k, on: !id || A.playCards.topicOn(s.id, id), sw: !!id && (!after || !F.all().some((c) => c.topicId === id && !wait(c))), due: l.filter((c) => due.has(c.id)).length, show: show.map((c) => ({ c, up: known(c), due: due.has(c.id) })) };
     };
     const out = s.topics.map((t) => [t, all.filter((c) => c.topicId === t.id)]).filter((x) => x[1].length).map(([t, l]) => pile(t.id, V.bare(t.name), '#/cards/topic?id=' + encodeURIComponent(t.id), F.deckFor(s.id, t.id), l));
     const rest = all.filter((c) => !s.topics.some((t) => t.id === c.topicId));
     return rest.length ? out.concat(pile('', 'Other cards', '#/cards/manage', '', rest)) : out;
   };
-  const tableHtml = () => cols.map((k, i) => `<div class="cl7" data-i="${i}"><a class="rl7" href="${k.href}"><strong>${esc(k.name)}</strong><span>${k.k ? `${k.k} of ${k.n} known` : `${k.n} to learn`}</span></a><div class="fan7" role="button" tabindex="0" aria-label="${esc(k.name)}, ${k.due} due today">${k.show.map((x, j) => `<i class="pk${x.up ? '' : ' down'}${x.due ? ' due' : ''}">${j === k.show.length - 1 && x.up ? `${corners(x.c)}<p>${esc(plain(x.c))}</p>` : ''}</i>`).join('')}</div></div>`).join('');
+  const tableHtml = () => cols.map((k, i) => `<div class="cl7${k.on || after ? '' : ' off'}" data-i="${i}"><a class="rl7" href="${k.href}"><strong>${esc(k.name)}</strong><span>${k.k ? `${k.k} of ${k.n} known` : `${k.n} to learn`}</span></a>${k.sw ? `<button class="lrn7" data-act="fcLearnt" data-topic="${esc(k.id)}" aria-pressed="${k.on}" aria-label="${esc(k.name)}: ${k.on ? 'in Today' : 'I’ve learnt this'}">${k.on ? '✓ In Today' : 'I’ve learnt this'}</button>` : '<i></i>'}<div class="fan7" role="button" tabindex="0" aria-label="${esc(k.name)}, ${k.due} due today">${k.show.map((x, j) => `<i class="pk${x.up ? '' : ' down'}${x.due ? ' due' : ''}">${j === k.show.length - 1 && x.up ? `${corners(x.c)}<p>${esc(plain(x.c))}</p>` : ''}</i>`).join('')}</div></div>`).join('');
   const spread = (first) => {
     const box = $('#spreads'); if (!box || !box.clientWidth) return;
     const most = Math.max(...cols.map((k) => k.show.length), 2);
@@ -50,7 +50,7 @@
   let live = null, at = -1;
   const rest = () => { if (!live) return; $$('.pk', live).forEach((c) => { c.style.transform = ''; }); live.classList.remove('hot'); live = null; at = -1; const p = $('#peek'); if (p) p.classList.remove('on'); };
   const riffle = (e) => {
-    const col = e.target.closest('.cl7'); if (!col || e.target.closest('.rl7') || e.pointerType === 'touch') { rest(); return; }
+    const col = e.target.closest('.cl7'); if (!col || e.target.closest('.rl7, .lrn7') || e.pointerType === 'touch') { rest(); return; }
     if (col !== live) { rest(); live = col; col.classList.add('hot'); }
     const fan = $('.fan7', col), r = fan.getBoundingClientRect(), st = +fan.dataset.st, C = $$('.pk', fan), y = e.clientY - r.top;
     if (y > (C.length - 1) * st + C[0].offsetHeight || y < -4) { rest(); return; }
@@ -80,7 +80,7 @@
       const S = withCards(), c = F.readyCounts(''), n = c.new + c.learn + c.review, open = F.peek();
       if (!S.length) return '<div class="bg felt"></div><div class="dside7"><h1>No cards <i>yet</i></h1><p class="soft">Ask Claude to make cards for a topic, or add your own.</p><p class="acts"><a class="go" href="#/cards/manage">Add a card</a></p></div>';
       if (!S.some((s) => s.id === sid)) sid = S[0].id;
-      const s = A.subject(sid), held = A.playCards.holder(), wait = F.all().filter((x) => x.subjectId === sid && held(x)).length; if (!wait) after = false; cols = layOut(s);
+      const s = A.subject(sid), late = A.playCards.waiting(), wait = F.all().filter((x) => x.subjectId === sid && late(x)).length; if (!wait) after = false; cols = layOut(s);
       const parts = [c.new ? `${c.new} new` : '', c.learn ? `${c.learn} learning` : '', c.review ? `${c.review} to review` : ''].filter(Boolean).join(', ');
       return `<div class="bg felt"></div>
         <div class="dside7"><button class="stock" data-act="v4deal" aria-label="Deal today's cards"${n ? '' : ' disabled'}>${'<i class="pk down"></i>'.repeat(n ? 6 : 1)}</button><h1>${n ? `${V.plural(n, 'card')} <i>today</i>` : 'Done for <i>today</i>'}</h1><p class="soft">${n ? `${parts}, ${V.plural(V.cardMins(n), 'minute')}.` : 'Nothing is due.'}</p>

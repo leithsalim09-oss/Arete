@@ -40,7 +40,7 @@
     (A.state.revlog || []).forEach((r) => { if (r.t >= t0 && r.t <= now && r.q !== 'cram' && nidOf[r.c]) hot.add(r.c); });
     const nids = {}; hot.forEach((id) => { nids[nidOf[id]] = (nids[nidOf[id]] || new Set()).add(id); });
     cards.forEach((c) => { if (c.nid && (c.queue === 'learn' || c.queue === 'relearn')) nids[c.nid] = (nids[c.nid] || new Set()).add(c.id); });
-    if (A.playCards) { const held = A.playCards.holder(now); cards.forEach((c) => { if (held(c)) out.add(c.id); }); } // after-the-mock cards wait for the mocks to finish
+    if (A.playCards) { const held = A.playCards.holder(now); cards.forEach((c) => { if (held(c)) out.add(c.id); }); } // topics that are switched off, and after-the-mock cards
     cards.forEach((c) => { const n = c.nid && nids[c.nid]; if (n && (c.queue === 'new' || c.queue === 'review') && !n.has(c.id)) out.add(c.id); });
     return out;
   };
@@ -48,6 +48,9 @@
   // order they were added in (spec order, deck by deck)
   F.newOrder = (cards, now) => {
     const k = new Map(cards.map((c) => [c.id, [F.examDays(c, now), (c.tags || []).indexOf('feb-mock') >= 0 ? 0 : 1, c.pos || 0]]));
+    // topics you switched on yourself come first and take turns, whichever exam they are for
+    const mine = A.playCards ? cards.filter(A.playCards.chosen).sort((a, b) => (a.pos || 0) - (b.pos || 0)) : [], turn = {};
+    mine.forEach((c) => { turn[c.topicId] = (turn[c.topicId] || 0) + 1; k.set(c.id, [-1, turn[c.topicId], c.pos || 0]); });
     return cards.slice().sort((a, b) => { const x = k.get(a.id), y = k.get(b.id); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
   };
 
@@ -537,7 +540,8 @@
       A.ui.review = s; if (s.pend) A.playCards.settle(); // marked, then the app was closed: the answer counts
       if (s.done) return s;
       s.shown = Date.now();
-      if (!s.cur || !F.all().some((c) => c.id === s.cur)) { s.flipped = false; F.advance(); }
+      const held = A.playCards && !s.cram && !s.sprint ? A.playCards.holder() : () => false; // its topic was switched off meanwhile
+      if (!s.cur || !F.all().some((c) => c.id === s.cur && !held(c))) { s.flipped = false; F.advance(); }
       return s;
     } catch (e) { return null; }
   };
