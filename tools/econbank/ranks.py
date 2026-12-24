@@ -191,10 +191,10 @@ RANKS = [
     # ================= Production, costs and revenue: written =================
     ('pc_ctx', 'Craft breweries', 1830, '40-mark context, 2025 P1 Q05-Q08 shape: index 01 (2023 P1 Q1: over half scored 0); 9 twins the MES 9-marker (2025 Q7, fewer Level 3s); 25 weighs cost against price premium'),
     ('pc_ctx', 'The four-day week', 1870, '40-mark context: 01 % change of an index (2022 P1 Q5: almost 40% used the wrong base); 9 "how and to what extent" (2024 Q7: few answered it) needs unit labour cost; 25 on productivity, close to 2025 Q11 (lowest 15 mean)'),
-    ('pc_data', 'A car plant', 1800, '01 an index of output per worker: two divisions and an index (2023 P1 Q1: over half scored 0)'),
+    ('pc_data', 'Fewer farms, more cows', 1800, '01 an index of a share: two divisions and an index (2023 P1 Q1: over half scored 0)'),
     ('pc_data', 'A bakery', 1650, '01 one division; 02 reading marginal products'),
-    ('pc_data', 'Solar panels', 1800, '01 "lower than" with a tempting base (2022 P1 Q5: almost 40% used the wrong base); 02 MES (2025 P1 Q7)'),
-    ('pc_data', 'Coffee shops', 1660, '01 one multiplication; 02 the signalling role of profit'),
+    ('pc_data', 'Four firms and a million cattle', 1800, '01 "lower than" with a tempting base (2022 P1 Q5: almost 40% used the wrong base); 02 MES (2025 P1 Q7)'),
+    ('pc_data', 'The rise and fall of a pub chain', 1660, '01 one multiplication; 02 the signalling role of profit'),
     ('pc_data', 'Recorded music', 1740, '01 a share of a total (2025 report: read what the variable is); 02 creative destruction'),
     ('pc_data', 'The division of labour in a workshop', 1720, '01 two divisions then a % change; 02 both sides'),
     ('pc_nine', 'bus company merger', 1740, 'LRAC movement with economies and diseconomies'),
