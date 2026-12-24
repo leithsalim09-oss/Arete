@@ -411,7 +411,7 @@ def register(B):
     # US Geological Survey, Mineral Commodity Summaries 2026 (price, real, 2025 estimated; world consumption 2024 and 2025) and 2025 (consumption 2023)
     th = lambda v: '%d %03d' % divmod(int(v), 1000) if v >= 1000 else '%d' % v
     li = [F(x, 10) for x in (117, 637, 390, 118, 90)]; dem = [F(x) for x in (170, 220, 263)]
-    f1 = chart('World price of lithium carbonate, yearly average, 2021 to 2025 (US$ thousand per tonne, adjusted for inflation)', list(range(2021, 2026)), [('Price', li)], 'US$ thousand per tonne', ymin=0, fmt_=lambda v: '%.1f' % v if v % 10 else '%d' % v, show=[(0, i) for i in range(5)], half=True, source='Source: US Geological Survey, 2026')
+    f1 = chart('World price of lithium carbonate, yearly average, 2021 to 2025 (US$ thousand per tonne, adjusted for inflation)', list(range(2021, 2026)), [('Price', li)], 'US$ thousand per tonne', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v if v % 10 else '%d' % v, show=[(0, i) for i in range(5)], half=True, source='Source: US Geological Survey, 2026')
     f2 = chart('World consumption of lithium, 2023 to 2025 (thousand tonnes)', [2023, 2024, 2025], [('Consumption', dem)], 'Thousand tonnes', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 1), (0, 2)], fig=2, half=True, source='Source: US Geological Survey, 2025 and 2026')
     c01 = safe(pct(li[1], li[4]), 1)
     T.context(EQ, (1840, '01 a one-step % fall; 03 inelastic demand and supply (2023 P3 B32: only a small minority analysed it); 04 market forces or intervention, 2019 P1 Q4'), 'AQA 2019 P1 Q01–Q04 (shape)', 'The price of lithium', [f1, f2],
