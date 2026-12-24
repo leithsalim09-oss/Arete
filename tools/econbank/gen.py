@@ -44,6 +44,14 @@ def main():
         for text in [it['q']] + [p['q'] for p in it.get('parts', [])]:
             for line in text.split('\n'):
                 assert ' | ' not in line or TROW.match(line.strip()), ('row would not render as a table', line)
+    long = 0
+    for it in B.items:   # every 25-mark scheme names real cases and ends in a judgement (Leith's KA2 and PC essay notes)
+        for p in it.get('parts') or [it]:
+            if it['type'] != 'mcq' and re.search(r'(?i)(^|economics, )(assess|evaluate) the view', p['q'].split('\n')[-1]):
+                text = json.dumps(p['scheme'], ensure_ascii=False)
+                assert 'Examples:' in text and 'verall assessment' in text, ('25-mark scheme without examples or a judgement', p['q'][-90:])
+                long += 1
+    assert long >= 170, long
     keys = collections.Counter((it['topic'], 'ABCD'[it['answer']]) for it in B.items if it['type'] == 'mcq')
     old = old_ids(OUT)
     same = old_by_question(OUT)
