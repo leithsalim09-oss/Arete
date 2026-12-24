@@ -144,55 +144,58 @@ def register(B):
           'The monopoly\'s price starts at 1.25 × 50 = £62.50 and falls by 3% a year. It is below £50 when 0.97 to the power n is less than 0.80. 0.97⁷ = 0.808 and 0.97⁸ = 0.784, so it takes 8 years. Until then consumers pay more, and afterwards less. Dividing 25 by 3 gives 8.3 and suggests 9, because it mixes a rise from one base with a fall from another.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    y = list(range(2016, 2026))
-    f = chart('Pay of the chief executive and dividends per share of one company, 2016 to 2025 (index, 2016 = 100)', y, [('Chief executive\'s pay', [F(x) for x in (100, 112, 131, 149, 158, 187, 204, 226, 241, 263)]), ('Dividend per share', [F(x) for x in (100, 104, 105, 101, 92, 90, 88, 91, 87, 85)])], 'Index (2016 = 100)', ymin=0, fmt_=lambda v: '%d' % v)
+    f = chart('Median pay of the chief executives of the 100 largest companies on the London Stock Exchange (£ million)', ['2020', '2021', '2022', '2023', '2025–26'], [('Pay', [F(x, 100) for x in (246, 341, 410, 419, 506)])], '£ million', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(5)], source='Source: High Pay Centre')
     T.pair(OB, (1720, '01 % change from a table; 02 divorce of ownership from control read from data'), 'AQA 2025 P1 Q12 (data shape)', 'Whose company is it?',
-           [table('Table 1: The same company', ['Measure', '2016', '2025'], [['Sales (£m)', 1240, 2310], ['Profit (£m)', 186, 171], ['Staff at HQ', 310, 890], ['Largest owner', '34% of shares', '3% of shares']])], f,
-           'Using the data in Extract A (Table 1), calculate the percentage change in the company\'s sales between 2016 and 2025. Give your answer to one decimal place.',
-           calc2(chg(1240, 2310), '(2 310 − 1 240) ÷ 1 240 × 100 = %s%%' % fmt(pct(F(1240), F(2310)), 2, True), 'the right method with a slip in rounding, or no % sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the managers may not have been maximising profit.',
-           ['The divorce of ownership from control: shareholders own the firm but managers run it and may have other aims',
-            'Table 1: sales rose by 86% but profit fell from £186 million to £171 million, which suggests an aim of growth and not of profit',
-            'Staff at head office rose from 310 to 890, nearly three times as many: a larger organisation gives managers status',
-            'Figure 1: the chief executive\'s pay rose by 163% while the dividend for each share fell by 15%',
-            'The largest owner held 34% of the shares in 2016 but only 3% in 2025, so nobody has a strong reason to watch the managers',
-            'Good answers note that lower profit may have other causes, such as higher costs, or that growth may raise profit later'])
-    f = chart('Shares of the market for home delivery of meals in one country, 2020 and 2025 (%)', ['A', 'B', 'C', 'D', 'Others'], [('2020', [F(x) for x in (24, 19, 16, 13, 28)]), ('2025', [F(x) for x in (41, 27, 14, 6, 12)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
-    T.pair(OL, (1700, '01 the change in a concentration ratio: calculation never set; 02 evidence of less competition (2022 P1 Q06 turned round)'), 'AQA 2022 P1 Q05–Q06', 'Dinner by bicycle',
-           [table('Table 1: The same market', ['Year', 'Fee to customers', 'Share of price paid by restaurants (%)', 'New firms'], [['2020', '£2.10', 14, 9], ['2025', '£3.90', 26, 1]])], f,
-           'Using the data in Extract A (Figure 1), calculate the change in the three-firm concentration ratio between 2020 and 2025. Give your answer in percentage points.',
-           calc2('+23 percentage points', '2020: 24 + 19 + 16 = 59%; 2025: 41 + 27 + 14 = 82%; 82 − 59 = 23', 'one of the two ratios right, or 23 given as %'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market may have become less competitive.',
-           ['In a competitive market no firm has much power over price, and new firms can enter',
-            'Figure 1: the two largest firms had 43% of the market in 2020 and 68% in 2025; the share of small firms fell from 28% to 12%',
-            'Table 1: nine firms entered in 2020 but only one in 2025, which suggests higher barriers to entry',
-            'The fee to customers rose from £2.10 to £3.90 (86%), and restaurants pay 26% of the price and not 14%',
-            'So the large firms seem able to raise prices on both sides of the market',
-            'Good answers use a concentration ratio and an effect on price, and note that costs may have risen too'])
-    f = chart('Average one-way fare on an air route, 2018 to 2025 (£)', list(range(2018, 2026)), [('Average fare', [F(x) for x in (142, 146, 151, 88, 84, 86, 91, 138)])], '£', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 2), (0, 3), (0, 6)])
-    T.pair(CT, (1740, '01 % change with a sign; 02 contestability inferred from entry and exit, more subtle than a count of firms'), 'AQA 2023 P1 Q13 (data shape)', 'Four years of cheap flights',
-           [table('Table 1: The same route', ['Year', 'Airlines', 'Passengers (000)', 'Free landing slots'], [['2020', 1, 310, 24], ['2024', 2, 495, 20], ['2025', 1, 352, 0]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the average fare between 2020 and 2021. Give your answer to one decimal place.',
-           calc2(chg(151, 88), '(88 − 151) ÷ 151 × 100 = %s%%' % fmt(pct(F(151), F(88)), 2, True), 'the right method with a slip in rounding or no minus sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the route became less contestable in 2025.',
+           [table('Table 1: Who owns the shares of companies listed in the UK', ['Owner', '2022 (%)', '2024 (%)'], [['Overseas', '57.7', '58.8'], ['UK individuals', '10.8', '11.6'], ['UK banks', '3.4', '3.6']], source='Source: Office for National Statistics. The rest belongs mainly to UK funds and insurers')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the median pay of a chief executive between 2020 and 2025–26. Give your answer to one decimal place.',
+           calc2(chg(246, 506), '(5.06 − 2.46) ÷ 2.46 × 100 = %s%%' % fmt(pct(F(246), F(506)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the divorce of ownership from control may benefit the managers of large companies.',
+           ['Divorce of ownership from control: shareholders own a company, but managers run it from day to day and may have other aims (the principal–agent problem)',
+            'Table 1: 58.8% of shares were held overseas in 2024 and 11.6% by individuals in the UK, so ownership is spread among many people, often far away',
+            'Each owner holds a small part, so few find it worth the time to check what managers do, and it is hard for them to act together',
+            'Figure 1: median pay of chief executives more than doubled, from £2.46 million in 2020 to £5.06 million in 2025–26. Pay is a cost to the owners',
+            'So managers may be able to gain at the owners\' expense, through pay or through growth that raises pay',
+            'Good answers note other explanations: 2020 was unusually low because of the pandemic, and most of the pay is bonuses that depend on results, which are meant to bring the aims of managers and owners together'],
+           'Real data, checked 24 Dec 2026: High Pay Centre, yearly reports on FTSE 100 pay; ONS, Ownership of UK quoted shares 2024.')
+    f = chart('Shares of the grocery market in Great Britain (%)', ['Tesco', 'Asda', 'Sainsbury\'s'], [('2010', [F(306, 10), F(169, 10), F(166, 10)]), ('December 2025', [F(287, 10), F(114, 10), F(163, 10)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(3)] + [(1, i) for i in range(3)], source='Source: Kantar and Worldpanel. These were the three largest in both years')
+    T.pair(OL, (1700, '01 the change in a concentration ratio: calculation never set; 02 evidence of more competition (2022 P1 Q06)'), 'AQA 2022 P1 Q05–Q06', 'Two newcomers from Germany',
+           [table('Table 1: Shares of the grocery market in Great Britain (%)', ['Firm', 'November 2015', 'December 2025'], [['Aldi', '5.6', '10.1'], ['Lidl', '4.4', '7.8'], ['Co-op', '6.3', '5.1']], source='Source: Kantar and Worldpanel')], f,
+           'Using the data in Extract A (Figure 1), calculate the change in the three-firm concentration ratio between 2010 and December 2025. Give your answer in percentage points.',
+           calc2('−7.7 percentage points', '2010: 30.6 + 16.9 + 16.6 = 64.1; 2025: 28.7 + 11.4 + 16.3 = 56.4; 56.4 − 64.1 = −7.7', 'one of the two ratios right, or the right method with a slip or no minus sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market may have become more competitive.',
+           ['A concentration ratio is the share of the market held by the largest firms. A lower one means that they face more competition from the rest',
+            'Figure 1: the three largest had 64.1% in 2010 and 56.4% in 2025. Asda lost most, from 16.9% to 11.4%',
+            'Table 1: Aldi and Lidl together grew from 10.0% to 17.9% in ten years',
+            'They compete mainly on price, so the larger firms have had to answer with lower prices or lose customers',
+            'It shows that a newcomer can win a large share although the old firms have well-known names and the best sites',
+            'Good answers note the limits: three firms still have more than half of the market, so it is an oligopoly, and shares alone do not show how firms behave'],
+           'Real data, checked 24 Dec 2026: Kantar and Worldpanel by Numerator (2015 and 2025); yearly shares for 2010 as collected by Economics Help.')
+    f = chart('Number of larger firms that sell electricity in the UK', ['1989', '2004', '2010', '2018', '2022', '2025'], [('Suppliers', [F(x) for x in (16, 21, 13, 38, 32, 36)])], 'Number of suppliers', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(6)], source='Source: Department for Energy Security and Net Zero')
+    T.pair(CT, (1740, '01 % change; 02 contestability inferred from entry and exit, more subtle than a count of firms'), 'AQA 2023 P1 Q13 (data shape)', 'Room for newcomers',
+           [table('Table 1: Shares of UK electricity sales (%)', ['Firms', '2010', '2025'], [['Six largest', '91', '67'], ['Small firms', '2.7', '20.8']], source='Source: Department for Energy Security and Net Zero. Small firms are those outside the nine largest')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the number of suppliers between 2010 and 2018. Give your answer to one decimal place.',
+           calc2(chg(13, 38), '(38 − 13) ÷ 13 × 100 = %s%%' % fmt(pct(F(13), F(38)), 2, True), 'the right method with a slip in rounding, or no % sign; 25 (firms) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the market for electricity became more contestable after 2010.',
            ['A contestable market is one that firms can enter and leave without great loss, so that high prices attract entry',
-            'Figure 1: while a second airline flew the route fares fell from £151 in 2020 to between £84 and £91',
-            'Table 1: in 2025 there was one airline again and the fare rose from £91 to £138',
-            'The number of free landing slots at the airport fell from 20 to 0, so another airline could not enter',
-            'In 2020 there was also one airline, but 24 slots were free, and entry followed the high fares',
-            'Good answers explain that it is the threat of entry that has gone, and not only the rival'])
-    f = chart('Prices, unit cost and number of models in two industries in 2025 (index, 2015 = 100)', ['Prices', 'Unit cost', 'Models'], [('Few firms', [F(x) for x in (91, 74, 160)]), ('Many firms', [F(x) for x in (98, 97, 110)])], 'Index in 2025 (2015 = 100)', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(3)] + [(1, i) for i in range(3)])
-    T.pair(EF, (1910, '01 the change in the ratio of price to cost from two indices, which has to be divided; 02 dynamic against allocative efficiency from mixed evidence'), 'AQA 2023 P1 Q10 (data shape)', 'Few and clever, many and cheap',
-           [table('Table 1: The two industries in 2025', ['Measure', 'Few firms', 'Many firms'], [['Firms', 4, 260], ['Research', '9% of sales', '0.4% of sales'], ['Profit', '21% of sales', '3% of sales']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the ratio of price to unit cost in the industry with few firms between 2015 and 2025. Give your answer to one decimal place.',
-           calc2('+%s%%' % fmt((F(91, 74) - 1) * 100, 1), '91 ÷ 74 = %s, a rise of %s%%' % (fmt(F(91, 74), 4), fmt((F(91, 74) - 1) * 100, 2)), 'the right method with a slip in rounding; 91 − 74 = 17 scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that an industry with few firms may be more dynamically efficient.',
-           ['Dynamic efficiency: costs fall and products improve over time through research and investment',
-            'Table 1: the four large firms spend 9% of sales on research, the 260 small ones only 0.4%',
-            'Figure 1: unit cost fell by 26% in the industry with few firms and by 3% in the other',
-            'The number of models rose by 60% and by 10%, so there was more innovation',
-            'Profits of 21% of sales can pay for research; with 3% there is little to spend',
-            'Good answers note that price fell by only 9% while unit cost fell by 26%, so consumers received only part of the gain: allocative efficiency may have become worse'])
+            'Figure 1: the number of larger suppliers rose from 13 in 2010 to 38 in 2018, so barriers to entry cannot have been high',
+            'A new supplier does not need power stations or wires: it can buy electricity and pay to use the network, so its sunk costs are low',
+            'Table 1: small firms raised their share from 2.7% to 20.8%, and the six largest fell from 91% to 67%, so entrants really won customers',
+            'Some firms also left between 2018 and 2022, when the number fell to 32. Easy exit is part of contestability too',
+            'Good answers explain that the threat of entry matters as well as the number of firms, and note that many small suppliers failed when gas prices jumped in 2021, which may make later entry less likely'],
+           'Real data, checked 24 Dec 2026: DESNZ, Competition in UK electricity markets 2025.')
+    f = chart('Shares of the world market for making computer chips to order, 2025 (%)', ['TSMC', 'Samsung', 'SMIC', 'UMC', 'Others'], [('Share', [F(699, 10), F(72, 10), F(53, 10), F(44, 10), F(132, 10)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(5)], source='Source: TrendForce. TSMC is based in Taiwan')
+    T.pair(EF, (1910, '01 the change in the ratio of price to cost, which has to be built from two profit margins; 02 dynamic against allocative efficiency from mixed evidence'), 'AQA 2023 P1 Q10 (data shape)', 'The firm that makes everyone\'s chips',
+           [table('Table 1: TSMC', ['Measure', '2024', '2025'], [['Revenue', 'NT$2 894bn', 'NT$3 809bn'], ['Research', 'NT$204bn', 'NT$246bn'], ['Gross margin', '56.1%', '59.9%'], ['Newest chips', '69% of sales', '74% of sales']], source='Source: TSMC. Gross margin is revenue less the cost of production, as % of revenue. NT$ = Taiwan dollars')], f,
+           'Using the data in Extract A (Table 1), calculate the percentage change between 2024 and 2025 in the ratio of revenue to the cost of production. Give your answer to one decimal place.',
+           calc2('+%s%%' % fmt(safe((F(439, 401) - 1) * 100, 1), 1), 'cost of production is 43.9%% of revenue in 2024 and 40.1%% in 2025; the ratios are 100 ÷ 43.9 = 2.278 and 100 ÷ 40.1 = 2.494, a rise of %s%%' % fmt((F(439, 401) - 1) * 100, 2), 'both costs right (43.9% and 40.1%), or the right method with one slip; 59.9 − 56.1 = 3.8 scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that a firm with great market power may be dynamically efficient.',
+           ['Dynamic efficiency: products and methods improve over time through research and investment',
+            'Figure 1: TSMC had 69.9% of the market in 2025, almost ten times the share of the next firm, so it has great market power',
+            'Table 1: it spent NT$246 billion on research in 2025, 21% more than a year earlier and about 6% of its revenue',
+            'High profit pays for this: 59.9% of revenue was left after the cost of production. A firm that earns only normal profit could not afford it',
+            'The newest kinds of chip rose from 69% to 74% of sales in a year, so the research led to better products',
+            'Good answers note the other side: revenue rose further above cost, a sign that customers pay far more than the cost of production, so allocative efficiency may be low'],
+           'Real data, checked 24 Dec 2026: TSMC, business report for 2025 (annual general meeting, June 2026); TrendForce, March 2026.')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(MO, (1720, 'long-run tangency diagram: 2023 P1 Q09, where nearly 40% reached Level 3'), 'AQA 2023 P1 Q09 (9-mark shape)', 'Coffee on every corner',
