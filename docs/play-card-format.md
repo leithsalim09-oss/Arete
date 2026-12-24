@@ -149,3 +149,9 @@ New SQL tables go in the CS files with `Object.assign(TABLES, {…})`.
 When a card replaces an old one, put the old front in `replaces`, and its progress carries over. `tier` 3 means after the February mocks.
 
 Tiles are shuffled each time and marked by their text. In a `spot`, a line shows as code if the card says `code: true`, or it is indented, has `::=` or starts with `SELECT `; other lines render maths. `multi` keeps its order with `fixed: true`.
+
+## Big question cards
+
+`play/cards-maths-big.js` holds long exam questions, in two shapes. **Find the slip**: a full solution with one wrong line (`spot`), and the next part asks for the right answer. The lines after the slip must follow from it. **Plan it**: five `pick` parts, one decision each, and no long working.
+
+`steps: true` on the card, with `after: true` on every part but the first, shows one part at a time. The button says "Next part", each `pick` is marked before the next part opens, and earlier parts can't be changed. So a later prompt may give away an earlier answer, but a `why` must not give away a later one.

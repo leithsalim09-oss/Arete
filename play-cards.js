@@ -38,6 +38,15 @@
   PC.setTopic = (topicId, on) => { (A.state.cardTopics = A.state.cardTopics || {})[topicId] = { on: on ? 1 : 0, t: Date.now() }; };
   // topics switched on by hand take turns, so one learnt today is not stuck behind the last one's cards
   PC.chosen = (c) => { const e = (A.state.cardTopics || {})[c.topicId]; return !!(e && e.on); };
+  // big question cards (ma-big-) take a few minutes each, so Today gives one new one a day, before the quick Maths ones.
+  // The rest wait at the back
+  PC.long = (c) => isPlay(c) && /^ma-big-/.test(c.pid || '');
+  PC.spread = (list, now) => {
+    const big = list.filter(PC.long); if (!big.length) return list;
+    const t0 = F.dayStart(now), rest = list.filter((c) => !PC.long(c));
+    if (!(A.state.revlog || []).some((r) => r.t >= t0 && r.q === 'new' && /^play-ma-big-/.test(r.c))) { const i = rest.findIndex((c) => c.subjectId === 'maths'); rest.splice(i < 0 ? rest.length : i, 0, big.shift()); }
+    return rest.concat(big);
+  };
   A.acts.fcLearnt = (el) => {
     const tt = A.topic(el.dataset.topic); if (!tt) return; const on = !PC.topicOn(tt.subject.id, tt.topic.id), name = tt.topic.name;
     PC.setTopic(tt.topic.id, on); A.save(); A.render();

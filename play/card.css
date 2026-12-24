@@ -50,6 +50,7 @@ h1 i,h2 i{font:italic 1.06em/1 Instrument,serif;letter-spacing:-.02em;color:var(
 .dn{position:absolute;top:26px;left:70px;right:70px;text-align:center;font:500 14px 'DM Sans';color:#6b655b}
 .dn b{display:block;font:12px var(--mono);letter-spacing:.04em;color:var(--wine);margin-top:2px;font-weight:400}
 .ctx{font-size:15px;color:var(--ink2);margin-bottom:14px;line-height:1.45}
+.part.locked{color:var(--ink2)}
 .part+.part{margin-top:26px;padding-top:22px;border-top:1px solid #0000001a}
 .q{font:500 clamp(19px,1.6vw,24px)/1.4 'DM Sans';letter-spacing:-.012em;margin-bottom:16px}
 .q small{display:block;font-size:15px;color:var(--ink2);font-weight:400;margin-top:4px}

@@ -49,7 +49,14 @@ function draw(card, lv, o) {
     <div class="heap r" aria-hidden="true">${'<i></i>'.repeat(doneN)}${doneN ? `<small>${o.done} done</small>` : ''}</div>`;
   parts.forEach((p, i) => KINDS[p.kind].draw(p, stage.querySelector(`.ans[data-p="${i}"]`), states[i]));
   const btn = $('#check');
+  const els = [...stage.querySelectorAll('.fr .part')];
   function upd() {
+    // card.steps: one part at a time. "Next part" keeps what you chose, marks it and shows the next part
+    if (card.steps) {
+      const more = els.some(e => e.hidden);
+      btn.textContent = more ? 'Next part' : 'Check'; $('.fr .hint').textContent = more ? 'Enter for the next part' : 'Enter to check';
+      btn.disabled = !parts.every((p, i) => els[i].hidden || KINDS[p.kind].ready(states[i], p)); return;
+    }
     // a part marked `after` stays hidden until everything before it is done, so it can't give the answer away
     stage.querySelectorAll('.fr .part').forEach((el, i) => { if (parts[i].after && el.hidden && parts.slice(0, i).every((p, j) => KINDS[p.kind].ready(states[j], p))) { el.hidden = false; el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); if (states[i].focus) states[i].focus(); } });
     btn.disabled = !parts.every((p, i) => KINDS[p.kind].ready(states[i], p));
@@ -58,7 +65,18 @@ function draw(card, lv, o) {
   const first = parts.some(p => p.after) ? null : states.find(s => s.focus); window.focus();
   if (first && matchMedia('(hover:hover)').matches) setTimeout(() => first.focus({preventScroll: true}), 520);
   let marked = false, moved = false;
-  btn.onclick = () => { if (!btn.disabled && !marked) { marked = true; reveal(); } };
+  function nextPart() {
+    const n = els.findIndex(e => e.hidden); if (!card.steps || n < 0) return false;
+    els.slice(0, n).forEach((e, i) => {
+      if (e.inert) return; e.inert = true; e.classList.add('locked');
+      if (parts[i].kind === 'pick') $('.ans', e).innerHTML = KINDS.pick.mark(parts[i], states[i]).html; // a wrong line stays on show, because the next part is about it
+    });
+    let i = n; do els[i++].hidden = false; while (i < parts.length && !parts[i].prompt); // a box with no words of its own goes with the one above
+    upd(); els[i - 1].scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+    if (states[n].focus && matchMedia('(hover:hover)').matches) states[n].focus({preventScroll: true});
+    return true;
+  }
+  btn.onclick = () => { if (!btn.disabled && !marked && !nextPart()) { marked = true; reveal(); } };
 
   function reveal() {
     const secs = (performance.now() - t0) / 1000, target = parts.reduce((s, p) => s + (KINDS[p.kind].target ? KINDS[p.kind].target(p) : TARGET[p.kind]), 0), back = $('.face.bk');
