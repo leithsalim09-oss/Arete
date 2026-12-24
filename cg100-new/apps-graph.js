@@ -56,21 +56,37 @@
   }
   window.CGcurves = curvesOf;
 
+  const READY = ['Ax+B', 'A(x-B)^2+C', 'Ax^2+Bx+C', 'Ax^3+Bx^2+Cx+D', 'Asin(Bx+C)', 'Acos(Bx+C)', 'Atan(Bx+C)'];
+  const ready = (f) => C.tokenize(f.replace(/([A-D])x\^(\d)/g, '$1x^$2')).flatMap((t, i, a) => (t === '^' ? [{ k: 'pow', r: [[a[i + 1]]] }] : a[i - 1] === '^' ? [] : [t]));
   const TYPES = { 'y=': 'x', 'r=': 'θ', Param: 'T', 'x=': 'Y', 'y>': 'x', 'y<': 'x', 'y≥': 'x', 'y≤': 'x' };
+  // ----- the function list shared by Graph&Table, Recursion and Dyna Graph -----
+  // rows are numbered; -1 is the Type line and 1000 onwards are the buttons under the list
+  const chip = (color, on, dash) => `<i class="chip ${color ? '' : 'none'} ${on ? '' : 'off'} ${dash ? 'dash' : ''}" style="background-color:${on ? color : '#fff'}"></i>`;
+  const typeRow = (t, sel) => `<div class="fnrow type ${sel ? 'sel' : ''}" data-row="-1"><span>Type: ${t}</span><span>Viewing Setup</span><q>›</q></div>`;
+  const goRow = (t, i, sel) => `<div class="gorow ${sel === i ? 'press' : ''}" data-row="${i}"><button tabindex="-1" class="go">${t}</button></div>`;
+  // up and down through the Type line, n rows and b buttons
+  const step = (sel, d, n, b) => {
+    const all = [-1, ...Array.from({ length: n }, (_, i) => i), ...Array.from({ length: b }, (_, i) => 1000 + i)];
+    return all[(Math.max(0, all.indexOf(sel)) + d + all.length) % all.length];
+  };
+  const NAME = { 'y=': ['<i>y</i>', ''], 'r=': ['r', ''], Param: ['Xt', 'Yt'], 'x=': ['X', ''] };
   const gt = (apps['Graph&Table'] = {
     tabs: ['Function', 'Graph', 'Table'], tab: 0, sel: 0, type: 'y=',
-    settings: ['angle', 'grid', 'axes', 'eq', 'deriv', 'union', 'display', 'complex', 'numbers'],
-    cx: true, edit: false, dom: { a: -3, b: 3, s: 1 },
+    settings: ['angle', 'complex', 'display', 'grid', 'axes', 'eq', 'deriv', 'vwin', 'union', 'fraction', 'numbers'],
+    cx: true, hidden: false, edit: false, dom: { a: -3, b: 3, s: 1 },
     lines: Array.from({ length: 20 }, (_, i) => ({ type: 'y=', e: new Entry(), e2: new Entry(), on: true, color: ['Blue', 'Red', 'Green', 'Magenta', 'Black', 'Cyan'][i % 6] })),
     full() {
-      return this.tab === 1 && this.v.mode;
+      return this.tab === 1 && (this.v.mode || this.hidden);
     },
     get rows() {
-      // parametric functions take two lines
-      return this.lines.flatMap((l, i) => (l.type === 'Param' ? [[l, i, 0], [l, i, 1]] : [[l, i, 0]]));
+      // parametric functions take two lines; one empty function waits after the last one used
+      const used = this.lines.reduce((m, l, i) => (l.e.empty && l.e2.empty ? m : i), -1);
+      const two = (l, i) => (l.e.empty && l.e2.empty ? (i === used + 1 ? this.type : l.type) : l.type) === 'Param';
+      return this.lines.slice(0, Math.max(used + 2, (this.edit ? this.edit - 1 : 0) + 1)).flatMap((l, i) => (two(l, i) ? [[l, i, 0], [l, i, 1]] : [[l, i, 0]]));
     },
     cur() {
-      const [l, i, p] = this.rows[this.sel];
+      const rows = this.rows;
+      const [l, i, p] = rows[Math.max(0, Math.min(rows.length - 1, this.sel))];
       return { l, i, e: p ? l.e2 : l.e };
     },
     publish() {
@@ -155,17 +171,17 @@
       return this.v;
     },
     show(i) {
-      this.edit = false;
+      this.edit = this.hidden = false;
       if (i === 1) {
         this.cs = this.make();
         this.v.mode = null;
-        if (!this.cs.length) ((this.tab = 0), U.msg('No function to draw. Type one first.'));
+        if (!this.cs.length) ((this.tab = 0), U.msg('No function is stored', 'ERROR'));
       }
       if (i === 2) this.table();
     },
     table() {
       const cs = this.make().filter((c) => c.table);
-      if (!cs.length) return (this.tab = 0), U.msg('No function for a table. Type one first.');
+      if (!cs.length) return (this.tab = 0), U.msg('No function is stored', 'ERROR');
       if (this.made !== this.key0()) {
         this.made = this.key0();
         this.fill();
@@ -186,12 +202,11 @@
         }
       };
       const old = this.g;
-      this.g = new Grid({ cols: () => cols.length + 1, rows: () => this.xs.length, head: (c) => (c ? cols[c - 1].h : `<i>${first}</i>`), get: (r, c) => (c ? num(cols[c - 1].f, this.xs[r]) : this.xs[r]), sideW: 1, side: () => '', width: cols.length > 2 ? 0 : 0, r: old?.r || 0, c: 0,
+      this.g = new Grid({ cols: () => cols.length + 1, rows: () => this.xs.length, head: (c) => (c ? cols[c - 1].h.replace(/^y/, '<i class="mx">y</i>') : `<i class="mx">${first}</i>`), get: (r, c) => (c ? num(cols[c - 1].f, this.xs[r]) : this.xs[r]), tbl: true, hue: (c) => c && PEN[cs.find((q) => cols[c - 1].h.endsWith(q.i + 1))?.l.color],  r: old?.r || 0, c: 0,
         set: (r, c, v) => {
           if (c) throw new C.CalcError('Only the x column can be changed');
           this.xs[r] = v;
         }, drop: (r) => this.xs.length > 1 && this.xs.splice(r, 1) });
-      this.g.width = Math.max(92, Math.floor(374 / Math.min(4, cols.length + 1)));
     },
     key0() {
       return JSON.stringify(this.dom);
@@ -208,7 +223,8 @@
     entry() {
       if (this.tab === 2) return (this.g.e = this.g.e || new Entry());
       if (this.tab) return null;
-      this.edit = true;
+      if (this.sel < 0 || this.sel > 999) this.sel = this.rows.length - 1;
+      this.edit = this.cur().i + 1;
       this.arm();
       return this.cur().e;
     },
@@ -222,7 +238,47 @@
       return this.tab === 2 ? this.g : null;
     },
     choose(i) {
-      if (this.tab === 0) ((this.sel = i), (this.edit = false));
+      if (this.tab) return;
+      if (this.edit) this.accept();
+      const again = this.sel === i;
+      this.sel = i;
+      if (i < 0 || i > 999 || again) this.press();
+    },
+    // OK on a line of the Function tab
+    press() {
+      if (this.sel === -1) return this.setup();
+      if (this.sel === 1000) return this.go(1);
+      if (this.sel === 1001) return U.tab(2);
+      U.menu('Tools', this.tools().filter(Boolean));
+    },
+    setup() {
+      U.menu('Viewing Setup', [{ t: 'Type', title: 'Type:', sub: () => this.types() }, { t: 'View Window', run: () => this.v.window() }, { t: 'Set Table Domain', run: () => this.domain() }]);
+    },
+    types() {
+      return Object.keys(TYPES).map((t) => ({ t: { 'y=': 'y=', 'r=': 'r=', 'x=': 'X=' }[t] || t, on: this.type === t, run: () => {
+        this.type = t;
+        this.lines.forEach((l) => l.e.empty && l.e2.empty && (l.type = t));
+        this.sel = this.rows.length - (t === 'Param' ? 2 : 1);
+      } }));
+    },
+    domain() {
+      U.ask('Table Domain', [{ t: 'Start', v: this.dom.a }, { t: 'End', v: this.dom.b }, { t: 'Step', v: this.dom.s }], (a, b, s) => {
+        const old = this.dom;
+        this.dom = { a, b, s };
+        try {
+          this.fill();
+        } catch (err) {
+          this.dom = old;
+          throw err;
+        }
+        this.made = this.key0();
+      });
+    },
+    // the View Window menu comes up before a graph is drawn
+    go(i) {
+      if (this.edit) this.accept();
+      if (i !== 1 || this.tab !== 0 || !U.opt.vwin || !this.make().length) return U.tab(i);
+      this.v.window({ t: 'Draw', run: () => U.shield(() => U.tab(1)) });
     },
     accept() {
       const { l, e } = this.cur();
@@ -249,27 +305,34 @@
         return e.key(k), true;
       }
       const n = this.rows.length;
-      if (k === '↑' || k === '↓') return (this.sel = (this.sel + (k === '↑' ? -1 : 1) + n) % n), true;
-      if (k === 'PageUp' || k === 'PageDown') return (this.sel = Math.max(0, Math.min(n - 1, this.sel + (k === 'PageUp' ? -6 : 6)))), true;
+      if (k === '↑' || k === '↓') return (this.sel = step(this.sel, k === '↑' ? -1 : 1, n, 2)), true;
+      if (k === 'PageUp') return (this.sel = -1), true;
+      if (k === 'PageDown') return (this.sel = 1001), true;
+      if (k === 'OK' || k === 'EXE') return this.press(), true;
+      if (k === 'AC') return U.menu('Delete All?', [{ t: 'OK', run: () => this.clear() }, { t: 'Cancel', run() {} }]), true;
       const { l, e } = this.cur();
-      if (k === 'OK') return e.empty ? 0 : (l.on = !l.on), true;
-      if (k === 'EXE') return U.tab(1), true;
+      if (this.sel < 0 || this.sel > 999) {
+        if (['DEL', '←', '→k'].includes(k)) return k === '→k' && this.press(), true;
+      }
       if (k === 'DEL') return l.e.set([]), l.e2.set([]), this.publish(), true;
-      if (k === 'AC') return U.ask('Delete all functions?', [], () => this.clear()), true;
       if (k === '→k' || k === '←') {
         if (e.empty) return true;
-        this.edit = true;
+        this.edit = this.cur().i + 1;
         this.arm();
         e.home(k === '←');
         return true;
       }
       if (['Next', 'Prev', 'Back'].includes(k)) return false;
-      this.edit = true;
+      if (this.sel > 999) return false;
+      if (this.sel < 0) this.sel = this.rows.length - 1;
+      this.edit = this.cur().i + 1;
       this.arm();
       e.set([]);
       return this.key(k);
     },
     graphKey(k) {
+      if (k === 'PageDown' || k === 'PageUp') return (this.hidden = k === 'PageDown'), true;
+      if (this.hidden && ['OK', 'EXE', 'AC', 'Back', 'DEL'].includes(k)) return (this.hidden = false), true;
       if (k === 'Back') return U.tab(0), true;
       return false;
     },
@@ -282,27 +345,27 @@
       if (this.tab === 1) return this.v.html();
       if (this.tab === 2) return this.g ? this.g.html(7) : '';
       const rows = this.rows;
-      this.sel = Math.min(this.sel, rows.length - 1);
-      this.top = Math.min(Math.max(this.top || 0, this.sel - 6), this.sel);
-      return `<div class="hist" style="padding:0">${rows.slice(this.top, this.top + 7).map(([l, i, p], j) => {
-        const r = this.top + j,
-          on = r === this.sel,
-          e = p ? l.e2 : l.e;
-        const blank = l.e.empty && l.e2.empty;
-        const type = blank ? this.type : l.type;
-        const n = type === 'Param' ? (p ? 'yt' : 'xt') + (i + 1) + '=' : type[0] + (i + 1) + (type[1] || '=');
-        return `<div class="line ${on ? 'now' : ''} ${on && !this.edit ? 'sel' : ''}" data-row="${r}" style="padding-left:2px"><svg width="18" height="18" viewBox="0 0 18 18" style="flex:none;opacity:${e.empty ? 0.25 : 1}"><rect x="2" y="2" width="14" height="14" fill="#fff" stroke="#333" stroke-width="1.5"/>${l.on && !e.empty ? `<path d="M4 9l4 4 7-10" fill="none" stroke="${PEN[l.color]}" stroke-width="2.6"/>` : ''}</svg><span class="mono" style="color:${on && !this.edit ? '#fff' : PEN[l.color]};margin:0 2px;zoom:.86">${[...n].map((c) => `<b style="min-width:13px">${esc(c)}</b>`).join('')}</span><span class="mono">${on && this.edit ? e.html() || '<i class="caret"></i>' : draw(e.root)}</span></div>`;
-      }).join('')}</div>`;
+      if (this.sel < 1000) this.sel = Math.min(this.sel, rows.length - 1);
+      const all = [typeRow(this.type === 'y=' ? '<i class="mx">y</i>=' : this.type === 'x=' ? 'X=' : esc(this.type).replace('y', '<i class="mx">y</i>'), this.sel === -1), ...rows.map(([l, i, p], r) => {
+        const on = r === this.sel,
+          e = p ? l.e2 : l.e,
+          blank = l.e.empty && l.e2.empty,
+          type = blank && !this.edit ? this.type : l.type,
+          sign = '<>≤≥'.includes(type[1]) ? type[1] : '=';
+        const now = on && this.edit;
+        return `<div class="fnrow ${on && !this.edit ? 'sel' : ''} ${now ? 'line now' : ''}" data-row="${r}">${chip(blank || p ? '' : PEN[l.color], l.on, '<>'.includes(type[1]))}<span class="nm">${(NAME[type] || NAME['y='])[p]}${i + 1}<s>${e.empty && !now ? ':' : esc(sign)}</s></span><span class="mono">${now ? e.html() || '<i class="caret"></i>' : draw(e.root)}</span></div>`;
+      }), goRow('Draw Graph', 1000, this.sel), goRow('Display Table', 1001, this.sel)];
+      const at = this.sel === -1 ? 0 : this.sel > 999 ? rows.length + this.sel - 999 : this.sel + 1;
+      this.top = Math.max(0, Math.min(this.top || 0, at));
+      if (at > this.top + 6) this.top = at - 6;
+      if (all.length <= 7) this.top = 0;
+      return all.slice(this.top).join('') + (all.length > 7 ? `<div class="bar" style="top:${(100 * this.top) / all.length}%;height:${700 / all.length}%"></div>` : '');
     },
     tools() {
-      if (this.tab === 1) return this.v.tools([{ t: 'Table with x-values', run: () => U.tab(2) }]);
+      if (this.tab === 1) return this.v.tools();
       if (this.tab === 2)
         return [
-          { t: 'Set Table Domain', run: () => U.ask('Table Domain', [{ t: 'Start', v: this.dom.a }, { t: 'End', v: this.dom.b }, { t: 'Step', v: this.dom.s }], (a, b, s) => {
-            this.dom = { a, b, s };
-            this.fill();
-            this.made = this.key0();
-          }) },
+          { t: 'Set Table Domain', run: () => this.domain() },
           { t: 'Graph Points', run: () => this.plot(false) },
           { t: 'Graph Points (Joined)', run: () => this.plot(true) },
           { t: 'Insert Row', run: () => this.xs.splice(this.g.r, 0, C.int(0)) },
@@ -314,13 +377,10 @@
         ];
       const { l } = this.cur();
       return [
-        { t: 'Function Type', sub: () => Object.keys(TYPES).map((t) => ({ t: { 'y=': 'y=f(x)', 'r=': 'r=f(θ)', Param: 'Param', 'x=': 'x=f(y)' }[t] || t + 'f(x)', on: this.type === t, run: () => {
-          this.type = t;
-          if (l.e.empty) l.type = t;
-        } })) },
+        !l.e.empty && { t: 'Select', tog: l.on, run: () => (l.on = !l.on) },
         { t: 'Change Symbol', sub: () => ['y=', 'y>', 'y<', 'y≥', 'y≤'].map((t) => ({ t, on: l.type === t, run: () => TYPES[l.type] === 'x' && (l.type = t) })) },
         { t: 'Line Color', sub: () => colourMenu(() => l.color, (c) => (l.color = c)) },
-        { t: 'View Window', run: () => this.v.window() },
+        { t: 'Built-In Function', sub: () => READY.map((f) => ({ t: 'y=' + f.replace('^2', '²').replace('^3', '³').replaceAll('-', '−'), run: () => ((l.type = 'y='), l.e.set(ready(f)), this.publish()) })) },
         { t: 'Linear Equation', run: () => U.ask('y−y₁=m(x−x₁)', [{ t: 'm', v: 1 }, { t: 'x₁', v: 0 }, { t: 'y₁', v: 0 }], (m, x, y) => {
           l.type = 'y=';
           l.e.set([...C.show(C.recover(m)), '(', 'x', ...(x < 0 ? ['+'] : ['−']), ...C.show(C.recover(Math.abs(x))), ')', ...(y < 0 ? ['−'] : ['+']), ...C.show(C.recover(Math.abs(y)))]);
@@ -340,7 +400,7 @@
         this.shadeWhen(gr, when);
         if (when !== 'over' || !this.plotted || this.cs.length) return;
         if (join) gr.path(pts.map(([x, y]) => [gr.X(x), gr.Y(y)]), PEN.Blue, 1.5);
-        pts.forEach(([x, y]) => gr.dot(x, y, PEN.Red));
+        pts.forEach(([x, y]) => gr.dot(x, y, PEN.Blue));
       };
     },
     shadeWhen(gr, when) {
@@ -353,7 +413,6 @@
   apps['Dyna Graph'] = {
     oneway: true, tabs: ['Function', 'Setup', 'Graph'], tab: 0, cx: true, sel: 0, vals: { A: C.int(1) }, step: 1,
     settings: ['angle', 'grid', 'axes', 'display'],
-    READY: ['Ax+B', 'A(x-B)^2+C', 'Ax^2+Bx+C', 'Ax^3+Bx^2+Cx+D', 'Asin(Bx+C)', 'Acos(Bx+C)', 'Atan(Bx+C)'],
     e: new Entry(),
     entry() {
       return this.tab === 0 ? this.e : null;
@@ -382,19 +441,24 @@
         this.vars().forEach((v) => (this.vals[v] = this.vals[v] || C.int(v === 'A' ? 1 : 0)));
         this.pick = this.vars().includes(this.pick) ? this.pick : this.vars()[0];
         if (!this.pick) throw ((this.tab = 0), new C.CalcError('Use a letter such as A in the formula'));
-        this.f = this.f || new Form('Dyna Setup', () => [
-          { t: 'Dynamic', v: () => mono(this.pick), menu: () => this.vars().map((v) => ({ t: v, on: v === this.pick, run: () => (this.pick = v) })) },
+        this.f = this.f || new Form('', () => [
+          { t: 'Variable', v: () => mono(this.pick), menu: () => this.vars().map((v) => ({ t: v, on: v === this.pick, run: () => (this.pick = v) })) },
           ...this.vars().map((v) => ({ t: ' ' + v, num: { get: () => this.vals[v], set: (n) => (this.vals[v] = n) } })),
           { t: 'Step', num: { get: () => C.recover(this.step), set: (n) => (this.step = n.f) } },
-          { button: 'Draw Graph', run: () => U.tab(2) },
+          { button: 'Execute', run: () => U.tab(2) },
         ]);
       }
     },
     html() {
-      if (this.tab === 0) return `<div class="ttl">${mono('Dynamic Func:y=')}</div><div class="line"><span class="mono">y=${this.e.html() || '<i class="caret"></i>'}</span></div><div style="padding:52px 8px;color:#555">TOOLS has ready-made formulas. Letters A to E become values you can change.</div>`;
-      if (this.tab === 1) return this.f.html();
-      return `${this.v.html()}<div class="line" style="position:absolute;left:0;top:0;background:#fbfcfad8;color:#1b1bd6">${this.vars().map((v) => `<span class="mono sm" style="${v === this.pick ? 'background:#000;color:#fff;' : ''}margin-right:6px;padding:0 3px">${v}=${C.text(C.show(this.vals[v], 'dec'))}</span>`).join('')}</div>`;
+      const f = (hot) => {
+        const h = draw(this.e.root);
+        return hot ? h.replaceAll(`<b>${this.pick}</b>`, `<b style="color:#f00">${this.pick}</b>`) : h;
+      };
+      if (this.tab === 0) return `${typeRow('<i class="mx">y</i>=').replace('data-row="-1"', '').replace(/<span>View.*q>/, '')}<div class="fnrow line now" style="padding-right:4px">${chip(this.e.empty ? '' : PEN.Blue, true)}<span class="nm"><i>y</i>1<s>=</s></span><span class="mono">${this.e.html() || '<i class="caret"></i>'}</span></div><div class="gorow" data-key="Next"><button tabindex="-1" class="go">Confirm</button></div>`;
+      if (this.tab === 1) return `<div class="ttl" style="overflow:hidden"><span class="mono"><b class="x">y</b><b>1</b><b>=</b>${f()}</span></div>${this.f.html(6)}`;
+      return `${this.v.html()}<div style="position:absolute;left:3px;top:0;color:#00f"><span class="mono sm"><b class="x">y</b>1=${f(true)}</span></div><div style="position:absolute;left:3px;bottom:${this.full() ? 0 : 2}px;font:500 17px/22px LCDtext">${this.vars().map((v) => `<div style="${v === this.pick ? 'color:#f00' : ''}">${v}=${C.text(C.show(this.vals[v], 'dec'))}</div>`).join('')}</div>`;
     },
+    full: () => false,
     key(k) {
       if (this.tab === 0) {
         if (k === 'EXE' || k === 'OK' || k === 'Next') return U.tab(1), true;
@@ -417,8 +481,8 @@
     },
     tools() {
       if (this.tab === 2) return this.v.tools([{ t: 'Set Step', run: () => U.ask('Step', [{ t: 'Step', v: this.step }], (s) => (this.step = s)) }]);
-      return [{ t: 'Built-in Function', sub: () => this.READY.map((s) => ({ t: 'y=' + s.replace('^2', '²').replace('^3', '³').replaceAll('-', '−'), run: () => {
-        this.e.set(C.tokenize(s.replace(/([A-D])x\^(\d)/g, '$1x^$2')).flatMap((t, i, a) => (t === '^' ? [{ k: 'pow', r: [[a[i + 1]]] }] : a[i - 1] === '^' ? [] : [t])));
+      return [{ t: 'Built-In Function', sub: () => READY.map((s) => ({ t: 'y=' + s.replace('^2', '²').replace('^3', '³').replaceAll('-', '−'), run: () => {
+        this.e.set(ready(s));
         this.tab = 0;
       } })) }];
     },
@@ -426,12 +490,12 @@
 
   // ---------- Conic Graphs ----------
   const CON = [
-    ['x=A(y−K)²+H', ['A', 'H', 'K'], 'xp'], ['y=A(x−H)²+K', ['A', 'H', 'K'], 'yp'],
-    ['(x−H)²+(y−K)²=R²', ['H', 'K', 'R'], 'circle'], ['x²+y²+Dx+Ey+F=0', ['D', 'E', 'F'], 'circle2'],
-    ['(x−H)²÷A²+(y−K)²÷B²=1', ['A', 'B', 'H', 'K'], 'ell'], ['(x−H)²÷A²−(y−K)²÷B²=1', ['A', 'B', 'H', 'K'], 'hx'], ['(y−K)²÷A²−(x−H)²÷B²=1', ['A', 'B', 'H', 'K'], 'hy'],
+    ['X=A(Y−K)²+H', ['A', 'H', 'K'], 'xp'], ['Y=A(X−H)²+K', ['A', 'H', 'K'], 'yp'],
+    ['(X−H)²+(Y−K)²=R²', ['H', 'K', 'R'], 'circle'], ['X²+Y²+DX+EY+F=0', ['D', 'E', 'F'], 'circle2'],
+    ['(X−H)²/A²+(Y−K)²/B²=1', ['A', 'B', 'H', 'K'], 'ell'], ['(X−H)²/A²−(Y−K)²/B²=1', ['A', 'B', 'H', 'K'], 'hx'], ['(Y−K)²/A²−(X−H)²/B²=1', ['A', 'B', 'H', 'K'], 'hy'],
   ];
   const conic = (apps['Conic Graphs'] = {
-    oneway: true, tabs: ['Select', 'Setup', 'Graph'], tab: 0, sel: 0, settings: ['grid', 'axes', 'display'], c: { A: 1, B: 1, H: 0, K: 0, R: 1, D: 0, E: 0, F: -1 },
+    oneway: true, tabs: ['Equation', 'Setup', 'Graph'], tab: 0, sel: 0, cx: true, settings: ['grid', 'axes', 'display', 'numbers'], c: { A: 1, B: 1, H: 0, K: 0, R: 1, D: 0, E: 0, F: -1 },
     shape() {
       const { A, B, H, K, D, E, F } = this.c;
       let R = this.c.R,
@@ -469,7 +533,7 @@
       return this.tab === 1 ? this.f : null;
     },
     get f() {
-      return (this._f = this._f || new Form('Conic Setup', () => [...CON[this.sel][1].map((n) => ({ t: n, num: { get: () => C.recover(this.c[n]), set: (v) => (this.c[n] = v.f) } })), { button: 'Draw Graph', run: () => U.tab(2) }]));
+      return (this._f = this._f || new Form('', () => [...CON[this.sel][1].map((n) => ({ t: n, num: { get: () => C.recover(this.c[n]), set: (v) => (this.c[n] = v.f) } })), { button: 'Execute', run: () => U.tab(2) }]));
     },
     entry() {
       const r = this.tab === 1 && this.f.rows[this.f.sel];
@@ -496,8 +560,8 @@
       }
     },
     html() {
-      if (this.tab === 0) return window.CGchoices('Select Equation', CON.map((c) => [c[0]]), this.sel, 6);
-      return this.tab === 1 ? this.f.html() : this.v.html();
+      if (this.tab === 0) return window.CGchoices('Conic Graphs', CON.map((c) => [c[0]]), this.sel, 6);
+      return this.tab === 1 ? `<div class="fnrow" style="height:34px">${chip(PEN.Blue, true)}<span style="font:500 19px/24px LCDtext">${esc(CON[this.sel][0])}</span></div>${this.f.html(5)}` : this.v.html();
     },
     key(k) {
       if (this.tab === 0) return window.CGwalk(k, this.sel, CON.length, (v) => (this.sel = v), () => U.tab(1));
@@ -531,7 +595,7 @@
   });
 
   // ---------- Recursion ----------
-  const KINDS = [['aₙ = general term', 0], ['aₙ₊₁ = two-term', 1], ['aₙ₊₂ = three-term', 2]];
+  const KINDS = [['uₙ', 0], ['uₙ₊₁', 1], ['uₙ₊₂', 2]];
   const rec = (apps.Recursion = {
     tabs: ['Sequence', 'Table'], tab: 0, sel: 0, kind: 1, first: 1, start: 1, end: 10, cx: true, edit: false, graph: false,
     settings: ['sigma', 'angle', 'display', 'grid', 'axes', 'numbers'],
@@ -539,7 +603,7 @@
     get rows() {
       const k = this.kind,
         f = this.first;
-      return this.seqs.flatMap((s) => [{ s, h: `${s.n}${['ₙ', 'ₙ₊₁', 'ₙ₊₂'][k]}` }, ...Array.from({ length: k }, (_, j) => ({ s, j, h: `${s.n}${'₀₁₂'[f + j]}` }))]);
+      return this.seqs.flatMap((s) => [{ s, h: `${s.n}<small>${['n', 'n+1', 'n+2'][k]}</small>` }, ...Array.from({ length: k }, (_, j) => ({ s, j, h: `${s.n}<small>${f + j}</small>` }))]);
     },
     ent() {
       return this.edit ? this.ed : null;
@@ -572,12 +636,22 @@
       this.sel = Math.min(this.rows.length - 1, this.sel + 1);
     },
     choose(i) {
+      if (this.edit) this.accept();
+      const again = this.sel === i;
       this.sel = i;
-      this.edit = false;
+      if (i < 0 || i > 999 || again) this.press();
+    },
+    press() {
+      if (this.sel === 1000) return U.tab(1);
+      const [type, first, dom] = this.setup();
+      if (this.sel === -1) return U.menu('Viewing Setup', [type, first, dom]);
+      const r = this.rows[this.sel];
+      if (r.j !== undefined) return this.begin(true);
+      U.menu('Tools', this.tools().filter(Boolean));
     },
     build() {
       const use = this.seqs.filter((s) => s.on && !s.e.empty);
-      if (!use.length) throw new C.CalcError('No sequence. Type one first');
+      if (!use.length) throw new C.CalcError('No sequence is stored');
       const k = this.kind,
         f = k ? this.first : 0;
       if (!(this.end > this.start) || this.end - this.start > 998 || this.start < 0) throw new C.CalcError('Range ERROR');
@@ -605,8 +679,7 @@
         for (let n = k ? f : this.start; n <= this.end; n++) tot[n] = sum = slim(C.add(sum, vals[i][n]));
         this.cols.push({ h: `Σ${s.n}ₙ`, color: PEN[['Magenta', 'Cyan', 'Black'][i]], get: (n) => tot[n] });
       });
-      this.g = new Grid({ cols: () => this.cols.length + 1, rows: () => this.ns.length, head: (c) => (c ? this.cols[c - 1].h : '<i>n</i>'), get: (r, c) => (c ? this.cols[c - 1].get(this.ns[r]) : C.int(this.ns[r])), sideW: 1, side: () => '' });
-      this.g.width = Math.max(92, Math.floor(374 / Math.min(4, this.cols.length + 1)));
+      this.g = new Grid({ cols: () => this.cols.length + 1, rows: () => this.ns.length, head: (c) => (c ? this.cols[c - 1].h : '<i>n</i>'), get: (r, c) => (c ? this.cols[c - 1].get(this.ns[r]) : C.int(this.ns[r])), tbl: true, hue: (c) => c && this.cols[c - 1].color });
       this.web = asts;
     },
     grid() {
@@ -663,10 +736,11 @@
         return this.ed.key(k), true;
       }
       const n = this.rows.length;
-      if (k === '↑' || k === '↓') return (this.sel = (this.sel + (k === '↑' ? -1 : 1) + n) % n), true;
+      if (k === '↑' || k === '↓') return (this.sel = step(this.sel, k === '↑' ? -1 : 1, n, 1)), true;
+      if (k === 'PageUp') return (this.sel = -1), true;
+      if (k === 'OK' || k === 'EXE') return this.press(), true;
       const r = this.rows[this.sel];
-      if (k === 'OK') return (r.s.on = !r.s.on), true;
-      if (k === 'EXE') return U.tab(1), true;
+      if (!r) return k === '→k' ? (this.press(), true) : false;
       if (k === 'DEL') return r.j === undefined ? r.s.e.set([]) : (r.s.a[r.j] = C.int(0)), true;
       if (k === '→k' || k === '←') return this.begin(true), this.ed.home(k === '←'), true;
       if (['Next', 'Prev', 'Back', 'AC', 'PageUp', 'PageDown'].includes(k)) return false;
@@ -675,25 +749,35 @@
     },
     html() {
       if (this.tab === 1) return this.graph ? this.v.html() : this.g.html(7);
-      const top = Math.max(0, this.sel - 6);
-      return `<div class="hist" style="padding:0">${this.rows.slice(top, top + 7).map((r, j) => {
-        const i = top + j,
-          on = i === this.sel;
-        return `<div class="line ${on ? 'now' : ''} ${on && !this.edit ? 'sel' : ''}" data-row="${i}"><svg width="18" height="18" viewBox="0 0 18 18" style="flex:none;${r.j === undefined ? '' : 'visibility:hidden'}"><rect x="2" y="2" width="14" height="14" fill="#fff" stroke="#333" stroke-width="1.5"/>${r.s.on && !r.s.e.empty ? `<path d="M4 9l4 4 7-10" fill="none" stroke="${PEN[r.s.color]}" stroke-width="2.6"/>` : ''}</svg><span style="font:italic bold 19px/24px Georgia,serif;color:${on && !this.edit ? '#fff' : PEN[r.s.color]};margin:0 5px;white-space:nowrap">${r.h}=</span><span class="mono">${on && this.edit ? this.ed.html() || '<i class="caret"></i>' : r.j === undefined ? draw(r.s.e.root) : draw(C.show(r.s.a[r.j]))}</span></div>`;
-      }).join('')}</div>`;
+      const tail = ['n', 'n+1', 'n+2'][this.kind] + (this.kind ? `</small>(u<small>${this.first}</small>)` : '</small>');
+      const all = [typeRow(`u<small>${tail}`, this.sel === -1), ...this.rows.map((r, i) => {
+        const on = i === this.sel,
+          now = on && this.edit,
+          main = r.j === undefined;
+        return `<div class="fnrow ${on && !this.edit ? 'sel' : ''} ${now ? 'line now' : ''}" data-row="${i}">${chip(main && !r.s.e.empty ? PEN[r.s.color] : '', r.s.on)}<span class="nm" style="width:${main ? 78 : 64}px;text-align:right;font-weight:400">${r.h} <s>${main && (now || !r.s.e.empty) ? '=' : ':'}</s></span><span class="mono">${now ? this.ed.html() || '<i class="caret"></i>' : main ? draw(r.s.e.root) : maths(C.show(r.s.a[r.j]))}</span></div>`;
+      }), goRow('Execute', 1000, this.sel)];
+      const at = this.sel === -1 ? 0 : this.sel > 999 ? all.length - 1 : this.sel + 1;
+      this.top = Math.max(0, Math.min(this.top || 0, at));
+      if (at > this.top + 6) this.top = at - 6;
+      return all.slice(this.top).join('') + (all.length > 7 ? `<div class="bar" style="top:${(100 * this.top) / all.length}%;height:${700 / all.length}%"></div>` : '');
+    },
+    setup() {
+      return [
+        { t: 'Type', title: 'Type:', sub: () => KINDS.map(([t, k]) => ({ t, on: k === this.kind, run: () => ((this.kind = k), (this.sel = 0)) })) },
+        this.kind > 0 && { t: 'First Term', title: 'First Term:', sub: () => [0, 1].map((f) => ({ t: 'u' + '₀₁'[f], on: f === this.first, run: () => (this.first = f) })) },
+        { t: 'Set Table Domain', run: () => U.ask('Table Domain', [{ t: 'Start', v: this.start }, { t: 'End', v: this.end }], (a, b) => {
+          [this.start, this.end] = [Math.round(a), Math.round(b)];
+          if (this.tab === 1) this.build();
+        }) },
+      ];
     },
     tools() {
       if (this.tab === 1 && this.graph) return this.v.tools();
-      const dom = { t: 'Set Table Domain', run: () => U.ask('Table Domain', [{ t: 'Start', v: this.start }, { t: 'End', v: this.end }], (a, b) => {
-        [this.start, this.end] = [Math.round(a), Math.round(b)];
-        if (this.tab === 1) this.build();
-      }) };
+      const dom = this.setup()[2];
       if (this.tab === 1)
         return [dom, { t: 'Graph Points', run: () => this.draw('pts') }, { t: 'Graph Points (Joined)', run: () => this.draw('join') }, this.kind === 1 && { t: 'Web Graph', run: () => this.draw('web') }, { t: 'Store List', sub: () => U.names('List').slice(0, 26).map((n) => ({ t: n.replace('List', 'List '), run: () => (C.VARS[n] = this.ns.map((_, r) => this.g.get(r, this.g.c))) })) }];
       return [
-        { t: 'Type', sub: () => KINDS.map(([t, k]) => ({ t, on: k === this.kind, run: () => ((this.kind = k), (this.sel = 0)) })) },
-        this.kind > 0 && { t: 'First Term', sub: () => [0, 1].map((f) => ({ t: 'a' + '₀₁'[f], on: f === this.first, run: () => (this.first = f) })) },
-        dom,
+        this.rows[this.sel]?.j === undefined && this.rows[this.sel] && { t: 'Select', tog: this.rows[this.sel].s.on, run: () => (this.rows[this.sel].s.on = !this.rows[this.sel].s.on) },
         { t: 'n, uₙ, vₙ …', sub: () => ['n', 'uₙ', ...(this.kind === 2 ? ['uₙ₊₁'] : []), 'vₙ', ...(this.kind === 2 ? ['vₙ₊₁'] : []), 'wₙ'].map((t) => ({ t, run: () => this.entry()?.put(t) })) },
         { t: 'Delete All', run: () => this.seqs.forEach((s) => s.e.set([])) },
       ];
@@ -711,9 +795,9 @@
         pts.push([gr.X(x), gr.Y(y)], [gr.X(y), gr.Y(y)]);
         x = y;
       }
-      gr.path(pts, PEN.Red, 1.4);
-      gr.dot(...(rec.steps ? [x, x] : [x, 0]), PEN.Red);
-      gr.text('EXE: next step', 4, 13);
+      gr.path(pts, PEN.Magenta, 1.2);
+      gr.dot(...(rec.steps ? [x, x] : [x, 0]), PEN.Magenta, 'plus');
+      gr.text('Press [OK]', 380, 16, '#000', 'right');
       return;
     }
     for (const c of rec.cols) {

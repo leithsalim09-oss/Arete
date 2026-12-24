@@ -7,8 +7,15 @@
   const SHIFT = { x: '→', frac: 'mixed', '√': 'root', '^': 'logb', 'x²': 'log', exp: 'ln', ',': ':', sin: 'asin', cos: 'acos', tan: 'atan', '(': '=', 7: 'π', 8: '∠', 9: 'i', DEL: 'INS', AC: 'OFF', 4: '[', 5: ']', 1: 'r', 2: 'θ', '+': '°', '−': '−', 0: 'CLIP', '.': 'PASTE', FORMAT: 'FMENU', EXE: '≈', ALPHA: 'LOCK' };
   const ALPHA = { x: 'A', frac: 'B', '√': 'C', '^': 'D', 'x²': 'E', exp: 'F', ',': 'G', sin: 'H', cos: 'I', tan: 'J', '(': 'K', ')': 'L', 7: 'M', 8: 'N', 9: 'O', 4: 'P', 5: 'Q', 6: 'R', '×': 'S', '÷': 'T', 1: 'U', 2: 'V', 3: 'W', '+': 'x', '−': 'Y', 0: 'Z', FORMAT: 'Ans' };
   const HOME = ['Calculate', 'Statistics', 'Distribution', 'Spreadsheet', 'Graph&Table', 'Dyna Graph', 'Conic Graphs', '3D Graph', 'Recursion', 'Equation', 'Num Ineq', 'Python', 'Base-N', 'Financial', 'Geometry', 'Database', 'Prob Sim', 'E-CON5', 'Memory', 'System', 'Exam Mode'];
+  // the UK order of the first twelve is from Casio's own UK picture
+  const LAND = { International: [...HOME], 'United Kingdom': ['Calculate', 'Equation', 'Distribution', 'Statistics', 'Graph&Table', 'Num Ineq', 'Recursion', 'Conic Graphs', '3D Graph', 'Dyna Graph', 'Spreadsheet', 'Database', 'Geometry', 'Python', 'Base-N', 'Financial', 'Prob Sim', 'E-CON5', 'Memory', 'System', 'Exam Mode'] };
   const ui = (window.CGU = {
-    app: null, stack: [], shift: false, alpha: false, lock: false, on: true, home: 0, clip: null, pins: [], recent: [], opt: { grid: 'Line', axes: 'Scale', label: true, deriv: false, coord: true, eq: true, sigma: false, union: true, format: 'Decimal', numbers: true, simul: false },
+    country(c) {
+      this.opt.country = c;
+      HOME.splice(0, HOME.length, ...(LAND[c] || LAND.International));
+      this.home = 0;
+    },
+    app: null, stack: [], shift: false, alpha: false, lock: false, on: true, home: 0, clip: null, pins: [], recent: [], opt: { grid: 'Line', axes: 'Scale', label: true, deriv: false, coord: true, eq: true, sigma: false, union: true, format: 'Decimal', numbers: true, simul: false, vwin: true, country: 'International' },
     open(m) {
       this.stack.push(m);
     },
@@ -41,7 +48,7 @@
       }
     },
   });
-  const tick = (label, options, get, set, live = true) => live && { t: label, right: undefined, sub: () => options.map((o) => ({ t: String(o), on: get() === o, run: () => set(o) })) };
+  const tick = (label, options, get, set, live = true) => live && options.length === 2 && options[0] === 'On' ? { t: label, tog: get() === 'On', run: () => set(get() === 'On' ? 'Off' : 'On') } : live && { t: label, right: String(get()), sub: () => options.map((o) => ({ t: String(o), on: get() === o, run: () => set(o) })) };
 
   // ---------- SETTINGS ----------
   const S = C.S;
@@ -50,15 +57,16 @@
       S.angle = { Degree: 'Deg', Radian: 'Rad', Gradian: 'Gra' }[v];
       keep();
     }),
-    pi: () => tick('π Result', ['On', 'Off'], () => (S.pi ? 'On' : 'Off'), (v) => ((S.pi = v === 'On'), apps.Calculate.wipe(), keep())),
+    pi: () => tick('√π Result', ['On', 'Off'], () => (S.pi ? 'On' : 'Off'), (v) => ((S.pi = v === 'On'), apps.Calculate.wipe(), keep())),
     display: () => ({
-      t: 'Display',
+      t: 'Display', right: S.display,
       sub: () => ['Fix', 'Sci', 'Norm'].map((k) => ({ t: k, sub: () => (k === 'Norm' ? [1, 2] : k === 'Fix' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).map((n) => ({ t: k + n, on: S.display === k + n, run: () => ((S.display = k + n), keep()) })) })),
     }),
     fraction: () => tick('Fraction Result', ['d/c', 'a b/c'], () => (S.fraction === 'mixed' ? 'a b/c' : 'd/c'), (v) => ((S.fraction = v === 'd/c' ? 'improper' : 'mixed'), keep())),
     complex: () => tick('Complex Mode', ['Real', 'a+bi', 'r∠θ'], () => S.complex, (v) => ((S.complex = v), keep())),
     format: () => tick('FORMAT Key', ['Decimal', 'Format Menu'], () => ui.opt.format, (v) => ((ui.opt.format = v), keep())),
     numbers: () => tick('Show Option Numbers', ['On', 'Off'], () => (ui.opt.numbers ? 'On' : 'Off'), (v) => ((ui.opt.numbers = v === 'On'), keep())),
+    vwin: () => onoff('Show V-Win Settings', 'vwin'),
     q: () => tick('Q1Q3 Type', ['Standard', 'OnData'], () => S.q, (v) => ((S.q = v), keep())),
     sigma: () => onoff('Σ Display', 'sigma'),
     deriv: () => onoff('Derivative', 'deriv'),
@@ -82,6 +90,7 @@
   } catch (e) {
     /* start from the factory settings */
   }
+  ui.country(ui.opt.country);
 
   // ---------- CATALOG ----------
   // [name, what it inserts, commas]. Templates have no bracket.
@@ -144,13 +153,17 @@
     }
     html() {
       const m = this.mode;
-      return `<canvas id="cv" style="height:${this.tall || 168}px"></canvas>${m?.num ? `<div class="ptnum"><span>${m.ask}=</span><span class="mono sm">${m.num.html()}</span></div>` : ''}`;
+      return `<canvas id="cv" style="height:${this.height}px"></canvas>${m?.num ? `<div class="ptnum"><span>${m.ask}=</span><span class="mono sm">${m.num.html()}</span></div>` : ''}`;
+    }
+    // 192 dots: the tabs cover the bottom 24 until they are hidden
+    get height() {
+      return this.tall || (ui.app?.full?.() ? 192 : 168);
     }
     paint(cv) {
       const gr = this.gr;
       gr.grid = ui.opt.grid;
       gr.axes = ui.opt.axes;
-      gr.begin(cv, this.tall || 168);
+      gr.begin(cv, this.height);
       const cs = this.curves();
       this.extra?.(gr, 'under');
       for (const c of cs) this.trace1(c);
@@ -164,13 +177,15 @@
         const [a, b] = m.area;
         gr.shade(c.f, m.other ? m.other.f : () => 0, a, b, c.color);
       }
-      if (top && !m.name) gr.text(top, 4, 13, c.color);
-      if (m.name) gr.text(m.name, 4, 13);
+      if (m.lines) m.lines.forEach((t, i) => gr.text(t, i % 2 ? 194 : 3, gr.H - (i < 2 ? 28 : 6), '#000', 'left', true));
+      if (top) gr.text(top, 2, 14, c.color);
+      const H = gr.H;
+      if (m.name && !(m.p && m.name.includes('ER:'))) gr.text(m.name, 380, m.p ? H - 28 : H - 32, '#000', 'right');
+      else if (m.name) gr.text(m.name, 380, H - 28, '#000', 'right');
       if (m.p) {
-        gr.dot(m.p[0], m.p[1], '#e0201b', 'plus');
-        const H = gr.H;
-        gr.text(`x=${dec(m.p[0])}`, 4, H - 5);
-        gr.text(`y=${dec(m.p[1])}`, 190, H - 5);
+        gr.dot(m.p[0], m.p[1], '#ff00ff', 'plus');
+        gr.text(`X=${dec(m.p[0])}`, 3, H - 6, '#000', 'left', true);
+        gr.text(`Y=${dec(m.p[1])}`, 194, H - 6, '#000', 'left', true);
         if (ui.opt.deriv && m.kind === 'trace' && c?.f) {
           let d = NaN;
           try {
@@ -178,10 +193,10 @@
           } catch (e) {
             /* no gradient here */
           }
-          gr.text(`dy/dx=${dec(d)}`, 4, H - 23);
+          gr.text(`dy/dx=${dec(d)}`, 4, H - 27);
         }
       }
-      if (m.line) gr.text(m.line, 4, gr.H - (m.p ? 23 : 5));
+      if (m.line) gr.text(m.line, 3, H - (m.p ? 27 : 6), '#000', 'left', !m.p);
     }
     trace1(c) {
       const gr = this.gr;
@@ -223,11 +238,11 @@
     pick(name, then, cs = this.usable) {
       if (!cs.length) return ui.msg('There is no graph this works on.');
       if (cs.length === 1) return then(cs[0]);
-      this.mode = { kind: 'pick', cs, at: 0, name: `${name}: choose with ▲▼, OK`, then };
+      this.mode = { kind: 'pick', cs, at: 0, name: name.toUpperCase(), then };
     }
     spots(name, c, xs, f = c.f) {
       if (!xs.length) return (this.mode = null), ui.msg('Not Found');
-      this.mode = { kind: 'spots', cs: [c], at: 0, name, xs, n: 0, f };
+      this.mode = { kind: 'spots', cs: [c], at: 0, name: { 'Maximum Value': 'MAX', 'Minimum Value': 'MIN', Intersection: 'INTERSECT', 'y-Intercept': 'Y-ICEPT' }[name] || name.toUpperCase(), xs, n: 0, f };
       this.mode.p = [xs[0], C.tidyFloat(f(xs[0]), 1e-10)];
     }
     range(c) {
@@ -268,7 +283,7 @@
           const f = d ? (x) => c.f(x) - d.f(x) : c.f;
           const xs = kind === 'free' ? null : kind === 'Root' ? C.roots(c.f, ...this.range(c)) : kind === 'Intersection' ? this.crossings(c, d) : [...new Set([...C.roots(c.f, ...this.range(c)), ...this.usable.filter((o) => o !== c).flatMap((o) => this.crossings(c, o))])].sort((a, b) => a - b);
           if (xs && xs.length < 2) return (this.mode = null), ui.msg('Not Found');
-          this.mode = { kind: 'area', cs: [c], at: 0, other: d, g: f, xs, n: 0, name: '∫dx  Lower: move, then OK' };
+          this.mode = { kind: 'area', cs: [c], at: 0, other: d, g: f, xs, n: 0, name: 'LOWER', hint: 'Move, then [OK]' };
           const w = this.gr.w;
           this.mode.p = at(c, xs ? xs[0] : (w.xmin + w.xmax) / 2);
         };
@@ -290,7 +305,7 @@
       const gr = this.gr,
         w = gr.w;
       const line = (inv) => () => this.pick('Tangent', (c) => {
-        this.startTrace('touch', { cs: [c], inv, name: (inv ? 'Normal' : 'Tangent') + ': move, then OK' });
+        this.startTrace('touch', { cs: [c], inv, name: inv ? 'NORMAL' : 'TANGENT', hint: 'Move, then [OK]' });
       });
       return [
         this.usable.length && { t: 'Trace', run: () => this.startTrace() },
@@ -300,7 +315,7 @@
           { t: 'Zoom Auto', run: () => this.auto() },
           { t: 'Zoom In', run: () => gr.zoom(0.5) }, { t: 'Zoom Out', run: () => gr.zoom(2) },
           { t: 'Zoom Square', run: () => {
-            const hx = (w.xmax - w.xmin) / 2, hy = (hx * (this.tall || 168)) / 384, m = (w.ymin + w.ymax) / 2;
+            const hx = (w.xmax - w.xmin) / 2, hy = (hx * this.height) / 384, m = (w.ymin + w.ymax) / 2;
             gr.saved = { ...w };
             Object.assign(w, { ymin: m - hy, ymax: m + hy });
           } },
@@ -317,7 +332,7 @@
         ...extra,
       ];
     }
-    window() {
+    window(first) {
       const w = this.gr.w;
       const presets = {
         Initialize: { xmin: -6.3, xmax: 6.3, xs: 1, ymin: -3.1, ymax: 3.1, ys: 1 },
@@ -327,14 +342,26 @@
         },
         Standard: { xmin: -10, xmax: 10, xs: 1, ymin: -10, ymax: 10, ys: 1 },
       };
-      ui.menu('View Window', [
-        { t: 'Set Values', run: () => ui.ask('View Window', [['x min', 'xmin'], ['x max', 'xmax'], ['x scale', 'xs'], ['y min', 'ymin'], ['y max', 'ymax'], ['y scale', 'ys']].map(([t, k]) => ({ t, v: w[k] })), (...v) => {
-          if (v[0] >= v[1] || v[3] >= v[4]) throw new C.CalcError('Range ERROR');
-          Object.assign(w, { xmin: v[0], xmax: v[1], xs: Math.abs(v[2]), ymin: v[3], ymax: v[4], ys: Math.abs(v[5]) });
-        }) },
-        this.param && { t: 'T/θ Range', run: () => ui.ask('T/θ Range', [{ t: 'min', v: w.t0 }, { t: 'max', v: w.t1 }, { t: 'pitch', v: w.dt }], (a, b, d) => Object.assign(w, { t0: a, t1: b, dt: Math.abs(d) || 0.1 })) },
-        ...Object.entries(presets).map(([t, p]) => ({ t, run: () => Object.assign(w, typeof p === 'function' ? p() : p) })),
-      ]);
+      // first: a button at the top of the list, such as Draw
+      const list = (sel) => {
+        const go = (k, t) => ({ t, val: `<u>${esc(dec(Number(w[k].toPrecision(9))))}</u>`, run: () => {
+          const at = ui.last;
+          ui.ask(t + ':', [{ t }], (v) => {
+            const n = { ...w, [k]: v };
+            if (n.xmin >= n.xmax || n.ymin >= n.ymax || n.t0 >= n.t1 || !(n.xs >= 0 && n.ys >= 0 && n.dt > 0)) throw new C.CalcError('Range ERROR');
+            Object.assign(w, n);
+            list(at);
+          });
+          ui.stack.at(-1).one = true;
+        } });
+        ui.menu('View Window', [
+          first && { t: '', h: `<span class="go">${first.t}</span>`, cls: 'btn', run: first.run },
+          { t: 'Pre-set Windows', sub: () => Object.entries(presets).map(([t, p]) => ({ t, run: () => (Object.assign(w, typeof p === 'function' ? p() : p), first && list(0)) })) },
+          go('xmin', 'x Minimum'), go('xmax', 'x Maximum'), go('xs', 'x Scale'), go('ymin', 'y Minimum'), go('ymax', 'y Maximum'), go('ys', 'y Scale'),
+          ...(this.param ? [go('t0', 'T/θ Minimum'), go('t1', 'T/θ Maximum'), go('dt', 'T/θ Pitch')] : []),
+        ], { sel: sel || 0, next: first?.run });
+      };
+      list(0);
     }
     auto() {
       const w = this.gr.w;
@@ -420,7 +447,7 @@
         if (m.kind === 'area') {
           if (m.lower === undefined) {
             m.lower = m.p[0];
-            m.name = '∫dx  Upper: move, then OK';
+            m.name = 'UPPER';
             if (m.xs) this.key('→k');
           } else if (!m.done) {
             const [a, b] = [m.lower, m.p[0]];
@@ -429,8 +456,10 @@
             // breaking at every sign change gives the true shaded area as well
             const cuts = [m.area[0], ...C.roots(m.g, ...m.area), m.area[1]];
             const A = cuts.slice(1).reduce((s, c, i) => s + Math.abs(C.integrate(m.g, cuts[i], c)), 0);
-            m.name = `LOWER=${dec(a)}  UPPER=${dec(b)}`;
-            m.line = `∫dx=${dec(v)}  AREA=${dec(C.tidyFloat(A))}`;
+            const five = (x) => dec(Number(x.toPrecision(5)));
+            m.name = '';
+            m.lines = [`LOWER=${five(a)}`, `UPPER=${five(b)}`, `∫dx=${five(v)}`, `▱=${five(C.tidyFloat(A))}`];
+            m.hint = 'Press [↩] to finish';
             m.done = true;
             m.p = null;
           }
@@ -442,28 +471,29 @@
   }
 
   // ---------- HOME ----------
+  // drawn after the pictures in Casio's manual: n navy, b blue, o orange (f = filled)
   const ic = {
-    Calculate: '<path d="M9 4l7 7m0-7l-7 7M9 21h7m-3.5-3.5v7M25 7h8" /><path d="M25 19h8M25 23h8" class="o"/>',
-    Statistics: '<circle cx="13" cy="13" r="9" class="f"/><path d="M13 4v9l-7 6"/><path class="s" d="M22 24v-6h3v6zM27 24V13h3v11zM32 24V8h3v16z"/>',
-    Distribution: '<path class="of" d="M5 23q7-1 10-10v10z"/><path d="M4 23c12 0 10-19 17-19s5 19 17 19M21 4v20M3 24h36"/>',
-    Spreadsheet: '<path class="f" d="M5 4h32v21H5z"/><path d="M5 9h32M5 14h32M5 19h32M13 4v21M25 4v21"/><path class="s" d="M13 9h12v5H13z"/>',
-    'Graph&Table': '<path d="M3 18h20M10 3v21"/><path class="o" d="M4 6q7 28 14-1"/><path class="w" d="M23 10h16v15H23z"/><path d="M23 15h16M23 20h16M30 10v15"/>',
-    'Dyna Graph': '<path d="M3 20h36M21 3v22M7 5q14 34 28 0"/><path class="o" d="M13 4q8 34 16 0"/>',
-    'Conic Graphs': '<path class="f" d="M7 21L21 3l14 18q-14 7-28 0z"/><ellipse class="o" cx="21" cy="14" rx="10" ry="3.5" transform="rotate(-18 21 14)"/>',
-    '3D Graph': '<circle class="f" cx="21" cy="13" r="10"/><ellipse class="o" cx="21" cy="14" rx="17" ry="4.5"/>',
-    Recursion: '<text x="21" y="12">aₙ₊₁=</text><text x="21" y="25" class="ot">Aaₙ+B</text>',
-    Equation: '<text x="21" y="12">aX²+bX</text><text x="21" y="25">+c=0</text>',
-    'Num Ineq': '<text x="21" y="18"><tspan class="ot">a</tspan>&lt;X&lt;<tspan class="ot">b</tspan></text>',
-    Python: '<path class="s" d="M14 3q7-2 13 0v7q0 3-3 3h-8q-4 0-4 4H9q-4-4 0-10h12V6h-7z"/><path class="os" d="M28 25q-7 2-13 0v-7q0-3 3-3h8q4 0 4-4h3q4 4 0 10H21v1h7z"/>',
-    'Base-N': '<text x="21" y="12">DEC HEX</text><text x="21" y="25" class="ot">BIN OCT</text>',
-    Financial: '<path class="f" d="M5 7h26v14H5z"/><text x="18" y="18">£</text><path class="o" d="M10 24h26V11"/>',
-    Geometry: '<path class="f" d="M6 23L18 4l16 19z"/><circle class="o" cx="20" cy="17" r="6"/>',
-    Database: '<path class="f" d="M8 7v13q13 8 26 0V7"/><ellipse class="w" cx="21" cy="7" rx="13" ry="4"/><path d="M8 13q13 8 26 0"/>',
-    'Prob Sim': '<rect class="f" x="7" y="5" width="18" height="18" rx="3"/><path class="s" d="M11 9h2v2h-2zM19 9h2v2h-2zM15 13h2v2h-2zM11 17h2v2h-2zM19 17h2v2h-2z"/><circle class="o" cx="31" cy="18" r="6"/>',
-    'E-CON5': '<path d="M3 14h7l3-9 6 18 5-14 3 5h12"/>',
-    Memory: '<rect class="f" x="9" y="4" width="24" height="20" rx="2"/><path d="M14 4v8h14V4M14 24v-7h14v7"/>',
-    System: '<circle cx="21" cy="14" r="4"/><path d="M21 3v5M21 20v5M10 14h5M27 14h5M13 6l4 4M25 18l4 4M29 6l-4 4M17 18l-4 4"/>',
-    'Exam Mode': '<path class="f" d="M10 3h22v22H10z"/><path class="o" d="M15 13l4 5 8-10"/>',
+    Calculate: '<path class="b" d="M13 4l8 8m0-8l-8 8" stroke-width="3"/><path class="k" d="M31 8h12" stroke-width="2.400"/><path class="k" d="M37 3.500v.1M37 12.500v.1" stroke-width="3.400"/><path class="k" d="M10.500 21.500h13M17 15v13" stroke-width="3.200"/><path class="y" d="M31 21.500h12" stroke-width="3.200"/>',
+    Statistics: '<path class="bf" d="M17 12V1.500A10.500 10.500 0 0 0 10 20z"/><circle cx="17" cy="12" r="11"/><path d="M17 1v11h11M17 12l-7.500 8"/><path d="M24 30V17h27v13z" fill="var(--g)" stroke="none"/><path class="nf" d="M25 29v-9h6v9zM33 29V15h6v14zM41 29V9h6v20z"/><path d="M23 29.500h27" stroke-width="2"/>',
+    Distribution: '<path class="of" d="M9 27q7-4 10-15v15z"/><path d="M4 25C17 22 15 4 24 4s7 18 20 21M24 1v27"/><path d="M0 28.500h48" stroke-width="2"/>',
+    Spreadsheet: '<path class="bf" d="M13 10h9v6h-9z"/><path class="of" d="M33 16h9v6h-9z"/><path d="M5 3h38v26H5zM5 9.500h38M11 16h32M11 22.500h32M11.500 3v26M22 9.500V29M32.500 9.500V29" stroke-width="2"/>',
+    'Graph&Table': '<path class="b" d="M5 19Q9 2 14 3t9 16M27 10V1" stroke-width="3"/><path d="M0 17L32 4" stroke-width="1.800"/><path d="M24 13h24v16H24z" class="nf"/><path d="M27 18.500h8.500v8H27zM37.500 18.500H46v8h-8.500z" fill="var(--g)" stroke="none"/><path d="M29 21h4.500M29 24.300h4.500M39.500 21H44M39.500 24.300H44" stroke-width="1.600"/>',
+    'Dyna Graph': '<path d="M4 5q19 41 40 0M24 1v28M0 25.500h48"/><path class="o" d="M15 4q8 43 18 0" stroke-width="3.200"/>',
+    'Conic Graphs': '<path d="M24 1L6.500 24M24 1l17 23M24 28.500c-10 0-17-3-17.500-6 1-2.500 6-4.500 12-5M41 24c-1 2.500-8 4.500-17 4.500"/><path class="bf" d="M31 10q-6 1-12 9l13 9z"/><path d="M31 10v18M31.500 10q-6 1-12.500 8.500L32 28"/>',
+    '3D Graph': '<path d="M10 11H8L2 26h40l5-15h-9"/><path d="M10 17a14 14 0 0 1 28 0z" fill="var(--g)" stroke="none"/><path d="M10 17a14 14.500 0 0 1 28 0"/><ellipse class="of" cx="24" cy="17.500" rx="14" ry="4.500"/><ellipse cx="24" cy="17.500" rx="14" ry="4.500"/><path d="M14 26.500q10 7 20 0"/>',
+    Recursion: '<text x="24" y="12">u<tspan font-size="11">n</tspan> =</text><text x="24" y="28"><tspan class="ot">A</tspan><tspan font-size="11">n</tspan>+<tspan class="ot">B</tspan></text>',
+    Equation: '<text x="24" y="14" font-size="15"><tspan class="bt">a</tspan>X<tspan font-size="8" dy="-6">2</tspan><tspan dy="6">+</tspan><tspan class="bt">b</tspan>X</text><text x="24" y="28" font-size="15">+<tspan class="bt">c</tspan>=0</text>',
+    'Num Ineq': '<text x="26" y="21" font-size="16"><tspan class="ot">a</tspan>&lt;X&lt;<tspan class="ot">b</tspan></text>',
+    Python: '<path class="nf" d="M18 1h11q5 0 5 5v7q0 3-4 3H19q-5 0-5 5v1h-2q-3-6 0-12h12V8.500H17V4q0-3 1-3z"/><path class="nf" d="M30 30H20q-5 0-5-4v-6q0-3 4-3h11q5 0 5-5v-2h2q4 6 0 12.500H25V24h7v3q0 3-2 3z"/><path d="M20 4.500v.1M29 26.500v.1" stroke="var(--g)" stroke-width="2.600"/>',
+    'Base-N': '<path d="M12 27h9v-5h11v-5h12v-5"/><text x="5" y="29" font-size="12">2</text><text x="16" y="24" font-size="12" class="ot">8</text><text x="28" y="19" font-size="12" class="bt">10</text><text x="41" y="13" font-size="12">16</text>',
+    Financial: '<path d="M3 8h33v18H3z"/><text x="19.500" y="22" font-size="14" class="bt">£</text><path class="o" d="M12 30h30V13" stroke-width="2.600"/>',
+    Geometry: '<path d="M4 26C2 12 14 3 25 3s22 9 20 23z"/><path class="b" d="M7 24L30 7l13 15" stroke-width="2.400"/>',
+    Database: '<path class="bf" d="M4 2h5v5H4zM39 2h5v5h-5zM25 9h5v5h-5zM32 9h5v5h-5zM39 9h5v5h-5zM32 16h5v5h-5zM39 16h5v5h-5zM39 23h5v5h-5z"/><path class="nf" d="M4 9h5v5H4zM4 16h5v5H4zM4 23h5v5H4zM11 16h5v5h-5zM11 23h5v5h-5zM18 16h5v5h-5zM18 23h5v5h-5zM25 16h5v5h-5zM25 23h5v5h-5zM32 23h5v5h-5z"/><text x="17" y="13" font-size="14">H</text>',
+    'Prob Sim': '<path d="M4 13l12-5 9 5v13l-10 4-11-5zM4 13l11 5 10-5M15 18v12"/><path class="bf" d="M9 21h2.500v2.500H9zM19 21h2.500v2.500H19zM14 11.500h3v2h-3z"/><circle class="o" cx="36" cy="14" r="9" stroke-width="2.400"/><path d="M31 19l10-10"/>',
+    'E-CON5': '<path d="M1 16h9l4-11 7 21 6-17 4 9h16" stroke-width="2.200"/>',
+    Memory: '<path class="nf" d="M3 6h16l4 4h20v18H3z"/><path d="M8 15h30M8 20h30" stroke="var(--g)"/>',
+    System: '<circle cx="24" cy="15" r="9" stroke-width="4"/><path d="M24 1v5M24 24v5M10 15h5M33 15h5M14 5l4 4M30 21l4 4M34 5l-4 4M18 21l-4 4" stroke-width="3.500"/>',
+    'Exam Mode': '<path d="M9 2h26v27H9z"/><path d="M14 9h16M14 15h9" /><path class="o" d="M21 20l5 6L41 9" stroke-width="3.200"/>',
   };
   const homeScreen = () => {
     const top = Math.max(0, Math.min(Math.floor(HOME.length / 4) - 2, Math.floor(ui.home / 4) - 1));
@@ -471,28 +501,34 @@
     return `<div class="homes">${HOME.slice(ui.homeTop * 4, ui.homeTop * 4 + 12)
       .map((n, j) => {
         const i = ui.homeTop * 4 + j;
-        return `<div class="app ${i === ui.home ? 'sel' : ''} ${apps[n] ? '' : 'none'}" data-app="${i}"><div class="ico"><svg viewBox="0 0 42 28">${ic[n]}</svg><em>${'123456789ABCDEFGHIJKLMNOP'[i]}</em></div><span>${esc(n)}</span></div>`;
+        return `<div class="app ${i === ui.home ? 'sel' : ''} ${apps[n] ? '' : 'none'}" data-app="${i}"><div class="ico"><svg viewBox="0 0 50 31">${ic[n]}</svg><em>${'123456789ABCDEFGHIJKLMNOP'[i]}</em></div><span>${esc(n)}</span></div>`;
       })
       .join('')}<div class="bar" style="top:${(ui.homeTop / 6) * 100}%;height:50%"></div></div>`;
   };
 
   // ---------- the whole screen ----------
   const battery = '<svg class="bat" viewBox="0 0 12 18"><path d="M4 1h4v2h3v14H1V3h3z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M3 5h6v10H3z" fill="#fff"/></svg>';
+  const chevrons = '<svg class="up" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.500" fill="#f6f7f4"/><path d="M4 8l4-4 4 4M4 12l4-4 4 4" fill="none" stroke="#000" stroke-width="1.700"/></svg>';
   function status(a) {
-    if (!ui.app) return `${battery}<strong>HOME</strong>`;
-    if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span><svg class="up" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.500" fill="#f6f7f4"/><path d="M4 8l4-4 4 4M4 12l4-4 4 4" fill="none" stroke="#000" stroke-width="1.700"/></svg>`;
+    if (!ui.app) return `${battery}${ui.opt.country && ui.opt.country !== 'International' ? `<span class="land">${{ 'United Kingdom': 'UK', 'United States': 'US' }[ui.opt.country]}</span>` : ''}<strong>HOME</strong>`;
+    const mode = a.full?.() && a.view?.().mode;
+    if (mode) return `${battery}<span class="hint">${mode.kind === 'pick' ? '[▲][▼]: Choose graph, [OK]' : mode.hint || '[OK]: Show coordinates'}</span>`;
+    if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span>${a.noup ? '' : chevrons}`;
     const key = ui.shift ? '<span class="sh">S</span>' : ui.alpha || ui.lock ? `<span class="al">A${ui.lock ? '🔒︎' : ''}</span>` : '';
-    return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}`;
+    return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}${a.sheet ? '<span style="margin-left:-5px">SHEET</span>' : ''}${a.hidden && a.tab === 1 ? chevrons : ''}`;
   }
   function tabs(a) {
     const t = a.tabs,
       i = a.tab;
     if (!t || a.full?.()) return '';
-    const ring = !a.oneway;
-    const lead = ring || i > 0,
-      next = ring ? (i + 1) % t.length : i + 1;
+    const ring = !a.oneway,
+      last = i > 0 && i === t.length - 1; // the last tab shows the one before it
     const name = (n) => (typeof t[n] === 'function' ? t[n]() : t[n]);
-    return `<div class="tabs ${ring ? 'ring' : 'way'}"><i data-key="Prev">${lead ? '<svg viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4"/></svg>' : ''}</i><div class="t on ${lead && !ring ? 'cut' : ''}">${name(i)}</div>${t[next] !== undefined ? `<div class="t ${!ring && t[next + 1] === undefined ? 'end' : ''}" data-key="Next">${name(next)}${!ring && t[next + 1] !== undefined ? '<svg class="more" viewBox="0 0 8 24"><path d="M1 0l5 12-5 12"/></svg>' : ''}</div><i data-key="Next"><svg viewBox="0 0 16 16"><path d="M14 3v10M2 8h9M7 4l4 4-4 4"/></svg></i>` : '<div class="t"></div><i></i>'}</div>`;
+    const more = '<svg class="more" viewBox="0 0 8 24"><path d="M1 0l5 12-5 12"/></svg>';
+    const back = `<i data-key="Prev">${ring || i > 0 ? '<svg viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4"/></svg>' : ''}${last && !ring ? more : ''}</i>`;
+    const on = '<svg viewBox="0 0 16 16"><path d="M14 3v10M2 8h9M7 4l4 4-4 4"/></svg>';
+    if (last) return `<div class="tabs last ${ring ? 'ring' : 'way'}">${back}<div class="t" data-key="Prev">${name(i - 1)}</div><div class="t on">${name(i)}</div><i data-key="Next">${ring ? on : ''}</i></div>`;
+    return `<div class="tabs ${ring ? 'ring' : 'way'}">${back}<div class="t on ${i > 0 && !ring ? 'cut' : ''}">${name(i)}</div><div class="t ${!ring && t[i + 2] === undefined ? 'end' : ''}" data-key="Next">${name(i + 1)}${!ring && t[i + 2] !== undefined ? more : ''}</div><i data-key="Next">${on}</i></div>`;
   }
   const lcd = $('lcd');
   function render() {
@@ -543,7 +579,7 @@
   function choose(m, i) {
     const it = m.items[i];
     if (!it) return;
-    m.sel = i;
+    m.sel = ui.last = i;
     if (it.sub) {
       const items = (typeof it.sub === 'function' ? it.sub() : it.sub).filter(Boolean);
       return items.length ? ui.menu(it.title || (items.some((x) => 'on' in x) ? it.t + ':' : it.t), items) : ui.msg('No Data');
@@ -597,6 +633,7 @@
       if (k === 'AC') return ui.close(true);
       if (top.note) return ['OK', 'EXE'].includes(k) ? ui.close() : 0;
       if (top instanceof Menu) {
+        if (k === 'Next' && top.next) return ui.close(true), top.next();
         if (k === '↑' || k === '↓') return top.move(k === '↑' ? -1 : 1);
         if (k === 'PageUp' || k === 'PageDown') return top.move(k === 'PageUp' ? -5 : 5);
         if (k === '←') return ui.stack.length > 1 && ui.close();
@@ -609,6 +646,7 @@
         const last = top.fields.length;
         if (k === 'OK' || k === 'EXE') {
           top.commit();
+          if (top.one) return ui.close(), top.finish();
           if (top.sel < last) top.sel++;
           else {
             ui.close();
@@ -616,6 +654,7 @@
           }
           return;
         }
+        if (top.one && (k === '↑' || k === '↓')) return f.e.key(k);
         if (k === '↑' || k === '↓') {
           if (f && !f.e.empty && f.e.key(k)) return;
           top.commit();
@@ -702,7 +741,7 @@
   });
   window.addEventListener('pointermove', (ev) => {
     if (!drag) return;
-    const [x, y, box] = drag;
+    const [x, y, box] = drag; // a finger or mouse moves the window
     if (Math.hypot(ev.clientX - x, ev.clientY - y) < 2) return;
     ui.app.view().gr.pan(-(ev.clientX - x) / box.width, (ev.clientY - y) / box.height);
     drag = [ev.clientX, ev.clientY, box];

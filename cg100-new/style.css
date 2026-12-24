@@ -2,12 +2,8 @@
 /* the real screen has a plain 0, not a slashed one */
 @font-face { font-family: CGmono; src: url(fonts/share-tech-latin-400-normal.woff2); unicode-range: U+30; }
 @font-face { font-family: CGtext; src: url(fonts/share-tech-latin-400-normal.woff2); }
-@font-face { font-family: LCDmono; src: url(fonts/b612-mono-latin-400-normal.woff2); size-adjust: 91%; }
-@font-face { font-family: LCDtext; font-weight: 400; src: url(fonts/b612-latin-400-normal.woff2); size-adjust: 90%; }
-@font-face { font-family: LCDtext; font-weight: 700; src: url(fonts/b612-latin-700-normal.woff2); size-adjust: 90%; }
-/* round brackets, as on the real screen */
-@font-face { font-family: LCDmono; src: url(fonts/share-tech-mono-latin-400-normal.woff2); unicode-range: U+28-29; }
-@font-face { font-family: LCDtext; src: url(fonts/share-tech-latin-400-normal.woff2); unicode-range: U+28-29; }
+@font-face { font-family: LCDmono; src: url(fonts/chivo-mono-latin-400-normal.woff2); size-adjust: 92%; }
+@font-face { font-family: LCDtext; src: url(fonts/barlow-latin-500-normal.woff2); size-adjust: 102%; }
 @font-face { font-family: Keys; font-weight: 500; src: url(fonts/barlow-semi-condensed-latin-500-normal.woff2); }
 @font-face { font-family: Keys; font-weight: 700; src: url(fonts/barlow-semi-condensed-latin-700-normal.woff2); }
 @font-face { font-family: Keys; font-weight: 600; src: url(fonts/barlow-semi-condensed-latin-600-normal.woff2); }
@@ -60,9 +56,11 @@ body { display: grid; place-items: center; overflow: hidden; }
 .tabs svg { width: 15px; stroke: #fff; stroke-width: 1.9; fill: none; }
 .tabs .t { flex: 1; text-align: center; position: relative; }
 .tabs .on { background: #fbfcfa; color: #000; border-radius: 0 0 0 7px; z-index: 1; }
+.tabs.last .on { border-radius: 0 0 7px 0; } .tabs.last .t:not(.on)::after { border-radius: 0 0 0 7px; }
 .tabs .on.cut { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 6px 50%); margin-left: -4px; }
-.way .on::after { content: ''; position: absolute; left: calc(100% - 1px); top: 0; }
-.way .on { clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)); }
+.way:not(.last) .on::after { content: ''; position: absolute; left: calc(100% - 1px); top: 0; }
+.way.last .t:not(.on) { flex: 1; background: linear-gradient(#000, #000); z-index: 2; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); margin-right: -6px; }
+.way:not(.last) .on { clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)); }
 .way .on.cut { clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%, 6px 50%); border-radius: 0; }
 .way .t:not(.on) + i { border-left: 1px solid #999; border-radius: 0 0 0 0; }
 
@@ -79,7 +77,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .mono > * { flex: none; }
 .mono.sm { font-size: 18px; }
 .mono.sm b { min-width: 11.5px; }
-.ttl { height: 24px; color: #1f1fd0; padding-left: 1px; }
+.ttl { height: 24px; color: #0000ff; padding-left: 1px; }
 .caret { width: 0; height: 22px; box-shadow: 0 0 0 1px #000; margin: 0 1px; animation: blink 1s steps(2) infinite; align-self: center; flex: none; }
 @keyframes blink { 50% { opacity: 0; } }
 .slot { display: inline-block; width: 13px; height: 19px; border: 1.3px dotted #444; margin: 2px; }
@@ -132,7 +130,7 @@ body { display: grid; place-items: center; overflow: hidden; }
 .it em { width: 17px; height: 17px; border-radius: 9px; background: #000; color: #fff; font: 400 14px/17px LCDtext, CGtext; text-align: center; margin-right: 6px; flex: none; }
 .it.sel em { background: #fff; color: #000; }
 .nonum ~ .veil .it em { display: none; }
-.it s { width: 17px; text-decoration: none; color: #1f1fd0; font: bold 14px/20px sans-serif; } .it.sel s { color: #fff; }
+.it s { width: 17px; text-decoration: none; color: #0000ff; font: bold 14px/20px sans-serif; } .it.sel s { color: #fff; }
 .it > span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .it q, .fr q { quotes: none; padding-left: 6px; font-size: 18px; flex: none; } .it q::before, .it q::after, .fr q::before, .fr q::after { content: none; }
 .it .mono { font-size: 17px; } .it .mono b { min-width: 11px; }
@@ -192,14 +190,15 @@ body { display: grid; place-items: center; overflow: hidden; }
 .side { position: absolute; right: 12px; bottom: 2px; }
 
 /* home */
-.homes { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px 6px 0 3px; height: 192px; grid-auto-rows: 62px; }
-.app { display: flex; flex-direction: column; align-items: center; cursor: pointer; font-size: 15px; line-height: 17px; letter-spacing: -.2px; -webkit-text-stroke: .2px; white-space: nowrap; }
-.ico { position: relative; width: 76px; height: 40px; border-radius: 6px; margin-top: 2px; display: grid; place-items: center; color: #16307c; }
-.ico svg { width: 52px; height: 35px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.ico .f { fill: #b5dcfa; } .ico .s { fill: currentColor; stroke: none; } .ico .o { stroke: #ee7d1f; } .ico .of { fill: #f8b069; stroke: none; } .ico .os { fill: #ee9a2c; stroke: none; } .ico .w { fill: #fff; }
-.ico text { stroke: none; fill: currentColor; font: bold 12px LCDtext, CGtext, Arial; text-anchor: middle; } .ico .ot { fill: #ee7d1f; }
-.ico em { position: absolute; right: 0; top: 0; background: #000; color: #fff; font: 400 12px/14px LCDtext, CGtext; width: 14px; border-radius: 0 6px 0 5px; text-align: center; }
-.app.sel .ico { background: #000; color: #fff; } .app.sel .f { fill: #3f6fae; } .app.sel .w { fill: #333; } .app.sel em { background: #fff; color: #000; }
+.homes { position: relative; display: grid; grid-template-columns: repeat(4, 90.5px); padding: 6px 0 0 3px; height: 192px; grid-auto-rows: 62.800px; }
+.app { display: flex; flex-direction: column; align-items: center; cursor: pointer; font: 600 16.500px/18px Keys, LCDtext, sans-serif; letter-spacing: .15px; white-space: nowrap; }
+.ico { position: relative; --g: #fbfcfa; width: 79px; height: 38px; border-radius: 6px; display: grid; place-items: center; padding-right: 13px; color: #0a2a8a; }
+.ico svg { width: 48px; height: 30px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linejoin: round; }
+.ico .b { stroke: #0070f0; } .ico .bf { fill: #0070f0; stroke: none; } .ico .o { stroke: #f05500; } .ico .of { fill: #f05500; stroke: none; } .ico .nf { fill: currentColor; stroke: none; } .ico .y { stroke: #f05500; } .ico .k { stroke: #000; }
+.ico text { stroke: none; fill: currentColor; font: 700 16px LCDtext, Arial, sans-serif; text-anchor: middle; } .ico .ot { fill: #f05500; } .ico .bt { fill: #0070f0; }
+.ico em { position: absolute; right: 1.500px; top: 2px; background: #000; color: #fff; font: 600 12px/13.500px LCDtext, sans-serif; width: 13.500px; border-radius: 6px; text-align: center; }
+.app.sel .ico { --g: #000; background: #000; color: #dfe9ff; } .app.sel .k { stroke: #fff; } .app.sel .b { stroke: #8ccaff; } .app.sel .y { stroke: #f8a51c; } .app.sel .bf { fill: #3c9bff; } .app.sel .bt { fill: #6cb8ff; } .app.sel em { background: #fff; color: #000; }
+.land { margin-left: 8px; border: 1px solid #ddd; border-radius: 3px; padding: 0 7px; line-height: 17px; margin-right: -52px; }
 
 /* ---------- keys ---------- */
 #keys button { position: absolute; border: 0; padding: 0; margin: 0; border-radius: 50%; font-family: Keys, 'Arial Narrow', sans-serif; font-weight: 600; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -290,3 +289,35 @@ body.framed { background: radial-gradient(90% 80% at 32% 18%, #2c6f77 0, #174b55
   body.task #practice p { font-size: 15px; margin: 6px 0; } body.task #practice ol { margin: 0; padding-left: 20px; font-size: 15px; }
   body.task #practice button { font-size: 14px; padding: 8px 10px; } body.task .acts { margin-top: 6px; }
 }
+
+/* ---------- pieces copied from the pictures in Casio's manual ---------- */
+.stat { font: 600 17px/24px Keys, LCDtext, sans-serif; -webkit-text-stroke: 0; letter-spacing: .3px; }
+.stat .hint { text-align: left; padding-left: 28px; font: 500 17px/24px LCDtext, sans-serif; letter-spacing: 0; }
+.it q.go2, .fr q.go2 { font: 500 21px/20px LCDtext; padding-left: 9px; } .it q.val u { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.it q.tog { width: 25px; height: 14px; border-radius: 8px; border: 1.500px solid #000; background: radial-gradient(circle at 6px 50%, #000 4px, #0000 4.600px); padding: 0; } .it q.tog.on { background: radial-gradient(circle at 16px 50%, #fff 4px, #000 4.600px); }
+.it.sel q.tog { border-color: #fff; } .it.sel q.tog { background: radial-gradient(circle at 6px 50%, #fff 4px, #0000 4.600px); } .it.sel q.tog.on { background: radial-gradient(circle at 16px 50%, #000 4px, #fff 4.600px); }
+.it .go { margin-left: auto; display: inline-block; float: right; padding: 0 14px; } .it.sel .go { background: #fff; color: #000; }
+.ask.one { top: 62px; min-height: 76px; } .ask.one .line { margin: 4px 26px 12px 12px; border-bottom: 1.500px solid #000; min-height: 30px; }
+.tbl { position: absolute; top: 20px; border-collapse: collapse; table-layout: fixed; }
+.tbl th { height: 34px; padding: 0 6px; font: 500 17px/22px LCDtext; vertical-align: top; } .tbl th u { display: block; text-decoration: none; border-bottom: 1px solid currentColor; }
+.tbl td { height: 23.500px; padding: 1px 7px 1px 6px; text-align: right; cursor: pointer; line-height: 19px; } .tbl td.sel { color: #fff !important; background: #000 content-box; } .tbl .mono { line-height: 21px; font-size: 19px; }
+.brk { position: absolute; top: 52px; pointer-events: none; border: solid #0000ff; border-width: 0 1px; }
+.brk::before, .brk.end::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, #00f 5px, #0000 5px calc(100% - 5px), #00f calc(100% - 5px)); } .brk.end::after { top: auto; bottom: 0; }
+/* function lists */
+.fnrow { display: flex; align-items: center; min-height: 24px; padding: 0 24px 0 7px; position: relative; cursor: pointer; margin-right: 6px; overflow: hidden; }
+.fnrow.sel { background: #000; color: #fff; } .fnrow.sel .mono b { color: #fff !important; } .fnrow.sel::after { content: '•••'; position: absolute; right: 2px; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 8px; background: #fff; color: #000; font: 700 7px/15px sans-serif; text-align: center; letter-spacing: -.5px; }
+.fnrow.type { font: 500 17px/24px LCDtext; padding-right: 12px; } .fnrow.type::after { display: none; } .fnrow.type b { font-weight: 700; } .fnrow.type span { flex: 0 0 180px; } .fnrow.type span + span { flex: 1; border-left: 1px solid; line-height: 17px; padding-left: 7px; } .fnrow.type q { quotes: none; font-size: 21px; } .fnrow.type q::before, .fnrow.type q::after { content: none; }
+.chip { flex: none; width: 27px; height: 16px; border: 1px solid #111; border-radius: 2px; margin-right: 7px; background: linear-gradient(150deg, #0000 47%, #fff 47% 53%, #0000 53%) center / 13px 9px no-repeat; }
+.sel .chip { border-color: #fff; } .chip.off { background: none !important; border-style: dotted; border-color: #888; } .chip.none { visibility: hidden; } .chip.dash { background-size: 4px 3px; }
+.fnrow .nm { font: 700 24px/22px LCDmono; letter-spacing: 1px; margin-right: 1px; -webkit-text-stroke: .5px; } .fnrow .nm i { font: italic 700 26px/20px Georgia, serif; -webkit-text-stroke: 0; }
+.fnrow .nm small { font: 600 14px/12px LCDtext; vertical-align: -3px; letter-spacing: 0; } .fnrow .nm s { text-decoration: none; font-weight: 400; }
+.gorow { height: 25px; display: flex; padding-top: 2px; margin-right: 6px; } .gorow .go { line-height: 18px; height: 21px; padding: 0 12px; } .gorow.press .go { background: #000; color: #fff; }
+/* coefficients and answers of an equation */
+.eqt { color: #0000ff; font: 500 17px/22px LCDtext; padding: 2px 0 6px 8px; } .eqt sub, .lbl sub { font-size: .72em; vertical-align: -3px; line-height: 0; } .eqt sup { font-size: .68em; line-height: 0; vertical-align: 6px; }
+.eqs { position: relative; margin-left: 6px; font: 500 17px/23px LCDtext; } .eqs .rw { display: flex; height: 23.500px; align-items: center; } .eqs .cf { display: flex; justify-content: space-between; height: 20px; line-height: 20px; padding: 0 2px; cursor: pointer; } .eqs .cf.sel { background: #000; color: #fff; } .eqs .cf b { font-weight: 500; }
+.eqs sup { font-size: .68em; line-height: 0; vertical-align: 5px; } .eqs .sx { min-width: 21px; padding-left: 1px; } .eqs .mono { font-size: 19px; line-height: 20px; }
+.ans2 { position: relative; margin: 0 0 0 32px; width: 86px; } .ans2 .cf { width: 72px; margin-left: 7px; justify-content: flex-end; } .ans2 .lbl { position: absolute; left: -26px; } .ans2::before { content: ''; position: absolute; inset: 1px 0; border: solid #333; border-width: 1px 1px; border-image: linear-gradient(90deg, #333 5px, #0000 5px calc(100% - 5px), #333 calc(100% - 5px)) 1; }
+/* spreadsheet */
+.grid.sheet th { background: #92cbf8; border-color: #6aa5d6; } .grid.sheet th.on { background: #0062d8; color: #fff; } .grid.sheet tr:first-child th:first-child { background: none; font-size: 14px; } .grid.sheet td { border: 1px solid #aaa; } .grid.sheet td.sel { background: none; color: inherit; box-shadow: inset 0 0 0 2px #000; }
+.mx { font: italic 700 1.08em/1 Georgia, 'Times New Roman', serif; }
+.it.sel .go { border-color: #fff; }
