@@ -113,43 +113,45 @@ def register(B):
           'A roll of cloth costs 2 tonnes of food in the first group and 1 tonne in the second, so the second group should make cloth first: 40 × 3 = 120 rolls. The other 30 rolls need 15 workers from the first group. The remaining 45 make 45 × 4 = 180 tonnes. If the first group made the cloth first, only 90 tonnes of food would be left.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    y6 = list(range(2020, 2026))
-    f = chart('Employment in cafes and restaurants in two regions, 2020 to 2025 (index, 2020 = 100)', y6, [('Norland (wage raised in 2022)', [F(x) for x in (100, 103, 106, 106, 107, 108)]), ('Sudland (no change)', [F(x) for x in (100, 103, 106, 110, 113, 117)])], 'Index (2020 = 100)', ymin=95, fmt_=lambda v: '%d' % v, show=[(1, 2)])
-    T.pair(ME, (1760, '01 % change between two indices; 02 uses one region as the test of a hypothesis: spec 4.1.1.1, never set with data'), 'Spec 4.1.1.1 (Extract A shape)', 'A test on two regions',
-           [table('Table 1: The two regions in 2025', ['Measure', 'Norland', 'Sudland'], [['Minimum wage', '£12.80', '£10.10'], ['Unemployment', '4.9%', '4.8%'], ['5-year prices', '+24%', '+19%']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in employment in Sudland between 2022 and 2025. Give your answer to one decimal place.',
-           calc2(chg(106, 117), '(117 − 106) ÷ 106 × 100 = %s%%' % fmt(pct(F(106), F(117)), 2, True), 'the right method with a slip in rounding, or no % sign; 11 (index points) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that a higher minimum wage may have reduced the growth of employment in Norland.',
-           ['The hypothesis is that a higher minimum wage reduces the quantity of labour demanded. It has to be tested with evidence',
-            'Figure 1: up to 2022 employment grew at the same rate in the two regions (100 to 106), so Sudland is a good comparison',
-            'After the wage was raised in 2022 employment grew by 1.9% in Norland but by 10.4% in Sudland',
-            'Table 1: the minimum wage was £12.80 in Norland and £10.10 in Sudland in 2025, about 27% higher',
-            'So Norland has fewer such jobs than it would probably have had without the change',
-            'Good answers note that other things may differ as well: prices rose faster in Norland, and overall unemployment is almost the same'])
-    f = chart('Use of water in Ashmar and the amount that nature renews each year, 2005 to 2025 (billion litres)', list(range(2005, 2030, 5)), [('Water used', [F(x) for x in (310, 345, 402, 468, 531)]), ('Water renewed', [F(x) for x in (420, 415, 418, 410, 405)])], 'Billion litres a year', ymin=0, fmt_=lambda v: '%d' % v)
+    f = chart('Average number of workers in a fast-food restaurant before and after New Jersey raised its minimum wage on 1 April 1992', ['New Jersey (wage raised)', 'Pennsylvania (no change)'], [('Early 1992', [F(2044, 100), F(2333, 100)]), ('Late 1992', [F(2103, 100), F(2117, 100)])], 'Full-time equivalent workers', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, 0), (0, 1), (1, 0), (1, 1)], source='Source: Card and Krueger, American Economic Review, 1994')
+    T.pair(ME, (1760, '01 % change between two averages, in the right state; 02 uses one region as the test of a hypothesis: spec 4.1.1.1, never set with data'), 'Spec 4.1.1.1 (Extract A shape)', 'A test on two regions',
+           [table('Table 1: The same restaurants (US$)', ['Measure', 'New Jersey before', 'New Jersey after', 'Penn. before', 'Penn. after'], [['Legal minimum', '4.25', '5.05', '4.25', '4.25'], ['Starting wage', '4.61', '5.08', '4.63', '4.62'], ['Full meal', '3.35', '3.41', '3.04', '3.03']], source='Source: Card and Krueger, 1994. Wages are for an hour')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in employment in the average restaurant in Pennsylvania between early and late 1992. Give your answer to one decimal place.',
+           calc2(chg(2333, 2117), '(21.17 − 23.33) ÷ 23.33 × 100 = %s%%' % fmt(pct(F(2333), F(2117)), 2, True), 'the right method with a slip in rounding or no minus sign; −2.16 (workers) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that a higher minimum wage may not have reduced employment in New Jersey.',
+           ['The usual hypothesis is that a higher minimum wage reduces employment. It predicts that employment should fall in New Jersey compared with a place where the minimum wage did not change',
+            'Table 1: the legal minimum rose from $4.25 to $5.05 in New Jersey only. Starting wages there rose by about 10% and did not change in Pennsylvania, so Pennsylvania shows what might have happened without the change',
+            'Figure 1: employment rose slightly in New Jersey (20.44 to 21.03) and fell in Pennsylvania (23.33 to 21.17)',
+            'So the evidence does not support the hypothesis in this case. It does not prove that it is always false',
+            'Economists cannot run a laboratory experiment with a whole economy, so they look for two places that are alike except for one thing',
+            'Good answers question the test: other things may have differed between the states, and employment may take longer than a few months to react. Later studies of the same case reached different results'],
+           'Real data, checked 24 Dec 2026: D. Card and A. Krueger, Minimum wages and employment, American Economic Review, 1994.')
+    f = chart('Water taken from rivers and wells in Uzbekistan, and the amount that nature renews each year (billion cubic metres)', ['1975', '1985', '1990', '1994'], [('Water taken', [F(455, 10), F(628, 10), F(625, 10), F(581, 10)]), ('Water renewed', [F(504, 10)] * 4)], 'Billion cubic metres a year', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(4)] + [(1, 0)], source='Source: UN Food and Agriculture Organization (FAO)')
     T.pair(AR, (1720, '01 % change; 02 the environment as a scarce resource: the idea behind 2023 P3 Q2 (28% right)'), 'AQA 2023 P3 MCQ 02 (Extract A shape)', 'Where the river used to be',
-           [table('Table 1: Water in Ashmar in 2025', ['Use', 'Share (%)', 'Output ($ per 1 000 litres)'], [['Cotton', 58, '0.4'], ['Industry', 23, '19.0'], ['Homes', 19, 'not sold']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the amount of water used between 2005 and 2025. Give your answer to one decimal place.',
-           calc2(chg(310, 531), '(531 − 310) ÷ 310 × 100 = %s%%' % fmt(pct(F(310), F(531)), 2, True), 'the right method with a slip in rounding, or no % sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that using water in Ashmar has an opportunity cost.',
+           [table('Table 1: Who used the water in Uzbekistan in 1994', ['Use', 'Billion cubic metres', 'Share (%)'], [['Farming', '54.4', 94], ['Homes', '2.6', 4], ['Industry', '1.1', 2]], source='Source: FAO. Cotton was grown on 1.7 million hectares of the irrigated land')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the amount of water taken in Uzbekistan between 1975 and 1985. Give your answer to one decimal place.',
+           calc2(chg(455, 628), '(62.8 − 45.5) ÷ 45.5 × 100 = %s%%' % fmt(pct(F(455), F(628)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that using water in Uzbekistan has an opportunity cost.',
            ['Opportunity cost is the next best alternative given up when a scarce resource is used',
-            'Figure 1: in 2025 the country used 531 billion litres, but nature renewed only 405 billion, so water is scarce and stocks are falling',
-            'In 2005 less was used (310) than was renewed (420), so more use for one purpose did not reduce any other',
-            'Table 1: cotton takes 58% of the water and earns only $0.40 for each 1 000 litres, while industry earns $19',
-            'So water used for cotton could have produced far more in industry, or could have been left for the future',
-            'Good answers explain that even a renewable resource is scarce when more is used than is renewed'])
-    f = chart('Spending on debt interest and on schools in one country, 2015 to 2025 (£ billion, 2025 prices)', list(range(2015, 2027, 2)), [('Debt interest', [F(x) for x in (31, 34, 37, 52, 78, 91)]), ('Schools', [F(x) for x in (72, 73, 74, 73, 70, 68)])], '£ billion', ymin=0, fmt_=lambda v: '%d' % v)
+            'Figure 1: from 1985 the country took about 58 to 63 billion cubic metres a year, but nature renewed only about 50 billion, so water was scarce',
+            'In 1975 it took less than was renewed (45.5 billion), so more use for one purpose need not have reduced another',
+            'Table 1: farming, much of it cotton, took 94% of the water. Homes took 4% and industry 2%',
+            'So water used on fields could not be used in homes or industry, or left to flow on. The rivers of the region once fed the Aral Sea, which has largely dried up',
+            'Good answers explain that even a renewable resource is scarce when more is wanted than nature renews. Some water used on fields runs back and is used again, which is how more than 100% can be taken'],
+           'Real data, checked 24 Dec 2026: FAO, Aquastat country profile for Uzbekistan (1997).')
+    f = chart('Interest paid on the debt of the UK central government (£ billion, prices of each year)', [2010, 2015, 2019, 2020, 2021, 2022, 2023, 2024, 2025], [('Debt interest', [F(x, 10) for x in (469, 445, 487, 419, 623, 1077, 861, 818, 976)])], '£ billion', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(9)], source='Source: Office for National Statistics')
     T.pair(SC, (1700, '01 % change; 02 opportunity cost in a budget'), 'Spec 4.1.1.4 (Extract A shape)', 'The bill that comes first',
-           [table('Table 1: The same country', ['Year', 'Total public spending (£bn)', 'Pupils (million)', 'Class size'], [['2015', 640, '7.1', 24], ['2025', 655, '7.6', 28]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in spending on debt interest between 2015 and 2025. Give your answer to one decimal place.',
-           calc2(chg(31, 91), '(91 − 31) ÷ 31 × 100 = %s%%' % fmt(pct(F(31), F(91)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+           [table('Table 1: Public spending on education in the UK', ['Year', '£ billion (2025–26 prices)', 'Share of national income (%)'], [['2010–11', 136, '5.6'], ['2024–25', 122, '4.1']], source='Source: Institute for Fiscal Studies')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in spending on debt interest between 2010 and 2025. Give your answer to one decimal place.',
+           calc2(chg(469, 976), '(97.6 − 46.9) ÷ 46.9 × 100 = %s%%' % fmt(pct(F(469), F(976)), 2, True), 'the right method with a slip in rounding, or no % sign'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that spending on debt interest may have an opportunity cost.',
            ['Opportunity cost: money spent on one thing cannot be spent on the next best alternative',
-            'Table 1: total spending hardly changed (£640 billion to £655 billion), so a rise in one item has to be met by others',
-            'Figure 1: debt interest rose by £60 billion, from £31 billion to £91 billion',
-            'Over the same time spending on schools fell from £72 billion to £68 billion',
-            'There were more pupils (7.6 million against 7.1 million), and classes grew from 24 to 28',
-            'Good answers explain that total spending is limited, and note that schools may not be the only service that has lost'])
+            'The government has to pay the interest on what it has borrowed, so this bill comes before its other choices',
+            'Figure 1: debt interest was £46.9 billion in 2010 and £97.6 billion in 2025, about £51 billion more, with a peak of £107.7 billion in 2022',
+            'Table 1: over almost the same years spending on education fell by £14 billion in real terms, from 5.6% to 4.1% of national income',
+            'So some of the money that went to lenders could have paid for schools and colleges',
+            'Good answers are careful: the figure is not corrected for inflation and the table is, other spending such as health also rose, and the government could have raised taxes or borrowed more instead'],
+           'Real data, checked 24 Dec 2026: ONS series NMFX (calendar years); IFS, Annual report on education spending (the 2010–11 level is the published 2024–25 level plus the published fall of £14 billion).')
     f = chart('Capital goods as a share of output and growth of potential output in five countries, 2010 to 2025 (%)', ['P', 'Q', 'R', 'S', 'T'], [('Capital goods (% of output)', [F(x) for x in (14, 18, 22, 29, 35)]), ('Growth of capacity (% a year)', [F(x, 10) for x in (8, 17, 21, 38, 44)])], '%', kind='bar', ymin=0, fmt_=lambda v: ('%.1f' % v) if v < 10 else '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
     T.pair(PP, (1900, '01 cost per unit between two points on a boundary and in the right direction (2023 P3 Q22: 31%); 02 links the mix of output to a shift of the boundary'), 'Nov 2021 P3 MCQ 06 (Extract A shape)', 'Jam today or jam tomorrow',
            [table('Table 1: Points on the production possibility boundary of Country Q', ['Point', 'Consumer goods (million)', 'Capital goods (thousand)'], [['F', 60, 48], ['G', 75, 39], ['H', 85, 27]])], f,
@@ -165,21 +167,21 @@ def register(B):
 
     # =============================== NINE-MARKERS ===============================
     T.nine(PP, (1690, 'PPD with a movement along it: the most common diagram in the topic, but never set for 9 marks'), 'Spec 4.1.1.5 (9-mark shape)', 'Engineers for submarines',
-           """The UK is building new nuclear submarines at Barrow-in-Furness, a town of fewer than 70,000 people. The company that builds them employs more than 14,000 people there and is still hiring. Unemployment in the town is low. Local builders and manufacturers complain that welders, electricians and engineers leave them for the shipyard. The government has found extra money for the submarines, but money alone does not train an engineer. Other firms say that some of their own projects have had to wait.""",
+           """The UK is building new nuclear submarines at Barrow-in-Furness, a town of fewer than 70,000 people. The company that builds them employs about 15,000 people there and is still hiring. Unemployment in the town is low. Some people worry that workers will leave schools, care homes and hotels for the shipyard, where the pay is better. The government has found extra money for the submarines, but money alone does not train an engineer. Take a local builder whose best welders and electricians have gone to the shipyard. Some of the firm's own projects have had to wait.""",
            'money alone does not train an engineer', 'With the help of a diagram, explain why producing more of one good may have an opportunity cost.',
            'PPB with submarines and other goods on the axes: a movement along the boundary from X to Y, more submarines and fewer other goods, with the fall in other goods marked as the opportunity cost',
            ['Resources are scarce, and opportunity cost is the next best alternative given up',
             'A PPB shows the most that an economy can make with its present resources and technology',
             'The area is close to its boundary, because few resources are idle ([[Unemployment in the town is low]])',
-            'To build submarines, skilled workers must be taken from other uses ([[leave them for the shipyard]])',
-            'Diagram: movement along the boundary; the fall in the other goods is the opportunity cost ([[some of their own projects have had to wait]])',
+            'To build submarines, skilled workers must be taken from other uses ([[will leave schools, care homes and hotels for the shipyard]])',
+            'Diagram: movement along the boundary; the fall in the other goods is the opportunity cost ([[Some of the firm\'s own projects have had to wait]])',
             'Money is not the limit: spending more cannot create engineers at once',
             'The cost rises as more is built, since the workers moved are less and less suitable (bowed-out boundary)',
             'If there were unemployed resources (a point inside), more submarines could be built at little cost; training shifts the boundary outwards later'],
-           real='Figures from general knowledge, rounded.',
-           facts='BAE Systems and press reports')
+           real='Checked 24 Dec 2026: about 15,000 people work at the shipyard (evidence to a committee of Parliament); the population of about 67,000 and the worry about workers leaving lower-paid jobs are from Fortune, May 2025. Unemployment in the town is from general knowledge. The local builder is an example.',
+           facts='evidence to Parliament and press reports (the builder is an example)')
     T.nine(AR, (1760, 'the environment as a scarce factor of production: 28% right in 2023 as an MCQ'), 'AQA 2023 P3 MCQ 02 (9-mark shape)', 'What is a peat bog worth?',
-           """Peat bogs cover about a tenth of the UK. They store more carbon than all the country's forests, hold back rainwater that would otherwise flood towns downstream, and are home to rare birds. For centuries most people saw them as waste land. Many were drained for grazing or dug up for garden compost, because nobody had to pay for the damage. The government now spends money on blocking the drains again, and water companies help to pay, since cleaning water from damaged bogs is expensive.""",
+           """Peat bogs cover about 12% of the UK. They store more carbon than all the country's forests, hold back rainwater that would otherwise flood towns downstream, and are home to rare birds. For centuries most people saw them as waste land. Many were drained for grazing or dug up for garden compost, because nobody had to pay for the damage. The government now spends money on blocking the drains again, and water companies help to pay, since cleaning water from damaged bogs is expensive.""",
            'nobody had to pay for the damage', 'With the help of a diagram, explain why the natural environment can be seen as a scarce resource.',
            'PPB with environmental services on one axis and other goods (such as farm products and compost) on the other: more of the other goods means a movement along the boundary with fewer environmental services',
            ['Land includes all natural resources and is a factor of production, with labour, capital and enterprise',
@@ -190,7 +192,7 @@ def register(B):
             'The cost becomes visible when the service is lost ([[cleaning water from damaged bogs is expensive]])',
             'Because there is no price, markets may use too much of the land for other things',
             'Scarce does not mean non-renewable: a bog can go on giving its services for ever if it is looked after, but peat takes thousands of years to form'],
-           real='Figures from general knowledge, rounded.',
+           real='Checked 24 Dec 2026: ONS natural capital accounts for peatlands: about 12% of the land, more than 3 billion tonnes of carbon, and only 22% in a near-natural state or rewetted. That bogs hold more carbon than the forests of the UK, and the part played by water companies, are from general knowledge.',
            facts='the UK Office for National Statistics and Natural England')
     T.nine(PP, (1780, 'inside the boundary and a shift of it in one answer: students often confuse the two'), 'AQA 2025 P3 MCQ 02 (9-mark shape)', 'An earthquake and a strike in France and Japan',
            """In March 2011 an earthquake and a tsunami in the north-east of Japan destroyed ports, factories, railways and more than 100,000 buildings. Rebuilding took about ten years. In the winter of 1995 a strike stopped most trains, buses and post in France for about three weeks. Factories and shops lost sales because goods and workers did not arrive, but nothing was destroyed. When the strike ended, the trains ran again within days, and firms soon made up much of the output that they had lost.""",
@@ -204,12 +206,12 @@ def register(B):
             'A recession caused by low demand is like the strike: it leaves idle resources and needs no new capacity',
             'A long period of idle resources can also damage capacity, as skills are lost',
             'Good answers show both changes on the diagram and explain why the recoveries differ'],
-           real='Figures from general knowledge, rounded.',
-           facts='press reports and the government of Japan')
+           real='Checked 24 Dec 2026: 121,996 buildings were completely destroyed (Reconstruction Agency of Japan). The strike of 1995 lasted three weeks, took 0.2 percentage points off growth in the last quarter, and the loss was soon made up (The Conversation). The time taken to rebuild and to restart the trains is approximate.',
+           facts='The Conversation and the Reconstruction Agency of Japan')
 
     # =============================== ESSAYS ===============================
     T.essay(SC, (1880, '15 on what, how and for whom (never tested); 25 compares markets with governments as ways of answering the three questions'), 'Spec 4.1.1.2 and 4.1.1.4 (essay shape)', ('09', '10'),
-            'London is supplied with food for about nine million people every day, although nobody is in charge of it. In the Soviet Union, where officials planned what every farm and factory should make, shoppers often queued for hours. Yet in London thousands of people also sleep on the streets each year, while tens of thousands of homes stand empty. Some conclude that markets are the best way to run an economy. Others say that they fail those who have no money.',
+            'London is supplied with food for about nine million people every day, although nobody is in charge of it. In the Soviet Union, where officials planned what every farm and factory should make, shoppers often queued for hours. Yet in London nearly 13,000 people were seen sleeping on the streets in 2025/26, while more than 47,000 homes had stood empty for a long time. Some conclude that markets are the best way to run an economy. Others say that they fail those who have no money.',
             'Explain why every economy has to answer the questions of what, how and for whom to produce.',
             ['The economic problem: limited resources and unlimited wants, so choices must be made; opportunity cost',
              'Factors of production: land, labour, capital and enterprise, with other uses',
@@ -234,7 +236,7 @@ def register(B):
                   'Evaluation: markets are usually best for what and how in ordinary goods; for whom, and goods with large market failures, need government: a mixed economy',
                   'Examples: the shortages in the Soviet Union; North and South Korea since 1953; food banks in the UK beside full supermarkets; vaccines in 2021, bought by governments and made by private firms; Venezuela, where price controls emptied the shops',
                   'An overall assessment of whether markets are the best way'],
-            'Figures from general knowledge, rounded.')
+            'Checked 24 Dec 2026: 12,938 people were seen sleeping rough in London in 2025/26 (CHAIN); 47,287 homes were long-term empty in 2025 (London Assembly). The queues of the Soviet Union are from general knowledge.')
     T.essay(PP, (1870, '15 needs four uses of one diagram; 25 applies opportunity cost to defence, with a judgement on a real trade-off'), 'Spec 4.1.1.5 (essay shape)', ('11', '12'),
             'The UK plans to spend about 2.7% of its national income on defence by 2029–30, up from 2.2% in 2023–24. With its NATO allies it has promised 3.5% by 2035. The Institute for Fiscal Studies said in June 2026 that this would need about £25 billion a year more than the government\'s plans provide. Part of the present increase is being paid for by cuts to the capital budgets of other departments.',
             'Explain how production possibility diagrams can be used to show different features of an economy.',
@@ -338,7 +340,7 @@ def register(B):
                'Examples: Finland (2017–18); the payments by GiveDirectly in Kenya; Alaska, which shares oil income with all residents; care leavers in Wales (from 2022); Universal Credit, tested by few trials before it was extended to the whole UK',
                'Evaluation: trials are useful and should inform the decision, but cost at national scale and judgements about fairness have to be added; so not on the evidence of trials alone',
                'An overall assessment of whether evidence from trials alone should decide'],
-              'Checked 24 Dec 2026: the payment, the numbers of people, the 78 days, the difference of six days and the share who answered the survey are from the University of Helsinki and the Finnish Ministry of Social Affairs and Health; the comparison group\'s 72 days is worked out from these. The days for 2017, the survey answers, the OECD estimate and the Welsh trial are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: the payment, the numbers of people, the 78 days, the difference of six days and the share who answered the survey are from the University of Helsinki and the Finnish Ministry of Social Affairs and Health; the comparison group\'s 72 days is worked out from these. The first year showed no difference between the groups. The Welsh trial (£1,600 a month before tax, from 2022) is from the Welsh Government. The OECD found that replacing benefits by a flat payment would raise poverty in Finland (Reuters, May 2017). The days for 2017, the survey answers and the OECD estimate of income tax are from general knowledge, rounded.',
               facts='Kela, the Finnish Ministry of Social Affairs and Health and the OECD')
 
     f1 = chart('Solar power capacity in the UK, 2010 to 2026 (gigawatts)', ['2010', '2015', '2020', '2026'], [('Solar capacity', [F(1, 10), F(96, 10), F(137, 10), F(22)])], 'GW', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1)], half=True, source='Department for Energy Security and Net Zero. 2026: March')
@@ -383,5 +385,5 @@ def register(B):
                'Examples: the green belt around London, which protects land and raises house prices; the Common Agricultural Policy, which paid for food that nobody wanted; the Netherlands, with strict zoning and the second largest food exports in the world by value; payments to farmers in England for nature since 2021',
                'Evaluation: let the market decide for poor land; limited rules for the best soil, homes and nature, because these effects are not reflected in the price',
                'An overall assessment of whether the use of farmland should be left to the market'],
-              'Checked 24 Dec 2026: rents for farmland are from Defra (England, 2024/25, all types of agreement); the rent for solar is rounded from Farmers Weekly, whose figures of £600 to £1,000 an acre date from 2015; the land under solar panels is from Full Fact and the figures on food from Savills. Solar capacity for 2010 to 2020 and the other facts are from general knowledge, rounded; 22 GW in March 2026 was reported by pv magazine.',
+              'Checked 24 Dec 2026: rents for farmland are from Defra (England, 2024/25, all types of agreement); the rent for solar is rounded from Farmers Weekly, whose figures of £600 to £1,000 an acre date from 2015; the land under solar panels is from Full Fact and the figures on food from Savills. The report that up to 23% of farmland could be lost by 2050 was published by Science for Sustainable Agriculture in September 2025. Solar capacity for 2010 to 2020 and the other facts are from general knowledge, rounded; 22 GW in March 2026 was reported by pv magazine.',
               facts='Defra, Savills, Full Fact and CPRE')

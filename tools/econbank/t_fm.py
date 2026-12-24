@@ -190,7 +190,7 @@ def register(B):
             'Between 2023 and 2025 Bank Rate was cut by 1.50 points but the rate for smaller firms fell by only 1.32, so banks kept a wider gap',
             'Table 1: lending fell by 5.0% in 2023, which may show that banks were less willing to lend when interest rates were high and defaults more likely',
             'Good answers note that lending may also have fallen because firms wanted to borrow less, and that the 25.6% growth in 2020 came from government-backed loans in the pandemic, which carried little risk for banks'],
-           'Real data, checked 24 Dec 2026: Bank of England, Money and Credit, December 2020, December 2023 and December 2025. The part played by government-backed loans in 2020 is general knowledge.')
+           'Real data, checked 24 Dec 2026: Bank of England, Money and Credit, December 2020, December 2023 and December 2025. That government-backed loans played a large part in 2020 is not on that page and is from general knowledge.')
     m, pz = [F(x, 10) for x in (245, 124, -10, -24, 34, 40)], [F(x, 10) for x in (12, 47, 80, 41, 29, 26)]
     neg1 = lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v)
     f = chart('Growth of broad money and inflation in the United States, 2020 to 2025 (% a year)', y6, [('Broad money', m), ('Inflation', pz)], '% a year', ymin=-5, fmt_=neg1, show=[(0, 1), (1, 1), (1, 2), (0, 3)], source='Source: US Federal Reserve; Bureau of Labor Statistics')
@@ -221,7 +221,7 @@ def register(B):
 
     # =============================== NINE-MARKERS ===============================
     T.nine(BO, (1810, 'a supply and demand diagram for bonds, linked to yields: a new use of a basic diagram, and the inverse link was poorly known'), 'AQA 2023 P2 Q07 (9-mark shape)', 'A flight to safety',
-           """Three American banks failed in March 2023, and investors all over the world became nervous. Many sold shares, above all in banks, and looked for somewhere safe to put the money. They bought bonds of the US government. On the Wednesday the yield on two-year bonds had been about 5%. By the following Monday it was close to 4%, the fastest fall for more than thirty years. The banks' troubles were bad news for almost everyone, but for a few weeks they made it cheaper for the government to borrow.""",
+           """Three American banks failed in March 2023, and investors all over the world became nervous. Many sold shares, above all in banks, and looked for somewhere safe to put the money. They bought bonds of the US government. On the Wednesday the yield on two-year bonds had been about 5%. By the following Monday it was close to 4%, the fastest fall since 1987. The banks' troubles were bad news for almost everyone, but for a few weeks they made it cheaper for the government to borrow.""",
            'they made it cheaper for the government to borrow', 'With the help of a diagram, explain how a rise in demand for government bonds affects the cost of government borrowing.',
            'market for existing government bonds: demand shifts right from D1 to D2 along a fixed or steep supply curve, and the price rises from P1 to P2',
            ['A bond is a loan to the government that pays a fixed sum each year until it matures',
@@ -231,7 +231,7 @@ def register(B):
             'New bonds have to match the yield on existing ones, so the government can sell them with a lower coupon',
             'Debt interest on new borrowing falls, which leaves more to spend on other things; interest on old bonds does not change',
             'Good answers explain why a higher price means a lower yield and do not just state it'],
-           real='Figures from general knowledge of the event, rounded. Yields on two-year US government bonds, 8 to 13 March 2023.',
+           real='Checked 24 Dec 2026: the two-year yield fell by about one percentage point in three trading days to 13 March 2023, to 4.06%, the largest fall over three days since October 1987 (Dow Jones report on Nasdaq.com).',
            facts='press reports, March 2023')
     T.nine(MP, (1740, 'interest rates to investment and AD: the standard transmission chain, Nov 2020 and 2019 versions'), 'AQA 2019 P2 Q11 (9-mark shape)', 'The end of cheap mortgages',
            """In December 2021 the Bank of England's interest rate was 0.1%. Twenty months and fourteen rises later it was 5.25%. Families whose cheap mortgages ran out had to find a new one at 5% or 6%, and many paid hundreds of pounds a month more. They ate out less and put off buying cars and kitchens. Firms postponed new buildings, because loans cost so much more. Inflation, which had been 11.1% in October 2022, was back at 2% by May 2024. Cheaper gas was a large part of the reason, but the Bank believed that weaker spending had helped as well.""",
@@ -249,8 +249,8 @@ def register(B):
            real='Bank Rate: 0.1% until 16 December 2021 and 5.25% from 3 August 2023. CPI inflation: 11.1% in October 2022 and 2.0% in May 2024.',
            facts='the Bank of England and the ONS')
     T.nine(BK, (1760, '2023 P2 Q7 twin seen from the supply of credit; most wrote about AS and lost marks'), 'AQA 2023 P2 Q07', 'The year the mortgages stopped',
-           """Before 2008 some British banks would lend a buyer the whole price of a house. Within a year most wanted a deposit of at least 10%, and often 25%. Many firms found that their overdrafts were cut as well. By the end of 2008 the number of mortgages agreed for buying homes had fallen by about three quarters from its level early in 2007. House builders stopped work on half-finished estates. Woolworths, which had sold toys, sweets and paint since 1909, closed its last shops in January 2009. Unemployment rose from about 5% to 8% in less than two years.""",
-           'the number of mortgages agreed for buying homes had fallen by about three quarters', "With the help of a diagram, explain how a fall in bank lending may affect a country's output and employment.",
+           """Before 2008 some British banks would lend a buyer the whole price of a house. Within a year most wanted a deposit of at least 10%, and often 25%. Many firms found that their overdrafts were cut as well. By the end of 2008 the number of mortgages agreed for buying homes had fallen by almost two thirds in a year, to about 27,000 a month. House builders stopped work on half-finished estates. Woolworths, which had sold toys, sweets and paint since 1909, closed its last shops in January 2009. Unemployment rose from about 5% to 8% in less than two years.""",
+           'the number of mortgages agreed for buying homes had fallen by almost two thirds in a year', "With the help of a diagram, explain how a fall in bank lending may affect a country's output and employment.",
            'AD shifts left from AD1 to AD2: real output falls from Y1 to Y2, with a negative output gap on an AD/AS diagram',
            ['Banks create credit; when they become cautious there is less to borrow at any rate of interest ([[a deposit of at least 10%]])',
             'Consumption falls: fewer purchases on credit and fewer house moves, which also bring spending on furniture and services ([[toys, sweets and paint]])',
@@ -260,10 +260,10 @@ def register(B):
             'Negative multiplier: those laid off spend less. Falling house prices also cut wealth and confidence',
             'If the fall in investment lasts, LRAS grows more slowly',
             'Good answers put the first effect on demand and not on supply'],
-           real='Figures from general knowledge of the event, rounded. Mortgage approvals for house purchase fell to about 27,000 in November 2008.',
+           real='Checked 24 Dec 2026: mortgage approvals for house purchase were about 75,000 a month at the end of 2007 and 27,000 in November 2008 (Bank of England figures reported by Building). The deposits, Woolworths and unemployment are from general knowledge, rounded.',
            facts='the Bank of England and the ONS')
     T.nine(RG, (1800, 'MSC and MPC externality diagram applied to bank risk: an unusual transfer from micro'), 'AQA 2019 P2 Q12 (9-mark shape)', 'Three banks and a small island',
-           """In 2003 the banks of Iceland were small and sold mostly to Icelanders. Five years later the three largest had lent about ten times as much as the whole country produced in a year. Much of the money was borrowed abroad, and much of it was lent to a small group of investors. For a time profits and bonuses were enormous. In October 2008 all three banks failed within a week. The currency lost about half its value, so food and fuel became much dearer. Unemployment, which had been under 3%, rose to about 8%, and the government needed a loan from the International Monetary Fund.""",
+           """In 2003 the banks of Iceland were small and sold mostly to Icelanders. Five years later the three largest had lent about ten times as much as the whole country produced in a year. Much of the money was borrowed abroad, and much of it was lent to a small group of investors. For a time profits and bonuses were enormous. In October 2008 all three banks failed within a week. The currency lost much of its value, so food and fuel became much dearer. Thousands of people lost their jobs, and the government needed a loan of $2.1 billion from the International Monetary Fund.""",
            'For a time profits and bonuses were enormous', 'With the help of a diagram, explain how risky lending by banks may lead to market failure.',
            'negative externality in production: MSC lies above MPC; the market quantity of risky lending Q1 is greater than the social optimum Q2, with an area of welfare loss. An AD/AS diagram showing the effect of a crisis is also credited',
            ['Banks decide how much to lend by comparing their own private costs and benefits ([[profits and bonuses]])',
@@ -273,7 +273,7 @@ def register(B):
             'Moral hazard: if banks expect to be rescued they take still more risk',
             'Asymmetric information: depositors and lenders abroad cannot see how risky the loans are ([[a small group of investors]])',
             'Good answers name the external cost and explain who bears it, using the diagram'],
-           real='Figures from general knowledge of the event, rounded. The banks were Glitnir, Landsbanki and Kaupthing, and their assets were about ten times GDP.',
+           real='Checked 24 Dec 2026: the banks (Glitnir, Landsbanki and Kaupthing), assets of about ten times GDP, the three failures of 7 to 9 October 2008 and the loan are from the International Monetary Fund and Wikipedia. The banks\' business in 2003 is from general knowledge.',
            facts='press and government reports on Iceland')
 
     # =============================== ESSAYS ===============================
@@ -409,9 +409,9 @@ def register(B):
     y8 = list(range(2003, 2012))
     # BIS (FRED series CRDQIEBPABIS), 1 October of each year; OECD (FRED series NAEXKP01IEA657S)
     ln = [F(x) for x in (124, 162, 211, 267, 311, 311, 286, 223, 199)]
-    f1 = chart('Bank loans to households and firms in Ireland, 2003 to 2011 (€ billion, fourth quarter)', y8, [('Loans', ln)], '€ billion', ymin=100, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 4), (0, 7), (0, 8)], half=True)
+    f1 = chart('Bank loans to households and firms in Ireland, 2003 to 2011 (€ billion, fourth quarter)', y8, [('Loans', ln)], '€ billion', ymin=100, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 4), (0, 7), (0, 8)], half=True, source='Source: Bank for International Settlements')
     gr = [F(x, 10) for x in (30, 67, 57, 50, 53, -45, -51, 17, 16)]
-    f2 = chart('Growth of real GDP in Ireland, 2003 to 2011 (% a year)', y8, [('Growth', gr)], '% a year', kind='bar', ymin=-6, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), fig=2, show=[(0, 4), (0, 5), (0, 6), (0, 7)], half=True)
+    f2 = chart('Growth of real GDP in Ireland, 2003 to 2011 (% a year)', y8, [('Growth', gr)], '% a year', kind='bar', ymin=-6, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), fig=2, show=[(0, 4), (0, 5), (0, 6), (0, 7)], half=True, source='Source: OECD')
     ch = safe((ln[7] - ln[4]) / ln[4] * 100, 1)
     T.context(RG, (1910, '03 credit crunch as AD (2023 P2 Q7: most answered with AS); 04 bank regulation essay of 2019 P2 Q12 with extracts, which few bank answers finished well'), 'AQA 2019 P2 Q12 with 2023 P2 Q07', "Ireland's banks: boom, crash and new rules", [f1, f2],
               ('Too much property', ["House prices in Ireland almost trebled between 1997 and 2005. Banks competed to lend to buyers and builders, because a customer who could not repay could always sell at a profit. By March 2008 more than 60% of their loans to the private sector were for property, and loans to developers were still growing by 24% a year. Savers' deposits were not enough to pay for all this. The six largest banks borrowed the rest abroad: about €100 billion by 2007, against less than €16 billion four years earlier.",

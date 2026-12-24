@@ -21,7 +21,7 @@ def register(B):
             'In the long run all factors can change, including the building',
             'Beyond some size diseconomies may set in',
             'Good answers develop two sources of savings with evidence and tie them to average, not total, cost'],
-           real='The costs of a loaf are an example. Large plant bakeries make about four fifths of the bread sold in the UK (general knowledge, rounded).', own=True)
+           real='The costs of a loaf are an example. Checked 24 Dec 2026: large plant bakeries make about three quarters of the bakery products sold in the UK (Federation of Bakers).', own=True)
     T.nine(TC, (1690, 'a shift of a cost curve and its effect on price: short chain, though the shift must be kept apart from a movement along'), 'AQA 2018 P1 Q07 (shape)', 'Robots on dairy farms',
            """More and more dairy farms in the UK are buying robots that milk their cows. The cows walk into the machine when they want to, day or night. On a typical farm that changes over, the number of cows and fields stays the same, but one person can do work that used to need three. The cost of producing a litre might fall from 38 pence to 31 pence, even after paying for the robot. As more farms follow, more milk is offered for sale at each price, and buyers can pay less for it.""",
            'might fall from 38 pence to 31 pence', "With the help of a diagram, explain how new technology is likely to affect a farm's average cost and the price of its product.",
@@ -65,7 +65,7 @@ def register(B):
             'Why stay? The satisfaction of the work may be worth £28,000 a year to her: owners do not always maximise profit',
             'Entry and exit in a market follow economic and not accounting profit',
             'Good answers calculate both, place normal profit in the cost curve and draw the conclusion'],
-           real='The business and its figures are an example. The Booksellers Association counted 867 independent bookshops in 2016 and over 1,000 in the years after 2022 (general knowledge, rounded).', own=True)
+           real='The business and its figures are an example. Checked 24 Dec 2026: the Booksellers Association counted 867 independent bookshops in the UK and Ireland in 2016, a record low, and 1,052 at the end of 2024.', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(CO, (1650, 'definitions with examples and one diagram: no more than the first lesson on costs'), 'AQA 2024 P1 Q13 (easier)', 15,
@@ -126,7 +126,7 @@ def register(B):
 
     # ------------------------------- 25 marks, B
     T.one(TC, (1680, 'winners and losers from new technology: every candidate has examples for both sides'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'In 1900 about one worker in ten in the UK was employed in farming. Today it is about one in a hundred, and far more food is produced. Employment as a whole has never been higher. In recent years self-service tills have replaced thousands of supermarket cashiers, and artificial intelligence can now do part of the work of translators and programmers. Some economists see this as another step towards higher pay. Others fear that this time many workers will lose.',
+          'In 1911 about one working man in nine in England and Wales was employed in farming. Today it is about one worker in a hundred, and far more food is produced. Employment as a whole has never been higher. In recent years self-service tills have replaced thousands of supermarket cashiers, and artificial intelligence can now do part of the work of translators and programmers. Some economists see this as another step towards higher pay. Others fear that this time many workers will lose.',
           'Evaluate the view that new technology is always good for workers.',
           ['Higher productivity: more output per hour, so firms can pay higher wages (diagram: demand for labour shifts right)',
            'Lower costs and prices raise the real incomes of all',
@@ -142,9 +142,9 @@ def register(B):
            'Government failure: retraining schemes may teach skills that firms do not want, or start too late',
            'Examples: cash machines, after which the number of bank clerks in the USA went on rising for decades; hand-loom weavers in the early 1800s, whose wages collapsed; Amazon warehouses, where robots and staff work side by side; coal mining in the UK, where whole towns lost their main employer',
            'An overall assessment of whether new technology is always good for workers'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: 11% of working men in England and Wales in 1911 (Cambridge Group for the History of Population). The share today and the other examples are from general knowledge.')
     T.one(SP, (1690, 'specialisation of a whole firm or town, with risks that can be read from the stimulus; the division of labour itself is well known'), 'AQA 2023 P1 Q11 (25-mark shape)', 25,
-          'For most of the twentieth century Kodak earned nearly all of its profit from photographic film, which it made better and more cheaply than almost anyone. When digital cameras arrived, it had little else to sell, and it filed for bankruptcy protection in 2012. Its rival Fujifilm had used its knowledge of film to move into cosmetics, medicines and office machines, and it survived. Some business leaders still argue that a firm does best by doing one thing well.',
+          'In 2000 Kodak still earned about two thirds of its profit from photographic film, which it had made better and more cheaply than almost anyone for a century. When digital cameras arrived, it had little else to sell, and it filed for bankruptcy protection in 2012. Its rival Fujifilm had depended on film just as much, but it used its knowledge of film to move into cosmetics, medicines and office machines, and it survived. Some business leaders still argue that a firm does best by doing one thing well.',
           'Evaluate the view that a firm should concentrate on making only one product.',
           ['Specialisation: workers and machines do one thing: higher productivity, lower average cost (diagram: LRAC)',
            'Larger orders of the same materials: purchasing economies',
@@ -159,7 +159,7 @@ def register(B):
            'Judgement: concentrate at the start, and add related products when the firm has grown',
            'Examples: Kodak and Fujifilm; Ryanair, with one type of aircraft and one kind of service; Rolls-Royce, which left cars for engines; General Electric, which split into three firms in 2023–24 after decades of making almost everything; Amazon, whose cloud business grew out of its shop',
            'An overall assessment of whether a firm should make only one product'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: film was 66% of operating profit in 2000 at both Kodak and Fujifilm; Kodak filed for bankruptcy in 2012 (PetaPixel). The other examples are from general knowledge.')
 
     # ------------------------------- 25 marks, A*
     T.one(PF, (1920, 'what supernormal profit shows: 2025 P1 Q12 had the lowest 25-mark mean, many believing that maximising profit means abnormal profit'), 'AQA 2025 P1 Q12 (shape)', 25,
@@ -179,7 +179,7 @@ def register(B):
            'Government failure: a regulator that sets the price has less information than the firm, and a price that is too low may stop research',
            "Examples: Covid vaccines (2021), with very high profits and very large benefits; Martin Shkreli's firm, which raised the price of Daraprim, an old medicine, by about 5,000% in 2015; NVIDIA since 2023, with high profits that attract rivals; UK water companies, monopolies whose profits are limited by a regulator",
            'An overall assessment of whether supernormal profit is a sign that something has gone wrong'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: nearly 90% of the medicines that enter clinical trials fail (Motley Fool, on industry data from 1996 to 2014). Prices, profits and the examples are from general knowledge.')
     T.one(PV, (1930, 'productivity, wages and demand joined: 2025 P1 Q11 (lowest mean) few defined productivity, and 2024 P1 Q10 had few Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
           'A string quartet needs four people and about twenty-five minutes to play a piece by Haydn, exactly as it did in 1790. Yet the players earn far more than their predecessors did, because pay in the rest of the economy has gone up. The economist William Baumol pointed out in the 1960s that hairdressers, teachers and carers face the same problem. Some conclude that such firms cannot survive for ever. However, people in rich countries spend more on many of these services than ever before.',
           'Assess the view that a firm whose productivity does not grow must sooner or later close.',

@@ -33,7 +33,7 @@ def register(B):
             'The boundary for these firms did not shift; an outward shift would need more or better resources',
             'On the boundary more of one good would again mean less of the other',
             'Good answers explain why the point lay inside and separate the movement from a shift'],
-           real='Figures from general knowledge, rounded. ',
+           real='Checked 24 Dec 2026: power cuts stopped on 26 March 2024, credited mainly to fewer breakdowns and better repair of existing power stations (Daily Maverick, January 2025). There were cuts on 332 days of 2023 by 11 December (Independent Online).',
            facts='Eskom and press reports', own=True)
 
     # ------------------------------- 9 marks, A*
@@ -50,7 +50,7 @@ def register(B):
             'Which choice is right is a value judgement: those who went without in 1965 may not be those who gained later',
             'Investment is not the only cause: exports, education, institutions and the price of cocoa also matter',
             'Good answers explain replacement as well as growth of capital and show both paths'],
-           real='Figures from general knowledge, rounded. ',
+           real='Checked 24 Dec 2026: GDP per head was $159 in South Korea and $175 in Ghana in 1960, and $36,343 and $2,419 in 2024 (World Bank). Investment and working hours are from general knowledge.',
            facts='the World Bank', own=True)
     T.nine(ME, (1930, 'cause and coincidence in data, shown by two markets: 2024 P1 Q7 explanations that began from the wrong shift were usually wrong, and here the data themselves invite that mistake'), 'AQA 2024 P1 Q07 (method, harder)', 'When dearer petrol sells more',
            """A student collected monthly figures for the price of petrol in the United States and the amount sold. In summer the price was usually higher than in winter, and drivers bought more petrol, not less. At first sight this seems to break the law of demand. But most Americans take their holidays in July and August and travel long distances by car. When studies allow for the season, or look at changes in price caused by broken pipelines or refineries, they find that a higher price does reduce the amount bought.""",
@@ -65,12 +65,12 @@ def register(B):
             'Economists cannot often run experiments, so they look for such events or allow for other factors with statistics',
             'If theory and well-made tests still disagreed, the theory would have to be changed',
             'Good answers explain with the diagram which curve the figures trace out and why'],
-           real='Prices and sales of petrol in the USA are usually higher in summer (general knowledge). The student is an example.',
+           real='Checked 24 Dec 2026: the US Energy Information Administration reports that petrol prices rise in spring and peak in late summer, when people drive more; prices in August were on average about 40 cents a gallon above January from 2004 to 2023. The student is an example.',
            facts='the US Energy Information Administration (the student is an example)', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(AC, (1630, 'four factors with their rewards and an example each: a list that is learnt in the first weeks'), 'AQA P1 (15-mark shape)', 15,
-          'The electric car factory that BMW runs in Leipzig in Germany stands on land bought from local farmers. It employs several thousand people, from cleaners to engineers, and hundreds of robots. None of this would have happened if somebody had not decided to risk money on a new kind of car.',
+          'The electric car factory that BMW runs in Leipzig in Germany stands on a large site in the north of the city. More than 11,000 people work there, from cleaners to engineers, beside highly automated assembly lines. None of this would have happened if somebody had not decided to risk money on a new kind of car.',
           'Explain, using examples, what is meant by the factors of production.',
           ['Factors of production: resources used to produce goods and services',
            'Land: all natural resources, e.g. the site of the factory; reward: rent',
@@ -81,7 +81,7 @@ def register(B):
            'They are scarce, so choices must be made (diagram: PPF)',
            'More or better factors shift the boundary outwards',
            'Good answers explain all four with one developed example and their rewards'],
-          'BMW has built electric cars in Leipzig since 2013 (general knowledge).')
+          'Checked 24 Dec 2026: BMW has built electric cars in Leipzig since 2013, and over 11,600 people work at the plant (BMW Group, 2025).')
     T.one(ME, (1690, 'one distinction with examples; needs exact wording, but nothing to weigh'), 'AQA 2025 P1 Q09 (shape)', 15,
           "'In the year to March 2025, 27% of children in the UK lived in poverty after housing costs.' 'It is wrong that so many children are poor in a rich country.' Statements of both kinds are heard in the same debate, often in the same speech. Economists can check the first against official figures. They cannot check the second in this way, although it may matter more to voters.",
           'Explain, using examples, the difference between positive and normative statements and why it matters in economics.',
@@ -98,7 +98,7 @@ def register(B):
 
     # ------------------------------- 15 marks, A*
     T.one(PP, (1910, 'the shape of the boundary explained from resources: Nov 2020 P1 Q11 surprisingly few used the PPF for more than one feature, and 2025 P1 Q11 costs were left vague'), 'AQA Nov 2020 P1 Q11 (harder)', 15,
-          'When the United States entered the Second World War, car makers such as Ford switched to tanks and aircraft within months. They already had engineers, machines and assembly lines. As war production grew to about 40% of GDP, shipyards and arms factories had to take on people with no experience, from shop assistants to hairdressers. Each further tank meant giving up more of other things than the one before.',
+          'When the United States entered the Second World War, car makers such as Ford switched to tanks and aircraft within months. They already had engineers, machines and assembly lines. As war production grew to more than 40% of GDP, shipyards and arms factories had to take on people with no experience, from shop assistants to hairdressers. Each further tank meant giving up more of other things than the one before.',
           'Explain what the shape of a production possibility boundary shows about opportunity cost, and why it is usually drawn as a curve.',
           ['Slope of the boundary: the amount of one good given up for one more unit of the other: marginal opportunity cost',
            'Straight line: constant opportunity cost: all resources are equally good at both',
@@ -110,7 +110,7 @@ def register(B):
            'With economies of scale the boundary could be bowed inwards: falling opportunity cost: a reason to specialise fully',
            'Over time people can be retrained, so the curve becomes flatter',
            'Good answers use marginal changes and explain the shape from resources, not only describe it'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: US defence spending was above 40% of GDP in 1943 and 1944 (Federal Reserve Bank of St. Louis). The rest is from general knowledge.')
     T.one(ME, (1930, 'method applied to conflicting evidence: 2022 P1 Q9 many ran out of things to say on an abstract topic, and the 15 with the lowest mean in 2025 P1 (Q11) suffered from missing definitions'), 'AQA 2022 P1 Q09 (abstract, harder)', 15,
           'In April 1992 the American state of New Jersey raised its minimum wage, while neighbouring Pennsylvania did not. David Card and Alan Krueger compared fast food restaurants in both states and found that no jobs had been lost. David Neumark and William Wascher used pay records from the same restaurants and found that jobs had been lost after all. More than thirty years later economists still disagree about how large such effects are.',
           'Explain why economists who use the same methods may reach different conclusions about the effects of a policy.',
@@ -161,9 +161,9 @@ def register(B):
            'It depends on the resource, on the time available and on the cost of alternatives',
            'Judgement: using less is best in an emergency; in the long run technology and prices matter as much',
            'Government failure: rules are hard to check, and leaks from public pipes may waste more than households do',
-           'Examples: Cape Town (2018); Israel, with desalination and drip irrigation; the cod fishery off Newfoundland, closed in 1992; the UK plastic bag charge (2015), after which use in large shops fell by over 90%; aluminium recycling',
+           'Examples: Cape Town (2018); Israel, with desalination and drip irrigation; the cod fishery off Newfoundland, closed in 1992; the UK plastic bag charge (2015), after which use in large shops fell by 98%; aluminium recycling',
            'An overall assessment of whether using less is the best way'],
-          'Cape Town limited use to 50 litres a person a day from 1 February 2018. Other figures from general knowledge, rounded.')
+          'Checked 24 Dec 2026: Cape Town limited use to 50 litres a person a day from 1 February 2018, and use fell from 1,200 million litres a day in February 2015 to 511 million in March 2018 (Daily Maverick). Desalination supplies about 80% of Israel\'s municipal drinking water (Times of Israel). Plastic bags: Defra, 2025 to 2026, main retailers in England against 2014. Newfoundland is from general knowledge.')
 
     # ------------------------------- 25 marks, A*
     T.one(ME, (1940, 'models judged by assumptions or by predictions: 2025 P1 Q12 on what firms aim at had the lowest 25-mark mean, many describing effects and not reasons'), 'AQA 2025 P1 Q12 (shape)', 25,
@@ -184,7 +184,7 @@ def register(B):
            'Examples: rent controls in Berlin (2020–21), where fewer flats were offered for rent, as the simple model predicts; the minimum wage in the UK, where job losses were smaller than many models had predicted; auctions of mobile phone licences, designed with economic theory; the models used before 2008',
            'An overall assessment of whether models are of little value because of their assumptions'])
     T.one(SC, (1920, 'three questions of allocation in a modern setting without a market price: 2022 P1 Q10 on giving something away for free had few Levels 4 and 5'), 'AQA 2022 P1 Q10 (shape)', 25,
-          'In March 2020 hospitals in the north of Italy had more patients who needed help to breathe than ventilators. Doctors had to decide who should get one. In the UK the National Institute for Health and Care Excellence (NICE) decides which new medicines the NHS will pay for, partly by comparing their cost with the healthy years of life that they add. Some people find such calculations cold. Others say that avoiding them costs lives.',
+          'In March 2020 intensive care units in the north of Italy were overwhelmed by patients who needed help to breathe. Doctors had to decide who should be treated first, and their professional society published advice on how to choose. In the UK the National Institute for Health and Care Excellence (NICE) decides which new medicines the NHS will pay for, partly by comparing their cost with the healthy years of life that they add. Some people find such calculations cold. Others say that avoiding them costs lives.',
           'Assess the view that economics has little to say about how to allocate resources when lives are at stake.',
           ['Scarcity and choice do not disappear: each machine for one patient is refused to another: opportunity cost in lives',
            'Ways to allocate: price, queue, lottery, need, expected benefit, age: each has its incentives and its winners',
@@ -200,4 +200,4 @@ def register(B):
            'Government failure: politicians may pay for treatments that win headlines, as with the Cancer Drugs Fund in England from 2011',
            "Examples: NICE; the Oxford–AstraZeneca vaccine, sold at cost, and the sharing of vaccines through COVAX; Alvin Roth's work on matching kidney donors and patients without a price; Iran, where kidneys may legally be sold",
            'An overall assessment of whether economics has little to say when lives are at stake'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: the advice of the Italian society of anaesthetists and intensive care doctors (SIAARTI), 6 March 2020. The way in which NICE compares cost and healthy years, and the other examples, are from general knowledge.')

@@ -8,26 +8,26 @@ def register(B):
 
     # ------------------------------- 9 marks, B
     T.nine(UN, (1650, 'cyclical unemployment from a single fall in AD, with the chain given by the case'), 'AQA Nov 2020 P2 Q03 (shape)', 'Finland loses its customer',
-           """For decades the Soviet Union was one of Finland's largest customers, buying ships, machinery, paper and clothes. In 1991 the Soviet economy collapsed, and Finland's exports to it fell by about two thirds in a single year. Shipyards and clothing factories laid off workers. Shops, cafes and builders that had never sold anything abroad soon lost customers too. Unemployment in Finland was about 3% in 1990. By 1994 it was close to 17%.""",
-           "Finland's exports to it fell by about two thirds in a single year", 'With the help of a diagram, explain how a fall in aggregate demand is likely to affect unemployment.',
+           """For decades the Soviet Union was one of Finland's largest customers, buying ships, machinery, paper and clothes. In 1991 the Soviet economy collapsed, and Finland's exports to it fell by about two thirds in a few months. Shipyards and clothing factories laid off workers. Shops, cafes and builders that had never sold anything abroad soon lost customers too. Unemployment in Finland rose from 3.5% to almost 19% within a few years.""",
+           "Finland's exports to it fell by about two thirds in a few months", 'With the help of a diagram, explain how a fall in aggregate demand is likely to affect unemployment.',
            'AD shifts left from AD1 to AD2 along SRAS; real output falls from Y1 to Y2, a negative output gap, so employment falls',
            ['Cyclical (demand-deficient) unemployment: too little demand in the whole economy',
             'Exports are part of AD, which shifts left ([[fell by about two thirds]])',
             'Firms sell less and cut output; demand for labour is derived ([[laid off workers]])',
             'Those without work spend less, so others lose their jobs: the multiplier ([[had never sold anything abroad]])',
-            'Unemployment rises from about 3% to close to 17%',
+            'Unemployment rises from 3.5% to almost 19%',
             'Diagram: real output falls to Y2, below normal capacity',
             'It is not structural at first: many workers have skills that would be wanted if demand came back',
             'If it lasts, skills are lost and it may become structural',
             'Good answers go from AD to output and then to jobs, and name the type'],
-           real='Figures from general knowledge, rounded. The loss of Soviet trade was one of several causes of the Finnish recession; a banking crisis and high interest rates were others.', own=True,
-           facts='Statistics Finland')
+           real='Checked 24 Dec 2026: exports to the Soviet Union fell by 67% in the first half of 1991 (Gorodnichenko, Mendoza and Tesar, CEPR); unemployment is from Wikipedia (Early 1990s depression in Finland). The loss of Soviet trade was one of several causes of the Finnish recession; a banking crisis and high interest rates were others.', own=True,
+           facts='a study by the CEPR and press reports')
     T.nine(CI, (1680, 'cost-push inflation from wages: one shift of SRAS with the direction given by the extract'), 'AQA 2023 P2 Q11 (9-mark shape)', 'Pay and prices in the 1970s',
-           """In 1974 and 1975 trade unions in the UK won very large pay rises. Average earnings rose by about a quarter in a year, partly because workers expected prices to go on rising. Output per worker did not go up at all. Firms from bakers to car makers raised their prices to cover the higher wage bill, and retail prices rose by 24% in 1975, the highest annual rate since the First World War. Real output fell slightly, and the number of people out of work passed one million.""",
+           """In 1974 and 1975 trade unions in the UK won very large pay rises. In the year to April 1975 average earnings rose by about 30%, partly because workers expected prices to go on rising. Output per worker did not go up at all. Firms from bakers to car makers raised their prices to cover the higher wage bill, and retail prices rose by 24% in 1975, the highest annual rate since the First World War. Real output fell slightly, and the number of people out of work passed one million.""",
            'retail prices rose by 24% in 1975', 'With the help of a diagram, explain how a large rise in wages may cause inflation.',
            'SRAS shifts left from SRAS1 to SRAS2 along an unchanged AD curve; the price level rises from P1 to P2 and real output falls from Y1 to Y2',
            ['Wages are the largest part of costs for most firms',
-            'Productivity has not risen ([[Output per worker did not go up at all]]), so labour cost for each unit goes up by about a quarter',
+            'Productivity has not risen ([[Output per worker did not go up at all]]), so labour cost for each unit goes up by about 30%',
             'SRAS shifts left (diagram)',
             'Firms raise prices to protect their profit ([[raised their prices to cover the higher wage bill]])',
             'The price level rises: cost-push inflation; output falls ([[Real output fell slightly]])',
@@ -35,7 +35,7 @@ def register(B):
             'Higher incomes may also raise consumption: some demand-pull inflation',
             'If productivity had risen as fast as pay, there would be no pressure on prices',
             'Good answers explain the role of productivity and show both effects on the diagram'],
-           real='Figures from general knowledge, rounded. The rise in the price of oil in 1973 was another cause of the inflation.', own=True,
+           real='Checked 24 Dec 2026: earnings rose by 30.5% in the year to April 1975 (Hansard, 1 July 1975); prices rose by 24.2% in 1975 and real GDP fell by 1.5% (ONS data). Productivity and the number out of work are from general knowledge. The rise in the price of oil in 1973 was another cause of the inflation.', own=True,
            facts='the Office for National Statistics')
 
     # ------------------------------- 9 marks, A*
@@ -53,7 +53,7 @@ def register(B):
             'To lower the natural rate itself supply-side policies are needed',
             'If people form expectations quickly, even the short-run gain is small',
             'Good answers explain each movement on the diagram by expectations, in the right order'],
-           real='Figures from general knowledge, rounded (US Bureau of Labor Statistics). Friedman gave his lecture in December 1967; it was published in 1968.', own=True,
+           real='Checked 24 Dec 2026: unemployment was 5.2% in 1964, 3.5% in 1969, 5.9% in 1971 and 4.9% in 1973, inflation 1.3%, 5.5%, 4.3% and 6.2% (US Bureau of Labor Statistics data). Friedman gave his lecture in December 1967; it was published in 1968.', own=True,
            facts='the US Bureau of Labor Statistics')
     T.nine(CD, (1920, 'real interest and unexpected inflation: 2023 P2 Q8 students named inequality as an effect but did not analyse why'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Five-year loans from 2020',
            """In 2020 a household in the UK could take out a mortgage with an interest rate fixed at about 2% for five years. The government could borrow for five years at close to 0%. Lenders expected inflation to stay near the Bank of England's 2% target. Instead prices rose by about 27% between 2020 and 2025, while average pay rose by about a third. Borrowers still owed the same number of pounds. A saver who had put £1,000 into a five-year government bond in 2020 got £1,000 back in 2025, enough to buy what £790 had bought five years before.""",
@@ -67,7 +67,7 @@ def register(B):
             'In the whole economy: savers and pensioners with fixed incomes lose; households with mortgages and the government gain',
             'Afterwards lenders ask for higher rates or do not lend, which reduces investment: a cost for all',
             'Good answers use the real rate and the word "unexpected" with figures'],
-           real='Figures from general knowledge, rounded. CPI rose by about 27% and average weekly earnings by about a third between 2020 and 2025.', own=True,
+           real='Checked 24 Dec 2026: prices rose by 26.8% between 2020 and 2025 (World Bank and ONS data). The rise in average weekly earnings and the interest rates of 2020 are from general knowledge, rounded.', own=True,
            facts='the Office for National Statistics and the Bank of England')
 
     # ------------------------------- 15 marks, B
@@ -113,9 +113,9 @@ def register(B):
            'Low inflation with some falling prices (computers) is not deflation at all',
            'In practice both causes may be at work, as in Japan after 1995',
            'Good answers use two diagrams and trace what happens to output, debt and real interest in each case'],
-          'Figures from general knowledge, rounded.')
+          'Checked 24 Dec 2026: consumer prices in the USA fell by about 26% between 1929 and early 1933 (US Bureau of Labor Statistics data). The period from 1870 to 1896 and unemployment are from general knowledge.')
     T.one(PC, (1910, 'why the curve moves: Nov 2020 P2 Q11 most wrote only on demand even for supply shocks, and 2024 P2 Q12 most kept to the short-run curve'), 'AQA 2024 P2 Q11 (shape)', 15,
-          'In 1958 Bill Phillips showed that in the UK low unemployment had gone together with fast-rising wages for almost a hundred years. In the 1970s, however, inflation and unemployment rose together. Between 2015 and 2019 UK unemployment fell from about 5.5% to 3.8%, the lowest for over forty years, and inflation stayed close to 2%. Some economists have declared the relationship dead, while others believe that it is only hidden.',
+          'In 1958 Bill Phillips showed that in the UK low unemployment had gone together with fast-rising wages for almost a hundred years. In the 1970s, however, inflation and unemployment rose together. Between 2015 and 2019 UK unemployment fell from about 5.5% to 3.8%, the lowest for over forty years, but inflation stayed low, between 0.4% and 2.6% a year. Some economists have declared the relationship dead, while others believe that it is only hidden.',
           'Explain why the relationship between inflation and unemployment may not be stable over time.',
           ['Short-run Phillips curve: lower unemployment, more pressure on wages, higher inflation: a movement along it is caused by changes in AD (diagram)',
            'The curve shifts up if expected inflation rises: workers and firms build it into wages and prices',
@@ -127,7 +127,7 @@ def register(B):
            'In the long run the curve is vertical: no lasting trade-off',
            'So the data show many points from different curves, which looks like no relationship',
            'Good answers separate movements from shifts and tie each period to a cause'],
-          'UK unemployment fell from about 5.5% in early 2015 to about 3.8% in 2019 (ONS).')
+          'Checked 24 Dec 2026: inflation from 2015 to 2019, World Bank data. UK unemployment fell from about 5.5% in early 2015 to about 3.8% in 2019 (ONS, from general knowledge).')
 
     # ------------------------------- 25 marks, B
     T.one(CD, (1680, 'winners, losers and a moderate rate: accessible arguments on both sides of a simple claim'), 'AQA Nov 2020 P2 Q12 (shape)', 25,
@@ -164,7 +164,7 @@ def register(B):
            'Government failure: projects may be chosen for speed or votes and not for their value, and the jobs may end when the money does',
            "Examples: Spain's Plan E (2009); the New Deal in the USA in the 1930s; the UK furlough scheme (2020–21), which kept unemployment close to 5%; Germany's labour market reforms (2003–05), after which unemployment fell without more spending",
            'An overall assessment of whether more government spending is the best way'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: the fund of €8 billion and the 421,732 jobs, some of them very short, are from the International Labour Organization. The unemployment rate is from general knowledge.')
 
     # ------------------------------- 25 marks, A*
     T.one(OB, (1940, 'one aim above the others: 2022 P2 Q8 weak answers wrote on control and not on importance, and 2023 P2 Q12 only listed conflicts'), 'AQA 2023 P2 Q12 (shape)', 25,

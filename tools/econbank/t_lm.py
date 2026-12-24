@@ -376,25 +376,25 @@ def register(B):
             'Real, checked 23 Dec 2026 (ONS, Gender pay gap in the UK: 2026, provisional): full-time gap 6.8% (7.2% in 2025, 16.4% 25 years earlier); all employees 12.3%. Ethnicity and disability pay gap reporting is planned for large employers and not yet in force: recheck.')
 
     # =============================== CONTEXTS ===============================
-    y = list(range(2016, 2027)); gv = [F(x) for x in (118, 121, 124, 120, 84, 116, 131, 112, 96, 83, 74)]
-    f1 = chart('Graduate jobs advertised by large UK employers, 2016 to 2026 (thousands)', y, [('Jobs', gv)], 'Thousands', ymin=60, fmt_=lambda v: '%d' % v, show=[(0, 6)], half=True)
-    ap = [F(x) for x in (38, 39, 41, 43, 62, 71, 74, 88, 109, 128, 142)]
-    f2 = chart('Average number of applications for each graduate job, 2016 to 2026', y, [('Applications', ap)], 'Applications per job', kind='bar', fmt_=lambda v: '%d' % v, fig=2, half=True)
-    c01 = safe(pct(gv[6], gv[-1]), 1)
-    T.context(LD, (1850, '01 one-step % fall; 03 MRP shift down for one group and up for another (2018 P1 Q7); 04 markets or the state, 2018 P1 Q8'), 'AQA 2018 P1 Q05–Q08 (shape)', 'Artificial intelligence and graduate jobs', [f1, f2],
+    # Institute of Student Employers, Student Recruitment Survey 2025 (years of recruitment) and its reports of October 2024 and 2025
+    ap, gv = [F(x) for x in (38, 86, 140, 140)], [F(6), F(4), F(-8)]
+    f1 = chart('Average number of applications for each graduate job at large UK employers, 2002–03 to 2024–25', ['2002–03', '2022–23', '2023–24', '2024–25'], [('Applications', ap)], 'Applications per job', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(4)], half=True, source='Source: Institute of Student Employers, 2025')
+    f2 = chart('Change in the number of graduate jobs at large UK employers, 2022–23 to 2024–25 (% on the year before)', ['2022–23', '2023–24', '2024–25'], [('Change', gv)], '% change', kind='bar', ymin=-10, fmt_=lambda v: ('−' if v < 0 else '') + '%d' % abs(v), show=[(0, i) for i in range(3)], fig=2, half=True, source='Source: Institute of Student Employers, 2025')
+    c01 = safe(pct(ap[1], ap[-1]), 1)
+    T.context(LD, (1850, '01 one-step % rise; 03 MRP shift down for one group and up for another (2018 P1 Q7); 04 markets or the state, 2018 P1 Q8'), 'AQA 2018 P1 Q05–Q08 (shape)', 'Artificial intelligence and graduate jobs', [f1, f2],
               ('The missing first rung', ['''For decades a degree was a reliable route into a well-paid office job. New graduates at law firms, banks and consultancies began by checking documents, summarising reports and building spreadsheets. In return for a modest starting salary they learned the business and moved up.''',
                          '''Much of that first-year work can now be done by artificial intelligence (AI) in minutes. Several large employers have cut the number of graduates they take on, and those that still recruit report hundreds of applications for a single place. Starting salaries in some of these jobs have not risen for three years, although prices have.''',
                          '''The effect is not the same everywhere. Firms are competing hard for engineers who can build and run AI systems, and pay for the best of them has soared. Employers of nurses, electricians and teachers still cannot find enough staff. Economists point out that rising employment costs and a slow economy have also made firms cautious, so AI is not the only cause. What worries many of them most is that a generation may never get the first job that leads to all the others.''']),
               ('What should be done?', ['''Some economists expect the market to adjust. When cash machines arrived, banks at first needed fewer cashiers in each branch, but the lower cost of running a branch led them to open more. New technology has destroyed jobs for two centuries, they say, and has always created more. Students are already moving towards courses in healthcare, engineering and skilled trades.''',
                                       '''Others fear that this time is different, because AI can do the thinking as well as the lifting. If firms stop training beginners, they may run short of experienced staff in ten years' time. No single firm has a reason to solve that problem, because the workers it trains can leave for a rival. Unemployment among recent graduates is already higher than for the workforce as a whole, and many are taking jobs in shops and bars that do not need a degree.''',
                                       '''Suggestions include a tax on firms that replace workers with AI, grants for employers that take on graduates, and free retraining for anyone whose job disappears. 'Governments cannot pick the jobs of the future,' said one business leader. 'They should leave the labour market to sort itself out.' ''']),
-              'Using the data in Extract A (Figure 1), calculate the percentage change in the number of graduate jobs advertised between 2022 and 2026. Give your answer to one decimal place.',
-              calc2(fmt(c01, 1, True) + '%', '(74 − 131) ÷ 131 × 100 = %s%%' % fmt(pct(gv[6], gv[-1]), 3), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; the fall in jobs (57 thousand) on its own scores 0'),
+              'Using the data in Extract A (Figure 1), calculate the percentage change in the average number of applications for each graduate job between 2022–23 and 2024–25. Give your answer to one decimal place.',
+              calc2(fmt(c01, 1, True) + '%', '(140 − 86) ÷ 86 × 100 = %s%%' % fmt(pct(ap[1], ap[-1]), 3), 'the right method with a slip in rounding; OR the wrong base (38.6%, dividing by 140); the rise in applications (54) on its own scores 0'),
               'Explain how the data in Extract A show that there is excess supply in the market for graduate jobs.',
               ['Excess supply of labour: more people want to work at the current wage than firms want to hire',
-               'Figure 2: applications for each job rose from 38 in 2016 to 142 in 2026, nearly four times as many, and rose every year',
-               'Figure 1: the number of jobs fell from 131 000 in 2022 to 74 000 in 2026 (%s)' % chg(gv[6], gv[-1]),
-               'Even at the peak for jobs in 2022 there were about 74 applications for each one, so the problem did not begin with the recent fall',
+               'Figure 1: applications for each job rose from 38 in 2002–03 to 140 in 2024–25, nearly four times as many',
+               'Figure 2: the number of jobs grew by 6% and then 4%, but fell by 8% in 2024–25',
+               'Applications per job rose from 86 to 140 in a year in which jobs were still growing, so the fall in jobs is not the only cause',
                'If the market cleared, the wage would fall or jobs would rise until the numbers matched; the widening gap shows that it has not',
                'Good answers note that one person makes many applications, and online applying is easy, so applications overstate the number of people'],
               ('B', 'Firms are competing hard for engineers who can build and run AI systems', 'With the help of a diagram, explain how advances in artificial intelligence may raise the wages of some workers and lower the wages of others.'),
@@ -408,7 +408,7 @@ def register(B):
                'Good answers explain why MRP changes in each case'],
               ('C', 'They should leave the labour market to sort itself out', 'Using the data in the extracts and your knowledge of economics, evaluate the view that the government should not intervene when new technology changes the demand for labour.'),
               ['Definitions: derived demand, structural unemployment, occupational immobility, market forces',
-                  'Context: graduate jobs fell by over 40% in four years and applications per job almost doubled (Extract A)',
+                  'Context: graduate jobs fell by 8% in 2024–25, and applications per job rose by almost two thirds in two years (Extract A)',
                   'For no intervention: wages signal where labour is wanted; students are already responding ([[C:moving towards courses in healthcare]]); lower costs create new jobs, as with cash machines',
                   'A tax on AI would slow productivity growth, push firms abroad and be hard to define; governments have a poor record of picking winners',
                   'Against: retraining takes time and money, and workers are occupationally immobile, so unemployment can last and cause a permanent loss of skills',
@@ -421,12 +421,13 @@ def register(B):
                   'Evaluation: depends on the speed of change, on whether AI replaces or helps workers, and on time period. Markets may adjust in the long run, but the case for help with training and moving is strong; the case for taxing the technology is weaker',
                   'Examples: Denmark combines easy hiring and firing with generous benefits and retraining ("flexicurity"); UK coalfields that lost jobs in the 1980s still have lower employment, which shows the cost of leaving adjustment to the market',
                   'An overall assessment of whether the government should intervene when technology changes the demand for labour'],
-              'The extract is illustrative. Its claims follow the pattern of UK reports in 2025 and 2026 of fewer graduate vacancies and more applications for each one, but the numbers are not taken from any survey.')
+              'Real, checked 24 Dec 2026: applications and jobs are from the Institute of Student Employers (surveys of 2024 and 2025). The Institute itself puts the rise in applications per job in 2023–24 at 59%, slightly less than its yearly averages imply. Extracts B and C are illustrative news text.')
 
-    y = list(range(2015, 2026)); td = [F(x, 10) for x in (478, 492, 507, 521, 548, 551, 554, 561, 590, 634, 657)]; md = [F(x, 10) for x in (275, 281, 286, 295, 304, 313, 312, 331, 350, 374, 391)]
-    f1 = chart('Median yearly pay of full-time train drivers and of all full-time employees, 2015 to 2025 (£000)', y, [('Train drivers', td), ('All employees', md)], '£ thousand', ymin=20, fmt_=lambda v: '%.1f' % v, half=True)
-    f2 = chart('Share of employees who belong to a trade union, selected groups, 2025 (%)', ['Public', 'Private', 'Teaching', 'Rail', 'Hotels', 'Drivers'], [('Union members', [F(x) for x in (48, 12, 47, 49, 4, 95)])], 'Per cent', kind='bar', fmt_=lambda v: '%d' % v, xlabel='Drivers = train drivers', fig=2, half=True)
-    diff1 = td[-1] / md[-1]; c01 = safe(diff1 * 100 - 100, 1)
+    # ONS, Annual Survey of Hours and Earnings, April 2026, provisional; DBT, Trade union membership 1995 to 2025
+    td, md = F(74376), F(40911)
+    f1 = chart('Median yearly pay of full-time employees in the UK, April 2026 (£)', ['Train and tram drivers', 'All employees'], [('Median pay', [td, md])], '£', kind='bar', ymin=0, fmt_=lambda v: '%d %03d' % divmod(int(v), 1000) if v >= 1000 else '%d' % v, show=[(0, 0), (0, 1)], half=True, source='Source: Office for National Statistics, 2026 (provisional)')
+    f2 = chart('Share of UK employees who belong to a trade union, 2025 (%)', ['Private', 'Transport', 'Education', 'Public'], [('Union members', [F(x, 10) for x in (121, 332, 474, 485)])], 'Per cent', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v if v % 1 else '%d' % v, show=[(0, i) for i in range(4)], xlabel='Private = private sector; Public = public sector', fig=2, half=True, source='Source: Department for Business and Trade, 2026')
+    diff1 = td / md; c01 = safe(diff1 * 100 - 100, 1)
     T.context(IM, (1880, '01 "how much more than" needs the right base (2022 P1 Q5: almost 40% zero); 03 union wage diagram; 04 a two-sided 25 on unions (2024 P1 Q8)'), 'AQA 2024 P1 Q05–Q08 (shape)', 'Train drivers and their union', [f1, f2],
               ('Why are train drivers so well paid?', ['''Train drivers are among the best paid workers in Britain who do not need a degree. A new driver trains for a year or more, and each driver must learn every signal and gradient on a route before driving it alone. Train companies often poach drivers from each other because it is cheaper than training their own.''',
                          '''Nearly all train drivers belong to the same trade union. If they stop work the trains stop too, because nobody else is allowed to take their place. A day without trains costs the companies millions of pounds in lost fares and keeps commuters away from work.''',
@@ -435,15 +436,15 @@ def register(B):
               ('Good for whom?', ['''Supporters of trade unions say that drivers show what can be won when workers stand together. A single worker has little choice but to accept what an employer offers, while a union can bargain as an equal. Unions also press for safer working hours, and a tired driver is a danger to everybody on the train.''',
                                  '''Critics reply that someone else pays for the higher wages. Passengers pay higher fares and taxpayers cover much of the railway's losses. Working practices agreed long ago, such as making Sunday work voluntary, lead to cancelled trains. Some companies abroad have introduced driverless trains, and critics say that high pay will bring that day closer in Britain. They add that a long strike does the most harm to people who had no part in the argument, such as nurses and shop workers who cannot work from home.''',
                                  '''Others point to the wider labour market. Most private sector workers have no union to speak for them, and their pay has grown slowly for more than a decade once inflation is taken into account. 'If more workers had a strong union,' one economist argued, 'Britain would have higher pay, better jobs and a fairer economy.' ''']),
-              'Using the data in Extract A (Figure 1), calculate how much higher, in percentage terms, the median pay of train drivers was than the median pay of all employees in 2025. Give your answer to one decimal place.',
-              calc2(fmt(c01, 1) + '%', '(65.7 − 39.1) ÷ 39.1 × 100 = %s%%' % fmt(diff1 * 100 - 100, 3), 'the right method with a slip in rounding, or no %% sign; OR the wrong base (%s%%, dividing by 65.7)' % fmt((td[-1] - md[-1]) / td[-1] * 100, 1)),
+              'Using the data in Extract A (Figure 1), calculate how much higher, in percentage terms, the median pay of train drivers was than the median pay of all employees in 2026. Give your answer to one decimal place.',
+              calc2(fmt(c01, 1) + '%', '(74 376 − 40 911) ÷ 40 911 × 100 = %s%%' % fmt(diff1 * 100 - 100, 3), 'the right method with a slip in rounding, or no %% sign; OR the wrong base (%s%%, dividing by 74 376)' % fmt((td - md) / td * 100, 1)),
               'Explain how the data in Extract A show that trade unions may raise the pay of their members.',
               ['A union bargains for its members as a group, so where membership is high we would expect higher pay than the market would give',
-               'Figure 2: 95% of train drivers are in a union, against 12% in the private sector and 4% in hotels',
-               'Figure 1: drivers\' median pay was £65 700 in 2025, against £39 100 for all employees, and it was higher in every year shown',
-               'Drivers\' pay rose from £47 800 to £65 700 (%s), with the fastest rise in 2023 to 2025 around the end of the dispute' % chg(td[0], td[-1]),
-               'Good answers see the limits: pay of all employees rose by %s, slightly faster, so the union has kept a lead and not widened it' % chg(md[0], md[-1]),
-               'Training and responsibility also explain a high wage, and teachers have a union but lower pay than drivers: hence "may"'],
+               'Figure 2: 33.2% of employees in transport are in a union, almost three times the 12.1% in the private sector as a whole (and nearly all train drivers: Extract B)',
+               'Figure 1: the median pay of drivers was £74 376 in 2026, against £40 911 for all employees',
+               'So a group with a strong union is paid far more than the typical worker, which fits the claim',
+               'Good answers see the limits: the data are for one year only, so they show that high pay and membership go together and not that one causes the other',
+               'Training and responsibility also explain a high wage, and Figure 2 is for all transport workers and not only for drivers: hence "may"'],
               ('B', 'If they stop work the trains stop too', 'With the help of a diagram, explain how a trade union may be able to raise the wage of train drivers without causing many job losses.'),
               ['Diagram: labour market with a union wage Wu above the equilibrium We against a steep (wage inelastic) demand curve; employment falls only from Q1 to Q2. A monopsony diagram in which the wage rises with no fall in employment is also credited',
                'A union acts as a single seller of labour and uses collective bargaining, backed by the threat of strikes ([[B:many days of strikes]])',
@@ -455,7 +456,7 @@ def register(B):
                'Good answers link the elasticity of demand to the union\'s bargaining power'],
               ('C', 'Britain would have higher pay, better jobs and a fairer economy', 'Using the data in the extracts and your knowledge of economics, evaluate the view that an increase in the power of trade unions would benefit the UK economy.'),
               ['Definitions: trade union, collective bargaining; "benefit the economy" covers workers, firms, consumers and taxpayers',
-                  'Context: 12% of private sector employees are members against 48% in the public sector (Extract A)',
+                  'Context: 12.1% of private sector employees are members against 48.5% in the public sector (Extract A)',
                   'For: where employers have monopsony power, a union can raise both pay and employment (diagram); it gives weak workers a voice ([[C:a union can bargain as an equal]])',
                   'Better conditions and safety ([[C:safer working hours]]) may raise productivity and cut staff turnover; higher pay raises consumption',
                   'Less inequality if low-paid workers gain; higher wages may push firms to invest in capital',
@@ -468,4 +469,4 @@ def register(B):
                   'Evaluation: depends on the market (monopsony or competitive), on whether pay rises are matched by productivity, and on how unions use their power; train drivers are an unusual case, since few workers can stop a whole industry',
                   'Examples: 2022 to 2023 had the most working days lost to strikes in the UK since 1989; in Germany workers sit on the boards of large companies; the Employment Rights Act 2025 makes it easier for UK unions to organise',
                   'An overall assessment of whether more powerful unions would benefit the UK economy'],
-              'Real, checked 23 Dec 2026: the train drivers\' dispute ended in September 2024 with a rise worth about 15% over three years; union membership in 2025 was 12.1% of private and 48.5% of public sector employees (Trade Union Statistics 2025). Other figures are illustrative.')
+              'Real, checked 23 Dec 2026: the train drivers\' dispute ended in September 2024 with a rise worth about 15% over three years; union membership in 2025 was 12.1% of private and 48.5% of public sector employees (Trade Union Statistics 2025). Checked 24 Dec 2026: median pay is from the ONS survey of April 2026 (provisional), as listed by Pay Precision; membership in transport (33.2%) and education (47.4%) is from the same government bulletin. The hotel cleaners and the quotations are illustrative.')

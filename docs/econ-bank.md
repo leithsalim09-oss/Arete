@@ -63,8 +63,9 @@ Section B essay pairs.
   sub-topic, covers the spec and not a label for each question shape. Where no existing question was A* standard, a
   new one was written on a documented trap (`t_el_astar.py`, `t_pc_astar.py`).
 - Ranks B, A and A* only (1550 to 2040). `source` names the real question; "(shape)" means the shape is borrowed for a
-  spec point that question did not test. Every extract and data set is labelled Areté illustrative; real facts in essay
-  stimuli are named and dated in the item's explanation.
+  spec point that question did not test. Extract A uses real figures with their source under each chart, apart from a few
+  theory pairs and the River Arden context, which are labelled Areté illustrative. Each explanation says what was checked and
+  when, what is from general knowledge and what is invented (usually the people quoted).
 
 ## How answers are checked
 
@@ -430,6 +431,13 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
 
 ## Review log
 
+- **24 Dec 2026, eighth review (real data in the last short questions and the contexts, and the fact checks; PRs 315, 316 and
+  318 to 347):** every changed extract, table, scheme and source note read, the calculations redone and the newest figures looked up.
+  - *Put right:* a one-mark answer that was the same as the full-mark one (Japan's price level: both came to -2.2%); the official
+    study of the bus fare cap also says that benefits reach about £1 for each £1 once wellbeing is counted; the number of barber
+    shops that opened in 2023 was not on the page named as its source; the US trade deficit in 1990 (goods only, not all trade).
+  - *Watch for:* when a partial-credit line gives a wrong answer, round it and check that it differs from the right one.
+  - *Recheck before use:* provisional 2026 pay figures (ONS), US data centre spending, battery prices and the bus fare cap.
 - **24 Dec 2026, seventh review (the other 11 topics, PRs 289 and 291 to 300, and real data in the short questions, PRs 301 to
   309, 311 and 313):** every new extract, introduction, data table and scheme read; calculations redone; the main figures checked
   against their publishers. No rating was changed by the review.
@@ -455,7 +463,8 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
   overall assessment. No rating was changed. A rewritten extract or context is a new question with a new id; essays keep theirs.
   - *Watch for:* a scheme line that still speaks of the old introduction (two were found and put right at the end), and
     figures marked as general knowledge, which nobody has yet checked at the source. The two-part Extract A questions (2 and 4 marks) got real
-    data later the same day (PRs 301 on), except in Production, costs and revenue, where they are still labelled as illustrative.
+    data later the same day (PRs 301 on), and the full 40-mark contexts got it on 24 Dec
+    (PRs 338 on). Production, costs and revenue followed in PR 323.
 
 - **24 Dec 2026, fifth review (real markets and examples: price determination, labour market, market failure, government
   intervention, aggregate demand and supply, measures of performance; PRs 277 and 279 to 283):** every new extract,

@@ -377,7 +377,7 @@ def register(B):
                   'Free markets also transmit shocks between markets, so doing nothing does not avoid knock-on effects',
                   'Evaluation: judge each case on whether the total gain in welfare exceeds the total loss, counting the related markets; the existence of side effects is a reason for care, not a reason never to act',
                   'An overall assessment of whether knock-on effects are a good enough reason not to intervene'],
-            'Real: ethanol blending rules exist in the USA, Brazil and India, and about a third or more of the US maize crop goes to ethanol in a typical year (US Department of Agriculture). Checked 23 Dec 2026 from general knowledge of these long-running policies, not a dated figure.')
+            'Checked 24 Dec 2026: ethanol took 36% of the maize used in the USA in 2024/25 (US Department of Agriculture). That the USA, Brazil and India have rules on blending ethanol is from general knowledge.')
     T.essay(DEM, (1840, '15 a list of determinants, developed (2025 P1 Q9 type, high mean); 25 "best way" with an alternative to weigh (2025 P1 Q4: fewer Level 5s)'), 'AQA 2025 P1 Q03–Q04 (essay shape)', ('13', '14'),
             'House prices in England have risen much faster than earnings since the late 1990s: an average home cost about four times average earnings then and close to eight times in recent years. Lower interest rates, a growing population and more people living alone have all been blamed, and so have strict planning rules. The government elected in 2024 set a target of 1.5 million new homes in England over the Parliament.',
             'Explain the main factors that affect the demand for houses in an area.',
@@ -408,11 +408,12 @@ def register(B):
             'Real, checked 23 Dec 2026: the house price to earnings ratio in England (ONS) was about 3.5 in 1997 and about 8 in recent years; the 1.5 million homes target was set in 2024.')
 
     # =============================== CONTEXTS ===============================
-    y = list(range(2018, 2027)); li = [F(x, 10) for x in (131, 92, 62, 135, 556, 317, 104, 86, 181)]
-    f1 = chart('World price of lithium carbonate, yearly average, 2018 to 2026 (£000 per tonne)', y, [('Price', li)], '£000 per tonne', fmt_=lambda v: '%.1f' % v, show=[(0, 2), (0, 4), (0, 7)], half=True)
-    dem = [F(x) for x in (52, 58, 65, 86, 118, 152, 187, 226, 271)]
-    f2 = chart('World demand for lithium by use, 2018 to 2026 (index of tonnes, total in 2018 = 100)', y, [('All uses', [100, 106, 112, 142, 186, 232, 281, 335, 398]), ('Batteries', dem)], 'Index', fmt_=lambda v: '%d' % v, fig=2, half=True)
-    c01 = safe(pct(li[4], li[7]), 1)
+    # US Geological Survey, Mineral Commodity Summaries 2026 (price, real, 2025 estimated; world consumption 2024 and 2025) and 2025 (consumption 2023)
+    th = lambda v: '%d %03d' % divmod(int(v), 1000) if v >= 1000 else '%d' % v
+    li = [F(x, 10) for x in (117, 637, 390, 118, 90)]; dem = [F(x) for x in (170, 220, 263)]
+    f1 = chart('World price of lithium carbonate, yearly average, 2021 to 2025 (US$ thousand per tonne, adjusted for inflation)', list(range(2021, 2026)), [('Price', li)], 'US$ thousand per tonne', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v if v % 10 else '%d' % v, show=[(0, i) for i in range(5)], half=True, source='Source: US Geological Survey, 2026')
+    f2 = chart('World consumption of lithium, 2023 to 2025 (thousand tonnes)', [2023, 2024, 2025], [('Consumption', dem)], 'Thousand tonnes', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 1), (0, 2)], fig=2, half=True, source='Source: US Geological Survey, 2025 and 2026')
+    c01 = safe(pct(li[1], li[4]), 1)
     T.context(EQ, (1840, '01 a one-step % fall; 03 inelastic demand and supply (2023 P3 B32: only a small minority analysed it); 04 market forces or intervention, 2019 P1 Q4'), 'AQA 2019 P1 Q01–Q04 (shape)', 'The price of lithium', [f1, f2],
               ('White gold', ['''Lithium is a soft, light metal used in the rechargeable batteries that power electric cars, phones and laptops, and in the large batteries that store electricity from wind and solar farms. Because it is wanted for what it helps to make, demand for lithium depends on how fast those industries grow.''',
                               '''In 2021 and 2022 sales of electric cars grew much faster than mining companies had expected and battery makers scrambled for supplies. The price of lithium rose more than sixfold in under two years. Mining firms earned record profits and rushed to open new mines in Australia, South America, China and Africa.''',
@@ -422,13 +423,13 @@ def register(B):
                                         '''Some governments have stepped in. Several have bought lithium for national stockpiles, others offer mines a guaranteed minimum price, and a few countries with large reserves have nationalised them or limited exports to encourage battery factories at home. Environmental groups want stricter rules, because extraction can use large amounts of water in some of the driest places on earth.''',
                                         '''Others think governments should keep out. High prices have already led battery makers to develop cells that use sodium, which is cheap and plentiful, and to recycle old batteries. Low prices close the least efficient mines. 'The market has solved every lithium shortage and every lithium glut so far,' said one trader. 'Governments would only get in the way.' ''']),
               'Using the data in Extract A (Figure 1), calculate the percentage change in the price of lithium between 2022 and 2025. Give your answer to one decimal place.',
-              calc2(fmt(c01, 1, True) + '%', '(8.6 − 55.6) ÷ 55.6 × 100 = %s%%' % fmt(pct(li[4], li[7]), 3), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; OR the wrong base (%s%%, dividing by 8.6)' % fmt(pct(li[7], li[4]), 1)),
+              calc2(fmt(c01, 1, True) + '%', '(9.0 − 63.7) ÷ 63.7 × 100 = %s%%' % fmt(pct(li[1], li[4]), 3), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; OR the wrong base (%s%%, dividing by 9.0)' % fmt(pct(li[4], li[1]), 1)),
               'Explain how the data in Extract A (Figure 1 and Figure 2) show that changes in demand alone cannot explain changes in the price of lithium.',
-              ['If only demand mattered, steadily rising demand would mean a steadily rising price',
-               'Figure 2: total demand rose every year, from 100 in 2018 to 398 in 2026, almost four times as much. Demand for batteries rose faster still',
-               'Figure 1: the price fell from £13 100 to £6 200 a tonne between 2018 and 2020, jumped to £55 600 in 2022, then fell to about £8 600 in 2025',
-               'So in 2018 to 2020 and in 2022 to 2025 the price fell while demand was rising. Supply must have grown faster than demand in those years',
-               'Good answers name the missing influence (supply) and pick years when the two figures move in opposite directions'],
+              ['If only demand mattered, rising demand would mean a rising price',
+               'Figure 2: the world used more lithium every year, up from 170 000 tonnes in 2023 to 263 000 in 2025 (%s)' % chg(170, 263),
+               'Figure 1: over the same two years the price fell from $39 000 to $9 000 a tonne (%s)' % chg(390, 90),
+               'So the price fell while consumption was rising. Supply must have grown faster than demand in those years',
+               'Good answers name the missing influence (supply), or note that consumption can rise because the price has fallen: a movement along the demand curve and not a shift'],
               ('B', 'A new lithium mine takes several years to plan and build', 'With the help of a diagram, explain why the price of lithium has risen and fallen so sharply.'),
               ['Diagram: steep (price inelastic) short-run demand and supply curves; demand shifts right and the price rises a long way; later supply shifts right and the price falls a long way. Two diagrams, or one with both shifts, are credited',
                'Derived demand: demand for lithium depends on sales of electric cars and grid batteries ([[B:wanted for what it helps to make]])',
@@ -440,7 +441,7 @@ def register(B):
                'Good answers explain both the rise and the fall, and why the same shift would matter less with elastic curves'],
               ('C', 'The market has solved every lithium shortage and every lithium glut so far', 'Using the data in the extracts and your knowledge of economics, assess the view that changes in the price of lithium are best left to market forces.'),
               ['Definitions: market forces (demand and supply), the functions of price, price stability, intervention',
-                  'Context: the price went from £6 200 to £55 600 and back to £8 600 within five years (Extract A)',
+                  'Context: the price went from $11 700 to $63 700 a tonne and back to $9 000 within four years (Extract A)',
                   'For market forces: high prices rationed lithium to those who valued it most, signalled the need for mines, and encouraged substitutes and recycling ([[C:develop cells that use sodium]]); low prices closed the least efficient mines ([[C:Low prices close the least efficient mines]])',
                   'Governments do not know the right price; stockpiles and guaranteed prices cost taxpayers money and can keep inefficient mines open',
                   'Against: large swings create uncertainty that cuts investment in mines and in electric cars ([[C:Banks see lithium mines as risky]]); short-run inelasticity means the market overshoots in both directions',
@@ -452,12 +453,13 @@ def register(B):
                   'Evaluation: depends on the aim (stable prices, clean extraction, secure supply), on the time period, and on whether private contracts can deal with risk. The market has ended each shortage, but slowly and at a high cost; intervention is easier to defend for external costs than for price',
                   'Examples: Chile brought its lithium industry under more state control from 2023; the Democratic Republic of Congo stopped cobalt exports in February 2025 to raise the price; the US sold oil from its strategic reserve in 2022 to hold the price of petrol down',
                   'An overall assessment of whether changes in the price of lithium are best left to market forces'],
-              'Real, checked 23 Dec 2026 (trade press on lithium carbonate prices): the sixfold rise to the late 2022 peak, the collapse to 2025, the 2026 climb to a two-year high in May and the fall when a large Chinese mine restarted in June. The figures drawn are illustrative values that follow that path.')
+              'Real, checked 23 Dec 2026 (trade press on lithium carbonate prices): the sixfold rise to the late 2022 peak, the collapse to 2025, the 2026 climb to a two-year high in May and the fall when a large Chinese mine restarted in June. Checked 24 Dec 2026: price and world consumption are from the US Geological Survey (Mineral Commodity Summaries 2025 and 2026; the price for 2025 is its estimate).')
 
-    y = list(range(2017, 2027)); up = [F(x) for x in (126, 131, 134, 138, 162, 178, 174, 168, 171, 173)]
-    f1 = chart('Average price of a used car in the UK, 2017 to 2026 (£00)', y, [('Average price', up)], '£ hundred', ymin=100, fmt_=lambda v: '%d' % v, show=[(0, 3), (0, 5)], half=True)
-    nc = [F(x, 100) for x in (254, 237, 231, 163, 165, 161, 190, 195, 202, 205)]
-    f2 = chart('New cars registered in the UK, 2017 to 2026 (millions)', y, [('New cars', nc)], 'Millions', kind='bar', fmt_=lambda v: '%.2f' % v, show=[(0, 3), (0, 4), (0, 5)], fig=2, half=True)
+    # Auto Trader Retail Price Index, December 2022 (yearly averages); new cars: Society of Motor Manufacturers and Traders
+    up = [F(x) for x in (12999, 13538, 15204, 17548)]
+    f1 = chart('Average price of a used car in the UK, yearly average, 2019 to 2022 (£)', [2019, 2020, 2021, 2022], [('Average price', up)], '£', kind='bar', ymin=0, fmt_=th, show=[(0, i) for i in range(4)], half=True, source='Source: Auto Trader, 2023')
+    nc = [F(x, 100) for x in (254, 237, 231, 163, 165, 161, 190, 195, 202)]
+    f2 = chart('New cars registered in the UK, 2017 to 2025 (millions)', list(range(2017, 2026)), [('New cars', nc)], 'Millions', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v if v % 1 else '%d' % v, show=[(0, i) for i in range(2, 7)], fig=2, half=True, source='Source: Society of Motor Manufacturers and Traders')
     mean3 = sum(nc[3:6]) / 3; c01 = safe(mean3, 2)
     T.context(REL, (1850, '01 a mean of three values (2024 P1 Q5 type, almost 60% full); 03 two linked markets, a documented weak point; 04 "most efficient" needs efficiency and fairness'), 'AQA 2024 P1 Q01–Q04 (shape)', 'The market for used cars', [f1, f2],
               ('Why did old cars become so expensive?', ['''Most drivers in the UK never buy a new car. They buy one that somebody else has already owned, usually when it is between three and eight years old. The number of used cars for sale therefore depends on how many new cars were sold several years earlier.''',
@@ -472,9 +474,9 @@ def register(B):
               'Explain how the data in Extract A (Figure 1 and Figure 2) show that new cars and used cars are substitutes.',
               ['Substitutes: when less of one is available, or its price rises, demand for the other rises',
                'Figure 2: new registrations fell from 2.31 million in 2019 to 1.61 million in 2022 (%s)' % chg(nc[2], nc[5]),
-               'Figure 1: the average price of a used car rose from £13 400 in 2019 to £17 800 in 2022 (%s)' % chg(up[2], up[5]),
-               'The biggest jump in used prices (2020 to 2021, £13 800 to £16 200) came just after the biggest fall in new cars (2019 to 2020)',
-               'When new cars recovered to 1.90 million in 2023, used car prices slipped back to £17 400',
+               'Figure 1: the average price of a used car rose from £12 999 in 2019 to £17 548 in 2022 (%s)' % chg(up[0], up[3]),
+               'The large rises in used prices, in 2021 and 2022, came after the sharp fall in new cars in 2020',
+               'New registrations stayed near 1.6 million in all three years from 2020 to 2022, and used prices rose in each of them',
                'The link: buyers who could not get a new car switched to used cars, so demand for used cars shifted right',
                'Good answers note that the effect on price also comes through supply, since fewer new cars today means fewer used cars later'],
               ('B', 'Buyers who could not get a new car turned to a used one instead', 'With the help of a diagram, explain how a shortage of new cars can affect the market for used cars both now and in later years.'),
@@ -487,7 +489,7 @@ def register(B):
                'Good answers keep the two time periods apart and use the diagram for each'],
               ('C', 'Prices are the most efficient way of deciding who gets a car', 'Using the data in the extracts and your knowledge of economics, evaluate the view that the price mechanism is the best way to allocate used cars between buyers.'),
               ['Definitions: price mechanism, rationing, signalling and incentive functions; allocative efficiency; equity',
-                  'Context: the average price rose from £13 400 to £17 800 between 2019 and 2022 while new registrations fell by almost a third (Extract A)',
+                  'Context: the average price rose from about £13 000 to £17 500 between 2019 and 2022 while new registrations fell by almost a third (Extract A)',
                   'For: the price rose until the market cleared, so there was no queue ([[C:no queues and no waiting lists]]); cars went to those willing to pay most; owners had an incentive to sell, repair or import ([[C:garages repaired vehicles that would once have been scrapped]])',
                   'It is cheap to run and needs no central plan; the market has many buyers and sellers, so it is close to competitive',
                   'Against: willingness to pay depends on ability to pay. Low-income workers in places without buses may need a car more than those who outbid them ([[C:a car is the only way to get to work]])',
@@ -498,4 +500,4 @@ def register(B):
                   'Evaluation: strong case for prices to allocate cars, with separate help for those who lose out and rules on information and pollution; depends on whether "best" means efficient or fair, and on how long the shortage lasts',
                   'Examples: London paid people to scrap older, dirtier cars when it extended its low emission zone in 2023; the UK car scrappage scheme of 2009 raised demand for new cars and took older ones off the market',
                   'An overall assessment of whether the price mechanism is the best way to allocate used cars'],
-              'Real, checked 23 Dec 2026 (Auto Trader, January 2026): about 2.5 million new cars were not sold during the pandemic, the average used car cost about £17 300 in January 2026, and cars aged five to seven years are in short supply. New registrations were 2.31m in 2019 and 1.61m in 2022 (SMMT). Other points on the figures are illustrative.')
+              'Real, checked 23 Dec 2026 (Auto Trader, January 2026): about 2.5 million new cars were not sold during the pandemic, the average used car cost about £17 300 in January 2026, and cars aged five to seven years are in short supply. Checked 24 Dec 2026: yearly average prices are from Auto Trader (Retail Price Index, December 2022), new registrations from the SMMT, as listed by car.co.uk.')
