@@ -1,12 +1,14 @@
 """Builds the built-in Comp Sci question pack packs-cs.js: python3 tools/csbank/gen.py (from the repo root).
 Standard library only. Every module is deterministic, so the same code always gives the same questions and ids.
 How the questions are made and checked: docs/cs-bank.md."""
-import json, os, sys, collections
+import glob, importlib, json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
 import t_sql, t_er, t_db_theory, t_datarep, t_hash, t_net, t_os, t_sec, t_arch, t_bool, t_bigo, t_bnf, t_algo, t_struct, t_prog, t_sdev, t_trace, t_thin
 
 MODULES = [t_sql, t_er, t_db_theory, t_datarep, t_hash, t_net, t_os, t_sec, t_arch, t_bool, t_bigo, t_bnf, t_algo, t_struct, t_prog, t_sdev, t_trace, t_thin]
+# the second set of Component 2 questions, one module per topic (t_os2.py and so on), found by name
+MODULES += [importlib.import_module(os.path.basename(f)[:-3]) for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 't_*2.py')))]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'packs-cs.js')
 

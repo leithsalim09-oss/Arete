@@ -59,7 +59,7 @@ figures made by `core.svg_tables`.
 | Networks | 70 | 37 | 33 | routing graphs with link speeds (cost = 1000 / speed, cheapest path; 2023 Q11, Oct 2020 Q5), transfer time drills, cloud upload (Oct 2021 Q11), network components (2019 Q4), protocols and layers, circuit vs packet switching, transmission modes, network uses |
 | Operating systems | 59 | 27 | 32 | interrupts and priorities, scheduling, memory management (paging, segmentation, virtual memory), utilities, translators, user interfaces, banded essays (2023 Q12, Oct 2020 Q13); includes applications (expert systems, simulation, data logging) because the app has no applications topic |
 | Cyber security | 53 | 36 | 17 | RSA with small numbers (Oct 2020 Q11), Diffie-Hellman key exchange (2026 Q9), Caesar cipher drills and a Caesar function trace with code (2023 Q9), XOR (Vernam) drills, threats and protection, banded essays (2019 Q13, Oct 2021 Q12, SAM Q11) |
-| Computer architecture | 67 | 53 | 14 | 6 mark assembly programs in four instruction sets (2020 Q3 accumulator with immediate values, 2019 Q5 memory addresses, Oct 2021 Q3 LMC style, 2026 Q4 registers, 2023 Q4 loops), every model program run on a small simulator (`tools/csbank/asm.py`) with tests; trace drills; fetch-execute (2019 Q1), XOR trace (SAM Q2), Amdahl (Oct 2020 Q8), speed-up tables (Oct 2021 Q7), parallel statements (SAM Q5), buses, memory and storage |
+| Computer architecture | 90 | 76 | 14 | second set in `t_arch2.py` (23 multi-part and banded questions: six programs to write, one to trace and one to correct, all run on `asm.py`; fetch-execute with the buses, register contents, pipelining, cache read times, bus widths, choosing a processor, Amdahl worked backwards, communication costs, dependencies, RFID, storage and embedded memory); first set: 6 mark assembly programs in four instruction sets (2020 Q3 accumulator with immediate values, 2019 Q5 memory addresses, Oct 2021 Q3 LMC style, 2026 Q4 registers, 2023 Q4 loops), every model program run on a small simulator (`tools/csbank/asm.py`) with tests; trace drills; fetch-execute (2019 Q1), XOR trace (SAM Q2), Amdahl (Oct 2020 Q8), speed-up tables (Oct 2021 Q7), parallel statements (SAM Q5), buses, memory and storage |
 
 
 ### Component 1 (added 22 Dec 2026, 733 questions)
@@ -85,6 +85,14 @@ pseudocode into Python) on test data before it goes into a question or a scheme.
 | Data representation | 25 | masking and XOR worked examples (2017 Q7, 2019 Q7), compression and run-length encoding (2023 Q9) |
 
 Ratings use the Component 2 scale in `docs/cs-c2-replication.md` section 5 (B 1550 to 1690, A 1700 to 1890, A* 1900+).
+
+## The second Component 2 set (24 and 25 December 2026)
+
+Leith asked for more exam-style questions on the five mock topics that are mostly describe and explain. Each topic has
+its own module, `tools/csbank/t_<topic>2.py`, which `gen.py` finds by name, and shares the helpers in `more.py`. Almost
+every question is multi-part in a real context. Schemes add "do not accept" notes where the examiner reports say marks
+are lost, and banded essays print the three bands above the indicative content. Every question carries a `why` in the
+code: the evidence for its rank. The build fails without one.
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
