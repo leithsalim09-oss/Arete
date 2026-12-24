@@ -31,9 +31,13 @@ Full marks and quick is Easy, full marks is Good, half or more is Hard, less is 
 or 1 day; Again brings it back later in the session and then tomorrow. After that the usual intervals apply, except that Hard
 halves the wait. Good or Easy moves a card up the ladder, Again moves it down.
 
+- Cards are for keeping a topic you have learnt, not for learning it. Only topics that are switched on reach Today, new cards
+  and reviews alike: "I've learnt this" on the Cards tab or the topic's page. `state.cardTopics[topicId] = {on, t}` holds the
+  switches (latest one wins in a sync); a topic nobody has switched is off in Economics and on in the other subjects (`OFF` in
+  `play-cards.js`). Switching never changes progress. Topics switched on by hand come first among the new cards and take turns.
 - Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3.
 - Cards with `tier: 3` (after the mock) stay out of Today until the last February mock is over (`PC.mocksOver`). They are on the
-  Cards tab behind "After the mock".
+  Cards tab behind "After the mock". Switching on a topic that has only such cards brings it in early.
 - "Play the whole topic" on a topic page goes through every card in it. Cards that are new or due count; the others keep
   their dates, and one you miss comes back once at the end and again tomorrow.
 
