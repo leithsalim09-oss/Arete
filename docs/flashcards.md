@@ -8,6 +8,8 @@ and `cards-decks.js` (the Cards tab, topic pages, deck grades, Redo). The plan b
 Comp Sci Component 2 decks (exam cards with mark points, method cloze, essay plans) are written to the format in
 `docs/cs-c2-cards.md`, as CSV files in `cards/cs/`.
 
+The Comp Sci and Maths decks are now cards you play, which Areté marks: see `docs/play-cards.md`.
+
 Maths decks (formulas and identities to memorise, nothing the formulae booklet prints) are described in
 `docs/maths-cards.md` and built by `tools/maths_cards.py` into `cards/maths/`.
 
@@ -65,7 +67,7 @@ more than its subject has left today, and "Study all" is the sum of the subjects
 Leith asked for Today's algorithm to be checked ("make sure today algorithm is good"). The Anki scheduler is kept as it
 is. Four things were added on top (`flashcards.js`, checks in `tools/checks/study.cjs`):
 
-- **New cards a day per subject** (`cardPrefs.newBy`, `F.newLimit`): Comp Sci 15, Economics 10, Maths 5 by default, the
+- **New cards a day per subject** (`cardPrefs.newBy`, `F.newLimit`): Comp Sci 15, Economics 10, Maths 3 by default, the
   paces agreed with ChatGPT. Before this one number (`newPerDay`, set to 100 on Leith's device) applied to every
   subject, so Today could offer 300 new cards. Change them in Manage cards, Deck options. `newPerDay` is now only for
   decks that are not a subject's.
@@ -115,7 +117,7 @@ are deleted once (`cardsResetAt`), and any card made before that moment is dropp
 
 - **Decks.** Every card is in a deck. `::` makes subdecks, e.g. `Economics::Supply side`. Tapping a deck studies it and its subdecks.
 - **Three queues**, shown as three numbers like Anki: **new** (blue), **learning** (red), **to review** (green).
-- **Daily limits** per subject and per deck you study: new cards a day set per subject (Comp Sci 15, Economics 10, Maths 5) and 200 reviews a day by default. Days roll over at 4am, like Anki.
+- **Daily limits** per subject and per deck you study: new cards a day set per subject (Comp Sci 15, Economics 10, Maths 3) and 200 reviews a day by default. Days roll over at 4am, like Anki.
 - **Order.** Learning cards that are due come first. Reviews and new cards are then mixed, with new cards spread evenly through the reviews. New cards come in exam order (see How Today picks cards). When nothing else is left, a learning card due in the next 20 minutes is shown early (Anki's "learn ahead limit").
 - **Buttons.** Again, Hard, Good, Easy, with the next interval written above each one. Keys: Space shows the answer (and then means Good), 1 to 4 grade, Z undoes the last answer.
 - **Scheduler.** Anki's SM-2 scheduler with Anki's default options:

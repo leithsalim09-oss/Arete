@@ -58,7 +58,7 @@
   // what a topic's flashcard deck says about it, on the rating scale: the deck grade's floor plus a little for progress.
   // Needs 5 cards, so a couple of stray cards do not rate a topic. Used by A.topicGrade (grades.js).
   A.cardMemory = (tid) => {
-    const cards = F.topicCards(tid);
+    const held = A.playCards.holder(), cards = F.topicCards(tid).filter((c) => !held(c) || c.queue !== 'new'); // a deck waiting for after the mocks says nothing yet
     if (cards.length < 5) return null;
     const d = F.deckGrade(cards);
     return d ? { g: d.g, r: A.GRADE_FLOOR[d.g] + 60 * d.prog } : null;
@@ -169,9 +169,9 @@
       if (!tt) return `<section class="panel"><h1 class="h1">Topic not found</h1><div><a class="btn" href="#/cards">Back to cards</a></div></section>`;
       const s = tt.subject, t = tt.topic, deck = F.deckFor(s.id, t.id), cards = F.topicCards(t.id), gr = F.deckGrade(cards);
       const cn = F.counts(deck), due = cn.new + cn.learn + cn.review, wrong = F.wrongIds(cards);
-      const find = (q.find || '').toLowerCase();
+      const find = (q.find || '').toLowerCase(), heldOne = A.playCards.holder(), aside = (A.state.cardsOld || []).filter((c) => c.topicId === t.id).length;
       const shown = cards.filter((c) => !find || (c.front + ' ' + c.back + ' ' + c.tags.join(' ') + ' ' + c.deck).toLowerCase().indexOf(find) >= 0).sort((a, b) => (a.deck < b.deck ? -1 : a.deck > b.deck ? 1 : a.pos - b.pos));
-      const rowOf = (c) => `<a class="line" href="#/cards/edit?id=${c.id}" style="text-decoration:none;color:inherit;flex-wrap:nowrap;gap:10px;padding:10px 0"><div style="flex:1 1 0;min-width:0"><div style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(plain(c.type === 'reverse' ? c.back : c.front).slice(0, 180))}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${{ basic: 'BASIC', reverse: 'REVERSED', cloze: 'CLOZE ' + (c.cloze || ''), scheme: 'MARK SCHEME' }[c.type] || 'BASIC'}. ${F.dueText(c)}${c.lapses ? '. ' + c.lapses + ' LAPSES' : ''}${c.tags.length ? '. #' + esc(c.tags.join(' #')) : ''}</div></div><span class="mono" style="flex:none;font-size:12px;color:var(--accent)">Edit</span></a>`;
+      const rowOf = (c) => c.type === 'play' ? `<button class="line" data-act="fcPlayOne" data-id="${c.id}" data-name="${esc(c.front)}" style="width:100%;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);flex-wrap:nowrap;gap:10px;padding:10px 0;cursor:pointer"><div style="flex:1 1 0;min-width:0"><div style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(c.front)}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${c.lv && c.queue !== 'new' ? { J: 'RECOGNISE IT', Q: 'RECALL IT', K: 'USE IT' }[c.lv] + '. ' : ''}${heldOne(c) ? 'AFTER THE MOCK. ' : ''}${F.dueText(c)}</div></div><span class="mono" style="flex:none;font-size:12px;color:var(--accent)">Play</span></button>` : `<a class="line" href="#/cards/edit?id=${c.id}" style="text-decoration:none;color:inherit;flex-wrap:nowrap;gap:10px;padding:10px 0"><div style="flex:1 1 0;min-width:0"><div style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(plain(c.type === 'reverse' ? c.back : c.front).slice(0, 180))}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${{ basic: 'BASIC', reverse: 'REVERSED', cloze: 'CLOZE ' + (c.cloze || ''), scheme: 'MARK SCHEME' }[c.type] || 'BASIC'}. ${F.dueText(c)}${c.lapses ? '. ' + c.lapses + ' LAPSES' : ''}${c.tags.length ? '. #' + esc(c.tags.join(' #')) : ''}</div></div><span class="mono" style="flex:none;font-size:12px;color:var(--accent)">Edit</span></a>`;
       const bySub = {}, subOrder = [];
       shown.slice(0, 300).forEach((c) => { const k = F.subOf(c); if (!bySub[k]) { bySub[k] = []; subOrder.push(k); } bySub[k].push(c); });
       subOrder.sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)));
@@ -179,10 +179,10 @@
       const subs = Array.from(new Set(cards.map(F.subOf).filter(Boolean)));
       return `<section><a class="mono muted" href="#/cards?s=${s.id}" style="font-size:12px">${esc(s.name.toUpperCase())} CARDS</a><div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">${badge(gr && gr.g, true)}<div style="flex:1 1 220px;min-width:0"><h1 class="h1" style="font-size:clamp(26px,5vw,44px)">${esc(t.name)}</h1><div class="mono muted" style="font-size:12px;margin-top:4px">${gr ? gr.total + ' CARDS. ' + gr.mature + ' MEMORISED' + (gr.rec !== null ? '. RECALL ' + gr.rec + '%' : '') : 'NO CARDS YET'}</div></div></div></section>
         ${gr ? `<section class="panel" style="display:flex;flex-direction:column;gap:10px;flex:none">${bar(gr.prog, s.color)}<p class="note" style="margin:0">${esc(gr.next)}</p></section>` : `<section class="panel"></section>`}
-        <section style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" data-act="fcStudy" data-deck="${esc(deck)}" ${due ? '' : 'disabled'}>Study due (${due})</button><span class="fc-nums">${num(cn.new, 'new')}${num(cn.learn, 'learn')}${num(cn.review, 'review')}</span><button class="btn ghost" data-act="fcRedo" data-topic="${t.id}" data-mode="all" ${cards.length ? '' : 'disabled'}>Redo this topic (${cards.filter((c) => c.queue !== 'suspended').length})</button><button class="btn ghost" data-act="fcRedo" data-topic="${t.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></section>
+        <section style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" data-act="fcStudy" data-deck="${esc(deck)}" ${due ? '' : 'disabled'}>Study due (${due})</button><span class="fc-nums">${num(cn.new, 'new')}${num(cn.learn, 'learn')}${num(cn.review, 'review')}</span><button class="btn ghost" data-act="fcRedo" data-topic="${t.id}" data-mode="all" ${cards.length ? '' : 'disabled'}>${cards.some((c) => c.type === 'play') ? 'Play the whole topic' : 'Redo this topic'} (${cards.filter((c) => c.queue !== 'suspended').length})</button><button class="btn ghost" data-act="fcRedo" data-topic="${t.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></section>
         
         <section class="panel" id="fc-topic-cards"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end"><h2 class="label">Cards in this topic</h2><form data-form="fcTopicFind" class="fr" style="flex:1 1 300px;justify-content:flex-end"><input type="hidden" name="id" value="${t.id}"><label class="f">Search<input name="find" value="${esc(q.find || '')}" placeholder="Text or tag"></label><button class="btn ghost sm" type="submit" style="align-self:flex-end">Find</button></form></div>
-          <p class="note">${shown.length} ${shown.length === 1 ? 'card' : 'cards'}${shown.length > 300 ? ', first 300 shown' : ''}.</p>${list || '<p class="note">No cards here yet.</p>'}</section>
+          <p class="note">${shown.length} ${shown.length === 1 ? 'card' : 'cards'}${shown.length > 300 ? ', first 300 shown' : ''}.</p>${list || '<p class="note">No cards here yet.</p>'}${aside ? `<p class="note"><a href="#/cards/old?t=${t.id}">${A.plural(aside, 'old card')} set aside</a></p>` : ''}</section>
         <form class="panel" data-form="fcAddTopic" style="gap:14px"><h2 class="label">Add a card to ${esc(t.name)}</h2><input type="hidden" name="topicId" value="${t.id}">
           <div class="fr"><label class="f">Type<select name="type"><option value="basic">Basic</option><option value="reversed">Basic and reversed</option><option value="cloze">Cloze</option><option value="scheme">Mark scheme. Tick the points</option></select></label><label class="f">Sub-deck (optional)<input name="sub" list="fc-subs" maxlength="60" placeholder="e.g. Floating point"><datalist id="fc-subs">${subs.map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label></div>
           <label class="f">Front. For cloze, wrap answers like {{c1::answer}}<textarea name="front" required rows="3" maxlength="4000"></textarea></label>
@@ -208,11 +208,25 @@
     return Array.from(out);
   };
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+  /* ---------- the old cards, set aside when the ones you play took over ---------- */
+  A.routes['cards/old'] = {
+    render(q) {
+      const old = A.state.cardsOld || [], back = F.all().filter((c) => c.kept), tid = q.t || '', all = old.concat(back).filter((c) => !tid || c.topicId === tid);
+      const by = {}, order = []; all.sort((a, b) => (a.deck < b.deck ? -1 : a.deck > b.deck ? 1 : (a.pos || 0) - (b.pos || 0))).forEach((c) => { if (!by[c.deck]) { by[c.deck] = []; order.push(c.deck); } by[c.deck].push(c); });
+      const row = (c) => `<div class="line" style="flex-wrap:nowrap;gap:10px;padding:10px 0"><div style="flex:1 1 0;min-width:0"><div style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(plain(c.type === 'reverse' ? c.back : c.front).slice(0, 180))}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${c.kept ? 'BACK IN YOUR DECKS' : c.reps ? A.plural(c.reps, 'review').toUpperCase() : 'NEVER STUDIED'}</div></div><button class="btn ghost sm" data-act="${c.kept ? 'fcPutAway' : 'fcBring'}" data-id="${c.id}" style="flex:none">${c.kept ? 'Put away' : 'Bring back'}</button></div>`;
+      const tt = tid && A.topic(tid);
+      return `<section><a class="mono muted" href="#/cards/${tid ? 'topic?id=' + esc(tid) : 'manage'}" style="font-size:12px">${tt ? esc(tt.topic.name.toUpperCase()) : 'MANAGE CARDS'}</a><h1 class="h1" style="margin-top:8px">Old cards</h1><p class="note">The cards you play replaced these. Nothing was deleted: bring back any you miss, with the progress it had.</p></section>
+        ${order.map((d) => `<section class="panel"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2 class="label">${esc(d.replace(/::/g, ' / '))} (${by[d].length})</h2>${by[d].some((c) => !c.kept) ? `<button class="btn ghost sm" data-act="fcBring" data-deck="${esc(d)}">Bring back all of them</button>` : ''}</div>${by[d].map(row).join('')}</section>`).join('') || '<section class="panel"><p class="note">No old cards here.</p></section>'}`;
+    }
+  };
+  const pickOld = (el) => (c) => (el.dataset.id ? c.id === el.dataset.id : c.deck === el.dataset.deck);
+  A.acts.fcBring = (el) => { const n = A.playCards.bringBack(pickOld(el)); A.save(); A.render(); A.toast(A.plural(n, 'card') + ' back in your decks'); };
+  A.acts.fcPutAway = (el) => { A.playCards.putAway(pickOld(el)); A.save(); A.render(); A.toast('Put away again'); };
   A.acts.fcRedo = (el) => {
     const tt = el.dataset.topic ? A.topic(el.dataset.topic) : null, sub = el.dataset.subject ? A.subject(el.dataset.subject) : null;
     const cards = tt ? F.topicCards(tt.topic.id) : sub ? F.all().filter((c) => c.subjectId === sub.id) : [];
     const ids = el.dataset.mode === 'wrong' ? F.wrongIds(cards) : cards.filter((c) => c.queue !== 'suspended').map((c) => c.id);
     const name = tt ? tt.topic.name : sub ? sub.name : '';
-    F.start(tt ? F.deckFor(tt.subject.id, tt.topic.id) : sub ? sub.name : '', false, { ids: shuffle(ids), label: (el.dataset.mode === 'wrong' ? 'Redo the ones I got wrong: ' : 'Redo: ') + name, empty: 'No cards to redo here' });
+    F.start(tt ? F.deckFor(tt.subject.id, tt.topic.id) : sub ? sub.name : '', false, { ids: shuffle(ids), label: (el.dataset.mode === 'wrong' ? 'Redo the ones I got wrong: ' : tt && cards.some((c) => c.type === 'play') ? '' : 'Redo: ') + name, empty: 'No cards to redo here' });
   };
 })();

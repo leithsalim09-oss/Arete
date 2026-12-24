@@ -402,7 +402,7 @@
     if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
     return true;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); resetRatings1(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); if (A.upgradeCards) A.upgradeCards(st); resetRatings1(st); A.mergePacks(st); } return st; };
 
   // The save normally lives in localStorage. Safari on iPad allows only about 5 MB there (the Brain's exam knowledge alone
   // is over 2 MB once saved), so when a save no longer fits it moves to IndexedDB, which has far more room, and stays
@@ -465,6 +465,7 @@
     if (!A.state) A.state = A.blank();
     const rc = resetCards(A.state);
     const a = splitFiscal(A.state), e = splitBinomial(A.state), si = splitIntegration(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), m = retireMockTopics(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false;
+    if (A.upgradeCards) A.upgradeCards(A.state); // gives the same result every time, so it does not count as a change to upload
     if (rc || a || si || b || c || m || d || e || f || g || h || i || j || k) A.save();
     A.mergePacks(A.state);
   };
