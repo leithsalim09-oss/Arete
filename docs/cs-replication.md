@@ -14,7 +14,7 @@ different context, data or algorithm. Never reuse a real question's exact contex
 everything else should match.
 
 Since 22 Dec 2026 it also draws on June 2025 (`papers/cs/2025.md`, paper and scheme), the real Component 1 mark
-schemes for June 2017, Oct 2021, June 2023 and June 2024 (each paper file ends with a **Real mark scheme** section), the specimen paper (`papers/cs/sam-c1.md`), the
+schemes for every paper (June 2017 to June 2024) (each paper file ends with a **Real mark scheme** section), the specimen paper (`papers/cs/sam-c1.md`), the
 specification, and eight examiner reports (`docs/cs-examiner-reports.md`, which gives facility figures and the June
 2026 question list). Read the examiner guide before teaching or marking.
 
@@ -187,9 +187,10 @@ Same B/A/A* scale and rating floors as Maths (`grades.js`: B 1550, A 1700, A* 19
   synoptic extended response (10 to 15).
 - Roughly 45 to 50 marks B, 25 to 35 A and 20 to 30 A* per paper (2024: 50 / 21 / 29).
 
-## 6. Mark schemes (real: June 2017, Oct 2021, June 2023, June 2024, June 2025, plus the specimen)
+## 6. Mark schemes (real for every C1 paper held: 2017 to 2025, plus the specimen)
 
-Read the "Real mark scheme" section at the end of `2017.md`, `2021.md`, `2023.md`, `2024.md` and `sam-c1.md`. The
+Read the "Real mark scheme" section at the end of each `papers/cs/<year>.md` (2017 to 2024; `2025.md` is built from
+its scheme) and `sam-c1.md`. The
 conventions they share:
 - **Describe/explain/identify:** "Award 1 mark for each correct answer up to a maximum of N"; examples credited only
   where asked; where an example is asked, "Example must match the error" (2017).
@@ -221,7 +222,11 @@ conventions they share:
   essay used 8-10 / 4-7 / 1-3; SAM 9-12 / 5-8 / 1-4). Band 3 = sustained reasoning, balanced, justified with
   examples, synoptic, technical terms.
 
-Still missing: schemes for June 2018, June 2019, Oct 2020 and June 2022 (their "needs" lines stay inferred).
+All nine live C1 schemes are now held (2018, 2019, Oct 2020 and 2022 added 24 Dec 2026). Extra conventions from
+those four: essays 15 marks banded 11-15 / 6-10 / 1-5 (2018), 13 marks 10-13 / 5-9 / 1-4 (2019), 12 marks 9-12 / 5-8
+/ 1-4 (2022); BNF "Must include _ / - / » for full marks" whenever the code has a separator; stack and queue
+algorithms get 1 for adjusting the pointer and 1 for the full/empty message; scope and lifetime are 2 + 2 tied to the
+named subroutines; Big O totals $2n^2 + n$ (2019), $n^2 + 5$ (Oct 2020), $n + 2n^2$ (2022).
 
 ### Spec points never examined on the eight live C1 papers
 
