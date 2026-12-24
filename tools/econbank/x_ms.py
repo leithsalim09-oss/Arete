@@ -55,7 +55,7 @@ def register(B):
            real='Checked 24 Dec 2026: the European Commission fined five truck makers €2.93 billion in 2016 for 14 years of collusion; MAN paid nothing. The profits in the matrix are an example.',
            facts='the European Commission, 2016 (the profits are an example)', own=True)
     T.nine(MC, (1920, 'the long-run tangency with entry and two inefficiencies: 2023 P1 Q9 weak answers had inaccurate diagrams, shaky definitions or confused it with monopoly'), 'AQA 2023 P1 Q09 (harder, 9-mark)', 'Another barber on the high street',
-           """More than 2,300 barber shops opened in the UK in 2023 alone. It costs little to open one, and each tries to be a little different, with hot towels, coffee or late opening. Take a barber who opened when there were three in her street. In the first years she had fifty customers a week for each chair and earned far more than she had as an employee. There are now nineteen barbers nearby. She has twenty customers for each chair, two of her four chairs are empty on most days, and she earns about what she would earn elsewhere.""",
+           """The UK now has almost 20,000 independent barber shops, far more than ten years ago. It costs little to open one, and each tries to be a little different, with hot towels, coffee or late opening. Take a barber who opened when there were three in her street. In the first years she had fifty customers a week for each chair and earned far more than she had as an employee. There are now nineteen barbers nearby. She has twenty customers for each chair, two of her four chairs are empty on most days, and she earns about what she would earn elsewhere.""",
            'two of her four chairs are empty on most days', 'With the help of a diagram, explain why firms in this market make only normal profit in the long run and have spare capacity.',
            'monopolistic competition in the long run: AR and MR have shifted left until AR touches AC at the profit-maximising output, to the left of the lowest point of AC',
            ['Monopolistic competition: many firms, low barriers ([[It costs little to open one]]), products that differ a little ([[hot towels, coffee or late opening]])',
@@ -67,7 +67,7 @@ def register(B):
             'The price need not fall much: the adjustment can come through fewer customers',
             'No entry and no exit any more: long-run equilibrium',
             'Good answers explain why a downward-sloping AR makes spare capacity unavoidable'],
-           real='Checked 24 Dec 2026: 2,300 openings and 19,404 independent barbers in all (Local Data Company, reported on Inkl). The barber and her figures are an example.',
+           real='Checked 24 Dec 2026: almost 20,000 independent barbers (reported on Inkl). The growth over ten years is from general knowledge. The barber and her figures are an example.',
            facts='Local Data Company, as reported in the press (the barber is an example)', own=True)
 
     # ------------------------------- 15 marks, B

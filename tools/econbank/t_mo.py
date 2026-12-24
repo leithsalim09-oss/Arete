@@ -173,7 +173,7 @@ def register(B):
     T.pair(CQ, (1730, '01 rate from an index with a negative sign; 02 consequences of deflation supported by data'), 'Nov 2021 P2 Q05–Q06', 'Cheaper tomorrow',
            [table('Table 1: Japan', ['Year', '1997', '1998', '2000', '2002', '2005'], [['Jobless (%)', '3.4', '4.1', '4.7', '5.4', '4.4'], ['GDP (tn yen)', '554', '544', '544', '532', '537']], source='Source: OECD; World Bank. GDP is at current prices, in trillions of yen')], f,
            'Using the data in Extract A (Figure 1), calculate the percentage change in the price level in Japan between 2000 and 2005. Give your answer to one decimal place.',
-           calc2(chg(F(990), F(968)), '(96.8 − 99.0) ÷ 99.0 × 100 = %s%%' % fmt(pct(F(990), F(968)), 2, True), 'the right method with a slip in rounding or no minus sign; OR 1998 as the base (−2.2)'),
+           calc2(chg(F(990), F(968)), '(96.8 − 99.0) ÷ 99.0 × 100 = %s%%' % fmt(pct(F(990), F(968)), 2, True), 'the right method with a slip in rounding or no minus sign; OR the change since 1998 (−3.2%)'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that deflation may have harmed the economy of Japan.',
            ['Deflation is a fall in the general price level: the index fell in almost every year, from 100.0 in 1998 to 96.8 in 2005',
             'If people expect prices to fall further, they delay spending, so AD falls and firms sell less',

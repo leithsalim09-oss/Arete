@@ -43,7 +43,7 @@ def register(B):
         'with a concessionary pass, so the cap mainly helped adults who pay full fares, many of them young people and workers on low incomes.',
         'Supporters of the cap say it helped households with the cost of living, and that each extra bus passenger can mean one less car '
         'on congested roads. Critics say that it cost the government £210 million in ten months, that the study put the benefits '
-        'at only 71p to 90p for each £1 spent, and that much of the money went '
+        'at only 71p to 90p for each £1 spent before counting any gain in wellbeing, and that much of the money went '
         'to people who would have taken the bus anyway.'])
     c = lines([
         'Transport campaigners argue that low fares should be made permanent. They say that higher bus use cuts congestion and pollution, '
@@ -86,7 +86,7 @@ def register(B):
              ['Definitions: price elasticity of demand; a fare cap as a maximum price paid for by a subsidy to bus companies; cross and income elasticity of demand',
               'Context: the £2 cap from January 2023, £3 from January 2025 and back to £2 from January 2027 (Extract B); the price of the single tickets it covered fell by %s%% (Extract A), and about a 5%% rise in journeys was put down to the cap (Extract B)' % fmt(-dp, 0),
               'For the cap: a lower price raises quantity demanded (extension along the demand curve); helps low-income passengers with the cost of living (equity); each extra passenger may mean one less car journey, cutting congestion and pollution (negative externalities of car use); a simple fare is easier to understand',
-              'Against: demand is price inelastic (PED of very roughly %s), so the cap buys few extra journeys per pound spent, and the official study put the benefits below the cost; much of the subsidy goes to passengers who would travel anyway (Extract B %s)' % (fmt(e1, 1), where(b, 'much of the money went to people who would have taken the bus anyway')),
+              'Against: demand is price inelastic (PED of very roughly %s), so the cap buys few extra journeys per pound spent, and the official study put the direct benefits below the cost (about equal to it if gains in wellbeing are counted); much of the subsidy goes to passengers who would travel anyway (Extract B %s)' % (fmt(e1, 1), where(b, 'much of the money went to people who would have taken the bus anyway')),
               'o the rise in single tickets partly replaced return and day tickets (Figure 2), so passengers saved money without travelling more',
               'o opportunity cost of the subsidy: the same money could pay for more frequent services, new routes or evening and Sunday buses (Extract C)',
               'o non-price determinants: frequency, reliability and journey time shift the whole demand curve right, which a fare cut cannot do (Extract C)',
@@ -98,7 +98,7 @@ def register(B):
               'Examples: Germany\'s €49 monthly ticket (2023, dearer since), Luxembourg, where all public transport has been free since 2020, Greater Manchester\'s Bee Network, with buses under public control since 2023, and the London congestion charge (2003)',
               'An overall assessment of whether capping fares is the best way to increase bus use']),
         source='AQA 2024 P1 Q01–Q04 (shape)', rating=1820, tpl='el_ctx',
-        real='Real, checked 24 Dec 2026: Extract A, the 13% and 5% rises, the cost of £210 million and the benefits of 71p to 90p for each £1 (Department for Transport, evaluation of the first 10 months of the £2 bus fare cap, 2025). Checked 23 Dec 2026 on gov.uk (national bus fare cap written statements): the £2 cap from January 2023, £3 from January 2025 and the return to £2 from January 2027 announced in July 2026, in England outside London; the fuel duty freeze. Recheck the cap if it changes again. The people quoted are invented. '
+        real='Real, checked 24 Dec 2026: Extract A, the 13% and 5% rises, the cost of £210 million and the benefits of 71p to 90p for each £1, or at least £1 with wellbeing (Department for Transport, evaluation of the first 10 months of the £2 bus fare cap, 2025). Checked 23 Dec 2026 on gov.uk (national bus fare cap written statements): the £2 cap from January 2023, £3 from January 2025 and the return to £2 from January 2027 announced in July 2026, in England outside London; the fuel duty freeze. Recheck the cap if it changes again. The people quoted are invented. '
              '01 twins the percentage change of 2019 P1 Q01; 03 the inelastic-demand diagram of 2024 P1 Q03; 04 "evaluate the view that X is the best way to".')
 
     # ================= Context: household energy =================
