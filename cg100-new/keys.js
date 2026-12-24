@@ -37,9 +37,9 @@
   const TOP = [53.5, 115.5, 177.5, 239.5, 301.5, 363.5],
     BIG = [53.5, 131, 208.5, 286, 363.5];
   const mini = {
-    mixed: `<svg viewBox="0 0 22 16" width="20" height="15"><path d="M1 6h5v5H1zM10 1h8v4h-8z" ${sq}/><path d="M7.5 8h13M10.5 10.500h7v4h-7z"/></svg>`,
-    root: `<svg viewBox="0 0 18 16" width="17" height="15"><path d="M1 1h4v4H1z" ${sq}/><path d="M3 9l2-1 3 6L11 3h7M12 6.500h4.500V13H12z"/></svg>`,
-    logb: `<span style="display:flex;align-items:flex-end">log<svg viewBox="0 0 12 12" width="12" height="12"><path d="M0 6h4v5H0z" ${sq}/><path d="M6.5 1h4v8h-4z"/></svg></span>`,
+    mixed: `<svg viewBox="0 0 22 16" width="17" height="12"><path d="M1 6h5v5H1zM10 1h8v4h-8z" ${sq}/><path d="M7.5 8h13M10.5 10.500h7v4h-7z"/></svg>`,
+    root: `<svg viewBox="0 0 18 16" width="14" height="12"><path d="M1 1h4v4H1z" ${sq}/><path d="M3 9l2-1 3 6L11 3h7M12 6.500h4.500V13H12z"/></svg>`,
+    logb: `<span style="display:flex;align-items:flex-end">log<svg viewBox="0 0 12 12" width="10" height="10"><path d="M0 6h4v5H0z" ${sq}/><path d="M6.5 1h4v8h-4z"/></svg></span>`,
     clip: '<svg viewBox="0 0 18 18" width="17" height="17"><path d="M2 5V2h3M8 2h3M14 2h2v3M2 8v3M2 14v2h3" /><path d="M7 7l9 4-4 1.500L10.5 16z" fill="currentColor"/></svg>',
     paste: '<svg viewBox="0 0 18 18" width="16" height="16"><path d="M2 1h9v12H2z"/><path d="M6 5h10v12H6z" fill="currentColor"/></svg>',
     cam: '<svg viewBox="0 0 18 18" width="17" height="17"><path d="M1 5V1h4M13 1h4v4M17 13v4h-4M5 17H1v-4M4 6h2l1-1.500h4L12 6h2v7H4z"/><circle cx="9" cy="9.5" r="2"/></svg>',
@@ -71,14 +71,24 @@
       html += `<button data-k="${k}" class="${cls}" data-r="${rad}" aria-label="${SAY[k] || k}" style="left:${px - rad}px;top:${py - rad}px;width:${rad * 2}px;height:${rad * 2}px;font-size:${size}px"><span style="display:grid;place-items:center;zoom:${r > 20 ? 0.93 : pad || cls === 'dk' ? 0.86 : 0.88}">${face[k] || k}</span></button>`;
       if (tops[k]) html += `<span class="lab ${['SHIFT', 'ALPHA'].includes(k) ? 'g cap' : ''}" style="left:${px}px;top:${py - rad - 13}px;transform:translateX(-50%)">${tops[k]}</span>`;
       if (green === 'OFF') html += `<span class="lab off" style="right:${417 - px + 20}px;top:${py - rad - 6}px">OFF</span>`;
-      else if (green) html += `<span class="lab g" style="right:${417 - px + (r > 20 ? 21 : /^(cos|sin|tan|√|frac|x²|\^)$/.test(k) ? 1 : 12)}px;top:${py - rad - (r > 20 ? 7 : 13)}px;${r > 20 && i === 0 ? `right:auto;left:${px - 34}px` : ''}">${green}</span>`;
-      if (orange) html += `<span class="lab a" style="left:${px + (r > 20 ? 22 : 15)}px;top:${py - rad - (r > 20 ? 7 : 12)}px">${orange}</span>`;
+      else if (green) html += `<span class="lab g" style="right:${417 - px + (r > 20 ? 21 : /^(cos|sin|tan|√|frac|x²|\^)$/.test(k) ? 1 : 12)}px;top:${py - rad - (r > 20 ? 7 : 15.5)}px;${r > 20 && i === 0 ? `right:auto;left:${px - 34}px` : ''}">${green}</span>`;
+      if (orange) html += `<span class="lab a" style="left:${px + (r > 20 ? 22 : 15)}px;top:${py - rad - (r > 20 ? 7 : 14)}px">${orange}</span>`;
     });
   // the page up and down rocker is one tall key
   const [rx, ry] = [363.5, 386];
   html += `<button data-k="PageUp" class="dk" aria-label="Page up" style="left:${rx - 19.5}px;top:${ry - 46}px;width:39px;height:46px;border-radius:19.5px 19.5px 0 0">${svg('M4 12l8-7 8 7M4 20l8-7 8 7', 27, 'stroke-width="2.7"')}</button>
     <button data-k="PageDown" class="dk" aria-label="Page down" style="left:${rx - 19.5}px;top:${ry}px;width:39px;height:46px;border-radius:0 0 19.5px 19.5px;box-shadow:0 1.6px 0 .8px #1b1c1d,1.6px 0 0 #1b1c1d,-1.6px 0 0 #1b1c1d">${svg('M4 4l8 7 8-7M4 12l8 7 8-7', 27, 'stroke-width="2.7"')}</button>`;
   box.innerHTML = html;
+  // The body is a picture of a 3D model. A second picture, with every key pushed in, shows through the key being pressed.
+  // The drawn keys above stay as its labels' source, and as a fallback if the pictures do not load.
+  if (!location.hash.includes('plain')) {
+    for (const b of box.querySelectorAll('button')) {
+      b.style.setProperty('--px', -(parseFloat(b.style.left) + 36) + 'px');
+      b.style.setProperty('--py', -(parseFloat(b.style.top) + 36) + 'px');
+    }
+    const pics = ['up', 'down'].map((n) => Object.assign(new Image(), { src: `body-${n}.webp` }));
+    Promise.all(pics.map((i) => i.decode())).then(() => document.getElementById('case').classList.add('photo'), () => {});
+  }
   // hold an arrow or delete to repeat it
   let timer;
   const stop = () => clearTimeout(timer);

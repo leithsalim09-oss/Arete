@@ -6,7 +6,7 @@
 @font-face { font-family: Keys; font-weight: 600; src: url(fonts/barlow-semi-condensed-latin-600-normal.woff2); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { background: #14171a; display: grid; place-items: center; overflow: hidden; }
+body { background: radial-gradient(120% 90% at 28% 8%, #f1eeea 0, #dcd8d2 45%, #b9b4ad 100%) fixed; display: grid; place-items: center; overflow: hidden; }
 #fit { position: relative; }
 #case {
   position: absolute; left: 0; top: 0; width: 417px; height: 888px; transform-origin: 0 0;
@@ -215,3 +215,17 @@ body { background: #14171a; display: grid; place-items: center; overflow: hidden
 .shifted .lab.g { text-shadow: 0 0 7px #7ccabaaa; color: #a8f0e1; } .shifted .lab.a, .alphed .lab.g { opacity: .35; } .alphed .lab.a { color: #ffc56f; text-shadow: 0 0 7px #f3a23baa; }
 .shifted .sf, .alphed .af { box-shadow: 0 0 0 2px #fff, 0 0 12px #ffffff70; }
 #say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* the pictured body: 40 px of margin all round for its shadow */
+#case.photo { background: none; box-shadow: none; }
+#case.photo::before { content: ''; position: absolute; inset: -40px; background: url(body-up.webp) 0 0 / 497px 968px no-repeat; }
+.photo #bezel { background: linear-gradient(118deg, #ffffff17 0, #ffffff08 41%, #fff0 41.3%); box-shadow: none; border-radius: 25px 25px 30px 30px; left: 4px; width: 409px; top: 4px; height: 322px; }
+.photo #bezel > *, .photo .lab, .photo .cross { visibility: hidden; }
+.photo #keys button, .photo #keys button:active, .photo #keys button.hit { background: none; box-shadow: none; transform: none; filter: none; border: 0; }
+.photo #keys button > * { opacity: 0; }
+.photo #keys button::after { display: none; }
+.photo #keys button::before { content: ''; position: absolute; inset: -4px; border-radius: inherit; background: url(body-down.webp) var(--px) var(--py) / 497px 968px no-repeat; opacity: 0; }
+.photo #keys button:active::before, .photo #keys button.hit::before { opacity: 1; }
+#keys button:focus-visible { outline: 2px solid #f3a23b; outline-offset: 3px; }
+.mono b.ov { background: linear-gradient(currentColor, currentColor) 50% 3px / 11px 1.8px no-repeat; }
+.tight .mono { font-size: 23px; } .tight .mono b { min-width: 14.5px; } .tight .pow b { min-width: 9px; }

@@ -23,7 +23,8 @@
     start(name) {
       this.stack = [];
       if (!apps[name]) return this.msg('This app is not in the emulator yet.', name);
-      this.app = apps[name];
+      const a = (this.app = apps[name]);
+      if (a.oneway && a.tab) ((a.tab = 0), (a.page = null));
       this.app.enter?.();
     },
     tab(i) {

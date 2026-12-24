@@ -679,7 +679,7 @@
     while ((m = re.exec(s))) if (m[1]) out.push({ '*': '×', '/': '÷', '-': '−', '->': '→', '<=': '≤', '>=': '≥' }[m[1]] || m[1]);
     return out;
   }
-  const isVar = (t) => typeof t === 'string' && /^([A-Zxrθnt]|[uvw][01])$/.test(t);
+  const isVar = (t) => typeof t === 'string' && /^([A-Zxrθnt]|[uvw][01]|§[A-Z]\d+)$/.test(t);
   function parse(row) {
     let i = 0;
     const at = () => row[i];
@@ -727,7 +727,7 @@
       const t = at();
       if (t === undefined) return false;
       if (typeof t === 'object') return t.k !== 'pow';
-      return /^[0-9.(πeiA-Zxrθntuvwy{[]/.test(t) && !['nPr', 'nCr', 'Rmdr', 'Int÷'].includes(t) ? true : FSET.has(t.slice(0, -1)) && t.endsWith('(');
+      return /^[0-9.(πeiA-Zxrθntuvwy§{[]/.test(t) && !['nPr', 'nCr', 'Rmdr', 'Int÷'].includes(t) ? true : FSET.has(t.slice(0, -1)) && t.endsWith('(');
     };
     function implied() {
       let e = signed();

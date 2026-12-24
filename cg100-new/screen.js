@@ -267,7 +267,7 @@
   };
 
   // ---------- text ----------
-  const mono = (s, cls = '') => `<span class="mono ${cls}">${[...String(s)].map((c) => (c === ' ' ? '<b>&nbsp;</b>' : cell(c))).join('')}</span>`;
+  const mono = (s, cls = '') => `<span class="mono ${cls}">${(String(s).match(/.\u0304?/gu) || []).map((c) => (c === ' ' ? '<b>&nbsp;</b>' : c[1] === '\u0304' ? `<b class="ov">${c[0]}</b>` : cell(c))).join('')}</span>`;
   const maths = (row, cls = '') => `<span class="mono ${cls}">${draw(row)}</span>`;
   const value = (v, mode) => (v === null || v === undefined ? '' : maths(C.show(C.isNum(v) ? v : typeof v === 'number' ? C.num(v) : v, mode)));
   const dec = (x) => (Number.isNaN(x) ? '-----' : C.text(C.decimalRow(x)));

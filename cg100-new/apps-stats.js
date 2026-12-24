@@ -189,6 +189,7 @@
           });
       }
       gr.line(0, base, 384, base, '#222', 1);
+      if (d.disc && gr.w.xmin < 0) gr.text('0', gr.X(0), base + 14, '#222', 'center');
     },
     runList() {
       const get = (n) => C.VARS[n] || (() => {
@@ -297,6 +298,8 @@
   });
 
   // ---------- Statistics ----------
+  // a power of ten is drawn raised, and a little smaller so that the row fits
+  const figure = (v) => (dec(v).includes('^') ? `<span class="tight">${value(C.num(v), 'dec')}</span>` : mono(dec(v)));
   const L = (n) => C.VARS[n] || [];
   const nums = (n) => {
     if (!L(n).length) throw new C.CalcError('Invalid Data');
@@ -515,7 +518,7 @@
       };
       const [xmin, xmax, xsz] = pad(xs);
       Object.assign(gr.w, { xmin, xmax, xs: xsz });
-      gr.noY = false;
+      gr.noY = !act.some(two) && !act.some((g) => ['Histogram', 'Broken Line', 'Normal Density Curve', 'Normal Prob Plot'].includes(g.type));
       if (act.every(two)) {
         const [a, b, s] = pad(act.flatMap((g) => nums(g.y)));
         Object.assign(gr.w, { ymin: a, ymax: b, ys: niceStep(b - a, 6) });
@@ -565,7 +568,7 @@
       }
       if (g.type === 'Box Plot') {
         const r = C.oneVar(xs, fs),
-          y = gr.Y(0) - 8 - 44 * row,
+          y = gr.Y(0) - 26 - 40 * row,
           iqr = r.q3 - r.q1;
         const kept = g.out === 'On' ? xs.filter((x, i) => (!fs || fs[i]) && x >= r.q1 - 1.5 * iqr && x <= r.q3 + 1.5 * iqr) : [r.min, r.max];
         const [a, b] = [Math.min(...kept), Math.max(...kept)];
@@ -667,7 +670,7 @@
       const rows = this.out,
         n = this.formula ? 5 : 6;
       const top = Math.max(0, Math.min(this.sel - n + 1, rows.length - n));
-      return `<div class="ttl"><span style="font-size:19px;line-height:24px">${esc(this.title)}</span></div>${this.formula ? `<div class="rr" style="font-size:19px">${esc(this.formula)}</div>` : ''}${rows.slice(top, top + n).map(([l, v], j) => `<div class="rr ${top + j === this.sel ? 'sel' : ''}" data-row="${top + j}">${mono(l)}<b class="col">=</b>${mono(dec(typeof v === 'number' ? C.tidyFloat(v, 1e-13) : v.f))}</div>`).join('')}${rows.length > n ? `<div class="bar" style="top:${24 + (120 * top) / rows.length}px;height:${(120 * n) / rows.length}px"></div>` : ''}`;
+      return `<div class="ttl"><span style="font-size:19px;line-height:24px">${esc(this.title)}</span></div>${this.formula ? `<div class="rr" style="font-size:19px">${esc(this.formula)}</div>` : ''}${rows.slice(top, top + n).map(([l, v], j) => `<div class="rr ${top + j === this.sel ? 'sel' : ''}" data-row="${top + j}">${mono(l)}<b class="col">=</b>${figure(typeof v === 'number' ? C.tidyFloat(v, 1e-13) : v.f)}</div>`).join('')}${rows.length > n ? `<div class="bar" style="top:${24 + (120 * top) / rows.length}px;height:${(120 * n) / rows.length}px"></div>` : ''}`;
     },
     go(i) {
       if (i === 2 && !this.page) return;
@@ -711,7 +714,7 @@
         ];
       if (this.page === 'graph' && this.tab === 2 && !this.pie && !this.bar) {
         const s = this.active.find((q) => ['Scatter Plot', 'xy Line Graph'].includes(q.type));
-        return this.v.tools([
+        return [
           s && { t: 'Regression Graph', sub: () => Object.entries(C.REG).map(([k, r]) => ({ t: r.name, run: () => {
             this.reg = { ...C.regression(k, nums(s.x), nums(s.y), freq(s.f)), color: ['Red', 'Green', 'Magenta'][this.regs.length % 3] };
             this.regs.push(this.reg);
@@ -722,7 +725,8 @@
             this.bins = { start: a, w };
             this.fitBins();
           }) },
-        ]);
+          ...this.v.tools(),
+        ];
       }
       if (this.tab > 1 && this.reg)
         return [
