@@ -154,55 +154,56 @@ def register(B):
     # =============================== EXTRACT A PAIRS ===============================
     f = chart('Spending on research and development, 2023 (% of GDP)', [a for a, _ in RD], [('R&D', [F(b) for _, b in RD])], '% of GDP', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(6)], source=SRC)
     T.pair(IV, (1720, '01 a share turned into money: the base is the trap; 02 a supply-side argument from real data'), 'Nov 2021 P2 Q05 and Q07', 'The price of new ideas',
-           [table('Table 1: Two illustrative firms', ['Firm', 'R&D (£m)', 'Sales (£m)', 'New products'], [['A', 12, 400, 9], ['B', 3, 380, 2]])], f,
+           [table('Table 1: Growth of real income per head, 2005 to 2025 (%)', ['Country', 'Korea', 'USA', 'Germany', 'UK', 'France', 'Italy'], [['Growth', 67, 30, 26, 12, 14, 3]], source='Source: UNDP, Human Development Report 2026')], f,
            'The GDP of Germany was about €4 200 billion in 2023. Using the data in Extract A (Figure 1), calculate how much more Germany spent on research and development than it would have done at the UK\'s share of GDP. Give your answer in € billion to one decimal place.',
            calc2('€18.9 billion', '3.13 − 2.68 = 0.45 percentage points; 0.45% × 4 200 = €18.9 billion', 'the right gap (0.45 percentage points) with a slip after it, or no € sign or units'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that the UK may need policies to raise spending on research and development.',
            ['R&D leads to new products and methods, which raise productivity and shift LRAS right',
             'Figure 1: the UK spends 2.68% of GDP, less than Germany (3.13%), the USA (3.45%) and Korea (4.96%)',
-            'Korea spends almost twice the UK\'s share, so UK firms may fall behind in new technology',
-            'Table 1: Firm A spends four times as much on R&D as Firm B with similar sales and launched nine new products against two',
+            'Table 1: all three of these countries grew faster than the UK (67%, 30% and 26%, against 12%)',
+            'Italy spends least (1.37%) and grew least (3%), which fits the idea that R&D helps growth',
             'Markets supply too little R&D because rivals gain from the ideas, which is a reason for tax credits or grants',
-            'Good answers note that the UK is ahead of France and Italy, and that what is discovered matters as well as what is spent'],
-           'R&D shares: OECD figures for 2023 in the UK Innovation Report 2026 (University of Cambridge), checked 23 Dec 2026. Table 1 is illustrative.')
-    nt = [F(x, 10) for x in (84, 81, 76, 69, 62, 57)]
-    f = chart('Unemployment and unfilled vacancies in one country, 2020 to 2025 (% of labour force)', y6, [('Unemployment', nt), ('Vacancies', [F(x, 10) for x in (41, 40, 37, 33, 29, 26)])], '% of labour force', ymin=0, fmt_=lambda v: '%.1f' % v)
-    T.pair(NR, (1740, '01 a fall in percentage terms, unit and sign (2025 P2 Q1); 02 reading both vacancies and unemployment as structural, which few could do in 2024 P2 Q11'), 'AQA 2024 P2 Q11 (data shape)', 'Jobs without workers, workers without jobs',
-           [table('Table 1: The same country', ['Year', 'Adults in training (000)', 'Long-term jobless (000)', 'Inflation (%)'], [['2020', 120, 640, '2.1'], ['2025', 410, 290, '2.2']])], f,
-           'Using the data in Extract A (Table 1), calculate the percentage change in the number of long-term unemployed people between 2020 and 2025. Give your answer to one decimal place.',
-           calc2(chg(640, 290), '(290 − 640) ÷ 640 × 100 = %s%%' % fmt(pct(F(640), F(290)), 2, True), 'the right method with a slip in rounding or no minus sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that a training programme may have lowered the natural rate of unemployment.',
-           ['The natural rate consists mainly of structural and frictional unemployment, when there are jobs but workers do not match them',
-            'Figure 1: in 2020 unemployment was 8.4% while 4.1% of jobs were vacant, so lack of demand was not the only problem',
-            'Table 1: adults in training rose from 120 000 to 410 000',
-            'Figure 1: by 2025 both unemployment (5.7%) and vacancies (2.6%) had fallen: workers were filling jobs that had stayed empty',
-            'Long-term unemployment, which often means out-of-date skills, more than halved',
-            'Inflation hardly changed (2.1% and 2.2%), which suggests lower unemployment without excess demand',
-            'Good answers note that other policies or migration could explain part of the change'])
-    f = chart('Output per hour before and after privatisation of a railway, 2018 to 2025 (index, 2018 = 100)', list(range(2018, 2026)), [('Railway', [F(x) for x in (100, 101, 101, 109, 118, 124, 127, 128)]), ('Whole economy', [F(x) for x in (100, 102, 103, 105, 107, 109, 111, 113)])], 'Index (2018 = 100)', ymin=95, fmt_=lambda v: '%d' % v, show=[(0, 2), (1, 2)])
+            'Good answers note that France spends less than the UK and grew slightly faster, and that Korea was catching up from a lower income, so R&D is only one cause of growth'],
+           'Real data: R&D shares are OECD figures for 2023 in the UK Innovation Report 2026 (University of Cambridge), checked 23 Dec 2026; income is gross national income per head at PPP (UNDP), checked 24 Dec 2026. The GDP of Germany is rounded.')
+    f = chart('Unemployment and inflation in the UK, 2013 to 2019 (%)', list(range(2013, 2020)), [('Unemployment', [F(x, 10) for x in (76, 62, 54, 49, 44, 41, 38)]), ('Inflation (CPI)', [F(x, 10) for x in (26, 15, 0, 7, 27, 25, 18)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 0), (1, 0), (0, 6), (1, 6)], source='Source: Office for National Statistics')
+    T.pair(NR, (1740, '01 a fall in percentage terms, unit and sign (2025 P2 Q1); 02 reads unemployment and inflation together, which few could do in 2024 P2 Q11'), 'AQA 2024 P2 Q11 (data shape)', 'More jobs, no more inflation',
+           [table('Table 1: People in the UK unemployed for more than 12 months (thousands)', ['Year', '2013', '2015', '2017', '2019'], [['Number', 890, 543, 379, 322]], source='Source: Office for National Statistics')], f,
+           'Using the data in Extract A (Table 1), calculate the percentage change in the number of long-term unemployed people between 2013 and 2019. Give your answer to one decimal place.',
+           calc2(chg(890, 322), '(322 − 890) ÷ 890 × 100 = %s%%' % fmt(pct(F(890), F(322)), 2, True), 'the right method with a slip in rounding or no minus sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the natural rate of unemployment in the UK may have fallen between 2013 and 2019.',
+           ['The natural rate is the rate at which inflation is stable. It consists mainly of structural and frictional unemployment, when workers do not match the jobs that exist',
+            'Figure 1: unemployment halved, from 7.6% to 3.8%',
+            'If unemployment had fallen below the natural rate, pay and prices should have risen faster and faster. But inflation was 1.8% in 2019, lower than the 2.6% of 2013',
+            'So the economy could run with less unemployment than before without more inflation, which suggests a lower natural rate',
+            'Table 1: long-term unemployment, which often means out-of-date skills, fell by almost two-thirds, so structural unemployment probably fell',
+            'Good answers note that inflation also depends on other things, such as the falling price of oil around 2015, and that the natural rate cannot be seen directly'],
+           'Real data, checked 24 Dec 2026: Office for National Statistics, series MGSX (unemployment rate), D7G7 (CPI) and YBWH (unemployed for over 12 months).')
+    f = chart('Rail passenger journeys in Great Britain and UK real GDP, 1990 to 2019 (index, 1990 = 100)', [1990, 1994, 1999, 2004, 2009, 2014, 2019], [('Rail journeys', [F(x) for x in (100, 91, 115, 129, 156, 204, 215)]), ('Real GDP', [F(x) for x in (100, 105, 122, 141, 145, 161, 179)])], 'Index (1990 = 100)', ymin=60, fmt_=lambda v: '%d' % v, show=[(0, 1), (1, 1)], source='Source: Office of Rail and Road; ONS. Rail years begin in April of the year shown')
     T.pair(FM, (1910, '01 a difference between two percentage changes measured off the base year, in percentage points: 2025 P2 Q5 with a non-base start; 02 asks for one side of a mixed record'), 'AQA 2025 P2 Q05–Q06 (shape)', 'On the right track?',
-           [table('Table 1: The same railway', ['Year', 'Workers (000)', 'Average fare (£)', 'Trains on time (%)'], [['2020', 48, '14.20', 81], ['2025', 37, '19.10', 88]])], f,
-           'The railway was privatised at the end of 2020. Using the data in Extract A (Figure 1), calculate the difference between the percentage growth of output per hour on the railway and in the whole economy from 2020 to 2025. Give your answer to one decimal place.',
-           calc2('17.0 percentage points', 'railway: 128 ÷ 101 = 1.2673 (+26.73%); economy: 113 ÷ 103 = 1.0971 (+9.71%); difference = 17.02 percentage points (17.0% also allowed)', 'one of the two growth rates right; OR 17 found from 27 − 10 index points scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that privatisation may have improved the efficiency of the railway.',
-           ['Privatisation gives owners a profit motive to cut costs, because they keep the gains',
-            'Figure 1: output per hour was flat before the sale (100 to 101) and rose to 128 by 2025, much faster than in the whole economy',
-            'Table 1: the same railway is run by 37 000 workers and not 48 000, so labour productivity rose',
-            'Trains on time rose from 81% to 88%, so the gain was not made by letting service get worse',
-            'Good answers note that new trains or signals ordered earlier could be part of the reason',
-            'Fares rose by about 35%, so passengers may not have shared in the gains; this limits the claim but does not contradict it'])
-    f = chart('Tax on business profits and business investment in one country, 2020 to 2025', y6, [('Tax rate (%)', [F(x) for x in (28, 28, 20, 20, 20, 20)]), ('Investment (% of GDP)', [F(x, 10) for x in (94, 92, 98, 110, 114, 115)])], '%', ymin=0, fmt_=lambda v: ('%.1f' % v).replace('.0', '') if v >= 20 else '%.1f' % v, show=[(1, 1)])
+           [table('Table 1: Rail passenger journeys in Great Britain (millions)', ['Year', '1988/89', '1994/95', '2001/02', '2010/11', '2019/20'], [['Journeys', '822', '735', '964', '1 351', '1 739']], source='Source: Office of Rail and Road. Private companies began to run passenger trains in 1996 and ran all of them by 1997')], f,
+           'Using the data in Extract A (Figure 1), calculate the difference between the percentage growth of rail journeys and of real GDP from 1994 to 2019. Give your answer to one decimal place.',
+           calc2('65.8 percentage points', 'journeys: 215 ÷ 91 = +136.26%; GDP: 179 ÷ 105 = +70.48%; difference = 65.79 percentage points', 'one of the two growth rates right; OR the difference in index points, which scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that privatisation may have improved the performance of the railway.',
+           ['Privatisation gives owners a profit motive to win customers and cut costs, because they keep the gains',
+            'Table 1: before privatisation the number of journeys was falling, from 822 million in 1988/89 to 735 million in 1994/95',
+            'After private companies took over it rose to 964 million by 2001/02 and 1 739 million by 2019/20, more than twice as many',
+            'Figure 1: from 1994 journeys grew much faster than real GDP, so higher incomes alone cannot explain the rise',
+            'More passengers on the same network suggest better use of tracks and trains, and firms that try harder to fill seats',
+            'Good answers note that other causes are possible (busier roads, dearer fuel, more jobs in London), that the railway still received public money, and that journeys say nothing about fares or punctuality'],
+           'Real data, checked 24 Dec 2026: Office of Rail and Road, table 1220 (passenger journeys); ONS series ABMI (real GDP).')
+    f = chart('Main rate of corporation tax and business investment in the UK, 2010 to 2017', [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017], [('Tax rate (%)', [F(x) for x in (28, 26, 24, 23, 21, 20, 20, 19)]), ('Investment (% of GDP)', [F(x, 10) for x in (86, 88, 93, 96, 99, 106, 112, 109)])], '%', ymin=0, fmt_=lambda v: ('%.1f' % v).replace('.0', '') if v >= 19 else '%.1f' % v, source='Source: HM Revenue and Customs; ONS')
     T.pair(EF, (1730, '01 share of GDP to money in two years; 02 link from tax to investment to growth'), 'AQA 2024 P2 Q07 (data shape)', 'A lower rate, a higher crane count',
-           [table('Table 1: The same country', ['Year', 'GDP (£bn)', 'Exports (£bn)', 'Profits tax revenue (£bn)'], [['2021', 600, 150, 18], ['2025', 720, 205, 17]])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the increase in business investment between 2021 and 2025. Give your answer in £ billion to one decimal place.',
-           calc2('£27.6 billion', '2021: 9.2% × 600 = £55.2 billion; 2025: 11.5% × 720 = £82.8 billion; 82.8 − 55.2 = £27.6 billion', 'one of the two values right, or no units'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the cut in the tax on profits may have strengthened the supply side of the economy.',
+           [table('Table 1: The UK economy (GDP in 2024 prices)', ['Year', 'Real GDP (£bn)', 'Unemployment (%)'], [['2010', '2 323', '7.9'], ['2017', '2 707', '4.4']], source='Source: ONS')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the increase in business investment between 2010 and 2017. Give your answer in £ billion to one decimal place.',
+           calc2('£95.3 billion', '2010: 8.6% × 2 323 = £199.8 billion; 2017: 10.9% × 2 707 = £295.1 billion; 295.06 − 199.78 = £95.3 billion', 'one of the two values right, or no units'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that the cuts in corporation tax may have strengthened the supply side of the UK economy.',
            ['A lower tax on profits raises the return after tax, so more investment projects are worthwhile and firms keep more profit to pay for them',
-            'Figure 1: after the rate was cut from 28% to 20% in 2022, investment rose from 9.2% to 11.5% of GDP',
+            'Figure 1: the rate was cut from 28% to 19%, and business investment rose from 8.6% to 10.9% of GDP',
             'More capital raises productivity and shifts LRAS right',
-            'Table 1: GDP rose from £600 billion to £720 billion and exports from £150 billion to £205 billion, which fits better competitiveness',
-            'Revenue from the tax hardly fell (£18 billion to £17 billion) although the rate fell by more than a quarter, because profits grew',
-            'Good answers note that GDP is not said to be in real terms, and that a recovery in demand may explain part of the rise'])
+            'Table 1: real GDP grew by 16.5% in the seven years and unemployment fell from 7.9% to 4.4%',
+            'Investment rose in most years as the rate came down, which fits a link between the two',
+            'Good answers note that 2010 was just after a deep recession, so investment and GDP would have recovered in any case, and that very low interest rates also helped'],
+           'Real data, checked 24 Dec 2026: HMRC Company Taxation Manual (main rate, financial years from 1 April); ONS series NPEL (business investment), ABMI (real GDP) and MGSX (unemployment).')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(IV, (1710, 'Nov 2021 P2 Q7 twin: LRAS from R&D'), 'Nov 2021 P2 Q07', 'Thirty years before the vaccine',
