@@ -461,10 +461,11 @@ def register(B):
                   'An overall assessment of whether river pollution is best solved by market forces'],
               'The River Arden here is illustrative, but the pattern (phosphate from poultry units and sewage, algal growth, falling tourism) follows public reports on real UK rivers. Checked 23 Dec 2026: the Environment Agency recorded 291 492 storm overflow spills in England in 2025, 35% fewer than in 2024, mostly because the year was dry.')
 
-    up = [F(x, 10) for x in (921, 917, 908, 903, 896, 889, 874, 861, 852, 843)]; cs = [F(x) for x in (12, 9, 21, 27, 4, 3, 18, 64, 141, 167)]
-    f1 = chart('Two-year-olds vaccinated against measles in one English region, 2016 to 2025 (%)', y, [('Vaccinated', up)], 'Per cent', ymin=80, fmt_=lambda v: '%.1f' % v, half=True)
-    f2 = chart('Confirmed measles cases in the region, 2016 to 2025', y, [('Cases', cs)], 'Number of cases', kind='bar', fmt_=lambda v: '%d' % v, fig=2, half=True, show=[(0, 7)])
-    births = 60000
+    yv = ['2015–16', '2016–17', '2023–24', '2024–25', '2025–26']   # the years whose values UKHSA states in its reports
+    up = [F(x, 10) for x in (919, 916, 889, 889, 879)]; cs = [F(x) for x in (526, 265, 968, 797, 79, 2, 53, 367, 2911, 958)]
+    f1 = chart('Two-year-olds vaccinated against measles in England, years to March, 2015–16 to 2025–26 (%)', yv, [('Vaccinated', up)], 'Per cent', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(5)], half=True, source='Source: UK Health Security Agency')
+    f2 = chart('Confirmed measles cases in England, 2016 to 2025', y, [('Cases', cs)], 'Number of cases', kind='bar', fmt_=lambda v: ('%d %03d' % divmod(int(v), 1000)) if v >= 1000 else '%d' % v, fig=2, half=True, show=[(0, i) for i in range(10)], source='Source: UK Health Security Agency')
+    births = 600000; n0, n1 = (int((100 - up[k]) * births / 100) for k in (1, -1)); assert (n0, n1) == (50400, 72600)
     T.context(MD, (1870, '01 a difference of two percentages turned into children, which needs a new method; 03 positive consumption externality; 04 information against compulsion'), 'AQA 2024 P1 Q09–Q10 (context shape)', 'The missing jabs', [f1, f2],
               ('Why parents wait', ["Measles is one of the most infectious diseases known. A child who catches it can pass it to nine out of ten people nearby who are not protected. Two doses of a vaccine that has been used for over fifty years stop almost every case. In the UK the vaccine is free, yet the share of children who receive it has slipped for most of the past decade.",
                                    "When about 95% of people are vaccinated, the disease cannot spread. That protects babies who are too young for the jab and patients whose illness makes it unsafe for them. Doctors call this herd immunity. Few parents have heard of it, and fewer still would give it as their reason for booking an appointment.",
@@ -472,14 +473,14 @@ def register(B):
               ('Persuade or compel?', ["Several countries, including France and Italy, do not leave the choice to parents. Children there must normally be vaccinated before they can start nursery or school. Uptake rose after the rules were tightened. In Australia, some family benefits are stopped if a child's vaccinations are not up to date.",
                                     "Many British doctors are against copying them. They fear that force would turn worried parents into determined opponents, and that children shut out of nursery would be those who most need to be there. They point to cheaper steps that have worked in parts of England: text reminders, evening clinics, and jabs offered at nurseries, in mosques and at supermarkets. Trained local volunteers who speak the parents' language have been especially effective.",
                                     "Some economists say that both sides miss the point. A family that skips the jab enjoys the protection paid for by the small risk and trouble that others have taken. As long as that is so, they argue, information alone will never be enough. An outbreak is expensive as well as dangerous: tracing the contacts of a single case takes days of work, and one in five unvaccinated people who catch measles may need a hospital bed."]),
-              'In 2016 and in 2025 there were 60 000 two-year-olds in the region. Using the data in Extract A (Figure 1), calculate the change between 2016 and 2025 in the number of two-year-olds who were not vaccinated.',
-              calc2('+4 680 children (a rise of 4 680)', '7.9% × 60 000 = 4 740; 15.7% × 60 000 = 9 420; 9 420 − 4 740 = 4 680 (or 7.8% × 60 000)', 'the right method with one slip; OR the correct percentage point change (7.8) without turning it into children'),
-              'Explain how the data in Extract A show that the fall in vaccination has had costs for the region.',
+              'Assume that there were 600 000 two-year-olds in England in each year. Using the data in Extract A (Figure 1), calculate the change between 2016–17 and 2025–26 in the number of two-year-olds who were not vaccinated.',
+              calc2('+22 200 children (a rise of 22 200)', '8.4% × 600 000 = 50 400; 12.1% × 600 000 = 72 600; 72 600 − 50 400 = 22 200 (or 3.7% × 600 000)', 'the right method with one slip; OR the correct percentage point change (3.7) without turning it into children'),
+              'Explain how the data in Extract A show that the fall in vaccination may have had costs for society.',
               ['Vaccination gives external benefits: it protects others as well as the child. When uptake falls these benefits are lost',
-               'Figure 1: the share vaccinated fell from 92.1% to 84.3%, further below the level of about 95% that stops measles spreading',
-               'Figure 2: cases rose from 12 in 2016 to 167 in 2025, with most of the rise after 2022, when uptake fell below about 87%',
+               'Figure 1: the share vaccinated fell from 91.9% to 87.9% in ten years, further below the level of about 95% that stops measles spreading',
+               'Figure 2: there were 2 911 cases in 2024 and 958 in 2025, against 526 in 2016',
                'Costs: illness, hospital care paid for by taxpayers, parents\' lost earnings, time spent tracing contacts',
-               'Cases do not rise in step with uptake: they were very low in 2020 and 2021, when people met less, so a small fall in uptake can matter little until an outbreak starts',
+               'Cases do not rise in step with uptake: there were only 2 in 2021, when people met less, so a small fall in uptake can matter little until an outbreak starts',
                'Good answers use both figures and note that cases measure harm only partly'],
               ('B', 'Few parents have heard of it', 'With the help of a diagram, explain why vaccinations are likely to be under-consumed if the decision is left to individuals.'),
               ['Diagram: positive externality in consumption: MSB above MPB, MPC = MSC; Q1 chosen, Q2 the social optimum; welfare loss triangle. Because the vaccine is free, a price of zero with too little demand is also credited',
@@ -492,7 +493,7 @@ def register(B):
                'Good answers separate the benefit to the child from the benefit to third parties'],
               ('C', 'information alone will never be enough', 'Using the data in the extracts and your knowledge of economics, evaluate the view that the government should make childhood vaccination compulsory.'),
               ['Definitions: merit good, positive externality, information failure, free-rider problem',
-                  'Context: uptake fell by almost 8 percentage points and cases rose sharply (Extract A)',
+                  'Context: uptake fell by 4 percentage points in ten years, and cases reached 2 911 in 2024 (Extract A)',
                   'For: the external benefit is large and needs about 95% uptake, so the market failure is serious; a rule deals directly with free-riding ([[C:enjoys the protection paid for by]])',
                   'Uptake rose where rules were tightened ([[C:France and Italy]]); saves health spending and lost working days',
                   'Against: a rule cannot reach parents who find it hard to get an appointment. If access is the main cause, compulsion punishes the wrong people',
@@ -504,4 +505,4 @@ def register(B):
                   'Evaluation: depends on the cause of the fall, on how far below the safe level uptake is and on time: an outbreak may justify stronger measures. The size of the external benefit makes some intervention hard to argue against',
                   'Examples: Italy made ten vaccines compulsory for school in 2017 and France eleven in 2018, and uptake rose in both; Australia ties some family benefits to vaccination; England relies on information and free vaccines',
                   'An overall assessment of whether childhood vaccination should be made compulsory'],
-              'The region is illustrative. Checked 23 Dec 2026 (UK Health Security Agency, 2025 to 2026): 87.9% of children in England had a first MMR dose by 24 months and 83.8% had two doses by age five; the ten-year peaks were 91.6% and 87.6% in 2016 to 2017. In 2026 England\'s routine vaccine also covers chickenpox (MMRV).')
+              'Real, checked 24 Dec 2026 (UK Health Security Agency). The number of two-year-olds in 01 is rounded to keep the sum simple. In 2025 to 2026 87.9% of children in England had a first MMR dose by 24 months and 83.8% had two doses by age five; the ten-year peaks were 91.6% and 87.6% in 2016 to 2017. In 2026 England\'s routine vaccine also covers chickenpox (MMRV).')

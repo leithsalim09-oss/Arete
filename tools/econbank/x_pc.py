@@ -8,7 +8,7 @@ def register(B):
 
     # ------------------------------- 9 marks, B
     T.nine(SU, (1680, 'one surplus and one shift, with the area read from the diagram; the definition is given by the case, unlike the 15 of 2024 P1 (Q11)'), 'AQA 2024 P1 Q11 (9-mark, easier)', 'Blueberries from the desert',
-           """In 2008 Peru sold almost no blueberries abroad. Today it is the largest exporter in the world, with sales of more than $2 billion in 2024. Farmers there have turned desert near the coast into fields, with water from the Andes and new varieties of the plant that grow in the heat. Peru's harvest comes in the autumn, when fresh berries used to be scarce and expensive in Europe and North America. Supermarkets that once sold small boxes as a luxury now offer large ones all year. Shoppers who used to pay a high price pay less, and many who never bought the fruit have begun to. Growers in other countries say that prices have become too low for them.""",
+           """In 2008 Peru sold almost no blueberries abroad. Today it is the largest exporter in the world, with sales of more than $2 billion in 2024. Farmers there turned desert near the coast into fields, with water from the Andes and new varieties of the plant that grow in the heat. Peru's harvest comes in the autumn, when fresh berries used to be scarce and expensive in Europe and North America. Supermarkets that once sold small boxes as a luxury now offer large ones all year. Shoppers who used to pay a high price pay less, and many who never bought the fruit have begun to. Growers in other countries say that prices have become too low for them.""",
            'Shoppers who used to pay a high price pay less', 'With the help of a diagram, explain how an increase in the supply of a good is likely to affect consumer surplus.',
            'supply shifts right from S1 to S2; the price falls from P1 to P2; consumer surplus, the area below the demand curve and above the price, grows from the small triangle to the large one',
            ['Consumer surplus: the difference between what consumers are willing to pay and what they pay',
@@ -18,7 +18,7 @@ def register(B):
             'Diagram: the triangle under demand and above the price becomes larger, by a rectangle (old buyers) and a small triangle (new buyers)',
             'The gain is larger if demand does not depend only on a few who love the fruit, and smaller if shops keep part of the lower price',
             'Good answers define the term and separate the gain of old and of new buyers'],
-           real='Figures from general knowledge, rounded: Peru has been the largest exporter of blueberries since about 2021. The prices in the scheme are an example.',
+           real='Checked 24 Dec 2026: exports of $2.29 billion in 2024 (Rio Times). Peru has been the largest exporter of fresh blueberries for several years running and its first variety for the desert was found around 2008 (National Geographic, 2024). The prices in the scheme are an example.',
            facts='Peruvian export figures', own=True)
     T.nine(MO, (1690, 'why a sole seller charges more: the comparison of two prices and outputs in its simplest diagram'), 'AQA 2023 P1 Q10 (9-mark, easier)', 'One train to Paris',
            """Since 1994 only one company has carried passengers by train between London and Paris. Eurostar had more than 19 million passengers on all its routes in 2024, a record. Travellers often complain that a ticket bought late costs more than a flight. Others have wanted to compete, but trains that use the Channel Tunnel need special equipment, and there is only one depot in Britain where they can be serviced. Eurostar runs it. In October 2025 the rail regulator decided that Virgin may use part of the depot. Its trains are not expected before 2030. Eurostar says that it already competes with airlines and has invested in new trains.""",
@@ -33,7 +33,7 @@ def register(B):
             'Consumers lose surplus; the firm may make supernormal profit',
             'Its power is limited: flights, ferries and cars are substitutes ([[competes with airlines]])',
             'Good answers explain the role of the barrier and mark both prices and outputs'],
-           real='Checked 24 Dec 2026: the regulator (ORR) gave Virgin access to the Temple Mills depot on 30 October 2025, with trains planned for 2030. Passenger numbers are from general knowledge, rounded.',
+           real='Checked 24 Dec 2026: the regulator (ORR) gave Virgin access to the Temple Mills depot on 30 October 2025, with trains planned for 2030. The record of 19.5 million passengers in 2024 is from Business Traveller, January 2025.',
            facts='the Office of Rail and Road, October 2025', own=True)
 
     # ------------------------------- 9 marks, A*
@@ -54,7 +54,7 @@ def register(B):
            real='Checked 24 Dec 2026: the price of October 2025 and the area pulled up are from trade press reports of figures of the Bordeaux wine council (CIVB), November 2025. Estimates of cost differ; one estate owner put it at about €1,800.',
            facts='the Bordeaux wine council (CIVB), 2025', own=True)
     T.nine(PD, (1920, 'price discrimination that opens a market which would otherwise not exist: Nov 2020 P1 Q14 weak answers did not know that it has benefits'), 'AQA Nov 2020 P1 Q14 (9-mark, harder)', 'Two prices for one vaccine',
-           """A vaccine against pneumonia protects small children from an illness that kills hundreds of thousands of them every year. In the USA its list price is more than $200 a dose. The poorest countries, which buy through the international alliance Gavi, pay about $3. To develop the vaccine and build the factories cost a great deal; to make one more dose costs very little. At the American price hardly any child in a poor country would be vaccinated. At $3 for all, the makers say, nobody would pay for the research. Some American politicians call it unfair that their voters pay so much more. Aid groups think that $3 is still too high.""",
+           """A vaccine against pneumonia protects small children from an illness that kills hundreds of thousands of them every year. In the USA its list price is more than $250 a dose. The poorest countries, which buy through the international alliance Gavi, pay about $3. To develop the vaccine and build the factories cost a great deal; to make one more dose costs very little. At the American price hardly any child in a poor country would be vaccinated. At $3 for all, the makers say, nobody would pay for the research. Some American politicians call it unfair that their voters pay so much more. Aid groups think that $3 is still too high.""",
            'to make one more dose costs very little', 'With the help of a diagram, explain how price discrimination may benefit both groups of consumers.',
            'two markets side by side with the same low MC: a high price in the rich market, where demand is inelastic, and a price just above MC in the poor market; or a total demand curve that lies below AC at every single price',
            ['Price discrimination: different prices for the same product, not based on cost',
@@ -67,12 +67,12 @@ def register(B):
             'Output rises, and any price above MC adds to the money for research',
             'If the vaccine would exist at one price anyway, the rich lose consumer surplus: the result depends on the case',
             'Good answers compare with what would have happened at a single price'],
-           real='Prices are from general knowledge, rounded: list price of pneumococcal vaccine in the USA, and the price for countries supported by Gavi. The numbers in the example are invented.',
+           real='Checked 24 Dec 2026: private price in the USA of $253 to $299 a dose (Centers for Disease Control, October 2026); countries supported by Gavi pay up to $3.30 (UNICEF). The number of deaths is from general knowledge. The numbers in the example are invented.',
            facts='Gavi and US price lists', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(PC, (1660, 'conditions of the model with one line on each and the price taker diagram'), 'AQA 2023 P1 Q13 (easier)', 15,
-          'About 11 billion flowers and plants a year are sold through the auctions of Royal FloraHolland in the Netherlands. Thousands of growers offer their roses and tulips there, and the price is set within seconds on a screen that all buyers can see. Some growers, however, have built up brands of their own and sell straight to supermarkets, where they can bargain over the price.',
+          'Flowers and plants worth more than €5 billion a year are sold through Royal FloraHolland in the Netherlands, many of them at auction. Thousands of growers offer their roses and tulips there, and the price is set within seconds on a screen that all buyers can see. Some growers, however, have built up brands of their own and sell straight to supermarkets, where they can bargain over the price.',
           'Explain the main characteristics of a perfectly competitive market.',
           ['Many buyers and sellers, each too small to affect the price',
            'Identical (homogeneous) products: no reason to pay one seller more',
@@ -83,9 +83,9 @@ def register(B):
            'Supernormal profit attracts entry; only normal profit remains in the long run',
            'Few real markets fit completely; farm products and currencies come close',
            'Good answers explain what follows from two or three of the characteristics and use the diagram'],
-          'The number of flowers is from general knowledge, rounded.')
+          'Checked 24 Dec 2026: sales of €5.3 billion in 2024 and €5.4 billion in 2025 (Royal FloraHolland). How the auction works is from general knowledge.')
     T.one(PD, (1690, 'conditions and reasons with a daily example; Nov 2020 P1 Q14 on this topic was the best answered 25 of its paper'), 'AQA Nov 2020 P1 Q14 (15-mark, easier)', 15,
-          'In 2025 a return ticket from Manchester to London at peak times cost nearly £400. Passengers who booked weeks ahead for a quiet train could travel for a small part of that, and those with a railcard paid a third less. Train companies say that this fills empty seats. Many passengers find it confusing and unfair that the person beside them has paid much less.',
+          'In 2024 a return ticket between Manchester and London that could be used at any time cost £369. Passengers who booked weeks ahead for a quiet train could travel for a small part of that, and those with a railcard paid a third less. Train companies say that this fills empty seats. Many passengers find it confusing and unfair that the person beside them has paid much less.',
           'Explain, using examples, why firms charge different prices to different customers for the same product.',
           ['Price discrimination: different prices for the same product for reasons that are not cost',
            'Aim: more revenue and profit by turning consumer surplus into revenue',
@@ -96,7 +96,7 @@ def register(B):
            'Condition: no resale from one group to the other',
            'It also fills seats that would be empty',
            'Good answers link prices to elasticity with an example and explain at least one condition'],
-          'Fares are from general knowledge, rounded.')
+          'Checked 24 Dec 2026: the fare of £369.40 is from Trainline, reported in March 2024.')
 
     # ------------------------------- 15 marks, A*
     T.one(SU, (1930, 'surplus moved and surplus lost with a monopoly: 2024 P1 Q11 had the lowest 15-mark mean and most Level 1s, as many could not explain the surpluses'), 'AQA 2024 P1 Q11 (harder)', 15,
@@ -113,9 +113,9 @@ def register(B):
            'Further losses: money spent to get or to keep the monopoly, costs that rise without competition',
            'Perfect price discrimination would remove the triangle, but consumers would have no surplus left',
            'Good answers label the areas and explain in words who loses each'],
-          'The tolls and the payment of 2004 are from general knowledge, rounded.')
+          'Checked 24 Dec 2026: a return trip cost up to £11.40 in 2004, and the contract was bought for about £27 million on 21 December 2004, when the tolls ended (STV News; Wikipedia).')
     T.one(MO, (1910, 'when a monopoly may do better than competition, by cost curves and not by assertion: 2023 P1 Q10 had the lowest mean for vague claims on dynamic efficiency'), 'AQA 2023 P1 Q10 (15-mark shape)', 15,
-          'Only one company in the world, ASML in the Netherlands, makes the machines that print the most advanced computer chips. Each costs well over €150 million. Its Japanese rivals Nikon and Canon gave up the race, because the research had taken almost twenty years and billions of euros. Some customers fear depending on one supplier. Yet the machines have helped to make computing power much cheaper, and ASML spent more than €4 billion on research in 2024.',
+          'Only one company in the world, ASML in the Netherlands, makes the machines that print the most advanced computer chips. Each costs about €150 million or more. Its Japanese rivals Nikon and Canon gave up the race, because the research had taken almost twenty years and billions of euros. Some customers fear depending on one supplier. Yet the machines have helped to make computing power much cheaper, and ASML spent more than €4 billion on research in 2024.',
           'Explain how a monopoly may sometimes bring lower prices and higher output than a competitive industry.',
           ['Usual comparison: same costs: the monopoly charges more and sells less',
            'Economies of scale: one large firm may have much lower average and marginal cost than many small ones',
@@ -127,11 +127,11 @@ def register(B):
            'It may cut prices to grow, or because the state limits them',
            'The gain is not certain: without pressure costs may drift up',
            'Good answers compare the two on one diagram and state the condition for a lower price'],
-          'Figures from general knowledge, rounded.')
+          'Checked 24 Dec 2026: €4.3 billion of research in 2024, and the only maker of these machines (ASML annual report); its programme began in 1997 and the first machine for production was shipped in 2013 (ASML); about $150 million a machine (Fortune, 2024). That Nikon and Canon gave up is from general knowledge.')
 
     # ------------------------------- 25 marks, B
     T.one(MO, (1680, 'monopoly: harm and benefit are the best known arguments of the micro course; 2023 P1 Q14, close in content, had the highest mean of its paper'), 'AQA 2023 P1 Q14 (shape)', 25,
-          'Thames Water supplies about 16 million people in London and the Thames Valley. None of them can choose another company, since it would make little sense to lay a second set of pipes. The regulator Ofwat limits its prices. In 2025 the company was fined £123 million for spilling sewage and for paying dividends that it should not have paid, and it was allowed to raise bills by about a third over five years. It says that it needs the money to replace old pipes.',
+          'Thames Water supplies about 16 million people in London and the Thames Valley. None of them can choose another company, since it would make little sense to lay a second set of pipes. The regulator Ofwat limits its prices. In 2025 the company was fined £123 million for spilling sewage and for paying dividends that it should not have paid, and its average bill went up by 31% that April. It says that it needs the money to replace old pipes.',
           'Evaluate the view that monopolies are bad for consumers.',
           ['Monopoly: one firm, or one with a very large share, protected by barriers to entry',
            'Higher price and lower output than in competition (diagram); less consumer surplus',
@@ -146,9 +146,9 @@ def register(B):
            'Judgement: usually bad for consumers unless it is regulated or has large economies of scale',
            'Examples: Thames Water (fined £123 million in 2025); Eurostar, the only passenger train through the Channel Tunnel; Google, which is free for users; Royal Mail, which has to deliver everywhere at one price',
            'An overall assessment of whether monopolies are bad for consumers'],
-          'Figures from general knowledge, rounded. The fine was decided by Ofwat in May 2025.')
+          'Checked 24 Dec 2026: a fine of £122.7 million, 16 million customers and a rise of 31% in the average bill in April 2025 (LBC, May 2025).')
     T.one(PD, (1690, 'two sides of a practice that all have met: Nov 2020 P1 Q14 on this was the best answered 25 of its paper'), 'AQA Nov 2020 P1 Q14 (easier)', 25,
-          'In August 2024 fans waited online for hours to buy tickets for Oasis. Some who had expected to pay about £150 were asked for more than £350 when they reached the front of the queue. The competition authority investigated the seller, Ticketmaster. Hardly anybody complains, however, when a cinema sells cheaper tickets to students, or when a railcard takes a third off the price of a train.',
+          'In August 2024 fans waited online for hours to buy tickets for Oasis. Some who had expected to pay about £150 were asked for more than £330 when they reached the front of the queue. The competition authority investigated the seller, Ticketmaster. Hardly anybody complains, however, when a cinema sells cheaper tickets to students, or when a railcard takes a third off the price of a train.',
           'Evaluate the view that it is unfair to charge people different prices for the same product.',
           ['Price discrimination: different prices not explained by cost; needs power over price, separate groups, no resale',
            'The firm gains more revenue and profit (diagram: two markets with different elasticity)',
@@ -163,7 +163,7 @@ def register(B):
            'Judgement: fair when it opens the door to people with less money and the rules are open; less so when it uses the fact that people have no choice',
            'Examples: Oasis tickets (2024); student and pensioner prices in cinemas; railcards; medicines that cost far less in poor countries; Uber, whose fares rise when it rains',
            'An overall assessment of whether different prices are unfair'],
-          'From general knowledge: ticket prices are rounded, as reported in the press at the time.')
+          'Checked 24 Dec 2026: standing tickets advertised at £148.50 were sold for £337.50 to some fans; the competition authority later secured promises of clearer prices from Ticketmaster (Which?).')
 
     # ------------------------------- 25 marks, A*
     T.one(SU, (1950, 'total surplus as a standard of judgement, questioned from equity and time: 2024 P1 Q11 many could not explain the surpluses even with one diagram'), 'AQA 2024 P1 Q11 (25-mark shape)', 25,
@@ -184,7 +184,7 @@ def register(B):
            'Judgement: total surplus is a good first question but not a sufficient aim; a consumer standard is a rough way to deal with equity and with firms that know more than the authority',
            'Examples: Superior Propane in Canada (2000), whose rule was removed in 2023; Vodafone and Three in the UK (2025), allowed after promises on investment and prices; Siemens and Alstom, stopped by the EU in 2019 to protect the buyers of trains',
            'An overall assessment of whether policy should maximise the sum of the surpluses'],
-          'The figures are those used by the Canadian Competition Tribunal, from general knowledge and rounded.')
+          'Checked 24 Dec 2026: the Canadian Competition Tribunal put the savings at about C$29.2 million and the loss of surplus at about C$3 million a year. The rule was removed on 15 December 2023 (Davies Ward Phillips & Vineberg).')
     T.one(PC, (1920, 'the ideal used as a standard for real markets: 2023 P1 Q10 was misread as competition in general by many and had the lowest mean'), 'AQA 2023 P1 Q10 (harder)', 25,
           'In the 1990s the European Union let any airline from a member country fly on any route in it. Fares fell, and Ryanair and easyJet grew into two of the largest airlines in Europe. In the same decade British Rail was split into more than a hundred companies so that they would compete. The government is now bringing the railways back together as Great British Railways, saying that the split cost money and confused passengers.',
           'Assess the view that governments should try to make markets as close to perfect competition as possible.',
@@ -200,6 +200,6 @@ def register(B):
            'Equity: an efficient result may be very unequal',
            'As a tool of thought the model shows what goes wrong in a real market and why',
            'Judgement: governments should remove barriers that serve only the firms behind them, not copy the model; it is a ruler and not a plan',
-           'Examples: air travel in the EU since the 1990s; British Rail, split from 1994 and now being reunited; new medicines, where patents limit competition on purpose; the electricity market in the UK, where about 30 small suppliers failed in 2021 and 2022',
+           'Examples: air travel in the EU since the 1990s; British Rail, split from 1994 and now being reunited; new medicines, where patents limit competition on purpose; the electricity market in the UK, where 28 suppliers failed in the year from June 2021',
            'An overall assessment of whether governments should aim at perfect competition'],
-          'From general knowledge, rounded.')
+          'Checked 24 Dec 2026: the airline market was opened from 1992 and the lowest fare from Milan to Paris fell from over €400 to about €25 by 2017 (Irish Times); British Rail was split into over 100 companies from 1994 (Wikipedia); 28 energy suppliers failed from June 2021 (National Audit Office, 2022).')

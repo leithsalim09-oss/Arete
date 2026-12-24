@@ -63,7 +63,7 @@ def register(B):
             'The ban on exports shifts supply to the world market back to the left, which raises the price again',
             'The step that is often missed: a movement along one supply curve causes a shift of the other',
             'Good answers name joint supply, use both diagrams and link them'],
-           real='Checked 24 Dec 2026: share of output, prices (LME cash: $28.83 in 2022, $11.84 in 2024) and the export ban of February 2025, replaced by quotas in October 2025, are from the US Geological Survey, Mineral Commodity Summaries 2026. The link between copper and cobalt output is general knowledge.',
+           real='Checked 24 Dec 2026: share of output, prices (LME cash: $28.83 in 2022, $11.84 in 2024) and the export ban of February 2025, replaced by quotas in October 2025, are from the US Geological Survey, Mineral Commodity Summaries 2026. That cobalt is recovered from copper and nickel ores is from the US Geological Survey as well.',
            facts='the US Geological Survey, 2026', own=True)
 
     # ------------------------------- 15 marks, B

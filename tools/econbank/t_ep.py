@@ -380,10 +380,10 @@ def register(B):
     ix = lambda xs: [F(round(1000 * x / xs[0]), 10) for x in xs]
     gdp_, pop_ = ix(gdp_m), ix(pop_m)
     assert (gdp_[0], gdp_[6], gdp_[-1], pop_[6], pop_[-1]) == (100, F(1136, 10), F(1205, 10), F(1079, 10), F(1152, 10)), (gdp_, pop_)
-    f1 = chart('Real GDP and population of Canada, 2016 to 2025 (index, 2016 = 100)', y, [('Real GDP', gdp_), ('Population', pop_)], 'Index (2016 = 100)', ymin=95, fmt_=lambda v: '%.1f' % v, show=[(0, 6), (1, 6)], half=True)
+    f1 = chart('Real GDP and population of Canada, 2016 to 2025 (index, 2016 = 100)', y, [('Real GDP', gdp_), ('Population', pop_)], 'Index (2016 = 100)', ymin=95, fmt_=lambda v: '%.1f' % v, show=[(0, 6), (1, 6)], half=True, source='Source: IMF; Statistics Canada')
     y2 = list(range(2015, 2025))
     hr = [F(x, 10) for x in (968, 973, 988, 995, 1000, 1091, 1041, 1029, 1004, 1005)]
-    f2 = chart('Output per hour worked in Canadian industries that sell mainly at home, 2015 to 2024 (index, 2019 = 100)', y2, [('Output per hour', hr)], 'Index (2019 = 100)', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, fig=2, half=True)
+    f2 = chart('Output per hour worked in Canadian industries that sell mainly at home, 2015 to 2024 (index, 2019 = 100)', y2, [('Output per hour', hr)], 'Index (2019 = 100)', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, fig=2, half=True, source='Source: Statistics Canada, 2026')
     c01 = safe((gdp_[-1] / pop_[-1] - 1) * 100, 1)
     T.context(IN, (1920, '01 per-head growth from two indices by dividing: the skill of 2024 P1 Q1 (under 10% full marks); 04 growth of the total against growth per person'), 'AQA 2024 P2 Q01–Q04 (shape)', 'Canada: bigger, but not much richer', [f1, f2],
               ('The per-person recession', ["Canada has often had one of the fastest-growing economies in the G7. But it has also had one of the fastest-growing populations. Between 2022 and 2024 the number of people rose by about 2.5% a year, almost three million in all, as the government let in more students and workers from abroad. Real GDP went on growing, while real GDP per head fell in both 2023 and 2024. Economists began to talk about a 'per-person recession', in which the economy grows and the average person does not.",

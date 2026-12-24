@@ -36,12 +36,12 @@ def register(B):
             'Some also buy because they expect the price to rise further: speculation',
             'If the news turns out to be wrong, demand shifts back and the price falls',
             'Good answers explain both the shift of demand and why supply is inelastic'],
-           real='Figures from general knowledge of the event, rounded. Nvidia shares rose by about 24% on 25 May 2023.',
+           real='Checked 24 Dec 2026: the forecast of $11 billion against the $7.15 billion that analysts had expected is from Reuters and the gain of $184 billion in value from Bloomberg. The rise of about 24% in the share price is from general knowledge.',
            facts='company reports, 2023', own=True)
 
     # ------------------------------- 9 marks, A*
     T.nine(MP, (1940, 'why a low rate may not work: 2023 P2 Q8 students spotted effects of monetary policy but did not analyse why they happen'), 'AQA 2023 P2 Q08 (9-mark shape)', 'Cheap money that nobody wants',
-           """Japan's central bank cut its main interest rate to 0.1% at the end of 2008. It could hardly go lower. Yet the recession went on. At the start of 2009 Japanese factories were producing about a third less than a year before, and many of their machines stood idle. Consumer prices fell by more than 1% that year, so some families waited to buy. Banks that had lost money in earlier crises were careful about new loans. Many large companies did not want to borrow in any case. They used their profits to pay back old debts or kept them as cash.""",
+           """Japan's central bank cut its main interest rate to 0.1% at the end of 2008. It could hardly go lower. Yet the recession went on. At the start of 2009 Japanese factories were producing far less than a year before, and many of their machines stood idle. Consumer prices fell by more than 1% that year, so some families waited to buy. Banks that had lost money in earlier crises were careful about new loans. Many large companies did not want to borrow in any case. They used their profits to pay back old debts or kept them as cash.""",
            'Many large companies did not want to borrow in any case', 'With the help of a diagram, explain why a very low rate of interest may fail to increase real output.',
            'AD hardly shifts (or a very steep investment schedule: a fall in the interest rate gives almost no rise in investment); output remains at Y1, well below LRAS',
            ['The usual link: a lower rate raises C and I and shifts AD right',
@@ -53,7 +53,7 @@ def register(B):
             'Firms and households with debts pay them back rather than borrow more ([[pay back old debts]])',
             'AD therefore shifts little and output stays below its normal level (liquidity trap)',
             'Good answers explain both sides, borrowers and lenders, and mention the real rate'],
-           real='Figures from general knowledge of the event, rounded. The Bank of Japan set its rate at 0.1% in December 2008; consumer prices fell by about 1.3% in 2009.',
+           real='Checked 24 Dec 2026: the rate of 0.1% set in December 2008 is as reported by the press; consumer prices fell by 1.4% in 2009 (World Bank data). The behaviour of banks and companies is from general knowledge.',
            facts='the Bank of Japan and the Statistics Bureau of Japan', own=True)
     T.nine(CB, (1920, 'a loss multiplied through the capital ratio and carried to AD: 2023 P2 Q7 most wrongly treated bank credit as an aggregate supply factor'), 'AQA 2023 P2 Q07 (harder)', 'How a small loss grew',
            """Why did losses on American home loans, in 2007 and 2008, do so much harm in the UK? A simple example helps. Take a bank that has £5 of its owners' money for every £100 that it has lent, and a rule that it must never have less. If it loses £2 in every £100, only £3 is left. Unless it can find new owners' money, the bank must shrink its loans by two fifths. In 2008 many banks were in this position at the same time. They withdrew offers of mortgages and refused loans to small firms, also to firms that had always paid on time. By 2009 the UK was in its deepest recession since the war.""",

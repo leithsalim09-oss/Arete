@@ -21,8 +21,8 @@ def register(B):
             'Good answers show both areas and link the rule to the figures'],
            real='The numbers are an example. Cheap days are common at UK cinema chains.', own=True)
     T.nine(PS, (1690, 'compares a steep and a flat supply curve; the stem names what 2024 P1 Q7 left candidates to find'), 'AQA 2024 P1 Q07 (easier)', 'Hand gel and olive oil',
-           """In March 2020 hand gel sold out all over the UK, and a small bottle was offered online for £20 or more. But it is easy to make. Within weeks gin distilleries and chemical firms had switched to producing it, and by the summer the shops had plenty at normal prices. Olive oil is different. When a fashion for Mediterranean food spread in the 1990s, farmers in Spain and Italy could not simply make more, because a new olive tree needs about five years to give a good crop. For a long time the extra demand mostly pushed up the price.""",
-           'a new olive tree needs about five years to give a good crop', 'With the help of a diagram, explain why a rise in demand may lead to a larger rise in price for one good than for another.',
+           """In March 2020 hand gel sold out all over the UK, and small chemists asked nearly £5 for a bottle that had cost £1.50. But it is easy to make. Within weeks gin distilleries and chemical firms had switched to producing it, and by the summer the shops had plenty at normal prices. Olive oil is different. When a fashion for Mediterranean food spread in the 1990s, farmers in Spain and Italy could not simply make more, because a new olive tree needs about four years to bear fruit. For a long time the extra demand mostly pushed up the price.""",
+           'a new olive tree needs about four years to bear fruit', 'With the help of a diagram, explain why a rise in demand may lead to a larger rise in price for one good than for another.',
            'the same shift of demand on a flat (elastic) supply curve and on a steep (inelastic) one: a small rise in price in the first and a large one in the second',
            ['PES = % change in quantity supplied ÷ % change in price',
             'Demand shifts right in both markets',
@@ -32,12 +32,12 @@ def register(B):
             'So quantity can hardly rise, and the price has to ration what there is ([[mostly pushed up the price]])',
             'Over time supply becomes more elastic, as new trees are planted; in the first days even hand gel was in fixed supply',
             'Good answers draw both supply curves with the same shift and name reasons for the difference'],
-           real='Figures from general knowledge, rounded. ', own=True,
-           facts='press reports')
+           real='Checked 24 Dec 2026: the prices of hand gel in small UK chemists and the switch by distilleries are from the Economics Observatory; the time that an olive tree needs is from the University of Florida. The price of olive oil in the 1990s is from general knowledge.', own=True,
+           facts='the Economics Observatory and press reports')
 
     # ------------------------------- 9 marks, A*
     T.nine(PS, (1930, 'supply over time, in both directions: 2024 P1 Q3 some shifted supply when told about PES, and Q7 explanations of a shortage were usually wrong'), 'AQA 2024 P1 Q07 (harder)', 'Too many ships',
-           """In the summer of 2021 everybody wanted to send goods by sea at once. The number of container ships in the world could not be changed quickly, and the price of moving a container from China to Europe rose from about $2,000 to about $14,000. Shipping companies made record profits and ordered hundreds of new ships. A large ship takes two or three years to build. By the time that most of them were ready, families had gone back to spending on holidays and restaurants. At the end of 2023 the same journey cost less than $1,500. Hardly any ships had been scrapped.""",
+           """In the summer of 2021 everybody wanted to send goods by sea at once. The number of container ships in the world could not be changed quickly, and the price of moving a container from China to Europe rose from about $2,000 to about $14,000. Shipping companies made record profits and ordered hundreds of new ships. A large ship takes two or three years to build. By the time that most of them were ready, families had gone back to spending on holidays and restaurants. In September 2023 the same journey cost about $1,200. Hardly any ships had been scrapped.""",
            'Hardly any ships had been scrapped', 'With the help of a diagram, explain why the price of sea transport rose so sharply and later fell below its starting level.',
            'short-run supply steep; demand D1 to D2 raises the price sharply; later supply S2 is far to the right; demand falls back towards D1 and the price drops below the first price',
            ['In the short run the number of ships is fixed ([[could not be changed quickly]]): supply is very inelastic',
@@ -46,9 +46,9 @@ def register(B):
             'Firms react to the price of today, not of the day on which the ships are ready; there is a lag of some years ([[two or three years to build]])',
             'Demand then falls back ([[gone back to spending on holidays and restaurants]])',
             'Supply does not shift back: ships are sunk costs, and sail as long as the price covers variable cost: inelastic downwards',
-            'With more ships and lower demand the price falls below the start ([[less than $1,500]])',
+            'With more ships and lower demand the price falls below the start ([[about $1,200]])',
             'Good answers separate short and long run, show both shifts, and explain why supply reacts differently upwards and downwards'],
-           real='Figures from general knowledge, rounded. Rates for a 40-foot container from Shanghai to Rotterdam. They rose again in 2024, when ships had to avoid the Red Sea.',
+           real='Checked 24 Dec 2026: rates for a 40-foot container from Shanghai to Rotterdam from Drewry, $14,287 on 9 September 2021 (AJOT) and $1,172 in September 2023 (FreightWaves); a record 548 container ships were ordered in 2021 (Seatrade Maritime). The $2,000 before the boom is from general knowledge.',
            facts='press reports on container freight rates, 2021 to 2023', own=True)
     T.nine(US, (1950, 'who gains from a subsidy when supply is inelastic: Nov 2020 P1 Q9 few handled the surpluses, and 2024 P1 Q3 some confused PES with PED'), 'AQA 2025 P1 Q03 (harder)', 'Help with the rent',
            """Governments often help tenants by paying part of their rent. Studies of such payments in France and the UK have found that much of the money ends up with landlords. An example shows how. In a crowded city there are 40,000 flats to let, and the rules allow hardly any new ones. A flat costs £700 a month. The government now gives every tenant £100 a month. A year later there are still about 40,000 flats, but the rent for each has gone up to £795. Tenants are only £5 better off. In a town where building is easy, most of the help would have stayed with them.""",
@@ -139,7 +139,7 @@ def register(B):
            'Judgement: raise the price only if demand is inelastic; most single firms with rivals face elastic demand',
            "Examples: Netflix; McDonald's (2024); Ryanair, which became the largest airline in Europe with low fares; Royal Mail, which raised the price of a first-class stamp again and again while the number of letters fell",
            'An overall assessment of whether such a business should raise its prices'],
-          "Figures from general knowledge, rounded. McDonald's introduced a five-dollar meal in the USA in June 2024.")
+          "Checked 24 Dec 2026: Netflix raised its standard plan from £10.99 to £12.99 in February 2025, soon after a quarter with 18.9 million new customers worldwide (Cord Busters); McDonald's said in February 2024 that customers with low incomes were coming less often (Nation's Restaurant News). The cheaper meals are from general knowledge.")
     T.one(US, (1690, 'a sin tax debate in which PED decides: standard diagram and arguments known to all'), 'AQA 2023 P1 Q04 (shape)', 25,
           'A packet of twenty cigarettes costs more than £15 in the UK, and most of that is tax. In 1974 nearly half of all adults smoked. In 2025 fewer than one in ten did. Some say that this shows how well high taxes work. However, smoking has also been banned in pubs and offices, advertising has disappeared, and millions of people have changed to vaping.',
           'Evaluate the view that high taxes are the best way to reduce smoking.',

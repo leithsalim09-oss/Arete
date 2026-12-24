@@ -128,54 +128,58 @@ def register(B):
           'Average income is 200 ÷ 5 = £40 thousand, so the average tax, and the payment to each household, is £10 000. A household pays exactly £10 000 in tax if its income is £40 000. Groups 1 to 3 gain, although group 3 is in the middle. A tax at one rate for all can redistribute if the money is shared equally.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    f = chart('Share of all income and of all wealth by fifth of households in one country, 2025 (%)', ['Poorest fifth', 'Second', 'Third', 'Fourth', 'Richest fifth'], [('Income', [F(x) for x in (7, 12, 17, 23, 41)]), ('Wealth', [F(x) for x in (1, 4, 11, 23, 61)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
-    T.pair(DI, (1710, '01 a ratio of two sums; 02 compares two distributions and a change over time'), 'AQA 2018 P1 Q12 (data shape)', 'Two ladders',
-           [table('Table 1: Housing in the same country', ['Measure', '2005', '2025'], [['Owners 25–34', '58%', '39%'], ['Owners over 65', '71%', '79%'], ['Price ÷ income', '5.1', '8.3']])], f,
-           'Using the data in Extract A (Figure 1), calculate how many times greater the wealth of the richest fifth is than the wealth of the poorest two fifths together. Give your answer to one decimal place.',
-           calc2('12.2 times', '61 ÷ (1 + 4) = 12.2', 'the right method with a slip, or 61 ÷ 1 = 61 or 61 ÷ 4 = 15.3 (one fifth left out)'),
+    f = chart('Median wealth of households in Great Britain by group, April 2020 to March 2022 (£000)', ['Aged 16–24', 'Renters', 'All', 'Has mortgage', 'Aged 65–74', 'Owns outright'], [('Median wealth', [F(x, 10) for x in (152, 408, 2937, 4047, 5025, 6474)])], '£000', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(6)], source='Source: Office for National Statistics, Wealth and Assets Survey')
+    T.pair(DI, (1710, '01 a ratio of two averages that have to be built from shares; 02 compares two distributions and ages'), 'AQA 2018 P1 Q12 (data shape)', 'Two ladders',
+           [table('Table 1: Who owns the wealth of Great Britain (Gini coefficient for wealth 0.59, for income 0.36)', ['Group', 'Share of households (%)', 'Share of wealth (%)'], [['Richest 1%', 1, 10], ['Poorest half', 50, 10]], source='Source: Office for National Statistics, April 2020 to March 2022')], f,
+           'Using the data in Extract A (Table 1), calculate how many times greater the average wealth of a household in the richest 1% is than that of a household in the poorest half.',
+           calc2('50 times', '(10 ÷ 1) ÷ (10 ÷ 50) = 10 ÷ 0.2 = 50. OR the two groups own the same total, but one has 50 times as many households', 'share of wealth ÷ share of households right for one group (10 or 0.2)'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that wealth is distributed more unequally than income and that young people may find it hard to build up wealth.',
            ['Income is a flow and wealth is a stock of assets less debts',
-            'Figure 1: the richest fifth have 41% of income but 61% of wealth; the poorest fifth have 7% and 1%',
-            'So wealth is shared less equally, and its Lorenz curve would lie further from the line of equality',
-            'Table 1: 39% of people aged 25 to 34 own a home, down from 58%, while ownership among those over 65 rose from 71% to 79%',
-            'The price of a home rose from 5.1 to 8.3 times yearly income, so it takes longer to save for one',
-            'Good answers note that older people have had longer to save, so part of the gap in wealth is due to age'])
-    f = chart('Gini coefficient for income before and after taxes and benefits in four countries, 2025', ['P', 'Q', 'R', 'S'], [('Before', [F(x, 100) for x in (48, 46, 51, 39)]), ('After', [F(x, 100) for x in (28, 38, 32, 31)])], 'Gini coefficient', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(4)] + [(1, i) for i in range(4)])
-    T.pair(LG, (1710, '01 % change in a coefficient that is given; 02 reads before and after across countries, where some read the Gini backwards (2023 P3)'), 'AQA 2023 P3 Q31 (data shape)', 'Before and after',
-           [table('Table 1: The same four countries', ['Country', 'Taxes (% of GDP)', 'Cash benefits (% of GDP)', 'Top rate of income tax'], [['P', 45, 21, '56%'], ['Q', 27, 9, '37%'], ['R', 46, 24, '50%'], ['S', 31, 11, '42%']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the Gini coefficient of country P that results from taxes and benefits. Give your answer to one decimal place.',
-           calc2(chg(48, 28), '(0.28 − 0.48) ÷ 0.48 × 100 = %s%%' % fmt(pct(F(48), F(28)), 2, True), 'the right method with a slip in rounding or no minus sign; −0.20 alone scores 0'),
+            'Table 1: the Gini coefficient is 0.59 for wealth and 0.36 for income, so the Lorenz curve for wealth lies further from the line of equality',
+            'The richest 1% own as much as the poorest half together (10% each)',
+            'Figure 1: the median is £15,200 for households aged 16 to 24 and £502,500 for those aged 65 to 74, about 33 times as much',
+            'Most wealth goes with owning a home: £647,400 for those who own outright and £40,800 for those who rent. People who start by renting pay for a home without coming to own it',
+            'Good answers note that older people have had longer to save, so part of the gap is due to age and not to the chances of each generation'],
+           'Real data, checked 24 Dec 2026: ONS, Household total wealth in Great Britain, April 2020 to March 2022 (the latest that has been published).')
+    f = chart('Gini coefficient for income in Ireland before and after social transfers, 2012 to 2019 (%)', list(range(2012, 2020)), [('Before', [F(x, 10) for x in (461, 465, 455, 427, 417, 416, 393, 389)]), ('After', [F(x, 10) for x in (304, 307, 310, 297, 296, 306, 289, 283)])], 'Gini coefficient (%)', ymin=0, fmt_=lambda v: '%.1f' % v, source='Source: Eurostat. Social transfers are cash benefits other than pensions')
+    T.pair(LG, (1710, '01 % change in a coefficient that is given; 02 reads before and after in two countries, where some read the Gini backwards (2023 P3)'), 'AQA 2023 P3 Q31 (data shape)', 'Before and after',
+           [table('Table 1: Gini coefficient for income in the UK at each stage, year to March 2025 (%)', ['Stage', 'What is included', 'Gini (%)'], [['Original', 'Wages, profits, private pensions', '47.1'], ['Gross', '+ cash benefits', '36.9'], ['Disposable', '− direct taxes', '32.7']], source='Source: Office for National Statistics')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the Gini coefficient of Ireland in 2019 that results from social transfers. Give your answer to one decimal place.',
+           calc2(chg(389, 283), '(28.3 − 38.9) ÷ 38.9 × 100 = %s%%' % fmt(pct(F(389), F(283)), 2, True), 'the right method with a slip in rounding or no minus sign; −10.6 percentage points scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that governments can have a large effect on the distribution of income.',
            ['A lower Gini coefficient means that income is shared more equally',
-            'Figure 1: it is lower after taxes and benefits in every country, so all four systems redistribute',
-            'The fall is 0.20 in P and 0.19 in R, but only 0.08 in Q and S',
-            'Table 1: P and R raise 45% and 46% of GDP in taxes and pay 21% and 24% in cash benefits; Q and S raise and pay far less',
-            'R has the most unequal incomes before tax (0.51) but ends with less inequality than Q (0.32 against 0.38)',
-            'Good answers note that S ends close to R with much lower taxes, because its incomes are more equal at the start: government is not the only influence'])
-    f = chart('Share of people in poverty in one country by two measures, 2015 to 2025 (%)', list(range(2015, 2026)), [('Absolute', [F(x, 10) for x in (190, 183, 175, 168, 161, 158, 150, 144, 139, 132, 126)]), ('Relative', [F(x, 10) for x in (190, 191, 194, 193, 197, 188, 195, 199, 203, 206, 210)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 10), (1, 10)])
+            'Figure 1: in Ireland it is lower after transfers in every year: 46.1% against 30.4% in 2012 and 38.9% against 28.3% in 2019',
+            'Table 1: in the UK cash benefits take it from 47.1% to 36.9%, and direct taxes from 36.9% to 32.7%',
+            'So benefits narrow the gap by more than direct taxes do in the UK',
+            'The effect depends on need as well as on policy: the gap between the two lines was widest around 2013, when many people in Ireland were out of work and received benefits',
+            'Good answers note that inequality before transfers also fell in Ireland, from 46.1% to 38.9%, so jobs and pay matter too. The two countries should not be compared directly, since pensions are treated differently'],
+           'Real data, checked 24 Dec 2026: Eurostat, EU statistics on income and living conditions, as published by the Oireachtas in October 2022; ONS, Effects of taxes and benefits, financial year ending 2025.')
+    f = chart('Children in poverty in the UK by two measures (% of all children, after housing costs)', ['2007–08', '2013–14', '2019–20'], [('Absolute', [F(x) for x in (31, 28, 25)]), ('Relative', [F(x) for x in (31, 27, 31)])], '% of children', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(3)] + [(1, i) for i in range(3)], source='Source: Institute for Fiscal Studies')
     T.pair(PV, (1730, '01 the poverty line has to be built from the median first; 02 both measures must be defined, the fault that the 2023 P1 Q6 report names'), 'AQA 2023 P1 Q05–Q06', 'Better off and further behind',
-           [table('Table 1: The same country (2025 prices)', ['Year', 'Median income (£ a week)', 'Income of the poorest fifth (£ a week)'], [['2015', 480, 252], ['2025', 640, 301]])], f,
-           'The line for relative poverty is 60% of median income. Using the data in Extract A (Table 1), calculate the change in the poverty line between 2015 and 2025, in £ a week.',
-           calc2('+£96 a week', '0.6 × 640 − 0.6 × 480 = 384 − 288 = £96', 'one of the two lines right, or 60% of £160 with no unit'),
+           [table('Table 1: All people in the UK (before housing costs, 2024–25 prices)', ['Year', 'Median income (£ a week)', 'Relative poverty (%)'], [['2023–24', 688, 15], ['2024–25', 719, 16]], source='Source: Department for Work and Pensions')], f,
+           'The line for relative poverty is 60% of median income. Using the data in Extract A (Table 1), calculate the change in the poverty line between 2023–24 and 2024–25, in £ a week. Give your answer to the nearest penny.',
+           calc2('+£18.60 a week', '0.6 × 719 − 0.6 × 688 = 431.40 − 412.80 = £18.60', 'one of the two lines right, or £31 (the change in the median); a slip in rounding or no unit'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that poverty may fall by one measure and rise by another.',
-           ['Absolute poverty is measured against a fixed standard; relative poverty against the present median (60%)',
-            'Figure 1: both start at 19.0% in 2015; by 2025 the absolute rate is 12.6% and the relative rate 21.0%',
-            'Table 1: the real income of the poorest fifth rose by 19%, from £252 to £301, so more of them pass the fixed line',
-            'The median rose by 33%, from £480 to £640, so the relative line rose faster than low incomes',
-            'The poorest had 53% of the median in 2015 and 47% in 2025',
-            'Good answers conclude that the poor can buy more but are further behind the typical household'])
-    f = chart('Taxes paid and benefits received by households in one country, 2025 (£000 a year)', ['Poorest fifth', 'Second', 'Third', 'Fourth', 'Richest fifth'], [('Taxes', [F(x) for x in (4, 6, 10, 16, 34)]), ('Benefits', [F(x) for x in (18, 17, 14, 10, 7)])], '£000 a year', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(5)] + [(1, i) for i in range(5)])
-    T.pair(RD, (1900, '01 joins a table to two bars and has a base that is easy to mistake; 02 must hold a regressive part and a progressive whole together'), 'AQA 2022 P1 Q14 (data shape)', 'Give and take',
-           [table('Table 1: Income and tax in the same country, 2025 (tax as % of income including benefits)', ['Measure', 'Poorest fifth', 'Third fifth', 'Richest fifth'], [['Own income', '£11 000', '£36 000', '£112 000'], ['Direct tax', '5%', '12%', '23%'], ['Indirect tax', '9%', '8%', '6%']])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate the percentage change in the income of the poorest fifth that results from taxes and benefits. Give your answer to one decimal place.',
-           calc2(chg(11, 25), '11 − 4 + 18 = 25; (25 − 11) ÷ 11 × 100 = %s%%' % fmt(pct(F(11), F(25)), 2, True), 'income after taxes and benefits right (£25 000), or the right method with a slip'),
+           ['Absolute poverty is measured against a line that is fixed in real terms; relative poverty against 60% of the present median',
+            'Figure 1: between 2013–14 and 2019–20 absolute child poverty fell from 28% to 25%, while relative child poverty rose from 27% to 31%',
+            'So some poor families had more to spend than before, but they fell further behind the typical household',
+            'Table 1 shows how: median income rose by £31 a week in one year (4.5%), so the relative line rose too, and relative poverty went from 15% to 16%',
+            'If the incomes of the poorest rise more slowly than the median, relative poverty rises although nobody need be worse off',
+            'Good answers define both measures. They may note that relative poverty can also fall in a recession, when the median falls'],
+           'Real data, checked 24 Dec 2026: IFS, Living standards, poverty and inequality in the UK 2022; DWP, Households below average income 2024–25 (the 2023–24 median is the published figure for 2024–25 less the published rise of £31).')
+    f = chart('Average income of households in the UK before and after all taxes and benefits, year to March 2025 (£000)', ['Poorest fifth', 'Richest fifth'], [('Before', [F(105, 10), F(1218, 10)]), ('After', [F(27), F(90)])], '£000 a year', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 0), (0, 1), (1, 0), (1, 1)], source='Source: Office for National Statistics')
+    T.pair(RD, (1900, '01 a change in a ratio, built from four values; 02 must hold a regressive part and a progressive whole together'), 'AQA 2022 P1 Q14 (data shape)', 'Give and take',
+           [table('Table 1: Change in the Gini coefficient for income in the UK at each step, year to March 2025 (percentage points)', ['Step', 'Change', 'Gini after this step (%)'], [['No step yet', '–', '47.1'], ['Cash benefits', '−10.2', '36.9'], ['Direct taxes', '−4.2', '32.7'], ['Indirect tax', '+3.3', '36.0'], ['Free services', '−9.1', '26.9']], source='Source: Office for National Statistics. Free services are mainly schools and the NHS')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the ratio of the income of the richest fifth to that of the poorest fifth that results from taxes and benefits. Give your answer to one decimal place.',
+           calc2(fmt(safe(((F(90) / 27) / (F(1218) / 105) - 1) * 100, 1), 1, True) + '%', '121.8 ÷ 10.5 = 11.6 before; 90.0 ÷ 27.0 = 3.33 after; (3.333 − 11.6) ÷ 11.6 × 100 = %s%%' % fmt(((F(90) / 27) / (F(1218) / 105) - 1) * 100, 2), 'both ratios right (11.6 and 3.33), or the right method with one slip'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that the system reduces inequality although some taxes are regressive.',
-           ['A tax is regressive if its share of income falls as income rises, and progressive if it rises',
-            'Table 1: indirect taxes take 9% from the poorest fifth but 6% from the richest: regressive',
-            'Direct taxes take 5% and 23%: strongly progressive. Together the shares are 14%, 20% and 29%',
-            'Figure 1: the poorest fifth receive £14 000 more than they pay, and the richest pay £27 000 more than they receive',
-            'So the ratio of richest to poorest falls from about 10 to 1 (112 ÷ 11) to about 3 to 1 (85 ÷ 25)',
-            'Good answers look at taxes and benefits together and not at one tax alone'])
+           ['A tax is regressive if it takes a larger share of a low income than of a high one, and progressive if the reverse is true',
+            'Table 1: indirect taxes raise the Gini coefficient by 3.3 points, from 32.7% to 36.0%. They make incomes less equal, so they are regressive',
+            'Every other step lowers it, above all cash benefits (−10.2) and free services such as schools and the NHS (−9.1)',
+            'Together the Gini falls from 47.1% to 26.9%',
+            'Figure 1: the richest fifth go from £121,800 to £90,000 and the poorest from £10,500 to £27,000',
+            'Good answers look at the whole system: it is spending more than taxes that narrows the gap here'],
+           'Real data, checked 24 Dec 2026: ONS, Effects of taxes and benefits on UK household income, financial year ending 2025.')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(DI, (1730, 'two labour markets in one answer; the 2022 P1 Q13 report found demand and supply factors confused'), 'AQA 2022 P1 Q13 (9-mark shape)', 'Who gains from artificial intelligence?',
@@ -190,7 +194,7 @@ def register(B):
             'Owners of the technology earn more profit, which goes mainly to households with wealth',
             'In the long run more people learn the skills, supply shifts right and the gap may narrow; some work comes back ([[began to hire people again]])',
             'Good answers show both markets, or one market with a clear link to the other, and keep demand and supply factors apart'],
-           real='From general knowledge: statements of Klarna in 2024 and 2025, and the PwC Global AI Jobs Barometer (2025).',
+           real='Checked 24 Dec 2026: Klarna is from Fortune, May 2025; the pay difference (56% in 2024, 25% in 2023) is from the PwC Global AI Jobs Barometer, June 2025.',
            facts='Klarna and PwC, 2024 and 2025')
     T.nine(LG, (1700, 'Lorenz diagram: 2018 P1 Q11 as a nine-marker'), 'AQA 2018 P1 Q11 (9-mark shape)', 'Brazil becomes less unequal',
            """Brazil has long been one of the most unequal countries in the world. In 2021 its Gini coefficient was 0.543. By 2025 it was 0.511. The richest tenth of the people still had 40% of all income, and the poorest tenth little more than 1%. Since 2023 the government has paid poor families more through Bolsa Família, a benefit for those who send their children to school. The minimum wage and employment have risen as well. From January 2026 people with low and middle incomes pay no income tax, and those with very high incomes pay more. Critics point to the government's rising debt, and note that the coefficient went up a little in 2025.""",
@@ -220,7 +224,7 @@ def register(B):
             'Measured relative poverty may not show this, since it uses money incomes and one price index for all',
             'Some gain: farmers who sell food may be poor themselves',
             'Good answers link the diagram to real income and not only to the price'],
-           real='Figures from general knowledge, rounded: food inflation was close to 40% for most of 2024, before the index was changed in 2025.',
+           real='Checked 24 Dec 2026: food prices in June 2024 were 40.87% higher than a year before (National Bureau of Statistics of Nigeria, reported by allAfrica); more than half of spending goes on food (US Department of Agriculture and Picodi, reported by BusinessDay). The UK share, the violence in the north and the meals that families gave up are from general knowledge.',
            facts='the National Bureau of Statistics of Nigeria')
 
     # =============================== ESSAYS ===============================
@@ -322,7 +326,7 @@ def register(B):
               ('Owners and renters', ["In 2002 a typical home in England cost about five times the yearly pay of a typical full-time worker. In 2021 it cost nine times as much, and in 2025 between seven and eight. In London the figure is above ten. People who bought a home twenty years ago have become wealthier each year without doing anything for it. For those who rent, the deposit has grown faster than their savings.",
                                      "England builds fewer homes than it needs. The government has promised one and a half million in five years, but far fewer were finished in the first two. Land with permission to build is scarce, there are not enough bricklayers, and new homes are often opposed by people who already live nearby. Interest rates close to zero added to demand until 2021. Since then dearer mortgages have slowed the rise in prices.",
                                      "Family matters more and more. About half of first-time buyers have help from their parents, often tens of thousands of pounds. Two nurses on the same pay may therefore end up with very different wealth: one was given a deposit and owns a flat, the other pays rent to somebody else. Later the first can help children of her own, while the second may still be paying rent when she retires."]),
-              ('Taxing what people own', ["Some economists and trade unions want a yearly tax of 1% or 2% on the largest fortunes, for example on wealth above £10 million. It would affect only about 20,000 people. They say that work is taxed more heavily than wealth, and that much of the wealth of the last twenty years came from rising prices and not from effort. The money could pay for homes or for schools.",
+              ('Taxing what people own', ["Some economists and trade unions want a yearly tax of 1% or 2% on the largest fortunes, for example on wealth above £10 million. It would affect only about 30,000 people. They say that work is taxed more heavily than wealth, and that much of the wealth of the last twenty years came from rising prices and not from effort. The money could pay for homes or for schools.",
                                          "Others point to experience. In 1990 twelve rich countries had such a tax. Most have given it up, among them Germany and Sweden, because it was costly to run, brought in little and drove some rich people away. Norway, Spain and Switzerland have kept it. Somebody has to put a price on every painting, farm and family firm. An older person in a large house may own a great deal and have little money to pay with.",
                                          "There are other ways. Inheritance tax takes 40% of what is left above a limit, but only about one estate in twenty pays it, and there are many exceptions. Council tax in England still depends on what homes were worth in 1991. Or the government could make it easier to build. More homes would hold down prices and rents, although owners might not thank a minister for that."]),
               'Using the data in Extract A (Figure 1), calculate the percentage change in the median house price in England between 2012 and 2025. Give your answer to one decimal place.',
@@ -345,7 +349,7 @@ def register(B):
                'Good answers link inelastic supply to the size of the rise in price and then to those who own and those who do not'],
               ('C', 'There are other ways', 'Using the data in the extracts and your knowledge of economics, evaluate the view that a tax on wealth is the best way to reduce inequality in the UK.'),
               ['Context: house prices rose twice as much as earnings; owners have sixteen times the wealth of tenants (Extract A)',
-               'For a wealth tax: acts directly on the largest fortunes; touches few people ([[C:only about 20,000 people]])',
+               'For a wealth tax: acts directly on the largest fortunes; touches few people ([[C:only about 30,000 people]])',
                'The money can pay for homes and schools: more equal opportunity, more mobility',
                'Much wealth is unearned: luck with parents or with house prices ([[C:not from effort]]), so a tax may be seen as fair',
                'Lorenz diagram: the curve for wealth moves towards the line of equality',
@@ -361,7 +365,7 @@ def register(B):
                'Examples: Norway, where a number of rich people left for Switzerland after the tax rose in 2022; France, which replaced its wealth tax with one on property in 2018; Sweden (ended 2007); the end of the two-child limit in the UK (2026)',
                'Evaluation: with supply so inelastic, more homes together with a stricter inheritance tax or council tax are likely to do more, and with fewer side effects, than a yearly tax that people can leave',
                'An overall assessment of whether a wealth tax is the best way'],
-              'Checked 24 Dec 2026: house prices and earnings are from the ONS (house price to residence-based earnings, 2025 edition), wealth by type of home from ONS, April 2020 to March 2022; the ONS suspended the accreditation of the wealth survey in June 2025. The number of countries with a wealth tax is from an OECD report of 2018. Other figures are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: house prices and earnings are from the ONS (house price to residence-based earnings, 2025 edition), wealth by type of home from ONS, April 2020 to March 2022; the ONS suspended the accreditation of the wealth survey in June 2025. The number of countries with a wealth tax is from an OECD report of 2018. Tax Policy Associates estimated in July 2025 that about 32,000 people have wealth above £10 million. Other figures are from general knowledge, rounded.',
               facts='ONS and OECD')
 
     f1 = chart('Children in relative poverty in the UK by type of family, average of 2022/23 to 2024/25 (% of children in each group)', ['Lone parent', 'Couple', '3+ children', '1–2 children'], [('In poverty', [F(410, 10), F(239, 10), F(417, 10), F(212, 10)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(4)], half=True, source='DWP, after housing costs')
@@ -371,7 +375,7 @@ def register(B):
                                          "A parent can earn a few hundred pounds a month before anything is lost. After that, each extra pound of pay after tax reduces the benefit by 55 pence. If more hours mean another place at a nursery, the state pays back up to 85% of the cost and the parent has to find the rest. Some parents decide that a longer week is not worth it. Shops and care homes report that they find it hard to fill afternoon shifts.",
                                          "Before 2013 there were six different benefits, each with rules of its own, and some families kept less than 10 pence of an extra pound. Universal Credit was meant to end that. Yet a few sudden limits remain. A parent who earns a pound more than £100,000 loses most free childcare, and people who care for a sick relative lose the whole of their allowance if they earn slightly too much."]),
               ('Cash or services?', ["In April 2026 the government ended the rule that had limited some benefits to the first two children in a family. This costs about £3 billion a year. The government expects it to lift about 450,000 children out of poverty by the end of the decade. No other measure works as fast, say charities, and parents know better than a ministry whether a child needs shoes or a bed.",
-                                     "Others would rather spend the money on services. Between 1999 and 2010 the government opened thousands of Sure Start centres for families with small children. Researchers have found that children who lived near one went to hospital less often and later did better in their exams. Good childcare also lets parents work more. But such effects take fifteen years to appear, and nurseries are short of trained staff.",
+                                     "Others would rather spend the money on services. Between 1999 and 2010 the government opened thousands of Sure Start centres for families with small children. Researchers have found that children who lived near one went to hospital less often as teenagers and did slightly better in their exams. Good childcare also lets parents work more. But such effects take fifteen years to appear, and nurseries are short of trained staff.",
                                      "A third group asks why the taxpayer should make up for low pay. The minimum wage for adults rose to £12.71 an hour in April 2026 and is to reach £13.21 in 2027. That helps parents with a job, although part of the rise is lost again through tax and lower benefits. Employers in shops and restaurants say that they will have to raise prices or offer fewer hours."]),
               'Using the data in Extract A (Figure 1), calculate by what percentage the poverty rate of children in families with three or more children is higher than that of children in families with one or two. Give your answer to one decimal place.',
               calc2(chg(F(212), F(417)), '(41.7 − 21.2) ÷ 21.2 × 100 = %s%%' % fmt(pct(F(212), F(417)), 2, True), 'the right method with a slip in rounding or no % sign; 20.5 (percentage points) scores 0'),
@@ -398,7 +402,7 @@ def register(B):
                'Expected effect: [[C:about 450,000 children]] for £3 billion a year, that is about £6,700 for each child lifted out',
                'Against: opportunity cost ([[C:about £3 billion a year]]); does not deal with causes; may not all be spent on children',
                'If it is means-tested, it adds to the income that is lost when parents earn more (Figure 2); if it is paid to all, it also goes to rich families',
-               'Services: benefit in kind; positive externalities and higher human capital in the long run ([[C:later did better in their exams]])',
+               'Services: benefit in kind; positive externalities and higher human capital in the long run ([[C:did slightly better in their exams]])',
                'They let parents work more, but are slow and limited by staff ([[C:short of trained staff]]), and they do not pay the rent',
                'Higher minimum wage: costs the taxpayer little, but does nothing for families without work, and jobs or prices may suffer ([[C:offer fewer hours]])',
                'A lower taper, so that families keep more of what they earn; it costs money and reaches better-paid families as well',
@@ -406,5 +410,5 @@ def register(B):
                'Examples: the Scottish Child Payment, a weekly payment since 2021 in the part of Britain with one of the lowest rates of child poverty; Sure Start (1999 to 2010); the US child tax credit of 2021, which cut child poverty sharply for one year until it ended',
                'Evaluation: cash is best for a quick fall, above all where nobody works; for lasting change childcare is needed, and its effect depends on staff. A mixture fits the data best',
                'An overall assessment of whether cash benefits are the best way'],
-              'Checked 24 Dec 2026: poverty rates by type of family and the share of 72% are DWP figures as reported by the North East Child Poverty Commission; the minimum wage is from gov.uk. Figure 2 is calculated from a taper of 55%, income tax of 20% and national insurance of 8%. The cost and the effect of ending the two-child limit are government estimates, and the results on Sure Start are from the Institute for Fiscal Studies; both are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: poverty rates by type of family and the share of 72% are DWP figures as reported by the North East Child Poverty Commission; the minimum wage is from gov.uk. Figure 2 is calculated from a taper of 55%, income tax of 20% and national insurance of 8%. The cost (£3 billion) and the effect (450,000 children) of ending the two-child limit are government estimates (gov.uk and Nation.Cymru). The results on Sure Start are from the Institute for Fiscal Studies, May 2025: fewer hospital admissions at ages 11 to 15, although more at age one, and slightly better GCSE results. The number of households on Universal Credit is from general knowledge.',
               facts='DWP and gov.uk')
