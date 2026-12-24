@@ -163,7 +163,7 @@ def register(B):
 
     # ------------------------------- 25 marks, A*
     T.one(WA, (1930, 'an always claim tested on power, discrimination and value: 2023 P1 Q12 on monopsony separates by asking for whom, 2022 P1 Q13 had few links beyond simple MRP'), 'AQA 2024 P1 Q10 (shape)', 25,
-          'The median pay of the chief executive of a FTSE 100 company was £4.4 million in the latest figures, 113 times the pay of the median full-time worker. In a competitive labour market, theory predicts that wages reflect what workers add to revenue. However, many labour markets are not competitive, and much valuable work, such as caring for a relative, is not paid at all.',
+          'The median pay of the chief executive of a FTSE 100 company was about £5.1 million in 2025 to 2026, 130 times the pay of the median full-time worker. In a competitive labour market, theory predicts that wages reflect what workers add to revenue. However, many labour markets are not competitive, and much valuable work, such as caring for a relative, is not paid at all.',
           'Assess the view that wages always reflect the value of what workers produce.',
           ['In a competitive market wage = MRP: firms that pay less lose staff, and those that pay more lose money (diagram)',
            'Evidence for it: over time and between countries wages follow productivity; skills are rewarded',
@@ -179,7 +179,7 @@ def register(B):
            'Judgement: productivity sets limits within which wages lie, but power, information and rules decide where; so "always" cannot be defended',
            'Examples: care workers and nurses, praised as key workers in 2020, are paid less than many whose output is easier to sell; Tesco and Asda face equal pay claims from shop staff who compare their work with that of warehouse staff',
            'An overall assessment of whether wages always reflect the value of what workers produce'],
-          'Checked 24 Dec 2026: High Pay Centre, January 2026.')
+          'Checked 24 Dec 2026: High Pay Centre, July 2026 (£5.06 million, 130 to 1).')
     T.one(NM, (1910, 'two policies with different targets: 2023 P1 Q8 on poverty in work had generic answers that missed who is helped by which policy'), 'AQA 2025 P1 Q14 (shape, harder)', 25,
           'About seven in ten children in poverty in the UK live in a family where somebody works. The adult minimum wage will rise to £13.21 an hour in April 2027. Universal Credit adds to the income of low-paid families, but 55p is taken away for each extra £1 earned above an allowance. Some want employers to pay more, while others argue that benefits reach poor families more directly.',
           'Assess the view that a higher minimum wage is a better way than benefits for working people to reduce poverty.',

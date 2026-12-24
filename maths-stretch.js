@@ -37,7 +37,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "∫ 2 sin^2 theta dtheta = ∫ (1 - cos 2theta) dtheta = theta - (1/2) sin 2theta"
+         "∫ 2 sin^2 theta dtheta = ∫ (1 - cos 2theta) dtheta = theta - (1/2) sin 2theta (needs the M1 for the substitution)"
         ],
         [
          "A1*",
@@ -96,7 +96,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The inverse function has to be read as an area against the y-axis, with no hint that this is the way in."
+     "source": "2024 P1 Q13",
+     "why": "The inverse function has to be read as an area against the y-axis, with no hint that this is the way in.",
+     "trap": "Change the limits as well as dx. The inverse function needs its domain for the last mark."
     },
     {
      "id": "st-80ce9e1984",
@@ -120,7 +122,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "by parts again: ∫ 2e^(-x) cos 2x dx = -2e^(-x) cos 2x - ∫ 4e^(-x) sin 2x dx"
+         "by parts again: ∫ 2e^(-x) cos 2x dx = -2e^(-x) cos 2x - ∫ 4e^(-x) sin 2x dx (needs the first M1)"
         ],
         [
          "A1",
@@ -183,7 +185,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Parts twice that comes back to itself, areas that change sign, then a geometric series built from the integral."
+     "source": "2024 P2 Q11",
+     "why": "Parts twice that comes back to itself, areas that change sign, then a geometric series built from the integral.",
+     "trap": "Regions below the axis give negative integrals, so the size has to be taken before the areas are added."
     },
     {
      "id": "st-fe6500e7e9",
@@ -247,7 +251,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "2 [2t^3 - 2t^5/5] from 0 to sqrt(3) = 2(6 sqrt(3) - (18 sqrt(3))/5)"
+         "2 [2t^3 - 2t^5/5] from 0 to sqrt(3) = 2(6 sqrt(3) - (18 sqrt(3))/5) (needs the M1 for the area)"
         ],
         [
          "A1",
@@ -278,7 +282,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A self-crossing curve, the shortcut y = tx, and limits in t that run backwards."
+     "source": "2022 P1 Q16",
+     "why": "A self-crossing curve, the shortcut y = tx, and limits in t that run backwards.",
+     "trap": "The limits are values of t, not of x, and dx/dt must be in the integral."
     },
     {
      "id": "st-0d31fead01",
@@ -339,7 +345,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "by parts: [x ln x - x] from 1 to 2"
+         "by parts: [x ln x - x] from 1 to 2 (needs the M1 for the integral)"
         ],
         [
          "A1*",
@@ -362,7 +368,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The limit of a sum has to be built rather than recognised, and the last part hides the same sum inside a product."
+     "source": "2022 P1 Q12",
+     "why": "The limit of a sum has to be built rather than recognised, and the last part hides the same sum inside a product.",
+     "trap": "Say why the rectangles lie above or below: the curve is decreasing."
     },
     {
      "id": "st-7aae85fc43",
@@ -395,7 +403,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "(1/n) [ln u - ln(u + 1)] from u = 1 to u = a^n"
+         "(1/n) [ln u - ln(u + 1)] from u = 1 to u = a^n (needs the M1 for partial fractions)"
         ],
         [
          "A1*",
@@ -426,8 +434,8 @@ window.ARETE_STRETCH = {
          "2a^3/(a^3 + 1) = 2 - 2/(a^3 + 1)"
         ],
         [
-         "A1",
-         "this is less than 2 for every a > 1 and ln is an increasing function, so I_3(a) < (1/3) ln 2"
+         "A1*",
+         "this is less than 2 for every a > 1 and ln is an increasing function, so I_3(a) < (1/3) ln 2, cso"
         ]
        ]
       },
@@ -450,7 +458,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The power is a letter throughout, so the substitution, the partial fractions and the logs all have to be done in general."
+     "source": "2020 Nov P1 Q10",
+     "why": "The power is a letter throughout, so the substitution, the partial fractions and the logs all have to be done in general.",
+     "trap": "dx has to be replaced in full, and the limits become 1 and a^n."
     },
     {
      "id": "st-70b608d106",
@@ -515,7 +525,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "(3k - 2)(k + 2) = 0"
+         "(3k - 2)(k + 2) = 0 (needs the M1 for the equation in k)"
         ],
         [
          "A1",
@@ -546,7 +556,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The limit alpha is never found as an angle: everything has to be carried through sin alpha = k/2. The last region is never integrated directly."
+     "source": "2019 P1 Q8",
+     "why": "The limit alpha is never found as an angle: everything has to be carried through sin alpha = k/2. The last region is never integrated directly.",
+     "trap": "Give the reason for rejecting k = -2: the question says 0 < k < 2."
     },
     {
      "id": "st-9210e4270a",
@@ -588,7 +600,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "by parts again: I = [e^u sin u - e^u cos u] from 0 to pi - I"
+         "by parts again: I = [e^u sin u - e^u cos u] from 0 to pi - I (needs the M1 for parts)"
         ],
         [
          "A1",
@@ -632,7 +644,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "[x cos(ln x)] from 1 to e^(pi/4)"
+         "[x cos(ln x)] from 1 to e^(pi/4) (needs the M1 for the integral)"
         ],
         [
          "A1",
@@ -641,7 +653,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Part (d) only opens up if you spot the partner of the derivative used in (c)."
+     "source": "2021 Nov P1 Q11",
+     "why": "Part (d) only opens up if you spot the partner of the derivative used in (c).",
+     "trap": "Keep a bracket round the second integral, or the signs go wrong when parts is used twice."
     },
     {
      "id": "st-b0b5a58f83",
@@ -705,7 +719,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "multiplies top and bottom by cos x: int_0^(pi/4) cos x/(cos x + sin x) dx = I"
+         "multiplies top and bottom by cos x: int_0^(pi/4) cos x/(cos x + sin x) dx = I (needs the M1 for changing the variable)"
         ],
         [
          "A1",
@@ -714,7 +728,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Neither integral can be done alone. The last part looks like partial fractions but that route is not on the specification."
+     "source": "2025 P2 Q15",
+     "why": "Neither integral can be done alone. The last part looks like partial fractions but that route is not on the specification.",
+     "trap": "Do not split a fraction over a sum in the denominator. Look for the derivative of the bottom on the top."
     },
     {
      "id": "st-9bc952d7bb",
@@ -743,7 +759,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "(x - p) is a repeated factor: (x - p)^2 (x + 2p) = 0"
+         "(x - p) is a repeated factor: (x - p)^2 (x + 2p) = 0 (needs the M1 for the tangent)"
         ],
         [
          "A1*",
@@ -765,7 +781,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "(p^4/4 - 3p^4/2 + 2p^4) - (4p^4 - 6p^4 - 4p^4) = 3p^4/4 + 6p^4"
+         "(p^4/4 - 3p^4/2 + 2p^4) - (4p^4 - 6p^4 - 4p^4) = 3p^4/4 + 6p^4 (needs the M1 for the integral)"
         ],
         [
          "A1*",
@@ -796,7 +812,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "All in terms of p, a repeated factor to spot, and a geometric series that comes from the geometry."
+     "source": "2018 P2 Q13",
+     "why": "All in terms of p, a repeated factor to spot, and a geometric series that comes from the geometry.",
+     "trap": "Show the repeated factor from the tangent. Reading the root from a calculator scores nothing here."
     },
     {
      "id": "st-4d954a5a27",
@@ -843,7 +861,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "∫ (2 + 2 cos 2theta) dtheta = 2theta + sin 2theta"
+         "∫ (2 + 2 cos 2theta) dtheta = 2theta + sin 2theta (needs the M1 for the substitution)"
         ],
         [
          "A1",
@@ -882,7 +900,209 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "No substitution is given and nothing says the two curves meet twice. The last part needs the picture: a different curve sets each end of the range."
+     "source": "2025 P1 Q16",
+     "why": "No substitution is given and nothing says the two curves meet twice. The last part needs the picture: a different curve sets each end of the range.",
+     "trap": "dx becomes 2 cos theta dtheta, and the limits must be in radians."
+    },
+    {
+     "id": "st-f9751d0782",
+     "topics": [
+      "1.8.4",
+      "1.5.5",
+      "1.8.1",
+      "1.8.0"
+     ],
+     "title": "Even powers and odd powers",
+     "rank": "S",
+     "marks": 15,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Show that sin^2 2x cos^2 2x = (1/8)(1 - cos 8x)",
+       "scheme": [
+        [
+         "M1",
+         "sin 2x cos 2x = (1/2) sin 4x, so the left-hand side is (1/4) sin^2 4x"
+        ],
+        [
+         "M1",
+         "sin^2 4x = (1/2)(1 - cos 8x)"
+        ],
+        [
+         "A1*",
+         "(1/8)(1 - cos 8x), cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "The curve y = f(x) passes through the point (pi/8, pi/4 + 1), and f'(x) = 16 sin^2 2x cos^2 2x\nFind f(x).",
+       "scheme": [
+        [
+         "M1",
+         "f'(x) = 2 - 2 cos 8x"
+        ],
+        [
+         "A1",
+         "f(x) = 2x - (1/4) sin 8x + c"
+        ],
+        [
+         "A1",
+         "pi/4 + 1 = pi/4 - 0 + c, so f(x) = 2x - (1/4) sin 8x + 1"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "Using a suitable substitution, find the exact value of int_0^(pi/4) sin^2 2x cos^3 2x dx",
+       "scheme": [
+        [
+         "M1",
+         "u = sin 2x, du/dx = 2 cos 2x, so cos 2x dx = (1/2) du"
+        ],
+        [
+         "M1",
+         "cos^2 2x = 1 - u^2, giving (1/2) ∫ u^2 (1 - u^2) du"
+        ],
+        [
+         "A1",
+         "limits u = 0 and u = 1: (1/2) [u^3/3 - u^5/5] from 0 to 1"
+        ],
+        [
+         "A1",
+         "1/15"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Hence find the exact value of int_0^(pi/4) sin^2 2x cos^2 2x (1 + cos 2x)^2 dx",
+       "scheme": [
+        [
+         "M1",
+         "expands (1 + cos 2x)^2 to give sin^2 2x cos^2 2x + 2 sin^2 2x cos^3 2x + sin^2 2x cos^4 2x"
+        ],
+        [
+         "A1",
+         "the first two integrals are (1/8)(pi/4) = pi/32 and 2 x 1/15 = 2/15"
+        ],
+        [
+         "M1",
+         "for the third, cos^2 2x = (1/2)(1 + cos 4x), giving half of the first integral plus (1/8) ∫ sin^2 4x cos 4x dx"
+        ],
+        [
+         "A1",
+         "[(1/96) sin^3 4x] from 0 to pi/4 = 0, so the third integral is pi/64"
+        ],
+        [
+         "A1",
+         "(3pi)/64 + 2/15"
+        ]
+       ]
+      }
+     ],
+     "source": "2024 P1 Q13",
+     "why": "Even powers need a double angle and odd powers need a substitution, and the last part mixes both without saying which is which.",
+     "trap": "The angle doubles each time: sin^2 4x uses cos 8x, and integrating cos 8x divides by 8."
+    },
+    {
+     "id": "st-275493913c",
+     "topics": [
+      "1.8.4",
+      "1.8.7",
+      "1.5.4",
+      "1.8.2"
+     ],
+     "title": "A substitution you have to choose",
+     "rank": "S",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = (sqrt(4 - x^2))/x^2, 0 < x <= 2",
+     "parts": [
+      {
+       "label": "a",
+       "q": "Using a suitable trigonometric substitution, show that int_1^(sqrt(3)) (sqrt(4 - x^2))/x^2 dx = (2 sqrt(3))/3 - pi/6",
+       "scheme": [
+        [
+         "M1",
+         "x = 2 sin theta, dx = 2 cos theta dtheta and sqrt(4 - x^2) = 2 cos theta"
+        ],
+        [
+         "A1",
+         "∫ cot^2 theta dtheta"
+        ],
+        [
+         "B1",
+         "x = 1 gives theta = pi/6 and x = sqrt(3) gives theta = pi/3"
+        ],
+        [
+         "dM1",
+         "∫ (cosec^2 theta - 1) dtheta = -cot theta - theta (needs the M1 for the substitution)"
+        ],
+        [
+         "A1*",
+         "(-1/sqrt(3) - pi/3) - (-sqrt(3) - pi/6) = (2 sqrt(3))/3 - pi/6, cso"
+        ]
+       ]
+      },
+      {
+       "label": "b",
+       "q": "By applying integration by parts to the integral in part (a), find the exact value of int_1^(sqrt(3)) 1/(sqrt(4 - x^2)) dx",
+       "scheme": [
+        [
+         "M1",
+         "u = sqrt(4 - x^2) and dv/dx = x^(-2), so du/dx = -x/sqrt(4 - x^2) and v = -1/x"
+        ],
+        [
+         "A1",
+         "[-(sqrt(4 - x^2))/x] - ∫ 1/(sqrt(4 - x^2)) dx"
+        ],
+        [
+         "M1",
+         "the bracket is -1/sqrt(3) + sqrt(3) = (2 sqrt(3))/3, so (2 sqrt(3))/3 - pi/6 = (2 sqrt(3))/3 - ∫ 1/(sqrt(4 - x^2)) dx"
+        ],
+        [
+         "A1",
+         "pi/6 cao"
+        ]
+       ]
+      },
+      {
+       "label": "c",
+       "q": "The constant a is positive. Show that the value of\nint_(a/2)^(a sqrt(3)/2) (sqrt(a^2 - x^2))/x^2 dx\ndoes not depend on a.",
+       "scheme": [
+        [
+         "M1",
+         "x = a sin theta, dx = a cos theta dtheta and sqrt(a^2 - x^2) = a cos theta"
+        ],
+        [
+         "M1",
+         "the integrand becomes (a cos theta x a cos theta)/(a^2 sin^2 theta) = cot^2 theta"
+        ],
+        [
+         "A1*",
+         "the limits are pi/6 and pi/3 for every a, so a has disappeared and the value is always (2 sqrt(3))/3 - pi/6, cso"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The finite region R is bounded by C, the x-axis and the line x = 1. Find the exact area of R.",
+       "scheme": [
+        [
+         "M1",
+         "C meets the x-axis at x = 2, where theta = pi/2, so the limits are pi/6 and pi/2"
+        ],
+        [
+         "A1",
+         "(0 - pi/2) - (-sqrt(3) - pi/6) = sqrt(3) - pi/3"
+        ]
+       ]
+      }
+     ],
+     "source": "2025 P1 Q16",
+     "why": "The substitution is not given, and the same integral is then used by parts to find a different one.",
+     "trap": "cot^2 theta has to become cosec^2 theta - 1 before it can be integrated."
     }
    ]
   },
@@ -892,91 +1112,107 @@ window.ARETE_STRETCH = {
    "onMock": true,
    "questions": [
     {
-     "id": "st-3c2c0252c4",
+     "id": "st-4056b40a82",
      "topics": [
       "1.7.0",
-      "1.6.1",
-      "1.8.0"
+      "1.5.5",
+      "1.7.3",
+      "1.8.2",
+      "1.8.1"
      ],
-     "title": "First principles without a formula",
+     "title": "First principles for tan x",
      "rank": "S",
-     "marks": 12,
-     "q": "The function f is defined for all real x, is never zero, and satisfies\nf(x + h) = f(x) f(h) for all real x and h\nGiven also that (f(h) - 1)/h -> 3 as h -> 0",
+     "marks": 15,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nIn this question x is measured in radians and -pi/2 < x < pi/2",
      "parts": [
       {
        "label": "a",
-       "q": "Show that f(0) = 1",
+       "q": "Given that (tan h)/h -> 1 as h -> 0, use differentiation from first principles to show that the derivative of tan x is sec^2 x",
        "scheme": [
         [
          "M1",
-         "puts h = 0: f(x) = f(x) f(0)"
+         "(tan(x + h) - tan x)/h"
+        ],
+        [
+         "M1",
+         "tan(x + h) = (tan x + tan h)/(1 - tan x tan h)"
+        ],
+        [
+         "A1",
+         "the top becomes tan h + tan^2 x tan h, so the gradient of the chord is ((tan h)/h) x (1 + tan^2 x)/(1 - tan x tan h)"
+        ],
+        [
+         "M1",
+         "as h -> 0, (tan h)/h -> 1 and tan h -> 0, so 1 - tan x tan h -> 1"
         ],
         [
          "A1*",
-         "f(x) is not zero, so dividing by f(x) gives f(0) = 1"
+         "dy/dx = 1 + tan^2 x = sec^2 x, cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Use differentiation from first principles to show that f'(x) = 3f(x)",
+       "q": "The curve C has equation y = tan^2 x - 4 tan x\nShow that d^2y/dx^2 = 2(3 tan x - 1)(tan x - 1) sec^2 x",
        "scheme": [
         [
          "M1",
-         "(f(x + h) - f(x))/h = (f(x) f(h) - f(x))/h"
+         "dy/dx = 2 tan x sec^2 x - 4 sec^2 x"
         ],
         [
          "A1",
-         "= f(x) x (f(h) - 1)/h"
+         "= 2(tan x - 2)(1 + tan^2 x) = 2 tan^3 x - 4 tan^2 x + 2 tan x - 4"
+        ],
+        [
+         "M1",
+         "d^2y/dx^2 = (6 tan^2 x - 8 tan x + 2) sec^2 x"
         ],
         [
          "A1*",
-         "as h -> 0 this tends to f(x) x 3, so f'(x) = 3f(x), cso"
+         "= 2(3 tan x - 1)(tan x - 1) sec^2 x, cso"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "By differentiating f(x) e^(-3x), prove that f(x) = e^(3x)",
+       "q": "Find the exact range of values of x for which C is concave.",
        "scheme": [
         [
          "M1",
-         "d/dx (f(x) e^(-3x)) = f'(x) e^(-3x) - 3f(x) e^(-3x)"
+         "sec^2 x > 0, so d^2y/dx^2 < 0 when 1/3 < tan x < 1"
         ],
         [
          "A1",
-         "= 3f(x) e^(-3x) - 3f(x) e^(-3x) = 0, so f(x) e^(-3x) is a constant"
-        ],
-        [
-         "A1*",
-         "at x = 0 the constant is f(0) = 1, so f(x) = e^(3x), cso"
+         "arctan(1/3) < x < pi/4"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "The function g is defined for all real x and satisfies\ng(x + h) = g(x) + g(h) + 4xh for all real x and h\nGiven that g(h)/h -> 5 as h -> 0, find g(x).",
+       "q": "The finite region R is bounded by C and the x-axis. Find the exact area of R.",
        "scheme": [
         [
-         "M1",
-         "(g(x + h) - g(x))/h = (g(h) + 4xh)/h = g(h)/h + 4x"
-        ],
-        [
-         "A1",
-         "as h -> 0, g'(x) = 5 + 4x"
+         "B1",
+         "C meets the x-axis where tan x = 0 and tan x = 4, so at x = 0 and x = arctan 4"
         ],
         [
          "M1",
-         "g(x) = 5x + 2x^2 + c, and x = h = 0 gives g(0) = 2g(0), so g(0) = 0"
+         "tan^2 x = sec^2 x - 1, so ∫ (tan^2 x - 4 tan x) dx = tan x - x - 4 ln(sec x)"
+        ],
+        [
+         "M1",
+         "with tan x = 4, sec^2 x = 17, so ln(sec x) = (1/2) ln 17"
         ],
         [
          "A1",
-         "g(x) = 2x^2 + 5x"
+         "the integral is 4 - arctan 4 - 2 ln 17, which is negative as C is below the axis, so the area is 2 ln 17 + arctan 4 - 4"
         ]
        ]
       }
      ],
-     "why": "There is no expression to expand. The limit has to be taken using only the rule the function obeys."
+     "source": "2018 P2 Q9",
+     "why": "First principles is asked for a function whose limit is not a standard one, and everything after it stays in terms of tan x.",
+     "trap": "Write dy/dx = and say what happens as h -> 0. Leaving the limit unfinished loses the last mark."
     },
     {
      "id": "st-5536486c89",
@@ -1014,7 +1250,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "x^2 - 2x^2 + 4x^2 = 12, so x^2 = 4"
+         "x^2 - 2x^2 + 4x^2 = 12, so x^2 = 4 (needs the M1 for y = -2x)"
         ],
         [
          "A1",
@@ -1077,7 +1313,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The condition \"normal passes through O\" has to be turned into algebra, then used again to bound a second expression."
+     "source": "2018 P1 Q9",
+     "why": "The condition \"normal passes through O\" has to be turned into algebra, then used again to bound a second expression.",
+     "trap": "xy needs the product rule, and the 12 differentiates to 0."
     },
     {
      "id": "st-8024db560b",
@@ -1151,7 +1389,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "An angle property proved from a derivative, then a geometric series made of distances along the spiral."
+     "source": "2022 P2 Q16",
+     "why": "An angle property proved from a derivative, then a geometric series made of distances along the spiral.",
+     "trap": "The conclusion has to say that the angle is the same for every point, not only find it."
     },
     {
      "id": "st-00f2aa3ed6",
@@ -1237,7 +1477,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The rate itself has to be maximised, so a connected-rates answer becomes the thing you differentiate."
+     "source": "2022 P1 Q15",
+     "why": "The rate itself has to be maximised, so a connected-rates answer becomes the thing you differentiate.",
+     "trap": "Do not divide by sin theta without saying why it is not zero, and finish with the units."
     },
     {
      "id": "st-6719f9667e",
@@ -1329,7 +1571,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A minimum answers a question about a maximum, and then the whole thing is repeated with letters."
+     "source": "2025 P1 Q15",
+     "why": "A minimum answers a question about a maximum, and then the whole thing is repeated with letters.",
+     "trap": "Justify the minimum, and answer the question in words: the pole can be taken round."
     },
     {
      "id": "st-9a935101c4",
@@ -1407,107 +1651,120 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Counting normals becomes counting the roots of a cubic with two letters in it."
+     "source": "2024 P2 Q15",
+     "why": "Counting normals becomes counting the roots of a cubic with two letters in it.",
+     "trap": "An if and only if proof needs both directions, including b <= 1/2."
     },
     {
-     "id": "st-227e5f88e4",
+     "id": "st-e11f555841",
      "topics": [
       "1.7.3",
       "1.7.2",
+      "1.7.0",
       "1.6.3",
-      "1.1.0",
-      "1.2.6"
+      "1.8.2"
      ],
-     "title": "Which is bigger?",
+     "title": "A logarithm over x",
      "rank": "S",
-     "marks": 12,
-     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = (ln x)/x, x > 0",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C has equation y = (ln x)/x, x > 0",
      "parts": [
       {
        "label": "a",
-       "q": "Find f'(x), and hence show that f(x) <= 1/e for all x > 0",
+       "q": "Find dy/dx, and hence show that (ln x)/x <= 1/e for all x > 0",
        "scheme": [
         [
          "M1",
-         "f'(x) = (x(1/x) - ln x)/x^2"
+         "dy/dx = (x(1/x) - ln x)/x^2"
         ],
         [
          "A1",
-         "f'(x) = (1 - ln x)/x^2"
+         "dy/dx = (1 - ln x)/x^2"
         ],
         [
          "A1*",
-         "f is increasing for 0 < x < e and decreasing for x > e, so the greatest value of f is f(e) = 1/e, cso"
+         "dy/dx > 0 for 0 < x < e and dy/dx < 0 for x > e, so the greatest value of y is (ln e)/e = 1/e, cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Without using a calculator to evaluate either number, determine which of e^pi and pi^e is greater.",
+       "q": "Find the exact coordinates of the point of inflection of C, justifying that it is a point of inflection.",
        "scheme": [
         [
          "M1",
-         "pi is not e, so f(pi) < f(e): (ln pi)/pi < 1/e"
+         "d^2y/dx^2 = (x^2 (-1/x) - 2x(1 - ln x))/x^4"
         ],
         [
          "A1",
-         "e ln pi < pi, so ln(pi^e) < ln(e^pi) and e^pi is greater"
+         "d^2y/dx^2 = (2 ln x - 3)/x^3"
+        ],
+        [
+         "A1",
+         "(e^(3/2), (3/2)e^(-3/2))"
+        ],
+        [
+         "B1",
+         "2 ln x - 3 is negative just before x = e^(3/2) and positive just after, so d^2y/dx^2 changes sign"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "Find the set of values of the constant k for which the equation ln x = kx has exactly two real roots.",
+       "q": "The equation x = e^(kx), where k is a constant, is to be solved for real values of x.\nFind the set of values of k for which the equation has exactly two real roots, and the set of values of k for which it has no real roots.",
        "scheme": [
         [
          "M1",
-         "the roots are where y = f(x) meets the line y = k"
+         "e^(kx) > 0, so x > 0 and taking logs gives ln x = kx, that is (ln x)/x = k"
+        ],
+        [
+         "M1",
+         "compares the line y = k with C: y -> 0 from above as x -> ∞, and y decreases without limit as x -> 0"
         ],
         [
          "A1",
-         "f(x) -> 0 from above as x -> ∞, and f(x) -> -∞ as x -> 0"
+         "exactly two real roots when 0 < k < 1/e"
         ],
         [
          "A1",
-         "0 < k < 1/e"
+         "no real roots when k > 1/e"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "Prove that a = 2, b = 4 is the only solution of a^b = b^a in which a and b are positive integers with a < b.",
+       "q": "The region bounded by C, the x-axis and the line x = a, where a > e, is divided into two parts by the vertical line through the maximum point of C. The area of the right-hand part is 8 times the area of the left-hand part. Find the exact value of a.",
        "scheme": [
         [
          "M1",
-         "taking logs, b ln a = a ln b, so f(a) = f(b)"
+         "∫ (ln x)/x dx = (1/2)(ln x)^2, by reversing the chain rule or with u = ln x"
+        ],
+        [
+         "M1",
+         "the two areas are 1/2 and (1/2)(ln a)^2 - 1/2, so (ln a)^2 - 1 = 8"
         ],
         [
          "A1",
-         "f increases up to x = e and then decreases, so a < e < b and a = 1 or a = 2"
-        ],
-        [
-         "A1",
-         "a = 1 gives f(b) = 0, so b = 1, which is not greater than a"
-        ],
-        [
-         "A1",
-         "a = 2: f is decreasing for x > e, so f(b) = f(2) for at most one b > e, and 2^4 = 4^2 shows that it is b = 4"
+         "ln a = 3 as a > e, so a = e^3"
         ]
        ]
       }
      ],
-     "why": "One graph has to answer a comparison, a root count and a proof about integers."
+     "source": "2023 P1 Q15",
+     "why": "The equation in part (c) does not look like the curve until logs are taken, and it is then solved without finding a single root.",
+     "trap": "A point of inflection needs a change of sign of d^2y/dx^2, not only a zero."
     },
     {
-     "id": "st-cfc8333f27",
+     "id": "st-7fbb2ebf37",
      "topics": [
       "1.7.3",
       "1.5.3",
-      "1.5.5"
+      "1.7.2",
+      "1.2.6"
      ],
-     "title": "An inverse sine that turns back",
+     "title": "A maximum with no zero gradient",
      "rank": "S",
-     "marks": 10,
+     "marks": 13,
      "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe function f is defined by\nf(x) = arcsin(2x sqrt(1 - x^2)), 0 < x < 1",
      "parts": [
       {
@@ -1545,31 +1802,51 @@ window.ARETE_STRETCH = {
          "sqrt(1 - u^2) = |1 - 2x^2|, not simply 1 - 2x^2"
         ],
         [
-         "A1",
-         "f'(x) = 2/sqrt(1 - x^2) for 0 < x < 1/sqrt(2), and f'(x) = -2/sqrt(1 - x^2) for 1/sqrt(2) < x < 1"
+         "A1*",
+         "f'(x) = 2/sqrt(1 - x^2) for 0 < x < 1/sqrt(2), and f'(x) = -2/sqrt(1 - x^2) for 1/sqrt(2) < x < 1, cso"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "Hence, or otherwise, solve the equation f(x) = pi/3",
+       "q": "Hence find the exact coordinates of the maximum point on the curve y = f(x), and explain why this point cannot be found by solving f'(x) = 0",
        "scheme": [
         [
          "M1",
-         "with x = sin theta, 0 < theta < pi/2, f(x) = arcsin(sin 2theta), which is 2theta up to theta = pi/4 and pi - 2theta after that"
+         "f'(x) > 0 for x < 1/sqrt(2) and f'(x) < 0 for x > 1/sqrt(2), so f changes from increasing to decreasing at x = 1/sqrt(2)"
         ],
         [
          "A1",
-         "2theta = pi/3 gives x = 1/2"
+         "(1/sqrt(2), pi/2)"
+        ],
+        [
+         "B1",
+         "neither 2/sqrt(1 - x^2) nor -2/sqrt(1 - x^2) is ever zero: the gradient jumps from positive to negative at a corner, where f'(x) is not defined"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "The tangent to the curve y = f(x) at the point where x = 1/2 crosses the x-axis at the point A. Find the exact x-coordinate of A.",
+       "scheme": [
+        [
+         "B1",
+         "f(1/2) = arcsin(sqrt(3)/2) = pi/3"
+        ],
+        [
+         "M1",
+         "1/2 < 1/sqrt(2), so the gradient is 2/sqrt(3/4) = 4/sqrt(3), and 0 - pi/3 = (4/sqrt(3))(x - 1/2)"
         ],
         [
          "A1",
-         "pi - 2theta = pi/3 gives theta = pi/3, so x = sqrt(3)/2"
+         "x = 1/2 - (sqrt(3) pi)/12 oe"
         ]
        ]
       }
      ],
-     "why": "The square root of a square hides a modulus. Missing it loses half the function and one of the two answers."
+     "source": "2019 P1 Q14",
+     "why": "A square root of a square has to be written as a modulus, which leaves a curve with a corner at its highest point.",
+     "trap": "sqrt((1 - 2x^2)^2) is |1 - 2x^2|. Dropping the modulus gives only half of the answer."
     },
     {
      "id": "st-fd2fe0fc3f",
@@ -1662,7 +1939,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The constant is never given. The trick is to eliminate k by treating kx as one number."
+     "source": "2020 Nov P1 Q15",
+     "why": "The constant is never given. The trick is to eliminate k by treating kx as one number.",
+     "trap": "Say that d^2y/dx^2 changes sign at both points. Solving it equal to zero is not enough."
     }
    ]
   },
@@ -1750,7 +2029,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Three separate reasons give the answer, and the parallel cases k = 2 and k = -2 behave differently."
+     "source": "2026 P1 Q12",
+     "why": "Three separate reasons give the answer, and the parallel cases k = 2 and k = -2 behave differently.",
+     "trap": "Each solution must be checked against the branch it came from: x = 4/3 is not less than 1."
     },
     {
      "id": "st-4815e76ffd",
@@ -1836,102 +2117,107 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The same quadratic is read three ways. Swapping x for sin theta or e^t changes which roots are allowed."
+     "source": "2018 P1 Q14",
+     "why": "The same quadratic is read three ways. Swapping x for sin theta or e^t changes which roots are allowed.",
+     "trap": "A root for e^t has to be positive, so the discriminant alone is not enough."
     },
     {
-     "id": "st-327077b6f9",
+     "id": "st-ddf8659dc6",
      "topics": [
       "1.2.5",
       "1.2.2",
-      "1.2.4"
+      "1.2.4",
+      "1.6.4"
      ],
-     "title": "A quartic that reads the same backwards",
+     "title": "A factor for every k",
      "rank": "S",
      "marks": 14,
-     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = x^4 - 5x^3 + kx^2 - 5x + 1, where k is a constant",
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nf(x) = x^3 + (k - 2)x^2 + (9 - 2k)x - 18, where k is a constant",
      "parts": [
       {
        "label": "a",
-       "q": "Given that w = x + 1/x, show that, for x != 0, f(x) = x^2 (w^2 - 5w + k - 2)",
+       "q": "Show that (x - 2) is a factor of f(x) for every value of k.",
        "scheme": [
         [
          "M1",
-         "f(x) = x^2 (x^2 + 1/x^2 - 5(x + 1/x) + k)"
+         "f(2) = 8 + 4(k - 2) + 2(9 - 2k) - 18"
         ],
         [
          "A1*",
-         "w^2 = x^2 + 2 + 1/x^2, so f(x) = x^2 (w^2 - 5w + k - 2), cso"
+         "= 8 + 4k - 8 + 18 - 4k - 18 = 0 for every value of k, so (x - 2) is a factor, cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Hence solve f(x) = 0 when k = 8, giving your answers in exact form.",
+       "q": "Find the set of values of k for which the equation f(x) = 0 has three distinct real roots.",
        "scheme": [
         [
          "M1",
-         "w^2 - 5w + 6 = 0, so w = 2 or w = 3"
+         "f(x) = (x - 2)(x^2 + kx + 9)"
         ],
         [
          "M1",
-         "x^2 - 2x + 1 = 0 and x^2 - 3x + 1 = 0"
+         "k^2 - 36 > 0"
         ],
         [
          "A1",
-         "x = 1 (repeated)"
+         "k < -6 or k > 6"
+        ],
+        [
+         "M1",
+         "x = 2 must not be a root of the quadratic: 4 + 2k + 9 = 0 gives k = -13/2"
         ],
         [
          "A1",
-         "x = (3 + sqrt(5))/2 and x = (3 - sqrt(5))/2"
+         "k < -6 with k != -13/2, or k > 6"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "Show that, for a real number w, the equation x + 1/x = w has two distinct real roots if and only if |w| > 2",
+       "q": "Hence find the set of values of k for which the equation f(x^2) = 0 has exactly 6 distinct real roots.",
        "scheme": [
         [
          "M1",
-         "x^2 - wx + 1 = 0 has discriminant w^2 - 4"
+         "every root of f(x) = 0 must be positive, as each positive root gives two values of x and a negative root gives none"
+        ],
+        [
+         "M1",
+         "the graph of y = x^2 + kx + 9 crosses the y-axis at 9 and has its line of symmetry at x = -k/2, so both of its roots are positive when k < 0 and both are negative when k > 0"
         ],
         [
          "A1",
-         "two distinct real roots exactly when w^2 > 4, so |w| > 2 (and x = 0 is never a root)"
+         "k < -6 with k != -13/2"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "Find the set of values of k for which f(x) = 0 has four distinct real roots.",
+       "q": "Find the set of values of k for which the equation f(3^t) = 0 has three distinct real roots, all of which are greater than -1",
        "scheme": [
         [
          "M1",
-         "both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. The graph of the quadratic is symmetrical about w = 5/2, so they are not both less than -2"
+         "t > -1 means 3^t > 1/3, so f(x) = 0 needs three distinct roots that are all greater than 1/3. The root x = 2 is one of them"
         ],
         [
          "M1",
-         "both more than 2: 25 - 4(k - 2) > 0 and the quadratic is positive at w = 2, where it is k - 8"
+         "x^2 + kx + 9 must have two roots greater than 1/3, so it is positive when x = 1/3: 1/9 + k/3 + 9 > 0"
         ],
         [
          "A1",
-         "8 < k < 33/4"
-        ],
-        [
-         "M1",
-         "one more than 2 and one less than -2: the quadratic is negative at w = -2, where it is k + 12 (it is then negative at w = 2 as well)"
+         "k > -82/3 (the line of symmetry x = -k/2 is to the right of x = 3 when k < -6, so this is enough)"
         ],
         [
          "A1",
-         "k < -12"
-        ],
-        [
-         "A1",
-         "k < -12 or 8 < k < 33/4"
+         "-82/3 < k < -6 with k != -13/2"
         ]
        ]
       }
      ],
-     "why": "The last part needs the position of both roots of a quadratic in w, not just that they are real."
+     "source": "2018 P2 Q6",
+     "why": "The discriminant is not enough: one value of k has to be removed because two of the roots become the same, and the last two parts depend on where the roots are.",
+     "trap": "Use f(2) = 0, not division, and check whether the known root is repeated."
     },
     {
      "id": "st-0506b9b2c2",
@@ -2028,7 +2314,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The inverse comes free from the cycle, and the cycle has to be used on a term number in the thousands."
+     "source": "2020 Nov P1 Q13",
+     "why": "The inverse comes free from the cycle, and the cycle has to be used on a term number in the thousands.",
+     "trap": "Finish the proof with a sentence: no real roots, so the graph never meets the line."
     },
     {
      "id": "st-76e804ad0d",
@@ -2101,7 +2389,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "dM1",
-         "(s + 2)^2 >= 48 and s > 0, so s >= 4 sqrt(3) - 2"
+         "(s + 2)^2 >= 48 and s > 0, so s >= 4 sqrt(3) - 2 (needs the M1 for the discriminant)"
         ],
         [
          "A1",
@@ -2114,7 +2402,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A quadratic is built whose roots are the unknowns, then its discriminant gives an exact bound."
+     "source": "2022 P1 Q11",
+     "why": "A quadratic is built whose roots are the unknowns, then its discriminant gives an exact bound.",
+     "trap": "Give every pair, in both orders, and leave logs exact."
     },
     {
      "id": "st-c9451124a1",
@@ -2210,7 +2500,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A cubic with no rational roots is solved exactly by moving it onto a triple-angle formula."
+     "source": "2019 P1 Q5",
+     "why": "A cubic with no rational roots is solved exactly by moving it onto a triple-angle formula.",
+     "trap": "The order of the stretch and the translation matters. Say translation, not move."
     },
     {
      "id": "st-604d6f0f18",
@@ -2298,24 +2590,26 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Three fractions overlap at once, so the leftovers at each end have to be tracked carefully."
+     "source": "2019 P1 Q13",
+     "why": "Three fractions overlap at once, so the leftovers at each end have to be tracked carefully.",
+     "trap": "Write the partial fractions out in full before using them, and give one logarithm at the end."
     },
     {
-     "id": "st-4b261f8013",
+     "id": "st-70c8c1be0e",
      "topics": [
       "1.2.1",
-      "1.2.0",
-      "1.2.5",
-      "1.2.2"
+      "1.2.2",
+      "1.6.4",
+      "1.8.2"
      ],
-     "title": "Roots inside roots",
+     "title": "A quadratic with a surd in it",
      "rank": "S",
-     "marks": 11,
-     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nIn this question a^(1/3) means the real cube root of a.",
+     "marks": 13,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
      "parts": [
       {
        "label": "a",
-       "q": "Find integers p and q, with q < 0, such that sqrt(17 - 12 sqrt(2)) = p + q sqrt(2)",
+       "q": "Find the two pairs of integers p and q such that (p + q sqrt(2))^2 = 17 - 12 sqrt(2)",
        "scheme": [
         [
          "M1",
@@ -2323,60 +2617,76 @@ window.ARETE_STRETCH = {
         ],
         [
          "A1",
-         "p = 3, q = -2 or p = -3, q = 2 from integer pairs with pq = -6"
+         "p = 3, q = -2"
         ],
         [
          "A1",
-         "the root is positive and 3 - 2 sqrt(2) = 0.17... > 0, so p = 3, q = -2"
+         "p = -3, q = 2"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "x = (7 + 5 sqrt(2))^(1/3) + (7 - 5 sqrt(2))^(1/3)\nWithout finding either cube root, show that x^3 + 3x - 14 = 0, and hence show that x = 2",
+       "q": "Hence find the exact roots of the equation x^2 - 3x + 3 sqrt(2) - 2 = 0, giving each in its simplest form.",
        "scheme": [
         [
          "M1",
-         "(A + B)^3 = A^3 + B^3 + 3AB(A + B), with A^3 + B^3 = 14"
-        ],
-        [
-         "A1",
-         "AB = (49 - 50)^(1/3) = -1"
-        ],
-        [
-         "A1",
-         "x^3 = 14 - 3x, so x^3 + 3x - 14 = 0"
+         "the discriminant is 9 - 4(3 sqrt(2) - 2) = 17 - 12 sqrt(2)"
         ],
         [
          "M1",
-         "(x - 2)(x^2 + 2x + 7) = 0"
+         "x = (3 +/- (3 - 2 sqrt(2)))/2, using part (a)"
         ],
         [
-         "A1*",
-         "x^2 + 2x + 7 has discriminant 4 - 28 < 0, so x = 2 is the only real root, cso"
+         "A1",
+         "x = 3 - sqrt(2) and x = sqrt(2)"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "Use the same method to find the exact value of (20 + 14 sqrt(2))^(1/3) + (20 - 14 sqrt(2))^(1/3)",
+       "q": "Solve the equation 4^t + 3 sqrt(2) = 3(2^t) + 2, giving your answers in exact form.",
        "scheme": [
         [
          "M1",
-         "AB = (400 - 392)^(1/3) = 2, so x^3 = 40 + 6x"
+         "(2^t)^2 - 3(2^t) + 3 sqrt(2) - 2 = 0, so 2^t = sqrt(2) or 2^t = 3 - sqrt(2)"
         ],
         [
          "A1",
-         "x^3 - 6x - 40 = (x - 4)(x^2 + 4x + 10) = 0"
+         "t = 1/2 and t = log_2 (3 - sqrt(2)) oe, both possible as 3 - sqrt(2) > 0"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Show that the area of the finite region bounded by the curve with equation y = 3x - x^2 and the line with equation y = 3 sqrt(2) - 2 is (99 - 70 sqrt(2))/6",
+       "scheme": [
+        [
+         "M1",
+         "∫ (3x - x^2 - 3 sqrt(2) + 2) dx with limits sqrt(2) and 3 - sqrt(2), from part (b)"
         ],
         [
          "A1",
-         "x^2 + 4x + 10 has discriminant 16 - 40 < 0, so the value is 4"
+         "(3/2)x^2 - (1/3)x^3 - (3 sqrt(2) - 2)x"
+        ],
+        [
+         "dM1",
+         "uses both limits, with (3 - sqrt(2))^2 = 11 - 6 sqrt(2) and (3 - sqrt(2))^3 = 45 - 29 sqrt(2) (needs the M1 for the integral)"
+        ],
+        [
+         "A1",
+         "27/2 - (31/3) sqrt(2) at the upper limit and -3 + (4/3) sqrt(2) at the lower limit"
+        ],
+        [
+         "A1*",
+         "33/2 - (35/3) sqrt(2) = (99 - 70 sqrt(2))/6, cso"
         ]
        ]
       }
      ],
-     "why": "Surds are handled by building the cubic they satisfy, which is the reverse of the usual direction."
+     "source": "2022 P1 Q11",
+     "why": "The square root of a surd is needed inside the quadratic formula, and the exact roots then have to be carried through an integral.",
+     "trap": "An exact answer needs the surds shown at every step. A decimal scores nothing."
     },
     {
      "id": "st-354fd7aacf",
@@ -2477,7 +2787,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "There are almost no numbers, the return journey has no turning point, and at the end even the power is a letter."
+     "source": "2019 P2 Q13",
+     "why": "There are almost no numbers, the return journey has no turning point, and at the end even the power is a letter.",
+     "trap": "A limitation has to be about the model near v = c, not only that real life is different."
     },
     {
      "id": "st-35423e1511",
@@ -2569,7 +2881,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Two letters throughout, and the number of intersections has to be argued from a graph you invent yourself."
+     "source": "2026 P1 Q12",
+     "why": "Two letters throughout, and the number of intersections has to be argued from a graph you invent yourself.",
+     "trap": "Exactly one point needs an argument that there is one and that there is no second."
     }
    ]
   },
@@ -2659,7 +2973,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The cosine rule is done entirely in letters, and the region is a triangle with three different sectors removed."
+     "source": "2020 Nov P1 Q11",
+     "why": "The cosine rule is done entirely in letters, and the region is a triangle with three different sectors removed.",
+     "trap": "The three sectors have different radii and different angles, all in radians."
     },
     {
      "id": "st-66ffd3c89b",
@@ -2736,7 +3052,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The small-angle results give simultaneous equations, and the last part needs a binomial expansion on top."
+     "source": "2025 P2 Q6",
+     "why": "The small-angle results give simultaneous equations, and the last part needs a binomial expansion on top.",
+     "trap": "cos b theta is about 1 - (b theta)^2/2: square the b as well."
     },
     {
      "id": "st-fc290821f1",
@@ -2817,7 +3135,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The factor 1 + 2 cos x has to be found on both sides, and must not be divided out."
+     "source": "2021 Nov P1 Q10",
+     "why": "The factor 1 + 2 cos x has to be found on both sides, and must not be divided out.",
+     "trap": "Factorise, never cancel: dividing by 1 + 2 cos x or by cos x loses solutions."
     },
     {
      "id": "st-eeb024633d",
@@ -2905,177 +3225,198 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A range is found from the condition for a trig equation to have a solution, then read as a tangent problem."
+     "source": "2023 P2 Q8",
+     "why": "A range is found from the condition for a trig equation to have a solution, then read as a tangent problem.",
+     "trap": "A range needs both ends, with <= and not <."
     },
     {
-     "id": "st-42bc56395b",
+     "id": "st-e3b8e60cd1",
      "topics": [
       "1.5.3",
+      "1.5.7",
+      "1.5.6",
       "1.5.5",
-      "1.4.2",
-      "1.2.2"
+      "1.4.2"
      ],
-     "title": "Adding inverse tangents",
+     "title": "A chain of cosecants",
      "rank": "S",
-     "marks": 13,
+     "marks": 12,
      "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
      "parts": [
       {
        "label": "a",
-       "q": "Show that arctan(1/2) + arctan(1/3) = pi/4",
+       "q": "Prove that cosec 2x + cot 2x = cot x, where x is not a multiple of pi/2",
        "scheme": [
         [
          "M1",
-         "tan(A + B) = (1/2 + 1/3)/(1 - 1/6) = 1"
+         "cosec 2x + cot 2x = (1 + cos 2x)/sin 2x"
+        ],
+        [
+         "M1",
+         "= (2 cos^2 x)/(2 sin x cos x)"
         ],
         [
          "A1*",
-         "A and B are both between 0 and pi/4, so A + B is between 0 and pi/2 and must be pi/4, cso"
+         "= cos x/sin x = cot x, cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Solve the equation arctan x + arctan 2x = pi/4",
+       "q": "Hence solve, for 0 < x < pi, the equation cosec 4x + cot 4x = tan x",
        "scheme": [
         [
          "M1",
-         "(x + 2x)/(1 - 2x^2) = 1"
+         "part (a) with 2x in place of x gives cot 2x = tan x"
+        ],
+        [
+         "M1",
+         "(1 - tan^2 x)/(2 tan x) = tan x"
         ],
         [
          "A1",
-         "2x^2 + 3x - 1 = 0"
+         "tan^2 x = 1/3"
         ],
         [
          "A1",
-         "x = (-3 +/- sqrt(17))/4"
-        ],
-        [
-         "A1",
-         "x = (-3 + sqrt(17))/4 only, since a negative x makes the left-hand side negative"
+         "x = pi/6 and x = 5pi/6"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "Show that, for r >= 0, arctan(r + 1) - arctan r = arctan(1/(r^2 + r + 1))",
+       "q": "Show that sum_(r=1)^n cosec(2^r x) = cot x - cot(2^n x), where x is such that every term is defined.",
        "scheme": [
         [
          "M1",
-         "tan of the left-hand side is ((r + 1) - r)/(1 + r(r + 1))"
+         "part (a) gives cosec 2x = cot x - cot 2x, and in the same way cosec(2^r x) = cot(2^(r-1) x) - cot(2^r x)"
+        ],
+        [
+         "M1",
+         "writes out the sum: (cot x - cot 2x) + (cot 2x - cot 4x) + ... + (cot(2^(n-1) x) - cot(2^n x))"
         ],
         [
          "A1*",
-         "= 1/(r^2 + r + 1), and the left-hand side is between 0 and pi/2, so the result follows, cso"
+         "every term cancels except the first and the last, leaving cot x - cot(2^n x), cso"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "S_n = sum_(r=0)^n arctan(1/(r^2 + r + 1))\nFind S_n in terms of n, state the limit of S_n as n -> ∞, and find the least value of n for which S_n > 1.56",
+       "q": "Hence show that cosec(2pi/15) + cosec(4pi/15) + cosec(8pi/15) + cosec(16pi/15) = 0",
        "scheme": [
         [
          "M1",
-         "the terms cancel in pairs: S_n = arctan(n + 1) - arctan 0"
+         "x = pi/15 and n = 4 give cot(pi/15) - cot(16pi/15)"
         ],
         [
-         "A1",
-         "S_n = arctan(n + 1)"
-        ],
-        [
-         "B1",
-         "limit pi/2"
-        ],
-        [
-         "M1",
-         "n + 1 > tan 1.56 = 92.62..."
-        ],
-        [
-         "A1",
-         "n = 92"
+         "A1*",
+         "cot has period pi, so cot(16pi/15) = cot(pi/15) and the sum is 0, cso"
         ]
        ]
       }
      ],
-     "why": "Each step needs a reason for choosing the right angle, not only the right tangent."
+     "source": "2024 P2 Q8",
+     "why": "The identity is used three times with a different angle each time, the last time as a difference that makes a series collapse.",
+     "trap": "cot 2x = tan x needs the angle 2x kept. Writing tan x for tan 2x is the usual slip."
     },
     {
-     "id": "st-f5651e579c",
+     "id": "st-6b1efe8963",
      "topics": [
-      "1.5.7",
-      "1.5.5",
       "1.5.0",
-      "1.1.0"
+      "1.5.5",
+      "1.5.7",
+      "1.2.4"
      ],
-     "title": "Whole-number tangents",
+     "title": "One angle twice another",
      "rank": "S",
-     "marks": 11,
-     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nTriangle ABC is acute-angled.",
+     "marks": 14,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nIn triangle ABC, BC = a, CA = b and AB = c. Angle B is twice the size of angle A.",
      "parts": [
       {
        "label": "a",
-       "q": "Prove that tan A + tan B + tan C = tan A tan B tan C",
+       "q": "Show that b = 2a cos A",
        "scheme": [
         [
          "M1",
-         "C = pi - (A + B), so tan C = -tan(A + B)"
-        ],
-        [
-         "A1",
-         "tan C = -(tan A + tan B)/(1 - tan A tan B)"
+         "sine rule: b/sin 2A = a/sin A"
         ],
         [
          "A1*",
-         "tan C - tan A tan B tan C = -tan A - tan B, which rearranges to the result, cso"
+         "b = (a x 2 sin A cos A)/sin A = 2a cos A, cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Given also that tan A, tan B and tan C are all integers, with tan A <= tan B <= tan C, prove that tan A = 1, tan B = 2 and tan C = 3",
+       "q": "Hence show that b^2 = a(a + c)",
        "scheme": [
         [
          "M1",
-         "let the values be p <= q <= r, all positive as the triangle is acute-angled. Then pqr = p + q + r <= 3r"
+         "cosine rule: a^2 = b^2 + c^2 - 2bc cos A, with cos A = b/(2a)"
         ],
         [
          "A1",
-         "so pq <= 3, giving (p, q) = (1, 1), (1, 2) or (1, 3)"
+         "a^3 = ab^2 + ac^2 - b^2 c, so b^2 (a - c) = a(a^2 - c^2)"
         ],
         [
          "M1",
-         "(1, 1) gives 2 + r = r, which is impossible, and (1, 3) gives 4 + r = 3r, so r = 2, which is less than q"
+         "b^2 (a - c) = a(a - c)(a + c), so when a != c, dividing by a - c gives b^2 = a(a + c)"
         ],
         [
-         "A1",
-         "(1, 2) gives 3 + r = 2r, so r = 3 and this is the only possibility"
+         "B1",
+         "when a = c, angle C = angle A, so the angles are pi/4, pi/2 and pi/4"
+        ],
+        [
+         "A1*",
+         "then b^2 = a^2 + c^2 = a^2 + ac by Pythagoras, so b^2 = a(a + c) in every case, cso"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "The shortest side of this triangle has length sqrt(5). Find the exact lengths of the other two sides, and the area of the triangle.",
+       "q": "Given that a = 4 and c = 5, find the exact area of the triangle and the exact value of sin 3A",
        "scheme": [
         [
          "B1",
-         "sin A = 1/sqrt(2), sin B = 2/sqrt(5), sin C = 3/sqrt(10)"
+         "b^2 = 4 x 9, so b = 6"
         ],
         [
          "M1",
-         "the shortest side is opposite A, so sine rule: a/sin A = sqrt(5) x sqrt(2) = sqrt(10)"
+         "cos A = b/(2a) = 3/4, so sin A = sqrt(7)/4"
         ],
         [
          "A1",
-         "b = sqrt(10) x 2/sqrt(5) = 2 sqrt(2) and c = sqrt(10) x 3/sqrt(10) = 3"
+         "area = (1/2) x 6 x 5 x sqrt(7)/4 = (15 sqrt(7))/4"
+        ],
+        [
+         "M1",
+         "angle C = pi - 3A, so sin 3A = sin C = (c sin A)/a"
         ],
         [
          "A1",
-         "area = (1/2) x 2 sqrt(2) x 3 x (1/sqrt(2)) = 3"
+         "(5 sqrt(7))/16"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "Find the set of possible values of b/a",
+       "scheme": [
+        [
+         "M1",
+         "A + 2A < pi, so 0 < A < pi/3 and b/a = 2 cos A"
+        ],
+        [
+         "A1",
+         "1 < b/a < 2"
         ]
        ]
       }
      ],
-     "why": "An identity turns into a problem about integers, where an inequality cuts infinitely many cases down to three."
+     "source": "2021 Nov P1 Q10",
+     "why": "Dividing by a - c loses a case that has to be proved separately, and 3A has to be seen as part of the angle sum.",
+     "trap": "Dividing by a - c is only allowed when a != c. The other case needs its own line."
     },
     {
      "id": "st-b455d94b5a",
@@ -3163,7 +3504,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The harmonic form sits inside a square inside a square root, so both signs of the sine matter."
+     "source": "2024 P1 Q12",
+     "why": "The harmonic form sits inside a square inside a square root, so both signs of the sine matter.",
+     "trap": "Greatest length needs the sine to be 1 or -1, so check which comes first."
     },
     {
      "id": "st-5daba24e20",
@@ -3259,7 +3602,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The factorisation has a letter in it, and the last two parts work backwards from the solutions to the constant."
+     "source": "2022 P2 Q15",
+     "why": "The factorisation has a letter in it, and the last two parts work backwards from the solutions to the constant.",
+     "trap": "Reject sin x = 3 with a reason, and check the end values a = 4 and a = 8."
     },
     {
      "id": "st-bee9ca2eef",
@@ -3351,7 +3696,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The result of part (a) has to be reused with k replaced by k^2 and then turned back into x."
+     "source": "2018 P2 Q12",
+     "why": "The result of part (a) has to be reused with k replaced by k^2 and then turned back into x.",
+     "trap": "In a proof work from one side only, and keep every line of a printed answer."
     }
    ]
   },
@@ -3442,7 +3789,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The recurrence is neither arithmetic nor geometric until it is rewritten around its two fixed values."
+     "source": "2018 P2 Q14",
+     "why": "The recurrence is neither arithmetic nor geometric until it is rewritten around its two fixed values.",
+     "trap": "n - 1 goes in the power, not n, and the final n is a whole number."
     },
     {
      "id": "st-75d6ffbc5f",
@@ -3530,94 +3879,117 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The proof of the geometric sum has to be adapted to a series that is not geometric."
+     "source": "2022 P2 Q15",
+     "why": "The proof of the geometric sum has to be adapted to a series that is not geometric.",
+     "trap": "State |x| < 1 when using a sum to infinity or a binomial expansion."
     },
     {
-     "id": "st-d3421679e2",
+     "id": "st-a73d95f21e",
      "topics": [
       "1.4.3",
-      "1.1.0",
-      "1.2.3"
+      "1.4.2",
+      "1.2.4",
+      "1.2.5"
      ],
-     "title": "Runs of consecutive integers",
+     "title": "Two sums that are equal",
      "rank": "S",
-     "marks": 12,
-     "q": "The sum of k consecutive positive integers, the first of which is a, is N. Here k >= 2",
+     "marks": 15,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nAn arithmetic sequence has first term a and common difference d, where a > 0 and d < 0\nThe sum of the first n terms is S_n\nFor two different positive integers p and q, S_p = S_q",
      "parts": [
       {
        "label": "a",
-       "q": "Show that k(2a + k - 1) = 2N",
+       "q": "Show that 2a + (p + q - 1)d = 0",
        "scheme": [
         [
          "M1",
-         "N = (k/2)(2a + (k - 1) x 1)"
+         "(p/2)(2a + (p - 1)d) = (q/2)(2a + (q - 1)d)"
+        ],
+        [
+         "M1",
+         "2a(p - q) + d(p^2 - q^2 - (p - q)) = 0, so (p - q)(2a + (p + q - 1)d) = 0"
         ],
         [
          "A1*",
-         "multiplying by 2 gives k(2a + k - 1) = 2N"
+         "p != q, so dividing by p - q gives 2a + (p + q - 1)d = 0, cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Prove that one of k and 2a + k - 1 is odd and the other is even, and that 2a + k - 1 > k",
+       "q": "Deduce the value of the sum of the first p + q terms.",
        "scheme": [
         [
          "M1",
-         "their difference is 2a - 1"
+         "S_(p+q) = ((p + q)/2)(2a + (p + q - 1)d)"
         ],
         [
          "A1",
-         "2a - 1 is odd, so one of them is odd and one is even"
-        ],
-        [
-         "A1",
-         "a >= 1, so 2a - 1 >= 1 > 0 and 2a + k - 1 is the larger"
+         "the bracket is 0 by part (a), so the sum is 0"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "Hence find all the ways of writing 105 as the sum of two or more consecutive positive integers.",
+       "q": "Prove that if p + q is odd then exactly one term of the sequence is zero, and that if p + q is even then no term is zero.",
        "scheme": [
         [
          "M1",
-         "k(2a + k - 1) = 210, with k the smaller factor and k >= 2"
+         "part (a) gives a = -(1/2)(p + q - 1)d, so the nth term is (n - 1)d - (1/2)(p + q - 1)d"
         ],
         [
          "A1",
-         "k = 2, 3, 5, 6, 7, 10, 14, with 2a + k - 1 = 105, 70, 42, 35, 30, 21, 15"
-        ],
-        [
-         "M1",
-         "a = (210/k - k + 1)/2 for each"
+         "= (d/2)(2n - p - q - 1), and d is not zero, so a term is zero only when 2n = p + q + 1"
         ],
         [
          "A1",
-         "starting at a = 52 (2 terms), 34 (3 terms), 19 (5 terms), 15 (6 terms), 12 (7 terms), 6 (10 terms) and 1 (14 terms): seven ways"
+         "if p + q is odd this gives one positive integer n, and if p + q is even then p + q + 1 is odd so there is no such n"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "Prove that no power of 2 can be written as the sum of two or more consecutive positive integers.",
+       "q": "Given that S_9 = S_16 and that the first term is 72, find the common difference, and the greatest possible value of S_n",
        "scheme": [
         [
          "M1",
-         "if N = 2^m then k(2a + k - 1) = 2^(m+1)"
+         "144 + 24d = 0"
         ],
         [
          "A1",
-         "one of the two factors is odd, and the only odd factor of 2^(m+1) is 1"
+         "d = -6"
+        ],
+        [
+         "M1",
+         "the sum grows while the terms are positive: 72 - 6(n - 1) >= 0, so n <= 13"
         ],
         [
          "A1",
-         "but k >= 2 and 2a + k - 1 > k, so neither factor is 1, which is a contradiction. So no power of 2 can be written this way"
+         "S_13 = (13/2)(144 - 72) = 468 (the 13th term is 0, so S_12 = 468 as well)"
+        ]
+       ]
+      },
+      {
+       "label": "e",
+       "q": "The rth term of this sequence is u_r. Find sum_(r=1)^40 |u_r|",
+       "scheme": [
+        [
+         "M1",
+         "S_40 = 20(144 - 39 x 6) = -1800"
+        ],
+        [
+         "M1",
+         "the terms after the 13th are negative with total -1800 - 468 = -2268, so their sizes total 2268"
+        ],
+        [
+         "A1",
+         "468 + 2268 = 2736"
         ]
        ]
       }
      ],
-     "why": "The sum formula is used on whole numbers, so factors and odd or even decide everything."
+     "source": "2026 P2 Q3",
+     "why": "No term is given at first, only that two sums are equal, and odd or even decides whether a term can be zero. The modulus at the end splits the series at the greatest sum.",
+     "trap": "d is negative. Check the sign of the terms on each side of the greatest sum."
     },
     {
      "id": "st-64838a9666",
@@ -3701,7 +4073,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The link between the two sequences has to be proved for every term, not just the three that are given."
+     "source": "2023 P1 Q9",
+     "why": "The link between the two sequences has to be proved for every term, not just the three that are given.",
+     "trap": "Every term means a proof for a general k. Checking a few terms scores nothing."
     },
     {
      "id": "st-ece1bf1961",
@@ -3793,7 +4167,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "It asks for a general term and then a proof of accuracy, where a normal question stops at the estimate."
+     "source": "2023 P2 Q13",
+     "why": "It asks for a general term and then a proof of accuracy, where a normal question stops at the estimate.",
+     "trap": "Put brackets round -4x before squaring and cubing it."
     },
     {
      "id": "st-93d0d6475c",
@@ -3880,7 +4256,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "No coefficient is ever calculated. The ratio of neighbours does all the work."
+     "source": "2018 P1 Q11",
+     "why": "No coefficient is ever calculated. The ratio of neighbours does all the work.",
+     "trap": "Turn the inequality into a whole number r with a reason, and check the neighbours."
     },
     {
      "id": "st-0928d616c8",
@@ -3964,7 +4342,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The repayments change every month, so the usual geometric series has a ratio made of two growth rates."
+     "source": "2019 P1 Q11",
+     "why": "The repayments change every month, so the usual geometric series has a ratio made of two growth rates.",
+     "trap": "Round up to a whole number of repayments, and say what the condition on P means."
     },
     {
      "id": "st-eb806b40b7",
@@ -4053,7 +4433,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Neither sum is a standard series until the terms are grouped by the period."
+     "source": "2021 Nov P2 Q9",
+     "why": "Neither sum is a standard series until the terms are grouped by the period.",
+     "trap": "Only even terms count, so the common ratio is -4 and there are 2n terms, not 4n."
     }
    ]
   },
@@ -4147,7 +4529,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "No points of contact are given, and the two arcs are different fractions of a circle."
+     "source": "2024 P2 Q14",
+     "why": "No points of contact are given, and the two arcs are different fractions of a circle.",
+     "trap": "Draw it. The radii to the points of contact are perpendicular to the line."
     },
     {
      "id": "st-c50fcf91dc",
@@ -4224,90 +4608,111 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A locus done with a letter, then a proof that never needs the coordinates of Q."
+     "source": "2023 P1 Q10",
+     "why": "A locus done with a letter, then a proof that never needs the coordinates of Q.",
+     "trap": "The radius is a square root, and the general centre has to stay in terms of k."
     },
     {
-     "id": "st-cc745c5fed",
+     "id": "st-104187ad5f",
      "topics": [
       "1.3.0",
       "1.7.2",
-      "1.2.10"
+      "1.3.1",
+      "1.2.2"
      ],
-     "title": "Two cushions",
+     "title": "A line through a fixed point",
      "rank": "S",
-     "marks": 11,
-     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nA snooker table has two of its edges along the positive x-axis and the positive y-axis. The units are feet.\nA small ball at A(1, 5) is to be hit so that it ends at B(7, 3).\nWhenever the ball meets an edge, it leaves at the same angle to the edge as it arrived.",
+     "marks": 15,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe straight line l passes through the point P(4, 3) and has gradient -m, where m > 0\nl meets the positive x-axis at A and the positive y-axis at B, and O is the origin.",
      "parts": [
       {
        "label": "a",
-       "q": "The ball travels from A to a point P on the x-axis and then to B. Find the coordinates of P and the total distance travelled.",
+       "q": "Show that the area of triangle OAB is ((4m + 3)^2)/(2m)",
        "scheme": [
         [
          "M1",
-         "reflects B in the x-axis to B'(7, -3). Equal angles at the edge mean that A, P and B' lie on a straight line"
-        ],
-        [
-         "M1",
-         "AB' has gradient -8/6, so y - 5 = -(4/3)(x - 1)"
+         "y - 3 = -m(x - 4), with y = 0 and with x = 0"
         ],
         [
          "A1",
-         "y = 0 gives P(19/4, 0)"
+         "OA = (4m + 3)/m and OB = 4m + 3"
         ],
         [
-         "A1",
-         "distance AB' = sqrt(6^2 + 8^2) = 10 feet"
+         "A1*",
+         "area = (1/2) x ((4m + 3)/m) x (4m + 3) = ((4m + 3)^2)/(2m), cso"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "Show that, of all the paths from A to B that travel by way of a point on the x-axis, the path in part (a) is the shortest.",
+       "q": "Use calculus to find the least possible area of triangle OAB, justifying that it is a minimum.",
        "scheme": [
         [
          "M1",
-         "for any point X on the x-axis, XB = XB', so AX + XB = AX + XB'"
+         "area = 8m + 12 + (9/2)m^(-1), so the derivative is 8 - (9/2)m^(-2)"
         ],
         [
          "A1",
-         "this is at least the straight line distance AB' = 10, with equality only when X is on AB', that is when X is P"
+         "m^2 = 9/16, so m = 3/4 as m > 0"
+        ],
+        [
+         "A1",
+         "least area 6 + 12 + 6 = 24"
+        ],
+        [
+         "B1",
+         "the second derivative 9m^(-3) is positive when m = 3/4, so it is a minimum"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "The ball is hit from A so that it meets the y-axis at Q, then the x-axis at R, and then travels to B. Find the coordinates of Q and R, and the exact total distance travelled.",
+       "q": "Given instead that the area of triangle OAB is 27, find the two possible equations of l, giving each with integer coefficients.",
        "scheme": [
         [
          "M1",
-         "reflects A in the y-axis to A'(-1, 5) and B in the x-axis to B'(7, -3), so A', Q, R and B' lie on a straight line"
+         "(4m + 3)^2 = 54m, so 16m^2 - 30m + 9 = 0"
         ],
         [
          "A1",
-         "gradient -1: y = 4 - x"
+         "(8m - 3)(2m - 3) = 0, so m = 3/8 or m = 3/2"
         ],
         [
          "A1",
-         "Q(0, 4) and R(4, 0)"
-        ],
-        [
-         "A1",
-         "distance A'B' = sqrt(8^2 + 8^2) = 8 sqrt(2) feet"
+         "3x + 8y = 36 and 3x + 2y = 18"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "Give one reason why a real ball may not follow this model.",
+       "q": "Suppose instead that P is the point (p, q), where p and q are positive constants.\nProve that, when the area of triangle OAB is least, the circle that passes through O, A and B has its centre at P.",
        "scheme": [
         [
-         "B1",
-         "a valid reason, for example the ball is not a point so its centre never reaches the edge, or spin and friction change the angle at which it leaves"
+         "M1",
+         "y - q = -m(x - p) gives OA = p + q/m and OB = q + p m, so the area is (m x p^2)/2 + pq + (q^2)/(2m)"
+        ],
+        [
+         "M1",
+         "the derivative (p^2)/2 - (q^2)/(2m^2) is zero when m^2 = q^2/p^2"
+        ],
+        [
+         "A1",
+         "m = q/p as m > 0, and the second derivative (q^2)/(m^3) is positive, so the area is least here"
+        ],
+        [
+         "M1",
+         "then OA = 2p and OB = 2q, so the midpoint of AB is (p, q), which is P"
+        ],
+        [
+         "A1*",
+         "angle AOB is a right angle, so AB is a diameter of the circle through O, A and B and its midpoint P is the centre, cso"
         ]
        ]
       }
      ],
-     "why": "Straight-line geometry only, but nothing works until both ends of the path have been reflected."
+     "source": "2021 Nov P1 Q7",
+     "why": "The gradient is the variable, and the last part repeats the whole argument with letters before a circle theorem finishes it.",
+     "trap": "Keep both roots for m, and in the proof keep p and q as letters. Trying one point P proves nothing."
     },
     {
      "id": "st-0f2af2fbcf",
@@ -4371,8 +4776,8 @@ window.ARETE_STRETCH = {
          "= int_0^(2pi) (3/2 - 2 cos theta + (1/2) cos 2theta) dtheta"
         ],
         [
-         "A1",
-         "[3theta/2 - 2 sin theta + (1/4) sin 2theta] from 0 to 2pi = 3pi, which is 3 x pi(1^2)"
+         "A1*",
+         "[3theta/2 - 2 sin theta + (1/4) sin 2theta] from 0 to 2pi = 3pi, which is 3 x pi(1^2), so the area is three times the area of the wheel, cso"
         ]
        ]
       },
@@ -4399,7 +4804,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "A geometric fact about the wheel is proved from the gradient, then an area is cut off by a line that is not an axis."
+     "source": "2022 P1 Q16",
+     "why": "A geometric fact about the wheel is proved from the gradient, then an area is cut off by a line that is not an axis.",
+     "trap": "dx/dtheta must be in the integral, with limits that are values of theta."
     },
     {
      "id": "st-426a0c2d0f",
@@ -4488,7 +4895,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The missing point in part (a) is exactly the solution that goes missing in part (d)."
+     "source": "2021 Nov P1 Q13",
+     "why": "The missing point in part (a) is exactly the solution that goes missing in part (d).",
+     "trap": "Squaring and adding is only half of the proof. The missing point needs a reason."
     },
     {
      "id": "st-010bea33d3",
@@ -4578,7 +4987,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Two parameters are needed where only one letter is given, then the square is completed with a second letter in it and a modulus comes out."
+     "source": "2022 P2 Q16",
+     "why": "Two parameters are needed where only one letter is given, then the square is completed with a second letter in it and a modulus comes out.",
+     "trap": "Use a different letter for the second time, and end with the conclusion about a collision."
     },
     {
      "id": "st-13272ead5d",
@@ -4674,7 +5085,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "One line has to satisfy two tangency conditions at once, each of which is a discriminant with two unknowns."
+     "source": "2023 P1 Q10",
+     "why": "One line has to satisfy two tangency conditions at once, each of which is a discriminant with two unknowns.",
+     "trap": "Each tangency is a discriminant equal to 0. Keep the = 0 on every line."
     }
    ]
   },
@@ -4769,7 +5182,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The unknown is the base as well as the number, and the comparison needs a value to compare both logs with."
+     "source": "2023 P1 Q6",
+     "why": "The unknown is the base as well as the number, and the comparison needs a value to compare both logs with.",
+     "trap": "Give both pairs of solutions, and do not round a log before comparing."
     },
     {
      "id": "st-6bc136cbb6",
@@ -4854,7 +5269,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The roots are never found from the quadratic formula. Their sum and product are read through logs instead."
+     "source": "2022 P1 Q10",
+     "why": "The roots are never found from the quadratic formula. Their sum and product are read through logs instead.",
+     "trap": "It is a quadratic in e^x. Taking logs of each term separately is the common error."
     },
     {
      "id": "st-a8d3f0507d",
@@ -4936,13 +5353,15 @@ window.ARETE_STRETCH = {
          "this is a quadratic with a maximum, so on the interval it is least at an end"
         ],
         [
-         "A1",
-         "u = 1 and u = 1/4 both give 64/3 = 21.3..., which is more than 15, so the drug is always working"
+         "A1*",
+         "u = 1 and u = 1/4 both give 64/3 = 21.3..., which is more than 15, so the drug is always working, cso"
         ]
        ]
       }
      ],
-     "why": "A geometric series of whole functions, then a least value that is at the ends and not at a turning point."
+     "source": "2018 P2 Q14",
+     "why": "A geometric series of whole functions, then a least value that is at the ends and not at a turning point.",
+     "trap": "A least value on an interval can be at an end, so both ends must be tested."
     },
     {
      "id": "st-f8f068b639",
@@ -4992,8 +5411,8 @@ window.ARETE_STRETCH = {
          "g'(x) = 2/x - ln 2, which is positive for x < 2/(ln 2) and negative for x > 2/(ln 2)"
         ],
         [
-         "A1",
-         "so g increases and then decreases and has at most two roots, and x = 2 and x = 4 are both roots"
+         "A1*",
+         "so g increases and then decreases and has at most two roots. x = 2 and x = 4 are both roots, so the models agree only there, cso"
         ]
        ]
       },
@@ -5038,7 +5457,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Fitting the constants is routine. Proving that there is no third crossing point, and then finding the greatest ratio for any two curves of these kinds, is not."
+     "source": "2019 P2 Q11",
+     "why": "Fitting the constants is routine. Proving that there is no third crossing point, and then finding the greatest ratio for any two curves of these kinds, is not.",
+     "trap": "Two roots found is not a proof that there are only two. That needs the gradient."
     },
     {
      "id": "st-5450b2741c",
@@ -5127,7 +5548,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Roots in u and roots in x behave differently, and a boundary value has to be thrown out in each of the first two parts."
+     "source": "2022 P1 Q10",
+     "why": "Roots in u and roots in x behave differently, and a boundary value has to be thrown out in each of the first two parts.",
+     "trap": "3^x is always positive, so roots in u that are zero or negative are rejected with that reason."
     },
     {
      "id": "st-b55fa4b487",
@@ -5216,7 +5639,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The shortest distance is found with two inequalities and no calculus on the distance at all."
+     "source": "2018 P2 Q13",
+     "why": "The shortest distance is found with two inequalities and no calculus on the distance at all.",
+     "trap": "Least distance needs an inequality and a pair of points where it is reached."
     }
    ]
   },
@@ -5308,7 +5733,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
+     "source": "2025 P2 Q14",
      "why": "Two separate comparisons of coefficients, then an area argument that uses the symmetry of the construction.",
+     "trap": "State that a and b are not parallel before comparing coefficients.",
      "bold": "ab"
     },
     {
@@ -5411,7 +5838,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The shortest distance in 3D is done by completing the square, and the right angle by Pythagoras, since the scalar product is not on the specification."
+     "source": "2024 P2 Q7",
+     "why": "The shortest distance in 3D is done by completing the square, and the right angle by Pythagoras, since the scalar product is not on the specification.",
+     "trap": "Give a position vector as the answer, not only the value of t."
     },
     {
      "id": "st-f7544bbb3b",
@@ -5499,7 +5928,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
+     "source": "2022 P2 Q13",
      "why": "A general proof in three vectors, then an angle in 3D that has to come from the cosine rule.",
+     "trap": "For a point to be on a line, show a multiple and a shared point, then say so.",
      "bold": "abc"
     },
     {
@@ -5584,7 +6015,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
+     "source": "2022 P1 Q9",
      "why": "The last part is one line of working once a rhombus is spotted, and very long if it is not.",
+     "trap": "Equal sides make the rhombus, and the reasoning has to be written down.",
      "bold": "PQR"
     },
     {
@@ -5669,7 +6102,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
+     "source": "2022 P1 Q9",
      "why": "Two general proofs, then a square that has to be translated into a condition on the diagonals.",
+     "trap": "Finish with the sentence: one pair of sides is equal and parallel, so it is a parallelogram.",
      "bold": "abcd"
     }
    ]
@@ -5771,7 +6206,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The usual question asks for a few terms. This one proves how quickly they close in."
+     "source": "2023 P1 Q15",
+     "why": "The usual question asks for a few terms. This one proves how quickly they close in.",
+     "trap": "Working out terms is not a proof. Use the result in part (b) for every n."
     },
     {
      "id": "st-d3fe7d7595",
@@ -5869,7 +6306,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "It proves why Newton-Raphson roughly doubles the number of correct figures at each step."
+     "source": "2022 P2 Q6",
+     "why": "It proves why Newton-Raphson roughly doubles the number of correct figures at each step.",
+     "trap": "Show the substitution into the formula, and keep fractions exact."
     },
     {
      "id": "st-53cbb856cb",
@@ -5939,8 +6378,8 @@ window.ARETE_STRETCH = {
          "T_(2n) = I + E/4, where I is the exact value and E = (b - a)^3/(6n^2) is the error in T_n"
         ],
         [
-         "A1",
-         "(4I + E - (I + E))/3 = I"
+         "A1*",
+         "(4I + E - (I + E))/3 = I, so the combination is exact, cso"
         ]
        ]
       },
@@ -5963,7 +6402,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The error is found exactly, not just called an overestimate, and is then used to cancel itself out."
+     "source": "2023 P1 Q5",
+     "why": "The error is found exactly, not just called an overestimate, and is then used to cancel itself out.",
+     "trap": "There are n strips but n + 1 ordinates, so h is (b - a)/n."
     },
     {
      "id": "st-688004a767",
@@ -6047,7 +6488,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The sign-change test gives the wrong answer first, then has to be used properly for infinitely many roots."
+     "source": "2019 P2 Q11",
+     "why": "The sign-change test gives the wrong answer first, then has to be used properly for infinitely many roots.",
+     "trap": "A change of sign only proves a root when the function is continuous there. Say so."
     },
     {
      "id": "st-3f66a3beb9",
@@ -6139,7 +6582,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The geometry has to be set up first, and the numerical answer then feeds a connected rate of change."
+     "source": "2026 P1 Q7",
+     "why": "The geometry has to be set up first, and the numerical answer then feeds a connected rate of change.",
+     "trap": "More iteration is not a proof. State the function, both values, that it is continuous, and the conclusion."
     }
    ]
   },
@@ -6237,7 +6682,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The main idea in part (c), adding the reciprocal, avoids any new divisibility argument but has to be spotted."
+     "source": "2021 Nov P1 Q15",
+     "why": "The main idea in part (c), adding the reciprocal, avoids any new divisibility argument but has to be spotted.",
+     "trap": "Start with the assumption in words, and say what it contradicts."
     },
     {
      "id": "st-d078313bda",
@@ -6295,8 +6742,8 @@ window.ARETE_STRETCH = {
          "(4a + 1)(4b + 1) = 16ab + 4a + 4b + 1"
         ],
         [
-         "A1",
-         "= 4(4ab + a + b) + 1, which is of the form 4k + 1"
+         "A1*",
+         "= 4(4ab + a + b) + 1, which is of the form 4k + 1 as 4ab + a + b is an integer, cso"
         ]
        ]
       },
@@ -6323,7 +6770,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "It goes one step past the proof on the specification that there are infinitely many primes."
+     "source": "2020 Nov P1 Q16",
+     "why": "It goes one step past the proof on the specification that there are infinitely many primes.",
+     "trap": "Use a different letter for each integer, and end with the conclusion for every prime."
     },
     {
      "id": "st-d47c0632e8",
@@ -6420,7 +6869,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "Each part is short, but each one needs the earlier inequality to be applied to something new."
+     "source": "2024 P1 Q15",
+     "why": "Each part is short, but each one needs the earlier inequality to be applied to something new.",
+     "trap": "A square is at least 0, not always positive."
     },
     {
      "id": "st-508cb1bdd7",
@@ -6430,7 +6881,7 @@ window.ARETE_STRETCH = {
      ],
      "title": "Remainders and squares",
      "rank": "S",
-     "marks": 11,
+     "marks": 13,
      "q": "",
      "parts": [
       {
@@ -6463,21 +6914,25 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "c",
-       "q": "The positive integers a, b and c satisfy a^2 + b^2 = c^2\nProve by contradiction that at least one of a and b is even.",
+       "q": "The integers a, b and c satisfy a^2 + b^2 = 4c^2\nProve that a and b are both even.",
        "scheme": [
         [
          "M1",
-         "assumes that a and b are both odd, so a^2 and b^2 each have remainder 1 when divided by 4"
+         "assumes that a and b are not both even, so one or both of them is odd"
         ],
         [
          "A1",
-         "then c^2 has remainder 2, which contradicts part (a), so at least one of a and b is even"
+         "if exactly one is odd then, by part (a), a^2 + b^2 has remainder 1 when divided by 4, and if both are odd it has remainder 2"
+        ],
+        [
+         "A1",
+         "4c^2 has remainder 0, which is a contradiction in both cases, so a and b are both even"
         ]
        ]
       },
       {
        "label": "d",
-       "q": "Prove that at least one of a and b is a multiple of 3",
+       "q": "Prove that if a^2 + b^2 = d^2, where a, b and d are positive integers, then at least one of a and b is a multiple of 3",
        "scheme": [
         [
          "M1",
@@ -6485,7 +6940,7 @@ window.ARETE_STRETCH = {
         ],
         [
          "M1",
-         "assumes that neither a nor b is a multiple of 3, so a^2 + b^2 has remainder 2 when divided by 3"
+         "assumes that a and b are both not multiples of 3, so a^2 + b^2 has remainder 2 when divided by 3"
         ],
         [
          "A1",
@@ -6495,20 +6950,26 @@ window.ARETE_STRETCH = {
       },
       {
        "label": "e",
-       "q": "Deduce that ab is a multiple of 6, and that the area of any right-angled triangle whose sides are all integers is an integer.",
+       "q": "Hence prove by contradiction that there are no positive integers a, b and c, with no common factor greater than 1, for which a^2 + b^2 = 3c^2",
        "scheme": [
         [
          "M1",
-         "one of a and b is even, so ab is a multiple of 2, and one of them is a multiple of 3, so ab is a multiple of 3"
+         "assumes that such integers exist. The right-hand side is a multiple of 3, and from part (d) this needs a^2 and b^2 both to have remainder 0, so a and b are both multiples of 3"
+        ],
+        [
+         "M1",
+         "a = 3r and b = 3s give 9r^2 + 9s^2 = 3c^2, so c^2 = 3(r^2 + s^2)"
         ],
         [
          "A1",
-         "2 and 3 have no common factor, so ab is a multiple of 6. The area is (1/2)ab, which is a multiple of 3 and so an integer"
+         "c^2 is a multiple of 3, so c is as well and 3 divides all of a, b and c. This is a contradiction, so there are none"
         ]
        ]
       }
      ],
-     "why": "Remainders are used five times, and the student has to choose what to divide by."
+     "source": "2026 P1 Q15",
+     "why": "Remainders are used five times, and the student has to choose what to divide by.",
+     "trap": "Every case has to be covered, and 2k + 1 is odd while k + 1 may not be."
     }
    ]
   },
@@ -6607,7 +7068,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "No numbers are given for the cone, and the last part runs the differential equation backwards to design a shape."
+     "source": "2023 P2 Q11",
+     "why": "No numbers are given for the cone, and the last part runs the differential equation backwards to design a shape.",
+     "trap": "Proportional needs a constant. Write it down, with a minus sign as the depth is falling."
     },
     {
      "id": "st-ce8015c9c5",
@@ -6695,7 +7158,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The differential equation comes from a geometric property, and the second one from the first."
+     "source": "2019 P2 Q14",
+     "why": "The differential equation comes from a geometric property, and the second one from the first.",
+     "trap": "The constant goes in when you integrate, not at the end."
     },
     {
      "id": "st-e53ab66e5d",
@@ -6791,7 +7256,9 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The same equation gives survival or extinction depending on the start, and the modulus in the logs changes with it. The last part bounds the time without solving the equation."
+     "source": "2024 P2 Q12",
+     "why": "The same equation gives survival or extinction depending on the start, and the modulus in the logs changes with it. The last part bounds the time without solving the equation.",
+     "trap": "8 - P integrates to -ln(8 - P), and the log changes when P is less than 2."
     },
     {
      "id": "st-9dec939af3",
@@ -6873,93 +7340,100 @@ window.ARETE_STRETCH = {
        ]
       }
      ],
-     "why": "The final proof removes every number, and the algebra has to collapse to a product whose sign is clear."
+     "source": "2024 P1 Q14",
+     "why": "The final proof removes every number, and the algebra has to collapse to a product whose sign is clear.",
+     "trap": "Write the complete model y = ..., and give temperatures with units."
     },
     {
-     "id": "st-578d161ba9",
+     "id": "st-a395baeb96",
      "topics": [
-      "1.8.0",
       "1.8.6",
-      "1.2.5",
-      "1.8.2"
+      "1.8.7",
+      "1.7.2",
+      "1.2.8",
+      "1.8.0"
      ],
-     "title": "The unknown function is inside the integral",
+     "title": "A curve trapped between two values",
      "rank": "S",
-     "marks": 13,
-     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+     "marks": 12,
+     "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\nThe curve C satisfies the differential equation\ndy/dx = (y ln x)/x^2, x > 0, y > 0\nand passes through the point (1, 1).",
      "parts": [
       {
        "label": "a",
-       "q": "The function f is such that, for all x > 0,\nint_a^x f(t) dt = x^3 + 2x^2 - 3\nwhere a is a positive constant. Find f(x) and the value of a.",
+       "q": "Find ∫ (ln x)/x^2 dx",
        "scheme": [
         [
          "M1",
-         "differentiates both sides with respect to x, using the fundamental theorem of calculus"
+         "by parts with u = ln x and dv/dx = x^(-2): -(1/x) ln x + ∫ (1/x)(1/x) dx"
         ],
         [
          "A1",
-         "f(x) = 3x^2 + 4x"
-        ],
-        [
-         "M1",
-         "when x = a, the integral is zero: a^3 + 2a^2 - 3 = 0, so (a - 1)(a^2 + 3a + 3) = 0"
+         "-(1/x) ln x + ∫ x^(-2) dx"
         ],
         [
          "A1",
-         "a = 1 only, since a^2 + 3a + 3 has discriminant 9 - 12 < 0"
+         "-(ln x)/x - 1/x + c"
         ]
        ]
       },
       {
        "label": "b",
-       "q": "The function g is such that g(x) > 0 and, for all x >= 0,\ng(x) = 1 + int_0^x 2t g(t) dt\nFind g(x).",
+       "q": "Hence show that an equation of C is y = e^{1 - (1 + ln x)/x}",
        "scheme": [
         [
          "M1",
-         "differentiates: g'(x) = 2x g(x)"
-        ],
-        [
-         "B1",
-         "x = 0 gives g(0) = 1"
-        ],
-        [
-         "M1",
-         "∫ (1/g) dg = ∫ 2x dx, so ln g = x^2 + c"
+         "separates: ∫ (1/y) dy = ∫ (ln x)/x^2 dx"
         ],
         [
          "A1",
-         "c = 0, so g(x) = e^(x^2)"
+         "ln y = -(1 + ln x)/x + c"
+        ],
+        [
+         "dM1",
+         "x = 1 and y = 1 give 0 = -1 + c, so c = 1 (needs the M1 for separating)"
+        ],
+        [
+         "A1*",
+         "y = e^{1 - (1 + ln x)/x}, cso"
         ]
        ]
       },
       {
        "label": "c",
-       "q": "A curve y = h(x), where h(x) > 0 for x > 0, passes through the point (2, 20). For every value of X > 0, the area under the curve between x = 0 and x = X is exactly one third of the area of the rectangle with opposite corners (0, 0) and (X, h(X)).\nFind h(x).",
+       "q": "Prove that, for x >= 1, every point of C satisfies 1 <= y < e",
        "scheme": [
         [
          "M1",
-         "int_0^X h(x) dx = (1/3)X h(X)"
-        ],
-        [
-         "M1",
-         "differentiates with respect to X, using the product rule: h(X) = (1/3)h(X) + (1/3)X h'(X)"
+         "dy/dx = (y ln x)/x^2 is positive for x > 1, so y increases from its value 1 at x = 1"
         ],
         [
          "A1",
-         "X h'(X) = 2h(X)"
-        ],
-        [
-         "M1",
-         "separates: ln h = 2 ln X + c, so h = CX^2"
+         "so y >= 1 for x >= 1"
         ],
         [
          "A1",
-         "20 = 4C, so h(x) = 5x^2"
+         "for x >= 1, (1 + ln x)/x > 0, so the power of e is less than 1 and y < e"
+        ]
+       ]
+      },
+      {
+       "label": "d",
+       "q": "A second curve satisfies the same differential equation and passes through the point (1, 3). Describe fully the single transformation that maps C onto the second curve.",
+       "scheme": [
+        [
+         "M1",
+         "x = 1 and y = 3 give c = 1 + ln 3, so y = 3e^{1 - (1 + ln x)/x}"
+        ],
+        [
+         "A1",
+         "stretch parallel to the y-axis, scale factor 3"
         ]
        ]
       }
      ],
-     "why": "Differentiating an integral with respect to its limit is on the specification but is almost never tested directly."
+     "source": "2022 P2 Q14",
+     "why": "The solution needs integration by parts, and is then bounded from the differential equation rather than from a sketch.",
+     "trap": "Find the constant before removing the logs, as e^c then multiplies the whole of the right-hand side."
     }
    ]
   }
