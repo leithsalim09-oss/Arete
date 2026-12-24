@@ -55,7 +55,7 @@ figures made by `core.svg_tables`.
 | --- | --- | --- | --- | --- |
 | Databases and SQL | 318 | 77 | 241 | 16 two-table SQL scenarios: 24 ten-mark SQL blocks (shapes of Oct 2021 Q4, Oct 2020 Q4, 2023 Q7, 2019 Q9, SAM Q3) and 192 one-clause drills; 16 ER + 3NF scenarios (Oct 2021 Q2, 2019 Q10, 2023 Q3, SAM Q10 shapes) and 4 flat tables to normalise (Oct 2020 Q2); database concepts, Big Data and analytics, record locking and double booking, and file organisation (fixed/variable records, master and transaction files, sequential update, sequential vs indexed sequential, random access, multi-level index, reorganisation, backups, generations, logs, archiving) |
 | Data representation | 157 | 49 | 108 | 16 thirteen-mark number blocks (2023 Q8, Oct 2021 Q10), the inexact value with absolute and relative errors (2019 Q2), 12/8 conversions (Oct 2020 Q7), SAM Q1 blocks; drills for hex addition, two's complement, arithmetic shifts, overflow, floating point both ways (12/4, 10/6, 12/8, 16/4, 8/4 incl. negative exponents), normalising, sign and magnitude, conversions; theory (hex, FP vs integer, bit split, exactness, overflow and underflow, truncation vs rounding, ASCII and Unicode, data types) |
-| Hash tables | 42 | 30 | 12 | MOD of character code totals with a collision (2023 Q6), a MOD 1000 hash that ignores the varying digits (Oct 2020 Q10), mid-square vs last two digits (SAM Q4), collisions, good hash functions, password and file hashes |
+| Hash tables | 66 | 54 | 12 | second set in `t_hash2.py` (24 multi-part and banded questions: tables built by probing, a second step and chaining, deletion, re-hashing, overflow blocks, folding, weighted codes, choosing a modulus, comparing algorithms, salts, duplicate files, checksums, pseudo-code to trace, correct and write); first set: MOD of character code totals with a collision (2023 Q6), a MOD 1000 hash that ignores the varying digits (Oct 2020 Q10), mid-square vs last two digits (SAM Q4), collisions, good hash functions, password and file hashes |
 | Networks | 70 | 37 | 33 | routing graphs with link speeds (cost = 1000 / speed, cheapest path; 2023 Q11, Oct 2020 Q5), transfer time drills, cloud upload (Oct 2021 Q11), network components (2019 Q4), protocols and layers, circuit vs packet switching, transmission modes, network uses |
 | Operating systems | 59 | 27 | 32 | interrupts and priorities, scheduling, memory management (paging, segmentation, virtual memory), utilities, translators, user interfaces, banded essays (2023 Q12, Oct 2020 Q13); includes applications (expert systems, simulation, data logging) because the app has no applications topic |
 | Cyber security | 53 | 36 | 17 | RSA with small numbers (Oct 2020 Q11), Diffie-Hellman key exchange (2026 Q9), Caesar cipher drills and a Caesar function trace with code (2023 Q9), XOR (Vernam) drills, threats and protection, banded essays (2019 Q13, Oct 2021 Q12, SAM Q11) |
@@ -85,6 +85,14 @@ pseudocode into Python) on test data before it goes into a question or a scheme.
 | Data representation | 25 | masking and XOR worked examples (2017 Q7, 2019 Q7), compression and run-length encoding (2023 Q9) |
 
 Ratings use the Component 2 scale in `docs/cs-c2-replication.md` section 5 (B 1550 to 1690, A 1700 to 1890, A* 1900+).
+
+## The second Component 2 set (24 and 25 December 2026)
+
+Leith asked for more exam-style questions on the five mock topics that are mostly describe and explain. Each topic has
+its own module, `tools/csbank/t_<topic>2.py`, which `gen.py` finds by name, and shares the helpers in `more.py`. Almost
+every question is multi-part in a real context. Schemes add "do not accept" notes where the examiner reports say marks
+are lost, and banded essays print the three bands above the indicative content. Every question carries a `why` in the
+code: the evidence for its rank. The build fails without one.
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
