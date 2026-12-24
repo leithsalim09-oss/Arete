@@ -19,12 +19,12 @@ def register(B):
             'An average income hides the difference ([[the average income is far higher]])',
             'Taxes and grants move the curve towards the line ([[paid grants to millions of poor families]])',
             'Good answers explain one point on each curve in words and link the distance to inequality'],
-           real='Income shares are World Bank estimates from general knowledge, rounded. The survey for South Africa is from 2014.',
+           real='Checked 24 Dec 2026: in South Africa the poorest 40% had 7.2% of income in 2014, the date of the survey (World Bank figures on IndexMundi). The share for Slovenia is from general knowledge, rounded.',
            facts='the World Bank', own=True)
     T.nine(IW, (1690, 'wage differences by education with one labour diagram: 2022 P1 Q13, the 15 with the highest mean, was answered in this way'), 'AQA 2022 P1 Q13 (9-mark shape)', 'Waiters and doctors',
-           """In the UK a full-time waiter earned about £24,000 in 2025, and a senior hospital doctor about £100,000. Almost anybody can learn to wait at tables in a few weeks, and restaurants usually have many people to choose from. To become a senior doctor takes ten years or more of study and training. The number of places at medical schools is limited, and hospitals often fail to fill their posts. Doctors' unions say that pay has fallen behind prices since 2008. Trade unions in restaurants say that their members work just as hard, and that the country could not do without them either.""",
+           """In the UK a typical full-time waiter earned about £24,600 a year in 2026, and a senior hospital doctor about £108,000. Almost anybody can learn to wait at tables in a few weeks, and restaurants usually have many people to choose from. To become a senior doctor takes ten years or more of study and training. The number of places at medical schools is limited, and hospitals often fail to fill their posts. Doctors' unions say that pay has fallen behind prices since 2008. Trade unions in restaurants say that their members work just as hard, and that the country could not do without them either.""",
            'hospitals often fail to fill their posts', 'With the help of a diagram, explain why differences in skills may lead to differences in income.',
-           'two labour markets: supply of waiters far to the right and demand lower, wage about 24,000; supply of doctors far to the left and steep with high demand, wage about 100,000',
+           'two labour markets: supply of waiters far to the right and demand lower, wage about 24,600; supply of doctors far to the left and steep with high demand, wage about 108,000',
            ['Income from work depends on demand for and supply of labour in each occupation',
             'Waiters: few qualifications needed: large, elastic supply ([[many people to choose from]]): low wage, close to the minimum wage',
             'Doctors: long training and few places: small, inelastic supply ([[ten years or more of study and training]])',
@@ -34,7 +34,7 @@ def register(B):
             'Skills themselves depend on family, school and money: so inequality can be passed on',
             'Pay is not only a matter of supply and demand: the NHS is almost the only employer of doctors (monopsony), and unions bargain',
             'Good answers explain both supply and demand and use the figures'],
-           real='Earnings are from general knowledge, rounded (ONS, Annual Survey of Hours and Earnings).',
+           real='Checked 24 Dec 2026: median full-time pay of £24,647 for waiters and £108,281 for specialist doctors, April 2026, provisional (ONS Annual Survey of Hours and Earnings, reported by Pay Precision).',
            facts='ONS earnings data', own=True)
 
     # ------------------------------- 9 marks, A*
@@ -55,8 +55,8 @@ def register(B):
            real='Checked 24 Dec 2026: the figure for Brazil is from the statistical office IBGE, December 2026. The UK figure is rounded. Countries A and B are an example.',
            facts='IBGE, Brazil', own=True)
     T.nine(RE, (1920, 'a transfer that helps and a change in behaviour that takes part of it back: Nov 2020 P1 Q12 left out the costs of intervention, such as disincentives'), 'AQA Nov 2020 P1 Q12 (9-mark shape)', 'Norway taxes the rich',
-           """Norway is one of the most equal countries in the world. It has a yearly tax on wealth, and in 2022 the government raised it for the largest fortunes to 1.1%. The tax on dividends went up as well. The money was to help to pay for childcare, hospitals and benefits. In the same year more than thirty very rich Norwegians moved abroad, most of them to Switzerland. They included some of the largest taxpayers in the country. Business leaders warned that firms would now invest elsewhere. The government answered that those who had become rich with the help of Norway's schools and roads should pay their share, and that most rich people had stayed.""",
-           'more than thirty very rich Norwegians moved abroad', 'With the help of a diagram, explain why redistribution may involve a trade-off between equality and efficiency.',
+           """Norway is one of the most equal countries in the world. It has a yearly tax on wealth, and in 2022 the government raised it for the largest fortunes to 1.1%. The tax on dividends went up as well. The money was to help to pay for childcare, hospitals and benefits. In the same year at least thirty very rich Norwegians moved abroad, most of them to Switzerland. They included some of the largest taxpayers in the country. Business leaders warned that firms would now invest elsewhere. The government answered that those who had become rich with the help of Norway's schools and roads should pay their share, and that most rich people had stayed.""",
+           'at least thirty very rich Norwegians moved abroad', 'With the help of a diagram, explain why redistribution may involve a trade-off between equality and efficiency.',
            'Lorenz curve moving towards the line of equality, together with a production possibility boundary or LRAS shifting slightly inwards (or a curve of total income against equality that falls)',
            ['Redistribution: taxes on the rich and transfers or services for others: the Lorenz curve moves towards the line',
             'Leak 1: less revenue than planned: some leave or avoid the tax ([[moved abroad]])',
@@ -67,7 +67,7 @@ def register(B):
             'The trade-off is not a law: money for childcare, health and schools may raise output later ([[help to pay for childcare]]), and Norway is both equal and rich',
             'The size of the leaks depends on design: taxes on land cannot be escaped by moving',
             'Good answers trace at least two leaks to incentives and show both sides on a diagram'],
-           real="From general knowledge, rounded. Norway's wealth also comes from oil and gas, so it proves little about taxes.",
+           real="Checked 24 Dec 2026: the rate of 1.1%, the higher tax on dividends and at least 30 rich people who left in 2022, most for Switzerland, are from Swissinfo. Norway's wealth also comes from oil and gas, so it proves little about taxes.",
            facts='press reports, 2022 and 2023', own=True)
 
     # ------------------------------- 15 marks, B
@@ -97,7 +97,7 @@ def register(B):
            'Old age, illness, care for children: cannot work full time',
            'High rents; benefits that are low or not claimed',
            'Good answers define both and develop two causes with a chain'],
-          'UK figure checked 23 Dec 2026: DWP, year to March 2025. The World Bank line ($3.00 a day in 2021 prices) and the number of people are from general knowledge, rounded.')
+          'UK figure checked 23 Dec 2026: DWP, year to March 2025. Checked 24 Dec 2026: the World Bank line is $3.00 a day in 2021 prices, and 838 million people were below it in 2022 (World Bank, June 2025).')
 
     # ------------------------------- 15 marks, A*
     T.one(PO, (1910, 'traps as a system of feedback from several markets: 2022 P1 Q13 few linked wealth to income, and Nov 2020 P1 Q12 answers were one-sided'), 'AQA 2022 P1 Q13 (harder)', 15,
@@ -115,7 +115,7 @@ def register(B):
            'These causes strengthen each other, so one measure alone may do little',
            'It is a tendency and not a fate: many children from poor families do well, and the figures for Denmark suggest that policy matters',
            'Good answers explain a chain that ends where it began and use the comparison between countries with care'],
-          'Estimates from the OECD report "A Broken Social Elevator?" (2018), from general knowledge.')
+          'Checked 24 Dec 2026: the OECD report "A Broken Social Elevator?" (2018) gives about two generations for the Nordic countries, nine or more for Brazil and four to five on average. The five for the UK is from general knowledge.')
     T.one(LO, (1930, 'measuring inequality: the choice of income, unit and time changes the result, an abstract task like 2022 P1 Q9 (lowest mean), where many ran out of things to say'), 'AQA 2022 P1 Q09 (abstract, harder)', 15,
           'In the year to March 2025 the richest fifth of UK households had about twelve times the income of the poorest fifth before taxes and benefits. After them the gap was about three to one. Some newspapers call the UK one of the most unequal countries in Europe. Others point out that inequality of income has hardly changed since 1990.',
           'Explain why different measures of the distribution of income may give different pictures of inequality.',
@@ -149,7 +149,7 @@ def register(B):
            'Judgement: somewhat higher taxes on high incomes or wealth can reduce inequality, but only together with help for low earners',
            'Examples: Norway, where rich people left after the wealth tax rose in 2022; France, which charged 75% on very high salaries from 2013 and gave it up after two years; Denmark, with high taxes and high employment; the UK, where the top rate went from 50% to 45% in 2013',
            'An overall assessment of whether the rich should pay higher taxes'],
-          'UK top rate of income tax: 83% on earnings until 1979, 45% in 2026 to 2027 above £125,140. The share of the top 1% is from general knowledge, rounded.')
+          'UK top rate of income tax: 83% on earnings until 1979, 45% in 2026 to 2027 above £125,140. Checked 24 Dec 2026: the top 1% paid 27.2% of income tax in 2023 to 2024 and are projected to pay 26.6% in 2026 to 2027 (HMRC).')
     T.one(PO, (1690, 'one well-known benefit with clear arguments on both sides and an easy alternative'), 'AQA 2022 P1 Q14 (easier)', 25,
           'Until 2013 every family in the UK with children received child benefit, however rich it was. Now it is taken back step by step from families in which somebody earns more than £60,000. In 2024 the government also stopped paying the winter fuel payment to most pensioners. After many complaints it gave the payment back to about three quarters of them in 2025.',
           'Evaluate the view that benefits should be paid only to people who are poor.',
@@ -170,7 +170,7 @@ def register(B):
 
     # ------------------------------- 25 marks, A*
     T.one(IW, (1940, 'inequality and growth in both directions with conflicting evidence: Nov 2020 P1 Q12 answers were often one-sided and bland, leaving out the costs of intervention'), 'AQA Nov 2020 P1 Q12 (harder)', 25,
-          'Denmark is one of the most equal countries in the world and also one of the richest, with a Gini coefficient of about 0.28. Singapore is richer still. Its coefficient is about 0.44 before taxes and benefits and about 0.36 after them. Both countries have grown fast in the last thirty years. Politicians on the left like to talk about the first, and those on the right about the second.',
+          'Denmark is one of the most equal countries in the world and also one of the richest, with a Gini coefficient of about 0.30. Singapore is richer still. Its coefficient was about 0.45 before taxes and benefits in 2025 and about 0.38 after them. Both countries have grown fast in the last thirty years. Politicians on the left like to talk about the first, and those on the right about the second.',
           'Assess the view that an economy has to accept inequality if it wants to grow.',
           ['For: differences in reward give reasons to learn, work, take risks and start firms: LRAS shifts right (diagram)',
            'The rich save more: money for investment (less important where capital comes from abroad)',
@@ -186,7 +186,7 @@ def register(B):
            'Judgement: some inequality comes with growth, but there is no fixed price: a country can choose among several levels at the same rate of growth',
            'Examples: Denmark and Singapore; China since 1980, where growth and inequality rose together while hundreds of millions left poverty; South Africa, very unequal and growing slowly; Brazil, where the poorest gained from Bolsa Família and growth in the 2000s',
            'An overall assessment of whether an economy has to accept inequality if it wants to grow'],
-          'Gini coefficients are from general knowledge, rounded. They are not measured in quite the same way in the two countries.')
+          'Checked 24 Dec 2026: Denmark 0.299 in 2023 (World Bank); Singapore 0.452 and 0.379 in 2025 (Department of Statistics). They are not measured in quite the same way in the two countries.')
     T.one(RE, (1920, 'a radical reform to be judged by cost, incentives and targeting at once: 2023 P1 Q8 on policies against poverty lost marks for generic answers'), 'AQA 2023 P1 Q08 (essay, harder)', 25,
           'In 2017 and 2018 Finland paid 2,000 unemployed people €560 a month without any conditions. They could keep the money if they found a job. At the end they were happier than others and worked slightly more, though the difference was small. Supporters want such a payment for everybody, for example £800 a month for each adult in the UK. Critics ask who would pay for it.',
           'Assess the view that a universal basic income would be a better way to reduce poverty than the present system of benefits.',
@@ -205,4 +205,4 @@ def register(B):
            'Judgement: at a sum that a country can afford it would not end poverty, and at one that would end it, it could hardly be afforded; reform of present benefits is likely to do more per pound',
            'Examples: the Finnish trial (2017 to 2018); Alaska, which has paid every inhabitant a yearly share of its oil income since 1982; a study in the USA with 1,000 people on $1,000 a month, who worked slightly less (2024); Universal Credit in the UK',
            'An overall assessment of whether a basic income would be a better way'],
-          'Finland paid €560 a month to 2,000 unemployed people in 2017 and 2018. UK adults: about 54 to 55 million (ONS). Spending on benefits and pensions in Great Britain is above £300 billion a year (DWP). Other figures from general knowledge.')
+          'Finland paid €560 a month to 2,000 unemployed people in 2017 and 2018. UK adults: about 54 to 55 million (ONS). Spending on benefits and pensions in Great Britain is above £300 billion a year (DWP). The happier answers and the six extra days of work in the second year are from the University of Helsinki, checked 24 Dec 2026. Other figures are from general knowledge.')
