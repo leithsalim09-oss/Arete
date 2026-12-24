@@ -8,66 +8,69 @@ def register(B):
     T = Topic(B, 'Market failure', 'xmf')
 
     # ------------------------------- 9 marks, B
-    T.nine(EX, (1640, 'the plain diagram of an external cost; over half reached Level 3 on 2023 P1 Q3, which is the same task'), 'AQA 2023 P1 Q03 (shape)', 'A fire in the front room',
-           '''On a still evening in January you can smell Alder Street before you reach it. Nearly half of the houses have put in a stove that burns wood. The owners like to look at the flames, and wood is cheaper than gas.
-           The doctor's surgery on the corner has twice as many patients with asthma as it had ten years ago. None of them has been sent a bill, and none of the owners of the stoves has been sent one either.''',
-           'none of the owners of the stoves has been sent one either', 'With the help of a diagram, explain why the use of wood-burning stoves may lead to market failure.',
+    T.nine(EX, (1640, 'the plain diagram of an external cost; over half reached Level 3 on 2023 P1 Q3, which is the same task'), 'AQA 2023 P1 Q03 (shape)', 'Wood-burning stoves',
+           """Wood-burning stoves have become fashionable in British homes, and many owners say that they cut the gas bill. They are also an important source of air pollution. Government figures show that households burning wood indoors produced 12% of the UK's emissions of fine particles in 2024, although fewer than one home in ten burns wood. Fine particles can enter the lungs and the blood, and are linked to asthma, heart disease and early death. Health charities want tighter rules in towns. The stove industry replies that new models are much cleaner than open fires and that owners should be free to choose how they heat their homes.""",
+           "households burning wood indoors produced 12% of the UK's emissions of fine particles in 2024", 'With the help of a diagram, explain why the use of wood-burning stoves may lead to market failure.',
            'marginal social cost above marginal private cost (or marginal social benefit below marginal private benefit); free market quantity Q1 above the social optimum Q2; welfare loss shaded',
-           ['Negative externality: a cost to third parties that the price does not include',
-            'Third parties here: neighbours whose health suffers ([[twice as many patients with asthma]])',
-            'Owners weigh only their own benefit and cost ([[wood is cheaper than gas]])',
+           ['External cost: a cost to third parties that is not in the price paid by the buyer',
+            'Third parties here: neighbours whose health suffers ([[asthma, heart disease and early death]]), and the health service that treats them',
+            'Owners weigh only their own benefit and cost ([[cut the gas bill]])',
             'The market settles at Q1, where marginal private benefit = marginal private cost',
             'The social optimum is at Q2, where MSB = MSC: a smaller quantity',
             'Between Q2 and Q1 each unit costs society more than it is worth: welfare loss (shaded)',
-            'So there is over-consumption, a misallocation of resources: partial market failure',
-            'Good answers say which curve differs from which and mark both quantities'], own=True)
-    T.nine(PU, (1680, 'free riding with a simple demand and supply case; the ideas were the best answered of the 15s in 2025 P1 Q9, but the diagram is less familiar'), 'AQA 2025 P1 Q09 (9-mark shape)', 'A light on the rocks',
-           '''Every ship that passes Cape Ormen at night looks for the lighthouse. In 1840 the owner of the land offered to keep the lamp burning if the captains would each pay him a shilling. All of them said that it was an excellent idea. In the first year he collected eleven shillings.
-           The captains who had not paid could see the light just as well as those who had. It went out in 1842 and was lit again two years later by the government, after a wreck.''',
-           'In the first year he collected eleven shillings', 'With the help of a diagram, explain why a lighthouse is unlikely to be provided by a free market.',
-           'marginal social benefit high above the demand that is actually expressed in the market, which is at or near zero, so market provision is zero while the social optimum is at Q*',
-           ['Public good: non-excludable and non-rival',
-            'Non-excludable: the light cannot be kept from those who do not pay ([[could see the light just as well]])',
-            'Non-rival: one more ship does not reduce the light for the others',
-            'Free riders: each captain gains without paying ([[All of them said that it was an excellent idea]], but few paid)',
-            'So demand in the market is close to zero, although the benefit to society is large (diagram)',
-            'Revenue does not cover the cost ([[eleven shillings]]) and no private firm supplies it: a missing market, complete market failure',
-            'The state can pay for it from taxes ([[lit again two years later by the government]])',
-            'Good answers go from the two properties to the free rider and then to the missing market'], own=True)
+            'So there is over-consumption, a misallocation of resources: partial market failure. Cleaner stoves ([[much cleaner than open fires]]) make the gap smaller but do not close it',
+            'Good answers say which curve differs from which and mark both quantities'],
+           real='Checked 24 Dec 2026: 12% of UK PM2.5 emissions in 2024 came from households burning wood indoors (Defra, Emissions of air pollutants in the UK). The share of homes is approximate.',
+           facts='Defra, 2024', own=True)
+    T.nine(PU, (1680, 'free riding with a simple demand and supply case; the ideas were the best answered of the 15s in 2025 P1 Q9, but the diagram is less familiar'), 'AQA 2025 P1 Q09 (9-mark shape)', 'Holding back the water',
+           """About 6.3 million homes and businesses in England are in areas at risk of flooding, and climate change could raise the number to 8 million by the middle of the century. The Environment Agency estimates that each £1 spent on flood defences prevents between £4 and £9 of damage. Yet private firms do not build river walls and sell protection to each household. A wall that protects one house in a street protects the house next door as well, whether or not its owner has paid. Almost all the money, about £1.4 billion a year, comes from the government. Some argue that property developers should pay more.""",
+           'private firms do not build river walls and sell protection to each household', 'With the help of a diagram, explain why flood defences are unlikely to be provided by a free market.',
+           'the demand that shows up in the market (almost zero, because of free riding) lies far to the left of marginal social benefit; the market quantity is zero or close to it although MSB exceeds MSC up to Q*',
+           ['Non-excludable: protection cannot be kept from those who do not pay ([[whether or not its owner has paid]])',
+            'Non-rival: protecting one more house behind the wall does not reduce the protection of the others',
+            'Free riders: each household can gain without paying, so it has a reason to wait for others to pay',
+            'So demand in the market is close to zero, although the benefit to society is large ([[between £4 and £9 of damage]]; diagram)',
+            'Revenue would not cover the cost and no private firm supplies it: a missing market, complete market failure',
+            'The state can pay for it from taxes ([[about £1.4 billion a year]])',
+            'It is not a perfect public good: a wall protects only one area, so some contribution from [[property developers]] is possible',
+            'Good answers go from the two properties to the free rider and then to the missing market'],
+           real='Checked 24 Dec 2026: Environment Agency, Long-term investment scenarios 2026.',
+           facts='the Environment Agency, 2026', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(EX, (1960, 'monopoly and pollution on one diagram: 2023 P1 Q3 mislabelled curves led to confused explanations with one failure, and 2024 P1 Q11 many could not explain the surpluses'), 'AQA 2023 P1 Q03 (harder)', 'One cement works or twelve',
-           '''There is only one cement works on the island of Fara. It sells at whatever price suits it, and builders complain. It also covers the nearest village in dust.
-           A minister proposed to divide the works among twelve owners who would compete with each other. Cement would be cheaper, she said, and more would be sold. Everyone was pleased except the village. A retired teacher there wrote to ask whether anybody had worked out how much more dust there would be, and whether the bad company they had might be better than the good one they were promised.''',
-           'whether the bad company they had might be better than the good one they were promised', 'With the help of a diagram, explain why breaking up a monopoly that causes pollution may not improve the allocation of resources.',
+    T.nine(EX, (1960, 'monopoly and pollution on one diagram: 2023 P1 Q3 mislabelled curves led to confused explanations with one failure, and 2024 P1 Q11 many could not explain the surpluses'), 'AQA 2023 P1 Q03 (harder)', 'Breaking up big cement',
+           """In 2014 the UK's competition authority found that the three largest cement producers did not compete strongly with each other. It estimated that this cost customers at least £30 million a year, and it ordered one of them to sell a cement works to a new rival. More competition was expected to bring lower prices and more sales. Cement, however, is one of the dirtiest products in the world. Making it causes about 8% of global emissions of carbon dioxide, and dust and lorries affect people who live near the works. Some economists therefore asked whether cheaper cement was what society needed.""",
+           'More competition was expected to bring lower prices and more sales', 'With the help of a diagram, explain why reducing the monopoly power of firms that cause pollution may not improve the allocation of resources.',
            'monopoly with MR, MC, D and an MSC curve above MC: monopoly output Qm, competitive output Qc where D = MC, social optimum Q* where D = MSC; Qm may be closer to Q* than Qc',
-           ['Monopoly: output where MR = MC, below the competitive output; on its own this is under-production',
-            'External cost: MSC lies above MC because of the dust; on its own this leads to over-production',
+           ['Monopoly power: price above marginal cost and output restricted to Qm, below the competitive output Qc; on its own this leads to under-production ([[did not compete strongly]])',
+            'External cost: MSC lies above MC because of [[emissions of carbon dioxide]] and local [[dust and lorries]]; on its own this leads to over-production',
             'The two work in opposite directions: the social optimum Q* is where demand (MSB) = MSC',
             'If the external cost is large, Qm may lie close to Q*, or even above it',
-            'Competition brings price down to private MC and output up to Qc, which is well above Q*',
+            'Competition brings price down towards private MC and output up towards Qc, which is well above Q*',
             'So the welfare loss can be larger after the change: correcting one failure alone need not help',
-            'It depends on the size of the external cost and on how far the monopoly restricts output',
-            'A tax equal to the external cost together with competition would deal with both',
-            'Good answers have three outputs on one diagram and compare the two areas of welfare loss'], own=True)
-    T.nine(IN, (1930, 'asymmetric information as a process: 2024 P1 Q9 reports that many slid into an externality diagram and did not link information to market failure'), 'AQA 2024 P1 Q07 (harder)', 'Why nobody sells a good one',
-           '''The buyers at Colm's yard cannot tell a sound used van from a bad one. The sellers can. A sound van is worth £6,000 and a bad one £2,000, and once there were as many of one as of the other, so the buyers offered £4,000.
-           'At that price I kept mine,' says Aoife, whose van had never broken down. So did others like her. After a year the buyers noticed how many bad ones they were getting. They offer £2,500 now. Colm has not seen a sound van since Easter, though half the town is driving one.''',
-           'Colm has not seen a sound van since Easter', 'With the help of a diagram, explain how asymmetric information may cause a market for goods of high quality to disappear.',
+            'It depends on the size of the external cost, on how far the firms restricted output, and on whether a carbon price already covers part of the cost, as the Emissions Trading Scheme does for cement',
+            'Good answers have three outputs on one diagram and compare the two areas of welfare loss'],
+           real='Checked 24 Dec 2026: Competition Commission, Aggregates, cement and ready-mix concrete market investigation, January 2014. The share of global CO2 is a widely used estimate of 7% to 8%.',
+           facts='the Competition Commission, 2014', own=True)
+    T.nine(IN, (1930, 'asymmetric information as a process: 2024 P1 Q9 reports that many slid into an externality diagram and did not link information to market failure'), 'AQA 2024 P1 Q07 (harder)', 'Used electric cars',
+           """Used electric cars have lost value faster than petrol cars in the UK. One reason is doubt about the battery, which is the most expensive part and wears out slowly. The owner knows how the car was charged and how far it still goes. The buyer usually does not. In a survey by the testing firm Aviloo, battery health was among the biggest worries of possible buyers, and more than half did not know that it could be tested. If buyers will only pay the price of a car with a poor battery, owners of good cars may decide to keep them. Motoring groups want every used electric car to be sold with a certificate of battery health.""",
+           'owners of good cars may decide to keep them', 'With the help of a diagram, explain how asymmetric information may cause the market for used electric cars of good quality to shrink or disappear.',
            'market for sound vans: demand based on average quality lies below demand under full information; it shifts further left as sound vans are withdrawn, until quantity falls to zero or close to it',
-           ['Asymmetric information: sellers know more than buyers ([[cannot tell a sound used van from a bad one. The sellers can]])',
-            'Buyers offer a price based on average quality ([[offered £4,000]])',
-            'That is below what a sound van is worth to its owner, so good sellers leave ([[At that price I kept mine]])',
-            'Average quality falls, buyers learn this and offer less: demand shifts left again ([[£2,500]])',
-            'The process repeats until only bad vans are sold: adverse selection',
+           ['Asymmetric information: the seller knows the quality and the buyer does not ([[The buyer usually does not]])',
+            'Buyers offer a price based on average quality, or on the worst case ([[the price of a car with a poor battery]])',
+            'That is below what a good car is worth to its owner, so good sellers leave the market',
+            'Average quality falls, buyers learn this and offer less: demand shifts left again',
+            'The process repeats until mostly poor cars are for sale: adverse selection',
             'Trades that would benefit both sides do not take place: a welfare loss, a missing market at the extreme',
-            'Nothing is wrong with demand under full information (diagram): buyers would pay £6,000 for a sound van',
-            'Remedies that work on information: guarantees, inspections, the good name of a dealer',
-            'Good answers explain the spiral and not only that buyers know too little'], own=True)
+            'With full information (diagram) demand for good cars would be further right, and both price and quantity higher',
+            'Remedies that work on information: a [[certificate of battery health]], guarantees, the good name of a dealer',
+            'Good answers explain the spiral and not only that buyers know too little'],
+           real='Checked 24 Dec 2026: survey by Aviloo reported by Electrifying.com. The theory is George Akerlof\'s "market for lemons" (1970). About two-thirds of used electric cars in the UK already come with some kind of battery check.',
+           facts='Aviloo, 2026', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(PU, (1630, 'close to 2025 P1 Q9 on types of good, which had the highest mean of the 15s and most Level 3 answers'), 'AQA 2025 P1 Q09 (shape)', 15,
-          'You can be asked to leave a cinema if you have not paid. Nobody can be asked to leave the protection of the army.',
+          'The UK spent about 2.4% of its GDP on defence in 2025, and every resident is protected whether they pay tax or not. Cinema seats, in contrast, are sold by private firms to people who are willing to pay. Some argue that new technology has turned some public goods into goods that markets can provide.',
           'Explain why private goods are provided by markets but pure public goods are not.',
           ['Private good: excludable and rival, e.g. a sandwich or a cinema seat on a full evening',
            'Because those who do not pay can be kept out, firms can charge a price and earn a profit',
@@ -77,9 +80,10 @@ def register(B):
            'So firms cannot collect enough revenue: a missing market, complete market failure',
            'Non-rival: the cost of one more user is zero, so even if a charge were possible it would keep out people at no gain',
            'The state provides or pays for them from taxes',
-           'Good answers explain the link from each property to the behaviour of firms and consumers'])
+           'Good answers explain the link from each property to the behaviour of firms and consumers'],
+          'UK defence spending of about 2.4% of GDP in 2025 is a NATO estimate.')
     T.one(ME, (1660, 'demerit goods had the highest mean of the 15s in Nov 2020 P1 (Q13); the same theory with a new product'), 'AQA Nov 2020 P1 Q13 (shape)', 15,
-          'The first vape on the market was sold as a way to give up smoking. Some of the newer ones taste of blueberry and are sold beside the sweets.',
+          'About one adult in ten in Great Britain used an e-cigarette in 2025, slightly more than the number who smoked. Vapes help some smokers to give up, but most health experts say that people who do not smoke should not start. The sale of disposable vapes was banned in June 2025, and a tax on the liquid began in October 2026.',
           'Explain why demerit goods are likely to be over-consumed in a free market.',
           ['Demerit good: a good that is worse for people than they realise, and whose consumption may harm others',
            'Imperfect information: consumers do not know, or ignore, the harm in the long run',
@@ -89,11 +93,12 @@ def register(B):
            'Addiction and habit make demand hard to change; advertising adds to it',
            'Examples: vapes, cigarettes, gambling',
            'Whether a good is a demerit good involves a value judgement',
-           'Good answers keep the two reasons, information and externalities, apart and use a diagram'])
+           'Good answers keep the two reasons, information and externalities, apart and use a diagram'],
+          'Checked 24 Dec 2026: 9.9% of adults aged 16 and over used an e-cigarette daily or occasionally in 2025 (ONS, Opinions and Lifestyle Survey). Vaping Products Duty began on 1 October 2026.')
 
     # ------------------------------- 15 marks, A
     T.one(IN, (1840, 'usual length and depth, on one cause of failure, factor immobility, with the chain from closure to misallocation left to the candidate'), 'AQA 2022 P1 Q11 (shape)', 15,
-          'When the steelworks at Redcar closed in 2015, about 2,000 people lost their jobs. There were vacancies for engineers in Bristol, for nurses in Leeds and for software developers almost everywhere.',
+          'When the steelworks at Redcar closed in October 2015, about 2,200 people lost their jobs. At the time there were more than 700,000 vacancies in the UK. Some argue that workers who lose their jobs will move to where they are needed. However, moving house or learning a new trade is slow and expensive.',
           'Explain how the immobility of factors of production can lead to market failure.',
           ['In theory prices and wages move resources from where demand falls to where it rises',
            'Factor immobility: factors cannot easily move from one use or place to another',
@@ -104,13 +109,13 @@ def register(B):
            'Wage signals are sent but the response is weak and slow: a misallocation of resources',
            'Long unemployment makes people lose skills, so immobility grows',
            'Good answers explain why this is a failure of the market to allocate and not only a problem for individuals'],
-          'About 2,200 jobs were lost when SSI closed the Redcar steelworks in October 2015.')
+          'SSI closed the Redcar steelworks in October 2015. UK vacancies were above 700,000 throughout that year (ONS).')
 
     # ------------------------------- 15 marks, A*
     T.one(EX, (1930, 'marginal reasoning against the belief that no pollution is best: 2022 P1 Q9 many drew one diagram and ran out of things to say; 2025 P1 Q11 costs were left vague'), 'AQA 2022 P1 Q09 (harder)', 15,
-          'A river could be made as clean as it was before there were any people. It would be necessary to close the farms, the laundry, the brewery and the town.',
+          "Sewage was released into English rivers and seas from storm overflows 291,492 times in 2025, 35% less than in 2024, mainly because the year was dry. Water companies plan to spend more than £10 billion on reducing spills, which will be added to customers' bills. Campaigners want spills to end completely. However, some economists argue that the best level of pollution is not zero.",
           'Explain why the socially optimal level of pollution is unlikely to be zero.',
-          ['Pollution is a by-product of goods that people want: zero pollution would mean giving these up',
+          ['Pollution is a by-product of goods and services that people want, such as drainage, food and electricity: zero pollution would mean giving many of these up or paying a very high price',
            'Marginal social benefit and marginal social cost of the good: the optimum is where they are equal, and at that output there is still an external cost (diagram)',
            'Free market output is above it, since the external cost is left out',
            'Or by cutting pollution step by step: the first cuts are cheap, the last ones very expensive: marginal cost of abatement rises',
@@ -119,9 +124,10 @@ def register(B):
            'Resources used for the last unit of cleaning have an opportunity cost, e.g. hospitals',
            'Exception: where even small amounts do great or lasting harm, the optimum may be zero or near it',
            'The optimum moves with technology, income and knowledge, and it is hard to measure',
-           'Good answers use "marginal" correctly and do not say that the remaining pollution is harmless'])
+           'Good answers use "marginal" correctly and do not say that the remaining pollution is harmless'],
+          'Checked 24 Dec 2026: Environment Agency, March 2026.')
     T.one(PR, (1910, 'the price mechanism judged on two criteria: 2022 P1 Q9 had the lowest mean of the 15s'), 'AQA 2022 P1 Q09 (shape)', 15,
-          'In the winter of 1963 the price of coal in London doubled. Power stations burned less, miners worked on Sundays, and an old woman in Hackney went to bed at four in the afternoon to keep warm.',
+          'When gas supplies from Russia were cut in 2022, prices rose to record levels. Households and factories across Europe used less gas, and ships carrying liquefied gas changed course to where the price was highest. The market dealt with the shortage. However, many low-income households in the UK could not afford to heat their homes, even after the government limited the typical bill to £2,500 a year.',
           'Explain how the price mechanism may allocate resources efficiently but not fairly.',
           ['Rationing: the higher price limits demand to what there is; those with other options use less',
            'Signal and incentive: it leads to more work and more output, as with the miners (diagram)',
@@ -133,11 +139,11 @@ def register(B):
            'If markets also have failures, e.g. external costs, then the result is not efficient either',
            'Helping the poor with money rather than with low prices keeps the signals and changes the distribution',
            'Good answers define both terms and show the same price rise from both sides'],
-          'The scene is illustrative; the winter of 1962 to 1963 was one of the coldest on record in England.')
+          'The Energy Price Guarantee set the typical annual bill at £2,500 from October 2022.')
 
     # ------------------------------- 25 marks, B
     T.one(ME, (1670, 'accessible debate on a merit good with everyday evidence, like 2023 P1 Q4, whose stimulus every candidate could use'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'The big national museums in Britain have been free to visit since 2001. A family of four pays more than £80 to see the wax figures of Madame Tussauds, and there is a queue.',
+          'The permanent collections of the national museums in the UK have been free to visit since December 2001, and the British Museum had about 6.5 million visitors in 2024. The Louvre in Paris raised its price for visitors from outside Europe to €32 in January 2026. Some argue that UK museums should also charge tourists. Others say that free entry benefits the whole of society.',
           'Evaluate the view that museums should be free for everyone.',
           ['Merit good: visitors gain more than they expect, e.g. in knowledge; many do not know this in advance',
            'Positive externalities: a better educated population, tourism, pride in a place; MSB above MPB (diagram)',
@@ -150,10 +156,12 @@ def register(B):
            'Alternatives: free for children and local people, a charge for tourists, gifts, paid exhibitions',
            'It depends on how large the external benefits are and on who goes as a result',
            'Judgement: free entry is well supported for children and the poor; for others a charge can be fair if the money improves the museum',
+           'Examples: visits to museums that had charged rose by about 70% in the first year after entry became free in 2001; Brighton charges visitors to its main museum but lets residents in free; the Louvre now charges visitors from outside Europe more',
+           'Government failure: grants depend on politics and may be cut, and free entry gives museums less reason to respond to visitors',
            'An overall assessment of whether museums should be free for everyone'],
-          'Free entry to the permanent collections of the national museums dates from December 2001. The ticket price is a rough figure.')
+          'Visitor numbers are from the Association of Leading Visitor Attractions, 2024, rounded.')
     T.one(EX, (1690, 'external costs of a product that all know, with several policies to compare at a simple level'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'A plastic bottle is used for about ten minutes and lasts for about four hundred years. Some countries charge a deposit on each one, which is given back in the shop.',
+          'People in the UK buy about 12 billion plastic drinks bottles a year, and billions of bottles and cans are not recycled. From October 2027 shoppers in England, Scotland and Northern Ireland will pay a small deposit on each one and get it back when they return it. In Germany 98% of containers covered by its scheme come back. Some campaigners, however, say that only a ban would end plastic waste.',
           'Evaluate the view that the government should ban plastic bottles.',
           ['External costs: litter, harm to sea life, cost of clearing up; MSC above MPC (diagram)',
            'Consumers and firms do not pay them, so too many bottles are produced',
@@ -166,11 +174,14 @@ def register(B):
            'Education and more taps in public places',
            'It depends on how good the alternatives are and on how much is recycled',
            'Judgement: a deposit deals with most of the harm at a lower cost than a ban; bans suit products with easy substitutes',
-           'An overall assessment of whether plastic bottles should be banned'])
+           "Examples: a charge cut the number of bags sold by the main supermarkets in England by 98% after 2015 without a ban; plastic straws and stirrers have been banned in England since 2020; Germany's deposit scheme gets 98% of containers back",
+           'Government failure: a ban may lead firms to use glass or cans, which take more energy to make and move, so the harm changes instead of ending',
+           'An overall assessment of whether plastic bottles should be banned'],
+          'Checked 24 Dec 2026: Defra, deposit return scheme announcement, January 2025. The figures are for England, Scotland and Northern Ireland.')
 
     # ------------------------------- 25 marks, A
     T.one(ME, (1850, 'a usual 25: a merit good, two-sided, with an alternative policy; no absolute claim'), 'AQA 2024 P1 Q04 (shape)', 25,
-          'In Scotland a student from Glasgow pays no fees at a Scottish university. In England students borrow the money and pay it back from their wages, if these are high enough. Universities in both countries say that they are short of money.',
+          'Universities in England can charge up to £9,790 a year in 2026 to 2027, which most students borrow and repay from their later earnings. Eligible Scottish students pay no fees at universities in Scotland, but the number of places for them is limited. In November 2026, 102 English universities and colleges expected to make a loss. Some want the taxpayer to pay. Others argue that graduates, who gain most, should pay.',
           'Assess the view that university education should be paid for by the taxpayer and not by the student.',
           ['Private benefit: graduates earn more on average, so there is a case for them to pay',
            'External benefits: higher productivity of others, research, tax revenue, health; MSB above MPB (diagram)',
@@ -182,12 +193,14 @@ def register(B):
            'Price as a signal: fees may lead to better choice of course and more effort, but prices hardly differ between courses',
            'It depends on the size of the external benefits, which differ by subject',
            'Judgement: a shared cost, with repayment according to income, fits a good with both private and external benefits; the balance between them is open to debate',
+           'Examples: Germany abolished tuition fees at public universities by 2014; England raised its fee limit to £9,000 in 2012 and the number of 18-year-olds applying went on rising; Scotland limits funded places, so some Scottish applicants are turned away',
+           'Government failure: a budget set by politicians may ration places, and subsidies may pay for courses with little social benefit',
            'An overall assessment of whether the taxpayer and not the student should pay'],
-          'Fee rules as in 2026: free tuition for eligible Scottish students in Scotland; income-contingent loans in England.')
+          'Checked 24 Dec 2026: Department for Education (fee limit) and Office for Students, December 2026 update.')
 
     # ------------------------------- 25 marks, A*
     T.one(PU, (1930, 'one solution against several resources, with always: 2024 P1 Q10, best policy for one problem, had few Levels 4 and 5 for answers without theoretical rigour'), 'AQA 2024 P1 Q10 (shape)', 25,
-          'In 1968 a biologist described a field on which every farmer may graze as many cows as he likes, and how it ends. His answer was that the field should have an owner. Forty years later a political scientist won the Nobel Prize for Economics. She had visited real fields, and had found many without an owner on which the grass was doing well.',
+          'Scientists advised that the catch of cod in the most threatened part of the North Sea should be zero in 2026, but governments still agreed to allow some fishing. Iceland gives its fishing firms permanent shares of the catch, which they can sell, and most of its fish stocks have recovered. However, Elinor Ostrom won the Nobel Prize for Economics in 2009 for showing that local users can often manage a shared resource without private ownership.',
           'Assess the view that giving private property rights is always the best way to prevent the overuse of common resources.',
           ['Common resource: rival but not excludable; each user counts only his own cost, so use goes beyond the optimum (diagram)',
            'An owner bears the full cost of overuse and so limits it; he can charge for use and has a reason to invest',
@@ -201,10 +214,12 @@ def register(B):
            'Regulation and taxes: useful for large resources such as the atmosphere, but with weak information and enforcement',
            'What decides: size of the resource, number of users, cost of watching, and whether the state can enforce the rule',
            'Judgement: property rights work well for some resources and not at all for others, so "always" fails; the best way depends on these conditions',
+           "Examples: Iceland's tradable fishing quotas protect stocks, but a few large firms now own much of the catch; Swiss mountain villages have managed shared grazing for centuries (Ostrom); nobody can own the atmosphere, so carbon needs an agreement between governments",
+           '"Always" is the weak point: ownership works where boundaries can be drawn and rules enforced, and fails where they cannot',
            'An overall assessment of whether private property rights are always the best way'],
-          'The biologist is Garrett Hardin (1968); the political scientist is Elinor Ostrom, who won the prize in 2009.')
+          "Checked 24 Dec 2026: International Council for the Exploration of the Sea advice for 2026, in the UK, EU and Norway agreement (Scottish Government). Iceland's transferable quotas date from 1990.")
     T.one(CO, (1920, 'turns on the meaning of market failure: 2022 P1 Q11 many could define it but not distinguish its forms, and Nov 2020 P1 Q12 on inequality was often one-sided'), 'AQA 2022 P1 Q12 (shape)', 25,
-          'Some textbooks give an unequal distribution of income as an example of market failure, beside pollution and lighthouses. Others leave it out and say that it is a matter for politics.',
+          'In the year to March 2025 the richest fifth of UK households had an average income of £121,800 before taxes and benefits, compared with £10,500 for the poorest fifth. After taxes and benefits the figures were £90,000 and £27,000. Some economists describe such inequality as a market failure. Others argue that markets can be efficient and still produce it, so it is a question of fairness.',
           'Assess the view that an unequal distribution of income and wealth is a form of market failure.',
           ['Market failure: the market leads to a misallocation of resources, i.e. marginal social benefit is not equal to marginal social cost',
            'In the narrow sense inequality is not a failure: a market can be efficient with any distribution (diagram or argument)',
@@ -217,4 +232,7 @@ def register(B):
            'Policy follows from the answer: if it is a failure, the state corrects it as it would pollution; if it is a question of equity, voters decide how much efficiency to give up',
            'Government failure is possible in both cases',
            'Judgement: inequality as such is a question of equity, but large inequality is linked with failures in the strict sense, so the view is partly right',
-           'An overall assessment of whether unequal distribution is a form of market failure'])
+           'Examples: taxes and benefits cut the gap between the richest and poorest fifths from about 12 times to about 3 times; Sweden and the USA have similar average living standards but very different inequality, so it is partly a choice of policy; children from poorer UK families are less likely to go to university, which wastes talent',
+           'Government failure: heavy redistribution may weaken incentives, and benefits that are withdrawn quickly create a poverty trap',
+           'An overall assessment of whether unequal distribution is a form of market failure'],
+          'Checked 24 Dec 2026: ONS, Effects of taxes and benefits on UK household income.')
