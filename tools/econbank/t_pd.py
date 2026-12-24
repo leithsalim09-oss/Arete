@@ -216,7 +216,7 @@ def register(B):
 
     # =============================== EXTRACT A PAIRS ===============================
     sv, sp = [F(x) for x in (471, 431, 454)], [F(x, 100) for x in (442, 437, 489)]; Y3 = [2023, 2024, 2025]
-    f = chart('Average farm gate price of UK strawberries, 2023 to 2025 (£ per kilogram)', Y3, [('Price', sp)], '£ per kg', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, source='Source: Defra')
+    f = chart('Average farm gate price of UK strawberries, 2023 to 2025 (£ per kilogram)', Y3, [('Price', sp)], '£ per kg', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, 1)], source='Source: Defra')
     T.pair(EQ, (1720, 'a quantity worked back from value and price in two years, then a % change (2024 P1 Q5 level, almost 60% full, with an extra step); 02 one claim'), 'AQA 2019 P1 Q01–Q02 (shape)', 'The market for strawberries',
            [table('Table 1: UK strawberry crop, 2023 to 2025', ['Year'] + Y3, [['Value (£m)'] + sv], source='Source: Defra. In 2025 the area planted hardly changed, but the average yield per hectare fell by 3.5%')], f,
            'Using the data in Extract A (Table 1 and Figure 1), calculate the percentage change in the quantity of strawberries sold between 2023 and 2025. Give your answer to one decimal place.',
@@ -233,7 +233,7 @@ def register(B):
     yrs2 = [2020, 2021, 2022, 2023, 2024, 2025]
     io, us = [F(x, 10) for x in (1206, 1094, 1002)], [F(x, 10) for x in (1000, 1029, 1056)]
     real = io[2] / us[2] * 100
-    f = chart('Floor space of new buildings started in China, 2023 to 2025 (million square metres)', Y3, [('New buildings started', [954, 739, 588])], 'Million square metres', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, source='Source: National Bureau of Statistics of China')
+    f = chart('Floor space of new buildings started in China, 2023 to 2025 (million square metres)', Y3, [('New buildings started', [954, 739, 588])], 'Million square metres', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 1)], source='Source: National Bureau of Statistics of China')
     T.pair(DEM, (1900, '2024 P1 Q1 twin: a real-terms % change, under 10% full marks, the most failed calculation in any report'), 'AQA 2024 P1 Q01–Q02', 'The price of iron ore',
            [table('Table 1: World price of iron ore (US$ per tonne) and US consumer price index (2023 = 100)', ['Year'] + Y3, [['Iron ore', '120.6', '109.4', '100.2'], ['Price index', '100.0', '102.9', '105.6']], source='Source: World Bank; US Bureau of Labor Statistics. Iron ore is used to make steel, much of which goes into buildings')], f,
            'Using the data in Extract A (Table 1), calculate the percentage change in the price of iron ore, in real terms, between 2023 and 2025. Give your answer to one decimal place.',
@@ -247,7 +247,7 @@ def register(B):
             'The link: fewer new buildings need less steel, so demand for iron ore shifts left and its price falls',
             'Good answers note that the price fell by less than building did, so other uses of steel, other countries and the supply of ore also matter'],
            'Real data, checked 24 Dec 2026: World Bank Pink Sheet, January 2026 (iron ore); BLS annual average CPI-U changes of 2.9% in 2024 and 2.6% in 2025, chained; National Bureau of Statistics of China, yearly real estate releases for 2023, 2024 and 2025.')
-    f = chart('Average weekly rent in England, 2023/24 (£)', ['Social rent', 'Affordable rent', 'Private rent'], [('Rent', [103, 141, 297])], '£ a week', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, source='Source: Ministry of Housing; ONS (private rent, March 2024)')
+    f = chart('Average weekly rent in England, 2023/24 (£)', ['Social rent', 'Affordable rent', 'Private rent'], [('Rent', [103, 141, 297])], '£ a week', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 1)], source='Source: Ministry of Housing; ONS (private rent, March 2024)')
     T.pair(EQ, (1660, '01 one ratio (2022 P1 Q1 shape, under half full marks); 02 needs excess demand explained'), 'AQA 2022 P1 Q01–Q02 (shape)', 'Waiting for a council home',
            [table('Table 1: Social housing in England, 2023/24 (thousands)', ['Thousands', 'Waiting list', 'Homes let', 'Homes added', 'Homes lost'], [['Number', '1 331', '260', '19.9', '20.6']], source='Source: Ministry of Housing; Shelter. Waiting list: households in 2024. Homes let: new lettings in the year')], f,
            'Using the data in Extract A (Table 1), calculate the number of households on the waiting list for each social home let in the year. Give your answer to one decimal place.',
