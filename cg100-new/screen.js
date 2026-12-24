@@ -443,7 +443,7 @@
         cs.map((c) => {
           const v = this.get(r, c),
             on = r === this.r && c === this.c;
-          return `<td class="${on ? 'sel' : ''}" data-cell="${r},${c}" style="width:${w}px">${v === null || v === undefined ? '' : `<span class="mono sm">${typeof v === 'string' ? esc(v) : short(v, Math.floor(w / 11))}</span>`}</td>`;
+          return `<td class="${on ? 'sel' : ''}" data-cell="${r},${c}" style="width:${w}px">${v === null || v === undefined ? '' : `<span class="mono sm">${typeof v === 'string' ? esc(v) : short(v, Math.floor((w - 7) / 11.5))}</span>`}</td>`;
         });
       return `<table class="grid ${this.cls || ''}" style="width:${w * cs.length + this.sideW}px">${this.head ? `<tr class="hd"><th style="width:${this.sideW}px">${this.corner || ''}</th>${cs.map((c) => `<th>${this.head(c)}</th>`).join('')}</tr>` : ''}${this.sub ? `<tr class="hd"><th>SUB</th>${cs.map((c) => `<th>${esc(this.sub(c))}</th>`).join('')}</tr>` : ''}${rs.map((r) => `<tr><th style="width:${this.sideW}px">${this.side(r)}</th>${cells(r).join('')}</tr>`).join('')}</table>${foot ? `<div class="foot">${this.e ? `<span class="mono">${this.e.html()}</span>` : at === null || at === undefined || typeof at === 'string' ? '' : value(at, this.mode)}</div>` : ''}`;
     }
@@ -564,48 +564,68 @@
       const xs = this.marks(w.xmin, w.xmax, w.xs),
         ys = this.marks(w.ymin, w.ymax, w.ys);
       if (this.grid === 'Line') {
-        xs.forEach((x) => this.line(this.X(x), 0, this.X(x), H, '#7fe3ea', 1.2));
-        if (!this.noY) ys.forEach((y) => this.line(0, this.Y(y), 384, this.Y(y), '#7fe3ea', 1.2));
+        const dot = (v) => Math.round(v - 0.5) + 0.5; // lines fall on whole screen dots, as on the real LCD
+        xs.forEach((x) => this.line(dot(this.X(x)), 0, dot(this.X(x)), H, '#86eef2', 1));
+        if (this.noY !== true) ys.forEach((y) => this.line(0, dot(this.Y(y)), 384, dot(this.Y(y)), '#86eef2', 1));
       } else if (this.grid === 'On') xs.forEach((x) => ys.forEach((y) => ((g.fillStyle = '#19a7b5'), g.fillRect(this.X(x) - 0.7, this.Y(y) - 0.7, 1.4, 1.4))));
       if (this.axes === 'Off') return;
       const x0 = this.X(0),
         y0 = this.Y(0);
-      if (y0 >= 0 && y0 <= H) this.line(0, y0, 384, y0, '#222', 1);
-      if (x0 >= 0 && x0 <= 384) this.line(x0, 0, x0, H, '#222', 1);
+      const [ax, ay] = [Math.round(x0 - 0.5) + 0.5, Math.round(y0 - 0.5) + 0.5],
+        [hasX, hasY] = [y0 >= 0 && y0 <= H, x0 >= 0 && x0 <= 384],
+        ink = '#5b5f66';
+      if (hasX) this.line(0, ay, 384, ay, ink, 1);
+      if (hasY) this.line(ax, 0, ax, H, ink, 1);
       if (this.axes !== 'Scale') return;
-      g.fillStyle = '#222';
-      g.font = '10px CGtext, sans-serif';
-      const lab = (v) => String(Number(v.toPrecision(5))).replace('-', '−');
-      const ly = Math.min(H - 3, Math.max(10, y0 + 10));
+      const lab = (v) => String(Number(v.toPrecision(5)));
+      g.fillStyle = ink;
+      g.font = '9.5px LCDtext, CGtext, sans-serif';
+      const ly = Math.min(H - 2, Math.max(9, y0 + 10));
       g.textAlign = 'center';
       let end = -99;
       for (const x of xs) {
         const p = this.X(x),
           t = lab(x),
           half = g.measureText(t).width / 2;
-        if (y0 >= 0 && y0 <= H) this.line(p, y0 - 2, p, y0 + 2, '#222', 1);
-        if (!x || p - half < end + 3 || p + half > 374) continue;
-        g.fillStyle = '#222';
+        if (hasX) this.line(p, ay - 2, p, ay + 2.5, ink, 1);
+        if (!x || p - half < end + 4 || p - half < 0 || p + half > 384) continue;
         g.fillText(t, p, ly);
         end = p + half;
       }
-      if (this.noY) return;
-      g.textAlign = 'right';
-      let last = 1e9;
-      const lx = Math.min(380, Math.max(16, x0 - 4));
-      for (const y of ys) {
-        const p = this.Y(y);
-        if (x0 >= 0 && x0 <= 384) this.line(x0 - 2, p, x0 + 2, p, '#222', 1);
-        if (!y || last - p < 11 || p < 12 || p > H - 4) continue;
-        g.fillText(lab(y), lx, p + 3.5);
-        last = p;
+      if (!this.noY) {
+        g.textAlign = 'right';
+        let last = 1e9;
+        const lx = Math.min(382, Math.max(20, x0 - 3));
+        for (const y of ys) {
+          const p = this.Y(y);
+          if (hasY) this.line(ax - 2.5, p, ax + 2, p, ink, 1);
+          if (!y || last - p < 11 || p < 5 || p > H - 4) continue;
+          g.fillText(lab(y), lx, p + 3.5);
+          last = p;
+        }
       }
-      if (x0 > 8 && x0 < 384 && y0 > 0 && y0 < H - 4) g.fillText('0', x0 - 3, y0 + 10);
-      g.font = 'italic bold 13px Georgia, serif';
-      if (y0 > 14 && y0 < H) ((g.textAlign = 'right'), g.fillText('x', 382, y0 - 4));
-      if (x0 > 0 && x0 < 372) ((g.textAlign = 'left'), g.fillText('y', x0 + 4, 11));
+      g.fillStyle = '#33363d';
+      g.font = '17px LCDtext, CGtext, sans-serif';
+      if (hasX && hasY && x0 > 12 && y0 < H - 6) ((g.textAlign = 'right'), g.fillText('O', x0 - 2, Math.min(H - 1, y0 + 15)));
+      g.font = 'bold 14.5px LCDtext, CGtext, sans-serif';
+      if (y0 > 14 && y0 < H) ((g.textAlign = 'right'), g.fillText('x', 383, y0 - 4));
+      if (x0 > 0 && x0 < 372 && !this.noY) ((g.textAlign = 'left'), g.fillText('y', x0 + 5, 11));
     }
-    path(points, color, width = 2, dash = []) {
+    // the real LCD shades an area with a chequerboard of single dots
+    dither(color) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 2;
+      const q = c.getContext('2d');
+      q.fillStyle = color;
+      q.globalAlpha = 0.3;
+      q.fillRect(0, 0, 2, 2);
+      q.globalAlpha = 0.5;
+      q.fillRect(0, 0, 1, 1);
+      q.fillRect(1, 1, 1, 1);
+      const p = this.g.createPattern(c, 'repeat');
+      return p;
+    }
+    path(points, color, width = 3, dash = []) {
       const g = this.g;
       g.save();
       g.strokeStyle = color;
@@ -674,8 +694,8 @@
       const g = this.g,
         n = 200;
       g.save();
-      g.globalAlpha = 0.4;
-      g.fillStyle = color;
+      g.imageSmoothingEnabled = false;
+      g.fillStyle = this.dither(color);
       g.beginPath();
       for (let i = 0; i <= n; i++) g.lineTo(this.X(a + ((b - a) * i) / n), this.Y(f(a + ((b - a) * i) / n)));
       for (let i = n; i >= 0; i--) g.lineTo(this.X(a + ((b - a) * i) / n), this.Y(g2(a + ((b - a) * i) / n)));
@@ -704,7 +724,7 @@
     }
     text(s, x, y, c = '#111', align = 'left') {
       const g = this.g;
-      g.font = 'bold 13px CGtext, sans-serif';
+      g.font = '14px LCDtext, CGtext, sans-serif';
       g.textAlign = align;
       const w = g.measureText(s).width;
       g.fillStyle = '#fbfcfae8';

@@ -169,10 +169,9 @@
         for (let k = Math.max(d.lo, Math.ceil(gr.w.xmin)); k <= gr.w.xmax && !(d.max && k > d.max(q)); k++) {
           const y = d.pd(k, q),
             on = k >= a && k <= b;
-          g.fillStyle = on ? col : '#fff';
-          g.globalAlpha = on ? 0.55 : 1;
+          g.imageSmoothingEnabled = false;
+          g.fillStyle = on ? gr.dither(col) : '#fff';
           g.fillRect(gr.X(k) - wide / 2, gr.Y(y), wide, base - gr.Y(y));
-          g.globalAlpha = 1;
           g.strokeStyle = col;
           g.lineWidth = 1;
           if (wide > 2) g.strokeRect(gr.X(k) - wide / 2, gr.Y(y), wide, base - gr.Y(y));
@@ -182,14 +181,13 @@
           A = Math.max(a, gr.w.xmin, d.lo ?? -Infinity),
           B = Math.min(b, gr.w.xmax);
         if (B > A) gr.shade((t) => (Number.isFinite(f(t)) ? f(t) : f(A + (B - A) * 1e-4)), () => 0, A, B, col);
-        gr.path(gr.curve(f), col, 2.4);
+        gr.path(gr.curve(f), col, 3);
         if (this.z && d.name === 'Normal')
           [lo, hi, x].forEach((v, i) => {
             if ((this.tail === 1) === i < 2 && v.f > gr.w.xmin && v.f < gr.w.xmax) gr.text(`z=${dec(Number(((v.f - q.m) / q.s).toPrecision(6)))}`, gr.X(v.f), gr.H - 26 - (i === 1 ? 15 : 0), '#111', 'center');
           });
       }
       gr.line(0, base, 384, base, '#222', 1);
-      if (d.disc && gr.w.xmin < 0) gr.text('0', gr.X(0), base + 14, '#222', 'center');
     },
     runList() {
       const get = (n) => C.VARS[n] || (() => {
@@ -518,7 +516,7 @@
       };
       const [xmin, xmax, xsz] = pad(xs);
       Object.assign(gr.w, { xmin, xmax, xs: xsz });
-      gr.noY = !act.some(two) && !act.some((g) => ['Histogram', 'Broken Line', 'Normal Density Curve', 'Normal Prob Plot'].includes(g.type));
+      gr.noY = !act.some(two) && !act.some((g) => ['Histogram', 'Broken Line', 'Normal Density Curve', 'Normal Prob Plot'].includes(g.type)) && 'grid';
       if (act.every(two)) {
         const [a, b, s] = pad(act.flatMap((g) => nums(g.y)));
         Object.assign(gr.w, { ymin: a, ymax: b, ys: niceStep(b - a, 6) });
@@ -575,10 +573,9 @@
         gr.line(gr.X(a), y, gr.X(r.q1), y, '#111', 1.3);
         gr.line(gr.X(r.q3), y, gr.X(b), y, '#111', 1.3);
         for (const e of [a, b]) gr.line(gr.X(e), y - 9, gr.X(e), y + 9, '#111', 1.3);
-        c.globalAlpha = 0.45;
-        c.fillStyle = col;
+        c.imageSmoothingEnabled = false;
+        c.fillStyle = gr.dither(col);
         c.fillRect(gr.X(r.q1), y - 15, gr.X(r.q3) - gr.X(r.q1), 30);
-        c.globalAlpha = 1;
         c.strokeStyle = '#222';
         c.lineWidth = 1.3;
         c.strokeRect(gr.X(r.q1), y - 15, gr.X(r.q3) - gr.X(r.q1), 30);
@@ -600,11 +597,10 @@
         }
         for (const [k, n] of m) {
           const [x, y] = [gr.X(start + k * w), gr.Y(n)];
-          c.globalAlpha = 0.45;
-          c.fillStyle = col;
+          c.imageSmoothingEnabled = false;
+          c.fillStyle = gr.dither(col);
           c.fillRect(x, y, gr.X(start + (k + 1) * w) - x, gr.Y(0) - y);
-          c.globalAlpha = 1;
-          c.strokeStyle = '#222';
+            c.strokeStyle = '#222';
           c.lineWidth = 1;
           c.strokeRect(x, y, gr.X(start + (k + 1) * w) - x, gr.Y(0) - y);
         }
@@ -636,11 +632,10 @@
           c.moveTo(110, gr.H / 2);
           c.arc(110, gr.H / 2, 70, a, b);
           c.closePath();
-          c.globalAlpha = 0.6;
-          c.fillStyle = cols[i % 6];
+          c.imageSmoothingEnabled = false;
+          c.fillStyle = gr.dither(cols[i % 6]);
           c.fill();
-          c.globalAlpha = 1;
-          c.strokeStyle = '#222';
+            c.strokeStyle = '#222';
           c.lineWidth = 1;
           c.stroke();
           if (i < 9) gr.text(`${i + 1}: ${dec(Number(((100 * x) / sum).toPrecision(4)))}%`, 225, 22 + i * 17, cols[i % 6]);
@@ -650,11 +645,10 @@
         const hi = Math.max(0, ...xs), lo = Math.min(0, ...xs), k = (gr.H - 34) / (hi - lo || 1), w = 350 / xs.length;
         xs.forEach((x, i) => {
           const y0 = 14 + hi * k;
-          c.globalAlpha = 0.55;
-          c.fillStyle = PEN[g.color];
+          c.imageSmoothingEnabled = false;
+          c.fillStyle = gr.dither(PEN[g.color]);
           c.fillRect(22 + i * w + w * 0.12, y0 - Math.max(0, x) * k, w * 0.76, Math.abs(x) * k);
-          c.globalAlpha = 1;
-          if (xs.length < 16) gr.text(String(i + 1), 22 + (i + 0.5) * w, gr.H - 4, '#222', 'center');
+            if (xs.length < 16) gr.text(String(i + 1), 22 + (i + 0.5) * w, gr.H - 4, '#222', 'center');
           if (xs.length < 9) gr.text(dec(x), 22 + (i + 0.5) * w, y0 - Math.max(0, x) * k - 2, '#222', 'center');
         });
         gr.line(16, 14 + hi * k, 378, 14 + hi * k, '#222', 1);

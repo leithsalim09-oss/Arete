@@ -185,9 +185,9 @@
     }
     trace1(c) {
       const gr = this.gr;
-      if (c.points) return gr.path(c.points(gr), c.color, c.w || 2);
-      if (c.vertical !== undefined) return gr.line(gr.X(c.vertical), 0, gr.X(c.vertical), gr.H, c.color, 2);
-      gr.path(gr.curve(c.f, c.lo, c.hi), c.color, c.w || 2, c.dash);
+      if (c.points) return gr.path(c.points(gr), c.color, c.w || 3);
+      if (c.vertical !== undefined) return gr.line(gr.X(c.vertical), 0, gr.X(c.vertical), gr.H, c.color, 3);
+      gr.path(gr.curve(c.f, c.lo, c.hi), c.color, c.w || 3, c.dash);
     }
     stroke(s) {
       const gr = this.gr,
@@ -480,7 +480,7 @@
   const battery = '<svg class="bat" viewBox="0 0 12 18"><path d="M4 1h4v2h3v14H1V3h3z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M3 5h6v10H3z" fill="#fff"/></svg>';
   function status(a) {
     if (!ui.app) return `${battery}<strong>HOME</strong>`;
-    if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span>`;
+    if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span><svg class="up" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.500" fill="#f6f7f4"/><path d="M4 8l4-4 4 4M4 12l4-4 4 4" fill="none" stroke="#000" stroke-width="1.700"/></svg>`;
     const key = ui.shift ? '<span class="sh">S</span>' : ui.alpha || ui.lock ? `<span class="al">A${ui.lock ? '🔒︎' : ''}</span>` : '';
     return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}`;
   }
@@ -492,7 +492,7 @@
     const lead = ring || i > 0,
       next = ring ? (i + 1) % t.length : i + 1;
     const name = (n) => (typeof t[n] === 'function' ? t[n]() : t[n]);
-    return `<div class="tabs ${ring ? 'ring' : 'way'}"><i data-key="Prev">${lead ? '<svg viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4"/></svg>' : ''}</i><div class="t on ${lead && !ring ? 'cut' : ''}">${name(i)}</div>${t[next] !== undefined ? `<div class="t" data-key="Next">${name(next)}</div><i data-key="Next"><svg viewBox="0 0 16 16"><path d="M14 3v10M2 8h9M7 4l4 4-4 4"/></svg></i>` : '<div class="t"></div><i></i>'}</div>`;
+    return `<div class="tabs ${ring ? 'ring' : 'way'}"><i data-key="Prev">${lead ? '<svg viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4"/></svg>' : ''}</i><div class="t on ${lead && !ring ? 'cut' : ''}">${name(i)}</div>${t[next] !== undefined ? `<div class="t ${!ring && t[next + 1] === undefined ? 'end' : ''}" data-key="Next">${name(next)}${!ring && t[next + 1] !== undefined ? '<svg class="more" viewBox="0 0 8 24"><path d="M1 0l5 12-5 12"/></svg>' : ''}</div><i data-key="Next"><svg viewBox="0 0 16 16"><path d="M14 3v10M2 8h9M7 4l4 4-4 4"/></svg></i>` : '<div class="t"></div><i></i>'}</div>`;
   }
   const lcd = $('lcd');
   function render() {
@@ -555,6 +555,7 @@
     if (settings && !ui.stack.length) press('SETTINGS');
   }
   function press(k, raw = false) {
+    ui.onkey?.(k);
     if (!ui.on) {
       if (k === 'ON') ui.on = true;
       return render();

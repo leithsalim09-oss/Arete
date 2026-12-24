@@ -146,8 +146,9 @@
         }
       }
       g.save();
-      g.globalAlpha = 0.32;
-      for (const [i, j, c] of cells) ((g.fillStyle = c), g.fillRect(i * 2, j * 2, 2, 2));
+      g.imageSmoothingEnabled = false;
+      const tint = {};
+      for (const [i, j, c] of cells) ((g.fillStyle = tint[c] = tint[c] || gr.dither(c)), g.fillRect(i * 2, j * 2, 2, 2));
       g.restore();
     },
     view() {
