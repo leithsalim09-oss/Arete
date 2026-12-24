@@ -60,27 +60,31 @@ A1* a/(1 - x) + (dx)/((1 - x)^2), cso''')],
 
 
 def c():
-    ways = [(a, k) for k in range(2, 106) for a in range(1, 106) if k * (2 * a + k - 1) == 210]
-    assert sorted(ways) == sorted([(52, 2), (34, 3), (19, 5), (15, 6), (12, 7), (6, 10), (1, 14)])
-    for N in (2, 4, 8, 16, 64, 256): assert not [1 for k in range(2, N) for a in range(1, N) if k * (2 * a + k - 1) == 2 * N]
-S(['1.4.3', '1.1.0', '1.2.3'], 'Runs of consecutive integers', '''The sum of k consecutive positive integers, the first of which is a, is N. Here k >= 2''', [
- ('Show that k(2a + k - 1) = 2N', '''
-M1 N = (k/2)(2a + (k - 1) x 1)
-A1* multiplying by 2 gives k(2a + k - 1) = 2N'''),
- ('Prove that one of k and 2a + k - 1 is odd and the other is even, and that 2a + k - 1 > k', '''
-M1 their difference is 2a - 1
-A1 2a - 1 is odd, so one of them is odd and one is even
-A1 a >= 1, so 2a - 1 >= 1 > 0 and 2a + k - 1 is the larger'''),
- ('Hence find all the ways of writing 105 as the sum of two or more consecutive positive integers.', '''
-M1 k(2a + k - 1) = 210, with k the smaller factor and k >= 2
-A1 k = 2, 3, 5, 6, 7, 10, 14, with 2a + k - 1 = 105, 70, 42, 35, 30, 21, 15
-M1 a = (210/k - k + 1)/2 for each
-A1 starting at a = 52 (2 terms), 34 (3 terms), 19 (5 terms), 15 (6 terms), 12 (7 terms), 6 (10 terms) and 1 (14 terms): seven ways'''),
- ('Prove that no power of 2 can be written as the sum of two or more consecutive positive integers.', '''
-M1 if N = 2^m then k(2a + k - 1) = 2^(m+1)
-A1 one of the two factors is odd, and the only odd factor of 2^(m+1) is 1
-A1 but k >= 2 and 2a + k - 1 > k, so neither factor is 1, which is a contradiction. So no power of 2 can be written this way''')],
- 'The sum formula is used on whole numbers, so factors and odd or even decide everything.', c)
+    u = [72 - 6 * (r - 1) for r in range(1, 41)]; T = [sum(u[:n]) for n in range(41)]
+    assert T[9] == T[16] and T[25] == 0 and max(T) == 468 and [n for n in range(41) if T[n] == 468] == [12, 13]
+    assert sum(map(abs, u)) == 2736
+    for M, N, a in ((3, 8, 5), (4, 11, 7)):
+        d = mp.mpf(-2 * a) / (M + N - 1); s = lambda n: mp.mpf(n) / 2 * (2 * a + (n - 1) * d); eq(s(M), s(N)); assert abs(s(M + N)) < 1e-20
+S(['1.4.3', '1.4.2', '1.2.4', '1.2.5'], 'Two sums that are equal', SHOW + '''An arithmetic sequence has first term a and common difference d, where a > 0 and d < 0
+The sum of the first n terms is S_n
+For two different positive integers p and q, S_p = S_q''', [
+ ('Show that 2a + (p + q - 1)d = 0', '''
+M1 (p/2)(2a + (p - 1)d) = (q/2)(2a + (q - 1)d)
+M1 2a(p - q) + d(p^2 - q^2 - (p - q)) = 0, so (p - q)(2a + (p + q - 1)d) = 0
+A1* p != q, so dividing by p - q gives 2a + (p + q - 1)d = 0, cso'''),
+ ('Deduce the value of the sum of the first p + q terms.', '''
+M1 S_(p+q) = ((p + q)/2)(2a + (p + q - 1)d)
+A1 the bracket is 0 by part (a), so the sum is 0'''),
+ ('''Given that S_9 = S_16 and that the first term is 72, find the common difference, and the greatest possible value of S_n''', '''
+M1 144 + 24d = 0
+A1 d = -6
+M1 the sum grows while the terms are positive: 72 - 6(n - 1) >= 0, so n <= 13
+A1 S_13 = (13/2)(144 - 72) = 468 (the 13th term is 0, so S_12 = 468 as well)'''),
+ ('The rth term of this sequence is u_r. Find sum_(r=1)^40 |u_r|', '''
+M1 S_40 = 20(144 - 39 x 6) = -1800
+M1 the terms after the 13th are negative with total -1800 - 468 = -2268, so their sizes total 2268
+A1 468 + 2268 = 2736''')],
+ 'No term is given at first, only that two sums are equal, and the modulus at the end splits the series at the greatest sum.', c)
 
 
 def c():

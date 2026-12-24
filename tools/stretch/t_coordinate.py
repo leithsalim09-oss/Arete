@@ -62,29 +62,32 @@ A1 each tangent at Q is perpendicular to the radius there, and the radii OQ and 
 
 
 def c():
-    d = lambda a, b: mp.hypot(a[0] - b[0], a[1] - b[1]); A, B = (1, 5), (7, 3)
-    eq(min(d(A, (m(i) / 1000, 0)) + d((m(i) / 1000, 0), B) for i in range(0, 8000)), 10, 1e-7)
-    best = min((d(A, (0, m(i) / 40)) + d((0, m(i) / 40), (m(j) / 40, 0)) + d((m(j) / 40, 0), B), i / 40, j / 40) for i in range(120, 200, 2) for j in range(120, 200, 2))
-    eq(best[0], 8 * sqrt(2)); assert best[1:] == (4, 4)
-S(['1.3.0', '1.7.2', '1.2.10'], 'Two cushions', SHOW + '''A snooker table has two of its edges along the positive x-axis and the positive y-axis. The units are feet.
-A small ball at A(1, 5) is to be hit so that it ends at B(7, 3).
-Whenever the ball meets an edge, it leaves at the same angle to the edge as it arrived.''', [
- ('The ball travels from A to a point P on the x-axis and then to B. Find the coordinates of P and the total distance travelled.', '''
-M1 reflects B in the x-axis to B'(7, -3). Equal angles at the edge mean that A, P and B' lie on a straight line
-M1 AB' has gradient -8/6, so y - 5 = -(4/3)(x - 1)
-A1 y = 0 gives P(19/4, 0)
-A1 distance AB' = sqrt(6^2 + 8^2) = 10 feet'''),
- ('Show that, of all the paths from A to B that travel by way of a point on the x-axis, the path in part (a) is the shortest.', '''
-M1 for any point X on the x-axis, XB = XB', so AX + XB = AX + XB'
-A1 this is at least the straight line distance AB' = 10, with equality only when X is on AB', that is when X is P'''),
- ('The ball is hit from A so that it meets the y-axis at Q, then the x-axis at R, and then travels to B. Find the coordinates of Q and R, and the exact total distance travelled.', '''
-M1 reflects A in the y-axis to A'(-1, 5) and B in the x-axis to B'(7, -3), so A', Q, R and B' lie on a straight line
-A1 gradient -1: y = 4 - x
-A1 Q(0, 4) and R(4, 0)
-A1 distance A'B' = sqrt(8^2 + 8^2) = 8 sqrt(2) feet'''),
- ('Give one reason why a real ball may not follow this model.', '''
-B1 a valid reason, for example the ball is not a point so its centre never reaches the edge, or spin and friction change the angle at which it leaves''')],
- 'Straight-line geometry only, but nothing works until both ends of the path have been reflected.', c)
+    A = lambda k: (4 + 3 / k) * (3 + 4 * k) / 2
+    k = mp.findroot(lambda k: mp.diff(A, k), .7); eq(k, .75, 1e-9); eq(A(k), 24)
+    eq(A(m(3) / 8), 27); eq(A(m(3) / 2), 27); eq(A(m('1.3')), (4 * m('1.3') + 3) ** 2 / m('2.6'))
+    for x, y in ((0, 36 / m(8)), (12, 0), (4, 3)): eq(3 * x + 8 * y, 36)
+    for x, y in ((0, 9), (6, 0), (4, 3)): eq(3 * x + 2 * y, 18)
+    for x, y in ((0, 0), (8, 0), (0, 6)): eq((x - 4) ** 2 + (y - 3) ** 2, 25)
+S(['1.3.0', '1.7.2', '1.3.1', '1.2.2'], 'A line through a fixed point', SHOW + '''The straight line l passes through the point P(4, 3) and has gradient -m, where m > 0
+l meets the positive x-axis at A and the positive y-axis at B, and O is the origin.''', [
+ ('Show that the area of triangle OAB is ((4m + 3)^2)/(2m)', '''
+M1 y - 3 = -m(x - 4), with y = 0 and with x = 0
+A1 OA = (4m + 3)/m and OB = 4m + 3
+A1* area = (1/2) x ((4m + 3)/m) x (4m + 3) = ((4m + 3)^2)/(2m), cso'''),
+ ('Use calculus to find the least possible area of triangle OAB, justifying that it is a minimum.', '''
+M1 area = 8m + 12 + (9/2)m^(-1), so the derivative is 8 - (9/2)m^(-2)
+A1 m^2 = 9/16, so m = 3/4 as m > 0
+A1 least area 6 + 12 + 6 = 24
+B1 the second derivative 9m^(-3) is positive when m = 3/4, so it is a minimum'''),
+ ('Given instead that the area of triangle OAB is 27, find the two possible equations of l, giving each in the form ax + by = c, where a, b and c are integers.', '''
+M1 (4m + 3)^2 = 54m, so 16m^2 - 30m + 9 = 0
+A1 (8m - 3)(2m - 3) = 0, so m = 3/8 or m = 3/2
+A1 3x + 8y = 36 and 3x + 2y = 18'''),
+ ('Show that, when the area of triangle OAB is least, the circle that passes through O, A and B has its centre at P, and find an equation for this circle.', '''
+M1 m = 3/4 gives A(8, 0) and B(0, 6). Angle AOB is a right angle, so AB is a diameter of the circle
+A1* the midpoint of AB is (4, 3), which is P, so P is the centre, cso
+A1 (x - 4)^2 + (y - 3)^2 = 25''')],
+ 'The gradient is the variable, so one line becomes an optimisation, a hidden quadratic and then a circle theorem.', c)
 
 
 def c():
@@ -107,7 +110,7 @@ A1 = (2 cos^2 (theta/2))/(2 sin(theta/2) cos(theta/2)) = cot(theta/2), the gradi
  ('Show that the area between C and the x-axis is exactly three times the area of the wheel.', '''
 M1 int y (dx/dtheta) dtheta = int_0^(2pi) (1 - cos theta)^2 dtheta
 M1 = int_0^(2pi) (3/2 - 2 cos theta + (1/2) cos 2theta) dtheta
-A1 [3theta/2 - 2 sin theta + (1/4) sin 2theta] from 0 to 2pi = 3pi, which is 3 x pi(1^2)'''),
+A1* [3theta/2 - 2 sin theta + (1/4) sin 2theta] from 0 to 2pi = 3pi, which is 3 x pi(1^2), so the area is three times the area of the wheel, cso'''),
  ('Find the exact area of the finite region enclosed by C and the line y = 3/2', '''
 M1 1 - cos theta = 3/2 gives theta = 2pi/3 and theta = 4pi/3
 M1 int (y - 3/2)(dx/dtheta) dtheta = int (-1/2 - cos theta)(1 - cos theta) dtheta

@@ -64,36 +64,36 @@ A1 k < -3 or k = 6''')],
 
 
 def c():
-    import itertools
-    def n(k):
-        d = 25 - 4 * (k - 2)
-        if d < 0: return 0
-        ws = {(5 + sqrt(d)) / 2, (5 - sqrt(d)) / 2}
-        return sum(2 if abs(w) > 2 else 1 if abs(w) == 2 else 0 for w in ws)
-    for k, a in ((-13, 4), (-12, 3), (-11, 2), (0, 2), (7.9, 2), (8, 3), (8.1, 4), (8.24, 4), (8.25, 2), (8.3, 0)): assert n(m(k)) == a, (k, n(m(k)))
-    p = lambda x, k: x ** 4 - 5 * x ** 3 + k * x * x - 5 * x + 1
-    assert len(roots(lambda x: p(x, m('8.1')), .05, 12, 20000)) == 4 and len(roots(lambda x: p(x, m(-13)), -12, 12, 20000)) == 4
-    eq(p((3 + sqrt(5)) / 2, 8), 0); eq(p(1, 8), 0)
-S(['1.2.5', '1.2.2', '1.2.4'], 'A quartic that reads the same backwards', SHOW + '''f(x) = x^4 - 5x^3 + kx^2 - 5x + 1, where k is a constant''', [
- ('Given that w = x + 1/x, show that, for x != 0, f(x) = x^2 (w^2 - 5w + k - 2)', '''
-M1 f(x) = x^2 (x^2 + 1/x^2 - 5(x + 1/x) + k)
-A1* w^2 = x^2 + 2 + 1/x^2, so f(x) = x^2 (w^2 - 5w + k - 2), cso'''),
- ('Hence solve f(x) = 0 when k = 8, giving your answers in exact form.', '''
-M1 w^2 - 5w + 6 = 0, so w = 2 or w = 3
-M1 x^2 - 2x + 1 = 0 and x^2 - 3x + 1 = 0
-A1 x = 1 (repeated)
-A1 x = (3 + sqrt(5))/2 and x = (3 - sqrt(5))/2'''),
- ('Show that, for a real number w, the equation x + 1/x = w has two distinct real roots if and only if |w| > 2', '''
-M1 x^2 - wx + 1 = 0 has discriminant w^2 - 4
-A1 two distinct real roots exactly when w^2 > 4, so |w| > 2 (and x = 0 is never a root)'''),
- ('Find the set of values of k for which f(x) = 0 has four distinct real roots.', '''
-M1 both roots w_1 and w_2 of w^2 - 5w + k - 2 = 0 must be real, different and satisfy |w| > 2. The graph of the quadratic is symmetrical about w = 5/2, so they are not both less than -2
-M1 both more than 2: 25 - 4(k - 2) > 0 and the quadratic is positive at w = 2, where it is k - 8
-A1 8 < k < 33/4
-M1 one more than 2 and one less than -2: the quadratic is negative at w = -2, where it is k + 12 (it is then negative at w = 2 as well)
-A1 k < -12
-A1 k < -12 or 8 < k < 33/4''')],
- 'The last part needs the position of both roots of a quadratic in w, not just that they are real.', c)
+    import numpy as np
+    def n(k, sq=False):
+        p = [1, k - 2, 9 - 2 * k, -18]
+        if sq: p = [1, 0, k - 2, 0, 9 - 2 * k, 0, -18]
+        r = [z.real for z in np.roots(p) if abs(z.imag) < 1e-6]
+        return len({round(float(v), 3) for v in r})
+    for k in (-9, -6.6, -6.4, -6.1, 6.1, 9): assert n(k) == 3, k
+    for k in (-6.5, -5, 0, 5.5): assert n(k) < 3, k
+    for k in (-9, -6.6, -6.4, -6.1): assert n(k, True) == 6, k
+    for k in (-6.5, -5, 0, 7, 20): assert n(k, True) < 6, k
+    for t in (0, 2, ln(2) / ln(3)): x = mp.power(3, t); eq(x ** 3 - 12 * x * x + 29 * x - 18 + 1, 1)
+S(['1.2.5', '1.2.2', '1.2.4', '1.6.4'], 'A factor for every k', SHOW + '''f(x) = x^3 + (k - 2)x^2 + (9 - 2k)x - 18, where k is a constant''', [
+ ('Show that (x - 2) is a factor of f(x) for every value of k.', '''
+M1 f(2) = 8 + 4(k - 2) + 2(9 - 2k) - 18
+A1* = 8 + 4k - 8 + 18 - 4k - 18 = 0 for every value of k, so (x - 2) is a factor, cso'''),
+ ('Find the set of values of k for which the equation f(x) = 0 has three distinct real roots.', '''
+M1 f(x) = (x - 2)(x^2 + kx + 9)
+M1 k^2 - 36 > 0
+A1 k < -6 or k > 6
+M1 x = 2 must not be a root of the quadratic: 4 + 2k + 9 = 0 gives k = -13/2
+A1 k < -6 with k != -13/2, or k > 6'''),
+ ('Hence find the set of values of k for which the equation f(x^2) = 0 has exactly 6 distinct real roots.', '''
+M1 every root of f(x) = 0 must be positive, as each positive root gives two values of x and a negative root gives none
+M1 the graph of y = x^2 + kx + 9 crosses the y-axis at 9 and has its line of symmetry at x = -k/2, so both of its roots are positive when k < 0 and both are negative when k > 0
+A1 k < -6 with k != -13/2'''),
+ ('Given that k = -10, solve the equation f(3^t) = 0, giving any answer that is not an integer as an exact logarithm.', '''
+M1 (x - 2)(x^2 - 10x + 9) = (x - 2)(x - 1)(x - 9), so 3^t = 1, 2 or 9
+A1 t = 0 and t = 2
+A1 t = log_3 2 oe''')],
+ 'The discriminant is not enough: one value of k has to be removed because two of the roots become the same.', c)
 
 
 def c():
@@ -148,7 +148,7 @@ A1 (1, 5) gives a = 0, b = log_3 5, and (5, 1) gives a = log_2 5, b = 0'''),
  ('Suppose instead only that x and y are positive real numbers with x + y + xy = 11. Find the exact least possible value of x + y and the exact greatest possible value of xy.', '''
 M1 y = s - x and xy = 11 - s give x^2 - sx + (11 - s) = 0, which has a real root x, so s^2 - 4(11 - s) >= 0
 A1 s^2 + 4s - 44 >= 0
-dM1 (s + 2)^2 >= 48 and s > 0, so s >= 4sqrt(3) - 2
+dM1 (s + 2)^2 >= 48 and s > 0, so s >= 4sqrt(3) - 2 (needs the M1 for the discriminant)
 A1 least value of x + y is 4sqrt(3) - 2, when x = y
 A1 xy = 11 - s, so its greatest value is 13 - 4sqrt(3)''')],
  'A quadratic is built whose roots are the unknowns, then its discriminant gives an exact bound.', c)
@@ -212,27 +212,29 @@ A1 ln(27/16)''')],
 
 
 def c():
-    cb = lambda v: mp.sign(v) * abs(v) ** (m(1) / 3)
-    eq(sqrt(17 - 12 * sqrt(2)), 3 - 2 * sqrt(2)); eq(cb(7 + 5 * sqrt(2)), 1 + sqrt(2)); eq(cb(7 + 5 * sqrt(2)) + cb(7 - 5 * sqrt(2)), 2)
-    eq(cb(20 + 14 * sqrt(2)) + cb(20 - 14 * sqrt(2)), 4)
-    r = roots(lambda x: x ** 3 - 6 * x - 40, -20, 20); assert len(r) == 1; eq(r[0], 4)
-S(['1.2.1', '1.2.0', '1.2.5', '1.2.2'], 'Roots inside roots', SHOW + '''In this question a^(1/3) means the real cube root of a.''', [
- ('Find integers p and q, with q < 0, such that sqrt(17 - 12 sqrt(2)) = p + q sqrt(2)', '''
+    s = sqrt(2); eq((3 - 2 * s) ** 2, 17 - 12 * s)
+    r = roots(lambda x: x * x - 3 * x + 3 * s - 2, 0, 3); eq(r[0], s); eq(r[1], 3 - s)
+    r = roots(lambda t: mp.power(4, t) + 3 * s - 3 * mp.power(2, t) - 2, -5, 5); eq(r[0], .5); eq(r[1], ln(3 - s) / ln(2))
+    eq(quad(lambda x: 3 * x - x * x - 3 * s + 2, s, 3 - s), (99 - 70 * s) / 6)
+S(['1.2.1', '1.2.2', '1.6.4', '1.8.2'], 'A quadratic with a surd in it', SHOW, [
+ ('Find the two pairs of integers p and q such that (p + q sqrt(2))^2 = 17 - 12 sqrt(2)', '''
 M1 p^2 + 2q^2 = 17 and 2pq = -12
-A1 p = 3, q = -2 or p = -3, q = 2 from integer pairs with pq = -6
-A1 the root is positive and 3 - 2 sqrt(2) = 0.17... > 0, so p = 3, q = -2'''),
- ('''x = (7 + 5 sqrt(2))^(1/3) + (7 - 5 sqrt(2))^(1/3)
-Without finding either cube root, show that x^3 + 3x - 14 = 0, and hence show that x = 2''', '''
-M1 (A + B)^3 = A^3 + B^3 + 3AB(A + B), with A^3 + B^3 = 14
-A1 AB = (49 - 50)^(1/3) = -1
-A1 x^3 = 14 - 3x, so x^3 + 3x - 14 = 0
-M1 (x - 2)(x^2 + 2x + 7) = 0
-A1* x^2 + 2x + 7 has discriminant 4 - 28 < 0, so x = 2 is the only real root, cso'''),
- ('Use the same method to find the exact value of (20 + 14 sqrt(2))^(1/3) + (20 - 14 sqrt(2))^(1/3)', '''
-M1 AB = (400 - 392)^(1/3) = 2, so x^3 = 40 + 6x
-A1 x^3 - 6x - 40 = (x - 4)(x^2 + 4x + 10) = 0
-A1 x^2 + 4x + 10 has discriminant 16 - 40 < 0, so the value is 4''')],
- 'Surds are handled by building the cubic they satisfy, which is the reverse of the usual direction.', c)
+A1 p = 3, q = -2
+A1 p = -3, q = 2'''),
+ ('Hence find the exact roots of the equation x^2 - 3x + 3 sqrt(2) - 2 = 0, giving each in its simplest form.', '''
+M1 the discriminant is 9 - 4(3 sqrt(2) - 2) = 17 - 12 sqrt(2)
+M1 x = (3 +/- (3 - 2 sqrt(2)))/2, using part (a)
+A1 x = 3 - sqrt(2) and x = sqrt(2)'''),
+ ('Solve the equation 4^t + 3 sqrt(2) = 3(2^t) + 2, giving your answers in exact form.', '''
+M1 (2^t)^2 - 3(2^t) + 3 sqrt(2) - 2 = 0, so 2^t = sqrt(2) or 2^t = 3 - sqrt(2)
+A1 t = 1/2 and t = log_2 (3 - sqrt(2)) oe, both possible as 3 - sqrt(2) > 0'''),
+ ('Show that the area of the finite region bounded by the curve with equation y = 3x - x^2 and the line with equation y = 3 sqrt(2) - 2 is (99 - 70 sqrt(2))/6', '''
+M1 ∫ (3x - x^2 - 3 sqrt(2) + 2) dx with limits sqrt(2) and 3 - sqrt(2), from part (b)
+A1 (3/2)x^2 - (1/3)x^3 - (3 sqrt(2) - 2)x
+dM1 uses both limits, with (3 - sqrt(2))^2 = 11 - 6 sqrt(2) and (3 - sqrt(2))^3 = 45 - 29 sqrt(2) (needs the M1 for the integral)
+A1 27/2 - (31/3) sqrt(2) at the upper limit and -3 + (4/3) sqrt(2) at the lower limit
+A1* 33/2 - (35/3) sqrt(2) = (99 - 70 sqrt(2))/6, cso''')],
+ 'The square root of a surd is needed inside the quadratic formula, and the exact roots then have to be carried through an integral.', c)
 
 
 def c():
