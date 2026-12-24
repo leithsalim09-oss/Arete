@@ -8,7 +8,7 @@ def register(B):
 
     # ------------------------------- 9 marks, B
     T.nine(TR, (1650, 'the tariff nine of Nov 2020 P2 Q7 had a mean of 6.68, with most answers at Level 3; here the tariff is taken away'), 'AQA Nov 2020 P2 Q07 (shape)', 'The last Australian car',
-           """Australia once protected its car makers with some of the highest tariffs in the world. In the late 1980s the tax on an imported car was still over 50%. Governments then cut the tariff step by step, to 5% in 2010, and later removed it altogether for cars from Japan, South Korea and Thailand. Buyers did well. They could choose between dozens of makes, and prices hardly rose for twenty years. Local factories did not. Ford closed its plant in 2016, and Toyota and Holden closed theirs in 2017. Since then every new car sold in the country has been imported.""",
+           """Australia once protected its car makers with some of the highest tariffs in the world. In the early 1980s the tax on an imported car was about 60%. Governments then cut the tariff step by step, to 5% in 2010, and later removed it altogether for cars from Japan, South Korea and Thailand. Buyers did well. They could choose between dozens of makes, and prices hardly rose for twenty years. Local factories did not. Ford closed its plant in 2016, and Toyota and Holden closed theirs in 2017. Since then every new car sold in the country has been imported.""",
            'later removed it altogether for cars from Japan, South Korea and Thailand', 'With the help of a diagram, explain how the removal of a tariff is likely to affect consumers, domestic producers and the government.',
            'domestic demand and supply with a horizontal world supply at Pw and Pw + tariff; without the tariff the price falls to Pw, domestic output falls from Q2 to Q1, consumption rises from Q3 to Q4 and imports grow to Q1–Q4',
            ['Tariff: a tax on imports; it raises the price at home above the world price',
@@ -19,7 +19,7 @@ def register(B):
             'The government loses the revenue: tariff × old imports',
             'Consumers gain more than the two others lose: the welfare loss triangles disappear',
             'Good answers cover all three groups and read the areas from the diagram'],
-           real='Figures from general knowledge, rounded. The tariff was 57.5% in 1988 and 5% from 2010; agreements with South Korea and Japan took effect in 2014 and 2015.',
+           real='Checked 24 Dec 2026: the tariff of 5% and the closures are from the Australian Productivity Commission (2014), the earlier tariff from Wikipedia (Button car plan). The trade agreements and the prices are from general knowledge.',
            facts='the Australian Productivity Commission', own=True)
     T.nine(ER, (1680, 'demand and supply for a currency with one cause; the steps are short, but the market is less familiar'), 'AQA 2025 P2 Q07 (shape)', "Iceland's costly visitors",
            """Iceland has fewer than 400,000 inhabitants, but about 1.8 million tourists visited the island in 2016, some 40% more than the year before. They paid for hotels, boats and buses in Icelandic krónur, which most of them had to buy with euros, pounds or dollars. In twelve months the krona rose by between 15% and 22% against the currencies of its main trading partners. Fishing companies sell most of their catch in Europe and were paid in cheaper euros. One of them expected its income to fall by a third. By 2017 some hotels were complaining as well, because guests now found Iceland very expensive.""",
@@ -38,8 +38,8 @@ def register(B):
 
     # ------------------------------- 9 marks, A*
     T.nine(BP, (1940, 'first effect against the final one: 2022 P2 Q13 many read value as price only, which is the error that hides the J-curve'), 'AQA 2022 P2 Q07 (harder)', 'The dollar falls, the deficit grows',
-           """In 1985 the United States had a large trade deficit, and the five richest countries agreed that the dollar was too strong. Over the next two years it lost about 40% of its value against the yen and the German mark. American exports were now cheaper and imports dearer, so the deficit should have shrunk. Instead it grew, from about $120 billion in 1985 to about $150 billion in 1987. Orders had already been placed, and shoppers did not give up their Japanese cars at once. Only later did foreign buyers order more American goods. By 1990 the deficit was down to about $80 billion.""",
-           'Instead it grew, from about $120 billion in 1985 to about $150 billion in 1987', "With the help of a diagram, explain why a fall in a country's exchange rate may at first make its trade deficit larger.",
+           """In 1985 the United States had a large trade deficit, and it agreed with four other rich countries that the dollar was too strong. Over the next two years it lost almost 40% of its value against the Japanese yen. American exports were now cheaper and imports dearer, so the deficit should have shrunk. Instead it went on growing, to about $150 billion in 1987. Orders had already been placed, and shoppers did not give up their Japanese cars at once. Only later did foreign buyers order more American goods. By 1990 the deficit was about a third smaller.""",
+           'Instead it went on growing, to about $150 billion in 1987', "With the help of a diagram, explain why a fall in a country's exchange rate may at first make its trade deficit larger.",
            'J-curve: trade balance on the vertical axis against time; after the depreciation the balance first worsens and later rises above its starting level',
            ['A lower exchange rate makes exports cheaper in foreign currency and imports dearer in dollars',
             'At first quantities hardly change: contracts are fixed ([[Orders had already been placed]]) and habits are slow ([[did not give up their Japanese cars at once]])',
@@ -50,8 +50,8 @@ def register(B):
             'Diagram: the J-curve, first down and then up',
             'The improvement needs spare capacity; higher import prices may raise wages and undo the gain. The growth of incomes in each country matters as well',
             'Good answers explain the first stage by elasticities and time, and do not only draw the curve'],
-           real='Figures from general knowledge, rounded. The agreement of September 1985 is known as the Plaza Accord. US deficit in goods and services: $122 billion (1985), $152 billion (1987), $81 billion (1990).',
-           facts='the US Bureau of Economic Analysis', own=True)
+           real='Checked 24 Dec 2026: the agreement of September 1985 (the Plaza Accord) and the fall from 238 to 145 yen are from Wikipedia; the deficit, $152 billion in 1987 and $101 billion in 1990, is from "An Outline of the American Economy" (1991, University of Groningen website).',
+           facts='a history of the American economy, 1991', own=True)
     T.nine(TR, (1920, 'comparative advantage from figures with terms of trade: 2022 P2 Q14 only the best used it, weak answers wrote on globalisation'), 'AQA 2025 P2 Q03 (harder)', 'Better at everything',
            """Some politicians in rich countries believe that a country which makes everything better has nothing to gain from trade with a poorer one. Economists have an old answer. Suppose that in one day a worker in the United States can make 12 radios or 6 coats, and a worker in Bangladesh 2 radios or 4 coats. American firms are better at both. Yet if they can buy one coat for each radio and a half, both countries gain. A good surgeon may also type faster than any secretary in the hospital. It would still be a waste of money if the surgeon did the typing.""",
            'if they can buy one coat for each radio and a half, both countries gain', 'With the help of a diagram, explain why two countries can both gain from trade even if one of them is more productive in every industry.',
