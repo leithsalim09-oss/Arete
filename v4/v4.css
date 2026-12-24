@@ -1538,6 +1538,7 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 }
 
 /* Cards beside the table on a small laptop, above it on an upright tablet and a phone */
+.rl7 strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .dside7 .seg button { white-space: nowrap; }
 @media (max-width: 1180px) and (min-width: 761px) and (max-height: 760px) {
   .dside7 .seg { padding: 3px; }
@@ -1547,6 +1548,8 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 }
 @media (max-width: 1180px) and (min-width: 761px) and (min-height: 761px) {
   .dside7 { grid-template: 'k h c' auto 'k p c' auto 'k a c' auto 's s t' auto / auto 1fr auto; }
+  .ckey7 .tip7 { display: none; }
+  .ckey7 .say7 { max-width: 200px; }
   .dside7 .stock { grid-area: k; }
   .dside7 h1 { grid-area: h; }
   .dside7 .soft { grid-area: p; }

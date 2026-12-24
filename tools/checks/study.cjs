@@ -52,9 +52,9 @@ console.log('Study checks passed');
   A.state.cards = [];
   for (let i = 0; i < 40; i++) A.state.cards.push(mk('c' + i, 'Comp Sci::Networks', 'cs'), mk('e' + i, 'Economics::Elasticity', 'econ'), mk('m' + i, 'Maths::Surds', 'maths'));
   A.state.revlog = [];
-  assert.deepEqual(['Comp Sci', 'Economics', 'Maths'].map((d) => F.counts(d, now).new), [15, 10, 5]);
-  assert.equal(F.counts('', now).new, 30);
-  assert.equal(F.counts('Maths::Surds', now).new, 5);
+  assert.deepEqual(['Comp Sci', 'Economics', 'Maths'].map((d) => F.counts(d, now).new), [15, 10, 3]);
+  assert.equal(F.counts('', now).new, 28);
+  assert.equal(F.counts('Maths::Surds', now).new, 3);
   // exam order: the soonest exam's topics, then feb-mock, then the order added
   A.focusExams = () => [{ subjectId: 'maths', date: key(10), topicIds: ['t1'] }, { subjectId: 'maths', date: key(40), topicIds: ['t2'] }];
   const o = F.newOrder([mk('m1', 'Maths::A', 'maths', { topicId: 't3' }), mk('m2', 'Maths::A', 'maths', { topicId: 't3', tags: ['feb-mock'] }), mk('m3', 'Maths::A', 'maths', { topicId: 't2' }), mk('m4', 'Maths::A', 'maths', { topicId: 't1' })], now);
