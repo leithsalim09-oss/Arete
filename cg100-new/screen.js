@@ -7,16 +7,14 @@
   const isT = (t) => typeof t === 'object';
 
   // ---------- drawing an entry ----------
-  const INK = ['#1b1bd6', '#e0301e', '#0a8a3a', '#a01fb0'];
   const slots = (t) => (t.k === 'mat' ? t.r.flat() : t.r);
   const WIDE = { '→': '→', '×₁₀': '×<small>10</small>', 'Int÷': 'Int÷' };
-  const NAMES = { 'asin(': 'sin⁻¹(', 'acos(': 'cos⁻¹(', 'atan(': 'tan⁻¹(', 'asinh(': 'sinh⁻¹(', 'acosh(': 'cosh⁻¹(', 'atanh(': 'tanh⁻¹(', 'StdDevσ(': 'StdDev_σ(', 'Varianceσ(': 'Variance_σ²(', nPr: 'P', nCr: 'C', '⇨': '▶', ...Object.fromEntries([...'fpnμmkMGTPE'].map((c) => [`⟪${c}⟫`, c])), 'abs(': 'Abs(' };
-  const cell = (c, cls = '') => `<b class="${cls}">${esc(c)}</b>`;
-  function draw(row, cur, at = '', depth = 0) {
+  const NAMES = { ...Object.fromEntries(['Vct', 'Mat', 'List'].flatMap((k) => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'Ans', ...Array.from({ length: 26 }, (_, i) => i + 1)].map((n) => [k + n, `${k} ${n}`]))), 'asin(': 'sin⁻¹(', 'acos(': 'cos⁻¹(', 'atan(': 'tan⁻¹(', 'asinh(': 'sinh⁻¹(', 'acosh(': 'cosh⁻¹(', 'atanh(': 'tanh⁻¹(', 'StdDevσ(': 'StdDev_σ(', 'Varianceσ(': 'Variance_σ²(', nPr: 'P', nCr: 'C', '⇨': '▶', ...Object.fromEntries([...'fpnμmkMGTPE'].map((c) => [`⟪${c}⟫`, c])), 'abs(': 'Abs(' };
+  const cell = (c, cls = '') => `<b class="${cls || ('²³'.includes(c) ? 'sq' : '')}">${c === ' ' ? '&nbsp;' : esc(c)}</b>`;
+  function draw(row, cur, at = '') {
     const here = cur && cur.at === at;
     if (!row.length) return here ? '<u class="slot on"></u>' : at ? '<u class="slot"></u>' : '';
-    let out = '',
-      d = depth;
+    let out = '';
     const caret = '<i class="caret"></i>';
     const [lo, hi] = cur?.mark?.at === at ? cur.mark.to : [-1, -1]; // the stretch picked with SHIFT 0
     row.forEach((t, i) => {
@@ -27,16 +25,11 @@
         if (WIDE[t]) out += `<b class="w">${WIDE[t]}</b>`;
         else {
           const s = NAMES[t] || t;
-          const last = s.at(-1);
-          for (const c of s.slice(0, s.length - ('()[]{}'.includes(last) && !/^\[./.test(s) ? 1 : 0))) out += cell(c, c === 'x' && s.length === 1 ? 'x' : /[A-Zyrθ]/.test(c) && s.length === 1 ? 'v' : '');
-          if (/^\[./.test(s));
-          else if ('([{'.includes(last)) out += `<b style="color:${INK[d++ % 4]}">${last}</b>`;
-          else if (')]}'.includes(last)) out += `<b style="color:${INK[Math.max(depth, --d) % 4]}">${last}</b>`;
-          if (d < depth) d = depth;
+          for (const c of s) out += cell(c, c === 'x' && s.length === 1 ? 'x' : /[A-Zyrθ]/.test(c) && s.length === 1 ? 'v' : '');
         }
         return;
       }
-      const s = (n) => draw(slots(t)[n], cur, `${at}/${i}.${n}`, d);
+      const s = (n) => draw(slots(t)[n], cur, `${at}/${i}.${n}`);
       const T = {
         frac: () => `<span class="frac"><span>${s(0)}</span><span>${s(1)}</span></span>`,
         mixed: () => `<span class="mix">${s(0)}<span class="frac"><span>${s(1)}</span><span>${s(2)}</span></span></span>`,
@@ -342,7 +335,7 @@
         .map((it, j) => {
           const i = this.top + j;
           const label = '123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i];
-          return `<div class="it ${i === this.sel ? 'sel' : ''}" data-pick="${i}">${ticks ? `<s>${it.on ? '✓' : ''}</s>` : ''}${label ? `<em>${label}</em>` : ''}<span>${it.h || esc(it.t)}</span>${it.val !== undefined ? `<q class="val">${it.val}</q>` : it.right ? `<q>${esc(it.right)}</q>` : ''}${it.tog === undefined ? '' : `<q class="tog ${it.tog ? 'on' : ''}"></q>`}${it.sub ? '<q class="go2">›</q>' : ''}</div>`;
+          return `<div class="it ${i === this.sel ? 'sel' : ''}" data-pick="${i}">${ticks ? `<s>${it.on ? '✓' : ''}</s>` : ''}${label ? `<em>${label}</em>` : ''}<span>${it.h || esc(it.t)}</span>${it.icon ? `<q>${it.icon}</q>` : ''}${it.val !== undefined ? `<q class="val">${it.val}</q>` : it.right ? `<q>${esc(it.right)}</q>` : ''}${it.tog === undefined ? '' : `<q class="tog ${it.tog ? 'on' : ''}"></q>`}${it.sub ? '<q class="go2">›</q>' : ''}</div>`;
         })
         .join('')}${many ? `<div class="bar" style="top:${28 + ((n * 24.4 - 4) * this.top) / this.items.length}px;height:${Math.max(14, (n * 24.4 * n) / this.items.length)}px"></div>` : ''}</div>`;
     }
@@ -400,21 +393,27 @@
       return this.make().filter(Boolean);
     }
     html(space = 6) {
-      const rows = this.rows,
-        n = this.title ? space : space + 1;
-      this.sel = Math.min(this.sel, rows.length - 1);
-      if (this.sel < this.top) this.top = this.sel;
-      if (this.sel >= this.top + n) this.top = this.sel - n + 1;
+      const all = this.rows,
+        fix = this.fix || 0, // rows at the top that never scroll away
+        rows = all.slice(fix),
+        n = (this.title ? space : space + 1) - fix;
+      this.sel = Math.min(this.sel, all.length - 1);
+      const at = this.sel - fix;
+      if (at >= 0 && at < this.top) this.top = at;
+      if (at >= this.top + n) this.top = at - n + 1;
       this.top = Math.max(0, Math.min(this.top, rows.length - n));
-      return `${this.title ? `<div class="ttl">${mono(this.title)}</div>` : ''}<div class="form">${rows
+      const row = (r, i) => {
+        const on = i === this.sel;
+        if (r.button) return `<div class="fr ${on ? 'press' : ''}" data-row="${i}"><button tabindex="-1" class="go">${esc(r.button)}</button></div>`;
+        const v = r.v || r.num ? `<b class="col">:</b><span class="fv">${on && this.e ? `<span class="mono">${this.e.html()}</span>` : r.num ? (r.num.text ? maths(r.num.get()) : value(r.num.get(), 'dec')) : r.v()}</span>` : '';
+        const arrow = (r.menu || r.run) && (on || r.head || r.open || !this.quiet);
+        return `<div class="fr ${r.head ? 'head' : ''} ${on ? 'sel' : ''}" data-row="${i}">${mono(v ? r.t.padEnd((r.wide || this.wide || 9) + (r.t.match(/\u0304/g) || []).length) : r.t)}${v}${arrow ? '<q class="go2">›</q>' : ''}</div>`;
+      };
+      const px = 24 * (fix + (this.title ? 1 : 0)), h = 24 * n;
+      return `${this.title ? `<div class="ttl">${mono(this.title)}</div>` : ''}<div class="form">${all.slice(0, fix).map(row).join('')}${rows
         .slice(this.top, this.top + n)
-        .map((r, j) => {
-          const i = this.top + j,
-            on = i === this.sel;
-          if (r.button) return `<div class="fr ${on ? 'press' : ''}" data-row="${i}"><button tabindex="-1" class="go">${esc(r.button)}</button></div>`;
-          return `<div class="fr ${on ? 'sel' : ''}" data-row="${i}">${mono(r.t.padEnd(this.wide || 9))}<b class="col">:</b><span class="fv">${on && this.e ? `<span class="mono">${this.e.html()}</span>` : r.num ? (r.num.text ? maths(r.num.get()) : value(r.num.get(), 'std')) : r.v()}</span>${r.menu ? '<q class="go2">›</q>' : ''}</div>`;
-        })
-        .join('')}${rows.length > n ? `<div class="bar" style="top:${(100 * this.top) / rows.length}%;height:${(100 * n) / rows.length}%"></div>` : ''}</div>`;
+        .map((r, j) => row(r, fix + this.top + j))
+        .join('')}</div>${rows.length > n ? `<div class="bar" style="top:${px + 2 + (h * this.top) / rows.length}px;height:${(h * n) / rows.length - 4}px"></div>` : ''}`;
     }
     commit() {
       const r = this.rows[this.sel];
@@ -439,7 +438,7 @@
           this.commit();
           this.sel = Math.min(this.rows.length - 1, this.sel + 1);
         } else if (r.run) r.run();
-        else if (r.menu) ui.open(new Menu(r.t.trim() + ':', r.menu()));
+        else if (r.menu) ui.open(new Menu(r.ask || r.t.trim() + ':', r.menu()));
         else if (r.num) this.sel = Math.min(rows.length - 1, this.sel + 1);
         return true;
       }
@@ -460,7 +459,7 @@
         return true;
       }
       if (r.menu && r.run && k === '→k') return r.run(), true;
-      if (r.menu && k === '→k') return ui.open(new Menu(r.t.trim() + ':', r.menu())), true;
+      if (r.menu && k === '→k') return ui.open(new Menu(r.ask || r.t.trim() + ':', r.menu())), true;
       return false;
     }
   }
@@ -501,15 +500,18 @@
     foot(at = this.get(this.r, this.c)) {
       return `<div class="foot">${this.e ? `<span class="mono">${this.e.html()}</span>` : at === null || at === undefined || typeof at === 'string' ? '' : value(at, this.mode)}</div>`;
     }
-    // headings underlined in the graph's colour, four rows between brackets
+    // headings over blue lines, four rows of 21 dots between brackets
     table(cs, rs, at, R) {
-      const left = cs.length > 3 ? 20 : 44,
-        w = cs.length > 3 ? Math.floor(344 / cs.length) : 86;
+      const n = cs.length,
+        w = n > 3 ? 74 : 72,
+        left = n > 3 ? 24 : 48,
+        across = n * w + (n - 1) * 12;
       const cell = (r, c) => {
-        const v = this.get(r, c);
-        return `<td class="${r === this.r && c === this.c ? 'sel' : ''}" data-cell="${r},${c}" style="color:${this.hue?.(c) || '#000'}">${v === null || v === undefined ? '' : `<span class="mono sm">${typeof v === 'string' ? esc(v) : short(v, Math.floor((w - 13) / 11.5))}</span>`}</td>`;
+        const v = this.get(r, c),
+          on = r === this.r && c === this.c;
+        return `<span class="pbox ${on ? 'on' : ''}" data-cell="${r},${c}" style="width:${w}px;${on ? '' : `color:${this.hue?.(c) || '#000'}`}">${v === null || v === undefined ? '' : `<span class="mono sm">${typeof v === 'string' ? esc(v) : short(v, 6)}</span>`}</span>`;
       };
-      return `<table class="tbl" style="left:${left}px;width:${w * cs.length}px"><tr>${cs.map((c) => `<th style="color:${this.hue?.(c) || '#000'}"><u>${this.head(c)}</u></th>`).join('')}</tr>${rs.map((r) => `<tr>${cs.map((c) => cell(r, c)).join('')}</tr>`).join('')}</table><i class="brk ${rs.at(-1) === R - 1 ? 'end' : ''}" style="left:${left - 7}px;width:${w * cs.length + 12}px;height:${rs.length * 23.500 + 2}px"></i>${this.foot(at)}`;
+      return `<div class="tbl2"><div class="hd" style="left:${left}px">${cs.map((c) => `<span style="width:${w}px;color:${this.hue?.(c) || '#000'}">${this.head(c)}</span>`).join('')}</div>${rs.map((r, j) => `<div class="rw" style="left:${left}px;top:${51 + 24 * j}px">${cs.map((c) => cell(r, c)).join('')}</div>`).join('')}<i class="brk blue ${rs.at(-1) === R - 1 ? 'end' : ''}" style="top:54px;left:${left - 12}px;width:${across + 22}px;height:${rs.length * 24 - 10}px"></i></div>${this.foot(at)}`;
     }
     commit() {
       if (!this.e) return;
@@ -569,21 +571,38 @@
   }
 
   // ---------- graphs ----------
-  const PEN = { Black: '#000', Blue: '#0000ff', Red: '#ff0000', Magenta: '#ff00ff', Green: '#00e000', Cyan: '#00e0f0', Yellow: '#f0d800' };
+  const PEN = { Black: '#000', Blue: '#0000ff', Red: '#ff0000', Magenta: '#ff00ff', Green: '#00ff00', Cyan: '#00e0f0', Yellow: '#f0d800' };
   class Graph {
     constructor(win = {}) {
       this.w = { xmin: -6.3, xmax: 6.3, xs: 1, ymin: -3.1, ymax: 3.1, ys: 1, t0: 0, t1: 2 * Math.PI, dt: Math.PI / 100, ...win };
-      this.H = 168;
+      this.H = 192;
       this.saved = null;
       this.grid = 'Line';
       this.axes = 'Scale';
       this.sketch = [];
     }
     X(x) {
-      return ((x - this.w.xmin) / (this.w.xmax - this.w.xmin)) * 384;
+      return 3.5 + ((x - this.w.xmin) / (this.w.xmax - this.w.xmin)) * 378;
     }
     Y(y) {
-      return ((this.w.ymax - y) / (this.w.ymax - this.w.ymin)) * this.H;
+      return 3.5 + ((this.w.ymax - y) / (this.w.ymax - this.w.ymin)) * (this.H - 6);
+    }
+    // back from a column or row of dots to x and y
+    toX(i) {
+      return this.w.xmin + ((i - 3) / 378) * (this.w.xmax - this.w.xmin);
+    }
+    toY(j) {
+      return this.w.ymax - ((j - 3) / (this.H - 6)) * (this.w.ymax - this.w.ymin);
+    }
+    // graphs leave three dots clear around the edge of the screen
+    inside(draw) {
+      const g = this.g;
+      g.save();
+      g.beginPath();
+      g.rect(3, 3, 379, this.H - 5);
+      g.clip();
+      draw();
+      g.restore();
     }
     zoom(f, cx = (this.w.xmin + this.w.xmax) / 2, cy = (this.w.ymin + this.w.ymax) / 2) {
       this.saved = { ...this.w };
@@ -598,17 +617,25 @@
         sy = (w.ymax - w.ymin) * dy;
       Object.assign(w, { xmin: w.xmin + sx, xmax: w.xmax + sx, ymin: w.ymin + sy, ymax: w.ymax + sy });
     }
-    begin(cv, H = this.H) {
+    // Everything is drawn on a sheet of 384 dots across, one square for each dot of the LCD, then copied up three times
+    // as big. Nothing is smoothed, so curves climb in steps as they do on the real one.
+    begin(H = this.H) {
       this.H = H;
-      const k = 3;
-      cv.width = 384 * k;
-      cv.height = H * k;
+      const cv = (this.sheet = this.sheet || document.createElement('canvas'));
+      cv.width = 384;
+      cv.height = H;
       const g = (this.g = cv.getContext('2d'));
-      g.scale(k, k);
       g.fillStyle = '#fbfcfa';
       g.fillRect(0, 0, 384, H);
       this.frame();
       return g;
+    }
+    end(cv) {
+      cv.width = 384 * 3;
+      cv.height = this.H * 3;
+      const g = cv.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      g.drawImage(this.sheet, 0, 0, cv.width, cv.height);
     }
     marks(lo, hi, s) {
       if (!(s > 0)) return [];
@@ -617,66 +644,78 @@
       for (let k = Math.ceil(lo / s - 1e-9); k * s <= hi + 1e-9 * s; k++) out.push(k ? Number((k * s).toPrecision(12)) : 0);
       return out;
     }
-    line(x1, y1, x2, y2, c, w = 1) {
-      const g = this.g;
-      g.strokeStyle = c;
-      g.lineWidth = w;
-      g.beginPath();
-      g.moveTo(x1, y1);
-      g.lineTo(x2, y2);
-      g.stroke();
+    // one press of a square pen, w dots wide
+    press(x, y, w) {
+      this.g.fillRect(Math.floor(x - w / 2 + 0.5), Math.floor(y - w / 2 + 0.5), w, w);
+    }
+    stretch(x1, y1, x2, y2, w, dash) {
+      const n = Math.max(1, Math.round(Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1))));
+      for (let i = 0; i <= n; i++) if (!dash || (this.beat = (this.beat || 0) + 1) % dash < (dash === 3 ? 1 : dash / 2)) this.press(x1 + ((x2 - x1) * i) / n, y1 + ((y2 - y1) * i) / n, w);
+    }
+    line(x1, y1, x2, y2, c, w = 1, dash = 0) {
+      w = Math.max(1, Math.round(w));
+      this.g.fillStyle = c;
+      this.stretch(x1, y1, x2, y2, w, dash);
+    }
+    // a box: filled with a colour or a pattern, with an edge one dot wide
+    box(x, y, w, h, fill, edge) {
+      const g = this.g,
+        [a, b, c, d] = [x, y, x + w, y + h].map(Math.round);
+      if (fill) (g.fillStyle = fill), g.fillRect(a, b, c - a, d - b);
+      if (!edge) return;
+      g.fillStyle = edge;
+      g.fillRect(a, b, c - a + 1, 1);
+      g.fillRect(a, d, c - a + 1, 1);
+      g.fillRect(a, b, 1, d - b + 1);
+      g.fillRect(c, b, 1, d - b + 1);
     }
     frame() {
       const { w, H, g } = this;
       const xs = this.marks(w.xmin, w.xmax, w.xs),
         ys = this.marks(w.ymin, w.ymax, w.ys);
       if (this.grid === 'Line') {
-        const dot = (v) => Math.round(v - 0.5) + 0.5; // lines fall on whole screen dots, as on the real LCD
-        xs.forEach((x) => this.line(dot(this.X(x)), 0, dot(this.X(x)), H, '#4ff3ff', 1));
-        if (this.noY !== true) ys.forEach((y) => this.line(0, dot(this.Y(y)), 384, dot(this.Y(y)), '#4ff3ff', 1));
-      } else if (this.grid === 'On') xs.forEach((x) => ys.forEach((y) => ((g.fillStyle = '#19a7b5'), g.fillRect(this.X(x) - 0.7, this.Y(y) - 0.7, 1.4, 1.4))));
+        const dot = (v) => Math.floor(v) + 0.5; // lines fall on whole screen dots, as on the real LCD
+        xs.forEach((x) => this.line(dot(this.X(x)), 3, dot(this.X(x)), H - 3, '#4ff3ff', 1));
+        if (this.noY !== true) ys.forEach((y) => this.line(3, dot(this.Y(y)), 381, dot(this.Y(y)), '#4ff3ff', 1));
+      } else if (this.grid === 'On') xs.forEach((x) => ys.forEach((y) => ((g.fillStyle = '#19a7b5'), g.fillRect(Math.floor(this.X(x)), Math.floor(this.Y(y)), 1, 1))));
       if (this.axes === 'Off') return;
       const x0 = this.X(0),
         y0 = this.Y(0);
-      const [ax, ay] = [Math.round(x0 - 0.5) + 0.5, Math.round(y0 - 0.5) + 0.5],
-        [hasX, hasY] = [y0 >= 0 && y0 <= H, x0 >= 0 && x0 <= 384],
-        ink = '#222';
-      if (hasX) this.line(0, ay, 384, ay, ink, 1);
-      if (hasY) this.line(ax, 0, ax, H, ink, 1);
+      const [ax, ay] = [Math.floor(x0), Math.floor(y0)],
+        [hasX, hasY] = [y0 >= 3 && y0 < H - 2, x0 >= 3 && x0 < 382],
+        ink = '#000';
+      g.fillStyle = ink;
+      if (hasX) g.fillRect(3, ay, 379, 1);
+      if (hasY) g.fillRect(ax, 3, 1, H - 5);
       if (this.axes !== 'Scale') return;
       const lab = (v) => String(Number(v.toPrecision(5)));
-      g.fillStyle = ink;
-      g.font = '8.5px LCDtext, CGtext, sans-serif';
-      const ly = Math.min(H - 2, Math.max(9, y0 + 10));
-      g.textAlign = 'center';
       let end = -99;
       for (const x of xs) {
-        const p = this.X(x),
-          t = lab(x),
-          half = g.measureText(t).width / 2;
-        if (hasX) this.line(p, ay - 2, p, ay + 2.5, ink, 1);
-        if (!x || p - half < end + 4 || p - half < 0 || p + half > 384) continue;
-        g.fillText(t, p, ly);
-        end = p + half;
+        const p = Math.floor(this.X(x)),
+          t = lab(x);
+        g.fillStyle = ink;
+        g.fillRect(p, hasX ? ay - 3 : H - 5, 1, 3);
+        if (!hasX || !x) continue;
+        const wide = this.wide(t, 'fine'),
+          at = Math.round(p - wide / 2);
+        if (at < end + 3 || at < 0 || at + wide > 384) continue;
+        this.text(t, at, Math.min(H - 1, ay + 12), ink, 'left', 'fine');
+        end = at + wide;
       }
-      if (!this.noY) {
-        g.textAlign = 'right';
-        let last = 1e9;
-        const lx = Math.min(382, Math.max(20, x0 - 3));
-        for (const y of ys) {
-          const p = this.Y(y);
-          if (hasY) this.line(ax - 2.5, p, ax + 2, p, ink, 1);
-          if (!y || last - p < 11 || p < 5 || p > H - 4) continue;
-          g.fillText(lab(y), lx, p + 3.5);
-          last = p;
-        }
+      // an axis outside the window leaves small marks on the edge and no numbers
+      let last = 1e9;
+      for (const y of this.noY === true ? [] : ys) {
+        const p = Math.floor(this.Y(y));
+        g.fillStyle = ink;
+        g.fillRect(hasY ? ax + 1 : 3, p, 3, 1);
+        if (!hasY || this.noY || !y || last - p < 11 || p > H - 5) continue;
+        const wide = this.wide(lab(y), 'fine');
+        this.text(lab(y), Math.max(0, ax - 1 - wide), p + 5, ink, 'left', 'fine');
+        last = p;
       }
-      g.fillStyle = '#000';
-      g.font = '17px LCDtext, CGtext, sans-serif';
-      if (hasX && hasY && x0 > 12 && y0 < H - 6) ((g.textAlign = 'right'), g.fillText('O', x0 - 2, Math.min(H - 1, y0 + 15)));
-      g.font = '17px LCDtext, CGtext, sans-serif';
-      if (y0 > 14 && y0 < H) ((g.textAlign = 'right'), g.fillText('x', 383, y0 - 4));
-      if (x0 > 0 && x0 < 372 && !this.noY) ((g.textAlign = 'left'), g.fillText('y', x0 + 5, 11));
+      if (hasX && hasY && ax > 12 && ay < H - 6) this.text('O', ax - 13, Math.min(H - 1, ay + 18), ink);
+      this.text('x', 372, hasX && ay > 14 ? ay - 4 : H - 9, ink, 'left', 'curly');
+      if (!this.noY && !this.bare) this.text('y', hasY && ax < 368 ? ax + 4 : 6, 11, ink, 'left', 'curly');
     }
     // the real LCD shades an area with a chequerboard of single dots
     dither(color) {
@@ -684,34 +723,25 @@
       c.width = c.height = 2;
       const q = c.getContext('2d');
       q.fillStyle = color;
-      q.globalAlpha = 0.3;
-      q.fillRect(0, 0, 2, 2);
-      q.globalAlpha = 0.5;
       q.fillRect(0, 0, 1, 1);
       q.fillRect(1, 1, 1, 1);
-      const p = this.g.createPattern(c, 'repeat');
-      return p;
+      return this.g.createPattern(c, 'repeat');
     }
-    path(points, color, width = 3, dash = []) {
-      const g = this.g;
-      g.save();
-      g.strokeStyle = color;
-      g.lineWidth = width;
-      g.lineJoin = 'round';
-      g.setLineDash(dash);
-      g.beginPath();
-      let pen = false;
-      for (const p of points) {
-        if (!p) {
-          pen = false;
-          continue;
-        }
-        const y = Math.max(-2000, Math.min(2000, p[1]));
-        pen ? g.lineTo(p[0], y) : g.moveTo(p[0], y);
-        pen = true;
-      }
-      g.stroke();
-      g.restore();
+    path(points, color, width = 3, dash = 0) {
+      this.beat = 0;
+      const w = Math.max(1, Math.round(width));
+      let pen = null;
+      this.inside(() => {
+        this.g.fillStyle = color;
+        points.forEach((p, i) => {
+          if (!p) return (pen = null);
+          const q = [p[0], Math.max(-500, Math.min(700, p[1]))];
+          if (!pen) return this.press(...(pen = q), w);
+          if (Math.max(Math.abs(q[0] - pen[0]), Math.abs(q[1] - pen[1])) < 1 && points[i + 1]) return;
+          this.stretch(...pen, ...q, w, dash);
+          pen = q;
+        });
+      });
     }
     // y = f(x) as screen points, lifting the pen where the curve breaks
     curve(f, lo = -Infinity, hi = Infinity) {
@@ -758,54 +788,75 @@
       if (Number.isFinite(y)) out.push([this.X(good), this.Y(y)]);
     }
     shade(f, g2, a, b, color) {
-      const g = this.g,
-        n = 200;
-      g.save();
-      g.imageSmoothingEnabled = false;
+      const { w, g } = this;
       g.fillStyle = this.dither(color);
-      g.beginPath();
-      for (let i = 0; i <= n; i++) g.lineTo(this.X(a + ((b - a) * i) / n), this.Y(f(a + ((b - a) * i) / n)));
-      for (let i = n; i >= 0; i--) g.lineTo(this.X(a + ((b - a) * i) / n), this.Y(g2(a + ((b - a) * i) / n)));
-      g.fill();
-      g.restore();
+      for (let i = Math.max(3, Math.floor(this.X(a))); i <= Math.min(381, Math.floor(this.X(b))); i++) {
+        const x = Math.min(b, Math.max(a, this.toX(i))),
+          [p, q] = [this.Y(f(x)), this.Y(g2(x))].map((v) => Math.floor(Math.max(3, Math.min(this.H - 2, v))));
+        g.fillRect(i, Math.min(p, q), 1, Math.abs(p - q));
+      }
     }
+    // the marks, dot by dot: # ink, o white
     dot(x, y, c = '#e0201b', kind = 'dot') {
       const g = this.g,
-        [p, q] = [this.X(x), this.Y(y)];
-      g.strokeStyle = g.fillStyle = c;
-      g.lineWidth = 1.6;
-      g.beginPath();
-      if (kind === 'square') g.rect(p - 3, q - 3, 6, 6);
-      else if (kind === 'cross') {
-        g.moveTo(p - 4, q - 4);
-        g.lineTo(p + 4, q + 4);
-        g.moveTo(p - 4, q + 4);
-        g.lineTo(p + 4, q - 4);
-      } else if (kind === 'plus') {
-        // the pointer is an open cross
-        const [o, i] = [8.5, 2.7];
-        [[-i, -o], [i, -o], [i, -i], [o, -i], [o, i], [i, i], [i, o], [-i, o], [-i, i], [-o, i], [-o, -i], [-i, -i]].forEach(([a, b], k) => (k ? g.lineTo(p + a, q + b) : g.moveTo(p + a, q + b)));
-        g.closePath();
-        g.fillStyle = '#fff';
-        g.fill();
-      } else g.arc(p, q, 3, 0, 7);
-      kind === 'dot' ? g.fill() : g.stroke();
+        shape = SHAPES[kind],
+        n = shape.length >> 1,
+        [p, q] = [Math.floor(this.X(x)), Math.floor(this.Y(y))];
+      shape.forEach((row, j) => [...row].forEach((t, i) => {
+        if (t === ' ') return;
+        g.fillStyle = t === '#' ? c : '#fbfcfa';
+        g.fillRect(p + i - n, q + j - n, 1, 1);
+      }));
     }
-    text(s, x, y, c = '#000', align = 'left', big = false) {
-      const g = this.g;
-      g.save();
-      g.font = big ? '17px LCDtext' : '17px LCDtext, sans-serif';
-      if (big) g.letterSpacing = '1px';
-      g.textAlign = align;
-      g.lineJoin = 'round';
-      g.strokeStyle = '#fbfcfa';
-      g.lineWidth = 3;
-      g.strokeText(s, x, y);
+    // kind: nothing, 'big' (spaced out), 'fine' (the small numbers), 'curly' (an equation or a letter)
+    letters(s, kind) {
+      const g = this.g,
+        out = [];
+      let at = 0;
+      for (const c of kind === 'curly' ? s : [s]) {
+        const curly = kind === 'curly' && 'xyr'.includes(c);
+        const font = `17px ${curly ? 'LCDxs, ' : kind === 'fine' ? 'LCDfine, ' : ''}LCDtext, sans-serif`;
+        g.font = font;
+        g.letterSpacing = kind === 'big' ? '1px' : '0px';
+        out.push([c, at, font]);
+        at += Math.round(g.measureText(c).width);
+      }
+      return [out, at];
+    }
+    wide(s, kind) {
+      return this.letters(s, kind)[1];
+    }
+    text(s, x, y, c = '#000', align = 'left', kind = '') {
+      const g = this.g,
+        [parts, wide] = this.letters(s, kind);
+      const left = Math.round(align === 'right' ? x - wide : align === 'center' ? x - wide / 2 : x);
+      g.textAlign = 'left';
+      const put = (dx, dy) => parts.forEach(([t, at, font]) => ((g.font = font), g.fillText(t, left + at + dx, Math.round(y) + dy)));
+      // letters keep one clear dot around them
+      g.fillStyle = '#fbfcfa';
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) put(dx, dy);
       g.fillStyle = c;
-      g.fillText(s, x, y);
-      g.restore();
+      put(0, 0);
+      g.letterSpacing = '0px';
     }
   }
+  const SHAPES = (() => {
+    // the outline of an open cross, two dots thick, straight or turned
+    const cross = (turn) => Array.from({ length: 19 }, (_, j) => Array.from({ length: 19 }, (_, i) => {
+      let [a, b] = [i - 9, j - 9];
+      if (turn) [a, b] = [(a + b) * 0.7071, (a - b) * 0.7071];
+      [a, b] = [Math.abs(a), Math.abs(b)];
+      const inside = (long, half) => (a <= long && b <= half) || (b <= long && a <= half);
+      if (turn) return !inside(9.4, 3.6) ? ' ' : !inside(7.6, 1.9) ? '#' : 'o';
+      return a + b <= 2 && a * b <= 1 && !(a === 1 && b === 1 && 0) ? '#' : !inside(9, 3) ? ' ' : inside(7, 1) ? 'o' : '#';
+    }).join(''));
+    const full = (n) => Array(n).fill('#'.repeat(n));
+    return {
+      dot: ['  #####  ', ' ####### ', ...Array(5).fill('#########'), ' ####### ', '  #####  '],
+      square: ['#########', '#########', ...Array(5).fill('##     ##'), '#########', '#########'],
+      full: full(7), plus: cross(false), big: cross(true),
+    };
+  })();
   const niceStep = (span, n = 8) => {
     const r = span / n,
       p = 10 ** Math.floor(Math.log10(r)),

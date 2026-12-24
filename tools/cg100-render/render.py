@@ -24,7 +24,7 @@ def at(x, y, z=0.0):
 PRINT = {k: bpy.data.images.load(f'{legend}/{k}.png') for k in ('faces', 'labels')}
 
 
-def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, print_on='labels', sub=0.0):
+def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, print_on='labels', sub=0.0, fleck=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     n, l = m.node_tree.nodes, m.node_tree.links
@@ -57,6 +57,21 @@ def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, prin
         l.new(t.outputs['Color'], mix.inputs['B'])
         l.new(t.outputs['Alpha'], mix.inputs['Factor'])
         l.new(mix.outputs['Result'], b.inputs['Base Color'])
+    if fleck:
+        # the fine light and dark speckle of satin paint, under the print
+        spot = n.new('ShaderNodeTexNoise')
+        spot.inputs['Scale'].default_value = 14
+        spot.inputs['Detail'].default_value = 2
+        ramp = n.new('ShaderNodeMapRange')
+        ramp.inputs['From Min'].default_value, ramp.inputs['From Max'].default_value = 0.3, 0.7
+        ramp.inputs['To Min'].default_value, ramp.inputs['To Max'].default_value = 1 - fleck, 1 + fleck
+        paint = n.new('ShaderNodeVectorMath')
+        paint.operation = 'SCALE'
+        paint.inputs[0].default_value = rgb
+        l.new(geo.outputs['Position'], spot.inputs['Vector'])
+        l.new(spot.outputs['Fac'], ramp.inputs['Value'])
+        l.new(ramp.outputs['Result'], paint.inputs['Scale'])
+        l.new(paint.outputs['Vector'], mix.inputs['A'] if print_on else b.inputs['Base Color'])
     if grain:
         tex = n.new('ShaderNodeTexNoise')
         tex.inputs['Scale'].default_value = grain_size
@@ -70,15 +85,15 @@ def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, prin
     return m
 
 
-BODY = plastic('body', (0.016, 0.016, 0.018), 0.44, grain=0.9, grain_size=15)
-EDGE = plastic('edge', (0.034, 0.034, 0.038), 0.40, grain=0.5, grain_size=15, print_on=None)
+BODY = plastic('body', (0.024, 0.024, 0.026), 0.50, grain=1.0, grain_size=15, fleck=0.55)
+EDGE = plastic('edge', (0.036, 0.036, 0.039), 0.44, grain=0.6, grain_size=15, fleck=0.4, print_on=None)
 PANEL = plastic('panel', (0.0015, 0.0015, 0.0018), 0.10, coat=0.6)
-RING = plastic('ring', (0.055, 0.055, 0.062), 0.26, coat=0.35, print_on=None)
+RING = plastic('ring', (0.050, 0.050, 0.057), 0.24, coat=0.35, fleck=0.2, print_on=None)
 WELL = plastic('well', (0.006, 0.006, 0.007), 0.32, print_on=None)
-LIGHT = plastic('light', (0.83, 0.835, 0.845), 0.20, coat=0.55, sub=0.06, print_on='faces')
-DARK = plastic('dark', (0.014, 0.014, 0.016), 0.36, grain=0.15, grain_size=30, coat=0.15, print_on='faces')
-TEAL = plastic('teal', (0.13, 0.72, 0.60), 0.20, coat=0.55, sub=0.05, print_on='faces')
-ORANGE = plastic('orange', (0.92, 0.29, 0.012), 0.20, coat=0.55, sub=0.05, print_on='faces')
+LIGHT = plastic('light', (0.80, 0.805, 0.825), 0.40, coat=0.08, sub=0.06, print_on='faces')
+DARK = plastic('dark', (0.020, 0.020, 0.022), 0.42, grain=0.5, grain_size=18, fleck=0.5, print_on='faces')
+TEAL = plastic('teal', (0.13, 0.66, 0.55), 0.40, coat=0.08, sub=0.05, print_on='faces')
+ORANGE = plastic('orange', (0.86, 0.28, 0.018), 0.40, coat=0.08, sub=0.05, print_on='faces')
 
 
 # ---------- shapes ----------
@@ -153,6 +168,14 @@ def dome(x, y, r, top, mat, dish=0.0, edge=0.42, foot=-0.6):
 
 
 KEYS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keys.json')))
+# the photos were measured in a frame a little larger than the case
+F = KEYS['FRAME']
+K = W / F['w']
+for g in (KEYS['SMALL'], KEYS['BIG']):
+    g['x'], g['y'], g['r'] = [(x - F['x']) * K for x in g['x']], [(y - F['y']) * K for y in g['y']], g['r'] * K
+KEYS['SMALL']['down'] = (KEYS['SMALL']['down'] - F['y']) * K
+KEYS['rocker'] = [(KEYS['rocker'][0] - F['x']) * K, (KEYS['rocker'][1] - F['y']) * K]
+KEYS['dark'], KEYS['ok'] = KEYS['dark'] * K, KEYS['ok'] * K
 SMALL, LARGE = KEYS['SMALL'], KEYS['BIG']
 TOP, BIG = SMALL['x'], LARGE['x']
 R1, R2, R3, R4, R5 = SMALL['y']
@@ -175,15 +198,15 @@ for (x, y), r, mat, kind in keys:
     if kind == 'dk':
         dome(x, y, r, 0.50 + press * 0.8, mat, dish=-0.20, edge=0.34)
     elif kind == 'lt':
-        dome(x, y, r, 0.88 + press, mat, dish=-0.10, edge=0.44)
+        dome(x, y, r, 0.88 + press, mat, dish=-0.05, edge=0.24)
     else:
-        dome(x, y, r, 1.0 + press, mat, dish=-0.14, edge=0.52)
+        dome(x, y, r, 1.0 + press, mat, dish=-0.07, edge=0.28)
 # the cursor pad: four keys in flat sunken rings, joined to OK by arms
 cx, cy = PADS[2]
 
 
 def cross_loop():
-    R, a, hub = 26.3, 8, KEYS['ok'] + 1.2
+    R, a, hub = 26.3 * K, 8 * K, KEYS['ok'] + 1.2
     half, inner = math.asin(a / R), math.asin(a / hub)
     pts = []
     for q, (ex, ey) in enumerate([PADS[3], PADS[4], PADS[1], PADS[0]]):
@@ -206,15 +229,15 @@ for x, y in PADS:
     dome(x, y, KEYS['ok'] if ok else KEYS['dark'], 0.50 + press * 0.8, DARK, dish=-0.20, edge=0.34)
 # page up and down
 rx, ry = KEYS['rocker']
-holes.append(rounded(rx - 20.9, ry - 45.1, 41.8, 90.2, 20.9, 24))
-slab('rocker', [rounded(rx - 19.6, ry - 43.8, 39.2, 87.6, 19.6, 24)], -0.5, 0.42 + press * 0.7, 0.3, DARK, 8)
+holes.append(rounded(rx - 20.5, ry - 45.4, 41, 90.8, 20.5, 24))
+slab('rocker', [rounded(rx - 19.2, ry - 44.1, 38.4, 88.2, 19.2, 24)], -0.5, 0.42 + press * 0.7, 0.3, DARK, 8)
 
 # the front is a raised plate; the case steps down round it, then flares out to a second edge
 STEPS = 24
-face = rounded(9, 3.4, W - 18, H - 8, [27, 27, 37, 37], STEPS)
-outer = rounded(0, 0, W, H, [35, 35, 44, 44], STEPS)
-glass = rounded(11.3, 5.4, W - 22.6, 321.4, [25, 25, 37, 37], STEPS)
-gap = rounded(10.8, 4.9, W - 21.6, 322.4, [25.5, 25.5, 37.5, 37.5], STEPS)
+face = rounded(8.4, 8, W - 16.8, H - 16.4, [32, 32, 38, 38], STEPS)
+outer = rounded(0, 0, W, H, [41, 41, 47, 47], STEPS)
+glass = rounded(11.9, 11.2, W - 23.8, 333.8, [28.5, 28.5, 36, 36], STEPS)
+gap = rounded(11.4, 10.7, W - 22.8, 334.8, [29, 29, 36.5, 36.5], STEPS)
 
 
 def skirt(inner, out, prof, mat):
@@ -233,8 +256,8 @@ def skirt(inner, out, prof, mat):
 
 
 slab('body', [face, gap] + holes, -1.0, 0, 0.16, BODY, 8)
-skirt(face, outer, [(0.02, -0.12), (0.05, -0.2), (0.14, -0.55), (0.30, -1.05), (0.46, -1.5), (0.6, -1.7)], BODY)
-skirt(face, outer, [(0.54, -1.75), (0.58, -1.55), (0.61, -1.30), (0.65, -1.14), (0.70, -1.08), (0.76, -1.10), (0.86, -1.32), (0.95, -1.8), (0.99, -2.4), (1.0, -3.0), (0.97, -3.6)], EDGE)
+skirt(face, outer, [(0.02, -0.12), (0.05, -0.2), (0.10, -0.5), (0.18, -0.85), (0.28, -1.0)], BODY)
+skirt(face, outer, [(0.20, -1.05), (0.24, -0.85), (0.29, -0.66), (0.35, -0.57), (0.45, -0.55), (0.60, -0.62), (0.75, -0.82), (0.88, -1.25), (0.96, -1.9), (1.0, -2.6), (1.0, -3.1), (0.97, -3.6)], EDGE)
 slab('back', [rounded(6, 6, W - 12, H - 12, 34, 20)], -3.7, -1.9, 0.1, WELL)
 slab('panel', [glass], -1.0, 0.05, 0.05, PANEL, 6)
 

@@ -75,9 +75,6 @@
     settings: ['angle', 'complex', 'display', 'grid', 'axes', 'eq', 'deriv', 'vwin', 'union', 'fraction', 'numbers'],
     cx: true, hidden: false, edit: false, dom: { a: -3, b: 3, s: 1 },
     lines: Array.from({ length: 20 }, (_, i) => ({ type: 'y=', e: new Entry(), e2: new Entry(), on: true, color: ['Blue', 'Red', 'Green', 'Magenta', 'Black', 'Cyan'][i % 6] })),
-    full() {
-      return this.tab === 1 && (this.v.mode || this.hidden);
-    },
     get rows() {
       // parametric functions take two lines; one empty function waits after the last one used
       const used = this.lines.reduce((m, l, i) => (l.e.empty && l.e2.empty ? m : i), -1);
@@ -125,7 +122,7 @@
               return Number.isFinite(x) ? [g.X(x), g.Y(y)] : null;
             });
           } });
-        } else for (const c of curvesOf(l.e.root, 'x')) out.push({ ...c, color, label, i, l, ineq: '<>≤≥'.includes(l.type[1]) ? l.type[1] : null, dash: '<>'.includes(l.type[1]) ? [5, 4] : [], table: [c.f] });
+        } else for (const c of curvesOf(l.e.root, 'x')) out.push({ ...c, color, label, i, l, ineq: '<>≤≥'.includes(l.type[1]) ? l.type[1] : null, dash: '<>'.includes(l.type[1]) ? 6 : 0, table: [c.f] });
       });
       return out;
     },
@@ -145,26 +142,25 @@
       const list = this.cs.filter((c) => c.ineq);
       if (!list.length) return;
       const g = gr.g,
-        W = 192,
-        H = Math.round(gr.H / 2);
+        W = 190,
+        H = Math.round(gr.H / 2) - 2; // shaded in blocks of two dots, inside the clear edge
       const hit = (c, x, y) => {
         const v = c.f(x);
         return Number.isFinite(v) && (c.ineq === '>' || c.ineq === '≥' ? y > v : y < v);
       };
       const cells = [];
       for (let i = 0; i < W; i++) {
-        const x = gr.w.xmin + ((i + 0.5) / W) * (gr.w.xmax - gr.w.xmin);
+        const x = gr.toX(3.5 + i * 2);
         const vs = list.map((c) => c.f(x));
         for (let j = 0; j < H; j++) {
-          const y = gr.w.ymax - ((j + 0.5) / H) * (gr.w.ymax - gr.w.ymin);
+          const y = gr.toY(3.5 + j * 2);
           const on = list.filter((c, k) => Number.isFinite(vs[k]) && (c.ineq === '>' || c.ineq === '≥' ? y > vs[k] : y < vs[k]));
           if (U.opt.union ? on.length : on.length === list.length) cells.push([i, j, on[0].color]);
         }
       }
       g.save();
-      g.imageSmoothingEnabled = false;
       const tint = {};
-      for (const [i, j, c] of cells) ((g.fillStyle = tint[c] = tint[c] || gr.dither(c)), g.fillRect(i * 2, j * 2, 2, 2));
+      for (const [i, j, c] of cells) ((g.fillStyle = tint[c] = tint[c] || gr.dither(c)), g.fillRect(3 + i * 2, 3 + j * 2, i === W - 1 ? 1 : 2, 2));
       g.restore();
     },
     view() {
@@ -331,8 +327,7 @@
       return this.key(k);
     },
     graphKey(k) {
-      if (k === 'PageDown' || k === 'PageUp') return (this.hidden = k === 'PageDown'), true;
-      if (this.hidden && ['OK', 'EXE', 'AC', 'Back', 'DEL'].includes(k)) return (this.hidden = false), true;
+      if (this.hidden && k === 'Back') return (this.hidden = false), true;
       if (k === 'Back') return U.tab(0), true;
       return false;
     },

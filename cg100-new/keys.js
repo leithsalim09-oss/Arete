@@ -3,29 +3,32 @@
   const { press, render } = window.CGU;
   const box = document.getElementById('keys');
   const SAY = { '→k': 'Right', '←': 'Left', '↑': 'Up', '↓': 'Down', Prev: 'Previous tab', Next: 'Next tab', x: 'x, theta, T, Y', frac: 'Fraction', exp: 'e to the power', '√': 'Square root', '^': 'Power', 'x²': 'Squared', DEL: 'Delete', Back: 'Back', PageUp: 'Page up', PageDown: 'Page down' };
-  // Centres and radii on a case 417 wide and 888 tall, the same numbers as tools/cg100-render/keys.json.
-  const SMALL = [53, 115.3, 177.5, 239.7, 302, 364.2],
-    BIG = [54.8, 131.6, 208.5, 285.4, 362.2];
+  // Measured from photos in a frame 432 wide, scaled to the case (417 by 888), the same numbers as tools/cg100-render/keys.json.
+  const K = 417 / 432,
+    X = (x) => (x + 7.5) * K,
+    Y = (y) => (y + 45) * K;
+  const SMALL = [53, 115.2, 177.5, 239.7, 302, 364.2].map(X),
+    BIG = [58, 133.3, 208.5, 283.7, 358.9].map(X);
   const rows = [
-    [362.5, SMALL, 18.4, ['ON', 'HOME', 'Prev', '↑', 'Next']],
-    [411.5, SMALL, 18.4, ['SETTINGS', 'Back', '←', 'OK', '→k']],
-    [472, SMALL, 18.9, ['SHIFT', 'ALPHA', 'VARIABLE', '↓', 'CATALOG', 'TOOLS']],
-    [522.5, SMALL, 18.9, ['x', 'frac', '√', '^', 'x²', 'exp']],
-    [573, SMALL, 18.9, [',', 'sin', 'cos', 'tan', '(', ')']],
-    [629.5, BIG, 25, ['7', '8', '9', 'DEL', 'AC']],
-    [691.3, BIG, 25, ['4', '5', '6', '×', '÷']],
-    [753.6, BIG, 25, ['1', '2', '3', '+', '−']],
-    [816.6, BIG, 25, ['0', '.', '×10', 'FORMAT', 'EXE']],
+    [353.4, SMALL, 18.4, ['ON', 'HOME', 'Prev', '↑', 'Next']],
+    [405.6, SMALL, 18.4, ['SETTINGS', 'Back', '←', 'OK', '→k']],
+    [467.9, SMALL, 18.9, ['SHIFT', 'ALPHA', 'VARIABLE', '↓', 'CATALOG', 'TOOLS']],
+    [520, SMALL, 18.9, ['x', 'frac', '√', '^', 'x²', 'exp']],
+    [572.2, SMALL, 18.9, [',', 'sin', 'cos', 'tan', '(', ')']],
+    [629.5, BIG, 24, ['7', '8', '9', 'DEL', 'AC']],
+    [691.9, BIG, 24, ['4', '5', '6', '×', '÷']],
+    [754.2, BIG, 24, ['1', '2', '3', '+', '−']],
+    [816.6, BIG, 24, ['0', '.', '×10', 'FORMAT', 'EXE']],
   ];
   const button = (k, x, y, w, h, round, name) => `<button data-k="${k}" aria-label="${SAY[k] || k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${round}">${name}</button>`;
   let html = '';
   for (const [y, xs, r, keys] of rows)
     keys.forEach((k, i) => {
-      const rad = k === 'OK' ? 21.3 : k === '↓' ? 18.4 : r;
-      html += button(k, xs[i] - rad, (k === '↓' ? 461.5 : y) - rad, rad * 2, rad * 2, '50%', k.replace('→k', '→'));
+      const rad = K * (k === 'OK' ? 21.3 : k === '↓' ? 18.4 : r);
+      html += button(k, xs[i] - rad, Y(k === '↓' ? 457.9 : y) - rad, rad * 2, rad * 2, '50%', k.replace('→k', '→'));
     });
   // the page up and down rocker is one tall key
-  html += button('PageUp', 344.6, 343.2, 39.2, 43.8, '19.6px 19.6px 0 0', '︽') + button('PageDown', 344.6, 387, 39.2, 43.8, '0 0 19.6px 19.6px', '︾');
+  html += button('PageUp', X(364.5) - 19.2, Y(379.5) - 44.1, 38.4, 44.1, '19.2px 19.2px 0 0', '︽') + button('PageDown', X(364.5) - 19.2, Y(379.5), 38.4, 44.1, '0 0 19.2px 19.2px', '︾');
   box.innerHTML = html;
   // The body and its labels are a picture of a 3D model. A second picture, with every key pushed in, shows through the key being pressed.
   // The plain buttons only show if the pictures do not load.

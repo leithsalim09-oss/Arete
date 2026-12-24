@@ -31,6 +31,7 @@
     ask: (t, fields, done) => ui.open(new Ask(t, fields, done)),
     start(name) {
       this.stack = [];
+      this.drawn = false;
       if (!apps[name]) return this.msg('This app is not in the emulator yet.', name);
       const a = (this.app = apps[name]);
       if (a.oneway && a.tab) ((a.tab = 0), (a.page = null));
@@ -41,6 +42,7 @@
       const was = a.tab;
       a.leave?.(was);
       a.tab = i;
+      a.hidden = false;
       try {
         a.show?.(i);
       } catch (err) {
@@ -64,7 +66,10 @@
       t: 'Display', right: S.display,
       sub: () => ['Fix', 'Sci', 'Norm'].map((k) => ({ t: k, sub: () => (k === 'Norm' ? [1, 2] : k === 'Fix' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).map((n) => ({ t: k + n, on: S.display === k + n, run: () => ((S.display = k + n), keep()) })) })),
     }),
-    fraction: () => tick('Fraction Result', ['d/c', 'a b/c'], () => (S.fraction === 'mixed' ? 'a b/c' : 'd/c'), (v) => ((S.fraction = v === 'd/c' ? 'improper' : 'mixed'), keep())),
+    fraction: () => {
+      const ic = (f) => `<span class="fc ink ${f}"><i></i><i></i></span>`;
+      return { t: 'Fraction Result', icon: ic(S.fraction), sub: () => ['improper', 'mixed'].map((f) => ({ t: 'Fraction', h: ic(f), on: S.fraction === f, run: () => ((S.fraction = f), keep()) })) };
+    },
     complex: () => tick('Complex Mode', ['Real', 'a+bi', 'r∠θ'], () => S.complex, (v) => ((S.complex = v), keep())),
     format: () => ({ ...tick('FORMAT Key', ['√π ↔ Decimal', 'Format Menu'], () => (ui.opt.format === 'Decimal' ? '√π ↔ Decimal' : 'Format Menu'), (v) => ((ui.opt.format = v === 'Format Menu' ? v : 'Decimal'), keep())), right: ui.opt.format === 'Decimal' ? 'Toggle' : 'Menu' }),
     simplify: () => tick('Simplify', ['Auto', 'Manual'], () => S.simplify, (v) => ((S.simplify = v), keep())),
@@ -182,13 +187,17 @@
     }
     // 192 dots: the tabs cover the bottom 24 until they are hidden
     get height() {
-      return this.tall || (ui.app?.full?.() ? 192 : 168);
+      return this.tall || 192;
     }
     paint(cv) {
+      this.scene();
+      this.gr.end(cv);
+    }
+    scene() {
       const gr = this.gr;
       gr.grid = ui.opt.grid;
       gr.axes = ui.opt.axes;
-      gr.begin(cv, this.height);
+      gr.begin(this.height);
       const cs = this.curves();
       this.extra?.(gr, 'under');
       for (const c of cs) this.trace1(c);
@@ -202,15 +211,16 @@
         const [a, b] = m.area;
         gr.shade(c.f, m.other ? m.other.f : () => 0, a, b, c.color);
       }
-      if (m.lines) m.lines.forEach((t, i) => gr.text(t, i % 2 ? 194 : 3, gr.H - (i < 2 ? 28 : 6), '#000', 'left', true));
-      if (top) gr.text(top, 2, 14, c.color);
+      if (m.lines) m.lines.forEach((t, i) => gr.text(t, i % 2 ? 194 : 3, gr.H - (i < 2 ? 28 : 6), '#000', 'left', 'big'));
+      if (top) gr.text(top.replace(/\^2(?!\d)/g, '²').replace(/\^3(?!\d)/g, '³'), 2, 15, c.color, 'left', 'curly');
       const H = gr.H;
       if (m.name && !(m.p && m.name.includes('ER:'))) gr.text(m.name, 380, m.p ? H - 28 : H - 32, '#000', 'right');
       else if (m.name) gr.text(m.name, 380, H - 28, '#000', 'right');
       if (m.p) {
+        if (m.kind === 'trace') this.note(m.p);
         gr.dot(m.p[0], m.p[1], '#ff00ff', 'plus');
-        gr.text(`X=${dec(m.p[0])}`, 3, H - 6, '#000', 'left', true);
-        gr.text(`Y=${dec(m.p[1])}`, 194, H - 6, '#000', 'left', true);
+        gr.text(`X=${dec(m.p[0])}`, 3, H - 6, '#000', 'left', 'big');
+        gr.text(`Y=${dec(m.p[1])}`, 194, H - 6, '#000', 'left', 'big');
         if (ui.opt.deriv && m.kind === 'trace' && c?.f) {
           let d = NaN;
           try {
@@ -221,7 +231,7 @@
           gr.text(`dy/dx=${dec(d)}`, 4, H - 27);
         }
       }
-      if (m.line) gr.text(m.line, 3, H - (m.p ? 27 : 6), '#000', 'left', !m.p);
+      if (m.line) gr.text(m.line, 3, H - (m.p ? 27 : 6), '#000', 'left', m.p ? '' : 'big');
     }
     trace1(c) {
       const gr = this.gr;
@@ -235,7 +245,24 @@
       if (s.v !== undefined) gr.line(gr.X(s.v), 0, gr.X(s.v), gr.H, k, 1.5);
       else if (s.h !== undefined) gr.line(0, gr.Y(s.h), 384, gr.Y(s.h), k, 1.5);
       else if (s.f) gr.path(gr.curve(s.f), k, 1.5);
-      else gr.dot(...s.p, k);
+      else {
+        if (s.note) this.note(s.p);
+        gr.dot(...s.p, s.c || k);
+      }
+    }
+    // dotted lines to the axes and the coordinates beside the point
+    note([x, y]) {
+      if (!ui.opt.coord) return;
+      const gr = this.gr,
+        [p, q] = [gr.X(x), gr.Y(y)],
+        at = (v, top) => Math.max(3, Math.min(top, v));
+      gr.beat = 0;
+      gr.line(p, q, p, at(gr.Y(0), gr.H - 3), '#000', 1, 3);
+      gr.beat = 0;
+      gr.line(p, q, at(gr.X(0), 381), q, '#000', 1, 3);
+      const s = `(${window.CGS.short(C.num(x), 6)},${window.CGS.short(C.num(y), 6)})`,
+        wide = gr.wide(s, 'fine');
+      gr.text(s, p + 9 + wide > 382 ? p - 9 - wide : p + 9, Math.max(16, Math.min(gr.H - 26, q + 10)), '#000', 'left', 'fine');
     }
     get usable() {
       return this.curves().filter((c) => c.f);
@@ -340,7 +367,7 @@
           { t: 'Zoom Auto', run: () => this.auto() },
           { t: 'Zoom In', run: () => gr.zoom(0.5) }, { t: 'Zoom Out', run: () => gr.zoom(2) },
           { t: 'Zoom Square', run: () => {
-            const hx = (w.xmax - w.xmin) / 2, hy = (hx * this.height) / 384, m = (w.ymin + w.ymax) / 2;
+            const hx = (w.xmax - w.xmin) / 2, hy = (hx * (this.height - 6)) / 378, m = (w.ymin + w.ymax) / 2;
             gr.saved = { ...w };
             Object.assign(w, { ymin: m - hy, ymax: m + hy });
           } },
@@ -457,7 +484,7 @@
         return true;
       }
       if (k === 'OK' || k === 'EXE') {
-        if (m.kind === 'trace') gr.sketch.push({ p: m.p });
+        if (m.kind === 'trace') gr.sketch.push({ p: m.p, c: m.cs[m.at].color, note: true });
         if (m.kind === 'touch') {
           const [x, y] = m.p;
           let d = C.tidyFloat(C.derivative(m.cs[0].f, x));
@@ -534,25 +561,27 @@
   // ---------- the whole screen ----------
   const battery = '<svg class="bat" viewBox="0 0 12 18"><path d="M4 1h4v2h3v14H1V3h3z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M3 5h6v10H3z" fill="#fff"/></svg>';
   const chevrons = '<svg class="up" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.500" fill="#f6f7f4"/><path d="M4 8l4-4 4 4M4 12l4-4 4 4" fill="none" stroke="#000" stroke-width="1.700"/></svg>';
+  // a graph takes the whole screen while it is being traced, or once the tabs have been put away
+  const full = (a) => a.full?.() || !!(ui.drawn && (a.hidden || a.view?.().mode));
   function status(a) {
     if (!ui.app) return `${battery}${ui.opt.country && ui.opt.country !== 'International' ? `<span class="land">${{ 'United Kingdom': 'UK', 'United States': 'US' }[ui.opt.country]}</span>` : ''}<strong>HOME</strong>`;
-    const mode = a.full?.() && a.view?.().mode;
+    const mode = ui.drawn && a.view?.().mode;
     if (mode) return `${battery}<span class="hint">${mode.kind === 'pick' ? '[▲][▼]: Choose graph, [OK]' : mode.hint || '[OK]: Show coordinates'}</span>`;
     if (a.bare) return battery + (a.head?.() ? `<span class="hint">${a.head()}</span>` : '');
-    if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span>${a.noup ? '' : chevrons}`;
+    if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span>${full(a) && a.tabs ? chevrons : ''}`;
     if (a.money) return `${battery}<span style="margin-left:92px">${S.display}</span>${a.tab ? '<span class="sp" style="margin-left:auto;margin-right:78px">365</span>' : ''}`;
     const key = a.typing?.()?.mark ? '<span class="sh"><svg width="8" height="11" viewBox="0 0 8 11" fill="none" stroke="#000"><path d="M.5 2h7v8.5h-7z"/><path d="M2.5 1.5h3" stroke-width="3"/></svg></span>' : ui.shift ? '<span class="sh">S</span>' : ui.alpha || ui.lock ? `<span class="al">A${ui.lock ? '🔒︎' : ''}</span>` : '';
-    return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}${a.sheet ? '<span style="margin-left:-5px">SHEET</span>' : ''}${a.hidden && a.tab === 1 ? chevrons : ''}`;
+    return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}${a.sheet ? '<span style="margin-left:-5px">SHEET</span>' : ''}${a.tabs && full(a) ? chevrons : ''}`;
   }
   function tabs(a) {
     const t = a.tabs,
       i = a.tab;
-    if (!t || a.full?.()) return '';
+    if (!t || full(a)) return full(a) && !a.view().mode ? '<div class="peek"></div>' : '';
     const ring = !a.oneway,
       last = i > 0 && i === t.length - 1; // the last tab shows the one before it
     const name = (n) => (typeof t[n] === 'function' ? t[n]() : t[n]);
     const more = '<svg class="more" viewBox="0 0 8 24"><path d="M1 0l5 12-5 12"/></svg>';
-    const back = `<i data-key="Prev">${ring || i > 0 ? '<svg viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4"/></svg>' : ''}${last && !ring ? more : ''}</i>`;
+    const back = `<i data-key="Prev">${ring || i > 0 ? '<svg viewBox="0 0 16 16"><path d="M2 3v10M14 8H5M9 4L5 8l4 4"/></svg>' : ''}${last ? (ring ? '<svg class="more" viewBox="0 0 8 24"><path d="M7 5v14"/></svg>' : more) : ''}</i>`;
     const on = '<svg viewBox="0 0 16 16"><path d="M14 3v10M2 8h9M7 4l4 4-4 4"/></svg>';
     if (last) return `<div class="tabs last ${ring ? 'ring' : 'way'}">${back}<div class="t" data-key="Prev">${name(i - 1)}</div><div class="t on">${name(i)}</div><i data-key="Next">${ring ? on : ''}</i></div>`;
     return `<div class="tabs ${ring ? 'ring' : 'way'}">${back}<div class="t on ${i > 0 && !ring ? 'cut' : ''}">${name(i)}</div><div class="t ${!ring && t[i + 2] === undefined ? 'end' : ''}" data-key="Next">${name(i + 1)}${!ring && t[i + 2] !== undefined ? more : ''}</div><i data-key="Next">${on}</i></div>`;
@@ -572,11 +601,12 @@
       if (!(err instanceof C.CalcError)) console.error(err);
       if (!ui.stack.length) ui.msg(err instanceof C.CalcError ? err.message : 'Syntax ERROR');
     }
+    ui.drawn = !!a?.view && body.includes('id="cv"');
     const over = ui.stack.map((m, i) => {
       const inner = m.note ? `<div class="pop note"><h4>${esc(m.title)}</h4><p>${m.html || esc(m.note)}</p><div class="ok sel" data-key="OK">OK</div></div>` : m.html();
       return i === ui.stack.length - 1 ? `<div class="veil">${inner}</div>` : '';
     }).join('');
-    lcd.innerHTML = `<div class="stat">${status(a || {})}</div><div class="body ${!a?.tabs || a.full?.() ? 'full' : ''} ${ui.opt.numbers ? '' : 'nonum'}">${body}</div>${a ? tabs(a) : ''}${over}`;
+    lcd.innerHTML = `<div class="stat">${status(a || {})}</div><div class="body ${!a?.tabs || full(a) ? 'full' : ''} ${ui.opt.numbers ? '' : 'nonum'}">${body}</div>${a ? tabs(a) : ''}${over}`;
     const cv = $('cv');
     if (cv && a?.view) a.view().paint(cv);
     const c = lcd.querySelector('.veil .caret, .veil .slot.on') || lcd.querySelector('.caret, .slot.on');
@@ -589,6 +619,8 @@
         if (p.right > q.right - 8 * z) box.scrollLeft += (p.right - q.right) / z + 30;
       }
     }
+    // a line too long for the screen ends in a blue arrow
+    lcd.querySelectorAll('.hist .line').forEach((n) => (n.classList.contains('ans') ? n.firstElementChild.offsetWidth : n.scrollWidth - n.scrollLeft) > n.clientWidth + 1 && n.classList.add('more'));
     lcd.querySelectorAll('.line.now, .line.sel').forEach((n) => n.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
     lcd.scrollTop = 0;
     $('say').textContent = a ? '' : HOME[ui.home];
@@ -730,7 +762,9 @@
     }
     if (k === 'PASTE') return ui.clip && a.entry?.()?.put(...ui.clip);
     if (far && (k === '←' || k === '→k') && e) return e.home(k === '→k');
+    if (ui.drawn && a.tabs && !a.view().mode && (k === 'PageDown' || k === 'PageUp')) return (a.hidden = k === 'PageDown');
     if (a.key(k, far)) return;
+    if (ui.drawn && a.tabs && !a.view().mode && (k === 'OK' || k === 'EXE' || k === 'AC')) return (a.hidden = true);
     if ((k === 'Next' || k === 'Prev') && a.tabs) {
       const n = a.tabs.length,
         to = a.tab + (k === 'Next' ? 1 : -1);
@@ -823,6 +857,8 @@
     flash(k);
     press(k, true);
   });
+  // the graph is a picture, so its letters must be there before it is drawn
+  Promise.all(['LCDtext', 'LCDfine', 'LCDxs', 'LCDx', 'LCDmono'].map((n) => document.fonts.load(`17px ${n}`))).then(render, () => {});
   const flash = (k) => {
     const b = document.querySelector(`#keys [data-k="${CSS.escape(k)}"]`);
     if (!b) return;
