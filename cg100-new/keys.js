@@ -112,7 +112,14 @@
   const fit = document.getElementById('fit'),
     body = document.getElementById('case');
   function size() {
-    const s = Math.min((innerWidth - 40) / 417, (innerHeight - 40) / 888, 1.6);
+    const on = (c) => document.body.classList.contains(c),
+      wide = innerWidth > 860;
+    // the practice panel sits beside the calculator, or above it on a phone
+    const side = on('with') && wide ? 420 : 0,
+      above = on('task') && !wide ? document.getElementById('practice').offsetHeight : !wide && location.hash !== '#paper' ? 44 : 0,
+      edge = wide ? 40 : 20;
+    const across = (innerWidth - edge - side) / 417;
+    const s = on('big') ? Math.min(across, 2) : Math.min(across, (innerHeight - edge - above) / 888, 1.6);
     body.style.transform = `scale(${s})`;
     fit.style.width = 417 * s + 'px';
     fit.style.height = 888 * s + 'px';

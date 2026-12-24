@@ -555,7 +555,7 @@
     if (settings && !ui.stack.length) press('SETTINGS');
   }
   function press(k, raw = false) {
-    ui.onkey?.(k);
+    if (ui.onkey?.(k)) return;
     if (!ui.on) {
       if (k === 'ON') ui.on = true;
       return render();
@@ -670,6 +670,7 @@
     const top = ui.stack.at(-1),
       d = t.dataset;
     if (d.key) return press(d.key, true);
+    if (ui.guided?.()) return; // practice follows the keys
     shield(() => {
       if (d.pick !== undefined && top instanceof Menu) choose(top, +d.pick);
       else if (d.pick !== undefined && top) {

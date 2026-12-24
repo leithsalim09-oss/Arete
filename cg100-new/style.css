@@ -13,7 +13,7 @@
 @font-face { font-family: Keys; font-weight: 600; src: url(fonts/barlow-semi-condensed-latin-600-normal.woff2); }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { background: radial-gradient(120% 90% at 28% 8%, #f1eeea 0, #dcd8d2 45%, #b9b4ad 100%) fixed; display: grid; place-items: center; overflow: hidden; }
+body { display: grid; place-items: center; overflow: hidden; }
 #fit { position: relative; }
 #case {
   position: absolute; left: 0; top: 0; width: 417px; height: 888px; transform-origin: 0 0;
@@ -252,3 +252,41 @@ body { background: radial-gradient(120% 90% at 28% 8%, #f1eeea 0, #dcd8d2 45%, #
 .fn3.sel { background: #000; color: #fff; } .fn3.sel .mono b { color: #fff !important; } .fn3.sel .caret { box-shadow: 0 0 0 1px #fff; }
 .fn3 .tick { width: 14px; height: 14px; margin: 0 4px; border: 1.3px solid currentColor; flex: none; } .fn3 .tick.on { background: currentColor; box-shadow: inset 0 0 0 2px #fbfcfa; }
 .help3 { padding: 14px 8px; font-size: 15px; line-height: 20px; color: #555; }
+
+/* ---------- guided practice ---------- */
+body { background: radial-gradient(90% 80% at 32% 18%, #4d9ba0 0, #21616b 42%, #0d2c36 100%) fixed; font-family: Keys, 'Arial Narrow', sans-serif; }
+body.with { grid-template-columns: auto minmax(300px, 380px); justify-content: center; gap: clamp(20px, 4vw, 64px); }
+#practice { color: #eaf6f4; font: 500 17px/1.4 Keys, sans-serif; align-self: center; max-height: 94vh; overflow: auto; padding: 4px; }
+body:not(.with) #practice { position: fixed; right: 16px; top: 14px; z-index: 5; }
+#practice h1 { font: 700 30px/1.1 Keys, sans-serif; margin: 14px 0 8px; text-wrap: balance; }
+#practice p { margin: 0 0 14px; }
+#practice .ask { font-size: 20px; line-height: 1.35; color: #fff; }
+#practice button { font: 600 16px/1 Keys, sans-serif; color: #eaf6f4; background: #ffffff1c; border: 1px solid #ffffff3a; border-radius: 9px; padding: 11px 13px; cursor: pointer; }
+#practice button:hover { background: #ffffff30; }
+#practice button:focus-visible { outline: 2px solid #ffa21f; outline-offset: 2px; }
+#practice .px { padding: 8px 12px; margin-right: 8px; background: #0b2a33a0; }
+.skills { display: grid; gap: 7px; } #practice .skills button { text-align: left; font-size: 17px; }
+#practice ol { margin: 0 0 14px; padding: 0 0 0 24px; } #practice li { padding: 3px 0; color: #b9d8d6; }
+#practice li.past { color: #7fd8c5; } #practice li.now { color: #fff; font-weight: 600; } #practice li::marker { font-weight: 700; }
+#practice kbd { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 4px; font: 600 14px/1 Keys, sans-serif; }
+#practice kbd b { background: #f3f5f7; color: #17181a; border-radius: 6px; padding: 5px 8px; min-width: 24px; text-align: center; font-weight: 600; }
+#practice kbd .was { opacity: .35; } #practice kbd .is { background: #ffa21f; }
+.yes { color: #9ff0dc; font-weight: 600; font-size: 19px; } .no { color: #ffd08a; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+#keys button.lit { z-index: 3; box-shadow: 0 0 0 3px #ffb52b, 0 0 18px 6px #ffa21fb0 !important; }
+body.big { overflow: auto; align-items: start; }
+body.big:not(.with) { place-items: start center; }
+body.big #practice { position: sticky; top: 8px; align-self: start; }
+body.framed { background: radial-gradient(90% 80% at 32% 18%, #2c6f77 0, #174b55 45%, #0b2630 100%) fixed; }
+@media (max-width: 860px) {
+  body:not(.task) { place-items: end center; }
+  body.with:not(.task) { display: block; overflow: auto; } body.with:not(.task) #fit { display: none; }
+  body.with:not(.task) #practice { max-height: none; padding: 16px; }
+  body:not(.with) #practice { top: 6px; right: 10px; opacity: .92; }
+  #practice [data-do='big'] { display: none; }
+  body.task { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  body.task #practice { order: -1; align-self: center; box-sizing: border-box; width: min(96vw, 440px); flex: none; padding: 8px 0; overflow: visible; }
+  body.task #practice h1, body.task #practice li:not(.now), body.task #practice .acts [data-do='again'] { display: none; }
+  body.task #practice p { font-size: 15px; margin: 6px 0; } body.task #practice ol { margin: 0; padding-left: 20px; font-size: 15px; }
+  body.task #practice button { font-size: 14px; padding: 8px 10px; } body.task .acts { margin-top: 6px; }
+}
