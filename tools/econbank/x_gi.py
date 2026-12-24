@@ -8,65 +8,70 @@ def register(B):
     T = Topic(B, 'Government intervention', 'xgi')
 
     # ------------------------------- 9 marks, B
-    T.nine(TA, (1650, 'one shift of supply caused by a specific tax, with the external cost already explained in the extract'), 'AQA 2023 P1 Q03 (tax shape)', 'Ten pence a cup',
-           '''Two and a half billion paper cups are thrown away in the country each year, and hardly any are recycled. Since the spring each one has carried a tax of ten pence, paid by the café.
-           At the Blue Door the price of a coffee to take away has gone up from £3.20 to £3.28. Some customers now bring a cup of their own. Others sit down. 'I sell about eight for every ten I used to,' says the owner, who has bought more chairs.''',
-           "each one has carried a tax of ten pence, paid by the café", 'With the help of a diagram, explain how a tax on paper cups is likely to affect the price and the quantity of coffee sold in them.',
-           'supply shifts up (left) from S to S + tax by the amount of the tax; the price rises from P1 to P2 by less than the tax, and the quantity falls from Q1 to Q2',
-           ['Indirect tax: a tax on spending, paid to the government by the seller ([[paid by the café]])',
-            'It raises the cost of each cup sold, so supply shifts vertically upwards by ten pence',
-            'At the old price there is now excess demand; the price rises',
-            'It rises by less than the tax ([[from £3.20 to £3.28]]): consumers pay 8p and the café 2p',
-            'The quantity demanded falls as some switch to substitutes ([[a cup of their own]]; [[Others sit down]])',
-            'Quantity falls from ten to eight in every ten: towards the social optimum if there is an external cost',
-            'The government receives revenue: the tax times the new quantity',
-            'Good answers show the tax as the vertical distance between the two supply curves'], own=True)
-    T.nine(PC, (1670, 'a maximum price below equilibrium in its plainest form: the shortage is read straight from the diagram'), 'AQA 2025 P1 Q04 (9-mark shape)', 'A fair price for a room',
-           '''When the new law came in, the rent of a room in Lisk was cut from 900 crowns a month to 600. Students danced in the square.
-           By the next autumn there were forty names on the list for every room. Some landlords had sold their houses, and one had turned his into a dentist's surgery. Those who had a room did not leave it, even when their studies were over. New students slept in the sports hall and were told that rents had never been so low.''',
-           'there were forty names on the list for every room', 'With the help of a diagram, explain how a maximum rent may lead to a shortage of rooms.',
+    T.nine(TA, (1650, 'one shift of supply caused by a specific tax, with the external cost already explained in the extract'), 'AQA 2023 P1 Q03 (tax shape)', 'A new tax on vaping',
+           """On 1 October 2026 the UK introduced a new tax on vaping. Producers and importers must pay £2.20 for every 10 millilitres of e-liquid, whether or not it contains nicotine. The government expects most of the tax to be passed on to customers, so that vaping becomes less attractive to young people and to those who have never smoked. Ministers raised the tax on tobacco at the same time, to keep vaping cheaper than smoking. The UK Vaping Industry Association warned that some adults would go back to cigarettes and that others would buy illegal products.""",
+           'Producers and importers must pay £2.20 for every 10 millilitres of e-liquid', 'With the help of a diagram, explain how the new tax is likely to affect the price and the quantity of e-liquid sold.',
+           'supply shifts vertically upwards by the tax (£2.20) from S1 to S1 + tax; price rises from P1 to P2 by less than the tax, quantity falls from Q1 to Q2',
+           ['An indirect tax raises the cost of supplying each unit; a tax of a fixed amount for each unit is a specific tax',
+            'Supply shifts up by £2.20 for each 10 millilitres (diagram): a parallel shift',
+            'At the old price there is excess demand, so the price rises and the quantity demanded falls along the demand curve',
+            'Price rises by less than the tax unless demand is perfectly inelastic; the rest is paid by producers',
+            'If many users are addicted, demand is price inelastic: most of the tax falls on them ([[passed on to customers]]) and the quantity falls only a little',
+            'Young people on low incomes may respond more, which is the aim ([[less attractive to young people]])',
+            'Revenue for the government is the tax multiplied by the new quantity; [[illegal products]] would lower it',
+            'Good answers show the vertical distance as the tax and mark both prices and quantities'],
+           real='Checked 24 Dec 2026: Vaping Products Duty, £2.20 per 10ml from 1 October 2026 (HMRC); industry view as reported by ITV News, 1 October 2026.',
+           facts='HMRC, October 2026', own=True)
+    T.nine(PC, (1670, 'a maximum price below equilibrium in its plainest form: the shortage is read straight from the diagram'), 'AQA 2025 P1 Q04 (9-mark shape)', 'The Berlin rent freeze',
+           """In February 2020 Berlin froze the rents of about 1.5 million flats for five years and later ordered some to be cut. The city's rents had doubled in ten years, and tenants welcomed the law. A study by the ifo Institute in Munich looked at flats advertised on the internet. It found that rents of the flats covered by the law grew much more slowly than in other German cities. But the number of these flats on offer fell by up to 60%, and rents of new flats, which were not covered, rose faster than before. In April 2021 Germany's highest court ruled that Berlin had no power to pass the law.""",
+           'the number of these flats on offer fell by up to 60%', 'With the help of a diagram, explain how a maximum rent may lead to a shortage of housing.',
            'maximum price set below the equilibrium; quantity supplied Qs is less than quantity demanded Qd; the gap is the shortage',
-           ['Maximum price: a legal limit above which the price may not go; it has an effect only below the equilibrium ([[from 900 crowns a month to 600]])',
-            'At the lower rent more people want a room: extension of demand to Qd',
-            'Landlords earn less, so fewer rooms are offered: contraction of supply to Qs ([[had sold their houses]])',
-            'Excess demand = Qd − Qs: the shortage ([[forty names on the list for every room]])',
-            'The price is not allowed to rise, so it cannot remove the shortage',
-            'Rooms are shared out by other means: waiting lists, luck, those already there ([[did not leave it]])',
-            'The shortage may grow over time, as supply is more elastic in the long run',
-            'Good answers mark Qs, Qd and the maximum price below the equilibrium'], own=True)
+           ['Maximum price: a legal limit; it has an effect only if it is set below the equilibrium rent',
+            'Diagram: at the maximum rent the quantity demanded is above the quantity supplied: excess demand',
+            'The quantity demanded rises because flats are cheaper and tenants who have one stay in it',
+            'The quantity supplied falls: some landlords sell flats or live in them, and fewer are advertised ([[fell by up to 60%]])',
+            'The price cannot rise to clear the market, so flats are rationed in other ways: queues, contacts, choice by the landlord',
+            'Demand moves to the part of the market without a limit, so rents there rise ([[rose faster than before]])',
+            'Supply is inelastic at first and more elastic later, so the shortage grows with time',
+            'Good answers mark excess demand on the diagram and explain both movements'],
+           real='Checked 24 Dec 2026: ifo Institute study of immowelt.de listings, April 2022. The study uses offers and not signed contracts. The law was struck down by the Federal Constitutional Court in April 2021.',
+           facts='the ifo Institute, 2022', own=True)
 
     # ------------------------------- 9 marks, A*
-    T.nine(PC, (1950, 'a maximum price on a monopoly: 2025 P1 Q4 diagrams missed excess demand even in the plain case, and 2025 P1 Q7 many drew a monopoly diagram that did not help'), 'AQA 2025 P1 Q04 (monopoly, 9-mark)', 'Cheaper water, and more of it',
-           '''There is one water company in Arden, and there will never be a second set of pipes. For years it charged £3 for a cubic metre and made a large profit. In dry summers it did not run short. It simply sold less than people would have liked.
-           Then the regulator told it to charge no more than £2. The company warned of shortages, as in the case of the rents in the capital. There were none. In the next year it pumped a fifth more than before and still made a small profit. The minister for housing asked how this had been done.''',
-           'it pumped a fifth more than before', 'With the help of a diagram, explain why a maximum price may lead a monopoly to increase its output.',
+    T.nine(PC, (1950, 'a maximum price on a monopoly: 2025 P1 Q4 diagrams missed excess demand even in the plain case, and 2025 P1 Q7 many drew a monopoly diagram that did not help'), 'AQA 2025 P1 Q04 (monopoly, 9-mark)', 'Phone calls from the beach',
+           """Before 2007 a phone call made on holiday in another European country could cost several times as much as one made at home. A traveller had to use the network of a foreign company, which could charge the visitor's own phone company almost what it liked. The European Union set maximum prices, lowered them in steps, and in June 2017 ended extra charges for travellers within the EU. Usage jumped. Travellers used more than five times as much data that summer as a year earlier. Phone companies had warned that the limits would harm investment, but the networks went on growing.""",
+           'Travellers used more than five times as much data that summer as a year earlier', 'With the help of a diagram, explain why a maximum price may lead a monopoly to increase its output.',
            'monopoly diagram: Qm where MR = MC at price Pm; price cap Pc below Pm, at or above AC; the capped firm faces a horizontal AR = MR at Pc up to the demand curve, so output rises to Qc',
-           ['Without a limit the monopoly produces where MR = MC and charges Pm; output is held back because selling more lowers the price of every unit',
-            'With the maximum price, extra units up to the demand curve no longer reduce the price: AR = MR = Pc over that range',
-            'So as long as Pc is above MC, each extra unit adds to profit, and output rises to where Pc meets demand',
-            'Compare a competitive market: there firms are already at P = MC, so a lower price reduces the quantity supplied ([[the rents in the capital]])',
-            'Supernormal profit falls ([[still made a small profit]]); consumer surplus rises and the welfare loss gets smaller',
-            'Condition: the limit must cover average cost, or the company will leave or stop investing; with falling average costs (natural monopoly) P = MC would mean a loss',
-            'Condition: the limit must not be so low that MC cuts it before demand does: then there is a shortage here too',
-            'Good answers explain the change in marginal revenue and do not only draw a line on the diagram'], own=True)
-    T.nine(TA, (1920, 'government failure measured on the tax diagram: 2022 P1 Q12 many lacked a secure grasp of it, and Nov 2020 P1 Q9 few handled the areas'), 'AQA 2022 P1 Q12 (9-mark shape)', 'The cure and the disease',
-           '''A study in 2019 found that each lorry crossing the Sound did £20 worth of harm to the people who live beside the road. The government wanted to be on the safe side and set a toll of £75.
-           The road is very quiet now. Children play on it. The fish market on the far shore has closed, since no lorry comes for the fish, and a factory has moved to the mainland. When the study was done again, the authors wrote that the harm from lorries had almost gone, and that they were not sure that this was good news.''',
-           'they were not sure that this was good news', 'With the help of a diagram, explain how a tax that is intended to correct a negative externality may lead to government failure.',
+           ["Without a limit a firm with monopoly power produces where MC = MR and charges Pm on the demand curve, above marginal cost ([[could charge the visitor's own phone company almost what it liked]])",
+            'It restricts output because selling one more unit means lowering the price of the others: MR lies below AR',
+            'With a maximum price between marginal cost and Pm, the price no longer falls as more is sold: up to the demand curve, marginal revenue equals the maximum price',
+            'So the firm gains from selling more, as long as the maximum price is above marginal cost: output rises from Qm to Q2 (diagram)',
+            'Price is lower and output higher, unlike in a competitive market, where a maximum price causes a shortage',
+            'Evidence: [[Usage jumped]] after the charges ended; part of the rise came from more people owning smartphones',
+            'Consumer surplus rises and the welfare loss shrinks; supernormal profit falls',
+            'Limits: if the maximum is below average cost the firm leaves or stops investing ([[would harm investment]]); the regulator needs to know costs',
+            'Good answers explain why marginal revenue changes and do not use a competitive diagram'],
+           real='Checked 24 Dec 2026: the use of data in summer 2017 was 435% higher than a year earlier, i.e. more than five times as much (European Commission, reported by the Irish Times, December 2018). EU limits on roaming prices began in 2007.',
+           facts='the European Commission, 2018', own=True)
+    T.nine(TA, (1920, 'government failure measured on the tax diagram: 2022 P1 Q12 many lacked a secure grasp of it, and Nov 2020 P1 Q9 few handled the areas'), 'AQA 2022 P1 Q12 (9-mark shape)', 'The price of dumping',
+           """The UK taxes waste that is buried in the ground, to encourage recycling. The standard rate of landfill tax was £8 a tonne in 1999. Since April 2026 it has been £130.75. The policy has worked in one way: far less household waste is buried than twenty years ago. But the higher the tax, the more there is to gain from breaking the law. Councils in England dealt with 1.26 million cases of waste dumped illegally on streets and farmland in the year to March 2025, 9% more than the year before. The average fine in court was £539. Clearing up the largest dumps alone cost £19.3 million.""",
+           'the higher the tax, the more there is to gain from breaking the law', 'With the help of a diagram, explain how a tax that is intended to correct a negative externality may lead to government failure.',
            'MPC, MSC = MPC + 20 and MPC + tax of 75 against MSB; free market quantity Q1, optimum Q*, quantity with the tax Qt well below Q*; two welfare loss triangles compared',
-           ['Without a tax: Q1, where MPC = MSB, above the optimum, with a welfare loss between Q* and Q1',
-            'A tax equal to the external cost ([[£20 worth of harm]]) would move supply up to MSC and output to Q*',
-            'A tax of [[£75]] moves it much further, to Qt below Q*',
-            'Between Qt and Q* each journey was worth more to society than it cost, harm included: a new welfare loss',
-            'This loss may be larger than the first: then the intervention has made the allocation worse: government failure',
-            'Evidence: [[The fish market on the far shore has closed]]',
-            'Cause: imperfect information about the cost, or caution, or a wish for revenue',
-            'The optimum is not zero harm, so a drop in harm is not by itself a success',
-            'Good answers mark three quantities and compare both triangles'], own=True)
+           ['Aim: burying waste has external costs (gas, land, water), so MSC is above MPC and a tax equal to the external cost moves the quantity from Q1 to the optimum Q2 (diagram)',
+            'The tax has cut the quantity of waste that is legally buried ([[far less household waste is buried]])',
+            'Unintended consequence: some waste is dumped, which causes larger external costs than legal burial ([[streets and farmland]])',
+            'So the tax does not only cut the quantity; it moves part of it to a worse place',
+            'The incentive depends on the size of the tax compared with the expected penalty: a small chance of a fine of [[£539]] is less than the tax on a few lorry loads',
+            'Government failure: the intervention leads to a net loss of welfare, if the new costs exceed the gain; [[£19.3 million]] is an extra cost to taxpayers',
+            'It is not certain here: most dumped waste is from households, which do not pay the tax directly, so the tax is only one cause',
+            'Better design: stronger enforcement, lower gate fees for small amounts, or a tax earlier in the chain',
+            'Good answers show the intended result first and then explain why the outcome differs'],
+           real='Checked 24 Dec 2026: landfill tax rates from HMRC; fly-tipping statistics for England, 2024 to 2025, from Defra. Household waste was 62% of cases.',
+           facts='HMRC and Defra, 2026', own=True)
 
     # ------------------------------- 15 marks, B
     T.one(RE, (1650, 'a choice of policies that can each be explained with one diagram; candidates may pick those they know'), 'AQA 2023 P1 Q04 (15-mark shape)', 15,
-          'Cars make a noise, take up space and leave something in the air. In London a driver pays £18 to enter the centre by day. In Paris some streets are closed to cars altogether.',
+          'Transport is the largest source of greenhouse gases in the UK, with 31% of emissions in 2025. In London, drivers of older and dirtier vehicles have had to pay £12.50 a day in every borough since August 2023, and 97% of vehicles now meet the standard. Some want higher charges on all drivers. Others argue that better public transport would work better.',
           'Explain two ways in which a government can reduce the negative externalities caused by cars.',
           ['Negative externalities: congestion, pollution, noise; MSC above MPC, so too many journeys (diagram)',
            'Tax or road charge: raises the private cost to the level of the social cost, so that quantity falls to the optimum',
@@ -77,9 +82,9 @@ def register(B):
            'Information or permits as other choices',
            'Good answers develop two policies fully, each with a chain from the policy to the quantity',
            'More than two policies: only the best two count'],
-          'The London charge went up from £15 to £18 a day in January 2026 (checked 23 December 2026).')
+          'Checked 24 Dec 2026: Department for Energy Security and Net Zero, provisional figures for 2025; Mayor of London, one-year report on the London-wide Ultra Low Emission Zone.')
     T.one(CP, (1690, 'asks for reasons and tools of competition policy at the level of the textbook; no judgement is needed, which is what made the 25 of 2023 P1 Q10 hard'), 'AQA 2023 P1 Q10 (15-mark shape)', 15,
-          'In 2007 two British airlines were found to have agreed with each other on the extra charge for fuel. One of them had to pay £121.5 million. The other had told the authorities about it and paid nothing.',
+          'In October 2025 seven of the largest housebuilders in Great Britain agreed to pay £100 million towards affordable homes, after the Competition and Markets Authority investigated whether they had shared information about prices. They did not admit breaking the law. The authority can also fine firms, block mergers and investigate whole markets. Some say that this protects consumers, while others argue that it adds to costs.',
           'Explain how competition policy can be used to protect the interests of consumers.',
           ['Aim: to prevent firms from using market power to raise prices, limit choice or reduce quality',
            'Problem: monopoly or collusion leads to a higher price and a lower output than competition (diagram)',
@@ -90,11 +95,11 @@ def register(B):
            'Effect: lower prices, more consumer surplus, more reason for firms to be efficient and to innovate',
            'In the UK the Competition and Markets Authority does this work',
            'Good answers link each tool to the harm that it prevents'],
-          'British Airways and Virgin Atlantic; the Office of Fair Trading announced the fine in August 2007 (it was later reduced).')
+          'Checked 24 Dec 2026: Competition and Markets Authority, October 2025.')
 
     # ------------------------------- 15 marks, A*
     T.one(RE, (1940, 'marginal cost of abatement in two firms: 2025 P1 Q11, lowest mean of the 15s, costs left vague instead of marginal or average'), 'AQA 2025 P1 Q11 (shape)', 15,
-          'Two factories stand on the same lake. One can halve the waste that it puts into the water for £10,000. The other would have to spend half a million. The council is considering a rule that both must cut their waste by half.',
+          'The European Union has limited the total emissions of its power stations and heavy industry since 2005 and lets firms buy and sell permits. By 2024 these emissions had fallen by about half, and in November 2026 a permit to emit one tonne of carbon dioxide cost about €87. The UK has had its own scheme since 2021. Supporters say that trading cuts pollution at the lowest cost, while critics say that permits were given away too freely.',
           'Explain why tradable pollution permits may reduce pollution at a lower cost than a rule that is the same for every firm.',
           ['Equal rule: each firm must make the same cut, whatever it costs',
            'Costs of abatement differ between firms, as with the two factories, and rise with each further cut',
@@ -105,9 +110,10 @@ def register(B):
            'The authority need not know the costs of each firm: the price brings out this information',
            'A lasting incentive to find cleaner methods, since every tonne saved can be sold',
            'Limits: the total must be right; firms must be watched; harm must not depend on where the waste goes in (here both use the same lake)',
-           'Good answers show the saving with an example of two firms and explain where trading stops'])
+           'Good answers show the saving with an example of two firms and explain where trading stops'],
+          'Checked 24 Dec 2026: European Commission, April 2025 (50% below 2005 in the sectors covered); price from S&P Global, 6 November 2026.')
     T.one(GF, (1920, 'why regulation fails: 2022 P1 Q12 many lacked a secure grasp of government failure and its causes'), 'AQA 2022 P1 Q12 (15-mark shape)', 15,
-          'The man who set the prices of the water companies was asked where he got his figures. From the water companies, he said. He retired the following year and joined the board of one of them.',
+          "Thames Water, which supplies about 16 million customers, was fined a record £122.7 million by its regulator in May 2025 for releasing sewage and for paying dividends that broke the rules. By December 2026 it owed about £20 billion, and its lenders were offering to write off part of the debt. Ofwat had set the company's prices and targets for more than thirty years. Some blame the company, while others blame the regulator.",
           'Explain why the regulation of a monopoly may fail to achieve its aims.',
           ['Aims: prices nearer to cost, good quality, enough investment',
            'Asymmetric information: the firm knows its costs and can overstate them, so the price limit is set too high',
@@ -119,11 +125,11 @@ def register(B):
            'Political pressure to hold prices down before elections, at the cost of investment later',
            'Unintended consequences: borrowing and dividends that weaken the firm',
            'Good answers explain the incentive behind each failure and use an example such as water or energy'],
-          'The scene is illustrative and does not describe a real person.')
+          'Checked 24 Dec 2026: Ofwat, May 2025, and Alliance News, 1 December 2026. The rescue plan had not been approved. Check its progress before use.')
 
     # ------------------------------- 25 marks, B
     T.one(PC, (1690, 'one policy, one diagram and well-known arguments on both sides; simpler than 2025 P1 Q4 on maximum prices, since no data have to be used'), 'AQA 2025 P1 Q04 (shape)', 25,
-          'In many British cities the rent of a small flat takes half of what a young person earns. In Scotland the parliament has voted to limit how fast rents may rise. Landlords say that they will sell.',
+          "Scotland limited most rent rises to 3% a year between 2023 and 2024, and a law passed in 2025 allows councils to ask for new controls, with rises of no more than 6%. There are no such limits in England, although tenants can challenge a rise that is above the market rent. Supporters say that rents take too much of tenants' incomes. Critics, however, argue that controls reduce the number of homes to let.",
           'Evaluate the view that the government should introduce a maximum price for rented housing.',
           ['Maximum price below equilibrium: lower rent for those who have a home (diagram)',
            'Less poverty, more money for other things, more security for tenants',
@@ -136,10 +142,11 @@ def register(B):
            'Alternatives: build more homes, housing benefit, easier planning rules',
            'It depends on how far below the market the limit is and whether new homes are exempt',
            'Judgement: a limit on yearly rises can protect tenants, but it does not cure a lack of homes: more building does',
+           "Examples: when Berlin froze rents in 2020, the number of flats on offer fell by up to 60%; Scotland's limit did not apply between tenancies, so rents for new tenants rose fast; Vienna keeps rents low mainly by owning or supporting about half of its homes",
            'An overall assessment of whether a maximum price should be introduced'],
-          'The Housing (Scotland) Act 2025 provides for areas in which rent rises are limited.')
+          'Cost of Living (Tenant Protection) (Scotland) Act 2022 and Housing (Scotland) Act 2025 (CPI plus 1 percentage point, up to 6%).')
     T.one(PO, (1670, 'like the privatisation and public ownership 25s of 2023 P1 Q14 and 2024 P1 Q14, which had the highest means of their papers'), 'AQA 2023 P1 Q14 (shape)', 25,
-          'You can send a letter from Cornwall to Shetland for the same price as one to the next street. Royal Mail was sold to private owners in 2013. A stamp for a first-class letter then cost 60 pence. In 2026 it cost three times as much.',
+          'Royal Mail was privatised in 2013 and sold to a Czech company, EP Group, in 2025. The number of addressed letters fell to 5.7 billion in the year to March 2026. Only 76% of first class letters arrived the next day, against a target of 93%, and the company made a small loss. Some want it to return to public ownership. Others argue that the real problem is that people no longer write letters.',
           'Evaluate the view that a postal service should be owned by the government.',
           ['For: the state can keep the same price for all places, though some letters make a loss: equity',
            'External benefits for old people, small firms and villages',
@@ -152,12 +159,14 @@ def register(B):
            'Competition for parcels works without the state',
            'Alternative: a private owner with rules on price and delivery',
            'Judgement: good regulation matters more than who owns the firm; the case for the state is stronger for letters than for parcels',
+           "Examples: Denmark's state-owned postal service stopped delivering letters at the end of 2025; the postal service of the USA is publicly owned and makes large losses; Deutsche Post was privatised and earns most of its profit from parcels",
+           'Government failure: ministers may keep prices low before elections or avoid closing loss-making offices, and taxpayers carry the losses',
            'An overall assessment of whether the postal service should be owned by the government'],
-          'Royal Mail was floated in October 2013. First-class stamp: 60p in 2013, £1.80 from April 2026 (checked 23 December 2026).')
+          'Checked 24 Dec 2026: Ofcom, Postal services in the financial year 2025 to 2026.')
 
     # ------------------------------- 25 marks, A*
     T.one(CP, (1940, 'an always claim on competition policy: 2023 P1 Q10 was the worst of the three essays, with the lowest mean, for want of actual policies'), 'AQA 2023 P1 Q10 (shape)', 25,
-          'A competition authority that blocks a merger never finds out what would have happened. A competition authority that allows one finds out, but by then it is too late.',
+          "In December 2024 the Competition and Markets Authority allowed Vodafone and Three to merge, although this cut the number of UK mobile networks from four to three. The firms promised to invest £11 billion and to limit some prices for three years. In 2019 the same authority had blocked a merger of Sainsbury's and Asda. Some argue that such mergers should always be stopped, while others say that each case is different.",
           'Assess the view that competition authorities should always block mergers between large firms in the same market.',
           ['Horizontal merger: fewer firms, more market power: higher price, lower output, welfare loss (diagram)',
            'Collusion is easier with fewer firms; less pressure to be efficient or to innovate',
@@ -170,9 +179,13 @@ def register(B):
            'Conditions as a middle way: selling part of the business, promises to invest, though promises on prices need watching for years',
            'A fixed rule is cheap, clear and protects against lobbying (capture); a case-by-case approach fits the facts better but costs more',
            'Judgement: start from a presumption against mergers in concentrated markets, and put the burden of proof on the firms; "always" would lose real gains',
-           'An overall assessment of whether such mergers should always be blocked'])
+           "Examples: Vodafone and Three (allowed with conditions, 2024); Sainsbury's and Asda (blocked, 2019); Microsoft and Activision (blocked in April 2023 and allowed in October 2023 after the deal was changed)",
+           'Government failure: the authority has to predict prices for years ahead with less information than the firms, and may be put under political pressure',
+           '"Always" is the weak point: it treats a merger that saves a failing firm in the same way as one that creates a monopoly',
+           'An overall assessment of whether such mergers should always be blocked'],
+          "Checked 24 Dec 2026: Competition and Markets Authority, 5 December 2024 and 25 April 2019. The £11 billion was the firms' own figure.")
     T.one(TA, (1930, 'a policy across borders: Nov 2020 P1 Q10 many turned a question on global firms into a general essay, and 2024 P1 Q10 had few Levels 4 and 5'), 'AQA 2024 P1 Q10 (shape)', 25,
-          'A tonne of carbon dioxide does the same harm wherever it is released. In Sweden a firm may pay more than £100 for doing so. In most of the world it pays nothing at all.',
+          "The UK's greenhouse gas emissions in 2025 were 54% lower than in 1990, but the UK produces less than 1% of the world's total. A high tax on carbon would encourage firms and households to emit less. However, some production could move to countries without a tax. To prevent this, the UK plans to charge some imports of steel, cement and other goods for their carbon from January 2027.",
           'Assess the view that a high tax on carbon emissions is the best way for a single country to respond to climate change.',
           ['External cost: MSC above MPC; a tax equal to it makes the firm count the harm (diagram)',
            'Unlike a rule, it cuts emissions where this is cheapest, in every use of carbon, and rewards new methods',
@@ -186,5 +199,6 @@ def register(B):
            'Yet a single country can develop cheap technology that others copy, as with solar panels, and show that it can be done',
            'Alternatives: permits fix the quantity, subsidies for research deal with a second failure, regulation where people do not react to prices, e.g. rented homes',
            'Judgement: a tax is the best single tool at home if the revenue is returned and imports are treated alike, but it needs support for technology and agreement between countries',
+           'Examples: Sweden has taxed carbon since 1991, at one of the highest rates in the world, and its emissions have fallen while its economy has grown; France dropped a planned rise in fuel tax in 2018 after the "yellow vest" protests; British Columbia gave its carbon tax revenue back in lower taxes',
            'An overall assessment of whether a high carbon tax is the best way for a single country'],
-          'Sweden\'s carbon tax has been above 1,100 kronor a tonne since 2018; the pound figure is rounded.')
+          'Checked 24 Dec 2026: Department for Energy Security and Net Zero, provisional figures for 2025. The Carbon Border Adjustment Mechanism is due to start on 1 January 2027; imports from the EU are expected to be exempt.')
