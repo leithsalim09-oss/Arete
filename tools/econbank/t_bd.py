@@ -121,42 +121,45 @@ def register(B):
             'So most went past the point of greatest utility',
             'The next day 113 of these 121 said that they had watched too much, which suggests bounded self-control and not a lack of information',
             'Good answers note that the figures are averages, so for some people the sixth hour may have been worth it'])
-    f = chart('Average price of three-year-old used cars in one country, 2025 (£)', ['No check', 'Seller\'s word', 'Inspected', 'Guarantee'], [('Price', [F(x) for x in (8400, 8600, 10300, 11100)])], '£', kind='bar', ymin=0, fmt_=lambda v: num(v), show=[(0, i) for i in range(4)])
-    T.pair(II, (1720, '01 % difference; 02 value of information from prices'), 'Nov 2021 P3 MCQ 11 (Extract A shape)', 'What the seller knows',
-           [table('Table 1: Used cars sold in 2025', ['Type of sale', 'Fault within a year (%)', 'Days to sell'], [['No check', 34, 41], ['Inspected', 9, 17], ['Guarantee', 7, 14]])], f,
-           'Using the data in Extract A (Figure 1), calculate by how many per cent the price of a car with a guarantee is higher than that of a car with no check. Give your answer to one decimal place.',
-           calc2(chg(8400, 11100), '(11 100 − 8 400) ÷ 8 400 × 100 = %s%%' % fmt(pct(F(8400), F(11100)), 2, True), 'the right method with a slip in rounding, or no % sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that there is asymmetric information in the market for used cars.',
-           ['Asymmetric information: sellers know more about the quality of a car than buyers do',
-            'Table 1: 34% of unchecked cars had a fault within a year, against 9% of inspected ones, so there is something to hide',
-            'Figure 1: buyers pay £10 300 for an inspected car but only £8 400 for one with no check: they lower their offer because they fear a fault',
-            'The seller\'s word adds only £200, which shows that buyers do not trust it',
-            'Inspected cars sell in 17 days and unchecked ones in 41, so the lack of information slows the market down',
-            'Good answers explain that an inspection or a guarantee closes the gap in information, and note that better cars may be the ones that are sent for inspection'])
-    f = chart('Average number of gym visits a month by members with a yearly contract, by month of membership', list(range(1, 13)), [('Expected when joining', [F(x, 10) for x in [95] * 12]), ('Actual', [F(x, 10) for x in (82, 61, 48, 41, 37, 35, 31, 28, 30, 29, 27, 26)])], 'Visits a month', ymin=0, xlabel='Month of membership', fmt_=lambda v: '%.1f' % v)
+    f = chart('Average spending on repairs by buyers of used cars aged 8 to 15 years in the United States, by type of seller (US$)', ['Friend or relative', 'Dealer', 'Newspaper advert'], [('Repair spending', [F(8000, 100), F(15271, 100), F(26513, 100)])], 'US$', kind='bar', ymin=0, fmt_=lambda v: '%.0f' % v, show=[(0, i) for i in range(3)], source='Source: US Federal Trade Commission, 1986. The dealers are those that sell only used cars')
+    T.pair(II, (1720, '01 % difference; 02 a gap in information seen from what happens after the sale'), 'Nov 2021 P3 MCQ 11 (Extract A shape)', 'What the seller knows',
+           [table('Table 1: The same used cars', ['Seller', 'Cars that needed repairs (%)', 'Condition (1 to 10)'], [['Friend', 37, '6.6'], ['Dealer', 47, '6.3'], ['Newspaper', 62, '5.5']], source='Source: US Federal Trade Commission, 1986. Condition is the score given by buyers')], f,
+           'Using the data in Extract A (Figure 1), calculate by how many per cent the spending on repairs was higher for a car bought through a newspaper advert than for one bought from a friend or relative. Give your answer to the nearest whole number.',
+           calc2('+%s%%' % num(round(float(safe(pct(F(80), F(265)), 0)))), '(265 − 80) ÷ 80 × 100 = %s%%' % fmt(pct(F(80), F(265)), 2, True), 'the right method with a slip in rounding, or no % sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that there may be asymmetric information in the market for used cars.',
+           ['Asymmetric information: the seller knows more about the faults of a car than the buyer does',
+            'Table 1: 62% of cars bought through a newspaper advert needed repairs, against 37% of those bought from a friend or relative',
+            'Figure 1: repairs after buying from a stranger cost about $265, more than three times as much as after buying from a friend ($80)',
+            'A friend has a reason to tell the truth about faults. A stranger who will never meet the buyer again can stay silent',
+            'If buyers cannot tell good cars from bad ones, they offer less for all of them, and owners of good cars may prefer to sell to people they know',
+            'Good answers note that the evidence is not proof: cars sold through adverts may be of a different type or price, and the buyers may have known that they were worse'],
+           'Real data, checked 24 Dec 2026: J. Lacko, Product quality and information in the used car market, US Federal Trade Commission, 1986 (cars aged 8 to 15 years). The study found no clear difference for newer cars.')
+    f = chart('Average number of gym visits a month by people with a monthly contract at three gyms in the United States, by month of membership', list(range(1, 7)), [('Visits', [F(x, 100) for x in (345, 546, 489, 457, 442, 432)])], 'Visits a month', ymin=0, xlabel='Month of membership', fmt_=lambda v: '%.2f' % v, show=[(0, i) for i in range(6)], source='Source: DellaVigna and Malmendier, American Economic Review, 2006')
     T.pair(BI, (1910, '01 needs a cost per visit under two tariffs from a chart and a table; 02 separates bounded self-control from lack of information, which weak answers in 2019 did not'), 'AQA 2019 P1 Q09 (data shape)', 'The person I meant to be',
-           [table('Table 1: Prices at the gym', ['Tariff', 'Price', 'Share of members (%)'], [['Contract', '£45.00 a month', 81], ['Pay as you go', '£9.00 a visit', 19]])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate how much more an average member with a yearly contract paid in month 12 than if they had paid for each visit. Give your answer to the nearest penny.',
-           calc2('£21.60', '2.6 visits × £9.00 = £23.40; £45.00 − £23.40 = £21.60', 'the right cost for each visit (£23.40), or the right method with one slip'),
+           [table('Table 1: Prices at the same gyms (US$)', ['Tariff', 'Average price', 'How it is paid'], [['Contract', '75.26', 'Each month'], ['Ten-visit pass', '10.00', 'For each visit'], ['Single visit', '12.00', 'For each visit']], source='Source: DellaVigna and Malmendier, 2006. Asked in a survey, members expected to make 9.5 visits a month')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate how much more an average member with a contract paid in month 6 than if they had used a ten-visit pass. Give your answer to the nearest cent.',
+           calc2('$32.06', '4.32 visits × $10.00 = $43.20; $75.26 − $43.20 = $32.06', 'the right cost with the pass ($43.20), or the right method with one slip; OR single visits (4.32 × $12.00 = $51.84, a difference of $23.42)'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that many members did not behave rationally.',
            ['A rational consumer compares costs and benefits and chooses the cheapest way to get the same thing',
-            'The contract is worth having only for more than £45 ÷ £9 = 5 visits a month',
-            'Figure 1: members expected 9.5 visits, but went only 4.8 times in month 3 and 2.6 times in month 12',
-            'So from the third month most would have paid less for each visit, yet 81% chose the contract',
-            'They overestimated their own future behaviour: bounded self-control',
-            'Good answers note that it may be partly rational: some may sign a contract to push themselves to go'])
-    f = chart('Share of adults registered as organ donors in two regions, 2016 to 2025 (%)', list(range(2016, 2026)), [('Eastmoor (opt out from 2021)', [F(x) for x in (36, 37, 38, 38, 39, 78, 81, 82, 83, 83)]), ('Westmoor (opt in)', [F(x) for x in (35, 36, 38, 39, 40, 41, 42, 44, 45, 46)])], '% of adults', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 4), (1, 4), (0, 5)])
-    T.pair(NU, (1710, '01 number from two shares; 02 the effect of a default with a comparison region'), 'Nov 2021 P3 MCQ 13 (Extract A shape)', 'If you do nothing',
-           [table('Table 1: The two regions in 2025', ['Measure', 'Eastmoor', 'Westmoor'], [['Adults', '2.4 million', '2.6 million'], ['In favour (%)', 84, 83], ['Transplants', '41 per million', '34 per million']])], f,
-           'Using the data in Extract A (Table 1 and Figure 1), calculate how many more people were registered as donors in Eastmoor than in Westmoor in 2025. Give your answer in thousands.',
-           calc2('796 thousand', '0.83 × 2.4 million = 1 992 000; 0.46 × 2.6 million = 1 196 000; the difference is 796 000', 'one of the two numbers right, or the right method with one slip'),
+            'The contract is worth having only for more than $75.26 ÷ $10 = about 7.5 visits a month',
+            'Figure 1: the average was never above 5.46 visits, and was 4.32 in month 6, so the average visit cost about $17 instead of $10',
+            'Table 1: the prices were known, so this is not a lack of information about price',
+            'Members expected 9.5 visits. They were too hopeful about their own future behaviour: bounded self-control',
+            'Good answers note that the figures are averages, so the contract did pay for some, and that it may be partly rational: some may sign a contract to push themselves to go'],
+           'Real data, checked 24 Dec 2026: S. DellaVigna and U. Malmendier, Paying not to go to the gym, American Economic Review, 2006.')
+    f = chart('Employees in Great Britain who saved in a workplace pension, before and after firms had to enrol them (% of those eligible)', ['Private sector', 'Private, aged 22–29', 'Public sector'], [('2012', [F(42), F(24), F(88)]), ('2021', [F(86), F(85), F(93)])], '% of eligible employees', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, i) for i in range(3)] + [(1, i) for i in range(3)], source='Source: Department for Work and Pensions')
+    T.pair(NU, (1710, '01 a number from a share, worked backwards; 02 the effect of a default with a comparison group'), 'Nov 2021 P3 MCQ 13 (Extract A shape)', 'If you do nothing',
+           [table('Table 1: Employees who saved in a workplace pension in 2021', ['Sector', 'Savers (million)', 'Share of those eligible (%)'], [['Private', '14.4', 86], ['Public', '5.6', 93]], source='Source: Department for Work and Pensions. From October 2012 firms had to enrol eligible employees, who could then opt out')], f,
+           'Using the data in Extract A (Table 1), calculate how many eligible employees in the private sector did not save in a workplace pension in 2021. Give your answer in millions to one decimal place.',
+           calc2('2.3 million', '14.4 ÷ 0.86 = 16.74 million eligible; 16.74 − 14.4 = 2.34 million', 'the number eligible right (16.7 million), or the right method with one slip; 14% of 14.4 million (2.0) scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that the default option affects people\'s decisions.',
-           ['A default is what happens if a person does nothing. In Eastmoor people became donors from 2021 unless they opted out',
-            'Figure 1: in Eastmoor registration jumped from 39% in 2020 to 78% in 2021',
-            'In Westmoor, where people still had to opt in, it rose only from 40% to 41%',
-            'Table 1: support for donation is almost the same in the two regions (84% and 83%), so attitudes do not explain the difference',
-            'In Westmoor 83% support it but only 46% have registered: many never get round to it (bounded self-control, inertia)',
-            'Good answers use the comparison and note that transplants differ much less (41 and 34), so registration is not the final aim'])
+           ['A default is what happens if a person does nothing. Before October 2012 most private employees had to choose to join a pension; afterwards they were in unless they opted out',
+            'Figure 1: the share who saved in the private sector rose from 42% in 2012 to 86% in 2021',
+            'In the public sector, where most were already members, it rose only from 88% to 93%, so a general change in attitudes does not explain the jump',
+            'The change was greatest among young employees, from 24% to 85%. They are often the least likely to act, because retirement is far away (inertia, bounded self-control)',
+            'Everyone was still free to leave, so this is a nudge and not a ban or an order',
+            'Good answers note that employers must also pay in, which makes staying worthwhile, so the default may not be the only cause'],
+           'Real data, checked 24 Dec 2026: DWP, Workplace pension participation and savings trends 2009 to 2021 (the 2012 rates are the published 2021 rates less the published rises).')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(RU, (1700, 'utility to demand curve: spec 4.1.2.1, support for the demand curve only'), 'AQA 2022 P3 MCQ 21 (9-mark shape)', 'Second one half price',
