@@ -1,7 +1,7 @@
 // Ten Computer Science cards. The format is described in card-format.md.
 CARDS.push(
 {
-  id: 'cs-sql-sub', name: 'SQL sub query', subj: 'cs', topic: 'Databases and SQL', start: 'Q',
+  id: 'cs-sql-sub', replaces: ["select dogname from walk where walkerid = {{c1::(select walkerid from walker where surname = 'shah')}};"], name: 'SQL sub query', subj: 'cs', topic: 'Databases and SQL', start: 'Q',
   why: 'Asked on Component 2 most years: output fields from one table, chosen by something in the other. A join gets full marks too.',
   Q: {cases: 'sub', parts: [
     {kind: 'gaps', code: true, db: '{ctx}', prompt: 'Complete the SQL command to output the {a} and {b} of all {ph}.<pre>SELECT {a}, {b}\nFROM [[0]]\nWHERE [[1]] [[2]]\n  (SELECT [[3]] FROM [[4]]\n   WHERE {cond})</pre>',
@@ -10,7 +10,7 @@ CARDS.push(
     {kind: 'sql', db: '{ctx}', prompt: '{ask}', model: '{model}', points: [{text: '{p1}', re: '{r1}'}, {text: '{p2}', re: '{r2}'}]}]}
 },
 {
-  id: 'cs-sql-create', name: 'SQL CREATE TABLE', subj: 'cs', topic: 'Databases and SQL', start: 'Q',
+  id: 'cs-sql-create', replaces: ["create table walk (walkno int {{c1::not null primary key}}, walkdate {{c2::date}}, fee {{c3::numeric(5,2)}}, walkerid {{c4::char(2)}});"], name: 'SQL CREATE TABLE', subj: 'cs', topic: 'Databases and SQL', start: 'Q',
   why: 'A 3 or 4 mark part on most Component 2 papers. The marks go to the structure, the primary key, NOT NULL and sensible types.',
   J: [{kind: 'sort', prompt: 'Choose the data type for each field.', show: 6, bins: ['VARCHAR', 'INTEGER', 'NUMERIC(6,2)', 'DATE', 'BOOLEAN'],
     items: [
@@ -25,7 +25,7 @@ CARDS.push(
       points: [{text: '{p1}', re: ['{r1}']}, {text: '{p2}', re: ['{r2}']}, {text: '{p3}', re: ['{r3}']}, {text: '{p4}', re: ['{r4}']}]}]}
 },
 {
-  id: 'cs-fetch', name: 'The fetch stage', subj: 'cs', topic: 'Computer architecture', start: 'Q',
+  id: 'cs-fetch', replaces: ["fetch: the address in the {{c1::pc}} is copied to the {{c2::mar}}. the instruction comes back on the {{c3::data bus}} into the {{c4::mdr}}, then is copied to the {{c5::cir}}. the pc is {{c6::incremented}}.", "a cpu has a pc, cir, mar, mdr and general purpose registers r, s and t, connected to ram by a data bus and an address bus. explain how the control unit will fetch the next program instruction. [2]"], name: 'The fetch stage', subj: 'cs', topic: 'Computer architecture', start: 'Q',
   why: 'The fetch-execute cycle and its registers come up on Component 2 as description questions worth 2 to 6 marks.',
   J: [{kind: 'order', prompt: 'Put the fetch stage in order.', steps: ['The address in the PC is copied to the MAR', 'The address is sent to memory on the address bus', 'The instruction comes back on the data bus into the MDR', 'The instruction is copied from the MDR to the CIR', 'The control unit decodes the instruction in the CIR']}],
   Q: [{kind: 'type', prompt: 'Describe the fetch stage of the fetch-execute cycle, naming the registers used. [4]', points: [
@@ -41,7 +41,7 @@ CARDS.push(
       gaps: [['{pc}'], ['{ins}'], ['{ins}'], ['{n}']], exact: true}]}
 },
 {
-  id: 'cs-interrupt', name: 'How an interrupt is handled', subj: 'cs', topic: 'Operating systems', start: 'J',
+  id: 'cs-interrupt', replaces: ["at the end of each fetch-execute cycle the processor {{c1::checks for interrupts}}. if one has a higher priority than the current task, the register contents are {{c2::saved on the stack}}, the pc is loaded with the address of the {{c3::interrupt service routine}}, and when it finishes the registers are {{c4::restored from the stack}}."], name: 'How an interrupt is handled', subj: 'cs', topic: 'Operating systems', start: 'J',
   why: 'A 7 mark question in 2019. Marks for the signal, suspending and resuming the program, examples and priorities.',
   J: [{kind: 'order', prompt: 'An interrupt has a higher priority than the running program. Put what happens in order.', steps: ['The processor finishes its current fetch-execute cycle and finds the interrupt', 'The contents of the registers are stored on the stack', 'The address of the interrupt service routine is loaded into the PC', 'The interrupt service routine runs', 'The registers are restored from the stack', 'The original program carries on from where it stopped']}],
   Q: [{kind: 'type', prompt: 'Describe how a processor deals with an interrupt. [4]', points: [
@@ -56,7 +56,7 @@ CARDS.push(
       {text: 'The PC is incremented', bin: 2, why: 'This happens in every fetch.'}, {text: 'A program jumps to a label', bin: 2, why: 'This is an ordinary branch inside the program.'}, {text: 'An operand is loaded into the accumulator', bin: 2, why: 'This is part of normal execution.'}]}]
 },
 {
-  id: 'cs-asm-write', name: 'Write an assembly program', subj: 'cs', topic: 'Computer architecture', start: 'Q',
+  id: 'cs-asm-write', replaces: ["assembly program marks go for features: the {{c1::input}}, the key {{c2::arithmetic}}, a {{c3::labelled loop}}, the correct {{c4::branch on the condition}}, each {{c5::output}}, and the {{c6::dat lines that set up the values}}. any working program gets the marks.", "examiner tips: use {{c1::a loop with a jump}}, never repeated commands. use only {{c2::the commands given in the question}}. test for zero as well as positive, because a wrong value {{c3::can go negative}}."], name: 'Write an assembly program', subj: 'cs', topic: 'Computer architecture', start: 'Q',
   why: 'Worth 4 to 8 marks on nearly every Component 2 paper: turn a short algorithm into instructions. The instruction set is always printed for you.',
   Q: {cases: [
       {say: 'Branch to the label <code>yes</code> if num is greater than or equal to limit.', g0: ['num'], g1: ['limit'], g2: ['brp'], s0: 'num', s1: 'limit', s2: 'BRP'},
@@ -96,7 +96,7 @@ CARDS.push(
       {kind: 'pick', prompt: 'State the purpose of the program.', options: ['Outputs the positive difference between the two numbers', 'Outputs the remainder when the first is divided by the second', 'Outputs how many whole times the second goes into the first', 'Outputs the product of the two numbers'], answer: '{purp}', why: '{why}'}]}
 },
 {
-  id: 'cs-records', name: 'Fixed and variable length records', subj: 'cs', topic: 'Databases and SQL', start: 'Q',
+  id: 'cs-records', replaces: ["compare fixed length and variable length records. [4]"], name: 'Fixed and variable length records', subj: 'cs', topic: 'Databases and SQL', start: 'Q',
   why: 'A 4 mark and a 2 mark part in 2019. Why fixed length is faster, and when variable length is worth it.',
   J: [{kind: 'sort', prompt: 'Which kind of record does each statement describe?', show: 6, bins: ['Fixed length', 'Variable length'], items: [
       {text: 'The position of a record can be calculated from its number', bin: 0}, {text: 'A binary search is possible', bin: 0}, {text: 'A record can be updated in place', bin: 0}, {text: 'Short data is padded, so space is wasted', bin: 0},
@@ -107,7 +107,7 @@ CARDS.push(
       {label: 'Updating a record', cells: [{text: 'It can be updated in place', ways: [[['in place', 'same place', 'same space', 'overwrit*', 'fits', 'easy', 'easily', 'directly', 'fast*', 'quick*']]]}, {text: 'The file has to be rewritten', ways: [[['rewrit*', 'rebuil*', 'rebuilt', 'whole file', 'move*', 'shift*', 'new file', 'recreat*', 'copied']]]}]}]}]
 },
 {
-  id: 'cs-transfer', name: 'File transfer time', subj: 'cs', topic: 'Networks', start: 'Q',
+  id: 'cs-transfer', replaces: ["calculate, to the nearest second and showing all of your working, the time needed to transfer a 300 kb file over a 250 kbps link. [4]", "transfer time: kb × {{c1::1024}} = bytes; × {{c2::8}} = bits; ÷ {{c3::1000}} = kilobits; ÷ {{c4::the link speed in kbps}} = seconds, then round as asked."], name: 'File transfer time', subj: 'cs', topic: 'Networks', start: 'Q',
   why: 'A 4 mark calculation in 2023. Bytes to kilobytes uses 1024, bits to kilobits uses 1000.',
   J: [{kind: 'order', prompt: 'A file is given in KB and the speed in Kbps. Put the working in order.', steps: ['Multiply by 1024 to get bytes', 'Multiply by 8 to get bits', 'Divide by 1000 to get kilobits', 'Divide by the speed in Kbps to get seconds']}],
   Q: {cases: [{s: 640, r: 190, ans: 28, w: '640 × 1024 = 655 360 bytes\n655 360 × 8 = 5 242 880 bits\n5 242 880 ÷ 1000 = 5242.88 kilobits\n5242.88 ÷ 190 = 27.59, so 28 s', n: [{v: 27, note: 'Either you used 1000 for bytes, or you rounded down. 27.59 rounds to 28.'}, {v: 3, note: 'You missed the × 8 from bytes to bits.'}]},
@@ -121,7 +121,7 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'A user uploads a {s} MB video over a {r} Mbps link. Calculate the time taken to the nearest second. [5]', label: 'Time =', unit: 's', answer: '{ans}', tol: 0, near: '{n}', model: '{w}'}]}
 },
 {
-  id: 'cs-starve', name: 'Starvation and ageing', subj: 'cs', topic: 'Operating systems', start: 'Q',
+  id: 'cs-starve', replaces: ["describe a disadvantage of priority scheduling and explain how it may be overcome. [4]"], name: 'Starvation and ageing', subj: 'cs', topic: 'Operating systems', start: 'Q',
   why: 'A 4 mark part in 2023: the problem with priority scheduling, and how to overcome it.',
   Q: [{kind: 'type', prompt: 'Describe a disadvantage of priority scheduling and how it can be overcome. [4]', points: [
       {text: 'Starvation: low priority processes may never run', ways: [[['starv*']], [['low*'], ['never', 'not', 'wait*', 'forever', 'indefinite*']]]},
@@ -137,7 +137,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: 'A scheduler uses priorities, where a higher number runs first. Ageing adds 1 to the priority for every {step} ms a process has waited.<div class="tbl" style="margin-top:12px"><div><table><tr><th>Process</th><th>Starting priority</th><th>Waited (ms)</th></tr>{rows}</table></div></div>Which process runs next?', options: ['A', 'B', 'C', 'D'], fixed: true, answer: '{i}', why: '{why}'}]}
 },
 {
-  id: 'cs-3nf', name: 'What breaks third normal form', subj: 'cs', topic: 'Databases and SQL', start: 'K',
+  id: 'cs-3nf', replaces: ["a delivery firm stores order (orderid, orderdate, customerid, customername). the same customer's name appears in many orders.explain why this table is not in third normal form. [2]"], name: 'What breaks third normal form', subj: 'cs', topic: 'Databases and SQL', start: 'K',
   why: 'Component 2 gives you a table and asks why it is not in 3NF, or asks you to normalise it. Finding the field is the first step.',
   J: [{kind: 'order', prompt: 'Put the rules for normalising in order.', steps: ['Remove repeating groups so every field is atomic', 'Remove fields that depend on only part of the key', 'Remove fields that depend on a field that is not the key']}],
   K: {cases: [
@@ -155,7 +155,7 @@ CARDS.push(
 // Ten Economics cards. Diagram units run from 0 to 100 on both axes; places on a diagram are written as data (see card-format.md).
 CARDS.push(
 {
-  id: 'ec-supply-falls', name: 'Supply falls, demand inelastic', subj: 'econ', topic: 'Price determination in a competitive market', start: 'Q',
+  id: 'ec-supply-falls', replaces: ["what happens to price and quantity when supply falls?", "why does a fall in the supply of coffee raise its price a lot?"], name: 'Supply falls, demand inelastic', subj: 'econ', topic: 'Price determination in a competitive market', start: 'Q',
   why: 'The diagram behind most Paper 1 price questions. Explaining the shortage at the old price is what turns a labelled drawing into analysis.',
   Q: {cases: [
       {ev: 'Frost destroys part of the world coffee harvest.', x: 'Quantity of coffee', g: 'coffee'}, {ev: 'A strike closes several of the world’s largest copper mines.', x: 'Quantity of copper', g: 'copper'},
@@ -179,7 +179,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}', options: '{o}', answer: '{a}', why: '{why}'}]}
 },
 {
-  id: 'ec-labour-demand', name: 'Demand for labour rises', subj: 'econ', topic: 'The labour market', start: 'Q',
+  id: 'ec-labour-demand', replaces: ["how does new technology raise wages in some industries?"], name: 'Demand for labour rises', subj: 'econ', topic: 'The labour market', start: 'Q',
   why: 'The labour market is the most common Paper 1 nine-marker. Say MRP, not just demand.',
   Q: {cases: [
       {ev: 'An ageing population raises demand for social care.', x: 'Quantity of care workers', o: ['Demand for the final product has risen, so MRP is higher', 'Workers have become more productive', 'More people want to be care workers', 'The wage has risen'], a: 0, w: 'The demand for labour is derived from the demand for what it produces.'},
@@ -215,7 +215,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}', options: '{o}', answer: '{a}', why: '{why}'}]}
 },
 {
-  id: 'ec-externality', name: 'Negative production externality', subj: 'econ', topic: 'Market failure', start: 'Q',
+  id: 'ec-externality', replaces: ["msc = {{c1::mpc}} + {{c2::marginal external cost}}", "why does a polluting firm overproduce in a free market?"], name: 'Negative production externality', subj: 'econ', topic: 'Market failure', start: 'Q',
   why: 'Needed for almost any market failure essay. The triangle only earns the mark if it points at the social optimum.',
   J: [{kind: 'sort', prompt: 'Which type of externality is each one?', show: 6, bins: ['Negative production', 'Negative consumption', 'Positive production', 'Positive consumption'], items: [
       {text: 'A factory’s waste kills fish that others catch', bin: 0}, {text: 'A quarry’s lorries damage local roads and air', bin: 0}, {text: 'A steelworks releases carbon dioxide', bin: 0},
@@ -237,7 +237,7 @@ CARDS.push(
       model: 'Producers only consider their private costs, so they produce where MPC = MPB. The external costs fall on third parties. At that quantity MSC is greater than MSB, so too much is produced and resources are misallocated.'}]
 },
 {
-  id: 'ec-tax', name: 'Indirect tax and who pays', subj: 'econ', topic: 'Government intervention', start: 'Q',
+  id: 'ec-tax', replaces: ["what does an indirect tax do to supply, price and quantity?"], name: 'Indirect tax and who pays', subj: 'econ', topic: 'Government intervention', start: 'Q',
   why: 'Taxes come up in market failure and in elasticity questions. The burden depends on elasticity, which is where the evaluation is.',
   Q: {cases: [
       {ev: 'The government puts a specific tax on cigarettes. Demand is price inelastic.', x: 'Quantity of cigarettes', d: [[32, 92], [70, 6]], a: 0, w: 'Demand is <b>inelastic</b>, so consumers pay most of it.'},
@@ -259,7 +259,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}', options: '{o}', answer: '{a}', why: '{why}'}]}
 },
 {
-  id: 'ec-pound', name: 'The pound falls', subj: 'econ', topic: 'Aggregate demand and supply', start: 'Q',
+  id: 'ec-pound', replaces: ["how can a depreciation of the pound cause inflation?"], name: 'The pound falls', subj: 'econ', topic: 'Aggregate demand and supply', start: 'Q',
   why: 'A strong AD/AS chain for Paper 2 because it moves both curves. Inflation is certain, growth is not.',
   Q: [{kind: 'draw', x: 'Real GDP', y: 'Price level', prompt: 'The pound depreciates by 10%.', curves: [{id: 'AD', line: [[8, 88], [78, 14]]}, {id: 'SRAS', line: [[14, 12], [88, 88]]}],
       places: {E1: {meet: ['AD', 'SRAS']}, E2: {meet: ['AD2', 'SRAS']}, E3: {meet: ['AD2', 'SRAS2']}}, show: [{at: 'E1', price: 'P1', quantity: 'Y1'}],
@@ -275,7 +275,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}', options: '{o}', answer: '{a}', why: '{why}'}]}
 },
 {
-  id: 'ec-shifts', name: 'AD, SRAS or LRAS', subj: 'econ', topic: 'Aggregate demand and supply', start: 'Q',
+  id: 'ec-shifts', replaces: ["name five determinants of consumption.", "name four causes of a leftward shift of sras.", "name six determinants of lras."], name: 'AD, SRAS or LRAS', subj: 'econ', topic: 'Aggregate demand and supply', start: 'Q',
   why: 'Every Paper 2 answer starts by moving the right curve. Getting it wrong loses the whole chain.',
   Q: [{kind: 'sort', prompt: 'Which curve shifts first, and which way?', show: 8, bins: ['AD right', 'AD left', 'SRAS right', 'SRAS left', 'LRAS right', 'LRAS left'], items: [
       {text: 'Income tax is cut', bin: 0}, {text: 'Consumer confidence rises', bin: 0}, {text: 'Bank Rate is cut', bin: 0}, {text: 'The government spends more on public services', bin: 0, why: 'Day-to-day spending is G.'},
@@ -286,7 +286,7 @@ CARDS.push(
       {text: 'Many workers retire early', bin: 5}, {text: 'A war destroys factories and roads', bin: 5}]}]
 },
 {
-  id: 'ec-xed', name: 'Cross elasticity of demand', subj: 'econ', topic: 'Elasticity', start: 'Q',
+  id: 'ec-xed', replaces: ["xed of good a for good b = {{c1::% change in quantity demanded of a}} ÷ {{c2::% change in the price of b}}"], name: 'Cross elasticity of demand', subj: 'econ', topic: 'Elasticity', start: 'Q',
   why: 'Tested in multiple choice and in short calculations. The sign tells you the relationship and the size tells you how close it is.',
   Q: {cases: [
       {q: 'The price of tea rises from £2.50 to £3.00. Weekly sales of coffee rise from 4000 to 4400.', ans: 0.5, near: [{v: 2, note: 'Upside down: the change in quantity goes on top.'}, {v: -0.5, note: 'Both went up, so it is positive.'}], w: '%ΔQ of coffee = 400 ÷ 4000 = +10%\n%ΔP of tea = 0.50 ÷ 2.50 = +20%\nXED = 10 ÷ 20 = +0.5', r: 0, y: 'The sign is positive: when tea gets dearer, people switch to coffee.'},
@@ -318,7 +318,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}', options: '{o}', answer: '{a}', why: '{why}'}]}
 },
 {
-  id: 'ec-bankrate', name: 'Bank Rate, the pound and AD', subj: 'econ', topic: 'Aggregate demand and supply', start: 'J',
+  id: 'ec-bankrate', replaces: ["how does a rise in bank rate work through the exchange rate?"], name: 'Bank Rate, the pound and AD', subj: 'econ', topic: 'Aggregate demand and supply', start: 'J',
   why: 'The exchange rate route is easy to leave out of a monetary policy answer, and it adds a second chain.',
   J: {cases: [
       {ev: 'The Bank of England raises Bank Rate.', s: ['UK interest rates are higher than abroad', 'Hot money flows into UK banks', 'Demand for pounds rises and the pound appreciates', 'Exports become dearer and imports cheaper', 'Net exports fall', 'AD shifts left']},
@@ -356,7 +356,7 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'State the {q}.', label: '', answer: '{a}', tol: 0.001, near: '{n}', model: '{m}'}]}
 },
 {
-  id: 'ma-cos2a', name: 'The three forms of cos 2A', subj: 'maths', topic: 'Double angle formulae', start: 'J',
+  id: 'ma-cos2a', replaces: ["cos 2a in cos only"], name: 'The three forms of cos 2A', subj: 'maths', topic: 'Double angle formulae', start: 'J',
   why: 'Not in the booklet as three forms. Choosing the form that leaves one trig function is usually the first mark.',
   J: [{kind: 'multi', prompt: 'Tap the three expressions equal to $\\cos 2A$.', need: 3, options: ['$\\cos^2 A - \\sin^2 A$', '$2\\cos^2 A - 1$', '$1 - 2\\sin^2 A$', '$2\\cos A$', '$2\\sin^2 A - 1$', '$1 - 2\\cos^2 A$'], answers: [0, 1, 2]}],
   Q: {cases: [
@@ -371,7 +371,7 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'Given that {q}, find the exact value of $\\cos 2A$. A fraction or a decimal is fine.', label: '$\\cos 2A =$', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
 },
 {
-  id: 'ma-modulus', name: 'Checking modulus solutions', subj: 'maths', topic: 'The modulus function', start: 'Q',
+  id: 'ma-modulus', replaces: ["solve |f(x)| = g(x)"], name: 'Checking modulus solutions', subj: 'maths', topic: 'The modulus function', start: 'Q',
   why: 'Modulus equations give one false solution on purpose, and keeping it loses the last mark.',
   J: [{kind: 'pick', prompt: 'You solve $|2x - 3| = 5x - 10$ using both branches and get two values of $x$. What must you do next?', options: ['Put each value back in the original equation and reject any that fail', 'Give both values as the answer', 'Keep only the positive value', 'Keep only the value from the positive branch'], answer: 0, why: 'Each branch is only true for some $x$. A value from the wrong side does not satisfy the original equation.'}],
   Q: {cases: [
@@ -387,7 +387,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: 'For which values of $k$ does {q} have no solutions?', options: '{o}', answer: 0, why: '{y}'}]}
 },
 {
-  id: 'ma-substitution', name: 'What changes in a substitution', subj: 'maths', topic: 'Integration by substitution', start: 'Q',
+  id: 'ma-substitution', replaces: ["definite integral by substitution: what changes with u"], name: 'What changes in a substitution', subj: 'maths', topic: 'Integration by substitution', start: 'Q',
   why: 'Forgetting the limits or the $dx$ loses marks even when the integration is right.',
   Q: [{kind: 'type', prompt: 'You use a substitution $u = g(x)$ on a definite integral. State the three things you must change.', points: [
       {text: 'The limits, from x values to u values', ways: [[['limit*', 'bound*']]]},
@@ -401,7 +401,7 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'You find {q}.', label: 'New lower limit', answer: '{lo}', tol: 0}, {kind: 'num', label: 'New upper limit', answer: '{hi}', tol: 0}, {kind: 'pick', prompt: 'What replaces $dx$?', options: '{d}', answer: 0, why: '{y}'}]}
 },
 {
-  id: 'ma-trapezium', name: 'Trapezium rule: strips and over or under', subj: 'maths', topic: 'The trapezium rule', start: 'Q',
+  id: 'ma-trapezium', replaces: ["trapezium rule on a convex curve"], name: 'Trapezium rule: strips and over or under', subj: 'maths', topic: 'The trapezium rule', start: 'Q',
   why: 'The formula is in the booklet. The width and the over or underestimate explanation are not.',
   Q: {cases: [
       {q: '7 ordinates from $x = 1$ to $x = 4$', a: 0.5, n: [{v: 0.4286, note: '7 ordinates make 6 strips, not 7.'}, {v: 0.43, note: '7 ordinates make 6 strips, not 7.'}], m: '7 ordinates make 6 strips, and $(4 - 1) \\div 6 = 0.5$.'},
@@ -416,7 +416,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: 'A curve has {q}. Is the trapezium rule estimate too big or too small, and why?', options: '{o}', answer: 0, why: '{y}'}]}
 },
 {
-  id: 'ma-second', name: 'The second trig solution', subj: 'maths', topic: 'Solving trig equations', start: 'Q',
+  id: 'ma-second', replaces: ["sin x = k with principal value α: the second solution in 0 <= x < 2π", "cos x = k with principal value α: the second solution in 0 <= x < 2π"], name: 'The second trig solution', subj: 'maths', topic: 'Solving trig equations', start: 'Q',
   why: 'Your calculator gives one answer. Finding the other one is a separate mark every time.',
   J: [{kind: 'tiles', prompt: 'Your calculator gives $\\theta$. Where is the other solution between $0$ and $360^\\circ$, if $\\theta$ is acute?', slots: ['$\\sin$', '$\\cos$', '$\\tan$'], tiles: ['$180^\\circ - \\theta$', '$360^\\circ - \\theta$', '$180^\\circ + \\theta$', '$90^\\circ - \\theta$'], answer: [0, 1, 2]}],
   Q: {cases: [
@@ -431,7 +431,7 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'A calculator gives $x = {p}^\\circ$ for {q}, which is out of range. Find both solutions for $0 \\le x \\lt 360^\\circ$.', label: 'Smaller', unit: '°', answer: '{a}', tol: 0.05}, {kind: 'num', label: 'Larger', unit: '°', answer: '{b}', tol: 0.05, model: '{m}'}]}
 },
 {
-  id: 'ma-inverse', name: 'An inverse needs its domain', subj: 'maths', topic: 'Composite and inverse functions', start: 'J',
+  id: 'ma-inverse', replaces: ["domain of f^-1"], name: 'An inverse needs its domain', subj: 'maths', topic: 'Composite and inverse functions', start: 'J',
   why: 'When a question says find $f^{-1}$ and there is a mark left over, it is for the domain.',
   J: [{kind: 'pick', prompt: 'You have found $f^{-1}(x)$ and the question says “state its domain”. Where does the domain of $f^{-1}$ come from?', options: ['The range of $f$', 'The domain of $f$', 'All real numbers', 'The range of $f^{-1}$'], answer: 0, why: 'The inverse takes the outputs of $f$ as its inputs.'}],
   K: {cases: [
@@ -442,7 +442,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}. State the domain of $f^{-1}$.', options: '{o}', answer: 0, why: '{y}'}]}
 },
 {
-  id: 'ma-root', name: 'Showing a root lies in an interval', subj: 'maths', topic: 'Locating roots', start: 'Q',
+  id: 'ma-root', replaces: ["f is continuous on [a, b] and f(a), f(b) have opposite signs"], name: 'Showing a root lies in an interval', subj: 'maths', topic: 'Locating roots', start: 'Q',
   why: 'A 2 mark question on most papers. Leaving out the word continuous loses the second mark.',
   Q: {cases: [{a: '1.4', b: '1.5', u: '−0.23', v: '0.11'}, {a: '2.1', b: '2.2', u: '0.37', v: '−0.08'}, {a: '0.6', b: '0.7', u: '−0.052', v: '0.194'}],
     parts: [{kind: 'type', prompt: '$f({a}) = {u}$ and $f({b}) = {v}$. Complete the argument that $f(x) = 0$ has a root between ${a}$ and ${b}$.', points: [
@@ -457,7 +457,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: '{q}. Why does the change of sign method fail here?', options: '{o}', answer: 0, why: '{y}'}]}
 },
 {
-  id: 'ma-rewrite', name: 'Rewrite it before you integrate', subj: 'maths', topic: 'Integrating trig functions', start: 'Q',
+  id: 'ma-rewrite', replaces: ["∫ tan^2 x dx"], name: 'Rewrite it before you integrate', subj: 'maths', topic: 'Integrating trig functions', start: 'Q',
   why: 'The first mark is for the identity. These cannot be integrated until you change them.',
   Q: {cases: [
       {q: '\\cos^3 x', o: ['$\\cos x\\,(1 - \\sin^2 x)$', '$\\frac12(1 + \\cos 2x)$', '$\\frac{\\cos^4 x}{4}$', '$1 - \\sin^3 x$'], y: 'Odd power: split one off and turn the rest into sine. The $\\cos x$ is then the derivative of $\\sin x$.'},
@@ -472,7 +472,7 @@ CARDS.push(
     parts: [{kind: 'pick', prompt: 'You need $\\displaystyle\\int {q}\\,dx$. Which form can you integrate directly?', options: '{o}', answer: 0, why: '{y}'}]}
 },
 {
-  id: 'ma-range', name: 'Changing the range for 2x', subj: 'maths', topic: 'Solving trig equations', start: 'Q',
+  id: 'ma-range', replaces: ["to solve sin 2x = k for 0 <= x < 2π, first solve for 2x in"], name: 'Changing the range for 2x', subj: 'maths', topic: 'Solving trig equations', start: 'Q',
   why: 'Change the range before you list the solutions, or you will miss half of them.',
   Q: {cases: [
       {q: '$\\sin 2x = 0.4$ for $0 \\le x \\le 360^\\circ$', t: '2x', a: ['0'], b: ['720']},

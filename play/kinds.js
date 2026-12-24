@@ -51,7 +51,7 @@ function wordHit(w, alt) {
 }
 function tokens(text) {
   const out = [];
-  text.split(/(\s+|\/)/).forEach(raw => {
+  text.split(/(\s+|[\/=])/).forEach(raw => {
     const n = raw.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9'+>]/g, '');
     out.push({raw, n});
   });

@@ -3,7 +3,7 @@
 //   node tools/play/build.js
 // A subject goes live when it is in LIVE. Then bump sw.js (FILES and VERSION).
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const LIVE = ['cs', 'maths']; // add 'econ' when its files are finished and in play/
+const LIVE = ['cs', 'econ', 'maths'];
 const root = path.join(__dirname, '../..'), at = (f) => path.join(root, f), read = (f) => fs.readFileSync(at(f), 'utf8');
 const key = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); // as F.noteKey
 const stop = (m) => { console.error(m); process.exit(1); };
@@ -26,9 +26,10 @@ const topicOf = (c) => {
 const files = fs.readdirSync(at('play')).filter((f) => /^cards-.*\.js$/.test(f)).sort(), box = vm.createContext({ console }); box.window = box;
 vm.runInContext(read('play/tables.js'), box); box.CARDS = [];
 files.forEach((f, i) => { const n = box.CARDS.length; vm.runInContext(read('play/' + f), box, { filename: f }); box.CARDS.slice(n).forEach((c) => { c.file = i; }); });
+const AFTER = ['cards-econ-rest.js']; // files where a card with no tier waits until after the mock
 const cards = box.CARDS.filter((c) => LIVE.includes(c.subj)), ids = new Set(), names = new Set(), bad = [];
 cards.forEach((c, i) => {
-  c.i = i; c.t = topicOf(c); c.tier = c.tier || 1;
+  c.i = i; c.t = topicOf(c); c.tier = c.tier || (AFTER.includes(files[c.file]) ? 3 : 1);
   if (c.t < 0) bad.push(c.id + ': no topic for ' + c.topic + ' ' + (c.spec || ''));
   if (ids.has(c.id)) bad.push(c.id + ': id used twice'); ids.add(c.id);
   const n = c.subj + c.t + key(c.name); if (names.has(n)) bad.push(c.id + ': another card in this topic has the same name'); names.add(n);
@@ -40,12 +41,14 @@ cards.sort((a, b) => ORDER.indexOf(a.subj) - ORDER.indexOf(b.subj) || (a.tier > 
 
 /* the old decks: cards/<subject>/ */
 const csv = (t) => { const rows = []; let r = [], f = '', q = false; t = t.replace(/^(#.*\r?\n)+/, ''); for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; } else if (c === '"' && f === '') q = true; else if (c === ',') { r.push(f); f = ''; } else if (c === '\n') { r.push(f); rows.push(r); r = []; f = ''; } else if (c !== '\r') f += c; } if (f || r.length) { r.push(f); rows.push(r); } return rows.slice(1).map((x) => x[0]); };
+// waiting.json: old cards whose new version is not written yet. They stay in the decks as they are until it is.
+const waiting = new Set(JSON.parse(read('tools/play/waiting.json')));
 const old = {}; let dropped = 0;
 live.forEach((s) => {
   const fronts = new Set(); fs.readdirSync(at('cards/' + s)).forEach((f) => { const t = read('cards/' + s + '/' + f); if (/\.csv$/.test(f)) csv(t).forEach((x) => x && fronts.add(key(x))); else if (s === 'econ') JSON.parse(t).forEach((x) => fronts.add(key(x.front))); });
   const used = new Set();
   cards.filter((c) => c.subj === s).forEach((c) => (c.replaces || []).forEach((x) => { const k = key(x); if (!fronts.has(k)) stop(c.id + ' replaces a card that is not in cards/' + s + ': ' + x); used.add(k); }));
-  old[s] = [...fronts].filter((k) => !used.has(k)); dropped += old[s].length;
+  old[s] = [...fronts].filter((k) => !used.has(k) && !waiting.has(k)); dropped += old[s].length;
 });
 const esc = (o) => JSON.stringify(o);
 const out = `/* Made by tools/play/build.js from play/cards-*.js. Do not edit by hand. Each card: id, subject, topic id, tier (1 and 2
