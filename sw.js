@@ -1,5 +1,5 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v357';
+const VERSION = 'arete-v363';
 const FILES = ['./', 'index.html', 'cg100.html', 'calculator.js', 'calculator.css', 'styles.css', 'sheet.css', 'manifest.webmanifest', 'icon-192-v3.png',
   'util.js', 'data.js', 'lessons.js', 'elo.js', 'store.js', 'demo.js', 'ui.js', 'views-main.js', 'views-more.js', 'views-session.js', 'questions.js', 'telos.js', 'brain.js', 'brain-knowledge.json', 'hub.js', 'roster.js', 'diagrams.js', 'question-math.js', 'exam-math.js', 'vendor/fonts/SourceSans3-400.ttf', 'vendor/fonts/SourceSans3-700.ttf', 'vendor/fonts/SourceSans3-italic-400.ttf', 'bank.js', 'quali2.js', 'ranked.js', 'season.js', 'papers.js', 'aqa-sheet.js', 'test.js', 'grades.js', 'mocks.js', 'countdown.js', 'sprints.js', 'races.js', 'qscheduler.js', 'calendar.js', 'flashcards.js', 'flashcards-ui.js', 'cards-decks.js', 'qtoday.js', 'hero.jpg', 'icon-512-v3.png', 'apple-touch-icon-v3.png', 'sync.js', 'inbox.js', 'seeds.js', 'packs-maths-pure.js', 'packs-maths-stats.js', 'packs-maths-mech.js', 'packs-maths-mock.js', 'packs-cs.js', 'packs-econ.js', 'packs-econ-mock.js', 'app.js',
   'externality.svg', 'cards.css', 'bounty.css', 'bounty.js', 'gallery/bounty.webp',
