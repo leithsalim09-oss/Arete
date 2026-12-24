@@ -227,60 +227,60 @@ def register(B):
           'With all four on sale buyers pay £%d, less than the £800 that A will accept, so A withdraws. The average falls to £%d, so B withdraws too. C and D then sell at £%d, which both accept. All four laptops are worth more to buyers than to sellers, so with full information all would be sold: asymmetric information has driven out the best ones.' % (steps[0][1], steps[1][1], steps[2][1]))
 
     # =============================== EXTRACT A PAIRS ===============================
-    yrs = [2015, 2017, 2019, 2021, 2023, 2025]
-    st, bt = [F(x) for x in (420, 390, 342, 288, 236, 197)], [F(x) for x in (64, 71, 83, 90, 97, 101)]
-    f = chart('Mackerel stock and number of licensed boats in one sea area, 2015 to 2025', yrs, [('Stock (thousand tonnes)', st), ('Boats', bt)], 'Thousand tonnes; number of boats', ymin=0, fmt_=lambda v: '%d' % v)
+    st = [F(x) for x in (12856, 11304, 8656, 6389, 5337, 3166)]
+    f = chart('North-east Atlantic mackerel: weight of the adult stock at spawning time (thousand tonnes)', [2014, 2016, 2018, 2020, 2022, 2024], [('Stock', st)], 'Thousand tonnes', ymin=0, fmt_=lambda v: ('%d %03d' % divmod(int(v), 1000)) if v >= 1000 else '%d' % v, source='Source: International Council for the Exploration of the Sea, 2025')
     T.pair(PG, (1670, '01 one-step % fall (about 55% full marks); 02 needs rival and non-excludable tied to the data'), 'AQA 2024 P1 Q05–Q06 (shape)', 'Too many boats, too few fish',
-           [table('Table 1: The same sea area, 2015 to 2025', ['Year'] + yrs, [['Catch (000 t)', 58, 63, 66, 61, 49, 41], ['Price (£/t)', 710, 735, 760, 890, 1120, 1340]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the mackerel stock between 2015 and 2025. Give your answer to one decimal place.',
-           calc2(chg(st[0], st[-1]), '(197 − 420) ÷ 420 × 100 = %s%%' % fmt(pct(st[0], st[-1]), 3), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; the fall in tonnes (223 thousand) on its own scores 0'),
+           [table('Table 1: North-east Atlantic mackerel (thousand tonnes)', ['Year', '2018', '2020', '2022', '2024'], [['Advised limit', 551, 922, 795, 739], ['Sum of quotas', 998, '1 091', '1 188', 991], ['Catch', '1 024', '1 032', '1 047', 898]], source='Source: International Council for the Exploration of the Sea, 2025. Advised limit: the most that scientists said should be caught. Sum of quotas: the catches that each country set for its own boats, added up')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the mackerel stock between 2014 and 2024. Give your answer to one decimal place.',
+           calc2(chg(st[0], st[-1]), '(3 166 − 12 856) ÷ 12 856 × 100 = %s%%' % fmt(pct(st[0], st[-1]), 3), 'the right method with a slip in rounding, or no minus sign and no word such as "fall"; the fall in tonnes (9 690 thousand) on its own scores 0'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that open-sea fishing may suffer from the tragedy of the commons.',
-           ['Tragedy of the commons: a resource that is rival but non-excludable is overused, because each user takes the gain and shares the cost with everyone',
-            'Figure 1: the number of boats rose from 64 to 101 while the stock fell from 420 000 to 197 000 tonnes',
-            'Table 1: the catch rose until 2019 and then fell to 41 000 tonnes in 2025, although there were more boats: catch per boat fell from about 906 to 406 tonnes',
-            'Each extra boat lowers the catch of the others, an external cost that its owner ignores',
-            'The rising price (£710 to £1 340 a tonne) gave boats a reason to keep fishing even as fish became scarce',
-            'Good answers link the data to the lack of ownership and say why no single boat gains by holding back'])
-    q_ = [10, 20, 30, 40, 50, 60]; mpc_ = [F(x) for x in (18, 22, 26, 30, 34, 38)]; msc_ = [F(x) for x in (24, 30, 36, 42, 48, 54)]
-    f = chart('Marginal private and marginal social cost of cement at one works (£ per tonne)', q_, [('Marginal social cost', msc_), ('Marginal private cost', mpc_)], '£ per tonne', ymin=0, fmt_=lambda v: '%d' % v, xlabel='Output (thousand tonnes a month)', show=[(0, 3), (1, 3)])
-    T.pair(EX, (1710, '01 share of social cost that is external: two readings and the right base; 02 explain a widening gap'), 'AQA 2023 P1 Q01–Q02 (shape)', 'The full cost of cement',
-           [table('Table 1: Emissions and complaints near the works', ['Year', '2021', '2023', '2025'], [['CO2 (000 t)', 310, 338, 361], ['Dust days', 12, 19, 26], ['Complaints', 45, 88, 131]])], f,
-           'Using the data in Extract A (Figure 1), calculate marginal external cost as a percentage of marginal social cost at an output of 40 thousand tonnes a month. Give your answer to one decimal place.',
-           calc2(fmt(safe(F(12, 42) * 100, 1), 1) + '%', '(42 − 30) ÷ 42 × 100 = 28.571%', 'the right method with a slip in rounding, or no % sign; OR marginal private cost as the base (40.0%). The external cost in pounds (£12) on its own scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that the production of cement causes negative externalities.',
-           ['A negative externality in production is a cost to third parties that the producer does not pay, so marginal social cost is above marginal private cost',
-            'Figure 1: the gap is £6 a tonne at 10 thousand tonnes and £16 at 60 thousand, so the external cost of each extra tonne rises with output',
-            'Table 1 gives examples: carbon dioxide rose from 310 to 361 thousand tonnes, and days with heavy dust from 12 to 26',
-            'Complaints almost trebled (45 to 131): local people bear costs although they neither make nor buy the cement',
-            'Because these costs are left out of the price, output will be above the social optimum',
-            'Good answers explain why the works ignores the costs and note that complaints may also rise because more people know how to report them'])
-    sp, hm = [F(x, 10) for x in (62, 68, 75, 93, 118, 134)], [F(x) for x in (100, 108, 121, 163, 214, 259)]
-    f = chart('Spending on online slot games per adult and calls to gambling helplines in one country (index, 2015 = 100)', yrs, [('Spending', [safe(x / sp[0] * 100, 0) for x in sp]), ('Helpline calls', hm)], 'Index (2015 = 100)', ymin=80, fmt_=lambda v: '%d' % v)
-    T.pair(MD, (1690, '01 back from an index number to a value (2023 P1 Q1: over half scored 0 on index numbers); 02 demerit good from data'), 'AQA 2023 P1 Q01–Q02 (shape)', 'Online slot games',
-           [table('Table 1: Survey of regular players, 2025 (%)', ['Age group', '18–24', '25–44', '45+'], [['Overspent', 61, 48, 29], ['Told nobody', 44, 37, 22]])], f,
-           'Average spending on online slot games was £62 per adult in 2015. Using the data in Extract A (Figure 1), calculate average spending per adult in 2025. Give your answer to the nearest pound.',
-           calc2('£134', '£62 × 216 ÷ 100 = £133.92', 'the right method with a slip in rounding, or no pound sign; adding 116 to £62 (£178) scores 0'),
+           ['Tragedy of the commons: a resource that is rival but non-excludable is overused, because each user takes the whole gain and shares the cost with everyone',
+            'Figure 1: the stock fell from 12.9 million tonnes in 2014 to 3.2 million in 2024, about three-quarters',
+            'Table 1: the catch was above the advised limit in every year shown, for example 1 047 against 795 thousand tonnes in 2022, which is about 32% too much',
+            'The quotas that countries set for themselves added up to more than the advice every time: no single authority owns the stock, so each country takes a larger share',
+            'A country that held back alone would lose income while the others caught the fish, so the external cost of overfishing is ignored',
+            'Good answers add that a shared, enforced quota could help, and that other causes such as fewer young fish surviving may also have cut the stock'],
+           'Real data, checked 24 Dec 2026: ICES advice on north-east Atlantic mackerel, September 2025 (stock, table 11; advice, quotas and catch, table 6).')
+    f = chart('External costs of driving one more kilometre by car in London, 2030 (pence, 2010 prices)', ['Congestion', 'Accidents', 'Climate', 'Air quality', 'Noise', 'Road wear'], [('External cost', [F(x, 10) for x in (720, 37, 26, 7, 3, 1)])], 'Pence per kilometre', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, i) for i in range(6)], source='Source: Department for Transport forecasts')
+    T.pair(EX, (1710, '01 a share of a total that has to be added up first: six readings and the right base; 02 external costs explained from two sources'), 'AQA 2023 P1 Q01–Q02 (shape)', 'The full cost of a car journey',
+           [table('Table 1: External cost of congestion in London (pence per kilometre, 2010 prices)', ['Year', '2030', '2035', '2040', '2045'], [['Cost', '72.0', '84.3', '97.3', '107.2']], source='Source: Department for Transport forecasts')], f,
+           'Using the data in Extract A (Figure 1), calculate the cost of congestion as a percentage of the total external cost of driving one more kilometre. Give your answer to one decimal place.',
+           calc2(fmt(safe(F(720, 794) * 100, 1), 1) + '%', 'total = 72.0 + 3.7 + 2.6 + 0.7 + 0.3 + 0.1 = 79.4p; 72.0 ÷ 79.4 × 100 = %s%%' % fmt(F(720, 794) * 100, 3), 'the right method with one slip in adding or rounding, or no % sign; dividing by the other five costs added together scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that car journeys in London cause negative externalities.',
+           ['A negative externality is a cost to third parties that the person making the decision does not pay, so marginal social cost is above marginal private cost',
+            'Figure 1: each extra kilometre costs other people about 79p, on top of what the driver pays for fuel and wear on the car',
+            'Congestion is the largest part (72.0p): one more car slows everyone else on the road, and the driver ignores this',
+            'Accidents (3.7p), climate (2.6p), air quality and noise harm people who may not be driving at all',
+            'Table 1: the cost of congestion is forecast to rise from 72.0p to 107.2p by 2045 (%s), so the gap between social and private cost will widen' % chg(F(720), F(1072)),
+            'Good answers explain why this leads to too many journeys, and may note that these are forecasts and that drivers already pay some of the cost through fuel duty or the congestion charge'],
+           'Real data, checked 24 Dec 2026: Department for Transport, TAG Unit A5.4 Marginal External Costs, tables B2 and B3 (weighted averages for cars in London, forecasts).')
+    yS = ['2022–23', '2023–24', '2024–25']
+    f = chart('Money lost by players on online slot games in Great Britain (£ billion)', yS, [('Money lost', [F(32, 10), F(36, 10), F(42, 10)])], '£ billion', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v if v % 1 else '%d' % v, show=[(0, i) for i in range(3)], source='Source: Gambling Commission. Money lost: stakes minus winnings paid out')
+    T.pair(MD, (1690, '01 two shares of a total and the change in percentage points (a unit error in 2022 P2 reports); 02 demerit good from data'), 'AQA 2023 P1 Q01–Q02 (shape)', 'Online slot games',
+           [table('Table 1: Online gambling in Great Britain', ['Year', 'All casino games (£bn)', 'Patients who used slots (%)'], [['2022–23', '4.0', 38], ['2023–24', '4.4', 41], ['2024–25', '5.0', 46]], source='Source: Gambling Commission; GambleAware. All casino games: money lost on every kind of online casino game, slots included. Patients: people in treatment for gambling who had played slots online')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in online slots as a share of the money lost on all online casino games between 2022–23 and 2024–25.',
+           calc2('+4 percentage points', '2022–23: 3.2 ÷ 4.0 = 80%; 2024–25: 4.2 ÷ 5.0 = 84%; 84 − 80 = 4 percentage points', 'both shares right without the change; OR 4 given as %'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that online slot games may be a demerit good.',
            ['A demerit good is over-consumed because people underestimate the harm it does them; calling it one is a value judgement',
-            'Table 1: 61% of regular players aged 18 to 24 spent more than they planned, against 29% of those aged 45 and over. Their choices did not match their own intentions',
-            'Many told nobody (44% of the youngest), so the harm may be hidden and the true cost under-stated',
-            'Figure 1: helpline calls rose by 159% while spending rose by 116%, so harm grew faster than spending',
+            'Figure 1: players lost £4.2 billion on online slots in 2024–25, up from £3.2 billion two years before (%s), so consumption is large and growing' % chg(F(32), F(42)).replace('31.2', '31.3'),
+            'Table 1: 46% of people in treatment for gambling had played slots online, up from 38%. They have found out about the harm only after it happened',
+            'This suggests imperfect information: when people start to play, they do not expect to lose control, so they buy more than they would if they knew',
             'There may also be external costs to families, employers and health services',
-            'Good answers note the limits: the survey covers only regular players, more people may know about helplines, and many adults play for fun without harm'])
-    assert round(sp[-1] / sp[0] * 100) == 216
-    tr = [F(x) for x in (1840, 1760, 1690, 1520, 1470, 1390)]; po = [F(x) for x in (24, 26, 29, 33, 36, 41)]
-    f = chart('Training spending per worker (£, 2025 prices) in a UK industry, 2015 to 2025', yrs, [('Spending per worker', tr)], '£ per worker', ymin=1200, fmt_=lambda v: '%d' % v)
-    T.pair(MF, (1700, '01 difference between two shares as a number of firms; 02 under-provision of training from data'), 'AQA 2022 P1 Q01–Q02 (shape)', 'Who will train the welders?',
-           [table('Table 1: Employers in the industry, 2015 and 2025', ['Year', 'Employers', 'Train staff (%)', 'Lost trained staff to rivals (%)'], [['2015', '4 200', 62, 24], ['2025', '3 900', 48, 41]])], f,
-           'Using the data in Extract A (Table 1), calculate the change in the number of employers that train staff between 2015 and 2025.',
-           calc2('−732 employers (a fall of 732)', '4 200 × 0.62 = 2 604; 3 900 × 0.48 = 1 872; 1 872 − 2 604 = −732', 'the right method with one slip, or no minus sign and no word such as "fall"; 14 percentage points on its own scores 0'),
+            'Good answers note the limits: most players never need treatment, more people may now know that help exists, and some of the rise in money lost is inflation'],
+           'Real data, checked 24 Dec 2026: Gambling Commission industry statistics for the three years to March 2025; GambleAware statistics on treatment in Great Britain, 2024–25.')
+    f = chart('Total spending by UK employers on training staff (£ billion, 2024 prices)', [2011, 2017, 2022, 2024], [('Spending', [F(651, 10), F(639, 10), F(59), F(53)])], '£ billion', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1), (0, 2)], source='Source: Department for Education, Employer Skills Survey 2024')
+    T.pair(MF, (1700, '01 a total divided by a sum per head in two years, then the change: units; 02 under-provision of training from data'), 'AQA 2022 P1 Q01–Q02 (shape)', 'Who will train the workers?',
+           [table('Table 1: Employers and training in the UK', ['Year', 'Employers that train (%)', 'Spending per employee (£)', 'Vacancies short of skills (%)'], [['2017', 66, '–', 22], ['2022', 60, '1 960', 36], ['2024', 59, '1 700', 27]], source='Source: Department for Education, Employer Skills Survey 2024. Spending in 2024 prices. Vacancies short of skills: hard to fill because applicants lack skills')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the change in the total number of employees between 2022 and 2024. Give your answer in millions to one decimal place.',
+           calc2('+1.1 million (a rise of 1.1 million)', 'employees = total spending ÷ spending per employee: 2022 = £59.0bn ÷ £1 960 = 30.10m; 2024 = £53.0bn ÷ £1 700 = 31.18m; change = 1.07m', 'the right method with one slip in rounding or units; OR both numbers of employees without the change'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that the market may provide too little training.',
            ['Market failure is a misallocation of resources; here a partial failure, because training happens but in too small a quantity',
-            'Training has positive externalities: rivals gain when trained staff move to them, and the firm that paid does not get the whole benefit',
-            'Table 1: the share of employers losing trained staff to rivals rose from 24% to 41%, while the share that train fell from 62% to 48%',
-            'Figure 1: real spending per worker fell from £1 840 to £1 390, a fall of about 24%',
-            'The two moved together, as we expect if firms cut training because others take the benefit (free-riding by rivals)',
-            'Good answers add that other causes are possible, such as higher costs or fewer young workers, and that too little means below the social optimum'])
+            'Training has positive externalities: rivals gain when trained staff move to them, and the firm that paid does not get the whole benefit, so firms spend less than is best for society',
+            'Figure 1: real spending on training fell from £65.1 billion in 2011 to £53.0 billion in 2024 (%s)' % chg(F(651), F(530)),
+            'Table 1: the share of employers that train fell from 66% in 2017 to 59% in 2024, and spending per employee from £1 960 to £1 700 in two years',
+            'More than a quarter of vacancies in 2024 (27%) were hard to fill because applicants lacked skills: a sign that too few people are being trained',
+            'Good answers add that other causes are possible, such as higher costs or cheaper online training, and that too little means below the social optimum'],
+           'Real data, checked 24 Dec 2026: Department for Education, Employer Skills Survey 2024.')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(EX, (1760, '2018 P1 Q9 and 2023 P1 Q3 shape: the right externality diagram is what separates levels'), 'AQA 2023 P1 Q03 (shape)', 'Cheap flights, noisy nights',
