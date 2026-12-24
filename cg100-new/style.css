@@ -225,7 +225,9 @@ body { background: radial-gradient(120% 90% at 28% 8%, #f1eeea 0, #dcd8d2 45%, #
 .photo #keys button > * { opacity: 0; }
 .photo #keys button::after { display: none; }
 .photo #keys button::before { content: ''; position: absolute; inset: -4px; border-radius: inherit; background: url(body-down.webp) var(--px) var(--py) / 497px 968px no-repeat; opacity: 0; }
-.photo #keys button:active::before, .photo #keys button.hit::before { opacity: 1; }
+.photo #keys button:active::before, .photo #keys button.hit::before { opacity: 1; filter: brightness(.9); transform: scale(.98); }
 #keys button:focus-visible { outline: 2px solid #f3a23b; outline-offset: 3px; }
 .mono b.ov { background: linear-gradient(currentColor, currentColor) 50% 3px / 11px 1.8px no-repeat; }
 .tight .mono { font-size: 23px; } .tight .mono b { min-width: 14.5px; } .tight .pow b { min-width: 9px; }
+/* the wide, soft part of the shadow, too big for the picture */
+#case.photo::after { content: ''; position: absolute; inset: 30px 12px 12px 20px; border-radius: 40px; box-shadow: 14px 44px 60px 6px #2a241c66; z-index: -1; }
