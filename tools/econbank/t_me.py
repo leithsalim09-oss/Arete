@@ -167,21 +167,21 @@ def register(B):
 
     # =============================== NINE-MARKERS ===============================
     T.nine(PP, (1690, 'PPD with a movement along it: the most common diagram in the topic, but never set for 9 marks'), 'Spec 4.1.1.5 (9-mark shape)', 'Engineers for submarines',
-           """The UK is building new nuclear submarines at Barrow-in-Furness, a town of fewer than 70,000 people. The company that builds them employs more than 14,000 people there and is still hiring. Unemployment in the town is low. Local builders and manufacturers complain that welders, electricians and engineers leave them for the shipyard. The government has found extra money for the submarines, but money alone does not train an engineer. Other firms say that some of their own projects have had to wait.""",
+           """The UK is building new nuclear submarines at Barrow-in-Furness, a town of fewer than 70,000 people. The company that builds them employs about 15,000 people there and is still hiring. Unemployment in the town is low. Some people worry that workers will leave schools, care homes and hotels for the shipyard, where the pay is better. The government has found extra money for the submarines, but money alone does not train an engineer. Take a local builder whose best welders and electricians have gone to the shipyard. Some of the firm's own projects have had to wait.""",
            'money alone does not train an engineer', 'With the help of a diagram, explain why producing more of one good may have an opportunity cost.',
            'PPB with submarines and other goods on the axes: a movement along the boundary from X to Y, more submarines and fewer other goods, with the fall in other goods marked as the opportunity cost',
            ['Resources are scarce, and opportunity cost is the next best alternative given up',
             'A PPB shows the most that an economy can make with its present resources and technology',
             'The area is close to its boundary, because few resources are idle ([[Unemployment in the town is low]])',
-            'To build submarines, skilled workers must be taken from other uses ([[leave them for the shipyard]])',
-            'Diagram: movement along the boundary; the fall in the other goods is the opportunity cost ([[some of their own projects have had to wait]])',
+            'To build submarines, skilled workers must be taken from other uses ([[will leave schools, care homes and hotels for the shipyard]])',
+            'Diagram: movement along the boundary; the fall in the other goods is the opportunity cost ([[Some of the firm\'s own projects have had to wait]])',
             'Money is not the limit: spending more cannot create engineers at once',
             'The cost rises as more is built, since the workers moved are less and less suitable (bowed-out boundary)',
             'If there were unemployed resources (a point inside), more submarines could be built at little cost; training shifts the boundary outwards later'],
-           real='Figures from general knowledge, rounded.',
-           facts='BAE Systems and press reports')
+           real='Checked 24 Dec 2026: about 15,000 people work at the shipyard (evidence to a committee of Parliament); the population of about 67,000 and the worry about workers leaving lower-paid jobs are from Fortune, May 2025. Unemployment in the town is from general knowledge. The local builder is an example.',
+           facts='evidence to Parliament and press reports (the builder is an example)')
     T.nine(AR, (1760, 'the environment as a scarce factor of production: 28% right in 2023 as an MCQ'), 'AQA 2023 P3 MCQ 02 (9-mark shape)', 'What is a peat bog worth?',
-           """Peat bogs cover about a tenth of the UK. They store more carbon than all the country's forests, hold back rainwater that would otherwise flood towns downstream, and are home to rare birds. For centuries most people saw them as waste land. Many were drained for grazing or dug up for garden compost, because nobody had to pay for the damage. The government now spends money on blocking the drains again, and water companies help to pay, since cleaning water from damaged bogs is expensive.""",
+           """Peat bogs cover about 12% of the UK. They store more carbon than all the country's forests, hold back rainwater that would otherwise flood towns downstream, and are home to rare birds. For centuries most people saw them as waste land. Many were drained for grazing or dug up for garden compost, because nobody had to pay for the damage. The government now spends money on blocking the drains again, and water companies help to pay, since cleaning water from damaged bogs is expensive.""",
            'nobody had to pay for the damage', 'With the help of a diagram, explain why the natural environment can be seen as a scarce resource.',
            'PPB with environmental services on one axis and other goods (such as farm products and compost) on the other: more of the other goods means a movement along the boundary with fewer environmental services',
            ['Land includes all natural resources and is a factor of production, with labour, capital and enterprise',
@@ -192,7 +192,7 @@ def register(B):
             'The cost becomes visible when the service is lost ([[cleaning water from damaged bogs is expensive]])',
             'Because there is no price, markets may use too much of the land for other things',
             'Scarce does not mean non-renewable: a bog can go on giving its services for ever if it is looked after, but peat takes thousands of years to form'],
-           real='Figures from general knowledge, rounded.',
+           real='Checked 24 Dec 2026: ONS natural capital accounts for peatlands: about 12% of the land, more than 3 billion tonnes of carbon, and only 22% in a near-natural state or rewetted. That bogs hold more carbon than the forests of the UK, and the part played by water companies, are from general knowledge.',
            facts='the UK Office for National Statistics and Natural England')
     T.nine(PP, (1780, 'inside the boundary and a shift of it in one answer: students often confuse the two'), 'AQA 2025 P3 MCQ 02 (9-mark shape)', 'An earthquake and a strike in France and Japan',
            """In March 2011 an earthquake and a tsunami in the north-east of Japan destroyed ports, factories, railways and more than 100,000 buildings. Rebuilding took about ten years. In the winter of 1995 a strike stopped most trains, buses and post in France for about three weeks. Factories and shops lost sales because goods and workers did not arrive, but nothing was destroyed. When the strike ended, the trains ran again within days, and firms soon made up much of the output that they had lost.""",
@@ -206,12 +206,12 @@ def register(B):
             'A recession caused by low demand is like the strike: it leaves idle resources and needs no new capacity',
             'A long period of idle resources can also damage capacity, as skills are lost',
             'Good answers show both changes on the diagram and explain why the recoveries differ'],
-           real='Figures from general knowledge, rounded.',
-           facts='press reports and the government of Japan')
+           real='Checked 24 Dec 2026: 121,996 buildings were completely destroyed (Reconstruction Agency of Japan). The strike of 1995 lasted three weeks, took 0.2 percentage points off growth in the last quarter, and the loss was soon made up (The Conversation). The time taken to rebuild and to restart the trains is approximate.',
+           facts='The Conversation and the Reconstruction Agency of Japan')
 
     # =============================== ESSAYS ===============================
     T.essay(SC, (1880, '15 on what, how and for whom (never tested); 25 compares markets with governments as ways of answering the three questions'), 'Spec 4.1.1.2 and 4.1.1.4 (essay shape)', ('09', '10'),
-            'London is supplied with food for about nine million people every day, although nobody is in charge of it. In the Soviet Union, where officials planned what every farm and factory should make, shoppers often queued for hours. Yet in London thousands of people also sleep on the streets each year, while tens of thousands of homes stand empty. Some conclude that markets are the best way to run an economy. Others say that they fail those who have no money.',
+            'London is supplied with food for about nine million people every day, although nobody is in charge of it. In the Soviet Union, where officials planned what every farm and factory should make, shoppers often queued for hours. Yet in London nearly 13,000 people were seen sleeping on the streets in 2025/26, while more than 47,000 homes had stood empty for a long time. Some conclude that markets are the best way to run an economy. Others say that they fail those who have no money.',
             'Explain why every economy has to answer the questions of what, how and for whom to produce.',
             ['The economic problem: limited resources and unlimited wants, so choices must be made; opportunity cost',
              'Factors of production: land, labour, capital and enterprise, with other uses',
@@ -236,7 +236,7 @@ def register(B):
                   'Evaluation: markets are usually best for what and how in ordinary goods; for whom, and goods with large market failures, need government: a mixed economy',
                   'Examples: the shortages in the Soviet Union; North and South Korea since 1953; food banks in the UK beside full supermarkets; vaccines in 2021, bought by governments and made by private firms; Venezuela, where price controls emptied the shops',
                   'An overall assessment of whether markets are the best way'],
-            'Figures from general knowledge, rounded.')
+            'Checked 24 Dec 2026: 12,938 people were seen sleeping rough in London in 2025/26 (CHAIN); 47,287 homes were long-term empty in 2025 (London Assembly). The queues of the Soviet Union are from general knowledge.')
     T.essay(PP, (1870, '15 needs four uses of one diagram; 25 applies opportunity cost to defence, with a judgement on a real trade-off'), 'Spec 4.1.1.5 (essay shape)', ('11', '12'),
             'The UK plans to spend about 2.7% of its national income on defence by 2029–30, up from 2.2% in 2023–24. With its NATO allies it has promised 3.5% by 2035. The Institute for Fiscal Studies said in June 2026 that this would need about £25 billion a year more than the government\'s plans provide. Part of the present increase is being paid for by cuts to the capital budgets of other departments.',
             'Explain how production possibility diagrams can be used to show different features of an economy.',
@@ -340,7 +340,7 @@ def register(B):
                'Examples: Finland (2017–18); the payments by GiveDirectly in Kenya; Alaska, which shares oil income with all residents; care leavers in Wales (from 2022); Universal Credit, tested by few trials before it was extended to the whole UK',
                'Evaluation: trials are useful and should inform the decision, but cost at national scale and judgements about fairness have to be added; so not on the evidence of trials alone',
                'An overall assessment of whether evidence from trials alone should decide'],
-              'Checked 24 Dec 2026: the payment, the numbers of people, the 78 days, the difference of six days and the share who answered the survey are from the University of Helsinki and the Finnish Ministry of Social Affairs and Health; the comparison group\'s 72 days is worked out from these. The days for 2017, the survey answers, the OECD estimate and the Welsh trial are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: the payment, the numbers of people, the 78 days, the difference of six days and the share who answered the survey are from the University of Helsinki and the Finnish Ministry of Social Affairs and Health; the comparison group\'s 72 days is worked out from these. The first year showed no difference between the groups. The Welsh trial (£1,600 a month before tax, from 2022) is from the Welsh Government. The OECD found that replacing benefits by a flat payment would raise poverty in Finland (Reuters, May 2017). The days for 2017, the survey answers and the OECD estimate of income tax are from general knowledge, rounded.',
               facts='Kela, the Finnish Ministry of Social Affairs and Health and the OECD')
 
     f1 = chart('Solar power capacity in the UK, 2010 to 2026 (gigawatts)', ['2010', '2015', '2020', '2026'], [('Solar capacity', [F(1, 10), F(96, 10), F(137, 10), F(22)])], 'GW', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1)], half=True, source='Department for Energy Security and Net Zero. 2026: March')
@@ -385,5 +385,5 @@ def register(B):
                'Examples: the green belt around London, which protects land and raises house prices; the Common Agricultural Policy, which paid for food that nobody wanted; the Netherlands, with strict zoning and the second largest food exports in the world by value; payments to farmers in England for nature since 2021',
                'Evaluation: let the market decide for poor land; limited rules for the best soil, homes and nature, because these effects are not reflected in the price',
                'An overall assessment of whether the use of farmland should be left to the market'],
-              'Checked 24 Dec 2026: rents for farmland are from Defra (England, 2024/25, all types of agreement); the rent for solar is rounded from Farmers Weekly, whose figures of £600 to £1,000 an acre date from 2015; the land under solar panels is from Full Fact and the figures on food from Savills. Solar capacity for 2010 to 2020 and the other facts are from general knowledge, rounded; 22 GW in March 2026 was reported by pv magazine.',
+              'Checked 24 Dec 2026: rents for farmland are from Defra (England, 2024/25, all types of agreement); the rent for solar is rounded from Farmers Weekly, whose figures of £600 to £1,000 an acre date from 2015; the land under solar panels is from Full Fact and the figures on food from Savills. The report that up to 23% of farmland could be lost by 2050 was published by Science for Sustainable Agriculture in September 2025. Solar capacity for 2010 to 2020 and the other facts are from general knowledge, rounded; 22 GW in March 2026 was reported by pv magazine.',
               facts='Defra, Savills, Full Fact and CPRE')
