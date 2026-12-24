@@ -7,6 +7,15 @@
   const plain = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\{\{c\d+::([\s\S]*?)(::[^}]*)?\}\}/g, '[$1]').replace(/\s+/g, ' ').trim();
   const msg = (id, t) => { const m = document.getElementById(id); if (m) m.textContent = t; };
 
+  // cards you marked as wrong while playing, ready to paste to Claude
+  const cardNotes = () => {
+    const n = A.state.cardNotes || {}, ids = Object.keys(n).filter((k) => A.playCards.IDX[k]); if (!ids.length) return '';
+    const text = ids.map((k) => `${A.playCards.IDX[k].name} (${k}${n[k].lv ? ', ' + n[k].lv : ''}): ${n[k].txt || 'something is wrong'}`).join('\n');
+    return `<section class="panel"><h2 class="label">Cards you said were wrong (${ids.length})</h2><textarea id="fc-notes" readonly rows="${Math.min(10, ids.length + 1)}" style="width:100%">${esc(text)}</textarea><div style="display:flex;gap:10px"><button class="btn sm" data-act="fcCopyNotes">Copy for Claude</button><button class="btn ghost sm" data-act="fcClearNotes">Clear the list</button></div></section>`;
+  };
+  A.acts.fcCopyNotes = () => { const t = document.getElementById('fc-notes'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => A.toast('Copied'), () => A.toast('Press copy on the selected text')); };
+  A.acts.fcClearNotes = () => { if (!confirm('Clear the whole list?')) return; A.state.cardNotes = {}; A.save(); A.render(); };
+
   /* ---------- the Cards page ---------- */
   A.routes.cards = {
     render(q) {
@@ -20,7 +29,7 @@
       const sid = A.state.subjects[0].id;
       const search = (q.find || '').toLowerCase(), fdeck = q.deck || '';
       const shown = cards.filter((c) => F.inDeck(c, fdeck) && (!search || (c.front + ' ' + c.back + ' ' + c.tags.join(' ') + ' ' + c.deck).toLowerCase().indexOf(search) >= 0)).slice().sort((a, b) => (a.deck < b.deck ? -1 : a.deck > b.deck ? 1 : a.pos - b.pos));
-      const list = shown.slice(0, 150).map((c) => `<div class="line"><span class="tag" style="background:${c.queue === 'suspended' ? 'var(--muted)' : A.color(c.subjectId) === 'var(--muted)' ? 'var(--lilac)' : A.color(c.subjectId)}">${{ basic: 'BASIC', reverse: 'REVERSE', cloze: 'CLOZE ' + (c.cloze || ''), scheme: 'SCHEME' }[c.type] || 'BASIC'}</span><div style="flex:1 1 260px;min-width:0"><div style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(plain(c.type === 'reverse' ? c.back : c.front).slice(0, 160))}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${esc(c.deck.replace(/::/g, ' / '))}. ${F.dueText(c)}${c.lapses ? '. ' + c.lapses + ' LAPSES' : ''}${c.tags.length ? '. #' + esc(c.tags.join(' #')) : ''}</div></div><a class="btn ghost sm" href="#/cards/edit?id=${c.id}">Edit</a><button class="btn ghost sm" data-act="fcSuspend" data-id="${c.id}">${c.queue === 'suspended' ? 'Unsuspend' : 'Suspend'}</button><button class="btn ghost sm" data-act="fcDel" data-id="${c.id}" aria-label="Delete card">Delete</button></div>`).join('');
+      const list = shown.slice(0, 150).map((c) => `<div class="line"><span class="tag" style="background:${c.queue === 'suspended' ? 'var(--muted)' : A.color(c.subjectId) === 'var(--muted)' ? 'var(--lilac)' : A.color(c.subjectId)}">${{ basic: 'BASIC', reverse: 'REVERSE', cloze: 'CLOZE ' + (c.cloze || ''), scheme: 'SCHEME', play: 'PLAY' }[c.type] || 'BASIC'}</span><div style="flex:1 1 260px;min-width:0"><div style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(plain(c.type === 'reverse' ? c.back : c.front).slice(0, 160))}</div><div class="mono muted" style="font-size:11px;margin-top:2px">${esc(c.deck.replace(/::/g, ' / '))}. ${F.dueText(c)}${c.lapses ? '. ' + c.lapses + ' LAPSES' : ''}${c.tags.length ? '. #' + esc(c.tags.join(' #')) : ''}</div></div>${c.type === 'play' ? `<button class="btn ghost sm" data-act="fcPlayOne" data-id="${c.id}" data-name="${esc(c.front)}">Play</button>` : `<a class="btn ghost sm" href="#/cards/edit?id=${c.id}">Edit</a>`}<button class="btn ghost sm" data-act="fcSuspend" data-id="${c.id}">${c.queue === 'suspended' ? 'Unsuspend' : 'Suspend'}</button><button class="btn ghost sm" data-act="fcDel" data-id="${c.id}" aria-label="Delete card">Delete</button></div>`).join('');
       const missing = F.missingImages();
       const mb = (F.mediaBytes() / 1e6).toFixed(2);
       const opt = (k, label, v, hint) => `<label class="f">${label}<input name="${k}" value="${esc(v)}" inputmode="decimal">${hint ? `<span class="mono muted" style="font-size:11px">${hint}</span>` : ''}</label>`;
@@ -55,7 +64,7 @@
             <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" type="submit">Save options</button><button class="btn ghost sm" type="button" data-act="fcPrefsReset">Back to defaults</button></div></form></details>
         <section class="panel" id="fc-browse"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end"><h2 class="label">Browse</h2>
           <form data-form="fcFind" class="fr" style="flex:1 1 400px;justify-content:flex-end"><label class="f">Search<input name="find" value="${esc(q.find || '')}" placeholder="Text or tag"></label><label class="f">Deck<select name="deck"><option value="">All decks</option>${deckOpts(fdeck)}</select></label><button class="btn ghost sm" type="submit" style="align-self:flex-end">Find</button></form></div>
-          <p class="note">${shown.length} ${shown.length === 1 ? 'card' : 'cards'}${shown.length > 150 ? ', first 150 shown' : ''}.${fdeck ? ` <button class="btn ghost sm" data-act="fcDelDeck" data-deck="${esc(fdeck)}" style="color:var(--down)">Delete this deck</button>` : ''}</p>${list || '<p class="note">No cards found.</p>'}</section>`;
+          <p class="note">${shown.length} ${shown.length === 1 ? 'card' : 'cards'}${shown.length > 150 ? ', first 150 shown' : ''}.${fdeck ? ` <button class="btn ghost sm" data-act="fcDelDeck" data-deck="${esc(fdeck)}" style="color:var(--down)">Delete this deck</button>` : ''}</p>${list || '<p class="note">No cards found.</p>'}</section>${(A.state.cardsOld || []).length ? `<section class="panel"><h2 class="label">Old cards</h2><p class="note">${A.plural(A.state.cardsOld.length, 'old card')} set aside when the cards you play took over. <a href="#/cards/old">See them or bring any back</a></p></section>` : ''}${cardNotes()}`;
     }
   };
   A.routes['cards/review'] = { render: () => A.routes['cards/study'].render(), mount: () => A.routes['cards/study'].mount() };
@@ -171,7 +180,7 @@
   A.routes['cards/edit'] = {
     render(q) {
       const c = F.all().find((x) => x.id === q.id);
-      if (!c) return `<section class="panel"><h1 class="h1">Card not found</h1><div><a class="btn" href="#/cards">Back to cards</a></div></section>`;
+      if (!c || c.type === 'play') return `<section class="panel"><h1 class="h1">${c ? 'This card is played, not edited' : 'Card not found'}</h1><div><a class="btn" href="#/cards">Back to cards</a></div></section>`;
       const sibs = c.nid ? F.all().filter((x) => x.nid === c.nid).length : 1;
       const f = F.faces(c);
       return `<section><a class="mono muted" href="#/cards" style="font-size:12px">BACK TO CARDS</a><div class="label" style="margin-top:12px">Edit card</div><h1 class="h1" style="margin-top:6px;font-size:clamp(26px,4vw,40px)">${esc(c.deck.replace(/::/g, ' / '))}</h1></section>
@@ -207,7 +216,7 @@
   A.acts.fcForget = (el) => {
     const c = F.all().find((x) => x.id === el.dataset.id);
     if (!c || !confirm('Reset this card to new? Its review history stays, its interval is lost.')) return;
-    Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() });
+    F.fresh(c);
     A.save(); A.render(); A.toast('Card reset to new');
   };
 
@@ -276,7 +285,7 @@
     if (!/^#\/cards\/(study|review)/.test(location.hash) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
     const s = A.ui.review;
-    if (!s || s.done) return;
+    if (!s || s.done || document.getElementById('playhost')) return; // a card you play has its own keys (play/card.js)
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!s.flipped) A.acts.flip(); else F.answer(2); }
     else if (s.flipped && /^[1-4]$/.test(e.key)) { e.preventDefault(); F.answer(+e.key - 1); }
     else if (e.key === 'z' || e.key === 'Z') { e.preventDefault(); F.undo(); }

@@ -12,7 +12,7 @@
   /* ---------- deck options (one preset for every deck, Anki's defaults) ---------- */
   // newBy: new cards a day for each subject (the paces agreed in December 2026: Comp Sci first). newPerDay is for any
   // deck that is not a subject's.
-  F.DEF = { newBy: { cs: 15, econ: 10, maths: 5 }, newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
+  F.DEF = { newBy: { cs: 15, econ: 10, maths: 3 }, newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
   F.prefs = () => { const p = Object.assign({}, F.DEF, A.state.cardPrefs || {}); p.newBy = Object.assign({}, F.DEF.newBy, (A.state.cardPrefs || {}).newBy || {}); return p; };
   // the new cards a day for a deck: its subject's own number, else newPerDay
   F.newLimit = (deck, p) => {
@@ -40,6 +40,7 @@
     (A.state.revlog || []).forEach((r) => { if (r.t >= t0 && r.t <= now && r.q !== 'cram' && nidOf[r.c]) hot.add(r.c); });
     const nids = {}; hot.forEach((id) => { nids[nidOf[id]] = (nids[nidOf[id]] || new Set()).add(id); });
     cards.forEach((c) => { if (c.nid && (c.queue === 'learn' || c.queue === 'relearn')) nids[c.nid] = (nids[c.nid] || new Set()).add(c.id); });
+    if (A.playCards) { const held = A.playCards.holder(now); cards.forEach((c) => { if (held(c)) out.add(c.id); }); } // after-the-mock cards wait for the mocks to finish
     cards.forEach((c) => { const n = c.nid && nids[c.nid]; if (n && (c.queue === 'new' || c.queue === 'review') && !n.has(c.id)) out.add(c.id); });
     return out;
   };
@@ -91,6 +92,7 @@
     const cap = (n) => Math.min(p.maxIvl, Math.max(p.minIvl, n));
     const exam = F.examCap(c, now);
     const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); if (ivl > exam) ivl = exam; return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
+    if (c.type === 'play') { const o = A.playCards.next(c, g, now, { toReview, p }); if (o) return o; }
     if (q === 'new' || q === 'learn' || q === 'relearn') {
       const re = q === 'relearn', steps = (re ? p.relearn : p.steps).filter((x) => x > 0), step = q === 'new' ? 0 : Math.min(c.step || 0, Math.max(0, steps.length - 1));
       const ease = c.ease || p.startEase;
@@ -186,14 +188,14 @@
     return counts;
   };
   // used by Home and Qualifying: cards waiting right now (learning and review, not new)
-  A.dueCards = (filter) => F.all().filter((c) => c.queue !== 'suspended' && c.queue !== 'new' && c.due <= Date.now() && (!filter || filter(c))).sort((a, b) => a.due - b.due);
+  A.dueCards = (filter) => { const held = A.playCards ? A.playCards.holder() : () => false; return F.all().filter((c) => !held(c) && c.queue !== 'suspended' && c.queue !== 'new' && c.due <= Date.now() && (!filter || filter(c))).sort((a, b) => a.due - b.due); };
 
   /* ---------- picking the next card, the way Anki does ---------- */
   F.pick = (s, now) => {
     now = now || Date.now();
     const p = F.prefs();
     if (s.sprint || s.cram) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
-    const bur = F.buried(now), cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended' && !bur.has(c.id));
+    const bur = F.buried(now), skip = s.skip || [], cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended' && !bur.has(c.id) && skip.indexOf(c.id) < 0);
     const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
     if (learning.length && learning[0].due <= now) return learning[0];
     const cn = F.counts(s.deck, now);
@@ -312,7 +314,7 @@
   // add a note, or update the one in the same deck with the same front (keeps progress), like Anki's import
   F.upsert = (n) => {
     const cards = F.all(), key = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const same = cards.filter((c) => c.deck === (n.deck || 'Default') && key(c.front) === key(n.front) && (c.type === 'cloze') === (n.type === 'cloze'));
+    const same = cards.filter((c) => c.type !== 'play' && c.deck === (n.deck || 'Default') && key(c.front) === key(n.front) && (c.type === 'cloze') === (n.type === 'cloze'));
     if (same.length) {
       same.forEach((c) => { c.mod = Date.now(); c.back = n.back || ''; c.tags = n.tags || c.tags; c.html = !!n.html; if (n.diagram) { c.diagram = n.diagram; c.diagramSide = n.diagramSide || 'back'; } if (n.points) c.points = n.points; if (n.subjectId) c.subjectId = n.subjectId; if (n.topicId) c.topicId = n.topicId; });
       return { added: 0, updated: 1 };
@@ -413,6 +415,7 @@
     const ids = new Set(gone.map((c) => c.id));
     A.state.cards = A.state.cards.filter((c) => !ids.has(c.id));
     F.tomb(ids);
+    gone.forEach((c) => { if (c.type === 'play') (A.state.playGone = A.state.playGone || {})[c.pid] = Date.now(); }); // or it would be made again
     A.state.revlog = (A.state.revlog || []).filter((r) => !ids.has(r.c));
     const used = (list) => { const k = new Set(); list.forEach((c) => (c.front + ' ' + c.back).replace(/<img[^>]+src=["']?([^"'>\s]+)/gi, (m, src) => { k.add(mediaKey(src)); return m; })); return k; };
     const was = used(gone), still = used(A.state.cards);
@@ -422,10 +425,11 @@
     return { cards: gone.length, images };
   };
 
+  F.fresh = (c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() }); delete c._was; delete c.lv; delete c.seen; };
   // Puts every card back to new and clears all review history. The cards, decks and images stay.
   F.resetAll = () => {
     const cards = F.all();
-    cards.forEach((c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() }); delete c._was; });
+    cards.forEach((c) => { F.fresh(c); });
     A.state.revlog = [];
     A.ui.review = null; // its undo history could bring old progress back
     return cards.length;
@@ -433,7 +437,7 @@
 
   /* ---------- the study session ---------- */
   F.start = (deck, sprint, cram) => {
-    F.all();
+    F.all(); if (A.playCards) A.playCards.settle();
     const s = { deck: deck || '', sprint: !!sprint, cram: cram ? cram.label : '', day: F.dayStart(), list: [], cur: null, flipped: false, got: [], start: Date.now(), shown: Date.now(), again: 0, hard: 0, good: 0, easy: 0, n: 0, sinceNew: 0, undo: [], done: false };
     if (cram) {
       s.list = cram.ids.slice();
@@ -460,42 +464,46 @@
     return due.concat(nw).slice(0, 20);
   };
 
-  F.answer = (g) => {
+  F.answer = (g) => { if (F.grade(g)) A.render(); };
+  F.grade = (g) => {
     const s = A.ui.review;
     if (!s || !s.flipped || s.done) return;
     const c = F.all().find((x) => x.id === s.cur);
     if (!c) return;
-    const now = Date.now(), before = JSON.parse(JSON.stringify(c)), q = c.queue;
-    const p = F.prefs();
-    if (s.cram) {
+    const now = Date.now(), before = JSON.parse(JSON.stringify(c)), q = c.queue, play = c.type === 'play', re = (s.re = s.re || {});
+    const p = F.prefs(), cram = s.cram && !(play && A.playCards.counts(c)), undoRe = Object.assign({}, re), before0 = s.list.slice();
+    if (s.cram && play) { if (g === 0 && !re[c.id]) { re[c.id] = 1; s.list.push(c.id); } } // once more at the end, then it rests
+    if (cram) {
       // Redo: the schedule is left alone, but a card you miss comes back later in this redo and is due tomorrow
-      if (g === 0) { s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) { c.due = F.dayAdd(now, 1); c.sched = now; } }
+      if (g === 0) { if (!play) s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) { c.due = F.dayAdd(now, 1); c.sched = now; } }
       c.mod = now;
     } else {
       const ch = F.next(c, g, now, true);
       Object.assign(c, ch);
       c.reps = (c.reps || 0) + 1; c.mod = now; c.sched = now;
-      if (q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
+      if (!play && q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
     }
+    if (play && s.played) { c.lv = s.played.lv; c.seen = s.played.seen; }
     A.state.revlog = A.state.revlog || [];
-    const entry = { id: A.uid(), c: c.id, t: now, g, q: s.cram ? 'cram' : q, ivl: c.queue === 'review' ? c.ivl : -Math.round((c.due - now) / 1000), last: before.ivl || 0, ms: Math.min(60000, now - s.shown) };
+    const entry = { id: A.uid(), c: c.id, t: now, g, q: cram ? 'cram' : q, ivl: c.queue === 'review' ? c.ivl : -Math.round((c.due - now) / 1000), last: before.ivl || 0, ms: Math.min(60000, play && s.played ? s.played.ms : now - s.shown) };
     A.state.revlog.push(entry);
     const cutoff = now - 60 * A.DAY;
     if (A.state.revlog.length > 4000 || (A.state.revlog[0] && A.state.revlog[0].t < cutoff)) A.state.revlog = A.state.revlog.filter((r) => r.t >= cutoff).slice(-4000);
-    s.undo.push({ card: before, log: entry.id, sinceNew: s.sinceNew, list: s.list.slice(), g });
+    s.undo.push({ card: before, log: entry.id, sinceNew: s.sinceNew, list: before0, re: undoRe, g });
     if (s.undo.length > 20) s.undo.shift();
     if (q === 'new') s.sinceNew = 0; else s.sinceNew = (s.sinceNew || 0) + 1;
     ['again', 'hard', 'good', 'easy'].forEach((k, i) => { if (i === g) s[k]++; });
     s.n++;
-    if (A.cardPlay && !s.cram) A.cardPlay(c, Math.min(g, 2));
+    if (A.cardPlay && !cram) A.cardPlay(c, Math.min(g, 2));
     if (s.sprint || s.cram) s.list.shift();
     F.advance();
-    A.save(); F.keep(); A.render();
+    A.save(); F.keep();
+    return true;
   };
   F.advance = () => {
     const s = A.ui.review;
     const nx = F.pick(s);
-    s.flipped = false; s.got = []; s.shown = Date.now();
+    s.flipped = false; s.pend = null; s.got = []; s.shown = Date.now();
     if (nx) { s.cur = nx.id; return; }
     s.cur = null; s.done = true; s.end = Date.now();
     A.snapshot(Date.now());
@@ -506,15 +514,16 @@
   };
   F.undo = () => {
     const s = A.ui.review;
+    if (s && s.pend) { s.pend = null; s.flipped = false; s.shown = Date.now(); F.keep(); A.render(); return; } // the card just marked is asked again
     if (!s || !s.undo.length) { A.toast('Nothing to undo'); return; }
     const u = s.undo.pop(), i = A.state.cards.findIndex((x) => x.id === u.card.id);
     u.card.mod = u.card.sched = Date.now(); // newer than the answer it undoes, so a sync merge keeps the undone card
     if (i >= 0) A.state.cards[i] = u.card;
     A.state.revlog = (A.state.revlog || []).filter((r) => r.id !== u.log);
-    s.sinceNew = u.sinceNew; s.list = u.list; s.n = Math.max(0, s.n - 1);
+    s.sinceNew = u.sinceNew; s.list = u.list; s.re = u.re || {}; s.pend = null; s.n = Math.max(0, s.n - 1);
     const k = ['again', 'hard', 'good', 'easy'][u.g]; s[k] = Math.max(0, s[k] - 1);
     if (s.done && s.qid) { A.state.qualis = A.state.qualis.filter((x) => x.id !== s.qid); s.qid = null; }
-    s.done = false; s.cur = u.card.id; s.flipped = true; s.shown = Date.now();
+    s.done = false; s.cur = u.card.id; s.flipped = u.card.type !== 'play'; s.shown = Date.now();
     A.save(); F.keep(); A.render(); A.toast('Undone');
   };
 
@@ -525,7 +534,9 @@
     try {
       const s = JSON.parse(localStorage.getItem(SKEY) || 'null');
       if (!s || s.done || s.day !== F.dayStart()) { localStorage.removeItem(SKEY); return null; }
-      A.ui.review = s; s.shown = Date.now();
+      A.ui.review = s; if (s.pend) A.playCards.settle(); // marked, then the app was closed: the answer counts
+      if (s.done) return s;
+      s.shown = Date.now();
       if (!s.cur || !F.all().some((c) => c.id === s.cur)) { s.flipped = false; F.advance(); }
       return s;
     } catch (e) { return null; }
@@ -560,7 +571,7 @@
   // Cloze: cards whose number is still in the new front keep their progress, dropped numbers are deleted, new ones added.
   F.replaceFront = (deck, oldFront, n) => {
     const k = F.noteKey(oldFront), isCloze = n.type === 'cloze';
-    const old = F.all().filter((c) => c.deck === deck && F.noteKey(c.front) === k && (c.type === 'cloze') === isCloze);
+    const old = F.all().filter((c) => c.deck === deck && F.noteKey(c.front) === k && c.type !== 'play' && (c.type === 'cloze') === isCloze);
     if (!old.length) return false;
     const now = Date.now();
     old.forEach((c) => { c.front = n.front; c.back = n.back || ''; c.tags = n.tags.length ? n.tags : c.tags; c.html = !!n.html; if (n.points) c.points = n.points; c.mod = now; });
@@ -620,7 +631,7 @@
    one device never undoes a review made on another. */
 (function () {
   const A = window.A;
-  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched'];
+  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched', 'lv', 'seen'];
   A.mergeCards = (a, b) => {
     a = a || {}; b = b || {};
     const del = Object.assign({}, a.cardDel || {}), bd = b.cardDel || {};
@@ -643,7 +654,7 @@
       by[c.id] = m;
     });
     // the same card added on two devices (e.g. both pulled the same Claude inbox row) has two ids: keep the studied one
-    const key = (c) => [c.deck, c.type, c.cloze || '', String(c.front || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase()].join('|'), byKey = {};
+    const key = (c) => (c.type === 'play' ? c.id : [c.deck, c.type, c.cloze || '', String(c.front || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().toLowerCase()].join('|')), byKey = {};
     Object.keys(by).forEach((id) => {
       const c = by[id], k = key(c), o = byKey[k];
       if (!o) { byKey[k] = c; return; }
@@ -651,11 +662,11 @@
       delete by[lose.id]; del[lose.id] = Math.max(stamp(lose), Date.now()); byKey[k] = win;
     });
     const cards = Object.keys(by).map((k) => by[k]).sort((x, y) => (x.pos || 0) - (y.pos || 0));
-    const ids = new Set(cards.map((c) => c.id)), seen = new Set(), revlog = [];
+    const ids = new Set(cards.concat(a.cardsOld || [], b.cardsOld || []).map((c) => c.id)), seen = new Set(), revlog = [];
     (a.revlog || []).concat(b.revlog || []).forEach((r) => { const k = r.id || r.c + ':' + r.t; if (seen.has(k) || !ids.has(r.c)) return; seen.add(k); revlog.push(r); });
     revlog.sort((x, y) => x.t - y.t);
     const out = { cards, revlog: revlog.slice(-4000), media: Object.assign({}, b.media || {}, a.media || {}), cardDel: del };
     if (resetAt) out.cardsResetAt = resetAt;
-    return out;
+    return A.playCards ? A.playCards.mergeOld(a, b, out) : out;
   };
 })();

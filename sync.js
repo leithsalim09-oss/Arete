@@ -69,7 +69,7 @@
   const meaningful = (s) => {
     if (!s) return false;
     const def = {}; A.defaultSubjects().forEach((x) => { def[x.id] = x.target; });
-    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).length || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).some((q) => !q.pack) || (s.exams || []).length || (s.notes || []).length || (s.ranked || []).length || (s.papers || []).length || (s.prefs && (s.prefs.extra || s.prefs.pen !== 15 && s.prefs.pen !== 90)) || s.resultsDate || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
+    return !!((s.ratings && Object.keys(s.ratings).length) || (s.matches || []).length || (s.cards || []).some((c) => c.type !== 'play' || c.reps) || (s.qualis || []).length || (s.studies || []).length || (s.questions || []).some((q) => !q.pack) || (s.exams || []).length || (s.notes || []).length || (s.ranked || []).length || (s.papers || []).length || (s.prefs && (s.prefs.extra || s.prefs.pen !== 15 && s.prefs.pen !== 90)) || s.resultsDate || (s.name && s.name !== 'You') || (s.theme && (s.theme.acc || s.theme.surf)) ||
       (s.subjects || []).some((x) => x.examDate || (def[x.id] && x.target !== def[x.id]) || (x.topics || []).some((t) => t.custom)));
   };
   const hasAnything = () => meaningful(A.state);
@@ -78,6 +78,7 @@
   function applyRemote(row) {
     S.applying = true;
     try {
+      if (!row.data.cardsOld && (A.state.cardsOld || []).length) row.data.cardsOld = A.state.cardsOld; // sent by a device whose app is too old to know them
       A.state = A.upgrade(Object.assign(A.blank(), row.data));
       A.save();
     } finally { S.applying = false; }
@@ -145,7 +146,7 @@
           const useCloud = confirm('Your cloud copy and this device have both changed.\n\nFlashcards are merged from both, so no card reviews are lost.\n\nFor everything else:\nOK = use the CLOUD copy (other changes on this device that are not uploaded are lost).\nCancel = keep THIS DEVICE (the cloud copy is replaced).');
           if (useCloud) applyRemote(row);
           else { S.s.remoteTs = row.updated_at; persist(); }
-          if (merged) { Object.assign(A.state, merged); A.save(); A.render(); }
+          if (merged) { Object.assign(A.state, merged); if (A.upgradeCards) A.upgradeCards(A.state); A.save(); A.render(); }
           again = (await pushRow(uid)) === 'again';
         }
       }
