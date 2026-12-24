@@ -82,7 +82,7 @@ M1 27/(6n^2) < 0.0001, so n^2 > 45000
 A1 n = 213'''),
  ('Show that (4T_(2n) - T_n)/3 is exactly equal to int_a^b x^2 dx', '''
 M1 T_(2n) = I + E/4, where I is the exact value and E = (b - a)^3/(6n^2) is the error in T_n
-A1 (4I + E - (I + E))/3 = I'''),
+A1* (4I + E - (I + E))/3 = I, so the combination is exact, cso'''),
  ('The same combination is used with one strip and two strips to estimate int_1^2 1/x dx. Find the estimate as an exact fraction and its percentage error to 2 significant figures.', '''
 M1 T_1 = (1/2)(1 + 1/2) = 3/4 and T_2 = (1/4)(1 + 2(2/3) + 1/2) = 17/24
 A1 (4(17/24) - 3/4)/3 = 25/36
