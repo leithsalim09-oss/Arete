@@ -100,10 +100,10 @@ def register(B):
 
     # ------------------------------- 15 marks, A*
     T.one(MU, (1940, 'the accelerator, which few knew in 2024 P2 Q13, joined to the multiplier, which some merged with it'), 'AQA 2024 P2 Q13 (harder)', 15,
-          'Business investment in the UK is much less stable than consumption. In the summer of 2026 it was 3.0% higher than a year before, helped by spending on data centres. In recessions it has often fallen by 10% or more, while consumption has fallen by far less. Some economists argue that swings in investment cause booms and recessions, while others say that firms simply react to changes in demand.',
+          'Business investment in the UK is much less stable than consumption. In the summer of 2026 it was 5.5% higher than a year before, mainly because of new buildings. In the recession of 2009 it fell by more than 10%, while consumption fell by far less. Some economists argue that swings in investment cause booms and recessions, while others say that firms simply react to changes in demand.',
           'Explain how the multiplier and the accelerator can together make changes in national income larger.',
           ['Accelerator: net investment depends on the change in output and not on its level',
-           'In the example sales still rise, but by less, so investment falls by half',
+           'Example: a firm needs £2 of machines for each £1 of output. If output grows by £10m and then by only £5m, net investment falls from £20m to £10m although output is still rising',
            'Reason: a fixed amount of capital is needed for each unit of output; new machines are only needed when output grows',
            'Multiplier: a change in an injection such as investment changes national income by a multiple, through rounds of spending; 1 ÷ (1 − MPC), or 1 over the marginal propensity to withdraw',
            'Upwards: a rise in income raises investment, which raises income through the multiplier, and so on (AD shifts further right)',
@@ -111,7 +111,7 @@ def register(B):
            'So a slower rise in demand can be enough to start a recession: the cycle',
            'Limits: spare capacity, stocks, imports, expectations; firms wait until they are sure; machines cannot be sold as quickly as they are bought',
            'Good answers use a number or an example to show that investment depends on the change in output'],
-          'Checked 24 Dec 2026: business investment in July to September 2026 from the ONS. Business investment fell by more than 10% in 2009 and in 2020.')
+          'Checked 24 Dec 2026: business investment in July to September 2026 from the ONS (revised figures, 22 December 2026). In 2020 consumption fell sharply as well, because shops were closed.')
     T.one(EQ, (1910, 'the way back from an output gap: 2022 P2 Q11 was one of the worst answered 15s, with positive and negative gaps mixed up'), 'AQA 2022 P2 Q11 (shape)', 15,
           'Unemployment in Greece reached 27% in 2013, after a deep recession. Wages were cut and prices fell, and exports and tourism slowly recovered. By October 2026 unemployment was 7.7%, but it had taken more than twelve years. Some economists say that this shows that economies recover by themselves. Others argue that waiting did lasting damage.',
           'Explain how an economy with a negative output gap might return to its normal level of output without help from the government, and why this may take a long time.',

@@ -55,7 +55,7 @@ A1 p = 2 gives 6, which is not prime, and p = 3 gives 11, which is prime, so p =
  ('''Every odd number is of the form 4k + 1 or 4k + 3, where k is an integer.
 Show that the product of any two numbers of the form 4k + 1 is also of the form 4k + 1''', '''
 M1 (4a + 1)(4b + 1) = 16ab + 4a + 4b + 1
-A1 = 4(4ab + a + b) + 1, which is of the form 4k + 1'''),
+A1* = 4(4ab + a + b) + 1, which is of the form 4k + 1 as 4ab + a + b is an integer, cso'''),
  ('''Use proof by contradiction to show that there are infinitely many prime numbers of the form 4k + 3
 You may wish to consider N = 4 p_1 p_2 p_3 ... p_n - 1''', '''
 B1 assumes that there are only finitely many, p_1, p_2, ..., p_n, and lets N = 4 p_1 p_2 ... p_n - 1
@@ -99,8 +99,10 @@ def c():
     r = [int('1' * k) for k in range(2, 30)]; assert all(x % 4 == 3 and int(x ** .5 + .5) ** 2 != x for x in r[:12])
     for a in range(1, 90):
         for b in range(a, 90):
-            k = int((a * a + b * b) ** .5 + .5)
-            if k * k == a * a + b * b: assert (a * b) % 2 == 0 and (a * b) % 3 == 0 and (a * b // 2) % 6 == 0
+            n = a * a + b * b
+            if n % 4 == 0 and int((n // 4) ** .5 + .5) ** 2 == n // 4: assert a % 2 == b % 2 == 0
+            if int(n ** .5 + .5) ** 2 == n: assert a % 3 == 0 or b % 3 == 0
+            assert n % 3 or int((n // 3) ** .5 + .5) ** 2 != n // 3
 S(['1.1.0', '1.4.3'], 'Remainders and squares', '', [
  ('Prove that when a square number is divided by 4 the remainder is 0 or 1', '''
 M1 n = 2k gives n^2 = 4k^2, and n = 2k + 1 gives n^2 = 4k^2 + 4k + 1
@@ -108,15 +110,17 @@ A1 these are 4(k^2), with remainder 0, and 4(k^2 + k) + 1, with remainder 1, and
  ('Hence prove that none of the numbers 11, 111, 1111, 11111, ... is a square number.', '''
 M1 each number is 100N + 11 for some integer N >= 0
 A1 = 4(25N + 2) + 3, so it has remainder 3 when divided by 4 and, by part (a), it is not a square'''),
- ('''The positive integers a, b and c satisfy a^2 + b^2 = c^2
-Prove by contradiction that at least one of a and b is even.''', '''
-M1 assumes that a and b are both odd, so a^2 and b^2 each have remainder 1 when divided by 4
-A1 then c^2 has remainder 2, which contradicts part (a), so at least one of a and b is even'''),
- ('Prove that at least one of a and b is a multiple of 3', '''
+ ('''The integers a, b and c satisfy a^2 + b^2 = 4c^2
+Prove that a and b are both even.''', '''
+M1 assumes that a and b are not both even, so one or both of them is odd
+A1 if exactly one is odd then, by part (a), a^2 + b^2 has remainder 1 when divided by 4, and if both are odd it has remainder 2
+A1 4c^2 has remainder 0, which is a contradiction in both cases, so a and b are both even'''),
+ ('''Prove that if a^2 + b^2 = d^2, where a, b and d are positive integers, then at least one of a and b is a multiple of 3''', '''
 M1 if n = 3k + 1 or n = 3k + 2, then n^2 has remainder 1 when divided by 3, and if n = 3k the remainder is 0
-M1 assumes that neither a nor b is a multiple of 3, so a^2 + b^2 has remainder 2 when divided by 3
+M1 assumes that a and b are both not multiples of 3, so a^2 + b^2 has remainder 2 when divided by 3
 A1 no square has remainder 2 when divided by 3, which is a contradiction, so the result is true'''),
- ('Deduce that ab is a multiple of 6, and that the area of any right-angled triangle whose sides are all integers is an integer.', '''
-M1 one of a and b is even, so ab is a multiple of 2, and one of them is a multiple of 3, so ab is a multiple of 3
-A1 2 and 3 have no common factor, so ab is a multiple of 6. The area is (1/2)ab, which is a multiple of 3 and so an integer''')],
+ ('Hence prove by contradiction that there are no positive integers a, b and c, with no common factor greater than 1, for which a^2 + b^2 = 3c^2', '''
+M1 assumes that such integers exist. The right-hand side is a multiple of 3, and from part (d) this needs a^2 and b^2 both to have remainder 0, so a and b are both multiples of 3
+M1 a = 3r and b = 3s give 9r^2 + 9s^2 = 3c^2, so c^2 = 3(r^2 + s^2)
+A1 c^2 is a multiple of 3, so c is as well and 3 divides all of a, b and c. This is a contradiction, so there are none''')],
  'Remainders are used five times, and the student has to choose what to divide by.', c)

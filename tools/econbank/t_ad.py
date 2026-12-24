@@ -283,7 +283,7 @@ def register(B):
 
     # =============================== ESSAYS ===============================
     T.essay(AD, (1860, '15 on determinants of investment, a component not yet set alone; 25 "most important" needs C, G and X weighed'), 'Nov 2021 P2 Q11–Q12 (shape)', ('09', '10'),
-            'Business investment makes up about a tenth of UK spending, a smaller share than in most similar economies. In the summer of 2026 it grew by 3.0% compared with a year earlier, helped by spending on data centres and artificial intelligence. Household consumption is about six times as large, but it changes far less from year to year.',
+            'Business investment makes up about a tenth of UK spending, a smaller share than in most similar economies. In the summer of 2026 it was 5.5% higher than a year earlier, mainly because of new buildings. Household consumption is about six times as large, but it changes far less from year to year.',
             'Explain the factors that influence the level of investment in an economy.',
             ['Investment: spending on new capital goods by firms (and by government), including stocks and new buildings. Distinguish it from saving',
              'Interest rates: the cost of borrowing, and the return given up on own funds. A project is worthwhile if the expected return is above the interest rate',
@@ -308,7 +308,7 @@ def register(B):
                   'Depends on the economy: a country with a very high investment rate and weak consumption, such as China, may need the opposite',
                   'Examples: fast growth in China was led by investment of about 40% of GDP; UK investment has been among the lowest in the G7 for many years; in 2020 it was consumption, usually the steady part, that fell furthest',
                   'An overall assessment of whether investment is the most important component of AD'],
-            'Checked 23 Dec 2026 (ONS first estimate, July to September 2026): business investment up 0.4% on the quarter and 3.0% on the year; household consumption up 1.8% on the year.')
+            'Checked 24 Dec 2026 (ONS revised figures, 22 December 2026, July to September 2026): business investment up 2.4% on the quarter and 5.5% on the year; first estimate: household consumption up 1.8% on the year.')
     T.essay(LR, (1930, '15 contrasts the two AS curves, flagged as due and never set; 25 "always" needs both AS views and time periods'), 'Spec 4.2.2.6 (essay shape)', ('11', '12'),
             'In the depression of the 1930s a quarter of American workers had no job, and prices fell, yet output did not recover by itself for years. In the 1970s many governments raised spending and found that they got inflation with little extra output. Economists still disagree about what these events show about aggregate supply.',
             'Explain the difference between the Keynesian aggregate supply curve and the vertical long-run aggregate supply curve.',
