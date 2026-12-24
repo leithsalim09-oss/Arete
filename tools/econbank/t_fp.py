@@ -239,8 +239,8 @@ def register(B):
             'These are automatic stabilisers: no decision is needed',
             'This part of the deficit is cyclical and should shrink when output recovers; taxes on a housing boom may not come back',
             'Good answers cover both revenue and spending and do not confuse the deficit with the national debt'],
-           real='Figures from general knowledge, rounded. Spain: surplus of about 1.9% of GDP in 2007 and deficit of about 11% in 2009; unemployment about 8% and 18%.',
-           facts='Eurostat')
+           real='Checked 24 Dec 2026: a surplus of 1.9% of GDP in 2007 and a deficit of 11.2% in 2009, with revenue down from 41.5% to 35.3% of GDP, are from the Bank of Spain. Unemployment of about 8% and 18% is from general knowledge.',
+           facts='the Bank of Spain')
     T.nine(PR, (1780, 'a Lorenz curve used for a tax change; many know the curve, few link the tax to disposable income'), 'AQA 2025 P2 Q10 (9-mark shape)', 'One rate for all Hungarians',
            """Until 2010 income tax in Hungary was progressive, and high earners paid about twice the rate of low earners. In 2011 the government replaced it with a single rate of 16% on every forint that anyone earned. It also reduced a tax credit for people on low pay. Economists at the country's central bank worked out who had gained. In the poorest fifth of the population, almost three times as many people lost as gained. In the richest fifth, a million people gained, and their household income rose by an average of 12%. The government argued that a simple tax would bring more work and less cheating.""",
            'almost three times as many people lost as gained', 'With the help of a diagram, explain how a change from a progressive income tax to a proportional income tax may affect the distribution of income.',
@@ -432,5 +432,5 @@ def register(B):
                'Examples: electricity in Kenya, a clear success, against its railway; HS2 in the UK, whose cost has risen to as much as £102.7 billion; Germany, which borrowed too little for its railways and loosened its rule in 2025',
                'Evaluation: borrowing is justified for well-chosen projects whose return is above the cost of finance, more so in a slump; not for all spending with the name of investment',
                'An overall assessment of whether governments should borrow to pay for infrastructure'],
-              'Real, checked 24 Dec 2026. Debt: the Star (Kenya), February 2026. Growth: IMF. Electricity: International Energy Agency. Railway: World Bank and Transparency International as reported by Citizen Digital, and AFP, March 2026. Nominal GDP (rounded), the 2014 and 2024 bonds and the protests of 2024 are from general knowledge.',
+              'Real, checked 24 Dec 2026. Debt: the Star (Kenya), February 2026. Growth: IMF. Electricity: International Energy Agency. Railway: World Bank and Transparency International as reported by Citizen Digital, and AFP, March 2026. The bond of 2024 (yield 10.375%) and the one it replaced (6.875%): Reuters report on CNBC Africa. The protests of 2024: Economics Observatory. Nominal GDP (rounded) is from general knowledge.',
               facts='the Star (Kenya) and the IMF')
