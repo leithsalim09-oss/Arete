@@ -71,7 +71,7 @@
       html += `<button data-k="${k}" class="${cls}" data-r="${rad}" aria-label="${SAY[k] || k}" style="left:${px - rad}px;top:${py - rad}px;width:${rad * 2}px;height:${rad * 2}px;font-size:${size}px"><span style="display:grid;place-items:center;zoom:${r > 20 ? 0.93 : pad || cls === 'dk' ? 0.86 : 0.88}">${face[k] || k}</span></button>`;
       if (tops[k]) html += `<span class="lab ${['SHIFT', 'ALPHA'].includes(k) ? 'g cap' : ''}" style="left:${px}px;top:${py - rad - 13}px;transform:translateX(-50%)">${tops[k]}</span>`;
       if (green === 'OFF') html += `<span class="lab off" style="right:${417 - px + 20}px;top:${py - rad - 6}px">OFF</span>`;
-      else if (green) html += `<span class="lab g" style="right:${417 - px + (r > 20 ? 21 : /^(cos|sin|tan|√|frac|x²|\^)$/.test(k) ? 1 : 12)}px;top:${py - rad - (r > 20 ? 7 : 15.5)}px;${r > 20 && i === 0 ? `right:auto;left:${px - 34}px` : ''}">${green}</span>`;
+      else if (green) html += `<span class="lab g" style="right:${417 - px + (r > 20 ? 21 : /^(cos|sin|tan|√|frac|x²|\^)$/.test(k) ? 1 : 12)}px;top:${py - rad - (r > 20 ? 7 : y === 574 ? 13.5 : 15.5)}px;${r > 20 && i === 0 ? `right:auto;left:${px - 34}px` : ''}">${green}</span>`;
       if (orange) html += `<span class="lab a" style="left:${px + (r > 20 ? 22 : 15)}px;top:${py - rad - (r > 20 ? 7 : 14)}px">${orange}</span>`;
     });
   // the page up and down rocker is one tall key

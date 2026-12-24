@@ -16,6 +16,7 @@
       this.open = null;
     }
     html() {
+      if (this.open && !C.VARS[this.open]) this.open = null;
       if (this.open) return `<div class="ttl">${mono(this.open.replace(this.kind, this.kind + ' '))}</div>${this.g.html(6)}`;
       this.top = Math.max(0, Math.min(this.sel - 3, this.names.length - 7));
       return this.names.slice(this.top, this.top + 7).map((n, j) => {
@@ -38,7 +39,7 @@
       this.g = new Grid({ cols: () => m()[0].length, rows: () => m().length, head: (c) => c + 1, get: (r, c) => m()[r]?.[c], set: (r, c, v) => (m()[r][c] = v), across: true, cls: 'box', width: 84 });
     }
     key(k) {
-      if (this.open) {
+      if (this.open && C.VARS[this.open]) {
         if (this.g.key(k)) return true;
         if (k === 'Back' || k === 'OK' || k === 'AC') return (this.open = null), true;
         return false;

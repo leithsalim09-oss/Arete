@@ -363,7 +363,7 @@
           const i = this.top + j,
             on = i === this.sel;
           if (r.button) return `<div class="fr ${on ? 'press' : ''}" data-row="${i}"><button tabindex="-1" class="go">${esc(r.button)}</button></div>`;
-          return `<div class="fr ${on ? 'sel' : ''}" data-row="${i}">${mono(r.t.padEnd(this.wide || 9))}<b class="col">:</b><span class="fv">${on && this.e ? `<span class="mono">${this.e.html()}</span>` : r.num ? value(r.num.get(), 'std') : r.v()}</span>${r.menu ? '<q>›</q>' : ''}</div>`;
+          return `<div class="fr ${on ? 'sel' : ''}" data-row="${i}">${mono(r.t.padEnd(this.wide || 9))}<b class="col">:</b><span class="fv">${on && this.e ? `<span class="mono">${this.e.html()}</span>` : r.num ? (r.num.text ? maths(r.num.get()) : value(r.num.get(), 'std')) : r.v()}</span>${r.menu ? '<q>›</q>' : ''}</div>`;
         })
         .join('')}${rows.length > n ? `<div class="bar" style="top:${(100 * this.top) / rows.length}%;height:${(100 * n) / rows.length}%"></div>` : ''}</div>`;
     }
@@ -388,7 +388,7 @@
       if (k === 'EXE' || k === 'OK') {
         if (this.e) {
           this.commit();
-          this.sel = Math.min(rows.length - 1, this.sel + 1);
+          this.sel = Math.min(this.rows.length - 1, this.sel + 1);
         } else if (r.run) r.run();
         else if (r.menu) ui.open(new Menu(r.t.trim() + ':', r.menu()));
         else if (r.num) this.sel = Math.min(rows.length - 1, this.sel + 1);

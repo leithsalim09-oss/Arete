@@ -819,7 +819,7 @@
       if (t === 'e') return ['num', num(Math.E)];
       if (t === 'i') return ['i'];
       if (t === 'Ans' || isVar(t)) return ['var', t];
-      if (/^y\d+$/.test(t)) return ['fn', Number(t.slice(1)), take('(') ? args(')')[0] : ['var', 'x']];
+      if (/^y\d+$/.test(t)) return ['fn', Number(t.slice(1)), take('(') ? args(')')[0] || bad() : ['var', 'x']];
       if (t === 'Ran#') return ['ran'];
       if (/^(Mat|Vct|List)/.test(t)) {
         const e = ['var', t.replace(' ', '')];
@@ -1265,7 +1265,8 @@
     if (lim) return roots(f, lim[0], lim[1], 4000).slice(0, 10);
     const found = [];
     for (const w of [10, 100, 1000]) for (const r of roots(f, -w, w, 4000)) if (!found.some((o) => Math.abs(o - r) < 1e-7 * Math.max(1, Math.abs(r)))) found.push(r);
-    return found.length ? found.sort((a, b) => a - b).slice(0, 10) : fail('No Solution');
+    // with too many to list, the ten nearest to zero are the useful ones
+    return found.length ? found.sort((a, b) => Math.abs(a) - Math.abs(b)).slice(0, 10).sort((a, b) => a - b) : fail('No Solution');
   }
   function newton(f, x, lo = -Infinity, hi = Infinity) {
     const start = x;

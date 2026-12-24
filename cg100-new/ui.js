@@ -29,9 +29,16 @@
     },
     tab(i) {
       const a = this.app;
-      a.leave?.(a.tab);
+      const was = a.tab;
+      a.leave?.(was);
       a.tab = i;
-      a.show?.(i);
+      try {
+        a.show?.(i);
+      } catch (err) {
+        // stay where the mistake can be put right
+        if (a.tab === i) a.tab = was;
+        throw err;
+      }
     },
   });
   const tick = (label, options, get, set, live = true) => live && { t: label, right: undefined, sub: () => options.map((o) => ({ t: String(o), on: get() === o, run: () => set(o) })) };
