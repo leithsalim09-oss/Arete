@@ -59,6 +59,14 @@ console.log('Study checks passed');
   A.focusExams = () => [{ subjectId: 'maths', date: key(10), topicIds: ['t1'] }, { subjectId: 'maths', date: key(40), topicIds: ['t2'] }];
   const o = F.newOrder([mk('m1', 'Maths::A', 'maths', { topicId: 't3' }), mk('m2', 'Maths::A', 'maths', { topicId: 't3', tags: ['feb-mock'] }), mk('m3', 'Maths::A', 'maths', { topicId: 't2' }), mk('m4', 'Maths::A', 'maths', { topicId: 't1' })], now);
   assert.deepEqual(o.map((c) => c.id), ['m4', 'm3', 'm2', 'm1']);
+  // big question cards: one new one a day, before the quick Maths cards, and none after it until tomorrow
+  const S = require('node:vm').createContext({ addEventListener() {}, document: { addEventListener() {} }, window: { A: Object.assign({}, A, { PLAY: { cards: [], live: [], files: [], old: {} }, topic() {}, esc: String }) } });
+  require('node:vm').runInContext(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../play-cards.js'), 'utf8'), S);
+  const big = (n) => mk('play-ma-big-' + n, 'Maths::A', 'maths', { type: 'play', pid: 'ma-big-' + n }), mix = [mk('e1', 'Economics::A', 'econ'), big(1), big(2), mk('q1', 'Maths::A', 'maths'), mk('q2', 'Maths::A', 'maths')], ids = () => Array.from(S.window.A.playCards.spread(mix, now), (c) => c.id);
+  assert.deepEqual(ids(), ['e1', 'play-ma-big-1', 'q1', 'q2', 'play-ma-big-2']);
+  S.window.A.state.revlog = [{ c: 'play-ma-big-9', t: now - 1000, g: 2, q: 'new' }];
+  assert.deepEqual(ids(), ['e1', 'q1', 'q2', 'play-ma-big-1', 'play-ma-big-2']);
+  A.state.revlog = [];
   // a review never jumps over its exam
   const rc = { id: 'r', deck: 'Maths::A', subjectId: 'maths', topicId: 't1', queue: 'review', due: t0, ivl: 20, ease: 2.5 };
   for (let g = 1; g <= 3; g++) assert.equal(F.next(rc, g, now, true).ivl, 8);
