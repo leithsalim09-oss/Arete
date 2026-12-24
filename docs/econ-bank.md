@@ -430,6 +430,16 @@ Every spec point in docs/econ-spec.md has at least one question. Five have multi
 
 ## Review log
 
+- **24 Dec 2026, fifth review (real markets and examples: price determination, labour market, market failure, government
+  intervention, aggregate demand and supply, measures of performance; PRs 277 and 279 to 283):** every new extract,
+  introduction and scheme read, and the main figures checked against their publishers.
+  - *Facts put right:* FTSE 100 chief executives' pay (now £5.1 million, 130 to 1, High Pay Centre, July 2026); landfill
+    tax in 1999 (£10 a tonne, not £8); business investment (revised on 22 Dec 2026 from 3.0% to 5.5% on the year);
+    battery prices (they rose again in 2026); the ticket resale bill (in Parliament since 15 Dec 2026).
+  - *Leftovers:* seven scheme lines still talked about the old invented stimulus (vans, miners, two factories on a lake).
+    When an introduction is rewritten, read the whole scheme and the diagram note against the new text.
+  - *Recheck before use:* Thames Water (court hearing January 2027), the Resale of Tickets Bill, and the UK carbon border
+    charge (starts 1 January 2027).
 - **23 Dec 2026, fourth review (the 230 standalone 9, 15 and 25-mark questions):** every question, extract and scheme
   read, and the calculations worked again. No wrong economics or arithmetic found, and no rank changed: the B ones are one
   idea with one diagram, and the A* ones need two markets, two opposing effects or a condition. Fixed in the app: a drill
