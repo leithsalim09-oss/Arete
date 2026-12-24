@@ -73,6 +73,7 @@ def curve(f, a, b, n=40): return [(a + (b - a) * i / n, f(a + (b - a) * i / n)) 
 def chart(title, cats, series, ylabel, *, kind='line', fig=1, fmt_=None, show=(), ymin=None, xlabel=None, source=ILL, half=False):
     """a data chart for Figure `fig`; half = the narrower version for a context's side-by-side Extract A"""
     kw = dict(w=460, h=380, fs=13) if half else {}
+    if source and not source.startswith('Source'): source = 'Source: ' + source
     return svg_chart(title, [str(c) for c in cats], [(n, [float(v) for v in vs]) for n, vs in series], kind=kind, ylabel=ylabel, source=source,
                      label_fmt=fmt_ or (lambda v: '%g' % v), show=show, ymin=ymin, xlabel=xlabel, fig='Figure %d' % fig, **kw)
 

@@ -409,9 +409,9 @@ def register(B):
     y8 = list(range(2003, 2012))
     # BIS (FRED series CRDQIEBPABIS), 1 October of each year; OECD (FRED series NAEXKP01IEA657S)
     ln = [F(x) for x in (124, 162, 211, 267, 311, 311, 286, 223, 199)]
-    f1 = chart('Bank loans to households and firms in Ireland, 2003 to 2011 (€ billion, fourth quarter)', y8, [('Loans', ln)], '€ billion', ymin=100, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 4), (0, 7), (0, 8)], half=True)
+    f1 = chart('Bank loans to households and firms in Ireland, 2003 to 2011 (€ billion, fourth quarter)', y8, [('Loans', ln)], '€ billion', ymin=100, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 4), (0, 7), (0, 8)], half=True, source='Source: Bank for International Settlements')
     gr = [F(x, 10) for x in (30, 67, 57, 50, 53, -45, -51, 17, 16)]
-    f2 = chart('Growth of real GDP in Ireland, 2003 to 2011 (% a year)', y8, [('Growth', gr)], '% a year', kind='bar', ymin=-6, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), fig=2, show=[(0, 4), (0, 5), (0, 6), (0, 7)], half=True)
+    f2 = chart('Growth of real GDP in Ireland, 2003 to 2011 (% a year)', y8, [('Growth', gr)], '% a year', kind='bar', ymin=-6, fmt_=lambda v: ('−' if v < 0 else '') + '%.1f' % abs(v), fig=2, show=[(0, 4), (0, 5), (0, 6), (0, 7)], half=True, source='Source: OECD')
     ch = safe((ln[7] - ln[4]) / ln[4] * 100, 1)
     T.context(RG, (1910, '03 credit crunch as AD (2023 P2 Q7: most answered with AS); 04 bank regulation essay of 2019 P2 Q12 with extracts, which few bank answers finished well'), 'AQA 2019 P2 Q12 with 2023 P2 Q07', "Ireland's banks: boom, crash and new rules", [f1, f2],
               ('Too much property', ["House prices in Ireland almost trebled between 1997 and 2005. Banks competed to lend to buyers and builders, because a customer who could not repay could always sell at a profit. By March 2008 more than 60% of their loans to the private sector were for property, and loans to developers were still growing by 24% a year. Savers' deposits were not enough to pay for all this. The six largest banks borrowed the rest abroad: about €100 billion by 2007, against less than €16 billion four years earlier.",
