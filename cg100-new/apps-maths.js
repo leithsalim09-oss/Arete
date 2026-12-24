@@ -17,12 +17,30 @@
     }
     html() {
       if (this.open && !C.VARS[this.open]) this.open = null;
-      if (this.open) return `<div class="ttl">${mono(this.open.replace(this.kind, this.kind + ' '))}</div>${this.g.html(6)}`;
-      this.top = Math.max(0, Math.min(this.sel - 3, this.names.length - 7));
-      return this.names.slice(this.top, this.top + 7).map((n, j) => {
+      if (this.open) return this.page();
+      this.top = Math.max(0, Math.min(this.sel - 3, this.names.length - 6));
+      return `<div class="ttl">${mono(this.kind === 'Vct' ? 'Vector' : 'Matrix')}</div>` + this.names.slice(this.top, this.top + 6).map((n, j) => {
         const v = C.VARS[n];
-        return `<div class="fr ${this.top + j === this.sel ? 'sel' : ''}" data-row="${this.top + j}">${mono(n.replace(this.kind, this.kind + ' ').padEnd(8))}<b class="col">:</b><span class="fv">${mono(v ? `${v.length}×${v[0].length}` : 'None')}</span></div>`;
-      }).join('');
+        const on = this.top + j === this.sel;
+        return `<div class="fr st ${on ? 'sel' : ''}" data-row="${this.top + j}">${mono(' ' + n.replace(this.kind, this.kind + ' ').padEnd(10))}<b class="col">:</b><span class="fv">${mono(v ? `${v.length}×${v[0].length}` : 'None')}</span><i>${on ? '•••' : '›'}</i></div>`;
+      }).join('') + `<div class="bar" style="top:${24 + (144 * this.top) / this.names.length}px;height:${(144 * 6) / this.names.length}px"></div>`;
+    }
+    // the letter at the top left, underlined column numbers and the entries between square brackets
+    page() {
+      const g = this.g,
+        m = C.VARS[this.open],
+        R = m.length,
+        K = m[0].length;
+      g.r = Math.min(g.r, R - 1);
+      g.c = Math.min(g.c, K - 1);
+      g.top = Math.max(g.r - 3, Math.min(g.top || 0, g.r));
+      g.left = Math.max(g.c - 3, Math.min(g.left || 0, g.c));
+      const cs = [...Array(Math.min(4, K)).keys()].map((i) => i + g.left),
+        rs = [...Array(Math.min(4, R)).keys()].map((i) => i + g.top);
+      const heads = cs.map((c, i) => `<u style="left:${51 + 83 * i}px">${c + 1}</u>`).join('');
+      const rows = rs.map((r, j) => `<b style="top:${31 + 24 * j}px">${r + 1}</b>${cs.map((c, i) => `<span class="${r === g.r && c === g.c ? 'sel' : ''}" data-cell="${r},${c}" style="left:${51 + 83 * i}px;top:${31 + 24 * j}px">${window.CGS.short(m[r][c], 6)}</span>`).join('')}`).join('');
+      const tall = 24 * rs.length - 11;
+      return `<div class="mtx"><em>${mono(this.open.replace(this.kind, ''))}</em>${heads}${rows}<s style="left:41px;height:${tall}px"></s><s class="r" style="left:${43 + 83 * cs.length}px;height:${tall}px"></s></div>${g.foot()}`;
     }
     size() {
       const n = this.names[this.sel];
@@ -40,7 +58,7 @@
     }
     key(k) {
       if (this.open && C.VARS[this.open]) {
-        if (this.g.key(k)) return true;
+        if ((k !== 'OK' || this.g.e) && this.g.key(k)) return true;
         if (k === 'Back' || k === 'OK' || k === 'AC') return (this.open = null), true;
         return false;
       }
@@ -51,6 +69,23 @@
     }
     tools() {
       const n = this.names[this.sel];
+      if (this.open) {
+        const m = C.VARS[this.open],
+          g = this.g,
+          zero = () => C.int(0),
+          keep = (rows) => {
+            if (!rows.length || !rows[0].length) return (delete C.VARS[this.open], (this.open = null));
+            if (rows.length > 999 || rows[0].length > 999 || (this.kind === 'Vct' && rows.length > 1 && rows[0].length > 1)) throw new C.CalcError('Dimension ERROR');
+            C.VARS[this.open] = C.mat(rows);
+          };
+        const row = (at) => () => keep([...m.slice(0, at), m[0].map(zero), ...m.slice(at)]),
+          col = (at) => () => keep(m.map((r) => [...r.slice(0, at), zero(), ...r.slice(at)]));
+        return [
+          { t: 'Row', title: 'Tools > Row', sub: () => [{ t: 'Delete', run: () => keep(m.filter((_, i) => i !== g.r)) }, { t: 'Insert', run: row(g.r) }, { t: 'Add', run: row(g.r + 1) }] },
+          { t: 'Column', title: 'Tools > Column', sub: () => [{ t: 'Delete', run: () => keep(m.map((r) => r.filter((_, i) => i !== g.c))) }, { t: 'Insert', run: col(g.c) }, { t: 'Add', run: col(g.c + 1) }] },
+          { t: 'Edit', run: () => g.e || g.key('OK') },
+        ];
+      }
       return [
         { t: 'Dimension', run: () => this.size() },
         { t: 'Delete', run: () => (delete C.VARS[n], (this.open = null)) },
@@ -61,7 +96,10 @@
 
   // ---------- Calculate ----------
   const calc = (apps.Calculate = {
-    pi: true, cx: true, tabs: ['Calculation', 'Vector', 'Matrix'], tab: 0,
+    get pi() {
+      return this.tab === 0;
+    },
+    cx: true, tabs: ['Calculation', 'Vector', 'Matrix'], tab: 0,
     settings: ['angle', 'complex', 'display', 'fraction', 'simplify', 'pi', 'x10', 'numbers', 'format'],
     hist: [], e: new Entry(), at: null, // at: which history line is highlighted
     stores: [null, new Store('Vct'), new Store('Mat')],
@@ -146,6 +184,12 @@
         if (END[last]) h.mode = END[last];
         h.v = last === 'Rnd' && h.row.length === 1 ? C.evaluate(['RndFix(', 'Ans', ',', C.S.display.startsWith('Fix') ? C.S.display.slice(3) : '9', ')']) : C.evaluate(row);
         this.simp(h);
+        // the ÷ key, a typed decimal point and SolveN give decimals, the fraction key gives a fraction. FORMAT swaps them
+        const has = (row) => row.some((t) => (typeof t === 'object' ? window.CGS.slots(t).some(has) : ['÷', '.', 'SolveN('].includes(t) || (t === 'Ans' && this.byKey)));
+        const through = has(row);
+        const whole = C.isNum(h.v) && (!h.v.real || Number.isInteger(h.v.f));
+        this.byKey = through && !whole;
+        if (this.byKey && !h.show && h.mode === 'std') h.mode = 'dec';
         h.err = null;
         C.VARS.Ans = C.isNum(h.v) ? h.v : C.VARS.Ans;
         if (h.v.mat) {
@@ -158,10 +202,23 @@
         h.err = err.message;
       }
     },
+    // 1+1×10² becomes 1+(1×10²) once it is worked out
+    brackets(row) {
+      row.forEach((t) => typeof t === 'object' && window.CGS.slots(t).forEach((s) => this.brackets(s)));
+      for (let i = row.length - 1; i > 0; i--) {
+        if (row[i] !== '×₁₀' || row[i + 1]?.k !== 'pow' || row[i + 2] === '°') continue;
+        let a = i;
+        while (/^[0-9.]$/.test(row[a - 1] ?? '')) a--;
+        if (a === i || (row[a - 1] === '(' && row[i + 2] === ')')) continue;
+        row.splice(i + 2, 0, ')');
+        row.splice(a, 0, '(');
+      }
+      return row;
+    },
     run(mode) {
       if (this.edit) {
         const from = this.at / 2;
-        this.hist[from].row = clone(this.edit.root);
+        this.hist[from].row = this.brackets(clone(this.edit.root));
         this.hist[from].mode = mode;
         for (let i = from; i < this.hist.length; i++) this.work(this.hist[i]);
         this.edit = null;
@@ -170,7 +227,7 @@
       }
       // EXE on an empty line works the last calculation out again, so Ans moves on
       if (this.e.empty && (this.at !== null || !this.hist.length)) return;
-      const h = { row: clone(this.e.empty ? this.hist.at(-1).row : this.e.root), mode };
+      const h = { row: this.brackets(clone(this.e.empty ? this.hist.at(-1).row : this.e.root)), mode };
       this.work(h);
       if (h.err) return U.msg(h.err, 'ERROR'); // the entry stays put so it can be mended
       this.hist.push(h);
@@ -266,7 +323,7 @@
           U.stack.at(-1).note = ' ';
           U.stack.at(-1).html = maths(row, 'sm');
         } },
-        { t: 'm×n Matrix', run: () => U.ask('Matrix size', [{ t: 'rows', v: 2 }, { t: 'columns', v: 2 }], (r, c) => {
+        { t: 'm×n', run: () => U.ask('Dimension', [{ t: 'm (rows)', v: 2 }, { t: 'n (columns)', v: 2 }], (r, c) => {
           if (![r, c].every((v) => Number.isInteger(v) && v > 0 && v < 7)) throw new C.CalcError('Dimension ERROR');
           this.entry().template('mat', Array.from({ length: r }, () => Array.from({ length: c }, () => [])));
         }) },
@@ -314,6 +371,8 @@
     const t = Array.from({ length: n + 1 }, (_, i) => `a<sub>${n - i}</sub>${powX(n - i, X)}`);
     return (n > 3 ? [t[0], t[1], '⋯', t[n]] : t).join('+');
   };
+  // small raised and lowered figures as letters of the medium font
+  const small = (h) => h.replace(/<sub>(.)<\/sub>/g, (m, c) => (c === 'n' ? 'ₙ' : '₀₁₂₃₄₅₆'[c])).replace(/<sup>(.)<\/sup>/g, (m, c) => '⁰¹²³⁴⁵⁶'[c]);
   // number cells written into the formula: signs on the left, the letter after each box
   const coefficients = (g, data, tail, lead) => {
     const K = data[0].length,
@@ -323,7 +382,7 @@
       const v = data[r][c],
         neg = v.real && v.f < 0,
         first = c === 0 || (lead && c === K - 1);
-      return `<span class="cf ${r === g.r && c === g.c ? 'sel' : ''}" data-cell="${r},${c}"><b>${neg ? '−' : first ? '' : '+'}</b><span class="mono sm">${window.CGS.short(neg ? C.neg(v) : v, 5)}</span></span><span class="sx">${tail(c)}</span>`;
+      return `<span class="cf ${r === g.r && c === g.c ? 'sel' : ''}" data-cell="${r},${c}"><b>${neg ? '−' : first ? '' : '+'}</b><span class="mono sm">${window.CGS.short(neg ? C.neg(v) : v, 5)}</span></span><span class="sx">${small(tail(c))}</span>`;
     };
     if (!lead) {
       const lines = [];
@@ -333,12 +392,12 @@
     const cs = [...Array(see).keys()].map((i) => g.left + i),
       top = Math.max(0, Math.min(g.r - 2, data.length - 4)),
       rs = data.map((_, i) => i).slice(top, top + 4);
-    return `<div class="eqs sim">${rs.map((i) => `<div class="rw"><i>${i + 1}</i>${cs.map((c) => cell(i, c)).join('')}</div>`).join('')}<u></u></div>`;
+    return `<div class="eqs sim ${see === 3 ? 'three' : ''}">${rs.map((i) => `<div class="rw"><i>${i + 1}</i>${cs.map((c) => cell(i, c)).join('')}</div>`).join('')}<u></u></div>`;
   };
   // X1, X2 and so on between brackets, with the chosen one written out in full at the foot
   const solutions = (rows, sel, mode, room = 5) => {
     const top = Math.max(0, Math.min(sel - 2, rows.length - room));
-    return `<div class="eqs ans2">${rows.slice(top, top + room).map(([t, v, times], j) => `<div class="rw"><span class="lbl">${t}</span><span class="cf ${top + j === sel ? 'sel' : ''}" data-row="${top + j}"><span class="mono sm">${window.CGS.short(v, v.real ? 6 : 13)}</span></span>${times > 1 ? `<span class="times">×${times}</span>` : ''}</div>`).join('')}</div><div class="foot">${rows[sel] ? value(rows[sel][1], mode) : ''}</div>`;
+    return `<div class="eqs ans2">${rows.slice(top, top + room).map(([t, v, times], j) => `<div class="rw"><span class="lbl">${small(t)}</span><span class="cf ${top + j === sel ? 'sel' : ''}" data-row="${top + j}"><span class="mono sm">${window.CGS.short(v, v.real ? 6 : 13)}</span></span>${times > 1 ? `<span class="times">×${times}</span>` : ''}</div>`).join('')}</div><div class="foot">${rows[sel] ? value(rows[sel][1], mode) : ''}</div>`;
   };
 
   // ---------- Equation ----------
@@ -482,7 +541,7 @@
         return this.type ? asked('Polynomial', 'Degree?', 'Degree ', [2, 3, 4, 5, 6].map((n) => polyName(n)), this.n[1]) : asked('Simultaneous', 'Number of Unknowns?', 'Unknowns ', [2, 3, 4, 5, 6].map((n) => `${n} Unknowns`), this.n[0]);
       const n = this.n[this.type] + 2;
       if (this.type !== 2) {
-        const title = `<div class="eqt">${this.type ? polyName(n) + '=0' : [...'abcdef'].slice(0, n).map((l, i) => (n > 4 && i > 1 && i < n - 1 ? (i === 2 ? '⋯' : '') : `${l}<sub>n</sub>${'XYZTUV'[i]}`)).filter(Boolean).join('+') + `=${'abcdefg'[n]}<sub>n</sub>`}</div>`;
+        const title = small(`<div class="eqt">${this.type ? polyName(n) + '=0' : [...'abcdef'].slice(0, n).map((l, i) => (n > 4 && i > 1 && i < n - 1 ? (i === 2 ? '⋯' : '') : `${l}<sub>n</sub>${'XYZTUV'[i]}`)).filter(Boolean).join('+') + `=${'abcdefg'[n]}<sub>n</sub>`}</div>`);
         if (this.tab === 2) return title + (this.type ? coefficients(this.g, this.g.data, (c) => powX(n - c)) + '<div class="rw end">=0</div></div>' : coefficients(this.g, this.g.data, (c) => (c === n ? '' : 'XYZTUV'[c] + (c === n - 1 ? '=' : '')), true)) + this.g.foot();
         return title + solutions(this.out, this.sel, this.decimal ? 'dec' : 'std');
       }
@@ -587,7 +646,7 @@
         sign = esc(SIGNS[this.sign]);
       if (this.tab === 0) return asked('Numeric Inequality', 'Degree of Inequality?', 'Degree ', [2, 3, 4, 5, 6].map((d) => polyName(d)), this.n);
       if (this.tab === 1) return asked('Type', 'Type of Inequality?', 'Type ', SIGNS.map((t) => `${polyName(n)}${esc(t)}0`), this.sign);
-      const title = `<div class="eqt">${polyName(n)}${sign}0</div>`;
+      const title = small(`<div class="eqt">${polyName(n)}${sign}0</div>`);
       if (this.tab === 2) return title + coefficients(this.g, [this.data()], (c) => powX(n - c)) + `<div class="rw end">${sign}0</div></div>` + this.g.foot();
       return `${title}<div class="where">${this.where}</div>${this.roots.length ? solutions(this.roots, this.sel, this.decimal ? 'dec' : 'std', 4) : ''}`;
     },

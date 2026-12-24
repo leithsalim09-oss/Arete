@@ -3,7 +3,10 @@
   const C = window.CG,
     U = window.CGU,
     apps = window.CGA,
-    { Entry, Form, Grid, mono, value, esc, PEN, niceStep, dec } = window.CGS;
+    { Entry, Form, Grid, mono, value, esc, PEN, niceStep, dec } = window.CGS,
+    CGS = window.CGS;
+  // a value cut to six places, as the boxes on the results page show it
+  const fit = (v, n = 6) => (dec(v).length <= n && !dec(v).includes('^') ? dec(v) : CGS.short(C.num(v), n));
   const choices = window.CGchoices,
     walk = window.CGwalk,
     colours = window.CGcolours,
@@ -41,9 +44,6 @@
     get d() {
       return DIST[this.sel];
     },
-    full() {
-      return this.tab === 2;
-    },
     head() {
       return this.tab === 2 && !this.list ? '[TOOLS][OK]: Edit/View Value' : null;
     },
@@ -62,7 +62,7 @@
           !this.list && { t: ' Color', v: () => `<span class="sw" style="background:${PEN[this.color]}"></span>`, menu: () => colours(() => this.color, (c) => (this.color = c)) },
           { button: 'Execute', run: () => U.tab(2) },
         ];
-      }), { wide: 9 }));
+      }), { wide: 9, quiet: true, fix: 0 }));
     },
     form() {
       return this.tab === 1 ? this.f : null;
@@ -139,16 +139,19 @@
       const d = this.d;
       let [m, s] = d.span(q);
       if (!(s > 0)) s = 1;
-      let a = m - 3.9 * s,
-        b = m + 3.9 * s;
-      if (d.lo !== undefined) a = Math.max(a, d.lo - (b - Math.max(a, d.lo)) * 0.08);
-      if (['χ²', 'F'].includes(d.name)) b = d.name === 'F' ? 5 : m + 4.5 * s;
-      if (d.max) b = Math.min(b, d.max(q) + 1);
+      // four standard deviations each side for bars, a little more for a curve, as the real one draws them
+      const reach = (d.disc ? 4 : 4.43) * s;
+      let a = m - reach,
+        b = m + reach;
+      if (d.disc && reach < 3) [a, b] = [m - 3, m + 3];
+      if (['χ²', 'F'].includes(d.name)) [a, b] = [0, d.name === 'F' ? 5 : m + 4.5 * s];
+      if (!d.disc && d.lo !== undefined) a = d.lo - (b - d.lo) * 0.08;
       const g = this.v.gr;
-      const top = d.disc ? Math.max(...Array.from({ length: 60 }, (_, i) => d.pd(Math.round(m) - 30 + i, q)).filter(Number.isFinite)) : Math.max(...Array.from({ length: 200 }, (_, i) => d.pd(a + ((b - a) * (i + 1)) / 200, q)).filter(Number.isFinite));
-      const H = Math.min(top, d.disc ? 1 : d.name === 'χ²' && q.v < 3 ? 0.6 : d.name === 'F' ? Math.min(top, 1.2) : top) * 1.08;
-      Object.assign(g.w, { xmin: a, xmax: b, xs: d.disc ? Math.max(1, niceStep(b - a)) : niceStep(b - a), ymin: -H * 0.17, ymax: H, ys: H });
-      g.noY = true;
+      g.bare = true;
+      const at = d.disc ? Array.from({ length: 400 }, (_, i) => Math.round(m) - 200 + i) : Array.from({ length: 400 }, (_, i) => a + ((b - a) * (i + 1)) / 400);
+      const most = Math.max(...at.map((x) => (d.disc && (x < d.lo || (d.max && x > d.max(q))) ? 0 : d.pd(x, q))).filter(Number.isFinite));
+      const H = d.disc ? most * 1.096 : Math.min(most, d.name === 'χ²' && q.v < 3 ? 0.6 : d.name === 'F' ? 1.2 : Infinity);
+      Object.assign(g.w, { xmin: a, xmax: b, xs: Math.max(d.disc ? 1 : 0, niceStep(b - a, d.disc ? 14 : 9)), ymin: -H * 0.21, ymax: H, ys: niceStep(H, 3.2) });
     },
     get v() {
       return (this._v = this._v || new U.View({}, () => [], (gr, w) => w === 'over' && this.paint(gr), { tall: 144 }));
@@ -165,16 +168,12 @@
       const [a, b] = this.tail === 0 ? [-Infinity, x.f] : this.tail === 1 ? [lo.f, hi.f] : this.tail === 2 ? [x.f, Infinity] : [x.f, x.f];
       const base = gr.Y(0);
       if (d.disc) {
-        const wide = Math.max(1, Math.min(14, (gr.X(1) - gr.X(0)) * 0.72));
+        const wide = Math.max(1, Math.min(3, Math.floor((gr.X(1) - gr.X(0)) * 0.6)));
         for (let k = Math.max(d.lo, Math.ceil(gr.w.xmin)); k <= gr.w.xmax && !(d.max && k > d.max(q)); k++) {
-          const y = d.pd(k, q),
+          const top = Math.round(gr.Y(d.pd(k, q))),
             on = k >= a && k <= b;
-          g.imageSmoothingEnabled = false;
-          g.fillStyle = on ? gr.dither(col) : '#fff';
-          g.fillRect(gr.X(k) - wide / 2, gr.Y(y), wide, base - gr.Y(y));
-          g.strokeStyle = col;
-          g.lineWidth = 1;
-          if (wide > 2) g.strokeRect(gr.X(k) - wide / 2, gr.Y(y), wide, base - gr.Y(y));
+          g.fillStyle = on ? col : gr.dither('#000');
+          if (Math.floor(base) > top) g.fillRect(Math.floor(gr.X(k)) - (wide >> 1), top, wide, Math.floor(base) - top);
         }
       } else {
         const f = (t) => d.pd(t, q),
@@ -187,7 +186,7 @@
             if ((this.tail === 1) === i < 2 && v.f > gr.w.xmin && v.f < gr.w.xmax) gr.text(`z=${dec(Number(((v.f - q.m) / q.s).toPrecision(6)))}`, gr.X(v.f), gr.H - 26 - (i === 1 ? 15 : 0), '#111', 'center');
           });
       }
-      gr.line(0, base, 384, base, '#222', 1);
+      gr.line(3, base, 381, base, '#000', 1);
     },
     runList() {
       const get = (n) => C.VARS[n] || (() => {
@@ -209,13 +208,23 @@
         this.f.title = this.d.name;
         return this.f.html();
       }
-      if (this.list) return this.g.html(8);
-      const box = (k, v) => `<span data-row="${k}" style="display:inline-flex;justify-content:flex-end;min-width:70px;padding:0 2px;${this.at === k ? 'background:#000;color:#fff' : ''}"><span class="mono sm">${this.at === k && this.ed ? this.ed.html() : esc(dec(v))}</span></span>`;
-      const P = (s) => `<span class="mono sm">${[...s].map((c) => `<b style="min-width:10px">${esc(c)}</b>`).join('')}</span>`;
+      const N = (v) => [...v].map((c) => `<b style="min-width:12px">${esc(c)}</b>`).join(''),
+        P = (t) => `<span class="mono sm tx">${[...t].map((c) => `<b>${esc(c)}</b>`).join('')}</span>`;
+      const box = (k, v, w = 72) => `<span class="pbox ${this.at === k ? 'on' : ''}" data-row="${k}" style="width:${w}px"><span class="mono sm">${this.at === k && this.ed ? this.ed.html() : N(fit(v, w === 72 ? 6 : w === 156 ? 13 : 11))}</span></span>`;
+      const params = () => this.d.params.map((p) => `<span class="pval">${P(`${p.t}=`)}<span class="mono sm" style="width:76px">${N(fit(this.q[this.sel][p.n].f))}</span></span>`).join('');
+      if (this.list) {
+        // the row picked out in the table is written out in full above it
+        const g = this.g, row = this.table[g.r], v = row.map((q) => q.f), n = row.length;
+        g.top = Math.max(0, Math.min(this.table.length - 4, g.r < g.top ? g.r : g.r > g.top + 3 ? g.r - 3 : g.top));
+        const flat = (t, w = 72) => `<span class="pbox" style="width:${w}px"><span class="mono sm">${N(fit(t, w === 72 ? 6 : 11))}</span></span>`;
+        const top = n === 3 ? P('P(') + flat(v[0]) + P('≤X≤') + flat(v[1]) : P(`P(X${['≤', '', '≥', '='][this.tail]}`) + flat(v[0]);
+        const rows = this.table.slice(g.top, g.top + 4);
+        const wide = 72 * n + 12 * (n - 1);
+        return `<div class="prow">${top}${P(')=')}${flat(v[n - 1], n === 3 ? 134 : 156)}</div><div class="prow">${params()}</div>${rows.map((r2, j) => `<div class="plist" style="top:${51 + 24 * j}px"><i>${g.top + j + 1}</i>${r2.map((q, c) => `<span class="pbox ${g.top + j === g.r && c === g.c ? 'on' : ''}" data-cell="${g.top + j},${c}"><span class="mono sm">${N(fit(q.f))}</span></span>`).join('')}</div>`).join('')}<div class="brk ${g.top + 4 >= this.table.length ? 'end' : ''} ink" style="top:54px;left:36px;width:${wide + 24}px;height:${rows.length * 24 - 8}px"></div><div class="foot">${mono(dec(v[g.c]))}</div>`;
+      }
       const { x, lo, hi } = this.xs;
       const left = this.tail === 1 ? P('P(') + box('lo', lo.f) + P('≤X≤') + box('hi', hi.f) : P(`P(X${['≤', '', '≥', '='][this.tail]}`) + box('x', x.f);
-      const line = this.tail === 1;
-      return `<div style="height:48px"><div class="line" style="height:24px">${left}${P(')=')}${line ? '' : box('p', this.p)}</div><div class="line" style="height:24px;gap:18px">${line ? P(' p=') + box('p', this.p) : this.d.params.map((p) => P(`${p.t === 'Numtrial' ? 'n' : p.t}=${dec(this.q[this.sel][p.n].f)}`)).join('')}</div></div>${this.v.html()}`;
+      return `<div style="height:48px"><div class="prow">${left}${P(')=')}${box('p', this.p, this.tail === 1 ? 134 : 156)}</div><div class="prow">${params()}</div></div>${this.v.html()}`;
     },
     order() {
       return this.tail === 1 ? ['lo', 'hi', 'p'] : ['x', 'p'];
@@ -263,8 +272,8 @@
         return true;
       }
       if (k === '←' || k === '→k') return (this.at = o[(i + (k === '→k' ? 1 : -1) + o.length) % o.length]), true;
-      if (/^[0-9.−]$/.test(k) || ['frac', '√', 'π'].includes(k)) return (this.ed = new Entry()), this.ed.key(k), true;
-      if (k === 'OK' || k === 'EXE') return this.peek(), true;
+      if (/^[0-9.−]$/.test(k) || ['frac', '√', 'π'].includes(k)) return (this.hidden = true), (this.ed = new Entry()), this.ed.key(k), true;
+      if (k === 'OK' || k === 'EXE') return (this.hidden = true), this.peek(), true;
       if (k === '+' || k === '↑' || k === '↓') return this.v.key(k === '↑' ? '+' : k === '↓' ? '−' : k);
       return false;
     },
@@ -305,24 +314,41 @@
   };
   const freq = (n) => (n === '1' ? null : nums(n));
   const listMenu = (o, k, one) => [...(one ? [{ t: '1', on: o[k] === '1', run: () => (o[k] = '1') }] : []), ...U.names('List').slice(0, 26).map((n) => ({ t: n.replace('List', 'List '), on: o[k] === n, run: () => (o[k] = n) }))];
-  const pickList = (t, o, k, one) => ({ t, v: () => mono(o[k].replace('List', 'List ')), menu: () => listMenu(o, k, one) });
+  const pickList = (t, o, k, one) => ({ t, v: () => mono(o[k]), menu: () => listMenu(o, k, one) });
   const pick = (t, o, k, opts, names) => ({ t, v: () => mono((names || opts)[opts.indexOf(o[k])]), menu: () => opts.map((v, i) => ({ t: String((names || opts)[i]), on: o[k] === v, run: () => (o[k] = v) })) });
-  const field = (t, o, k) => ({ t, num: { get: () => C.recover(o[k]), set: (v) => (o[k] = v.f) } });
+  const field = (t, o, k) => ({ t, num: { get: () => C.num(o[k]), set: (v) => (o[k] = v.f) } });
   const G1 = ['None', 'Scatter Plot', 'xy Line Graph', 'Box Plot', 'Histogram', 'Broken Line', 'Bar Graph', 'Pie Chart', 'Normal Prob Plot', 'Normal Density Curve'];
-  const BLURB = { calc: 'Summary Statistics', graph: 'Draw Statistics Graph', test: 'Hypothesis Test', ci: 'Confidence Interval' };
-  const TESTS = { z1: '1-Sample Z', t1: '1-Sample t', z2: '2-Sample Z', p1: '1-Proportion Z', r: 'Lin Regression t (PMCC)', gof: 'χ² Goodness of Fit', chi: 'χ² Two-Way' };
+  const BLURB = { calc: 'Calculate Summary Statistics', graph: 'Draw Statistics Graph', test: 'Hypothesis Test', ci: 'Confidence Interval' };
+  const HEAD = { calc: 'Calculate Statistics', graph: 'Draw Statistic Graph', test: 'Hypothesis Test', ci: 'Confidence Interval' };
+  const TESTS = { z1: '1-Sample Z Test', t1: '1-Sample t Test', z2: '2-Sample Z Test', p1: '1-Proportion Z Test', r: 'Linear Reg t Test', gof: 'χ² GOF Test', chi: 'χ² Two-Way Test' };
   const CIS = { zi: '1-Sample Z Interval', ti: '1-Sample t Interval' };
+  const TWO = ['Scatter Plot', 'xy Line Graph'];
+  const MARK = { square: '<svg class="mk" viewBox="0 0 16 16"><path d="M1 1h14v14H1z" fill="none" stroke="currentColor" stroke-width="2"/></svg>', cross: '<svg class="mk" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.4"/></svg>', dot: '<svg class="mk" viewBox="0 0 16 16"><path d="M5 5h6v6H5z" fill="currentColor"/></svg>' };
+  const curly = (s) => mono(s).replace(/<b class="">([xy])<\/b>/g, '<b class="x">$1</b>');
+  const DOT = { square: 'square', cross: 'big', dot: 'full' }; // how each mark is drawn on the graph
+  const NICK = { None: 'None', 'Scatter Plot': 'Scatter', 'xy Line Graph': 'xyLine', 'Box Plot': 'Box', Histogram: 'Hist', 'Broken Line': 'Broken', 'Bar Graph': 'Bar', 'Pie Chart': 'Pie', 'Normal Prob Plot': 'NPPlot', 'Normal Density Curve': 'N-Dis' };
+  const REGS = { 'ax+b': 'LinearReg(ax+b)', 'a+bx': 'LinearReg(a+bx)' };
   const st = (apps.Statistics = {
-    oneway: true, tab: 0, page: null, cx: true, sel: 0, wins: null, subs: {},
+    oneway: true, tab: 0, cx: true, sel: 0, wins: null, subs: {}, gi: null,
+    // which kind of work the Setup tab is showing
+    get page() {
+      return this.kind || 'calc';
+    },
+    set page(v) {
+      if (v) this.kind = v;
+    },
     settings: ['angle', 'display', 'q', 'grid', 'axes', 'fraction', 'numbers'],
     o: { calc: '1', x: 'List1', y: 'List2', f: '1', x1: 'List1', f1: '1', reg: 'ax+b', test: 'z1', ci: 'zi', data: 'Variable', side: '≠', m0: 0, s: 1, m: 0, n: 10, s2: 1, m2: 0, n2: 10, p0: 0.5, xx: 0, xl: 'List1', fl: '1', yl: 'List2', obs: 'List1', exp: 'List2', df: 1, mat: 'MatA', c: 0.95 },
     gs: [1, 2, 3].map((i) => ({ type: i === 1 ? 'Scatter Plot' : 'None', x: 'List1', y: 'List2', f: '1', mark: 'square', color: ['Blue', 'Red', 'Green'][i - 1], out: 'Off', box: 'Black', start: null, wid: null })),
     get tabs() {
-      return !this.page ? ['List Editor', 'Setup'] : this.page === 'graph' ? ['List Editor', 'Setup', 'Graph', 'Results'] : ['List Editor', 'Setup', 'Results'];
+      return ['List Editor', 'Setup', ...(this.page !== 'graph' ? ['Results', ...(this.page === 'test' && this.o.test !== 'r' ? ['Graph'] : [])] : this.pie ? ['Graph'] : ['Graph', 'Results', ...(this.reg ? ['Regression Graph'] : [])])];
+    },
+    get plot() {
+      return this.page === 'graph' ? this.tab === 2 || this.tab === 4 : this.page === 'test' && this.tab === 3;
     },
     get g() {
       return (this._g = this._g || new Grid({
-        cols: 26, rows: () => Math.max(...[...Array(26)].map((_, i) => L('List' + (i + 1)).length)) + 1, width: 84, sideW: 40, head: (c) => 'List ' + (c + 1), sub: (c) => this.subs[c] || '',
+        cols: 26, rows: () => Math.max(...[...Array(26)].map((_, i) => L('List' + (i + 1)).length)) + 1, width: 84, sideW: 37, cls: 'lists', mode: 'dec', head: (c) => 'List ' + (c + 1), sub: (c) => this.subs[c] || '',
         get: (r, c) => L('List' + (c + 1))[r],
         set: (r, c, v) => {
           const n = 'List' + (c + 1);
@@ -340,50 +366,68 @@
       return this.tab === 0 ? this.g : null;
     },
     typing() {
-      return this.tab === 0 ? this.g.e : this.tab === 1 && this.page ? this.f.e : null;
+      return this.tab === 0 ? this.g.e : this.tab === 1 ? this.f.e : null;
     },
     entry() {
       if (this.tab === 0) return (this.g.e = this.g.e || new Entry());
-      const r = this.tab === 1 && this.page && this.f.rows[this.f.sel];
+      const r = this.tab === 1 && this.f.rows[this.f.sel];
       return r && r.num ? (this.f.e = this.f.e || new Entry()) : null;
     },
     get f() {
-      return (this._f = this._f || Object.assign(new Form('', () => this.fields()), { wide: 11 }));
+      return (this._f = this._f || Object.assign(new Form('', () => this.fields()), { quiet: true }));
     },
     form() {
-      return this.tab === 1 && this.page ? this.f : null;
+      return this.tab === 1 ? this.f : null;
+    },
+    kinds() {
+      return Object.entries(BLURB).map(([k, t]) => ({ t, on: k === this.page, run: () => this.open(k) }));
     },
     fields() {
+      const rows = this.rowsFor();
+      this.f.wide = this.page === 'calc' || this.page === 'graph' ? 12 : 9;
+      this.f.fix = this.page === 'graph' ? 0 : 2;
+      return rows;
+    },
+    rowsFor() {
       const o = this.o,
-        go = (label) => ({ button: label, run: () => U.tab(2) });
+        go = { button: 'Execute', run: () => U.tab(2) },
+        top = { t: HEAD[this.page], head: true, ask: 'Select Type:', menu: () => this.kinds() };
       if (this.page === 'calc') {
-        const two = o.calc !== '1';
+        const two = o.calc !== '1',
+          is = (k) => ({ on: o.calc === k, run: () => (o.calc = k) });
         return [
-          pick('Calc', o, 'calc', ['1', '2', 'reg'], ['1-Variable', '2-Variable', 'Regression']),
-          o.calc === 'reg' && { t: 'Model', v: () => `<span style="font-size:17px">${C.REG[o.reg].name}</span>`, menu: () => Object.entries(C.REG).map(([k, r]) => ({ t: r.name, on: o.reg === k, run: () => (o.reg = k) })) },
-          ...(two ? [pickList('2Var XList', o, 'x'), pickList('2Var YList', o, 'y'), pickList('2Var Freq', o, 'f', true)] : [pickList('1Var XList', o, 'x1'), pickList('1Var Freq', o, 'f1', true)]),
-          go('Execute'),
+          top,
+          { t: two ? (o.calc === '2' ? '2-Variable' : this.regName(o.reg)) : '1-Variable', ask: 'Select Type:', menu: () => [{ t: '1-Variable', ...is('1') }, { t: '2-Variable', ...is('2') }, ...Object.entries(C.REG).map(([k, r]) => ({ t: r.name, on: o.calc === 'reg' && o.reg === k, run: () => Object.assign(o, { calc: 'reg', reg: k }) }))] },
+          ...(two ? [pickList(' 2Var XList', o, 'x'), pickList(' 2Var YList', o, 'y'), pickList(' 2Var Freq', o, 'f', true)] : [pickList(' 1Var XList', o, 'x1'), pickList(' 1Var Freq', o, 'f1', true)]),
+          go,
         ];
       }
       if (this.page === 'graph') {
+        if (this.gi === null) return [top, ...this.gs.map((g, i) => ({ t: `Graph${i + 1}`, wide: 11, open: true, v: () => mono(NICK[g.type]), run: () => ((this.gi = i), (this.f.sel = 0)) })), go];
+        const g = this.gs[this.gi],
+          t = g.type,
+          two = TWO.includes(t),
+          plain = ['Bar Graph', 'Pie Chart', 'Normal Prob Plot'].includes(t);
         return [
-          ...this.gs.flatMap((g, i) => {
-            const t = g.type,
-              two = ['Scatter Plot', 'xy Line Graph'].includes(t);
-            return [
-              { t: `Graph${i + 1}`, v: () => mono(t.length > 9 ? t.slice(0, 9) : t), menu: () => G1.map((n) => ({ t: n, on: n === t, run: () => (g.type = n) })) },
-              ...(t === 'None' ? [] : [pickList('XList', g, 'x'), two && pickList('YList', g, 'y'), !['Bar Graph', 'Pie Chart', 'Normal Prob Plot'].includes(t) && pickList('Freq', g, 'f', true), (two || t === 'Normal Prob Plot') && pick('MarkType', g, 'mark', ['square', 'cross', 'dot'], ['□', '×', '•']), t === 'Box Plot' && pick('Outliers', g, 'out', ['On', 'Off']), { t: 'Color', v: () => `<span class="sw" style="background:${PEN[g.color]}"></span>`, menu: () => colours(() => g.color, (c) => (g.color = c)) }]),
-            ].filter(Boolean);
-          }),
-          go('Draw Graph'),
-        ];
+          { t: `Graph${this.gi + 1}`, head: true, wide: 11, v: () => mono(NICK[t]), menu: () => G1.map((n) => ({ t: n, on: n === t, run: () => (g.type = n) })) },
+          ...(t === 'None' ? [] : [
+            pickList(t === 'Pie Chart' ? 'Data' : t === 'Bar Graph' ? 'Data1' : 'XList', g, 'x'),
+            two && pickList('YList', g, 'y'),
+            !plain && pickList('Frequency', g, 'f', true),
+            (two || t === 'Normal Prob Plot') && { t: 'Mark Type', v: () => MARK[g.mark], menu: () => Object.keys(MARK).map((m) => ({ h: MARK[m], t: m, on: m === g.mark, run: () => (g.mark = m) })) },
+            t === 'Box Plot' && pick('Outliers', g, 'out', ['On', 'Off']),
+            t !== 'Box Plot' && { t: 'Color', v: () => `<span class="sw" style="background:${PEN[g.color]}"></span>`, menu: () => colours(() => g.color, (c) => (g.color = c)) },
+          ]),
+          go,
+        ].filter(Boolean);
       }
       const side = (n) => ({ t: n, v: () => mono(o.side + { z1: 'μ0', t1: 'μ0', z2: 'μ2', p1: 'p0', r: '0' }[o.test]), menu: () => ['≠', '<', '>'].map((s) => ({ t: s, on: o.side === s, run: () => (o.side = s) })) });
       const data = pick('Data', o, 'data', ['Variable', 'List']);
       const li = o.data === 'List';
       if (this.page === 'test') {
         const k = o.test;
-        const head = { t: 'Test', v: () => `<span style="font-size:17px">${TESTS[k]}</span>`, menu: () => Object.entries(TESTS).map(([v, t]) => ({ t, on: v === k, run: () => (o.test = v) })) };
+        const some = (...ks) => () => ks.map((v) => ({ t: TESTS[v], on: v === k, run: () => (o.test = v) }));
+        const head = { t: TESTS[k], ask: 'Select Type:', menu: () => [{ t: 'Z Test', sub: some('z1', 'z2', 'p1') }, { t: 't Test', sub: some('t1', 'r') }, { t: 'χ² Test', sub: some('gof', 'chi') }] };
         const by = {
           z1: () => [data, side('μ'), field('μ0', o, 'm0'), field('σ', o, 's'), ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('n', o, 'n')])],
           t1: () => [data, side('μ'), field('μ0', o, 'm0'), ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('sx', o, 's'), field('n', o, 'n')])],
@@ -393,34 +437,42 @@
           gof: () => [pickList('Observed', o, 'obs'), pickList('Expected', o, 'exp'), field('df', o, 'df')],
           chi: () => [{ t: 'Observed', v: () => mono(o.mat.replace('Mat', 'Mat ')), menu: () => U.names('Mat').map((n) => ({ t: n.replace('Mat', 'Mat '), on: o.mat === n, run: () => (o.mat = n) })) }],
         }[k]();
-        return [head, ...by, go('Execute')];
+        return [top, head, ...by.map((r) => ({ ...r, t: ' ' + r.t })), go];
       }
       return [
-        { t: 'Interval', v: () => `<span style="font-size:17px">${CIS[o.ci]}</span>`, menu: () => Object.entries(CIS).map(([v, t]) => ({ t, on: v === o.ci, run: () => (o.ci = v) })) },
-        data, field('C-Level', o, 'c'), (o.ci === 'zi' || !li) && field(o.ci === 'zi' ? 'σ' : 'sx', o, 's'),
-        ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('n', o, 'n')]), go('Execute'),
+        top,
+        { t: CIS[o.ci], ask: 'Select Type:', menu: () => Object.entries(CIS).map(([v, t]) => ({ t, on: v === o.ci, run: () => (o.ci = v) })) },
+        ...[data, field('C-Level', o, 'c'), (o.ci === 'zi' || !li) && field(o.ci === 'zi' ? 'σ' : 'sx', o, 's'), ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('n', o, 'n')])].filter(Boolean).map((r) => ({ ...r, t: ' ' + r.t })),
+        go,
       ];
     },
-    choose(i) {
-      if (this.tab === 1 && !this.page) this.open(i);
-      else if (this.tab > 1) this.sel = i;
-    },
-    open(i) {
-      this.page = Object.keys(BLURB)[i];
+    open(kind) {
+      this.page = kind;
       this.f.sel = this.f.top = 0;
-      this.f.e = null;
+      this.f.e = this.gi = null;
+      this.reg = null;
+    },
+    regName(k) {
+      return C.REG[k].short;
     },
     show(i) {
-      if (i === 0) this.page = null;
+      if (i === 1 && !this.asked) {
+        this.asked = true;
+        U.menu('Select Type:', this.kinds());
+      }
       if (i > 1) {
         this.f.commit();
         try {
-          this.page === 'graph' ? (i === 2 ? this.draw() : this.summary()) : this.results();
+          if (this.page === 'test' && i === 3) this.bellWindow();
+          else if (this.page !== 'graph') this.results();
+          else if (i === 2 && !this.back) this.draw();
+          else if (i === 3) this.summary();
         } catch (err) {
-          this.tab = this.page === 'graph' && i === 3 ? 2 : 1;
+          this.tab = i > 2 ? 2 : 1;
           throw err;
         }
       }
+      this.back = false;
     },
     one(x, f) {
       const r = C.oneVar(nums(x), freq(f));
@@ -441,7 +493,7 @@
         else if (o.calc === '2') [this.title, this.out] = ['2-Variable', this.two(o.x, o.y, o.f)];
         else {
           this.reg = C.regression(o.reg, nums(o.x), nums(o.y), freq(o.f));
-          [this.title, this.out] = [this.reg.name, this.reg.vals];
+          [this.title, this.out] = [this.regName(o.reg), this.reg.vals];
           this.formula = this.reg.form;
         }
         return;
@@ -471,22 +523,51 @@
       this.title = TESTS[k] || CIS[k];
     },
     summary() {
-      const g = this.gs.find((q) => q.type !== 'None');
+      const g = this.active[0];
       this.sel = 0;
       this.formula = null;
-      if (this.reg) [this.title, this.out, this.formula] = [this.reg.name, this.reg.vals, this.reg.form];
+      if (this.reg) [this.title, this.out, this.formula] = [this.regName(this.reg.key), this.reg.vals, this.reg.form];
       else if (['Scatter Plot', 'xy Line Graph'].includes(g.type)) [this.title, this.out] = ['2-Variable', this.two(g.x, g.y, g.f)];
       else [this.title, this.out] = ['1-Variable', this.one(g.x, ['Bar Graph', 'Pie Chart', 'Normal Prob Plot'].includes(g.type) ? '1' : g.f)];
     },
     // ---------- drawing ----------
     get v() {
-      return (this._v = this._v || new U.View({}, () => (this.regs || []).map((r) => ({ f: r.f, color: PEN[r.color], label: r.form })), (gr, when) => {
+      return (this._v = this._v || new U.View({}, () => (this.page === 'test' ? [] : this.regs || []).map((r) => ({ f: r.f, color: PEN[r.color], label: r.form, w: 1 })), (gr, when) => {
+        if (this.page === 'test') return when === 'over' && this.bell(gr);
         if (this.pie || this.bar) return when === 'over' && this.plain(gr);
         if (when === 'over') this.active.forEach((g, i) => this.one1(gr, g, i));
       }));
     },
     view() {
       return this.v;
+    },
+    // the curve of a hypothesis test, with the p-value shaded
+    bellWindow() {
+      const chi = this.out[0][0] === 'χ²',
+        gr = this.v.gr;
+      gr.sketch = [];
+      gr.noY = false;
+      gr.bare = true;
+      this.v.mode = null;
+      const df = Object.fromEntries(this.out).df,
+        top = chi && df > 2 ? D.chiPD(df - 2, df) : 0.4;
+      const [wide, far] = [chi ? df + 4.5 * Math.sqrt(2 * df) : 3.2, Math.abs(this.out[0][1]) * 1.08];
+      const x = far > wide && far < 30 ? far : wide;
+      Object.assign(gr.w, { xmin: chi ? -x * 0.12 : -x, xmax: x, xs: niceStep(chi ? x : 2 * x, 6.4), ymin: -top * 0.3, ymax: top * 1.11, ys: chi ? niceStep(top, 4) : 0.1 });
+      this.v.first = { ...gr.w };
+    },
+    bell(gr) {
+      const v = Object.fromEntries(this.out),
+        [kind, at] = this.out[0],
+        f = kind === 'χ²' ? (x) => (x > 0 ? D.chiPD(x, v.df) : NaN) : kind === 't' ? (x) => D.tPD(x, v.n - 1) : (x) => D.normPD(x, 1, 0),
+        { xmin, xmax } = gr.w,
+        col = PEN.Blue,
+        part = (a, b) => b > a && gr.shade((x) => f(x) || 0, () => 0, a, b, col);
+      if (kind === 'χ²') part(Math.max(at, 1e-9), xmax);
+      else if (this.o.side === '<') part(xmin, Math.min(at, xmax));
+      else if (this.o.side === '>') part(Math.max(at, xmin), xmax);
+      else part(xmin, -Math.abs(at)), part(Math.abs(at), xmax);
+      gr.path(gr.curve(f), col, 3);
     },
     draw() {
       this.active = this.gs.filter((g) => g.type !== 'None');
@@ -516,11 +597,15 @@
       };
       const [xmin, xmax, xsz] = pad(xs);
       Object.assign(gr.w, { xmin, xmax, xs: xsz });
+      gr.bare = false;
       gr.noY = !act.some(two) && !act.some((g) => ['Histogram', 'Broken Line', 'Normal Density Curve', 'Normal Prob Plot'].includes(g.type)) && 'grid';
       if (act.every(two)) {
-        const [a, b, s] = pad(act.flatMap((g) => nums(g.y)));
-        Object.assign(gr.w, { ymin: a, ymax: b, ys: niceStep(b - a, 6) });
-      } else Object.assign(gr.w, { ymin: -2.4, ymax: 6.2 - 0, ys: 2 });
+        // the same margins as the real one leaves: 13% each side, more above than below
+        const span = (l) => [Math.min(...l), Math.max(...l) - Math.min(...l) || 1],
+          [x, dx] = span(xs),
+          [y, dy] = span(act.flatMap((g) => nums(g.y)));
+        Object.assign(gr.w, { xmin: x - 0.177 * dx, xmax: x + 1.177 * dx, xs: niceStep(1.354 * dx, 5.4), ymin: y - 0.35 * dy, ymax: y + 1.36 * dy, ys: niceStep(1.5 * dy, 8) });
+      } else Object.assign(gr.w, { ymin: -1.3, ymax: 4.5, ys: 1 });
       const hist = act.find((g) => ['Histogram', 'Broken Line'].includes(g.type));
       if (hist && !this.pie && !this.bar) {
         const r = C.oneVar(nums(hist.x), freq(hist.f));
@@ -530,7 +615,7 @@
       }
       if (act.some((g) => g.type === 'Normal Density Curve')) {
         const top = Math.max(...act.filter((g) => g.type === 'Normal Density Curve').map((g) => 0.4 / C.oneVar(nums(g.x), freq(g.f)).s));
-        Object.assign(gr.w, { ymin: -top * 0.2, ymax: top * 1.15, ys: niceStep(top * 1.3, 5) });
+        Object.assign(gr.w, { ymin: -top * 0.33, ymax: top * 1.15, ys: niceStep(top * 1.3, 5) });
       }
       if (act.some((g) => g.type === 'Normal Prob Plot')) Object.assign(gr.w, { ymin: -3, ymax: 3, ys: 1 });
       this.v.first = { ...gr.w };
@@ -551,40 +636,37 @@
       const tops = this.active.filter((g) => ['Histogram', 'Broken Line'].includes(g.type)).map((g) => this.classes(g));
       const last = Math.max(...tops.flatMap((t) => [...t.keys()])),
         H = Math.max(...tops.flatMap((t) => [...t.values()]));
-      Object.assign(gr.w, { xmin: start - w * 0.6, xmax: start + (last + 1.6) * w, xs: niceStep((last + 2) * w), ymin: -H * 0.16, ymax: H * 1.1, ys: Math.max(1, niceStep(H, 5)) });
+      Object.assign(gr.w, { xmin: start - w * 0.6, xmax: start + (last + 1.6) * w, xs: niceStep((last + 2) * w), ymin: -H * 0.32, ymax: H * 1.1, ys: Math.max(1, niceStep(H, 5)) });
     },
     one1(gr, g, row) {
       const xs = nums(g.x),
         col = PEN[g.color],
         c = gr.g;
       const fs = ['Bar Graph', 'Pie Chart', 'Normal Prob Plot'].includes(g.type) ? null : freq(g.f);
-      if (g.type === 'Scatter Plot') return nums(g.y).forEach((y, i) => (!fs || fs[i]) && gr.dot(xs[i], y, col, g.mark));
+      if (g.type === 'Scatter Plot') return nums(g.y).forEach((y, i) => (!fs || fs[i]) && gr.dot(xs[i], y, col, DOT[g.mark]));
       if (g.type === 'xy Line Graph') {
         const ys = nums(g.y);
-        gr.path(xs.map((x, i) => [gr.X(x), gr.Y(ys[i])]), col, 1.6);
-        return ys.forEach((y, i) => gr.dot(xs[i], y, col, g.mark));
+        gr.path(xs.map((x, i) => [gr.X(x), gr.Y(ys[i])]), col, 1);
+        return ys.forEach((y, i) => gr.dot(xs[i], y, col, DOT[g.mark]));
       }
       if (g.type === 'Box Plot') {
         const r = C.oneVar(xs, fs),
-          y = gr.Y(0) - 26 - 40 * row,
+          y = 44 + 40 * row,
           iqr = r.q3 - r.q1;
         const kept = g.out === 'On' ? xs.filter((x, i) => (!fs || fs[i]) && x >= r.q1 - 1.5 * iqr && x <= r.q3 + 1.5 * iqr) : [r.min, r.max];
         const [a, b] = [Math.min(...kept), Math.max(...kept)];
-        gr.line(gr.X(a), y, gr.X(r.q1), y, '#111', 1.3);
-        gr.line(gr.X(r.q3), y, gr.X(b), y, '#111', 1.3);
-        for (const e of [a, b]) gr.line(gr.X(e), y - 9, gr.X(e), y + 9, '#111', 1.3);
-        c.imageSmoothingEnabled = false;
-        c.fillStyle = gr.dither(col);
-        c.fillRect(gr.X(r.q1), y - 15, gr.X(r.q3) - gr.X(r.q1), 30);
-        c.strokeStyle = '#222';
-        c.lineWidth = 1.3;
-        c.strokeRect(gr.X(r.q1), y - 15, gr.X(r.q3) - gr.X(r.q1), 30);
-        gr.line(gr.X(r.med), y - 15, gr.X(r.med), y + 15, '#111', 1.6);
+        const at = (v) => Math.floor(v) + 0.5,
+          [q1, q2, q3] = [r.q1, r.med, r.q3].map((v) => at(gr.X(v))),
+          my = at(y);
+        for (const [e, q] of [[a, q1], [b, q3]]) {
+          gr.line(gr.X(e), my, q, my, PEN.Blue, 1);
+          gr.line(at(gr.X(e)), my - 9, at(gr.X(e)), my + 9, PEN.Blue, 1);
+        }
+        gr.box(q1 - 0.5, my - 18.5, q3 - q1, 36, gr.dither(PEN.Yellow), PEN.Green);
+        gr.line(q2, my - 18, q2, my + 18, PEN.Green, 1);
         if (g.out === 'On') xs.forEach((x, i) => {
           if ((fs && !fs[i]) || (x >= r.q1 - 1.5 * iqr && x <= r.q3 + 1.5 * iqr)) return;
-          c.strokeStyle = PEN.Red;
-          c.lineWidth = 1.7;
-          c.strokeRect(gr.X(x) - 3.5, y - 3.5, 7, 7);
+          for (const e of [4, 3]) gr.box(gr.X(x) - e, my - 0.5 - e, 2 * e, 2 * e, null, PEN.Red);
         });
         return;
       }
@@ -597,12 +679,7 @@
         }
         for (const [k, n] of m) {
           const [x, y] = [gr.X(start + k * w), gr.Y(n)];
-          c.imageSmoothingEnabled = false;
-          c.fillStyle = gr.dither(col);
-          c.fillRect(x, y, gr.X(start + (k + 1) * w) - x, gr.Y(0) - y);
-            c.strokeStyle = '#222';
-          c.lineWidth = 1;
-          c.strokeRect(x, y, gr.X(start + (k + 1) * w) - x, gr.Y(0) - y);
+          gr.box(x, y, gr.X(start + (k + 1) * w) - x, gr.Y(0) - y, gr.dither(col), '#000');
         }
         return;
       }
@@ -612,7 +689,7 @@
       }
       if (g.type === 'Normal Prob Plot') {
         const s = [...xs].sort((a, b) => a - b);
-        s.forEach((x, i) => gr.dot(x, D.invNorm((i + 0.5) / s.length), col, g.mark));
+        s.forEach((x, i) => gr.dot(x, D.invNorm((i + 0.5) / s.length), col, DOT[g.mark]));
       }
     },
     plain(gr) {
@@ -628,68 +705,68 @@
         let a = -Math.PI / 2;
         xs.slice(0, 20).forEach((x, i) => {
           const b = a + (2 * Math.PI * x) / sum;
-          c.beginPath();
-          c.moveTo(110, gr.H / 2);
-          c.arc(110, gr.H / 2, 70, a, b);
-          c.closePath();
-          c.imageSmoothingEnabled = false;
+          const mid = 84;
           c.fillStyle = gr.dither(cols[i % 6]);
-          c.fill();
-            c.strokeStyle = '#222';
-          c.lineWidth = 1;
-          c.stroke();
+          for (let p = -70; p <= 70; p++) for (let q = -70; q <= 70; q++) {
+            const at = ((Math.atan2(q, p) + 2.5 * Math.PI) % (2 * Math.PI)) - Math.PI / 2;
+            if (p * p + q * q <= 4900 && at >= a && at < b) c.fillRect(110 + p, mid + q, 1, 1);
+          }
+          gr.line(110, mid, 110 + 70 * Math.cos(a), mid + 70 * Math.sin(a), '#000');
+          gr.path(Array.from({ length: 61 }, (_, k) => [110 + 70 * Math.cos(a + ((b - a) * k) / 60), mid + 70 * Math.sin(a + ((b - a) * k) / 60)]), '#000', 1);
           if (i < 9) gr.text(`${i + 1}: ${dec(Number(((100 * x) / sum).toPrecision(4)))}%`, 225, 22 + i * 17, cols[i % 6]);
           a = b;
         });
       } else {
-        const hi = Math.max(0, ...xs), lo = Math.min(0, ...xs), k = (gr.H - 34) / (hi - lo || 1), w = 350 / xs.length;
+        const hi = Math.max(0, ...xs), lo = Math.min(0, ...xs), k = (134) / (hi - lo || 1), w = 350 / xs.length;
         xs.forEach((x, i) => {
           const y0 = 14 + hi * k;
-          c.imageSmoothingEnabled = false;
-          c.fillStyle = gr.dither(PEN[g.color]);
-          c.fillRect(22 + i * w + w * 0.12, y0 - Math.max(0, x) * k, w * 0.76, Math.abs(x) * k);
-            if (xs.length < 16) gr.text(String(i + 1), 22 + (i + 0.5) * w, gr.H - 4, '#222', 'center');
+          gr.box(22 + i * w + w * 0.12, y0 - Math.max(0, x) * k, w * 0.76, Math.abs(x) * k, gr.dither(PEN[g.color]), '#000');
+            if (xs.length < 16) gr.text(String(i + 1), 22 + (i + 0.5) * w, 164, '#222', 'center');
           if (xs.length < 9) gr.text(dec(x), 22 + (i + 0.5) * w, y0 - Math.max(0, x) * k - 2, '#222', 'center');
         });
         gr.line(16, 14 + hi * k, 378, 14 + hi * k, '#222', 1);
       }
     },
+    lines() {
+      const f = this.formula && `<div class="rr">${this.page === 'test' ? mono(this.formula) : curly(this.formula)}</div>`,
+        rows = this.out.map(([l, v]) => `<div class="rr">${mono(' ' + l)}<b class="col">=</b>${figure(typeof v === 'number' ? C.tidyFloat(v, 1e-13) : v.f)}</div>`);
+      return !f ? rows : this.page === 'test' ? [f, ...rows] : [...rows, f]; // the model comes last, a test's claim first
+    },
     html() {
       if (this.tab === 0) return this.g.html(7);
-      if (this.tab === 1) {
-        if (!this.page) return choices('', Object.values(BLURB).map((t) => [t]), this.pickN || 0, 4).replaceAll('class="ch', 'style="height:42px;" class="ch').replaceAll('slim', '');
-        return this.f.html();
-      }
-      if (this.page === 'graph' && this.tab === 2) return this.v.html();
-      const rows = this.out,
-        n = this.formula ? 5 : 6;
-      const top = Math.max(0, Math.min(this.sel - n + 1, rows.length - n));
-      return `<div class="ttl"><span style="font-size:17px;line-height:24px">${esc(this.title)}</span></div>${this.formula ? `<div class="rr" style="font-size:17px">${esc(this.formula)}</div>` : ''}${rows.slice(top, top + n).map(([l, v], j) => `<div class="rr ${top + j === this.sel ? 'sel' : ''}" data-row="${top + j}">${mono(l)}<b class="col">=</b>${figure(typeof v === 'number' ? C.tidyFloat(v, 1e-13) : v.f)}</div>`).join('')}${rows.length > n ? `<div class="bar" style="top:${24 + (120 * top) / rows.length}px;height:${(120 * n) / rows.length}px"></div>` : ''}`;
+      if (this.tab === 1) return this.f.html();
+      if (this.plot) return this.v.html();
+      const rows = this.lines(),
+        top = this.sel;
+      return `<div class="ttl">${mono(this.title)}</div><div class="stats">${rows.slice(top, top + 6).join('')}</div>${rows.length > 6 ? `<div class="bar" style="top:${26 + (144 * top) / rows.length}px;height:${(144 * 6) / rows.length - 4}px"></div>` : ''}`;
     },
     go(i) {
-      if (i === 2 && !this.page) return;
-      if (this.tab === 1 && i === 0 && this.page) return (this.page = null);
-      if (this.tab === 1 && !this.page && i > 1) return;
+      // from a scatter graph, Results asks what to work out
+      if (this.plot && this.tab === 2 && i === 3 && TWO.includes(this.active[0].type)) {
+        const s = this.active[0];
+        return U.menu('Select Type:', [{ t: '2-Variable', run: () => ((this.reg = null), U.tab(3)) }, ...Object.entries(C.REG).map(([k, r]) => ({ t: r.name, run: () => {
+          this.reg = { ...C.regression(k, nums(s.x), nums(s.y), freq(s.f)), key: k, color: ['Blue', 'Red', 'Green', 'Magenta'][this.regs.length % 4] };
+          U.tab(3);
+        } }))]);
+      }
+      if (i === 4 && !this.regs.includes(this.reg)) this.regs.push(this.reg);
+      this.back = i < this.tab; // going back keeps the graph as it is
       U.tab(i);
     },
     key(k) {
       if (this.tab === 0) return this.g.key(k);
       if (this.tab === 1) {
-        if (!this.page) {
-          if (k === 'Next') return this.open(this.pickN || 0), true;
-          return walk(k, this.pickN || 0, 4, (v) => (this.pickN = v), () => this.open(this.pickN));
-        }
         if (this.f.key(k, U)) return true;
-        if (k === 'Back') return (this.page = null), true;
+        if (k === 'Back' && this.gi !== null) return (this.f.sel = this.gi + 1), (this.gi = null), true;
         return false;
       }
-      if (this.page === 'graph' && this.tab === 2) {
-        if (this.pie || this.bar) return false;
+      if (this.plot) {
+        if (this.page === 'graph' && (this.pie || this.bar)) return false;
         return this.v.key(k);
       }
-      const n = this.out.length;
-      if (k === '↑' || k === '↓') return (this.sel = (this.sel + (k === '↑' ? -1 : 1) + n) % n), true;
-      if (k === 'PageUp' || k === 'PageDown') return (this.sel = Math.max(0, Math.min(n - 1, this.sel + (k === 'PageUp' ? -5 : 5)))), true;
+      const most = Math.max(0, this.lines().length - 6),
+        by = { '↑': -1, '↓': 1, PageUp: -6, PageDown: 6 }[k];
+      if (by) return (this.sel = Math.max(0, Math.min(most, this.sel + by))), true;
       return false;
     },
     tools() {
@@ -706,14 +783,10 @@
           { t: 'Jump to Top', run: () => (g.r = 0) },
           { t: 'Jump to Bottom', run: () => (g.r = L(n).length) },
         ];
-      if (this.page === 'graph' && this.tab === 2 && !this.pie && !this.bar) {
-        const s = this.active.find((q) => ['Scatter Plot', 'xy Line Graph'].includes(q.type));
+      if (this.plot && this.page === 'test') return this.v.tools();
+      if (this.plot && !this.pie && !this.bar) {
         return [
-          s && { t: 'Regression Graph', sub: () => Object.entries(C.REG).map(([k, r]) => ({ t: r.name, run: () => {
-            this.reg = { ...C.regression(k, nums(s.x), nums(s.y), freq(s.f)), color: ['Red', 'Green', 'Magenta'][this.regs.length % 3] };
-            this.regs.push(this.reg);
-          } })) },
-          this.regs.length > 0 && { t: 'Clear Regression', run: () => ((this.regs = []), (this.reg = null)) },
+          this.regs.length > 0 && { t: 'Clear Regression', run: () => ((this.regs = []), (this.reg = null), (this.tab = 2)) },
           this.bins && this.active.some((q) => ['Histogram', 'Broken Line'].includes(q.type)) && { t: 'Start and Width', run: () => U.ask('Classes', [{ t: 'Start', v: this.bins.start }, { t: 'Width', v: this.bins.w }], (a, w) => {
             if (!(w > 0)) throw new C.CalcError('Range ERROR');
             this.bins = { start: a, w };

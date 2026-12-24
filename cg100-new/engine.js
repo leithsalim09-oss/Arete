@@ -1733,18 +1733,18 @@
     return out;
   }
   const REG = {
-    'ax+b': { name: 'Linear(ax+b)', form: 'y=ax+b' },
-    'a+bx': { name: 'Linear(a+bx)', form: 'y=a+bx' },
-    med: { name: 'Med-Med', form: 'y=ax+b' },
-    quad: { name: 'Quadratic', form: 'y=ax²+bx+c', deg: 2 },
-    cubic: { name: 'Cubic', form: 'y=ax³+bx²+cx+d', deg: 3 },
-    quart: { name: 'Quartic', form: 'y=ax⁴+bx³+…+e', deg: 4 },
-    log: { name: 'Logarithmic', form: 'y=a+b·ln x' },
-    expe: { name: 'Exponential(a·eᵇˣ)', form: 'y=a·eᵇˣ' },
-    expb: { name: 'Exponential(a·bˣ)', form: 'y=a·bˣ' },
-    power: { name: 'Power', form: 'y=a·xᵇ' },
-    sin: { name: 'Sinusoidal', form: 'y=a·sin(bx+c)+d' },
-    logis: { name: 'Logistic', form: 'y=c÷(1+a·e⁻ᵇˣ)' },
+    'ax+b': { name: 'Linear Regression(ax+b)', short: 'LinearReg(ax+b)', form: 'y=ax+b' },
+    'a+bx': { name: 'Linear Regression(a+bx)', short: 'LinearReg(a+bx)', form: 'y=a+bx' },
+    med: { name: 'Med-Med Regression', short: 'Med-MedReg', form: 'y=ax+b' },
+    quad: { name: 'Quadratic Regression', short: 'QuadReg', form: 'y=ax²+bx+c', deg: 2 },
+    cubic: { name: 'Cubic Regression', short: 'CubicReg', form: 'y=ax³+bx²+cx+d', deg: 3 },
+    quart: { name: 'Quartic Regression', short: 'QuartReg', form: 'y=ax⁴+bx³+…+e', deg: 4 },
+    log: { name: 'Logarithm Regression', short: 'LogReg', form: 'y=a+b·ln x' },
+    expe: { name: 'Exp Regression(a·eᵇˣ)', short: 'ExpReg(a·eᵇˣ)', form: 'y=a·eᵇˣ' },
+    expb: { name: 'Exp Regression(a·bˣ)', short: 'ExpReg(a·bˣ)', form: 'y=a·bˣ' },
+    power: { name: 'Power Regression', short: 'PowerReg', form: 'y=a·xᵇ' },
+    sin: { name: 'Sinusoidal Regression', short: 'SinReg', form: 'y=a·sin(bx+c)+d' },
+    logis: { name: 'Logistic Regression', short: 'LogisticReg', form: 'y=c÷(1+a·e⁻ᵇˣ)' },
   };
   function fitCurve(f, start, xs, ys) {
     // Levenberg-Marquardt with numeric slopes

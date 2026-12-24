@@ -21,6 +21,7 @@
     Object.assign(a.g, { r: 0, c: 0, top: 0, left: 0, e: null });
     Object.assign(a.o, { calc: '1', x1: 'List1', f1: '1', x: 'List1', y: 'List2', f: '1', reg: 'ax+b' });
     a.f.sel = a.f.top = 0;
+    Object.assign(a, { asked: false, kind: 'calc', gi: null });
   };
   const wipeGraphs = () => {
     const g = apps['Graph&Table'];
@@ -43,7 +44,7 @@
     } },
     { name: 'Inverse normal', make() {
       const m = pick(20, 80), s = pick(2, 9), p = pick(80, 97);
-      return { ask: `X ~ N(${m}, ${s}²). Find a so that P(X ≤ a) = 0.${p}.`, answer: show(C.D.invNorm(p / 100, s, m)), steps: [['Open Distribution', '3'], ['Choose Normal', '2'], ['Go down to μ and type the mean', `↓ ↓ ↓ ↓ ${num(m)} EXE`], ['Type σ, not the variance', `${num(s)} EXE`], ['Move to Results', 'Next'], ['Move on to the probability', '→k'], ['Type the probability and the calculator finds x', `. ${num(p)} EXE`]] };
+      return { ask: `X ~ N(${m}, ${s}²). Find a so that P(X ≤ a) = 0.${p}.`, answer: show(C.D.invNorm(p / 100, s, m)), steps: [['Open Distribution', '3'], ['Choose Normal', '2'], ['Go down to μ and type the mean', `↓ ↓ ↓ ↓ ${num(m)} EXE`], ['Type σ, not the variance', `${num(s)} EXE`], ['Move to Results', 'Next'], ['Move on to the probability', '→k'], ['Type the probability and the calculator finds x', `. ${num(p)} EXE`], ['Go back to x and press OK to see every digit', '← OK']] };
     }, before() {
       const d = apps.Distribution;
       Object.assign(d, { tail: 0, list: false, sel: 0 });
@@ -53,12 +54,12 @@
     { name: 'Mean and standard deviation', make() {
       const x = Array.from({ length: 6 }, () => pick(3, 25));
       const o = C.oneVar(x, null);
-      return { ask: `Find the mean and standard deviation of ${x.join(', ')}.`, answer: `x̄ = ${show(o.mean)}, σx = ${show(o.sigma)}`, steps: [['Open Statistics', '2'], ['Type the data into List 1', lists([x])], ['Move to Setup', 'Next'], ['Choose Summary Statistics', '1'], ['Move to Results', 'Next'], ['σx is the one Edexcel uses. sx divides by n − 1', '↓ ↓ ↓']] };
+      return { ask: `Find the mean and standard deviation of ${x.join(', ')}.`, answer: `x̄ = ${show(o.mean)}, σx = ${show(o.sigma)}`, steps: [['Open Statistics', '2'], ['Type the data into List 1', lists([x])], ['Move to Setup', 'Next'], ['Choose Calculate Summary Statistics', '1'], ['Move to Results. σx is the one Edexcel uses, sx divides by n − 1', 'Next']] };
     }, before: wipeLists },
     { name: 'PMCC and regression line', make() {
       const [x, y] = data();
       const r = Object.fromEntries(C.regression('ax+b', x, y, null).vals);
-      return { ask: `x: ${x.join(', ')}. y: ${y.join(', ')}. Find the regression line and r.`, answer: `y = ${show(r.a)}x ${r.b < 0 ? '−' : '+'} ${show(Math.abs(r.b))}, r = ${show(r.r)}`, steps: [['Open Statistics', '2'], ['Type x into List 1 and y into List 2', lists([x, y])], ['Move to Setup', 'Next'], ['Choose Summary Statistics', '1'], ['Open the Calc menu and choose Regression', 'EXE 3'], ['Move to Results', 'Next']] };
+      return { ask: `x: ${x.join(', ')}. y: ${y.join(', ')}. Find the regression line and r.`, answer: `y = ${show(r.a)}x ${r.b < 0 ? '−' : '+'} ${show(Math.abs(r.b))}, r = ${show(r.r)}`, steps: [['Open Statistics', '2'], ['Type x into List 1 and y into List 2', lists([x, y])], ['Move to Setup', 'Next'], ['Choose Calculate Summary Statistics', '1'], ['Go down to 1-Variable and open its menu', '↓ OK'], ['Choose Linear Regression(ax+b)', '3'], ['Move to Results', 'Next']] };
     }, before: wipeLists },
     { name: 'Solve a quadratic', make() {
       const [p, q, k] = [pick(2, 7), pick(-6, -1), pick(2, 3)];
