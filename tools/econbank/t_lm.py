@@ -423,10 +423,11 @@ def register(B):
                   'An overall assessment of whether the government should intervene when technology changes the demand for labour'],
               'Real, checked 24 Dec 2026: applications and jobs are from the Institute of Student Employers (surveys of 2024 and 2025). The Institute itself puts the rise in applications per job in 2023–24 at 59%, slightly less than its yearly averages imply. Extracts B and C are illustrative news text.')
 
-    y = list(range(2015, 2026)); td = [F(x, 10) for x in (478, 492, 507, 521, 548, 551, 554, 561, 590, 634, 657)]; md = [F(x, 10) for x in (275, 281, 286, 295, 304, 313, 312, 331, 350, 374, 391)]
-    f1 = chart('Median yearly pay of full-time train drivers and of all full-time employees, 2015 to 2025 (£000)', y, [('Train drivers', td), ('All employees', md)], '£ thousand', ymin=20, fmt_=lambda v: '%.1f' % v, half=True)
-    f2 = chart('Share of employees who belong to a trade union, selected groups, 2025 (%)', ['Public', 'Private', 'Teaching', 'Rail', 'Hotels', 'Drivers'], [('Union members', [F(x) for x in (48, 12, 47, 49, 4, 95)])], 'Per cent', kind='bar', fmt_=lambda v: '%d' % v, xlabel='Drivers = train drivers', fig=2, half=True)
-    diff1 = td[-1] / md[-1]; c01 = safe(diff1 * 100 - 100, 1)
+    # ONS, Annual Survey of Hours and Earnings, April 2026, provisional; DBT, Trade union membership 1995 to 2025
+    td, md = F(74376), F(40911)
+    f1 = chart('Median yearly pay of full-time employees in the UK, April 2026 (£)', ['Train and tram drivers', 'All employees'], [('Median pay', [td, md])], '£', kind='bar', ymin=0, fmt_=lambda v: '%d %03d' % divmod(int(v), 1000) if v >= 1000 else '%d' % v, show=[(0, 0), (0, 1)], half=True, source='Source: Office for National Statistics, 2026 (provisional)')
+    f2 = chart('Share of UK employees who belong to a trade union, 2025 (%)', ['Private', 'Transport', 'Education', 'Public'], [('Union members', [F(x, 10) for x in (121, 332, 474, 485)])], 'Per cent', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v if v % 1 else '%d' % v, show=[(0, i) for i in range(4)], xlabel='Private = private sector; Public = public sector', fig=2, half=True, source='Source: Department for Business and Trade, 2026')
+    diff1 = td / md; c01 = safe(diff1 * 100 - 100, 1)
     T.context(IM, (1880, '01 "how much more than" needs the right base (2022 P1 Q5: almost 40% zero); 03 union wage diagram; 04 a two-sided 25 on unions (2024 P1 Q8)'), 'AQA 2024 P1 Q05–Q08 (shape)', 'Train drivers and their union', [f1, f2],
               ('Why are train drivers so well paid?', ['''Train drivers are among the best paid workers in Britain who do not need a degree. A new driver trains for a year or more, and each driver must learn every signal and gradient on a route before driving it alone. Train companies often poach drivers from each other because it is cheaper than training their own.''',
                          '''Nearly all train drivers belong to the same trade union. If they stop work the trains stop too, because nobody else is allowed to take their place. A day without trains costs the companies millions of pounds in lost fares and keeps commuters away from work.''',
@@ -435,15 +436,15 @@ def register(B):
               ('Good for whom?', ['''Supporters of trade unions say that drivers show what can be won when workers stand together. A single worker has little choice but to accept what an employer offers, while a union can bargain as an equal. Unions also press for safer working hours, and a tired driver is a danger to everybody on the train.''',
                                  '''Critics reply that someone else pays for the higher wages. Passengers pay higher fares and taxpayers cover much of the railway's losses. Working practices agreed long ago, such as making Sunday work voluntary, lead to cancelled trains. Some companies abroad have introduced driverless trains, and critics say that high pay will bring that day closer in Britain. They add that a long strike does the most harm to people who had no part in the argument, such as nurses and shop workers who cannot work from home.''',
                                  '''Others point to the wider labour market. Most private sector workers have no union to speak for them, and their pay has grown slowly for more than a decade once inflation is taken into account. 'If more workers had a strong union,' one economist argued, 'Britain would have higher pay, better jobs and a fairer economy.' ''']),
-              'Using the data in Extract A (Figure 1), calculate how much higher, in percentage terms, the median pay of train drivers was than the median pay of all employees in 2025. Give your answer to one decimal place.',
-              calc2(fmt(c01, 1) + '%', '(65.7 − 39.1) ÷ 39.1 × 100 = %s%%' % fmt(diff1 * 100 - 100, 3), 'the right method with a slip in rounding, or no %% sign; OR the wrong base (%s%%, dividing by 65.7)' % fmt((td[-1] - md[-1]) / td[-1] * 100, 1)),
+              'Using the data in Extract A (Figure 1), calculate how much higher, in percentage terms, the median pay of train drivers was than the median pay of all employees in 2026. Give your answer to one decimal place.',
+              calc2(fmt(c01, 1) + '%', '(74 376 − 40 911) ÷ 40 911 × 100 = %s%%' % fmt(diff1 * 100 - 100, 3), 'the right method with a slip in rounding, or no %% sign; OR the wrong base (%s%%, dividing by 74 376)' % fmt((td - md) / td * 100, 1)),
               'Explain how the data in Extract A show that trade unions may raise the pay of their members.',
               ['A union bargains for its members as a group, so where membership is high we would expect higher pay than the market would give',
-               'Figure 2: 95% of train drivers are in a union, against 12% in the private sector and 4% in hotels',
-               'Figure 1: drivers\' median pay was £65 700 in 2025, against £39 100 for all employees, and it was higher in every year shown',
-               'Drivers\' pay rose from £47 800 to £65 700 (%s), with the fastest rise in 2023 to 2025 around the end of the dispute' % chg(td[0], td[-1]),
-               'Good answers see the limits: pay of all employees rose by %s, slightly faster, so the union has kept a lead and not widened it' % chg(md[0], md[-1]),
-               'Training and responsibility also explain a high wage, and teachers have a union but lower pay than drivers: hence "may"'],
+               'Figure 2: 33.2% of employees in transport are in a union, almost three times the 12.1% in the private sector as a whole (and nearly all train drivers: Extract B)',
+               'Figure 1: the median pay of drivers was £74 376 in 2026, against £40 911 for all employees',
+               'So a group with a strong union is paid far more than the typical worker, which fits the claim',
+               'Good answers see the limits: the data are for one year only, so they show that high pay and membership go together and not that one causes the other',
+               'Training and responsibility also explain a high wage, and Figure 2 is for all transport workers and not only for drivers: hence "may"'],
               ('B', 'If they stop work the trains stop too', 'With the help of a diagram, explain how a trade union may be able to raise the wage of train drivers without causing many job losses.'),
               ['Diagram: labour market with a union wage Wu above the equilibrium We against a steep (wage inelastic) demand curve; employment falls only from Q1 to Q2. A monopsony diagram in which the wage rises with no fall in employment is also credited',
                'A union acts as a single seller of labour and uses collective bargaining, backed by the threat of strikes ([[B:many days of strikes]])',
@@ -455,7 +456,7 @@ def register(B):
                'Good answers link the elasticity of demand to the union\'s bargaining power'],
               ('C', 'Britain would have higher pay, better jobs and a fairer economy', 'Using the data in the extracts and your knowledge of economics, evaluate the view that an increase in the power of trade unions would benefit the UK economy.'),
               ['Definitions: trade union, collective bargaining; "benefit the economy" covers workers, firms, consumers and taxpayers',
-                  'Context: 12% of private sector employees are members against 48% in the public sector (Extract A)',
+                  'Context: 12.1% of private sector employees are members against 48.5% in the public sector (Extract A)',
                   'For: where employers have monopsony power, a union can raise both pay and employment (diagram); it gives weak workers a voice ([[C:a union can bargain as an equal]])',
                   'Better conditions and safety ([[C:safer working hours]]) may raise productivity and cut staff turnover; higher pay raises consumption',
                   'Less inequality if low-paid workers gain; higher wages may push firms to invest in capital',
@@ -468,4 +469,4 @@ def register(B):
                   'Evaluation: depends on the market (monopsony or competitive), on whether pay rises are matched by productivity, and on how unions use their power; train drivers are an unusual case, since few workers can stop a whole industry',
                   'Examples: 2022 to 2023 had the most working days lost to strikes in the UK since 1989; in Germany workers sit on the boards of large companies; the Employment Rights Act 2025 makes it easier for UK unions to organise',
                   'An overall assessment of whether more powerful unions would benefit the UK economy'],
-              'Real, checked 23 Dec 2026: the train drivers\' dispute ended in September 2024 with a rise worth about 15% over three years; union membership in 2025 was 12.1% of private and 48.5% of public sector employees (Trade Union Statistics 2025). Other figures are illustrative.')
+              'Real, checked 23 Dec 2026: the train drivers\' dispute ended in September 2024 with a rise worth about 15% over three years; union membership in 2025 was 12.1% of private and 48.5% of public sector employees (Trade Union Statistics 2025). Checked 24 Dec 2026: median pay is from the ONS survey of April 2026 (provisional), as listed by Pay Precision; membership in transport (33.2%) and education (47.4%) is from the same government bulletin. The hotel cleaners and the quotations are illustrative.')
