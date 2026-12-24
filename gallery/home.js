@@ -155,7 +155,7 @@ function workspace(){
  let d=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
  return `<main class="space"><div class="intro"><h1>${greeting}${person()?', <i>'+e(person().split(/\s+/)[0])+'.</i>':'.'}</h1><span class="today">${d}</span></div>
  ${window.dailyBrief()}<div class="shelves">${[0,1,2,4,3,6,5].map((i,j)=>tile(i,j,tiles)).join('')}</div>
- <nav class="more-tools" aria-label="More tools"><a href="cg100.html#free">FX-CG100 calculator</a>${[['Overview','overview'],['Focus timer','focus'],['Pit wall','pitwall'],['Question bank','questions'],['Lyceum','lyceum'],['Telos','telos'],['Settings','settings']].map(([s,url])=>'<a href="#/'+url+'">'+s+'</a>').join('')}<span>${A.streak()} day streak</span></nav>
+ <nav class="more-tools" aria-label="More tools"><a href="cg100-new/index.html#free">FX-CG100 calculator</a>${[['Overview','overview'],['Focus timer','focus'],['Pit wall','pitwall'],['Question bank','questions'],['Lyceum','lyceum'],['Telos','telos'],['Settings','settings']].map(([s,url])=>'<a href="#/'+url+'">'+s+'</a>').join('')}<span>${A.streak()} day streak</span></nav>
  ${A.sync&&!A.sync.signedIn()?'<a class="sign-link" href="#/settings?sync=1">Sign in to sync across devices ↗</a>':''}
  </main>`
 }
@@ -176,7 +176,7 @@ function palette(){
   for(const sub of A.state.subjects)for(const t of sub.topics)if(t.name.toLowerCase().includes(q)) choices.push([t.name,'book?topic='+encodeURIComponent(t.id)])
   choices.push(...matches.map(lessonResult))
  }
- items.innerHTML=choices.slice(0,25).map(([s,path])=>'<a href="'+(path==='cg100'?'cg100.html#free':'#/'+e(path))+'">'+e(s)+arrow+'</a>').join('')||'<p>No matching pages or topics.</p>'
+ items.innerHTML=choices.slice(0,25).map(([s,path])=>'<a href="'+(path==='cg100'?'cg100-new/index.html#free':'#/'+e(path))+'">'+e(s)+arrow+'</a>').join('')||'<p>No matching pages or topics.</p>'
  }
  input.oninput=search
  dialog.onkeydown=ev=>{let entries=all('a',items),pos=entries.indexOf(document.activeElement)

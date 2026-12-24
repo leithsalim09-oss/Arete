@@ -21,7 +21,7 @@
     panel.innerHTML = `<div class="cg-head">${icon}<strong>fx-CG100</strong>
       <span>Calculator</span>
       <button type="button" aria-label="Close calculator">×</button></div>
-      <iframe title="fx-CG100" src="cg100.html${paper ? '#paper' : '#free'}"></iframe>`;
+      <iframe title="fx-CG100" src="cg100-new/index.html${paper ? '#paper' : '#free'}"></iframe>`;
     panel.querySelector('button').onclick = close;
     if (paper) {
       const expand = document.createElement('button');
