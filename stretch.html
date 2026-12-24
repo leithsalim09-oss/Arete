@@ -26,7 +26,8 @@
   .ms-row { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: .5em; padding: .3em 0; border-top: 1px solid #e2e2e2; }
   .ms-row > b { font-weight: 700; }
   .ms .ed-disp { text-align: left; white-space: normal; margin: 0; }
-  .ms .why { color: #555; margin: 1em 0 0; font-style: italic; }
+  .ms .why { color: #555; margin: 1em 0 0; }
+  .ms .why p { margin: .3em 0; }
   .ed-question .ppr-part b.ed-vec { font-family: inherit; font-weight: 700; color: inherit; }
   .ppr-qt:empty { display: none; } .ppr-qt:empty + .ppr-part { margin-top: 0; }
   @media (max-width: 600px) { .ms { margin-left: -1.9em; } }
@@ -49,7 +50,7 @@
 (function () {
   const A = window.A, esc = A.esc, T = window.ARETE_STRETCH.topics;
   // cao, oe and cso are words in a mark scheme, not letters for numbers
-  const row = (s, bold) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/°<i>C<\/i>/g, '°C').replace(/\b(?:ABCD|KLMN|OABC)\b/g, '<i>$&</i>').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)')
+  const row = (s, bold) => A.examText(s).replace(/<i>(cao|oe|cso|ft)<\/i>/g, '$1').replace(/(needs the (?:first )?)<i>M<\/i>\s?1/g, '$1M1').replace(/°<i>C<\/i>/g, '°C').replace(/\b(?:ABCD|KLMN|OABC)\b/g, '<i>$&</i>').replace(/((?:in|from|part) \()<i>([a-e])<\/i>\)/g, '$1$2)')
     .replace(bold ? new RegExp('<i>([' + bold + '])</i>', 'g') : /(?!)/, '<b class="ed-vec">$1</b>'); // letters that name vectors
   const marksOf = (pt) => pt.scheme.filter((r) => r[0]).length;
   const scheme = (q) => q.parts.map((pt) => (q.parts.length > 1 ? `<h3>(${esc(pt.label)})</h3>` : '') +
@@ -59,7 +60,8 @@
       <div class="ppr-qt ed-text">${row(q.q, q.bold)}</div>
       ${q.parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">${q.parts.length > 1 ? '(' + esc(pt.label) + ')' : ''}</span><div class="math ed-text">${row(pt.q, q.bold)}</div><div class="ed-marks">(${marksOf(pt)})</div></div>`).join('')}
       <div class="ed-total">(Total for Question ${n} is ${q.marks} marks)</div>
-      <details class="ms"><summary>Mark scheme</summary>${scheme(q)}<div class="why ed-text">${row(q.why, q.bold)}</div></details>
+      <details class="ms"><summary>Mark scheme</summary>${scheme(q)}
+        <div class="why ed-text"><p><b>Closest real question:</b> ${esc(q.source.replace(' Nov', ' November').replace(' P', ' Paper ').replace(' Q', ' Question '))}</p><p><b>What makes it harder:</b> ${row(q.why, q.bold)}</p><p><b>Where marks go:</b> ${row(q.trap, q.bold)}</p></div></details>
     </article>`;
   const query = new URLSearchParams(location.search), from = query.get('from');
   function draw() {
