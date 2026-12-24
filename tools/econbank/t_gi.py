@@ -379,10 +379,10 @@ def register(B):
 
     # =============================== CONTEXTS ===============================
     y = list(range(2016, 2026))
-    vp, cp = [F(x) for x in (100, 106, 112, 119, 126, 135, 148, 163, 171, 177)], [F(x) for x in (100, 103, 105, 107, 108, 111, 121, 130, 133, 138)]
-    ls = [F(x) for x in (32, 38, 44, 49, 53, 57, 59, 60, 61, 61)]
-    f1 = chart('Average price of veterinary treatment and consumer prices, 2016 to 2025 (index, 2016 = 100)', y, [('Vet prices', vp), ('Consumer prices', cp)], 'Index (2016 = 100)', ymin=90, fmt_=lambda v: '%d' % v, half=True)
-    f2 = chart('Share of vet practices owned by six large groups, 2016 to 2025 (%)', y, [('Share', ls)], 'Per cent', kind='bar', fmt_=lambda v: '%d' % v, fig=2, half=True)
+    # Competition and Markets Authority, final decision on vets, March 2026: prices January 2016 to December 2023; share of practices in 2013 and at the decision
+    vp, cp = [F(100), F(163)], [F(100), F(132)]
+    f1 = chart('Average price of veterinary treatment and consumer prices, January 2016 and December 2023 (index, January 2016 = 100)', ['January 2016', 'December 2023'], [('Vet prices', vp), ('Consumer prices', cp)], 'Index', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (1, 0), (0, 1), (1, 1)], half=True, source='Source: Competition and Markets Authority, 2026')
+    f2 = chart('Share of vet practices in the UK owned by six large groups, 2013 and 2026 (%)', ['2013', '2026'], [('Share', [F(10), F(60)])], 'Per cent', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, fig=2, show=[(0, 0), (0, 1)], half=True, source='Source: Competition and Markets Authority, 2026')
     c01 = safe((vp[-1] / cp[-1] - 1) * 100, 1)
     T.context(CP, (1920, '01 a real-terms change from two index numbers: 2024 P1 Q1 had under 10% full marks; 03 needs a monopoly-type diagram; 04 light remedies against stronger ones, with a qualifier'), 'AQA 2022 P1 Q05–Q08 (shape)', 'The price of a poorly pet', [f1, f2],
               ('Who owns your vet?', ["Ten years ago most vets in the UK owned the practice they worked in. Today six large groups own about six in every ten practices. Often the old name stays above the door, so many customers do not know that their vet, the emergency clinic across town, the laboratory that tests the blood sample and the online shop that sells the tablets all belong to the same company.",
@@ -391,14 +391,14 @@ def register(B):
               ('Sunlight or stronger medicine?', ["In March 2026 the CMA announced its remedies. Practices must publish a price list, say who owns them, and give a written estimate before treatment that is likely to cost £500 or more. Owners must be told that medicines may be cheaper online. The fee for writing a prescription is capped at £21 for the first medicine. A website will let customers compare practices near them.",
                                                "The CMA decided against wider price controls, and it will not make the large groups sell any of their practices. It argued that when customers can see prices and quality, competition will do the rest. It estimated that owners had overpaid by about £1 billion in five years.",
                                                "Consumer groups welcomed the changes but doubted that they would be enough. A price list is little use in a town where every practice belongs to the same company, they said, and a frightened owner is in no state to compare websites. Some vets, on the other hand, fear that form-filling will add to costs that customers will end up paying. 'Capping prices would only drive more of us out of the profession,' said one. 'You cannot regulate your way to more vets.'"]),
-              'Using the data in Extract A (Figure 1), calculate the percentage change in the real price of veterinary treatment between 2016 and 2025. Give your answer to one decimal place.',
-              calc2(fmt(c01, 1, True) + '%', '177 ÷ 138 = 1.2826, so real prices rose by %s%%' % fmt((vp[-1] / cp[-1] - 1) * 100, 2), 'the right method with a slip in rounding; OR 177 − 138 = 39 with a statement that this is only approximate. 77% (the money change) scores 0'),
+              'Using the data in Extract A (Figure 1), calculate the percentage change in the real price of veterinary treatment between January 2016 and December 2023. Give your answer to one decimal place.',
+              calc2(fmt(c01, 1, True) + '%', '163 ÷ 132 = 1.2348, so real prices rose by %s%%' % fmt((vp[-1] / cp[-1] - 1) * 100, 2), 'the right method with a slip in rounding; OR 163 − 132 = 31 with a statement that this is only approximate. 63% (the money change) scores 0'),
               'Explain how the data in Extract A show that the growth of large groups may have reduced competition between vets.',
               ['Less competition means that customers have fewer independent firms to choose between, so firms have more power over price',
-               'Figure 2: six groups owned 32% of practices in 2016 and 61% in 2025; in a local area the share may be much higher',
-               'Figure 1: vet prices rose by 77% while consumer prices rose by 38%, so vets\' prices rose in real terms',
+               'Figure 2: six groups owned 10% of practices in 2013 and 60% in 2026; in a local area the share may be much higher',
+               'Figure 1: vet prices rose by 63% in eight years while consumer prices rose by 32%, so vets\' prices rose in real terms',
                'The two happened together, which fits the view that concentration let firms raise prices',
-               'But most of the growth in ownership came before 2021, while the fastest price rises came in 2022 and 2023, when inflation was high in general',
+               'But the figures cover different years, and two dates for each cannot show whether ownership or prices moved first',
                'Good answers note other causes, such as higher wages or better treatment, and that the figures do not separate large groups from independents'],
               ('B', 'Pet owners rarely shop around', 'With the help of a diagram, explain why prices may be high in a market where a few large firms have market power.'),
               ['Diagram: a firm with market power: MC = MR at Q1, price P1 on the demand curve, above MC and AC; abnormal profit shaded; compare with a lower competitive price. An inelastic demand curve is also creditworthy',
@@ -411,7 +411,7 @@ def register(B):
                'Good answers use the diagram to explain why firms choose a price above the competitive level'],
               ('C', 'when customers can see prices and quality, competition will do the rest', 'Using the data in the extracts and your knowledge of economics, evaluate the view that giving consumers better information is the best way to protect them from firms with market power.'),
               ['Definitions: market power, asymmetric information, competition policy, price control',
-                  'Context: real vet prices rose by over a quarter in nine years as six groups came to own most practices (Extract A)',
+                  'Context: real vet prices rose by almost a quarter in eight years as six groups came to own most practices (Extract A)',
                   'For information: it deals with a cause of the problem. Price lists and estimates let owners compare, demand becomes more elastic, and firms have to compete ([[C:let customers compare practices]])',
                   'It is cheap, keeps the price mechanism working and carries less risk of government failure than price caps',
                   'Against: information is little help without choice ([[C:every practice belongs to the same company]]), or in an emergency ([[C:in no state to compare websites]]). Bounded rationality: people may not use it',
@@ -424,7 +424,7 @@ def register(B):
                   'Evaluation: information works best where customers have time and several independent sellers. In concentrated local markets it needs support from structural remedies. "Best" may be a combination, judged after a few years',
                   "Examples: calorie labels on menus in England since 2022; the CMA's 2026 decision on vets combines published prices with a £21 limit on prescription fees; petrol stations must now publish their prices for comparison apps",
                   'An overall assessment of whether better information is the best way to protect consumers from firms with market power'],
-              'Extract A is illustrative but follows the pattern found by the CMA. Real, checked 23 Dec 2026 (CMA final decision, March 2026): vet prices rose 63% from 2016 to 2023 against 32% for general inflation; six groups own over 60% of practices (about 10% in 2013) and charged 18.3% more on average than independents; detriment of about £1 billion over five years; prescription fee cap of £21 for the first medicine and £12.50 for others; written estimates for treatment of £500 or more.')
+              'Real, checked 24 Dec 2026 (CMA final decision, March 2026): vet prices rose 63% from January 2016 to December 2023 against 32% for general inflation; six groups own over 60% of practices (about 10% in 2013) and charged 18.3% more on average than independents; detriment of about £1 billion over five years; prescription fee cap of £21 for the first medicine and £12.50 for others; written estimates for treatment of £500 or more.')
 
     pj, ld = [F(x) for x in (228, 221, 213, 208, 94, 141, 170, 189, 197, 201)], [F(x) for x in (100, 99, 98, 96, 91, 90, 86, 85, 88, 92)]
     f1 = chart('Bus journeys in a large English city region, 2016 to 2025 (millions)', y, [('Journeys', pj)], 'Millions', ymin=50, fmt_=lambda v: '%d' % v, show=[(0, 4)], half=True)
