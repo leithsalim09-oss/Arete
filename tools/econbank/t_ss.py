@@ -230,7 +230,7 @@ def register(B):
             'Diagram: more of the labour force is able and willing to work at each real wage, so the gap between ASL and LF narrows',
             'Vacancies are filled, so output rises and employers do not have to raise pay to compete for scarce skills',
             'Good answers do not describe a rise in AD, which would reduce cyclical unemployment'],
-           real='Figures from general knowledge, rounded. The transition fund was £80 million from the UK government and £20 million from the company.',
+           real='Checked 24 Dec 2026: losses of more than £1 million a day and the fund (£80 million from the UK government, £20 million from the company) are from gov.uk; the closing date and the 2,500 jobs are from ITV News. The other jobs in the region are from general knowledge.',
            facts='Tata Steel and the UK government, 2024')
     T.nine(FM, (1770, 'supply shift from deregulation in one market linked to the whole economy: 2021 P3 Q2 idea, needing both levels'), 'Nov 2021 P3 MCQ 02 (9-mark shape)', 'Buses against the railway',
            """Until 2013 a law from the 1930s protected the German railway from competition by coaches between cities. When it was abolished, dozens of firms started new routes, many with fares of less than half the price of a train ticket. The number of passengers rose from 8.2 million in 2013 to 23.2 million two years later. The railway answered with more cheap tickets. Students and pensioners could visit relatives more often, and small towns that had lost their railway station were linked to the big cities again. After a few years most of the new firms had been bought by one company, Flixbus.""",
@@ -274,7 +274,7 @@ def register(B):
                   'Evaluation: good where competition was possible (telecoms, airlines), much less clear in natural monopolies. Competition and regulation matter more than ownership',
                   'Examples: British Telecom (1984), where calls became much cheaper once rivals could enter; Thames Water, with debts of well over £15 billion and record fines for pollution; British Airways; the railways, where most operators are returning to public ownership',
                   'An overall assessment of whether privatisation has been good for the UK economy'],
-            'Background facts are general knowledge. South Western Railway was the first train operator to return under the Passenger Railway Services (Public Ownership) Act 2024, in May 2025.')
+            'Checked 24 Dec 2026: South Western Railway services passed into public ownership on 25 May 2025 (gov.uk). The other background facts are from general knowledge.')
     T.essay(NR, (1910, '15 on the NRU, weakly answered in 2024 P2 Q11; 25 on incentives against skills, the free-market or interventionist distinction that students miss'), 'AQA 2024 P2 Q11 (shape)', ('11', '12'),
             'At the end of 2026 unemployment in the UK was 4.7%, and about one in five people aged 16 to 64 was neither in work nor looking for it. Employers in construction, care and engineering still said that they could not find workers. Some politicians believe that benefits are too generous and that work does not pay. Others say that people need health care, skills and a bus that runs on time.',
             'Explain how supply-side policies can reduce unemployment.',
@@ -381,7 +381,7 @@ def register(B):
                'Examples: the UK\'s tax cuts of September 2022, withdrawn within weeks; Kansas after 2012; Ireland, with low tax on profits and strong growth; the opening of Germany\'s coach market in 2013',
                'Evaluation: simpler planning and more competition are cheap and well aimed; large unfunded tax cuts are risky. A mixture with training and infrastructure is more likely to work',
                'An overall assessment of whether tax cuts and deregulation are the best way to improve the UK\'s performance'],
-              'Real, checked 24 Dec 2026. Output per hour: the Conference Board, October 2026. Investment: World Bank data for 2022. Planning reform: Office for Budget Responsibility, March 2025. Productivity growth: Resolution Foundation. The Lower Thames Crossing, the rates of corporation tax and the events of September 2022 are from general knowledge.',
+              'Real, checked 24 Dec 2026. Output per hour: the Conference Board, October 2026. Investment: World Bank data for 2022. Planning reform: Office for Budget Responsibility, March 2025. Productivity growth: Resolution Foundation. The Lower Thames Crossing: Kent Online. The rates of corporation tax and the events of September 2022 are from general knowledge.',
               facts='the Conference Board and the World Bank')
 
     f1 = chart('World production of batteries by country, 2015 and 2025 (% of total)', ['China', 'Korea', 'EU', 'USA', 'Other'], [('2015', [F(x) for x in (48, 19, 3, 13, 17)]), ('2025', [F(x) for x in (72, 6, 9, 8, 5)])], '% of total', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (1, 0), (0, 2), (1, 2)], half=True)

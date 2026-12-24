@@ -34,16 +34,16 @@ def register(B):
             'Voluntary unemployment falls; actual output rises if there are jobs',
             'The extra income is spent, so AD rises as well',
             'Good answers explain the change in the incentive with the figures and then use the diagram'],
-           real='Figures from general knowledge, rounded. Universal Credit taper cut from 63% to 55% and work allowances raised by £500 a year in the budget of October 2021.',
+           real='Checked 24 Dec 2026: the taper cut from 63% to 55%, the £500, almost two million families and about £1,000 a year are from gov.uk (October 2021). The 30 hours of funded child care from September 2025 are from gov.uk as well.',
            facts='HM Treasury, 2021, and the Department for Education', own=True)
 
     # ------------------------------- 9 marks, A*
     T.nine(EF, (1930, 'two shifts in order of time: 2023 P2 Q11 SRAS confused with productive capacity, and 2022 P2 Q12 weak on the limits of infrastructure'), 'AQA 2022 P2 Q11 (9-mark shape)', 'Germany repairs its railways',
-           """After years of delay Germany is repairing itself. In 2025 its parliament agreed to borrow €500 billion over twelve years for railways, bridges, power lines and schools. Long stretches of main line are being closed for months and rebuilt. Builders and engineers were already scarce, so firms compete for them and for concrete and steel. Some economists therefore warn that the programme will first push up prices and only later hold them down. When the work is done, trains should run on time, lorries will no longer make detours around weak bridges, and goods will reach the ports more cheaply.""",
+           """After years of delay Germany is repairing itself. In 2025 its parliament agreed to borrow €500 billion over twelve years for railways, bridges and other public works. Long stretches of main line are being closed for months and rebuilt. Engineers and project managers were already scarce, so firms compete for them and for concrete and steel. Some economists therefore warn that the programme will first push up prices and only later hold them down. When the work is done, trains should run on time, lorries will no longer make detours around weak bridges, and goods will reach the ports more cheaply.""",
            'the programme will first push up prices and only later hold them down', 'With the help of a diagram, explain why a supply-side policy may first raise the price level and later lower it.',
            'AD shifts right first with LRAS unchanged, so the price level rises from P1 to P2; later LRAS (and SRAS) shift right, so the price level falls to P3 and output rises',
            ['During building: government investment is part of AD, which shifts right ([[€500 billion over twelve years]])',
-            'The lines are not ready yet, so capacity is unchanged; if builders are fully employed, the programme takes workers and materials from others: the price level rises ([[Builders and engineers were already scarce]])',
+            'The lines are not ready yet, so capacity is unchanged; if builders are fully employed, the programme takes workers and materials from others: the price level rises ([[Engineers and project managers were already scarce]])',
             'After opening: transport costs fall ([[goods will reach the ports more cheaply]]): SRAS shifts right',
             'Firms reach larger markets and workers more jobs: productivity rises and LRAS shifts right',
             'With building finished, AD may fall back',
@@ -51,7 +51,7 @@ def register(B):
             'The size of the first effect depends on spare capacity: in a recession it would be small',
             'Risk: if the money goes to projects of little use, only the first effect remains',
             'Good answers put the two shifts in order of time and use one diagram with three price levels'],
-           real='Figures from general knowledge, rounded. The special fund of €500 billion for infrastructure and climate was approved in March 2025.',
+           real='Checked 24 Dec 2026: the €500 billion over 12 years, the weak bridges and the shortage of engineers and project managers are from Associated Press and The Local (April and May 2025). The closed railway lines and the warning about prices are from general knowledge.',
            facts='the German government, 2025', own=True)
     T.nine(UN, (1950, 'income against substitution effect: 2023 P1 Q7 expected only more labour supply from stronger incentives; here the effects work against each other'), 'AQA 2024 P2 Q14 (9-mark shape)', 'A tax cut and two kinds of worker',
            """Between January and April 2024 the UK government cut the main rate of employees' national insurance from 12% to 8%. It said that this would reward work. Some people did react as it had hoped. For a waiter who had thought that an extra evening was not worth the trouble, the gain in pay could be enough to change this. But a well-paid dentist could now earn the same as before in fewer hours, and might prefer a free Friday afternoon. Forecasters expected the total number of hours worked in the country to rise by less than 1%. Most people cannot choose their hours at all.""",
@@ -66,7 +66,7 @@ def register(B):
             'Many have fixed hours ([[cannot choose their hours at all]]); the cut may still draw in people without work, who feel no income effect',
             'So the effect depends on who gets the cut: more likely to work if it is aimed at low earners',
             'Good answers name both effects, say who is on which side and draw the conclusion for the total'],
-           real='Figures from general knowledge, rounded. National insurance fell from 12% to 10% in January and to 8% in April 2024. The waiter and the dentist are examples; the dentist gains only on earnings up to £50,270.',
+           real='Checked 24 Dec 2026: the Office for Budget Responsibility (March 2024) expected the cut in April to raise the supply of labour by about 0.2%. National insurance fell from 12% to 10% in January and to 8% in April 2024. The waiter and the dentist are examples; the dentist gains only on earnings up to £50,270.',
            facts='HM Treasury and the Office for Budget Responsibility, 2024', own=True)
 
     # ------------------------------- 15 marks, B
