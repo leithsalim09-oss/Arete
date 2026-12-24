@@ -203,45 +203,47 @@ def register(B):
           % (fmt(mm_, 2), fmt(ww_, 2), fmt(mm_ - ww_, 2), fmt(mm_, 2), fmt((mm_ - ww_) / mm_ * 100, 1)))
 
     # =============================== EXTRACT A PAIRS ===============================
-    yrs = [2019, 2020, 2021, 2022, 2023, 2024, 2025]
-    hg, off = [F(x) for x in (31500, 31900, 34600, 38900, 40800, 41600, 42300)], [F(x) for x in (27800, 28100, 29000, 30700, 32400, 34000, 35300)]
-    f = chart('Average yearly pay of HGV (lorry) drivers and of office administrators, 2019 to 2025 (£000)', yrs, [('HGV drivers', [x / 1000 for x in hg]), ('Office administrators', [x / 1000 for x in off])], '£ thousand', ymin=20, fmt_=lambda v: '%.1f' % v, show=[(0, 3)])
+    f = chart('Median hourly pay of HGV (lorry) drivers in the UK (£)', [2021, 2022, 2024, 2025], [('HGV drivers', [F(x, 100) for x in (1255, 1420, 1578, 1625)])], '£ an hour', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v, show=[(0, 1), (0, 2)], source='Source: ONS; Department for Transport')
     T.pair(WG, (1660, '01 a one-step % change (about 55% full marks); 02 links vacancies to pay'), 'AQA 2024 P1 Q05–Q06 (shape)', 'Lorry drivers\' pay',
-           [table('Table 1: HGV driver vacancies in the UK, 2019 to 2025 (thousands)', ['Year'] + yrs, [['Vacancies', 18, 21, 49, 44, 27, 19, 17]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the average pay of HGV drivers between 2019 and 2022. Give your answer to one decimal place.',
-           calc2(chg(hg[0], hg[3]), '(38.9 − 31.5) ÷ 31.5 × 100 = %s%%' % fmt(pct(hg[0], hg[3]), 3), 'the right method with a slip in rounding, or the wrong base (%s); the rise in pounds (£7 400) on its own scores 0' % ('%s%%' % fmt(pct(hg[3], hg[0]) * -1, 1))),
+           [table('Table 1: Survey of UK firms that employ HGV drivers (% of firms)', ['Firms', 'Oct–Dec 2021', 'Jul–Sep 2023'], [['With vacancies', 43, 23], ['Raised pay', 46, 17]], source='Source: Department for Transport. Raised pay: in the last three months')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the median hourly pay of HGV drivers between 2021 and 2022. Give your answer to one decimal place.',
+           calc2(chg(1255, 1420), '(14.20 − 12.55) ÷ 12.55 × 100 = %s%%' % fmt(pct(1255, 1420), 3), 'the right method with a slip in rounding, or the wrong base (%s%%); the rise in pounds (£1.65) on its own scores 0' % fmt(pct(1420, 1255) * -1, 1)),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that a shortage of HGV drivers caused their pay to rise.',
            ['A shortage is excess demand for labour at the current wage: firms cannot fill their vacancies and bid the wage up',
-            'Table 1: vacancies rose from 21 000 in 2020 to 49 000 in 2021, more than double',
-            'Figure 1: drivers\' pay rose from £31 900 in 2020 to £38 900 in 2022 (%s), much faster than office pay (%s)' % (chg(hg[1], hg[3]), chg(off[1], off[3])),
-            'The gap between the two jobs widened from about £3 800 to £8 200, so the rise was not just general inflation',
-            'As pay rose vacancies fell back to 17 000 by 2025, as we expect when a higher wage attracts more drivers and removes the shortage, and pay growth then slowed',
-            'Good answers compare the two groups and explain how the wage adjusts'])
-    f = chart('Output per hour worked and real hourly pay in a manufacturing industry, 2015 to 2025 (index, 2015 = 100)', [2015, 2017, 2019, 2021, 2023, 2025], [('Output per hour', [100, 107, 115, 124, 131, 142]), ('Real hourly pay', [100, 105, 111, 118, 120, 127])], 'Index (2015 = 100)', ymin=90)
-    T.pair(LD, (1700, '01 turns a money wage into MRP per £ (2019 P1 Q5 type); 02 productivity and pay with a gap to notice'), 'AQA 2019 P1 Q05–Q06 (shape)', 'Productivity and pay',
-           [table('Table 1: One plant in the industry, 2025', ['Department', 'Workers', 'Daily pay (£)', 'Daily output (£)'], [['Assembly', 40, 124, '9 920'], ['Painting', 15, 131, '2 751'], ['Testing', 12, 152, '3 648']])], f,
-           'Using the data in Extract A (Table 1), calculate the value of daily output for each £1 of daily pay in the testing department. Give your answer to the nearest penny.',
-           calc2('£2.00', 'pay = 12 × £152 = £1 824; £3 648 ÷ £1 824 = £2.00', 'the right method with one slip, or no pound sign; dividing by the pay of one worker (£24.00) scores 0'),
-           'Explain how the data in Extract A (Figure 1) show that rising productivity is likely to have increased the demand for labour in the industry.',
+            'Table 1: at the end of 2021, 43% of firms had vacancies for drivers, and 46% had raised pay in the last three months',
+            'Figure 1: median pay rose from £12.55 to £14.20 an hour between 2021 and 2022 (%s)' % chg(1255, 1420),
+            'By 2023 only 23% of firms had vacancies and only 17% had raised pay: as the shortage eased, fewer firms needed to pay more',
+            'Pay then grew more slowly: from £14.20 to £15.78 over the two years to 2024, and by %s in 2025' % chg(1578, 1625),
+            'Good answers explain how the wage adjusts, and may note that prices were also rising fast in 2022, so part of the rise was general inflation'],
+           'Real data, checked 24 Dec 2026: Department for Transport, HGV driver vacancies reports for 2023, 2024 and 2025 (median pay from ONS, Annual Survey of Hours and Earnings; 2025 provisional).')
+    f = chart('Output per hour worked and real average pay in the UK, 2000 to 2019 (index, 2000 = 100)', [2000, 2005, 2010, 2015, 2019], [('Output per hour', [100, 109, 116, 119, 127]), ('Real average pay', [100, 113, 116, 113, 117])], 'Index (2000 = 100)', ymin=90, source='Source: ONS; World Bank (consumer prices)')
+    T.pair(LD, (1700, '01 output for each £1 of pay in two years, then the change in pence (2019 P1 Q5 type); 02 productivity and pay with a gap to notice'), 'AQA 2019 P1 Q05–Q06 (shape)', 'Productivity and pay',
+           [table('Table 1: Output and pay in the UK (£ billion)', ['Year', 'Value of output (GDP)', 'Total cost of employees'], [['2019', '2 263', '1 094'], ['2025', '3 048', '1 520']], source='Source: ONS')], f,
+           'Using the data in Extract A (Table 1), calculate the change between 2019 and 2025 in the value of output for each £1 spent on employees. Give your answer to the nearest penny.',
+           calc2('−6p (a fall of 6p)', '2019: 2 263 ÷ 1 094 = £2.069; 2025: 3 048 ÷ 1 520 = £2.005; change = −£0.063', 'both values right with no change worked out, or no minus sign and no word such as "fall"; OR the right method with one slip'),
+           'Explain how the data in Extract A (Figure 1) show that rising productivity is likely to have increased the demand for labour in the UK.',
            ['Demand for labour depends on marginal revenue product: marginal product × the value of output. Higher productivity raises MRP, so firms will pay more for each worker',
-            'Output per hour rose from 100 to 142 between 2015 and 2025, a rise of 42%',
-            'Real hourly pay rose over the same period from 100 to 127, a rise of 27%: a higher real wage is what we expect if demand for labour has shifted right',
-            'Both rose in every period shown, and the slowest growth in pay (2021 to 2023) came when productivity growth was also slower',
-            'Pay rose by less than productivity, so part of the gain went to profits or lower prices: bargaining power also matters',
-            'Good answers note that the figure does not show employment, so a fall in the supply of labour could also explain higher pay'])
-    f = chart('Median hourly pay by group in a UK city, 2025 (£)', ['Degree', 'A-levels', 'GCSEs', 'No quals'], [('Men', [F(x, 100) for x in (2460, 1810, 1530, 1340)]), ('Women', [F(x, 100) for x in (2140, 1610, 1390, 1290)])], '£ per hour', kind='bar', fmt_=lambda v: '%.2f' % v)
-    gapd = safe(F(320, 2460) * 100, 1)
+            'Output per hour rose from 100 to 127 between 2000 and 2019, a rise of 27%',
+            'Real pay rose over the same period from 100 to 117: a higher real wage is what we expect if demand for labour has shifted right',
+            'From 2000 to 2005 both rose quickly. From 2010 to 2015, when productivity grew by only about 3%, real pay fell',
+            'Pay rose by less than productivity, so part of the gain went to profits, pensions or other costs: bargaining power also matters',
+            'Good answers note that the figure does not show employment, so a change in the supply of labour could also explain the change in pay'],
+           'Real data, checked 24 Dec 2026: ONS series LZVB (output per hour), KAB9 (average weekly earnings), YBHA (GDP) and DTWM (compensation of employees); pay is put in real terms with the World Bank\'s consumer price index for the UK.')
+    DFE = 'Source: Department for Education, Graduate labour market statistics 2024'
+    f = chart('Median yearly pay by qualification and sex, England, 2024 (£000)', ['Postgraduate', 'Graduate', 'Non-graduate'], [('Men', [F(505, 10), F(485, 10), F(335, 10)]), ('Women', [F(45), F(38), F(275, 10)])], '£ thousand', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1), (1, 1)], source=DFE)
+    gapd = F(105, 485) * 100
     T.pair(DI, (1690, '01 pay gap on the right base (2022 P1 Q5: almost 40% zero); 02 needs "same qualification" explained'), 'Nov 2021 P1 Q05–Q06 (shape)', 'Pay and qualifications',
-           [table('Table 1: Share of workers in the city employed part time, 2025 (%)', ['Group', 'Degree', 'A-levels', 'GCSEs'], [['Men', 7, 9, 12], ['Women', 24, 35, 41]])], f,
-           'Using the data in Extract A (Figure 1), calculate the gap between the median hourly pay of men and women with a degree, as a percentage of men\'s pay. Give your answer to one decimal place.',
-           calc2(fmt(gapd, 1) + '%', '(24.60 − 21.40) ÷ 24.60 × 100 = %s%%' % fmt(gapd, 3), 'the right method with a slip in rounding, or no % sign; OR women\'s pay as the base ({}%)'.format(fmt(F(320, 2140) * 100, 1))),
+           [table('Table 1: Graduates of working age in England, 2024 (%)', ['Graduates', 'In work', 'In a high-skilled job'], [['Men', '89.5', '71.6'], ['Women', '85.9', '64.6']], source=DFE)], f,
+           'Using the data in Extract A (Figure 1), calculate the gap between the median pay of men and women who are graduates, as a percentage of men\'s pay. Give your answer to one decimal place.',
+           calc2(fmt(gapd, 1) + '%', '(48.5 − 38.0) ÷ 48.5 × 100 = %s%%' % fmt(gapd, 3), 'the right method with a slip in rounding, or no % sign; OR women\'s pay as the base ({}%)'.format(fmt(F(105, 380) * 100, 1))),
            'Explain how the data in Extract A (Figure 1) show that there may be wage discrimination against women.',
            ['Wage discrimination: workers who are equally productive are paid different wages',
             'Qualifications are a rough guide to productivity, so comparing people with the same qualification removes one reason for a pay difference',
-            'At every level men earn more: £24.60 against £21.40 with a degree, and about £18.10 against £16.10 with A-levels',
-            'The gap is largest for graduates (£3.20 an hour, %s%%) and smallest for those without qualifications (£0.50)' % fmt(gapd, 1),
+            'At every level men earn more: £48 500 against £38 000 for graduates, and £33 500 against £27 500 for non-graduates',
+            'The gap is largest for graduates (£10 500 a year, %s%% of men\'s pay) and smallest for postgraduates (£5 500)' % fmt(gapd, 1),
             'So something other than qualifications affects pay, and discrimination is one possible reason',
-            'Good answers explain why it is only "may": the figure does not compare the same job, experience or hours, and Table 1 shows that more women work part time'])
+            'Good answers explain why it is only "may": the figure does not compare the same job, subject, experience or hours, and Table 1 shows that fewer women graduates are in high-skilled jobs'],
+           'Real data, checked 24 Dec 2026: Department for Education, Graduate labour market statistics 2024. The pay of graduate women and non-graduate men is worked out from the gaps the department gives.')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(IM, (1870, 'monopsony diagram required: weak in three sittings (Nov 2020 Q7, 2022 Q3, 2023 Q12)'), 'AQA 2022 P1 Q03 (shape)', 'The biggest employer in town',
