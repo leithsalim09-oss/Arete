@@ -19,8 +19,8 @@ def register(B):
             'The same can be shown as a shift of LRAS to the right',
             'Output rises only if the new resources are used; output per head rises only if output grows faster than the population',
             'Good answers separate a shift of the boundary from a movement towards it'],
-           real='Figures from general knowledge, rounded. ', own=True,
-           facts='the Australian Bureau of Statistics')
+           real='Checked 24 Dec 2026: the population was 19.0 million in 2000 and 27.2 million in 2024 (World Bank data). Mining and unemployment are from general knowledge.', own=True,
+           facts='the World Bank and press reports')
     T.nine(GA, (1680, 'a negative output gap read from a trend line: one diagram, with the figures given in words'), 'AQA 2022 P2 Q11 (easier, 9-mark)', 'Greece with resources to spare',
            """By 2013 real GDP in Greece had fallen by about a quarter in five years. More than one worker in four was unemployed, and many shops, building firms and factories used only part of their space and machines. Suppose that the country could have produced goods and services worth €210 billion with its workers and capital in normal use. It actually produced about €180 billion. Pay was falling, and consumer prices were slightly lower than a year before.""",
            'the country could have produced goods and services worth €210 billion', 'With the help of a diagram, explain what is meant by a negative output gap and how it is likely to affect unemployment and inflation.',
@@ -33,7 +33,7 @@ def register(B):
             'Little pressure on prices: firms do not raise them and workers cannot ask for more ([[consumer prices were slightly lower]])',
             'Output can grow quickly without inflation if demand returns',
             'Good answers calculate the gap and explain both effects'],
-           real='Figures from general knowledge, rounded. Output of about €180 billion is the actual figure for 2013; the €210 billion is illustrative, though official estimates of the gap were of a similar size.', own=True,
+           real='Checked 24 Dec 2026: consumer prices fell by 0.9% in 2013 (World Bank data). The fall in GDP and unemployment are from general knowledge. Output of about €180 billion is the actual figure for 2013; the €210 billion is illustrative, though official estimates of the gap were of a similar size.', own=True,
            facts='Eurostat (the potential output is an example)')
 
     # ------------------------------- 9 marks, A*
@@ -50,10 +50,10 @@ def register(B):
             'Dearer energy after the invasion of Ukraine also raised prices, so not all of the inflation came from demand',
             'If capacity is the problem, supply-side measures are needed and not more demand',
             'Good answers show two LRAS lines and explain why the estimate was wrong'],
-           real='Figures from general knowledge, rounded. Economists still disagree about how much of the inflation was caused by demand.', own=True,
+           real='Checked 24 Dec 2026: the warning by Larry Summers is described by the Economic Policy Institute. The size of the gap and of the package, retirements and inflation of 9% in June 2022 are from general knowledge, rounded. Economists still disagree about how much of the inflation was caused by demand.', own=True,
            facts='the US Congressional Budget Office and Bureau of Labor Statistics')
     T.nine(CO, (1920, 'a boundary that moves inwards as resources run out: Nov 2020 P1 Q11 surprisingly few used the PPF to show several features'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Nauru and its phosphate',
-           """In the 1970s Nauru, a Pacific island with fewer than 10,000 people, had one of the highest incomes per head in the world. Almost all of it came from phosphate, which was dug up and sold as fertiliser. There was no income tax, and the money paid for cars, an airline and buildings abroad, many of which were later sold at a loss. By the end of the 1990s the best deposits had gone, and so had most of the savings. About four fifths of the island had been mined and could hardly be used for anything else. Today Nauru depends on fishing licences and on payments from Australia.""",
+           """In the 1970s Nauru, a Pacific island with fewer than 10,000 people, had an income per head second only to that of Saudi Arabia. Almost all of it came from phosphate, which was dug up and sold as fertiliser. There was no income tax, and the money paid for cars, an airline and buildings abroad, many of which were later sold at a loss. By the end of the 1990s the best deposits had gone, and so had most of the savings. About four fifths of the island had been mined and could hardly be used for anything else. Today Nauru depends on fishing licences and on payments from Australia.""",
            'the best deposits had gone, and so had most of the savings', 'With the help of a diagram, explain why a high rate of economic growth may not be sustainable.',
            'production possibility boundary that shifts outwards at first (or a point high on PPB1) and later inwards to PPB2 as natural capital is used up; or a time path of real GDP that rises and falls',
            ['Sustainable growth: does not reduce what later generations can produce and consume',
@@ -65,12 +65,12 @@ def register(B):
             'Alternative: save the income in a well-run fund or invest in education, as Norway did with its oil',
             'Growth from new technology and skills does not run out in the same way',
             'Good answers explain the difference between income and running down wealth and use the diagram over time'],
-           real='Figures from general knowledge, rounded. ', own=True,
-           facts='press reports and the Asian Development Bank')
+           real='Checked 24 Dec 2026: income per head in 1975, the lost savings and the income of today are from the MIT Press Reader (A Dark History of the World\'s Smallest Island Nation). The share of the island that was mined is from general knowledge.', own=True,
+           facts='the MIT Press and press reports')
 
     # ------------------------------- 15 marks, B
     T.one(CY, (1650, 'describes four phases with their signs: a diagram that all have drawn'), 'AQA 2023 P2 Q13 (shape)', 15,
-          'Real GDP in the UK has grown by about 2% a year on average since 1950, but it has rarely grown by exactly that much. It rose by more than 5% in 1988 and fell in 1991, in 2008 and 2009 and, by about 10%, in 2020. Some of these recessions were short. Others left millions of people out of work for years.',
+          'Real GDP in the UK has grown by about 2% a year on average since 1950, but it has rarely grown by exactly that much. It rose by more than 5% in 1988 and fell in 1991, in 2009 and, by about 10%, in 2020. Some of these recessions were short. Others left millions of people out of work for years.',
           'Explain the main features of the economic cycle.',
           ['Economic cycle: ups and downs of real GDP around its long-run trend (diagram with actual and trend)',
            'Boom: output above trend, low unemployment, rising inflation, high confidence, more imports',
@@ -81,7 +81,7 @@ def register(B):
            'Causes in short: changes in AD, investment, credit, shocks from abroad',
            'Cycles differ in length and depth',
            'Good answers describe the phases with several indicators and use the diagram'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: real GDP grew by 2.4% a year on average from 1950 to 2024, by 5.4% in 1988, and fell by 1.4% in 1991, 4.5% in 2009 and 10.0% in 2020 (ONS).')
     T.one(CO, (1690, 'benefits for three groups with short chains; a list with the usual diagram'), 'AQA 2023 P2 Q13 (easier)', 15,
           'Real income per head in the UK is about three times as high as it was in 1960. An economy that grows by 2% a year doubles in size in about 35 years, while one that grows by 1% needs about 70. Some people doubt that being richer has made the country happier. However, most governments still treat growth as one of their main aims.',
           'Explain the main benefits of economic growth for households, firms and the government.',
@@ -94,7 +94,7 @@ def register(B):
            'Small differences in the rate add up over decades',
            'The gains may not be shared equally',
            'Good answers cover all three groups and explain at least one link in full'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: real GDP was 4.1 times as high in 2024 as in 1960 and the population 1.32 times (ONS and World Bank data), so output per head was about three times as high.')
 
     # ------------------------------- 15 marks, A*
     T.one(CA, (1930, 'why investment alone runs out: 2023 P2 Q13 weak answers did not separate short and long run; here a level must be separated from a rate of growth as well'), 'AQA 2023 P2 Q13 (harder)', 15,
@@ -128,7 +128,7 @@ def register(B):
 
     # ------------------------------- 25 marks, B
     T.one(CO, (1670, 'growth against the environment: a debate known to all, with points on both sides in the stimulus'), 'AQA Nov 2020 P2 Q12 (shape)', 25,
-          'Real income per head in China is more than ten times as high as it was in 1990, and hundreds of millions of people have escaped extreme poverty. The country has also become the largest producer of carbon dioxide in the world, and in 2013 the smog in Beijing was so thick that schools were closed. Some argue that growth on this scale does more harm than good. Others say that only a richer country can afford to clean up, and point out that the air in Beijing has improved a great deal since.',
+          'Real income per head in China is many times as high as it was in 1990, and hundreds of millions of people have escaped extreme poverty. The country has also become the largest producer of carbon dioxide in the world, and in 2013 the smog in Beijing was so thick that schools were closed. Some argue that growth on this scale does more harm than good. Others say that only a richer country can afford to clean up, and point out that the air in Beijing has improved a great deal since.',
           'Evaluate the view that economic growth does more harm than good.',
           ['Good: higher incomes, less poverty, longer lives (diagram: LRAS or PPF shifts outwards)',
            'More jobs; more tax revenue for schools and hospitals',
@@ -144,7 +144,7 @@ def register(B):
            'Government failure: rules on pollution may exist on paper but not be enforced where officials are judged by growth',
            'Examples: China since 1990; the UK, where emissions have halved since 1990 while real GDP rose by about 80%; the Amazon rainforest in Brazil; Botswana, which spent its diamond income on schools and roads',
            'An overall assessment of whether growth does more harm than good'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: emissions of carbon dioxide by China and the UK, Our World in Data (UK: 602 million tonnes in 1990, 318 million in 2024). The other facts are from general knowledge.')
     T.one(CY, (1690, 'what to do in a recession: two known policies compared on one diagram'), 'AQA 2023 P2 Q13 (25-mark shape)', 25,
           'When the pandemic closed much of the economy in 2020, the UK government borrowed more than £300 billion in a year, partly to pay the wages of workers who had been sent home. Real GDP was back at its earlier level by about the end of 2021. In 1981, in the middle of another recession, the government had raised taxes instead, and 364 economists signed a letter to complain. Some economists believe that governments should always step in. Others say that this only stores up debt and inflation.',
           'Evaluate the view that a government should always act to end a recession.',

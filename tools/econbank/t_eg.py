@@ -199,8 +199,8 @@ def register(B):
            real='Figures from general knowledge, rounded. The study is Hjort and Poulsen, "The Arrival of Fast Internet and Employment in Africa", American Economic Review, 2019.',
            facts='Hjort and Poulsen, 2019')
     T.nine(SI, (1780, 'asset prices to AD: spec 4.2.3.1 instability, not tested in this form'), 'AQA 2024 P2 Q09 (9-mark shape)', 'Spain after the building boom',
-           """In 2006 Spain started work on more than 700,000 homes, more than Germany, France and the UK together. Many were bought by people who hoped to sell them at a profit, often with loans for almost the whole price. Then prices began to fall. They lost about a third of their value between 2008 and 2014. Building almost stopped, and more than a million construction workers lost their jobs. Many banks had to be rescued and cut their lending. Real GDP fell by nearly 4% in 2009.""",
-           'They lost about a third of their value', 'With the help of a diagram, explain how the bursting of an asset price bubble may cause a recession.',
+           """In the years before the crash Spain built almost a million homes a year, more than Germany, France and England together. Many were bought by people who hoped to sell them at a profit, often with loans for almost the whole price. Then prices began to fall. They lost more than a third of their value between 2007 and 2013. Building almost stopped, and more than a million construction workers lost their jobs. Many banks had to be rescued and cut their lending. Real GDP fell by nearly 4% in 2009.""",
+           'They lost more than a third of their value', 'With the help of a diagram, explain how the bursting of an asset price bubble may cause a recession.',
            'AD shifts left from AD1 to AD2: real output falls from Y1 to Y2 and the price level falls from P1 to P2',
            ['A bubble: the price of an asset is pushed far above its real worth by speculation ([[people who hoped to sell them at a profit]])',
             'When prices fall, owners feel poorer and spend less: negative wealth effect on consumption',
@@ -210,10 +210,10 @@ def register(B):
             'AD shifts left (diagram); output and employment fall, and the multiplier makes the fall larger ([[more than a million construction workers]])',
             'Confidence and herding: everyone tries to sell at the same time',
             'Good answers follow the chain from asset prices to components of AD'],
-           real='Figures from general knowledge, rounded. ',
-           facts='the Spanish statistics office')
+           real='Checked 24 Dec 2026: the number of homes and the fall in prices of 37% are from Wikipedia (Spanish property bubble). The jobs lost in construction and the fall in real GDP are from general knowledge, rounded.',
+           facts='press reports and Spanish official statistics')
     T.nine(OG, (1760, 'positive output gap: 2022 P2 Q11 was one of the worst-answered 15s'), 'AQA 2022 P2 Q11 (9-mark shape)', 'The Lawson boom',
-           """In 1988 the UK Chancellor, Nigel Lawson, cut income tax when the economy was already growing by more than 5% a year. House prices rose by about a quarter in twelve months, and people borrowed and spent more. Unemployment fell quickly. More than a quarter of manufacturers told a survey that a lack of skilled workers was limiting their output, and firms offered higher pay to attract staff from each other. Inflation, below 5% at the start of 1988, was close to 10% by the second half of 1990.""",
+           """In 1988 the UK Chancellor, Nigel Lawson, cut income tax when the economy was already growing by more than 5% a year. House prices rose by about a third in twelve months, and people borrowed and spent more. Unemployment fell quickly. More than a quarter of manufacturers told a survey that a lack of skilled workers was limiting their output, and firms offered higher pay to attract staff from each other. Inflation, below 5% at the start of 1988, was close to 10% by the second half of 1990.""",
            'a lack of skilled workers was limiting their output', 'With the help of a diagram, explain why a positive output gap may cause inflation.',
            'AD shifts right along SRAS to Y2, beyond LRAS at Y1: the price level rises from P1 to P2 (or a cycle diagram with actual above trend output)',
            ['A positive output gap: actual output is above the normal capacity of the economy',
@@ -224,7 +224,7 @@ def register(B):
             'Diagram: equilibrium to the right of LRAS at a higher price level',
             'Rising wages shift SRAS left until output returns to normal, at a still higher price level: a recession followed in 1990–91',
             'Good answers explain why output cannot stay above capacity'],
-           real='Figures from general knowledge, rounded. Retail price inflation peaked at 10.9% in autumn 1990.',
+           real='Checked 24 Dec 2026: real GDP grew by 5.5% in 1987 and 5.4% in 1988 (ONS); house prices rose by 33% in the year to the end of 1988 (UK House Price Index); the tax cuts, the fall in unemployment and inflation of nearly 10% in October 1990 are from Wikipedia (Lawson Boom). The survey of manufacturers is from general knowledge.',
            facts='the Office for National Statistics and the CBI')
 
     # =============================== ESSAYS ===============================
