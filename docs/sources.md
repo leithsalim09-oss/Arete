@@ -26,7 +26,7 @@ checked 23 December 2026. Original files are in project files `resources/maths/`
 | Eduqas CS Component 1 question papers: June 2017, 2018, 2019, Oct 2020, Oct 2021, June 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/2017.md` to `2024.md` (one file per year) |
 | Eduqas CS Component 2 question papers and mark schemes: June 2017, 2019, 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/c2-2017.md` to `c2-2024.md` |
 | Eduqas CS Component 2 June 2018 and Oct 2020 (question papers and mark schemes), Oct 2021 (question paper and mark scheme) | 22 Dec 2026 | `docs/papers/cs/c2-2018.md`, `c2-2020.md`, `c2-2021.md` |
-| Eduqas CS Component 1 mark schemes: June 2017, Oct 2021, June 2023, June 2024 | 22 Dec 2026 | "Real mark scheme" sections in `docs/papers/cs/2017.md`, `2021.md`, `2023.md`, `2024.md`; conventions in `docs/cs-replication.md` section 6 |
+| Eduqas CS Component 1 mark schemes: June 2017, Oct 2021, June 2023, June 2024 (22 Dec); June 2018, June 2019, Oct 2020, June 2022 (24 Dec) | 22 and 24 Dec 2026 | "Real mark scheme" sections in `docs/papers/cs/2017.md` to `2024.md`; conventions in `docs/cs-replication.md` section 6 |
 | Eduqas CS specification and specimen papers (SAMs) with schemes, both components | 22 Dec 2026 | `docs/papers/cs/sam-c1.md`, `sam-c2.md`; spec lists in both CS guides |
 | Eduqas CS examiner reports: June 2017, 2018, 2019, Autumn 2020, June 2022, 2023, 2024, 2026 | 22 Dec 2026 | `docs/cs-examiner-reports.md` (teaching guide; also lists the June 2026 questions) |
 | School CS 2A Week 7 and Week 11 homework (Eduqas style, no scheme) | 22 Dec 2026 | `docs/papers/cs/school-2a-homework.md` |
@@ -93,8 +93,7 @@ Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every reso
   reports not sent: June 2024 Paper 3 and any 2018, 2019 or Nov 2021 report. Papers known only from their reports:
   Nov 2020 Papers 1 to 3, June 2025 Paper 1 (not needed for teaching).
 - Computer Science: June 2026 question papers and schemes for both components (only the examiner report, which
-  lists the questions), per-paper grade boundaries, Component 1 mark schemes for June 2018,
-  June 2019, Oct 2020 and June 2022, examiner reports for Autumn 2021 and June 2025. Drive has a CS P Cubed Paper 1
+  lists the questions), per-paper grade boundaries, examiner reports for Autumn 2021 and June 2025. Drive has a CS P Cubed Paper 1
   and its mark scheme, never sent.
 
 ## Received but not knowledge
