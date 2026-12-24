@@ -18,7 +18,7 @@ def register(B):
             'Evidence: the price fell [[from £320 to £262 a tonne]] while the quantity rose',
             'Demand for a basic food is price inelastic, so the price falls by more, in percentage terms, than the quantity rises. This is why growers had [[less revenue, not more]]',
             'Good answers explain the excess supply and refer to the labels of the diagram'],
-           real='Checked 24 Dec 2026: area, output and prices for 2024 and 2025 are from Defra, Agriculture in the United Kingdom 2025, chapter 7.',
+           real='Checked 24 Dec 2026: area, output and prices for 2024 and 2025 are from Defra, Agriculture in the United Kingdom 2025, chapter 7. The statements about stores and shoppers are illustrative.',
            facts='Defra, Agriculture in the United Kingdom 2025', own=True)
     T.nine(DE, (1670, 'one shift of demand; Level 3 needs the adjustment and not only the new price, the step that plain answers to 2024 P1 Q3 left out'), 'AQA 2024 P1 Q03 (shape)', 'The rise of padel',
            """Padel, a racket sport played in pairs on a small court with glass walls, has become one of the fastest-growing sports in Britain. The Lawn Tennis Association counted 15,000 players in 2019, 400,000 at the end of 2024 and 1.5 million by October 2026. There are now more than 2,400 courts. Every new player needs a padel racket, which is shorter than a tennis racket and has no strings. Sports shops report that sales have risen sharply, and firms that used to make only tennis equipment have begun to produce padel rackets. Some analysts warn that the boom could fade, as it has with other sports.""",
@@ -37,7 +37,7 @@ def register(B):
 
     # ------------------------------- 9 marks, A*
     T.nine(EQ, (1910, 'both curves move and only one result is certain. Even with one shift, 2024 P1 Q3 answers that stopped at price and quantity stalled, and some shifted the wrong curve'), 'AQA 2024 P1 Q03 (shape)', 'Cheaper batteries, more electric cars',
-           """In 2025, 473,348 new battery electric cars were registered in the UK, almost one in four of all new cars and a record. Similar growth in China and Europe has pushed up the world's demand for lithium-ion batteries every year for more than a decade. Many expected that batteries would become dearer. Instead the average price of a battery pack fell by 8% in 2025 to a record low of $108 for each kilowatt-hour, according to the research firm BloombergNEF, even though some battery metals cost more. It pointed to large new factories, fierce competition between producers and a switch to a cheaper battery chemistry. Some analysts expect the price to rise if factories close or metals become scarce.""",
+           """In 2025, 473,348 new battery electric cars were registered in the UK, almost one in four of all new cars and a record. Similar growth in China and Europe has pushed up the world's demand for lithium-ion batteries every year for more than a decade. Many expected that batteries would become dearer. Instead the average price of a battery pack fell by 8% in 2025 to a record low of $108 for each kilowatt-hour, according to the research firm BloombergNEF, even though some battery metals cost more. It pointed to large new factories, fierce competition between producers and a switch to a cheaper battery chemistry. In 2026, however, the price rose again, by about 5%, as demand for batteries to store electricity boomed.""",
            'Many expected that batteries would become dearer', 'With the help of a diagram, explain why the price of a good such as batteries may fall although demand for it has risen.',
            'demand shifts right from D1 to D2 and supply shifts right by more, from S1 to S2: the new equilibrium has a lower price P2 and a much larger quantity Q2',
            ['Derived demand: batteries are wanted because electric cars are ([[almost one in four of all new cars]]). D1 to D2, which on its own would raise the price',
@@ -46,10 +46,10 @@ def register(B):
             'Taken together the quantity must rise, but the price may rise, fall or stay the same: it depends on which shift is larger and on the elasticities',
             'Here supply has shifted by more: excess supply at the old price, so firms cut the price to [[$108 for each kilowatt-hour]]',
             'The two are linked: high demand and profit were a signal to invest in new factories, so supply followed with a lag',
-            'So a falling price is not evidence that demand has fallen: the quantity sold shows that it has not',
+            'So a falling price is not evidence that demand has fallen: the quantity sold shows that it has not. In 2026 demand moved further than supply ([[the price rose again]])',
             'Good answers separate the effect of each shift, say which result is certain and which is not, and use the diagram for both'],
-           real='Checked 24 Dec 2026: 473,348 registrations and 23.4% of the market in 2025 (SMMT); $108 per kWh, 8% lower than in 2024 (BloombergNEF, 9 December 2025). A 2026 battery survey may have come out since.',
-           facts='SMMT and BloombergNEF, 2025', own=True)
+           real='Checked 24 Dec 2026: 473,348 registrations and 23.4% of the market in 2025 (SMMT); $108 per kWh, 8% lower than in 2024 (BloombergNEF, 9 December 2025). The 2026 survey (7 December 2026) found a rise of 5%, to $117, only the second on record.',
+           facts='SMMT and BloombergNEF, 2025 and 2026', own=True)
     T.nine(RE, (1930, 'joint supply across two markets. 2024 P1 Q3: links between goods were misnamed (derived for joint demand) and curves shifted the wrong way in one market; here a movement in one has to become a shift in the other'), 'AQA 2023 P3 MCQ 19 (9-mark shape)', 'Copper up, cobalt down',
            """The Democratic Republic of Congo produces almost three quarters of the world's cobalt, a metal used in batteries. Most of it comes out of the ground with copper, in the same ore. Demand for copper has grown strongly, because electric cars, power grids and data centres all need it, and mining companies in the country have dug more ore as a result. The extra cobalt had to go somewhere. Its price on the London market fell from an average of almost $29 a pound in 2022 to less than $12 in 2024. In February 2025 the government stopped all exports of cobalt for a time. Officials said that too much of the metal was being sold. Copper went on leaving the country.""",
            'The extra cobalt had to go somewhere', 'With the help of a diagram, explain how a rise in the demand for copper may lead to a fall in the price of cobalt.',
@@ -126,7 +126,7 @@ def register(B):
 
     # ------------------------------- 25 marks, B
     T.one(DE, (1680, 'accessible: a familiar market with evidence on both sides that every candidate can give. 2024 P1 Q14 and 2023 P1 Q4 of this kind had high means'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'The UK government announced in December 2026 that a law to stop tickets being resold for more than their original price, plus fees, would go to Parliament within weeks. Tickets for some recent concerts were resold for up to five times their original price. Ministers say that a cap will protect fans. However, some economists argue that a higher price only shows that demand is greater than supply.',
+          'In December 2026 the UK government sent Parliament a bill to stop tickets being resold for more than their original price plus fees. Tickets for some recent concerts were resold for up to five times their original price. Ministers say that a cap will protect fans. However, some economists argue that a higher price only shows that demand is greater than supply.',
           'Evaluate the view that people should be free to resell concert tickets at any price.',
           ['Fixed supply: the hall has so many seats, so supply is perfectly inelastic; at the original price there is excess demand (diagram)',
            'For: the resale price moves to where demand equals supply; tickets go to those who are willing to pay most',
@@ -141,7 +141,7 @@ def register(B):
            'Judgement: "at any price" is the weak point. Free resale is efficient in a narrow sense, but with bulk buying and unequal incomes there is a good case for limits, best combined with named tickets',
            'Examples: the Republic of Ireland banned resale above face value in 2021; tickets for the London 2012 and Paris 2024 Olympics could be resold only through official sites; football tickets in England may not be resold without permission',
            'An overall assessment of whether resale should be free at any price'],
-          'Checked 24 Dec 2026: gov.uk, 1 December 2026 (updated 3 December). The Ticket Touting Bill was not yet law. Check its progress before use.')
+          'Checked 24 Dec 2026: the Resale of Tickets Bill was introduced in the House of Lords on 15 December 2026 and was not yet law. Check its progress before use.')
     T.one(SU, (1690, 'accessible topic with two clear sides and a simple diagram; the weighing is no harder than 2025 P1 Q4, but the good is a familiar one'), 'AQA 2025 P1 Q04 (shape)', 25,
           'The number of dairy farms in Great Britain fell from 8,720 in October 2019 to 6,730 in October 2026, and the price that farmers receive for milk has changed sharply from year to year. Some farmers have asked for a guaranteed minimum price. Others argue that low prices are how a market shows that costs must fall or that too much is being produced.',
           'Evaluate the view that the price of milk should be left to market forces.',

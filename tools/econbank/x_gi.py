@@ -41,7 +41,7 @@ def register(B):
     T.nine(PC, (1950, 'a maximum price on a monopoly: 2025 P1 Q4 diagrams missed excess demand even in the plain case, and 2025 P1 Q7 many drew a monopoly diagram that did not help'), 'AQA 2025 P1 Q04 (monopoly, 9-mark)', 'Phone calls from the beach',
            """Before 2007 a phone call made on holiday in another European country could cost several times as much as one made at home. A traveller had to use the network of a foreign company, which could charge the visitor's own phone company almost what it liked. The European Union set maximum prices, lowered them in steps, and in June 2017 ended extra charges for travellers within the EU. Usage jumped. Travellers used more than five times as much data that summer as a year earlier. Phone companies had warned that the limits would harm investment, but the networks went on growing.""",
            'Travellers used more than five times as much data that summer as a year earlier', 'With the help of a diagram, explain why a maximum price may lead a monopoly to increase its output.',
-           'monopoly diagram: Qm where MR = MC at price Pm; price cap Pc below Pm, at or above AC; the capped firm faces a horizontal AR = MR at Pc up to the demand curve, so output rises to Qc',
+           'monopoly diagram: Qm where MR = MC at price Pm; price cap Pc below Pm, at or above AC; the capped firm faces a horizontal AR = MR at Pc up to the demand curve, so output rises to Q2',
            ["Without a limit a firm with monopoly power produces where MC = MR and charges Pm on the demand curve, above marginal cost ([[could charge the visitor's own phone company almost what it liked]])",
             'It restricts output because selling one more unit means lowering the price of the others: MR lies below AR',
             'With a maximum price between marginal cost and Pm, the price no longer falls as more is sold: up to the demand curve, marginal revenue equals the maximum price',
@@ -54,9 +54,9 @@ def register(B):
            real='Checked 24 Dec 2026: the use of data in summer 2017 was 435% higher than a year earlier, i.e. more than five times as much (European Commission, reported by the Irish Times, December 2018). EU limits on roaming prices began in 2007.',
            facts='the European Commission, 2018', own=True)
     T.nine(TA, (1920, 'government failure measured on the tax diagram: 2022 P1 Q12 many lacked a secure grasp of it, and Nov 2020 P1 Q9 few handled the areas'), 'AQA 2022 P1 Q12 (9-mark shape)', 'The price of dumping',
-           """The UK taxes waste that is buried in the ground, to encourage recycling. The standard rate of landfill tax was £8 a tonne in 1999. Since April 2026 it has been £130.75. The policy has worked in one way: far less household waste is buried than twenty years ago. But the higher the tax, the more there is to gain from breaking the law. Councils in England dealt with 1.26 million cases of waste dumped illegally on streets and farmland in the year to March 2025, 9% more than the year before. The average fine in court was £539. Clearing up the largest dumps alone cost £19.3 million.""",
+           """The UK taxes waste that is buried in the ground, to encourage recycling. The standard rate of landfill tax was £10 a tonne in 1999. Since April 2026 it has been £130.75. The policy has worked in one way: far less household waste is buried than twenty years ago. But the higher the tax, the more there is to gain from breaking the law. Councils in England dealt with 1.26 million cases of waste dumped illegally on streets and farmland in the year to March 2025, 9% more than the year before. The average fine in court was £539. Clearing up the largest dumps alone cost £19.3 million.""",
            'the higher the tax, the more there is to gain from breaking the law', 'With the help of a diagram, explain how a tax that is intended to correct a negative externality may lead to government failure.',
-           'MPC, MSC = MPC + 20 and MPC + tax of 75 against MSB; free market quantity Q1, optimum Q*, quantity with the tax Qt well below Q*; two welfare loss triangles compared',
+           'MSC above MPC, with MSB: the tax raises MPC to MSC, so legal burial falls from Q1 to the optimum Q2 and the welfare loss is removed; the external cost of waste that is dumped instead is a new loss beside it',
            ['Aim: burying waste has external costs (gas, land, water), so MSC is above MPC and a tax equal to the external cost moves the quantity from Q1 to the optimum Q2 (diagram)',
             'The tax has cut the quantity of waste that is legally buried ([[far less household waste is buried]])',
             'Unintended consequence: some waste is dumped, which causes larger external costs than legal burial ([[streets and farmland]])',
@@ -102,14 +102,14 @@ def register(B):
           'The European Union has limited the total emissions of its power stations and heavy industry since 2005 and lets firms buy and sell permits. By 2024 these emissions had fallen by about half, and in November 2026 a permit to emit one tonne of carbon dioxide cost about €87. The UK has had its own scheme since 2021. Supporters say that trading cuts pollution at the lowest cost, while critics say that permits were given away too freely.',
           'Explain why tradable pollution permits may reduce pollution at a lower cost than a rule that is the same for every firm.',
           ['Equal rule: each firm must make the same cut, whatever it costs',
-           'Costs of abatement differ between firms, as with the two factories, and rise with each further cut',
+           'Costs of abatement differ between firms, e.g. between a power station and a cement works, and rise with each further cut',
            'Permits: the authority fixes the total, gives out or sells permits, and lets firms trade',
            'A firm with low costs cuts more than it must and sells the permits; one with high costs buys them',
            'Trade goes on until the marginal cost of abatement is the same in all firms and equal to the price of a permit',
            'At that point no change of who cuts could reach the total more cheaply; diagram of the permit market with a vertical supply',
            'The authority need not know the costs of each firm: the price brings out this information',
            'A lasting incentive to find cleaner methods, since every tonne saved can be sold',
-           'Limits: the total must be right; firms must be watched; harm must not depend on where the waste goes in (here both use the same lake)',
+           'Limits: the total must be right; firms must be watched; harm must not depend on where the pollution comes from (true of carbon dioxide, not of waste in a river)',
            'Good answers show the saving with an example of two firms and explain where trading stops'],
           'Checked 24 Dec 2026: European Commission, April 2025 (50% below 2005 in the sectors covered); price from S&P Global, 6 November 2026.')
     T.one(GF, (1920, 'why regulation fails: 2022 P1 Q12 many lacked a secure grasp of government failure and its causes'), 'AQA 2022 P1 Q12 (15-mark shape)', 15,
@@ -125,7 +125,7 @@ def register(B):
            'Political pressure to hold prices down before elections, at the cost of investment later',
            'Unintended consequences: borrowing and dividends that weaken the firm',
            'Good answers explain the incentive behind each failure and use an example such as water or energy'],
-          'Checked 24 Dec 2026: Ofwat, May 2025, and Alliance News, 1 December 2026. The rescue plan had not been approved. Check its progress before use.')
+          'Checked 24 Dec 2026: Ofwat, May 2025, and press reports, December 2026. The rescue plan had not been approved: a court hearing was listed for January 2027. Check its progress before use.')
 
     # ------------------------------- 25 marks, B
     T.one(PC, (1690, 'one policy, one diagram and well-known arguments on both sides; simpler than 2025 P1 Q4 on maximum prices, since no data have to be used'), 'AQA 2025 P1 Q04 (shape)', 25,
@@ -201,4 +201,4 @@ def register(B):
            'Judgement: a tax is the best single tool at home if the revenue is returned and imports are treated alike, but it needs support for technology and agreement between countries',
            'Examples: Sweden has taxed carbon since 1991, at one of the highest rates in the world, and its emissions have fallen while its economy has grown; France dropped a planned rise in fuel tax in 2018 after the "yellow vest" protests; British Columbia gave its carbon tax revenue back in lower taxes',
            'An overall assessment of whether a high carbon tax is the best way for a single country'],
-          'Checked 24 Dec 2026: Department for Energy Security and Net Zero, provisional figures for 2025. The Carbon Border Adjustment Mechanism is due to start on 1 January 2027; imports from the EU are expected to be exempt.')
+          'Checked 24 Dec 2026: Department for Energy Security and Net Zero, provisional figures for 2025. The Carbon Border Adjustment Mechanism is due to start on 1 January 2027; in November 2026 the government said that goods from the EU would be exempt.')
