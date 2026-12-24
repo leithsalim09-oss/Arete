@@ -129,29 +129,28 @@ A1 M < R and 0 < E < 1, so this is positive, which proves the result''')],
 
 
 def c():
-    eq(quad(lambda t: 3 * t * t + 4 * t, 1, m('2.3')), m('2.3') ** 3 + 2 * m('2.3') ** 2 - 3)
-    f = lambda x: mp.exp(x * x); eq(f(m('.8')), 1 + quad(lambda t: 2 * t * f(t), 0, m('.8')))
-    g = lambda x: 5 * x * x; x = m('1.9'); eq(quad(g, 0, x), x * g(x) / 3); eq(g(2), 20)
-S(['1.8.0', '1.8.6', '1.2.5', '1.8.2'], 'The unknown function is inside the integral', SHOW, [
- ('''The function f is such that, for all x > 0,
-int_a^x f(t) dt = x^3 + 2x^2 - 3
-where a is a positive constant. Find f(x) and the value of a.''', '''
-M1 differentiates both sides with respect to x, using the fundamental theorem of calculus
-A1 f(x) = 3x^2 + 4x
-M1 when x = a, the integral is zero: a^3 + 2a^2 - 3 = 0, so (a - 1)(a^2 + 3a + 3) = 0
-A1 a = 1 only, since a^2 + 3a + 3 has discriminant 9 - 12 < 0'''),
- ('''The function g is such that g(x) > 0 and, for all x >= 0,
-g(x) = 1 + int_0^x 2t g(t) dt
-Find g(x).''', '''
-M1 differentiates: g'(x) = 2x g(x)
-B1 x = 0 gives g(0) = 1
-M1 int (1/g) dg = int 2x dx, so ln g = x^2 + c
-A1 c = 0, so g(x) = e^(x^2)'''),
- ('''A curve y = h(x), where h(x) > 0 for x > 0, passes through the point (2, 20). For every value of X > 0, the area under the curve between x = 0 and x = X is exactly one third of the area of the rectangle with opposite corners (0, 0) and (X, h(X)).
-Find h(x).''', '''
-M1 int_0^X h(x) dx = (1/3)X h(X)
-M1 differentiates with respect to X, using the product rule: h(X) = (1/3)h(X) + (1/3)X h'(X)
-A1 X h'(X) = 2h(X)
-M1 separates: ln h = 2 ln X + c, so h = CX^2
-A1 20 = 4C, so h(x) = 5x^2''')],
- 'Differentiating an integral with respect to its limit is on the specification but is almost never tested directly.', c)
+    y = lambda x: mp.exp(1 - (1 + ln(x)) / x)
+    for x in (m('.4'), m('1.7'), m(6)):
+        eq(mp.diff(y, x), y(x) * ln(x) / x ** 2, 1e-9); eq(mp.diff(lambda x: -(ln(x) + 1) / x, x), ln(x) / x ** 2, 1e-9)
+    eq(y(1), 1); eq(y(m(10) ** 14), mp.e, 1e-11); assert all(1 <= y(1 + m(i) / 7) < mp.e for i in range(3000))
+    eq(rk(lambda t, v: v * ln(t) / t ** 2, m(3), m(1), m(5)), 3 * y(5), 1e-6)
+S(['1.8.6', '1.8.7', '1.7.2', '1.2.8', '1.8.0'], 'A curve trapped between two values', SHOW + '''The curve C satisfies the differential equation
+dy/dx = (y ln x)/x^2, x > 0, y > 0
+and passes through the point (1, 1).''', [
+ ('Find ∫ (ln x)/x^2 dx', '''
+M1 by parts with u = ln x and dv/dx = x^(-2): -(1/x) ln x + ∫ (1/x)(1/x) dx
+A1 -(1/x) ln x + ∫ x^(-2) dx
+A1 -(ln x)/x - 1/x + c'''),
+ ('Hence show that an equation of C is y = e^{1 - (1 + ln x)/x}', '''
+M1 separates: ∫ (1/y) dy = ∫ (ln x)/x^2 dx
+A1 ln y = -(1 + ln x)/x + c
+dM1 x = 1 and y = 1 give 0 = -1 + c, so c = 1 (needs the M1 for separating)
+A1* y = e^{1 - (1 + ln x)/x}, cso'''),
+ ('Prove that, for x >= 1, every point of C satisfies 1 <= y < e', '''
+M1 dy/dx = (y ln x)/x^2 is positive for x > 1, so y increases from its value 1 at x = 1
+A1 so y >= 1 for x >= 1
+A1 for x >= 1, (1 + ln x)/x > 0, so the power of e is less than 1 and y < e'''),
+ ('A second curve satisfies the same differential equation and passes through the point (1, 3). Describe fully the single transformation that maps C onto the second curve.', '''
+M1 x = 1 and y = 3 give c = 1 + ln 3, so y = 3e^{1 - (1 + ln x)/x}
+A1 stretch parallel to the y-axis, scale factor 3''')],
+ 'The solution needs integration by parts, and is then bounded from the differential equation rather than from a sketch.', c)

@@ -4,6 +4,7 @@
 // Run from the repo root after changing any file listed below: node tools/brain-knowledge/build.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 
 const MATHS = '#reference #edexcel', CS = '#reference #cs #eduqas', ECON = '#reference #econ #aqa', APP = '#reference #arete';
 const P = 'docs/papers/';
@@ -108,6 +109,7 @@ const FILES = {
     [P + '2026-p2.md', 'Edexcel 2026 Paper 2', MATHS, 'June 2026 Paper 2 Q2 to Q15: every question described with answers (from the question paper, no mark scheme).'],
     [P + 'madasmaths-mp1.md', 'MadasMaths MP1 practice papers', MATHS, 'IYGB MP1 papers A, B, E, H, J and R.'],
     [P + 'madas-topic-books.md', 'MadasMaths topic books: stars to ranks', MATHS, 'Six Madas topic books (integration, trig, exp and logs, transformations, binomial, differentiation): question shapes by star and what each star means on the B/A/A*/S scale.'],
+    ['docs/maths-stretch.md', 'Maths stretch set: harder than A*', MATHS, 'The separate set of Pure questions above A*: where it lives, why it never touches ratings or papers, the level, how each answer is checked, how to add one.'],
     ['docs/brampton-mocks.md', 'Brampton Manor A2 Pure mocks 2021 to 2025 (stretch, not calibration)', MATHS + ' #brampton', 'Leith\'s school\'s own Feb/Mar Pure mocks, question by question: where each paper comes from (Pearson shadow papers, IAL, school-written), marks by rank per paper (2024 and 2025 are well above real level), what makes them harder, and the guess that each mock follows the previous June\'s papers. Never use for Edexcel calibration.'],
     [P + 'school-oct-2026.md', 'School Maths test October 2026', MATHS, 'Leith\'s school Year 2 test, October 2026.'],
     [P + 'school-nov-2026.md', 'School Maths test November 2026', MATHS, 'Leith\'s school Year 2 test, November 2026.'],
@@ -129,6 +131,7 @@ const FILES = {
   ],
   econ: [
     ['docs/econ-replication.md', 'AQA Economics replication guide', ECON, 'Master guide: paper formats, command words, level grids, topic frequency, MCQ design. Read first.'],
+    ['docs/econ-bank.md', 'Economics question bank: standard, ranks and review log', ECON, 'The built-in AQA pack (packs-econ.js): the writing standard, how each rank is earned, what every topic holds, the 9, 15 and 25-markers at every rank, and what reviews found. Read before writing or changing any Economics question.'],
     ['docs/econ-spec.md', 'AQA Economics specification mapped to Areté topics', ECON, 'Every 7136 spec point paraphrased, mapped to the Areté topic and the real questions that tested it, what is never required, AO weightings, and the spec points no paper has tested yet. Read second, before writing any Economics question.'],
     ['docs/econ-cards.md', 'Economics flashcards: format and decks', ECON, 'The 19 Economics decks (354 cards, 23 Dec 2026): the card rule, card types, twin tags, essay plans, diagrams, pace (about 10 new a day, mock decks first) and how to change a card.'],
     ['docs/econ-mock-sample.md', 'Economics mock sample: the minimum standard', ECON, 'The approved revision 2 sample (micro context + macro essay pair): Leith set its level as the MINIMUM for every Economics question.'],
@@ -143,6 +146,7 @@ const FILES = {
       .map(([f, t]) => [P + 'econ/' + f + '.md', 'AQA Economics ' + t, ECON, t.replace(/.*Paper 1/, 'Markets and market failure').replace(/.*Paper 2/, 'National and international economy').replace(/.*Paper 3/, 'Economic principles and issues') + ', question by question.']),
   ],
   app: [
+    ['docs/exam-sheet.md', 'Exam sheet: how Maths and Economics papers are laid out', APP, 'How papers look in Areté: the Edexcel sheet for Maths and the AQA sheet for Economics (numbering, marks, extracts, multiple choice, cover, print).'],
     ['docs/claude-identity.md', 'Claude identity chip (read this first)', '#core #claude #identity', 'WHO YOU ARE: any Claude on any account reads this first. Role, who Leith is, every standing rule, how to work through the connector.'],
     ['docs/claude-claims.md', 'Claim board: how Claudes share the bank', '#core #claude #claim', 'How several Claude accounts split the bank without overlapping: Claim and Done notes, standing claims, open areas.'],
     ['docs/v4.md', 'Areté V4 look: pages, today bar and daily grade', APP, 'The live app since 23 Dec 2026: every page and what it replaced, the today bar, how each day is graded, writing on papers.'],
@@ -159,7 +163,7 @@ const FILES = {
 const HUBS = {
   maths: ['Maths exam knowledge (start here)', '#core #maths', 'Maths: Edexcel A level 9MA0. Target A*. February mock Wed 10 Feb 2027 (Pure, Paper 1 style, 100 marks). Real exams from May 2027.'],
   cs: ['Computer Science exam knowledge (start here)', '#core #cs', 'Computer Science: Eduqas A level (A500U10-1 Component 1, A500U20-1 Component 2). Target A*. February mock Thu 11 Feb 2027 is Component 2.'],
-  econ: ['Economics exam knowledge (start here)', '#core #econ', 'Economics: AQA A level 7136 (Papers 1, 2 and 3). Target A*. February mock Tue 9 Feb 2027. When teaching Economics, read [[AQA Economics examiner reports: how to teach and mark]] first: it lists the mistakes real candidates make on each topic and what earns Level 4 and 5.'],
+  econ: ['Economics exam knowledge (start here)', '#core #econ', 'Economics: AQA A level 7136 (Papers 1, 2 and 3). Target A*. February mock: Tue 9 Feb 2027 in the app, but likely Thu 11 Feb (not confirmed). When teaching Economics, read [[AQA Economics examiner reports: how to teach and mark]] first: it lists the mistakes real candidates make on each topic and what earns Level 4 and 5.'],
 };
 const APP_HUB = 'Claude knowledge index';
 const LEDGER = 'Areté bank ledger: built-in questions by topic';
@@ -186,7 +190,7 @@ notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Cl
     const src = read(f), m = src.match(/A\.SEEDS\.packs\["([^"]+)"\] = (\[[\s\S]*\]);/);
     if (m) packs[m[1]] = JSON.parse(m[2]);
   }
-  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', 'maths-pure': 'old generated', 'maths-stats': 'old generated', 'maths-mech': 'old generated' };
+  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', econ: 'AQA topic bank', 'econ-mock': 'February mock options', 'maths-pure': 'old generated', 'maths-stats': 'old generated', 'maths-mech': 'old generated' };
   const rank = (r) => (r < 1550 ? 'below B' : r < 1700 ? 'B' : r < 1900 ? 'A' : 'A*');
   const rows = {};
   for (const [name, list] of Object.entries(packs)) for (const q of list) {
@@ -197,10 +201,14 @@ notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Cl
   const table = (subject) => '| Topic | Pack | Total | Below B | B | A | A* |\n| --- | --- | --- | --- | --- | --- | --- |\n' +
     Object.values(rows).filter((o) => o.subject === subject).sort((a, b) => order(a.topic) < order(b.topic) ? -1 : order(a.topic) > order(b.topic) ? 1 : a.kind < b.kind ? -1 : 1)
       .map((o) => '| ' + o.topic + ' | ' + o.kind + ' | ' + o.n + ' | ' + o['below B'] + ' | ' + o.B + ' | ' + o.A + ' | ' + o['A*'] + ' |').join('\n');
+  const sandbox = { window: {} };
+  runInNewContext(read('maths-stretch.js'), sandbox);
+  const stretchQs = sandbox.window.ARETE_STRETCH.topics.flatMap((t) => t.questions);
+  const stretch = { count: stretchQs.length, marks: stretchQs.reduce((a, q) => a + q.marks, 0) };
   const total = (k) => (packs[k] || []).length;
   notes.push({ title: LEDGER, body: '#core #claude #claim\n\n# ' + LEDGER + '\n\nBuilt from the packs in the Areté repo, so it is up to date with every release. **The connector can\'t see these questions:** arete_overview, bank_summary and read_questions count only questions saved through the connector, so a topic showing 0 there may already be full. Check this table before claiming a topic, and see [[Claim board: how Claudes share the bank]]. Back to [[Claude identity chip (read this first)]].\n\n' +
-    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel; the rebuild replaces them topic by topic. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
-    '## Maths\n' + table('maths') + '\n\n## Computer Science\n' + table('cs') + '\n\n## Economics\nNo built-in pack. The February mock options and other Economics questions were sent through the connector, so bank_summary shows them.\n' });
+    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', Economics ' + total('econ') + ' plus ' + total('econ-mock') + ' February mock options, older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel. All of Pure has been rebuilt; Statistics and Mechanics have not. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
+    '## Maths\n' + table('maths') + '\n\n## Computer Science\n' + table('cs') + '\n\n## Economics\nThe February mock options are whole 40-mark contexts and essay pairs. See [[Economics question bank: standard, ranks and review log]].\n\n' + table('econ') + '\n\n## Maths stretch set (not in the totals)\n' + stretch.count + ' Pure questions, ' + stretch.marks + ' marks, all S (harder than A*), kept out of ratings and normal papers. See [[Maths stretch set: harder than A*]].\n' });
 }
 
 const v = createHash('sha256').update(JSON.stringify(notes)).digest('hex').slice(0, 12);
