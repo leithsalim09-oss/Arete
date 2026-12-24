@@ -414,6 +414,7 @@
         this.e.key(k);
         return true;
       }
+      if (r.menu && r.run && k === '→k') return r.run(), true;
       if (r.menu && k === '→k') return ui.open(new Menu(r.t.trim() + ':', r.menu())), true;
       return false;
     }
@@ -511,9 +512,12 @@
     if (Number.isNaN(v.f)) return 'ERROR';
     const row = C.show(v);
     const plain = C.text(row);
-    if (!/[|(^]/.test(plain) && [...plain].length <= room) return esc(plain);
+    if (!/[|(^/⌟√π]/.test(plain) && [...plain].length <= room) return esc(plain);
     for (let w = 10; w > 1; w--) {
-      const s = C.text(C.decimalRow(v.f, 'Norm2', w)).replace('×10^', '\u1d07');
+      // digits that do not fit are cut off, not rounded, as in the real cells
+      const m = 10 ** (w - 1 - Math.floor(Math.log10(Math.abs(v.f) || 1))),
+        cut = v.real && w < 10 && Number.isFinite(m) ? Math.trunc(+(v.f * m).toPrecision(14)) / m : v.f;
+      const s = C.text(C.decimalRow(cut, 'Norm2', w)).replace('×10^', '\u1d07');
       if ([...s].length <= room) return esc(s);
     }
     return esc(C.text(C.decimalRow(v.f, 'Norm2', 2)).replace('×10^', '\u1d07'));

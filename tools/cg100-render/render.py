@@ -76,7 +76,7 @@ GLOSS = plastic('gloss', (0.004, 0.004, 0.0045), 0.14, coat=0.5, print_on=None)
 WELL = plastic('well', (0.006, 0.006, 0.007), 0.32, print_on=None)
 LIGHT = plastic('light', (0.90, 0.905, 0.91), 0.20, coat=0.55, sub=0.06, print_on='faces')
 DARK = plastic('dark', (0.015, 0.015, 0.017), 0.24, coat=0.5, print_on='faces')
-TEAL = plastic('teal', (0.05, 0.62, 0.49), 0.20, coat=0.55, sub=0.05, print_on='faces')
+TEAL = plastic('teal', (0.05, 0.68, 0.56), 0.20, coat=0.55, sub=0.05, print_on='faces')
 ORANGE = plastic('orange', (1.0, 0.33, 0.006), 0.20, coat=0.55, sub=0.05, print_on='faces')
 
 

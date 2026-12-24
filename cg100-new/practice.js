@@ -27,6 +27,8 @@
     for (const l of g.lines) Object.assign(l, { type: 'y=', e: new Entry(), e2: new Entry(), on: true });
     Object.assign(g, { tab: 0, sel: 0, type: 'y=', edit: false });
     g.v.mode = null;
+    g.hidden = false;
+    window.CGU.opt.vwin = true;
     Object.assign(g.v.gr.w, { xmin: -6.3, xmax: 6.3, xs: 1, ymin: -3.1, ymax: 3.1, ys: 1 });
   };
   const wipeEquation = () => Object.assign(apps.Equation, { tab: 0, type: 0, n: [0, 0], g: null });
@@ -61,7 +63,7 @@
     { name: 'Solve a quadratic', make() {
       const [p, q, k] = [pick(2, 7), pick(-6, -1), pick(2, 3)];
       const [B, D] = [k * q - p, -p * q]; // from (kx − p)(x + q)
-      return { ask: `Solve ${k}x² ${B < 0 ? '−' : '+'} ${Math.abs(B)}x ${D < 0 ? '−' : '+'} ${Math.abs(D)} = 0.`, answer: `x = ${p % k ? `${p}/${k}` : p / k} and x = ${-q}`, steps: [['Open Equation. Its letter A is the orange one', 'ALPHA x'], ['Choose Polynomial', '2'], ['Choose Degree 2', 'OK'], ['Type the coefficients in order', [k, B, D].map((v) => num(v) + ' EXE').join(' ')], ['Move to Result', 'Next']] };
+      return { ask: `Solve ${k}x² ${B < 0 ? '−' : '+'} ${Math.abs(B)}x ${D < 0 ? '−' : '+'} ${Math.abs(D)} = 0.`, answer: `x = ${p % k ? `${p}/${k}` : p / k} and x = ${-q}`, steps: [['Open Equation. Its letter A is the orange one', 'ALPHA x'], ['Choose Polynomial', '2'], ['Choose Degree 2', 'OK'], ['Type the coefficients in order', [k, B, D].map((v) => num(v) + ' EXE').join(' ')], ['Move to Result', 'Next'], ['Go down for the other answer in full', '↓']] };
     }, before: wipeEquation },
     { name: 'Simultaneous equations', make() {
       const [x, y] = [pick(-5, 6), pick(-5, 6)], [a, b, d, e] = [pick(2, 5), pick(1, 4), pick(1, 3), -pick(2, 5)];
@@ -71,7 +73,7 @@
     { name: 'Where two graphs meet', make() {
       const [a, m] = [pick(1, 4), pick(1, 2)];
       const root = (m - Math.sqrt(m * m + 4 * a)) / 2;
-      return { ask: `Find where y = x² − ${a} meets y = ${m}x.`, answer: `first point: x = ${show(root)}, then ▶ for x = ${show((m + Math.sqrt(m * m + 4 * a)) / 2)}`, steps: [['Open Graph&Table', '5'], ['Type the first curve', `x x² − ${num(a)} EXE`], ['Type the line', `${num(m)} x EXE`], ['Move to Graph', 'Next'], ['Open TOOLS, then Graph Solve', 'TOOLS 2'], ['Choose Intersection', '4'], ['Move on to the second point', '→k']] };
+      return { ask: `Find where y = x² − ${a} meets y = ${m}x.`, answer: `first point: x = ${show(root)}, then ▶ for x = ${show((m + Math.sqrt(m * m + 4 * a)) / 2)}`, steps: [['Open Graph&Table', '5'], ['Type the first curve', `x x² − ${num(a)} EXE`], ['Type the line', `${num(m)} x EXE`], ['Move to Graph', 'Next'], ['Choose Draw in the View Window menu', 'OK'], ['Open TOOLS, then Graph Solve', 'TOOLS 2'], ['Choose Intersection', '4'], ['Move on to the second point', '→k']] };
     }, before: wipeGraphs },
     { name: 'Definite integral', make() {
       const [b, n, c] = [pick(2, 5), pick(2, 4), pick(1, 6)];

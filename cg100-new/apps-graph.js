@@ -613,6 +613,7 @@
     },
     entry() {
       if (this.tab) return null;
+      if (!this.rows[this.sel]) this.sel = 0;
       if (!this.edit) this.begin(this.rows[this.sel].j === undefined);
       return this.ed;
     },
@@ -644,7 +645,7 @@
     press() {
       if (this.sel === 1000) return U.tab(1);
       const [type, first, dom] = this.setup();
-      if (this.sel === -1) return U.menu('Viewing Setup', [type, first, dom]);
+      if (this.sel === -1) return U.menu('Viewing Setup', [type, first, dom].filter(Boolean));
       const r = this.rows[this.sel];
       if (r.j !== undefined) return this.begin(true);
       U.menu('Tools', this.tools().filter(Boolean));

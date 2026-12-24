@@ -513,7 +513,9 @@
     if (!ui.app) return `${battery}${ui.opt.country && ui.opt.country !== 'International' ? `<span class="land">${{ 'United Kingdom': 'UK', 'United States': 'US' }[ui.opt.country]}</span>` : ''}<strong>HOME</strong>`;
     const mode = a.full?.() && a.view?.().mode;
     if (mode) return `${battery}<span class="hint">${mode.kind === 'pick' ? '[▲][▼]: Choose graph, [OK]' : mode.hint || '[OK]: Show coordinates'}</span>`;
+    if (a.bare) return battery + (a.head?.() ? `<span class="hint">${a.head()}</span>` : '');
     if (a.head?.()) return `${battery}<span class="hint">${a.head()}</span>${a.noup ? '' : chevrons}`;
+    if (a.money) return `${battery}<span style="margin-left:92px">${S.display}</span>${a.tab ? '<span class="sp" style="margin-left:auto;margin-right:78px">365</span>' : ''}`;
     const key = ui.shift ? '<span class="sh">S</span>' : ui.alpha || ui.lock ? `<span class="al">A${ui.lock ? '🔒︎' : ''}</span>` : '';
     return `${battery}<span class="kk">${key}</span>${a.pi && S.pi ? '<span class="sp">√π</span>' : '<span class="sp no"></span>'}<span>${S.angle}</span><span>${S.display}</span><span class="fc ${S.fraction}"><i></i><i></i></span>${a.cx ? `<span>${S.complex}</span>` : ''}${a.sheet ? '<span style="margin-left:-5px">SHEET</span>' : ''}${a.hidden && a.tab === 1 ? chevrons : ''}`;
   }
