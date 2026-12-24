@@ -192,7 +192,8 @@ def register(B):
             'Expectations of inflation may rise if the shock is large',
             'A single rise in price raises inflation for a year; it lasts longer only if wages and expectations follow',
             'Good answers separate the first effect on costs from the later spiral'],
-           real='Figures from general knowledge, rounded. The price of wheat was back near its level before the war by the end of 2022.')
+           real='Figures from general knowledge, rounded. The price of wheat was back near its level before the war by the end of 2022.',
+           facts='the Office for National Statistics and press reports')
     T.nine(UN, (1730, 'real wage unemployment (untested) through the labour market diagram'), 'Spec 4.2.3.2 (9-mark shape)', 'Tuna and the minimum wage',
            """American Samoa is a group of small islands in the Pacific, and canning tuna is its largest private industry. Wages there used to be far below those on the American mainland. In 2007 the US Congress decided to raise the islands' minimum wage of about $3.30 an hour by 50 cents every year. Two years later one of the two canneries closed, with the loss of about 2,000 jobs, and the other cut its staff. The owners could buy canned fish from Thailand, where wages were much lower. Congress later slowed the increases down.""",
            'one of the two canneries closed', 'With the help of a diagram, explain how a wage above the market level may cause unemployment.',
@@ -205,7 +206,8 @@ def register(B):
             'Demand for labour is elastic, because the fish can be canned elsewhere ([[from Thailand, where wages were much lower]]), so the effect is strong',
             'If employers have monopsony power, employment may not fall; many studies of minimum wages in richer places find little effect',
             'Good answers show the unemployment on the diagram and explain both sides of it'],
-           real='Figures from general knowledge, rounded. The US Government Accountability Office reported on these effects in 2010 and 2011. Costs of shipping and trade rules also played a part in the closure.')
+           real='Figures from general knowledge, rounded. The US Government Accountability Office reported on these effects in 2010 and 2011. Costs of shipping and trade rules also played a part in the closure.',
+           facts='the US Government Accountability Office')
     T.nine(PC, (1810, 'Phillips curves are the hardest diagram in the topic (2023 P3 Q16: 32%); both curves have to be used'), 'AQA 2023 P3 MCQ 16 (9-mark shape)', 'The Barber boom',
            """In the Budget of 1972 the UK Chancellor, Anthony Barber, cut taxes sharply in order to raise growth and create jobs. For a time it worked. The economy grew by more than 6% in 1973 and unemployment fell to under 3%. But inflation, about 7% in 1972, passed 9% in 1973 and 24% in 1975. Unions had begun to ask for pay rises that covered the inflation they expected in the coming year. By 1976 unemployment was above 5%, higher than when the boom began.""",
            'By 1976 unemployment was above 5%', 'With the help of a diagram, explain why a rise in aggregate demand may reduce unemployment only in the short run.',
@@ -219,7 +221,8 @@ def register(B):
             'So the long-run Phillips curve is vertical; only supply-side changes lower the natural rate',
             'The rise in the price of oil in 1973 also shifted SRAS left, so not all of the inflation came from demand',
             'Good answers explain the part played by expectations and label both curves'],
-           real='Figures from general knowledge, rounded. ')
+           real='Figures from general knowledge, rounded. ',
+           facts='the Office for National Statistics')
 
     # =============================== ESSAYS ===============================
     T.essay(UN, (1890, '15 on types of unemployment including real wage (untested); 25 on unemployment caused by technology needs a match of policy to cause'), 'AQA 2024 P2 Q11–Q12 (shape)', ('09', '10'),

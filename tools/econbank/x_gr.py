@@ -19,7 +19,8 @@ def register(B):
             'The same can be shown as a shift of LRAS to the right',
             'Output rises only if the new resources are used; output per head rises only if output grows faster than the population',
             'Good answers separate a shift of the boundary from a movement towards it'],
-           real='Figures from general knowledge, rounded. ', own=True)
+           real='Figures from general knowledge, rounded. ', own=True,
+           facts='the Australian Bureau of Statistics')
     T.nine(GA, (1680, 'a negative output gap read from a trend line: one diagram, with the figures given in words'), 'AQA 2022 P2 Q11 (easier, 9-mark)', 'Greece with resources to spare',
            """By 2013 real GDP in Greece had fallen by about a quarter in five years. More than one worker in four was unemployed, and many shops, building firms and factories used only part of their space and machines. Suppose that the country could have produced goods and services worth €210 billion with its workers and capital in normal use. It actually produced about €180 billion. Pay was falling, and consumer prices were slightly lower than a year before.""",
            'the country could have produced goods and services worth €210 billion', 'With the help of a diagram, explain what is meant by a negative output gap and how it is likely to affect unemployment and inflation.',
@@ -32,7 +33,8 @@ def register(B):
             'Little pressure on prices: firms do not raise them and workers cannot ask for more ([[consumer prices were slightly lower]])',
             'Output can grow quickly without inflation if demand returns',
             'Good answers calculate the gap and explain both effects'],
-           real='Figures from general knowledge, rounded. Output of about €180 billion is the actual figure for 2013; the €210 billion is illustrative, though official estimates of the gap were of a similar size.', own=True)
+           real='Figures from general knowledge, rounded. Output of about €180 billion is the actual figure for 2013; the €210 billion is illustrative, though official estimates of the gap were of a similar size.', own=True,
+           facts='Eurostat (the potential output is an example)')
 
     # ------------------------------- 9 marks, A*
     T.nine(GA, (1940, 'a gap that was not there: 2022 P2 Q11 on output gaps was one of the worst answered 15s'), 'AQA 2022 P2 Q11 (harder, 9-mark)', 'How big was the gap?',
@@ -48,7 +50,8 @@ def register(B):
             'Dearer energy after the invasion of Ukraine also raised prices, so not all of the inflation came from demand',
             'If capacity is the problem, supply-side measures are needed and not more demand',
             'Good answers show two LRAS lines and explain why the estimate was wrong'],
-           real='Figures from general knowledge, rounded. Economists still disagree about how much of the inflation was caused by demand.', own=True)
+           real='Figures from general knowledge, rounded. Economists still disagree about how much of the inflation was caused by demand.', own=True,
+           facts='the US Congressional Budget Office and Bureau of Labor Statistics')
     T.nine(CO, (1920, 'a boundary that moves inwards as resources run out: Nov 2020 P1 Q11 surprisingly few used the PPF to show several features'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Nauru and its phosphate',
            """In the 1970s Nauru, a Pacific island with fewer than 10,000 people, had one of the highest incomes per head in the world. Almost all of it came from phosphate, which was dug up and sold as fertiliser. There was no income tax, and the money paid for cars, an airline and buildings abroad, many of which were later sold at a loss. By the end of the 1990s the best deposits had gone, and so had most of the savings. About four fifths of the island had been mined and could hardly be used for anything else. Today Nauru depends on fishing licences and on payments from Australia.""",
            'the best deposits had gone, and so had most of the savings', 'With the help of a diagram, explain why a high rate of economic growth may not be sustainable.',
@@ -62,7 +65,8 @@ def register(B):
             'Alternative: save the income in a well-run fund or invest in education, as Norway did with its oil',
             'Growth from new technology and skills does not run out in the same way',
             'Good answers explain the difference between income and running down wealth and use the diagram over time'],
-           real='Figures from general knowledge, rounded. ', own=True)
+           real='Figures from general knowledge, rounded. ', own=True,
+           facts='press reports and the Asian Development Bank')
 
     # ------------------------------- 15 marks, B
     T.one(CY, (1650, 'describes four phases with their signs: a diagram that all have drawn'), 'AQA 2023 P2 Q13 (shape)', 15,

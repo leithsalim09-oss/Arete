@@ -20,7 +20,8 @@ def register(B):
             'It is not structural at first: many workers have skills that would be wanted if demand came back',
             'If it lasts, skills are lost and it may become structural',
             'Good answers go from AD to output and then to jobs, and name the type'],
-           real='Figures from general knowledge, rounded. The loss of Soviet trade was one of several causes of the Finnish recession; a banking crisis and high interest rates were others.', own=True)
+           real='Figures from general knowledge, rounded. The loss of Soviet trade was one of several causes of the Finnish recession; a banking crisis and high interest rates were others.', own=True,
+           facts='Statistics Finland')
     T.nine(CI, (1680, 'cost-push inflation from wages: one shift of SRAS with the direction given by the extract'), 'AQA 2023 P2 Q11 (9-mark shape)', 'Pay and prices in the 1970s',
            """In 1974 and 1975 trade unions in the UK won very large pay rises. Average earnings rose by about a quarter in a year, partly because workers expected prices to go on rising. Output per worker did not go up at all. Firms from bakers to car makers raised their prices to cover the higher wage bill, and retail prices rose by 24% in 1975, the highest annual rate since the First World War. Real output fell slightly, and the number of people out of work passed one million.""",
            'retail prices rose by 24% in 1975', 'With the help of a diagram, explain how a large rise in wages may cause inflation.',
@@ -34,7 +35,8 @@ def register(B):
             'Higher incomes may also raise consumption: some demand-pull inflation',
             'If productivity had risen as fast as pay, there would be no pressure on prices',
             'Good answers explain the role of productivity and show both effects on the diagram'],
-           real='Figures from general knowledge, rounded. The rise in the price of oil in 1973 was another cause of the inflation.', own=True)
+           real='Figures from general knowledge, rounded. The rise in the price of oil in 1973 was another cause of the inflation.', own=True,
+           facts='the Office for National Statistics')
 
     # ------------------------------- 9 marks, A*
     T.nine(PC, (1950, 'three curves with expectations: 2024 P2 Q12 most stopped at the short-run Phillips curve, and Q11 some put cyclical unemployment into the natural rate'), 'AQA 2024 P2 Q11 (9-mark shape)', 'America in the 1960s and 1970s',
@@ -51,7 +53,8 @@ def register(B):
             'To lower the natural rate itself supply-side policies are needed',
             'If people form expectations quickly, even the short-run gain is small',
             'Good answers explain each movement on the diagram by expectations, in the right order'],
-           real='Figures from general knowledge, rounded (US Bureau of Labor Statistics). Friedman gave his lecture in December 1967; it was published in 1968.', own=True)
+           real='Figures from general knowledge, rounded (US Bureau of Labor Statistics). Friedman gave his lecture in December 1967; it was published in 1968.', own=True,
+           facts='the US Bureau of Labor Statistics')
     T.nine(CD, (1920, 'real interest and unexpected inflation: 2023 P2 Q8 students named inequality as an effect but did not analyse why'), 'AQA 2025 P2 Q12 (9-mark shape)', 'Five-year loans from 2020',
            """In 2020 a household in the UK could take out a mortgage with an interest rate fixed at about 2% for five years. The government could borrow for five years at close to 0%. Lenders expected inflation to stay near the Bank of England's 2% target. Instead prices rose by about 27% between 2020 and 2025, while average pay rose by about a third. Borrowers still owed the same number of pounds. A saver who had put £1,000 into a five-year government bond in 2020 got £1,000 back in 2025, enough to buy what £790 had bought five years before.""",
            'enough to buy what £790 had bought five years before', 'With the help of a diagram, explain how unexpected inflation redistributes income and wealth between lenders and borrowers.',
@@ -64,7 +67,8 @@ def register(B):
             'In the whole economy: savers and pensioners with fixed incomes lose; households with mortgages and the government gain',
             'Afterwards lenders ask for higher rates or do not lend, which reduces investment: a cost for all',
             'Good answers use the real rate and the word "unexpected" with figures'],
-           real='Figures from general knowledge, rounded. CPI rose by about 27% and average weekly earnings by about a third between 2020 and 2025.', own=True)
+           real='Figures from general knowledge, rounded. CPI rose by about 27% and average weekly earnings by about a third between 2020 and 2025.', own=True,
+           facts='the Office for National Statistics and the Bank of England')
 
     # ------------------------------- 15 marks, B
     T.one(OB, (1640, 'four aims with a sentence on why each matters; every candidate has the list'), 'AQA 2023 P2 Q13 (shape)', 15,

@@ -32,7 +32,8 @@ def register(B):
             'So quantity can hardly rise, and the price has to ration what there is ([[mostly pushed up the price]])',
             'Over time supply becomes more elastic, as new trees are planted; in the first days even hand gel was in fixed supply',
             'Good answers draw both supply curves with the same shift and name reasons for the difference'],
-           real='Figures from general knowledge, rounded. ', own=True)
+           real='Figures from general knowledge, rounded. ', own=True,
+           facts='press reports')
 
     # ------------------------------- 9 marks, A*
     T.nine(PS, (1930, 'supply over time, in both directions: 2024 P1 Q3 some shifted supply when told about PES, and Q7 explanations of a shortage were usually wrong'), 'AQA 2024 P1 Q07 (harder)', 'Too many ships',
