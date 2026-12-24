@@ -42,6 +42,14 @@ Section B essay pairs.
   freeze, a cap) is checked against the official source when written, and the item's explanation says what was checked,
   on which date, and when to recheck. Example: the fuel duty essay said "frozen since 2011 and cut by 5p in 2022", which
   missed the Budget 2026 extension of the cut to 30 June 2027 (HMRC policy paper, 10 Dec 2026); now fixed.
+- **Extracts and essay introductions read like AQA's** (`docs/econ-replication.md`; put right topic by topic from 24 Dec
+  2026, after the difficulty pass had used invented places and people). An essay introduction is three or four sentences
+  about a real market or country, with a real figure and two sides ("Some argue ... However ..."). A 9-mark extract is a
+  short news report about a real market. No stories, no invented towns. The source line names who published the figures
+  (`facts=` in `topic.py`), and the explanation says what was checked and when, and which statements are illustrative.
+- **Every 25-mark scheme has an "Examples" row** of named, dated cases a candidate could use, a government failure
+  point where a policy is judged, and a line that tests an absolute word ("always", "never", "best") in the question.
+- A question whose introduction is rewritten but whose wording stays the same keeps its id (`old_by_question` in `gen.py`).
 - **Ratings are judged one question at a time** (Leith, 23 Dec 2026), in `tools/econbank/ranks.py`, the only place a
   rating is set: each question has its own entry with its rating and the evidence for it, and `gen.py` refuses to build
   if a question has no entry. The evidence is the AQA reports: Paper 3 facility for the twinned multiple choice
@@ -422,6 +430,16 @@ Every spec point in docs/econ-spec.md has at least one question. Five have multi
 
 ## Review log
 
+- **24 Dec 2026, fifth review (real markets and examples: price determination, labour market, market failure, government
+  intervention, aggregate demand and supply, measures of performance; PRs 277 and 279 to 283):** every new extract,
+  introduction and scheme read, and the main figures checked against their publishers.
+  - *Facts put right:* FTSE 100 chief executives' pay (now £5.1 million, 130 to 1, High Pay Centre, July 2026); landfill
+    tax in 1999 (£10 a tonne, not £8); business investment (revised on 22 Dec 2026 from 3.0% to 5.5% on the year);
+    battery prices (they rose again in 2026); the ticket resale bill (in Parliament since 15 Dec 2026).
+  - *Leftovers:* seven scheme lines still talked about the old invented stimulus (vans, miners, two factories on a lake).
+    When an introduction is rewritten, read the whole scheme and the diagram note against the new text.
+  - *Recheck before use:* Thames Water (court hearing January 2027), the Resale of Tickets Bill, and the UK carbon border
+    charge (starts 1 January 2027).
 - **23 Dec 2026, fourth review (the 230 standalone 9, 15 and 25-mark questions):** every question, extract and scheme
   read, and the calculations worked again. No wrong economics or arithmetic found, and no rank changed: the B ones are one
   idea with one diagram, and the A* ones need two markets, two opposing effects or a condition. Fixed in the app: a drill
