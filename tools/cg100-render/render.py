@@ -70,14 +70,14 @@ def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, prin
     return m
 
 
-BODY = plastic('body', (0.020, 0.020, 0.021), 0.45, grain=0.35, grain_size=26)
-PANEL = plastic('panel', (0.0035, 0.0035, 0.004), 0.10, coat=0.6)
+BODY = plastic('body', (0.013, 0.013, 0.0145), 0.42, grain=0.35, grain_size=26)
+PANEL = plastic('panel', (0.0015, 0.0015, 0.0018), 0.10, coat=0.6)
 GLOSS = plastic('gloss', (0.004, 0.004, 0.0045), 0.14, coat=0.5, print_on=None)
 WELL = plastic('well', (0.006, 0.006, 0.007), 0.32, print_on=None)
-LIGHT = plastic('light', (0.88, 0.88, 0.87), 0.27, grain=0.05, grain_size=30, sub=0.12, print_on='faces')
-DARK = plastic('dark', (0.022, 0.022, 0.023), 0.36, grain=0.12, grain_size=30, print_on='faces')
-TEAL = plastic('teal', (0.115, 0.50, 0.42), 0.30, sub=0.1, print_on='faces')
-ORANGE = plastic('orange', (0.93, 0.34, 0.035), 0.30, sub=0.1, print_on='faces')
+LIGHT = plastic('light', (0.90, 0.905, 0.91), 0.20, coat=0.55, sub=0.06, print_on='faces')
+DARK = plastic('dark', (0.015, 0.015, 0.017), 0.24, coat=0.5, print_on='faces')
+TEAL = plastic('teal', (0.05, 0.68, 0.56), 0.20, coat=0.55, sub=0.05, print_on='faces')
+ORANGE = plastic('orange', (1.0, 0.33, 0.006), 0.20, coat=0.55, sub=0.05, print_on='faces')
 
 
 # ---------- shapes ----------
@@ -154,7 +154,7 @@ def dome(x, y, r, top, mat, dish=0.0, edge=0.42, foot=-0.6):
 TOP = [53.5, 115.5, 177.5, 239.5, 301.5, 363.5]
 BIG = [53.5, 131, 208.5, 286, 363.5]
 PADS = [(239.5, 361), (177.5, 409), (239.5, 409), (301.5, 409), (239.5, 458)]
-press = -0.36 if state == 'down' else 0.0
+press = -0.5 if state == 'down' else 0.0
 
 holes, keys = [], []
 for x in TOP[:5]:
@@ -170,11 +170,11 @@ for (x, y), r, mat, kind in keys:
     holes.append(circle(x, y, r + 1.1))
     mat = {(53.5, 468): TEAL, (115.5, 468): ORANGE}.get((x, y), mat)
     if kind == 'dk':
-        dome(x, y, r, 0.36 + press * 0.8, mat, dish=0.06, edge=0.26)
+        dome(x, y, r, 0.50 + press * 0.8, mat, dish=-0.06, edge=0.32)
     elif kind == 'lt':
-        dome(x, y, r, 0.60 + press, mat, dish=0.05, edge=0.36)
+        dome(x, y, r, 0.88 + press, mat, dish=-0.10, edge=0.44)
     else:
-        dome(x, y, r, 0.68 + press, mat, dish=0.06, edge=0.42)
+        dome(x, y, r, 1.0 + press, mat, dish=-0.14, edge=0.52)
 # the cursor pad: four keys in glossy black rings, joined to OK by narrow arms
 cx, cy = PADS[2]
 
@@ -197,7 +197,7 @@ def cross_loop():
 holes.append(cross_loop())
 slab('well', [cross_loop()], -0.5, 0.05, 0.05, GLOSS)
 for x, y in PADS:
-    dome(x, y, 18.5, (0.36 if (x, y) == (cx, cy) else 0.46) + press * 0.8, DARK, dish=0.08, edge=0.26)
+    dome(x, y, 18.5, (0.36 if (x, y) == (cx, cy) else 0.56) + press * 0.8, DARK, dish=-0.06, edge=0.32)
 # page up and down
 rx, ry = 363.5, 386
 holes.append(rounded(rx - 20.6, ry - 47.1, 41.2, 94.2, 20.6, 24))
@@ -231,19 +231,19 @@ def lamp(loc, size, power, target=(0, 0, 0), size_y=None, colour=(1, 1, 1)):
     col.objects.link(o)
 
 
-lamp((-60, 75, 85), 50, 150000, size_y=34, colour=(1, 0.985, 0.96))
-lamp((85, 10, 60), 14, 42000, size_y=90, colour=(0.93, 0.965, 1))
-lamp((0, -95, 70), 60, 16000, size_y=20)
+lamp((-60, 75, 85), 42, 105000, size_y=26, colour=(1, 0.985, 0.96))
+lamp((85, 10, 60), 12, 30000, size_y=70, colour=(0.93, 0.965, 1))
+lamp((0, -95, 70), 60, 7000, size_y=20)
 world = bpy.data.worlds.new('w')
 scene.world = world
 world.use_nodes = True
 world.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.8, 0.88, 1)
-world.node_tree.nodes['Background'].inputs[1].default_value = 0.32
+world.node_tree.nodes['Background'].inputs[1].default_value = 0.22
 
 # ---------- camera: far away, so the picture lines up with the clickable areas ----------
 cam = bpy.data.cameras.new('cam')
 cam.type = 'PERSP'
-dist = 420
+dist = 190
 full = (H + 2 * M) / 10
 cam.sensor_fit = 'VERTICAL'
 cam.angle = 2 * math.atan(full / 2 / dist)
@@ -265,6 +265,7 @@ scene.cycles.samples = samples
 scene.cycles.use_denoising = True
 scene.cycles.denoiser = 'OPENIMAGEDENOISE'
 scene.cycles.max_bounces = 6
-scene.view_settings.view_transform = 'AgX'
-scene.view_settings.look = 'AgX - High Contrast'
+scene.view_settings.view_transform = 'Standard'
+scene.view_settings.exposure = 0.24
+scene.view_settings.look = 'Medium High Contrast'
 bpy.ops.render.render(write_still=True)
