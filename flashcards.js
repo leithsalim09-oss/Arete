@@ -51,7 +51,8 @@
     // topics you switched on yourself come first and take turns, whichever exam they are for
     const mine = A.playCards ? cards.filter(A.playCards.chosen).sort((a, b) => (a.pos || 0) - (b.pos || 0)) : [], turn = {};
     mine.forEach((c) => { turn[c.topicId] = (turn[c.topicId] || 0) + 1; k.set(c.id, [-1, turn[c.topicId], c.pos || 0]); });
-    return cards.slice().sort((a, b) => { const x = k.get(a.id), y = k.get(b.id); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    const out = cards.slice().sort((a, b) => { const x = k.get(a.id), y = k.get(b.id); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    return A.playCards ? A.playCards.spread(out, now) : out;
   };
 
   /* ---------- days roll over at 4am, like Anki ---------- */
