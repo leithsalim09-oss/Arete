@@ -8,22 +8,22 @@ def register(B):
 
     # ------------------------------- 9 marks, B
     T.nine(CC, (1670, 'entry shifts supply and lowers the price: one shift, with the effect of competition that made 2023 P1 Q13 the 15 with the highest mean'), 'AQA 2023 P1 Q13 (9-mark, easier)', 'High-speed rivals in Spain',
-           """Until 2021 only the state railway, Renfe, ran high-speed trains between Madrid and Barcelona. In May of that year the French company Ouigo began to run cheap trains on the same tracks, and in late 2022 a third company, Iryo, joined in. Many more trains now leave each day. The average fare is well below its old level, by some estimates 40% or more, and the number of passengers has risen sharply. Renfe has started a low-cost service of its own, with fewer extras on board. Fewer people fly between the two cities than before.""",
+           """Until 2021 only the state railway, Renfe, ran high-speed trains between Madrid and Barcelona. In May of that year the French company Ouigo began to run cheap trains on the same tracks, and in late 2022 a third company, Iryo, joined in. Many more trains now leave each day. The average fare is about 35% below its level of 2019, and the number of passengers has risen sharply, to 14.6 million in 2024. Renfe has started a low-cost service of its own, with fewer extras on board. Fewer people fly between the two cities than before.""",
            'the French company Ouigo began to run cheap trains', 'With the help of a diagram, explain how the entry of a new firm is likely to affect the price and output in a market.',
            'market supply shifts right from S1 to S2; the price falls from P1 to P2 and the quantity of journeys rises from Q1 to Q2',
            ['Entry: new firms attracted by the profit of the existing one',
             'More is supplied at every price: supply shifts right ([[Many more trains now leave each day]])',
-            'Excess supply at the old price: the firms compete for passengers, and the price falls ([[well below its old level]])',
+            'Excess supply at the old price: the firms compete for passengers, and the price falls ([[about 35% below its level]])',
             'More people travel: a movement along the demand curve ([[the number of passengers has risen sharply]])',
             'Competition through new products too ([[a low-cost service of its own]])',
             'Consumer surplus rises; profit of the first firm falls',
             'Entry became possible because the law was changed and the new firms could pay to use the tracks',
             'If one of the firms gives up or they agree on prices, the gain may be lost',
             'Good answers explain why the new firms came and what made the price fall'],
-           real='Figures from general knowledge, rounded. ',
+           real='Checked 24 Dec 2026: fares, passengers and more than 100 trains a day are from the newspaper Ara, 2025. Trains now carry over 80% of those who travel by rail or air between the cities.',
            facts='the Spanish competition authority and press reports', own=True)
     T.nine(OB, (1690, 'compares two outputs on one curve in simple form: total revenue against profit, with a table of numbers in words'), 'AQA 2025 P1 Q12 (9-mark, easier)', 'Growth before profit',
-           """Uber, the taxi app, lost more than $30 billion before it made its first yearly profit from its operations in 2023. For years it had kept fares low in order to win customers and drivers from its rivals. Its founders spoke more about growth than about profit. Take a taxi app that would make the most profit with 300,000 trips a month at £8 each. If it wants 450,000 trips, it has to cut the fare to £6. Its profit is then £400,000 a month lower than it could be, but its name is known all over the city.""",
+           """Uber, the taxi app, had lost more than $12 billion by 2019. It made its first yearly profit from its operations in 2023. For years it had kept fares low in order to win customers and drivers from its rivals. Its founders spoke more about growth than about profit. Take a taxi app that would make the most profit with 300,000 trips a month at £8 each. If it wants 450,000 trips, it has to cut the fare to £6. Its profit is then £400,000 a month lower than it could be, but its name is known all over the city.""",
            'it has to cut the fare to £6', 'With the help of a diagram, explain why a firm may produce more than the output at which its profit is highest.',
            'MC and MR curves with AR: profit is highest at 300,000 trips, where MC = MR; at 450,000 the price on the AR curve is £6 instead of £8, and MC is above MR',
            ['Profit is highest where MC = MR, here at 300,000 trips',
@@ -34,7 +34,7 @@ def register(B):
             'The firm can choose this as long as its owners accept lower profit or losses for a time',
             'In a large company managers may do the same against the wishes of the owners',
             'Good answers explain MC = MR and name a reason from the extract'],
-           real='Figures from general knowledge, rounded. The fares and trips of the taxi app in the example are invented.',
+           real='Checked 24 Dec 2026: losses of more than $12 billion from 2014 (Statista, 2019) and an operating profit of $1.1 billion in 2023 (City AM). The fares and trips of the taxi app in the example are invented.',
            facts="Uber's company reports (the second taxi app is an example)", own=True)
 
     # ------------------------------- 9 marks, A*
@@ -52,10 +52,10 @@ def register(B):
             'It lasts longer when the game is repeated, cheating is easily seen and punished, and firms are few and alike: the truck cartel lasted 14 years',
             'Consumers gain when it breaks: lower price, higher output',
             'Good answers go through the choices of one firm for both moves of the other'],
-           real='Figures from general knowledge, rounded. The profits in the matrix are an example.',
+           real='Checked 24 Dec 2026: the European Commission fined five truck makers €2.93 billion in 2016 for 14 years of collusion; MAN paid nothing. The profits in the matrix are an example.',
            facts='the European Commission, 2016 (the profits are an example)', own=True)
     T.nine(MC, (1920, 'the long-run tangency with entry and two inefficiencies: 2023 P1 Q9 weak answers had inaccurate diagrams, shaky definitions or confused it with monopoly'), 'AQA 2023 P1 Q09 (harder, 9-mark)', 'Another barber on the high street',
-           """The number of barber shops in the UK has grown by about half since 2018. It costs little to open one, and each tries to be a little different, with hot towels, coffee or late opening. Take a barber who opened when there were three in her street. In the first years she had fifty customers a week for each chair and earned far more than she had as an employee. There are now nineteen barbers nearby. She has twenty customers for each chair, two of her four chairs are empty on most days, and she earns about what she would earn elsewhere.""",
+           """More than 2,300 barber shops opened in the UK in 2023 alone. It costs little to open one, and each tries to be a little different, with hot towels, coffee or late opening. Take a barber who opened when there were three in her street. In the first years she had fifty customers a week for each chair and earned far more than she had as an employee. There are now nineteen barbers nearby. She has twenty customers for each chair, two of her four chairs are empty on most days, and she earns about what she would earn elsewhere.""",
            'two of her four chairs are empty on most days', 'With the help of a diagram, explain why firms in this market make only normal profit in the long run and have spare capacity.',
            'monopolistic competition in the long run: AR and MR have shifted left until AR touches AC at the profit-maximising output, to the left of the lowest point of AC',
            ['Monopolistic competition: many firms, low barriers ([[It costs little to open one]]), products that differ a little ([[hot towels, coffee or late opening]])',
@@ -67,7 +67,7 @@ def register(B):
             'The price need not fall much: the adjustment can come through fewer customers',
             'No entry and no exit any more: long-run equilibrium',
             'Good answers explain why a downward-sloping AR makes spare capacity unavoidable'],
-           real='Figures from general knowledge, rounded. The barber and her figures are an example.',
+           real='Checked 24 Dec 2026: 2,300 openings and 19,404 independent barbers in all (Local Data Company, reported on Inkl). The barber and her figures are an example.',
            facts='Local Data Company, as reported in the press (the barber is an example)', own=True)
 
     # ------------------------------- 15 marks, B
@@ -83,9 +83,9 @@ def register(B):
            'Power over price: a price taker with a horizontal demand curve, a price maker with a downward-sloping one (diagram)',
            'The spectrum: perfect competition, monopolistic competition, oligopoly, monopoly',
            'Good answers develop two or three features and apply them to different examples'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: Tesco, Sainsbury\'s, Asda and Aldi had 66.5% of grocery sales in December 2025 (Kantar). The rest is from general knowledge.')
     T.one(OB, (1690, 'objectives in a list with a reason each: the straightforward half of what 2025 P1 Q12 asked'), 'AQA 2025 P1 Q12 (15-mark, easier)', 15,
-          'Most cafes that open in the UK try first of all to survive, and many close within three years. Greggs, with more than 2,600 shops, has said that it wants to have well over 3,000. The John Lewis Partnership belongs to its workers, and many football clubs lose money year after year in order to win. Economists often assume that all firms maximise profit. However, this may not describe each of them.',
+          'Most cafes that open in the UK try first of all to survive, and many close within three years. Greggs, with more than 2,700 shops, has said that it wants to have well over 3,000. The John Lewis Partnership belongs to its workers, and many football clubs lose money year after year in order to win. Economists often assume that all firms maximise profit. However, this may not describe each of them.',
           'Explain why different firms may have different objectives.',
           ['Traditional assumption: firms maximise profit: total revenue minus total cost is highest where MC = MR (diagram)',
            'Reason: income for the owners, money to invest, safety against takeover',
@@ -97,11 +97,11 @@ def register(B):
            'In large firms owners and managers are different people with different aims',
            'Objectives change with time: survival first, profit later',
            'Good answers develop two or three objectives with a type of firm for each and a reason'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: Greggs had 2,739 shops at the end of 2025 and aims at over 3,000 (The Caterer). The rest is from general knowledge.')
 
     # ------------------------------- 15 marks, A*
     T.one(EF, (1930, 'static against dynamic efficiency with X-inefficiency across structures: 2023 P1 Q10, the essay with the lowest mean, had these in vague form'), 'AQA 2023 P1 Q10 (15-mark shape)', 15,
-          'The price of wheat on world markets is close to its cost, and no single farmer can push it up. But farmers rarely invent new kinds of wheat or new tractors. These come mostly from a few large firms and from universities. Drug companies charge prices far above the cost of making a pill, and spend tens of billions of pounds a year on research. Some economists prefer low prices today. Others put more weight on new products tomorrow.',
+          'The price of wheat on world markets is close to its cost, and no single farmer can push it up. But farmers rarely invent new kinds of wheat or new tractors. These come mostly from a few large firms and from universities. Drug companies charge prices far above the cost of making a pill, and together spent almost $290 billion on research in 2024. Some economists prefer low prices today. Others put more weight on new products tomorrow.',
           'Explain why a market structure that is efficient at one point in time may not be efficient over time.',
           ['Static efficiency: productive (lowest average cost) and allocative (P = MC) at a given technology',
            'Perfect competition reaches both in the long run (diagram)',
@@ -113,9 +113,9 @@ def register(B):
            'So the pressure is strongest where a few firms compete by innovation: oligopoly, contestable markets',
            'Industries differ: in wheat new methods come from outside, in medicines from the firms',
            'Good answers define each kind exactly and explain means and motive to innovate separately'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: $288 billion was spent on research by the drug industry worldwide in 2024 (BioSpace). The rest is from general knowledge.')
     T.one(OL, (1910, 'conditions for competition by means other than price, joined to interdependence: 2022 P1 Q7 many never explained interdependence, and 2025 P1 Q10 leaned on the kink and asserted the rest'), 'AQA 2022 P1 Q07 (15-mark shape)', 15,
-          "Coca-Cola and PepsiCo have sold similar drinks at similar prices for more than a hundred years. Coca-Cola alone spends about $5 billion a year on advertising. In the UK, supermarkets give loyalty cards to their customers and watch each other's prices every day. A cut in price can be copied within hours. A brand that people trust takes years to build.",
+          "Coca-Cola and PepsiCo have sold similar drinks at similar prices for more than a hundred years. Coca-Cola alone spent more than $5 billion on advertising in 2025. In the UK, supermarkets give loyalty cards to their customers and watch each other's prices every day. A cut in price can be copied within hours. A brand that people trust takes years to build.",
           'Explain why firms in an oligopoly often prefer to compete by means other than price.',
           ['Interdependence: each firm has to expect a reaction from its rivals',
            'A cut in price is matched at once, so that all earn less: price war; a rise is not followed (kinked demand curve, diagram)',
@@ -127,7 +127,7 @@ def register(B):
            "Game: each would gain if both spent less, but neither dares to begin: a prisoners' dilemma in advertising",
            'Exceptions: price wars when demand falls, when costs differ or when one wants to drive out another',
            'Good answers start from the reaction of rivals and explain why some moves cause less of it'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: Coca-Cola spent $5.4 billion on advertising in 2025 (annual report). The rest is from general knowledge.')
 
     # ------------------------------- 25 marks, B
     T.one(OL, (1680, 'a market that all know, with standard points on few large firms: 2025 P1 Q10 on oligopoly had the highest 25-mark mean'), 'AQA 2025 P1 Q10 (easier)', 25,
@@ -147,7 +147,7 @@ def register(B):
            'Government failure: breaking up chains or helping small ones needs information that regulators lack and may raise costs',
            "Examples: the entry of Aldi and Lidl, which pushed prices down; the proposed merger of Sainsbury's and Asda, blocked in 2019; Amazon Fresh, which decided in 2025 to close its UK shops; Germany, with four large groups and low food prices",
            'An overall assessment of whether consumers would be better off with more groups'],
-          'The share is rounded (2025 and 2026). The Competition and Markets Authority reported on groceries in July 2023 (general knowledge).')
+          'Checked 24 Dec 2026: the four chains had 66.5% of sales in December 2025 (Kantar). The Competition and Markets Authority reported on groceries on 20 July 2023.')
     T.one(CC, (1690, 'advertising: costs and benefits that are easy to find, with one or two diagrams from the course'), 'AQA 2023 P1 Q04 (shape)', 25,
           'Firms in the UK spend more than £40 billion a year on advertising, more than the government spends on the police. Most of it now goes to a few online platforms. Some economists say that much of this only moves customers from one brand to another. Others reply that advertising tells people about new products and pays for services, such as search engines and television, that they use free of charge.',
           'Evaluate the view that advertising by firms is a waste of resources.',
@@ -165,7 +165,7 @@ def register(B):
            'Government failure: bans may be hard to enforce online, and firms look for ways round them',
            'Examples: the ban on advertising tobacco; the UK limits on advertising unhealthy food before 9 pm and online (January 2026); Apple, which became known through advertising; Aldi, which used cheap adverts that compared prices; perfume, where the brand is most of what is sold',
            'An overall assessment of whether advertising is a waste of resources'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: £46.7 billion was spent on advertising in 2025, most of it online (Advertising Association and WARC). Spending on the police is from general knowledge.')
 
     # ------------------------------- 25 marks, A*
     T.one(OB, (1950, 'separation of ownership and control under pressure from markets: 2025 P1 Q12 had the lowest 25-mark mean, few reaching the principal and agent problem'), 'AQA 2025 P1 Q12 (harder)', 25,
@@ -185,9 +185,9 @@ def register(B):
            'Judgement: true for small firms in competitive markets, not for large ones with market power, where many of the most important decisions are made',
            'Examples: Thames Water, a regional monopoly that built up large debts; Kodak and Nokia, which competition punished within a few years; Royal Bank of Scotland, whose managers bought ABN AMRO in 2007 and nearly destroyed the bank; Cadbury, taken over by Kraft in 2010; IKEA, controlled by a foundation',
            'An overall assessment of whether the aim of managers matters'],
-          'Figures from general knowledge, rounded. ')
+          'Friedman\'s argument is from his essay of 1953. The other examples are from general knowledge.')
     T.one(MC, (1910, 'variety against efficiency with loss measured on two sides: 2023 P1 Q9 on this structure was let down by shaky definitions of efficiency'), 'AQA 2023 P1 Q09 (25-mark shape)', 25,
-          'A large UK supermarket sells around 40,000 different products, including dozens of kinds of toothpaste. Aldi sells about 2,000 and is often cheaper. In a famous experiment in California, shoppers who were offered 24 kinds of jam were less likely to buy any than those who were offered six. However, later studies have not always found the same result, and many shoppers say that they enjoy the choice.',
+          'A large UK supermarket sells around 40,000 different products, including dozens of kinds of toothpaste. Aldi, which is often cheaper, says that its main range is only about 2,000. In a famous experiment in California, shoppers who were offered 24 kinds of jam were less likely to buy any than those who were offered six. However, later studies have not always found the same result, and many shoppers say that they enjoy the choice.',
           'Assess the view that consumers have more choice than is good for them.',
           ['Product differentiation in monopolistic competition and oligopoly: each version has its own small demand',
            'Cost of variety: small output of each: average cost above its minimum (diagram: tangency to the left of the lowest AC)',
@@ -204,4 +204,4 @@ def register(B):
            'Judgement: rarely too much choice as such; too much noise where goods are complicated or differ only in name',
            'Examples: Aldi and Lidl; energy tariffs in the UK, which the regulator limited to four for each supplier in 2014 and later freed again; Procter & Gamble and Unilever, which own many brands of the same product; streaming services with thousands of films',
            'An overall assessment of whether consumers have more choice than is good for them'],
-          'Figures from general knowledge, rounded. The jam study is by Sheena Iyengar and Mark Lepper (2000).')
+          'Checked 24 Dec 2026: Aldi gives about 2,000 for its main range, but the competition authority counted 4,000 to 5,000 with every flavour and special offer (The Grocer). A review of 50 experiments found an average effect of about zero (Psychology Today). The 40,000 is from general knowledge. The jam study is by Sheena Iyengar and Mark Lepper (2000).')

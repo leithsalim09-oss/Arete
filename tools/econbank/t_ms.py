@@ -199,7 +199,7 @@ def register(B):
 
     # =============================== NINE-MARKERS ===============================
     T.nine(MO, (1720, 'long-run tangency diagram: 2023 P1 Q09, where nearly 40% reached Level 3'), 'AQA 2023 P1 Q09 (9-mark shape)', 'Coffee on every corner',
-           """The UK has more than 11,000 branded coffee shops, over twice as many as fifteen years ago, and thousands of independent ones. Take the owner of a cafe who opened when there was only one other in the street. In her first year people queued at the door, and she earned far more than in her old office job. There are eleven cafes now. One roasts its own beans, one sells only vegan cakes and one welcomes dogs. Her tables are half empty in the afternoon. She still pays herself a wage, but it is no more than she could get in an office.""",
+           """The UK has more than 12,000 branded coffee shops, far more than fifteen years ago, and thousands of independent ones. Take the owner of a cafe who opened when there was only one other in the street. In her first year people queued at the door, and she earned far more than in her old office job. There are eleven cafes now. One roasts its own beans, one sells only vegan cakes and one welcomes dogs. Her tables are half empty in the afternoon. She still pays herself a wage, but it is no more than she could get in an office.""",
            'There are eleven cafes now', 'With the help of a diagram, explain why firms in monopolistic competition may earn only normal profit in the long run.',
            'long-run equilibrium: AR touches AC at Q1 (to the left of the lowest point of AC), where MC = MR and price equals average cost',
            ['Monopolistic competition: many firms, products that differ a little ([[One roasts its own beans]]), low barriers to entry',
@@ -210,7 +210,7 @@ def register(B):
             'Normal profit just covers the opportunity cost ([[no more than she could get in an office]])',
             'The firm does not produce at the lowest average cost: spare capacity ([[half empty in the afternoon]])',
             'If too many enter, losses drive some out and AR shifts back'],
-           real='Figures from general knowledge, rounded. The owner and her street are an example.',
+           real='Checked 24 Dec 2026: 12,313 branded outlets (World Coffee Portal, February 2026). The growth over fifteen years and the number of independent shops are from general knowledge. The owner and her street are an example.',
            facts='World Coffee Portal (the cafe is an example)')
     T.nine(OL, (1810, '2022 P1 Q07: many could draw the kink but not use it, and few explained interdependence'), 'AQA 2022 P1 Q07', 'Petrol prices across the road',
            """The UK competition authority found in 2023 that drivers were paying more for petrol because supermarkets had become less eager to compete on price. Petrol is much the same everywhere, and prices are shown on large signs. Take two stations on opposite sides of a road, both charging 141.9p a litre. When one raises its price by two pence, most of its customers cross the road. When it cuts its price by three pence, the other does the same within an hour, and neither sells much more than usual. After a while both leave their prices alone.""",
@@ -224,7 +224,7 @@ def register(B):
             'Firms then compete in other ways: loyalty cards, shops, quality',
             'The model does not explain how the price was set, and prices do change when costs change for all firms together',
             'Good answers explain the reactions of rivals and use the diagram, and do not only draw it'],
-           real='The Competition and Markets Authority reported on road fuel in July 2023 (general knowledge). The two stations are an example.',
+           real='Checked 24 Dec 2026: the Competition and Markets Authority reported in July 2023 that drivers paid about 6p a litre more at supermarkets in 2022 because competition had weakened. The two stations are an example.',
            facts='the Competition and Markets Authority, 2023 (the two stations are an example)')
     T.nine(CT, (1780, 'hit-and-run and sunk costs as a diagram question: listed in the spec notes as never set'), 'AQA 2018 P1 Q03 (9-mark shape)', 'One airline on the route',
            """On many routes between smaller European cities only one airline flies. That does not always mean that fares are high. Take an airline that is alone on a route and charges £38 on average. Its own figures show that a fare of £60 would bring the highest profit in the short run. But Ryanair, easyJet and Wizz Air have hundreds of aircraft that they can move from one route to another in a few weeks. A rival could fly the route for one summer and leave again in the autumn with little loss. So the airline keeps its fare where it is.""",
@@ -328,7 +328,7 @@ def register(B):
                   'Evaluation: inefficient against the model of perfect competition, but not a waste if consumers value variety; the case is weaker where differences are only in the packaging',
                   'Examples: hairdressers and cafes; the growth of craft bakeries and independent coffee shops; chains such as Greggs, which have replaced many small bakers at lower prices; restaurants, where new kinds of food often start in small firms',
                   'An overall assessment of whether it is a waste of resources'],
-            'Figures from general knowledge, rounded.')
+            'Checked 24 Dec 2026: there are about 63,800 hair and beauty businesses in the UK, and more than 80% have fewer than five workers (National Hair and Beauty Federation, 2024). The empty chairs and the other examples are from general knowledge.')
 
     # =============================== CONTEXTS ===============================
     f1 = chart('Market shares of mobile phone networks in Austria before and after the merger (% of customers)', ['A1', 'T-Mobile', 'Orange', 'Three'], [('End of 2012', [F(397, 10), F(307, 10), F(171, 10), F(126, 10)]), ('Start of 2013', [F(455, 10), F(304, 10), F(0), F(241, 10)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(i, j) for i in range(2) for j in range(4)], half=True, source='RTR (Austrian telecoms regulator)')
@@ -373,7 +373,7 @@ def register(B):
                "Examples: Vodafone and Three in the UK (2025); Sainsbury's and Asda, blocked in 2019; easyJet and Go (2002), after which fares stayed low because Ryanair and others remained",
                'Evaluation: in Austria the evidence suggests that many consumers lost for some years, but "always" is too strong: it depends on economies of scale, on entry and on the conditions set',
                "An overall assessment of whether such mergers are always against consumers' interests"],
-              'Checked 24 Dec 2026: market shares are from the Austrian regulator RTR; the estimated price rises, the entry of new brands in 2015 and the fall in prices are from the Austrian competition authority BWB (March 2016); the UK merger of 2025 was checked on 23 Dec 2026. Part of the rise in the share of A1 came from Yesss!, a brand that it bought from Orange. The payment for frequencies and the role of Hofer are from general knowledge.',
+              'Checked 24 Dec 2026: market shares are from the Austrian regulator RTR; the estimated price rises, the entry of new brands in 2015 and the fall in prices are from the Austrian competition authority BWB (March 2016); the UK merger of 2025 was checked on 23 Dec 2026. Part of the rise in the share of A1 came from Yesss!, a brand that it bought from Orange. The €2.014 billion paid for frequencies is from RTR, October 2013. The role of Hofer is from general knowledge.',
               facts='the Austrian regulator RTR and competition authority BWB, 2016')
 
     f1 = chart('Passengers on long-distance coaches within Germany (million a year)', ['2012', '2013', '2017'], [('Passengers', [F(30, 10), F(82, 10), F(228, 10)])], 'Million', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1)], half=True, source='KIT and ZEW, from official statistics')
@@ -417,5 +417,5 @@ def register(B):
                'Examples: Ryanair and easyJet, which can move aircraft between routes; Google, where users could switch in a second and few do; mobile phone networks, with high sunk costs; UK coaches after 1980, where National Express kept most of the market after it was opened',
                'Evaluation: the threat matters more where entry is quick and cheap, as here; it has to be protected, or the number of firms becomes the only defence',
                'An overall assessment of whether the threat matters more than the number of firms'],
-              'Checked 24 Dec 2026: passengers, the share of more than 95% and prices in 2015 are from a paper of the Karlsruhe Institute of Technology (KIT); number of routes, prices by number of firms, entries and exits are from a ZEW discussion paper of 2015; the share was about 97% in 2024 (Statista). Other facts are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: passengers, the share of more than 95% and prices in 2015 are from a paper of the Karlsruhe Institute of Technology (KIT); number of routes, prices by number of firms, entries and exits are from a ZEW discussion paper of 2015; the share was about 97% in 2024 (Statista). The takeovers of 2015 and 2016 are from Wikipedia. Other facts are from general knowledge, rounded.',
               facts='KIT and ZEW research papers')
