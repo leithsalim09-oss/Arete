@@ -5,7 +5,7 @@
   const fail = (m = 'Math ERROR') => {
     throw new CalcError(m);
   };
-  const S = { angle: 'Rad', complex: 'Real', display: 'Norm1', fraction: 'improper', pi: true, q: 'Standard' };
+  const S = { angle: 'Rad', complex: 'Real', display: 'Norm1', fraction: 'improper', pi: true, q: 'Standard', simplify: 'Auto', x10: 'Sci' };
 
   // ---------- exact numbers: a list of (p/q)·√n·π^k ----------
   const big = BigInt;
@@ -670,7 +670,23 @@
   const FUNCS = [...PREFIX, 'exp', 'abs', 'Int', 'Frac', 'Intg', 'Rnd', 'RndFix', 'GCD', 'LCM', 'MOD', 'root', 'logb', 'int', 'diff', 'diff2', 'sum', 'SolveN', 'Solve', 'FMin', 'FMax', 'RanInt#', 'RanNorm#', 'RanBin#', 'RanList#', 'Pol', 'Rec', 'Arg', 'Conjg', 'ReP', 'ImP',
     'Det', 'Trn', 'Identity', 'Ref', 'Rref', 'Augment', 'Dim', 'DotP', 'CrossP', 'Angle', 'UnitV', 'Norm', 'Min', 'Max', 'Mean', 'Median', 'Sum', 'Prod', 'Cuml', 'Percent', 'ΔList', 'Seq', 'StdDev', 'StdDevσ', 'Variance', 'Varianceσ',
     'NormPD', 'NormCD', 'InvNormCD', 'BinomialPD', 'BinomialCD', 'InvBinomialCD', 'PoissonPD', 'PoissonCD', 'InvPoissonCD', 'GeoPD', 'GeoCD', 'InvGeoCD', 'HypergeoPD', 'HypergeoCD', 'InvHypergeoCD', 'tPD', 'tCD', 'InvTCD', 'ChiPD', 'ChiCD', 'InvChiCD', 'FPD', 'FCD', 'InvFCD', 'P', 'Q', 'R', 'frac', 'mixed'];
-  const FSET = new Set(FUNCS);
+  const FSET = new Set([...FUNCS, 'MOD_Exp', 'RanSamp#', 'List→Mat', 'Mat→List']);
+  // engineering symbols: the letter is kept in brackets so that it is not taken for a variable
+  const ENGINEER = Object.fromEntries([...'fpnμmkMGTPE'].map((c, i) => [`⟪${c}⟫`, 3 * (i < 5 ? i - 5 : i - 4)]));
+  // unit: [kind, size in the kind's own base unit, zero point]
+  const UNIT = {};
+  const units = (kind, all) => all.forEach(([name, size, zero = 0]) => (UNIT[`[${name}]`] = [kind, size, zero]));
+  units('Length', [['fm', 1e-15], ['Å', 1e-10], ['μm', 1e-6], ['mm', 1e-3], ['cm', 0.01], ['m', 1], ['km', 1000], ['AU', 149597870700], ['l.y.', 9460730472580800], ['pc', 3.0856775814913673e16], ['Mil', 2.54e-5], ['in', 0.0254], ['ft', 0.3048], ['yd', 0.9144], ['fath', 1.8288], ['rd', 5.0292], ['mile', 1609.344], ['n mile', 1852]]);
+  units('Area', [['cm²', 1e-4], ['m²', 1], ['ha', 1e4], ['km²', 1e6], ['in²', 6.4516e-4], ['ft²', 0.09290304], ['yd²', 0.83612736], ['acre', 4046.8564224], ['mile²', 2589988.110336]]);
+  units('Volume', [['cm³', 1e-6], ['mL', 1e-6], ['L', 1e-3], ['m³', 1], ['in³', 1.6387064e-5], ['ft³', 0.028316846592], ['fl_oz(UK)', 2.84130625e-5], ['fl_oz(US)', 2.95735295625e-5], ['gal(US)', 0.003785411784], ['gal(UK)', 0.00454609], ['pt', 4.73176473e-4], ['qt', 9.46352946e-4], ['tsp', 4.92892159375e-6], ['tbsp', 1.478676478125e-5], ['cup', 2.365882365e-4]]);
+  units('Time', [['ns', 1e-9], ['μs', 1e-6], ['ms', 1e-3], ['s', 1], ['min', 60], ['h', 3600], ['day', 86400], ['week', 604800], ['yr', 31536000], ['s-yr', 31558149.54], ['t-yr', 31556925.19]]);
+  units('Temperature', [['°C', 1, 273.15], ['K', 1], ['°F', 5 / 9, 459.67 * (5 / 9)], ['°R', 5 / 9]]);
+  units('Velocity', [['m/s', 1], ['km/h', 1 / 3.6], ['knot', 1852 / 3600], ['ft/s', 0.3048], ['mile/h', 0.44704]]);
+  units('Mass', [['u', 1.6605390666e-27], ['mg', 1e-6], ['g', 1e-3], ['kg', 1], ['mton', 1000], ['oz', 0.028349523125], ['lb', 0.45359237], ['slug', 14.593902937], ['ton(short)', 907.18474], ['ton(long)', 1016.0469088]]);
+  units('Force', [['N', 1], ['lbf', 4.4482216152605], ['tonf', 9964.01641818352], ['dyne', 1e-5], ['kgf', 9.80665]]);
+  units('Pressure', [['Pa', 1], ['kPa', 1000], ['mmH₂O', 9.80665], ['mmHg', 133.322387415], ['atm', 101325], ['inH₂O', 249.08891], ['inHg', 3386.388640341], ['lbf/in²', 6894.757293168], ['bar', 1e5], ['kgf/cm²', 98066.5]]);
+  units('Energy', [['eV', 1.602176634e-19], ['J', 1], ['calth', 4.184], ['cal15', 4.1855], ['calIT', 4.1868], ['kcalth', 4184], ['kcal15', 4185.5], ['kcalIT', 4186.8], ['l-atm', 101.325], ['kW·h', 3.6e6], ['ft·lbf', 1.3558179483314], ['Btu', 1055.05585262], ['erg', 1e-7], ['kgf·m', 9.80665]]);
+  units('Power', [['W', 1], ['calth/s', 4.184], ['hp', 745.69987158227], ['ft·lbf/s', 1.3558179483314], ['Btu/min', 17.584264210333]]);
   // Turns typed text into a row, for tests and for the computer keyboard
   function tokenize(s) {
     const out = [];
@@ -690,7 +706,16 @@
       let e = relation();
       while (take('→')) {
         const t = row[i++];
-        if (isVar(t)) e = ['store', e, t];
+        if (isVar(t)) {
+          e = ['store', e, t];
+          // 10→A~F puts the value in every letter from A to F
+          if (take('~')) {
+            const code = (v) => (v || '').toUpperCase().charCodeAt(0);
+            const last = row[i++];
+            if (!/^[A-Zx]$/.test(last || '') || !/^[A-Zx]$/.test(t) || code(last) <= code(t)) bad();
+            for (let c = code(t) + 1; c <= code(last); c++) e = ['store', e, c === 88 ? 'x' : String.fromCharCode(c)];
+          }
+        }
         else if (/^(Mat|Vct|List)/.test(t || '')) {
           const ix = at() === '[' ? index() : null;
           e = ['store', e, t.replace(' ', ''), ix];
@@ -758,9 +783,18 @@
         else if (take('⁻¹')) e = ['bin', '^', e, ['num', int(-1)]];
         else if (take('×₁₀')) {
           const p = at();
-          if (!p || p.k !== 'pow') bad();
+          let n;
+          if (p && p.k === 'pow') (i++, (n = sub(p.r[0])));
+          else n = take('−') ? ['neg', atom()] : atom();
+          e = ['bin', '×', e, ['bin', '^', ['num', int(10)], n]];
+        } else if (ENGINEER[t]) {
           i++;
-          e = ['bin', '×', e, ['bin', '^', ['num', int(10)], sub(p.r[0])]];
+          e = ['bin', '×', e, ['bin', '^', ['num', int(10)], ['num', int(ENGINEER[t])]]];
+        } else if (UNIT[t]) {
+          i++;
+          const to = take('⇨') && row[i++];
+          if (!UNIT[to] || UNIT[to][0] !== UNIT[t][0]) bad();
+          e = ['call', 'convert', [e], [t, to]];
         } else if (take('!')) e = ['call', 'fact', [e]];
         else if (take('%')) e = ['bin', '÷', e, ['num', int(100)]];
         else if (t === '°' || t === 'ʳ' || t === 'ᵍ') {
@@ -1040,6 +1074,21 @@
       const one = () => int(Array.from({ length: whole(n) }, () => Math.random() < p.f).filter(Boolean).length);
       return k ? Array.from({ length: whole(k) }, one) : one();
     },
+    MOD_Exp(n, p, m) {
+      let [b, k, q] = [n, p, m].map((v) => BigInt(whole(v)));
+      if (k < 0n || q <= 0n) fail('Argument ERROR');
+      let r = 1n % q;
+      for (b = ((b % q) + q) % q; k > 0n; k >>= 1n, b = (b * b) % q) if (k & 1n) r = (r * b) % q;
+      return int(Number(r));
+    },
+    'RanSamp#'(l, n, once) {
+      const left = [...list(l)],
+        k = whole(n);
+      if (k < 1 || (once?.f && k > left.length)) fail('Argument ERROR');
+      return Array.from({ length: k }, () => (once?.f ? left.splice(Math.floor(Math.random() * left.length), 1)[0] : left[Math.floor(Math.random() * left.length)]));
+    },
+    'List→Mat': (...ls) => (ls.every((l) => list(l).length === ls[0].length) ? mat(ls[0].map((_, i) => ls.map((l) => l[i]))) : fail('Dimension ERROR')),
+    'Mat→List': (m, n) => m.map((r) => r[whole(n) - 1] || fail('Dimension ERROR')),
     'RanList#': (n) => Array.from({ length: whole(n) }, () => num(Math.random())),
     Det: (m) => reduceRows(square(m), false).det, Trn: (m) => mat(m[0].map((_, j) => m.map((r) => r[j]))),
     Identity: (n) => identity(whole(n)), Ref: (m) => reduceRows(m, false).m, Rref: (m) => reduceRows(m, true).m,
@@ -1122,8 +1171,8 @@
     if (op === 'num') return () => (e[1].real ? e[1].f : NaN);
     if (op === 'var') {
       if (e[1] in env) return () => (typeof env[e[1]] === 'number' ? env[e[1]] : env[e[1]].f);
-      const v = getVar(e[1]);
-      return isNum(v) ? () => v.f : () => NaN;
+      const v = VARS[e[1]] ?? (e[1].length === 1 || e[1] === 'Ans' ? int(0) : null); // an empty list or matrix has no graph
+      return v && isNum(v) ? () => v.f : () => NaN;
     }
     if (op === 'neg') {
       const a = quick(e[1], env);
@@ -1343,6 +1392,10 @@
       case 'call': {
         const [, f, a, extra] = e;
         const need = (n) => a.length === n || fail('Syntax ERROR');
+        if (f === 'convert') {
+          const [[, p, p0], [, q, q0]] = extra.map((u) => UNIT[u]);
+          return lift((v) => (v.real ? num(Number((((v.f * p + p0 - q0) / q)).toPrecision(13))) : fail()))(run(a[0], env));
+        }
         if (f === 'unit') {
           const v = scalar(run(a[0], env)),
             from = { '°': 'Deg', 'ʳ': 'Rad', 'ᵍ': 'Gra' }[extra];
@@ -1455,6 +1508,10 @@
   // mode: std, dec, mixed, dms
   function realRow(f, e, mode = 'std') {
     if (mode === 'dms') return dmsRow(f);
+    if (mode.startsWith?.('eng') && f) {
+      const p = 3 * (Math.floor(Math.floor(Math.log10(Math.abs(f)) + 1e-12) / 3) - Number(mode.slice(3)));
+      return sciRow(String(Number((f / 10 ** p).toPrecision(10))).replace('-', '−'), p);
+    }
     if (mode !== 'dec') {
       const row = exactRow(S.pi || isRat(e) ? e : null, mode === 'mixed' || (mode === 'std' && S.fraction === 'mixed'));
       if (row && !(S.display.match(/Fix|Sci/) && isRat(e) && ratOf(e).q === 1n)) return row;
@@ -1465,7 +1522,7 @@
     if (v.mat) return [{ k: 'mat', r: v.map((r) => r.map((x) => show(x, mode))) }];
     if (isList(v)) return ['{', ...v.flatMap((x, i) => (i ? [',', ...show(x, mode)] : show(x, mode))), '}'];
     if (v.real) return realRow(v.f, v.e, mode);
-    if (S.complex === 'r∠θ') return [...show(F.abs(v), mode), '∠', ...show(F.Arg(v), mode)];
+    if (mode === 'polar' || (mode !== 'rect' && S.complex === 'r∠θ')) return [...show(F.abs(v), mode), '∠', ...show(F.Arg(v), mode)];
     const im = realRow(Math.abs(v.g), v.g < 0 ? eNeg(v.h) : v.h, mode);
     const one = im.length === 1 && im[0] === '1' ? [] : im;
     if (v.f === 0) return [...(v.g < 0 ? ['−'] : []), ...one, 'i'];
@@ -1883,7 +1940,7 @@
     return out;
   }
 
-  const api = { S, Num, CalcError, VARS, FNS, D, T, REG, num, int, rat, mat, isNum, isList, parse, tokenize, run, evaluate, asFunction, show, realRow, decimalRow, hasExact, text, integrate, derivative, roots, golden, bisect, newton, recover, tidyFloat, fractionOf, simultaneous, polynomial, oneVar, twoVar, regression, factorise, perTurn, fix, add, sub, mul, div, neg, abs: F.abs };
+  const api = { S, Num, CalcError, VARS, FNS, UNIT, D, T, REG, num, int, rat, mat, isNum, isList, parse, tokenize, run, evaluate, asFunction, show, realRow, decimalRow, hasExact, text, integrate, derivative, roots, golden, bisect, newton, recover, tidyFloat, fractionOf, simultaneous, polynomial, oneVar, twoVar, regression, factorise, perTurn, fix, add, sub, mul, div, neg, abs: F.abs };
   if (typeof module !== 'undefined') module.exports = api;
   root.CG = api;
 })(typeof window === 'undefined' ? globalThis : window);

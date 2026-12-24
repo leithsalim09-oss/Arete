@@ -2,9 +2,9 @@
 
 python3 render.py legends/ out.png [up|down] [scale] [samples]
 Units: one Blender unit is 10 case pixels. The case is 417 by 888 pixels, the same numbers style.css uses.
-legends/ holds faces.png and labels.png, made by legend.js.
+legends/ holds faces.png and labels.png, made by legend.js. Key positions come from keys.json, measured from photos of a real one.
 """
-import bpy, sys, math
+import bpy, sys, math, json, os
 from mathutils import Vector
 
 legend, out, state = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -70,14 +70,15 @@ def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, prin
     return m
 
 
-BODY = plastic('body', (0.013, 0.013, 0.0145), 0.42, grain=0.35, grain_size=26)
+BODY = plastic('body', (0.016, 0.016, 0.018), 0.44, grain=0.9, grain_size=15)
+EDGE = plastic('edge', (0.034, 0.034, 0.038), 0.40, grain=0.5, grain_size=15, print_on=None)
 PANEL = plastic('panel', (0.0015, 0.0015, 0.0018), 0.10, coat=0.6)
-GLOSS = plastic('gloss', (0.004, 0.004, 0.0045), 0.14, coat=0.5, print_on=None)
+RING = plastic('ring', (0.055, 0.055, 0.062), 0.26, coat=0.35, print_on=None)
 WELL = plastic('well', (0.006, 0.006, 0.007), 0.32, print_on=None)
-LIGHT = plastic('light', (0.90, 0.905, 0.91), 0.20, coat=0.55, sub=0.06, print_on='faces')
-DARK = plastic('dark', (0.015, 0.015, 0.017), 0.24, coat=0.5, print_on='faces')
-TEAL = plastic('teal', (0.05, 0.68, 0.56), 0.20, coat=0.55, sub=0.05, print_on='faces')
-ORANGE = plastic('orange', (1.0, 0.33, 0.006), 0.20, coat=0.55, sub=0.05, print_on='faces')
+LIGHT = plastic('light', (0.83, 0.835, 0.845), 0.20, coat=0.55, sub=0.06, print_on='faces')
+DARK = plastic('dark', (0.014, 0.014, 0.016), 0.36, grain=0.15, grain_size=30, coat=0.15, print_on='faces')
+TEAL = plastic('teal', (0.13, 0.72, 0.60), 0.20, coat=0.55, sub=0.05, print_on='faces')
+ORANGE = plastic('orange', (0.92, 0.29, 0.012), 0.20, coat=0.55, sub=0.05, print_on='faces')
 
 
 # ---------- shapes ----------
@@ -151,36 +152,38 @@ def dome(x, y, r, top, mat, dish=0.0, edge=0.42, foot=-0.6):
     return o
 
 
-TOP = [53.5, 115.5, 177.5, 239.5, 301.5, 363.5]
-BIG = [53.5, 131, 208.5, 286, 363.5]
-PADS = [(239.5, 361), (177.5, 409), (239.5, 409), (301.5, 409), (239.5, 458)]
+KEYS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'keys.json')))
+SMALL, LARGE = KEYS['SMALL'], KEYS['BIG']
+TOP, BIG = SMALL['x'], LARGE['x']
+R1, R2, R3, R4, R5 = SMALL['y']
+PADS = [(TOP[3], R1), (TOP[2], R2), (TOP[3], R2), (TOP[4], R2), (TOP[3], SMALL['down'])]
 press = -0.5 if state == 'down' else 0.0
 
 holes, keys = [], []
 for x in TOP[:5]:
-    keys += [((x, 361), 18, DARK, 'dk'), ((x, 409), 18, DARK, 'dk')]
+    keys += [((x, y), KEYS['dark'], DARK, 'dk') for y in (R1, R2)]
 for x in TOP:
-    keys += [((x, 468), 19.5, LIGHT, 'lt')] if x != 239.5 else []
-    keys += [((x, y), 19.5, LIGHT, 'lt') for y in (522, 574)]
+    keys += [((x, R3), SMALL['r'], LIGHT, 'lt')] if x != TOP[3] else []
+    keys += [((x, y), SMALL['r'], LIGHT, 'lt') for y in (R4, R5)]
 for x in BIG:
-    keys += [((x, y), 25.5, LIGHT, 'big') for y in (629, 692, 754, 816)]
+    keys += [((x, y), LARGE['r'], LIGHT, 'big') for y in LARGE['y']]
 for (x, y), r, mat, kind in keys:
     if (x, y) in PADS:
         continue
     holes.append(circle(x, y, r + 1.1))
-    mat = {(53.5, 468): TEAL, (115.5, 468): ORANGE}.get((x, y), mat)
+    mat = {(TOP[0], R3): TEAL, (TOP[1], R3): ORANGE}.get((x, y), mat)
     if kind == 'dk':
-        dome(x, y, r, 0.50 + press * 0.8, mat, dish=-0.06, edge=0.32)
+        dome(x, y, r, 0.50 + press * 0.8, mat, dish=-0.20, edge=0.34)
     elif kind == 'lt':
         dome(x, y, r, 0.88 + press, mat, dish=-0.10, edge=0.44)
     else:
         dome(x, y, r, 1.0 + press, mat, dish=-0.14, edge=0.52)
-# the cursor pad: four keys in glossy black rings, joined to OK by narrow arms
+# the cursor pad: four keys in flat sunken rings, joined to OK by arms
 cx, cy = PADS[2]
 
 
 def cross_loop():
-    R, a, hub = 23.6, 5.5, 20.5
+    R, a, hub = 26.3, 8, KEYS['ok'] + 1.2
     half, inner = math.asin(a / R), math.asin(a / hub)
     pts = []
     for q, (ex, ey) in enumerate([PADS[3], PADS[4], PADS[1], PADS[0]]):
@@ -195,22 +198,45 @@ def cross_loop():
 
 
 holes.append(cross_loop())
-slab('well', [cross_loop()], -0.5, 0.05, 0.05, GLOSS)
+moats = [circle(x, y, KEYS['ok'] + 0.6 if (x, y) == (cx, cy) else KEYS['dark'] + 1.5) for x, y in PADS]
+slab('ring', [cross_loop()] + moats, -0.5, -0.05, 0.06, RING)
+slab('well', [cross_loop()], -0.9, -0.62, 0.05, WELL)
 for x, y in PADS:
-    dome(x, y, 18.5, (0.36 if (x, y) == (cx, cy) else 0.56) + press * 0.8, DARK, dish=-0.06, edge=0.32)
+    ok = (x, y) == (cx, cy)
+    dome(x, y, KEYS['ok'] if ok else KEYS['dark'], 0.50 + press * 0.8, DARK, dish=-0.20, edge=0.34)
 # page up and down
-rx, ry = 363.5, 386
-holes.append(rounded(rx - 20.6, ry - 47.1, 41.2, 94.2, 20.6, 24))
-slab('rocker', [rounded(rx - 19.5, ry - 46, 39, 92, 19.5, 24)], -0.5, 0.32 + press * 0.7, 0.16, DARK, 6)
+rx, ry = KEYS['rocker']
+holes.append(rounded(rx - 20.9, ry - 45.1, 41.8, 90.2, 20.9, 24))
+slab('rocker', [rounded(rx - 19.6, ry - 43.8, 39.2, 87.6, 19.6, 24)], -0.5, 0.42 + press * 0.7, 0.3, DARK, 8)
 
-# one sheet of glass runs edge to edge across the top, over the LCD as well
-seam = 0.7
-case = rounded(0, 0, W, H, [27, 27, 34, 34], 24)
-glass = rounded(0.9, 0.9, W - 1.8, 327, [26, 26, 30, 30], 24)
-slab('body', [case, rounded(0.9 - seam, 0.9 - seam, W - 1.8 + 2 * seam, 327 + 2 * seam, [26.6, 26.6, 30.6, 30.6], 24)] + holes, -1.4, 0, 0.05, BODY, 6)
-slab('shell', [rounded(-2.4, -2.4, W + 4.8, H + 4.8, [29.4, 29.4, 36.4, 36.4], 24), rounded(1, 1, W - 2, H - 2, [26, 26, 33, 33], 24)], -3.8, -0.04, 0.24, BODY, 8)
-slab('back', [rounded(3, 3, W - 6, H - 6, 27, 20)], -3.7, -1.45, 0.1, WELL)
-slab('panel', [glass], -1.0, 0.10, 0.09, PANEL, 6)
+# the front is a raised plate; the case steps down round it, then flares out to a second edge
+STEPS = 24
+face = rounded(9, 3.4, W - 18, H - 8, [27, 27, 37, 37], STEPS)
+outer = rounded(0, 0, W, H, [35, 35, 44, 44], STEPS)
+glass = rounded(11.3, 5.4, W - 22.6, 321.4, [25, 25, 37, 37], STEPS)
+gap = rounded(10.8, 4.9, W - 21.6, 322.4, [25.5, 25.5, 37.5, 37.5], STEPS)
+
+
+def skirt(inner, out, prof, mat):
+    """the sides of the case: prof lists (share of the way from the inner outline to the outer one, height)"""
+    n, verts, faces = len(inner), [], []
+    for t, z in prof:
+        verts += [(*at(a + (c - a) * t, b + (d - b) * t).xy, z) for (a, b), (c, d) in zip(inner, out)]
+    for j in range(len(prof) - 1):
+        faces += [(j * n + k, (j + 1) * n + k, (j + 1) * n + (k + 1) % n, j * n + (k + 1) % n) for k in range(n)]
+    me = bpy.data.meshes.new('skirt')
+    me.from_pydata(verts, [], faces)
+    me.polygons.foreach_set('use_smooth', [True] * len(faces))
+    o = bpy.data.objects.new('skirt', me)
+    o.data.materials.append(mat)
+    col.objects.link(o)
+
+
+slab('body', [face, gap] + holes, -1.0, 0, 0.16, BODY, 8)
+skirt(face, outer, [(0.02, -0.12), (0.05, -0.2), (0.14, -0.55), (0.30, -1.05), (0.46, -1.5), (0.6, -1.7)], BODY)
+skirt(face, outer, [(0.54, -1.75), (0.58, -1.55), (0.61, -1.30), (0.65, -1.14), (0.70, -1.08), (0.76, -1.10), (0.86, -1.32), (0.95, -1.8), (0.99, -2.4), (1.0, -3.0), (0.97, -3.6)], EDGE)
+slab('back', [rounded(6, 6, W - 12, H - 12, 34, 20)], -3.7, -1.9, 0.1, WELL)
+slab('panel', [glass], -1.0, 0.05, 0.05, PANEL, 6)
 
 # ---------- the desk only catches the shadow ----------
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -3.8))
@@ -234,6 +260,8 @@ def lamp(loc, size, power, target=(0, 0, 0), size_y=None, colour=(1, 1, 1)):
 lamp((-60, 75, 85), 42, 105000, size_y=26, colour=(1, 0.985, 0.96))
 lamp((85, 10, 60), 12, 30000, size_y=70, colour=(0.93, 0.965, 1))
 lamp((0, -95, 70), 60, 7000, size_y=20)
+lamp((-130, 5, 34), 10, 27000, size_y=110)  # two low strips pick out the edges of the case
+lamp((130, 5, 34), 10, 27000, size_y=110)
 world = bpy.data.worlds.new('w')
 scene.world = world
 world.use_nodes = True

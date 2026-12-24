@@ -383,7 +383,7 @@
       const li = o.data === 'List';
       if (this.page === 'test') {
         const k = o.test;
-        const head = { t: 'Test', v: () => `<span style="font-size:18px">${TESTS[k]}</span>`, menu: () => Object.entries(TESTS).map(([v, t]) => ({ t, on: v === k, run: () => (o.test = v) })) };
+        const head = { t: 'Test', v: () => `<span style="font-size:17px">${TESTS[k]}</span>`, menu: () => Object.entries(TESTS).map(([v, t]) => ({ t, on: v === k, run: () => (o.test = v) })) };
         const by = {
           z1: () => [data, side('μ'), field('μ0', o, 'm0'), field('σ', o, 's'), ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('n', o, 'n')])],
           t1: () => [data, side('μ'), field('μ0', o, 'm0'), ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('sx', o, 's'), field('n', o, 'n')])],
@@ -396,7 +396,7 @@
         return [head, ...by, go('Execute')];
       }
       return [
-        { t: 'Interval', v: () => `<span style="font-size:18px">${CIS[o.ci]}</span>`, menu: () => Object.entries(CIS).map(([v, t]) => ({ t, on: v === o.ci, run: () => (o.ci = v) })) },
+        { t: 'Interval', v: () => `<span style="font-size:17px">${CIS[o.ci]}</span>`, menu: () => Object.entries(CIS).map(([v, t]) => ({ t, on: v === o.ci, run: () => (o.ci = v) })) },
         data, field('C-Level', o, 'c'), (o.ci === 'zi' || !li) && field(o.ci === 'zi' ? 'σ' : 'sx', o, 's'),
         ...(li ? [pickList('List', o, 'xl'), pickList('Freq', o, 'fl', true)] : [field('x̄', o, 'm'), field('n', o, 'n')]), go('Execute'),
       ];
@@ -664,7 +664,7 @@
       const rows = this.out,
         n = this.formula ? 5 : 6;
       const top = Math.max(0, Math.min(this.sel - n + 1, rows.length - n));
-      return `<div class="ttl"><span style="font-size:19px;line-height:24px">${esc(this.title)}</span></div>${this.formula ? `<div class="rr" style="font-size:19px">${esc(this.formula)}</div>` : ''}${rows.slice(top, top + n).map(([l, v], j) => `<div class="rr ${top + j === this.sel ? 'sel' : ''}" data-row="${top + j}">${mono(l)}<b class="col">=</b>${figure(typeof v === 'number' ? C.tidyFloat(v, 1e-13) : v.f)}</div>`).join('')}${rows.length > n ? `<div class="bar" style="top:${24 + (120 * top) / rows.length}px;height:${(120 * n) / rows.length}px"></div>` : ''}`;
+      return `<div class="ttl"><span style="font-size:17px;line-height:24px">${esc(this.title)}</span></div>${this.formula ? `<div class="rr" style="font-size:17px">${esc(this.formula)}</div>` : ''}${rows.slice(top, top + n).map(([l, v], j) => `<div class="rr ${top + j === this.sel ? 'sel' : ''}" data-row="${top + j}">${mono(l)}<b class="col">=</b>${figure(typeof v === 'number' ? C.tidyFloat(v, 1e-13) : v.f)}</div>`).join('')}${rows.length > n ? `<div class="bar" style="top:${24 + (120 * top) / rows.length}px;height:${(120 * n) / rows.length}px"></div>` : ''}`;
     },
     go(i) {
       if (i === 2 && !this.page) return;

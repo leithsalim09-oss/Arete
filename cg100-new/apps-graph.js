@@ -561,7 +561,7 @@
     },
     html() {
       if (this.tab === 0) return window.CGchoices('Conic Graphs', CON.map((c) => [c[0]]), this.sel, 6);
-      return this.tab === 1 ? `<div class="fnrow" style="height:34px">${chip(PEN.Blue, true)}<span style="font:500 19px/24px LCDtext">${esc(CON[this.sel][0])}</span></div>${this.f.html(5)}` : this.v.html();
+      return this.tab === 1 ? `<div class="fnrow" style="height:34px">${chip(PEN.Blue, true)}<span style="font:17px/24px LCDtext">${esc(CON[this.sel][0])}</span></div>${this.f.html(5)}` : this.v.html();
     },
     key(k) {
       if (this.tab === 0) return window.CGwalk(k, this.sel, CON.length, (v) => (this.sel = v), () => U.tab(1));

@@ -340,8 +340,8 @@
       const f = this.f,
         rows = f.rows.slice(1),
         top = Math.max(0, Math.min(f.sel - 5, rows.length - 5));
-      const go = `<div class="slv ${f.sel === 0 ? 'on' : ''}" data-row="0"><button tabindex="-1" class="go">Solve for</button><span class="ar">&nbsp;:‹</span><span>${mono(this.find)}</span><span class="ar" style="text-align:right">›</span></div>`;
-      return `<div class="fin"><div class="ttl"><span class="ar" data-key="Prev">‹</span>${mono(Object.keys(FIN)[this.sel])}<span class="ar" data-key="Next">›</span></div>${go}${rows.slice(top, top + 5).map((r, j) => {
+      const go = `<div class="slv ${f.sel === 0 ? 'on' : ''}" data-row="0"><button tabindex="-1" class="go">Solve for</button><span class="ar">&nbsp;:&lt;</span><span>${mono(this.find)}</span><span class="ar" style="text-align:right">&gt;</span></div>`;
+      return `<div class="fin"><div class="ttl"><span class="ar" data-key="Prev">&lt;</span>${mono(Object.keys(FIN)[this.sel])}<span class="ar" data-key="Next">&gt;</span></div>${go}${rows.slice(top, top + 5).map((r, j) => {
         const on = top + j + 1 === f.sel;
         return `<div class="fr ${on ? 'sel' : ''}" data-row="${top + j + 1}">${mono(r.t.padEnd(5) + '=')}<span class="fv">${on && f.e ? `<span class="mono">${f.e.html()}</span>` : r.num ? mono(dec(r.num.get().f)) : r.v()}</span>${r.menu ? '<q class="go2">›</q>' : ''}</div>`;
       }).join('')}${rows.length > 5 ? `<div class="bar" style="top:${29 + (71 * top) / rows.length}%;height:${355 / rows.length}%"></div>` : ''}</div>`;
@@ -450,7 +450,7 @@
         return `<rect x="${x + w * 0.12}" y="${138 - h}" width="${w * 0.76}" height="${h}" fill="url(#dith)" stroke="#000"/><text x="${x + w / 2}" y="159" text-anchor="middle">${all[i]}</text>`;
       });
       const marks = list(Math.floor(most / step)).map((i) => `<path d="M194 ${138 - (112 * i * step) / most}h5" stroke="#000"/>`);
-      return `<div class="sim2">${table}<svg viewBox="0 0 384 168" width="384" height="168" style="position:absolute;inset:0;pointer-events:none;font:500 17px LCDtext"><defs><pattern id="dith" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#fff"/><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#0000ff"/></pattern></defs><path d="M196 6v132.500h180" fill="none" stroke="#000"/>${marks.join('')}${bars.join('')}${this.left + see < all.length ? '<path d="M376 148l7 6-7 6z" fill="#f0f"/>' : ''}${this.left ? '<path d="M194 148l-7 6 7 6z" fill="#f0f"/>' : ''}</svg></div>`;
+      return `<div class="sim2">${table}<svg viewBox="0 0 384 168" width="384" height="168" style="position:absolute;inset:0;pointer-events:none;font:17px LCDtext"><defs><pattern id="dith" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#fff"/><path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#0000ff"/></pattern></defs><path d="M196 6v132.500h180" fill="none" stroke="#000"/>${marks.join('')}${bars.join('')}${this.left + see < all.length ? '<path d="M376 148l7 6-7 6z" fill="#f0f"/>' : ''}${this.left ? '<path d="M194 148l-7 6 7 6z" fill="#f0f"/>' : ''}</svg></div>`;
     },
     key(k) {
       if (this.tab === 0) return walk(k, this.sel, 6, (v) => (this.sel = v), () => U.tab(1));
