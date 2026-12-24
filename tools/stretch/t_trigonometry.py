@@ -113,53 +113,59 @@ A1 (12/11)(1/sqrt(3)) = (4sqrt(3))/11, the same value''')],
 
 
 def c():
-    eq(mp.atan(.5) + mp.atan(m(1) / 3), pi / 4)
-    r = roots(lambda x: mp.atan(x) + mp.atan(2 * x) - pi / 4, -5, 5, 1000); assert len(r) == 1; eq(r[0], (sqrt(17) - 3) / 4)
-    for n in (0, 4, 30): eq(sum(mp.atan(m(1) / (r * r + r + 1)) for r in range(n + 1)), mp.atan(n + 1))
-    f = lambda n: sum(mp.atan(m(1) / (r * r + r + 1)) for r in range(n + 1))
-    k = next(n for n in range(200) if f(n) > 1.56); assert k == 92, k
-S(['1.5.3', '1.5.5', '1.4.2', '1.2.2'], 'Adding inverse tangents', SHOW, [
- ('Show that arctan(1/2) + arctan(1/3) = pi/4', '''
-M1 tan(A + B) = (1/2 + 1/3)/(1 - 1/6) = 1
-A1* A and B are both between 0 and pi/4, so A + B is between 0 and pi/2 and must be pi/4, cso'''),
- ('Solve the equation arctan x + arctan 2x = pi/4', '''
-M1 (x + 2x)/(1 - 2x^2) = 1
-A1 2x^2 + 3x - 1 = 0
-A1 x = (-3 +/- sqrt(17))/4
-A1 x = (-3 + sqrt(17))/4 only, since a negative x makes the left-hand side negative'''),
- ('Show that, for r >= 0, arctan(r + 1) - arctan r = arctan(1/(r^2 + r + 1))', '''
-M1 tan of the left-hand side is ((r + 1) - r)/(1 + r(r + 1))
-A1* = 1/(r^2 + r + 1), and the left-hand side is between 0 and pi/2, so the result follows, cso'''),
- ('S_n = sum_(r=0)^n arctan(1/(r^2 + r + 1))\nFind S_n in terms of n, state the limit of S_n as n -> infinity, and find the least value of n for which S_n > 1.56', '''
-M1 the terms cancel in pairs: S_n = arctan(n + 1) - arctan 0
-A1 S_n = arctan(n + 1)
-B1 limit pi/2
-M1 n + 1 > tan 1.56 = 92.62...
-A1 n = 92''')],
- 'Each step needs a reason for choosing the right angle, not only the right tangent.', c)
+    cs, ct = mp.csc, mp.cot
+    x = m('.37'); eq(cs(2 * x) + ct(2 * x), ct(x))
+    r = roots(lambda x: (cs(4 * x) + ct(4 * x) - mp.tan(x)) * mp.sin(4 * x) * mp.cos(x), .001, pi - m('.001'))
+    r = [v for v in r if abs(mp.sin(4 * v)) > 1e-6 and abs(mp.cos(v)) > 1e-6]
+    assert len(r) == 2; eq(r[0], pi / 6); eq(r[1], 5 * pi / 6)
+    for n in (1, 3, 6): eq(sum(cs(2 ** k * x) for k in range(1, n + 1)), ct(x) - ct(2 ** n * x), 1e-9)
+    assert abs(sum(cs(2 ** k * pi / 15) for k in range(1, 5))) < 1e-20
+S(['1.5.3', '1.5.7', '1.5.6', '1.5.5', '1.4.2'], 'A chain of cosecants', SHOW, [
+ ('Prove that cosec 2x + cot 2x = cot x, where x is not a multiple of pi/2', '''
+M1 cosec 2x + cot 2x = (1 + cos 2x)/sin 2x
+M1 = (2 cos^2 x)/(2 sin x cos x)
+A1* = cos x/sin x = cot x, cso'''),
+ ('Hence solve, for 0 < x < pi, the equation cosec 4x + cot 4x = tan x', '''
+M1 part (a) with 2x in place of x gives cot 2x = tan x
+M1 (1 - tan^2 x)/(2 tan x) = tan x
+A1 tan^2 x = 1/3
+A1 x = pi/6 and x = 5pi/6'''),
+ ('Show that sum_(r=1)^n cosec(2^r x) = cot x - cot(2^n x), where x is such that every term is defined.', '''
+M1 part (a) gives cosec 2x = cot x - cot 2x, and in the same way cosec(2^r x) = cot(2^(r-1) x) - cot(2^r x)
+M1 writes out the sum: (cot x - cot 2x) + (cot 2x - cot 4x) + ... + (cot(2^(n-1) x) - cot(2^n x))
+A1* every term cancels except the first and the last, leaving cot x - cot(2^n x), cso'''),
+ ('Hence show that cosec(2pi/15) + cosec(4pi/15) + cosec(8pi/15) + cosec(16pi/15) = 0', '''
+M1 x = pi/15 and n = 4 give cot(pi/15) - cot(16pi/15)
+A1* cot has period pi, so cot(16pi/15) = cot(pi/15) and the sum is 0, cso''')],
+ 'The identity is used three times with a different angle each time, the last time as a difference that makes a series collapse.', c)
 
 
 def c():
-    A, B = m('.9'), m('1.1'); C = pi - A - B; eq(tan(A) + tan(B) + tan(C), tan(A) * tan(B) * tan(C))
-    assert [(p, q, r) for p in range(1, 40) for q in range(p, 40) for r in range(q, 40) if p + q + r == p * q * r] == [(1, 2, 3)]
-    A, B, C = mp.atan(1), mp.atan(2), mp.atan(3); eq(A + B + C, pi)
-    k = sqrt(5) / sin(A); b, cc = k * sin(B), k * sin(C); eq(b, 2 * sqrt(2)); eq(cc, 3); eq(b * cc * sin(A) / 2, 3)
-S(['1.5.7', '1.5.5', '1.5.0', '1.1.0'], 'Whole-number tangents', SHOW + '''Triangle ABC is acute-angled.''', [
- ('Prove that tan A + tan B + tan C = tan A tan B tan C', '''
-M1 C = pi - (A + B), so tan C = -tan(A + B)
-A1 tan C = -(tan A + tan B)/(1 - tan A tan B)
-A1* tan C - tan A tan B tan C = -tan A - tan B, which rearranges to the result, cso'''),
- ('Given also that tan A, tan B and tan C are all integers, with tan A <= tan B <= tan C, prove that tan A = 1, tan B = 2 and tan C = 3', '''
-M1 let the values be p <= q <= r, all positive as the triangle is acute-angled. Then pqr = p + q + r <= 3r
-A1 so pq <= 3, giving (p, q) = (1, 1), (1, 2) or (1, 3)
-M1 (1, 1) gives 2 + r = r, which is impossible, and (1, 3) gives 4 + r = 3r, so r = 2, which is less than q
-A1 (1, 2) gives 3 + r = 2r, so r = 3 and this is the only possibility'''),
- ('The shortest side of this triangle has length sqrt(5). Find the exact lengths of the other two sides, and the area of the triangle.', '''
-B1 sin A = 1/sqrt(2), sin B = 2/sqrt(5), sin C = 3/sqrt(10)
-M1 the shortest side is opposite A, so sine rule: a/sin A = sqrt(5) x sqrt(2) = sqrt(10)
-A1 b = sqrt(10) x 2/sqrt(5) = 2sqrt(2) and c = sqrt(10) x 3/sqrt(10) = 3
-A1 area = (1/2) x 2sqrt(2) x 3 x (1/sqrt(2)) = 3''')],
- 'An identity turns into a problem about integers, where an inequality cuts infinitely many cases down to three.', c)
+    for A in (m('.3'), pi / 4, m('.9')):
+        a = m(4); b = a * mp.sin(2 * A) / mp.sin(A); d = a * mp.sin(3 * A) / mp.sin(A)
+        eq(b, 2 * a * mp.cos(A)); eq(b * b, a * (a + d)); assert 1 < b / a < 2
+    A = mp.acos(m(36 + 25 - 16) / 60); B = mp.acos(m(16 + 25 - 36) / 40); eq(B, 2 * A)
+    s = m(15) / 2; eq(sqrt(s * (s - 4) * (s - 5) * (s - 6)), 15 * sqrt(7) / 4); eq(mp.sin(3 * A), 5 * sqrt(7) / 16)
+S(['1.5.0', '1.5.5', '1.5.7', '1.2.4'], 'One angle twice another', SHOW + '''In triangle ABC, BC = a, CA = b and AB = c. Angle B is twice the size of angle A.''', [
+ ('Show that b = 2a cos A', '''
+M1 sine rule: b/sin 2A = a/sin A
+A1* b = (a x 2 sin A cos A)/sin A = 2a cos A, cso'''),
+ ('Hence show that b^2 = a(a + c)', '''
+M1 cosine rule: a^2 = b^2 + c^2 - 2bc cos A, with cos A = b/(2a)
+A1 a^3 = ab^2 + ac^2 - b^2 c, so b^2 (a - c) = a(a^2 - c^2)
+M1 b^2 (a - c) = a(a - c)(a + c), so when a != c, dividing by a - c gives b^2 = a(a + c)
+B1 when a = c, angle C = angle A, so the angles are pi/4, pi/2 and pi/4
+A1* then b^2 = a^2 + c^2 = a^2 + ac by Pythagoras, so b^2 = a(a + c) in every case, cso'''),
+ ('Given that a = 4 and c = 5, find the exact area of the triangle and the exact value of sin 3A', '''
+B1 b^2 = 4 x 9, so b = 6
+M1 cos A = b/(2a) = 3/4, so sin A = sqrt(7)/4
+A1 area = (1/2) x 6 x 5 x sqrt(7)/4 = (15 sqrt(7))/4
+M1 angle C = pi - 3A, so sin 3A = sin C = (c sin A)/a
+A1 (5 sqrt(7))/16'''),
+ ('Find the set of possible values of b/a', '''
+M1 A + 2A < pi, so 0 < A < pi/3 and b/a = 2 cos A
+A1 1 < b/a < 2''')],
+ 'Dividing by a - c loses a case that has to be proved separately, and 3A has to be seen as part of the angle sum.', c)
 
 
 def c():

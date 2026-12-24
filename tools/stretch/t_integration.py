@@ -3,7 +3,7 @@ from lib import *
 
 T = Topic('integration', 'Integration')
 S = T.S
-pi, sqrt, ln, e = mp.pi, mp.sqrt, mp.log, mp.e
+pi, sqrt, ln, e, m = mp.pi, mp.sqrt, mp.log, mp.e, mp.mpf
 
 
 def c():
@@ -15,7 +15,7 @@ S(['1.8.4', '1.8.2', '1.2.7'], 'An area from the inverse function', SHOW + '''f(
 B1 dx/dtheta = 2 sin theta cos theta
 M1 sqrt(sin^2 theta/cos^2 theta) x 2 sin theta cos theta = 2 sin^2 theta
 B1 x = 1/4 gives theta = pi/6 and x = 3/4 gives theta = pi/3
-dM1 int 2 sin^2 theta dtheta = int (1 - cos 2theta) dtheta = theta - (1/2) sin 2theta
+dM1 int 2 sin^2 theta dtheta = int (1 - cos 2theta) dtheta = theta - (1/2) sin 2theta (needs the M1 for the substitution)
 A1* (pi/3 - (1/2) sin(2pi/3)) - (pi/6 - (1/2) sin(pi/3)) = pi/6, since the two sine terms are both sqrt(3)/4, cso'''),
  ('Find f^-1(x), stating its domain.', '''
 M1 y^2 (1 - x) = x, so x(1 + y^2) = y^2
@@ -44,7 +44,7 @@ C meets the x-axis at the origin and at x = pi/2, pi, 3pi/2, ...
 The finite regions between C and the x-axis, taken in order from the origin, have areas A_1, A_2, A_3, ...''', [
  ('Show that int e^(-x) sin 2x dx = -(1/5) e^(-x) (sin 2x + 2 cos 2x) + c', '''
 M1 by parts: I = -e^(-x) sin 2x + int 2e^(-x) cos 2x dx
-dM1 by parts again: int 2e^(-x) cos 2x dx = -2e^(-x) cos 2x - int 4e^(-x) sin 2x dx
+dM1 by parts again: int 2e^(-x) cos 2x dx = -2e^(-x) cos 2x - int 4e^(-x) sin 2x dx (needs the first M1)
 A1 I = -e^(-x) sin 2x - 2e^(-x) cos 2x - 4I
 A1* 5I = -e^(-x) (sin 2x + 2 cos 2x), so I = -(1/5) e^(-x) (sin 2x + 2 cos 2x) + c, cso'''),
  ('Show that A_1, A_2, A_3, ... is a geometric sequence and state its common ratio.', '''
@@ -82,7 +82,7 @@ A1* t^2 = 3 - x, so y^2 = x^2 (3 - x), cso'''),
  ('Find the exact area of R.', '''
 M1 area = 2 int y (dx/dt) dt over the upper half, with dx/dt = -2t
 A1 2 int_0^(sqrt(3)) (6t^2 - 2t^4) dt
-dM1 2 [2t^3 - 2t^5/5] from 0 to sqrt(3) = 2(6sqrt(3) - 18sqrt(3)/5)
+dM1 2 [2t^3 - 2t^5/5] from 0 to sqrt(3) = 2(6sqrt(3) - 18sqrt(3)/5) (needs the M1 for the area)
 A1 24sqrt(3)/5 cao'''),
  ('The line y = x cuts R into two pieces. Find the exact area of the smaller piece.', '''
 M1 y = tx, so the line meets C again where t = 1, at (2, 2)
@@ -109,7 +109,7 @@ M1 all the terms cancel except the first and the last: 1/n - 1/(2n)
 A1 1/(2n) < 0.001, so n > 500 and the smallest value is n = 501'''),
  ('Show that the limit, as n -> infinity, of sum_(r=1)^n (1/n) ln(1 + r/n) is ln 4 - 1', '''
 M1 with x = 1 + r/n and strips of width 1/n, the limit is int_1^2 ln x dx
-dM1 by parts: [x ln x - x] from 1 to 2
+dM1 by parts: [x ln x - x] from 1 to 2 (needs the M1 for the integral)
 A1* (2 ln 2 - 2) - (0 - 1) = 2 ln 2 - 1 = ln 4 - 1, cso'''),
  ('P_n = (1 + 1/n)(1 + 2/n)(1 + 3/n)...(1 + n/n)\nDeduce the exact limit of (P_n)^(1/n) as n -> infinity.', '''
 M1 ln((P_n)^(1/n)) = (1/n)(ln(1 + 1/n) + ln(1 + 2/n) + ... + ln(1 + n/n)), which is the sum in part (c)
@@ -128,14 +128,14 @@ S(['1.8.5', '1.8.4', '1.2.9', '1.6.3'], 'Partial fractions with an unknown power
 M1 du/dx = nx^(n-1), so dx/x = du/(nu)
 A1 (1/n) int_1^(a^n) 1/(u(u + 1)) du
 M1 1/(u(u + 1)) = 1/u - 1/(u + 1)
-dM1 (1/n) [ln u - ln(u + 1)] from u = 1 to u = a^n
+dM1 (1/n) [ln u - ln(u + 1)] from u = 1 to u = a^n (needs the M1 for partial fractions)
 A1* (1/n)(ln(a^n/(a^n + 1)) - ln(1/2)) = (1/n) ln(2a^n/(a^n + 1)), cso'''),
  ('Given that I_n(2) = (1/n) ln(32/17), find the value of n.', '''
 M1 2 x 2^n/(2^n + 1) = 32/17, so 34 x 2^n = 32 x 2^n + 32
 A1 2^n = 16, so n = 4'''),
  ('Show that, however large a is, I_3(a) < (1/3) ln 2', '''
 M1 2a^3/(a^3 + 1) = 2 - 2/(a^3 + 1)
-A1 this is less than 2 for every a > 1 and ln is an increasing function, so I_3(a) < (1/3) ln 2'''),
+A1* this is less than 2 for every a > 1 and ln is an increasing function, so I_3(a) < (1/3) ln 2, cso'''),
  ('Hence find the exact value of int_2^3 1/(x^4 + x) dx, writing your answer as a single logarithm.', '''
 M1 x^4 + x = x(x^3 + 1), so the integral is I_3(3) - I_3(2)
 M1 (1/3)(ln(54/28) - ln(16/9))
@@ -165,7 +165,7 @@ A1* k(k/2) - k^2/4 = k^2/4, cso'''),
 M1 int_alpha^(pi/2) (sin 2x - k cos x) dx = [-(1/2) cos 2x - k sin x] from alpha to pi/2
 A1 (1/2 - k) - (-(1/2)(1 - k^2/2) - k^2/2) = 1 - k + k^2/4
 M1 1 - k + k^2/4 = k^2, so 3k^2 + 4k - 4 = 0
-dM1 (3k - 2)(k + 2) = 0
+dM1 (3k - 2)(k + 2) = 0 (needs the M1 for the equation in k)
 A1 k = 2/3 only, since 0 < k < 2'''),
  ('''As k varies, the total area of R_1 and R_2 changes. Find the least possible value of this total area.
 Show also that, for the value of k that gives this least total, the region that lies above the x-axis and below both curves has area 3/4''', '''
@@ -189,7 +189,7 @@ A1 (e^(pi/2), 1)'''),
  ('Use the substitution x = e^u, followed by integration by parts, to show that\nint_1^(e^pi) sin(ln x) dx = (e^pi + 1)/2', '''
 M1 dx = e^u du, giving int_0^pi e^u sin u du
 M1 by parts: [e^u sin u] - int e^u cos u du
-dM1 by parts again: I = [e^u sin u - e^u cos u] from 0 to pi - I
+dM1 by parts again: I = [e^u sin u - e^u cos u] from 0 to pi - I (needs the M1 for parts)
 A1 2I = [e^u (sin u - cos u)] from 0 to pi
 A1* 2I = e^pi - (-1), so I = (e^pi + 1)/2, cso'''),
  ('By differentiating x sin(ln x), find the exact value of int_1^(e^pi) cos(ln x) dx', '''
@@ -199,7 +199,7 @@ A1 -(e^pi + 1)/2'''),
  ('The curve with equation y = cos(ln x) meets C once, at the point where x = q. Find the exact area of the region bounded by the two curves and the line x = 1', '''
 B1 tan(ln x) = 1, so q = e^(pi/4)
 M1 int (cos(ln x) - sin(ln x)) dx = x cos(ln x), since d/dx (x cos(ln x)) = cos(ln x) - sin(ln x)
-dM1 [x cos(ln x)] from 1 to e^(pi/4)
+dM1 [x cos(ln x)] from 1 to e^(pi/4) (needs the M1 for the integral)
 A1 (1/sqrt(2)) e^(pi/4) - 1 oe''')],
  'Part (d) only opens up if you spot the partner of the derivative used in (c).', c)
 
@@ -221,7 +221,7 @@ A1 pi + (3/2) ln 2'''),
  ('Use the substitution u = tan x to find the exact value of int_0^1 1/((1 + u)(1 + u^2)) du', '''
 B1 du/dx = sec^2 x and 1 + u^2 = sec^2 x, so du/(1 + u^2) = dx
 M1 limits 0 and pi/4: int_0^(pi/4) 1/(1 + tan x) dx
-dM1 multiplies top and bottom by cos x: int_0^(pi/4) cos x/(cos x + sin x) dx = I
+dM1 multiplies top and bottom by cos x: int_0^(pi/4) cos x/(cos x + sin x) dx = I (needs the M1 for changing the variable)
 A1 pi/8 + (1/4) ln 2''')],
  'Neither integral can be done alone. The last part looks like partial fractions but that route is not on the specification.', c)
 
@@ -237,12 +237,12 @@ The tangent to C at the point P_1, where x = p and p > 0, meets C again at the p
  ('Show that the x-coordinate of P_2 is -2p', '''
 M1 dy/dx = 3p^2 - 5, so the tangent is y = (3p^2 - 5)(x - p) + p^3 - 5p + 2 = (3p^2 - 5)x - 2p^3 + 2
 A1 meets C where x^3 - 3p^2 x + 2p^3 = 0
-dM1 (x - p) is a repeated factor: (x - p)^2 (x + 2p) = 0
+dM1 (x - p) is a repeated factor: (x - p)^2 (x + 2p) = 0 (needs the M1 for the tangent)
 A1* x = p is P_1, so P_2 has x = -2p, cso'''),
  ('Show that the area of the finite region bounded by C and the tangent at P_1 is (27/4)p^4', '''
 M1 int_(-2p)^p (x^3 - 3p^2 x + 2p^3) dx, C being above the tangent as (x - p)^2 (x + 2p) >= 0 here
 A1 [x^4/4 - 3p^2 x^2/2 + 2p^3 x] from -2p to p
-dM1 (p^4/4 - 3p^4/2 + 2p^4) - (4p^4 - 6p^4 - 4p^4) = 3p^4/4 + 6p^4
+dM1 (p^4/4 - 3p^4/2 + 2p^4) - (4p^4 - 6p^4 - 4p^4) = 3p^4/4 + 6p^4 (needs the M1 for the integral)
 A1* (27/4)p^4, cso'''),
  ('The tangent to C at P_2 meets C again at P_3, the tangent at P_3 meets C again at P_4, and so on. The region bounded by C and the tangent at P_n has area A_n\nGiven that p = 1, find the smallest value of N for which A_1 + A_2 + ... + A_N > 10^9', '''
 M1 P_n has x = (-2)^(n-1) p, so p is replaced by -2p each time and each area is (-2)^4 = 16 times the one before
@@ -270,7 +270,7 @@ A1 (1, sqrt(3)) and (sqrt(3), 1)'''),
  ('Using a suitable trigonometric substitution, find the exact area of R.', '''
 M1 area = int_1^(sqrt(3)) (sqrt(4 - x^2) - sqrt(3)/x) dx, with x = 2 sin theta and dx = 2 cos theta dtheta
 A1 int 4 cos^2 theta dtheta with limits pi/6 and pi/3
-dM1 int (2 + 2 cos 2theta) dtheta = 2theta + sin 2theta
+dM1 int (2 + 2 cos 2theta) dtheta = 2theta + sin 2theta (needs the M1 for the substitution)
 A1 (2pi/3 + sqrt(3)/2) - (pi/3 + sqrt(3)/2) = pi/3
 B1 int_1^(sqrt(3)) sqrt(3)/x dx = sqrt(3) ln(sqrt(3)) = (sqrt(3)/2) ln 3
 A1 pi/3 - (sqrt(3)/2) ln 3 cao'''),
@@ -280,3 +280,62 @@ A1 k = 2 x 3^(1/4), touching where x = 3^(1/4) = 1.316..., which is between 1 an
 M1 the line touches C_1 when its distance from O is 2: k/sqrt(2) = 2, at (sqrt(2), sqrt(2)), which is also on the edge of R
 A1 2 x 3^(1/4) < k < 2sqrt(2)''')],
  'No substitution is given and nothing says the two curves meet twice. The last part needs the picture: a different curve sets each end of the range.', c)
+
+
+def c():
+    g = lambda x: (mp.sin(2 * x) * mp.cos(2 * x)) ** 2
+    x = m('.31'); eq(g(x), (1 - mp.cos(8 * x)) / 8)
+    f = lambda x: 2 * x - mp.sin(8 * x) / 4 + 1; eq(mp.diff(f, x), 16 * g(x), 1e-9); eq(f(pi / 8), pi / 4 + 1)
+    eq(quad(lambda x: mp.sin(2 * x) ** 2 * mp.cos(2 * x) ** 3, 0, pi / 4), m(1) / 15)
+    eq(quad(lambda x: g(x) * (1 + mp.cos(2 * x)) ** 2, 0, pi / 4), 3 * pi / 64 + m(2) / 15)
+S(['1.8.4', '1.5.5', '1.8.1', '1.8.0'], 'Even powers and odd powers', SHOW, [
+ ('Show that sin^2 2x cos^2 2x = (1/8)(1 - cos 8x)', '''
+M1 sin 2x cos 2x = (1/2) sin 4x, so the left-hand side is (1/4) sin^2 4x
+M1 sin^2 4x = (1/2)(1 - cos 8x)
+A1* (1/8)(1 - cos 8x), cso'''),
+ ('''The curve y = f(x) passes through the point (pi/8, pi/4 + 1), and f'(x) = 16 sin^2 2x cos^2 2x
+Find f(x).''', '''
+M1 f'(x) = 2 - 2 cos 8x
+A1 f(x) = 2x - (1/4) sin 8x + c
+A1 pi/4 + 1 = pi/4 - 0 + c, so f(x) = 2x - (1/4) sin 8x + 1'''),
+ ('Using a suitable substitution, find the exact value of int_0^(pi/4) sin^2 2x cos^3 2x dx', '''
+M1 u = sin 2x, du/dx = 2 cos 2x, so cos 2x dx = (1/2) du
+M1 cos^2 2x = 1 - u^2, giving (1/2) ∫ u^2 (1 - u^2) du
+A1 limits u = 0 and u = 1: (1/2) [u^3/3 - u^5/5] from 0 to 1
+A1 1/15'''),
+ ('Hence find the exact value of int_0^(pi/4) sin^2 2x cos^2 2x (1 + cos 2x)^2 dx', '''
+M1 expands (1 + cos 2x)^2 to give sin^2 2x cos^2 2x + 2 sin^2 2x cos^3 2x + sin^2 2x cos^4 2x
+A1 the first two integrals are (1/8)(pi/4) = pi/32 and 2 x 1/15 = 2/15
+M1 for the third, cos^2 2x = (1/2)(1 + cos 4x), giving half of the first integral plus (1/8) ∫ sin^2 4x cos 4x dx
+A1 [(1/96) sin^3 4x] from 0 to pi/4 = 0, so the third integral is pi/64
+A1 (3pi)/64 + 2/15''')],
+ 'Even powers need a double angle and odd powers need a substitution, and the last part mixes both without saying which is which.', c)
+
+
+def c():
+    g = lambda x, a=2: sqrt(a * a - x * x) / x ** 2
+    eq(quad(g, 1, sqrt(3)), 2 * sqrt(3) / 3 - pi / 6); eq(quad(lambda x: 1 / sqrt(4 - x * x), 1, sqrt(3)), pi / 6)
+    for a in (m('.7'), m(5)): eq(quad(lambda x: g(x, a), a / 2, a * sqrt(3) / 2), 2 * sqrt(3) / 3 - pi / 6)
+    eq(quad(g, 1, 2), sqrt(3) - pi / 3, 1e-8)
+S(['1.8.4', '1.8.7', '1.5.4', '1.8.2'], 'A substitution you have to choose', SHOW + '''The curve C has equation y = (sqrt(4 - x^2))/x^2, 0 < x <= 2''', [
+ ('Using a suitable trigonometric substitution, show that int_1^(sqrt(3)) (sqrt(4 - x^2))/x^2 dx = (2 sqrt(3))/3 - pi/6', '''
+M1 x = 2 sin theta, dx = 2 cos theta dtheta and sqrt(4 - x^2) = 2 cos theta
+A1 ∫ cot^2 theta dtheta
+B1 x = 1 gives theta = pi/6 and x = sqrt(3) gives theta = pi/3
+dM1 ∫ (cosec^2 theta - 1) dtheta = -cot theta - theta (needs the M1 for the substitution)
+A1* (-1/sqrt(3) - pi/3) - (-sqrt(3) - pi/6) = (2 sqrt(3))/3 - pi/6, cso'''),
+ ('By applying integration by parts to the integral in part (a), find the exact value of int_1^(sqrt(3)) 1/(sqrt(4 - x^2)) dx', '''
+M1 u = sqrt(4 - x^2) and dv/dx = x^(-2), so du/dx = -x/sqrt(4 - x^2) and v = -1/x
+A1 [-(sqrt(4 - x^2))/x] - ∫ 1/(sqrt(4 - x^2)) dx
+M1 the bracket is -1/sqrt(3) + sqrt(3) = (2 sqrt(3))/3, so (2 sqrt(3))/3 - pi/6 = (2 sqrt(3))/3 - ∫ 1/(sqrt(4 - x^2)) dx
+A1 pi/6 cao'''),
+ ('''The constant a is positive. Show that the value of
+int_(a/2)^(a sqrt(3)/2) (sqrt(a^2 - x^2))/x^2 dx
+does not depend on a.''', '''
+M1 x = a sin theta, dx = a cos theta dtheta and sqrt(a^2 - x^2) = a cos theta
+M1 the integrand becomes (a cos theta x a cos theta)/(a^2 sin^2 theta) = cot^2 theta
+A1* the limits are pi/6 and pi/3 for every a, so a has disappeared and the value is always (2 sqrt(3))/3 - pi/6, cso'''),
+ ('The finite region R is bounded by C, the x-axis and the line x = 1. Find the exact area of R.', '''
+M1 C meets the x-axis at x = 2, where theta = pi/2, so the limits are pi/6 and pi/2
+A1 (0 - pi/2) - (-sqrt(3) - pi/6) = sqrt(3) - pi/3''')],
+ 'The substitution is not given, and the same integral is then used by parts to find a different one.', c)

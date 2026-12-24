@@ -5,6 +5,7 @@ it gets the same answers a different way (numerical integration, root finding, b
 the scheme stops the build. See docs/maths-stretch.md."""
 import hashlib, math, re
 import mpmath as mp
+from notes import NOTES
 
 mp.mp.dps = 30
 SHOW = 'In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\n\n'
@@ -35,11 +36,13 @@ class Topic:
             for line in scheme.strip().split('\n'):
                 code, text = line.strip().split(' ', 1)
                 assert code in CODES, (title, line)
+                assert code not in ('dM1', 'ddM1') or '(needs the ' in text, ('name the mark it depends on', title, line)
                 rows.append(['' if code == '-' else code, plain(text)])
             out.append({'label': chr(97 + i), 'q': plain(q.strip()), 'scheme': rows})
+        source, trap = NOTES[title]
         marks = sum(1 for p in out for r in p['scheme'] if r[0])
         it = {'id': 'st-' + hashlib.sha1((title + stem).encode()).hexdigest()[:10], 'topics': topics, 'title': title,
-              'rank': 'S', 'marks': marks, 'q': plain(stem.strip()), 'parts': out, 'why': why}
+              'rank': 'S', 'marks': marks, 'q': plain(stem.strip()), 'parts': out, 'source': source, 'why': why, 'trap': plain(trap)}
         if bold: it['bold'] = bold
         self.items.append((it, check))
 
