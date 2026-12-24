@@ -130,54 +130,58 @@ def register(B):
           'Each year at 4% unemployment adds 6 − 4 = 2 points: inflation is 4%, 6% and 8%. When unemployment goes back to 6% nothing is added or taken away, so inflation stays at 8%. To bring it down again the government would need unemployment above 6%. The extra jobs were temporary, but the inflation remains.')
 
     # =============================== EXTRACT A PAIRS ===============================
-    f = chart('Inflation and unemployment in one country, 2016 to 2025 (%)', list(range(2016, 2026)), [('Inflation', [F(x, 10) for x in (12, 15, 19, 26, 33, 41, 28, 19, 14, 13)]), ('Unemployment', [F(x, 10) for x in (81, 76, 69, 60, 51, 44, 53, 64, 72, 75)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 5), (1, 5)])
+    f = chart('Inflation and unemployment in the United States, 1961 to 1969 (%)', list(range(1961, 1970)), [('Inflation', [F(x, 10) for x in (11, 12, 12, 13, 16, 30, 28, 43, 55)]), ('Unemployment', [F(x, 10) for x in (67, 55, 57, 52, 45, 38, 38, 36, 35)])], '%', ymin=0, fmt_=lambda v: '%.1f' % v, source='Source: US Bureau of Labor Statistics; World Bank')
     T.pair(PC, (1710, '01 a change in percentage points against per cent, with a sign; 02 the 2022 P2 Q6 task: no credit for arguing against'), 'AQA 2022 P2 Q05–Q06', 'You cannot have both',
-           [table('Table 1: The same country', ['Year', 'Growth (%)', 'Pay growth (%)', 'Vacancies (000)'], [['2016', '0.9', '1.8', 310], ['2021', '3.8', '5.6', 940], ['2025', '1.0', '2.0', 350]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the rate of unemployment between 2016 and 2021. Give your answer to one decimal place.',
-           calc2(chg(81, 44), '(4.4 − 8.1) ÷ 8.1 × 100 = %s%%' % fmt(pct(F(81), F(44)), 2, True), 'the right method with a slip in rounding or no minus sign; 3.7 percentage points earns 1 mark'),
+           [table('Table 1: The United States (millions of people)', ['Year', 'In work', 'Unemployed'], [['1961', '65.7', '4.7'], ['1965', '71.1', '3.4'], ['1969', '77.9', '2.8']], source='Source: US Bureau of Labor Statistics')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the rate of unemployment between 1961 and 1969. Give your answer to one decimal place.',
+           calc2(chg(67, 35), '(3.5 − 6.7) ÷ 6.7 × 100 = %s%%' % fmt(pct(F(67), F(35)), 2, True), 'the right method with a slip in rounding or no minus sign; 3.2 percentage points earns 1 mark'),
            'Explain how the data in Extract A (Table 1 and Figure 1) show that there may be a trade-off between unemployment and inflation.',
            ['A trade-off means that one objective can be improved only at the cost of the other, as on a short-run Phillips curve',
-            'Figure 1: from 2016 to 2021 unemployment fell from 8.1% to 4.4% while inflation rose from 1.2% to 4.1%',
-            'From 2021 to 2025 the opposite happened: unemployment rose to 7.5% and inflation fell to 1.3%',
-            'Table 1 suggests why: with 940 000 vacancies in 2021 pay rose by 5.6%, against 1.8% in 2016',
+            'Figure 1: from 1961 to 1969 unemployment fell from 6.7% to 3.5% while inflation rose from 1.1% to 5.5%',
+            'Inflation rose fastest once unemployment was below 4%, from 1966',
+            'Table 1 suggests why: 12 million more people were in work and the number looking for a job fell from 4.7 to 2.8 million, so firms had to compete for workers',
             'Higher pay raises costs and spending, which raises prices',
-            'Good answers use both directions of change and explain the link. Arguments against the claim earn nothing here'])
-    f = chart('World price of oil and inflation in one oil-importing country, 2020 to 2025', y6, [('Oil (US$ a barrel)', [F(x) for x in (42, 71, 101, 82, 80, 69)]), ('Inflation (%)', [F(x, 10) for x in (9, 26, 91, 73, 25, 34)])], 'US$ a barrel or %', ymin=0, fmt_=lambda v: ('%.1f' % v).replace('.0', '') if v >= 40 else '%.1f' % v, show=[(0, 2), (1, 2)])
+            'Good answers use figures for both variables and explain the link. Arguments against the claim earn nothing here'],
+           'Real data, checked 24 Dec 2026: US Bureau of Labor Statistics, Current Population Survey (employment and unemployment); World Bank (consumer price inflation).')
+    f = chart('World price of oil and inflation in the UK, 2020 to 2025', y6, [('Oil (US$ a barrel)', [F(x) for x in (42, 71, 101, 82, 81, 69)]), ('Inflation (%)', [F(x, 10) for x in (9, 26, 91, 73, 25, 34)])], 'US$ a barrel or %', ymin=0, fmt_=lambda v: ('%.1f' % v).replace('.0', '') if v >= 40 else '%.1f' % v, show=[(0, 2), (1, 2)], source='Source: US Energy Information Administration; ONS')
     T.pair(CI, (1720, '01 % change; 02 commodity prices and inflation (untested spec point) with a lag to notice'), 'Spec 4.2.3.3 with 2022 P2 Q05–Q06', 'From the oil field to the bakery',
-           [table('Table 1: The same country', ['Year', 'Import costs', 'Unit labour costs', 'Unemployment (%)'], [['2020', 100, 100, '5.2'], ['2022', 131, 106, '4.9'], ['2025', 124, 119, '5.0']], source='Source: Areté illustrative data (2020 = 100)')], f,
+           [table('Table 1: World price of natural gas in Europe (index, 2021 = 100) and UK unemployment', ['Year', '2021', '2022', '2023', '2025'], [['Gas price', 100, 250, 81, 74], ['Jobless (%)', '4.6', '3.8', '4.1', '4.9']], source='Source: World Bank; ONS')], f,
            'Using the data in Extract A (Figure 1), calculate the percentage change in the price of oil between 2020 and 2022. Give your answer to one decimal place.',
            calc2(chg(42, 101), '(101 − 42) ÷ 42 × 100 = %s%%' % fmt(pct(F(42), F(101)), 2, True), 'the right method with a slip in rounding, or no % sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that inflation in 2022 may have been mainly cost-push.',
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that inflation in the UK in 2022 may have been mainly cost-push.',
            ['Cost-push inflation occurs when higher costs of production shift SRAS to the left',
             'Figure 1: the price of oil rose from $42 to $101 a barrel between 2020 and 2022, and inflation rose from 0.9% to 9.1%',
-            'Oil is used in transport, heating and plastics, so it affects the costs of nearly every firm',
-            'Table 1: import costs rose by 31% in two years, but unit labour costs by only 6%, so the pressure came from abroad',
-            'Unemployment hardly changed (5.2% to 4.9%), so there was no sign of a boom in demand',
-            'Good answers note that by 2025 oil had fallen to $69 but unit labour costs had risen to 119, so the cause of the later inflation may be different'])
-    f = chart('Real wages and output per worker in one country, 2020 to 2025', y6, [('Real wage index', [F(x) for x in (100, 104, 109, 113, 116, 118)]), ('Output per worker index', [F(x) for x in (100, 101, 101, 102, 103, 104)])], 'Index (2020 = 100)', ymin=95, fmt_=lambda v: '%d' % v, show=[(0, 2), (1, 2)])
-    T.pair(UN, (1910, '01 unit labour cost as a ratio of two indices, by dividing; 02 real wage unemployment, a spec point never set, must be inferred'), 'Spec 4.2.3.2 (Extract A shape)', 'Priced out',
-           [table('Table 1: The same country', ['Year', 'Jobless (%)', 'Vacancies (000)', 'Exports (index)'], [['2020', '5.1', 420, 100], ['2025', '9.4', 180, 91]])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the real cost of labour per unit of output between 2020 and 2025. Give your answer to one decimal place.',
-           calc2(s1p((F(118, 104) - 1) * 100), '118 ÷ 104 = %s, a rise of %s%%' % (fmt(F(118, 104), 4), fmt((F(118, 104) - 1) * 100, 2)), 'the right method with a slip in rounding; 118 − 104 = 14 (an approximation) earns 1 mark'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that part of the rise in unemployment may be real wage unemployment.',
+            'Table 1: the price of gas was two and a half times as high in 2022 as in 2021. The UK buys much of its energy from abroad',
+            'Oil and gas are used in transport, heating, electricity and plastics, so they affect the costs of nearly every firm, down to a bakery',
+            'As oil and gas fell back in 2023 and 2024, inflation came down too, from 9.1% to 2.5%, with a delay',
+            'Good answers note that unemployment also fell, to 3.8% in 2022, a sign of strong demand for workers, so part of the inflation may have been demand-pull'],
+           'Real data, checked 24 Dec 2026: EIA (Brent crude, yearly average); World Bank Pink Sheets (natural gas, Europe); ONS series D7G7 (inflation) and MGSX (unemployment).')
+    f = chart('Minimum wage for people aged 18 to 20 in the UK (£ an hour, from April)', [2022, 2025], [('Minimum wage', [F(683, 100), F(10)])], '£ an hour', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v if v % 1 else '%d' % v, show=[(0, 0), (0, 1)], source='Source: GOV.UK')
+    T.pair(UN, (1910, '01 a change in a real wage, with prices on a base that is not either year; 02 real wage unemployment, a spec point never set, must be inferred'), 'Spec 4.2.3.2 (Extract A shape)', 'Priced out?',
+           [table('Table 1: The UK, 2022 and 2025', ['Year', 'CPI (2015 = 100)', 'Unemployment, aged 18–24 (%)', 'Unemployment, all ages (%)'], [['2022', '121.7', '9.3', '3.8'], ['2025', '138.4', '12.9', '4.9']], source='Source: Office for National Statistics')], f,
+           'Using the data in Extract A (Table 1 and Figure 1), calculate the percentage change in the real minimum wage for people aged 18 to 20 between 2022 and 2025. Give your answer to one decimal place.',
+           calc2(s1p(safe((F(10) / F(683, 100) * F(1217, 1384) - 1) * 100, 1)), '£10.00 ÷ 138.4 × 121.7 = £%s at 2022 prices; (%s − 6.83) ÷ 6.83 × 100 = %s%%' % (fmt(F(10) * F(1217, 1384), 2), fmt(F(10) * F(1217, 1384), 2), fmt((F(10) / F(683, 100) * F(1217, 1384) - 1) * 100, 2)), 'the right method with one slip; OR the correct change in prices (+13.7%) and in the wage (+46.4%) without combining them. The change without allowing for prices (46.4%) scores 0 on its own'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that part of the rise in unemployment among young people may be real wage unemployment.',
            ['Real wage unemployment occurs when real wages are above the level at which the demand for and supply of labour are equal',
-            'Figure 1: real wages rose by 18% from 2020 to 2025, while output per worker rose by only 4%',
-            'So each worker costs firms more than before compared with what they produce, and firms employ fewer',
-            'Table 1: unemployment rose from 5.1% to 9.4% and vacancies fell from 420 000 to 180 000',
-            'Exports fell by 9%, which fits a loss of competitiveness as labour costs rose',
-            'Good answers note that a fall in demand would also raise unemployment and cut vacancies, so other evidence is needed to be sure'])
-    f = chart('Consumer prices in one country, 2018 to 2025 (index, 2018 = 100)', list(range(2018, 2026)), [('Consumer prices', [F(x, 10) for x in (1000, 1012, 1019, 1014, 1003, 991, 983, 979)])], 'Index (2018 = 100)', ymin=96, fmt_=lambda v: '%.1f' % v, show=[(0, 2), (0, 5)])
+            'Figure 1: the minimum wage for people aged 18 to 20 rose from £6.83 to £10.00 an hour, by about 46%',
+            'Table 1: consumer prices rose by only about 14%, so in real terms these workers cost firms much more than before',
+            'If their productivity has not risen as fast, firms take on fewer of them, or hire older workers instead',
+            'Table 1: unemployment at ages 18 to 24 rose by 3.6 percentage points (9.3% to 12.9%), but by only 1.1 points for all ages, which fits a cause that affects the young most',
+            'Good answers note other causes: demand was weak, employers\' National Insurance rose in April 2025, and young people usually lose jobs first in a slowdown'],
+           'Real data, checked 24 Dec 2026: minimum wage rates (gov.uk), ONS series D7BT (CPI), YBVQ (unemployment, 18 to 24) and MGSX (all, 16 and over). The rise in employers\' National Insurance in April 2025 is general knowledge.')
+    f = chart('Consumer prices in Japan, 1998 to 2005 (index, 1998 = 100)', list(range(1998, 2006)), [('Consumer prices', [F(x, 10) for x in (1000, 997, 990, 983, 973, 971, 971, 968)])], 'Index (1998 = 100)', ymin=96, fmt_=lambda v: '%.1f' % v, show=[(0, 2), (0, 5)], source='Source: World Bank')
     T.pair(CQ, (1730, '01 rate from an index with a negative sign; 02 consequences of deflation supported by data'), 'Nov 2021 P2 Q05–Q06', 'Cheaper tomorrow',
-           [table('Table 1: The same country', ['Year', 'Household debt (% of income)', 'Consumption growth (%)', 'Jobless (%)'], [['2020', 118, '1.9', '4.0'], ['2025', 134, '−0.6', '7.2']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the price level between 2020 and 2025. Give your answer to one decimal place.',
-           calc2(chg(F(1019), F(979)), '(97.9 − 101.9) ÷ 101.9 × 100 = %s%%' % fmt(pct(F(1019), F(979)), 2, True), 'the right method with a slip in rounding or no minus sign; −4.0 (index points) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that deflation may have harmed the economy.',
-           ['Deflation is a fall in the general price level: the index has fallen every year since 2020 (101.9 to 97.9)',
-            'If people expect prices to fall further, they delay spending: consumption growth went from 1.9% to −0.6%',
-            'Debts are fixed in money, so their real burden rises: household debt went from 118% to 134% of income',
-            'Those with debts cut spending to repay them, which reduces AD again',
-            'Unemployment rose from 4.0% to 7.2% as firms sold less',
-            'Good answers explain the link from falling prices to spending or debt, and note that weak demand could also be the cause of the deflation'])
+           [table('Table 1: Japan', ['Year', '1997', '1998', '2000', '2002', '2005'], [['Jobless (%)', '3.4', '4.1', '4.7', '5.4', '4.4'], ['GDP (tn yen)', '554', '544', '544', '532', '537']], source='Source: OECD; World Bank. GDP is at current prices, in trillions of yen')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the price level in Japan between 2000 and 2005. Give your answer to one decimal place.',
+           calc2(chg(F(990), F(968)), '(96.8 − 99.0) ÷ 99.0 × 100 = %s%%' % fmt(pct(F(990), F(968)), 2, True), 'the right method with a slip in rounding or no minus sign; OR 1998 as the base (−2.2)'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that deflation may have harmed the economy of Japan.',
+           ['Deflation is a fall in the general price level: the index fell in almost every year, from 100.0 in 1998 to 96.8 in 2005',
+            'If people expect prices to fall further, they delay spending, so AD falls and firms sell less',
+            'Table 1: GDP in money terms fell from 544 to 532 trillion yen between 1998 and 2002, so firms and the government had less income',
+            'Debts are fixed in money, so their real burden rises as prices and incomes fall. Those with debts cut their spending',
+            'Unemployment rose from 3.4% in 1997 to 5.4% in 2002, very high for Japan at that time',
+            'Good answers explain the link from falling prices to spending or debt. They may note that weak demand could also be the cause of the deflation, and that unemployment fell again by 2005 while prices were still falling slightly'],
+           'Real data, checked 24 Dec 2026: World Bank (consumer price index; GDP in current dollars, turned into yen at yearly average exchange rates); OECD through FRED (unemployment, aged 15 and over).')
 
     # =============================== NINE-MARKERS ===============================
     T.nine(CI, (1740, 'SRAS left with a second round through wages; 2019 P2 Q13 in short form'), 'AQA 2019 P2 Q13 (9-mark shape)', 'Wheat after the invasion',
