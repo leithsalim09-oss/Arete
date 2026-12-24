@@ -19,7 +19,7 @@ def register(B):
             'Resources move to products that people really prefer: a better allocation',
             'Some still buy it: they know and like it, or do not read labels',
             'Good answers explain why demand was too high at first and then follow the shift'],
-           real='Figures from general knowledge, rounded. The fall in purchases was estimated for sweetened drinks; the sales and price of the cereal are an example. The law also limited advertising to children.',
+           real='Checked 24 Dec 2026: purchases of drinks high in sugar fell by about 24% (University of North Carolina). The surprise of parents is from general knowledge; the sales and price of the cereal are an example. The law also limited advertising to children.',
            facts='published studies of the Chilean law (the cereal brand is an example)', own=True)
     T.nine(NU, (1690, 'one nudge and its effect on demand; the concept is defined by the case itself'), 'AQA 2024 P1 Q10 (9-mark shape)', 'What comes first in the canteen',
            """Researchers have tested what happens when a school or workplace canteen changes the place of its food and nothing else. Take a school where crisps lie beside the till and apples at the back of the room. Both cost 60 pence. If the two change places, pupils who want crisps can still have them, but have to walk a few steps. In trials of this kind sales of fruit have often gone up, sometimes a great deal. In our example they rise from 80 apples a day to 200, while sales of crisps fall.""",
@@ -50,7 +50,7 @@ def register(B):
             'At the other bakery the reference is £1.60 ([[has always charged £1.60]]), so the same price causes no loss',
             'For the firm: prices rarely change; it may make the loaf smaller instead ("shrinkflation"), or call £1.60 the normal price and £1.50 an offer',
             'Good answers calculate both elasticities and explain the kink by psychology and not by rivals'],
-           real='The bakery and its figures are an example. The finding goes back to work on eggs and orange juice in the 1990s (general knowledge); later studies found smaller differences.', own=True)
+           real='The bakery and its figures are an example. The finding goes back to work on eggs and orange juice in the 1990s (published research on supermarket sales, not read in full); later studies found smaller differences.', own=True)
     T.nine(RC, (1910, 'utility maximised over two goods and several units: marginal and total utility have to be kept apart, a kind of definition error that lowered marks in 2025 P1 Q11'), 'AQA 2025 P1 Q11 (9-mark shape)', 'Is the monthly pass worth it?',
            """Several UK cinema chains sell monthly passes, and many members go so often that the last film gives them little pleasure. Take a student without a pass who has £40 a month to spend. A film costs £10, and so does a lunch with friends. On a scale of points she values her first film in a month at 30, the second at 22, the third at 14 and the fourth at 6. A first lunch would be worth 20 points to her and a second 12. At present she spends the whole £40 on four films.""",
            'At present she spends the whole £40 on four films', 'With the help of a diagram, explain how a consumer can increase total utility without spending more money.',
@@ -92,7 +92,7 @@ def register(B):
            'Finding information costs time, so it is reasonable not to know everything',
            'Help: labels, reviews, guarantees, tests, laws against false claims',
            'Good answers explain both kinds with an example and link them to a wrong decision'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: 7.8 million used cars changed hands in 2025 (Society of Motor Manufacturers and Traders) and about 2 million new cars were registered.')
 
     # ------------------------------- 15 marks, A*
     T.one(NU, (1920, 'when and why nudges fail: 2024 P1 Q10 had few Levels 4 and 5 because answers were general and light on terms'), 'AQA 2024 P1 Q10 (15-mark shape)', 15,
@@ -144,7 +144,7 @@ def register(B):
            'An overall assessment of whether governments should use nudges and not taxes or bans'],
           'Checked 23 Dec 2026: DWP figures for workplace pensions; the tobacco sales ban for people born from 1 January 2009 starts on 1 January 2027.')
     T.one(RC, (1690, 'advertising and choice: evidence known to everyone, with the traditional model as one side'), 'AQA 2023 P1 Q04 (shape)', 25,
-          'People in the UK spend several billion pounds a year on bottled water, although tap water is safe and costs a tiny fraction of the price. In blind tests many cannot tell the two apart. Some economists say that buyers must have their reasons, such as taste or convenience, and that nobody else can judge what is best for them. Others see the power of advertising and habit.',
+          'The average person in the UK drank about 37 litres of bottled water in 2021, although tap water is safe and costs a tiny fraction of the price. In a blind test 99 people could not tell the two apart. Some economists say that buyers must have their reasons, such as taste or convenience, and that nobody else can judge what is best for them. Others see the power of advertising and habit.',
           'Evaluate the view that consumers always choose what is best for them.',
           ['Traditional view: consumers know what they want, compare prices and maximise utility',
            'Demand slopes down: people do react to prices in a sensible way (diagram)',
@@ -159,7 +159,7 @@ def register(B):
            'Judgement: "always" is too strong: mostly true for small repeated purchases, often not for rare, complicated or addictive ones',
            'Examples: bottled water; gym contracts that are hardly used; people who stay with the same insurer and pay more, a practice that the UK regulator limited in 2022; the switch to cheaper supermarkets in 2022 and 2023, which shows careful choice',
            'An overall assessment of whether consumers always choose what is best for them'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: 37 litres a head in 2021 (The Telegraph on Yahoo); the blind test is from a study listed on PubMed (2018). The examples are from general knowledge.')
 
     # ------------------------------- 25 marks, A*
     T.one(BE, (1940, 'paternalism against freedom with government itself subject to bias: 2024 P1 Q10 on behavioural policy had few Levels 4 and 5 for want of theory'), 'AQA 2024 P1 Q10 (harder)', 25,
@@ -179,7 +179,7 @@ def register(B):
            'Judgement: such evidence justifies intervention in some markets, where mistakes are large, lasting and exploited, and gentle means first; it is no general licence',
            "Examples: the cap on payday loans (2015); the limit on online slots (£5 a spin from 2025); automatic pension enrolment; Denmark's tax on fat (2011), dropped after a year; Prohibition in the USA (1920–33)",
            'An overall assessment of whether irrational behaviour justifies more intervention'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: the cap on payday loans began on 2 January 2015 (FCA); the limits for online slots, £5 a spin and £2 for people aged 18 to 24, began in April and May 2025 (Gambling Commission). The examples from abroad are from general knowledge.')
     T.one(II, (1920, 'information as the remedy is tested in markets where it fails: 2024 P1 Q9 many did not link information failure to market failure'), 'AQA 2024 P1 Q09 (25-mark shape)', 25,
           'A shopper can now compare the prices of a television in dozens of shops within a minute, and read what thousands of other buyers think of it. However, in 2023 the UK government estimated that more than one online review in ten was fake, and since April 2025 fake reviews have been banned. Many platforms also know far more about their users than the users know about them. Some economists believe that consumers have gained a great deal. Others are not so sure.',
           'Assess the view that digital technology has made markets work better for consumers by giving them more information.',
@@ -199,4 +199,4 @@ def register(B):
            'Government failure: laws lag behind technology, and warnings about cookies are clicked away unread',
            "Examples: price comparison sites for car insurance; the EU fine on Google (2017) for showing its own shopping service first; fake reviews, banned in the UK in 2025; Uber's changing prices; Open Banking (2018), which lets customers share their data with rivals",
            'An overall assessment of whether digital technology has made markets work better for consumers'],
-          'Figures from general knowledge, rounded. ')
+          'Checked 24 Dec 2026: research for the government by Alma Economics in 2023 found more than one review in ten to be fake; fake reviews have been banned since 6 April 2025 (gov.uk). The other examples are from general knowledge.')

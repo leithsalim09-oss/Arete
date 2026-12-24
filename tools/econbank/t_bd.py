@@ -176,7 +176,7 @@ def register(B):
             'Good answers separate total from marginal utility'],
            real="The prices are an example.")
     T.nine(II, (1760, '2024 P1 Q09: few linked information failure to a misallocation of resources'), 'AQA 2024 P1 Q09 (9-mark shape)', 'Paying more for the same medicine',
-           """In the UK a packet of 16 ibuprofen tablets costs about 50p under a supermarket's own name, and four or five times as much under a well-known brand. Both contain the same amount of the same medicine. In 2016 an Australian court fined the maker of Nurofen because it had sold several packets for different kinds of pain, such as back pain, at a higher price, although the tablets inside were identical. The company had known this. Most of its customers had not. Pharmacists, studies show, usually buy the cheap version for themselves.""",
+           """In the UK a packet of 16 ibuprofen tablets costs 35p to 50p under a supermarket's own name, and about four or five times as much under a well-known brand. Both contain the same amount of the same medicine. In 2016 an Australian court fined the maker of Nurofen because it had sold several packets for different kinds of pain, such as back pain, at a higher price, although the tablets inside were identical. The company had known this. Most of its customers had not. Pharmacists, studies show, usually buy the cheap version for themselves.""",
            'the tablets inside were identical', 'With the help of a diagram, explain how asymmetric information may lead to a misallocation of resources.',
            "demand based on the seller's claims (D1) is to the right of demand with full information (D2): price P1 and quantity Q1 are higher than P2 and Q2, so too much is produced",
            ['Asymmetric information: the seller knows more about the product than the buyer ([[Most of its customers had not]])',
@@ -187,22 +187,22 @@ def register(B):
             'Honest or cheaper makers lose customers',
             'The gap can be reduced by clear labels, rules on advertising and advice from pharmacists',
             'Good answers explain the effect on resources and do not only say that consumers are cheated'],
-           real='Figures from general knowledge, rounded. The fine was raised to A$6 million in December 2016. The study of pharmacists is by Bronnenberg and others (2015), on the USA.',
+           real='Checked 24 Dec 2026: prices on Trolley.co.uk (Tesco 35p, Sainsbury\'s 50p, Nurofen £1.90). The fine was raised to A$6 million in December 2016 (Australian Competition and Consumer Commission). In the USA pharmacists choose the shop\'s own brand of headache tablets 91% of the time (Bronnenberg and others, NBER).',
            facts='the Australian Competition and Consumer Commission and shop prices')
     T.nine(NU, (1750, 'nudge drawn on a demand diagram and linked to external benefits'), 'AQA 2024 P1 Q10 (9-mark shape)', 'More water than your neighbours',
-           """Water companies in the south of England expect to run short of water in dry years and are planning new reservoirs. Some have tried a cheaper method. They sent households letters that compared their use with that of similar homes nearby, with a line such as 'You used more water than most of your neighbours.' Prices did not change. In trials of such letters, in Britain and elsewhere, average use fell by a few per cent, and the heaviest users cut back most. A new reservoir costs billions of pounds and floods a valley or farmland.""",
+           """Water companies in the south of England expect to run short of water in dry years and are planning new reservoirs. Some have tried a cheaper method. They sent households letters that compared their use with that of similar homes nearby, with a line such as 'You used more water than most of your neighbours.' Prices did not change. In a trial with about 3,500 homes, average use fell by nearly 2% for as long as the letters came. Those who already used little cut back most, and the heaviest users hardly changed. When the letters stopped, the effect was gone within ten months. A new reservoir costs billions of pounds and floods a valley or farmland.""",
            'You used more water than most of your neighbours', 'With the help of a diagram, explain how a nudge may change the demand for a product.',
            'demand for water shifts left from D1 to D2 at an unchanged price: quantity falls from Q1 to Q2',
            ['A nudge changes how a choice is presented, without a ban and without a large change in price ([[Prices did not change]])',
             'Social norm: people compare themselves with others and do not like to stand out ([[that of similar homes nearby]])',
             'It also gives information that households did not have',
             'Demand shifts left (diagram): less is bought at the same price. A tax would have moved consumers along the curve',
-            'The effect is small for each home but large in total ([[fell by a few per cent]])',
+            'The effect is small for each home but large in total ([[fell by nearly 2%]])',
             'There are benefits to others: a valley that need not be flooded ([[floods a valley or farmland]])',
-            'It is cheap, but the effect may fade once people are used to the message',
+            'It is cheap, but the effect may fade ([[the effect was gone within ten months]]), and it missed those who used most',
             'Good answers explain the behaviour behind the shift and use the diagram correctly'],
-           real='Figures from general knowledge, rounded.',
-           facts='published trials of such letters')
+           real='Checked 24 Dec 2026: a trial with 3,461 homes in the UK found a fall of 1.8% over 29 months, which did not last after the letters ended (LSE Research Online). The plans for reservoirs and their cost are from general knowledge.',
+           facts='a published trial of such letters')
 
     # =============================== ESSAYS ===============================
     T.essay(RU, (1910, '15 is 2019 Q09; 25 follows Nov 2021 P1 Q12, where answers had to defend a model that they knew to be unrealistic'), 'Nov 2021 P1 Q12', ('09', '10'),
@@ -337,7 +337,7 @@ def register(B):
                'Examples: the cap on payday loans (2015), after which most payday lenders left the UK market; automatic pension enrolment; the limits on online slot machines (2025); credit cards, regulated for decades',
                'Evaluation: leave small, clear loans to adults, but make the presentation neutral and require quick checks above a limit; freedom of choice means little if the page is designed to mislead',
                'An overall assessment of whether adults should be left to decide'],
-              'Checked 24 Dec 2026: the value of purchases in 2017 and 2024, the number of users, the rules of July 2026, the fees, the amounts owed, the reasons and the figures for financial resilience are from the FCA (research note on deferred payment credit and later press releases); £13.8 billion is the FCA figure as reported by Business Expert. The £2.7 billion for 2020 and the way in which offers are designed are from general knowledge. The coat is an example.',
+              'Checked 24 Dec 2026: the value of purchases in 2017 and 2024, the number of users, the rules of July 2026, the fees, the amounts owed, the reasons and the figures for financial resilience are from the FCA (research note on deferred payment credit and later press releases); £13.8 billion is the FCA figure as reported by Business Expert. The £2.7 billion for 2020 is from the Woolard Review (FCA, February 2021). The way in which offers are designed is from general knowledge. The coat is an example.',
               facts='the Financial Conduct Authority')
 
     f1 = chart('Fall in electricity use after letters comparing homes with their neighbours, USA (%)', ['Lowest tenth', 'Average', 'Highest tenth'], [('Fall in use', [F(3, 10), F(2), F(63, 10)])], '%', kind='bar', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 1)], half=True, source='Allcott, 2011. Tenths: by earlier use of electricity')
@@ -383,5 +383,5 @@ def register(B):
                "Examples: Opower; Germany's payment in 2022, based on past use, which kept the full price for each extra unit; smart meters in the UK; Sweden's carbon tax (1991); the EU rule on energy labels for appliances",
                'Evaluation: nudges are a useful, cheap addition, but not better: for a cut of the size needed the price has to do most of the work, with payments to protect poor families',
                'An overall assessment of whether nudges are better than higher prices'],
-              'Hunt Allcott, "Social Norms and Energy Conservation" (Journal of Public Economics, 2011), and Felix Ebeling and Sebastian Lotz in Nature Climate Change (2015); the abstract of the second, checked on 24 Dec 2026, reports a rise of nearly ten times. Other figures are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: the averages, the 6.3% and 0.3%, and the price rise of 11% to 20% are from the abstract of Hunt Allcott, "Social Norms and Energy Conservation" (Journal of Public Economics, 2011). Also Felix Ebeling and Sebastian Lotz in Nature Climate Change (2015); its abstract, checked on the same day, reports a rise of nearly ten times. Other figures are from general knowledge, rounded.',
               facts='Allcott, 2011, and Ebeling and Lotz, 2015')
