@@ -189,7 +189,7 @@ def register(B):
             'Entry stops when price equals the lowest average cost: normal profit',
             'Some leave if the price falls too far ([[no longer pays for the work]])',
             'Good answers link the market diagram with that of the firm'],
-           real='Prices are from general knowledge, rounded. They differ with quality.',
+           real='Checked 24 Dec 2026: $20 a kilo in 2013 and a peak of $600 in 2018 (MoneyWeek); about $50 at times in the season of 2023 to 2024 (Réussir). Prices differ with quality. The rest is from general knowledge.',
            facts='market reports on vanilla')
     T.nine(MP, (1750, 'monopoly against competition with surplus areas: 2024 P1 Q11 in 9-mark form'), 'AQA 2024 P1 Q11 (9-mark shape)', 'The ticket seller',
            """In 2010 the largest seller of concert tickets in the USA, Ticketmaster, joined with the largest organiser of concerts, Live Nation. According to the US government the company now sells about 80% of the tickets for large concert halls. Halls that choose another seller fear that they will lose the biggest stars. Fees are added at the end of an order. An official study in 2018 found that they came to about 27% of the price of the ticket on average. In 2024 the government took the company to court and accused it of keeping rivals out. The company answers that its profit margin is small, that artists set the prices, and that it has made buying tickets safer.""",
@@ -204,7 +204,7 @@ def register(B):
             'Others are affected as well: smaller sellers and organisers of concerts',
             'It is not certain: a large firm may have lower costs or a better service ([[buying tickets safer]])',
             'Good answers label the areas and explain what each one means'],
-           real='Figures from general knowledge: the share is the one claimed by the US Department of Justice in its case of May 2024, the fees are from the Government Accountability Office (2018).',
+           real='Checked 24 Dec 2026: about 80% is the share claimed by the US Department of Justice in its case of May 2024 (Cooley). The average fee of 27% was quoted by Senator Klobuchar (NBC); that it comes from a study of 2018 by the Government Accountability Office is from general knowledge.',
            facts='the US Department of Justice (2024) and the Government Accountability Office (2018)')
     T.nine(PD, (1780, 'price discrimination with a diagram, which the spec expects'), 'AQA 2024 P1 Q12 (9-mark shape)', 'Two prices for one boat',
            """In Venice the water buses are run by one company, which belongs to the city. A visitor pays €9.50 for a single ticket. People who live in the area can buy a card with their photograph, and then pay about €1.50 for the same trip. Most tourists stay for a day or two and want to see the Grand Canal from the water. Few of them turn round at the ticket machine. Residents use the boats every day, but they know the city, and most places can be reached on foot. The company says that the money from visitors keeps boats running in winter and to the smaller islands.""",
@@ -218,7 +218,7 @@ def register(B):
             'A single price would either lose the residents or earn less from the tourists; total profit is higher with two',
             'Consumer surplus of tourists becomes revenue of the company',
             'The extra revenue may keep services open ([[in winter and to the smaller islands]]); a city may also want to help its residents, not only to earn more'],
-           real='Fares are from general knowledge, rounded.',
+           real='Checked 24 Dec 2026: €9.50 for visitors and €1.50 with a resident\'s card (Europe for Visitors).',
            facts='the fares of the Venice water buses')
 
     # =============================== ESSAYS ===============================
@@ -249,7 +249,7 @@ def register(B):
                   'Evaluation: of little use as a description of most markets, but valuable as a standard and as a first step; dangerous if it is taken as a target in markets with large economies of scale',
                   'Examples: the vanilla market in Madagascar, where high prices brought entry and then low prices; dairy farms; currencies, where banks were fined for collusion in 2014 and 2015; smartphones, where brands and patents matter most',
                   'An overall assessment of whether the model is of little use'],
-            'The daily turnover is from the survey of the Bank for International Settlements (April 2025). The figures are from general knowledge, rounded.')
+            'The daily turnover is from the survey of the Bank for International Settlements (April 2025). In May 2015 alone banks were fined nearly $6 billion for fixing exchange rates (Reuters).')
     T.essay(MP, (1880, '15 on sources of monopoly power; 25 on breaking up large firms, with a current UK case'), 'Nov 2021 P1 Q10 (shape)', ('11', '12'),
             'More than nine out of ten internet searches in the UK go through one company, Google. In October 2025 the UK\'s competition authority decided that the company had "strategic market status", which allows the authority to set rules for how it behaves. Searching costs users nothing. Advertisers, who pay for it, have few other places to go. Some people think that such companies should be broken up.',
             'Explain the main sources of monopoly power.',
@@ -305,7 +305,7 @@ def register(B):
                   'Evaluation: a full ban goes too far, since some discrimination helps poorer people; openness and limits on data in markets with little competition deal with the real harm',
                   'Examples: Orbitz (2012); Uber, whose fares change with demand; Oasis tickets (2024); cheap medicines for poor countries; loyalty prices at Tesco, open to all who carry a card',
                   'An overall assessment of whether personal prices should be banned'],
-            'From general knowledge: Orbitz showed different hotels first, not a different price for the same room. The report appeared in the Wall Street Journal in June 2012.')
+            'Checked 24 Dec 2026: CBS News on the report in the Wall Street Journal, June 2012. Orbitz showed different hotels first, not a different price for the same room.')
 
     # =============================== CONTEXTS ===============================
     f1 = chart('Humira: list price of one injection in the USA (US$)', ['2003', '2021'], [('Price', [F(522), F(2984)])], 'US$', kind='bar', ymin=0, fmt_=lambda v: '%d' % v, show=[(0, 0), (0, 1)], half=True, source='US House Committee on Oversight, 2021')
@@ -350,7 +350,7 @@ def register(B):
                'Examples: Covid-19 vaccines (2020), developed fast with public money and orders in advance; the price of insulin in the USA, capped for older patients at $35 a month in 2023; Apple and ASML, whose profits pay for research; Thames Water, a monopoly with little innovation',
                'Evaluation: some profit above the competitive level is needed for risky research, but not without limit: patents for real inventions, refused for small changes, would keep most of the incentive',
                'An overall assessment of whether monopoly profits are worth paying for innovation'],
-              'Checked 24 Dec 2026: the end of the patent in England, spending of more than £400 million, the expected saving of £300 million and the four rivals are from NHS England (November 2018); 27 price rises, about 250 patent applications and US entry in 2023 are from the American Journal of Managed Care. The two prices in Figure 1 are those reported by the committee of the US Congress in May 2021; sales in 2022 and their fall afterwards are from general knowledge, rounded.',
+              'Checked 24 Dec 2026: the end of the patent in England, spending of more than £400 million, the expected saving of £300 million and the four rivals are from NHS England (November 2018); 27 price rises, about 250 patent applications and US entry in 2023 are from the American Journal of Managed Care. The two prices in Figure 1 are those reported by the committee of the US Congress in May 2021; sales were $21.2 billion in 2022 and $9.0 billion in 2024 (AbbVie).',
               facts='NHS England and the US House Committee on Oversight')
 
     f1 = chart('Cost of producing 100 pounds of milk in the USA by size of herd, 2021 (US$)', ['Under 50', '50–99', '100–199', '200–499', '500–999', '1000–1999', '2000+'], [('Total cost', [F(4271, 100), F(3458, 100), F(2793, 100), F(2594, 100), F(2270, 100), F(2101, 100), F(1914, 100)])], 'US$', kind='bar', ymin=0, fmt_=lambda v: '%.2f' % v if v % 1 else '%d' % v, show=[(0, i) for i in range(7)], half=False, source='US Department of Agriculture, ERR-334')
