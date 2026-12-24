@@ -53,7 +53,7 @@ def register(B):
            real='Checked 24 Dec 2026: Destatis, 15 January 2024: nominal GDP +6.3%, real GDP −0.3%. The fall is now put at 0.9% (Destatis, 15 January 2026).',
            facts='Destatis, 2024', own=True)
     T.nine(CC, (1960, 'wages in one market explaining prices in another: 2022 P1 Q13 confusions of demand and supply factors in wage gaps; here the step to purchasing power has to follow'), 'AQA 2025 P1 Q07 (macro, harder)', 'The price of a burger',
-           """The Economist magazine compares the price of a Big Mac around the world. In a recent table one cost $7.99 in Switzerland, $5.73 in the UK and $2.62 in India. The recipe is the same, but most of the price is for rent and staff, not for food that is traded between countries. Swiss restaurants have to pay well, because their workers could earn high wages in banks, medicine factories or engineering firms. Services such as haircuts and bus rides are cheaper still in India. India's income per head in 2025 was about $2,700 at market exchange rates, but almost $12,000 when differences in prices were allowed for.""",
+           """The Economist magazine compares the price of a Big Mac around the world. At the start of 2025 one cost $7.99 in Switzerland, $5.73 in the UK and $2.62 in India. The recipe is the same, but most of the price is for rent and staff, not for food that is traded between countries. Swiss restaurants have to pay well, because their workers could earn high wages in banks, medicine factories or engineering firms. Services such as haircuts and bus rides are cheaper still in India. India's income per head in 2025 was about $2,700 at market exchange rates, but almost $12,000 when differences in prices were allowed for.""",
            'Swiss restaurants have to pay well', 'With the help of a diagram, explain why services such as restaurant meals and haircuts are cheaper in countries with low productivity, and what this means for comparing incomes.',
            'labour market for service workers in the rich country: supply lies far to the left (or the wage is set by other industries), giving a high wage; in the poor country supply is large and the wage low',
            ['Restaurant workers and barbers are about equally productive in both countries ([[The recipe is the same]])',
@@ -65,7 +65,7 @@ def register(B):
             'Market exchange rates reflect traded goods, so they understate real incomes in poor countries ([[about $2,700]])',
             'Purchasing power parity corrects for this: the gap in living standards is smaller than it seems, though still large ([[almost $12,000]])',
             'Good answers link wages to productivity elsewhere and then draw the conclusion for comparisons'],
-           real='Checked 24 Dec 2026: Big Mac prices from a published table of 2025 values; India: $2,670 to $2,702 at market rates and 11,748 to 11,853 international dollars at purchasing power parity in 2025 (IMF and World Bank estimates).',
+           real='Checked 24 Dec 2026: Big Mac prices from a published table for January 2025; India: $2,670 to $2,702 at market rates and 11,748 to 11,853 international dollars at purchasing power parity in 2025 (IMF and World Bank estimates).',
            facts='The Economist, the IMF and the World Bank', own=True)
 
     # ------------------------------- 15 marks, B
@@ -74,7 +74,7 @@ def register(B):
           'Explain how index numbers are calculated and why economists use them.',
           ['Index number: shows a value as a percentage of the value in a base year, which is set at 100',
            'Calculation: value in the year ÷ value in the base year × 100',
-           'Loaf: 1.40 ÷ 1.00 × 100 = 140; petrol: 68 ÷ 55 × 100 = 123.6 to one decimal place; so the loaf rose more',
+           'Example: a loaf that rises from £1.00 to £1.40 has an index of 140; petrol that rises from 110p to 136p has 136 ÷ 110 × 100 = 123.6; so the loaf rose more',
            'Use: comparing changes in things with different units or sizes',
            'Use: seeing percentage changes from the base year at once',
            'Use: putting many prices together in one number, e.g. the CPI, with weights',

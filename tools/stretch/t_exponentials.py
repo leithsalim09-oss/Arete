@@ -85,7 +85,7 @@ A1* sums to infinity 1/(1 - 1/4) = 4/3 and 1/(1 - 1/16) = 16/15, giving the resu
  ('Hence show that, after a long time, the drug is always working.', '''
 M1 with u = e^(-0.2t), 1/4 < u <= 1 and the total is 80((4/3)u - (16/15)u^2)
 A1 this is a quadratic with a maximum, so on the interval it is least at an end
-A1 u = 1 and u = 1/4 both give 64/3 = 21.3..., which is more than 15, so the drug is always working''')],
+A1* u = 1 and u = 1/4 both give 64/3 = 21.3..., which is more than 15, so the drug is always working, cso''')],
  'A geometric series of whole functions, then a least value that is at the ends and not at a turning point.', c)
 
 
@@ -108,7 +108,7 @@ A1 b = 2 and k = 2'''),
  ('Show that, for x > 0, the two models give the same value of y only when x = 2 and x = 4', '''
 M1 2x^2 = 2 x 2^x gives 2 ln x - x ln 2 = 0. Let g(x) = 2 ln x - x ln 2
 A1 g'(x) = 2/x - ln 2, which is positive for x < 2/(ln 2) and negative for x > 2/(ln 2)
-A1 so g increases and then decreases and has at most two roots, and x = 2 and x = 4 are both roots'''),
+A1* so g increases and then decreases and has at most two roots. x = 2 and x = 4 are both roots, so the models agree only there, cso'''),
  ('Find the value of x, between 2 and 4, at which the ratio of the value of y given by Model P to the value given by Model Q is greatest, and show that this greatest ratio is 4/((e ln 2)^2)', '''
 M1 the ratio is x^2/2^x, whose log is g(x), so it is greatest at x = 2/(ln 2) (= 2.885...)
 M1 2^x = e^(x ln 2), which is e^2 when x = 2/(ln 2)
