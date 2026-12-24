@@ -184,42 +184,46 @@ def register(B):
             'Table 1: total exports were £913.2 billion, so the surplus in services pays for most of the deficit in goods',
             'Good answers note that balances also reflect the exchange rate, incomes and trade barriers, not only comparative advantage'],
            'Real data: ONS, United Kingdom Balance of Payments, The Pink Book: 2026 (30 October 2026), including precious metals, checked 23 Dec 2026. Later releases revise these figures a little.')
-    f = chart('Value of two currencies in US dollars, 2020 to 2025 (index, 2020 = 100)', y6, [('Currency A (floating)', [F(x) for x in (100, 94, 81, 78, 84, 80)]), ('Currency B (managed)', [F(x) for x in (100, 101, 99, 102, 103, 104)])], 'Index (2020 = 100)', ymin=70, fmt_=lambda v: '%d' % v, show=[(0, 2)])
+    f = chart('Value of the Danish and Norwegian krone in euros, 2019 to 2025 (index, 2019 = 100)', [2019, 2020, 2021, 2022, 2023, 2024, 2025], [('Norway (floating)', [F(x, 10) for x in (1000, 916, 969, 973, 862, 846, 839)]), ('Denmark (fixed to the euro)', [F(x, 10) for x in (1000, 1000, 1003, 1001, 1002, 1001, 999)])], 'Index (2019 = 100)', ymin=70, fmt_=lambda v: '%.1f' % v, show=[(0, 3)], source='Source: US Federal Reserve')
     T.pair(XR, (1900, '01 a % change between two years that are not the base, with a sign; 02 the 2025 P2 Q2 task, where data were quoted but not linked to managing the rate'), 'AQA 2025 P2 Q01–Q02', 'Steady as she goes',
-           [table('Table 1: The same two countries, average 2020 to 2025', ['Country', 'Growth (%)', 'Inflation (%)', 'FDI (% of GDP)'], [['A', '1.6', '6.8', '1.9'], ['B', '3.1', '2.6', '5.4']])], f,
-           'Using the data in Extract A (Figure 1), calculate the percentage change in the value of Currency A against the US dollar between 2022 and 2025. Give your answer to one decimal place.',
-           calc2(chg(81, 80), '(80 − 81) ÷ 81 × 100 = %s%%' % fmt(pct(F(81), F(80)), 2, True), 'the right method with a slip in rounding, or without a minus sign or the word depreciation; −1.0% (a fall of one point) scores 0'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that Country B may have gained from managing its exchange rate.',
-           ['With a managed rate the central bank buys and sells currency to limit changes in its value',
-            'Figure 1: Currency B stayed between 99 and 104, while Currency A fell from 100 to 78 by 2023',
-            'Table 1: inflation averaged 2.6% in B and 6.8% in A: a falling currency makes imports dearer',
-            'Foreign direct investment was 5.4% of GDP in B and 1.9% in A: firms prefer to invest where the value of their profits is predictable',
-            'Higher investment helps to explain faster growth in B (3.1% against 1.6%)',
-            'Good answers link each figure to stability and note that other differences between the countries may matter'])
-    f = chart('Real GDP per head and years of schooling in one country, 2005 to 2025 (index, 2005 = 100)', [2005, 2010, 2015, 2020, 2025], [('Real GDP per head', [F(x) for x in (100, 131, 158, 171, 204)]), ('Years of schooling', [F(x) for x in (100, 104, 107, 109, 111)])], 'Index (2005 = 100)', ymin=80, fmt_=lambda v: '%d' % v)
-    T.pair(DV, (1730, '01 a value from an index; 02 growth without development, a distinction weaker answers missed in 2025 P2 Q14'), 'AQA 2024 P2 Q05–Q06', 'Twice as rich',
-           [table('Table 1: The same country', ['Year', 'Life expectancy', 'Clean water (%)', 'Share of richest 10% (%)'], [['2005', '61.4', 58, 34], ['2025', '63.0', 63, 47]])], f,
-           'Real GDP per head was $1 850 in 2005. Using the data in Extract A (Figure 1), calculate real GDP per head in 2025. Give your answer to the nearest dollar.',
-           calc2('$3 774', '1 850 × 204 ÷ 100 = $3 774', 'the right method with one slip, or no $ sign'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that economic growth may not have led to much economic development.',
+           [table('Table 1: Denmark and Norway', ['Country', 'Consumer prices, 2025 (2019 = 100)', 'Inflation, 2023 (%)'], [['Denmark', '117.5', '3.3'], ['Norway', '124.3', '5.5']], source='Source: World Bank. Denmark\'s central bank changes its interest rate and buys or sells kroner to keep the krone close to 7.46 to the euro')], f,
+           'Using the data in Extract A (Figure 1), calculate the percentage change in the value of the Norwegian krone against the euro between 2022 and 2025. Give your answer to one decimal place.',
+           calc2(chg(F(973), F(839)), '(83.9 − 97.3) ÷ 97.3 × 100 = %s%%' % fmt(pct(F(973), F(839)), 2, True), 'the right method with a slip in rounding, or without a minus sign or the word depreciation; −13.4% (a fall of 13.4 points) scores 0'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that Denmark may have gained from managing its exchange rate.',
+           ['With a managed rate the central bank uses interest rates and buys and sells currency to limit changes in its value',
+            'Figure 1: the Danish krone stayed between 99.9 and 100.3, while the Norwegian krone lost about 16% of its value by 2025',
+            'A falling currency makes imports dearer. Table 1: prices rose by 17.5% in Denmark and by 24.3% in Norway from 2019 to 2025',
+            'In 2023, when the Norwegian krone fell from 97.3 to 86.2, inflation was 5.5% in Norway against 3.3% in Denmark',
+            'A steady rate also lets firms plan: exporters and foreign investors know what sales in euros will be worth',
+            'Good answers link each figure to stability, and note that Norway kept control of its own interest rate and that other differences, such as Norway\'s oil, also matter'],
+           'Real data, checked 24 Dec 2026: Federal Reserve yearly average exchange rates (each krone against the dollar, turned into euros); World Bank consumer price index.')
+    UNH = 'Source: UNDP, Human Development Report 2026'
+    f = chart('Real income per head and average years of schooling in Guyana, 2019 to 2025 (index, 2019 = 100)', [2019, 2020, 2021, 2022, 2023, 2024, 2025], [('Real income per head', [100, 144, 171, 277, 368, 525, 597]), ('Years of schooling', [100, 101, 102, 103, 103, 103, 103])], 'Index (2019 = 100)', ymin=0, fmt_=lambda v: '%d' % v, source=UNH)
+    T.pair(DV, (1730, '01 a value from an index; 02 growth without development, a distinction weaker answers missed in 2025 P2 Q14'), 'AQA 2024 P2 Q05–Q06', 'Six times as rich',
+           [table('Table 1: Human development in Guyana', ['Year', 'Life expectancy (years)', 'Expected schooling (years)', 'HDI'], [['2019', '69.1', '12.9', '0.700'], ['2025', '70.4', '11.8', '0.778']], source=UNH + '. Guyana began to export oil at the end of 2019. Expected schooling: years a child starting school can expect')], f,
+           'Real income per head in Guyana was $10 734 in 2019. Using the data in Extract A (Figure 1), calculate real income per head in 2025. Give your answer to the nearest dollar.',
+           calc2('$64 082', '10 734 × 597 ÷ 100 = $64 082', 'the right method with one slip, or no $ sign'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that economic growth may not have led to much economic development in Guyana.',
            ['Development means a broad improvement in people\'s lives, including health and education, and not only higher output',
-            'Figure 1: real GDP per head more than doubled in twenty years, but years of schooling rose by only 11%',
-            'Table 1: life expectancy rose by just 1.6 years, from 61.4 to 63.0',
-            'Clean water still reaches only 63% of people, five percentage points more than in 2005',
-            'The share of income of the richest tenth rose from 34% to 47%, so much of the growth went to a few',
-            'Good answers explain why these indicators matter, and note that each has improved a little'])
-    f = chart('World exports of goods and world GDP, 2000 to 2025 (index, 2000 = 100)', [2000, 2005, 2010, 2015, 2020, 2025], [('Exports', [F(x) for x in (100, 133, 158, 183, 190, 214)]), ('GDP', [F(x) for x in (100, 119, 141, 164, 179, 209)])], 'Index (2000 = 100)', ymin=80, fmt_=lambda v: '%d' % v, show=[(0, 2), (1, 2)])
-    T.pair(GL, (1910, '01 two percentage changes off a non-base year and the gap between them: 2025 P2 Q5; 02 must see that growth in trade slowed relative to GDP, a second-order reading'), 'AQA 2025 P2 Q05–Q06', 'Has globalisation peaked?',
-           [table('Table 1: Illustrative world indicators', ['Year', 'New trade barriers', 'FDI (% of GDP)', 'Internet users (%)'], [['2010', 640, '2.4', 29], ['2025', 3200, '1.4', 74]])], f,
-           'Using the data in Extract A (Figure 1), calculate the difference between the percentage growth of world exports and of world GDP from 2010 to 2025. Give your answer to one decimal place.',
-           calc2('12.8 percentage points', 'exports: 214 ÷ 158 = +35.44%; GDP: 209 ÷ 141 = +48.23%; GDP grew faster by 12.78 percentage points (12.8% also allowed)', 'one of the two growth rates right'),
-           'Explain how the data in Extract A (Table 1 and Figure 1) show that globalisation may have slowed down since 2010.',
-           ['Globalisation means that economies become more closely linked through trade, investment and information',
-            'Figure 1: from 2000 to 2010 exports grew faster than GDP (58% against 41%), but from 2010 to 2025 more slowly (35% against 48%)',
-            'So trade became a smaller share of world output',
-            'Table 1: new trade barriers rose from 640 to 3 200 a year, five times as many',
-            'FDI fell from 2.4% to 1.4% of world GDP, so firms are investing less across borders',
-            'Good answers note that internet users rose from 29% to 74%: flows of information and services may still be growing, so "slowed down" depends on the measure'])
+            'Figure 1: real income per head rose to almost six times its 2019 level in six years, but average years of schooling by only 3%',
+            'Table 1: life expectancy rose by just 1.3 years, from 69.1 to 70.4',
+            'The schooling a child can expect fell from 12.9 to 11.8 years',
+            'The HDI did rise, from 0.700 to 0.778, but income is one of its three parts, so much of the rise simply reflects oil',
+            'Good answers explain why health and schooling matter, and may add that they take years to respond, or that much oil income goes to foreign firms or the state'],
+           'Real data, checked 24 Dec 2026: UNDP Human Development Report 2026 (income per head is gross national income at PPP, 2021 prices).')
+    f = chart('World exports of goods and services (% of world GDP)', [1993, 1998, 2003, 2008, 2013, 2018, 2023], [('Exports', [F(x, 10) for x in (189, 218, 239, 307, 300, 289, 291)])], '% of world GDP', ymin=0, fmt_=lambda v: '%.1f' % v, show=[(0, 0), (0, 3), (0, 6)], source='Source: World Bank')
+    T.pair(GL, (1910, '01 two percentage changes off different bases and the gap between them: 2025 P2 Q5; 02 must see that trade stopped growing relative to GDP, a second-order reading'), 'AQA 2025 P2 Q05–Q06', 'Has globalisation peaked?',
+           [table('Table 1: Exports and money sent home by people working abroad', ['Year', 'China: exports (% of GDP)', 'USA: exports (% of GDP)', 'Money sent home (% of world GDP)'], [['2008', '32.1', '12.4', '0.65'], ['2023', '19.4', '11.1', '0.77']], source='Source: World Bank')], f,
+           'Using the data in Extract A (Figure 1), calculate the difference between the percentage change in exports as a share of world GDP from 1993 to 2008 and the percentage change from 2008 to 2023. Give your answer to one decimal place.',
+           calc2(fmt(safe((F(307, 189) - F(291, 307)) * 100, 1), 1) + ' percentage points', '1993 to 2008: 30.7 ÷ 18.9 = +%s%%; 2008 to 2023: 29.1 ÷ 30.7 = −%s%%; the difference is %s percentage points' % (fmt((F(307, 189) - 1) * 100, 2), fmt((1 - F(291, 307)) * 100, 2), fmt((F(307, 189) - F(291, 307)) * 100, 2)), 'one of the two percentage changes right'),
+           'Explain how the data in Extract A (Table 1 and Figure 1) show that globalisation may have slowed down since 2008.',
+           ['Globalisation means that economies become more closely linked through trade, investment, migration and information',
+            'Figure 1: exports rose from 18.9% to 30.7% of world GDP between 1993 and 2008, faster than output',
+            'They then stopped rising and were 29.1% in 2023, so trade has grown slightly more slowly than output for fifteen years',
+            'Table 1: in China exports fell from 32.1% to 19.4% of GDP, as more of its output is sold at home. In the USA they fell from 12.4% to 11.1%',
+            'Possible causes are tariffs, higher transport costs and firms moving supply chains closer to home',
+            'Good answers note that money sent home by migrants rose from 0.65% to 0.77% of world GDP: some links are still growing, so "slowed down" depends on the measure'],
+           'Real data, checked 24 Dec 2026: World Bank, World Development Indicators (exports of goods and services, and remittances received, as % of GDP).')
     assert round(float(F(214, 158) * 100 - 100), 2) == 35.44 and round(float(F(209, 141) * 100 - 100), 2) == 48.23
 
     # =============================== NINE-MARKERS ===============================
