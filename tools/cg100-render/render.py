@@ -88,10 +88,10 @@ def plastic(name, rgb, rough, grain=0.0, grain_size=40, coat=0.0, spec=0.5, prin
 BODY = plastic('body', (0.024, 0.024, 0.026), 0.50, grain=1.0, grain_size=15, fleck=0.55)
 EDGE = plastic('edge', (0.036, 0.036, 0.039), 0.44, grain=0.6, grain_size=15, fleck=0.4, print_on=None)
 PANEL = plastic('panel', (0.0015, 0.0015, 0.0018), 0.10, coat=0.6)
-RING = plastic('ring', (0.050, 0.050, 0.057), 0.24, coat=0.35, fleck=0.2, print_on=None)
+RING = plastic('ring', (0.004, 0.004, 0.0045), 0.30, coat=0.15, print_on=None)  # the same black as the glass, less shiny
 WELL = plastic('well', (0.006, 0.006, 0.007), 0.32, print_on=None)
 LIGHT = plastic('light', (0.80, 0.805, 0.825), 0.40, coat=0.08, sub=0.06, print_on='faces')
-DARK = plastic('dark', (0.020, 0.020, 0.022), 0.42, grain=0.5, grain_size=18, fleck=0.5, print_on='faces')
+DARK = plastic('dark', (0.013, 0.013, 0.0145), 0.42, grain=0.5, grain_size=18, fleck=0.5, print_on='faces')
 TEAL = plastic('teal', (0.13, 0.66, 0.55), 0.40, coat=0.08, sub=0.05, print_on='faces')
 ORANGE = plastic('orange', (0.86, 0.28, 0.018), 0.40, coat=0.08, sub=0.05, print_on='faces')
 

@@ -26,7 +26,7 @@
 
   /* ---------- the frame ---------- */
   const steps = (r) => `<div class="steps">${[0, 1, 2].map((i) => { const d = r && r.res[i]; return `<div class="${d ? (d.adv ? 'safe' : 'out') : r && r.seg === i && !r.done ? 'cur' : ''}">Q${i + 1}<b>${d ? (d.dnf ? 'DNF' : 'P' + d.pos) : r && r.seg === i && !r.done ? 'Now' : ''}</b></div>`; }).join('')}</div>`;
-  const top = (r, id) => `<div class="qtop"><a class="ghost" href="#/">Leave</a>${r && r.phase === 'lap' && !r.done ? `<button class="ghost qsplitb" data-act="v4qsplit">${splitOn() ? 'Show the race' : 'Split view'}</button>` : ''}<h1>${esc(V.tname(id))}</h1>${steps(r)}</div>`;
+  const top = (r, id) => `<div class="qtop"><a class="ghost" href="#/">Leave</a>${r && r.phase === 'lap' && !r.done ? `<button class="ghost qsplitb" data-act="v4qsplit">${splitOn() ? 'Show the race' : 'Split view'}</button>` : ''}${r && !r.done && /lap|steward/.test(r.phase) && A.calculatorButton ? A.calculatorButton('paper', 'Calculator') : ''}<h1>${esc(V.tname(id))}</h1>${steps(r)}</div>`;
   const row = (c) => `<div class="r${c.you ? ' me' : ''}" data-n="${esc(c.id || 'you')}" style="--c:${c.you ? '#f7d6cf' : c.c}"><b></b><i></i><span>${esc(c.name)}</span><em></em></div>`;
   const car = (c) => Object.assign({}, c, { c: (A.TEAMS[(A.driverById(c.id) || { team: 'arete' }).team] || [])[1] || '#8a8780' });
   const frame = (r, cars, clock, state, sheet, side, cls = '') => {

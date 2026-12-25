@@ -5,9 +5,7 @@
   const panels = new Map();
   let current;
 
-  A.calculatorButton = (place = 'home') => {
-    const paper = place === 'paper';
-    const label = paper ? 'Need a calculator?' : 'Calculator';
+  A.calculatorButton = (place = 'home', label = place === 'paper' ? 'Need a calculator?' : 'Calculator') => {
     return `<button type="button" class="cg-launch" data-act="toggleCalculator" data-place="${place}"
       aria-label="${label}" title="${label}" aria-expanded="${current?.place === place}">${icon}<span>${label}</span></button>`;
   };
@@ -62,7 +60,7 @@
     panel.classList.remove('cg-full');
     if (place === 'paper') panel.querySelector('.cg-expand').textContent = 'Expand';
     if (place === 'paper') resizePaper(false);
-    const trigger = document.querySelector('.cg-launch');
+    const trigger = document.querySelector(`.cg-launch[data-place="${place}"]`);
     trigger?.setAttribute('aria-expanded', 'false');
     trigger?.focus({ preventScroll: true });
   }
