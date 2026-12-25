@@ -100,7 +100,7 @@ A*; a longer run of routine arithmetic (routing tables, probing, Amdahl with a c
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
-Both components are covered (1,620 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+Both components are covered (1,685 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
 
 ## Second check and rewording (25 Dec 2026)
 
@@ -110,6 +110,16 @@ Both components are covered (1,620 questions). The thin topics were topped up in
 - Rewording a question: edit the module, run `python3 tools/csbank/reword.py`, then `gen.py`. The first writes
   `kept_ids.json`, so the reworded question keeps its old id and the progress made on it.
 - "Describe three ..." schemes use `named()` in `core.py`, which gives the name and the description a row each.
+
+Added the same day, for Component 2 (each has a `why`):
+
+- `t_datarep2.py` (46): negative numbers in floating point both ways, normalising a negative mantissa, adding in
+  hexadecimal, signed overflow, multiplying with shifts and adds, the three kinds of shift, comparing formats, and
+  programs that go wrong because of how numbers are stored.
+- `t_sql2.py` (13): the commands in the specification's Note 4 that no question used before (OR, <>, GROUP BY,
+  parentheses), three tables, NOT IN, queries to correct or read, second normal form and anomalies.
+- `t_files2.py` (6): file organisation and shared data as calculations (record position, reads for each kind of
+  search, recovery from a transaction log, the lost update).
 
 ## Adding more
 
