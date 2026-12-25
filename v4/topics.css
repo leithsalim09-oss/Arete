@@ -67,3 +67,17 @@
   .tctl .seg { width:100% } .tctl .seg button { flex:1;padding:0 6px }
 }
 @media (max-width:600px) { .tside { grid-template-columns:minmax(0,1fr) } .tside .seg { justify-self:start } .tdo { padding:18px;margin-inline:-6px } .mega { font-size:150px } .tone { padding-bottom:50px } }
+/* a topic's history (v4/history.js) */
+.thist { display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(24px,4vw,70px);max-width:1360px;margin:auto;padding:104px clamp(20px,3.4vw,60px) 50px;align-items:start }
+.thist aside { position:sticky;top:104px } .thist .crumb { margin:0 0 18px } .thist h1 { font-size:clamp(34px,3.6vw,56px);text-wrap:balance } .thist h2 { font-size:26px;font-weight:430;letter-spacing:-.04em }
+.thist dl { display:flex;gap:26px;margin:26px 0 34px } .thist dt { color:#ffffffb0;font-size:14px;margin-bottom:8px } .thist dd { margin:0;font:italic 34px/1 Instrument,serif } .thist dd i { color:#ffffffa0;font-size:.72em }
+.hg { list-style:none;margin:10px 0 0;padding:0 } .hg li { display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);font-size:15.5px } .hg li:last-child { border:0 } .hg small { color:var(--soft);font-size:14px }
+.hlist { padding:26px;border-radius:22px;background:#111214e6;border:1px solid var(--line2) } .hlist ol { list-style:none;margin:10px 0 0;padding:0 } .hlist li { border-top:1px solid var(--line) } .hlist li:first-child { border:0 }
+.hlist li>* { display:grid;grid-template-columns:minmax(0,1fr) 104px 104px 58px;gap:14px;align-items:center;min-height:66px;padding:9px 6px;border-radius:10px } .hlist a:hover { background:#ffffff0d }
+.hlist small { display:block;color:var(--soft);font:14px/1.35 "DM Sans",sans-serif;margin-top:2px } .hw { min-width:0 } .hw b { font:460 18px/1.2 var(--head);letter-spacing:-.025em } .hw small { white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.hday { font-size:15px;white-space:nowrap } .hs { text-align:right;font:italic 27px/1 Instrument,serif } .hs i { color:var(--soft);font-size:.74em } .hm { text-align:right;font-size:16px }
+@media (max-width:1000px) { .thist { grid-template-columns:minmax(0,1fr);gap:26px } .thist aside { position:static } }
+@media (max-width:760px) { .thist { padding:0 6px 40px } .hlist { padding:18px 12px;margin-inline:-6px } .hlist li>* { grid-template-columns:minmax(0,1fr) auto 46px;gap:10px } .hday { grid-column:1;grid-row:2;font-size:14px;color:var(--soft) } .hday small { display:inline;margin-left:7px } .hs, .hm { grid-row:1/3 } .hs { font-size:24px } }
+/* its videos, next to History */
+.tgo[aria-expanded=true] { background:#ffffff1c;border-color:#ffffff50 }
+.tvids { list-style:none;margin:0;padding:0 } .tvids a { display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:54px;padding:6px 4px;border-bottom:1px solid var(--line) } .tvids li:last-child a { border:0 } .tvids svg { width:22px;height:22px;fill:var(--pink) } .tvids b { font-weight:450;font-size:16px;line-height:1.25 } .tvids small { color:var(--soft);font-size:14px } .tvids a:hover b { color:#fff;text-decoration:underline;text-underline-offset:3px }

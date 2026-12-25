@@ -93,7 +93,7 @@
   };
   const restack = () => { if (ink.page && pages.has(ink.page.id)) ink.run(line(ink.page)); };
   const BOARD = { maths: 'edexcel', cs: 'eduqas', econ: 'aqa' }, ruled = (p) => (p.paper === 'exam' ? BOARD[p.sid] || 'edexcel' : p.paper);
-  const label = () => { const p = ink.page, m = Q.marks(text(p)), t = Q.topic(p.tid); restack(); const l = p.set ? [] : ink.leaves.map((x) => x.page), n = l.filter((x) => !blank(x) || x === p).length; ink.leaf.sheet.dataset.paper = ruled(p); $('#topic b').textContent = t ? t.name : 'Choose a topic'; $('#topic small').textContent = [subj(p).name, m ? `${plural(m, 'mark')}, about ${Math.round(m * 1.2)} min` : '', n > 1 ? `Page ${l.indexOf(p) + 1} of ${Math.max(n, l.indexOf(p) + 1)}` : '', p.set ? KIND[setOf(p).kind] : ''].filter(Boolean).join(' · ') + (p.sample ? ' · Sample' : ''); steps(); };
+  const label = () => { const p = ink.page, m = Q.marks(text(p)), t = Q.topic(p.tid); restack(); const l = p.set ? [] : ink.leaves.map((x) => x.page), n = l.filter((x) => !blank(x) || x === p).length; ink.leaf.sheet.dataset.paper = ruled(p); $('#marks').hidden = !!p.set; $('#topic b').textContent = t ? t.name : 'Choose a topic'; $('#topic small').textContent = [subj(p).name, m ? `${plural(m, 'mark')}, about ${Math.round(m * 1.2)} min` : '', n > 1 ? `Page ${l.indexOf(p) + 1} of ${Math.max(n, l.indexOf(p) + 1)}` : '', p.set ? KIND[setOf(p).kind] : ''].filter(Boolean).join(' · ') + (p.sample ? ' · Sample' : ''); steps(); };
   // a paper's questions, one after another
   const steps = () => { const p = ink.page, z = setOf(p), b = $('#steps'); b.hidden = !z; if (!z) return; const l = inSet(z.id), i = l.indexOf(p); b.innerHTML = `<button data-step="-1" aria-label="Question before"${i ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><button data-whole><b>${p.key ? esc(p.lab) : `${p.lab ? esc(p.lab) + ', q' : 'Q'}uestion ${p.n} of ${l.length}`}</b><small>${esc(z.name)}${p.key ? `, ${p.n} of ${l.length}` : ''}</small></button><button data-step="1" aria-label="Next question"${i < l.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>${p.key ? '<button data-lesson aria-label="Open the lesson">Open<span> the lesson</span></button>' : '<button data-again>Try it again</button>'}`; };
   const step = (d) => { const z = setOf(ink.page); if (!z) return; const l = inSet(z.id), n = l[l.indexOf(ink.page) + d]; if (n) open(n, true); };
@@ -111,7 +111,7 @@
 
   /* ---------- getting a question in ---------- */
   const looksMarked = (t) => Q.score(t) && !/\(\s*\d+\s*marks?\s*\)[\s\S]*\(\s*\d+\s*marks?\s*\)/i.test(t);
-  const setMark = (t) => { const s = Q.score(t); ink.commit({ mark: { t, got: s ? s.got : null, of: s ? s.of : null } }); dress(false); if (s && s.got === s.of) flash(s); toast(s ? (s.got === s.of ? 'Full marks.' : `Marked ${s.got}/${s.of}. Tap the score to read it.`) : 'Marking added. Tap it on the page to read it.', [['It\u2019s a new question', () => { ink.undo(); fresh([{ k: 't', v: t }]); }]]); };
+  const setMark = (t) => { const s = Q.score(t); ink.commit({ mark: { t, got: s ? s.got : null, of: s ? s.of : null, at: Date.now() } }); dress(false); report(); if (s && s.got === s.of) flash(s); toast(s ? (s.got === s.of ? 'Full marks.' : `Marked ${s.got}/${s.of}. Tap the score to read it.`) : 'Marking added. Tap it on the page to read it.', [['It\u2019s a new question', () => { ink.undo(); fresh([{ k: 't', v: t }]); }]]); };
   const flash = (s) => { const f = $('#flash'); $('b', f).textContent = `${s.got}/${s.of}`; f.hidden = true; void f.offsetWidth; f.hidden = false; setTimeout(() => { f.hidden = true; }, 1750); };
   const refile = (p, id) => [...pages.values()].filter((x) => x === p || !p.set && !x.set && docOf(x) === docOf(p)).forEach((x) => { x.tid = id; x.sid = Q.topic(id).sid; if (!blank(x)) save(x); }); // every page of it goes with it
   const file = (p, src) => { const id = Q.guess(src); if (!id || p.tid) return null; refile(p, id); return id; }; // the topic you picked always wins (Leith, 25 Dec 2026). Only a page with none is filed by its question
@@ -143,7 +143,7 @@
   const choose = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => i.files[0] && picture(i.files[0]); i.click(); };
   // the ChatGPT logo at the top of a page
   const gptPop = (at) => showPop('<h2>From ChatGPT</h2><div class="slot"><div class="box" id="box" contenteditable="true" inputmode="none" role="textbox" aria-label="Paste here" spellcheck="false"><b>Paste</b>A question, its marking or a screenshot</div><button id="pick">Picture</button><button id="typeit">Type it</button></div>', at, 'gpt');
-  el.view.addEventListener('click', (e) => { const g = e.target.closest('.gpt'), k = e.target.closest('.score'); if (!g && !k) return; ink.go(e.target); if (g) { const shut = pop.kind === 'gpt'; closePop(); if (!shut) gptPop(g); } else readMark(k); });
+  el.view.addEventListener('click', (e) => { const g = e.target.closest('.gpt'), k = e.target.closest('.score'); if (!g && !k) return; ink.go(e.target); if (g) { const shut = pop.kind === 'gpt'; closePop(); if (!shut) gptPop(g); } else if (ink.page.set || ink.page.mark.t || ink.page.mark.h) readMark(k); else markPop(k); });
   $('#pop').addEventListener('click', async (e) => {
     if (e.target.closest('#pick')) choose();
     else if (e.target.closest('#typeit')) { const s = $('.slot'); s.innerHTML = '<textarea id="typed" placeholder="Type the question. x^2, sqrt(x) and LaTeX all work." aria-label="Question"></textarea><button id="use">Put it on the page</button>'; $('#typed').focus(); }
@@ -185,7 +185,7 @@
     pop.innerHTML = html; pop.kind = kind; pop.hidden = false; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : at, w = pop.offsetWidth, h = pop.offsetHeight, x = kind === 'left' ? r.left : (r.left + r.right) / 2 - w / 2;
     pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, x)) + 'px'; let y = r.bottom + 10; if (kind === 'sel') y = r.top - h - 12 > 130 ? r.top - h - 12 : Math.min(innerHeight - h - 16, r.bottom + 14); pop.style.top = y + 'px';
   };
-  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,.score,.gpt,#safe')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
+  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,#marks,.score,.gpt,#safe')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
   const dots = (list, on) => `<div class="row">${list.map((c) => `<button class="dot" data-c="${c}" aria-label="${c}" aria-pressed="${c === on}"><i style="--c:${colour(c)}"></i></button>`).join('')}</div>`;
   const sizes = (list, on, k = 1) => `<div class="row">${list.map(([n, w]) => `<button class="sz" data-w="${w}" aria-label="${n}" aria-pressed="${w === on}"><i style="--h:${Math.max(2, w * k)}px"></i></button>`).join('')}</div>`;
   const toolPop = (name, at) => {
@@ -230,7 +230,22 @@
   $('#paper').onclick = () => { const shut = pop.kind === 'paper'; closePop(); if (!shut) paperPop(); };
   $('#new').onclick = () => { fresh(null); toast('Something new, kept on its own. To add a page, just scroll down.'); };
   $('#zoom').onclick = () => ink.resetZoom();
-  const readMark = (at) => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="unmark">Remove the marking</button>'}`, at, 'mark'); if ($('#unmark')) $('#unmark').onclick = () => { closePop(); ink.commit({ mark: null }); dress(false); }; };
+  const readMark = (at) => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="remark">Change the marks</button><button class="item" id="unmark">Remove the marking</button>'}`, at, 'mark'); if ($('#unmark')) { $('#unmark').onclick = unmark; $('#remark').onclick = () => markPop(at); } };
+  const unmark = () => { closePop(); ink.commit({ mark: null }); dress(false); report(); };
+  // the marks you got, put in by hand
+  const markPop = (at) => {
+    const p = ink.page, m = p.mark || {}, of = m.of || Q.marks(text(p)) || '', box = (id, name, v) => `<div class="mk"><small>${name}</small><div><button data-for="${id}" data-d="-1" aria-label="${name}, one less">\u2212</button><input id="${id}" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="${name}" value="${v}"><button data-for="${id}" data-d="1" aria-label="${name}, one more">+</button></div></div>`;
+    showPop(`<h2>Your marks for this page</h2><div class="mks">${box('mgot', 'You got', m.got == null ? '' : m.got)}${box('mof', 'Out of', of)}</div><p class="none" id="msay">They show on the page, in the book and in the topic\u2019s History.</p><button class="go" id="msave">Save</button>${p.mark ? '<button class="item" id="unmark">Remove the marks</button>' : ''}`, at, 'mark'); pop.classList.add('marks');
+    const val = (id) => { const v = $('#' + id).value.trim(); return /^\d{1,3}$/.test(v) ? +v : null; };
+    pop.querySelectorAll('[data-for]').forEach((b) => { b.onclick = () => { const i = $('#' + b.dataset.for), v = val(b.dataset.for); i.value = Math.max(b.dataset.for === 'mof' ? 1 : 0, Math.min(300, v == null ? (b.dataset.for === 'mof' ? 1 : 0) : v + +b.dataset.d)); }; });
+    const put = () => {
+      const got = val('mgot'), out = val('mof'), say = $('#msay'); if (got == null || !out) { say.textContent = 'Put in both numbers first.'; say.classList.add('bad'); return; } if (got > out) { say.textContent = 'You can\u2019t get more than it\u2019s out of.'; say.classList.add('bad'); return; }
+      closePop(); ink.commit({ mark: { ...(p.mark || { t: '' }), got, of: out, at: Date.now() } }); dress(false); report(); if (got === out) flash({ got, of: out });
+      if (p.tid) toast(`${got}/${out} saved in ${tname(p)}.`); else ask(p);
+    };
+    $('#msave').onclick = put; pop.querySelectorAll('input').forEach((i) => { i.onfocus = () => i.select(); i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); put(); } }; }); if ($('#unmark')) $('#unmark').onclick = unmark;
+  };
+  $('#marks').onclick = (e) => { const shut = pop.kind === 'mark' && !pop.hidden; closePop(); if (!shut) markPop(e.currentTarget); };
   const topicPop = () => {
     const p = ink.page, guess = Q.topic((Q.ranked(text(p))[0] || {}).id);
     showPop('<input class="field" id="tfind" type="search" placeholder="Find a topic" autocomplete="off" aria-label="Find a topic"><div id="tlist"></div>', $('#topic'), 'left'); const box = $('#tfind');
@@ -300,15 +315,16 @@
   /* ---------- inside Areté: grades come in, page counts go out, and the logo goes Home ---------- */
   const inside = window.parent !== window; let GR = {}, started = null, visit = 0; const ready = new Promise((r) => { started = r; });
   const tell = (m) => { if (inside) parent.postMessage({ space: 1, ...m }, location.origin); };
-  const report = () => tell({ is: 'pages', sets: [...sets.keys()], lessons: Object.fromEntries(Object.entries(sent).filter(([id]) => sets.has(id))), by: Object.fromEntries(Q.topics.map((t) => [t.id, byTopic(t.id).length]).filter((v) => v[1])) });
+  const scored = () => ({ marks: [...pages.values()].filter((p) => !p.set && !p.sample && p.tid && p.mark && p.mark.of).map((p) => ({ id: p.id, tid: p.tid, got: p.mark.got, of: p.mark.of, at: p.mark.at || p.at, name: p.q ? first(p).slice(0, 90) : '' })), laps: [...sets.values()].filter((z) => z.kind === 'quali' && !z.sample).map((z) => ({ id: z.id, tids: z.tids, at: z.at, got: z.got, of: z.of })) }); // for a topic's History (v4/history.js)
+  const report = () => tell({ is: 'pages', scored: scored(), sets: [...sets.keys()], lessons: Object.fromEntries(Object.entries(sent).filter(([id]) => sets.has(id))), by: Object.fromEntries(Q.topics.map((t) => [t.id, byTopic(t.id).length]).filter((v) => v[1])) });
   addEventListener('message', (e) => { const m = e.data; if (!inside || e.source !== parent || e.origin !== location.origin || !m || !m.arete) return; ready.then(async () => {
     if (m.grades) { GR = m.grades; }
     if (m.is === 'paper' && m.set) { addSet(m.set); flush().then((ok) => { if (ok) tell({ is: 'kept', id: m.set.id }); }); report(); if (body.dataset.at === 'sky') books.refresh(); }
     if (m.is === 'lessons') { lessons(m); report(); if (body.dataset.at === 'sky' && m.sets.length) { side(); books.refresh(); } }
     if (m.is === 'open') { const got = cloud.now(true), v = ++visit; if (m.paper && !sets.has(m.paper)) await Promise.race([got, new Promise((r) => setTimeout(r, 8000))]); if (v !== visit) return; } // it may be on its way from another device
     if (m.is === 'open' && m.paper && !sets.has(m.paper)) { goSky(); toast(`That ${/^l/.test(m.paper) ? 'lesson' : 'paper'} is not in Space. It may have been deleted.`); }
-    else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh && !byTopic(m.fresh).some((p) => !p.set)) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.fresh) goSky(m.fresh); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); books.refresh(); where(); } else goSky(); }
-    if (m.is === 'away') { visit++; settle(); sky.run(false); }
+    else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.page && pages.has(m.page)) open(pages.get(m.page), true); else if (m.page) { goSky(); toast('That page is not on this device yet.'); } else if (m.fresh && !byTopic(m.fresh).some((p) => !p.set)) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.fresh) goSky(m.fresh); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); books.refresh(); where(); } else goSky(); }
+    if (m.is === 'away') { visit++; report(); settle(); sky.run(false); }
   }); });
 
   /* ---------- the way in: the books on the sky, and the list behind Find ---------- */
