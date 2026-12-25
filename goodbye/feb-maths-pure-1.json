@@ -554,11 +554,11 @@
     },
     {
      "label": "b",
-     "q": "The point D has position vector pi + 4j + 5k where p is a constant.\nGiven that angle ACD = 90°, find the value of p.",
+     "q": "The point D has position vector qi + 4j + 5k where q is a constant.\nGiven that angle ACD = 90°, find the value of q.",
      "scheme": [
       [
        "M1",
-       "finds AD = (p - 4)i + 7j + 3k and CD = (p - 8)i + j + 5k (at least one correct)"
+       "finds AD = (q - 4)i + 7j + 3k and CD = (q - 8)i + j + 5k (at least one correct)"
       ],
       [
        "M1",
@@ -566,15 +566,15 @@
       ],
       [
        "A1",
-       "(p - 4)^2 + 58 = 56 + (p - 8)^2 + 26"
+       "(q - 4)^2 + 58 = 56 + (q - 8)^2 + 26"
       ],
       [
        "A1",
-       "p = 9 cao"
+       "q = 9 cao"
       ],
       [
        "",
-       "ALT: AC . CD = 0, so 4(p - 8) + 6(1) - 2(5) = 0, scores M1 M1 A1 A1 in the same way."
+       "ALT: AC . CD = 0, so 4(q - 8) + 6(1) - 2(5) = 0, scores M1 M1 A1 A1 in the same way."
       ]
      ]
     }
