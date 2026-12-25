@@ -55,7 +55,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flu
     if (!same(l.q, r.q) && !(has && (same(l.q, o.q) || same(r.q, o.q)))) { const more = (((out.q === l.q ? r : l).q) || []).filter((x) => x.k !== 'h' && ![...(out.q || []), ...(o.q || [])].some((y) => same(x, y))); if (more.length) out.q = [...(out.q || []), ...more]; } // a question pasted on each: both stay
     // the writing hangs from the bottom of the question, so if that differs it is compared, and put back, from there
     const loose = !same(l.q, r.q) || !!l.shift !== !!r.shift || has && (!same(o.q, l.q) || !!o.shift !== !!l.shift), off = (p) => (loose && !p.shift ? p.qh : 0), B = lines(b), L = lines(l), R = lines(r), ob = has ? off(b) : 0, ol = off(l), or = off(r);
-    const look = (k) => j([k.c, k.w, k.p.map((v, i) => (i % 3 === 1 ? Math.round((v - k.p[1]) * 10) : v))]), eq = (x, ox, y, oy) => look(x) === look(y) && Math.abs(x.p[1] - ox - y.p[1] + oy) < 0.06;
+    const look = (k) => j([k.c, k.w, k.p.map((v, i) => (i % 3 === 1 ? Math.round((v - k.p[1]) * 100) : v))]), eq = (x, ox, y, oy) => look(x) === look(y) && Math.abs(x.p[1] - ox - y.p[1] + oy) < 0.06;
     const home = !l.shift && same(out.q, l.q) ? l : !r.shift && same(out.q, r.q) ? r : null, to = loose && home ? home.qh : 0, put = (k, from) => (to === from ? k : Ink.make({ ...k, p: k.p.map((v, i) => (i % 3 === 1 ? v - from + to : v)) }));
     out.s = []; let joined = false;
     new Set([...(mine ? L : R).keys(), ...(mine ? R : L).keys()]).forEach((n) => {

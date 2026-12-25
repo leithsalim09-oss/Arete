@@ -73,7 +73,7 @@ This matters as much as the question rules. He notices straight away when a Clau
 - The live app has the **V4 look**: Home is a wall of photo tiles; **Season** (a lap or a calendar); **Cards**
   (decks laid out like patience); **Mocks** (a book per subject, for the February mocks); **Race sim** (the papers
   page: sit, write with a pen on the answer lines, mark); **Topics** (a tile for each topic, sized by exam marks); **Space** (handwritten pages, finished papers
-  and lessons, as a star map or three books); **Qualifying**; **Drivers** (the
+  and lessons, as three books); **Qualifying**; **Drivers** (the
   championship); and **Days**, where every day is graded. Use these names when you talk to him.
 - **The today bar** runs each day's work: cards due (20% of the day's grade), one Qualifying session (40%) and one
   paper (40%). Days are graded S, A*, A, B and so on.

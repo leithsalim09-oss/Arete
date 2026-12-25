@@ -1,10 +1,10 @@
 /* The pen. Strokes are points on a sheet 720 units wide, so they fit any screen. Finished ink sits on tiles that scroll with the
    paper; the stroke being written is drawn on its own layer the moment each point arrives, which is what keeps it from lagging. */
 (function () {
-  const W = 720, TILE = 512;
+  const W = 720, TILE = 360, SHARP = 6; // SHARP: the most pixels a unit of paper gets, so a big zoom can't run an iPad out of memory
   const INKS = { ink: ['#14307c', '#f2efe8'], black: ['#17181b', '#a9b8d8'], red: ['#c4262e', '#ff8a85'], green: ['#12734a', '#7fd4a8'], sun: ['#ffd84a', '#c9a21c'], rose: ['#ff9db0', '#b04a62'], sky: ['#8fd0ff', '#2f7fb8'] };
   const HL = 0.42; // how strong the highlighter is
-  const now = () => performance.now(), r1 = (n) => Math.round(n * 10) / 10;
+  const now = () => performance.now(), r2 = (n) => Math.round(n * 100) / 100; // coarser than this and a slow line comes out lumpy
 
   /* ---------- the shape of a stroke ---------- */
   // p is flat: x, y, pressure, x, y, pressure…
@@ -24,7 +24,7 @@
     };
     for (let i = 1; i < n; i++) {
       const a = (i - 1) * 3, b = i * 3, last = i === n - 1, ex = last ? p[b] : (p[b] + p[b + 3]) / 2, ey = last ? p[b + 1] : (p[b + 1] + p[b + 4]) / 2, er = radius(w, last ? p[b + 2] : (p[b + 2] + p[b + 5]) / 2);
-      const sx = i === 1 ? p[a] : (p[a] + p[b]) / 2, sy = i === 1 ? p[a + 1] : (p[a + 1] + p[b + 1]) / 2, sr = ar, k = Math.min(8, Math.max(1, Math.ceil(Math.hypot(ex - sx, ey - sy) / 2.5)));
+      const sx = i === 1 ? p[a] : (p[a] + p[b]) / 2, sy = i === 1 ? p[a + 1] : (p[a + 1] + p[b + 1]) / 2, sr = ar, k = Math.min(16, Math.max(1, Math.ceil(Math.hypot(ex - sx, ey - sy) / 1.2)));
       for (let j = 1; j <= k; j++) { const t = j / k, u = 1 - t; to(u * u * sx + 2 * u * t * p[b] + t * t * ex, u * u * sy + 2 * u * t * p[b + 1] + t * t * ey, sr + (er - sr) * t); }
     }
     dot(ax, ay, ar); return path;
@@ -41,7 +41,7 @@
     if (s.k === 'h') { x.strokeStyle = c; x.lineWidth = s.w; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(path); } else { x.fillStyle = c; x.fill(path); }
   }
   const box = (p, w) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 3) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); } return [a - w, b - w, c + w, d + w]; };
-  const make = (o) => { o.p = o.p.map((v, i) => (i % 3 === 2 ? Math.round(v * 100) / 100 : r1(v))); o.b = box(o.p, o.k === 'h' ? o.w / 2 : o.w); return o; };
+  const make = (o) => { o.p = o.p.map(r2); o.b = box(o.p, o.k === 'h' ? o.w / 2 : o.w); return o; };
   const all = (list) => list.reduce((m, s) => [Math.min(m[0], s.b[0]), Math.min(m[1], s.b[1]), Math.max(m[2], s.b[2]), Math.max(m[3], s.b[3])], [1e9, 1e9, -1e9, -1e9]);
   const hits = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
   const segDist = (x, y, a, b, c, d) => { const dx = c - a, dy = d - b, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / l)) : 0; return Math.hypot(x - a - t * dx, y - b - t * dy); };
@@ -73,17 +73,17 @@
   window.Ink = function (el, on) {
     const { view, spacer, sheet, tiles, live } = el, lx = live.getContext('2d');
     const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, finger: false };
-    let page = null, z = 1, fit = 1, H = 1200, dpr = 1, tileMap = new Map(), hide = null, limit = Infinity;
+    let page = null, z = 1, fit = 1, H = 1200, dpr = 1, ld = 1, tileMap = new Map(), hide = null, limit = Infinity;
     let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
     const hist = () => { let h = past.get(page); if (!h) past.set(page, h = { undo: [], redo: [] }); return h; };
     const snap = () => ({ s: page.s, q: page.q, qh: page.qh, mark: page.mark });
 
     /* ---- drawing ---- */
-    const back = () => Math.min(dpr * z, 2600 / W); // pixels per unit, capped so a big zoom can't run an iPad out of memory
+    const back = () => Math.min(dpr * z, SHARP); // pixels per unit: one canvas pixel is one screen pixel, so the writing is never stretched
     const layer = (t, k) => {
       if (t[k]) return t[k];
-      const c = document.createElement('canvas'), b = back(); c.className = k; c.width = Math.round(W * b); c.height = Math.round(TILE * b); c.style.top = t.i * TILE + 'px';
+      const c = document.createElement('canvas'), b = back(); c.className = k; c.width = Math.round(W * b); c.height = Math.round(TILE * b); c.style.cssText = `top:${t.i * TILE * z}px;width:${W * z}px;height:${TILE * z}px`;
       if (k === 'hl') tiles.prepend(c); else tiles.append(c);
       t[k] = c.getContext('2d'); return t[k];
     };
@@ -100,8 +100,9 @@
       });
     };
     const drop = (t) => { ['ink', 'hl'].forEach((k) => { if (t[k]) { t[k].canvas.width = 0; t[k].canvas.remove(); } }); };
-    const span = () => { const a = view.scrollTop / z, b = a + view.clientHeight / z; return [Math.max(0, Math.floor((a - 300) / TILE)), Math.min(Math.ceil(H / TILE) - 1, Math.floor((b + 300) / TILE))]; };
-    const place = () => { if (!page) return; const [a, b] = span(); tileMap.forEach((t, i) => { if (i < a - 1 || i > b + 1) { drop(t); tileMap.delete(i); } }); for (let i = a; i <= b; i++) if (!tileMap.has(i)) { const t = { i }; tileMap.set(i, t); redraw(t); } };
+    const near = () => (back() > 3.5 ? 60 : 200); // zoomed right in, each tile is big (up to 37 MB), so only the ones in sight are kept
+    const span = () => { const a = view.scrollTop / z, b = a + view.clientHeight / z; return [Math.max(0, Math.floor((a - near()) / TILE)), Math.min(Math.ceil(H / TILE) - 1, Math.floor((b + near()) / TILE))]; };
+    const place = () => { if (!page) return; const [a, b] = span(); tileMap.forEach((t, i) => { const more = back() > 3.5 ? 0 : 1; if (i < a - more || i > b + more) { drop(t); tileMap.delete(i); } }); for (let i = a; i <= b; i++) if (!tileMap.has(i)) { const t = { i }; tileMap.set(i, t); redraw(t); } };
     const fresh = () => { tileMap.forEach(drop); tileMap.clear(); place(); };
     const patch = (area) => tileMap.forEach((t) => { if (area[3] > t.i * TILE && area[1] < (t.i + 1) * TILE) redraw(t, [area[0] - 2, area[1] - 2, area[2] + 2, area[3] + 2]); });
     const stamp = (s) => tileMap.forEach((t) => { if (s.b[3] > t.i * TILE && s.b[1] < (t.i + 1) * TILE) { const x = layer(t, s.k === 'h' ? 'hl' : 'ink'); aim(x, t); paint(x, s, page.night); } });
@@ -111,9 +112,9 @@
     const where = () => { const a = spacer.getBoundingClientRect(), b = view.getBoundingClientRect(); ox = a.left - b.left; oy = a.top - b.top; return [a.left, a.top]; };
     const wipe = () => { if (!dirty) return; lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(...dirty); dirty = null; };
     const begin = (b, pad = 0) => { // b: the part of the sheet about to be drawn
-      wipe(); const k = dpr * z, x = Math.floor((b[0] - pad) * k + ox * dpr) - 3, y = Math.floor((b[1] - pad) * k + oy * dpr) - 3;
+      wipe(); const d = ld, k = d * z, x = Math.floor((b[0] - pad) * k + ox * d) - 3, y = Math.floor((b[1] - pad) * k + oy * d) - 3;
       dirty = [x, y, Math.ceil((b[2] - b[0] + pad * 2) * k) + 6, Math.ceil((b[3] - b[1] + pad * 2) * k) + 6];
-      lx.setTransform(k, 0, 0, k, ox * dpr, oy * dpr);
+      lx.setTransform(k, 0, 0, k, ox * d, oy * d);
     };
     const drawLive = () => {
       if (!page) return; where();
@@ -138,17 +139,18 @@
 
     /* ---- size ---- */
     const lowest = () => page.s.reduce((m, s) => Math.max(m, s.b[3]), page.qh || 0);
-    const size = () => { spacer.style.width = W * z + 'px'; spacer.style.height = H * z + 'px'; sheet.style.height = H + 'px'; sheet.style.transform = `scale(${z})`; };
+    const whole = (v) => Math.floor(v * dpr * TILE + 0.001) / dpr / TILE; // the nearest zoom at which the paper and each tile are a whole number of screen pixels
+    const size = () => { spacer.style.marginLeft = Math.max(0, Math.round((view.clientWidth - W * z) / 2 * dpr) / dpr) + 'px'; spacer.style.width = W * z + 'px'; spacer.style.height = H * z + 'px'; sheet.style.height = H + 'px'; sheet.style.transform = `scale(${z})`; tiles.style.transform = ''; };
     const grow = () => { const h = Math.ceil(Math.max(lowest() + 620, (view.clientHeight + 40) / z, H) / 36) * 36; if (h !== H) { H = h; size(); place(); on.height && on.height(H); } }; // the paper never runs out
     const measure = () => {
-      dpr = Math.min(2, devicePixelRatio || 1);
+      dpr = devicePixelRatio || 1;
       const w = view.clientWidth, h = view.clientHeight; if (!w) return;
-      live.width = w * dpr; live.height = h * dpr; live.style.width = w + 'px'; live.style.height = h + 'px'; dirty = null;
-      const was = fit; fit = Math.min(1.24, (w - (w > 760 ? 48 : 0)) / W); z = Math.max(fit * 0.6, Math.min(4, z * (fit / was)));
+      const d = ld = Math.min(3, dpr); live.width = Math.round(w * d); live.height = Math.round(h * d); live.style.width = live.width / d + 'px'; live.style.height = live.height / d + 'px'; dirty = null;
+      const was = fit; fit = whole(Math.min(1.24, (w - (w > 760 ? 48 : 0)) / W)); z = whole(Math.max(fit * 0.6, Math.min(4, z * (fit / was))));
     };
     const layout = () => { const y = view.scrollTop / z; measure(); size(); if (page) { grow(); view.scrollTop = y * z; fresh(); drawLive(); } on.zoom && on.zoom(z / fit); };
     const zoomTo = (nz, cx, cy) => { // keep the point under (cx, cy) where it is
-      nz = Math.max(fit * 0.6, Math.min(fit * 4, nz)); if (Math.abs(nz / fit - 1) < 0.05) nz = fit;
+      nz = Math.max(fit * 0.6, Math.min(fit * 4, nz)); nz = Math.abs(nz / fit - 1) < 0.05 ? fit : whole(nz);
       const [l, t] = where(), x = (cx - l) / z, y = (cy - t) / z; z = nz; size(); grow();
       const [l2, t2] = where(); view.scrollLeft += l2 + x * z - cx; view.scrollTop += t2 + y * z - cy; fresh(); drawLive(); on.zoom && on.zoom(z / fit);
     };
@@ -167,7 +169,7 @@
     };
     const add = (e) => {
       const a = act, [x, y] = at(e), p = a.s.p, i = p.length - 3, pr = press(e, a, x, y);
-      if (Math.hypot(x - a.lx, y - a.ly) * z < 0.7) return;
+      if (Math.hypot(x - a.lx, y - a.ly) * z < (e.pointerType === 'mouse' ? 2 : 1.1)) return; // closer together than this the points only add wobble. The line still reaches the nib
       const k = e.pointerType === 'pen' ? 0.72 : 0.5; // how much of the new point to trust: smooths a shaky line
       p.push(p[i] + (x - p[i]) * k, p[i + 1] + (y - p[i + 1]) * k, p[i + 2] * 0.65 + pr * 0.35);
       a.lx = x; a.ly = y; a.lastT = e.timeStamp;
@@ -258,7 +260,7 @@
     const touchMove = (e) => {
       const f = fingers.get(e.pointerId); if (!f) return; if (taps && Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 10) taps.ok = false;
       f.x = e.clientX; f.y = e.clientY; if (!pan) return;
-      if (pan.pinch) { const m = mid(); if (!m) return; const k = m.d / pan.pinch.d; pan.m = m; pan.k = Math.abs(k - 1) < 0.04 && pan.k === 1 ? 1 : k; const r = spacer.getBoundingClientRect(); if (!pan.r) pan.r = [r.left, r.top]; const px = (pan.pinch.x - pan.r[0]) / pan.z, py = (pan.pinch.y - pan.r[1]) / pan.z, kz = pan.z * pan.k; sheet.style.transform = `translate(${m.x - pan.r[0] - px * kz}px,${m.y - pan.r[1] - py * kz}px) scale(${kz})`; wipe(); return; }
+      if (pan.pinch) { const m = mid(); if (!m) return; const k = m.d / pan.pinch.d; pan.m = m; pan.k = Math.abs(k - 1) < 0.04 && pan.k === 1 ? 1 : k; const r = spacer.getBoundingClientRect(); if (!pan.r) pan.r = [r.left, r.top]; const px = (pan.pinch.x - pan.r[0]) / pan.z, py = (pan.pinch.y - pan.r[1]) / pan.z, kz = pan.z * pan.k; const to = `translate(${m.x - pan.r[0] - px * kz}px,${m.y - pan.r[1] - py * kz}px)`; sheet.style.transform = `${to} scale(${kz})`; tiles.style.transform = `${to} scale(${pan.k})`; wipe(); return; }
       if (act) return;
       const dy = e.clientY - pan.y, dx = e.clientX - pan.x; if (!pan.on && Math.hypot(dx, dy) < 8) return;
       if (!pan.on) { pan.on = true; pan.y = e.clientY; pan.x = e.clientX; pan.ly = e.clientY; pan.lt = e.timeStamp; return; }
