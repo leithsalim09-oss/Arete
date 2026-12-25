@@ -39,6 +39,10 @@
   const busy = (key) => /^(cards\/(study|review)|papers\/(sit|mark)|quali(\/ranked)?)$/.test(key);
   const FULL = { season: 1, cards: 1, topics: 1, drivers: 1 };
 
+  // the top bar is clear over a page's own top, and solid once anything has scrolled up behind it
+  const under = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', under, { passive: true });
+
   const oldShell = A.shell;
   A.shell = (name, inner) => {
     const key = A.parseRoute().key, v = PAGES[key];
