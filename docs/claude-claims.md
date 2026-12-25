@@ -40,7 +40,7 @@ Held means don't write there, even if no "Claim ·" note is recent, unless Leith
 | --- | --- | --- |
 | Maths Pure, every 1.x topic | Main project | Done. All of Pure is rebuilt as 1:1 Edexcel questions. |
 | Maths stretch set (harder than A*) | Claude B | Live, out of ratings and normal papers. |
-| Computer Science, every topic | Main project | Done. 1,499 questions, both components. |
+| Computer Science, every topic | Main project | Done. 1,620 questions, both components. |
 | Economics, every topic | Claude B | Live, 1,375 questions. B is now putting more real markets and examples into it. |
 | **All flashcards, in all three subjects** | Main project | New "cards you play" are being written now. Don't send, change or delete cards. |
 | Checking and merging pull requests | Main project | B and C never merge. |

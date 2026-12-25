@@ -166,7 +166,7 @@ This matters as much as the question rules. He notices straight away when a Clau
 
 ## 8. Computer Science rules
 
-- The bank is built (1,499 questions as a built-in pack, both components, see the ledger). The Component 2 flashcards
+- The bank is built (1,620 questions as a built-in pack, both components, see the ledger). The Component 2 flashcards
   are complete too, assembly included (360 cards). No lesson is needed first.
 - Every Component 1 paper from 2017 to 2025 now has its real mark scheme in its Brain note. Use the real scheme.
 - **Papers kept unseen** for timed practice: Component 2 June 2017, 2018, 2022, 2024 and June 2025, and Component 1
