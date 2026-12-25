@@ -47,8 +47,15 @@
     path.lineTo(p[p.length - 3] + (n === 1 ? 0.1 : 0), p[p.length - 2]); return path;
   }
   const shapes = new WeakMap();
+  // tape: a strip over your working, from one corner to the other. Tap it and it lifts; opening the page puts it back
+  let lifted = new WeakSet();
+  const strip = (x, s, night) => {
+    if (s.p.length < 6) return; const [a, b] = s.p, c = s.p[3], d = s.p[4], l = Math.min(a, c), t = Math.min(b, d), w = Math.abs(c - a), h = Math.abs(d - b), up = lifted.has(s), g = x.globalAlpha, path = new Path2D(); path.roundRect(l, t, w, h, Math.min(5, w / 2, h / 2));
+    x.fillStyle = colour(s.c, night); if (up) x.globalAlpha = g * 0.1; x.fill(path); x.globalAlpha = g * (up ? 0.8 : 1); x.save(); if (up) x.setLineDash([5, 5]); x.lineWidth = 1; x.strokeStyle = up ? colour(s.c, night) : '#00000022'; x.stroke(path); x.restore(); x.globalAlpha = g;
+  };
   const shape = (s) => { let v = shapes.get(s); if (!v) shapes.set(s, v = s.k === 'h' ? ribbon(s.p) : outline(s.p, s.w)); return v; };
   function paint(x, s, night, fresh) {
+    if (s.k === 't') { strip(x, s, night); return; }
     const c = colour(s.c, night), path = fresh ? (s.k === 'h' ? ribbon(s.p) : outline(s.p, s.w)) : shape(s);
     if (s.k === 'h') { x.strokeStyle = c; x.lineWidth = s.w; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(path); } else { x.fillStyle = c; x.fill(path); }
   }
@@ -64,6 +71,16 @@
     let len = 0, off = 0;
     for (let i = 1; i < n; i++) { len += Math.hypot(p[i * 3] - p[i * 3 - 3], p[i * 3 + 1] - p[i * 3 - 2]); off = Math.max(off, segDist(p[i * 3], p[i * 3 + 1], x0, y0, x1, y1)); }
     if (len < 40) return null;
+    const c = corners(p, Math.max(w, h) * 0.13);
+    if (chord > len * 0.3 && c.length === 3) { // down and along, or up and back: the axes of a graph, with arrows
+      const [a, o, e] = c, up = Math.abs(a[0] - o[0]) < Math.abs(a[1] - o[1]) ? a : e, along = up === a ? e : a, flat = (q) => Math.abs(q[1] - o[1]) < Math.abs(q[0] - o[0]) * 0.2, tall = (q) => Math.abs(q[0] - o[0]) < Math.abs(q[1] - o[1]) * 0.2;
+      if (tall(up) && flat(along) && up[1] < o[1] && along[0] > o[0] && o[1] - up[1] > 50 && along[0] - o[0] > 50) { const X = o[0], Y = o[1], T = up[1], R = along[0], r = 9; return { kind: 'axes', p: join([[X - r * 0.6, T + r], [X, T], [X + r * 0.6, T + r], [X, T], [X, Y], [R, Y], [R - r, Y - r * 0.6], [R, Y], [R - r, Y + r * 0.6]]) }; }
+    }
+    if (chord < len * 0.2 && w > 24 && h > 24) {
+      const k = corners(p, Math.max(w, h) * 0.1, true);
+      if (k.length === 4) { const level = k.every((q, i) => { const m = k[(i + 1) % 4], u = Math.abs(m[0] - q[0]), v = Math.abs(m[1] - q[1]); return Math.min(u, v) < Math.max(u, v) * 0.22; }); return { kind: 'box', p: ring(level ? [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]] : k) }; }
+      if (k.length === 3) return { kind: 'triangle', p: ring(k) };
+    }
     if (chord > len * 0.8 && off < chord * 0.16) return { kind: 'line', p: line(x0, y0, x1, y1) };
     if (chord < len * 0.22 && w > 24 && h > 24) {
       const round = Math.abs(w - h) < Math.max(w, h) * 0.16, rx = round ? (w + h) / 4 : w / 2, ry = round ? rx : h / 2, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, out = [];
@@ -71,6 +88,21 @@
       return { kind: 'round', p: out };
     }
     return null;
+  }
+  // straight sides from corner to corner. A side that is nearly level or upright is made so, moving both its corners
+  const join = (k) => {
+    const same = k[0] === k[k.length - 1], l = k.map((q) => [...q]); if (same) l[l.length - 1] = l[0];
+    l.slice(1).forEach((q, i) => { const o = l[i], a = Math.abs(Math.atan2(q[1] - o[1], q[0] - o[0])); if (a < 0.06 || a > 3.08) o[1] = q[1] = (o[1] + q[1]) / 2; else if (Math.abs(a - 1.5708) < 0.06) o[0] = q[0] = (o[0] + q[0]) / 2; });
+    return l.slice(1).flatMap((q, i) => line(...l[i], ...q).slice(i ? 3 : 0));
+  };
+  const ring = (k) => join([...k, k[0]]);
+  // the corners of a stroke: the points left once every wobble smaller than e is taken out. shut: it ends where it began
+  function corners(p, e, shut) {
+    let l = []; for (let i = 0; i < p.length; i += 3) l.push([p[i], p[i + 1]]);
+    const cut = (a) => { if (a.length < 3) return a; let far = 0, at = 0; const [s, t] = [a[0], a[a.length - 1]]; for (let i = 1; i < a.length - 1; i++) { const d = segDist(a[i][0], a[i][1], s[0], s[1], t[0], t[1]); if (d > far) { far = d; at = i; } } return far > e ? [...cut(a.slice(0, at + 1)).slice(0, -1), ...cut(a.slice(at))] : [s, t]; };
+    if (!shut) return cut(l);
+    const far = (q) => l.reduce((m, x, i) => (Math.hypot(x[0] - q[0], x[1] - q[1]) > Math.hypot(l[m][0] - q[0], l[m][1] - q[1]) ? i : m), 0), i = far(l[0]); l = [...l.slice(i), ...l.slice(0, i)]; const j = far(l[0]); // from one far corner to the one opposite, both ways
+    const out = [...cut(l.slice(0, j + 1)).slice(0, -1), ...cut([...l.slice(j), l[0]]).slice(0, -1)]; return out.filter((q, n) => { const m = out[(n + 1) % out.length]; return Math.hypot(q[0] - m[0], q[1] - m[1]) > e * 1.2; });
   }
   function line(x0, y0, x1, y1) {
     const a = Math.abs(Math.atan2(y1 - y0, x1 - x0)); // nearly level or upright snaps
@@ -85,7 +117,7 @@
   const LEAF = '<article class="sheet"><div class="rule"></div><div class="q"></div><button class="gpt" data-free aria-label="Paste from ChatGPT" title="Paste from ChatGPT"><svg><use href="#i-gpt"/></svg></button><button class="score" data-free hidden></button></article><div class="tiles"></div>';
   window.Ink = function (el, on) {
     const { view, stack, live } = el, lx = live.getContext('2d');
-    const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, finger: false };
+    const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, tape: { c: 'sky' }, finger: false };
     let page = null, leaves = [], cur = null, z = 0.75, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
     let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
@@ -139,7 +171,8 @@
       if (act && act.kind === 'draw') {
         const s = act.s, p = act.snap ? s.p : s.p.concat(act.tail || []), v = { ...s, p };
         begin(box(p, s.k === 'h' ? s.w : s.w * 1.2)); lx.globalAlpha = s.k === 'h' ? HL : 1; paint(lx, v, page.night, true); lx.globalAlpha = 1;
-      } else if (act && act.kind === 'lasso') {
+      } else if (act && act.kind === 'tape') { begin(box(act.s.p, 2)); lx.globalAlpha = 0.75; paint(lx, act.s, page.night); lx.globalAlpha = 1; }
+      else if (act && act.kind === 'lasso') {
         begin(box(act.p, 4)); lx.beginPath(); for (let i = 0; i < act.p.length; i += 3) lx.lineTo(act.p[i], act.p[i + 1]);
         lx.fillStyle = '#e0897a1c'; lx.fill(); dash(); lx.stroke();
       } else if (sel) {
@@ -203,14 +236,16 @@
       a.hx = e.clientX; a.hy = e.clientY; clearTimeout(a.wait);
       a.wait = setTimeout(() => { if (act !== a || a.snap) return; const t = tidy(a.s.p.concat(a.tail || [])); if (t) { a.snap = t.kind; a.s.p = t.p; a.tail = null; drawLive(); } }, 480);
     };
+    const on1 = (l, x, y) => l.page.s.reduce((m, s) => (s.k === 't' && x > s.b[0] && x < s.b[2] && y > s.b[1] && y < s.b[3] ? s : m), null); // the tape under a point
+    const lift = (s) => { if (lifted.has(s)) lifted.delete(s); else lifted.add(s); patch(s.b); };
     const erase = (x, y) => {
       const r = tool.rub.r / z, area = [x - r, y - r, x + r, y + r]; let changed = null; const out = [];
       page.s.forEach((s) => {
         const reach = r + (s.k === 'h' ? s.w / 2 : s.w * 0.5), p = s.p; let hit = false;
-        if (hits(s.b, area)) for (let i = 0; i < p.length && !hit; i += 3) hit = segDist(x, y, p[Math.max(0, i - 3)], p[Math.max(0, i - 3) + 1], p[i], p[i + 1]) < reach;
+        if (s.k === 't') hit = hits(s.b, area); else if (hits(s.b, area)) for (let i = 0; i < p.length && !hit; i += 3) hit = segDist(x, y, p[Math.max(0, i - 3)], p[Math.max(0, i - 3) + 1], p[i], p[i + 1]) < reach;
         if (!hit) { out.push(s); return; }
         changed = changed ? all([{ b: changed }, s]) : s.b;
-        if (tool.rub.whole) return;
+        if (tool.rub.whole || s.k === 't') return;
         let run = []; // rub part of a stroke: keep what is outside the circle
         const end = () => { if (run.length > 3) out.push(make({ ...s, p: run })); run = []; };
         for (let i = 0; i < p.length; i += 3) {
@@ -239,7 +274,8 @@
       if (sel) settle(), clear();
       if (name === 'rub') { act.kind = 'rub'; hover = [x, y]; erase(x, y); drawLive(); }
       else if (name === 'lasso') { act.kind = 'lasso'; act.p = [x, y, 0]; }
-      else { const h = name === 'hl', c = h ? tool.hl : tool.pen; act.kind = 'draw'; act.s = { k: h ? 'h' : 'p', c: c.c, w: c.w, t: Date.now(), d: 0, p: [x, y, e.pointerType === 'pen' ? e.pressure || 0.3 : 0.45] }; hold(e); drawLive(); }
+      else if (name === 'tape') { act.kind = 'tape'; act.tape = on1(cur, x, y); act.s = { k: 't', c: tool.tape.c, w: 1, t: Date.now(), d: 0, p: [x, y, 0.5, x, y, 0.5] }; }
+      else { act.tape = on1(cur, x, y); const h = name === 'hl', c = h ? tool.hl : tool.pen; act.kind = 'draw'; act.s = { k: h ? 'h' : 'p', c: c.c, w: c.w, t: Date.now(), d: 0, p: [x, y, e.pointerType === 'pen' ? e.pressure || 0.3 : 0.45] }; hold(e); drawLive(); }
     };
     const move = (e) => {
       const a = act;
@@ -249,13 +285,16 @@
         const pr = a.s.p[a.s.p.length - 1]; a.tail = [a.lx, a.ly, pr]; // reach right up to the nib
         if (e.pointerType === 'pen' && e.getPredictedEvents) { const g = e.getPredictedEvents()[0]; if (g) { const [x, y] = at(g); if (Math.hypot(x - a.lx, y - a.ly) * z < 24) a.tail.push(x, y, pr); } }
         hold(e); drawLive();
-      } else if (a.kind === 'rub') { const many = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (many.length ? many : [e]).forEach((v) => { const [x, y] = at(v), k = Math.max(1, Math.ceil(Math.hypot(x - a.lx, y - a.ly) * z / 8)); for (let i = 1; i <= k; i++) erase(a.lx + (x - a.lx) * i / k, a.ly + (y - a.ly) * i / k); a.lx = x; a.ly = y; hover = [x, y]; }); drawLive(); }
+      } else if (a.kind === 'tape') { const [x, y] = at(e); a.s.p[3] = x; a.s.p[4] = y; drawLive(); }
+      else if (a.kind === 'rub') { const many = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (many.length ? many : [e]).forEach((v) => { const [x, y] = at(v), k = Math.max(1, Math.ceil(Math.hypot(x - a.lx, y - a.ly) * z / 8)); for (let i = 1; i <= k; i++) erase(a.lx + (x - a.lx) * i / k, a.ly + (y - a.ly) * i / k); a.lx = x; a.ly = y; hover = [x, y]; }); drawLive(); }
       else if (a.kind === 'lasso') { const [x, y] = at(e); a.p.push(x, y, 0); drawLive(); }
       else if (a.kind === 'move') { const [x, y] = at(e); sel.dx = a.from[2] + x - a.from[0]; sel.dy = a.from[3] + y - a.from[1]; drawLive(); }
       else if (a.kind === 'scale') { const [x, y] = at(e), w = sel.b[2] - sel.b[0], h = sel.b[3] - sel.b[1], d = Math.hypot(w, h) || 1; sel.m = Math.max(0.25, Math.min(4, a.from[4] + ((x - a.from[0]) * w + (y - a.from[1]) * h) / d / d)); drawLive(); }
     };
     const end = (e, lost) => {
       const a = act; act = null; clearTimeout(a.wait);
+      if (a.tape && !lost && !a.snap && Date.now() - a.t < 450 && (() => { const b = box(a.s.p, 0); return Math.hypot(b[2] - b[0], b[3] - b[1]) * z < 9; })()) { wipe(); lift(a.tape); return; } // a tap, not a mark
+      if (a.kind === 'tape') { wipe(); const s = make({ ...a.s, d: Date.now() - a.t }), [l, t, r, b] = s.b; if (lost || r - l < 12 || b - t < 10) return; commit({ s: page.s.concat(s) }); stamp(s); return; }
       if (a.kind === 'draw') {
         if (!a.snap && a.tail) a.s.p.push(a.lx, a.ly, a.s.p[a.s.p.length - 1] * (a.type === 'pen' ? 0.8 : 0.75));
         a.s.d = Date.now() - a.t; const s = make(a.s); wipe();
@@ -297,7 +336,7 @@
       if (!fingers.has(e.pointerId)) return; fingers.delete(e.pointerId);
       if (pan && pan.pinch) { const p = pan; pan = null; sizes(); if (p.m && taps && !taps.ok) { view.scrollTop += p.pinch.y - p.m.y; view.scrollLeft += p.pinch.x - p.m.x; if (p.k !== 1) zoomTo(p.z * p.k, p.m.x, p.m.y); } }
       else if (pan && pan.on) { let v = e.timeStamp - pan.lt < 70 ? pan.vy * 16 : 0; pan = null; if (Math.abs(v) > 1) { const go = () => { view.scrollTop -= v; v *= 0.955; if (Math.abs(v) > 0.4) glide = requestAnimationFrame(go); }; go(); } }
-      if (!fingers.size && taps) { const t = taps; taps = null; if (t.ok && now() - t.t < 320) { if (t.n === 2) on.tap2 && on.tap2(); else if (t.n === 3) on.tap3 && on.tap3(); else if (t.n === 1 && !tool.finger) on.finger && on.finger(penSeen); } }
+      if (!fingers.size && taps) { const t = taps; taps = null; if (t.ok && now() - t.t < 320) { if (t.n === 2) on.tap2 && on.tap2(); else if (t.n === 3) on.tap3 && on.tap3(); else if (t.n === 1 && !tool.finger) { const l = leafAt(e.clientY), r = l.root.getBoundingClientRect(), s = on1(l, (e.clientX - r.left) / z, (e.clientY - r.top) / z); if (s) { if (l !== cur) { if (sel) { settle(); clear(); } turn(l); on.turn(); } lift(s); } else on.finger && on.finger(penSeen); } } }
     };
 
     /* ---- events ---- */
@@ -342,7 +381,7 @@
           had.forEach((l) => { bare(l); l.root.remove(); }); leaves.forEach((l, i) => { if (stack.children[i] !== l.root) stack.insertBefore(l.root, stack.children[i] || null); if (!l.h) size(l); });
         }); if (cur) place();
       },
-      open(p) { if (sel) settle(); if (cur) clear(); act = null; limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; measure(); z = asOpened(); sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(z / fit); },
+      open(p) { lifted = new WeakSet(); if (sel) settle(); if (cur) clear(); act = null; limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; measure(); z = asOpened(); sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(z / fit); },
       stale(ids) { leaves.forEach((l) => { if (ids.includes(l.page.id) && l !== cur) { l.on = false; bare(l); } }); place(); }, // changed somewhere else, so drawn again
       get leaf() { return cur; }, get leaves() { return leaves; }, get y() { return (view.scrollTop - cur.top) / z; },
       get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; }, get opened() { return Math.abs(z / asOpened() - 1) < 0.03; },

@@ -29,7 +29,7 @@ window.Copies = function (S) {
     return d.body.innerHTML;
   };
   const picture = (v) => (/^data:image\/(png|jpeg|webp|gif);base64,/.test(v) ? v : '');
-  const stroke = (k) => (Array.isArray(k.p) && k.p.length >= 3 && k.p.length % 3 === 0 && k.p.every(Number.isFinite) ? Ink.make({ k: k.k === 'h' ? 'h' : 'p', c: Ink.INKS[k.c] || /^#[0-9a-f]{6}$/i.test(k.c) ? k.c : 'ink', w: Math.min(240, Math.max(0.5, num(k.w, 2.6))), t: num(k.t), d: num(k.d), ...(key(k.dv) ? { dv: k.dv } : {}), p: k.p }) : null);
+  const stroke = (k) => (Array.isArray(k.p) && k.p.length >= 3 && k.p.length % 3 === 0 && k.p.every(Number.isFinite) ? Ink.make({ k: k.k === 'h' || k.k === 't' && k.p.length === 6 ? k.k : 'p', c: Ink.INKS[k.c] || /^#[0-9a-f]{6}$/i.test(k.c) ? k.c : 'ink', w: Math.min(240, Math.max(0.5, num(k.w, 2.6))), t: num(k.t), d: num(k.d), ...(key(k.dv) ? { dv: k.dv } : {}), p: k.p }) : null);
   const block = (b) => (b.k === 'h' ? { k: 'h', v: html(b.v), t: str(b.t, 20000) } : b.k === 'i' ? { k: 'i', v: picture(b.v), w: num(b.w, 300), h: num(b.h, 200) } : { k: 't', v: str(b.v, 50000) });
   const mark = (m) => (m ? { t: str(m.t, 50000), got: m.got == null ? null : num(m.got), of: m.of == null ? null : num(m.of), ...(m.at ? { at: num(m.at) } : {}), ...(m.h ? { h: html(m.h) } : {}), ...(m.say ? { say: plain(m.say) } : {}), ...(m.how ? { how: plain(m.how) } : {}) } : null);
   const SID = /^(maths|cs|econ)$/, key = (v) => /^[\w:.-]{1,80}$/.test(v); // 'far': from another device, which may know a topic this one hasn't got yet

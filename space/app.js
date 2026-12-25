@@ -67,11 +67,11 @@
     finger(pen) { if (!pen && !pref.get('told')) { pref.set('told', true); toast('A finger scrolls, so your palm can rest. Write with your Pencil.', [['Write with my finger', () => setFinger(true)]], 9000); } },
     tap2() { ink.undo(); buttons(); }, tap3() { ink.redo(); buttons(); }
   });
-  const tool = ink.tool; Object.assign(tool.pen, pref.get('pen', {})); Object.assign(tool.hl, pref.get('hl', {})); Object.assign(tool.rub, pref.get('rub', {})); tool.finger = pref.get('finger', false);
+  const tool = ink.tool; Object.assign(tool.pen, pref.get('pen', {})); Object.assign(tool.hl, pref.get('hl', {})); Object.assign(tool.rub, pref.get('rub', {})); Object.assign(tool.tape, pref.get('tape', {})); tool.finger = pref.get('finger', false);
   const setFinger = (v) => { tool.finger = v; pref.set('finger', v); };
   const colour = (c) => Ink.colour(c, ink.page && ink.page.night);
   const buttons = () => {
-    $$('[data-tool]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.tool === tool.name); const i = $('i', b); if (i) i.style.setProperty('--c', colour(b.dataset.tool === 'hl' ? tool.hl.c : tool.pen.c)); });
+    $$('[data-tool]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.tool === tool.name); const i = $('i', b); if (i) i.style.setProperty('--c', colour((tool[b.dataset.tool] || tool.pen).c || tool.pen.c)); });
     const [u, r] = ink.can(); $('#undo').disabled = !u; $('#redo').disabled = !r; body.dataset.pen = tool.name;
   };
 
@@ -193,8 +193,9 @@
   const toolPop = (name, at) => {
     if (name === 'lasso') return;
     if (name === 'rub') { showPop(`<h2>Eraser</h2><div class="row"><button data-whole="1" aria-pressed="${tool.rub.whole}">Whole strokes</button><button data-whole="" aria-pressed="${!tool.rub.whole}">Only what I rub</button></div>`, at, 'tool'); $$('[data-whole]', pop).forEach((b) => { b.onclick = () => { tool.rub.whole = !!b.dataset.whole; tool.rub.r = b.dataset.whole ? 11 : 9; pref.set('rub', tool.rub); closePop(); }; }); return; }
+    if (name === 'tape') { showPop(`<h2>Tape</h2><div class="inks">${HLS.map((c) => dot(c, tool.tape.c)).join('')}</div><p class="none" style="padding:12px 0 0;font-size:14.500px;color:var(--lo)">Drag a strip over your working to hide it. Tap it to look, tap again to cover it. It is left off when you copy the page.</p>`, at, 'tool'); $$('[data-c]', pop).forEach((b) => { b.onclick = () => { tool.tape.c = b.dataset.c; pref.set('tape', tool.tape); buttons(); closePop(); }; }); return; }
     const t = name === 'hl' ? tool.hl : tool.pen;
-    showPop(`<h2>${name === 'hl' ? 'Highlighter' : 'Pen'}</h2>${dots(name === 'hl' ? HLS : PENS, t.c)}${name === 'hl' ? sizes([['Thin', 11], ['Medium', 18], ['Thick', 27]], t.w, 0.7) : sizes([['Fine', 1.8], ['Medium', 2.6], ['Bold', 4]], t.w, 1.3)}<p class="none" style="padding:12px 0 0;font-size:14.500px;color:var(--lo)">Hold still at the end of a line or circle and it straightens.</p>`, at, 'tool');
+    showPop(`<h2>${name === 'hl' ? 'Highlighter' : 'Pen'}</h2>${dots(name === 'hl' ? HLS : PENS, t.c)}${name === 'hl' ? sizes([['Thin', 11], ['Medium', 18], ['Thick', 27]], t.w, 0.7) : sizes([['Fine', 1.8], ['Medium', 2.6], ['Bold', 4]], t.w, 1.3)}<p class="none" style="padding:12px 0 0;font-size:14.500px;color:var(--lo)">Hold still at the end of a line, circle, box, triangle or pair of axes and it straightens.</p>`, at, 'tool');
     $$('[data-c]', pop).forEach((b) => { b.onclick = () => { t.c = b.dataset.c; keep(); }; }); $('#mix').oninput = (e) => { t.c = e.target.value; pref.set(name, t); buttons(); }; $('#mix').onchange = (e) => { const c = t.c = e.target.value; if (!mixed.includes(c)) { mixed.push(c); if (mixed.length > 6) mixed.shift(); pref.set('mixed', mixed); } keep(); }; $$('[data-w]', pop).forEach((b) => { b.onclick = () => { t.w = +b.dataset.w; keep(); }; });
     const keep = () => { pref.set(name, t); buttons(); toolPop(name, at); };
   };
@@ -441,7 +442,7 @@
     else if (cmd || e.altKey) return;
     else if (k === 'escape') { if (rp) endReplay(); else if (!$('#calc').hidden) calc(false); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else goSky(); }
     else if ((k === 'backspace' || k === 'delete') && ink.selection) { ink.remove(); buttons(); }
-    else if ({ p: 1, h: 1, e: 1, l: 1 }[k]) setTool({ p: 'pen', h: 'hl', e: 'rub', l: 'lasso' }[k]);
+    else if ({ p: 1, h: 1, e: 1, l: 1, t: 1 }[k]) setTool({ p: 'pen', h: 'hl', e: 'rub', l: 'lasso', t: 'tape' }[k]);
     else if (k === 'n') $('#new').click(); else if (k === 'arrowleft') step(-1); else if (k === 'arrowright') step(1);
   });
 
