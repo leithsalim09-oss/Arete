@@ -98,7 +98,7 @@
       if (one && /^Extracts? [A-H]\b/.test(t) && t.length < 120) { out.push(`<h4 class="aq-xh">${fmt(t)}</h4>`); return; }
       if (one && /^(Table|Figure) \d+:/.test(t)) { out.push(`<p class="aq-cap">${fmt(t)}</p>`); return; }
       if (one && /^Source:/.test(t)) { out.push(`<p class="aq-src">${fmt(t)}</p>`); return; }
-      if (i === 0 && one && (info.kind === 'context' || info.kind === 'written') && t.length < 80 && !/[.?:]$/.test(t)) { out.push(`<p class="aq-title">${fmt(t)}</p>`); return; }
+      if (i === 0 && one && (info.kind === 'context' || info.kind === 'written') && t.length < 80 && !(info.kind === 'context' ? /[.:]$/ : /[.?:]$/).test(t)) { out.push(`<p class="aq-title">${fmt(t)}</p>`); return; }
       const h = ls.map((l) => fmt(fix(l))).join('<br>');
       out.push(`<p>${part ? bolden(h) : h}</p>`);
       // a figure named in a question goes straight after the sentence that names it (Paper 3 multiple choice)
@@ -148,8 +148,10 @@
     B: () => `<div class="aq-sec b"><h2>Section B</h2><p>Answer <b>all</b> questions in this section.</p></div>`
   };
   const MCQ_NOTE = '<p class="aq-mcqi">Only one answer per question is allowed.<br>For each question completely fill in the circle alongside the appropriate answer.</p>';
+  // a section where one context or one essay is chosen, in the words of the real Paper 1 and Paper 2
+  const choice = (sec, n, info) => `<div class="aq-sec${sec === 'B' ? ' b' : ''}"><h2>Section ${sec}</h2><p>${info.kind === 'essay' ? 'Answer <b>one</b> essay from this section.</p><p>Each essay carries 40 marks.' : 'Answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.'}</p></div><p class="aq-or">EITHER</p>`;
   const cover = (p, qs, plan) => {
-    const name = A.paperMockName ? A.paperMockName(p) : 'Mock', secs = plan.map((x) => x.sec).filter((s, i, a) => s && a.indexOf(s) === i);
+    const own = (A.unseen && A.unseen.cover(p)) || {}, name = own.name || (A.paperMockName ? A.paperMockName(p) : 'Mock'), secs = plan.map((x) => x.sec).filter((s, i, a) => s && a.indexOf(s) === i);
     const exam = /^mock:(.+)$/.exec(p.shape || ''), e = exam && (A.state.exams || []).find((x) => x.id === exam[1]);
     const day = e && e.date ? new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Areté mock';
     const mins = Math.round(p.limit / 60000), mc = plan.some((x) => x.kind === 'mcq');
@@ -162,24 +164,25 @@
       <div class="aqc-when"><span>${esc(day)}</span><span>Time allowed: ${mins >= 60 && mins % 60 === 0 ? plural(mins / 60, 'hour') : plural(mins, 'minute')}</span></div>
       <div class="aqc-body"><div class="aqc-inst">
         <h3>Materials</h3><p>For this paper you must have:</p><ul><li>a calculator.</li></ul>
-        <h3>Instructions</h3><ul><li>Answer <b>all</b> questions.</li><li>Use black ink or black ball-point pen. Pencil should only be used for drawing.</li><li>Fill in the boxes at the top of this page.</li><li>You must answer the questions in the spaces provided. Do not write outside the box around each page or on blank pages.</li><li>Do all rough work in this answer book. Cross through any work that you do not want to be marked.</li></ul>
-        <h3>Information</h3><ul><li>The maximum mark for this paper is ${p.marks}.</li><li>The marks for questions are shown in brackets.</li>${mc ? '<li>No deductions will be made for wrong answers.</li>' : ''}</ul>
+        <h3>Instructions</h3><ul>${own.rules || '<li>Answer <b>all</b> questions.</li>'}<li>Use black ink or black ball-point pen. Pencil should only be used for drawing.</li><li>Fill in the boxes at the top of this page.</li><li>You must answer the questions in the spaces provided. Do not write outside the box around each page or on blank pages.</li><li>Do all rough work in this answer book. Cross through any work that you do not want to be marked.</li></ul>
+        <h3>Information</h3><ul><li>The maximum mark for this paper is ${p.marks}.</li><li>The marks for questions are shown in brackets.</li>${mc ? '<li>No deductions will be made for wrong answers.</li>' : ''}</ul>${own.advice ? `<h3>Advice</h3><ul><li>${own.advice}</li></ul>` : ''}
       </div><table class="aqc-exam"><tr><th colspan="2">For Examiner’s Use</th></tr><tr><td>${secs.length ? 'Section' : 'Question'}</td><td>Mark</td></tr>${(secs.length ? secs : plan.map((x) => AQ.numLabel(x))).map((s) => `<tr><td>${esc(s)}</td><td></td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td></td></tr></table></div>
       <div class="aqc-foot"><span class="aqc-small">Areté mock. Written in the style of AQA A-level Economics 7136. Not an AQA publication.</span><b>MOCK</b></div>
     </section>`;
   };
   AQ.sheet = (p, qs) => {
-    const plan = AQ.plan(qs), picks = p.picks || {}, live = p.phase === 'sit', mock = A.paperIsMock ? A.paperIsMock(p) : false;
+    const plan = A.paperPlanInfo(p, qs), choose = A.unseen && A.unseen.choose(p), picks = p.picks || {}, live = p.phase === 'sit', mock = A.paperIsMock ? A.paperIsMock(p) : false;
     const mc = plan.some((x) => x.kind === 'mcq');
     let sec = '';
     const body = qs.map((q, i) => {
       const info = plan[i]; let h = '';
-      if (info.sec && info.sec !== sec) { sec = info.sec; h += SEC[sec](sec === 'A' && mc); }
+      if (info.sec && info.sec !== sec) { sec = info.sec; h += choose && choose[sec] ? choice(sec, choose[sec], info) : SEC[sec](sec === 'A' && mc); }
+      else if (choose && choose[sec]) h += '<p class="aq-or">OR</p>';
       else if (!info.sec && i === 0 && mc) h += `<div class="aq-sec">${MCQ_NOTE}</div>`;
       return h + AQ.question(q, info, { pick: picks[q.id], live });
     }).join('');
     return `<div class="ed-wrap aq-wrap">
-      <div class="ed-tools"><span class="ed-what"><b>${esc(A.topicsLabel(p.subjectId, p.topicIds && p.topicIds.length ? p.topicIds : [p.topicId]))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${Math.round(p.limit / 60000)} minutes</span>
+      <div class="ed-tools"><span class="ed-what"><b>${esc(A.paperLabel(p))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${Math.round(p.limit / 60000)} minutes</span>
         <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"${mock ? ' checked' : ''}> Answer space</label><button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
       ${mock ? cover(p, qs, plan) : ''}
       <section class="ppr ed-sheet aq-sheet${mock ? ' ed-mock' : ''}">

@@ -1,0 +1,983 @@
+{
+ "format": 1,
+ "id": "feb-cs-component-2",
+ "title": "Computer Science February mock: Component 2",
+ "subject": "cs",
+ "for": "February mock 2027",
+ "board": "Eduqas-style A level, Component 2",
+ "timeMinutes": 165,
+ "calculator": false,
+ "instructions": [
+  "Answer all questions.",
+  "The number of marks is given in brackets at the end of each question or part-question.",
+  "Calculators may not be used."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 13,
+ "questions": [
+  {
+   "id": "goodbye-feb-cs-component-2-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Processor and fetch-execute",
+   "difficulty": 1620,
+   "style": "exam",
+   "q": "Describe the role of each of the following parts of a processor.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "control unit",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 2 marks."
+      ],
+      [
+       "1",
+       "controls the fetch-decode-execute cycle and decodes the instruction held in the CIR"
+      ],
+      [
+       "1",
+       "sends control signals along the control bus to the other parts of the computer, such as a memory read or write signal"
+      ],
+      [
+       "ALT 1",
+       "works in time with the clock so that operations happen in the right order"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "arithmetic and logic unit (ALU)",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 2 marks."
+      ],
+      [
+       "1",
+       "carries out arithmetic such as addition and subtraction"
+      ],
+      [
+       "1",
+       "carries out logical operations and comparisons such as AND, OR and shifts"
+      ],
+      [
+       "ALT 1",
+       "places the result in the accumulator or a general purpose register"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "status register",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 2 marks."
+      ],
+      [
+       "1",
+       "holds single bits (flags) that describe the result of the last operation"
+      ],
+      [
+       "1",
+       "for example the zero, negative, carry or overflow flag"
+      ],
+      [
+       "ALT 1",
+       "the flags are tested by conditional jump instructions"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "2021 C2 Q3 (shape)",
+   "explanation": "Name what each part does and give one example of it at work."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Data representation",
+   "subtopic": "Number representation blocks",
+   "difficulty": 1760,
+   "style": "exam",
+   "q": "This question is about number representation.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Convert the hexadecimal numbers 5E₁₆ and 2B₁₆ into two 8 bit binary numbers. Using binary addition, calculate the sum of the two binary numbers. You must show all of your working.",
+     "scheme": [
+      [
+       "1",
+       "5E₁₆ = 01011110₂"
+      ],
+      [
+       "1",
+       "2B₁₆ = 00101011₂"
+      ],
+      [
+       "1",
+       "sum = 10001001₂, with the carry bits shown (137₁₀ or 89₁₆)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Using 8 bit two’s complement binary numbers, demonstrate that −19₁₀ is the result of adding −47₁₀ and 28₁₀. You must show all of your working.",
+     "scheme": [
+      [
+       "1",
+       "47 = 00101111 and 28 = 00011100"
+      ],
+      [
+       "1",
+       "−47 = 11010001"
+      ],
+      [
+       "1",
+       "sum = 11101101, shown to be −19 (invert and add 1 gives 00010011 = 19)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "In a certain computer system, real numbers are stored in floating point form using 16 bits. The mantissa uses 12 bits in two’s complement form, with the binary point immediately after the left bit. The exponent uses 4 bits in two’s complement form.\nClearly showing your working, convert 52.375₁₀ into this format. Your final answer should be normalised.",
+     "scheme": [
+      [
+       "1",
+       "52.375 = 110100.011₂"
+      ],
+      [
+       "1",
+       "normalised: 0.110100011 × 2⁶"
+      ],
+      [
+       "1",
+       "mantissa 011010001100, exponent 0110"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "In a different computer system, real numbers are stored with an 8 bit two’s complement mantissa and a 4 bit two’s complement exponent.\n(i) Clearly showing your working, calculate the denary value of 1.0110000 0100₂ in this system.\n(ii) Give, in denary, the largest number that can be stored in this system.",
+     "scheme": [
+      [
+       "1",
+       "(i) exponent 0100 = 4 and the mantissa is recognised as negative"
+      ],
+      [
+       "1",
+       "(i) the mantissa is −0.625 (−1 + 0.25 + 0.125), or the point is moved to give 10110.000₂ = −16 + 4 + 2"
+      ],
+      [
+       "1",
+       "(i) −10"
+      ],
+      [
+       "1",
+       "(ii) 127 (0.1111111 × 2⁷ = 1111111₂)"
+      ]
+     ]
+    }
+   ],
+   "marks": 13,
+   "source": "2023 C2 Q8 (shape)",
+   "explanation": "Write each stage on its own line. A mantissa that starts with 1 is negative."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "SQL blocks",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "A hostel charity uses a relational database to store details of its hostels and the stays that visitors book. It contains two tables, HOSTEL and STAY:\n\nHOSTEL (HostelID, HostelName, County, Beds, HasKitchen)\nSTAY (StayID, HostelID, ArrivalDate, Nights, Price)\n\nThe data in the two tables is shown in Figure 1.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Write an SQL command that will create the HOSTEL table using appropriate data types and sizes, where all the data is required.",
+     "scheme": [
+      [
+       "1",
+       "CREATE TABLE HOSTEL ( ... ) with all five fields"
+      ],
+      [
+       "1",
+       "HostelID PRIMARY KEY"
+      ],
+      [
+       "1",
+       "suitable types and sizes, including a Boolean for HasKitchen: HostelID CHAR(4), HostelName VARCHAR(30), County VARCHAR(20), Beds INT, HasKitchen BOOLEAN"
+      ],
+      [
+       "1",
+       "NOT NULL on every field"
+      ],
+      [
+       "",
+       "Model answer: CREATE TABLE HOSTEL (HostelID CHAR(4) NOT NULL PRIMARY KEY, HostelName VARCHAR(30) NOT NULL, County VARCHAR(20) NOT NULL, Beds INT NOT NULL, HasKitchen BOOLEAN NOT NULL). Accept other sensible types and sizes."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Write an SQL command to output the HostelName and Beds of all hostels with 60 beds or more, with the largest hostel first.",
+     "scheme": [
+      [
+       "1",
+       "SELECT HostelName, Beds FROM HOSTEL WHERE Beds >= 60 (accept > 59)"
+      ],
+      [
+       "1",
+       "ORDER BY Beds DESC"
+      ],
+      [
+       "",
+       "Output: Pen y Pass, 80; Broad Haven, 74; Borth, 60."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Write an SQL command to output the HostelName and County of all hostels that have a stay of more than 2 nights.",
+     "scheme": [
+      [
+       "1",
+       "SELECT HostelName, County FROM HOSTEL WHERE HostelID IN ( ... )"
+      ],
+      [
+       "1",
+       "(SELECT HostelID FROM STAY WHERE Nights > 2)"
+      ],
+      [
+       "",
+       "Accept but do not expect a JOIN: ... FROM HOSTEL, STAY WHERE HOSTEL.HostelID = STAY.HostelID AND Nights > 2. Do not accept = in place of IN, since the sub query returns several rows."
+      ],
+      [
+       "",
+       "Output: Broad Haven, Pembrokeshire; Danywenallt, Powys; Borth, Ceredigion."
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "A visitor books 2 nights at Pen y Pass from 22 August 2026 at a price of £97.00. The stay has the StayID S10487. Write an SQL command to add this stay to the database.",
+     "scheme": [
+      [
+       "1",
+       "INSERT INTO STAY"
+      ],
+      [
+       "1",
+       "VALUES (‘S10487’, ‘H014’, ‘22/08/2026’, 2, 97.00) with the right HostelID and all values in the order of the fields"
+      ],
+      [
+       "",
+       "Accept any recognisable date format."
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "2023 C2 Q7 (shape)",
+   "explanation": "Take each clause in order: SELECT, FROM, WHERE, ORDER BY. Every query here was run in SQLite.",
+   "diagram": {
+    "type": "svg",
+    "alt": "HOSTEL; STAY",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 426 335\" style=\"width:426px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">HOSTEL</text><rect x=\"6.0\" y=\"28.0\" width=\"414.9\" height=\"115.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"414.9\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"420.9\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"420.9\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"420.9\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"420.9\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">HostelID</text><text x=\"14.0\" y=\"66.0\">H014</text><text x=\"14.0\" y=\"89.0\">H022</text><text x=\"14.0\" y=\"112.0\">H031</text><text x=\"14.0\" y=\"135.0\">H045</text><line x1=\"80.2\" y1=\"28.0\" x2=\"80.2\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"88.2\" y=\"43.0\" font-weight=\"bold\">HostelName</text><text x=\"88.2\" y=\"66.0\">Pen y Pass</text><text x=\"88.2\" y=\"89.0\">Broad Haven</text><text x=\"88.2\" y=\"112.0\">Danywenallt</text><text x=\"88.2\" y=\"135.0\">Borth</text><line x1=\"176.3\" y1=\"28.0\" x2=\"176.3\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"184.3\" y=\"43.0\" font-weight=\"bold\">County</text><text x=\"184.3\" y=\"66.0\">Gwynedd</text><text x=\"184.3\" y=\"89.0\">Pembrokeshire</text><text x=\"184.3\" y=\"112.0\">Powys</text><text x=\"184.3\" y=\"135.0\">Ceredigion</text><line x1=\"287.0\" y1=\"28.0\" x2=\"287.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"295.0\" y=\"43.0\" font-weight=\"bold\">Beds</text><text x=\"295.0\" y=\"66.0\">80</text><text x=\"295.0\" y=\"89.0\">74</text><text x=\"295.0\" y=\"112.0\">36</text><text x=\"295.0\" y=\"135.0\">60</text><line x1=\"332.1\" y1=\"28.0\" x2=\"332.1\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"340.1\" y=\"43.0\" font-weight=\"bold\">HasKitchen</text><text x=\"340.1\" y=\"66.0\">TRUE</text><text x=\"340.1\" y=\"89.0\">TRUE</text><text x=\"340.1\" y=\"112.0\">FALSE</text><text x=\"340.1\" y=\"135.0\">TRUE</text><text x=\"6\" y=\"173.0\" font-weight=\"bold\">STAY</text><rect x=\"6.0\" y=\"181.0\" width=\"349.4\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"181.0\" width=\"349.4\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"204.0\" x2=\"355.4\" y2=\"204.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"227.0\" x2=\"355.4\" y2=\"227.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"250.0\" x2=\"355.4\" y2=\"250.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"273.0\" x2=\"355.4\" y2=\"273.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"296.0\" x2=\"355.4\" y2=\"296.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"196.0\" font-weight=\"bold\">StayID</text><text x=\"14.0\" y=\"219.0\">S10482</text><text x=\"14.0\" y=\"242.0\">S10483</text><text x=\"14.0\" y=\"265.0\">S10484</text><text x=\"14.0\" y=\"288.0\">S10485</text><text x=\"14.0\" y=\"311.0\">S10486</text><line x1=\"65.7\" y1=\"181.0\" x2=\"65.7\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"196.0\" font-weight=\"bold\">HostelID</text><text x=\"73.7\" y=\"219.0\">H022</text><text x=\"73.7\" y=\"242.0\">H014</text><text x=\"73.7\" y=\"265.0\">H045</text><text x=\"73.7\" y=\"288.0\">H022</text><text x=\"73.7\" y=\"311.0\">H031</text><line x1=\"139.9\" y1=\"181.0\" x2=\"139.9\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"147.9\" y=\"196.0\" font-weight=\"bold\">ArrivalDate</text><text x=\"147.9\" y=\"219.0\">18/07/2026</text><text x=\"147.9\" y=\"242.0\">20/07/2026</text><text x=\"147.9\" y=\"265.0\">01/08/2026</text><text x=\"147.9\" y=\"288.0\">09/08/2026</text><text x=\"147.9\" y=\"311.0\">15/08/2026</text><line x1=\"236.0\" y1=\"181.0\" x2=\"236.0\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"244.0\" y=\"196.0\" font-weight=\"bold\">Nights</text><text x=\"244.0\" y=\"219.0\">3</text><text x=\"244.0\" y=\"242.0\">1</text><text x=\"244.0\" y=\"265.0\">5</text><text x=\"244.0\" y=\"288.0\">2</text><text x=\"244.0\" y=\"311.0\">4</text><line x1=\"295.7\" y1=\"181.0\" x2=\"295.7\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"303.7\" y=\"196.0\" font-weight=\"bold\">Price</text><text x=\"303.7\" y=\"219.0\">126.00</text><text x=\"303.7\" y=\"242.0\">48.50</text><text x=\"303.7\" y=\"265.0\">190.00</text><text x=\"303.7\" y=\"288.0\">84.00</text><text x=\"303.7\" y=\"311.0\">142.00</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Routing and transfer times",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "Figure 2 shows a network of six routers and the speed of each link in Mbps. The cost of a link is 1000 ÷ the speed of the link.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the cost of the route A–B–F and of the route A–C–E–F, and find the lowest cost route from A to F. You must show all of your working.",
+     "scheme": [
+      [
+       "1",
+       "cost of A–B–F = 10 + 40 = 50"
+      ],
+      [
+       "1",
+       "cost of A–C–E–F = 20 + 5 + 10 = 35"
+      ],
+      [
+       "1",
+       "lowest cost route is A–B–C–E–F"
+      ],
+      [
+       "1",
+       "cost 10 + 5 + 5 + 10 = 30"
+      ],
+      [
+       "",
+       "Link costs: AB 10, AC 20, BC 5, BF 40, CD 25, CE 5, DF 5, EF 10."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "A file of 5.6 MB is sent across the network in packets. Each packet carries 1400 bytes of the file and a further 40 bytes of header data. The data is sent at 16 Mbps.\nCalculate, to one decimal place, the time in seconds needed to send the whole file. Assume that 1 MB = 1 000 000 bytes and 1 Mb = 1 000 000 bits.",
+     "scheme": [
+      [
+       "1",
+       "number of packets = 5 600 000 ÷ 1400 = 4000"
+      ],
+      [
+       "1",
+       "total bytes sent = 4000 × 1440 = 5 760 000"
+      ],
+      [
+       "1",
+       "total bits = 5 760 000 × 8 = 46 080 000"
+      ],
+      [
+       "1",
+       "time = 46.08 ÷ 16 = 2.88 = 2.9 seconds"
+      ],
+      [
+       "",
+       "Follow through from an earlier slip. An answer that leaves out the headers (2.8 seconds) scores a maximum of 2."
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2020 C2 Q6 (shape)",
+   "explanation": "Work out the cost of every link first, then add up along each route. Turn bytes into bits before dividing by the speed.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A network of nodes joined by links labelled with their speeds",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 260\" style=\"width:420px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"30.0\" y1=\"130.0\" x2=\"138.0\" y2=\"35.5\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"73.2\" y=\"71.8\" width=\"21.6\" height=\"16\" fill=\"#fff\"/><text x=\"84.0\" y=\"83.8\" text-anchor=\"middle\" font-size=\"12\">100</text><line x1=\"30.0\" y1=\"130.0\" x2=\"166.8\" y2=\"151.0\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"91.2\" y=\"129.5\" width=\"14.4\" height=\"16\" fill=\"#fff\"/><text x=\"98.4\" y=\"141.5\" text-anchor=\"middle\" font-size=\"12\">50</text><line x1=\"138.0\" y1=\"35.5\" x2=\"166.8\" y2=\"151.0\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"141.6\" y=\"82.2\" width=\"21.6\" height=\"16\" fill=\"#fff\"/><text x=\"152.4\" y=\"94.2\" text-anchor=\"middle\" font-size=\"12\">200</text><line x1=\"138.0\" y1=\"35.5\" x2=\"390.0\" y2=\"88.0\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"256.8\" y=\"50.8\" width=\"14.4\" height=\"16\" fill=\"#fff\"/><text x=\"264.0\" y=\"62.8\" text-anchor=\"middle\" font-size=\"12\">25</text><line x1=\"166.8\" y1=\"151.0\" x2=\"267.6\" y2=\"235.0\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"210.0\" y=\"182.0\" width=\"14.4\" height=\"16\" fill=\"#fff\"/><text x=\"217.2\" y=\"194.0\" text-anchor=\"middle\" font-size=\"12\">40</text><line x1=\"166.8\" y1=\"151.0\" x2=\"274.8\" y2=\"119.5\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"210.0\" y=\"124.2\" width=\"21.6\" height=\"16\" fill=\"#fff\"/><text x=\"220.8\" y=\"136.2\" text-anchor=\"middle\" font-size=\"12\">200</text><line x1=\"267.6\" y1=\"235.0\" x2=\"390.0\" y2=\"88.0\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"318.0\" y=\"150.5\" width=\"21.6\" height=\"16\" fill=\"#fff\"/><text x=\"328.8\" y=\"162.5\" text-anchor=\"middle\" font-size=\"12\">200</text><line x1=\"274.8\" y1=\"119.5\" x2=\"390.0\" y2=\"88.0\" stroke=\"#000\" stroke-width=\"1.4\"/><rect x=\"321.6\" y=\"92.8\" width=\"21.6\" height=\"16\" fill=\"#fff\"/><text x=\"332.4\" y=\"104.8\" text-anchor=\"middle\" font-size=\"12\">100</text><circle cx=\"30.0\" cy=\"130.0\" r=\"14\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"30.0\" y=\"135.0\" text-anchor=\"middle\" font-weight=\"bold\">A</text><circle cx=\"138.0\" cy=\"35.5\" r=\"14\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"138.0\" y=\"40.5\" text-anchor=\"middle\" font-weight=\"bold\">B</text><circle cx=\"166.8\" cy=\"151.0\" r=\"14\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"166.8\" y=\"156.0\" text-anchor=\"middle\" font-weight=\"bold\">C</text><circle cx=\"267.6\" cy=\"235.0\" r=\"14\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"267.6\" y=\"240.0\" text-anchor=\"middle\" font-weight=\"bold\">D</text><circle cx=\"274.8\" cy=\"119.5\" r=\"14\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"274.8\" y=\"124.5\" text-anchor=\"middle\" font-weight=\"bold\">E</text><circle cx=\"390.0\" cy=\"88.0\" r=\"14\" fill=\"#fff\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"390.0\" y=\"93.0\" text-anchor=\"middle\" font-weight=\"bold\">F</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Assembly language",
+   "difficulty": 1900,
+   "style": "exam",
+   "q": "A lift can carry a total of 600 kg. As each person gets in, their weight is input in whole kilograms. When the total weight becomes more than 600 kg, the program must output the number of people who had got in safely before the last person and then stop.\n\nFor example, if the weights input are 250, 300 and 90, the program outputs 2.\n\nThe assembly language commands available are shown in Figure 3. You may not need to use every command.\n\nUsing only the assembly language commands shown, write a program to carry out this task.",
+   "scheme": [
+    [
+     "1",
+     "INP inside a loop, so that a weight is input for each person"
+    ],
+    [
+     "1",
+     "each weight is added to a total which is stored back in memory (ADD total, STA total)"
+    ],
+    [
+     "1",
+     "the total is compared with 600 by subtraction, with a conditional branch the right way round (exactly 600 is allowed)"
+    ],
+    [
+     "1",
+     "the count is increased by 1 and stored only when the total is 600 or less"
+    ],
+    [
+     "1",
+     "an unconditional branch (BRA) back to a label at the start of the loop"
+    ],
+    [
+     "1",
+     "the count is output and the program halts when the total is more than 600"
+    ],
+    [
+     "",
+     "Any working solution is accepted. Memory locations must be set up with DAT. Model answer:"
+    ],
+    [
+     "",
+     "loop INP / ADD total / STA total / LDA limit / SUB total / BRP safe / LDA count / OUT / HLT / safe LDA count / ADD one / STA count / BRA loop / limit DAT 600 / total DAT 0 / count DAT 0 / one DAT 1"
+    ]
+   ],
+   "marks": 6,
+   "source": "2021 C2 Q3 (harder)",
+   "explanation": "Keep three things in memory: the total, the count and the limit. The model program was run on five sets of weights.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 546 298\" style=\"width:546px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"534.3\" height=\"276.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"534.3\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"540.3\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"540.3\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"540.3\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"540.3\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"121.0\" x2=\"540.3\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"144.0\" x2=\"540.3\" y2=\"144.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"167.0\" x2=\"540.3\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"190.0\" x2=\"540.3\" y2=\"190.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"213.0\" x2=\"540.3\" y2=\"213.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"236.0\" x2=\"540.3\" y2=\"236.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"259.0\" x2=\"540.3\" y2=\"259.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">Command</text><text x=\"14.0\" y=\"44.0\">INP</text><text x=\"14.0\" y=\"67.0\">OUT</text><text x=\"14.0\" y=\"90.0\">STA x</text><text x=\"14.0\" y=\"113.0\">LDA x</text><text x=\"14.0\" y=\"136.0\">ADD x</text><text x=\"14.0\" y=\"159.0\">SUB x</text><text x=\"14.0\" y=\"182.0\">BRP label</text><text x=\"14.0\" y=\"205.0\">BRZ label</text><text x=\"14.0\" y=\"228.0\">BRA label</text><text x=\"14.0\" y=\"251.0\">HLT</text><text x=\"14.0\" y=\"274.0\">DAT n</text><line x1=\"87.5\" y1=\"6.0\" x2=\"87.5\" y2=\"282.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"95.5\" y=\"21.0\" font-weight=\"bold\">Description</text><text x=\"95.5\" y=\"44.0\">Input a value into the accumulator</text><text x=\"95.5\" y=\"67.0\">Output the value in the accumulator</text><text x=\"95.5\" y=\"90.0\">Store the accumulator in memory location x</text><text x=\"95.5\" y=\"113.0\">Load the value in memory location x into the accumulator</text><text x=\"95.5\" y=\"136.0\">Add the value in memory location x to the accumulator</text><text x=\"95.5\" y=\"159.0\">Subtract the value in memory location x from the accumulator</text><text x=\"95.5\" y=\"182.0\">Branch to label if the accumulator is zero or positive</text><text x=\"95.5\" y=\"205.0\">Branch to label if the accumulator is zero</text><text x=\"95.5\" y=\"228.0\">Branch always to label</text><text x=\"95.5\" y=\"251.0\">Stop the program</text><text x=\"95.5\" y=\"274.0\">Reserve a memory location holding the value n</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "File organisation",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "A hardware shop keeps its stock records in a sequential master file in order of PartNo. The changes made during the day are held in a transaction file, which is used to update the master file every night. Figure 4 shows both files.\nThe transaction codes are A (add a new record), D (delete the record) and S (sale of the quantity shown).",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show the contents of the new master file after the update, listing its records in the order in which they are stored.",
+     "scheme": [
+      [
+       "1",
+       "1015 has 7 in stock and 1028 has 190 in stock"
+      ],
+      [
+       "1",
+       "1018 Screw, 25 mm, 300 is added between 1015 and 1028"
+      ],
+      [
+       "1",
+       "1021 is not in the new file"
+      ],
+      [
+       "1",
+       "1012 (40) and 1033 (18) are copied unchanged, and the whole file is in order of PartNo"
+      ],
+      [
+       "",
+       "New master file: 1012 Bracket 40; 1015 Hinge 7; 1018 Screw, 25 mm 300; 1028 Bolt, 40 mm 190; 1033 Handle 18."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "One record in the transaction file cannot be used. Identify the record and describe what the update program should do with it.",
+     "scheme": [
+      [
+       "1",
+       "1030, because there is no record with that PartNo in the master file"
+      ],
+      [
+       "1",
+       "write it to an error file or report so that a person can look into it, and carry on with the next transaction"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Explain why the transaction file must be sorted into the same order as the master file before the update.",
+     "scheme": [
+      [
+       "1",
+       "each file is read only once from start to end, comparing the next key in each"
+      ],
+      [
+       "1",
+       "if the transactions were in another order, a master record that has already been passed would be needed again, so the file would have to be read again from the start"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2020 C2 Q9 (shape)",
+   "explanation": "Read one record from each file, compare the keys and deal with the lower key first.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Master file; Transaction file",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 294 358\" style=\"width:294px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">Master file</text><rect x=\"6.0\" y=\"28.0\" width=\"222.7\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"222.7\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"228.7\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"228.7\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"228.7\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"228.7\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"143.0\" x2=\"228.7\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">PartNo</text><text x=\"14.0\" y=\"66.0\">1012</text><text x=\"14.0\" y=\"89.0\">1015</text><text x=\"14.0\" y=\"112.0\">1021</text><text x=\"14.0\" y=\"135.0\">1028</text><text x=\"14.0\" y=\"158.0\">1033</text><line x1=\"65.7\" y1=\"28.0\" x2=\"65.7\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"43.0\" font-weight=\"bold\">Description</text><text x=\"73.7\" y=\"66.0\">Bracket</text><text x=\"73.7\" y=\"89.0\">Hinge</text><text x=\"73.7\" y=\"112.0\">Latch</text><text x=\"73.7\" y=\"135.0\">Bolt, 40 mm</text><text x=\"73.7\" y=\"158.0\">Handle</text><line x1=\"161.8\" y1=\"28.0\" x2=\"161.8\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"169.8\" y=\"43.0\" font-weight=\"bold\">InStock</text><text x=\"169.8\" y=\"66.0\">40</text><text x=\"169.8\" y=\"89.0\">12</text><text x=\"169.8\" y=\"112.0\">0</text><text x=\"169.8\" y=\"135.0\">250</text><text x=\"169.8\" y=\"158.0\">18</text><text x=\"6\" y=\"196.0\" font-weight=\"bold\">Transaction file</text><rect x=\"6.0\" y=\"204.0\" width=\"282.4\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"204.0\" width=\"282.4\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"227.0\" x2=\"288.4\" y2=\"227.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"250.0\" x2=\"288.4\" y2=\"250.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"273.0\" x2=\"288.4\" y2=\"273.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"296.0\" x2=\"288.4\" y2=\"296.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"319.0\" x2=\"288.4\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"219.0\" font-weight=\"bold\">PartNo</text><text x=\"14.0\" y=\"242.0\">1015</text><text x=\"14.0\" y=\"265.0\">1018</text><text x=\"14.0\" y=\"288.0\">1021</text><text x=\"14.0\" y=\"311.0\">1028</text><text x=\"14.0\" y=\"334.0\">1030</text><line x1=\"65.7\" y1=\"204.0\" x2=\"65.7\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"219.0\" font-weight=\"bold\">Code</text><text x=\"73.7\" y=\"242.0\">S</text><text x=\"73.7\" y=\"265.0\">A</text><text x=\"73.7\" y=\"288.0\">D</text><text x=\"73.7\" y=\"311.0\">S</text><text x=\"73.7\" y=\"334.0\">S</text><line x1=\"110.8\" y1=\"204.0\" x2=\"110.8\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"118.8\" y=\"219.0\" font-weight=\"bold\">Description</text><text x=\"118.8\" y=\"242.0\"></text><text x=\"118.8\" y=\"265.0\">Screw, 25 mm</text><text x=\"118.8\" y=\"288.0\"></text><text x=\"118.8\" y=\"311.0\"></text><text x=\"118.8\" y=\"334.0\"></text><line x1=\"214.2\" y1=\"204.0\" x2=\"214.2\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"222.2\" y=\"219.0\" font-weight=\"bold\">Quantity</text><text x=\"222.2\" y=\"242.0\">5</text><text x=\"222.2\" y=\"265.0\">300</text><text x=\"222.2\" y=\"288.0\"></text><text x=\"222.2\" y=\"311.0\">60</text><text x=\"222.2\" y=\"334.0\">10</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Modes of operation",
+   "difficulty": 1660,
+   "style": "exam",
+   "q": "A swimming pool uses a computer to control the amount of chlorine in the water. A different computer runs the members’ accounts: each member has a card that holds a balance, and the balance is charged when the card is used at the pool, in the gym or in the café.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Compare the use of a real time control system for the chlorine with the use of a real time transaction system for the members’ cards.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following comparisons, up to a maximum of 4 marks. At least one mark must be for each system."
+      ],
+      [
+       "1",
+       "the control system takes its input from sensors all the time, and the card system waits for a card to be used"
+      ],
+      [
+       "1",
+       "the control system must respond within a fixed, very short time because a delay is dangerous; the card system must respond quickly enough for a member who is waiting"
+      ],
+      [
+       "1",
+       "the control system uses feedback: its output (the pump) changes its next input"
+      ],
+      [
+       "1",
+       "the card system completes each payment before it starts the next one on the same account"
+      ],
+      [
+       "ALT 1",
+       "the card system updates the stored balance at once, so the same money cannot be spent twice"
+      ],
+      [
+       "ALT 1",
+       "the control system stores little data, while the card system depends on an up to date database"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The accounts computer saves a large file from main memory to a hard disk drive. Describe how a buffer and an interrupt are used so that the processor is not kept waiting.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 4 marks."
+      ],
+      [
+       "1",
+       "the disk is much slower than the processor"
+      ],
+      [
+       "1",
+       "the processor copies a block of the file to a buffer (a temporary store) and tells the disk to begin"
+      ],
+      [
+       "1",
+       "the processor then carries on with another process while the disk empties the buffer"
+      ],
+      [
+       "1",
+       "when the buffer is empty the disk controller sends an interrupt"
+      ],
+      [
+       "ALT 1",
+       "the current process is suspended and its registers are saved, and the service routine fills the buffer again"
+      ],
+      [
+       "ALT 1",
+       "this is repeated until the whole file has been written; with two buffers one can be filled while the other is emptied"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2019 C2 Q3 (shape)",
+   "explanation": "The key difference is what the system responds to: a sensor in the physical world, or a request that changes stored data."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "ER diagrams and normalisation",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "A blood service wants a database to store its donations. Donation sessions are held at many venues, such as town halls and churches. A venue may hold many sessions over a year, but each session is held at one venue. A donor may give blood many times. Each donation is given by one donor at one session, and is tested by one laboratory. A laboratory tests many donations.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Draw an entity relationship diagram to illustrate the scenario described above.",
+     "scheme": [
+      [
+       "1",
+       "VENUE to SESSION one-to-many"
+      ],
+      [
+       "1",
+       "DONOR to DONATION and SESSION to DONATION, both one-to-many"
+      ],
+      [
+       "1",
+       "LABORATORY to DONATION one-to-many"
+      ],
+      [
+       "",
+       "The link must show clearly which end is many. No separate link from DONOR to SESSION is needed."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Design a database structure in third normal form for the blood service, clearly indicating the primary key [P] and the foreign keys [F] in each table.",
+     "scheme": [
+      [
+       "1",
+       "five tables, one for each entity, with a suitable primary key in every table"
+      ],
+      [
+       "1",
+       "VenueID [F] in SESSION"
+      ],
+      [
+       "1",
+       "DonorID [F] in DONATION"
+      ],
+      [
+       "1",
+       "SessionID [F] in DONATION"
+      ],
+      [
+       "1",
+       "LabID [F] in DONATION"
+      ],
+      [
+       "",
+       "Model design: VENUE (VenueID [P], VenueName, Postcode); SESSION (SessionID [P], SessionDate, StartTime, VenueID [F]); DONOR (DonorID [P], Surname, Forename, BloodGroup); LABORATORY (LabID [P], LabName); DONATION (DonationID [P], Volume, TestResult, DonorID [F], SessionID [F], LabID [F]). Ignore additional fields."
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2021 C2 Q2 (shape)",
+   "explanation": "Each “one ... many” sentence is one link, and the key from the “one” side goes into the “many” side."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Hash tables",
+   "subtopic": "Hashing calculations",
+   "difficulty": 1840,
+   "style": "exam",
+   "q": "Records are stored in a direct access file with 11 locations, numbered 0 to 10. The location of a record is calculated with the hashing algorithm\n\nlocation = key MOD 11\n\nIf the location is already in use, the record is stored in the next free location.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "The file is empty. Records with the keys 374, 215, 139, 446 and 600 are added in that order. Calculate the location in which each record is stored.",
+     "scheme": [
+      [
+       "1",
+       "374 in location 0, 215 in location 6 and 139 in location 7"
+      ],
+      [
+       "1",
+       "446 MOD 11 = 6, which is in use"
+      ],
+      [
+       "1",
+       "446 is stored in location 8, since 7 is also in use"
+      ],
+      [
+       "1",
+       "600 MOD 11 = 6 and is stored in location 9"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The record with key 139 is now deleted, and its location is marked as empty. Explain why the record with key 446 can no longer be found, and describe how this problem can be avoided.",
+     "scheme": [
+      [
+       "1",
+       "the search begins at location 6 (446 MOD 11), which holds a different key, so it moves to location 7"
+      ],
+      [
+       "1",
+       "location 7 is now empty, so the search stops and reports that the record is not in the file"
+      ],
+      [
+       "1",
+       "mark the location as deleted rather than empty, so that searches carry on past it (or store the records again after a deletion, or keep collisions in a separate overflow area)"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "2020 C2 Q8 (shape)",
+   "explanation": "Do the MOD first, then look for the next free location. To see why an empty location matters, trace a search."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Cyber security",
+   "subtopic": "Cryptography",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "In a simple cipher, a message is written in rows under a key word, one letter in each column. The cipher text is made by reading down the columns, taking the columns in alphabetical order of the letters in the key word.\n\nFigure 5 shows the message GOLDCOIN written under the key word LAMP. The columns are read in the order A, L, M, P, which gives the cipher text OOGCLIDN.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Use the same method and the key word LAMP to encrypt the message SENDTENTSNOW.",
+     "scheme": [
+      [
+       "1",
+       "correct grid: SEND / TENT / SNOW"
+      ],
+      [
+       "1",
+       "cipher text EENSTSNNODTW"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The cipher text ETIMAEETNTHN was made with the key word LAMP. Decrypt it. You must show all of your working.",
+     "scheme": [
+      [
+       "1",
+       "12 letters and 4 columns, so 3 letters are placed in each column, starting with column A"
+      ],
+      [
+       "1",
+       "original message MEETATTHEINN"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "State the type of encryption used here and give two reasons why this cipher should not be used to protect bank details.",
+     "scheme": [
+      [
+       "1",
+       "symmetric encryption, since the same key is used to encrypt and to decrypt"
+      ],
+      [
+       "1",
+       "the letters are only rearranged, or there are few possible keys, so a computer can break it very quickly"
+      ],
+      [
+       "1",
+       "sender and receiver must share the key, which may be intercepted (or: patterns such as letter frequency are unchanged)"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "2023 C2 Q10 (shape)",
+   "explanation": "Draw the grid first. To decrypt, divide the number of letters by the length of the key word to find the number of rows.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 91\" style=\"width:200px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"93.1\" height=\"69.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"93.1\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"99.1\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"99.1\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">L</text><text x=\"14.0\" y=\"44.0\">G</text><text x=\"14.0\" y=\"67.0\">C</text><line x1=\"29.3\" y1=\"6.0\" x2=\"29.3\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"37.3\" y=\"21.0\" font-weight=\"bold\">A</text><text x=\"37.3\" y=\"44.0\">O</text><text x=\"37.3\" y=\"67.0\">O</text><line x1=\"52.6\" y1=\"6.0\" x2=\"52.6\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"60.6\" y=\"21.0\" font-weight=\"bold\">M</text><text x=\"60.6\" y=\"44.0\">L</text><text x=\"60.6\" y=\"67.0\">I</text><line x1=\"75.8\" y1=\"6.0\" x2=\"75.8\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"83.8\" y=\"21.0\" font-weight=\"bold\">P</text><text x=\"83.8\" y=\"44.0\">D</text><text x=\"83.8\" y=\"67.0\">N</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Applications",
+   "difficulty": 1640,
+   "style": "exam",
+   "q": "An insulin pump is worn by a person with diabetes. Software in the pump reads a sensor and decides how much insulin to give.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Explain why the software in the pump is described as safety-critical.",
+     "scheme": [
+      [
+       "1",
+       "a failure of the software could cause death or serious injury"
+      ],
+      [
+       "1",
+       "applied to the pump: too much or too little insulin could be given, which is dangerous to the wearer"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Describe four measures that should be taken, when the system is designed or when it is in use, to reduce the risk of harm.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 4 marks."
+      ],
+      [
+       "1",
+       "thorough testing with normal, extreme and invalid sensor data, by people who did not write the code"
+      ],
+      [
+       "1",
+       "limits in the software, so that a dose above a safe maximum is refused"
+      ],
+      [
+       "1",
+       "a second sensor or processor, so that one failure can be detected or covered"
+      ],
+      [
+       "1",
+       "an alarm to the wearer when the battery is low or a reading makes no sense"
+      ],
+      [
+       "ALT 1",
+       "the pump falls back to a safe state, such as stopping, if an error is found"
+      ],
+      [
+       "ALT 1",
+       "formal review of the code and meeting a recognised safety standard"
+      ],
+      [
+       "ALT 1",
+       "protection of the wireless link by encryption and authentication, so that nobody else can change the dose"
+      ],
+      [
+       "ALT 1",
+       "a log of all readings and doses so that faults can be investigated"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "SAM C2 (safety-critical)",
+   "explanation": "Say what could go wrong, then say how each measure reduces the risk."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Parallel processing",
+   "difficulty": 1850,
+   "style": "exam",
+   "q": "A program that analyses satellite pictures takes 40 minutes on a computer with one processor. On a computer with six processors of the same type it takes 15 minutes.\n\nThe time T for a task on N processors is given by\n\nT = S × ((1 − P) + P ÷ N)\n\nwhere S is the time taken on one processor and P is the fraction of the task that can be carried out in parallel.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the value of P for this program. You must show all of your working.",
+     "scheme": [
+      [
+       "1",
+       "15 = 40 × ((1 − P) + P ÷ 6)"
+      ],
+      [
+       "1",
+       "0.375 = 1 − 5P ÷ 6"
+      ],
+      [
+       "1",
+       "P = 0.75 (75%)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "A manager suggests buying a computer with 1000 processors so that the program will take less than one minute. State, with a reason, whether this will work.",
+     "scheme": [
+      [
+       "1",
+       "it will not work: the 25% that must run in sequence takes 10 minutes however many processors are used"
+      ]
+     ]
+    }
+   ],
+   "marks": 4,
+   "source": "2021 C2 Q7 (harder)",
+   "explanation": "Put the numbers in, divide by 40, and collect the terms in P."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-q13",
+   "n": 13,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Internet and applications",
+   "difficulty": 1960,
+   "style": "exam",
+   "q": "A travel agency has 60 staff in four offices. Each office has its own file server and every computer has its own copy of the software. The agency is thinking of moving all of its files and software to a cloud service.\n\nDiscuss the benefits and the drawbacks for the agency of moving to the cloud. Your answer should refer to hardware, to communications and to the security of the agency’s data.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across your computer science course when answering this question.",
+   "scheme": [
+    [
+     "",
+     "Banded question. Decide the band first, then the mark within it."
+    ],
+    [
+     "",
+     "7 to 9 marks: a sustained line of reasoning that is coherent, relevant and logically structured, clear knowledge of the indicative content, a balanced answer justified with examples, and technical terms used confidently and accurately. The best answers cover all three areas, apply them to the agency and reach a supported conclusion."
+    ],
+    [
+     "",
+     "4 to 6 marks: an adequate line of reasoning with some structure, sound knowledge of the indicative content, some examples and mostly correct technical terms. Answers that cover only benefits or only drawbacks cannot score more than 6."
+    ],
+    [
+     "",
+     "1 to 3 marks: a few relevant points, limited structure and few technical terms."
+    ],
+    [
+     "",
+     "Indicative content: tick one row for each valid point that is explained, up to 9."
+    ],
+    [
+     "1",
+     "less hardware to buy, house and maintain, as the file servers in four offices are not needed"
+    ],
+    [
+     "1",
+     "cheaper client computers are enough, since processing and storage are done by the provider"
+    ],
+    [
+     "1",
+     "storage and processing can be increased or reduced as the business changes, for example in the holiday season"
+    ],
+    [
+     "1",
+     "staff in all four offices, or at home, work on the same up to date files, so there are no different copies"
+    ],
+    [
+     "1",
+     "software is updated in one place by the provider"
+    ],
+    [
+     "1",
+     "the agency depends on its internet connection: if it fails, no office can work"
+    ],
+    [
+     "1",
+     "enough bandwidth is needed in both directions, and large files may be slow to open; latency affects interactive software"
+    ],
+    [
+     "1",
+     "the provider usually makes backups in several places, so data survives a fire or theft in an office"
+    ],
+    [
+     "1",
+     "data travels over the internet and is held by another company, so encryption in transit and at rest is needed"
+    ],
+    [
+     "ALT 1",
+     "access can be from anywhere, so strong passwords, two factor authentication and access levels matter more"
+    ],
+    [
+     "ALT 1",
+     "the agency stays responsible under data protection law for customers’ passport and payment details, including which country they are stored in"
+    ],
+    [
+     "ALT 1",
+     "a monthly fee in place of a large first cost, but it may cost more over many years"
+    ],
+    [
+     "ALT 1",
+     "it may be hard to move to another provider, or the provider may close or raise its prices"
+    ],
+    [
+     "ALT 1",
+     "a balanced conclusion, for example moving the files first and keeping a second internet connection"
+    ]
+   ],
+   "marks": 9,
+   "source": "2021 C2 Q12 (9 mark banded)",
+   "explanation": "Plan three short sections (hardware, communications, security), give a gain and a risk in each, and finish with a decision."
+  }
+ ]
+}

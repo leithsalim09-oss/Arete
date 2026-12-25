@@ -116,9 +116,9 @@
   const submit = A.acts.pSubmit;
   A.acts.pSubmit = (el) => {
     const p = A.paperInProgress(), had = (A.state.papers || []).length; if (!p) { submit(el); return; }
-    const l = p.ids.map((id) => A.state.questions.find((q) => q.id === id)).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
+    const l = p.ids.map(A.paperQById).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
     const z = (A.state.papers || [])[had]; if (!z || !l.length) return;
-    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^mock/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
+    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^(mock|unseen)/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
   };
 
   /* ---------- Qualifying: each lap is kept as it goes to the stewards, and the lot goes over when the weekend ends ---------- */

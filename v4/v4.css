@@ -1713,3 +1713,11 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .rvn p a:hover, .rvr h3 a:hover { text-decoration:underline;text-underline-offset:4px }
 @media(max-width:1100px) { .rvg { grid-template-columns:1fr } }
 @media(max-width:760px) { #v-revise { padding-top:130px } }
+/* unseen papers (v4/unseen.js) */
+.unset { font: 440 27px/1.1 var(--head); letter-spacing: -.04em; padding: 34px 0 14px; }
+.head + .unset { padding-top: 0; }
+.leaf .paper.eq-paper { padding-right: 40px; }
+.leaf .paper.eq-paper:after { display: none; }
+.paper .eq-question.ppr-q { font: 16px/1.42 Arial, 'Liberation Sans', Helvetica, sans-serif; }
+.msc .point.lvl input { appearance: textfield; -moz-appearance: textfield; display: block; width: 58px; height: 44px; border-radius: 10px; background: #ffffff12; color: var(--hi); }
+.msc label.point.lvl { display: flex; align-items: flex-start; gap: 12px; cursor: default; }

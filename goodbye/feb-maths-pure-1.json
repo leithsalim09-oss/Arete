@@ -1,0 +1,953 @@
+{
+ "format": 1,
+ "id": "feb-maths-pure-1",
+ "title": "Maths February mock: Pure paper A",
+ "subject": "maths",
+ "for": "February mock 2027",
+ "board": "Edexcel-style 9MA0, Pure Paper 1",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer ALL questions.",
+  "You should show sufficient working to make your methods clear. Answers without working may not gain full credit.",
+  "Inexact answers should be given to three significant figures unless otherwise stated."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 15,
+ "questions": [
+  {
+   "id": "goodbye-feb-maths-pure-1-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.5 Polynomials",
+   "subtopic": "Factor theorem",
+   "difficulty": 1580,
+   "style": "exam",
+   "q": "f(x) = 2x^3 - 7x^2 + (k - 3)x - 2k\nwhere k is a constant.\nGiven that (x - 4) is a factor of f(x), use the factor theorem to find the value of k.",
+   "scheme": [
+    [
+     "M1",
+     "sets f(4) = 0: 2(4)^3 - 7(4)^2 + (k - 3)(4) - 2k = 0"
+    ],
+    [
+     "M1",
+     "a linear equation in k: 128 - 112 + 4k - 12 - 2k = 0, so 4 + 2k = 0 (dependent on f(4) being attempted)"
+    ],
+    [
+     "A1",
+     "k = -2 cao"
+    ],
+    [
+     "",
+     "f(-4) = 0 scores M0. Long division needs a remainder in k set equal to 0 for the first M1."
+    ]
+   ],
+   "marks": 3,
+   "source": "shape of 2024 P1 Q1",
+   "explanation": "k is in two terms, so f(4) = 0 gives a linear equation in k. Division is longer and loses marks through slips."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.8 Transformations",
+   "subtopic": "Images of a point",
+   "difficulty": 1590,
+   "style": "exam",
+   "q": "The point P(-8, -10) lies on the curve with equation y = f(x), x ∈ ℝ, where f is a one-one function.\nState the coordinates of the point to which P is transformed when the curve with equation y = f(x) is transformed to the curve with equation",
+   "parts": [
+    {
+     "label": "a",
+     "q": "y = f(4x)",
+     "scheme": [
+      [
+       "B1",
+       "(-2, -10)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "y = f^(-1)(x)",
+     "scheme": [
+      [
+       "B1",
+       "(-10, -8)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "y = (1/2)|f(x - 3)|",
+     "scheme": [
+      [
+       "B1",
+       "x coordinate -5"
+      ],
+      [
+       "B1",
+       "y coordinate 5, so (-5, 5)"
+      ],
+      [
+       "",
+       "(-11, 5) scores B0 B1. (-5, -5) scores B1 B0."
+      ]
+     ]
+    }
+   ],
+   "marks": 4,
+   "source": "shape of 2025 P1 Q1",
+   "explanation": "A stretch in x divides by 4, the inverse swaps the coordinates, and in (c) the shift changes only x while the modulus and the stretch change only y."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.3 Limit of a sum",
+   "subtopic": "Limit of a sum",
+   "difficulty": 1600,
+   "style": "exam",
+   "q": "In this question δx is a small increase in x.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Express\nlim_(δx→0) sum_(x=1)^8 (6/x^(1/3)) δx\nas an integral.",
+     "scheme": [
+      [
+       "B1",
+       "int_1^8 6/x^(1/3) dx, with the limits and dx"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence show that\nlim_(δx→0) sum_(x=1)^8 (6/x^(1/3)) δx = k\nwhere k is an integer to be found.\n(Solutions relying on calculator technology are not acceptable.)",
+     "scheme": [
+      [
+       "M1",
+       "integrates x^(-1/3) to a multiple of x^(2/3): [9x^(2/3)] from 1 to 8"
+      ],
+      [
+       "A1",
+       "9(4) - 9(1) = 27, so k = 27 cso"
+      ],
+      [
+       "",
+       "27 with no integration seen scores 0"
+      ]
+     ]
+    }
+   ],
+   "marks": 3,
+   "source": "shape of 2025 P1 Q5",
+   "explanation": "Read the limit as a definite integral, raise the power by one, then use the exact cube roots 8 and 1."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.4.3 Arithmetic series",
+   "subtopic": "Sum of terms",
+   "difficulty": 1610,
+   "style": "exam",
+   "q": "The first three terms of an arithmetic sequence are\n3p   2p + 9   5p - 2\nwhere p is a constant.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that p = 5",
+     "scheme": [
+      [
+       "M1",
+       "equal differences: (2p + 9) - 3p = (5p - 2) - (2p + 9)"
+      ],
+      [
+       "A1*",
+       "9 - p = 3p - 11, so 4p = 20 and p = 5 cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find the smallest value of n for which the sum of the first n terms of this sequence is greater than 2000",
+     "scheme": [
+      [
+       "M1",
+       "a = 15 and d = 4 used in S_n = (n/2)(2a + (n - 1)d) = (n/2)(30 + 4(n - 1)) = 2n^2 + 13n"
+      ],
+      [
+       "dM1",
+       "solves 2n^2 + 13n = 2000 (or > 2000): n = (-13 + sqrt(16169))/4 = 28.5 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "n = 29 only"
+      ],
+      [
+       "",
+       "Trial: S_28 = 1932 and S_29 = 2059 both seen with n = 29 scores full marks. n = 28.5 or n = 28 loses the A1."
+      ]
+     ]
+    }
+   ],
+   "marks": 5,
+   "source": "shape of 2025 P1 Q3",
+   "explanation": "Equal differences give p. Then the sum is a quadratic in n, and n must be the next whole number up."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.3.1 Circles",
+   "subtopic": "Tangents to a circle",
+   "difficulty": 1680,
+   "style": "exam",
+   "q": "The circle C has equation\nx^2 + y^2 - 10x + 4y = 7",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find\n(i) the coordinates of the centre of C,\n(ii) the radius of C.",
+     "scheme": [
+      [
+       "M1",
+       "completes the square: (x - 5)^2 + (y + 2)^2 = 7 + 25 + 4"
+      ],
+      [
+       "A1",
+       "(i) centre (5, -2)"
+      ],
+      [
+       "A1",
+       "(ii) radius 6"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The point P has coordinates (-3, 4).\nA line through P touches C at the point T.\nFind the length of PT.",
+     "scheme": [
+      [
+       "M1",
+       "distance from P to the centre: sqrt((5 + 3)^2 + (-2 - 4)^2) = 10"
+      ],
+      [
+       "dM1",
+       "angle at T is 90°, so PT^2 = 10^2 - 6^2 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "PT = 8 cao"
+      ],
+      [
+       "",
+       "sqrt(10^2 + 6^2) scores M1 dM0 A0"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "shape of 2025 P1 Q2",
+   "explanation": "Complete the square, then use the right angle between a radius and a tangent. A sketch shows the triangle straight away."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "subtopic": "Range, inverse and composite",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "The functions f and g are defined by\nf(x) = e^(2x) - 5   x ∈ ℝ\ng(x) = ln(3x + 1)   x > -1/3",
+   "parts": [
+    {
+     "label": "a",
+     "q": "State the range of f.",
+     "scheme": [
+      [
+       "B1",
+       "f(x) > -5 (accept y > -5 or f > -5, not x > -5)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find f^(-1), stating its domain.",
+     "scheme": [
+      [
+       "M1",
+       "makes x the subject: e^(2x) = y + 5, so 2x = ln(y + 5)"
+      ],
+      [
+       "A1",
+       "f^(-1)(x) = (1/2)ln(x + 5) oe"
+      ],
+      [
+       "B1ft",
+       "domain x > -5, following through their range in (a)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Solve the equation\nfg(x) = 44",
+     "scheme": [
+      [
+       "M1",
+       "fg(x) = e^(2g(x)) - 5 = (3x + 1)^2 - 5"
+      ],
+      [
+       "dM1",
+       "(3x + 1)^2 = 49, so 3x + 1 = 7 (or ±7) (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "x = 2 only, with x = -8/3 rejected if found because x > -1/3"
+      ],
+      [
+       "",
+       "gf(x) used instead of fg(x) scores 0"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2023 P1 Q7",
+   "explanation": "The domain of the inverse is the range from (a). In (c) one root is outside the domain of g."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.9.1 Iteration",
+   "subtopic": "Turning points by iteration",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "The curve C has equation\ny = (3x + 5) ln x - x^2   x > 0\nThe curve has a single stationary point, at the point where x = α.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find dy/dx",
+     "scheme": [
+      [
+       "M1",
+       "product rule on (3x + 5) ln x: 3 ln x + (3x + 5)(1/x)"
+      ],
+      [
+       "A1",
+       "3 ln x + (3x + 5)/x correct, unsimplified"
+      ],
+      [
+       "A1",
+       "dy/dx = 3 ln x + 3 + 5/x - 2x oe"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence show that α is a solution of the equation\nx = (3/2)(ln x + 1) + 5/(2x)",
+     "scheme": [
+      [
+       "B1*",
+       "sets dy/dx = 0: 2x = 3 ln x + 3 + 5/x, then divides by 2 to reach the given equation cso"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Using the iteration formula\nx_(n+1) = (3/2)(ln x_n + 1) + 5/(2x_n) with x_1 = 4\n(i) find the value of x_3 to 4 decimal places,\n(ii) find, by repeated iteration, the value of α to 4 decimal places.",
+     "scheme": [
+      [
+       "M1",
+       "substitutes x_1 = 4: x_2 = (3/2)(ln 4 + 1) + 5/8 (= awrt 4.204)"
+      ],
+      [
+       "A1",
+       "(i) x_3 = awrt 4.2488"
+      ],
+      [
+       "A1",
+       "(ii) α = 4.2610 cao"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2025 P1 Q9",
+   "explanation": "The product rule gives the derivative; dividing by 2 gives the iteration. Keep full accuracy in the calculator, and only round at the end."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.6.5 Log graphs",
+   "subtopic": "Exponential models from a line",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "The number of dragonflies, N, counted at a wetland reserve on the same day each year is modelled by the equation\nN = ab^t\nwhere a and b are constants and t is the number of years after 1st July 2012.\nFigure 1 shows the linear relationship between log_10 N and t.\nThe line l meets the vertical axis at 1.85 and has gradient 0.064",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find a complete equation for the model, giving the value of a and the value of b to 3 significant figures.",
+     "scheme": [
+      [
+       "M1",
+       "a = 10^1.85 or b = 10^0.064"
+      ],
+      [
+       "A1",
+       "a = awrt 70.8 or b = awrt 1.16"
+      ],
+      [
+       "A1",
+       "N = 70.8 x 1.16^t, the complete equation"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "With reference to the model, interpret the value of the constant b.",
+     "scheme": [
+      [
+       "B1",
+       "the number of dragonflies counted is multiplied by 1.16 each year (or increases by 16% a year); must refer to the count and to each year"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Using the model, find the year in which the number of dragonflies counted is first greater than 400",
+     "scheme": [
+      [
+       "M1",
+       "log_10 400 = 1.85 + 0.064t, or 70.8 x 1.16^t = 400 solved with logs, giving t = awrt 11.7 or 11.8"
+      ],
+      [
+       "A1",
+       "2024 (the first count after t = 11.75 is at t = 12)"
+      ],
+      [
+       "",
+       "2023 scores M1 A0"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Give one reason why the model may not be reliable in the long term.",
+     "scheme": [
+      [
+       "B1",
+       "in context: the model predicts numbers that grow without limit, but food or space at the reserve is limited (or weather or predators may change)"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2023 P1 Q11 and 2024 P2 Q13",
+   "explanation": "Taking logs gives log N = log a + t log b, so a and b come from the intercept and the gradient. The year needs care: 11.75 years after July 2012 is between the counts in 2023 and 2024.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A straight line l with positive gradient meeting the vertical axis at 1.85",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<line x1=\"28.0\" y1=\"193.3\" x2=\"350.0\" y2=\"193.3\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"59.4\" y1=\"230.0\" x2=\"59.4\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"209.3\" text-anchor=\"middle\" font-style=\"italic\">t</text>\n<text x=\"67.4\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\"><tspan font-style=\"normal\">log</tspan><tspan font-style=\"normal\" font-size=\"10\" dy=\"4\">10</tspan><tspan dy=\"-4\"> N</tspan></text>\n<text x=\"47.4\" y=\"209.3\" text-anchor=\"middle\">O</text>\n<line x1=\"59.4\" y1=\"94.7\" x2=\"315.2\" y2=\"53.0\" stroke=\"#000\" stroke-width=\"1.4\"/>\n<text x=\"53.4\" y=\"99.7\" text-anchor=\"end\">1.85</text>\n<text x=\"258.6\" y=\"46.7\" text-anchor=\"middle\" font-style=\"italic\">l</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.5.6 Solving trig equations",
+   "subtopic": "Identities then hence",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that\ntan(theta + 45°) - tan(theta - 45°) ≡ 2 sec 2theta   theta ≠ (90n + 45)°, n ∈ ℤ",
+     "scheme": [
+      [
+       "M1",
+       "uses the formula for tan(A ± B) with tan 45° = 1 on one term: (tan theta + 1)/(1 - tan theta) or (tan theta - 1)/(1 + tan theta)"
+      ],
+      [
+       "dM1",
+       "both terms over a common denominator: ((1 + tan theta)^2 + (1 - tan theta)^2)/(1 - tan^2 theta) (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "2(1 + tan^2 theta)/(1 - tan^2 theta) oe"
+      ],
+      [
+       "A1*",
+       "multiplies by cos^2 theta: 2(cos^2 theta + sin^2 theta)/(cos^2 theta - sin^2 theta) = 2/(cos 2theta) = 2 sec 2theta cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence solve, for 0 < x < 180°, the equation\ntan(x + 45°) - tan(x - 45°) = 7 - tan^2 2x\ngiving your answers to one decimal place where appropriate.",
+     "scheme": [
+      [
+       "M1",
+       "uses part (a) and tan^2 2x = sec^2 2x - 1: 2 sec 2x = 7 - (sec^2 2x - 1)"
+      ],
+      [
+       "A1",
+       "sec^2 2x + 2 sec 2x - 8 = 0"
+      ],
+      [
+       "dM1",
+       "solves the quadratic: (sec 2x + 4)(sec 2x - 2) = 0, so cos 2x = 1/2 or cos 2x = -1/4 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "two of x = 30°, 150°, awrt 52.2°, awrt 127.8°"
+      ],
+      [
+       "A1",
+       "x = 30°, 52.2°, 127.8°, 150° and no others in the range"
+      ],
+      [
+       "",
+       "Stopping at values of 2x scores at most M1 A1 dM1. Extra answers in the range lose the last A1."
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "shape of 2025 P1 Q14 and 2024 P2 Q8",
+   "explanation": "The compound angle formula turns both terms into fractions in tan theta. In (b) tan^2 becomes sec^2 - 1, a quadratic in sec 2theta, and 2theta runs from 0° to 360°."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.10.4 Vector problem solving",
+   "subtopic": "Points and ratios",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "Relative to a fixed origin O\n- the point A has position vector 4i - 3j + 2k\n- the point B has position vector 10i + 6j - k\nThe point C lies on the line segment AB such that AC : CB = 2 : 1",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find the position vector of C.",
+     "scheme": [
+      [
+       "M1",
+       "OC = OA + (2/3)AB with AB = 6i + 9j - 3k"
+      ],
+      [
+       "A1",
+       "8i + 3j"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The point D has position vector qi + 4j + 5k where q is a constant.\nGiven that angle ACD = 90°, find the value of q.",
+     "scheme": [
+      [
+       "M1",
+       "finds AD = (q - 4)i + 7j + 3k and CD = (q - 8)i + j + 5k (at least one correct)"
+      ],
+      [
+       "M1",
+       "Pythagoras with AD as the hypotenuse: |AD|^2 = |AC|^2 + |CD|^2"
+      ],
+      [
+       "A1",
+       "(q - 4)^2 + 58 = 56 + (q - 8)^2 + 26"
+      ],
+      [
+       "A1",
+       "q = 9 cao"
+      ],
+      [
+       "",
+       "ALT: AC . CD = 0, so 4(q - 8) + 6(1) - 2(5) = 0, scores M1 M1 A1 A1 in the same way."
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "shape of 2024 P2 Q7 and 2025 P1 Q10",
+   "explanation": "Find C from two thirds of AB. The right angle is at C, so AD is the hypotenuse."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.4.4 Geometric series",
+   "subtopic": "Sum to infinity",
+   "difficulty": 1780,
+   "style": "exam",
+   "q": "The first three terms of a geometric sequence are\n5k - 4   8 - 4k   2k\nwhere k is a constant.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that k satisfies the equation\n3k^2 - 28k + 32 = 0",
+     "scheme": [
+      [
+       "M1",
+       "(8 - 4k)^2 = 2k(5k - 4) oe"
+      ],
+      [
+       "A1*",
+       "64 - 64k + 16k^2 = 10k^2 - 8k, so 6k^2 - 56k + 64 = 0 and 3k^2 - 28k + 32 = 0 cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Given that the sum to infinity of the series exists,\n(i) find the value of k, giving a reason for your answer,\n(ii) find the sum to infinity of the series.",
+     "scheme": [
+      [
+       "M1",
+       "solves the quadratic: (3k - 4)(k - 8) = 0, so k = 4/3 or k = 8"
+      ],
+      [
+       "M1",
+       "finds the common ratio for at least one value: k = 8 gives 36, -24, 16 with r = -2/3; k = 4/3 gives 8/3, 8/3, 8/3 with r = 1"
+      ],
+      [
+       "A1",
+       "(i) k = 8 because |r| = 2/3 < 1, while k = 4/3 gives r = 1, which does not converge"
+      ],
+      [
+       "M1",
+       "(ii) uses S = a/(1 - r) with their a and r, |r| < 1: 36/(1 + 2/3)"
+      ],
+      [
+       "A1",
+       "108/5 oe (21.6)"
+      ],
+      [
+       "",
+       "k = 8 with no reason loses the first A1."
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2023 P1 Q9",
+   "explanation": "The middle term squared equals the product of its neighbours. Both values of k must be tested: one gives a common ratio of 1."
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.4 Implicit and parametric",
+   "subtopic": "Implicit differentiation",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "Figure 2 shows a sketch of the curve C with equation\nx^2 - 2xy + 4y^2 = 48",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that\ndy/dx = (y - x)/(4y - x)",
+     "scheme": [
+      [
+       "M1",
+       "differentiates 4y^2 to 8y dy/dx"
+      ],
+      [
+       "M1",
+       "product rule on -2xy: -2y - 2x dy/dx"
+      ],
+      [
+       "A1",
+       "2x - 2y - 2x dy/dx + 8y dy/dx = 0"
+      ],
+      [
+       "A1*",
+       "collects dy/dx terms: dy/dx (8y - 2x) = 2y - 2x, so dy/dx = (y - x)/(4y - x) cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The tangents to C at the points P and Q, shown in Figure 2, are parallel to the y-axis.\nUse the answer to part (a) to find the exact length of PQ.\nWrite your answer in the form a sqrt(17) where a is an integer.",
+     "scheme": [
+      [
+       "M1",
+       "sets the denominator equal to 0: x = 4y"
+      ],
+      [
+       "dM1",
+       "substitutes into the equation of C: 16y^2 - 8y^2 + 4y^2 = 48 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "y = ±2 (or x = ±8)"
+      ],
+      [
+       "A1",
+       "(8, 2) and (-8, -2)"
+      ],
+      [
+       "A1",
+       "PQ = sqrt(16^2 + 4^2) = 4 sqrt(17)"
+      ],
+      [
+       "",
+       "Setting the numerator equal to 0 gives (4, 4) and (-4, -4) and scores 0 in part (b)."
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "shape of 2018 P1 Q9",
+   "explanation": "A tangent parallel to the y-axis means the denominator of dy/dx is 0, not the numerator. The curve then gives both points.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A closed oval curve C centred at the origin, sloping up to the right, with vertical tangents at P on the right and Q on the left",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<line x1=\"28.0\" y1=\"116.5\" x2=\"350.0\" y2=\"116.5\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"176.5\" y1=\"220.0\" x2=\"176.5\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"132.5\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"184.5\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"164.5\" y=\"132.5\" text-anchor=\"middle\">O</text>\n<path d=\"M274.4,116.5 L276.6,114.1 L278.6,111.7 L280.4,109.4 L282.1,107.0 L283.6,104.6 L284.9,102.3 L286.1,100.0 L287.1,97.7 L287.9,95.4 L288.6,93.2 L289.1,91.0 L289.4,88.8 L289.6,86.7 L289.5,84.6 L289.3,82.6 L289.0,80.6 L288.4,78.7 L287.7,76.9 L286.8,75.1 L285.7,73.4 L284.5,71.7 L283.1,70.1 L281.5,68.6 L279.8,67.1 L277.9,65.8 L275.9,64.5 L273.7,63.3 L271.3,62.1 L268.8,61.1 L266.2,60.1 L263.4,59.2 L260.5,58.5 L257.5,57.8 L254.3,57.2 L251.0,56.6 L247.7,56.2 L244.1,55.9 L240.5,55.7 L236.8,55.5 L233.0,55.5 L229.1,55.5 L225.2,55.7 L221.1,55.9 L217.0,56.2 L212.8,56.6 L208.6,57.2 L204.3,57.8 L200.0,58.5 L195.6,59.2 L191.2,60.1 L186.8,61.1 L182.4,62.1 L177.9,63.3 L173.5,64.5 L169.1,65.8 L164.6,67.1 L160.2,68.6 L155.9,70.1 L151.5,71.7 L147.2,73.4 L142.9,75.1 L138.7,76.9 L134.5,78.7 L130.5,80.6 L126.4,82.6 L122.5,84.6 L118.6,86.7 L114.9,88.8 L111.2,91.0 L107.6,93.2 L104.1,95.4 L100.8,97.7 L97.5,100.0 L94.4,102.3 L91.4,104.6 L88.6,107.0 L85.8,109.4 L83.2,111.7 L80.8,114.1 L78.5,116.5 L76.4,118.9 L74.4,121.3 L72.5,123.7 L70.9,126.1 L69.4,128.4 L68.0,130.8 L66.8,133.1 L65.8,135.4 L65.0,137.7 L64.3,139.9 L63.8,142.1 L63.5,144.2 L63.4,146.4 L63.4,148.4 L63.6,150.4 L64.0,152.4 L64.5,154.3 L65.2,156.2 L66.1,158.0 L67.2,159.7 L68.4,161.4 L69.8,163.0 L71.4,164.5 L73.1,165.9 L75.0,167.3 L77.1,168.6 L79.3,169.8 L81.6,170.9 L84.1,172.0 L86.7,172.9 L89.5,173.8 L92.4,174.6 L95.4,175.3 L98.6,175.9 L101.9,176.4 L105.3,176.8 L108.8,177.2 L112.4,177.4 L116.1,177.5 L119.9,177.6 L123.8,177.5 L127.8,177.4 L131.8,177.2 L135.9,176.8 L140.1,176.4 L144.3,175.9 L148.6,175.3 L152.9,174.6 L157.3,173.8 L161.7,172.9 L166.1,172.0 L170.5,170.9 L175.0,169.8 L179.4,168.6 L183.9,167.3 L188.3,165.9 L192.7,164.5 L197.1,163.0 L201.4,161.4 L205.7,159.7 L210.0,158.0 L214.2,156.2 L218.4,154.3 L222.5,152.4 L226.5,150.4 L230.4,148.4 L234.3,146.4 L238.1,144.2 L241.7,142.1 L245.3,139.9 L248.8,137.7 L252.2,135.4 L255.4,133.1 L258.5,130.8 L261.5,128.4 L264.4,126.1 L267.1,123.7 L269.7,121.3 L272.1,118.9 L274.4,116.5 Z\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<text x=\"117.1\" y=\"72.3\" text-anchor=\"middle\" font-style=\"italic\">C</text>\n<circle cx=\"289.6\" cy=\"86.0\" r=\"2.5\"/>\n<text x=\"299.6\" y=\"84.0\" text-anchor=\"middle\" font-style=\"italic\">P</text>\n<circle cx=\"63.3\" cy=\"147.1\" r=\"2.5\"/>\n<text x=\"53.3\" y=\"157.1\" text-anchor=\"middle\" font-style=\"italic\">Q</text>\n<line x1=\"289.6\" y1=\"171.5\" x2=\"289.6\" y2=\"46.3\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"5,4\"/>\n<line x1=\"63.3\" y1=\"186.7\" x2=\"63.3\" y2=\"61.6\" stroke=\"#000\" stroke-width=\"1.2\" stroke-dasharray=\"5,4\"/>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q13",
+   "n": 13,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "subtopic": "Optimisation",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "A chocolate maker designs a closed box in the shape of a prism, as shown in Figure 3.\nThe cross section of the prism is an equilateral triangle with sides of length x cm.\nThe length of the prism is y cm.\nThe volume of the box is 250 cm^3.\nThe box is made from thin card.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that the total surface area of the box, S cm^2, is given by\nS = (sqrt(3)/2)x^2 + (1000 sqrt(3))/x",
+     "scheme": [
+      [
+       "B1",
+       "area of the triangle (1/2)x^2 sin 60° = (sqrt(3)/4)x^2"
+      ],
+      [
+       "M1",
+       "volume: (sqrt(3)/4)x^2 y = 250, so y = 1000/(sqrt(3) x^2)"
+      ],
+      [
+       "dM1",
+       "S = 2(sqrt(3)/4)x^2 + 3xy with their y substituted (dependent on the previous M1)"
+      ],
+      [
+       "A1*",
+       "3x(1000/(sqrt(3) x^2)) = (1000 sqrt(3))/x, so S = (sqrt(3)/2)x^2 + (1000 sqrt(3))/x cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Use calculus to find the value of x for which S has a stationary value.",
+     "scheme": [
+      [
+       "M1",
+       "differentiates, reducing at least one power by 1"
+      ],
+      [
+       "A1",
+       "dS/dx = sqrt(3) x - (1000 sqrt(3))/x^2"
+      ],
+      [
+       "A1",
+       "sets dS/dx = 0: x^3 = 1000, so x = 10"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Prove, by further differentiation, that this value of x gives the minimum surface area of the box.",
+     "scheme": [
+      [
+       "M1",
+       "d^2S/dx^2 = sqrt(3) + (2000 sqrt(3))/x^3 and substitutes x = 10 (or considers its sign)"
+      ],
+      [
+       "A1",
+       "d^2S/dx^2 = 3 sqrt(3) > 0, hence S is a minimum when x = 10 (needs the correct second derivative, a reason and a conclusion)"
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "shape of 2025 P1 Q15 and 2019 P2 Q13",
+   "explanation": "The volume gives y in terms of x, which removes y from the surface area. Exact surds cancel, so the stationary value is a whole number.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A triangular prism lying on one face, with triangle side x cm and length y cm",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" style=\"width:504px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<line x1=\"50\" y1=\"165\" x2=\"130\" y2=\"165\" stroke=\"#000\" stroke-width=\"1.5\"/>\n<line x1=\"130\" y1=\"165\" x2=\"90\" y2=\"96\" stroke=\"#000\" stroke-width=\"1.5\"/>\n<line x1=\"90\" y1=\"96\" x2=\"50\" y2=\"165\" stroke=\"#000\" stroke-width=\"1.5\"/>\n<line x1=\"130\" y1=\"165\" x2=\"305\" y2=\"127\" stroke=\"#000\" stroke-width=\"1.5\"/>\n<line x1=\"90\" y1=\"96\" x2=\"265\" y2=\"58\" stroke=\"#000\" stroke-width=\"1.5\"/>\n<line x1=\"305\" y1=\"127\" x2=\"265\" y2=\"58\" stroke=\"#000\" stroke-width=\"1.5\"/>\n<line x1=\"50\" y1=\"165\" x2=\"225\" y2=\"127\" stroke=\"#000\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n<line x1=\"225\" y1=\"127\" x2=\"305\" y2=\"127\" stroke=\"#000\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n<line x1=\"225\" y1=\"127\" x2=\"265\" y2=\"58\" stroke=\"#000\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n<text x=\"90.0\" y=\"183.0\" text-anchor=\"middle\" font-style=\"italic\">x<tspan font-style=\"normal\"> cm</tspan></text>\n<text x=\"238.0\" y=\"164.0\" text-anchor=\"middle\" font-style=\"italic\">y<tspan font-style=\"normal\"> cm</tspan></text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q14",
+   "n": 14,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.2 Definite integrals and areas",
+   "subtopic": "Areas from parametric equations",
+   "difficulty": 1870,
+   "style": "exam",
+   "q": "Figure 4 shows a sketch of the curve C with parametric equations\nx = 3 tan t   y = 4 sin 2t   0 <= t <= pi/3\nThe region R, shown shaded in Figure 4, is bounded by C, the x-axis and the line with equation x = 3 sqrt(3)",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that a Cartesian equation of C is\ny = 24x/(x^2 + 9)",
+     "scheme": [
+      [
+       "M1",
+       "y = 8 sin t cos t and links it to tan t: y = (8 tan t)/(sec^2 t) or y = (8 tan t)/(1 + tan^2 t)"
+      ],
+      [
+       "dM1",
+       "substitutes tan t = x/3 (dependent on the previous M1)"
+      ],
+      [
+       "A1*",
+       "multiplies top and bottom by 9: y = 24x/(9 + x^2) cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Use parametric integration to show that the area of R is\nint_0^(pi/3) k tan t dt\nwhere k is a constant to be found.",
+     "scheme": [
+      [
+       "M1",
+       "area = ∫y (dx/dt) dt with dx/dt = 3 sec^2 t"
+      ],
+      [
+       "dM1",
+       "∫8 sin t cos t x 3 sec^2 t dt, using sin 2t = 2 sin t cos t (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "k = 24, with x = 0 giving t = 0 and x = 3 sqrt(3) giving t = pi/3"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Hence, using algebraic integration, find the exact area of R.\nGive your answer in the form a ln 2 where a is an integer.",
+     "scheme": [
+      [
+       "M1",
+       "∫tan t dt = ln|sec t| (or -ln|cos t|) with the limits 0 and pi/3 used"
+      ],
+      [
+       "A1",
+       "24 ln 2"
+      ],
+      [
+       "",
+       "ALT: [12 ln(x^2 + 9)] from 0 to 3 sqrt(3) from the Cartesian equation is allowed for both marks."
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "shape of 2022 P1 Q16 and 2023 P2 Q9",
+   "explanation": "dx/dt is needed inside the area integral. Writing sin 2t as 2 sin t cos t leaves a multiple of tan t.",
+   "diagram": {
+    "type": "svg",
+    "alt": "The curve C rising from the origin and falling slightly, with the region R under it shaded up to the line x = 3 root 3",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M57.2,187.7 L57.2,187.7 L59.0,183.7 L60.8,179.7 L62.6,175.7 L64.4,171.7 L66.2,167.8 L68.0,163.8 L69.8,159.9 L71.6,156.0 L73.4,152.2 L75.2,148.4 L77.0,144.7 L78.8,141.0 L80.6,137.4 L82.4,133.8 L84.2,130.3 L86.0,126.8 L87.8,123.4 L89.6,120.1 L91.4,116.9 L93.2,113.7 L95.0,110.6 L96.8,107.6 L98.6,104.6 L100.4,101.8 L102.2,99.0 L104.0,96.3 L105.8,93.7 L107.6,91.2 L109.4,88.8 L111.2,86.4 L113.1,84.2 L114.9,82.0 L116.7,79.9 L118.5,77.9 L120.3,75.9 L122.1,74.1 L123.9,72.3 L125.7,70.6 L127.5,69.0 L129.3,67.4 L131.1,66.0 L132.9,64.6 L134.7,63.3 L136.5,62.0 L138.3,60.8 L140.1,59.7 L141.9,58.7 L143.7,57.7 L145.5,56.8 L147.3,55.9 L149.1,55.1 L150.9,54.4 L152.7,53.7 L154.5,53.0 L156.3,52.5 L158.1,51.9 L159.9,51.4 L161.7,51.0 L163.5,50.6 L165.3,50.3 L167.1,49.9 L169.0,49.7 L170.8,49.5 L172.6,49.3 L174.4,49.1 L176.2,49.0 L178.0,48.9 L179.8,48.9 L181.6,48.8 L183.4,48.8 L185.2,48.9 L187.0,48.9 L188.8,49.0 L190.6,49.1 L192.4,49.3 L194.2,49.4 L196.0,49.6 L197.8,49.8 L199.6,50.0 L201.4,50.3 L203.2,50.5 L205.0,50.8 L206.8,51.1 L208.6,51.4 L210.4,51.7 L212.2,52.0 L214.0,52.4 L215.8,52.7 L217.6,53.1 L219.4,53.5 L221.2,53.8 L223.0,54.2 L224.9,54.6 L226.7,55.1 L228.5,55.5 L230.3,55.9 L232.1,56.3 L233.9,56.8 L235.7,57.2 L237.5,57.7 L239.3,58.1 L241.1,58.6 L242.9,59.1 L244.7,59.5 L246.5,60.0 L248.3,60.5 L250.1,61.0 L251.9,61.5 L253.7,62.0 L255.5,62.5 L257.3,62.9 L259.1,63.4 L260.9,63.9 L262.7,64.4 L264.5,64.9 L266.3,65.4 L268.1,65.9 L269.9,66.4 L271.7,66.9 L273.5,67.4 L273.5,187.7 Z\" fill=\"#bbb\" stroke=\"none\"/>\n<line x1=\"28.0\" y1=\"187.7\" x2=\"350.0\" y2=\"187.7\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"57.2\" y1=\"230.0\" x2=\"57.2\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"203.7\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"65.2\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"45.2\" y=\"203.7\" text-anchor=\"middle\">O</text>\n<path d=\"M57.2,187.7 L58.6,184.5 L60.0,181.3 L61.5,178.1 L62.9,174.9 L64.4,171.7 L65.8,168.5 L67.2,165.4 L68.7,162.3 L70.1,159.1 L71.6,156.0 L73.0,153.0 L74.5,149.9 L75.9,146.9 L77.3,143.9 L78.8,141.0 L80.2,138.1 L81.7,135.2 L83.1,132.4 L84.6,129.6 L86.0,126.8 L87.4,124.1 L88.9,121.4 L90.3,118.8 L91.8,116.2 L93.2,113.7 L94.7,111.2 L96.1,108.8 L97.5,106.4 L99.0,104.1 L100.4,101.8 L101.9,99.6 L103.3,97.4 L104.8,95.3 L106.2,93.2 L107.6,91.2 L109.1,89.3 L110.5,87.4 L112.0,85.5 L113.4,83.7 L114.9,82.0 L116.3,80.3 L117.7,78.7 L119.2,77.1 L120.6,75.5 L122.1,74.1 L123.5,72.6 L125.0,71.3 L126.4,69.9 L127.8,68.7 L129.3,67.4 L130.7,66.3 L132.2,65.1 L133.6,64.0 L135.1,63.0 L136.5,62.0 L137.9,61.1 L139.4,60.2 L140.8,59.3 L142.3,58.5 L143.7,57.7 L145.1,56.9 L146.6,56.2 L148.0,55.6 L149.5,54.9 L150.9,54.4 L152.4,53.8 L153.8,53.3 L155.2,52.8 L156.7,52.3 L158.1,51.9 L159.6,51.5 L161.0,51.2 L162.5,50.8 L163.9,50.5 L165.3,50.3 L166.8,50.0 L168.2,49.8 L169.7,49.6 L171.1,49.4 L172.6,49.3 L174.0,49.1 L175.4,49.0 L176.9,49.0 L178.3,48.9 L179.8,48.9 L181.2,48.8 L182.7,48.8 L184.1,48.8 L185.5,48.9 L187.0,48.9 L188.4,49.0 L189.9,49.1 L191.3,49.2 L192.8,49.3 L194.2,49.4 L195.6,49.6 L197.1,49.7 L198.5,49.9 L200.0,50.1 L201.4,50.3 L202.9,50.5 L204.3,50.7 L205.7,50.9 L207.2,51.1 L208.6,51.4 L210.1,51.6 L211.5,51.9 L212.9,52.1 L214.4,52.4 L215.8,52.7 L217.3,53.0 L218.7,53.3 L220.2,53.6 L221.6,53.9 L223.0,54.2 L224.5,54.6 L225.9,54.9 L227.4,55.2 L228.8,55.6 L230.3,55.9 L231.7,56.3 L233.1,56.6 L234.6,57.0 L236.0,57.3 L237.5,57.7 L238.9,58.1 L240.4,58.4 L241.8,58.8 L243.2,59.2 L244.7,59.5 L246.1,59.9 L247.6,60.3 L249.0,60.7 L250.5,61.1 L251.9,61.5 L253.3,61.9 L254.8,62.3 L256.2,62.7 L257.7,63.0 L259.1,63.4 L260.6,63.8 L262.0,64.2 L263.4,64.6 L264.9,65.0 L266.3,65.4 L267.8,65.8 L269.2,66.2 L270.7,66.6 L272.1,67.0 L273.5,67.4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<line x1=\"273.5\" y1=\"187.7\" x2=\"273.5\" y2=\"67.4\" stroke=\"#000\" stroke-width=\"1.2\"/>\n<circle cx=\"273.5\" cy=\"67.4\" r=\"2.5\"/>\n<text x=\"190.4\" y=\"128.7\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n<text x=\"111.3\" y=\"59.2\" text-anchor=\"middle\" font-style=\"italic\">C</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-maths-pure-1-q15",
+   "n": 15,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.7 Integration by parts",
+   "subtopic": "Mixed with other topics",
+   "difficulty": 1950,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nFigure 5 shows a sketch of part of the curve C with equation\ny = ln(1 + sqrt(x))   x >= 0\nThe region R, shown shaded in Figure 5, is bounded by C, the x-axis and the line with equation x = 4",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Use the substitution u = 1 + sqrt(x) to show that the area of R is given by\nint_a^b 2(u - 1) ln u du\nwhere a and b are constants to be found.",
+     "scheme": [
+      [
+       "B1",
+       "x = (u - 1)^2 so dx/du = 2(u - 1) (or du/dx = 1/(2 sqrt(x)))"
+      ],
+      [
+       "M1",
+       "substitutes fully: ln(1 + sqrt(x)) becomes ln u and dx becomes 2(u - 1) du"
+      ],
+      [
+       "B1",
+       "limits: x = 0 gives u = 1 and x = 4 gives u = 3"
+      ],
+      [
+       "A1*",
+       "int_1^3 2(u - 1) ln u du, with a = 1 and b = 3, no errors cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence show that the exact area of R is k ln 3 where k is an integer to be found.",
+     "scheme": [
+      [
+       "M1",
+       "integration by parts the right way round: (u^2 - 2u) ln u - ∫(u^2 - 2u)(1/u) du"
+      ],
+      [
+       "A1",
+       "(u^2 - 2u) ln u - ∫(u - 2) du oe"
+      ],
+      [
+       "dM1",
+       "integrates again: (u^2 - 2u) ln u - (u^2/2 - 2u) (dependent on the previous M1)"
+      ],
+      [
+       "dM1",
+       "uses the limits 3 and 1 the right way round: (3 ln 3 - (9/2 - 6)) - (0 - (1/2 - 2)) (dependent on both M marks)"
+      ],
+      [
+       "A1",
+       "3 ln 3, so k = 3 cso"
+      ],
+      [
+       "",
+       "ALT: v = (u - 1)^2 gives (u - 1)^2 ln u - ∫(u - 2 + 1/u) du, which reaches 3 ln 3 and scores in the same way."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The region bounded by C, the y-axis and the line with equation y = ln 3 is called S.\nDeduce the exact area of S.",
+     "scheme": [
+      [
+       "B1ft",
+       "rectangle minus R: 4 ln 3 - 3 ln 3 = ln 3 (follow through 4 ln 3 minus their k ln 3 if positive)"
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "shape of 2021 Nov P1 Q11 and 2025 P1 Q16",
+   "explanation": "The substitution changes dx, the integrand and the limits. Then parts, with ln u differentiated. Part (c) is a rectangle take away R.",
+   "diagram": {
+    "type": "svg",
+    "alt": "The curve C rising from the origin, with the region R under it shaded from x = 0 to x = 4",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M54.7,190.4 L54.7,190.4 L56.1,174.0 L57.5,167.9 L58.9,163.4 L60.4,159.8 L61.8,156.7 L63.2,153.9 L64.6,151.5 L66.0,149.3 L67.5,147.2 L68.9,145.3 L70.3,143.5 L71.7,141.8 L73.2,140.2 L74.6,138.7 L76.0,137.3 L77.4,135.9 L78.8,134.6 L80.3,133.4 L81.7,132.2 L83.1,131.0 L84.5,129.9 L86.0,128.8 L87.4,127.8 L88.8,126.7 L90.2,125.7 L91.6,124.8 L93.1,123.9 L94.5,122.9 L95.9,122.1 L97.3,121.2 L98.8,120.4 L100.2,119.5 L101.6,118.7 L103.0,117.9 L104.4,117.2 L105.9,116.4 L107.3,115.7 L108.7,115.0 L110.1,114.3 L111.6,113.6 L113.0,112.9 L114.4,112.2 L115.8,111.6 L117.2,110.9 L118.7,110.3 L120.1,109.7 L121.5,109.0 L122.9,108.4 L124.4,107.9 L125.8,107.3 L127.2,106.7 L128.6,106.1 L130.0,105.6 L131.5,105.0 L132.9,104.5 L134.3,103.9 L135.7,103.4 L137.2,102.9 L138.6,102.4 L140.0,101.9 L141.4,101.4 L142.8,100.9 L144.3,100.4 L145.7,99.9 L147.1,99.4 L148.5,99.0 L150.0,98.5 L151.4,98.0 L152.8,97.6 L154.2,97.1 L155.6,96.7 L157.1,96.2 L158.5,95.8 L159.9,95.4 L161.3,95.0 L162.8,94.5 L164.2,94.1 L165.6,93.7 L167.0,93.3 L168.4,92.9 L169.9,92.5 L171.3,92.1 L172.7,91.7 L174.1,91.3 L175.6,90.9 L177.0,90.6 L178.4,90.2 L179.8,89.8 L181.2,89.4 L182.7,89.1 L184.1,88.7 L185.5,88.3 L186.9,88.0 L188.4,87.6 L189.8,87.3 L191.2,86.9 L192.6,86.6 L194.0,86.2 L195.5,85.9 L196.9,85.6 L198.3,85.2 L199.7,84.9 L201.2,84.6 L202.6,84.2 L204.0,83.9 L205.4,83.6 L206.8,83.3 L208.3,83.0 L209.7,82.7 L211.1,82.3 L212.5,82.0 L214.0,81.7 L215.4,81.4 L216.8,81.1 L218.2,80.8 L219.6,80.5 L221.1,80.2 L222.5,79.9 L223.9,79.6 L225.3,79.3 L226.8,79.1 L228.2,78.8 L229.6,78.5 L231.0,78.2 L232.4,77.9 L233.9,77.6 L235.3,77.4 L236.7,77.1 L238.1,76.8 L239.6,76.5 L241.0,76.3 L242.4,76.0 L243.8,75.7 L245.2,75.5 L246.7,75.2 L248.1,75.0 L249.5,74.7 L250.9,74.4 L252.4,74.2 L253.8,73.9 L255.2,73.7 L256.6,73.4 L258.0,73.2 L259.5,72.9 L260.9,72.7 L262.3,72.4 L263.7,72.2 L265.2,71.9 L266.6,71.7 L268.0,71.4 L268.0,190.4 Z\" fill=\"#bbb\" stroke=\"none\"/>\n<line x1=\"28.0\" y1=\"190.4\" x2=\"350.0\" y2=\"190.4\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"54.7\" y1=\"230.0\" x2=\"54.7\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"206.4\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"62.7\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"42.7\" y=\"206.4\" text-anchor=\"middle\">O</text>\n<path d=\"M54.7,190.4 L56.0,174.5 L57.3,168.5 L58.7,164.2 L60.0,160.6 L61.3,157.6 L62.7,154.9 L64.0,152.5 L65.3,150.3 L66.7,148.3 L68.0,146.5 L69.3,144.7 L70.7,143.1 L72.0,141.5 L73.3,140.1 L74.7,138.6 L76.0,137.3 L77.3,136.0 L78.7,134.8 L80.0,133.6 L81.3,132.5 L82.7,131.4 L84.0,130.3 L85.3,129.3 L86.7,128.3 L88.0,127.3 L89.3,126.4 L90.7,125.4 L92.0,124.6 L93.3,123.7 L94.7,122.8 L96.0,122.0 L97.3,121.2 L98.7,120.4 L100.0,119.6 L101.3,118.9 L102.7,118.1 L104.0,117.4 L105.3,116.7 L106.7,116.0 L108.0,115.3 L109.3,114.7 L110.7,114.0 L112.0,113.4 L113.3,112.7 L114.7,112.1 L116.0,111.5 L117.3,110.9 L118.7,110.3 L120.0,109.7 L121.3,109.1 L122.7,108.6 L124.0,108.0 L125.3,107.4 L126.7,106.9 L128.0,106.4 L129.3,105.8 L130.7,105.3 L132.0,104.8 L133.3,104.3 L134.7,103.8 L136.0,103.3 L137.3,102.8 L138.7,102.3 L140.0,101.9 L141.3,101.4 L142.7,100.9 L144.0,100.5 L145.3,100.0 L146.7,99.6 L148.0,99.1 L149.3,98.7 L150.7,98.3 L152.0,97.8 L153.3,97.4 L154.7,97.0 L156.0,96.6 L157.3,96.2 L158.7,95.8 L160.0,95.4 L161.3,95.0 L162.7,94.6 L164.0,94.2 L165.3,93.8 L166.7,93.4 L168.0,93.0 L169.3,92.6 L170.7,92.3 L172.0,91.9 L173.3,91.5 L174.7,91.2 L176.0,90.8 L177.3,90.5 L178.7,90.1 L180.0,89.8 L181.3,89.4 L182.7,89.1 L184.0,88.7 L185.3,88.4 L186.7,88.1 L188.0,87.7 L189.3,87.4 L190.7,87.1 L192.0,86.7 L193.3,86.4 L194.7,86.1 L196.0,85.8 L197.3,85.5 L198.7,85.2 L200.0,84.8 L201.3,84.5 L202.7,84.2 L204.0,83.9 L205.3,83.6 L206.7,83.3 L208.0,83.0 L209.3,82.7 L210.7,82.4 L212.0,82.1 L213.3,81.9 L214.7,81.6 L216.0,81.3 L217.3,81.0 L218.7,80.7 L220.0,80.4 L221.3,80.2 L222.7,79.9 L224.0,79.6 L225.3,79.3 L226.7,79.1 L228.0,78.8 L229.3,78.5 L230.7,78.3 L232.0,78.0 L233.3,77.7 L234.7,77.5 L236.0,77.2 L237.3,77.0 L238.7,76.7 L240.0,76.5 L241.3,76.2 L242.7,76.0 L244.0,75.7 L245.3,75.5 L246.7,75.2 L248.0,75.0 L249.3,74.7 L250.7,74.5 L252.0,74.2 L253.3,74.0 L254.7,73.8 L256.0,73.5 L257.3,73.3 L258.7,73.1 L260.0,72.8 L261.3,72.6 L262.7,72.4 L264.0,72.1 L265.3,71.9 L266.7,71.7 L268.0,71.4 L269.3,71.2 L270.7,71.0 L272.0,70.8 L273.3,70.6 L274.7,70.3 L276.0,70.1 L277.3,69.9 L278.7,69.7 L280.0,69.5 L281.3,69.2 L282.7,69.0 L284.0,68.8 L285.3,68.6 L286.7,68.4 L288.0,68.2 L289.3,68.0 L290.7,67.8 L292.0,67.6 L293.3,67.4 L294.7,67.2 L296.0,66.9 L297.3,66.7 L298.7,66.5 L300.0,66.3 L301.3,66.1 L302.7,65.9 L304.0,65.7 L305.3,65.5 L306.7,65.4 L308.0,65.2 L309.3,65.0 L310.7,64.8 L312.0,64.6 L313.3,64.4 L314.7,64.2 L316.0,64.0 L317.3,63.8 L318.7,63.6 L320.0,63.4 L321.3,63.2\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<line x1=\"268.0\" y1=\"190.4\" x2=\"268.0\" y2=\"71.4\" stroke=\"#000\" stroke-width=\"1.2\"/>\n<text x=\"268.0\" y=\"207.4\" text-anchor=\"middle\">4</text>\n<text x=\"182.7\" y=\"147.1\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n<text x=\"310.7\" y=\"52.9\" text-anchor=\"middle\" font-style=\"italic\">C</text>\n</svg>"
+   }
+  }
+ ]
+}

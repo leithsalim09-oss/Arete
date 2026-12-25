@@ -1,0 +1,86 @@
+/* Unseen papers: whole mock papers kept for one sitting each (goodbye/README.md, docs/unseen-papers.md).
+   The questions stay in goodbye/<id>.json and are read only when a paper is started, so nothing in them can turn up in the
+   question bank, a drill, Qualifying, search or another paper. A paper is then sat, timed, marked and rated by papers.js
+   like any mock. This list must never say what a paper is about: only its board, its length and when to sit it. */
+(function () {
+  const A = window.A;
+  const PURE = 'Pure Mathematics', FEB = 'February mock';
+  const C2 = 'Computer Architecture, Data, Communication and Applications';
+  const CHOOSE = '<li>In Section A, answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.</li><li>In Section B, answer <b>ONE</b> essay.</li>';
+  const HOURS = 'You are advised to spend 1 hour on Section A and 1 hour on Section B.';
+  const LIST = [
+    { id: 'feb-economics', set: 'feb', sid: 'econ', name: 'Economics mock', marks: 80, mins: 120, cover: { name: FEB, rules: CHOOSE, advice: HOURS } },
+    { id: 'feb-maths-pure-1', set: 'feb', sid: 'maths', name: 'Maths mock A', marks: 100, mins: 120, cover: { name: FEB + ', paper A', line: PURE } },
+    { id: 'feb-maths-pure-2', set: 'feb', sid: 'maths', name: 'Maths mock B', marks: 100, mins: 120, cover: { name: FEB + ', paper B', line: PURE } },
+    { id: 'feb-cs-component-2', set: 'feb', sid: 'cs', name: 'Comp Sci mock', marks: 100, mins: 165, cover: { name: FEB, line: 'component 2', sub: C2 } }
+  ];
+  const U = (A.unseen = { LIST });
+  const KEY = /^unseen:(.+)$/;
+  const idOf = (p) => (KEY.exec((p && p.shape) || '') || [])[1] || '';
+  U.is = (p) => !!idOf(p);
+  U.get = (id) => LIST.find((x) => x.id === id);
+  U.cover = (p) => (U.get(idOf(p)) || {}).cover;
+  U.limit = (x) => x.mins * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100);
+  U.sat = (id) => (A.state.papers || []).find((z) => z.shape === 'unseen:' + id);
+
+  /* ---------- opening a paper ---------- */
+  const open = {}; // id: { qs, choose }, only for papers started on this device since the app was opened
+  // the heading a question carries in the file is drawn by the sheet, and Extract A (the figures) comes before the others
+  const econText = (s, fig) => {
+    s = s.replace(/^Context \d+: /, '').replace(/^Essay \d+\n+/, '');
+    return fig ? s.replace(/^(Study Extracts? [^\n]+)$/m, `$1\n\nFigure ${fig} is shown below.`) : s;
+  };
+  const build = (d) => {
+    const at = {}, qs = d.questions.map((it) => {
+      const q = A.buildQuestion(it);
+      if (typeof q === 'string') throw new Error(it.id + ': ' + q);
+      q.id = it.id; at['q' + String(it.n).padStart(2, '0')] = q.id;
+      if (d.subject === 'econ') q.q = econText(q.q, (/Figure (\d+)/.exec((q.diagram || {}).svg || '') || [])[1]);
+      if (d.subject === 'cs') q.sheet = 'eduqas';
+      return q;
+    });
+    const choose = {}; (d.sections || []).forEach((s) => { if (s.choose === 1) choose[s.name.replace('Section ', '')] = s.of.map((k) => at[k]); });
+    return { qs, choose: Object.keys(choose).length ? choose : null };
+  };
+  U.load = (id) => (open[id] ? Promise.resolve(open[id]) : fetch(`goodbye/${id}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => (open[id] = build(d))));
+  U.ready = (p) => !U.is(p) || !!open[idOf(p)];
+  U.loadFor = (p) => U.load(idOf(p));
+  U.q = (id) => { for (const k in open) { const q = open[k].qs.find((x) => x.id === id); if (q) return q; } return null; };
+  U.start = (x) => U.load(x.id).then(({ qs, choose }) => {
+    const topicIds = qs.map((q) => q.topicId).filter((t, i, a) => a.indexOf(t) === i);
+    A.ui.paper = { subjectId: x.sid, topicId: topicIds[0], topicIds, sub: '', source: '', shape: 'unseen:' + x.id, title: x.name, grade: 'any', rank: A.gradeFor(qs.reduce((a, q) => a + A.qRating(q), 0) / qs.length), onGrade: null, sprintId: '',
+      ids: qs.map((q) => q.id), all: qs.map((q) => q.id), choose, pick: {}, marks: x.marks, limit: Math.ceil(U.limit(x)) * 60000, start: Date.now(), end: 0, phase: 'sit', ticks: {} };
+    A.paperKeep(); location.hash = '#/papers/sit';
+  });
+
+  /* ---------- one context and one essay: which of them you are answering ---------- */
+  U.choose = (p) => (p && p.choose) || null;
+  const secOf = (p, q) => Object.keys(p.choose || {}).find((s) => p.choose[s].includes(q.id));
+  // on the pace strip: the ones picked, and the first of a section until one is
+  U.answering = (p, q) => { const s = secOf(p, q); return !s || (p.pick[s] || p.choose[s][0]) === q.id; };
+  // what stands where the writing space goes, for one you have not picked. Empty when there is nothing to pick
+  U.pick = (p, q) => { const s = secOf(p, q); if (!s || p.pick[s] === q.id) return ''; const w = s === 'A' ? 'Context' : 'Essay', n = p.choose[s].indexOf(q.id) + 1; return `<button class="go unpick" data-act="unPick" data-s="${s}" data-q="${A.esc(q.id)}">Answer ${w} ${n}${p.pick[s] ? ' instead' : ''}</button>`; };
+  A.acts.unPick = (el) => { const p = A.paperInProgress(); if (!p || !p.choose) return; p.pick[el.dataset.s] = el.dataset.q; A.paperKeep(); A.render(); };
+  // only what you answered is marked
+  const finish = A.acts.pFinish;
+  A.acts.pFinish = (el) => {
+    const p = A.paperInProgress();
+    if (p && p.choose) {
+      const miss = Object.keys(p.choose).find((s) => !p.pick[s]);
+      if (miss) {
+        A.toast(miss === 'A' ? 'Pick the context you answered first' : 'Pick the essay you answered first');
+        const b = document.querySelector(`.unpick[data-s="${miss}"]`); if (b) b.closest('.ed-question').scrollIntoView({ block: 'start' });
+        return;
+      }
+      p.ids = p.all.filter((id) => Object.values(p.pick).includes(id));
+    }
+    finish(el);
+  };
+  // an Economics paper is numbered and lettered over the whole paper, as printed, whichever parts of it are being marked
+  U.plan = (p, qs) => {
+    if (!U.is(p)) return null;
+    const all = p.all.map(A.paperQById).filter(Boolean), plan = A.aqa.plan(all);
+    plan.forEach((x) => { x.ext = {}; x.fig = {}; x.tab = {}; });
+    return qs.map((q) => plan[all.indexOf(q)]);
+  };
+})();
