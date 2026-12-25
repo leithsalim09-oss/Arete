@@ -55,7 +55,7 @@
           const r = A.fc.fromItems(row.payload);
           c += r.added + r.updated;
           log.unshift({ ts: now, kind: 'cards', added: r.added, updated: r.updated, skipped: r.skipped.slice(0, 5) });
-        } else if (row.kind === 'note' && row.payload && A.taught.isLesson(row.payload.title)) {
+        } else if (row.kind === 'note' && row.payload && A.taught && A.taught.isLesson(row.payload.title)) {
           // a lesson travels as a note (docs/lessons.md). One that can't be read stays in the Brain, so whoever sent it can look
           const r = A.taught.take(row.payload.body), title = String(row.payload.title).slice(0, 120);
           if (r.error) { A.state.lessonBad = { title, why: r.error }; if (!A.brain.byTitle(title)) A.brain.create(title, String(row.payload.body || '')); } else { l++; delete A.state.lessonBad; }
