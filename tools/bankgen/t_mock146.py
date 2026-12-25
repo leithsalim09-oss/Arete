@@ -224,8 +224,8 @@ def f_two_brackets():
         rhs = at(cs, x2)
         m = sq(Fr(N) / ratio)
         if m is not None:       # sqrt(ratio) = sqrt(N)/m
-            ans = rhs * m; lhs = '√%d/%d' % (N, m) if m != 1 else '√%d' % N
-            fin = 'so √%d ≈ %d × %s = %s' % (N, m, F(rhs), F(ans))
+            ans = rhs * m; r_ = Fr(1) / m; lhs = ('' if r_.numerator == 1 else str(r_.numerator)) + '√%d' % N + ('' if r_.denominator == 1 else '/%d' % r_.denominator)
+            fin = 'so √%d ≈ %s × %s = %s' % (N, F(m), F(rhs), F(ans))
         else:
             m = sq(ratio * N)   # sqrt(ratio) = m/sqrt(N)
             assert m is not None

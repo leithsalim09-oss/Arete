@@ -42,15 +42,15 @@ def lang_speed(rng):
     d1, t1, d2, t2 = R(rng, 100, 900), R(rng, 20, 200), R(rng, 100, 900), R(rng, 20, 200)
     back = rng.random() < 0.5
     disp = d1 - d2 if back else d1 + d2
-    return Q(M1, 'Speed and velocity', 'standard', 'A runner runs %d m due north in %d s, then %d m due %s in %d s.' % (d1, t1, d2, 'south' if back else 'north', t2), parts=[
-        ('Find the average speed for the whole run.', [['M1', 'total distance/total time = (%d + %d)/(%d + %d)' % (d1, d2, t1, t2)], ['A1', n3((d1 + d2) / (t1 + t2)) + ' m s^-1']]),
-        ('Find the average velocity for the whole run.', [['M1', 'displacement/total time = (%d %s %d)/(%d + %d)' % (d1, '-' if back else '+', d2, t1, t2)], ['A1', n3(abs(disp) / (t1 + t2)) + ' m s^-1 ' + ('north' if disp > 0 else 'south' if disp < 0 else '')]])])
+    return Q(M1, 'Speed and velocity', 'standard', '%s %d m due north in %d s, then %d m due %s in %d s.' % ('A runner runs' if max(d1 / t1, d2 / t2) < 8 else 'A cyclist rides' if max(d1 / t1, d2 / t2) < 14 else 'A car travels', d1, t1, d2, 'south' if back else 'north', t2), parts=[
+        ('Find the average speed for the whole journey.', [['M1', 'total distance/total time = (%d + %d)/(%d + %d)' % (d1, d2, t1, t2)], ['A1', n3((d1 + d2) / (t1 + t2)) + ' m s^-1']]),
+        ('Find the average velocity for the whole journey.', [['M1', 'displacement/total time = (%d %s %d)/(%d + %d)' % (d1, '-' if back else '+', d2, t1, t2)], ['A1', n3(abs(disp) / (t1 + t2)) + ' m s^-1 ' + ('north' if disp > 0 else 'south' if disp < 0 else '')]])])
 
 def lang_vec(rng):
     v = [R(rng, -12, 12, (0,)), R(rng, -12, 12, (0,))]; t_ = R(rng, 2, 10); p0 = [R(rng, -10, 10), R(rng, -10, 10)]
     p1 = [p0[i] + v[i] * t_ for i in range(2)]
     return Q(M1, 'Speed and velocity', 'standard', 'A particle moves with constant velocity %s m s^-1. At t = 0 it is at the point with position vector %s m.' % (V(v), V(p0)), parts=[
-        ('Find its speed.', [['M1', 'sqrt(%d^2 + %d^2)' % tuple(v)], ['A1', F(sqrt(v[0] ** 2 + v[1] ** 2)) + ' m s^-1']]),
+        ('Find its speed.', [['M1', 'sqrt(%s^2 + %s^2)' % tuple('(%d)' % c if c < 0 else c for c in v)], ['A1', F(sqrt(v[0] ** 2 + v[1] ** 2)) + ' m s^-1']]),
         ('Find its position vector when t = %d.' % t_, [['M1', 'r = r_0 + vt = %s + %d%s' % (V(p0), t_, V(v))], ['A1', V(p1) + ' m']]),
         ('Find the direction of motion as a bearing, to the nearest degree.', [['M1', 'angle with north: tan theta = %d/%d, then the bearing from the signs of the components' % (abs(v[0]), abs(v[1]))], ['A1', '%03d degrees' % (round(math.degrees(math.atan2(v[0], v[1]))) % 360)]])])
 
@@ -105,7 +105,7 @@ def suvat_two(rng):
 def vert(rng):
     u_ = R(rng, 5, 30); h = R(rng, 0, 40)
     T_ = (u_ + math.sqrt(u_ * u_ + 2 * g * h)) / g; H = u_ * u_ / (2 * g)
-    return Q(M3, 'Vertical motion under gravity', 'hard', 'A ball is projected vertically upwards at %d m s^-1 from a point %d m above the ground. Take g = 9.8 m s^-2.' % (u_, h), parts=[
+    return Q(M3, 'Vertical motion under gravity', 'hard', 'A ball is projected vertically upwards at %d m s^-1 from %s. Take g = 9.8 m s^-2.' % (u_, 'a point %d m above the ground' % h if h else 'ground level'), parts=[
         ('Find the greatest height of the ball above the ground.', [['M1', '0 = %d^2 - 2(9.8)s' % u_], ['A1', n3(H + h) + ' m']]),
         ('Find the time taken for the ball to reach the ground.', [['M1', '-%d = %dt - 4.9t^2' % (h, u_)], ['M1', 'solves 4.9t^2 - %dt - %d = 0: t = (%d + sqrt(%d^2 + 19.6 x %d))/9.8' % (u_, h, u_, u_, h)], ['A1', n3(T_) + ' s']]),
         ('Find the speed of the ball as it hits the ground.', [['M1', 'v^2 = %d^2 + 2(9.8)(%d)' % (u_, h)], ['A1', n3(math.sqrt(u_ * u_ + 2 * g * h)) + ' m s^-1']]),
@@ -156,7 +156,7 @@ def calc_acc(rng):
     v = u_ + integrate(acc, (t, 0, t))
     tm = Rational(a, b)
     return Q(M4, 'Variable acceleration', 'hard', 'A particle starts from the origin with velocity %d m s^-1 and moves along a straight line with acceleration (%s) m s^-2 at time t s.' % (u_, F(acc)), parts=[
-        ('Find an expression for the velocity at time t.', [['M1', 'integrates: v = %d + \\int (%s) dt, with v = %d at t = 0' % (u_, F(acc), u_)], ['A1', 'v = ' + F(v)]]),
+        ('Find an expression for the velocity at time t.', [['M1', 'integrates: v = %d + ∫ (%s) dt, with v = %d at t = 0' % (u_, F(acc), u_)], ['A1', 'v = ' + F(v)]]),
         ('Find the maximum velocity.', [['M1', 'a = 0 at t = ' + F(tm)], ['A1', F(v.subs(t, tm)) + ' m s^-1']])])
 
 # ---------- 3.7.4 Projectiles ----------
@@ -176,7 +176,7 @@ def proj_speed(rng):
     ux = U * math.cos(math.radians(al)); uy = U * math.sin(math.radians(al)); vy = uy - g * t1
     sp = math.hypot(ux, vy); ang = math.degrees(math.atan2(abs(vy), ux))
     return Q(M5, 'Projectile motion', 'exam', 'A ball is projected with speed %d m s^-1 at %d degrees above the horizontal. Find the speed of the ball and its direction of motion %g s after projection.' % (U, al, t1),
-             scheme=[['B1', 'horizontal component %s' % n3(ux)], ['M1', 'vertical: %s - 9.8(%g) = %s' % (n3(uy), t1, n3(vy))], ['A1', 'speed %s m s^-1' % n3(sp)], ['A1', '%s degrees %s the horizontal' % (n3(ang), 'above' if vy > 0 else 'below')]])
+             scheme=[['B1', 'horizontal component %d cos %d = %s' % (U, al, n3(ux))], ['M1', 'vertical: %d sin %d - 9.8(%g) = %s' % (U, al, t1, n3(vy))], ['A1', 'speed %s m s^-1' % n3(sp)], ['A1', '%s degrees %s the horizontal' % (n3(ang), 'above' if vy > 0 else 'below')]])
 
 def proj_tri(rng):
     U = R(rng, 10, 40); kk = rng.choice([(3, 4, 5), (4, 3, 5), (5, 12, 13), (12, 5, 13), (7, 24, 25)])
@@ -192,8 +192,8 @@ def proj_vec(rng):
     ux, uy = R(rng, 2, 12), R(rng, 5, 20); T_ = R(rng, 1, 3)
     vy = uy - g * T_
     return Q(M5, 'Projectiles with vectors', 'hard', 'A particle is projected from the origin with velocity %s m s^-1, where i is horizontal and j is vertically upwards. Take g = 9.8.' % V([ux, uy]), parts=[
-        ('Find the position vector of the particle after %d s.' % T_, [['M1', 'r = ut + 1/2 g t^2'], ['A1', '(%s i + %s j) m' % (n3(ux * T_), n3(uy * T_ - 4.9 * T_ * T_))]]),
-        ('Find its velocity at this time.', [['A1', '(%di %s j) m s^-1' % (ux, ('+ ' + n3(vy)) if vy >= 0 else ('- ' + n3(-vy)))]])])
+        ('Find the position vector of the particle after %d s.' % T_, [['M1', 'r = ut + 1/2 g t^2'], ['A1', '(%si %s %sj) m' % (n3(ux * T_), '+' if uy * T_ >= 4.9 * T_ * T_ else '-', n3(abs(uy * T_ - 4.9 * T_ * T_)))]]),
+        ('Find its velocity at this time.', [['A1', '(%di %sj) m s^-1' % (ux, ('+ ' + n3(vy)) if vy >= 0 else ('- ' + n3(-vy)))]])])
 
 # ---------- 3.8.0 Newton's first law ----------
 M6 = "3.8.0 Newton's first law"
@@ -212,15 +212,17 @@ def const_vel(rng):
              scheme=[['M1', 'resultant is zero (Newton\'s first law)'], ['A1', 'F = %s' % V(F3)], ['A1', '|F| = %s N' % F(sqrt(F3[0] ** 2 + F3[1] ** 2))]], style='skill')
 
 def first_law_words(rng):
-    return Q(M6, 'Constant velocity', 'easy', rng.choice(['A car travels at a constant velocity along a straight horizontal road. Explain what this tells you about the forces acting on the car.', 'A lift moves upwards at a constant speed. Compare the tension in the cable with the weight of the lift.']),
-             scheme=[['B1', 'resultant force is zero (Newton\'s first law)'], ['B1', 'so driving force = resistance / tension = weight']], style='skill')
+    words = rng.choice([('A car travels at a constant velocity along a straight horizontal road. Explain what this tells you about the forces acting on the car.', 'so the driving force is equal to the total resistance (and the normal reaction is equal to the weight)'),
+                        ('A lift moves upwards at a constant speed. Compare the tension in the cable with the weight of the lift.', 'so the tension in the cable is equal to the weight of the lift')])
+    return Q(M6, 'Constant velocity', 'easy', words[0],
+             scheme=[['B1', 'the resultant force is zero (Newton\'s first law), because the velocity is constant'], ['B1', words[1]]], style='skill')
 
 # ---------- 3.8.1 Newton's second law ----------
 M7 = "3.8.1 Newton's second law"
 def f_ma(rng):
     m = R(rng, 2, 2000); a = rng.choice([0.5, 1, 1.5, 2, 2.5, 3, 0.2, 0.8]); Rr = R(rng, 10, 900)
     D = m * a + Rr
-    return Q(M7, 'F = ma', 'easy', 'A car of mass %d kg moves along a straight horizontal road. The resistance to motion is %d N and the car accelerates at %g m s^-2.\nFind the driving force.' % (m, Rr, a), scheme=[['M1', 'D - %d = %d x %g' % (Rr, m, a)], ['A1', '%s N' % num(D, 4)]], style='skill')
+    return Q(M7, 'F = ma', 'easy', ('A car of mass %d kg moves along a straight horizontal road. The resistance to motion is %d N and the car accelerates at %g m s^-2.\nFind the driving force.' if m >= 600 else 'A crate of mass %d kg is pulled along a straight horizontal track by a horizontal cable. The resistance to motion is %d N and the crate accelerates at %g m s^-2.\nFind the tension in the cable.') % (m, Rr, a), scheme=[['M1', ('D' if m >= 600 else 'T') + ' - %d = %d x %g' % (Rr, m, a)], ['A1', '%s N' % num(D, 4)]], style='skill')
 
 def lift(rng):
     m = R(rng, 300, 1200); p = R(rng, 40, 100); a = rng.choice([0.5, 1, 1.5, 2, 0.8]); dirn = rng.choice(['upwards', 'downwards'])
@@ -248,7 +250,7 @@ M8 = '3.8.2 Weight and gravity'
 def weight(rng):
     m = R(rng, 1, 100); gm = rng.choice([('the Moon', 1.6), ('Mars', 3.7), ('Jupiter', 24.8)])
     return Q(M8, 'Weight', 'easy', 'A rock has mass %d kg. Find its weight on Earth (g = 9.8) and on %s (g = %g), and explain the difference between mass and weight.' % (m, gm[0], gm[1]),
-             scheme=[['B1', '%s N' % num(m * g, 4)], ['B1', '%s N' % num(m * gm[1], 4)], ['B1', 'mass is the amount of matter (kg); weight is the gravitational force (N)']], style='skill')
+             scheme=[['B1', '%s N (or %s N)' % (num(m * g, 2), num(m * g, 3))], ['B1', '%s N' % num(m * gm[1], 4)], ['B1', 'mass is the amount of matter (kg); weight is the gravitational force (N)']], style='skill')
 
 def drop(rng):
     h = R(rng, 5, 100); m = R(rng, 1, 10); Rr = rng.choice([0, R(rng, 1, 5)])
@@ -367,7 +369,7 @@ def beam_tilt(rng):
     L = R(rng, 4, 10); W_ = R(rng, 50, 200); c = R(rng, 1, L // 2); d = R(rng, L // 2 + 1, L - 1)
     # supports at C (c from A) and D (d from A); load at end B; on point of tilting about D: R_C = 0
     X = W_ * (d - Rational(L, 2)) / (L - d) if L != d else None
-    return Q(M12, 'Tilting', 'exam', 'A uniform plank AB of length %d m and weight %d N rests horizontally on two supports at C and D, where AC = %d m and AD = %d m. A person of weight X N stands at B, and the plank is on the point of tilting about D.\nFind X.' % (L, W_, c, d),
+    return Q(M12, 'Tilting', 'exam', 'A uniform plank AB of length %d m and weight %d N rests horizontally on two supports at C and D, where AC = %d m and AD = %d m. A load of weight X N is placed at B, and the plank is on the point of tilting about D.\nFind X.' % (L, W_, c, d),
              scheme=[['B1', 'on the point of tilting about D, so the reaction at C is 0'], ['M1', 'moments about D: %d x %s = X x %d' % (W_, F(d - Rational(L, 2)), L - d)], ['A1', 'X = %s' % n3(X)]]) if d > Rational(L, 2) and X else None
 
 def beam_nonuni(rng):

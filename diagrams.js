@@ -144,7 +144,7 @@
     return t;
   };
   // Value tables written as text rows, "x | 1 | 1.5 | 2" then "y | 0.5 | 0.8 | 1.1", show as a real table
-  const TROW = /^[^|\n]{1,14} \| .*\|/;
+  const TROW = /^(?![^|]*\([^)|]*\|)[^|\n]{1,14} \| .*\|/;
   A.mathHtml = (s) => {
     const lines = String(s == null ? '' : s).split('\n');
     if (!lines.some((l) => TROW.test(l))) return render(esc(s));

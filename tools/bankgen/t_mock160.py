@@ -122,11 +122,11 @@ def f_aq():
         xY = math.log(float(Fr(Y) / p)) / math.log(float(q))
         if abs((xY * 100) % 1 - 0.5) < 0.02: continue
         q_ = 'The curve with equation y = ab^x, where a and b are positive constants, passes through the points (%d, %s) and (%d, %s).' % (x1, F_(y1), x2, F_(y2))
-        parts = [('Find the value of a and the value of b.', [['M1', 'divides: b^%d = %s' % (x2 - x1, F_(qq))], ['A1', 'b = %s' % F_(q)], ['A1', 'a = %s' % F_(p)]]),
+        parts = [('Find the value of a and the value of b.', [['M1', 'divides: b%s = %s' % ('^%d' % (x2 - x1) if x2 - x1 > 1 else '', F_(qq))], ['A1', 'b = %s' % F_(q)], ['A1', 'a = %s' % F_(p)]]),
                  ('Find, to 3 significant figures, the value of x for which y = %s' % F_(Y), [['M1', '%s(%s)^x = %s and takes logs' % (F_(p), F_(q), F_(Y))], ['A1', 'x = %.3g' % xY]])]
         out.append(item(GR, 1610, q_, parts=parts, source='Spec 6.1 (the function a^x and its graph; layout of 2022 P2 Q2)', tpl='mks_e_aq',
-                        expl='Dividing the two equations: b^%d = %s, so b = %s and a = %s. Then (%s)^x = %s, x = ln(%s)/ln(%s) = %.3g.' % (
-                            x2 - x1, F_(qq), F_(q), F_(p), F_(q), F_(Fr(Y) / p), F_(Fr(Y) / p), F_(q), xY)))
+                        expl='Dividing the two equations: %sb = %s and a = %s. Then (%s)^x = %s, x = ln(%s)/ln(%s) = %.3g.' % (
+                            'b^%d = %s, so ' % (x2 - x1, F_(qq)) if x2 - x1 > 1 else '', F_(q), F_(p), F_(q), F_(Fr(Y) / p), F_(Fr(Y) / p), F_(q), xY)))
     return out
 
 

@@ -1,5 +1,6 @@
 """Question pack generator for Arete. Every question is built from a template with random numbers,
 and every answer is computed with sympy, so nothing is typed by hand. Run gen.py to rebuild packs-*.js."""
+from decimal import Decimal, ROUND_HALF_UP
 import random, json, hashlib, signal
 class Slow(BaseException): pass
 def _alarm(*a): raise Slow()
@@ -50,17 +51,20 @@ def fmt(e, asc=False):
     s = _re.sub(r'\ba(sin|cos|tan) ', r'arc\1 ', s)
     return s
 
+def half_up(v, d):
+    """v to d decimal places as text, a 5 rounding up as it does on paper (21.25 -> 21.3; '%.1f' gives 21.2)"""
+    q = Decimal('%.12g' % float(v)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)
+    return '%.*f' % (max(d, 0), q)
+
 def num(v, sf=3):
     """number to sf significant figures as text"""
     v = float(v)
     if v == 0: return '0'
     from math import log10, floor
     d = sf - int(floor(log10(abs(v)))) - 1
-    r_ = round(v, d)
-    if d <= 0: return str(int(round(r_)))
-    return ('%.' + str(d) + 'f') % r_
+    return half_up(v, d)
 
-def dp(v, d): return ('%.' + str(d) + 'f') % float(v)
+def dp(v, d): return half_up(v, d)
 
 def Q(topic, sub, diff, q, parts=None, scheme=None, expl='', style='exam', source=None):
     d = {'type': 'exam', 'subject': 'maths', 'topic': topic, 'subtopic': sub, 'difficulty': diff, 'style': style, 'q': q, 'explanation': expl}

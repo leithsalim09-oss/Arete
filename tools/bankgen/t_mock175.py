@@ -128,14 +128,12 @@ def f_deflate():
             shape, 'deflating' if 'balloon' in shape else 'melting', shape.split()[-1], what, shape.split()[-1], v, un, tu))
         parts = [('Show that\nd%s/dt = -k/%s^2\nwhere k is a positive constant.' % (v, v),
                   [['M1', 'V = %s, so dV/d%s = %s' % (Vf, v, dVd)], ['M1', 'dV/dt = -λ and d%s/dt = (dV/dt) ÷ (dV/d%s) = -λ/(%s)' % (v, v, dVd)], ['A1*', 'd%s/dt = -k/%s^2 with %s' % (v, v, kk)]]),
-                 ('Given that\n• the initial %s of the %s is %d %s\n• the %s of the %s %d %s later is %d %s\n• the volume continues to decrease at a constant rate until the %s is empty\n'
-                  'solve the differential equation to find a complete equation linking %s and t.' % (what, shape.split()[-1], R0, un, what, shape.split()[-1], Tm, tu, R1, un, shape.split()[-1] if 'balloon' in shape else '%s has melted' % shape.split()[-1], v),
+                 ('Given that\n• the initial %s of the %s is %d %s\n• the %s of the %s %d %s later is %d %s\n• the volume continues to decrease at a constant rate until %s\n'
+                  'solve the differential equation to find a complete equation linking %s and t.' % (what, shape.split()[-1], R0, un, what, shape.split()[-1], Tm, tu, R1, un, 'the balloon is empty' if 'balloon' in shape else 'it has melted', v),
                   [['M1', 'separates: ∫ %s^2 d%s = ∫ -k dt' % (v, v)], ['A1', '%s^3/3 = -kt + c' % v], ['M1', 'uses t = 0, %s = %d: c = %s' % (v, R0, frs(R0 ** 3, 3))],
                    ['dM1', 'uses t = %d, %s = %d to find k: k = %s' % (Tm, v, R1, frs(c, 3))], ['A1', '%s^3 = %d - %dt' % (v, R0 ** 3, c)]]),
                  ('Find the limitation on the values of t for which the equation in part (b) is valid.',
                   [['M1', 'sets %s = 0: t = %d/%d' % (v, R0 ** 3, c)], ['A1', '0 ≤ t ≤ %s' % tt]])]
-        q_ = q_.replace('%s is empty' % shape.split()[-1] + ' has melted', 'it has melted')
-        parts[1] = (parts[1][0].replace('until the snowball has melted is empty', 'until it has melted'), parts[1][1])
         out.append(item(CONN, 1740, q_, parts=parts, source='2020 Nov P1 Q14', tpl='mk175_deflate',
                         expl='Constant rate: dV/dt = -λ. With dV/d%s = %s the chain rule gives d%s/dt = -k/%s^2. Separating gives %s^3 = -3kt + %d, and %s = %d at t = %d gives %s^3 = %d - %dt. It is valid until %s = 0, at t = %s.' % (
                             v, dVd, v, v, v, R0 ** 3, v, R1, Tm, v, R0 ** 3, c, v, tt)))

@@ -161,7 +161,7 @@ def f_square():
                  ('find 1/x in the form c + d√%d, where c and d are rational.' % qn, [['M1', 'rationalises with %s' % st(p, -1, qn)], ['A1', st(*inv, qn)]])]
         assert comb[1] == 0
         out.append(item(SS, 1610, q_, parts=parts, source='Spec 2.2 (manipulating surds, rationalising; layout of the "in the form a + b√c" parts)', tpl='mks_sd_x',
-                        expl='x^2 = %s. x^2 - %dx = %s, as the √%d terms cancel. 1/x = %s/(%d) = %s.' % (st(*x2, qn), 2 * p, F_(comb[0]), qn, st(p, -1, qn), p * p - qn, st(*inv, qn))))
+                        expl='x^2 = %s. x^2 - %dx = %s, as the √%d terms cancel. 1/x = (%s)/(%d) = %s.' % (st(*x2, qn), 2 * p, F_(comb[0]), qn, st(p, -1, qn), p * p - qn, st(*inv, qn))))
     return out
 
 

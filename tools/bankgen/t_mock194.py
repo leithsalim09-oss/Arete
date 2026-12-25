@@ -65,7 +65,7 @@ def f_drug():
                   [['M1', 'evaluates x - %d at t = %d and t = %d: %s and %s' % (c, n, n + 1, d(f(n), 3), d(f(n + 1), 3))], ['A1', 'change of sign (and continuity), so the drug stops being effective in [%d, %d]' % (n, n + 1)]]),
                  ('Taking t_0 = %d as a first approximation, apply the Newton-Raphson method once to f(t) = %dte^(-%st) - %d to find a second approximation, t_1, giving your answer to 3 decimal places.' % (n, A, ks, c),
                   [['M1', "f'(t) = %de^(-%st)(1 - %st)" % (A, ks, ks)], ['M1', "t_1 = %d - f(%d)/f'(%d) = %d - (%s)/(%s)" % (n, n, n, n, d(f(n), 4), d(fd(n), 4))], ['A1', 't_1 = %s' % d(t1, 3)]])]
-        out.append(item(1720, q_, parts=parts, source='Spec 9.5 (numerical methods in context; layout of 2019 P2 Q? / 2022 P1 Q8)', tpl='mks_n4_drug',
+        out.append(item(1720, q_, parts=parts, source='Spec 9.5 (numerical methods in context; layout of 2022 P1 Q8)', tpl='mks_n4_drug',
                         expl='dx/dt = %de^(-%st)(1 - %st) = 0 at t = %s, where x = %s mg. f(%d) = %s > 0 and f(%d) = %s < 0, so the root is in [%d, %d]. Newton-Raphson: t_1 = %s (the root is %s).' % (
                             A, ks, ks, g_(tm), '%.3g' % xm, n, d(f(n), 3), n + 1, d(f(n + 1), 3), n, n + 1, d(t1, 3), d(T_, 3))))
     return out

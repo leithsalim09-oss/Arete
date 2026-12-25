@@ -162,7 +162,7 @@
     lines.forEach((raw) => {
       const line = raw.trim();
       // a value table written as rows "x | 1 | 1.5 | 2" then "y | 0.5 | 0.8 | 1.1"
-      if (/^[^|]{1,14} \| .*\|/.test(line)) { rows.push(line); return; }
+      if (/^(?![^|]*\([^)|]*\|)[^|]{1,14} \| .*\|/.test(line)) { rows.push(line); return; }
       flushRows();
       const bullet = /^(?:[-•*–]|\u2022)\s+(.*)$/.exec(line);
       if (bullet) { list.push(bullet[1]); return; }

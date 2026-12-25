@@ -118,7 +118,7 @@ def f_parallel():
         ref = [j for j in range(3) if j not in (i1, i2)][0]
         scheme = [['M1', 'uses b = λa with the %s components: λ = %s' % ('ijk'[ref], F(k))], ['A1', 'p = %s' % F(pv)], ['A1', 'q = %s' % F(qv)]]
         out.append(item(PV, 1600, q_ + '\nFind the value of p and the value of q.', scheme=scheme, source='Spec 10.3 (parallel vectors; layout of 2018 P2 Q2)', tpl='mks_v0_parallel',
-                        expl='Parallel means b = λa. The %s components give λ = %s/%s = %s, so p = %s and q = %s.' % ('ijk'[ref], F(b[ref]), F(a[ref]), F(k), F(pv), F(qv))))
+                        expl='Parallel means b = λa. The %s components give %s = %sλ, so λ = %s, p = %s and q = %s.' % ('ijk'[ref], F(b[ref]), F(a[ref]), F(k), F(pv), F(qv))))
     return out
 
 
