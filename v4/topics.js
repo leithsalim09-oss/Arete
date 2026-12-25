@@ -6,6 +6,7 @@
   const PARTS = { 1: 'Pure', 2: 'Statistics', 3: 'Mechanics' }, part = (t) => (A.topic(t.id).topic.name.match(/^[123]/) || ['1'])[0];
   const gain = (t) => t.w * (1 - Math.min(1, t.at / 5)), marks = (n) => (n < 0.95 ? 'under a mark' : `about ${n < 3 ? String(Math.round(n * 2) / 2) : Math.round(n)} mark${Math.round(n * 2) / 2 === 1 ? '' : 's'}`);
   const grade = (t) => (t.g ? t.g.g : ''), names = (t) => t.n, best = (l) => l.slice().sort((a, b) => gain(b) - gain(a));
+  const lead = (l) => { const id = A.revise.next(sid), b = best(l), t = b.find((x) => x.id === id); return t ? [t].concat(b.filter((x) => x !== t)) : b; }; // today's topic to revise first (revise.js)
   let sid = 'maths', bit = keep.get('part', '1'), by = keep.get('size', 'marks');
   const listOf = (s, p) => V.topicsOf(s).filter((t) => s !== 'maths' || !p || part(t) === p);
 
@@ -44,7 +45,7 @@
   /* ---------- the wall of topics ---------- */
   const why = (t) => { const g = grade(t), w = V.worth(t.say); return `${g ? 'Grade ' + g : 'No grade yet'}${w ? `, worth ${marks(w)} a paper.` : g && t.g.next ? `. ${V.plural(Math.max(1, Math.round(A.GRADE_FLOOR[t.g.next] - t.g.r)), 'point')} to ${t.g.next}.` : '.'}`; };
   const drawWall = () => {
-    const box = V.$('#quilt'); if (!box) return; const l = listOf(sid, bit), W = box.clientWidth; box.style.minHeight = innerWidth <= 760 ? '' : Math.round(Math.max(420, l.length * 8000 / W)) + 'px'; const H = box.clientHeight, top = best(l)[0], first = new Set(best(l).slice(0, 3).map((t) => t.id));
+    const box = V.$('#quilt'); if (!box) return; const l = listOf(sid, bit), W = box.clientWidth; box.style.minHeight = innerWidth <= 760 ? '' : Math.round(Math.max(420, l.length * 8000 / W)) + 'px'; const H = box.clientHeight, top = lead(l)[0], first = new Set(lead(l).slice(0, 3).map((t) => t.id));
     const tag = (t) => `data-t4="${esc(t.id)}" href="#/wheel?t=${encodeURIComponent(t.id)}" data-g="${grade(t)}" aria-label="${esc(t.n)}, ${grade(t) ? 'grade ' + grade(t) : 'no grade yet'}" title="${esc(t.n)}"`;
     if (innerWidth <= 760) { const m = Math.max(...l.map(size)); box.className = 'rows'; box.innerHTML = chapters(l).map((c) => `<h3>${esc(c.n)}</h3>${c.ts.map((t) => `<a class="trow" ${tag(t)}><i class="gl">${grade(t) || '–'}</i><b>${esc(t.n)}</b><u style="width:${clamp(size(t) / m * 100, 4, 100).toFixed(0)}%"></u></a>`).join('')}`).join(''); return; }
     box.className = ''; let n = 0;
@@ -53,7 +54,7 @@
     void top;
   };
   const wall = () => {
-    const l = listOf(sid, bit), b = best(l).slice(0, 4), t = b[0], total = l.reduce((a, x) => a + gain(x), 0), known = !!(V.examFor(sid) || {}).stats && (sid !== 'maths' || bit === '1');
+    const l = listOf(sid, bit), b = lead(l).slice(0, 4), t = b[0], total = l.reduce((a, x) => a + gain(x), 0), known = !!(V.examFor(sid) || {}).stats && (sid !== 'maths' || bit === '1');
     return `<div class="bg"></div><div class="tw"><aside class="tside"><h1>Your <i>topics.</i></h1>
       <div class="seg" role="group" aria-label="Subject">${V.subjects().map((s) => `<button data-act="v4subj" data-s="${s.id}" aria-pressed="${s.id === sid}">${esc(s.name)}</button>`).join('')}</div>
       <a class="tnext" data-t4="${esc(t.id)}" data-g="${grade(t)}" href="#/wheel?t=${encodeURIComponent(t.id)}"><small>Do this next</small><b>${esc(t.n)}</b><span>${esc(why(t))}</span><em class="go">Practise</em></a>

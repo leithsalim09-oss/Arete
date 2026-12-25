@@ -29,11 +29,12 @@
   const early = new Set(Object.values(IDX).filter((d) => d.tier < 3).map((d) => d.topicId)), late = new Set(Object.values(IDX).map((d) => d.topicId).filter((t) => !early.has(t)));
   const allLate = (t) => late.has(t);
 
-  /* ---------- "I've learnt this": only topics that are on reach Today ---------- */
-  // Economics starts off (Leith, 24 Dec 2026: cards are for keeping a topic you have learnt, not for learning it). The
-  // other subjects start on. state.cardTopics holds only the topics somebody has switched. Progress is never touched.
-  const OFF = { econ: 1 };
-  const isOn = (T, subjectId, topicId) => { const e = T[topicId]; return e ? !!e.on : !(topicId && OFF[subjectId]); };
+  /* ---------- "I've revised this": only topics that are on reach Today ---------- */
+  // Today only goes over topics Leith has already revised, in every subject (Leith, 25 Dec 2026), so a topic is off until it
+  // is revised. What to revise each day is revise.js. state.cardTopics holds only the topics somebody has switched. Progress is never touched.
+  const START = { 'm-1-2-6-graphs-of-functions': Date.UTC(2026, 11, 25) }; // modulus: the one topic revised when this began
+  const isOn = (T, subjectId, topicId) => { const e = T[topicId]; return e ? !!e.on : !topicId || !!START[topicId]; };
+  PC.revisedAt = (topicId) => { const e = (A.state.cardTopics || {})[topicId]; return e ? e.t || 0 : START[topicId] || 0; };
   PC.topicOn = (subjectId, topicId) => isOn(A.state.cardTopics || {}, subjectId, topicId) && !(allLate(topicId) && !PC.mocksOver() && !(A.state.cardTopics || {})[topicId]);
   PC.setTopic = (topicId, on) => { (A.state.cardTopics = A.state.cardTopics || {})[topicId] = { on: on ? 1 : 0, t: Date.now() }; };
   // topics switched on by hand take turns, so one learnt today is not stuck behind the last one's cards

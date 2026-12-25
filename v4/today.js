@@ -51,13 +51,14 @@
   };
   let memo = {};
   const plan = () => {
-    const st = A.state, sig = [V.now(), st.questions.length, st.matches.length, (st.papers || []).length, (st.exams || []).length, (st.sprints || []).length].join();
+    const st = A.state, sig = [V.now(), st.questions.length, st.matches.length, (st.papers || []).length, (st.exams || []).length, (st.sprints || []).length, A.revise.list().map((x) => x.id)].join();
     if (memo.sig === sig) return memo;
     memo = { sig };
     try { const q = A.qplan.plan(A.qtodayInput()); memo.q = q.sessions[0] || null; } catch (e) { memo.q = null; }
     const exam = A.focusExams()[0];
     if (!memo.q) { const id = exam && V.weakest(exam, 15)[0]; if (id) memo.q = { topicId: id, subjectId: exam.subjectId, name: A.topic(id).topic.name, size: 'quick', minutes: 20 }; }
-    if (exam) { const m = exam.subjectId === 'econ' ? 25 : 20, id = V.weakest(exam, m).find((x) => !memo.q || x !== memo.q.topicId); if (id) memo.p = { sid: exam.subjectId, id, marks: m }; }
+    // the paper goes on a topic you are revising today when it can
+    if (exam) { const m = exam.subjectId === 'econ' ? 25 : 20, W = V.weakest(exam, m), rev = A.revise.list().map((x) => x.id), id = W.find((x) => rev.includes(x)) || W.find((x) => !memo.q || x !== memo.q.topicId); if (id) memo.p = { sid: exam.subjectId, id, marks: m }; }
     return memo;
   };
   V.plan = plan;

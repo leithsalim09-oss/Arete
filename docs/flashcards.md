@@ -63,8 +63,9 @@ more than its subject has left today, and "Study all" is the sum of the subjects
 ### How Today picks cards (23 Dec 2026)
 
 Leith asked for Today's algorithm to be checked ("make sure today algorithm is good"). The Anki scheduler is kept as it
-is. Four things were added on top (`flashcards.js`, checks in `tools/checks/study.cjs`):
+is. Five things were added on top (`flashcards.js`, checks in `tools/checks/study.cjs`):
 
+- **Only revised topics** (25 Dec 2026): a topic's cards stay out of Today until it is revised. What to revise each day: `docs/revise.md`.
 - **New cards a day per subject** (`cardPrefs.newBy`, `F.newLimit`): Comp Sci 15, Economics 10, Maths 3 by default, the
   paces agreed with ChatGPT. Before this one number (`newPerDay`, set to 100 on Leith's device) applied to every
   subject, so Today could offer 300 new cards. Change them in Manage cards, Deck options. `newPerDay` is now only for

@@ -19,7 +19,7 @@
       const decks = Object.entries(by).sort((a, b) => b[1] - a[1]);
       return { s, decks, n: decks.reduce((a, x) => a + x[1], 0) };
     };
-    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${s.topics.some((t) => A.playCards.topicOn(s.id, t.id)) ? 'None due' : 'None on yet'}</em>`}</li>`).join('');
+    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${s.topics.some((t) => A.playCards.topicOn(s.id, t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
   };
 
   /* ---------- what each tile says ---------- */
@@ -54,10 +54,11 @@
       const n = due(''), e = A.focusExams().find((x) => x.ctg) || A.focusExams().find((x) => (x.marks || 0) >= 80), run = A.paperInProgress(), d = driverTile(), notes = (A.state.notes || []).length, sid = (V.nextExam() || {}).subjectId || 'maths';
       return `<div class="wall" id="wall">
         ${tile('wR', 'papers', run ? 'papers/' + (run.phase === 'mark' ? 'mark' : 'sit') : 'papers', photo(V.img('desk')), '<h2>Race sim</h2>', raceTile())}
+        ${V.reviseTile()}
         ${tile('wC', 'cards', 'cards', photo(V.img('flashcards-tile')), `<div class="chd"><h2>Cards</h2><span>${n ? n + ' today' : 'Done for today'}</span></div><ul class="wdue">${dueList()}</ul>`, '')}
         ${tile('wM', 'mocks', 'test', photo(V.img('books-tile')), '<h2>Mocks</h2>', e ? inDays(V.daysTo(e.date)) : 'Practise by topic')}
         ${tile('wS', 'season', 'season', photo(V.img('circuit-tile')) + lap(), seasonTile(), '')}
-        ${tile('wT', 'topics', 'wheel?s=' + sid, `<div class="wquilt">${V.quiltSvg(sid)}</div>`, '<h2>Topics</h2>', 'Next: ' + V.nextTopic(sid).n)}
+        ${tile('wT', 'topics', 'wheel?s=' + sid, `<div class="wquilt">${V.quiltSvg(sid)}</div>`, '<h2>Topics</h2>', 'Next: ' + (V.tname(A.revise.next(sid)) || V.nextTopic(sid).n))}
         ${tile('wX', 'space', 'space', photo('v4/img/space.webp'), '<h2>Space</h2>', V.pagesTotal())}
         ${tile('wL', 'lessons', 'lessons', photo('v4/img/lessons-tile.webp'), '<h2>Lessons</h2>', V.lessonTile())}
         ${tile('wD', 'drivers', 'drivers', photo('gallery/driver-night.webp?v=2'), `<h2>${esc(d[0])}</h2>`, d[1])}

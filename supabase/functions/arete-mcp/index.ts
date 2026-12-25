@@ -63,7 +63,10 @@ export function makeHandler(env, doFetch) {
         });
       });
       const ex = (d.exams || []).map((e) => '- ' + (e.name || e.title || JSON.stringify(e)) + (e.date ? ' on ' + e.date : '')).join('\n');
-      return out.join('\n') + (ex ? '\n\n## Exams and tests\n' + ex : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions. Every question is "style":"skill" (a short drill on one method, like a class test) or "style":"exam" (written like a real exam paper). Qualifying mixes them by the topic rating as shown, and topic papers use only exam style, so match the style to what the topic needs.';
+      // what Areté has put on today's Revise list (revise.js)
+      const rv = d.revise || {}, nameOf = (id) => { for (const s of d.subjects || []) { const t = (s.topics || []).find((x) => x.id === id); if (t) return s.name + ': ' + t.name; } return id; };
+      const rev = (rv.picks || []).map((p) => '- ' + nameOf(p.id) + ', about ' + p.m + ' min' + ((rv.ticked || {})[p.id] ? ' (done)' : '')).join('\n');
+      return out.join('\n') + (rev ? '\n\n## Topics to revise on ' + rv.day + '\n' + rev : '') + (ex ? '\n\n## Exams and tests\n' + ex : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions. Every question is "style":"skill" (a short drill on one method, like a class test) or "style":"exam" (written like a real exam paper). Qualifying mixes them by the topic rating as shown, and topic papers use only exam style, so match the style to what the topic needs.';
     },
     async bank_summary(a) {
       const d = await loadData(), qs = d.questions || [], out = [];
