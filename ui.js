@@ -55,7 +55,7 @@
     const nav = NAV.map((n) => `<a href="${n[2]}" class="${n[0] === name ? 'on' : ''}" ${n[0] === name ? 'aria-current="page"' : ''}>${n[1]}</a>`).join('');
     return `<header class="top"><div class="topin"><a class="brand" href="#/">${A.logoHtml()}<span>Areté</span></a>
       <nav class="nav" aria-label="Main">${nav}</nav>
-      <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${st} day streak</span><a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></div></header>
+      <div class="top-r">${A.sync ? A.sync.dotHtml() : ''}<span class="streak">${st} day streak</span>${A.updateButton()}<a class="icon-btn" href="#/settings" aria-label="Settings">${A.icons.gear}</a></div></div></header>
       <main class="wrap">${inner}</main>`;
   };
 
