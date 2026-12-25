@@ -1722,3 +1722,20 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .paper .eq-question.ppr-q { font: 16px/1.42 Arial, 'Liberation Sans', Helvetica, sans-serif; }
 .msc .point.lvl input { appearance: textfield; -moz-appearance: textfield; display: block; width: 58px; height: 44px; border-radius: 10px; background: #ffffff12; color: var(--hi); }
 .msc label.point.lvl { display: flex; align-items: flex-start; gap: 12px; cursor: default; }
+
+/* Qualifying: which subject, before Q1, and the box for a mark given by level */
+.qsubs { display:grid;gap:6px }
+.mid:has(.qsubs) { gap:12px;margin-top:0 }
+.mid:has(.qsubs) h2 { font-size:30px }
+.mid:has(.qsubs) .fmt li { padding:10px 0 }
+.qsubs button { display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;align-items:baseline;min-height:46px;padding:10px 16px;text-align:left;border:1px solid #d2d2d2;border-radius:12px;color:#17181b;font:16px 'DM Sans' }
+.qsubs b { font-weight:600 }
+.qsubs span { color:#4e5157 }
+.qsubs button:hover { border-color:#8b8e96 }
+.qsubs [aria-pressed=true] { background:#17181b;border-color:#17181b;color:#fff }
+.qsubs [aria-pressed=true] span { color:#d4d4d6 }
+.ms3 label.point.lvl { display:flex;align-items:flex-start;gap:12px;cursor:default }
+.ms3 .point.lvl input { appearance:textfield;-moz-appearance:textfield;display:block;width:64px;height:46px;flex:none;border-radius:10px;background:#fff;color:#17181b;text-align:center;cursor:text }
+.legs em { font:13px var(--mono);opacity:.75 }
+body:not([data-v=home]) .legs em { display:none }
+@media(max-width:760px) { .qsubs button { grid-template-columns:1fr } }
