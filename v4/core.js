@@ -77,7 +77,7 @@
       if (A.fc.topicCards(t.id).length) out.push([V.bare(t.name) + ' cards', 'Deck', '#/cards/topic?id=' + encodeURIComponent(t.id), t.name]);
     }));
     A.taught.all().forEach((l) => out.push([l.title, 'Lesson', '#/lesson?id=' + encodeURIComponent(l.id)]));
-    (A.lessons || []).forEach((l) => { if (A.topic(l.topic)) out.push([l.title, l.teacher + ' lesson', '#/topics?s=' + l.subject + '&lesson=' + encodeURIComponent(l.title)]); });
+    (A.lessons || []).forEach((l) => { if (A.topic(l.topic)) out.push([l.title, l.teacher + ' video, ' + V.bare(A.topic(l.topic).topic.name), '#/wheel?t=' + encodeURIComponent(l.topic) + '&videos=1']); });
     return out;
   };
   V.find = () => {
