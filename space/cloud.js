@@ -83,7 +83,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flu
       body.forEach((x) => { there.add(x.id); const r = recs.get(x.id); if (!r || r.rev !== x.rev || !x.gone && !r.del && !here(x.id)) need.push(x.id); last = x.rev; }); top = Math.max(top, last); if (body.length < 1000) break;
     }
     const rows = [];
-    for (let i = 0; i < need.length; i += 15) for (const x of (await call('?select=id,rev,gone,data' + inList(need.slice(i, i + 15)))).body) rows.push({ ...x, page: x.gone ? null : await unpack(x.data, x.id), base: await base(x.id) });
+    for (let i = 0; i < need.length; i += 15) rows.push(...await Promise.all((await call('?select=id,rev,gone,data' + inList(need.slice(i, i + 15)))).body.map(async (x) => ({ ...x, page: x.gone ? null : await unpack(x.data, x.id), base: recs.has(x.id) ? await base(x.id) : null }))));
     rows.forEach((x) => there.add(x.id)); if (full || only) for (const id of only || [...recs.keys()]) if (!there.has(id) && recs.has(id)) { recs.delete(id); await ask('readwrite', (r, b) => { r.delete(id); b.delete(id); }).catch(() => {}); todo.add(id); } // the table was emptied, so it goes up again
     const got = rows.filter((x) => x.gone || x.page); let tries = 0;
     while (got.some((x) => S.busy(x.id))) { if (++tries > 40) throw Object.assign(new Error('busy'), { kind: 'busy' }); await wait(250); } // not in the middle of a stroke
@@ -101,7 +101,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flu
     pages.forEach((p) => { if (p.set && !sets.has(p.set)) { ['set', 'key', 'n', 'lab', 'quiet'].forEach((k) => delete p[k]); put.push(p.id); todo.add(p.id); } });
     held.forEach(([id, r]) => recs.set(id, { id, ...r }));
     if (put.length || off.length) { S.touch([...put, ...off.map((o) => o.id)]); await S.flush(); }
-    for (const [id, r, data] of held) { const now = recs.get(id); await note(id, { ...r, del: r.del || !!(now && now.del) }, data); }
+    await Promise.all(held.map(([id, r, data]) => { const now = recs.get(id); return note(id, { ...r, del: r.del || !!(now && now.del) }, data); }));
     if (!only && rows.length === got.length && top > cursor) { cursor = top; await ask('readwrite', (r) => { r.put({ id: '#', cursor }); }).catch(() => {}); }
     if (put.length || off.length) S.show(put, off);
   };
