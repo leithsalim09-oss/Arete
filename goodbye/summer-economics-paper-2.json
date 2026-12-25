@@ -1,0 +1,1007 @@
+{
+ "format": 1,
+ "id": "summer-economics-paper-2",
+ "title": "Economics Paper 2: National and International Economy",
+ "subject": "econ",
+ "for": "Summer 2027",
+ "board": "AQA-style 7136/2",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in either Context 1 or Context 2 in Section A.",
+  "Answer one essay from Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Data response",
+   "choose": 1,
+   "of": [
+    "q01",
+    "q02"
+   ],
+   "marks": 40
+  },
+  {
+   "name": "Section B",
+   "title": "Essays",
+   "choose": 1,
+   "of": [
+    "q03",
+    "q04",
+    "q05"
+   ],
+   "marks": 40
+  }
+ ],
+ "questionCount": 5,
+ "printedMarks": 200,
+ "questions": [
+  {
+   "id": "goodbye-summer-economics-paper-2-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Economic growth",
+   "subtopic": "Growth, potential output and fiscal policy",
+   "difficulty": 1810,
+   "style": "exam",
+   "q": "Context 1: The German economy\n\nStudy Extracts A, B and C and then answer all parts of Context 1 which follow.\n\nExtract B: What went wrong in Germany?\n\n 1  For many years Germany grew by selling cars, machines and chemicals to the rest of\n    the world. That model is now in trouble. Electricity costs about twice as much as\n    before the pandemic. China, once one of its best customers, has become a rival,\n    and its export prices are 17% lower than in 2022. Between August and November 2025\n 5  sales of German goods to the United States fell by 18% because of new tariffs.\n    There are also problems at home. Firms complain that rules and forms cost them €65\n    billion a year. Railways and bridges are in poor condition after a long period in\n    which the government invested too little. The population of working age is falling\n    by about 0.7% a year.\n10  As a result, the central bank believes that the output Germany can produce when it\n    uses its resources normally grows by only 0.4% a year. An economy with fewer\n    workers and little new capital cannot expect to grow quickly. Unemployment rose\n    from 6.0% in 2024 to 6.3% in 2025, although many firms still say that they cannot\n    find skilled staff.\n\nSource: Areté, using data from the Bundesbank, the IMF and the German Council of Economic Experts, 2025 and 2026\n\nExtract C: Germany borrows again\n\n 1  Since 2009 a rule in the German constitution, the ‘debt brake’, has kept\n    government borrowing very low. In 2025 parliament changed it. Most spending on\n    defence no longer counts, and a separate fund of €500 billion will be spent on\n    roads, railways, schools and clean energy over 12 years. The budget deficit is\n 5  forecast to double from 2.4% of GDP in 2025 to 5.2% in 2029.\n    Germany can afford it. Public debt was 62% of GDP in 2024, far less than in most\n    large economies. The IMF expects each extra euro of borrowing to add about 80\n    cents to output. The central bank forecasts growth of 1.3% in 2026 and 1.2% in\n    2027, better than in any year since 2022.\n10  However, the same forecast shows growth falling back to 0.8% in 2028 and 2029, and\n    inflation reaching 3.2% in 2027. Critics fear that some of the money will pay for\n    spending that was already planned. They want lower taxes on firms, which are due\n    to fall slowly until 2032, fewer rules and more skilled workers from abroad. The\n    government’s supporters answer that heavy public borrowing is the best way to\n15  bring lasting growth back to Germany.\n\nSource: Areté, using forecasts from the Bundesbank, December 2026, and the IMF, 2025 and 2026",
+   "parts": [
+    {
+     "label": "01",
+     "q": "Using the data in Extract A (Figure 1), calculate the total percentage change in Germany’s real GDP between 2022 and 2025. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place, shown as a fall, with the % sign: −1.2% (or ‘a fall of 1.2%’). Working: 0.991 × 0.995 × 1.002 = 0.98802; 0.98802 − 1 = −0.01198"
+      ],
+      [
+       "",
+       "Award 1 mark only for: 1.2% with no sign or word showing a fall; OR −1.2 without the % sign; OR the right answer to the wrong number of decimal places; OR a correct method with one arithmetic slip. Adding the three rates (−0.9 − 0.5 + 0.2 = −1.2) gives the same figure to one decimal place and earns both marks. Including the growth of 2022 itself scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "02",
+     "q": "Explain how the data in Extract A show that weak demand may have held back the German economy after 2022.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: exports and investment are both components of aggregate demand, AD = C + I + G + (X − M)"
+      ],
+      [
+       "",
+       "Figure 1: real GDP growth fell from 1.8% in 2022 to −0.9% in 2023 and −0.5% in 2024, and was only 0.2% in 2025"
+      ],
+      [
+       "",
+       "Figure 2: exports went from growth of 3.9% in 2022 to falls of 1.4%, 2.1% and 0.3%"
+      ],
+      [
+       "",
+       "Figure 2: investment fell in all four years, by most in 2024 (3.3%)"
+      ],
+      [
+       "",
+       "Why this is evidence: the years when exports and investment fell are the years when output fell, and the smaller falls of 2025 go with a small rise in output"
+      ],
+      [
+       "",
+       "Good answers may note limits: the figures do not show consumption, government spending or imports; investment also affects supply; two things that move together need not be cause and effect"
+      ]
+     ]
+    },
+    {
+     "label": "03",
+     "q": "Extract B (lines 11–12) states that ‘An economy with fewer workers and little new capital cannot expect to grow quickly’.\n\nWith the help of a diagram, explain how a smaller labour force and low investment may affect the rate of growth of an economy’s potential output.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: LRAS moving right by a small distance, compared with a larger movement in the past; or a production possibility frontier that hardly moves out. An actual fall in the labour force with no gain in productivity may shift LRAS left"
+      ],
+      [
+       "",
+       "Potential output: what an economy can produce when its resources are used at their normal rate; its growth is trend growth"
+      ],
+      [
+       "",
+       "Depends on the quantity and quality of the factors of production and on productivity"
+      ],
+      [
+       "",
+       "Fewer people of working age: less labour, so potential output falls unless each worker produces more. Application: Extract B, lines 8–9"
+      ],
+      [
+       "",
+       "Low investment: the capital stock grows slowly or wears out; workers have older machines; new technology spreads slowly. Application: Extract B, line 7"
+      ],
+      [
+       "",
+       "Both together: less capital per worker holds back output per hour"
+      ],
+      [
+       "",
+       "Consequence: growth of only 0.4% a year in potential output (Extract B, line 11); faster growth of demand would then lead to inflation and not to lasting growth"
+      ],
+      [
+       "",
+       "Other points that earn credit: the link with tax revenue and pensions; people working longer or migration may offset the fall"
+      ],
+      [
+       "",
+       "Good answers keep the growth of potential output apart from short-run changes in actual output"
+      ]
+     ]
+    },
+    {
+     "label": "04",
+     "q": "Extract C (lines 14–15) states that ‘heavy public borrowing is the best way to bring lasting growth back to Germany’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that a large rise in government borrowing is the best way for Germany to return to lasting economic growth.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: budget deficit, public debt, fiscal policy, short-run and long-run economic growth"
+      ],
+      [
+       "",
+       "Context: output lower in 2025 than in 2022; deficit to rise from 2.4% to 5.2% of GDP (Extract C, line 5)"
+      ],
+      [
+       "",
+       "Case for, demand: AD shifts right, multiplier of about 0.8 (Extract C, lines 7–8), spare capacity after three weak years, growth of 1.3% forecast"
+      ],
+      [
+       "",
+       "Case for, supply: the fund of €500 billion for roads, railways, schools and clean energy raises LRAS and may lead private firms to invest (crowding in)"
+      ],
+      [
+       "",
+       "Room to borrow: debt of 62% of GDP (Extract C, line 6); an opportunity cost arises if it does not invest while it can afford to"
+      ],
+      [
+       "",
+       "Diagram: AD and LRAS both shifting right, with real output rising more than the price level"
+      ],
+      [
+       "",
+       "Case against: the forecast itself shows the gain is short (Extract C, line 10) and prices rise faster (Extract C, line 11)"
+      ],
+      [
+       "",
+       "Causes on the supply side are not cured by demand: dear electricity, rules and forms, competition from China, fewer workers"
+      ],
+      [
+       "",
+       "Bottlenecks: too few builders and planners, so money buys higher prices or is spent late; imports take part of the multiplier"
+      ],
+      [
+       "",
+       "Risks: interest payments and higher bond yields, crowding out; money used for spending already planned; defence spending adds less to LRAS than transport or education"
+      ],
+      [
+       "",
+       "Alternatives: lower taxes on firms, deregulation, skilled migration, later retirement, training, cheaper energy, new trade agreements"
+      ],
+      [
+       "",
+       "Examples: the borrowing for infrastructure in the USA after 2021, or the spending programmes of 2009; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Depends on: what the money is spent on; how fast it can be spent well; whether other reforms come with it"
+      ],
+      [
+       "",
+       "Test the word ‘best’: borrowing may be necessary for growth and still fail without supply-side reform; ‘lasting’ points to LRAS and not AD"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion about lasting growth, comparing borrowing with at least one other policy"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P2 Q01–Q04 (shape)",
+   "explanation": "Figures checked on 25 December 2026. GDP, exports and investment: Destatis national accounts. Forecasts: Bundesbank, December 2026. Debt, multiplier, electricity prices and exports to the USA: IMF, 2025 and 2026. Unemployment and regulation: German Council of Economic Experts.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract A. Figure 1: Annual growth of real GDP, Germany, 2016 to 2025. Real GDP: 2016 2.2, 2017 2.8, 2018 1.1, 2019 1.0, 2020 −4.1, 2021 3.9, 2022 1.8, 2023 −0.9, 2024 −0.5, 2025 0.2 Figure 2: Annual change in the volume of exports and investment, Germany, 2022 to 2025. Exports: 2022 3.9, 2023 −1.4, 2024 −2.1, 2025 −0.3; Investment: 2022 −0.1, 2023 −2.0, 2024 −3.3, 2025 −0.5",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract A</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 1: Annual growth of real GDP, Germany, 2016 to 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">-7.5</text><line x1=\"64.0\" y1=\"242.8\" x2=\"542.0\" y2=\"242.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"246.8\" text-anchor=\"end\">-5</text><line x1=\"64.0\" y1=\"191.6\" x2=\"542.0\" y2=\"191.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"195.6\" text-anchor=\"end\">-2.5</text><line x1=\"64.0\" y1=\"140.4\" x2=\"542.0\" y2=\"140.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"144.4\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"89.2\" x2=\"542.0\" y2=\"89.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"93.2\" text-anchor=\"end\">2.5</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">5</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"140.4\" x2=\"542\" y2=\"140.4\" stroke=\"#000\"/><text x=\"87.9\" y=\"310.0\" text-anchor=\"middle\">2016</text><text x=\"135.7\" y=\"310.0\" text-anchor=\"middle\">2017</text><text x=\"183.5\" y=\"310.0\" text-anchor=\"middle\">2018</text><text x=\"231.3\" y=\"310.0\" text-anchor=\"middle\">2019</text><text x=\"279.1\" y=\"310.0\" text-anchor=\"middle\">2020</text><text x=\"326.9\" y=\"310.0\" text-anchor=\"middle\">2021</text><text x=\"374.7\" y=\"310.0\" text-anchor=\"middle\">2022</text><text x=\"422.5\" y=\"310.0\" text-anchor=\"middle\">2023</text><text x=\"470.3\" y=\"310.0\" text-anchor=\"middle\">2024</text><text x=\"518.1\" y=\"310.0\" text-anchor=\"middle\">2025</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">% change on a year earlier</text><path d=\"M87.9 95.3 L135.7 83.1 L183.5 117.9 L231.3 119.9 L279.1 224.4 L326.9 60.5 L374.7 103.5 L422.5 158.8 L470.3 150.6 L518.1 136.3\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"87.9\" cy=\"95.3\" r=\"3.2\" fill=\"#000\"/><text x=\"87.9\" y=\"87.3\" text-anchor=\"middle\" font-size=\"11\">2.2</text><circle cx=\"135.7\" cy=\"83.1\" r=\"3.2\" fill=\"#000\"/><text x=\"135.7\" y=\"75.1\" text-anchor=\"middle\" font-size=\"11\">2.8</text><circle cx=\"183.5\" cy=\"117.9\" r=\"3.2\" fill=\"#000\"/><text x=\"189.5\" y=\"111.9\" text-anchor=\"start\" font-size=\"11\">1.1</text><circle cx=\"231.3\" cy=\"119.9\" r=\"3.2\" fill=\"#000\"/><text x=\"237.3\" y=\"113.9\" text-anchor=\"start\" font-size=\"11\">1.0</text><circle cx=\"279.1\" cy=\"224.4\" r=\"3.2\" fill=\"#000\"/><text x=\"279.1\" y=\"239.4\" text-anchor=\"middle\" font-size=\"11\">−4.1</text><circle cx=\"326.9\" cy=\"60.5\" r=\"3.2\" fill=\"#000\"/><text x=\"326.9\" y=\"52.5\" text-anchor=\"middle\" font-size=\"11\">3.9</text><circle cx=\"374.7\" cy=\"103.5\" r=\"3.2\" fill=\"#000\"/><text x=\"380.7\" y=\"97.5\" text-anchor=\"start\" font-size=\"11\">1.8</text><circle cx=\"422.5\" cy=\"158.8\" r=\"3.2\" fill=\"#000\"/><text x=\"422.5\" y=\"173.8\" text-anchor=\"middle\" font-size=\"11\">−0.9</text><circle cx=\"470.3\" cy=\"150.6\" r=\"3.2\" fill=\"#000\"/><text x=\"464.3\" y=\"144.6\" text-anchor=\"end\" font-size=\"11\">−0.5</text><circle cx=\"518.1\" cy=\"136.3\" r=\"3.2\" fill=\"#000\"/><text x=\"518.1\" y=\"128.3\" text-anchor=\"middle\" font-size=\"11\">0.2</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Federal Statistical Office of Germany, 2026.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 2: Annual change in the volume of exports and investment, Germany, 2022</text><text x=\"8\" y=\"34\" font-weight=\"bold\">to 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">-4</text><line x1=\"64.0\" y1=\"250.0\" x2=\"542.0\" y2=\"250.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"254.0\" text-anchor=\"end\">-2</text><line x1=\"64.0\" y1=\"206.0\" x2=\"542.0\" y2=\"206.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"210.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"162.0\" x2=\"542.0\" y2=\"162.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"166.0\" text-anchor=\"end\">2</text><line x1=\"64.0\" y1=\"118.0\" x2=\"542.0\" y2=\"118.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"122.0\" text-anchor=\"end\">4</text><line x1=\"64.0\" y1=\"74.0\" x2=\"542.0\" y2=\"74.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"78.0\" text-anchor=\"end\">6</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"74.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"206.0\" x2=\"542\" y2=\"206.0\" stroke=\"#000\"/><text x=\"123.8\" y=\"310.0\" text-anchor=\"middle\">2022</text><text x=\"243.2\" y=\"310.0\" text-anchor=\"middle\">2023</text><text x=\"362.8\" y=\"310.0\" text-anchor=\"middle\">2024</text><text x=\"482.2\" y=\"310.0\" text-anchor=\"middle\">2025</text><text x=\"12\" y=\"184.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 184.0)\">% change on a year earlier</text><rect x=\"80.7\" y=\"120.2\" width=\"43.0\" height=\"85.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"102.2\" y=\"116.2\" text-anchor=\"middle\" font-size=\"11\">3.9</text><rect x=\"200.2\" y=\"206.0\" width=\"43.0\" height=\"30.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"221.7\" y=\"249.8\" text-anchor=\"middle\" font-size=\"11\">−1.4</text><rect x=\"319.7\" y=\"206.0\" width=\"43.0\" height=\"46.2\" fill=\"#555\" stroke=\"#000\"/><text x=\"341.2\" y=\"265.2\" text-anchor=\"middle\" font-size=\"11\">−2.1</text><rect x=\"439.2\" y=\"206.0\" width=\"43.0\" height=\"6.6\" fill=\"#555\" stroke=\"#000\"/><text x=\"460.7\" y=\"225.6\" text-anchor=\"middle\" font-size=\"11\">−0.3</text><rect x=\"123.8\" y=\"206.0\" width=\"43.0\" height=\"2.2\" fill=\"#fff\" stroke=\"#000\"/><text x=\"145.3\" y=\"221.2\" text-anchor=\"middle\" font-size=\"11\">−0.1</text><rect x=\"243.2\" y=\"206.0\" width=\"43.0\" height=\"44.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"264.8\" y=\"263.0\" text-anchor=\"middle\" font-size=\"11\">−2.0</text><rect x=\"362.8\" y=\"206.0\" width=\"43.0\" height=\"72.6\" fill=\"#fff\" stroke=\"#000\"/><text x=\"384.3\" y=\"291.6\" text-anchor=\"middle\" font-size=\"11\">−3.3</text><rect x=\"482.2\" y=\"206.0\" width=\"43.0\" height=\"11.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"503.8\" y=\"230.0\" text-anchor=\"middle\" font-size=\"11\">−0.5</text><rect x=\"12\" y=\"43\" width=\"14\" height=\"10\" fill=\"#555\" stroke=\"#000\"/><text x=\"32\" y=\"52\">Exports</text><rect x=\"262\" y=\"43\" width=\"14\" height=\"10\" fill=\"#fff\" stroke=\"#000\"/><text x=\"282\" y=\"52\">Investment</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Federal Statistical Office of Germany, 2026.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Exchange rates, inflation and development",
+   "difficulty": 1890,
+   "style": "exam",
+   "q": "Context 2: Egypt and its currency\n\nStudy Extracts D, E and F and then answer all parts of Context 2 which follow.\n\nExtract E: The pound is set free\n\n 1  For years Egypt’s central bank used its reserves to hold the pound at a value that\n    the market did not believe. Importers could not get dollars at the official rate,\n    goods were stuck in the ports, and by early 2024 a dollar cost more than twice as\n    much on the street as in a bank.\n 5  In March 2024 the central bank gave way and let the currency float. In a day the\n    price of a dollar went from about 31 pounds to about 50. On the same day the\n    International Monetary Fund raised its loan to $8 billion. A few weeks before, a\n    fund from the United Arab Emirates had agreed to invest $35 billion on Egypt’s\n    north coast.\n10  Egypt is one of the largest buyers of wheat in the world and imports much of its\n    fuel and medicine. A sudden fall in the currency makes nearly everything on the\n    shelves more expensive. Inflation, which had already reached 38% in September\n    2023, was still above 27% in the middle of 2024. Families on low incomes, who\n    spend most of their money on food, suffered most. The government also cut its\n15  subsidies for bread and fuel, as part of the agreement with the IMF.\n\nSource: Areté, using news reports and data from the IMF and the Central Bank of Egypt, 2023 to 2026\n\nExtract F: Two and a half years later\n\n 1  By 2025/26 the economy was growing by about 5% a year and public debt had fallen\n    from 92% of GDP to 85%. Dollars were once more easy to find in banks. When the\n    pound fell again in the spring of 2026, it recovered part of the loss by June\n    without help from the reserves. Supporters say that a flexible currency now takes\n 5  the shock that used to lead to a crisis.\n    The news is not all good. Inflation was 14.3% in November 2026, twice the central\n    bank’s target of 7%, and its main interest rate is 20.5%. Interest payments take\n    most of what the government collects in tax. The country’s external debt has\n    reached about $167 billion, and a weaker pound makes it harder to repay. Income in\n10  dollars from the Suez Canal was only $4.7 billion in 2025/26, compared with more\n    than $10 billion in 2023, because ships avoided the Red Sea.\n    The IMF programme ended in December 2026. Its critics say that Egypt has too few\n    exports to gain from a cheap currency, and that the poor have paid for the change.\n    Others argue that floating the pound has done Egypt far more good than harm.\n\nSource: Areté, using data from the IMF, the Central Bank of Egypt and news reports, 2026",
+   "parts": [
+    {
+     "label": "05",
+     "q": "Using the data in Extract D (Figure 3), calculate the percentage fall in the value of the Egyptian pound, measured in US dollars, between the end of February and 1 October 2026. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place with the % sign: 8.4% (accept −8.4%). Working: one pound was worth 1/47.9 = $0.020877 and then 1/52.3 = $0.019120; (0.019120 − 0.020877) / 0.020877 × 100 = −8.413..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: 9.2%, the rise in the price of a dollar (4.4 / 47.9 × 100); OR 8.4 without the % sign; OR the right answer to the wrong number of decimal places; OR a correct method with one arithmetic slip"
+      ]
+     ]
+    },
+    {
+     "label": "06",
+     "q": "Explain how the data in Extract D show that Egypt’s economic performance improved after 2023/24.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: low inflation and economic growth are both macroeconomic objectives, so they are measures of performance"
+      ],
+      [
+       "",
+       "Figure 4: inflation fell from 27.5% in 2023/24 to 16.6% and then 14.9%, a fall of 12.6 percentage points in two years"
+      ],
+      [
+       "",
+       "Figure 4: real GDP growth rose from 2.4% to 4.4% and then 5.1%, more than double"
+      ],
+      [
+       "",
+       "Why this is evidence: both indicators moved in the direction that the government wants, and at the same time, although faster growth often goes with higher inflation"
+      ],
+      [
+       "",
+       "Good answers may note limits: inflation of 14.9% is still high, and prices are still rising; growth was higher in 2021/22 (6.7%); Figure 3 shows a pound that was weaker in October than in February 2026; nothing is known here about unemployment or the balance of payments"
+      ]
+     ]
+    },
+    {
+     "label": "07",
+     "q": "Extract E (lines 11–12) states that ‘A sudden fall in the currency makes nearly everything on the shelves more expensive’.\n\nWith the help of a diagram, explain how a large fall in the exchange rate may lead to a higher rate of inflation.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: AD/AS with SRAS shifting left (up) as import costs rise, the price level rising from P1 to P2 and real output falling; AD shifting right may be added as net exports rise"
+      ],
+      [
+       "",
+       "A fall in the exchange rate means that more pounds are needed for each dollar, so imports cost more in pounds"
+      ],
+      [
+       "",
+       "Direct effect: imported finished goods, food and medicine are dearer in the shops"
+      ],
+      [
+       "",
+       "Indirect effect: firms pay more for imported fuel, parts and materials, so costs rise and SRAS shifts left (cost-push). Application: Extract E, lines 10–11"
+      ],
+      [
+       "",
+       "Demand side: exports are cheaper for foreigners and imports dearer at home, so net exports and AD may rise (demand-pull), more so if there is little spare capacity"
+      ],
+      [
+       "",
+       "Second round: workers ask for higher wages; if people expect more inflation, it lasts"
+      ],
+      [
+       "",
+       "The size of the effect depends on the size of the fall (from about 31 to about 50 pounds for a dollar), the share of imports in spending and how much of the cost firms pass on"
+      ],
+      [
+       "",
+       "Demand for food and fuel is price inelastic, so buyers cannot easily avoid the higher prices"
+      ],
+      [
+       "",
+       "A single fall raises the price level; the rate of inflation stays high only if the fall goes on or wages and expectations follow: credit this point well"
+      ],
+      [
+       "",
+       "Good answers mark both price levels and link each shift to its cause"
+      ]
+     ]
+    },
+    {
+     "label": "08",
+     "q": "Extract F (line 14) states that ‘floating the pound has done Egypt far more good than harm’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that allowing its currency to float has done the Egyptian economy more good than harm.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: fixed or managed and floating exchange rates, depreciation, foreign currency reserves, current account"
+      ],
+      [
+       "",
+       "Context: from about 31 to about 50 pounds for a dollar in March 2024; growth up and inflation down since then (Figure 4)"
+      ],
+      [
+       "",
+       "Good: ends the shortage of dollars (Extract E, line 2), so firms can buy the parts and materials that they need"
+      ],
+      [
+       "",
+       "Good: opened the way to the IMF loan and to foreign investment (Extract E, line 7); confidence rises"
+      ],
+      [
+       "",
+       "Good: reserves are no longer used up in defending the rate; the currency absorbs shocks (Extract F, lines 3–4)"
+      ],
+      [
+       "",
+       "Good: exports, tourism and money sent home from abroad become more attractive; AD shifts right; the Marshall–Lerner condition may hold in the long run"
+      ],
+      [
+       "",
+       "Harm: imported inflation and lower real incomes (Extract E, lines 11–12); regressive effect on families with low incomes"
+      ],
+      [
+       "",
+       "Harm: foreign debt costs more in pounds (Extract F, line 9); high interest rates of about 20% to support the currency and reduce inflation discourage investment"
+      ],
+      [
+       "",
+       "Few exports and inelastic demand for imports mean that the trade balance may not improve much (J-curve)"
+      ],
+      [
+       "",
+       "What would have happened otherwise: reserves would have run out and a worse crisis might have followed; inflation reached 38% before the float, so the float did not cause all of it"
+      ],
+      [
+       "",
+       "Other causes of the improvement: the investment from the United Arab Emirates, the IMF loan, tighter monetary and fiscal policy; other causes of weakness: the lost income of the Suez Canal"
+      ],
+      [
+       "",
+       "Examples: Turkey’s falling lira, Argentina, or the UK in 1992; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: short run (pain) and long run (gain); different groups; how quickly the change was made; whether reforms help exports to grow"
+      ],
+      [
+       "",
+       "Test the words: ‘far more’ in the quotation is hard to show; the data run only to 2026 and do not separate the float from the loan"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion that weighs good against harm for the whole economy"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q05–Q08 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Growth, inflation and debt: IMF country report and Ministry of Planning. Exchange rates: Central Bank of Egypt and news reports. March 2024: Ahram Online and Majalla. Inflation, interest rates and external debt: Central Bank of Egypt, December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract D. Figure 3: Number of Egyptian pounds needed to buy one US dollar, 2026. Pounds: End February 47.9, End March 54.4, End June 49.2, 1 October 52.3 Figure 4: Inflation and real GDP growth, Egypt, 2021/22 to 2025/26. Inflation: 21/22 13.2, 22/23 35.7, 23/24 27.5, 24/25 16.6, 25/26 14.9; Real GDP growth: 21/22 6.7, 22/23 3.8, 23/24 2.4, 24/25 4.4, 25/26 5.1",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract D</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 3: Number of Egyptian pounds needed to buy one US dollar, 2026</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"208.7\" x2=\"542.0\" y2=\"208.7\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"212.7\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"123.3\" x2=\"542.0\" y2=\"123.3\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"127.3\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">60</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"123.8\" y=\"310.0\" text-anchor=\"middle\">End February</text><text x=\"243.2\" y=\"310.0\" text-anchor=\"middle\">End March</text><text x=\"362.8\" y=\"310.0\" text-anchor=\"middle\">End June</text><text x=\"482.2\" y=\"310.0\" text-anchor=\"middle\">1 October</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">Egyptian pounds per US dollar</text><rect x=\"87.9\" y=\"89.6\" width=\"71.7\" height=\"204.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"123.8\" y=\"85.6\" text-anchor=\"middle\" font-size=\"11\">47.9</text><rect x=\"207.4\" y=\"61.9\" width=\"71.7\" height=\"232.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"243.2\" y=\"57.9\" text-anchor=\"middle\" font-size=\"11\">54.4</text><rect x=\"326.9\" y=\"84.1\" width=\"71.7\" height=\"209.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"362.8\" y=\"80.1\" text-anchor=\"middle\" font-size=\"11\">49.2</text><rect x=\"446.4\" y=\"70.9\" width=\"71.7\" height=\"223.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"482.2\" y=\"66.9\" text-anchor=\"middle\" font-size=\"11\">52.3</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Central Bank of Egypt and news reports, 2026.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 4: Inflation and real GDP growth, Egypt, 2021/22 to 2025/26</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"235.0\" x2=\"542.0\" y2=\"235.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"239.0\" text-anchor=\"end\">10</text><line x1=\"64.0\" y1=\"176.0\" x2=\"542.0\" y2=\"176.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"180.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"117.0\" x2=\"542.0\" y2=\"117.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"121.0\" text-anchor=\"end\">30</text><line x1=\"64.0\" y1=\"58.0\" x2=\"542.0\" y2=\"58.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"62.0\" text-anchor=\"end\">40</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"58.0\" stroke=\"#000\"/><text x=\"111.8\" y=\"310.0\" text-anchor=\"middle\">21/22</text><text x=\"207.4\" y=\"310.0\" text-anchor=\"middle\">22/23</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">23/24</text><text x=\"398.6\" y=\"310.0\" text-anchor=\"middle\">24/25</text><text x=\"494.2\" y=\"310.0\" text-anchor=\"middle\">25/26</text><text x=\"12\" y=\"176.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 176.0)\">%</text><rect x=\"77.4\" y=\"216.1\" width=\"34.4\" height=\"77.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"94.6\" y=\"212.1\" text-anchor=\"middle\" font-size=\"11\">13.2</text><rect x=\"173.0\" y=\"83.4\" width=\"34.4\" height=\"210.6\" fill=\"#555\" stroke=\"#000\"/><text x=\"190.2\" y=\"79.4\" text-anchor=\"middle\" font-size=\"11\">35.7</text><rect x=\"268.6\" y=\"131.8\" width=\"34.4\" height=\"162.2\" fill=\"#555\" stroke=\"#000\"/><text x=\"285.8\" y=\"127.8\" text-anchor=\"middle\" font-size=\"11\">27.5</text><rect x=\"364.2\" y=\"196.1\" width=\"34.4\" height=\"97.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"381.4\" y=\"192.1\" text-anchor=\"middle\" font-size=\"11\">16.6</text><rect x=\"459.8\" y=\"206.1\" width=\"34.4\" height=\"87.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"477.0\" y=\"202.1\" text-anchor=\"middle\" font-size=\"11\">14.9</text><rect x=\"111.8\" y=\"254.5\" width=\"34.4\" height=\"39.5\" fill=\"#fff\" stroke=\"#000\"/><text x=\"129.0\" y=\"250.5\" text-anchor=\"middle\" font-size=\"11\">6.7</text><rect x=\"207.4\" y=\"271.6\" width=\"34.4\" height=\"22.4\" fill=\"#fff\" stroke=\"#000\"/><text x=\"224.6\" y=\"267.6\" text-anchor=\"middle\" font-size=\"11\">3.8</text><rect x=\"303.0\" y=\"279.8\" width=\"34.4\" height=\"14.2\" fill=\"#fff\" stroke=\"#000\"/><text x=\"320.2\" y=\"275.8\" text-anchor=\"middle\" font-size=\"11\">2.4</text><rect x=\"398.6\" y=\"268.0\" width=\"34.4\" height=\"26.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"415.8\" y=\"264.0\" text-anchor=\"middle\" font-size=\"11\">4.4</text><rect x=\"494.2\" y=\"263.9\" width=\"34.4\" height=\"30.1\" fill=\"#fff\" stroke=\"#000\"/><text x=\"511.4\" y=\"259.9\" text-anchor=\"middle\" font-size=\"11\">5.1</text><rect x=\"12\" y=\"27\" width=\"14\" height=\"10\" fill=\"#555\" stroke=\"#000\"/><text x=\"32\" y=\"36\">Inflation</text><rect x=\"262\" y=\"27\" width=\"14\" height=\"10\" fill=\"#fff\" stroke=\"#000\"/><text x=\"282\" y=\"36\">Real GDP growth</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: IMF and Egypt’s Ministry of Planning, 2026. Years end in June. Inflation is the</text><text x=\"8\" y=\"347.0\" font-size=\"11\" font-style=\"italic\">rate in June.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Fiscal policy",
+   "subtopic": "The composition of public spending",
+   "difficulty": 1750,
+   "style": "exam",
+   "q": "Essay 1\n\nSince 2012 the UK’s state pension has gone up each year by the rise in prices, the rise in average earnings or 2.5%, whichever is highest. The Office for Budget Responsibility estimates that this ‘triple lock’ will add about £15.5 billion a year to public spending by 2029–30, three times as much as was first expected. As the population ages, it expects the cost of state pensions to rise from about 5% of GDP now to about 9% in 50 years.",
+   "parts": [
+    {
+     "label": "09",
+     "q": "Explain how an ageing population may affect the performance of an economy.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Ageing population: a rising share of older people; the dependency ratio rises"
+      ],
+      [
+       "",
+       "Labour supply: fewer workers for each pensioner, so potential output grows more slowly (LRAS diagram)"
+      ],
+      [
+       "",
+       "Public finances: more spending on pensions, health and social care, and less revenue from income tax and national insurance, so the budget deficit tends to rise"
+      ],
+      [
+       "",
+       "Productivity: older workers have more experience, but may retrain less often; more jobs in care, where productivity rises slowly"
+      ],
+      [
+       "",
+       "Demand: retired people save less or run down their savings, so consumption may hold up; its pattern changes towards health and leisure"
+      ],
+      [
+       "",
+       "Labour market: shortages of workers push wages up, which may cause cost-push inflation and lead firms to invest in machines"
+      ],
+      [
+       "",
+       "Inactivity: some people of working age leave work to care for relatives"
+      ],
+      [
+       "",
+       "Possible gains: unpaid childcare and volunteering by the retired; new markets for firms"
+      ],
+      [
+       "",
+       "Level 3 answers link age structure to at least two objectives, such as growth, inflation and the budget balance, in clear steps"
+      ]
+     ]
+    },
+    {
+     "label": "10",
+     "q": "Evaluate the view that the UK government should spend less on state pensions and more on education and infrastructure.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Terms: transfer payments, current and capital spending, human capital, opportunity cost"
+      ],
+      [
+       "",
+       "Case for: spending on education and infrastructure raises productivity and shifts LRAS right (diagram); lasting growth raises tax revenue, which can help to pay for pensions later"
+      ],
+      [
+       "",
+       "The triple lock lets pensions rise faster than wages or prices over time; the cost was three times the first estimate, so it is hard to plan"
+      ],
+      [
+       "",
+       "Fairness between generations: workers pay for pensions while many face high rents and student loans; some pensioners are well off"
+      ],
+      [
+       "",
+       "Case against: for many older people the state pension is most of their income; a cut would raise poverty, and they cannot easily go back to work"
+      ],
+      [
+       "",
+       "Pensioners on low incomes have a high marginal propensity to consume, so a cut reduces AD in the short run"
+      ],
+      [
+       "",
+       "People have planned their retirement around the present system and have paid national insurance; trust in the government"
+      ],
+      [
+       "",
+       "Investment may disappoint: long delays, projects that cost more than planned, and gains that come after many years; government failure in choosing projects"
+      ],
+      [
+       "",
+       "Other ways to pay for both: a higher pension age, a means test, a link to earnings only, higher taxes, or borrowing for investment"
+      ],
+      [
+       "",
+       "Examples: Australia’s means-tested pension; the UK’s rise in the pension age to 67 between 2026 and 2028; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Political reality: older people are more likely to vote, which may explain why the triple lock lasts"
+      ],
+      [
+       "",
+       "Depends on: how large the change is, who loses, which projects are chosen, how much investment already takes place"
+      ],
+      [
+       "",
+       "‘Should’ makes this a normative question: the balance between equity now and growth later is a value judgement"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P2 Q09–Q10 (shape)",
+   "explanation": "Figures checked on 25 December 2026. State pension: OBR, Fiscal risks and sustainability report, July 2026, and news reports of it (first estimate £5.2 billion a year).",
+   "detail": "Section B · Essay 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Financial markets and monetary policy",
+   "subtopic": "Bank regulation",
+   "difficulty": 1840,
+   "style": "exam",
+   "q": "Essay 2\n\nIn the financial crisis of 2007 to 2009 the UK government had to rescue several large banks. New rules then forced banks to pay for more of their lending with money from shareholders, known as capital, so that they could survive heavy losses. In December 2025 the Bank of England decided that the rules could be eased, and reduced its guide for the capital that banks should hold from 14% to 13% of their assets, adjusted for risk. It announced more changes in November 2026.",
+   "parts": [
+    {
+     "label": "11",
+     "q": "Explain how the failure of one large bank may spread to other banks and to the rest of the economy.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Systemic risk: the danger that the failure of one firm brings down the whole system"
+      ],
+      [
+       "",
+       "Direct links: banks lend to each other, so the failure of one leaves losses in others"
+      ],
+      [
+       "",
+       "Bank run: depositors and lenders fear that other banks have the same problem and take out their money; a bank with long-term loans and short-term deposits cannot pay everyone at once (liquidity)"
+      ],
+      [
+       "",
+       "Fire sales: banks sell assets quickly, prices fall, and other banks that hold the same assets make losses"
+      ],
+      [
+       "",
+       "Credit crunch: banks stop lending in order to protect themselves, so firms cannot invest and households cannot buy homes"
+      ],
+      [
+       "",
+       "AD falls (diagram: AD shifts left), output and employment fall; loans go unpaid, and banks lose more: a vicious circle"
+      ],
+      [
+       "",
+       "The payments system may stop, so firms cannot pay their workers or suppliers"
+      ],
+      [
+       "",
+       "Government finances: rescues and lower tax revenue raise public debt"
+      ],
+      [
+       "",
+       "Examples: Lehman Brothers in 2008; Silicon Valley Bank and Credit Suisse in 2023"
+      ],
+      [
+       "",
+       "Level 3 answers trace both stages, from bank to bank and from banks to the real economy"
+      ]
+     ]
+    },
+    {
+     "label": "12",
+     "q": "Evaluate the view that weaker rules for banks would be good for the UK economy.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "What rules: capital and liquidity ratios, leverage ratio, stress tests, ring-fencing; who sets them (Financial Policy Committee, Prudential Regulation Authority)"
+      ],
+      [
+       "",
+       "Case for: banks that need less capital can lend more, or more cheaply, so investment and consumption rise (AD now, LRAS later)"
+      ],
+      [
+       "",
+       "Financial services are a major export; lighter rules may keep business in London and attract new banks (competitiveness)"
+      ],
+      [
+       "",
+       "Rules cost money, and small banks feel this most, so barriers to entry are high and competition is weak"
+      ],
+      [
+       "",
+       "Banks are stronger than in 2007; the Bank of England’s own view is that the old level was more than was needed"
+      ],
+      [
+       "",
+       "Case against: a banking crisis is a very large negative externality, since taxpayers and the unemployed pay and not only the bank"
+      ],
+      [
+       "",
+       "Moral hazard: a bank that expects a rescue takes more risk; capital makes shareholders bear the loss"
+      ],
+      [
+       "",
+       "Banks may pay the extra money to shareholders and not lend it; lending may go to house buyers and push up house prices"
+      ],
+      [
+       "",
+       "Low demand for loans, and not a shortage of capital, may be the reason for weak lending"
+      ],
+      [
+       "",
+       "A race to the bottom if each country relaxes its rules to win business"
+      ],
+      [
+       "",
+       "Examples: light regulation in the UK before 2007 and the failure of Northern Rock; the collapse of Silicon Valley Bank after some rules had been relaxed in the USA; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Regulatory failure: too strict rules push risk to lenders outside the banks, where nobody watches it"
+      ],
+      [
+       "",
+       "Depends on: which rules, how much weaker, and the state of the credit cycle; a cut from 14% to 13% is not the same as the end of regulation"
+      ],
+      [
+       "",
+       "Costs and benefits come at different times: small gains each year against a rare but very large loss"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P2 Q11–Q12 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Bank of England, Financial Policy Committee, December 2025 and Financial Stability in Focus, November 2026.",
+   "detail": "Section B · Essay 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Trade and development",
+   "difficulty": 1900,
+   "style": "exam",
+   "q": "Essay 3\n\nDiamonds helped to turn Botswana from one of the poorest countries in Africa into one of the richest for its size. They normally bring in about three quarters of its foreign currency and a third of the government’s revenue. But cheap diamonds made in laboratories have reduced the demand for natural stones. Botswana’s real GDP fell by 2.8% in 2024 and by 0.7% in 2025, and the government has had to borrow much more. It now wants to build up tourism, farming and finance.",
+   "parts": [
+    {
+     "label": "13",
+     "q": "Explain how better health and education may help a less developed country to develop.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Development is wider than growth: income, health, education, freedom and choice; the HDI includes health and education directly"
+      ],
+      [
+       "",
+       "Education raises human capital, so workers are more productive and can use new technology (LRAS shifts right; diagram)"
+      ],
+      [
+       "",
+       "Better health: fewer days lost through illness, longer working lives, children who learn more at school"
+      ],
+      [
+       "",
+       "Skilled workers attract foreign direct investment and allow the country to move from farming to industry and services"
+      ],
+      [
+       "",
+       "Education of girls: more women in paid work, smaller families, healthier children"
+      ],
+      [
+       "",
+       "Higher incomes lead to more saving, investment and tax revenue, which pays for more schools and clinics (virtuous circle)"
+      ],
+      [
+       "",
+       "Better-informed citizens may demand better government and less corruption"
+      ],
+      [
+       "",
+       "Limits: gains take many years; educated people may leave (brain drain); there must be jobs that use their skills"
+      ],
+      [
+       "",
+       "Examples: South Korea’s investment in schools before its fast growth; treatment of HIV in Botswana"
+      ],
+      [
+       "",
+       "Level 3 answers separate the direct effect on development from the effect through growth"
+      ]
+     ]
+    },
+    {
+     "label": "14",
+     "q": "Evaluate the view that a developing country should not depend on exports of natural resources.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Meaning of dependence: a large share of exports, output or government revenue from a few primary products"
+      ],
+      [
+       "",
+       "Case for the view: prices of primary products swing widely because demand and supply are inelastic (diagram), so incomes and government revenue are unstable"
+      ],
+      [
+       "",
+       "Long-run fall in the terms of trade: demand for many raw materials is income inelastic (Prebisch–Singer hypothesis), and substitutes appear, as with laboratory diamonds"
+      ],
+      [
+       "",
+       "Dutch disease: exports of resources raise the exchange rate and make other industries less competitive"
+      ],
+      [
+       "",
+       "Resources run out; mining employs few people and may damage the environment; money may lead to corruption or conflict"
+      ],
+      [
+       "",
+       "Case against the view: comparative advantage; exports bring foreign currency, tax revenue and jobs which can pay for schools, roads and health"
+      ],
+      [
+       "",
+       "Resources attract foreign investment and technology, and a country may move on to processing them at home"
+      ],
+      [
+       "",
+       "Many poor countries have little else to sell at first; forced industrialisation with subsidies and tariffs has often failed"
+      ],
+      [
+       "",
+       "Management matters: a stabilisation or sovereign wealth fund, honest institutions, spending on human capital and infrastructure"
+      ],
+      [
+       "",
+       "Examples: Botswana, which grew for decades and now suffers; Norway’s oil fund; Nigeria or Venezuela, where oil brought few lasting gains; Chile’s copper fund"
+      ],
+      [
+       "",
+       "How to reduce dependence: education, tourism, trade agreements, help for new firms; each takes time and money, which resources may provide"
+      ],
+      [
+       "",
+       "Depends on: the resource (metals for batteries face rising demand), how long reserves will last, the quality of government, the stage of development"
+      ],
+      [
+       "",
+       "‘Should not depend’ is not the same as ‘should not export’: a country can use its resources to pay for a wider economy"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q13–Q14 (shape)",
+   "explanation": "Figures checked on 25 December 2026. GDP and the shares from diamonds: news report of Statistics Botswana data, 31 March 2026. Mining output and borrowing: IMF, September 2025.",
+   "detail": "Section B · Essay 3"
+  }
+ ]
+}
