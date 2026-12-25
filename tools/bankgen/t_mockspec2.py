@@ -336,7 +336,7 @@ def f_normal():
         q = 'The curve C has equation\ny = %s\nThe point P(%d, %d) lies on C.' % (ft, p, y0)
         parts = [('Find an equation of the tangent to C at P, giving your answer in the form y = mx + c', [
                      ['M1', 'dy/dx = %s' % poly_txt([(3, 'x^2'), (2 * a2, 'x'), (a1, '')])],
-                     ['M1', 'substitutes x = %d to get gradient %d and uses %s' % (p, m, pline(m, p, y0))],
+                     ['M1', 'substitutes x = %d to get gradient %d%s' % (p, m, ' and uses %s' % pline(m, p, y0) if m else ', so the tangent is horizontal')],
                      ['A1', tl]]),
                  ('The tangent to C at P meets C again at the point Q.\nUsing algebra, find the coordinates of Q.', [
                      ['M1', 'sets %s = %s to get %s = 0' % (ft, tl[4:], cubtxt)],
@@ -389,7 +389,7 @@ def f_rational():
         parts = [('', [['M1', 'factorises the numerator: %s' % ftxt(num)], ['M1', 'factorises the denominator: %s' % ftxt(den)],
                        ['A1', stxt]])]
         q2 = 'Express\n(%s)/(%s)\nin its simplest form.' % (P_(num), P_(den))
-        out.append(item('1.2.5 Polynomials', 'Simplifying rational expressions', 1570 + 30, q2, parts=[('Simplify fully.', parts[0][1])],
+        out.append(item('1.2.5 Polynomials', 'Simplifying rational expressions', 1570 + 30, q2, parts=parts,
                         source='Spec 2.6 (simplify rational expressions by factorising)', tpl='mks2_simplify',
                         expl='Factorise top (%s) and bottom (%s) and cancel the common factor: %s. Spec 2.6 gives x^3 + a^3 over x^2 - a^2 as an example; on the real papers this step sits inside partial fraction and function questions (2018 P2 Q11).' % (
                             ftxt(num), ftxt(den), stxt)))

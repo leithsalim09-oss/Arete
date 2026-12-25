@@ -192,7 +192,7 @@ def f_product():
         check_def(vt, integrand, lo, hi)
         parts = [('Find d/dx (%s).' % F, [['M1', 'product rule: %s' % ('ln x + x × (1/x)' if pw == 1 else '%sx%s ln x + x^%d × (1/x)' % (pw, '' if pw == 2 else '^%d' % (pw - 1), pw))], ['A1', dtxt]]),
                  ('Hence show that\n∫_(%s)^(%s) %s dx = %s' % (lo, hi, integrand, vt),
-                  [['M1', 'rearranges and integrates: ∫ %s dx = %s' % (integrand, ans.replace(' + c', ''))], ['dM1', 'substitutes the limits %s and %s' % (hi, lo)], ['A1*', vt]])]
+                  [['M1', 'rearranges and integrates: ∫ %s dx = %s' % (integrand, ans[:-4])], ['dM1', 'substitutes the limits %s and %s' % (hi, lo)], ['A1*', vt]])]
         out.append(item(DEF, 1740, 'In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.', parts=parts,
                         source='Spec 8.1 (integration as the reverse of differentiation; "hence show" layout of 2018 P1 Q13)', tpl='mk180_prodln',
                         expl='d/dx(%s) = %s, so %s. Between %s and %s this is %s.' % (F, dtxt, '∫ %s dx = %s' % (integrand, ans), lo, hi, vt)))
@@ -213,7 +213,7 @@ def f_product():
         check_def(vt, integrand, '0', hi)
         parts = [('Find d/dx (%s).' % F, [['M1', 'product rule'], ['A1', dtxt]]),
                  ('Hence find the exact value of\n∫_(0)^(%s) %s dx' % (hi, integrand),
-                  [['M1', 'rearranges: ∫ %s dx = %s' % (integrand, ans.replace(' + c', ''))], ['dM1', 'substitutes the limits %s and 0' % hi], ['A1', vt]])]
+                  [['M1', 'rearranges: ∫ %s dx = %s' % (integrand, ans[:-4])], ['dM1', 'substitutes the limits %s and 0' % hi], ['A1', vt]])]
         out.append(item(DEF, 1740, 'In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.', parts=parts,
                         source='Spec 8.1 (integration as the reverse of differentiation; "hence" layout of 2025 P1 Q16)', tpl='mk180_prodln',
                         expl='d/dx(%s) = %s. Integrating both sides and rearranging gives ∫ %s dx = %s, which between 0 and %s is %s.' % (F, dtxt, integrand, ans, hi, vt)))

@@ -146,7 +146,7 @@ def f_div_mod():
                   [['M1', 'tries a value where it fails, e.g. x = %s: |%dx - %d| = %s < %s = x - %d' % (fr(mid), a, b, fr(abs(a * mid - b)), fr(mid - cc), cc)],
                    ['A1', 'sometimes true: it is true for x = 0 (%d ≥ %d) but false for %s < x < %s' % (b, -cc, fr(lo), fr(hi))]])]
         out.append(item(EXH, 1720, q_, parts=parts, source='2019 P1 Q10', tpl='mk110_divmod',
-                        expl='(i) Every n is 2k or 2k + 1 (or 3k, 3k + 1, 3k + 2): %s. None leaves remainder 0. (ii) The V of y = |%dx - %d| has its vertex at x = %s, where the line y = x - %d is above it; the line is above the V for %s < x < %s, so the statement is sometimes true.' % (
+                        expl='(a) Every n is 2k or 2k + 1 (or 3k, 3k + 1, 3k + 2): %s. None leaves remainder 0. (b) The V of y = |%dx - %d| has its vertex at x = %s, where the line y = x - %d is above it; the line is above the V for %s < x < %s, so the statement is sometimes true.' % (
                             '; '.join(rows), a, b, fr(Rational(b, a)), cc, fr(lo), fr(hi))))
     return out
 
@@ -210,7 +210,7 @@ def f_exh_parity():
                    ['A1', 'this contradicts %s being %s, so m is %s' % (txt, given, concl)]])]
         q_ = 'In this question you must show all stages of your working.'
         out.append(item(CON, 1720, q_, parts=parts, source='2021 Nov P1 Q15', tpl='mk110_exhpar',
-                        expl='(i) Check every case n = 1 to %d and say so: %s. (ii) Assume the opposite, that m is %s: m = %s gives %s = %s, which is %s, a contradiction. Do not assume "%s is %s": that negates the wrong statement.' % (
+                        expl='(a) Check every case n = 1 to %d and say so: %s. (b) Assume the opposite, that m is %s: m = %s gives %s = %s, which is %s, a contradiction. Do not assume "%s is %s": that negates the wrong statement.' % (
                             K, '; '.join(vals), opp, P(sub), txt, f_, 'odd' if r else 'even', txt, 'even' if given == 'odd' else 'odd')))
     return out
 
@@ -251,7 +251,7 @@ def f_contra_ineq():
                      ('x and y are integers such that\n• x < 0\n• %s\nShow that %s' % (ie, res),
                       [['M1', 'expands and simplifies to %s' % step], ['A1*', 'divides by %s, which is %s, so the inequality %s: %s' % (div, 'negative' if div == '2x' else 'positive', 'reverses' if div == '2x' else 'keeps its direction', res)]])]
             out.append(item(CON, 1700, 'In this question you must show all stages of your working.', parts=parts, source='2022 P1 Q7', tpl='mk110_conineq',
-                            expl='(i) Assume the opposite and write the numbers in the form 2a or 2a + 1: %s, a contradiction. (ii) Expanding gives %s. x < 0, so dividing by %s %s the inequality and %s.' % (
+                            expl='(a) Assume the opposite and write the numbers in the form 2a or 2a + 1: %s, a contradiction. (b) Expanding gives %s. x < 0, so dividing by %s %s the inequality and %s.' % (
                                 s2, step, div, 'reverses' if div == '2x' else 'does not reverse', res)))
     return out
 

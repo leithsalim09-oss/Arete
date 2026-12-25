@@ -96,19 +96,19 @@ def f_cubic_tan():
         g = lambda t: np.polyval([-float(v) for v in c], np.tan(t))
         ans = [math.atan(r) + k * math.pi for k in range(m1, m2)]
         check(g, m1 * math.pi, m2 * math.pi, ans, hi_open=True)
-        q_ = 'f(x) = %s' % ft
+        q_ = 'f(x) = %s' % ft; rt = {4: '2'}.get(r, '√%d' % r)
         parts = [('(i) Calculate f(%d)\n(ii) Write f(x) as a product of two algebraic factors.\nUsing the answer to part (a)(ii),' % r,
                   [['B1', 'f(%d) = 0' % r],
                    ['M1', 'attempts the quadratic factor by division or comparing coefficients'],
                    ['A1', 'f(x) = (x - %d)(%s)' % (r, quad)]]),
                  ('prove that there are exactly two real solutions to the equation\n%s = 0' % fy,
                   [['M1', 'y^2 = %d from the linear factor, and attempts b^2 - 4ac for the quadratic factor' % r],
-                   ['A1', 'b^2 - 4ac = %d < 0 so no real roots from it; y = ±√%d are the only two real solutions' % (q * q - 4 * p * s, r)]]),
+                   ['A1', 'b^2 - 4ac = %d < 0 so no real roots from it; y = ±%s are the only two real solutions' % (q * q - 4 * p * s, rt)]]),
                  ('deduce the number of real solutions, for %dπ ≤ θ < %dπ, to the equation\n%s = 0' % (m1, m2, ftan),
                   [['B1', '%d (tan θ = %d once in each interval of length π)' % (m2 - m1, r)]])]
         out.append(item(QUAD, 1760, q_, parts=parts, source='2018 P2 Q6', tpl='mk156_cubic_tan',
-                        expl='f(%d) = 0 so (x - %d) is a factor and f(x) = (x - %d)(%s). The quadratic has discriminant %d < 0. In y, y^2 = %d gives exactly y = ±√%d. In tan θ the equation is -f(tan θ) = 0, so tan θ = %d only, which has one solution in each interval of length π: %d solutions. Twin of 2018 P2 Q6.' % (
-                            r, r, r, quad, q * q - 4 * p * s, r, r, r, m2 - m1)))
+                        expl='f(%d) = 0 so (x - %d) is a factor and f(x) = (x - %d)(%s). The quadratic has discriminant %d < 0. In y, y^2 = %d gives exactly y = ±%s. In tan θ the equation is -f(tan θ) = 0, so tan θ = %d only, which has one solution in each interval of length π: %d solutions. Twin of 2018 P2 Q6.' % (
+                            r, r, r, quad, q * q - 4 * p * s, r, rt, r, m2 - m1)))
     return out
 
 
@@ -133,19 +133,19 @@ def f_two_eqs():
         Rt = ('%d' % round(R)) if abs(R - round(R)) < 1e-9 else ('√%d' % (a * a + b * b))
         if abs(R - round(R)) > 1e-9 and a == b: Rt = '%d√2' % a
         q_ = NC_D
-        parts = [('(i) Solve, for 0 ≤ x < π/2, the equation\n%s\ngiving your answers in terms of π.' % ktxt,
+        parts = [('Solve, for 0 ≤ x < π/2, the equation\n%s\ngiving your answers in terms of π.' % ktxt,
                   [['M1', 'multiplies through to get sin x cos x on one side'],
                    ['M1', 'uses sin 2x = 2 sin x cos x: sin 2x = %s' % {math.sqrt(3) / 2: '√3/2', 1 / math.sqrt(2): '1/√2', 0.5: '1/2'}[sval]],
                    ['A1', 'one correct value'],
                    ['A1', 'x = %s and %s only' % tuple(exact)]]),
-                 ('(ii) Solve, for 0 ≤ θ < 360°, the equation\n%d sin θ - %d cos θ = %d\ngiving your answers to one decimal place.' % (a, b, c),
+                 ('Solve, for 0 ≤ θ < 360°, the equation\n%d sin θ - %d cos θ = %d\ngiving your answers to one decimal place.' % (a, b, c),
                   [['M1', 'writes in the form R sin(θ - α) with R = %s' % Rt],
                    ['A1', 'tan α = %s, α = %s°' % (fr(Q_(b, a)), dp(al))],
                    ['M1', 'sin(θ - %s°) = %d/%s and solves' % (dp(al), c, Rt)],
                    ['A1', 'one correct value'],
                    ['A1', '%s only' % deg_list(ans)]])]
         out.append(item(RFORM, 1700, q_, parts=parts, source='2018 P2 Q7', tpl='mk156_two_eqs',
-                        expl='(i) Multiply out: sin x cos x is a constant, so sin 2x = constant, with 2x in [0, π). (ii) %d sin θ - %d cos θ = %s sin(θ - %s°), so sin(θ - %s°) = %d/%s: θ = %s. Twin of 2018 P2 Q7.' % (
+                        expl='(a) Multiply out: sin x cos x is a constant, so sin 2x = constant, with 2x in [0, π). (b) %d sin θ - %d cos θ = %s sin(θ - %s°), so sin(θ - %s°) = %d/%s: θ = %s. Twin of 2018 P2 Q7.' % (
                             a, b, Rt, dp(al), dp(al), c, Rt, deg_list(ans))))
     return out
 

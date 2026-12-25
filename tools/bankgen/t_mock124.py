@@ -224,7 +224,7 @@ def f_brackets():
         scheme = [['M1', 'expands and collects on one side: %s %s 0' % (poly([(a, 2), (b, 1), (c, 0)]), sign)],
                   ['M1', 'critical values x = %s' % ' and x = '.join(r_[1] for r_ in rts)], ['A1', 'both critical values correct'], ['A1', st]]
         out.append(item(QI, 1620, q_, scheme=scheme, source='Spec 2.5 (inequalities with brackets; layout of 2022 P1 Q6(c))', tpl='mks_ineq_brackets',
-                        expl='Expanding gives %s %s 0. Its roots are %s. %s.' % (poly([(a, 2), (b, 1), (c, 0)]), sign, ' and '.join(r_[1] for r_ in rts), w)))
+                        expl='Expanding gives %s %s 0. Its roots are %s, so %s.' % (poly([(a, 2), (b, 1), (c, 0)]), sign, ' and '.join(r_[1] for r_ in rts), w)))
     # fractions: (x - p)/m - (x + q)/n ... make a quadratic: x^2/m - (x + q)/n sign k
     for m, n, qq, k, sign in [(2, 3, 1, 1, '<'), (3, 4, 2, 2, '>'), (4, 2, -3, 3, '≤'), (2, 5, 4, 1, '≥'), (3, 2, -1, 2, '<'), (6, 3, 2, 1, '≥')]:
         # x^2/m - (x + qq)/n sign k  ->  n x^2 - m x - m qq - m n k sign 0

@@ -3,6 +3,7 @@ Every module's templates use a fixed seed, so the same code always gives the sam
 import json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key
+from tidy import tidy_item
 from ratings import rating, R as RATINGS
 import t_alg, t_fn, t_seq, t_trig, t_expdiff, t_int, t_stats, t_mech, t_dec, t_dec_stats, t_mock184, t_mock126, t_mock173, t_mock182, t_mock1210, t_mock172, t_mock174, t_mockspec, t_mock2026, t_mock156, t_mock125, t_mock131, t_mock144, t_mock150, t_mock127, t_mock161, t_mock146, t_mock158, t_mockB, t_mockspec2, t_mock1104, t_mock170, t_mock132, t_mock155, t_mock151, t_mock128, t_mock191, t_mock129, t_mock1103, t_mock163, t_mock165, t_mock141, t_mock166, t_mock192, t_mock181, t_mock122, t_mock185, t_mock193, t_mock143, t_mock164, t_mock190, t_mock157, t_mock145, t_mock183, t_mock142, t_mock124, t_mock171, t_mock133, t_mock123, t_mock1101, t_mock152, t_mock160, t_mock130, t_mock154, t_mock120, t_mock121, t_mock162, t_mock153, t_mock140, t_mock1100, t_mock1102, t_mock194, t_mock110, t_mock175, t_mock186, t_mock180
 # newer modules keep their templates' ratings next to the templates (RATE), on the same scale as ratings.py
@@ -45,6 +46,7 @@ def main():
         old = old_ids(os.path.join(ROOT, fname))
         for i, m in enumerate(mods):
             for it in res[(name, i, m.__name__)]:
+                tidy_item(it)
                 it['id'] = old.get(text_key(it), it['id'])  # keep the id saved progress points at
                 if it['id'] in ids: continue
                 if name != 'maths-mock' and it['topic'] in MOCK_TOPICS and it.get('subtopic') not in MOCK_KEEP_SUBS: continue
