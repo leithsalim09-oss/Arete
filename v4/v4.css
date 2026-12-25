@@ -232,6 +232,8 @@ h2 { font:460 20px/1.2 var(--head);letter-spacing:-.025em }
 .offer .tx p { color:var(--soft);font-size:15px }
 .offer .tx .mono { color:var(--c) }
 .offer .tx .go { margin-top:auto;align-self:flex-start }
+div.offer { cursor:pointer }
+.offer .two { margin-top:auto;display:flex;flex-wrap:wrap;gap:10px }
 .own { margin-top:16px;display:grid;gap:18px }
 .rowf { display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center }
 .rowf fieldset { border:0;padding:0;min-width:0;max-width:100% }
@@ -1398,6 +1400,20 @@ button:disabled { opacity: .45; cursor: default; }
 .pace button.done { background: #2fbf6b55; color: #fff; }
 .pace button.part { background: #e8bd2e40; color: #fff; }
 .sitr { display: flex; gap: 10px; align-items: center; }
+.sitr .plain { min-height: 44px; white-space: nowrap; }
+.sitr .binb { padding: 0 6px; color: var(--soft); }
+.sitr .binb:hover { color: var(--hi); }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .sit .pace { grid-column: 1 / -1; grid-row: 2; height: 44px; }
+  .sitr { grid-column: -2; }
+}
+/* no room in the bar on a phone, so there it is at the end of the paper */
+.endbar .bine { display: none; }
+@media (max-width: 760px) {
+  .sit:has([data-act=pFinish]) .binb { display: none; }
+  .endbar { flex-wrap: wrap; }
+  .endbar .bine { display: inline-flex; }
+}
 .sit .cg-launch { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #ffffff10; color: var(--hi); }
 .sit .cg-launch span { display: none; }
 .sit .cg-launch svg { width: 20px; height: 20px; }
