@@ -17,7 +17,7 @@
   /* ---------- the papers on the desk ---------- */
   const cover = (o) => `<div class="cover"><span class="nm">Name</span><h3>${esc(o.subject)}</h3><h4>${esc(o.name)}</h4><div class="bx"><span>Time<b>${o.mins} min</b></span><span>Total marks<b>${o.marks}</b></span></div><ul><li>Answer all questions.</li><li>Show your working.</li></ul><div class="ft"><span>${esc(o.code || '')}</span><span>Areté practice paper</span></div></div>`;
   // the paper in progress is a card with two buttons in it, so it can also be thrown away; the others are one big button
-  const offer = (o) => { const t = o.bin ? 'div' : 'button'; return `<${t} class="panel offer" data-act="${o.act}" ${o.data} style="--c:${A.color(o.sid)}">${cover(o)}<span class="tx"><span class="mono">${esc(o.tag)}</span><h2>${esc(o.name)}</h2><p>${esc(o.why)}</p>${o.bin ? `<span class="two"><button class="go" data-act="${o.act}">${esc(o.go)}</button><button class="ghost" data-act="v4drop">Throw it away</button></span>` : `<span class="go">${esc(o.go)}</span>`}</span></${t}>`; };
+  const offer = (o) => { const t = o.bin ? 'div' : 'button'; return `<${t} class="panel offer" data-act="${o.act}" ${o.data} style="--c:${A.color(o.sid)}">${cover(o)}<span class="tx"><span class="mono">${esc(o.tag)}</span><h2>${esc(o.name)}</h2><p>${esc(o.why)}</p>${o.bin ? `<span class="two"><button class="go" data-act="${o.act}">${esc(o.go)}</button><button class="ghost" data-act="v4drop">DNF</button></span>` : `<span class="go">${esc(o.go)}</span>`}</span></${t}>`; };
   const offers = () => {
     const out = [], run = P(), S = (id) => (A.subject(id) || {}).name || '';
     if (run) { const left = mins(run.start + run.limit - Date.now()); out.push({ act: 'v4carry', bin: true, data: '', sid: run.subjectId, subject: S(run.subjectId), name: nameOf(run), mins: mins(run.limit), marks: run.marks, tag: S(run.subjectId) + (run.rank ? ', grade ' + run.rank : ''), why: run.phase === 'mark' ? 'You have finished this one. It is waiting to be marked.' : left > 0 ? `${V.plural(left, 'minute')} left on the clock.` : 'The time has run out, but you can still finish it.', go: run.phase === 'mark' ? 'Mark it' : 'Carry on' }); }
@@ -38,8 +38,8 @@
   // a paper that is not handed in lives only on this device: throwing it away takes its writing too, and nothing is marked or
   // rated. Its questions still rest for 14 days (paperAt, set at the start), so the next paper is a different one. A sprint stays booked.
   A.acts.v4drop = () => {
-    const p = P(); if (!p || !confirm(`Throw away this paper on ${nameOf(p)}? Your answers go with it, and it won't count towards anything.`)) return;
-    A.ui.paper = null; A.paperKeep(); V.dropBook('paper:' + p.start); A.toast('Paper thrown away');
+    const p = P(); if (!p || !confirm(`DNF this paper on ${nameOf(p)}? The paper and your writing go for good, and it won't count towards anything.`)) return;
+    A.ui.paper = null; A.paperKeep(); V.dropBook('paper:' + p.start); A.toast('DNF. Paper gone');
     if (A.parseRoute().key === 'papers') A.render(); else location.replace(p.shape ? '#/test?subject=' + p.subjectId : '#/papers');
   };
   A.acts.pDrop = A.acts.v4drop; // the full picker's button does the same
@@ -89,7 +89,7 @@
   // an Economics paper is numbered like AQA's, one number a part (aqa-sheet.js), so the strip shows its first number
   const numOf = (p, qs) => { const pl = A.paperPlanInfo(p, qs); return (i) => (pl ? A.aqa.numLabel(pl[i]).split('–')[0] : String(i + 1)); };
   const strip = (p, qs) => { const n = numOf(p, qs); return qs.map((q, i) => `<button data-act="v4to" data-i="${i}" style="flex:${A.qMarks(q)}" aria-label="Question ${n(i)}, ${V.plural(A.qMarks(q), 'mark')}">${p.subjectId === 'econ' && A.qMarks(q) < 2 ? '' : n(i)}</button>`).join(''); };
-  const BIN = '<button class="plain binb" data-act="v4drop">Throw away</button>';
+  const BIN = '<button class="plain binb" data-act="v4drop">DNF</button>';
   const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr"><button class="plain psplitb" data-act="v4psplit">${V.splitOn() ? 'One column' : 'Split view'}</button>${A.calculatorButton ? A.calculatorButton('paper') : ''}${BIN}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
   // split view: each question beside its writing space, the question kept in view while you write down the page
   A.acts.v4psplit = () => {
@@ -111,7 +111,7 @@
     render() {
       const p = P(); if (!p) return none;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
-      const qs = qsOf(p), s = A.subject(p.subjectId), end = '<div class="endbar"><button class="go" data-act="pFinish">Finish and mark it</button><a class="ghost" href="#/papers">Leave, the clock keeps running</a><button class="ghost bine" data-act="v4drop">Throw away</button></div>';
+      const qs = qsOf(p), s = A.subject(p.subjectId), end = '<div class="endbar"><button class="go" data-act="pFinish">Finish and mark it</button><a class="ghost" href="#/papers">Leave, the clock keeps running</a><button class="ghost bine" data-act="v4drop">DNF</button></div>';
       if (p.subjectId === 'maths' || p.subjectId === 'econ') {
         // the real exam sheet (Edexcel for Maths, AQA for Economics), exactly as papers.js sets it, with the writing
         // space where its printed lines go: one pad at the end of each question, none for multiple choice
