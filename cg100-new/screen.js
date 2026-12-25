@@ -259,6 +259,12 @@
       }
       return false;
     }
+    // past either end of the line the cursor comes round to the other. In a table the arrows go to the next cell instead
+    wrap(end) {
+      if (this.cell || !this.root.length) return false;
+      this.home(end);
+      return true;
+    }
     home(end) {
       this.path = [];
       this.i = end ? this.root.length : 0;
@@ -286,8 +292,8 @@
       if (k === '√') return this.template('sqrt'), true;
       if (BLANK[k]) return this.template(k), true;
       if (k === 'DEL') return this.del(), true;
-      if (k === '←') return this.step(-1);
-      if (k === '→k') return this.step(1);
+      if (k === '←') return this.step(-1) || this.wrap(true);
+      if (k === '→k') return this.step(1) || this.wrap(false);
       if (k === '↑') return this.climb(-1);
       if (k === '↓') return this.climb(1);
       return false;
@@ -536,6 +542,7 @@
       }
       if (this.e) {
         if (k === 'AC' || k === 'Back') return (this.e = null), true;
+        this.e.cell = true;
         if (this.e.key(k)) return true;
         if (['↑', '↓', '←', '→k'].includes(k)) this.commit();
       }

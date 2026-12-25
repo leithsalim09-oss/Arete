@@ -1381,9 +1381,40 @@ button:disabled { opacity: .45; cursor: default; }
 .busy #v-quali .qtop { padding-right: 64px !important; }
 
 /* the calculator beside a paper */
+.qtop .ghost, .qtop .cg-launch { flex: none; white-space: nowrap; }
+.qtop .cg-launch { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 46px; height: 46px; padding: 0 20px 0 16px; border: 1px solid var(--line2); border-radius: 40px; background: #14141680; color: var(--hi); font: 560 15px 'DM Sans'; }
+.qtop .cg-launch:hover { border-color: #ffffff66; }
+.qtop .cg-launch[aria-expanded=true] { background: #fff; color: #111; }
+.busy:has(.qtop .cg-launch) .util .cg-launch { display: none !important; }
 .sit .cg-launch[aria-expanded=true] { background: #fff; color: #111; }
 @media (min-width: 801px) {
   .cg-split .page { margin-right: var(--cg-width); }
+  /* in Qualifying the title stays on one line and the track makes way for the question */
+  .cg-split .qtop { gap: 12px; }
+  .cg-split .qtop h1 { min-width: 0; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cg-split .qtop .cg-launch { padding: 0; }
+  .cg-split .qtop .cg-launch span { display: none; }
+}
+@media (min-width: 801px) and (max-width: 1599px) {
+  .cg-split .lap3:not(.split) { grid-template-columns: 210px minmax(0, 1fr); grid-template-rows: auto; }
+  .cg-split .lap3 > .lm { display: none; }
+  .cg-split .lap3 > .tw, .cg-split .lap3 > .paper { grid-row: 1; }
+  .cg-split .lap3 .sheetact .secb:not([hidden]) { display: inline-flex; }
+  .cg-split .lap3 table { display: block; max-width: 100%; overflow-x: auto; }
+  .cg-split .qtop h1 { visibility: hidden; }
+  .cg-split #v-quali .qtop { padding-right: 0 !important; }
+  .cg-split .qtop .steps div { padding: 9px 12px; }
+}
+@media (max-width: 1180px) {
+  .qtop .cg-launch { padding: 0; }
+  .qtop .cg-launch span { display: none; }
+  .qtop h1 { min-width: 0; font-size: 22px; }
+}
+@media (min-width: 801px) and (max-width: 1180px) {
+  .cg-split .qtop h1 { display: none; }
+  .cg-split .qtop .steps { margin-left: auto; gap: 4px; }
+  .cg-split .qtop .steps div { padding: 9px 10px; }
+  .cg-split .qtop .steps b { display: none; }
 }
 @media (max-width: 800px) {
   .cg-split .page { padding-bottom: 62dvh !important; }
