@@ -10,14 +10,14 @@ for (const cardsDone of [true,false]) {
     const {sessions}=Q.plan({...input,sessionsToday,cardsDone});
     assert.ok(sessions.length<=3-done);
     assert.ok(sessions.filter(s=>s.size==='standard').length<=Math.max(0,2-done));
-    assert.ok(sessions.every(s=>s.topicId!=='c'||s.size==='standard'));
+    assert.ok(sessions.every(s=>s.size==='quick'));
     if(!cardsDone) assert.ok(sessions.length<=1&&sessions.every(s=>s.size==='quick'));
   }
 }
-assert.equal(Q.plan({...input,cardsDone:false,topics:[topic('c')]}).sessions.length,0);
+assert.equal(Q.plan({...input,cardsDone:false,topics:[topic('c')]}).sessions.length,1);
 assert.equal(Q.plan({...input,papersToday:[{subjectId:'maths'}]}).sessions.length,0);
 assert.equal(Q.plan({...input,exams:[{subjectId:'maths',date:'2026-12-14'}]}).sessions.length,0);
-assert.equal(Q.plan({...input,topics:[topic('c')]}).sessions[0].size,'standard');
+assert.equal(Q.plan({...input,topics:[topic('c')]}).sessions[0].size,'quick');
 const A = {DAY:86400000, acts:{},routes:{},state:{cards:[],revlog:[]},ui:{}};
 global.window={A};
 require('../../flashcards.js');
