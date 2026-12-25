@@ -494,6 +494,7 @@ input[type=range]::-moz-range-thumb { width:26px;height:26px;border-radius:50%;b
 body { overflow-x:hidden }
 .mast { position:fixed;z-index:12;top:0;left:0;right:0;width:auto;margin:0;height:calc(72px + var(--st));padding:var(--st) 26px 0;border:0;pointer-events:none;background:linear-gradient(#0c0d0ecc,transparent) }
 .mast>* { pointer-events:auto }
+.scrolled .mast { background:#0c0d0e;box-shadow:0 1px 0 var(--line) }
 .logo { font-size:28px }
 .logo svg { width:32px;height:32px }
 .page { width:auto;margin:0;padding:72px max(26px,calc((100vw - 1500px)/2)) 60px }

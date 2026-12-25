@@ -188,7 +188,8 @@
   F.readyCounts = (deck, now = Date.now()) => {
     const counts = F.counts(deck, now);
     const until = now + F.prefs().learnAhead * MIN;
-    counts.learn = F.all().filter(c => F.inDeck(c, deck) && (c.queue === 'learn' || c.queue === 'relearn') && c.due <= until).length;
+    const bur = F.buried(now); // a half-learnt card of a topic that is switched off is never dealt, so it is not counted
+    counts.learn = F.all().filter(c => F.inDeck(c, deck) && !bur.has(c.id) && (c.queue === 'learn' || c.queue === 'relearn') && c.due <= until).length;
     return counts;
   };
   // used by Home and Qualifying: cards waiting right now (learning and review, not new)
