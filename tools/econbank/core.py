@@ -180,7 +180,10 @@ def cite(t, ref, pat=r'\[\[(.+?)\]\]'):
         p = m.groups()[-1].strip()
         if before.strip(): p = p[0].lower() + p[1:]   # the phrase now sits inside our sentence
         return '%s (%s)' % (p, where)
-    return re.sub(pat, f, t)
+    out = re.sub(pat, f, t)
+    # two phrases from one line, or from lines that follow each other, need one reference and not "(line 3, line 3)"
+    out = re.sub(r'(?<![\w–])line (\d+)([;,]) line \1(?![\d–])', r'line \1', out)
+    return re.sub(r'(?<![\w–])line (\d+)([;,]) line (\d+)(?![\d–])', lambda m: 'lines %s–%s' % (m[1], m[3]) if int(m[3]) == int(m[1]) + 1 else m[0], out)
 
 def said(option, why, shown):
     """how many of an option's own words (not in the question or the right answer) the explanation uses"""
