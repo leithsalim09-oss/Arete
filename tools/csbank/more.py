@@ -14,7 +14,7 @@ def S(n, *lines):
     if len(points) > n and not head: head = ['Award one mark for each of the following, up to a maximum of %d marks.' % n]
     return [['', h] for h in head] + [['1', p] for p in points[:n]] + [['ALT 1', p] for p in points[n:]] + [['', l[1:]] for l in lines if l[0] == '!']
 
-BANDS = {8: ('7 to 8', '4 to 6', '1 to 3'), 9: ('7 to 9', '4 to 6', '1 to 3'), 10: ('8 to 10', '4 to 7', '1 to 3'), 11: ('8 to 11', '4 to 7', '1 to 3')}
+BANDS = {8: ('7 to 8', '4 to 6', '1 to 3'), 9: ('7 to 9', '4 to 6', '1 to 3'), 10: ('8 to 10', '4 to 7', '1 to 3'), 11: ('8 to 11', '4 to 7', '1 to 3'), 12: ('10 to 12', '5 to 9', '1 to 4')}
 
 def essay(n, top, *points):
     """A banded answer worth n marks. top says what the best answers do in this question. Each valid point is ticked,

@@ -100,7 +100,7 @@ A*; a longer run of routine arithmetic (routing tables, probing, Amdahl with a c
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
-Both components are covered (1,685 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+Both components are covered (1,744 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
 
 ## Second check and rewording (25 Dec 2026)
 
@@ -120,6 +120,21 @@ Added the same day, for Component 2 (each has a `why`):
   parentheses), three tables, NOT IN, queries to correct or read, second normal form and anomalies.
 - `t_files2.py` (6): file organisation and shared data as calculations (record position, reads for each kind of
   search, recovery from a transaction log, the lost update).
+
+Component 1 (same day):
+
+- `check_c1.py`, called by `check.py`, works the Component 1 answers out again from the printed question: Boolean steps
+  and tables, BNF, trees, stacks and queues, linked lists, routes, sort and search traces, trace tables, recursion,
+  token streams, model algorithms, and Big O by counting the lines that run as n doubles. Prose points cannot be
+  checked by script: they were read.
+- `t_c1prog2.py` (32): arrays of up to three dimensions, records, choosing a structure, stacks at work, new algorithms to
+  write, faulty ones to dry run and mend, Boolean logic from a context, growth rates with numbers, compression measures.
+  Every listing and model answer is run by `pseudo.py` when the pack is built.
+- `t_c1theory2.py` (27): lines of the specification with little or nothing in the bank before (standardisation, visual
+  and mark-up languages, real-time systems, design review, spoken input, backups with sizes, symbol tables,
+  optimisation, errors by stage), each in a context, and the topics with the lowest marks in the June 2026 report.
+- Before adding to either component, compare the draft with the `goodbye/` papers and the papers kept unseen, and never
+  repeat them.
 
 ## Adding more
 
