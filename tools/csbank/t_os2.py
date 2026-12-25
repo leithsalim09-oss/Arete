@@ -245,7 +245,7 @@ def register(B):
         'each booking updates the master file at once, and the record is locked to prevent double booking', 'staff wages suit batch processing: many similar calculations once a month with no user present', 'the wages can run at night when demand on the computers is low',
         'the information screens need data that is updated as soon as it changes, from a shared real time database', 'batch processing would not suit baggage or bookings, because the data would be out of date', 'baggage failure: bags are lost and flights delayed, so duplicate controllers and a manual procedure are needed',
         'booking failure: lost sales or two passengers with one seat, so a transaction log and a standby server are needed', 'wages failure is less urgent: the batch can be run again from the transaction file', 'real time systems cost more, because they must always be available'))
-    A(ROLE, 1860, '2020 C2 Q13', 'the 2020 essay asks what an operating system is for; this one makes the learner judge what is different on a phone',
+    A(ROLE, 1910, '2020 C2 Q13', 'a banded essay, A* on the real papers; the 2020 essay asks what an operating system is for; this one makes the learner judge what is different on a phone',
       'Discuss the role of the operating system in a smartphone.\nYour answer should refer to the user, the hardware and the security of the phone.' + SYN,
       scheme=essay(9, 'The best answers cover all three areas and use features particular to a phone.',
         'provides a touch interface with icons and gestures', 'offers accessibility features such as larger text or a screen reader', 'manages hardware such as the camera, GPS and motion sensors through device drivers',

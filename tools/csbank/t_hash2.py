@@ -75,7 +75,7 @@ def register(B):
     tl, trl = probe(ks, 7)
     ts, trs = probe(ks, 7, st)
     assert trl == {44: [2], 72: [2, 3], 58: [2, 3, 4], 30: [2, 3, 4, 5]} and trs == {44: [2], 72: [2, 5], 58: [2, 4], 30: [2, 0]}, (trl, trs)
-    A(CALC, 1920, 'SAM C2 Q4', 'two methods worked on the same keys and then judged, as in the specimen, with a second hashing calculation inside',
+    A(CALC, 1860, 'SAM C2 Q4', 'two methods worked on the same keys and then judged, as in the specimen, with a second hashing calculation inside',
       'A hash table has 7 locations, numbered 0 to 6. The home address of a record is key MOD 7. Records with the keys 44, 72, 58 and 30 are added to the empty table in this order. Two ways of dealing with collisions are considered.\nMethod 1: try the next location, one at a time.\nMethod 2: calculate a step, 5 - (key MOD 5), and keep adding the step to the address until a free location is found. After location 6 the count continues from 0.',
       ('a', 'Show that all four keys have the same home address.', S(1, '44, 72, 58 and 30 all leave a remainder of 2 when divided by 7')),
       ('b', 'State the location used for each record with method 1.', S(2, '44 at 2 and 72 at 3', '58 at 4 and 30 at 5')),

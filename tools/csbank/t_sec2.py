@@ -30,10 +30,10 @@ def register(B):
       ('d', 'Explain why the values of n used in practice are hundreds of digits long.', S(2, 'the private key could be worked out from a small n, by finding its factors or trying every value', 'with a very large n this would take far too long with any computer available')),
       diagram=svg_tables([('Keys', ['Person', 'Public key (e, n)', 'Private key (d, n)'], [['Amir', '(3, 55)', '(27, 55)'], ['Beth', '(%d, %d)' % (e, n), '(%d, %d)' % (d, n)]])]),
       expl='Encrypt for a person with that person\'s public key. %d = %d x %d + %d.' % (m ** e, m ** e // n, n, c))
-    g, p, a, b = 5, 23, 4, 3
+    g, p, a, b = 5, 23, 7, 3
     X, Y = pow(g, a, p), pow(g, b, p); K = pow(Y, a, p)
-    assert K == pow(X, b, p) and len({X, Y, K}) == 3
-    A(CRYPT, 1920, '2026 C2 Q9', 'in 2026 the sums scored 69% but the purpose only 35%; most of the marks here are for the purpose and its limits',
+    assert K == pow(X, b, p) and len({g, p, a, b, X, Y, K}) == 7  # a private value must never equal a number that is sent
+    A(CRYPT, 1880, '2026 C2 Q9', 'in 2026 the sums scored 69% but the purpose only 35%: four marks of routine sums and five for the purpose and its limits, so a top A',
       'Two computers use Diffie-Hellman key exchange. They agree the public values g = %d and p = %d. Computer 1 chooses the private value %d and computer 2 chooses the private value %d. Each sends the other the result of g^(private value) MOD p.' % (g, p, a, b),
       ('a', 'Calculate the two values that are sent.', S(2, 'computer 1 sends %d^%d MOD %d = %d MOD %d = %d' % (g, a, p, g ** a, p, X), 'computer 2 sends %d^%d MOD %d = %d MOD %d = %d' % (g, b, p, g ** b, p, Y))),
       ('b', 'Show that both computers obtain the same shared key.', S(2, 'computer 1: %d^%d MOD %d = %d' % (Y, a, p, K), 'computer 2: %d^%d MOD %d = %d' % (X, b, p, K))),

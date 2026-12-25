@@ -109,20 +109,13 @@ def register(B):
         else: mdr = acc; data[a] = acc
         tr.append((pc + 1, '%s %d' % (op, a), a, mdr, acc))
     assert tr == [(51, 'LDA 70', 70, 14, 14), (52, 'ADD 71', 71, 9, 23), (53, 'STA 72', 72, 23, 23)] and data[72] == 23
-    A(CPU, 1900, '2021 C2 Q3', 'the register roles of 2021 have to be used, not recalled: five registers followed through three instructions',
+    A(CPU, 1850, '2021 C2 Q3', 'the register roles of 2021 have to be used, not recalled: five registers followed through three instructions',
       'Part of the main memory of a computer is shown in Figure 1. LDA loads the value at an address into the accumulator, ADD adds the value at an address to the accumulator, and STA stores the accumulator at an address. The PC contains 50. It is increased by 1 during each fetch.',
       ('a', 'State the contents of the PC, CIR, MAR, MDR and accumulator when each of the three instructions has been executed.', S(6,
         *[x for pc, cir, mar, md, ac in tr for x in ('CIR %s, PC %d' % (cir, pc), 'MAR %d, MDR %d, accumulator %d' % (mar, md, ac))])),
       ('b', 'State which memory location has changed, and its new contents.', S(1, 'address 72 now contains %d' % data[72])),
       ('c', 'Explain why the MAR contains 70 at the end of the first instruction, although it contained 50 during the fetch.', S(2, 'during the fetch the MAR holds the address of the instruction (50)', 'during execution it is reused to hold the address of the data that the instruction needs (70)')),
       diagram=svg_tables([('Main memory', ['Address', 'Contents'], [[str(k), '%s %d' % v] for k, v in mem.items()] + [['70', '14'], ['71', '9'], ['72', '0']])]))
-    ins, st = 6, 3
-    assert ins * st == 18 and st + ins - 1 == 8
-    A(CPU, 1880, '2021 C2 Q7', 'pipelining has not been examined on the papers held; the table is easy, the wasted work after a branch is not',
-      'A processor deals with an instruction in three stages: fetch, decode and execute. Each stage takes one clock cycle. A second processor uses pipelining, so it can fetch one instruction while decoding another and executing a third.',
-      ('a', 'Calculate the number of clock cycles each processor needs to complete six instructions, if there are no branches.', S(3, 'without pipelining: 6 x 3 = 18 cycles', 'with pipelining: the first instruction is complete after 3 cycles', 'and one more is completed in each cycle after that: 3 + 5 = 8 cycles')),
-      ('b', 'Explain why pipelining gives less benefit in a program that contains many branch instructions.', S(3, 'the processor has already fetched and decoded the instructions that follow the branch', 'if the branch is taken, these are the wrong instructions and must be discarded (the pipeline is flushed)', 'the pipeline then has to be filled again, which wastes clock cycles')),
-      ('c', 'State one other situation in which an instruction in the pipeline has to wait.', S(1, 'it needs the result of an instruction that has not been completed', 'data has to be fetched from slow main memory')))
     hit, miss, p1, p2 = 4, 60, F(95, 100), F(80, 100)
     av = lambda p: p * hit + (1 - p) * miss
     assert av(p1) == F(34, 5) and av(p2) == F(76, 5)
@@ -158,7 +151,7 @@ def register(B):
       ('d', 'Suggest how the target of 5 minutes could be reached.', S(1, 'rewrite the program so that less of it has to be run in serial', 'use faster processors, so that the serial part takes less time')))
     f = lambda p: 4 + F(36, p) + F(p, 2)
     assert [f(p) for p in (4, 8, 16)] == [15, F(25, 2), F(57, 4)]
-    A(PAR, 1930, '2021 C2 Q7', 'the 2021 table and discussion with a cost for communication, so the best answer is not the most processors',
+    A(PAR, 1870, '2021 C2 Q7', 'the 2021 table and discussion with a cost for communication, so the best answer is not the most processors',
       'A simulation takes 40 minutes on one processor. 4 minutes of this is serial. The other 36 minutes can be shared equally between processors. Sharing the work and collecting the results adds 0.5 minutes for each processor used.',
       ('a', 'Calculate the total time taken with 4, 8 and 16 processors.', S(3, '4 processors: 4 + 36/4 + 4 x 0.5 = 15 minutes', '8 processors: 4 + 36/8 + 8 x 0.5 = 12.5 minutes', '16 processors: 4 + 36/16 + 16 x 0.5 = 14.25 minutes')),
       ('b', 'Discuss what these results show about using more processors.', S(4, 'going from 4 to 8 processors reduces the time, because the parallel part is shared further', 'going from 8 to 16 increases the time', 'because the extra 4 minutes of communication is more than the 2.25 minutes saved',

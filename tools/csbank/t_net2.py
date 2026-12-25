@@ -35,7 +35,7 @@ def register(B):
       ('d', 'The route A, C, F passes through fewer routers. Explain why it is not chosen.', S(1, 'its total cost is %d + %d = %d, because its links are slow: the routers compare cost and not the number of links' % (cost(100), cost(40), cost(100) + cost(40)))),
       diagram=fig, expl='Costs: %s.' % ', '.join('%s%s %d' % (a, b, cost(v)) for (a, b), v in links.items()))
     rt = {t: best(links, 'A', t) for t in 'BCDEF'}
-    A(CALC, 1900, '2023 C2 Q11', 'the 2023 cost table turned into the routing table a router really holds: five routes and the first step of each',
+    A(CALC, 1860, '2023 C2 Q11', 'the 2023 cost table turned into the routing table a router really holds: five routes and the first step of each',
       stem + '\nA router\'s routing table holds, for every destination, the lowest cost and the next router on the lowest cost route.',
       ('a', 'Produce the routing table for router A, showing the lowest cost and the next router for each of the destinations B, C, D, E and F.', S(5, *['%s: cost %d, next router %s' % (t, rt[t][0], rt[t][1][1]) for t in 'BCDEF'])),
       ('b', 'Explain why the table stores only the next router and not the whole route.', S(2, 'each router on the way uses its own table to choose the next step', 'so the tables are smaller, and if a later part of the network changes the packet can still be sent a different way')),
