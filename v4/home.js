@@ -58,6 +58,7 @@
         ${tile('wM', 'mocks', 'test', photo(V.img('books-tile')), '<h2>Mocks</h2>', e ? inDays(V.daysTo(e.date)) : 'Practise by topic')}
         ${tile('wS', 'season', 'season', photo(V.img('circuit-tile')) + lap(), seasonTile(), '')}
         ${tile('wT', 'topics', 'wheel?s=' + sid, `<div class="wtree">${V.wheelSvg(sid, true)}</div>`, '<h2>Topics</h2>', `Your ${A.subject(sid).name} wheel is ${V.full(sid)}% full`)}
+        ${tile('wL', 'lessons', 'lessons', photo('v4/img/lessons-tile.webp'), '<h2>Lessons</h2>', V.lessonTile())}
         ${tile('wD', 'drivers', 'drivers', photo('gallery/driver-night.webp?v=2'), `<h2>${esc(d[0])}</h2>`, d[1])}
         ${tile('wB', 'brain', 'brain', photo(V.img('brain')), '<h2>Brain</h2>', notes ? V.plural(notes, 'note') : 'Your notes')}
       </div>`;

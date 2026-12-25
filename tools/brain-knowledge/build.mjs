@@ -150,6 +150,7 @@ const FILES = {
     ['docs/claude-identity.md', 'Claude identity chip (read this first)', '#core #claude #identity', 'WHO YOU ARE: any Claude on any account reads this first. Role, who Leith is, every standing rule, how to work through the connector.'],
     ['docs/claude-claims.md', 'Claim board: how Claudes share the bank', '#core #claude #claim', 'How several Claude accounts split the bank without overlapping: Claim and Done notes, standing claims, open areas.'],
     ['docs/v4.md', 'Areté V4 look: pages, today bar and daily grade', APP, 'The live app since 23 Dec 2026: every page and what it replaced, the today bar, how each day is graded, writing on papers.'],
+    ['docs/lessons.md', 'How to send a lesson to Areté', APP, 'Read this before turning a teacher\'s PDF or OneNote lesson into an Areté lesson: the rules, the JSON format and how to send it.'],
     ['docs/topic-papers.md', 'Areté topic papers and S papers', APP, 'How topic papers are built for each grade, including S papers made of A* questions.'],
     ['docs/question-format.md', 'Question format: writing maths in questions', APP, 'How to write maths as plain text in questions and mark schemes (powers, fractions, integrals, roots), so the app draws it.'],
     ['docs/flashcards.md', 'Areté flashcards: decks, format and add_cards', APP, 'How the Cards page works, card types, and how to send cards through the connector.'],

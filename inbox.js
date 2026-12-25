@@ -43,7 +43,7 @@
       if (!g.ok || !Array.isArray(g.body) || !g.body.length) return;
       const log = A.state.inboxLog = A.state.inboxLog || [], seen = A.state.inboxSeen = A.state.inboxSeen || [], now = Date.now();
       const fresh = g.body.some(row => !seen.includes(row.id));
-      let q = 0, n = 0, c = 0;
+      let q = 0, n = 0, c = 0, l = 0;
       g.body.forEach((row) => {
         if (seen.indexOf(row.id) >= 0) return; // already imported, only the cleanup failed last time
         if (row.kind === 'questions') {
@@ -55,6 +55,11 @@
           const r = A.fc.fromItems(row.payload);
           c += r.added + r.updated;
           log.unshift({ ts: now, kind: 'cards', added: r.added, updated: r.updated, skipped: r.skipped.slice(0, 5) });
+        } else if (row.kind === 'note' && row.payload && A.taught.isLesson(row.payload.title)) {
+          // a lesson travels as a note (docs/lessons.md). One that can't be read stays in the Brain, so whoever sent it can look
+          const r = A.taught.take(row.payload.body), title = String(row.payload.title).slice(0, 120);
+          if (r.error) { A.state.lessonBad = { title, why: r.error }; if (!A.brain.byTitle(title)) A.brain.create(title, String(row.payload.body || '')); } else { l++; delete A.state.lessonBad; }
+          log.unshift({ ts: now, kind: 'lesson', added: r.error ? 0 : 1, title: r.error ? title : r.lesson.title, skipped: r.error ? [r.error] : [] });
         } else if (row.kind === 'note' && row.payload && row.payload.title) {
           // A note already in the Brain with the same title is not copied again when the body is the same, or when it is a
           // repo knowledge note also sent live (the repo copy wins and brain-knowledge.json keeps it fresh)
@@ -69,8 +74,8 @@
       // Never remove a note while it exists only on this device.
       const done = g.body.filter(row => row.kind !== 'note' || confirmed.has(row.id));
       if (done.length) await S.req('/rest/v1/ascent_inbox?id=in.(' + done.map((r) => r.id).join(',') + ')', { method: 'DELETE' });
-      if (q || n || c) A.toast('From Claude: ' + [q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
-      if (/^#\/(questions|brain|claude|cards)/.test(location.hash)) A.render();
+      if (q || n || c || l) A.toast((l && !(q || n || c) ? 'New: ' : 'From Claude: ') + [l ? A.plural(l, 'lesson') : '', q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
+      if (/^#\/(questions|brain|claude|cards|lessons)/.test(location.hash)) A.render();
     } catch (e) { /* try again on the next sync */ }
     finally { I.busy = false; }
   };

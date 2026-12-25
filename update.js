@@ -26,9 +26,9 @@
     await pause(50); // the sync starts collecting the inbox itself
     for (let i = 0; i < 80 && A.inbox.busy; i++) await pause(150);
     await A.inbox.pull();
-    const got = { questions: 0, cards: 0, note: 0 };
+    const got = { lesson: 0, questions: 0, cards: 0, note: 0 };
     (A.state.inboxLog || []).filter((x) => x.ts >= t0).forEach((x) => { got[x.kind] = (got[x.kind] || 0) + (x.added || 0) + (x.updated || 0); });
-    const list = [[got.questions, 'question'], [got.cards, 'card'], [got.note, 'note']].filter((x) => x[0]).map((x) => A.plural(x[0], x[1]));
+    const list = [[got.lesson, 'lesson'], [got.questions, 'question'], [got.cards, 'card'], [got.note, 'note']].filter((x) => x[0]).map((x) => A.plural(x[0], x[1]));
     return { list };
   };
   const inHand = () => (A.ui.ql && A.ui.ql.phase && A.ui.ql.phase !== 'done') || /^#\/(live|papers\/(sit|mark))/.test(location.hash);
