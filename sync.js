@@ -80,6 +80,7 @@
     try {
       if (!row.data.cardsOld && (A.state.cardsOld || []).length) row.data.cardsOld = A.state.cardsOld; // sent by a device whose app is too old to know them
       if (!row.data.cardTopics && A.state.cardTopics) row.data.cardTopics = A.state.cardTopics;
+      if (!row.data.cardFixes && A.state.cardFixes) row.data.cardFixes = A.state.cardFixes;
       A.state = A.upgrade(Object.assign(A.blank(), row.data));
       A.save();
     } finally { S.applying = false; }

@@ -152,6 +152,8 @@ const FILES = {
     ['docs/v4.md', 'Areté V4 look: pages, today bar and daily grade', APP, 'The live app since 23 Dec 2026: every page and what it replaced, the today bar, how each day is graded, writing on papers.'],
     ['docs/lessons.md', 'How to send a lesson to Areté', APP, 'Read this before turning a teacher\'s PDF or OneNote lesson into an Areté lesson: the rules, the JSON format and how to send it.'],
     ['docs/topic-papers.md', 'Areté topic papers and S papers', APP, 'How topic papers are built for each grade, including S papers made of A* questions.'],
+    ['docs/card-fixes.md', 'How to fix a card in Areté', '#core ' + APP, 'Read this when Leith says "fix my cards": where the list is, how to fix a flashcard and how to send it back.'],
+    ['docs/play-card-format.md', 'Card format: cards you play', APP, 'Every kind of question a flashcard can be, with its fields and how it is marked.'],
     ['docs/question-format.md', 'Question format: writing maths in questions', APP, 'How to write maths as plain text in questions and mark schemes (powers, fractions, integrals, roots), so the app draws it.'],
     ['docs/flashcards.md', 'Areté flashcards: decks, format and add_cards', APP, 'How the Cards page works, card types, and how to send cards through the connector.'],
     ['docs/sources.md', 'Sources: every resource and what is missing', APP, 'Every paper and resource Leith has sent, where its breakdown lives, and what is still missing.'],

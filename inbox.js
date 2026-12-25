@@ -60,6 +60,9 @@
           const r = A.taught.take(row.payload.body), title = String(row.payload.title).slice(0, 120);
           if (r.error) { A.state.lessonBad = { title, why: r.error }; if (!A.brain.byTitle(title)) A.brain.create(title, String(row.payload.body || '')); } else { l++; delete A.state.lessonBad; }
           log.unshift({ ts: now, kind: 'lesson', added: r.error ? 0 : 1, title: r.error ? title : r.lesson.title, skipped: r.error ? [r.error] : [] });
+        } else if (row.kind === 'note' && row.payload && A.cardFix && A.cardFix.isFix(row.payload.title)) {
+          A.cardFix.take(row.payload.title, row.payload.body); // a fixed card travels as a note too (card-fixes.js), and is checked before it is used
+          log.unshift({ ts: now, kind: 'card fix', added: 1, title: String(row.payload.title).slice(0, 80), skipped: [] });
         } else if (row.kind === 'note' && row.payload && row.payload.title) {
           // A note already in the Brain with the same title is not copied again when the body is the same, or when it is a
           // repo knowledge note also sent live (the repo copy wins and brain-knowledge.json keeps it fresh)
@@ -77,7 +80,7 @@
       if (q || n || c || l) A.toast((l && !(q || n || c) ? 'New: ' : 'From Claude: ') + [l ? A.plural(l, 'lesson') : '', q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
       if (/^#\/(questions|brain|claude|cards|lessons)/.test(location.hash)) A.render();
     } catch (e) { /* try again on the next sync */ }
-    finally { I.busy = false; }
+    finally { I.busy = false; if (A.cardFix) A.cardFix.soon(); }
   };
   // a manual check, with a plain reason when nothing arrives
   I.check = async () => {

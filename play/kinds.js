@@ -140,17 +140,17 @@ KINDS.type = {
   ready: st => (st.val || '').trim().length > 1,
   mark(p, st) {
     const text = st.val || '';
-    st.appeals = st.appeals || new Set();
-    const res = p.points.map(pt => markPoint(text, pt));
+    st.appeals = st.appeals || new Set(); const off = st.off || new Set(); // off: marks you took off yourself
+    const res = p.points.map((pt, i) => off.has(i) ? {hit: false, used: []} : markPoint(text, pt));
     const used = new Set(res.flatMap(r => r.used));
     const toks = tokens(text);
     const yours = p.code ? esc(text) : toks.map((t, i) => used.has(i) ? `<mark>${esc(t.raw)}</mark>` : esc(t.raw)).join('');
     const hits = res.filter((r, i) => r.hit || st.appeals.has(i)).length, total = p.need || p.points.length, got = Math.min(total, hits);
-    return {got, total, appealed: st.appeals.size > 0, html:
+    return {got, total, appealed: st.appeals.size > 0, pts: p.points.map((pt, i) => ({id: i, text: pt.text})).filter((_, i) => res[i].hit || st.appeals.has(i)), html:
       `<p class="lab">Your answer</p><div class="yours${p.code ? ' code' : ''}">${yours}</div>
        <p class="lab">${p.need ? `Any ${p.need} of these` : 'Mark points'}</p><ul class="marks">${p.points.map((pt, i) => {
          const ok = res[i].hit, ap = st.appeals.has(i);
-         const spare = p.need && !ok && !ap && got === total; return `<li class="${ok || ap ? 'y' : spare ? '' : 'n'}"><span class="t">${ok || ap ? '✓' : spare ? '·' : '✗'}</span><span>${tex(esc(pt.text))}</span>${ok || spare ? '<span></span>' : ap ? '<span class="said">you said it</span>' : `<button class="appeal" data-ap="${i}">I said this</button>`}</li>`;
+         const spare = p.need && !ok && !ap && got === total; return `<li class="${ok || ap ? 'y' : spare ? '' : 'n'}"><span class="t">${ok || ap ? '✓' : spare ? '·' : '✗'}</span><span>${tex(esc(pt.text))}</span>${ok || spare ? '<span></span>' : ap ? '<span class="said">you said it</span>' : off.has(i) ? '<span class="said">you took this off</span>' : `<button class="appeal" data-ap="${i}">I said this</button>`}</li>`;
        }).join('')}</ul>
        ${p.model ? `<p class="lab">Full marks answer</p><div class="model${p.code ? ' code' : ''}">${p.code ? esc(p.model) : tex(p.model)}</div>` : ''}`};
   }
@@ -595,11 +595,11 @@ KINDS.compare = {
   },
   ready: st => st.v && st.v.flat().filter(x => x.trim()).length >= 2,
   mark(p, st) {
-    st.appeals = st.appeals || new Set(); let got = 0, n = 0;
-    const cell = (i, j) => { const c = p.rows[i].cells[j], v = st.v[i][j].trim(), id = i * 2 + j, h = markPoint(v, c).hit, ok = h || st.appeals.has(id); n++; if (ok) got++;
-      return `<li class="${ok ? 'y' : 'n'}"><span class="t">${ok ? '✓' : '✗'}</span><span><small>${p.cols[j]} · ${p.rows[i].label}</small><br>${v ? (ok ? esc(v) : `<s>${esc(v)}</s>`) + '<br>' : ''}<b>${c.text}</b></span>${ok || !v ? '<span></span>' : `<button class="appeal" data-ap="${id}">I said this</button>`}</li>`; };
+    st.appeals = st.appeals || new Set(); const off = st.off || new Set(), pts = []; let got = 0, n = 0;
+    const cell = (i, j) => { const c = p.rows[i].cells[j], v = st.v[i][j].trim(), id = i * 2 + j, h = !off.has(id) && markPoint(v, c).hit, ok = h || st.appeals.has(id); n++; if (ok) { got++; pts.push({id, text: p.cols[j] + ': ' + c.text}); }
+      return `<li class="${ok ? 'y' : 'n'}"><span class="t">${ok ? '✓' : '✗'}</span><span><small>${p.cols[j]} · ${p.rows[i].label}</small><br>${v ? (ok ? esc(v) : `<s>${esc(v)}</s>`) + '<br>' : ''}<b>${c.text}</b></span>${ok || !v ? '<span></span>' : off.has(id) ? '<span class="said">you took this off</span>' : `<button class="appeal" data-ap="${id}">I said this</button>`}</li>`; };
     const html = `<ul class="marks">${p.rows.map((r, i) => cell(i, 0) + cell(i, 1)).join('')}</ul>`;
-    return {got, total: n, appealed: st.appeals.size > 0, html};
+    return {got, total: n, appealed: st.appeals.size > 0, pts, html};
   }
 };
 

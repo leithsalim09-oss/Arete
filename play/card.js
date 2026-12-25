@@ -14,10 +14,41 @@ const load = f => files[f] || (files[f] = new Promise((ok, no) => {
   s.onerror = () => { delete files[f]; s.remove(); no(new Error(f + ' did not load')); };
   document.head.append(s);
 }));
+/* ---------- a card ChatGPT has fixed lies over the one in the file (card-fixes.js) ---------- */
+const sum = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + s.length; };
+// the card as it is played now. A fix belongs to the wording it was made from: once the file's own card changes, that wins
+async function current(file, pid, fix) {
+  await load(file);
+  const own = CARDS.find(c => c.id === pid); if (!own) throw new Error('No card called ' + pid + ' in ' + file);
+  const base = sum(JSON.stringify(own)), use = !!(fix && fix.card && fix.base === base);
+  return {card: use ? fix.card : own, own, base, fixed: use};
+}
+// what may change in a fix. The id, subject, topic and name are the app's, so progress stays on the card
+const PARTS = ['why', 'start', 'ctx', 'steps', 'code', 'J', 'Q', 'K'];
+const BANNED = /<\/?(script|iframe|frame|object|embed|link|style|meta|base|form|input|button|textarea|img|image|video|audio|source|a|use|animate|set|foreignobject)\b|<[^>]*[\s"'\/]on\w+\s*=|javascript:|srcdoc|url\(/i;
+// tries a fix on the card it is for: {card, base} when it is safe to play, else {bad: [what is wrong]}
+async function tryFix(file, pid, fix, sent, tests) {
+  const now = await current(file, pid, fix), card = JSON.parse(JSON.stringify(now.card)), bad = [];
+  PARTS.forEach(k => { if (sent[k] === undefined) return; if (sent[k] === null) delete card[k]; else card[k] = sent[k]; });
+  if (!PARTS.some(k => sent[k] !== undefined)) return {bad: ['it changes nothing. Send at least one of ' + PARTS.join(', ')]};
+  if (JSON.stringify(card) === JSON.stringify(now.card)) return {bad: ['it is the same as the card already there']};
+  const m = JSON.stringify(card).replace(/\\"/g, '"').match(BANNED); if (m) return {bad: ['this is not allowed on a card: ' + m[0].slice(0, 60)]};
+  try {
+    await load('test-card.js'); bad.push(...CHECKCARDS([card]).bad);
+    // an unknown kind is reported above, and drawing it would throw
+    if (!bad.length) (Array.isArray(tests) ? tests : []).forEach(t => {
+      const lv = card[t.level] ? t.level : card.start, L = level(card, lv, Array.isArray(card[lv]) ? undefined : +t.case || 0), p = L.parts.find(x => x.kind === 'type');
+      if (!p) return bad.push(`a test needs a typed answer, and ${lv} has none`);
+      const got = KINDS.type.mark(p, {val: String(t.answer || '')}).got;
+      if (got !== +t.marks) bad.push(`your test answer “${String(t.answer).slice(0, 120)}” got ${got}, not ${t.marks}`);
+    });
+  } catch (e) { bad.push('it breaks: ' + e.message); }
+  return bad.length ? {bad: bad.slice(0, 12)} : {card, base: now.base};
+}
 async function show(o) {
-  await load(o.file);
-  const card = CARDS.find(c => c.id === o.pid); if (!card) throw new Error('No card called ' + o.pid + ' in ' + o.file);
-  draw(card, card[o.lv] ? o.lv : card.start, o);
+  const c = await current(o.file, o.pid, o.fix), go = card => draw(card, card[o.lv] ? o.lv : card.start, o);
+  if (!c.fixed) return go(c.card);
+  try { go(c.card); } catch (e) { console.error(e); go(c.own); } // a fix can never stop a card from being played
 }
 function clear() { clearInterval(tick); stage.innerHTML = ''; top.innerHTML = ''; }
 
@@ -64,7 +95,7 @@ function draw(card, lv, o) {
   upd();
   const first = parts.some(p => p.after) ? null : states.find(s => s.focus); window.focus();
   if (first && matchMedia('(hover:hover)').matches) setTimeout(() => first.focus({preventScroll: true}), 520);
-  let marked = false, moved = false;
+  let marked = false, moved = false, choosing = false, mine = false;
   function nextPart() {
     const n = els.findIndex(e => e.hidden); if (!card.steps || n < 0) return false;
     els.slice(0, n).forEach((e, i) => {
@@ -81,12 +112,17 @@ function draw(card, lv, o) {
   function reveal() {
     const secs = (performance.now() - t0) / 1000, target = parts.reduce((s, p) => s + (KINDS[p.kind].target ? KINDS[p.kind].target(p) : TARGET[p.kind]), 0), back = $('.face.bk');
     let note = o.note || {};
+    // what you were asked, wrote and got, kept with a comment so whoever fixes the card can see it
+    const plain = el => { const c = el.cloneNode(true); c.querySelectorAll('svg, button').forEach(x => x.remove()); c.querySelectorAll('.katex').forEach(k => { const t = k.querySelector('annotation'); k.textContent = t ? '$' + t.textContent + '$' : k.textContent; }); c.querySelectorAll('p, li, div, br, tr').forEach(x => x.after('\n')); c.querySelectorAll('td, th, .t').forEach(x => x.after(' ')); return c.textContent.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(); };
+    const seenNow = (got, total) => { const d = document.createElement('div'); d.innerHTML = (L.ctx ? `<p>${L.ctx}</p>` : '') + parts.map(p => p.prompt ? `<p>${p.prompt}</p>` : '').join(''); return {asked: plain(d).slice(0, 1500), result: [...back.querySelectorAll(':scope > .part')].map(plain).join('\n').slice(0, 2500), got, total}; };
     const paint = () => {
-      const ms = parts.map((p, i) => KINDS[p.kind].mark(p, states[i])), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
+      const ms = parts.map((p, i) => { const m = KINDS[p.kind].mark(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
       const g = grade(got, total, secs, target, ms.some(m => m.appealed)), gi = GRADES.indexOf(g);
       const nl = g === 'Again' ? lvDown(lv, card) : gi > 1 ? lvUp(lv, card) : lv;
       const head = got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
       const step = nl === lv ? (lv === 'K' && got === total && has(card).length > 1 ? ` Top of the ladder, so it stays a <span class="lvl">K</span> with new cases.` : '') : gi ? ` Next time it is a <span class="lvl">${nl}</span>: ${LNAME[nl].toLowerCase()}.` : ` It will be one step easier, as a <span class="lvl">${nl}</span>.`;
+      // the marks you can take off: each typed point on its own, any other part as a whole
+      const can = ms.flatMap((m, i) => m.pts ? m.pts.map(x => ({i, id: x.id, text: x.text})) : m.got ? [{i, text: parts[i].prompt ? short(parts[i].prompt) : `Part ${i + 1}`}] : []);
       back.innerHTML = `
         <div class="cnr">${lv}${suit(card.subj)}</div><div class="cnr br">${lv}${suit(card.subj)}</div>
         <p class="dn">${esc(card.topic)}<b>MARKED BY ARETÉ</b></p>
@@ -94,13 +130,23 @@ function draw(card, lv, o) {
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
         ${card.why ? `<p class="why ex">${tex(card.why)}</p>` : ''}
         <div class="next">${o.backIn(gi)}${step}</div>
-        <div class="say"><button data-v="bad" aria-pressed="${note.v === 'bad'}">Something wrong with this card?</button><input placeholder="What would you change?" aria-label="What would you change?" value="${esc(note.txt || '')}"${note.v ? '' : ' hidden'}></div>
+        <div class="say">${got ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
+          ${choosing ? `<div class="which"><p>Which mark should you not have?</p>${can.map((c, i) => `<button data-w="${i}">${tex(c.text)}</button>`).join('')}<button data-w="all">All of them</button></div>` : ''}
+          <button data-v="bad" aria-pressed="${note.v === 'bad'}">Something wrong with this card?</button><input placeholder="What would you change?" aria-label="What would you change?" value="${esc(note.txt || '')}"${note.v ? '' : ' hidden'}><p class="told"${note.v ? '' : ' hidden'}>It is on the list for Chat. Tell Chat “fix my cards” when you are done.</p></div>
         <div class="grow"></div>
         <div class="foot"><span class="hint">${ms.some(m => /appeal/.test(m.html)) ? 'Missed one you did say? Tap I said this.' : 'Enter for the next card'}</span><button class="ink" id="nx">Next card</button></div>`;
       back.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { states[[...back.querySelectorAll('.part')].indexOf(b.closest('.part'))].appeals.add(+b.dataset.ap); paint(); });
+      const drop = c => { const s = states[c.i]; if (c.id == null) s.none = true; else { (s.off = s.off || new Set()).add(c.id); s.appeals.delete(c.id); } };
+      const on = (q, f) => back.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
+      on('[data-off]', () => { if (can.length === 1) drop(can[0]); else choosing = !choosing; paint(); });
+      on('[data-w]', b => { (b.dataset.w === 'all' ? can : [can[+b.dataset.w]]).forEach(drop); choosing = false; paint(); });
+      on('[data-on]', () => { states.forEach(s => { s.none = false; s.off = null; }); paint(); });
       const say = $('.say', back), inp = $('input', say);
-      $('button', say).onclick = e => { note = note.v ? {} : {v: 'bad', txt: inp.value, lv}; inp.hidden = !note.v; e.target.setAttribute('aria-pressed', !!note.v); o.say(note); if (note.v) inp.focus(); };
-      inp.onchange = () => { note = {v: 'bad', txt: inp.value, lv}; o.say(note); };
+      const tell = () => { mine = true; o.say(note.v ? {...note, ...seenNow(got, total)} : note); };
+      $('[data-v]', say).onclick = e => { note = note.v ? {} : {v: 'bad', txt: inp.value, lv}; inp.hidden = $('.told', say).hidden = !note.v; e.target.setAttribute('aria-pressed', !!note.v); tell(); if (note.v) inp.focus(); };
+      inp.oninput = () => { note.txt = inp.value; };
+      inp.onchange = () => { note = {v: 'bad', txt: inp.value, lv}; tell(); };
+      if (mine && note.v) tell(); // the mark changed after you commented
       $('#nx').onclick = () => { if (moved) return; moved = true; if (document.activeElement) document.activeElement.blur(); $('.card').classList.add('away'); setTimeout(o.next, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 260); };
       o.marked({g: gi, lv: nl, got, total, ms: Math.round(secs * 1000)});
       $('#undo').disabled = false; // undo now asks this card again
@@ -134,5 +180,5 @@ document.addEventListener('keydown', e => {
   }
 });
 
-window.PLAY = {show, clear, load, draw};
+window.PLAY = {show, clear, load, draw, current, tryFix};
 })();

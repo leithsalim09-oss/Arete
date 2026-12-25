@@ -323,3 +323,10 @@ textarea.plan{min-height:250px}
 @media(max-width:620px){.row.tpr{grid-template-columns:1fr 60px 40px}.see{padding:0 12px}.pans{margin:0}}
 .pill[disabled]{opacity:.35;cursor:default}
 .say button[aria-pressed=true]{background:#6d1a1c}
+
+/* taking a mark off, and the line under a comment */
+.say .which{flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border-radius:12px;background:#00000008}
+.say .which p{margin:0;color:var(--ink)}
+.say .which button{text-align:left;padding:8px 15px;border-radius:12px;background:#fffdf8}
+.say .told{flex:1 1 100%;margin:0;font-size:13.5px}
+.say .told[hidden]{display:none}

@@ -22,6 +22,7 @@
     t = t.replace(/\\(\\|["/bfnrt]|u[0-9a-fA-F]{4}|)/g, (x, c) => (c ? x : '\\\\')).replace(/,\s*([\]}])/g, '$1');
     try { return JSON.parse(t); } catch (e) { throw new Error('the JSON is broken or was cut off'); }
   };
+  T.read = read; // card-fixes.js reads what a chat sent the same way
   const mend = (v) => (typeof v === 'string' ? v.replace(/\f/g, '\\f').replace(/\x08/g, '\\b').replace(/\t(?=[a-z])/g, '\\t').replace(/\r(?=[a-z])/g, '\\r').replace(/\n(?=(?:eq|u|abla|ot)(?![a-z]))/g, '\\n')
     : Array.isArray(v) ? v.map(mend) : v && typeof v === 'object' ? Object.keys(v).reduce((o, k) => { o[k] = /^(code|diagram)$/.test(k) ? v[k] : mend(v[k]); return o; }, {}) : v);
 

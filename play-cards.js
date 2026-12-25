@@ -69,6 +69,7 @@
   };
   A.upgradeCards = (st) => {
     if (!st || !st.subjects) return false;
+    A.cardFix.adopt(st);
     st.cards = st.cards || []; const aside = {}, now = Date.now(); let moved = 0;
     (st.cardsOld || []).forEach((c) => { aside[c.id] = c; });
     st.cards = st.cards.filter((c) => {
@@ -121,6 +122,7 @@
     out.playGone = Object.assign({}, a.playGone || {}, b.playGone || {});
     const notes = Object.assign({}, a.cardNotes || {}); Object.keys(b.cardNotes || {}).forEach((k) => { if (!notes[k] || (b.cardNotes[k].t || 0) > (notes[k].t || 0)) notes[k] = b.cardNotes[k]; });
     out.cardNotes = notes;
+    A.cardFix.merge(a, b, out);
     const T = Object.assign({}, a.cardTopics || {}); Object.keys(b.cardTopics || {}).forEach((k) => { if (!T[k] || (b.cardTopics[k].t || 0) > (T[k].t || 0)) T[k] = b.cardTopics[k]; });
     out.cardTopics = T;
     return out;
@@ -153,6 +155,7 @@
     ready.catch(() => { box.remove(); box = null; ready = null; });
     return ready;
   };
+  PC.page = frame; // card-fixes.js reads and checks cards on it
   PC.warm = () => { frame().catch(() => {}); }; // the page is there before the first card is dealt
   PC.hide = () => { shown = ''; if (box && !box.hidden) { box.hidden = true; try { box.firstChild.contentWindow.PLAY.clear(); } catch (e) { /* not loaded */ } } };
   const words = (n) => (n === 1 ? 'tomorrow' : 'in ' + (n < 30 ? n + ' days' : n < 365 ? Math.round(n / 30) + (Math.round(n / 30) === 1 ? ' month' : ' months') : 'over a year'));
@@ -173,7 +176,7 @@
       if (shown !== key) return;
       box.hidden = false;
       return page.show({
-        pid: c.pid, file: d.file, lv: c.lv, seen, left, done: s.n, deck: s.cram || '', again: /learn/.test(c.queue) || !!(s.re || {})[c.id],
+        pid: c.pid, file: d.file, lv: c.lv, seen, left, done: s.n, deck: s.cram || '', again: /learn/.test(c.queue) || !!(s.re || {})[c.id], fix: A.cardFix.of(c.pid),
         canUndo: s.undo.length > 0, clock: s.sprint ? s.start : 0, note: (A.state.cardNotes || {})[c.pid] || null,
         backIn: (g) => backIn(s, c, g),
         close: () => { PC.settle(); A.acts.fcClose(); },
@@ -181,7 +184,7 @@
         // marked: kept at once, so closing the app now does not lose the answer
         marked: (r) => { s.pend = { id: c.id, g: r.g, lv: r.lv, seen, ms: r.ms, got: r.got, total: r.total }; s.flipped = true; F.keep(); },
         next: () => { if (PC.settle()) A.render(); },
-        say: (n) => { const all = (A.state.cardNotes = A.state.cardNotes || {}); if (n.v || n.txt) all[c.pid] = Object.assign({ t: Date.now() }, n); else delete all[c.pid]; A.save(); }
+        say: (n) => { const all = (A.state.cardNotes = A.state.cardNotes || {}); if (n.v || n.txt) all[c.pid] = Object.assign({ t: Date.now() }, n); else delete all[c.pid]; A.save(); A.cardFix.soon(); }
       });
     }).catch((e) => {
       if (shown !== key) return; shown = '';
