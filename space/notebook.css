@@ -3,7 +3,7 @@
 @font-face { font-family:'DM Sans';src:url(../gallery/dm-sans.woff2);font-weight:100 1000;font-display:swap }
 @font-face { font-family:Instrument;src:url(../gallery/instrument-serif.woff2);font-style:italic;font-display:swap }
 @font-face { font-family:Plex;src:url(../gallery/ibm-plex-mono.woff2);font-display:swap }
-:root { color-scheme:dark;--bg:#0a0c0d;--panel:#18191b;--panel2:#232427;--line:#ffffff1c;--line2:#ffffff2e;--hi:#f6f4ef;--soft:#bdbab4;--lo:#a19f9c;--pink:#f7d6cf;--mono:Plex,ui-monospace,monospace;--head:Bricolage,sans-serif;--ease:cubic-bezier(.2,.8,.25,1);--strip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='480'%3E%3Cdefs%3E%3Cpattern id='p' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath d='M0 0v6' stroke='%23ddd' stroke-width='3'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath fill='%23fff' d='M0 0h30v480H0z'/%3E%3Cpath fill='url(%23p)' d='M0 0h30v480H0z'/%3E%3Cpath fill='%23fff' d='M8 128h14v224H8z'/%3E%3Ctext transform='translate(19 240) rotate(-90)' text-anchor='middle' font-family='Arial' font-size='11.5' fill='%23777'%3EDO NOT WRITE IN THIS AREA%3C/text%3E%3C/svg%3E") }
+:root { color-scheme:dark;--bg:#0a0c0d;--panel:#18191b;--panel2:#232427;--line:#ffffff1c;--line2:#ffffff2e;--hi:#f6f4ef;--soft:#bdbab4;--lo:#a19f9c;--pink:#f7d6cf;--mono:Plex,ui-monospace,monospace;--head:Bricolage,sans-serif;--ease:cubic-bezier(.2,.8,.25,1);--outside:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='1008'%3E%3Cg font-family='Arial,Helvetica,sans-serif' font-style='italic' font-size='8.5' fill='%23444' text-anchor='middle'%3E%3Ctext x='24' y='9'%3EDo not%3C/text%3E%3Ctext x='24' y='19'%3Ewrite%3C/text%3E%3Ctext x='24' y='29'%3Eoutside%3C/text%3E%3Ctext x='24' y='39'%3Ethe box%3C/text%3E%3C/g%3E%3C/svg%3E");--boxes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='108'%3E%3Cpath fill='none' stroke='%238a9099' stroke-width='1.2' d='M14 7h28v28H14zM46 7h28v28H46z'/%3E%3C/svg%3E");--strip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='480'%3E%3Cdefs%3E%3Cpattern id='p' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath d='M0 0v6' stroke='%23ddd' stroke-width='3'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath fill='%23fff' d='M0 0h30v480H0z'/%3E%3Cpath fill='url(%23p)' d='M0 0h30v480H0z'/%3E%3Cpath fill='%23fff' d='M8 128h14v224H8z'/%3E%3Ctext transform='translate(19 240) rotate(-90)' text-anchor='middle' font-family='Arial' font-size='11.5' fill='%23777'%3EDO NOT WRITE IN THIS AREA%3C/text%3E%3C/svg%3E") }
 * { box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent }
 [hidden] { display:none!important }
 html, body { height:100%;overflow:hidden;overscroll-behavior:none }
@@ -45,22 +45,30 @@ body[data-at=write] #sky, body[data-at=sky] #write { visibility:hidden;pointer-e
 #view { position:absolute;inset:0;overflow:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;scrollbar-width:none;cursor:crosshair }
 #view::-webkit-scrollbar { display:none }
 [data-pen=rub] #view { cursor:none }
-#spacer { position:relative;margin:0 auto }
+#spacer { position:relative }
 #sheet { position:absolute;left:0;top:0;width:720px;transform-origin:0 0;background:#fff;color:#111;overflow:hidden;border-radius:3px 3px 0 0 }
 #sheet.night { background:#121417;color:#f2efe8 }
 #live { position:absolute;left:0;top:0;pointer-events:none }
-#tiles { position:absolute;inset:0;pointer-events:none }
-#tiles canvas { position:absolute;left:0;width:720px;height:512px }
+#tiles { position:absolute;inset:0;overflow:hidden;transform-origin:0 0;pointer-events:none } /* beside the sheet, not in it: the sheet is scaled, and writing that is scaled goes soft */
+#tiles canvas { position:absolute;left:0 }
 #tiles .hl { opacity:.42 }
 .rule { position:absolute;left:0;right:0;bottom:0;--l:#c3cad4 }
 .night .rule { --l:#ffffff1f }
 [data-paper=lined] .rule { background:repeating-linear-gradient(transparent 0 34.800px,var(--l) 34.800px 36px) }
 [data-paper=squared] .rule { background:repeating-linear-gradient(transparent 0 28.700px,var(--l) 28.700px 30px),repeating-linear-gradient(90deg,transparent 0 28.700px,var(--l) 28.700px 30px) }
 [data-paper=dots] .rule { background:radial-gradient(circle at 15px 15px,var(--l) 1.500px,transparent 2px) 0 0/30px 30px }
-[data-paper=exam] .rule { background:repeating-linear-gradient(transparent 0 34.800px,#9aa0a8 34.800px 36px) 44px 0/632px 100% no-repeat }
-#sheet[data-paper=exam]:before, #sheet[data-paper=exam]:after { content:"";position:absolute;top:0;bottom:0;width:30px;background:var(--strip) 0 0/30px 480px;border-right:1px solid #bbb;z-index:0 }
-#sheet[data-paper=exam]:after { right:0;transform:rotate(180deg) }
-.night[data-paper=exam]:before, .night[data-paper=exam]:after { filter:invert(.92) }
+[data-paper=edexcel] .rule { background:repeating-linear-gradient(transparent 0 34.800px,#9aa0a8 34.800px 36px) 44px 0/632px 100% no-repeat }
+#sheet[data-paper=edexcel]:before, #sheet[data-paper=edexcel]:after { content:"";position:absolute;top:0;bottom:0;width:30px;background:var(--strip) 0 0/30px 480px;border-right:1px solid #bbb;z-index:0 }
+#sheet[data-paper=edexcel]:after { right:0;transform:rotate(180deg) }
+.night[data-paper=edexcel]:before, .night[data-paper=edexcel]:after { filter:invert(.92) }
+/* AQA: everything in a ruled box, with the note in the margin once a page */
+[data-paper=aqa] .rule { background:repeating-linear-gradient(transparent 0 34.800px,#9aa0a8 34.800px 36px) 66px 0/592px 100% no-repeat }
+#sheet[data-paper=aqa]:before { content:"";position:absolute;inset:14px 48px -2px 14px;border:1.2px solid #222;z-index:0 }
+#sheet[data-paper=aqa]:after { content:"";position:absolute;top:14px;bottom:0;right:0;width:48px;background:var(--outside) 0 0/48px 1008px }
+#sheet.night[data-paper=aqa]:before { border-color:#c9c5bb }
+.night[data-paper=aqa]:after { filter:invert(.85) }
+/* Eduqas: the lined answer book, with a pair of boxes in the margin for the question number */
+[data-paper=eduqas] .rule { background:var(--boxes) 0 0/84px 108px repeat-y,linear-gradient(#8a9099,#8a9099) 84px 0/1.2px 100% no-repeat,repeating-linear-gradient(transparent 0 34.800px,var(--l) 34.800px 36px) 85px 0/635px 100% no-repeat }
 /* the question, set like a paper */
 .qq { padding:30px 52px 2px;font:19px/1.5 'Times New Roman',Tinos,'Liberation Serif',serif;display:flow-root }
 .qq p, .qq .part, .qq .eq, .qq table, .qq pre, .qq h4, .qq img { margin-bottom:11px }
@@ -110,7 +118,9 @@ body[data-at=write] #sky, body[data-at=sky] #write { visibility:hidden;pointer-e
 #pop .row>button[aria-pressed=true] { border-color:var(--pink);background:#f7d6cf1a }
 .dot i { display:block;width:22px;height:22px;border-radius:50%;background:var(--c);border:1.500px solid #ffffff50 }
 .sz i { display:block;width:34px;border-radius:20px;background:var(--hi);height:var(--h) }
-#pop .papers { display:grid;grid-template-columns:repeat(5,1fr);gap:7px }
+#pop .papers { display:grid;grid-template-columns:repeat(4,1fr);gap:7px }
+#pop .papers.three { grid-template-columns:repeat(3,1fr) } #pop .papers.three i { aspect-ratio:1 } #pop .papers small { color:var(--lo);font-size:12.500px }
+#pop h3 { font:460 15px/1 var(--head);margin:16px 0 9px }
 #pop .papers button { font-size:13.500px;color:var(--soft);display:grid;gap:5px;justify-items:center }
 #pop .papers i { width:100%;aspect-ratio:3/4;border-radius:5px;background-color:#fff;border:2px solid transparent;background-clip:padding-box }
 #pop .papers [aria-pressed=true] { color:var(--hi) }

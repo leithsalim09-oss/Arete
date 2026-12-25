@@ -11,11 +11,16 @@
 .inbook #unbook { display:flex }
 #books .go { padding:0 22px;min-height:46px }
 /* the shelf */
-.bk3 { position:absolute;inset:0;overflow:hidden }
-.stage4 { position:absolute;inset:0 }
+.bk3 { position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none }
+.held .bk3, .held .b4 { cursor:grabbing }
+.stage4 { position:absolute;inset:0;transform-origin:0 0 }
+.bk3 img { -webkit-user-drag:none;pointer-events:none }
+#home4 { position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));translate:-50%;z-index:3;min-height:46px;padding:0 20px;border-radius:40px;border:1px solid var(--line2);background:#0b0d10d9;font-size:16px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s }
+body[data-at=sky]:not(.inbook) .away+#home4 { visibility:visible;opacity:1 }
 .b4 { position:absolute;width:calc(var(--bh)*.77);height:var(--bh);translate:-50% -50%;perspective:calc(var(--bh)*3) }
 .bk3.in .b4 { animation:settle .7s var(--ease) both }
 @keyframes settle { from { opacity:0;scale:.95 } }
+.b4 { touch-action:none }
 .b4:focus-visible { outline:none }
 .vol { position:absolute;inset:0;border-radius:2px;transition:transform .35s var(--ease),filter .4s,box-shadow .4s;box-shadow:0 24px 60px #000c }
 .some .b4:not(.on) .vol { filter:brightness(.72) }

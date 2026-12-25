@@ -10,7 +10,8 @@ window.Books = function (host, A) {
   /* ---------- the shelf ---------- */
   const front = (k) => `<span class="fr4"><img class="art" src="${img('cover-' + k)}" alt=""><img class="glow4" src="${img('glow-' + k)}" alt=""><span class="sheen"></span></span>`;
   // where each book stands in the sky (sky.js); on a phone they keep a size you can read
-  let fresh = false; const stand = () => { const { k, at: p } = A.spots(), h = Math.max(k * 80, Math.min(148, k * 92)); return `--bh:${h.toFixed(1)}px;` + KEYS.map((s) => `--${s}x:${p[s][0].toFixed(1)}px;--${s}y:${(p[s][1] - h * 0.02).toFixed(1)}px`).join(';'); };
+  // moving about only slides and scales the whole shelf, which costs the iPad next to nothing; settle() then sets the books in place, sharp again
+  let fresh = false, set0 = null, still = 0; const stand = () => { const w = A.spots(), { k, z, at: p } = w, h = z * Math.max(k * 80, Math.min(148, k * 92)); set0 = w; return `--bh:${h.toFixed(1)}px;` + KEYS.map((s) => `--${s}x:${p[s][0].toFixed(1)}px;--${s}y:${(p[s][1] - h * 0.02).toFixed(1)}px`).join(';'); };
   const shelf = () => `<div class="bk3${fresh ? ' in' : ''}" style="${stand()}"><div class="stage4">${KEYS.map((k) => { const s = A.subject(k); return `<button class="b4" data-book="${k}" style="--k:${INK[k]};left:var(--${k}x);top:var(--${k}y)" aria-label="Open ${esc(s.name)}"><span class="vol">${front(k)}</span></button>`; }).join('')}</div></div>`;
   const light = (k) => { if (k === lit || !$('.bk3')) return; lit = k; $$('.b4').forEach((b) => { const o = b.dataset.book === k; b.classList.toggle('on', o); if (!o) { const v = $('.vol', b); v.style.setProperty('--tx', '0deg'); v.style.setProperty('--ty', '0deg'); } }); $('.bk3').classList.toggle('some', !!k); };
   const lean = (b, e) => { const r = b.getBoundingClientRect(), u = (e.clientX - r.left) / r.width - 0.5, v = (e.clientY - r.top) / r.height - 0.5, w = $('.vol', b); w.style.setProperty('--ty', u * 30 + 'deg'); w.style.setProperty('--tx', -v * 20 + 'deg'); w.style.setProperty('--gx', (u + 0.5) * 100 + '%'); w.style.setProperty('--gy', (v + 0.5) * 100 + '%'); };
@@ -76,7 +77,7 @@ window.Books = function (host, A) {
   const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - (2 - 2 * u) ** 3 / 2), clamp = (u) => Math.max(0, Math.min(1, u));
   const set = (k, out) => { open = out ? '' : k; if (!out) leaf = 0; draw(); };
   const lift = (k, out) => {
-    if (moving) return; if (out) { at = { v: 'list' }; leaf = 0; } if (calm || narrow()) { set(k, out); return; }
+    if (moving) return; if (out) { at = { v: 'list' }; leaf = 0; if (!seen().includes(k)) A.home(true); } if (calm || narrow()) { set(k, out); return; }
     moving = true; const im = new Image(), O = document.createElement('div'); im.src = `open-${k}.webp`; O.className = 'opening';
     im.decode().catch(() => {}).then(() => {
       if (!on) { moving = false; set(k, out); return; }
@@ -103,7 +104,7 @@ window.Books = function (host, A) {
         const xl = q[0][0] + (x1 - q[0][0]) * hw / (R - L), top = tilt(1), bot = tilt(2), m = (bot - top) * 0.025, n = (q[3][1] - q[0][1]) * 0.025; back.style.transform = quad(hw, H, [[xl, top - m], [mid, q[0][1] - n], [mid, q[3][1] + n], [xl, bot + m]]); back.style.filter = `brightness(${0.55 - 0.45 * Math.cos(h)})`;
       };
       const t0 = performance.now(), dur = out ? 900 : 1250; frame(out ? 1 : 0);
-      const tick = (now) => { const u = clamp((now - t0) / dur); frame(out ? 1 - u : u); if (u < 1 && on) { requestAnimationFrame(tick); return; } if (tm) { tm.style.visibility = ''; $$('.pg', tm).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 })); } if (out) $('.bk3').style.visibility = ''; O.remove(); moving = false; };
+      const tick = (now) => { const u = clamp((now - t0) / dur); frame(out ? 1 - u : u); if (u < 1 && on) { requestAnimationFrame(tick); return; } if (tm) { tm.style.visibility = ''; $$('.pg', tm).forEach((x) => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 })); } if (out) $('.bk3').style.visibility = ''; O.remove(); moving = false; if (out) place(); };
       requestAnimationFrame(tick);
     });
   };
@@ -113,14 +114,20 @@ window.Books = function (host, A) {
     const b = e.target.closest('[data-book],[data-kind],[data-turn]'); if (!b || moving) return;
     if (b.dataset.book) { at = { v: 'list' }; lift(b.dataset.book); } else if (b.dataset.kind !== undefined) { kind = b.dataset.kind; const h = nodes(contents()); $('.pgl').replaceChildren(...h); const s = $(`[data-kind="${kind}"]`); if (s) s.focus({ preventScroll: true }); } else { const d = +b.dataset.turn; flip(d, () => { leaf += d; }); }
   });
-  host.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || moving || open) return; const b = e.target.closest('.b4'); light(b ? b.dataset.book : ''); if (b && !calm) lean(b, e); });
+  host.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || e.buttons || moving || open) return; const b = e.target.closest('.b4'); light(b ? b.dataset.book : ''); if (b && !calm) lean(b, e); });
   host.addEventListener('pointerleave', () => { if (!open && !moving && !touch) light(''); });
-  host.addEventListener('focusin', (e) => { const b = e.target.closest('.b4'); if (b && b.matches(':focus-visible')) light(b.dataset.book); });
+  host.addEventListener('focusin', (e) => { const b = e.target.closest('.b4'); if (b && b.matches(':focus-visible')) { light(b.dataset.book); if (!seen().includes(b.dataset.book)) A.home(); } });
   let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (on && open && !moving) fill(); }, 140); place(); });
-  const place = () => { const b = $('.bk3'); if (on && b && !open) b.style.cssText = stand(); };
+  const place = () => { clearTimeout(still); const b = $('.bk3'); if (on && b && !open && !moving) { b.style.cssText = stand(); $('.stage4').style.transform = ''; lost(); } };
+  const follow = () => {
+    const b = $('.stage4'); if (!on || !b || open || moving) return; const w = A.spots(), m = w.z / set0.z, [x, y] = w.at.maths, [a, c] = set0.at.maths;
+    b.style.transform = `translate3d(${x - a * m}px,${y - c * m}px,0) scale(${m})`; lost(w); clearTimeout(still); still = setTimeout(place, 160);
+  };
+  const seen = (w = A.spots()) => KEYS.filter((k) => { const [x, y] = w.at[k]; return x > 0 && x < innerWidth && y > 60 && y < innerHeight; });
+  const lost = (w) => { host.classList.toggle('away', !seen(w).length); }; // no book in sight: offer the way back
 
   return {
-    show() { on = true; moving = false; document.querySelectorAll('.opening').forEach((o) => o.remove()); fresh = true; draw(); fresh = false; tour(); }, place, hide() { on = false; clearInterval(timer); },
+    show() { on = true; moving = false; document.querySelectorAll('.opening').forEach((o) => o.remove()); fresh = true; draw(); fresh = false; tour(); }, place, follow, hide() { on = false; clearInterval(timer); },
     // to a topic or a paper: turns to it if its book is open, otherwise opens the book there
     go(k, to) { if (!on || open !== k) { open = k; leaf = 0; at = to; if (on) draw(); return; } if (at.v === to.v && at.id === to.id) { fill(); return; } flip(1, () => { at = to; }); },
     back() { if (moving) return true; if (!open) return false; if (at.v !== 'list') flip(-1, () => { at = { v: 'list' }; }); else if (leaf) flip(-1, () => { leaf = 0; }); else lift(open, true); return true; },
