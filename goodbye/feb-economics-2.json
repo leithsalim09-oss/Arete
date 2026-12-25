@@ -1,0 +1,1003 @@
+{
+ "format": 1,
+ "id": "feb-economics-2",
+ "title": "Economics February mock: micro and macro, paper B",
+ "subject": "econ",
+ "for": "February mock 2027",
+ "board": "AQA-style 7136, 80 marks",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in either Context 1 or Context 2 in Section A.",
+  "Answer one essay from Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Data response",
+   "choose": 1,
+   "of": [
+    "q01",
+    "q02"
+   ],
+   "marks": 40
+  },
+  {
+   "name": "Section B",
+   "title": "Essays",
+   "choose": 1,
+   "of": [
+    "q03",
+    "q04",
+    "q05"
+   ],
+   "marks": 40
+  }
+ ],
+ "questionCount": 5,
+ "printedMarks": 200,
+ "questions": [
+  {
+   "id": "goodbye-feb-economics-2-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Market failure",
+   "subtopic": "Externalities and indirect taxes",
+   "difficulty": 1780,
+   "style": "exam",
+   "q": "Context 1: Too many visitors?\n\nStudy Extracts A, B and C and then answer all parts of Context 1 which follow.\n\nExtract B: Ten euros to walk in\n\n 1  On a fine Saturday in spring the narrow streets of Venice are so full that it is\n    hard to cross a bridge. Many of the visitors have come for the day. They bring\n    their own sandwiches, take photographs and leave before dinner. Those who sleep in\n    the city spend far more and already pay a tourist tax with their hotel bill.\n 5  For centuries nobody needed a ticket to walk through the city, just as nobody pays\n    to walk down a street in London or Paris. In April 2024 Venice became the first\n    city in the world to charge people for coming in. On the busiest days, between\n    8.30 in the morning and 4 in the afternoon, day visitors must buy a ticket. The\n    price was €5 at first. Since 2025 it has been €10 for those who do not book a few\n10  days ahead. Residents, workers, students, young children and hotel guests do not\n    pay.\n    The council hoped that some people would choose a quieter day. Critics were not\n    surprised when the crowds still came. A family that has flown to Italy and paid\n    for trains, meals and museums will not stay at home because of a small fee. There\n15  is only one Venice, and most visitors see it once in their lives. In September\n    2026 the mayor said that for the moment the fee could not go above €10.\n\nSource: Areté, using data from the City of Venice and news reports, 2024 to 2026\n\nExtract C: Too much of a good thing?\n\n 1  Tourism provides most of the jobs in the old city, so few people want to stop it.\n    Yet the city that tourists come to see is losing the people who live there. Owners\n    earn more by letting a flat to visitors for a few nights than to a local family\n    for a year. In 2025 about 49 000 of the beds for tourists were outside hotels.\n 5  Bakers and schools close, and souvenir shops open.\n    Opponents of the entry fee say that it treats Venice like a museum. The walkways\n    and water buses, they argue, are as crowded as before, and what the city needs is\n    a limit on short-term lets. Others want a fixed maximum number of visitors each\n    day. The council replies that the fee has given it exact information about who\n10  comes and when, and some of the money has been used to reduce the tax that\n    residents pay for rubbish collection.\n    Other cities are watching. Since July 2026 Edinburgh has added 5% to the price of\n    a night in a hotel or flat. This raised £14.3 million in the first ten weeks, much\n    more than expected, and the money will be spent on housing, culture and public\n15  toilets. Hotel owners, who at first opposed the tax, are now more willing to\n    support it. Supporters believe that taxing tourists is the best answer to\n    overcrowding in popular cities.\n\nSource: Areté, using data from the councils of Venice and Edinburgh and news reports, 2025 and 2026",
+   "parts": [
+    {
+     "label": "01",
+     "q": "Using the data in Extract A (Table 1), calculate the percentage change between 2024 and 2026 in the average number of day visitors who paid on each day with a fee. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place, with the direction clear: −32.3% (a fall of 32.3%). Working: 485062 ÷ 29 = 16726; 679553 ÷ 60 = 11326; (11326 − 16726) ÷ 16726 × 100 = −32.28..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: the right figure without the % sign or with no sign or word showing a fall; OR the right answer to the wrong number of decimal places; OR both daily averages found correctly; OR a correct method with one arithmetic slip. The change in the yearly totals (+40.1%) scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "02",
+     "q": "Explain how the data in Extract A show that homes in the centre of Venice may be changing from places for residents into places for tourists.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: housing is scarce, so a flat used by tourists has an opportunity cost: it cannot be used by a resident"
+      ],
+      [
+       "",
+       "Figure 1: residents fell from 174 800 in 1951 to 48 500 in 2024, a fall of 126 300 (72%)"
+      ],
+      [
+       "",
+       "The fall goes on: 49 200 to 48 500 between 2023 and 2024"
+      ],
+      [
+       "",
+       "Table 1: beds for tourists rose from 60 638 in 2023 to 70 241 in 2025, a rise of 9603 (16%)"
+      ],
+      [
+       "",
+       "Why this is evidence: beds and residents have moved in opposite directions, and there were about 17 000 more tourist beds than residents in 2024 (65 534 against 48 489)"
+      ],
+      [
+       "",
+       "Good answers may note limits: much of the fall in residents came long before the recent rise in beds, so other causes matter (jobs, floods, the cost of living); some beds are in new hotels and not in former homes; the two series cover different years"
+      ]
+     ]
+    },
+    {
+     "label": "03",
+     "q": "Extract B (line 14) states that ‘will not stay at home because of a small fee’.\n\nWith the help of a diagram, explain why a small entry fee may have little effect on the number of day visitors to Venice.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: demand for day visits, steep (price inelastic); price rises from P1 to P2 by the amount of the fee; quantity falls only from Q1 to Q2; revenue from the fee shaded"
+      ],
+      [
+       "",
+       "Price elasticity of demand: percentage change in quantity demanded divided by percentage change in price; demand is inelastic if the value is between 0 and −1"
+      ],
+      [
+       "",
+       "Few substitutes: (Extract B, lines 14–15)"
+      ],
+      [
+       "",
+       "The fee is a small part of the full cost of the trip (Extract B, lines 13–14), so even a rise from zero to €10 is a small percentage rise in the total price"
+      ],
+      [
+       "",
+       "Many visit once in their lives, so they do not compare it with next week’s price"
+      ],
+      [
+       "",
+       "Many groups do not pay at all (Extract B, lines 10–11)"
+      ],
+      [
+       "",
+       "Contraction along the demand curve is therefore small: the fee raises money more than it changes behaviour"
+      ],
+      [
+       "",
+       "Demand may be more elastic for people who live nearby and could come on another day"
+      ],
+      [
+       "",
+       "Other influences, such as good weather, public holidays and rising incomes, can shift demand to the right and hide the effect of the fee"
+      ],
+      [
+       "",
+       "Good answers link the slope or elasticity shown in the diagram to a reason taken from the extract"
+      ]
+     ]
+    },
+    {
+     "label": "04",
+     "q": "Extract C (lines 16–17) states that ‘taxing tourists is the best answer to overcrowding in popular cities’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that taxes on tourists are the best way to deal with overcrowding in popular cities.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: negative externality, indirect tax, common resource, government failure; the social optimum is not zero tourism"
+      ],
+      [
+       "",
+       "The market failure: visitors do not pay for the crowding, noise and rubbish that they cause; streets are rival but hard to exclude people from, so they are over-used. Diagram: MSC above MPC, or MSB below MPB"
+      ],
+      [
+       "",
+       "Case for a tax: moves the price closer to the social cost; keeps freedom of choice; raises money for the people who are harmed (Extract C, lines 14–15); £14.3 million in Edinburgh, €5.2 million in Venice"
+      ],
+      [
+       "",
+       "The average number of paying visitors each day in Venice fell by about a third between 2024 and 2026 (Table 1)"
+      ],
+      [
+       "",
+       "But the fall may have other causes: the fee covered quieter days in 2025 and 2026, so the averages are not fully comparable"
+      ],
+      [
+       "",
+       "Case against: demand is inelastic, so a low tax changes little (Extract C, line 7); a tax high enough to work would shut out poor visitors (equity)"
+      ],
+      [
+       "",
+       "It is hard to measure the external cost and so to choose the right rate; checking tickets costs money; exemptions weaken the effect"
+      ],
+      [
+       "",
+       "A tax on nights in hotels does not touch day visitors, and a fee on day visitors does not touch short-term lets: each tool hits only one part of the problem"
+      ],
+      [
+       "",
+       "Alternatives: limits on short-term lets, which act on housing (Extract C, line 8); a maximum number of visitors (certain, but how are places shared out?); timed tickets; limits on cruise ships; advertising other places; better transport"
+      ],
+      [
+       "",
+       "Costs of any policy that works: lost jobs and incomes, since tourism provides most of the work in the city"
+      ],
+      [
+       "",
+       "Government failure: the council gains from the money and may come to depend on the visitors that it wants to reduce"
+      ],
+      [
+       "",
+       "Examples: Edinburgh, Venice; a student’s own examples, such as Barcelona or Amsterdam, earn credit"
+      ],
+      [
+       "",
+       "Evaluation: what is the goal, fewer people, better-behaved people or money for repairs? Different days, cities and visitors have different elasticities; short run and long run"
+      ],
+      [
+       "",
+       "The word ‘best’ needs a comparison; a tax that varies with the season combined with rules on lets may do more than either alone"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion on popular cities in general and not only on Venice"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P1 Q01–Q04 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Checked on 25 December 2026. Residents and beds: City of Venice statistics and Tourism Yearbook 2025, as reported by Il Post. Fee: City of Venice releases for 2024, 2025 and 2026. Edinburgh: council figures of 4 December 2026 for 24 July to 30 September.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract A. Figure 1: Residents of the historic centre of Venice, selected years. Residents: 1951 174.8, 1971 108.4, 2011 59.0, 2023 49.2, 2024 48.5 Table 1: Beds for tourists and the entry fee, historic centre of Venice",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract A</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 1: Residents of the historic centre of Venice, selected years</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"230.0\" x2=\"542.0\" y2=\"230.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"234.0\" text-anchor=\"end\">50</text><line x1=\"64.0\" y1=\"166.0\" x2=\"542.0\" y2=\"166.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"170.0\" text-anchor=\"end\">100</text><line x1=\"64.0\" y1=\"102.0\" x2=\"542.0\" y2=\"102.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"106.0\" text-anchor=\"end\">150</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">200</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"111.8\" y=\"310.0\" text-anchor=\"middle\">1951</text><text x=\"207.4\" y=\"310.0\" text-anchor=\"middle\">1971</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">2011</text><text x=\"398.6\" y=\"310.0\" text-anchor=\"middle\">2023</text><text x=\"494.2\" y=\"310.0\" text-anchor=\"middle\">2024</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">Thousands</text><rect x=\"83.1\" y=\"70.3\" width=\"57.4\" height=\"223.7\" fill=\"#555\" stroke=\"#000\"/><text x=\"111.8\" y=\"66.3\" text-anchor=\"middle\" font-size=\"11\">174.8</text><rect x=\"178.7\" y=\"155.2\" width=\"57.4\" height=\"138.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"207.4\" y=\"151.2\" text-anchor=\"middle\" font-size=\"11\">108.4</text><rect x=\"274.3\" y=\"218.5\" width=\"57.4\" height=\"75.5\" fill=\"#555\" stroke=\"#000\"/><text x=\"303.0\" y=\"214.5\" text-anchor=\"middle\" font-size=\"11\">59.0</text><rect x=\"369.9\" y=\"231.0\" width=\"57.4\" height=\"63.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"398.6\" y=\"227.0\" text-anchor=\"middle\" font-size=\"11\">49.2</text><rect x=\"465.5\" y=\"231.9\" width=\"57.4\" height=\"62.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"494.2\" y=\"227.9\" text-anchor=\"middle\" font-size=\"11\">48.5</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: City of Venice, 2025. The gaps between the years are not equal.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"181\" viewBox=\"0 0 560 181\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">Table 1: Beds for tourists and the entry fee, historic centre of Venice</text><rect x=\"6.0\" y=\"28.0\" width=\"473.1\" height=\"115.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"473.1\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"479.1\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"479.1\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"479.1\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"479.1\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\"></text><text x=\"14.0\" y=\"66.0\">Beds for tourists</text><text x=\"14.0\" y=\"89.0\">Days with a fee</text><text x=\"14.0\" y=\"112.0\">Day visitors who paid</text><text x=\"14.0\" y=\"135.0\">Money collected (€ million)</text><line x1=\"218.6\" y1=\"28.0\" x2=\"218.6\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"226.6\" y=\"43.0\" font-weight=\"bold\">2023</text><text x=\"226.6\" y=\"66.0\">60 638</text><text x=\"226.6\" y=\"89.0\">–</text><text x=\"226.6\" y=\"112.0\">–</text><text x=\"226.6\" y=\"135.0\">–</text><line x1=\"278.2\" y1=\"28.0\" x2=\"278.2\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"286.2\" y=\"43.0\" font-weight=\"bold\">2024</text><text x=\"286.2\" y=\"66.0\">65 534</text><text x=\"286.2\" y=\"89.0\">29</text><text x=\"286.2\" y=\"112.0\">485 062</text><text x=\"286.2\" y=\"135.0\">2.4</text><line x1=\"345.2\" y1=\"28.0\" x2=\"345.2\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"353.2\" y=\"43.0\" font-weight=\"bold\">2025</text><text x=\"353.2\" y=\"66.0\">70 241</text><text x=\"353.2\" y=\"89.0\">54</text><text x=\"353.2\" y=\"112.0\">723 497</text><text x=\"353.2\" y=\"135.0\">5.4</text><line x1=\"412.2\" y1=\"28.0\" x2=\"412.2\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"420.2\" y=\"43.0\" font-weight=\"bold\">2026</text><text x=\"420.2\" y=\"66.0\">–</text><text x=\"420.2\" y=\"89.0\">60</text><text x=\"420.2\" y=\"112.0\">679 553</text><text x=\"420.2\" y=\"135.0\">5.2</text><text x=\"8\" y=\"167\" font-size=\"11\" font-style=\"italic\">Source: City of Venice, 2025 and 2026. Figures for 2026 are provisional.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 1"
+  },
+  {
+   "id": "goodbye-feb-economics-2-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Macroeconomic objectives and policy",
+   "subtopic": "Inflation and fiscal policy",
+   "difficulty": 1850,
+   "style": "exam",
+   "q": "Context 2: Inflation in Argentina\n\nStudy Extracts D, E and F and then answer all parts of Context 2 which follow.\n\nExtract E: The president with a chainsaw\n\n 1  For many years the government of Argentina spent more than it received in taxes.\n    When nobody would lend to it, the central bank created the money that it needed.\n    Prices rose faster and faster. In December 2023, when Javier Milei became\n    president, they were more than three times as high as a year before. Shops changed\n 5  their prices every few days, and people rushed to turn their pesos into dollars.\n    Milei had carried a chainsaw during the election to show what he would do to\n    public spending. In his first year the money spent on public works, such as roads\n    and bridges, was cut by 70% in real terms. Grants to local governments fell by\n    about two thirds, and pensions and public sector pay did not keep up with prices.\n10  By August 2026 more than 70 000 jobs in the national public sector had gone.\n    The budget moved into surplus in 2024 for the first time in about ten years, and\n    the central bank stopped creating money to pay for the government. Real GDP fell\n    in 2024, but in 2025 it grew by more than 4%. The rate of inflation dropped to\n    31.5% by the end of 2025. This was the lowest rate for eight years, although it\n15  was still one of the highest in the world.\n\nSource: Areté, using data from INDEC and news reports, 2023 to 2026\n\nExtract F: The bill arrives\n\n 1  In 2026 the good news stopped. Real GDP fell by 1% in the second quarter and by\n    1.6% in the third, so the country is in recession. Investment was 11.3% lower than\n    a year earlier. The rate of unemployment reached 8.3%, up from 6.6% in the same\n    quarter of 2025. Average pay buys less than it did when Milei took office.\n 5  Meanwhile inflation is no longer falling: in November it was 31.9%.\n    Critics say that the government has cut too deeply. Roads that are not repaired\n    make it dearer to move goods, and an economy that does not invest cannot grow for\n    long. They also point to the exchange rate. The government kept the peso strong to\n    hold down the price of imports, but this has made life hard for factories, whose\n10  output was 3.7% lower than a year before.\n    Ministers answer that there was no other way. A government that lives within its\n    means, they say, does not need to print money, and nobody saves or invests in a\n    country where prices are out of control. Poverty, although it has risen again, is\n    still far below its level in early 2024. In their view, cutting government\n15  spending is the only lasting cure for very high inflation.\n\nSource: Areté, using data from INDEC and news reports, 2026",
+   "parts": [
+    {
+     "label": "05",
+     "q": "A basket of goods in Argentina cost 1000 pesos in December 2023. Its price then rose at the rate of inflation. Using the data in Extract D (Figure 2), calculate the price of the basket in December 2025. Give your answer to the nearest peso.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer: 2864 pesos. Working: 1000 × 2.178 × 1.315 = 2864.07"
+      ],
+      [
+       "",
+       "Award 1 mark only for: a correct method with one arithmetic slip; OR the price after one year (2178 pesos); OR the right answer not given to the nearest peso. Adding the two rates (2493 pesos) scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "06",
+     "q": "Explain how the data in Extract D show that a lower rate of inflation may have helped to reduce poverty in Argentina.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: high inflation takes purchasing power from people whose pay rises more slowly than prices and who hold their savings in cash"
+      ],
+      [
+       "",
+       "Figure 2: inflation fell from 211.4% in December 2023 to 31.5% in December 2025"
+      ],
+      [
+       "",
+       "Figure 3: poverty fell from 41.7% in the second half of 2023 to 28.2% in the second half of 2025, a fall of 13.5 percentage points"
+      ],
+      [
+       "",
+       "Why this is evidence: the two fell together over the two years; when prices rise more slowly, the cost of basic goods has less chance to run ahead of pay"
+      ],
+      [
+       "",
+       "Good answers may note limits: poverty first jumped to 52.9% in early 2024; it rose again to 32.3% in the first half of 2026; two series that move together do not prove a cause; GDP growth in 2025 may also have helped; the data cover cities only"
+      ]
+     ]
+    },
+    {
+     "label": "07",
+     "q": "Extract E (lines 7–8) states that ‘spent on public works, such as roads and bridges, was cut by 70% in real terms’.\n\nWith the help of a diagram, explain how a large cut in government spending may reduce the rate of inflation.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: AD/AS; AD shifts left from AD1 to AD2; the price level falls (or rises more slowly) from P1 to P2 and real output falls from Y1 to Y2"
+      ],
+      [
+       "",
+       "Government spending is a component of aggregate demand: AD = C + I + G + (X − M)"
+      ],
+      [
+       "",
+       "The multiplier: workers and suppliers who lose income also spend less, so AD falls by more than the first cut"
+      ],
+      [
+       "",
+       "Less excess demand: firms with unsold goods raise prices more slowly, and workers find it harder to win higher pay (demand-pull inflation falls)"
+      ],
+      [
+       "",
+       "A smaller deficit means that the central bank no longer needs to create money for the government (Extract E, line 12); with MV = PQ, slower growth of M slows the growth of P"
+      ],
+      [
+       "",
+       "Expectations: if people believe that the policy will last, they ask for smaller rises in pay and prices"
+      ],
+      [
+       "",
+       "Application: public works, grants, pensions and public sector pay were all cut (Extract E, line 9)"
+      ],
+      [
+       "",
+       "The effect on prices is greater when the economy is close to full capacity (steep SRAS) and smaller when there is spare capacity"
+      ],
+      [
+       "",
+       "Good answers distinguish a lower rate of inflation from a fall in the price level"
+      ]
+     ]
+    },
+    {
+     "label": "08",
+     "q": "Extract F (lines 14–15) states that ‘cutting government spending is the only lasting cure for very high inflation’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that cutting government spending is the best way to bring down very high inflation.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: inflation, fiscal policy, budget deficit and surplus, money supply; ‘very high’ is a different problem from inflation slightly above a target of 2%"
+      ],
+      [
+       "",
+       "Case for: the cause in Argentina was a deficit paid for by new money (Extract E, line 2), so cutting the deficit acts on the cause; quantity theory"
+      ],
+      [
+       "",
+       "Evidence: inflation fell from 211.4% to 31.5% in two years (Figure 2), and poverty fell to 28.2% (Figure 3)"
+      ],
+      [
+       "",
+       "Diagram: AD shifts left; lower price level; credibility and expectations can lower inflation with a smaller loss of output"
+      ],
+      [
+       "",
+       "Benefits of lower inflation: planning and saving become possible, the currency keeps its value, real incomes of the poor are protected"
+      ],
+      [
+       "",
+       "Case against: lower output and jobs. GDP fell in 2024 and again in 2026; unemployment reached 8.3% (Extract F, line 3)"
+      ],
+      [
+       "",
+       "Cuts in public investment reduce LRAS, which can add to inflation later (Extract F, lines 6–7)"
+      ],
+      [
+       "",
+       "Equity: cuts to pensions and services fall on people with low incomes; poverty rose to 52.9% at first"
+      ],
+      [
+       "",
+       "Limits: inflation has stayed at more than 30% although the budget is in surplus (Extract F, line 5), so spending cuts alone may not be enough"
+      ],
+      [
+       "",
+       "Other policies helped as well: a strong exchange rate held down import prices but harmed factories; the money supply was controlled"
+      ],
+      [
+       "",
+       "Alternatives: raising taxes to close the deficit; higher interest rates; an independent central bank; a fixed exchange rate or the use of the dollar; price and wage controls, which hide inflation and cause shortages; supply-side policies in the long run"
+      ],
+      [
+       "",
+       "Depends on: the cause (cost-push inflation from energy would need a different answer); how much waste there is in public spending; whether voters go on supporting the policy; which spending is cut"
+      ],
+      [
+       "",
+       "Examples: Germany in 1923, Zimbabwe and Turkey; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "The quotation says ‘the only lasting cure’ and the question says ‘the best way’: a strong answer sees that the second claim is weaker and easier to defend"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion on very high inflation in general and not only on Argentina"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q05–Q08 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Checked on 25 December 2026. Inflation and poverty: INDEC, as reported by Chequeado, La Voz de San Justo and the Buenos Aires Herald. GDP, investment, factories: INDEC, December 2026. Unemployment: INDEC, third quarter of 2026. Spending cuts and jobs: Libertis, 2026. November inflation: Reuters.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract D. Figure 2: Rate of inflation in Argentina, December, 2018 to 2025. Inflation: 2018 47.6, 2019 53.8, 2020 36.1, 2021 50.9, 2022 94.8, 2023 211.4, 2024 117.8, 2025 31.5 Figure 3: People in poverty in the cities of Argentina, first half of 2023 to first half of 2026. Poverty: 2023 H1 40.1, 2023 H2 41.7, 2024 H1 52.9, 2024 H2 38.1, 2025 H1 31.6, 2025 H2 28.2, 2026 H1 32.3",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract D</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 2: Rate of inflation in Argentina, December, 2018 to 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"242.8\" x2=\"542.0\" y2=\"242.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"246.8\" text-anchor=\"end\">50</text><line x1=\"64.0\" y1=\"191.6\" x2=\"542.0\" y2=\"191.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"195.6\" text-anchor=\"end\">100</text><line x1=\"64.0\" y1=\"140.4\" x2=\"542.0\" y2=\"140.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"144.4\" text-anchor=\"end\">150</text><line x1=\"64.0\" y1=\"89.2\" x2=\"542.0\" y2=\"89.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"93.2\" text-anchor=\"end\">200</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">250</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"93.9\" y=\"310.0\" text-anchor=\"middle\">2018</text><text x=\"153.6\" y=\"310.0\" text-anchor=\"middle\">2019</text><text x=\"213.4\" y=\"310.0\" text-anchor=\"middle\">2020</text><text x=\"273.1\" y=\"310.0\" text-anchor=\"middle\">2021</text><text x=\"332.9\" y=\"310.0\" text-anchor=\"middle\">2022</text><text x=\"392.6\" y=\"310.0\" text-anchor=\"middle\">2023</text><text x=\"452.4\" y=\"310.0\" text-anchor=\"middle\">2024</text><text x=\"512.1\" y=\"310.0\" text-anchor=\"middle\">2025</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">% change in prices over 12 months</text><path d=\"M93.9 245.3 L153.6 238.9 L213.4 257.0 L273.1 241.9 L332.9 196.9 L392.6 77.5 L452.4 173.4 L512.1 261.7\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"93.9\" cy=\"245.3\" r=\"3.2\" fill=\"#000\"/><text x=\"93.9\" y=\"237.3\" text-anchor=\"middle\" font-size=\"11\">47.6</text><circle cx=\"153.6\" cy=\"238.9\" r=\"3.2\" fill=\"#000\"/><text x=\"153.6\" y=\"230.9\" text-anchor=\"middle\" font-size=\"11\">53.8</text><circle cx=\"213.4\" cy=\"257.0\" r=\"3.2\" fill=\"#000\"/><text x=\"213.4\" y=\"272.0\" text-anchor=\"middle\" font-size=\"11\">36.1</text><circle cx=\"273.1\" cy=\"241.9\" r=\"3.2\" fill=\"#000\"/><text x=\"267.1\" y=\"235.9\" text-anchor=\"end\" font-size=\"11\">50.9</text><circle cx=\"332.9\" cy=\"196.9\" r=\"3.2\" fill=\"#000\"/><text x=\"326.9\" y=\"190.9\" text-anchor=\"end\" font-size=\"11\">94.8</text><circle cx=\"392.6\" cy=\"77.5\" r=\"3.2\" fill=\"#000\"/><text x=\"392.6\" y=\"69.5\" text-anchor=\"middle\" font-size=\"11\">211.4</text><circle cx=\"452.4\" cy=\"173.4\" r=\"3.2\" fill=\"#000\"/><text x=\"458.4\" y=\"167.4\" text-anchor=\"start\" font-size=\"11\">117.8</text><circle cx=\"512.1\" cy=\"261.7\" r=\"3.2\" fill=\"#000\"/><text x=\"512.1\" y=\"253.7\" text-anchor=\"middle\" font-size=\"11\">31.5</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: INDEC, Argentina, 2026.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 3: People in poverty in the cities of Argentina, first half of 2023 to</text><text x=\"8\" y=\"34\" font-weight=\"bold\">first half of 2026</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"214.0\" x2=\"542.0\" y2=\"214.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"218.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"134.0\" x2=\"542.0\" y2=\"134.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"138.0\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"54.0\" x2=\"542.0\" y2=\"54.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"58.0\" text-anchor=\"end\">60</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"54.0\" stroke=\"#000\"/><text x=\"98.1\" y=\"310.0\" text-anchor=\"middle\">2023 H1</text><text x=\"166.4\" y=\"310.0\" text-anchor=\"middle\">2023 H2</text><text x=\"234.7\" y=\"310.0\" text-anchor=\"middle\">2024 H1</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">2024 H2</text><text x=\"371.3\" y=\"310.0\" text-anchor=\"middle\">2025 H1</text><text x=\"439.6\" y=\"310.0\" text-anchor=\"middle\">2025 H2</text><text x=\"507.9\" y=\"310.0\" text-anchor=\"middle\">2026 H1</text><text x=\"12\" y=\"174.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 174.0)\">% of people</text><rect x=\"77.7\" y=\"133.6\" width=\"41.0\" height=\"160.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"98.1\" y=\"129.6\" text-anchor=\"middle\" font-size=\"11\">40.1</text><rect x=\"145.9\" y=\"127.2\" width=\"41.0\" height=\"166.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"166.4\" y=\"123.2\" text-anchor=\"middle\" font-size=\"11\">41.7</text><rect x=\"214.2\" y=\"82.4\" width=\"41.0\" height=\"211.6\" fill=\"#555\" stroke=\"#000\"/><text x=\"234.7\" y=\"78.4\" text-anchor=\"middle\" font-size=\"11\">52.9</text><rect x=\"282.5\" y=\"141.6\" width=\"41.0\" height=\"152.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"303.0\" y=\"137.6\" text-anchor=\"middle\" font-size=\"11\">38.1</text><rect x=\"350.8\" y=\"167.6\" width=\"41.0\" height=\"126.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"371.3\" y=\"163.6\" text-anchor=\"middle\" font-size=\"11\">31.6</text><rect x=\"419.1\" y=\"181.2\" width=\"41.0\" height=\"112.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"439.6\" y=\"177.2\" text-anchor=\"middle\" font-size=\"11\">28.2</text><rect x=\"487.4\" y=\"164.8\" width=\"41.0\" height=\"129.2\" fill=\"#555\" stroke=\"#000\"/><text x=\"507.9\" y=\"160.8\" text-anchor=\"middle\" font-size=\"11\">32.3</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: INDEC, Argentina, 2026. H1 is January to June and H2 is July to December.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 2"
+  },
+  {
+   "id": "goodbye-feb-economics-2-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The labour market",
+   "subtopic": "Flexible labour markets",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "Essay 1\n\nBetween July and September 2026 a record 1.25 million people in the UK had a zero-hours contract in their main job. The employer does not promise them any hours of work. More than a quarter of them would like to work more hours. A law passed in 2025 will give workers the right to be offered guaranteed hours, but the government has not yet said when this part of the law will begin.",
+   "parts": [
+    {
+     "label": "09",
+     "q": "Explain how a more flexible labour market may affect unemployment and wages.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Flexible labour market: firms can change the number of workers, their hours, their tasks and their pay quickly and at low cost; workers can move easily between jobs and places"
+      ],
+      [
+       "",
+       "Diagram: demand for and supply of labour; when demand falls, a flexible wage falls to the new equilibrium; a wage that cannot fall leaves excess supply of labour (real wage unemployment)"
+      ],
+      [
+       "",
+       "Unemployment: firms are readier to hire when it is cheap to reduce hours later; less structural unemployment if workers have general skills and can move"
+      ],
+      [
+       "",
+       "Part-time and variable hours bring in people who could not work full time (students, parents, carers): higher activity rate"
+      ],
+      [
+       "",
+       "In a recession firms may cut hours instead of jobs, so unemployment rises less but underemployment rises more"
+      ],
+      [
+       "",
+       "Wages: weaker bargaining power for workers may mean lower pay for those with few skills; monopsony power grows if workers cannot plan or search for another job"
+      ],
+      [
+       "",
+       "Wages may rise where labour is scarce, since firms can offer more at once; higher productivity in the long run can support higher pay"
+      ],
+      [
+       "",
+       "Income becomes less certain, which may reduce consumption and borrowing"
+      ],
+      [
+       "",
+       "Firms may train less when workers do not stay, which holds back productivity and pay"
+      ],
+      [
+       "",
+       "Level 3 answers develop a selection of effects, on both unemployment and wages, and explain each link"
+      ]
+     ]
+    },
+    {
+     "label": "10",
+     "q": "Evaluate the view that the UK government should ban zero-hours contracts.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Context: 1.25 million people, a record; more than a quarter want more hours"
+      ],
+      [
+       "",
+       "Case for a ban: insecure income makes it hard to rent, borrow or plan; firms with monopsony power move the risk of weak demand on to the worker; workers may be afraid to refuse a shift"
+      ],
+      [
+       "",
+       "Market failure: unequal power and imperfect information; benefits paid to people with low hours are a cost to the taxpayer"
+      ],
+      [
+       "",
+       "More security may raise morale, training and productivity, and consumption may become steadier"
+      ],
+      [
+       "",
+       "Case against a ban: some workers, such as students, choose these contracts; a ban takes the choice away from them"
+      ],
+      [
+       "",
+       "Firms with changing demand (hotels, festivals, care) use them to match staff to customers; a ban raises costs, and firms may offer fewer jobs, more agency work or false self-employment (unintended effects, government failure)"
+      ],
+      [
+       "",
+       "Diagram: higher cost of labour, contraction of demand for labour; or in a monopsony a rule that improves conditions with little loss of jobs"
+      ],
+      [
+       "",
+       "Size: these contracts cover fewer than one worker in twenty-five, so the effect on the whole economy is small, although it is large for some industries and for young people"
+      ],
+      [
+       "",
+       "Alternatives: a right to guaranteed hours after a period of regular work, notice of shifts and pay for cancelled shifts (the approach of the law of 2025); a higher minimum wage for hours that are not guaranteed; stronger trade unions; low unemployment, which gives workers more power"
+      ],
+      [
+       "",
+       "Examples: Ireland and New Zealand, which have limited such contracts; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Depends on: how many workers want these contracts, the elasticity of demand for labour, how well a ban can be enforced, the state of the economy"
+      ],
+      [
+       "",
+       "‘Ban’ is the strongest possible policy: a rule that keeps the choice for workers but removes it from employers may do better"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P1 Q11–Q12 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Work Foundation analysis of ONS data, November 2026: 1.25 million; 28.8% underemployed; start date of the new rights to be confirmed. About 34 million people are employed in the UK.",
+   "detail": "Section B · Essay 1"
+  },
+  {
+   "id": "goodbye-feb-economics-2-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Financial markets and monetary policy",
+   "subtopic": "Bonds, quantitative easing and objectives",
+   "difficulty": 1860,
+   "style": "exam",
+   "q": "Essay 2\n\nBetween 2009 and 2021 the Bank of England created £895 billion of new money and used almost all of it to buy government bonds. Since 2022 it has been doing the opposite. By November 2026 its holding of bonds had fallen to about £482 billion, because some bonds had reached maturity and others had been sold. The Bank’s main task, set by the government, is to keep inflation at 2%. It must also support growth and employment, but only if this does not put the target for inflation at risk.",
+   "parts": [
+    {
+     "label": "11",
+     "q": "Explain how the sale of government bonds by a central bank may affect interest rates and aggregate demand.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Selling bonds from the central bank’s holding (quantitative tightening) is the reverse of quantitative easing"
+      ],
+      [
+       "",
+       "Supply of bonds in the market rises, so their price falls; diagram: supply shifts right in the bond market"
+      ],
+      [
+       "",
+       "Price and yield move in opposite directions, because the coupon is fixed; a short worked example, such as a £5 coupon on a bond whose price falls from £100 to £80: the yield rises from 5% to 6.25%"
+      ],
+      [
+       "",
+       "Higher yields spread to other long-term rates: fixed-rate mortgages, bonds issued by firms"
+      ],
+      [
+       "",
+       "Investment and consumption fall as borrowing costs more; AD shifts left (diagram)"
+      ],
+      [
+       "",
+       "Wealth effect: lower prices of bonds, shares and property reduce spending"
+      ],
+      [
+       "",
+       "Buyers pay with bank deposits, so the money supply falls and banks hold fewer reserves"
+      ],
+      [
+       "",
+       "Exchange rate: higher yields may attract foreign savings, so the currency rises and net exports fall"
+      ],
+      [
+       "",
+       "The government pays more on new borrowing, which may lead to lower spending or higher taxes"
+      ],
+      [
+       "",
+       "The effect may be small if sales are slow, expected and announced in advance"
+      ],
+      [
+       "",
+       "Level 3 answers follow the chain from the sale to the bond price, to the yield and to AD"
+      ]
+     ]
+    },
+    {
+     "label": "12",
+     "q": "Evaluate the view that the Bank of England should give as much importance to jobs and economic growth as to low inflation.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Context: at present growth and employment come second to the 2% target"
+      ],
+      [
+       "",
+       "Case for: people care about jobs and incomes as well as prices; the costs of unemployment (lost output, lost skills, poverty) may be greater than the costs of inflation of 3% or 4%"
+      ],
+      [
+       "",
+       "Higher rates to fight cost-push inflation can cause a recession; an equal aim would allow a slower return to the target"
+      ],
+      [
+       "",
+       "Hysteresis: a long recession damages the supply side, so protecting jobs now can raise potential output later"
+      ],
+      [
+       "",
+       "Diagram: short-run Phillips curve or AD/AS, showing the conflict between the aims"
+      ],
+      [
+       "",
+       "Case against: in the long run monetary policy affects prices and not the natural rate of unemployment (vertical long-run Phillips curve or LRAS), so an aim that it cannot reach may lead to rising inflation"
+      ],
+      [
+       "",
+       "One clear target is easy to understand and to check; two equal aims can hide mistakes and weaken credibility, so expectations of inflation rise"
+      ],
+      [
+       "",
+       "Time inconsistency: a central bank that is thought to care about jobs may be pushed by politicians to keep rates too low before elections"
+      ],
+      [
+       "",
+       "Low and stable inflation is itself good for investment, growth and jobs, so the aims may not conflict in the long run"
+      ],
+      [
+       "",
+       "One instrument cannot reach two targets: jobs and growth also need fiscal and supply-side policies"
+      ],
+      [
+       "",
+       "Examples: the US Federal Reserve has two aims, stable prices and maximum employment, and US inflation also passed 8% in 2022; the Bank already allows time for inflation to return to the target after a shock"
+      ],
+      [
+       "",
+       "Depends on: the kind of shock (demand or supply), how firm expectations are, how far below potential the economy is"
+      ],
+      [
+       "",
+       "‘As much importance’ may make little difference in practice, because the Bank already looks at output and jobs"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P2 Q11–Q12 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Holdings: £894.9 billion peak (£874.9 billion of it government bonds), £482.4 billion of government bonds on 4 November 2026, Bank of England data. Remit: letter from the Chancellor to the Monetary Policy Committee.",
+   "detail": "Section B · Essay 2"
+  },
+  {
+   "id": "goodbye-feb-economics-2-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Free trade and who gains",
+   "difficulty": 1900,
+   "style": "exam",
+   "q": "Essay 3\n\nA trade agreement between the UK and India came into force in July 2026. India cut its tariff on Scotch whisky from 150% to 75%, and it will fall to 40% within ten years. The UK removed its duties on 99% of the kinds of goods that it buys from India, including clothes and shoes. The UK government expects the agreement to raise UK GDP by £4.8 billion a year in the long run, which is less than 0.2% of GDP.",
+   "parts": [
+    {
+     "label": "13",
+     "q": "Explain why a cut in tariffs may benefit some groups in an economy and harm others.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Tariff: a tax on imports, which raises the domestic price above the world price"
+      ],
+      [
+       "",
+       "Diagram: domestic demand and supply, world price and world price plus tariff; removing the tariff lowers the price, raises consumption, reduces domestic output and increases imports"
+      ],
+      [
+       "",
+       "Gain: consumers pay less and have more choice; consumer surplus rises by more than the other losses, so there is a net gain in welfare"
+      ],
+      [
+       "",
+       "Gain: firms that buy imported materials have lower costs; exporters gain if the other country also cuts its tariffs, for example makers of Scotch whisky"
+      ],
+      [
+       "",
+       "Gain: workers in exporting industries through higher demand for labour"
+      ],
+      [
+       "",
+       "Loss: domestic producers who compete with imports, such as makers of clothes and shoes, lose sales and producer surplus"
+      ],
+      [
+       "",
+       "Loss: their workers may lose jobs; occupational and geographical immobility can turn this into structural unemployment"
+      ],
+      [
+       "",
+       "Loss: the government loses the revenue from the tariff"
+      ],
+      [
+       "",
+       "Timing: consumers gain at once and a little each; the losers are few but lose a lot, which explains why they protest"
+      ],
+      [
+       "",
+       "Level 3 answers use the diagram to show who gains and who loses, and apply it to the case"
+      ]
+     ]
+    },
+    {
+     "label": "14",
+     "q": "Evaluate the view that free trade between rich and poor countries is good for both.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: free trade, comparative advantage, trade creation, development"
+      ],
+      [
+       "",
+       "Theory: each country specialises where its opportunity cost is lower, so world output rises and both can consume beyond their PPF; a numerical example or PPF diagram earns credit"
+      ],
+      [
+       "",
+       "Gains for the poorer country: larger markets, economies of scale, jobs in manufacturing for people who leave farming, foreign direct investment, new technology and skills"
+      ],
+      [
+       "",
+       "Gains for the richer country: cheaper goods and lower inflation, exports of services and high-value goods, competition that raises efficiency"
+      ],
+      [
+       "",
+       "Limits of the theory: it assumes no transport costs, full mobility and constant costs; the terms of trade decide how the gain is shared"
+      ],
+      [
+       "",
+       "Risks for the poorer country: dependence on primary products with unstable prices; infant industries cannot compete with large foreign firms; low pay and poor conditions; loss of tariff revenue where other taxes are hard to collect; damage to the environment"
+      ],
+      [
+       "",
+       "Risks for the richer country: loss of industrial jobs in certain regions, lower pay for less skilled workers, greater inequality"
+      ],
+      [
+       "",
+       "Size: the UK and India agreement adds less than 0.2% to UK GDP; the gain is small because the countries are far apart, tariffs on many goods were already low and services face other barriers"
+      ],
+      [
+       "",
+       "Fairness: bargaining power is unequal; rich countries often protect their own farmers"
+      ],
+      [
+       "",
+       "Examples: China, Viet Nam and South Korea grew through trade, but often protected young industries first; countries that opened quickly without strong industries gained less"
+      ],
+      [
+       "",
+       "Depends on: which goods are traded, how the gains are shared, whether the government retrains and supports the losers, infrastructure, education and institutions"
+      ],
+      [
+       "",
+       "‘Good for both’ may be true for two countries as a whole and not for every group within them; it is also different from ‘equally good’"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q13–Q14 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Agreement: Department for Business and Trade, in force from 15 July 2026. UK GDP is about £3 trillion a year, so £4.8 billion is about 0.16%.",
+   "detail": "Section B · Essay 3"
+  }
+ ]
+}
