@@ -554,7 +554,7 @@ h1 { letter-spacing:-.06em }
 .wC>a { justify-content:flex-end;gap:10px;padding:16px 20px }
 .wC:before { display:none }
 .wC { --foot:clamp(205px,11.4vw,290px);container-type:size }
-.wC>img { --h:min(100% - var(--foot),100cqw/1.22);height:calc(var(--h));top:calc((100% - var(--foot) - var(--h))/2);bottom:auto;object-position:50% 42%;mask-image:linear-gradient(#000 78%,transparent) }
+.wC>img { height:min(100% - var(--foot) + 24px,100cqw/1.41);top:0;bottom:auto;object-position:50% 0;mask-image:linear-gradient(#000 80%,transparent) }
 .wC { background:#0d0c0b }
 .chd { display:flex;align-items:baseline;justify-content:space-between }
 .wdue { display:grid }
@@ -563,7 +563,7 @@ h1 { letter-spacing:-.06em }
 .wdue .econ svg { fill:#d8434a }
 .wdue b { font-weight:500;font-size:clamp(17px,.95vw,22px);color:#fff }
 .wdue strong { font:430 clamp(24px,1.35vw,32px)/1 var(--head) }
-.wdue small { grid-column:2/4;color:var(--soft);font-size:clamp(14px,.78vw,18px);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+.wdue small { grid-column:2/4;color:var(--soft);font-size:clamp(14px,.78vw,18px);line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden }
 .wdue .none b, .wdue .none em { color:var(--soft);font:400 clamp(16px,.9vw,20px) 'DM Sans' }
 .wdue .none svg { opacity:.5 }
 .wT:before { background:linear-gradient(transparent 30%,#060708cc) }

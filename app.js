@@ -118,14 +118,19 @@
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('sw.js').then((reg) => {
       // an app left open (or installed on a phone) keeps running yesterday's code, so look for an update whenever it comes back
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      const look = () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); };
+      document.addEventListener('visibilitychange', look); window.addEventListener('focus', look);
+      setInterval(look, 30 * 60000); // and every half hour, for a window that is never hidden
     }).catch(() => {});
-    // once a new version has taken over, load it at the next change of page, never in the middle of a lap
+    // once a new version has taken over, load it straight away on Home and the Cards table, where nothing can be lost, and
+    // anywhere else at the next change of page, never in the middle of a lap
     let fresh = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (fresh || !navigator.serviceWorker.controller) return;
       fresh = true;
-      window.addEventListener('hashchange', () => { (A.saveSettled ? A.saveSettled() : Promise.resolve()).then(() => location.reload()); }, { once: true }); // never mid-write
+      const load = () => { (A.saveSettled ? A.saveSettled() : Promise.resolve()).then(() => location.reload()); }; // never mid-write
+      if (/^(#\/?(home|cards)?)?$/.test(location.hash) && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) load();
+      else window.addEventListener('hashchange', load, { once: true });
     });
   }
 })();
