@@ -97,6 +97,6 @@ Booking, points, swap and snooze buttons, day chips (light day, off), promotion 
 
 ### Session limits and small banks
 
-A new measurement always needs room for a Standard. When only Quick sessions are allowed, ungraded topics wait. Today's results are sorted by time across subjects. New Ranked results store the chosen size and fractional score for scheduling. Old results use the original question count and rounded score. Ratings use the existing calculation.
+A topic with no grade gets the same three-question session as any other, and it can be the one session offered before today's cards are done. It waits when the day's slots for ungraded topics are used and graded topics are left, and when the session is an easy one, which is always on a graded topic. Today's results are sorted by time across subjects. New Ranked results store the chosen size and fractional score for scheduling. Old results use the original question count and rounded score. Ratings use the existing calculation.
 
 Ranked reserves a question for each remaining segment when filling an exam by marks. Rested questions are considered first. The tie-break is drawn once per question per segment. Run the scheduler checks with “node tools/checks/study.cjs”.
