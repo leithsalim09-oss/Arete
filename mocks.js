@@ -7,7 +7,7 @@
    See docs/test-area.md. */
 (function () {
   const A = window.A;
-  const FLAG = 'ctg10'; // ctg10: the Econ mock sits as one context + one essay pair (23 Dec 2026). ctg9: Economics topics from the corrected school guidance (23 Dec 2026). ctg8: 1.8.7 split from 1.8.4
+  const FLAG = 'ctg11'; // ctg11: Maths topics from the school's schemes of work, in three bands (25 Dec 2026). ctg10: the Econ mock sits as one context + one essay pair (23 Dec 2026). ctg9: Economics topics from the corrected school guidance (23 Dec 2026). ctg8: 1.8.7 split from 1.8.4
   const byCode = (s, c) => s.topics.find((t) => t.name.split(' ')[0] === c);
   const byName = (s, n) => s.topics.find((t) => t.name === n);
 
@@ -24,13 +24,17 @@
     R('1.8.7', 1.5, 4), b15('1.5.5'), b15('1.5.1'), b15('1.2.8'), b15('1.9.1'),
     b1('1.2.9'), b1('1.10.3'), b1('1.6.3'), b1('1.6.5'), b1('1.4.1'), b1('1.6.6'), b1('1.9.2'), b1('1.8.1'), b1('1.2.2'), b1('1.8.5'), b1('1.9.3'),
     under1('1.4.3'), under1('1.6.4'), under1('1.9.0'), under1('1.5.7'), under1('1.4.5'), under1('1.8.3'), under1('1.4.2'), under1('1.2.4'), under1('1.7.5'), under1('1.7.1'), under1('1.3.3'), under1('1.2.3'), under1('1.10.1'), under1('1.5.2'), under1('1.6.0'), under1('1.3.0'),
-    found('1.5.4'), found('1.2.0'), found('1.2.1'), found('1.6.2'), found('1.5.3'), none('1.4.0'), none('1.10.0'), none('1.10.2'), none('1.9.4')];
-  // priority tier: the topics from another school's mid-year mock (Brain note, Oct 2020 Pure Paper 1) and every topic on the June 2026 Paper 1 (Brain note "Edexcel 2026 Paper 1").
-  // Forming differential equations (1.7.5), differential equations (1.8.6) and proof (1.1.0) are not on Leith's mock.
-  const OTHER_SCHOOL = ['1.4.0', '1.4.1', '1.4.2', '1.4.3', '1.4.4', '1.4.6', '1.2.6', '1.2.7', '1.2.2', '1.3.1', '1.6.0', '1.6.1', '1.6.2', '1.6.3', '1.6.4', '1.6.5', '1.6.6', '1.5.5', '1.5.6', '1.7.3', '1.7.4', '1.2.9', '1.8.5', '1.8.4'];
-  const PAPER_2026 = ['1.2.8', '1.9.0', '1.9.1', '1.7.2', '1.2.7', '1.3.3', '1.8.2', '1.5.0', '1.9.2', '1.8.3', '1.8.4', '1.8.7', '1.5.7', '1.5.6', '1.7.3', '1.3.0', '1.5.5', '1.5.8', '1.2.10', '1.2.6', '1.4.4', '1.8.6', '1.1.0'];
-  const NOT_ON_MOCK = ['1.7.5', '1.8.6', '1.1.0'];
-  const mathsCodes = () => IMPORTANCE.map((x) => x[0]).filter((c) => NOT_ON_MOCK.indexOf(c) < 0);
+    found('1.5.4'), found('1.2.0'), found('1.2.1'), found('1.6.2'), found('1.5.3'), found('1.8.0'), none('1.4.0'), none('1.10.0'), none('1.10.2'), none('1.9.4')];
+  // What the Maths mock covers (Leith, 25 Dec 2026): "pure everything weve done till then", from the school's two schemes of work.
+  // Year 2 week 1 is Mon 14 Sep 2026, so with half term and Christmas out the week of the mocks (8 Feb) is week 19. Taught after
+  // it, so not here: differential equations (weeks 20 and 21) and numerical methods (week 23). Proof is in: Year 1 week 26
+  // teaches it, although Year 2 comes back to contradiction in week 24. 3D vectors are week 19 itself; Year 1 taught the rest.
+  const TAUGHT_AFTER = ['1.7.5', '1.8.6', '1.9.0', '1.9.1', '1.9.2', '1.9.4'];
+  // Leith's order: the main pure topics, then what the June 2026 Paper 1 had (docs/papers/2026-p1.md), then the rest
+  const MAIN = ['1.8.4', '1.2.6', '1.7.3', '1.8.2', '1.2.10', '1.7.2', '1.7.4', '1.5.6', '1.2.5', '1.3.1', '1.4.4', '1.5.0', '1.2.7', '1.6.1'];
+  const PAPER_2026 = ['1.2.8', '1.9.0', '1.9.1', '1.7.1', '1.3.0', '1.2.7', '1.3.3', '1.5.6', '1.8.1', '1.6.4', '1.5.0', '1.9.2', '1.8.3', '1.8.7', '1.5.7', '1.7.3', '1.8.4', '1.8.2', '1.5.5', '1.5.8', '1.2.6', '1.2.2', '1.4.4', '1.5.3', '1.8.6', '1.7.2', '1.1.0'];
+  const band = (c) => (MAIN.indexOf(c) >= 0 ? 1 : PAPER_2026.indexOf(c) >= 0 ? 2 : 3);
+  const mathsCodes = () => IMPORTANCE.map((x) => x[0]).filter((c) => TAUGHT_AFTER.indexOf(c) < 0).sort((a, b) => band(a) - band(b)); // sort keeps the importance order inside a band
 
   A.MOCKS = [
     // Economics: the school's corrected guidance (Brain note "Economics mock · February 2027 · corrected school guidance", 23 Dec 2026):
@@ -44,10 +48,11 @@
       topics: (s) => ['The labour market', 'Market failure', 'Government intervention', 'Fiscal policy', 'The international economy', 'Macroeconomic objectives and policy',
         'Economic growth', 'Price determination in a competitive market', 'Elasticity', 'Financial markets and monetary policy', 'Supply-side policies', 'Aggregate demand and supply'].map((n) => byName(s, n)) },
     { ctg: 'maths-mid', fix: true, subjectId: 'maths', name: 'Maths mock', date: '2027-02-10', marks: 100, paper: 'Pure Paper 1',
-      note: 'Pure Paper 1, 100 marks in 2 hours, in the week of 8 to 12 Feb. It is nearly all of the pure topics, ordered by how much they are worth. Priority first: the topics from another school\'s mid-year mock and every topic on the 2026 paper. The mock gives the priority topics 60% of its marks.',
-      leftOff: 'Left off this paper, so not here: differential equations, proof, one more topic still to be named, and the statistics and mechanics chapters.',
+      note: 'Pure only, 100 marks in 2 hours, in the week of 8 to 12 Feb: everything in Pure your school has taught by then. The main pure topics come first, then what was on the 2026 Paper 1, then the rest. The mock gives the first two groups 60% of its marks.',
+      leftOff: 'Your school teaches these after the mock, so not here: differential equations, locating roots, iteration and Newton-Raphson. Statistics and Mechanics are not on it either.',
       topics: (s) => mathsCodes().map((c) => byCode(s, c)),
-      priority: (s) => mathsCodes().filter((c) => OTHER_SCHOOL.indexOf(c) >= 0 || PAPER_2026.indexOf(c) >= 0).map((c) => byCode(s, c)),
+      priority: (s) => mathsCodes().filter((c) => band(c) < 3).map((c) => byCode(s, c)),
+      bands: (s) => { const o = {}; mathsCodes().forEach((c) => { const t = byCode(s, c); if (t) o[t.id] = band(c); }); return o; }, // Revise goes through band 1 first, then 2, then 3
       stats: (s) => { const o = {}; IMPORTANCE.forEach((x) => { const t = byCode(s, x[0]); if (t && x[1]) o[t.id] = x[1]; }); return o; } },
     { ctg: 'cs-mock', fix: true, subjectId: 'cs', name: 'Computer Science mock', date: '2027-02-11', marks: 100, paper: 'Component 2',
       note: 'Component 2 (Computer Architecture, Data, Communication and Applications), 100 marks in 2 hours 45, in the week of 8 to 12 Feb. Topics are matched from the Eduqas spec. Cards are the main revision here, so each topic starts with its deck.',
@@ -69,12 +74,13 @@
         if (c.parts) have.parts = c.parts;
         if (c.noMcq) have.noMcq = true; else delete have.noMcq;
         if (c.pairs) have.pairs = true; else delete have.pairs;
-        if (c.fix) { have.topicIds = topicIds; have.priorityIds = priorityIds; if (stats) have.stats = stats; if (stats || c.ordered) have.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0)); }
+        if (c.fix) { have.topicIds = topicIds; have.priorityIds = priorityIds; if (stats) have.stats = stats; if (c.bands) have.bands = c.bands(s); if (stats || c.ordered) have.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0)); }
         return;
       }
       const e = { id: A.uid(), subjectId: c.subjectId, name: c.name, date: c.date, test: true, ctg: c.ctg, topicIds, priorityIds, marks: c.marks, paper: c.paper, note: c.note, leftOff: c.leftOff };
       if (stats) e.stats = stats;
       if (stats || c.ordered) e.order = priorityIds.concat(topicIds.filter((id) => priorityIds.indexOf(id) < 0));
+      if (c.bands) e.bands = c.bands(s);
       if (c.parts) e.parts = c.parts;
       if (c.noMcq) e.noMcq = true;
       if (c.pairs) e.pairs = true;
