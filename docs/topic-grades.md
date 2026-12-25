@@ -46,7 +46,7 @@ principles polynomial, Newton-Raphson).
 
 ## The rating inside a grade
 
-The Glicko rating (elo.js) still moves with every question. Grade floors: E 1100, D 1250, C 1400, B 1550, A 1700,
+The Glicko rating (elo.js) still moves with every question, and flashcards count on top of it (`docs/card-ratings.md`). Grade floors: E 1100, D 1250, C 1400, B 1550, A 1700,
 A\* 1900, S 2050 (`A.GRADE_FLOOR`, the same numbers as the paper grades in papers.js).
 
 - **Progress bar:** where the rating sits between the grade's floor and the next one. "Ready for A" once within 40.

@@ -33,7 +33,6 @@
   A.capGrade = capG;
   // the grade a rating reads as. Never S: S is only earned by passing an S paper.
   A.ratingGrade = (r) => { const g = A.gradeFor(r); return g === 'U' ? 'E' : g; };
-  const CARD_W = 0.35;
   A.DECAY_START = 28; A.DECAY_STEP = 21; // days
   A.gradeSlip = (days) => (days < A.DECAY_START ? 0 : 1 + Math.floor((days - A.DECAY_START) / A.DECAY_STEP));
   // how sure the rating is, 0 to 1, from its uncertainty: a brand new topic is 0, a well played one near 1
@@ -44,14 +43,9 @@
     now = now || Date.now();
     const s = A.tstate(id);
     const mem = A.cardMemory ? A.cardMemory(id) : null;
-    if (!s.n && !s.g && !mem) return null;
-    const e = A.eff(s, now);
-    // the topic's flashcard deck counts too: it stands in for a rating the topic does not have yet, and otherwise
-    // pulls the rating a third of the way towards what the deck says (a well memorised deck lifts it, a leaky one drags it)
-    if (mem) {
-      if (!s.n && !s.g) { e.r = mem.r; e.rd = A.START_RD * 0.8; }
-      else e.r = e.r + CARD_W * (mem.r - e.r);
-    }
+    const e = A.topicNow(id, now); // with the topic's flashcards counted (card-ratings.js)
+    if (!e.rated && !s.g) return null;
+    if (!s.n) e.rd = A.START_RD * 0.8; // known from cards alone
     const cap = A.topicCap(id);
     const base = capG(id, s.g || A.ratingGrade(e.r));
     const slip = Math.min(A.gradeSlip(e.days), gi(base));
@@ -63,7 +57,7 @@
       ready: !!next && e.r >= hi - 40,            // the rating says the next paper is within reach
       below: e.r < lo - 60,                        // the rating has fallen under the grade: defend it with a paper
       slipIn: slip ? 0 : Math.max(0, Math.ceil(A.DECAY_START - e.days)),
-      fails: s.fails || 0, cards: mem ? mem.g : '', src: s.gSrc || (mem && !s.n ? 'cards' : 'rating'), hist: s.gHist || []
+      fails: s.fails || 0, cards: mem ? mem.g : '', src: s.gSrc || (s.n ? 'rating' : 'cards'), hist: s.gHist || []
     };
   };
   const setG = (s, g, src, ts, why) => {
@@ -81,7 +75,7 @@
   };
   A.firstGrade = (id, src, ts) => {
     const s = A.state.ratings[id];
-    if (s && !s.g && s.n > 0) setG(s, capG(id, A.ratingGrade(s.r)), src, ts, 'First grade, from your first ' + (src === 'paper' ? 'paper' : 'lap'));
+    if (s && !s.g && s.n > 0) setG(s, capG(id, A.ratingGrade(A.topicNow(id, ts).r)), src, ts, 'First grade, from your first ' + (src === 'paper' ? 'paper' : 'lap'));
   };
 
   // after a paper: o = { rank, passed, pc (this topic's own score, 0 to 100), had (grade before the paper, or ''), ts }
@@ -185,7 +179,8 @@
   };
   // one line on what to do with a topic
   A.gradeTip = (t) => {
-    if (!t) return 'No grade yet. Your first paper or lap sets it.';
+    if (!t) return 'No grade yet. Your first paper or lap sets it, or 3 of its cards.';
+    if (t.src === 'cards') return 'This grade is from your flashcards alone. A paper or lap makes it surer, and cards stop at A.';
     if (t.slip) return 'Slipped from ' + t.base + ' to ' + t.g + ' after ' + Math.round(t.days) + ' days untouched. Pass ' + aRank(t.next || t.g) + ' paper to climb back.';
     if (t.below) return 'Your rating has fallen under ' + t.g + '. Sit ' + aRank(t.g) + ' paper to defend it.';
     if (t.fails) return 'One paper not passed at ' + t.g + '. Another drops it to ' + (L[gi(t.g) - 1] || t.g) + '.';

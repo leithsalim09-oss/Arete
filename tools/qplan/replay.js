@@ -15,6 +15,7 @@ global.localStorage = { getItem() { return null; }, setItem() {} }; global.locat
 ['util.js', 'data.js', 'elo.js'].forEach((f) => vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f }));
 const A = window.A; A.state = { ratings: {} };
 A.tstate = (id) => A.state.ratings[id] || { r: A.START_R, rd: A.START_RD, last: null, n: 0, hist: [] };
+A.topicNow = (id, t) => { const s = A.tstate(id); return Object.assign({ n: s.n, last: s.last, cards: 0, rated: s.n > 0 }, A.eff(s, t || Date.now())); };
 vm.runInThisContext(fs.readFileSync(path.join(root, 'grades.js'), 'utf8'), { filename: 'grades.js' });
 const Q = require(path.join(root, 'qscheduler.js'));
 

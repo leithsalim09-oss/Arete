@@ -67,7 +67,7 @@
   /* ---------- one topic ---------- */
   const one = (id) => {
     const l = V.topicsOf(sid), t = l.find((x) => x.id === id), g = t.g, at = A.topic(id), st = A.tstate(id), has = A.paperPool({ subjectId: sid, topicIds: [id] }).length, cards = A.fc.topicCards(id).length, pages = V.pagesOn(id), e = encodeURIComponent(id), b = best(listOf(sid, sid === 'maths' ? part(t) : '')).filter((x) => x.id !== id)[0], w = V.worth(t.say);
-    const facts = [w ? `Worth ${marks(w)} a paper.` : '', g ? (g.next ? `${V.plural(Math.max(1, Math.round(A.GRADE_FLOOR[g.next] - g.r)), 'point')} to ${g.next}.` : 'Top grade for this topic.') : 'No grade yet. Your first paper sets it.', st.last ? `Practised ${A.ago(st.last)}.` : ''].filter(Boolean).join(' ');
+    const facts = [w ? `Worth ${marks(w)} a paper.` : '', g ? (g.next ? `${V.plural(Math.max(1, Math.round(A.GRADE_FLOOR[g.next] - g.r)), 'point')} to ${g.next}.` : 'Top grade for this topic.') : 'No grade yet. Your first paper sets it, or 3 of its cards.', g && g.src === 'cards' ? 'From your cards so far, no questions yet.' : '', st.last ? `Practised ${A.ago(st.last)}.` : ''].filter(Boolean).join(' ');
     const cap = L.indexOf(A.topicCap(id)), rungs = L.slice(0, cap + 1), i = g ? L.indexOf(g.g) : -1;
     const row = (tagname, attrs, title, sub) => `<${tagname} class="tgo" ${attrs}><b>${title}</b><small>${sub}</small></${tagname}>`, qual = A.state.questions.some((q) => q.topicId === id), stretch = V.stretchLink(id);
     return `<div class="bg" data-g="${grade(t)}"></div><div class="tone" data-g="${grade(t)}"><section class="tbig"><p class="crumb">${esc(at.subject.name)}<span>${esc(t.group)}</span></p><i class="mega">${grade(t) || '–'}</i><h1>${esc(t.n)}</h1><p class="facts">${esc(facts)}</p>
