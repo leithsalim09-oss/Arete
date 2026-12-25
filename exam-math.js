@@ -68,6 +68,7 @@
       // the vector AB is written with an arrow over it
       if (/^[A-Z]{2}$/.test(w) && /^vectors?$/i.test(ps)) { t.k = 'arrow'; continue; }
       if (vectors && /^(?:[a-hl-z])?[ijk]$/.test(w) && !(ps === '(' && ns === ')')) { t.k = w.length === 1 ? 'v' : 'cv'; continue; }
+      if (w === 'C' && ps === '°' && !spaced(p, i)) continue; // 13 °C
       if (w.length === 1) {
         // units: 40 m, 50 m², H m, radius r cm, v m s⁻¹
         if (UNIT1.has(w) && p >= 0 && spaced(p, i)) {
@@ -141,7 +142,8 @@
   const lineHtml = (line, display, vectors, names) => setType(A.mathHtml(line).split(A.esc(GAP)).join('<span class="ed-gap"></span>').split(GAP).join('<span class="ed-gap"></span>'), display, vectors, names);
 
   /* The whole text of a question or part. Blank lines and line breaks start new paragraphs, as on the paper. */
-  A.examText = (s) => {
+  // stem: the question's own text when s is one of its parts, so a vector named in the stem is bold in the part too
+  A.examText = (s, stem) => {
     const text = A.stripMarks(String(s == null ? '' : s)).replace(/\r/g, '');
     const vectors = isVectorText(text);
     // "pi + qj" in a vector is p times i, not π
@@ -149,7 +151,7 @@
     const lines = src.split('\n');
     // a = i − 3j + 4k: a and b name vectors, which the paper prints in bold
     const names = new Set();
-    if (vectors) for (const m of text.matchAll(/(?:^|[\s,(])([a-hl-z]) = (?=[^=\n]*?(?:^|[\s(+−-])\d*(?:\.\d+)?[ijk]\b)/g)) names.add(m[1]);
+    for (const src2 of [text, String(stem || '')]) if (isVectorText(src2)) for (const m of src2.matchAll(/(?:^|[\s,(])([a-hl-z]) = (?=[^=\n]*?(?:^|[\s(+−-])\d*(?:\.\d+)?[ijk]\b)/g)) names.add(m[1]);
     let html = '', list = [], rows = [];
     const flushRows = () => {
       if (!rows.length) return;
