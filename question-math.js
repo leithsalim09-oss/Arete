@@ -162,6 +162,10 @@
     }
   }
 
+  // sets every row under root now, seen or not (v4/keep.js, for papers going to Space)
+  A.typesetNow = async root => {
+    if (root.querySelector('.q-maths.pending') && await load()) root.querySelectorAll('.q-maths.pending').forEach(typeset);
+  };
   A.mountQuestionMath = root => {
     if (observer) observer.disconnect();
     const rows = root.querySelectorAll('.q-maths.pending');

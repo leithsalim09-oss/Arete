@@ -43,6 +43,8 @@
       const from = ink.reduce((a, s, i) => (s.c === 'wipe' ? i + 1 : a), 0);
       ink.slice(from).forEach((s) => { for (let i = 0; i < s.p.length / 3; i++) seg(s, i); end(s); });
     };
+    // where the writing space sits on the board, in the same thousandths: Space lifts the writing out from there (keep.js)
+    const note = () => { const pad = $('.pad', host); if (!pad) return; const r = c.getBoundingClientRect(), a = pad.getBoundingClientRect(), u = 1000 / r.width; (book.area = book.area || {})[key] = [a.left - r.left, a.top - r.top, a.width, a.height].map((v) => Math.round(v * u)); };
     const add = (e) => {
       const r = c.getBoundingClientRect(), u = 1000 / r.width, X = (e.clientX - r.left) * u, Y = (e.clientY - r.top) * u, p = cur.p, d = last ? Math.hypot(X - last[0], Y - last[1]) / u : 0;
       if (last && d < 1.5) return;
@@ -58,7 +60,7 @@
       id = e.pointerId; last = null; cur = { c: e.buttons & 32 ? 'rub' : LOOK.pen, p: [] }; ink.push(cur); hint(); add(e); end(cur);
     };
     c.onpointermove = (e) => { if (!cur || e.pointerId !== id) return; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach(add); };
-    c.onpointerup = c.onpointercancel = (e) => { if (!cur || e.pointerId !== id) return; end(cur); cur = null; V.saveBook(book); };
+    c.onpointerup = c.onpointercancel = (e) => { if (!cur || e.pointerId !== id) return; end(cur); cur = null; note(); V.saveBook(book); };
     // Safari pans with the Pencil unless the touch is stopped here
     const stop = (e) => { if (cur || finger || [...e.changedTouches].some((t) => t.touchType === 'stylus')) e.preventDefault(); };
     c.addEventListener('touchstart', stop, { passive: false }); c.addEventListener('touchmove', stop, { passive: false });

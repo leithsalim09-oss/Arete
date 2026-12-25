@@ -29,9 +29,9 @@
   };
   const write = (b) => {
     b.t = Date.now(); b.dirty = false;
-    const { id, t, pads, tall } = b;
+    const { id, t, pads, tall, area } = b;
     work('readwrite', (s) => {
-      s.put({ id, t, pads, tall });
+      s.put({ id, t, pads, tall, area });
       const r = s.getAll();
       r.onsuccess = () => r.result.filter((x) => /^paper:/.test(x.id)).sort((x, y) => y.t - x.t).slice(KEEP).forEach((x) => s['delete'](x.id)); // the oldest papers' ink
     }).catch(() => {});
