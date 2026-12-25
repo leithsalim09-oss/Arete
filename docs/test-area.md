@@ -29,7 +29,7 @@ only while the date still equals it, so changing the date in Telos clears it).
 | Key | Exam | Date | Marks | Topics |
 |---|---|---|---|---|
 | `econ-feb` | Economics mock | Tue 9 Feb 2027 (all mocks are 8 to 12 Feb; the school now says Econ is likely Thu 11 Feb, provisional) | 80, 2 h, target A*, no multiple choice (`noMcq`) | From the school's corrected guidance (Brain note "Economics mock · February 2027 · corrected school guidance"): spec 3.1.3 with elasticity, 3.1.6, 3.1.8, 3.2.2 to 3.2.6. In order: The labour market; Market failure; Government intervention; Fiscal policy; The international economy; Macro objectives and policy; Economic growth; Price determination; Elasticity; Financial markets and monetary policy; Supply-side policies; AD and AS. Market structures and perfect competition and monopoly (3.1.5) are out |
-| `maths-mid` | Maths mock | Wed 10 Feb 2027 (a day picked in the week) | 100, 2 h | Pure Paper 1: every pure topic (1.2 to 1.10) except 1.7.5, 1.8.6 and proof, 58 topics, ordered by importance. One more topic is still to be left out |
+| `maths-mid` | Maths mock | Wed 10 Feb 2027 (a day picked in the week) | 100, 2 h | Pure only, everything the school has taught by the mock (Leith and the school's schemes of work, 25 Dec 2026): 57 topics. Not on it, as they are taught after: 1.7.5, 1.8.6, 1.9.0, 1.9.1, 1.9.2, 1.9.4 |
 | `cs-mock` | Computer Science mock | Thu 11 Feb 2027 (a day picked in the week) | 100, 2 h 45 | Eduqas Component 2, matched from the spec: Computer architecture, Networks, Data representation, Databases and SQL, Operating systems, Hash tables, Cyber security (see below) |
 
 ### Economics: order and no multiple choice
@@ -65,9 +65,9 @@ programming, systems analysis, system design, software engineering, program cons
 ### Maths order and priority
 
 `IMPORTANCE` in mocks.js is the Brain note "Edexcel pure: topic importance ranking and S priorities" (marks per paper and
-papers of 12 across 12 pure papers, 2018 to 2026). The exam's `order` is: the priority tier first, then everything else, each in that
-importance order. The priority tier (`priorityIds`) is the topics from another school's mid-year mock (Brain note, Oct 2020 Pure
-Paper 1) plus every topic on the June 2026 Paper 1 (Brain note "Edexcel 2026 Paper 1: topics and difficulty"). The mock
+papers of 12 across 12 pure papers, 2018 to 2026). The exam's `order` is Leith's (25 Dec 2026):
+the main pure topics (`MAIN`, about 3 marks a paper or more), then the topics on the June 2026 Paper 1 (`docs/papers/2026-p1.md`), then the rest, each in
+that importance order. `bands` keeps which group a topic is in, and Revise follows it. The priority tier (`priorityIds`) is the first two groups. The mock
 gives the priority tier 60% of its marks. `stats` holds the quiet marks-per-paper line shown under each topic. Where the note
 only gives a band, the band is shown.
 
@@ -78,7 +78,7 @@ Economics topics do not carry spec numbers, so the mapping to app topics is a ju
 ## Adding or changing one
 
 - Easiest: set the real date in Telos, and change the topics on the Countdown page. No code.
-- New built-in entry: add it to `A.MOCKS`, change `FLAG` in mocks.js (`ctg8`), bump sw.js. An existing exam of the same `ctg` gets its words refreshed; entries with `fix: true` also get their topics and order (a date you changed is kept).
+- New built-in entry: add it to `A.MOCKS`, change `FLAG` in mocks.js (now `ctg11`), bump sw.js. An existing exam of the same `ctg` gets its words refreshed; entries with `fix: true` also get their topics and order (a date you changed is kept).
 
 ## Ratings reset (2026-12-11)
 
