@@ -102,6 +102,15 @@ A*; a longer run of routine arithmetic (routing tables, probing, Amdahl with a c
 
 Both components are covered (1,620 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
 
+## Second check and rewording (25 Dec 2026)
+
+- `python3 tools/csbank/check.py` reads the built pack the way the app does and works the answers out again from the
+  printed text and figures: SQL on SQLite, assembly, binary and floating point, hashing, lowest cost routes, transfer
+  times, ciphers and Amdahl. Run it after every `gen.py`; it must say 0 problems.
+- Rewording a question: edit the module, run `python3 tools/csbank/reword.py`, then `gen.py`. The first writes
+  `kept_ids.json`, so the reworded question keeps its old id and the progress made on it.
+- "Describe three ..." schemes use `named()` in `core.py`, which gives the name and the description a row each.
+
 ## Adding more
 
 Write a `t_<area>.py` module with a `register(B)` function, add it to `MODULES` in `gen.py`, run it, bump `VERSION`

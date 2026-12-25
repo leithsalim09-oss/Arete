@@ -55,8 +55,17 @@ def pts(points, n=None, note=None):
     rest are coded "ALT 1", which the app shows as 1 mark rows but leaves out of the total. The app caps each part at
     its total (A.earned in quali2.js), so ticking any n of them gives full marks."""
     if n is None or n >= len(points): return ([['', note]] if note else []) + [['1', p] for p in points]
-    head = [['', note or 'Award one mark for each of the following, up to a maximum of %d marks.' % n]]
+    head = [['', note or ('Award one mark for any one of the following.' if n == 1 else 'Award one mark for each of the following, up to a maximum of %d marks.' % n)]]
     return head + [['1', p] for p in points[:n]] + [['ALT 1', p] for p in points[n:]]
+
+def named(points, n, note):
+    """'Describe three ...' where the name and the description are separate marks: each "name: description" becomes two
+    1 mark rows, so a learner can tick one without the other. n is the total for the part (twice the number asked for)."""
+    rows = []
+    for p in points:
+        a, b = p.split(': ', 1)
+        rows += [a, b]
+    return pts(rows, n, note=note)
 
 # ---------- figures: plain black on white, Times, like the Pearson style bank figures ----------
 def esc(s): return html.escape(str(s), quote=True)

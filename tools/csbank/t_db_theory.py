@@ -7,6 +7,8 @@ from core import pts
 TOPIC = 'Databases and SQL'
 DB, BIG, FO = 'Database concepts', 'Big Data and analytics', 'File organisation'
 
+UPTO = 'Award up to 2 marks for the description and 1 more for applying it to the bus company.'
+
 def two_terms(a, pa, b, pb):
     """2021 Q1 shape: Explain the terms A and B, 2 marks each"""
     return [('a', 'Explain the term %s.' % a, pts(pa, 2)), ('b', 'Explain the term %s.' % b, pts(pb, 2))]
@@ -71,8 +73,8 @@ add(BIG, 'Explain, giving an example of each, the terms Big Data, data mining an
            ('c', 'predictive analytics', [['1', 'uses historical data to predict future events'], ['1', 'using statistics and machine learning to give a probability for an outcome'], ['1', 'example: an insurer predicting the risk of a claim']])],
     src='2020 C2 Q12', r=1640)
 add(BIG, 'A national bus company collects journey data from the smart cards used by its passengers.\nExplain the terms data mining and predictive analytics, in the context of the bus company.',
-    parts=[('a', 'data mining', pts(['analysing the large set of journey records', 'to find patterns such as the busiest routes and times', 'for example many journeys between two towns on Saturday mornings'], 2) + [['1', 'applied to the bus company']]),
-           ('b', 'predictive analytics', pts(['using the past journey data to predict future demand', 'using statistical models that give a probability', 'for example to plan extra buses for a football match'], 2) + [['1', 'applied to the bus company']])],
+    parts=[('a', 'data mining', pts(['analysing the large set of journey records', 'to find patterns such as the busiest routes and times', 'for example many journeys between two towns on Saturday mornings'], 2, note=UPTO) + [['1', 'applied to the bus company']]),
+           ('b', 'predictive analytics', pts(['using the past journey data to predict future demand', 'using statistical models that give a probability', 'for example to plan extra buses for a football match'], 2, note=UPTO) + [['1', 'applied to the bus company']])],
     src='2021 C2 Q6', r=1660)
 add(BIG, 'A supermarket chain offers a predictive analytics service to the farms that supply it.',
     parts=[('a', 'Explain what a predictive analytics service could do for the farms.', pts(['collects large amounts of data such as sales, weather and prices', 'applies statistical algorithms and machine learning', 'to give the likelihood of future outcomes, such as demand for a crop next season', 'based on historical data', 'results shown as visualisations such as charts', 'data is cleansed before analysis'], 4)),
