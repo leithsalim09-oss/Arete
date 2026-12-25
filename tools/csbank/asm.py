@@ -41,7 +41,7 @@ def parse(lines):
         prog.append((op, arg))
     return prog, labels
 
-def run(lines, inputs, kind, memory=None, steps=5000):
+def run(lines, inputs, kind, memory=None, steps=5000, trace=None):
     prog, labels = parse(lines)
     mem = dict(memory or {})
     for i, (op, arg) in enumerate(prog):
@@ -50,9 +50,13 @@ def run(lines, inputs, kind, memory=None, steps=5000):
             mem[name] = int(arg) if arg else 0
     acc, pc, out, inp, R, flag = 0, 0, [], list(inputs), {}, 0
     val = lambda a: mem[a] if a in mem else int(a, 16) if kind == 'addr' else int(a)
+    last = None
     for _ in range(steps):
+        if trace is not None and last and last[0] in ('INP', 'IN', 'LDA', 'ADD', 'SUB', 'MOV', 'INC', 'DEC'):  # note what the last instruction changed
+            r = last[1].split(',')[0].strip()
+            trace.append('%s = %d' % (r, R[r]) if kind == 'reg' else str(acc))
         if pc >= len(prog): return out
-        op, arg = prog[pc]; pc += 1
+        op, arg = last = prog[pc]; pc += 1
         if op in ('INP', 'IN') and kind != 'reg':
             if not inp: return out
             acc = inp.pop(0)
