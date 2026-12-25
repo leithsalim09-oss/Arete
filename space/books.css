@@ -80,6 +80,9 @@ body[data-at=sky]:not(.inbook) .away+#home4 { visibility:visible;opacity:1 }
 .rk[data-g=E] { background:#777b80 } .rk[data-g=D] { background:#8d7049 } .rk[data-g=C] { background:#b98a25 } .rk[data-g=B] { background:#b93644 } .rk[data-g=A] { background:linear-gradient(#3f9df0,#1c74cf) } .rk[data-g="A*"] { background:linear-gradient(#a37bff,#6a3be0) } .rk[data-g=S] { background:linear-gradient(#fff,#dfe7fb);color:#12151d }
 .turn { position:sticky;float:right;bottom:0;height:44px;padding:0 4px;font:20px Fell,serif;color:#f0cd94;text-decoration:underline;text-underline-offset:4px }
 .turn.l { float:left }
+.turn svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round }
+.turn { width:44px;display:grid;place-items:center;opacity:.5 } .turn:hover, .turn:focus-visible { opacity:1 }
+.tome, .tome * { touch-action:pan-y } .tome { -webkit-user-select:none;user-select:none }
 .grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:22px 20px;padding:10px 4px 20px }
 .grid .card, .grid .card:nth-child(even) { margin:0;animation:none }
 .grid .card b { font-size:15.500px;margin:10px 0 2px }
