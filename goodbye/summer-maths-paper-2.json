@@ -61,7 +61,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2019 P2 Q3 and 2022 P2 Q2",
+   "source": "topic of 2023 P1 Q5",
    "explanation": "Four strips of width 0.5. In (b) the log laws turn the new integral into the old one plus a constant.",
    "diagram": {
     "type": "svg",
@@ -98,7 +98,7 @@
     ]
    ],
    "marks": 4,
-   "source": "shape of 2020 Nov P2 and 2018 P2",
+   "source": "topic of 2023 P1 Q12",
    "explanation": "Write the gradient of a chord with h, divide by h, and only then let h tend to 0."
   },
   {
@@ -146,7 +146,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2021 Nov P1 and 2023 P2 Q1",
+   "source": "New question, 9MA0 style",
    "explanation": "Solve each one separately. For the quadratic use the outside regions, then take only the overlap."
   },
   {
@@ -200,7 +200,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2019 P2 and 2024 P1 Q3",
+   "source": "topic of 2020 Nov P1 Q2",
    "explanation": "3^(2x+1) is 3 lots of 3^(2x). The positive power of 3 is always greater than 0, so check both roots are possible."
   },
   {
@@ -266,7 +266,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2018 P2 and 2021 Nov P2 Q8",
+   "source": "topic of 2023 P1 Q10",
    "explanation": "The centre is the midpoint of PQ. An angle in a semicircle is a right angle."
   },
   {
@@ -322,7 +322,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2020 Nov P1 and 2023 P1 Q4",
+   "source": "New question, 9MA0 style",
    "explanation": "Count the terms first: 4 to 30 is 27 terms. In (ii) the first term is not 12p, because r starts at 2."
   },
   {
@@ -394,7 +394,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2020 Nov P1 and 2022 P2 Q6",
+   "source": "topic of 2023 P2 Q4",
    "explanation": "Collect the exponentials on one side before you take logarithms. A rate of change of a total is the sum of the two derivatives."
   },
   {
@@ -446,7 +446,7 @@
     }
    ],
    "marks": 6,
-   "source": "shape of 2019 P2 and 2021 Nov P2 Q12",
+   "source": "topic of 2023 P2 Q14",
    "explanation": "One identity turns the equation into a quadratic in cot x. For (b) replace x by the new angle and use the smallest value."
   },
   {
@@ -490,7 +490,7 @@
     }
    ],
    "marks": 4,
-   "source": "shape of 2022 P2 and 2023 P1 Q14",
+   "source": "topic of 2023 P1 Q14",
    "explanation": "Write the odd number as 2k + 1 and factorise before you expand. The product of two consecutive integers is always even."
   },
   {
@@ -552,7 +552,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2020 Nov P2 and 2021 Nov P2 Q5",
+   "source": "topic of 2021 Nov P2 Q5",
    "explanation": "A repeated factor in the first derivative is a warning: the second derivative is zero there, so check the sign on each side."
   },
   {
@@ -612,7 +612,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2019 P1 and 2024 P2 Q10",
+   "source": "topic of 2023 P1 Q1",
    "explanation": "In (i) the top is the derivative of the bottom. In (ii) change cot^2 with an identity before integrating."
   },
   {
@@ -674,7 +674,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2018 P2 and 2023 P2 Q12",
+   "source": "topic of 2023 P1 Q15",
    "explanation": "After the quotient rule use the identity for sin^2 + cos^2. The greatest value of a squared function comes from the greatest value of f."
   },
   {
@@ -730,7 +730,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2021 Nov P1 and 2022 P1 Q16",
+   "source": "New question, 9MA0 style",
    "explanation": "Area under a parametric curve is the integral of y times dx/dt. For the lorry, both of its top corners must be under the roof.",
    "diagram": {
     "type": "svg",
@@ -819,7 +819,7 @@
     }
    ],
    "marks": 11,
-   "source": "shape of 2019 P2 and 2024 P1 Q14",
+   "source": "topic of 2024 P1 Q14",
    "explanation": "Rate of change is what comes in minus what goes out. Each litre in the tank holds x/200 grams."
   },
   {
@@ -883,7 +883,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2020 Nov P2 and 2023 P1 Q15",
+   "source": "topic of 2023 P2 Q8",
    "explanation": "Split 3A as 2A + A. In (b) the substitution makes the first two terms twice the cosine of a triple angle, and three different angles give the three roots."
   }
  ]
