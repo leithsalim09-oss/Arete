@@ -431,6 +431,14 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
 
 ## Review log
 
+- **25 Dec 2026, ninth review (Leith asked for every question to be checked):** first part: the 12 topics in the February mock
+  and the 27 mock options read in full as text (question, options, key, scheme, extract, explanation; figures by their labels).
+  No wrong key and no wrong sum found.
+  - *Put right:* explanations that talked about an option the question does not print (the watch-for of 23 December, 15 more);
+    line references given twice ("line 3, line 3"); a wrong count in the Labour Force Survey explanation; growth of UK real GDP since
+    1990 (almost 90%, not about 80%); the share of US maize used for ethanol (over a third); the soft drinks levy, which covers
+    milk-based drinks from January 2028.
+  - *Watch for:* an edit to an explanation can change which wrong options are printed, and so the id. Compare ids after every build.
 - **24 Dec 2026, eighth review (real data in the last short questions and the contexts, and the fact checks; PRs 315, 316 and
   318 to 347):** every changed extract, table, scheme and source note read, the calculations redone and the newest figures looked up.
   - *Put right:* a one-mark answer that was the same as the full-mark one (Japan's price level: both came to -2.2%); the official
