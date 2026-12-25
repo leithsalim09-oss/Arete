@@ -30,7 +30,7 @@
     (A.sprint ? A.sprint.all() : []).forEach((x) => { if (!ok(x.subjectId)) return;
       add(x.day, { kind: 'sprint', s: x.subjectId, title: A.sprint.title(x), res: x.status === 'done' ? 'P' + x.pos : x.status === 'dns' ? 'DNS' : '', pts: x.pts, href: x.paperId ? '#/papers/result?id=' + x.paperId : '#/pitwall', sp: x }); });
     (A.state.papers || []).forEach((p) => { if (!ok(p.subjectId) || p.sprintId) return;
-      add(A.dayKey(p.ts), { kind: 'paper', s: p.subjectId, title: A.topicsLabel ? A.topicsLabel(p.subjectId, p.topicIds || [p.topicId]) : 'Paper', res: p.got + '/' + p.marks, href: '#/papers/result?id=' + p.id }); });
+      add(A.dayKey(p.ts), { kind: 'paper', s: p.subjectId, title: A.paperLabel ? A.paperLabel(p) : 'Paper', res: p.got + '/' + p.marks, href: '#/papers/result?id=' + p.id }); });
     const hours = {};
     (A.state.papers || []).forEach((p) => { if (!ok(p.subjectId)) return; const k = A.dayKey(p.ts); hours[k] = (hours[k] || 0) + A.paperMs(p) / 3600000; });
     return { by, hours };

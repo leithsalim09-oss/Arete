@@ -155,17 +155,21 @@
   A.qSchemeRows = (q, ticks, live, attrs, fix) => A.qRows(q).map((r, i) => {
     if (fix) r = [r[0], fix.text(r[1]), r[2] ? fix.label(r[2]) : ''];
     const m = rowMarks(r), on = !!ticks[i];
+    if (live === 'pTick' && A.levelRow(r)) return `<label class="point lvl ${on ? 'on' : ''}"><input type="number" inputmode="numeric" min="0" max="${m}" step="1" data-act="pMark" data-i="${i}"${attrs || ''} value="${ticks[i] == null || ticks[i] === false ? '' : ticks[i] === true ? m : ticks[i]}" placeholder="–" aria-label="Your mark out of ${m}"><span class="math" style="flex:1"><b class="mono" style="color:var(--accent)">out of ${m}</b> ${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></label>`;
     return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(/^ALT\s+\d+$/i.test(r[0]) ? r[0].replace(/^ALT\s+/i, '') : r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</div>`;
   }).join('');
   // never more than the question (or, for a question with parts, each part) is worth, even if alternative rows are
   // ticked as well. Comp Sci "any 3 of these 5 points" parts code the extra points "ALT 1" (tools/csbank/core.py pts)
   const isAlt = (r) => /^ALT\b/i.test(r[0] || '');
+  // one row worth several marks ("25"): marked by level, so a paper asks for the mark and keeps the number in place of a tick
+  A.levelRow = (r) => /^\d+$/.test(r[0] || '') && +r[0] > 1;
+  const worthOf = (r, t) => (!t ? 0 : t === true ? rowMarks(r) : Math.min(rowMarks(r), +t || 0));
   A.earned = (q, ticks) => {
-    if (!q.parts || !q.parts.length) return Math.min(A.qMarks(q), A.qRows(q).reduce((a, r, i) => a + (ticks[i] ? rowMarks(r) : 0), 0));
+    if (!q.parts || !q.parts.length) return Math.min(A.qMarks(q), A.qRows(q).reduce((a, r, i) => a + worthOf(r, ticks[i]), 0));
     let i = 0;
     const got = q.parts.reduce((a, p) => {
       let worth = 0, g = 0;
-      (p.scheme || []).forEach((r) => { if (!isAlt(r)) worth += rowMarks(r); if (ticks[i]) g += rowMarks(r); i++; });
+      (p.scheme || []).forEach((r) => { if (!isAlt(r)) worth += rowMarks(r); g += worthOf(r, ticks[i]); i++; });
       return a + Math.min(worth, g);
     }, 0);
     return Math.min(A.qMarks(q), got);

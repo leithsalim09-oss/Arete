@@ -215,6 +215,10 @@
     return ids.slice(0, 2).map(tName).join(', ') + ' and ' + (ids.length - 2) + ' more';
   };
   const pTids = (p) => (p.topicIds && p.topicIds.length ? p.topicIds : [p.topicId]);
+  // what a paper is called. An unseen paper (unseen.js) has a title of its own, because its topics would give it away
+  A.paperLabel = (p) => p.title || A.topicsLabel(p.subjectId, pTids(p));
+  // a paper's question: from the bank, or from an unseen paper, which never joins the bank
+  A.paperQById = (id) => A.state.questions.find((q) => q.id === id) || (A.unseen && A.unseen.q(id)) || undefined;
 
   /* ---------- the paper you are sitting ---------- */
   const P = () => {
@@ -223,7 +227,7 @@
   };
   const keep = () => { try { if (A.ui.paper) localStorage.setItem(SAVE_KEY, JSON.stringify(A.ui.paper)); else localStorage.removeItem(SAVE_KEY); } catch (e) { /* storage full or blocked */ } };
   // the questions are looked up by id each time, so a sync that swaps in a new copy of the bank cannot break a paper
-  const qsOf = (p) => p.ids.map((id) => A.state.questions.find((q) => q.id === id)).filter(Boolean);
+  const qsOf = (p) => p.ids.map(A.paperQById).filter(Boolean);
 
   const PREF_KEY = 'arete.paperPick'; // the last pick, so the page opens where you left it
   const sel = () => {
@@ -332,7 +336,7 @@
       const split = Object.keys(plan.topicsIn).length > 1 ? Object.keys(plan.topicsIn).map((id) => `<div class="line"><span style="flex:1;font-size:14px">${esc(tName(id))}</span><span class="num" style="font-size:14px">${plan.topicsIn[id]}</span></div>`).join('') : '';
       const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 12).map(pastRow).join('');
       return `<section><div class="label">Race Simulator${A.testNext && A.testNext() ? ' &middot; <a href="#/test" style="color:inherit">Mocks</a>' : ''}</div><h1 class="h1" style="margin-top:6px">Pick the topics. <em>Sit a real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">One topic, several, or whole chapters mixed like a real paper. Pick a grade and the paper is built at that level: marks on every question, a time allowance, then the mark scheme. Tick the marks you earned and it is scored, graded and rated. A Race Simulator paper scores no championship points, but it moves your ratings and grades, and the time you spend on it is the only study time the app counts.</p></section>
-        ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.topicsLabel(live.subjectId, pTids(live)))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">DNF</button></div></section>` : ''}
+        ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.paperLabel(live))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">DNF</button></div></section>` : ''}
         <section class="panel" style="gap:18px">
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Subject</span>${seg('subject', A.state.subjects.map((z) => [z.id, esc(z.name)]), x.subject)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><span class="label">Grade</span>${seg('grade', [['next', 'Next up'], ['any', 'Any'], ['mine', 'My level']].concat(A.PAPER_GRADES.slice().reverse().map((g) => [g, g])), x.grade)}</div>
@@ -361,7 +365,7 @@
   const pastRow = (z) => {
     const pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0, s = A.subject(z.subjectId);
     const earned = z.earned || (z.rank ? A.paperEarned(z.rank, pc) : '');
-    return `<a class="line" href="#/papers/result?id=${z.id}" style="text-decoration:none;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:3px;background:${s ? s.color : 'var(--muted)'}"></span>${z.rank ? A.rankBadge(z.rank, ' title="Paper rank"') : ''}<span style="flex:1 1 220px;font-size:16px">${esc(A.topicsLabel(z.subjectId, pTids(z)))}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span><span class="num" style="font-size:16px">${z.got}/${z.marks}</span><span class="tag2 ${pc >= 70 ? 'ok' : pc < 40 ? 'rust' : ''}">${pc}%</span>${earned ? `<span class="mono" style="font-size:12px">grade ${A.rankBadge(earned)}</span>` : ''}${z.rank ? `<span class="tag2 ${z.passed ? 'ok' : 'rust'}">${z.passed ? 'Passed' : 'Not passed'}</span>` : ''}</a>`;
+    return `<a class="line" href="#/papers/result?id=${z.id}" style="text-decoration:none;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:3px;background:${s ? s.color : 'var(--muted)'}"></span>${z.rank ? A.rankBadge(z.rank, ' title="Paper rank"') : ''}<span style="flex:1 1 220px;font-size:16px">${esc(A.paperLabel(z))}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span><span class="num" style="font-size:16px">${z.got}/${z.marks}</span><span class="tag2 ${pc >= 70 ? 'ok' : pc < 40 ? 'rust' : ''}">${pc}%</span>${earned ? `<span class="mono" style="font-size:12px">grade ${A.rankBadge(earned)}</span>` : ''}${z.rank ? `<span class="tag2 ${z.passed ? 'ok' : 'rust'}">${z.passed ? 'Passed' : 'Not passed'}</span>` : ''}</a>`;
   };
   A.acts.pPrompt = () => {
     const x = sel(), id = x.topics.slice().sort((a, b) => (marksByTopic(x.subject)[a] || 0) - (marksByTopic(x.subject)[b] || 0))[0], t = A.topic(id);
@@ -430,18 +434,18 @@
   };
   A.acts.pPrint = () => window.print();
   // An actual mock (the Test area's mocks) opens with the front cover. Drills and practice papers start at question 1.
-  const isMock = (p) => p.shape === 'mock' || /^mock:/.test(p.shape || '');
-  const mockName = (p) => { const id = /^mock:(.+)$/.exec(p.shape || ''); const e = id && (A.state.exams || []).find((x) => x.id === id[1]); return e ? e.name : 'Mock'; };
+  const isMock = (p) => p.shape === 'mock' || /^(mock|unseen):/.test(p.shape || '');
+  const mockName = (p) => { if (p.title) return p.title; const id = /^mock:(.+)$/.exec(p.shape || ''); const e = id && (A.state.exams || []).find((x) => x.id === id[1]); return e ? e.name : 'Mock'; };
   A.paperIsMock = isMock; A.paperMockName = mockName; // the AQA sheet's cover (aqa-sheet.js)
-  const examCover = (p, qs) => `<section class="ed-cover" aria-label="Front cover">
+  const examCover = (p, qs) => { const c = (A.unseen && A.unseen.cover(p)) || {}; return `<section class="ed-cover" aria-label="Front cover">
       <div class="edc-box">
         <div class="edc-check">Please check the examination details below before entering your candidate information</div>
         <div class="edc-name"><span>Candidate surname</span><span>Other names</span></div>
         <div class="edc-nums"><div><span>Centre Number</span><i></i><i></i><i></i><i></i><i></i></div><div><span>Candidate Number</span><i></i><i></i><i></i><i></i></div></div>
         <div class="edc-level">Edexcel-style Level 3 GCE</div>
-        <div class="edc-title">${esc(mockName(p))}</div>
+        <div class="edc-title">${esc(c.name || mockName(p))}</div>
         <div class="edc-row"><span>Mock (Time: ${mins(p.limit)} minutes)</span><span class="edc-ref"><b>Mock<br>paper</b><span>9MA0</span></span></div>
-        <div class="edc-subj"><b>Mathematics</b><b class="edc-adv">Advanced</b><span>${esc(A.topicsLabel(p.subjectId, pTids(p)))}</span></div>
+        <div class="edc-subj"><b>Mathematics</b><b class="edc-adv">Advanced</b><span>${esc(c.line || A.topicsLabel(p.subjectId, pTids(p)))}</span></div>
         <div class="edc-have"><div><b>You must have:</b><br>Mathematical Formulae and Statistical Tables (Green), calculator</div><div class="edc-tot"><span>Total Marks</span></div></div>
       </div>
       <p class="edc-calc">Candidates may use any calculator allowed by Pearson regulations. Calculators must not have the facility for symbolic algebra manipulation, differentiation and integration, or have retrievable mathematical formulae stored in them.</p>
@@ -452,9 +456,9 @@
       </div>
       <div class="edc-foot"><span class="edc-code">MOCK</span><span class="edc-turn">Turn over ▶</span></div>
       <div class="edc-small">Areté mock. Written in the style of Edexcel 9MA0. Not a Pearson publication.</div>
-    </section>`;
+    </section>`; };
   const mathsSheet = (p, qs) => `<div class="ed-wrap">
-    <div class="ed-tools"><span class="ed-what"><b>${esc(A.topicsLabel(p.subjectId, pTids(p)))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${mins(p.limit)} minutes</span>
+    <div class="ed-tools"><span class="ed-what"><b>${esc(A.paperLabel(p))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${mins(p.limit)} minutes</span>
       <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"> Working lines</label>
       <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
     ${isMock(p) ? examCover(p, qs) : ''}
@@ -468,13 +472,14 @@
     const total = A.qMarks(q);
     if (q.subjectId === "maths") return mathsQuestion(q, n, total);
     if (q.subjectId === 'econ' && A.aqa) return A.aqa.question(q, info, { pick: info && info.paper ? ((A.ui.paper || {}).picks || {})[q.id] : undefined });
+    if (q.sheet === 'eduqas' && A.eduqas) return A.eduqas.question(q, n);
     const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.questionMath(A.stripMarks(pt.q), q.subjectId)}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
     return `<article class="ppr-q"><div class="ppr-qn">${n}.</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
       <div class="ppr-qt">${A.questionMath(A.stripMarks(q.q), q.subjectId)}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
       <div class="ppr-tot">(Total for Question ${n} is ${plural(total, 'mark')})</div></div></article>`;
   };
   // where each question of an Economics paper sits (numbers, sections, extract letters), or null for other subjects
-  A.paperPlanInfo = (p, qs) => (p.subjectId === 'econ' && A.aqa ? A.aqa.plan(qs) : null);
+  A.paperPlanInfo = (p, qs) => (p.subjectId === 'econ' && A.aqa ? (A.unseen && A.unseen.plan(p, qs)) || A.aqa.plan(qs) : null);
   A.paperSel = sel; A.paperKeep = keep; // the V4 Race sim (v4/race.js) draws its own picker and marks one question at a time
   A.paperQ = qBlock; // Ranked laps and the stewards use the same layout (quali2.js A.qBody, ranked.js)
   const noPaper = '<section class="panel"><h2 class="label">No paper running</h2><a class="btn" href="#/papers">Back to Topic papers</a></section>';
@@ -492,7 +497,7 @@
       if (!p) return noPaper;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
       const qs = qsOf(p);
-      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : p.subjectId === 'econ' && A.aqa ? A.aqa.sheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
+      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : p.subjectId === 'econ' && A.aqa ? A.aqa.sheet(p, qs) : A.eduqas && A.unseen.is(p) ? A.eduqas.sheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
         <ul class="ppr-rules"><li>Answer every question. Work on paper and show your working.</li><li>The marks for each question and part are in brackets.</li><li>When you finish, or the time runs out, open the mark scheme and mark your own answers.</li></ul>
         ${qs.map((q, i) => qBlock(q, i + 1)).join('')}<div class="ppr-end mono muted">END OF PAPER. TOTAL ${p.marks} MARKS</div></section>`;
       return `${timerBar(p)}${sheet}
@@ -529,7 +534,9 @@
     },
     mount() { const p = P(); if (p) tickClock(p); }
   };
-  const setTicks = (id, all) => { const p = P(), q = A.state.questions.find((z) => z.id === id); if (!p || !q) return; const t = {}; if (all) A.qRows(q).forEach((r, i) => { if (rowMarks(r) && !/^ALT\b/i.test(r[0] || '')) t[i] = true; }); p.ticks[id] = t; keep(); A.render(); };
+  const setTicks = (id, all) => { const p = P(), q = A.paperQById(id); if (!p || !q) return; const t = {}; if (all) A.qRows(q).forEach((r, i) => { if (rowMarks(r) && !/^ALT\b/i.test(r[0] || '')) t[i] = true; }); p.ticks[id] = t; keep(); A.render(); };
+  // a level-marked answer (9, 15 or 25 marks in one row) takes any mark, not only all of it
+  A.acts.pMark = (el) => { const p = P(); if (!p) return; (p.ticks[el.dataset.q] = p.ticks[el.dataset.q] || {})[+el.dataset.i] = A.clamp(Math.round(+el.value) || 0, 0, +el.max); keep(); A.render(); };
   A.acts.pTick = (el) => { const p = P(); if (!p) return; const t = p.ticks[el.dataset.q] = p.ticks[el.dataset.q] || {}; t[+el.dataset.i] = !t[+el.dataset.i]; keep(); A.render(); };
   A.acts.pAll = (el) => setTicks(el.dataset.q, true);
   A.acts.pNone = (el) => setTicks(el.dataset.q, false);
@@ -568,6 +575,7 @@
       earned: rank ? A.paperEarned(rank, pc) : '', passed: !!rank && pc >= A.passMark(rank), marks, got, time: used, limit: p.limit, matchId: matchIds[0], matchIds, gradeMoves,
       qres: res.map((x) => ({ id: x.q.id, q: String(x.q.q).slice(0, 220), topicId: x.q.topicId, subtopic: x.q.subtopic || '', got: x.got, marks: x.marks, r: Math.round(A.qRating(x.q)), d: Math.round((x.d || 0) * 10) / 10 })) };
     if (p.sprintId) paper.sprintId = p.sprintId;
+    if (p.title) paper.title = p.title;
     A.state.papers = (A.state.papers || []).concat(paper);
     if (p.sprintId && A.sprint) A.sprint.finish(p.sprintId, paper);
     A.snapshot(now); A.save(); A.ui.paper = null; keep();
@@ -592,7 +600,7 @@
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="rk rk-big" data-g="${esc(earned)}">${esc(earned)}</span><div class="note" style="margin:0">on ${A.rankBadge(z.rank)} rank paper</div></div>
           <div class="tag2 ${z.passed ? 'ok' : 'rust'}" style="align-self:flex-start;font-size:13px">${z.passed ? 'Passed ' + esc(z.rank) + ' rank' : 'Not passed. ' + A.passMark(z.rank) + '% needed'}</div>
           ${z.onGrade != null && z.onGrade < z.marks - 2 ? `<p class="note" style="margin:0">Only ${z.onGrade} of the ${z.marks} marks were at ${esc(z.rank)} level, because the bank was short.</p>` : ''}</div>` : '';
-      return `<section><div class="label">${z.sprintId ? 'Sprint' : 'Race Simulator'}. ${esc(s ? s.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(A.topicsLabel(z.subjectId, tids))}</h1></section>
+      return `<section><div class="label">${z.sprintId ? 'Sprint' : 'Race Simulator'}. ${esc(s ? s.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(A.paperLabel(z))}</h1></section>
         <section class="row" style="align-items:stretch">
           <div class="panel col out" style="flex:1 1 260px"><span class="label">Score</span><div class="timer" style="font-size:clamp(44px,8vw,80px)">${z.got}<span class="muted" style="font-size:0.5em"> / ${z.marks}</span></div><div class="note">${pc}% of the marks.${earned ? ' Grade ' + esc(earned) + (z.rank ? ' on a ' + esc(z.rank) + ' rank paper.' : '.') : ''}</div></div>
           ${gradeBox}
