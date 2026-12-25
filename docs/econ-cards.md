@@ -5,6 +5,13 @@ question bank. Reworked the same evening after Leith's feedback ("why am i getti
 387 notes (422 cards once cloze and reversed cards are split) in 19 decks, one deck per Areté Economics topic, sent
 straight into Areté with `add_cards` (deck `Economics::<topic>`, subject `econ`, the exact topic name).
 
+**The cards Leith plays are in `play/`** (`docs/play-cards.md`). On 25 Dec 2026 Leith asked for lots of them to be plain
+definitions. They are in `play/cards-econ-definitions.js` (the 166 terms in the February mock topics) and
+`play/cards-econ-definitions-rest.js` (the 41 for after it), with ids starting `ec-word-`. Each is one term: type the
+definition, or pick the term from its definition after a miss. They come before the other new cards in their topic. When
+one is changed, check that the opposite definition does not earn full marks: a minimum price must not pass as a maximum
+price.
+
 ## The card rule
 
 **A card is something Leith can answer from memory in a few seconds.** Full exam questions (9, 15 and 25-markers,
