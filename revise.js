@@ -37,7 +37,7 @@
     const exams = x.exams.filter((e) => e.date > x.today).sort((a, b) => (a.date < b.date ? -1 : 1)), when = {};
     exams.forEach((e, i) => e.ids.forEach((id) => { if (when[id] == null) when[id] = i; }));
     const list = x.topics.filter((t) => when[t.id] != null).map((t) => Object.assign({ e: exams[when[t.id]], i: when[t.id] }, t))
-      .sort((a, b) => a.i - b.i || !!b.first - !!a.first || b.value - a.value || (a.id < b.id ? -1 : 1));
+      .sort((a, b) => a.i - b.i || !!b.first - !!a.first || (a.band || 0) - (b.band || 0) || b.value - a.value || (a.id < b.id ? -1 : 1));
     let sum = 0, rate = 0;
     exams.forEach((e, i) => { const w = list.filter((t) => t.i === i).reduce((a, t) => a + t.left, 0); if (!w) return; sum += w; rate = Math.max(rate, sum / room(x.today, daysFor(e, x.sid, x.today))); });
     return { list, quota: rate * load(x.today) };
@@ -108,7 +108,7 @@
   /* ---------- the app's data, in the planner's shape ---------- */
   const exams = (sid, today) => (A.state.exams || []).filter((e) => e.subjectId === sid && e.date && e.date >= today && !e.result).map((e) => {
     const ids = (e.topicIds || []).length ? e.topicIds : e.test ? [] : A.subject(sid).topics.map((t) => t.id); // a final covers the whole subject
-    return { id: e.id, name: e.name, date: e.date, ids, big: !e.test || (e.marks || 0) >= 80 };
+    return { id: e.id, name: e.name, date: e.date, ids, bands: e.bands, big: !e.test || (e.marks || 0) >= 80 };
   });
   const fresh = (id) => { const wait = PC.waiting(); return F.topicCards(id).filter((c) => c.queue === 'new' && !wait(c)); };
   R.learntByCards = (sid) => sid === 'cs';
@@ -128,7 +128,7 @@
       }
       let left = all * (1 - 0.6 * ready) - (r.worked[t.id] || 0);
       if (R.learntByCards(sid) && n) left = Math.min(left, 15 + CARD * fresh(t.id).length);
-      return { id: t.id, left: Math.max(15, left), value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || (r.over || []).includes(t.id), ready, e, say: t.say };
+      return { id: t.id, left: Math.max(15, left), band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || (r.over || []).includes(t.id), ready, e, say: t.say };
     }).filter(Boolean);
     return { sid, today, exams: ex, topics, back, rest, next: soon.find((e) => e.ids.length), soon: close };
   };

@@ -12,7 +12,7 @@ The planner and the day's list are in `revise.js`, the tile and page in `v4/revi
 - Only topics that are not revised yet and are on a coming exam or test. The soonest exam comes first. A final with no topics picked means the whole subject.
 - **Mock topics only** (Leith chose this, 25 Dec 2026): while a subject has a mock or test with topics in the next 60 days, topics that are on none of them stay off the list until it is over. When all of its topics are revised, the list goes back over them: the ones that are due (see below), or the weakest, not sooner than 3 days after the last time.
 - A school test with no topics picked cannot be planned for, so the page asks for them.
-- Inside an exam: a started topic first, then the most marks to gain, which is what the topic is worth times how far its grade is from the top. Worth is marks per paper for Maths, how often a topic is set for Economics, and the Component 2 weights agreed with ChatGPT for Comp Sci.
+- Inside an exam: a started topic first, then the exam's bands if it has them (the Maths mock: the main pure topics, then the 2026 Paper 1, then the rest, which is the order Leith asked for), then the most marks to gain, which is what the topic is worth times how far its grade is from the top. Worth is marks per paper for Maths, how often a topic is set for Economics, and the Component 2 weights agreed with ChatGPT for Comp Sci.
 
 ## Bigger topics come back
 
