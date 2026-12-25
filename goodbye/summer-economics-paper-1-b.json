@@ -1,0 +1,983 @@
+{
+ "format": 1,
+ "id": "summer-economics-paper-1-b",
+ "title": "Economics Paper 1: Markets and Market Failure, paper B",
+ "subject": "econ",
+ "for": "Summer 2027",
+ "board": "AQA-style 7136/1",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in either Context 1 or Context 2 in Section A.",
+  "Answer one essay from Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Data response",
+   "choose": 1,
+   "of": [
+    "q01",
+    "q02"
+   ],
+   "marks": 40
+  },
+  {
+   "name": "Section B",
+   "title": "Essays",
+   "choose": 1,
+   "of": [
+    "q03",
+    "q04",
+    "q05"
+   ],
+   "marks": 40
+  }
+ ],
+ "questionCount": 5,
+ "printedMarks": 200,
+ "questions": [
+  {
+   "id": "goodbye-summer-economics-paper-1-b-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Market failure",
+   "subtopic": "Demerit goods and information failure",
+   "difficulty": 1770,
+   "style": "exam",
+   "q": "Context 1: Children and energy drinks\n\nStudy Extracts A, B and C and then answer all parts of Context 1 which follow.\n\nExtract B: Wings for schoolchildren\n\n 1  Outside many secondary schools the bin is full of bright cans by nine in the\n    morning. The government thinks that about 100 000 children in England aged 11 to\n    15 have at least one high-caffeine energy drink every day, and up to a third of\n    those aged 13 to 16 have one every week. Children from poorer homes and poorer\n 5  areas drink the most. They say that they like the taste, the low price and the\n    advertising, and that their friends drink them too.\n    Experts in Europe see no safety concern for a child up to 3 mg of caffeine a day\n    for each kilogram of body weight. That is about 140 mg for an average child of 11\n    or 12. One large can may contain more. Studies link the drinks with headaches,\n10  poor sleep, worry and lower marks at school, although a link does not prove that\n    the drinks are the cause. Some cans also hold a lot of sugar, which damages teeth\n    and adds to obesity.\n    Few children read the small print on the can. The buyer of the drink thinks about\n    the taste and the energy, and not about the bad night or the lost lesson that may\n15  follow. Teachers must deal with pupils who cannot sit still, and the National\n    Health Service pays for the dentist.\n\nSource: Areté, using data and statements from the Department of Health and Social Care, 2025 and 2026\n\nExtract C: A line at sixteen\n\n 1  From 6 April 2027 it will be against the law in England to sell a high-caffeine\n    energy drink to anyone under 16. The rule covers any drink, other than tea or\n    coffee, with more than 150 mg of caffeine in a litre. It will apply to\n    supermarkets, corner shops, cafés and websites, and vending machines will not be\n 5  allowed to sell the drinks at all. A small shop that breaks the law will face a\n    fine of £1500 and a large one £2500.\n    Most large supermarkets have refused to sell the drinks to under-16s since about\n    2018, and more than 80% of convenience stores say that they do the same. The\n    government replies that voluntary rules are not applied everywhere, so a child who\n10  is refused in one shop walks to the next. In its consultation 90% of those who\n    answered were in favour of a ban. Among organisations the figure was 60%.\n    Critics doubt that it will work. Shops will have to train staff and check ages. An\n    older brother can buy the can, and a strong coffee from a café remains legal. The\n    makers of vending machines say that they will lose £43 million a year. Others\n15  would prefer a tax on caffeine, clearer labels or lessons in school. Supporters\n    answer that children cannot be expected to judge the risk, and that a ban on sales\n    is the best way to protect them.\n\nSource: Areté, using reports by the Department of Health and Social Care, 2026",
+   "parts": [
+    {
+     "label": "01",
+     "q": "Using the data in Extract A (Table 1), calculate the estimated total benefit of the ban for each £1 of its estimated total cost. Give your answer to the nearest penny.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to the nearest penny: £1.27. Working: total benefit 962 + 189 + 33 = £1184 million; total cost 922 + 8 = £930 million; 1184 / 930 = 1.2731..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: the right figure without the £ sign (1.27); OR the right answer to the wrong number of decimal places (£1.3, £1.273); OR both totals found correctly; OR a correct method with one arithmetic slip"
+      ]
+     ]
+    },
+    {
+     "label": "02",
+     "q": "Explain how the data in Extract A show that the ban on sales of energy drinks to under-16s may increase the welfare of society as a whole, even though shops will lose.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: a policy raises the welfare of society if its total benefits are greater than its total costs, whoever receives them"
+      ],
+      [
+       "",
+       "Table 1: benefits add up to £1184 million and costs to £930 million, a net benefit of £254 million over 25 years"
+      ],
+      [
+       "",
+       "Those who lose are mainly shops and other businesses (£922 million, 99% of the costs); those who gain are mainly the children themselves (better health, £962 million)"
+      ],
+      [
+       "",
+       "Figure 1: a large can of energy drink may hold 200 mg of caffeine, twice as much as a mug of instant coffee and five times as much as a can of cola, which suggests why the health benefit is large"
+      ],
+      [
+       "",
+       "Why this is evidence: the sum of the gains is larger than the sum of the losses, so in principle the losers could be compensated"
+      ],
+      [
+       "",
+       "Good answers may note limits: these are estimates made before the ban began; better health is hard to value in pounds; 81% of the benefit rests on that one figure; the highest caffeine content is shown and many cans have less"
+      ]
+     ]
+    },
+    {
+     "label": "03",
+     "q": "Extract B (lines 13–15) states that ‘The buyer of the drink thinks about the taste and the energy, and not about the bad night or the lost lesson that may follow’.\n\nWith the help of a diagram, explain why imperfect information may cause children to consume too many energy drinks.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: demand based on the benefit that buyers expect (D1 or MPB) to the right of the demand they would have with full information (D2 or MSB); supply S; quantity Q1 above the best quantity Q2; the loss of welfare shaded"
+      ],
+      [
+       "",
+       "Information failure: buyers lack the facts, or do not use them, so they misjudge the private costs and benefits of the good"
+      ],
+      [
+       "",
+       "Demerit good: a good that is over-consumed in a free market because buyers undervalue the harm it does to them"
+      ],
+      [
+       "",
+       "Application: the harm comes later, as poor sleep, worry and damaged teeth, while the taste comes at once (Extract B, lines 9–10)"
+      ],
+      [
+       "",
+       "Few children read the label (Extract B, line 13); advertising and friends push demand further to the right"
+      ],
+      [
+       "",
+       "At Q1 the price paid is greater than the true benefit of the last cans, so resources are misallocated"
+      ],
+      [
+       "",
+       "There may also be costs to third parties: teachers, other pupils and the health service (Extract B, lines 15–16), which widen the gap"
+      ],
+      [
+       "",
+       "Behavioural points earn credit: present bias, social norms, habit"
+      ],
+      [
+       "",
+       "Good answers explain why D1 is above D2 and use the labels Q1 and Q2 in the text"
+      ]
+     ]
+    },
+    {
+     "label": "04",
+     "q": "Extract C (lines 16–17) states that ‘a ban on sales is the best way to protect them’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that banning sales to children under 16 is the best way to reduce the harm caused by energy drinks.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: demerit good, information failure, negative externality, regulation, government failure"
+      ],
+      [
+       "",
+       "Context: about 100 000 children drink one every day (Extract B, lines 2–3); a large can may hold 200 mg of caffeine (Figure 1) when 140 mg is the guide for a child of 11 or 12"
+      ],
+      [
+       "",
+       "Case for a ban: acts directly on the group at risk; does not depend on children understanding the risk; adults remain free to choose; the same rule for every shop, so honest shops do not lose sales to others (Extract C, lines 9–10)"
+      ],
+      [
+       "",
+       "Diagram: a ban on sales to this group removes most of the demand that lies above the true benefit; consumption falls from Q1 towards Q2"
+      ],
+      [
+       "",
+       "Evidence: estimated benefits of £1.27 for each £1 of cost (Table 1); similar bans exist for alcohol and tobacco"
+      ],
+      [
+       "",
+       "Case against: much of the market is already covered by voluntary rules (Extract C, line 8), so the extra effect may be small"
+      ],
+      [
+       "",
+       "Enforcement: checking age costs shops money, small shops most; friends and family can buy the drinks (Extract C, lines 12–13); a few children may switch to strong coffee, which remains legal"
+      ],
+      [
+       "",
+       "Uncertain evidence: a link does not prove a cause (Extract B, lines 10–11); if the harm is small, the ban costs more than it saves"
+      ],
+      [
+       "",
+       "Alternatives: an indirect tax on caffeine (raises money, and children are likely to have price elastic demand because income is low, but it falls on adults too and is regressive); better labels and lessons (cheap, but slow and easy to ignore); limits on advertising; a lower limit on caffeine, which changes the product for everyone"
+      ],
+      [
+       "",
+       "Government failure: law of unintended consequences, for example a black market in school; cost of enforcement; a line at 16 does nothing for those aged 16 and 17"
+      ],
+      [
+       "",
+       "Examples: the levy on sugary drinks from 2018, which led producers to use less sugar; the ban on tobacco sales to people born from 2009; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: short run and long run, since a ban may change what is seen as normal; equity, because poorer children gain most if the policy works; the size of the fine compared with the profit from sales"
+      ],
+      [
+       "",
+       "The word ‘best’ needs a comparison; policies can be used together, and a ban with education may do better than either alone"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion that says whether the ban is better than at least one other policy, and why"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P1 Q01–Q04 (shape)",
+   "explanation": "Figures. Children’s use, caffeine content and the safe level: DHSC consultation, September 2025, and its outcome, July 2026. Costs and benefits: DHSC final impact assessment, 2026, central estimates; the cost to business is its net present value. Safe level for a child of 47 kg: 141 mg.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract A. Figure 1: Caffeine in some common drinks. Caffeine: Cola, can 40, Tea, mug 75, Espresso 80, Coffee, mug 100, Energy, large 200 Table 1: The government’s estimate of the effects of a ban on sales to under-16s, over 25 years",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1312 390\" style=\"width:1312px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract A</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 1: Caffeine in some common drinks</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"242.8\" x2=\"542.0\" y2=\"242.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"246.8\" text-anchor=\"end\">50</text><line x1=\"64.0\" y1=\"191.6\" x2=\"542.0\" y2=\"191.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"195.6\" text-anchor=\"end\">100</text><line x1=\"64.0\" y1=\"140.4\" x2=\"542.0\" y2=\"140.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"144.4\" text-anchor=\"end\">150</text><line x1=\"64.0\" y1=\"89.2\" x2=\"542.0\" y2=\"89.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"93.2\" text-anchor=\"end\">200</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">250</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"111.8\" y=\"310.0\" text-anchor=\"middle\">Cola, can</text><text x=\"207.4\" y=\"310.0\" text-anchor=\"middle\">Tea, mug</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">Espresso</text><text x=\"398.6\" y=\"310.0\" text-anchor=\"middle\">Coffee, mug</text><text x=\"494.2\" y=\"310.0\" text-anchor=\"middle\">Energy, large</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">Milligrams (mg)</text><rect x=\"83.1\" y=\"253.0\" width=\"57.4\" height=\"41.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"111.8\" y=\"249.0\" text-anchor=\"middle\" font-size=\"11\">40</text><rect x=\"178.7\" y=\"217.2\" width=\"57.4\" height=\"76.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"207.4\" y=\"213.2\" text-anchor=\"middle\" font-size=\"11\">75</text><rect x=\"274.3\" y=\"212.1\" width=\"57.4\" height=\"81.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"303.0\" y=\"208.1\" text-anchor=\"middle\" font-size=\"11\">80</text><rect x=\"369.9\" y=\"191.6\" width=\"57.4\" height=\"102.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"398.6\" y=\"187.6\" text-anchor=\"middle\" font-size=\"11\">100</text><rect x=\"465.5\" y=\"89.2\" width=\"57.4\" height=\"204.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"494.2\" y=\"85.2\" text-anchor=\"middle\" font-size=\"11\">200</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Department of Health and Social Care, 2025. Coffee: instant. Energy: energy drink,</text><text x=\"8\" y=\"347.0\" font-size=\"11\" font-style=\"italic\">500 ml can, highest figure.</text></svg><svg x=\"574\" y=\"30\" width=\"738\" height=\"204\" viewBox=\"0 0 738 204\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">Table 1: The government’s estimate of the effects of a ban on sales to under-16s, over 25 years</text><rect x=\"6.0\" y=\"28.0\" width=\"417.8\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"417.8\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"423.8\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"423.8\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"423.8\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"423.8\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"143.0\" x2=\"423.8\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\"></text><text x=\"14.0\" y=\"66.0\">Benefit: better health</text><text x=\"14.0\" y=\"89.0\">Benefit: extra output in the economy</text><text x=\"14.0\" y=\"112.0\">Benefit: savings for the NHS and social care</text><text x=\"14.0\" y=\"135.0\">Cost: shops and other businesses</text><text x=\"14.0\" y=\"158.0\">Cost: enforcement by the government</text><line x1=\"342.3\" y1=\"28.0\" x2=\"342.3\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"350.3\" y=\"43.0\" font-weight=\"bold\">£ million</text><text x=\"350.3\" y=\"66.0\">962</text><text x=\"350.3\" y=\"89.0\">189</text><text x=\"350.3\" y=\"112.0\">33</text><text x=\"350.3\" y=\"135.0\">922</text><text x=\"350.3\" y=\"158.0\">8</text><text x=\"8\" y=\"190\" font-size=\"11\" font-style=\"italic\">Source: Department of Health and Social Care, 2026. All figures are present values.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-b-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Perfect competition and monopoly",
+   "subtopic": "Natural monopoly and price regulation",
+   "difficulty": 1850,
+   "style": "exam",
+   "q": "Context 2: The price of a letter\n\nStudy Extracts D, E and F and then answer all parts of Context 2 which follow.\n\nExtract E: A postman at every door\n\n 1  Royal Mail has to offer a letter service to all 32 million addresses in the UK,\n    from a flat in Leeds to a farm on Shetland, and to charge the same price wherever\n    the letter goes. This duty is called the universal service. Other companies may\n    collect and sort letters from banks and hospitals, but nearly all of them pay\n 5  Royal Mail to carry the letters to the door.\n    A postman who walks down a street with one letter for each house costs almost as\n    much as a postman with five. Vans, sorting offices and wages must be paid for,\n    however many letters there are. Twenty years ago Royal Mail delivered 20 billion\n    letters a year. As the number falls, the cost of delivering each letter rises.\n10  People and firms have changed their habits. Bills, bank statements and birthday\n    wishes are sent by phone or e-mail. Parcels are a different story. The number of\n    parcels in the UK rose by 8.6% in 2025–26, to 4.6 billion, but there Royal Mail\n    has to compete with Amazon, Evri and several others, and the average price of\n    sending a parcel fell. In the same year Royal Mail made a loss of £43 million\n15  before interest and tax.\n\nSource: Areté, using data from Ofcom and Royal Mail, 2025 and 2026\n\nExtract F: Who should set the price of a stamp?\n\n 1  The regulator, Ofcom, sets a limit on only one important price. A second class\n    stamp may not rise faster than inflation. It cost 91p in 2026, about half of the\n    usual price of a similar service in other European countries. Royal Mail is free\n    to choose the price of a first class stamp, which went up eight times in six\n 5  years.\n    Service has become worse. In 2025–26 only 75.7% of first class letters arrived the\n    next working day, when the target was 93%. Ofcom has fined Royal Mail more than\n    £37 million since 2023. It has also made the duty lighter. Since July 2025 second\n    class letters need to be delivered only on every other weekday, which should save\n10  between £250 million and £425 million a year.\n    Citizens Advice says that people who have no internet, many of them old or poor,\n    cannot avoid the higher prices, and that a company with no real rival at the door\n    should not be allowed to charge what it likes. Royal Mail replies that the average\n    adult spends only £6.50 a year on stamps, and that it cannot improve the service\n15  if it loses money on it. It argues that competition from e-mail already limits its\n    power. Consumer groups are not convinced. In their view, a regulator should set\n    the price of every stamp.\n\nSource: Areté, using data and statements from Ofcom, Royal Mail and Citizens Advice, 2025 and 2026",
+   "parts": [
+    {
+     "label": "05",
+     "q": "Using the data in Extract D (Figure 2), calculate the percentage change in the number of letters delivered between 2021–22 and 2025–26. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place, with the direction clear: −28.8% (a fall of 28.8%). Working: (5.7 − 8.0) / 8.0 × 100 = −28.75"
+      ],
+      [
+       "",
+       "Accept −28.7%. Award 1 mark only for: the right figure without the % sign or with no sign or word showing a fall; OR the right answer to the wrong number of decimal places (−29%, −28.75%); OR a correct method with one arithmetic slip. The change in letters on its own (2.3 billion) scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "06",
+     "q": "Explain how the data in Extract D show that a business may raise its price even though demand for its product is falling.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: a firm with market power chooses its own price; a fall in demand would normally be expected to lower the price in a competitive market"
+      ],
+      [
+       "",
+       "Figure 2: letters fell in every year shown, from 8.0 billion in 2021–22 to 5.7 billion in 2025–26, a fall of 2.3 billion"
+      ],
+      [
+       "",
+       "Figure 3: the price of a first class stamp rose in every year shown, from 76p in 2020 to 180p in 2026, more than double"
+      ],
+      [
+       "",
+       "In the same period, April 2022 to April 2026, the stamp rose from 95p to 180p, about 89%"
+      ],
+      [
+       "",
+       "Why this is evidence: price and quantity move in opposite directions, so the higher price has not come from higher demand; it fits a firm with high fixed costs, or one that faces price inelastic demand from the customers who are left"
+      ],
+      [
+       "",
+       "Good answers may note limits: part of the fall in letters may be caused by the higher price; Figure 2 covers all letters and all companies, and most letters are bulk mail that does not use a stamp; prices are not adjusted for inflation"
+      ]
+     ]
+    },
+    {
+     "label": "07",
+     "q": "Extract E (line 9) states that ‘As the number falls, the cost of delivering each letter rises’.\n\nWith the help of a diagram, explain why the average cost of delivering a letter is likely to rise when the number of letters falls.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: a downward-sloping average cost curve (short-run ATC or the LRAC of a natural monopoly); a fall in output from Q1 to Q2; average cost rises from C1 to C2"
+      ],
+      [
+       "",
+       "Fixed costs do not change with output: vans, sorting offices and most of the wages for a round (Extract E, lines 7–8)"
+      ],
+      [
+       "",
+       "Average fixed cost is total fixed cost divided by output, so it rises as output falls"
+      ],
+      [
+       "",
+       "Marginal cost is low: a postman who is already at the house can deliver a second letter for almost nothing (Extract E, lines 6–7)"
+      ],
+      [
+       "",
+       "Economies of scale are lost: machines that sort letters are used for fewer hours, so the firm moves back up its LRAC"
+      ],
+      [
+       "",
+       "The universal service means that the firm cannot simply stop going to streets with few letters (Extract E, line 1)"
+      ],
+      [
+       "",
+       "Natural monopoly: one network has lower average cost than two, which is why few rivals deliver to the door"
+      ],
+      [
+       "",
+       "Parcels may slow the rise, because they share some of the fixed costs (economies of scope)"
+      ],
+      [
+       "",
+       "Good answers separate a movement along the curve, from fewer letters, from a shift of the curve, for example from higher wages"
+      ]
+     ]
+    },
+    {
+     "label": "08",
+     "q": "Extract F (lines 16–17) states that ‘a regulator should set the price of every stamp’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that a regulator should set the prices of all of Royal Mail’s stamps.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: monopoly, natural monopoly, price cap, allocative and productive efficiency, regulatory capture, contestable market"
+      ],
+      [
+       "",
+       "Context: first class stamp from 76p to 180p in six years (Figure 3); second class limited by inflation at 91p (Extract F, lines 1–2)"
+      ],
+      [
+       "",
+       "Case for: Royal Mail has almost no rival for delivery to the door (Extract E, lines 4–5), so it can set price above marginal cost; diagram of monopoly, or of a natural monopoly with a price cap at AC or near MC"
+      ],
+      [
+       "",
+       "Equity: those with no internet have inelastic demand and low incomes (Extract F, line 11)"
+      ],
+      [
+       "",
+       "Quality fell while prices rose (Extract F, lines 6–7), so the higher price did not buy a better service"
+      ],
+      [
+       "",
+       "A cap that rises more slowly than costs gives the firm a reason to cut waste"
+      ],
+      [
+       "",
+       "Case against: Royal Mail made a loss of £43 million, so there is little sign of supernormal profit; a cap below average cost means a worse service, less investment or a need for a subsidy"
+      ],
+      [
+       "",
+       "Competition from e-mail, phones and parcels limits its power, and letters fell by 28.8% in four years; demand may be elastic in the long run"
+      ],
+      [
+       "",
+       "Stamps are a small part of spending (Extract F, lines 13–14)"
+      ],
+      [
+       "",
+       "Government failure: the regulator knows less about costs than the firm (asymmetric information); regulatory capture; costs of regulation; a price fixed for years in a market that changes quickly"
+      ],
+      [
+       "",
+       "Alternatives: keep the cap on second class only, as a safety net; rules on quality with fines (Extract F, lines 7–8); a lighter universal service; a subsidy for remote areas; public ownership; vouchers for people with low incomes"
+      ],
+      [
+       "",
+       "Examples: price caps for water, energy and airports; other countries, such as Denmark, where the state postal company stopped delivering letters at the end of 2025; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: depends on the level of the cap, on how close a substitute e-mail is for each group of users, and on whether quality is regulated as well as price"
+      ],
+      [
+       "",
+       "The words ‘all’ stamps need testing: protection for the basic service may be enough"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion that follows from the argument on market power and on costs"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P1 Q05–Q08 (shape)",
+   "explanation": "Figures. Letters, parcels, quality and profit: Ofcom, Postal services in the financial year 2025–26, and earlier reports. Stamp prices: Citizens Advice, MoneySavingExpert and Ofcom. Second class cap and fines: Ofcom, 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract D. Figure 2: Letters delivered in the UK, 2021–22 to 2025–26. Letters: 2021–22 8.0, 2022–23 7.3, 2023–24 6.6, 2024–25 6.5, 2025–26 5.7 Figure 3: Price of a first class stamp in April of each year, 2020 to 2026. First class stamp: 2020 76, 2021 85, 2022 95, 2023 110, 2024 135, 2025 170, 2026 180",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract D</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 2: Letters delivered in the UK, 2021–22 to 2025–26</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"242.8\" x2=\"542.0\" y2=\"242.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"246.8\" text-anchor=\"end\">2</text><line x1=\"64.0\" y1=\"191.6\" x2=\"542.0\" y2=\"191.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"195.6\" text-anchor=\"end\">4</text><line x1=\"64.0\" y1=\"140.4\" x2=\"542.0\" y2=\"140.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"144.4\" text-anchor=\"end\">6</text><line x1=\"64.0\" y1=\"89.2\" x2=\"542.0\" y2=\"89.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"93.2\" text-anchor=\"end\">8</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">10</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"111.8\" y=\"310.0\" text-anchor=\"middle\">2021–22</text><text x=\"207.4\" y=\"310.0\" text-anchor=\"middle\">2022–23</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">2023–24</text><text x=\"398.6\" y=\"310.0\" text-anchor=\"middle\">2024–25</text><text x=\"494.2\" y=\"310.0\" text-anchor=\"middle\">2025–26</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">Billion</text><rect x=\"83.1\" y=\"89.2\" width=\"57.4\" height=\"204.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"111.8\" y=\"85.2\" text-anchor=\"middle\" font-size=\"11\">8.0</text><rect x=\"178.7\" y=\"107.1\" width=\"57.4\" height=\"186.9\" fill=\"#555\" stroke=\"#000\"/><rect x=\"274.3\" y=\"125.0\" width=\"57.4\" height=\"169.0\" fill=\"#555\" stroke=\"#000\"/><rect x=\"369.9\" y=\"127.6\" width=\"57.4\" height=\"166.4\" fill=\"#555\" stroke=\"#000\"/><rect x=\"465.5\" y=\"148.1\" width=\"57.4\" height=\"145.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"494.2\" y=\"144.1\" text-anchor=\"middle\" font-size=\"11\">5.7</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Ofcom, 2022 to 2026. Letters with a name and address, all companies.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 3: Price of a first class stamp in April of each year, 2020 to 2026</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"230.0\" x2=\"542.0\" y2=\"230.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"234.0\" text-anchor=\"end\">50</text><line x1=\"64.0\" y1=\"166.0\" x2=\"542.0\" y2=\"166.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"170.0\" text-anchor=\"end\">100</text><line x1=\"64.0\" y1=\"102.0\" x2=\"542.0\" y2=\"102.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"106.0\" text-anchor=\"end\">150</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">200</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"98.1\" y=\"310.0\" text-anchor=\"middle\">2020</text><text x=\"166.4\" y=\"310.0\" text-anchor=\"middle\">2021</text><text x=\"234.7\" y=\"310.0\" text-anchor=\"middle\">2022</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">2023</text><text x=\"371.3\" y=\"310.0\" text-anchor=\"middle\">2024</text><text x=\"439.6\" y=\"310.0\" text-anchor=\"middle\">2025</text><text x=\"507.9\" y=\"310.0\" text-anchor=\"middle\">2026</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">Pence</text><path d=\"M98.1 196.7 L166.4 185.2 L234.7 172.4 L303.0 153.2 L371.3 121.2 L439.6 76.4 L507.9 63.6\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"98.1\" cy=\"196.7\" r=\"3.2\" fill=\"#000\"/><text x=\"98.1\" y=\"188.7\" text-anchor=\"middle\" font-size=\"11\">76</text><circle cx=\"166.4\" cy=\"185.2\" r=\"3.2\" fill=\"#000\"/><circle cx=\"234.7\" cy=\"172.4\" r=\"3.2\" fill=\"#000\"/><circle cx=\"303.0\" cy=\"153.2\" r=\"3.2\" fill=\"#000\"/><circle cx=\"371.3\" cy=\"121.2\" r=\"3.2\" fill=\"#000\"/><text x=\"365.3\" y=\"115.2\" text-anchor=\"end\" font-size=\"11\">135</text><circle cx=\"439.6\" cy=\"76.4\" r=\"3.2\" fill=\"#000\"/><circle cx=\"507.9\" cy=\"63.6\" r=\"3.2\" fill=\"#000\"/><text x=\"507.9\" y=\"55.6\" text-anchor=\"middle\" font-size=\"11\">180</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Royal Mail and Citizens Advice, 2026. Not adjusted for inflation.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-b-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Market structures",
+   "subtopic": "The growth of firms",
+   "difficulty": 1730,
+   "style": "exam",
+   "q": "Essay 1\n\nAt the start of 2026 there were about 5.6 million private businesses in the UK. Only 8355 of them, or 0.15%, had 250 workers or more. Yet these large firms provided 40% of the jobs in private business and 50% of the sales. More than half of all businesses were run by sole traders.",
+   "parts": [
+    {
+     "label": "09",
+     "q": "Explain why some firms grow into very large businesses while many others remain small.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Ways to grow: internal (organic) growth; horizontal, vertical and conglomerate integration"
+      ],
+      [
+       "",
+       "Reasons to grow: economies of scale (technical, purchasing, managerial, financial, risk-bearing) that lower LRAC; diagram of LRAC with the minimum efficient scale"
+      ],
+      [
+       "",
+       "Greater market power and higher profit; lower risk through more products; managers who gain from size (divorce of ownership from control)"
+      ],
+      [
+       "",
+       "Reasons to stay small: a small market or a niche; diseconomies of scale; low minimum efficient scale, for example hairdressers and plumbers"
+      ],
+      [
+       "",
+       "Lack of finance: a new firm has no record and little to offer as security"
+      ],
+      [
+       "",
+       "Owners’ aims: profit satisficing, independence, less stress"
+      ],
+      [
+       "",
+       "Barriers to entry and expansion: brands, contracts, regulation that costs a small firm more for each unit"
+      ],
+      [
+       "",
+       "Large firms may prefer to buy services from small ones, so the two depend on each other"
+      ],
+      [
+       "",
+       "Level 3 answers develop a selection of reasons on both sides and link them to costs, demand or aims"
+      ]
+     ]
+    },
+    {
+     "label": "10",
+     "q": "Evaluate the view that the government should do more to help small firms compete with large ones.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: small and medium-sized firms, competition policy, market failure"
+      ],
+      [
+       "",
+       "Case for: more competition lowers prices and raises choice and efficiency (diagram: competitive and monopoly outcomes); small firms may bring new ideas; jobs in every region"
+      ],
+      [
+       "",
+       "Market failure: banks know little about small firms (asymmetric information), so good projects receive no loan; benefits of training and research spill over to others"
+      ],
+      [
+       "",
+       "Large firms may use market power against small rivals or suppliers: low buying prices, late payment, predatory pricing"
+      ],
+      [
+       "",
+       "Case against: large firms may be more efficient because of economies of scale, and pay for more research from their profits; helping small firms may protect inefficient ones"
+      ],
+      [
+       "",
+       "Government failure: money goes to firms that would have invested anyway; ministers choose the wrong firms; firms stay small to keep the help"
+      ],
+      [
+       "",
+       "Opportunity cost of grants and tax reliefs; the large number of very small firms makes help hard to aim"
+      ],
+      [
+       "",
+       "Policies: lower business rates, guarantees for loans, grants, advice, simpler rules, faster payment laws, a share of government contracts, action by the CMA against abuse of power"
+      ],
+      [
+       "",
+       "Not all are equal: removing barriers and stopping abuse helps consumers directly, while subsidies may not"
+      ],
+      [
+       "",
+       "Depends on: the industry and its minimum efficient scale; whether markets are contestable; whether the aim is efficiency, jobs or fairness"
+      ],
+      [
+       "",
+       "Examples: supermarkets and their suppliers, craft food producers, new banks; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "‘More’ needs a view of what is done already"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P1 Q09–Q10 (shape)",
+   "explanation": "Figures. Department for Business and Trade, Business population estimates 2026, November 2026.",
+   "detail": "Section B · Essay 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-b-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The labour market",
+   "subtopic": "Wage differentials and high pay",
+   "difficulty": 1840,
+   "style": "exam",
+   "q": "Essay 2\n\nIn 2025–26 the typical (median) chief executive of a company in the FTSE 100, the largest companies on the London stock market, was paid £5.06 million. This was a record, and 130 times as much as the median full-time worker in the UK. In the year before it was 124 times as much.",
+   "parts": [
+    {
+     "label": "11",
+     "q": "Explain why the chief executives of large companies are paid so much more than most other workers.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Marginal revenue productivity: one good or bad decision affects billions of pounds of revenue, so the MRP of a chief executive may be very high; demand curve far to the right"
+      ],
+      [
+       "",
+       "Supply: few people have the skill, the experience and the willingness to take the risk, so supply is small and inelastic; diagram comparing two labour markets"
+      ],
+      [
+       "",
+       "Economic rent makes up a large part of the pay where supply is inelastic"
+      ],
+      [
+       "",
+       "A world market: firms compete with companies in the United States that pay more"
+      ],
+      [
+       "",
+       "Pay in shares: aims to give managers the same interest as shareholders (principal–agent problem), so pay rises with the share price"
+      ],
+      [
+       "",
+       "Imperfect markets: pay is set by a committee of other directors; shareholders lack information; each firm wants to pay above the median, which pushes the median up"
+      ],
+      [
+       "",
+       "Other workers: larger supply, less bargaining power, monopsony employers, fewer union members"
+      ],
+      [
+       "",
+       "MRP is hard to measure, so custom and bargaining power matter"
+      ],
+      [
+       "",
+       "Level 3 answers use demand and supply together and explain at least one imperfection"
+      ]
+     ]
+    },
+    {
+     "label": "12",
+     "q": "Evaluate the view that the government should limit the pay of the highest earners.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: a maximum wage, or a maximum ratio of the highest pay to the lowest or to the median; inequality; equity as a normative idea"
+      ],
+      [
+       "",
+       "Case for: less inequality of income; a feeling of fairness and better morale; more money for other workers, investment or lower prices"
+      ],
+      [
+       "",
+       "Pay may reflect market power and weak control by shareholders and not MRP, so a limit corrects a market failure and need not reduce effort"
+      ],
+      [
+       "",
+       "Diagram: a maximum wage below equilibrium in the market for chief executives; if supply is very inelastic there is little loss of labour"
+      ],
+      [
+       "",
+       "Case against: skilled people may leave for other countries or for firms that are not covered; companies may move their head office"
+      ],
+      [
+       "",
+       "Incentives: lower rewards for risk and hard work; LRAS may suffer; loss of income tax, since the top 1% pay a large share of it"
+      ],
+      [
+       "",
+       "Avoidance: pay in other forms; low-paid work given to outside firms to improve the ratio"
+      ],
+      [
+       "",
+       "Small effect on most workers: the pay of a hundred people shared among thousands of employees is little for each"
+      ],
+      [
+       "",
+       "Alternatives: higher income tax or taxes on wealth; more power for shareholders to vote; workers on boards; publishing pay ratios; a higher minimum wage and stronger unions, which raise the bottom"
+      ],
+      [
+       "",
+       "Government failure: a limit chosen without good information; costs of enforcement; exceptions"
+      ],
+      [
+       "",
+       "Depends on: the level and form of the limit; how mobile top managers are; what the public thinks is fair"
+      ],
+      [
+       "",
+       "Examples: Switzerland, where voters refused a limit of 12 to 1 in 2013; the UK rule that large listed companies publish pay ratios; footballers and other stars"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA Nov 2021 P1 Q11–Q12 (shape)",
+   "explanation": "Figures. High Pay Centre, July 2026 (medians for 2024/25 and 2025/26). Swiss vote: November 2013.",
+   "detail": "Section B · Essay 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-b-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Government intervention",
+   "subtopic": "Support for farmers",
+   "difficulty": 1880,
+   "style": "exam",
+   "q": "Essay 3\n\nUK farmers received £4.9 billion of public money in 2025, much of it in return for looking after the countryside. The income of farmers varies a great deal. In England the average dairy farm made £204 700 in 2025–26, about a third more than the year before, while the average for general crop farms almost halved to £58 400. In 2024–25 one farm in five in Great Britain made no profit at all.",
+   "parts": [
+    {
+     "label": "13",
+     "q": "Explain how a scheme that guarantees farmers a price above the free market price would affect farmers, consumers and taxpayers.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Guaranteed minimum price above equilibrium: diagram with P2 above P1; quantity demanded falls to Q1, quantity supplied rises to Q2; surplus Q2 − Q1"
+      ],
+      [
+       "",
+       "To keep the price at P2 the government must buy the surplus: cost to taxpayers P2 × (Q2 − Q1), and the cost of storing or destroying it"
+      ],
+      [
+       "",
+       "Farmers: higher price and higher output, so revenue rises from P1 × Qe to P2 × Q2; less risk, so more investment"
+      ],
+      [
+       "",
+       "The largest farms gain most because they sell most"
+      ],
+      [
+       "",
+       "Consumers: a higher price and less food bought; consumer surplus falls; the poorest lose most because food takes a larger share of their income"
+      ],
+      [
+       "",
+       "Welfare loss: resources go into food that nobody wants to buy at that price"
+      ],
+      [
+       "",
+       "Elasticity: the more elastic supply and demand are, the larger the surplus and the cost"
+      ],
+      [
+       "",
+       "If the surplus is sold abroad cheaply, farmers in poorer countries lose"
+      ],
+      [
+       "",
+       "Level 3 answers use the diagram to cover all three groups"
+      ]
+     ]
+    },
+    {
+     "label": "14",
+     "q": "Evaluate the view that the UK would be better off if the government gave no financial support to farmers.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: subsidy, externality, public good, allocative efficiency, opportunity cost"
+      ],
+      [
+       "",
+       "Case for the view: £4.9 billion has an opportunity cost, for example schools or health; subsidies keep inefficient farms in business and keep land from better uses; large farms and landowners gain most"
+      ],
+      [
+       "",
+       "Without support farmers would have to become more efficient or merge (economies of scale); New Zealand removed most of its support in the 1980s and its farms remained competitive"
+      ],
+      [
+       "",
+       "Food can be imported at lower cost: comparative advantage; lower prices for consumers if tariffs are also cut"
+      ],
+      [
+       "",
+       "Case against: positive externalities and public goods, such as clean rivers, wildlife, flood protection and an open landscape, are not paid for by the market (diagram: MSB above MPB, subsidy to reach the optimum)"
+      ],
+      [
+       "",
+       "Unstable incomes: weather and world prices change quickly, supply is inelastic in the short run, and good farms may fail in one bad year"
+      ],
+      [
+       "",
+       "Food security: the UK produces about 60% of the food it needs; a war or a disease may cut off imports"
+      ],
+      [
+       "",
+       "Rural jobs and communities; immobile workers, so structural unemployment"
+      ],
+      [
+       "",
+       "Negative externalities of farming: support that rewards output may make them worse, while support for the environment may reduce them"
+      ],
+      [
+       "",
+       "Alternatives: pay only for public goods; insurance or futures markets for risk; rules on how supermarkets treat suppliers; loans; research"
+      ],
+      [
+       "",
+       "Government failure: paperwork, schemes that change often and cost of checking"
+      ],
+      [
+       "",
+       "Depends on: what the money is paid for, the size of the external benefits and what other countries do for their farmers"
+      ],
+      [
+       "",
+       "‘No support’ is an extreme position; the question is often how to support and not whether"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P1 Q13–Q14 (shape)",
+   "explanation": "Figures. Defra, Agriculture in the United Kingdom 2025, and Farm business income in England 2025/26. 21% of farms in Great Britain had no positive income in 2024/25.",
+   "detail": "Section B · Essay 3"
+  }
+ ]
+}
