@@ -15,7 +15,9 @@
   const text = (p) => (p.q || []).map((b) => (b.k === 't' ? b.v : b.k === 'h' ? b.t : '')).join('\n'), subj = (p) => SUBJECTS.find((s) => s.id === p.sid) || SUBJECTS[0], tname = (p) => { const t = Q.topic(p.tid); return t ? t.name : 'Not filed yet'; };
   const real = (p) => (p.q || p.s.length) && !p.quiet; // an untouched blank page isn't worth listing, nor is a page of a lesson you have not got to
   const newest = (list) => list.filter(real).sort((a, b) => b.at - a.at), byTopic = (id) => newest([...pages.values()].filter((p) => p.tid === id));
-  const add = (o) => { const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sid: 'maths', tid: null, made: Date.now(), at: Date.now(), q: null, qh: 0, s: [], paper: pref.get('paper', 'lined'), night: pref.get('night', false), mark: null, ...o }; pages.set(p.id, p); return p; };
+  const add = (o) => { const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sid: 'maths', tid: null, made: Date.now(), at: Date.now(), q: null, qh: 0, s: [], paper: pref.get('paper', 'lined'), night: pref.get('night', false), mark: null, ...o }; p.doc = p.doc || p.id; pages.set(p.id, p); return p; };
+  // pages that run on from one another are one thing (doc): one entry in the book, one topic. A page without a doc is a thing of its own
+  const docOf = (p) => p.doc || p.id, order = (a, b) => a.made - b.made || (a.id < b.id ? -1 : 1), mates = (p) => (p.set ? [p] : [...pages.values()].filter((x) => !x.set && docOf(x) === docOf(p) && (x === p || real(x))).sort(order));
 
   // a finished paper or a lesson is a set: { id, kind: quali | race | mock | lesson, sid, tids, name, at, got, of, mins, limit, rank, grade, place }. Its questions are ordinary pages that carry its id and their number
   const KIND = { quali: 'Qualifying', race: 'Race sim', mock: 'Mock', lesson: 'Lesson' }, inSet = (id) => [...pages.values()].filter((p) => p.set === id).sort((a, b) => a.n - b.n), setOf = (p) => (p && p.set ? sets.get(p.set) : null), latest = () => [...sets.values()].sort((a, b) => b.at - a.at), loose = (id) => byTopic(id).filter((p) => !p.set);
@@ -70,22 +72,22 @@
     const s = l.score; s.hidden = !p.mark; if (p.mark) { s.classList.toggle('say', !!p.mark.say); s.textContent = p.mark.say || (p.mark.got === null ? 'Marked' : `${p.mark.got}/${p.mark.of}`); s.setAttribute('aria-label', `Marked ${s.textContent}. Read the marking`); }
   };
   const dress = (measure = true) => { clothe(ink.leaf, measure); label(); buttons(); peek(ink.y); };
-  // the pages that share a scroll: a paper's questions, or everything on the topic, oldest first, with a clean page waiting at the end
+  // the pages that share a scroll: a paper's questions, or the pages of one thing you are writing, with a clean page waiting at the end
   const spare = new Set(), blank = (p) => !p.q && !p.s.length && !p.mark; // spare: clean pages you have scrolled to and not written on. They are not kept
-  const line = (p, now = []) => { // now: the pages on screen already, which stay even if one is filed under another topic
+  const line = (p) => {
     if (p.set && sets.has(p.set)) return inSet(p.set);
-    const l = [...pages.values()].filter((x) => x === p || now.includes(x) || !x.set && x.sid === p.sid && (x.tid || null) === (p.tid || null) && (!blank(x) || spare.has(x))).sort((a, b) => a.made - b.made || (a.id < b.id ? -1 : 1)), end = l[l.length - 1];
-    if (end === p || !blank(end)) { const n = add({ sid: end.sid, tid: end.tid, paper: end.paper, night: end.night, made: Math.max(Date.now(), end.made + 1) }); spare.add(n); l.push(n); } return l;
+    const l = [...pages.values()].filter((x) => x === p || !x.set && docOf(x) === docOf(p) && (!blank(x) || spare.has(x))).sort(order), end = l[l.length - 1];
+    if (end === p || !blank(end)) { const n = add({ doc: docOf(end), sid: end.sid, tid: end.tid, paper: end.paper, night: end.night, made: Math.max(Date.now(), end.made + 1) }); spare.add(n); l.push(n); } return l;
   };
-  const restack = () => { if (ink.page && pages.has(ink.page.id)) ink.run(line(ink.page, ink.page.set ? [] : ink.leaves.map((l) => l.page).filter((x) => !x.set))); };
+  const restack = () => { if (ink.page && pages.has(ink.page.id)) ink.run(line(ink.page)); };
   const BOARD = { maths: 'edexcel', cs: 'eduqas', econ: 'aqa' }, ruled = (p) => (p.paper === 'exam' ? BOARD[p.sid] || 'edexcel' : p.paper);
-  const label = () => { const p = ink.page, m = Q.marks(text(p)), t = Q.topic(p.tid), n = byTopic(p.tid).length; restack(); ink.leaf.sheet.dataset.paper = ruled(p); $('#topic b').textContent = t ? t.name : 'Choose a topic'; $('#topic small').textContent = [subj(p).name, m ? `${plural(m, 'mark')}, about ${Math.round(m * 1.2)} min` : n > 1 && !p.set ? plural(n, 'page') : '', p.set ? KIND[setOf(p).kind] : ''].filter(Boolean).join(' · ') + (p.sample ? ' · Sample' : ''); steps(); };
+  const label = () => { const p = ink.page, m = Q.marks(text(p)), t = Q.topic(p.tid); restack(); const l = p.set ? [] : ink.leaves.map((x) => x.page), n = l.filter((x) => !blank(x) || x === p).length; ink.leaf.sheet.dataset.paper = ruled(p); $('#topic b').textContent = t ? t.name : 'Choose a topic'; $('#topic small').textContent = [subj(p).name, m ? `${plural(m, 'mark')}, about ${Math.round(m * 1.2)} min` : '', n > 1 ? `Page ${l.indexOf(p) + 1} of ${Math.max(n, l.indexOf(p) + 1)}` : '', p.set ? KIND[setOf(p).kind] : ''].filter(Boolean).join(' · ') + (p.sample ? ' · Sample' : ''); steps(); };
   // a paper's questions, one after another
   const steps = () => { const p = ink.page, z = setOf(p), b = $('#steps'); b.hidden = !z; if (!z) return; const l = inSet(z.id), i = l.indexOf(p); b.innerHTML = `<button data-step="-1" aria-label="Question before"${i ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><button data-whole><b>${p.key ? esc(p.lab) : `${p.lab ? esc(p.lab) + ', q' : 'Q'}uestion ${p.n} of ${l.length}`}</b><small>${esc(z.name)}${p.key ? `, ${p.n} of ${l.length}` : ''}</small></button><button data-step="1" aria-label="Next question"${i < l.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>${p.key ? '<button data-lesson aria-label="Open the lesson">Open<span> the lesson</span></button>' : '<button data-again>Try it again</button>'}`; };
   const step = (d) => { const z = setOf(ink.page); if (!z) return; const l = inSet(z.id), n = l[l.indexOf(ink.page) + d]; if (n) open(n, true); };
   $('#steps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) step(+b.dataset.step); else if ('whole' in b.dataset) toSet(ink.page.set); else if ('lesson' in b.dataset) toLesson(ink.page); else { const p = ink.page; open(add({ sid: p.sid, tid: p.tid, q: p.q })); toast(`A clean copy, kept with your ${tname(p)} pages.`); } };
   const open = (p, still) => {
-    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); } if (!ink.page || !ink.leaves.some((l) => l.page === p)) { spare.forEach((x) => { if (x !== p && blank(x)) pages.delete(x.id); }); spare.clear(); if (blank(p)) p.made = Date.now(); }
+    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); } if (!ink.page || !ink.leaves.some((l) => l.page === p)) { spare.forEach((x) => { if (x !== p && blank(x)) pages.delete(x.id); }); spare.clear(); if (blank(p) && docOf(p) === p.id) p.made = Date.now(); }
     ink.run(line(p)); ink.open(p); dress(false); ink.refresh(); buttons(); pref.set('last', p.id); if (!still && !blank(p)) save(p);
   };
   const setQuestion = (q) => { // the writing underneath moves with the question's height
@@ -99,10 +101,13 @@
   const looksMarked = (t) => Q.score(t) && !/\(\s*\d+\s*marks?\s*\)[\s\S]*\(\s*\d+\s*marks?\s*\)/i.test(t);
   const setMark = (t) => { const s = Q.score(t); ink.commit({ mark: { t, got: s ? s.got : null, of: s ? s.of : null } }); dress(false); if (s && s.got === s.of) flash(s); toast(s ? (s.got === s.of ? 'Full marks.' : `Marked ${s.got}/${s.of}. Tap the score to read it.`) : 'Marking added. Tap it on the page to read it.', [['It\u2019s a new question', () => { ink.undo(); fresh([{ k: 't', v: t }]); }]]); };
   const flash = (s) => { const f = $('#flash'); $('b', f).textContent = `${s.got}/${s.of}`; f.hidden = true; void f.offsetWidth; f.hidden = false; setTimeout(() => { f.hidden = true; }, 1750); };
-  const file = (p, src) => { const id = Q.guess(src); if (id) { p.tid = id; p.sid = Q.topic(id).sid; } return id; };
-  const ask = (p) => { const l = Q.ranked(text(p)).filter((r) => r.s > 0.2).slice(0, 2).map((r) => Q.topic(r.id)); toast('Which topic is this?', [...l.map((t) => [t.name, () => { p.tid = t.id; p.sid = t.sid; save(p); label(); }]), [l.length ? 'Another' : 'Choose', () => topicPop()]], 12000); }; // too close to call, so you pick
-  const said = (p, found, more = []) => { if (!p.tid && !more.length) { ask(p); return; } const n = p.tid ? byTopic(p.tid).filter((x) => x.id !== p.id).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), [p.tid ? 'Change' : 'Choose', () => topicPop()]]); };
-  const fresh = (q) => { const from = ink.page, p = add({ sid: from ? from.sid : 'maths', tid: from ? from.tid : null }); const found = q && file(p, q.map((b) => (b.k === 't' ? b.v : '')).join('\n')); open(p); if (q) { setQuestion(q); p.at = Date.now(); save(p); } return [p, found]; };
+  const refile = (p, id) => [...pages.values()].filter((x) => x === p || !p.set && !x.set && docOf(x) === docOf(p)).forEach((x) => { x.tid = id; x.sid = Q.topic(id).sid; if (!blank(x)) save(x); }); // every page of it goes with it
+  const file = (p, src) => { const id = Q.guess(src); if (!id || p.tid && mates(p).some((x) => x !== p)) return null; refile(p, id); return id; }; // further pages stay with the first
+  const ask = (p) => { const l = Q.ranked(text(p)).filter((r) => r.s > 0.2).slice(0, 2).map((r) => Q.topic(r.id)); toast('Which topic is this?', [...l.map((t) => [t.name, () => { refile(p, t.id); label(); }]), [l.length ? 'Another' : 'Choose', () => topicPop()]], 12000); }; // too close to call, so you pick
+  const said = (p, found, more = []) => { if (!p.tid && !more.length) { ask(p); return; } const n = p.tid ? byTopic(p.tid).filter((x) => x.set || docOf(x) !== docOf(p)).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), [p.tid ? 'Change' : 'Choose', () => topicPop()]]); };
+  const fresh = (q) => { // a second question goes on the next page of what you are writing, unless it is clearly on something else
+    const from = ink.page, id = q && Q.guess(q.map((b) => (b.k === 't' ? b.v : '')).join('\n')), on = q && body.dataset.at === 'write' && from && !from.set && (!id || id === from.tid) ? { doc: docOf(from), made: Math.max(Date.now(), ...ink.leaves.filter((l) => !blank(l.page)).map((l) => l.page.made + 1)) } : {};
+    const p = add({ sid: from ? from.sid : 'maths', tid: from ? from.tid : null, ...on }); const found = q && file(p, q.map((b) => (b.k === 't' ? b.v : '')).join('\n')); open(p); if (q) { setQuestion(q); p.at = Date.now(); save(p); } return [p, found]; };
   const arrive = async (block) => {
     if (/^(gpt|mark)$/.test(pop.kind)) closePop();
     const sky = body.dataset.at === 'sky', p = ink.page;
@@ -137,14 +142,21 @@
 
   /* ---------- getting the page out ---------- */
   let clipUrl = '', clipWait = 0;
-  const copy = async (area) => {
-    const p = ink.page; if (!p.q && !p.s.length) { toast('There is nothing on this page yet.'); return; }
+  // every page of it in one long picture
+  const copyAll = () => copy(null, stacked());
+  const stacked = async () => {
+    const shots = []; for (const p of mates(ink.page).filter(real)) shots.push(await whole(p)); const s = Math.min(1, Math.sqrt(15e6 / shots.reduce((n, c) => n + c.width * (c.height + 30), 0)), 14000 / shots.reduce((n, c) => n + c.height + 30, 0));
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round(Math.max(...shots.map((o) => o.width)) * s); c.height = Math.round(shots.reduce((n, o) => n + (o.height + 30) * s, 0)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
+    let y = 0; shots.forEach((o, i) => { if (i) { x.fillStyle = '#c9ccd2'; x.fillRect(0, y - 15 * s, c.width, 2); } x.drawImage(o, 0, y, o.width * s, o.height * s); y += (o.height + 30) * s; }); return c;
+  };
+  const copy = async (area, made) => {
+    const p = ink.page; if (!made && !p.q && !p.s.length) { toast('There is nothing on this page yet.'); return; }
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.catch(() => {});
-    const c = Q.snap(p, p.q ? ink.leaf.q : null, ink.zoom, area), blob = new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('empty'))), 'image/png')); let ok = true;
+    const pic = made || Q.snap(p, p.q ? ink.leaf.q : null, ink.zoom, area), blob = Promise.resolve(pic).then((c) => new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('empty'))), 'image/png'))); blob.catch(() => {}); let ok = true;
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); } catch (_) { ok = false; }
     let b; try { b = await blob; } catch (_) { toast('That page is too long to copy in one go. Lasso part of it and copy that.'); return; }
     URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(b); const k = $('#clip'); k.hidden = true; k.className = ok ? '' : 'big'; clearTimeout(clipWait);
-    k.innerHTML = `<img alt="The page as a picture" draggable="true"><p>${ok ? '<b>Copied</b>Paste it into ChatGPT, or drag this across.' : '<b>One more step</b>This browser blocked the copy. Press and hold the picture, then Copy, or drag it into ChatGPT.'}</p>${ok ? '' : `<div class="acts"><a class="ghost" id="keep" download="arete-page.png">Save picture</a><button class="ghost" id="shut">Close</button></div>`}`;
+    k.innerHTML = `<img alt="Your writing as a picture" draggable="true"><p>${ok ? '<b>Copied</b>Paste it into ChatGPT, or drag this across.' : '<b>One more step</b>This browser blocked the copy. Press and hold the picture, then Copy, or drag it into ChatGPT.'}</p>${ok ? '' : `<div class="acts"><a class="ghost" id="keep" download="arete-page.png">Save picture</a><button class="ghost" id="shut">Close</button></div>`}`;
     const im = $('img', k); im.src = clipUrl; im.ondragstart = (e) => { try { e.dataTransfer.setData('application/x-own', '1'); } catch (_) { /* fine */ } }; void k.offsetWidth; k.hidden = false;
     if (ok) { k.onclick = () => { k.hidden = true; }; clipWait = setTimeout(() => { k.hidden = true; }, 7000); } else { k.onclick = null; $('#shut').onclick = () => { k.hidden = true; }; $('#keep').href = clipUrl; }
   };
@@ -193,14 +205,16 @@
     const many = was.filter(([p]) => real(p)).length; if (many > 1) toast('paper' in o ? (o.paper === 'exam' ? 'Every page now has its own subject\u2019s exam paper.' : 'Changed on every page.') : o.night ? 'Every page is night paper now.' : 'Every page is white paper now.', [['Undo', () => wear(was, before)]]);
   };
   const paperPop = () => {
-    const p = ink.page; showPop(`<h2>Paper</h2><div class="papers">${PAPERS.map(([k, n, b]) => `<button data-p="${k}" aria-pressed="${p.paper === k}"><i style="background:${b === 'none' ? '#fff' : b + ',#fff'}"></i>${n}</button>`).join('')}</div><h3>Exam paper</h3><div class="papers three">${EXAMS.map(([k, n, by, b]) => `<button data-p="${k === p.sid ? 'exam' : BOARD[k]}" aria-pressed="${ruled(p) === BOARD[k]}"><i style="background:${b},#fff"></i>${n}<small>${by}</small></button>`).join('')}</div><hr>${sw('nightsw', 'Night paper', p.night, 'It still copies as black on white')}${sw('fingsw', 'Write with a finger', tool.finger)}${p.s.length > 2 ? '<button class="item" id="rep">Replay my working</button>' : ''}${p.q && !p.set ? '<button class="item" id="noq">Take the question off</button>' : ''}${p.set ? '' : '<button class="item" id="bin">Delete this page</button>'}`, $('#paper'), 'paper');
+    const p = ink.page, many = p.set ? 1 : mates(p).filter(real).length; showPop(`<h2>Paper</h2><div class="papers">${PAPERS.map(([k, n, b]) => `<button data-p="${k}" aria-pressed="${p.paper === k}"><i style="background:${b === 'none' ? '#fff' : b + ',#fff'}"></i>${n}</button>`).join('')}</div><h3>Exam paper</h3><div class="papers three">${EXAMS.map(([k, n, by, b]) => `<button data-p="${k === p.sid ? 'exam' : BOARD[k]}" aria-pressed="${ruled(p) === BOARD[k]}"><i style="background:${b},#fff"></i>${n}<small>${by}</small></button>`).join('')}</div><hr>${sw('nightsw', 'Night paper', p.night, 'It still copies as black on white')}${sw('fingsw', 'Write with a finger', tool.finger)}${p.s.length > 2 ? '<button class="item" id="rep">Replay my working</button>' : ''}${p.q && !p.set ? '<button class="item" id="noq">Take the question off</button>' : ''}${p.set ? '' : '<button class="item" id="bin">Delete this page</button>'}${many > 1 ? `<button class="item" id="copyall">Copy all ${many} pages</button><button class="item" id="binall">Delete all ${many} pages</button>` : ''}`, $('#paper'), 'paper');
     $$('[data-p]', pop).forEach((b) => { b.onclick = () => { restyle({ paper: b.dataset.p }); paperPop(); }; });
     $('#nightsw').onclick = () => { restyle({ night: !p.night }); paperPop(); }; $('#fingsw').onclick = () => { setFinger(!tool.finger); paperPop(); };
     if ($('#rep')) $('#rep').onclick = () => { closePop(); replay(); }; if ($('#noq')) $('#noq').onclick = () => { closePop(); const was = p.qh, e = ink.leaf.q; e.className = 'q clean'; e.innerHTML = ''; const h = e.offsetHeight; ink.commit({ q: null, qh: h, s: ink.shift(was, h - was) }); dress(false); ink.refresh(); };
+    if ($('#copyall')) $('#copyall').onclick = () => { closePop(); copyAll(); };
+    if ($('#binall')) $('#binall').onclick = () => { closePop(); const l = mates(p); l.forEach((x) => { pages.delete(x.id); dirty.add(x.id); }); flush(); open(add({ sid: p.sid, tid: p.tid })); toast(`${plural(l.length, 'page')} deleted.`, [['Undo', () => { l.forEach((x) => { pages.set(x.id, x); dirty.add(x.id); }); open(p); }]]); };
     if ($('#bin')) $('#bin').onclick = () => { closePop(); const l = ink.leaves.map((x) => x.page), i = l.indexOf(p), next = l[i + 1] && !blank(l[i + 1]) ? l[i + 1] : l[i - 1] || l[i + 1]; pages.delete(p.id); dirty.add(p.id); flush(); if (next) open(next, true); else open(add({ sid: p.sid, tid: p.tid })); toast('Page deleted.', [['Undo', () => { pages.set(p.id, p); open(p); }]]); };
   };
   $('#paper').onclick = () => { const shut = pop.kind === 'paper'; closePop(); if (!shut) paperPop(); };
-  $('#new').onclick = () => { fresh(null); toast('New page.'); };
+  $('#new').onclick = () => { fresh(null); toast('Something new, kept on its own. To add a page, just scroll down.'); };
   $('#zoom').onclick = () => ink.resetZoom();
   const readMark = (at) => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="unmark">Remove the marking</button>'}`, at, 'mark'); if ($('#unmark')) $('#unmark').onclick = () => { closePop(); ink.commit({ mark: null }); dress(false); }; };
   const topicPop = () => {
@@ -209,7 +223,7 @@
     const row = (t) => `<button class="item" data-t="${t.id}"><span>${esc(t.name)}</span>${t.id === p.tid ? '<small>Now</small>' : `<small>${esc(t.sname)}</small>`}</button>`;
     const show = () => { const q = box.value.trim().toLowerCase(), list = Q.topics.filter((t) => (q ? (t.name + ' ' + t.sname + ' ' + t.group + ' ' + t.code).toLowerCase().includes(q) : t.sid === p.sid)); let g = ''; $('#tlist').innerHTML = (!q && guess && guess.id !== p.tid ? '<div class="grp">Looks like</div>' + row(guess) : '') + (list.map((t) => { const h = t.sname + t.group !== g ? `<div class="grp">${esc(t.group)}</div>` : ''; g = t.sname + t.group; return h + row(t); }).join('') || '<p class="none">No topic called that.</p>'); };
     box.oninput = show; show(); if (matchMedia('(hover:hover)').matches) box.focus();
-    $('#tlist').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; p.tid = b.dataset.t; p.sid = Q.topic(p.tid).sid; save(p); label(); closePop(); said(p, true); };
+    $('#tlist').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; refile(p, b.dataset.t); label(); closePop(); said(p, true); };
   };
   $('#topic').onclick = () => { const shut = pop.kind === 'left'; closePop(); if (!shut) hubPop(); };
   let toastWait = 0;
@@ -237,17 +251,29 @@
   const first = (p) => text(p).replace(/^\s*In this question you must show all stages of your working\.?\s*/i, '').replace(/^\s*Solutions (?:relying|based)[^.]*\.\s*/i, '').replace(/\\displaystyle/g, '').replace(/\\int(?:_(\{[^}]*\}|\w)\^(\{[^}]*\}|\w))?/g, '\u222b').replace(/\s*\**[[(]\s*\d{1,2}\s*(?:marks?)?\s*[\])]\**/gi, ' ').replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\[()[\]]|\*\*|\$|\\(?:q?quad|,|dfrac|left|right)/g, ' ').replace(/\\([a-z]+)/gi, '$1').replace(/[{}]/g, '').replace(/\^2/g, '\u00b2').replace(/\^3/g, '\u00b3').replace(/\s+/g, ' ').trim() || (p.q ? 'Screenshot' : 'Just working');
   const state = (p) => (p.mark ? (p.mark.of ? '' : p.mark.say || 'Marked') : p.s.length ? 'Not marked yet' : 'Not started');
   const tail = (p) => `${when(p.at)}${state(p) ? ' · ' + state(p) : ''}${p.sample ? ' · Sample' : ''}`;
-  const leaf = (p, own, now) => `<button class="leaf" data-id="${esc(p.id)}"${now ? ' aria-current="true"' : ''}><canvas width="208" height="156"></canvas><span><b>${esc(own ? first(p).slice(0, 60) : tname(p))}</b><small>${now ? 'Open now' : p.key ? 'Lesson, ' + esc(p.lab) : p.set ? `${KIND[setOf(p).kind]}, question ${p.n}` : tail(p)}</small>${p.mark && p.mark.of ? `<em>${p.mark.got}/${p.mark.of}</em>` : ''}</span></button>`;
+  // loose pages, newest first, gathered into the things they belong to. last: the page you were on. head: its first page
+  const docs = (l) => { const had = new Set(); return l.filter((p) => !p.set && !had.has(docOf(p)) && had.add(docOf(p))).map((last) => {
+    const all = mates(last).filter(real), head = all[0] || last, k = all.length, m = all.filter((p) => p.mark && p.mark.of), sum = (f) => m.reduce((n, p) => n + p.mark[f], 0);
+    return { last, head, k, at: last.at, name: first(all.find((p) => p.q) || head), mark: m.length ? { got: sum('got'), of: sum('of') } : null, tail: k > 1 ? `${when(last.at)} · ${plural(k, 'page')}${last.sample ? ' · Sample' : ''}` : tail(last), begun: all.some((p) => p.s.length), marked: all.some((p) => p.mark) };
+  }); };
+  const leaf = (p, own, now) => { const d = p.set ? { mark: p.mark, name: first(p) } : docs([p])[0], m = d.mark; return `<button class="leaf" data-id="${esc(p.id)}"${d.head ? ` data-pic="${esc(d.head.id)}"` : ''}${now ? ' aria-current="true"' : ''}><canvas width="208" height="156"></canvas><span><b>${esc(own ? d.name.slice(0, 60) : tname(p))}</b><small>${now ? 'Open now' : p.key ? 'Lesson, ' + esc(p.lab) : p.set ? `${KIND[setOf(p).kind]}, question ${p.n}` : d.tail}</small>${m && m.of ? `<em>${m.got}/${m.of}</em>` : ''}</span></button>`; };
   const on = (z) => (z.kind === 'lesson' ? when(z.at).replace(/, .*/, '') : when(z.at)); // a lesson has a day, not a time
   const papers = (l) => l.map((z) => `<button class="leaf" data-set="${esc(z.id)}"><span class="stack" data-id="${esc((inSet(z.id)[0] || {}).id || '')}"><canvas width="208" height="156"></canvas></span><span><b>${esc(z.name)}</b><small>${KIND[z.kind]} · ${on(z)}</small>${z.of ? `<em>${z.got}/${z.of}</em>` : ''}</span></button>`).join('');
   // a page as a card. The questions a paper has on one topic share a card, drawn as a stack
-  const cards = (l, short) => l.map(({ page: p, set: z, k = 1, go }, i) => { const m = z && k > 1 ? null : p.mark; return `<button class="card${k > 1 ? ' many' : ''}" data-id="${esc(p.id)}" style="--i:${Math.min(i, 9)}"><span class="pic"><canvas width="420" height="520"></canvas>${go ? `<i>${go}</i>` : ''}${m && m.of ? `<em>${m.got}/${m.of}</em>` : ''}</span>${short ? `<small>${p.lab ? esc(p.lab) : 'Question ' + p.n}</small>` : z ? `<b>${esc(z.name === tname(p) ? KIND[z.kind] : z.name)}</b><small>${p.key ? (k > 1 ? plural(k, 'page') : esc(p.lab)) : k > 1 ? plural(k, 'question') : 'Question ' + p.n} · ${on(z)}</small>` : `<b>${esc(first(p).slice(0, 74))}</b><small>${tail(p)}</small>`}</button>`; }).join('');
-  const onTopic = (id) => { const l = loose(id), next = l.find((p) => !p.mark && p.s.length) || l.find((p) => !p.mark); return [...l.map((p) => ({ page: p, at: p.at, go: p === next ? (p.s.length ? 'Carry on' : 'Start this') : '' })), ...latest().filter((z) => z.tids.includes(id)).map((z) => { const q = inSet(z.id).filter((p) => p.tid === id); return { page: q[0], set: z, k: q.length, at: z.at }; }).filter((o) => o.page)].sort((a, b) => b.at - a.at); };
+  const cards = (l, short) => l.map(({ page: p, set: z, k = 1, go, doc: d }, i) => { const m = d ? d.mark : z && k > 1 ? null : p.mark; return `<button class="card${k > 1 ? ' many' : ''}" data-id="${esc(p.id)}"${d ? ` data-pic="${esc(d.head.id)}"` : ''} style="--i:${Math.min(i, 9)}"><span class="pic"><canvas width="420" height="520"></canvas>${go ? `<i>${go}</i>` : ''}${m && m.of ? `<em>${m.got}/${m.of}</em>` : ''}</span>${short ? `<small>${p.lab ? esc(p.lab) : 'Question ' + p.n}</small>` : z ? `<b>${esc(z.name === tname(p) ? KIND[z.kind] : z.name)}</b><small>${p.key ? (k > 1 ? plural(k, 'page') : esc(p.lab)) : k > 1 ? plural(k, 'question') : 'Question ' + p.n} · ${on(z)}</small>` : `<b>${esc(d.name.slice(0, 74))}</b><small>${d.tail}</small>`}</button>`; }).join('');
+  const onTopic = (id) => { const l = docs(loose(id)), next = l.find((d) => !d.marked && d.begun) || l.find((d) => !d.marked); return [...l.map((d) => ({ page: d.last, doc: d, k: d.k, at: d.at, go: d === next ? (d.begun ? 'Carry on' : 'Start this') : '' })), ...latest().filter((z) => z.tids.includes(id)).map((z) => { const q = inSet(z.id).filter((p) => p.tid === id); return { page: q[0], set: z, k: q.length, at: z.at }; }).filter((o) => o.page)].sort((a, b) => b.at - a.at); };
+  const onBench = async (p, area, width) => { // one at a time, as they share the bench
+    const was = onBench.last; let free; onBench.last = new Promise((ok) => { free = ok; }); await was;
+    try {
+      const put = () => { bench.className = p.q ? (p.set ? 'qq sat' : 'qq') : ''; bench.innerHTML = p.q ? Q.blocks(p.q) : ''; }; put(); const im = $$('img', bench); if (im.length) { await Promise.all(im.map((i) => i.decode().catch(() => {}))); put(); await Promise.all($$('img', bench).map((i) => i.decode().catch(() => {}))); }
+      const qh = p.q ? bench.offsetHeight : 0, s = p.shift ? p.s.map((k) => Ink.make({ ...k, p: k.p.map((v, i) => (i % 3 === 1 ? v + qh : v)) })) : p.s, c = Q.snap({ ...p, s, qh: p.q ? qh : p.qh }, bench, 1, area, width); return { c, qh };
+    } finally { free(); }
+  };
+  const whole = async (p) => (await onBench(p)).c;
   // the page as it looks, ruled lines and all, drawn once for each change
   const shot = async (p) => {
     const hit = shots.get(p.id), key = p.at + ruled(p) + p.s.length + (p.mark ? 1 : 0); if (hit && hit.key === key) return hit.c;
-    const put = () => { bench.className = p.q ? (p.set ? 'qq sat' : 'qq') : ''; bench.innerHTML = p.q ? Q.blocks(p.q) : ''; }; put(); const im = $$('img', bench); if (im.length) { await Promise.all(im.map((i) => i.decode().catch(() => {}))); put(); await Promise.all($$('img', bench).map((i) => i.decode().catch(() => {}))); }
-    const qh = p.q ? bench.offsetHeight : 0, s = p.shift ? p.s.map((k) => Ink.make({ ...k, p: k.p.map((v, i) => (i % 3 === 1 ? v + qh : v)) })) : p.s, c = Q.snap({ ...p, s, qh }, bench, 1, [0, 0, 720, 960], 480), x = c.getContext('2d'), k = c.width / 720;
+    const { c, qh } = await onBench(p, [0, 0, 720, 960], 480), x = c.getContext('2d'), k = c.width / 720;
     x.setTransform(k, 0, 0, k, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ccd3dd';
     const top = p.qh || qh || 130, how = ruled(p), step = how === 'squared' ? 30 : 36, [from, to] = { edexcel: [44, 676], aqa: [66, 658], eduqas: [92, 720] }[how] || [0, 720], bar = (a, b, w, h) => x.fillRect(a, b, w, h);
     if (!/dots|plain/.test(how)) for (let y = top + step; y < 960; y += step) bar(from, y - 1.5, to - from, 1.5); if (how === 'squared') for (let v = step; v < 720; v += step) bar(v - 1.5, top, 1.5, 960 - top);
@@ -255,7 +281,7 @@
     if (how === 'eduqas') { bar(84, top, 1.5, 960 - top); x.strokeStyle = '#777'; x.lineWidth = 1.5; for (let y = top + 7; y < 960; y += 108) { x.strokeRect(14, y, 28, 28); x.strokeRect(46, y, 28, 28); } }
     shots.set(p.id, { key, c }); return c;
   };
-  const develop = async (root) => { for (const b of $$('[data-id]', root).filter((x) => $('canvas', x)).slice(0, 30)) { const p = pages.get(b.dataset.id), c = $('canvas', b); if (!p || !c) continue; const im = await shot(p), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, im.height * c.width / im.width); } };
+  const develop = async (root) => { for (const b of $$('[data-id]', root).filter((x) => $('canvas', x)).slice(0, 30)) { const p = pages.get(b.dataset.pic || b.dataset.id), c = $('canvas', b); if (!p || !c) continue; const im = await shot(p), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, im.height * c.width / im.width); } };
 
   /* ---------- inside Areté: grades come in, page counts go out, and the logo goes Home ---------- */
   const inside = window.parent !== window; let GR = {}, started = null, visit = 0; const ready = new Promise((r) => { started = r; });
@@ -284,10 +310,10 @@
     const q = $('#find').value.trim().toLowerCase(), every = [...pages.values()], some = SUBJECTS.filter((x) => !sid || x.id === sid); let h = '';
     if (q) {
       const ts = Q.topics.filter((t) => (t.name + ' ' + t.group + ' ' + t.code).toLowerCase().includes(q)), ps = newest(every.filter((p) => (text(p) + ' ' + tname(p)).toLowerCase().includes(q))), zs = latest().filter((z) => (z.name + ' ' + KIND[z.kind] + ' ' + z.tids.map((t) => tname({ tid: t })).join(' ')).toLowerCase().includes(q));
-      h = (ts.length ? '<div class="grp">Topics</div>' : '') + ts.slice(0, 12).map(row).join('') + (ps.some((p) => !p.set) ? '<div class="grp">Pages</div>' : '') + ps.filter((p) => !p.set).slice(0, 12).map((p) => leaf(p)).join('') + group('Papers', zs.filter(isPaper).slice(0, 8)) + group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 8)) || '<p class="none">Nothing called that yet.</p>';
+      h = (ts.length ? '<div class="grp">Topics</div>' : '') + ts.slice(0, 12).map(row).join('') + (ps.some((p) => !p.set) ? '<div class="grp">Pages</div>' : '') + docs(ps).slice(0, 12).map((d) => leaf(d.last)).join('') + group('Papers', zs.filter(isPaper).slice(0, 8)) + group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 8)) || '<p class="none">Nothing called that yet.</p>';
     } else {
       const ps = newest(every.filter((p) => !p.set && (!sid || p.sid === sid))), zs = latest().filter((z) => !sid || z.sid === sid); let g = '';
-      h = `<div class="top"><div><h2>Latest pages</h2></div></div>${ps.slice(0, 5).map((p) => leaf(p)).join('') || '<p class="none">No pages yet. Pick a topic to start one.</p>'}${group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 5), 1)}${group('Papers', zs.filter(isPaper).slice(0, 5), 1)}`;
+      h = `<div class="top"><div><h2>Latest pages</h2></div></div>${docs(ps).slice(0, 5).map((d) => leaf(d.last)).join('') || '<p class="none">No pages yet. Pick a topic to start one.</p>'}${group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 5), 1)}${group('Papers', zs.filter(isPaper).slice(0, 5), 1)}`;
       h += '<div class="grp" style="padding-top:22px">Every topic</div>' + some.map((s) => s.topics.map((t) => { const k = t.group !== g ? `<div class="grp">${esc(t.group)}</div>` : ''; g = t.group; return k + row(t); }).join('')).join('');
     }
     list.innerHTML = h; list.scrollTop = 0; develop(list);
@@ -302,7 +328,7 @@
   const books = Books($('#books'), {
     esc, plural, inside, develop, spots: () => sky.spots(), home: (now) => sky.home(now), badge: (z) => (z.kind === 'lesson' ? '<b class="rk pgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v11h-17zM8 20l2-4M16 20l-2-4M7.500 9h6M7.500 12h9"/></svg></b>' : z.place ? `<b class="rk num">P${z.place}</b>` : grade(z.grade)), grade: (g) => grade(g), when: (t) => when(t).replace(/, .*/, '').replace(/^(Today|Yesterday)$/, (d) => d.toLowerCase()),
     subject: (k) => SUBJECTS.find((x) => x.id === k),
-    items: (k, kind) => [...(kind && kind !== 'note' ? [] : newest([...pages.values()].filter((p) => p.sid === k && !p.set)).map((p) => ({ id: p.id, at: p.at, name: first(p).slice(0, 70), topic: tname(p), sample: p.sample, end: p.mark && p.mark.of ? `${p.mark.got}/${p.mark.of}` : '' }))), ...latest().filter((z) => z.sid === k && (!kind || z.kind === kind))].sort((a, b) => b.at - a.at),
+    items: (k, kind) => [...(kind && kind !== 'note' ? [] : docs(newest([...pages.values()].filter((p) => p.sid === k && !p.set))).map((d) => ({ id: d.last.id, at: d.at, name: d.name.slice(0, 70), topic: tname(d.last) + (d.k > 1 ? `, ${plural(d.k, 'page')}` : ''), sample: d.last.sample, end: d.mark ? `${d.mark.got}/${d.mark.of}` : '' }))), ...latest().filter((z) => z.sid === k && (!kind || z.kind === kind))].sort((a, b) => b.at - a.at),
     topics: (k) => { const l = SUBJECTS.find((x) => x.id === k).topics.map((t) => ({ ...t, n: byTopic(t.id).length, g: GR[t.id] && GR[t.id].g })), on = l.filter((t) => t.n).sort((a, b) => b.n - a.n), out = on.length ? [{ sec: 'Written on' }, ...on] : []; let g = ''; l.filter((t) => !t.n).forEach((t) => { if (t.group !== g) out.push({ sec: g = t.group }); out.push(t); }); return out; },
     topic: (id) => ({ ...Q.topic(id), g: GR[id] && GR[id].g, n: byTopic(id).length, cards: onTopic(id) }),
     set: (id) => (sets.has(id) ? { ...sets.get(id), pages: inSet(id).map((p) => ({ ...p, topic: tname(p), name: first(p).slice(0, 60) })) } : null), cards: (l, short) => cards(l, short),
@@ -327,7 +353,7 @@
   /* ---------- while writing: the other pages on this topic ---------- */
   const hubPop = () => {
     const p = ink.page, t = Q.topic(p.tid); if (!t) { topicPop(); return; } const ps = byTopic(t.id);
-    showPop(`<div class="top"><h2>${esc(t.name)}</h2><button class="ghost" id="other">Change topic</button></div><div id="mine">${ps.map((x) => leaf(x, true, x.id === p.id)).join('') || '<p class="none">This is your first page on it.</p>'}</div><div class="acts"><button class="go" id="more">New page</button><button class="ghost" id="its">See them in the book</button></div>`, $('#topic'), 'left'); pop.classList.add('hub');
+    showPop(`<div class="top"><h2>${esc(t.name)}</h2><button class="ghost" id="other">Change topic</button></div><div id="mine">${[...docs(ps).map((d) => (docOf(d.last) === docOf(p) && !p.set ? leaf(p, true, true) : leaf(d.last, true))), ...ps.filter((x) => x.set).map((x) => leaf(x, true, x === p))].join('') || '<p class="none">This is your first page on it.</p>'}</div><div class="acts"><button class="go" id="more">Start something new</button><button class="ghost" id="its">See them in the book</button></div>`, $('#topic'), 'left'); pop.classList.add('hub');
     develop(pop); $('#other').onclick = topicPop; $('#its').onclick = () => goSky(t.id); $('#more').onclick = () => { open(add({ sid: t.sid, tid: t.id })); };
     $('#mine').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b && b.dataset.id !== p.id) open(pages.get(b.dataset.id), true); else if (b) closePop(); };
   };
@@ -383,12 +409,14 @@
   });
 
   /* ---------- start ---------- */
+  // on the evening of 25 Dec 2026 pages already ran on in one scroll, by topic, but were kept as separate things. Those become one thing. Older pages stay apart
+  const gather = () => { const by = new Map(); pages.forEach((p) => { if (p.doc || p.set || !real(p) || p.made < Date.UTC(2026, 11, 25, 18, 49) || !/^p[a-z0-9]{9,}$/.test(p.id)) return; const k = p.sid + '|' + (p.tid || ''); by.set(k, [...(by.get(k) || []), p]); }); by.forEach((l) => { if (l.length > 1) l.sort(order).forEach((p) => { p.doc = l[0].id; dirty.add(p.id); }); }); };
   (async () => {
     db = await openDb(); let had = [];
     if (db) had = await new Promise((ok) => { const r = db.transaction('pages').objectStore('pages').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => ok([]); });
     had.forEach((p) => (p.kind ? sets : pages).set(p.id, p));
     if (!pref.get('sorted')) { sets.forEach((z) => { if (z.sig) sent[z.id] = z.sig; }); pages.forEach((p) => { if (p.key && !p.own && p.s.length) { p.s.forEach((k) => { k.dv = k.dv || me; }); dirty.add(p.id); } }); pref.set('sent', sent); pref.set('sorted', true); } // lessons copied here before Space synced: this device's
-    await Promise.race([Promise.all(['20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px "DM Sans"', '20px Bricolage', '20px Plex', 'italic 20px Instrument'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+    gather(); await Promise.race([Promise.all(['20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px "DM Sans"', '20px Bricolage', '20px Plex', 'italic 20px Instrument'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
     if (!db) unsaved(); open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
     if (inside) { body.classList.add('inside'); goSky(); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(); cloud.begin();
   })();

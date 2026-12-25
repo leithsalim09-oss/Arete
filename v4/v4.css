@@ -843,6 +843,9 @@ body:not([data-v=home]):not([data-v=quali]):not(.busy) .back { display:flex }
 .turn { position:absolute;bottom:.6%;height:44px;font:italic 20px Instrument,serif;color:#7a3a20;text-decoration:underline;text-underline-offset:4px }
 .turn.r { right:0 }
 .turn.l { left:0 }
+.turn svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round }
+.turn { width:44px;display:grid;place-items:center;opacity:.5 } .turn:hover, .turn:focus-visible { opacity:1 }
+.tome, .tome * { touch-action:pan-y } .tome { -webkit-user-select:none;user-select:none }
 .lf { position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:4 }
 .lf.fwd { left:50%;transform-origin:0 50% }
 .lf.rev { left:0;transform-origin:100% 50% }

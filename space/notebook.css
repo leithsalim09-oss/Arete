@@ -108,7 +108,7 @@ body[data-at=write] #sky, body[data-at=sky] #write { visibility:hidden;pointer-e
 .pill { position:absolute;top:12px;min-height:44px;padding:0 17px;border-radius:40px;background:#17181bf0;color:#fff;font-size:15px;font-weight:560;box-shadow:0 4px 18px #0006 }
 #peek { left:50%;translate:-50% 0 }
 #zoom { right:14px;font:15px var(--mono) }
-#pop { position:fixed;z-index:20;width:320px;max-width:calc(100vw - 20px);max-height:min(560px,calc(100vh - 100px));overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:17px;padding:16px;box-shadow:0 18px 60px #000c }
+#pop { position:fixed;z-index:20;width:320px;max-width:calc(100vw - 20px);max-height:min(720px,calc(100vh - 100px));overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:17px;padding:16px;box-shadow:0 18px 60px #000c }
 #pop.bubble { width:auto;padding:5px;display:flex;border-radius:14px;gap:2px;align-items:center }
 #pop.bubble button { min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;white-space:nowrap }
 #pop.bubble button:hover { background:#ffffff12 }
