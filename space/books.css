@@ -168,6 +168,6 @@ body:has(#steps:not([hidden]))[data-at=write] #toast { bottom:88px }
 .qq a, .reply a { text-decoration:underline }
 .reply :is(ol,.pt) { margin-bottom:9px } .reply li { margin-bottom:8px;overflow-x:auto } .reply .pt { display:flex;gap:9px } .reply .pt ol { flex:1;min-width:0;margin:0 }
 .reply .flag { margin-top:12px;padding:12px 14px;border-radius:10px;background:#ffffff12 } .reply .flag b { display:block }
-#score.say { font-size:29px }
+#stack .score.say { font-size:29px }
 .tot4+.hrow { margin-top:12px }
 @media(max-width:560px) { #steps [data-lesson] span { display:none } .ct:has(.num) { height:auto;min-height:46px;padding:5px 0 } .ct .num~span { white-space:normal } }

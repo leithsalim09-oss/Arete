@@ -1,7 +1,8 @@
-/* The pen. Strokes are points on a sheet 720 units wide, so they fit any screen. Finished ink sits on tiles that scroll with the
+/* The pen. The pages of one topic, or of one paper, lie one under another in a single scroll, each on its own leaf. The one you are on
+   (cur) takes the writing; the rest are drawn as they come near. Strokes are points on a sheet 720 units wide, so they fit any screen. Finished ink sits on tiles that scroll with the
    paper; the stroke being written is drawn on its own layer the moment each point arrives, which is what keeps it from lagging. */
 (function () {
-  const W = 720, TILE = 360, SHARP = 6; // SHARP: the most pixels a unit of paper gets, so a big zoom can't run an iPad out of memory
+  const W = 720, TILE = 360, PAGE = 1008, GAP = 14, SHARP = 6; // SHARP: the most pixels a unit of paper gets, so a big zoom can't run an iPad out of memory
   const INKS = { ink: ['#14307c', '#f2efe8'], black: ['#17181b', '#a9b8d8'], red: ['#c4262e', '#ff8a85'], green: ['#12734a', '#7fd4a8'], sun: ['#ffd84a', '#c9a21c'], rose: ['#ff9db0', '#b04a62'], sky: ['#8fd0ff', '#2f7fb8'] };
   const HL = 0.42; // how strong the highlighter is
   const now = () => performance.now(), r2 = (n) => Math.round(n * 100) / 100; // coarser than this and a slow line comes out lumpy
@@ -69,11 +70,12 @@
   }
 
   /* ---------- the sheet ---------- */
-  // on: { change, select, height, zoom, finger, tool, tap2, tap3 }
+  // on: { change, select, dress, turn, scroll, zoom, finger, tap2, tap3 }. dress(leaf) puts a page's question on its leaf; turn() says you have moved on to another page
+  const LEAF = '<article class="sheet"><div class="rule"></div><div class="q"></div><button class="gpt" data-free aria-label="Paste from ChatGPT" title="Paste from ChatGPT"><svg><use href="#i-gpt"/></svg></button><button class="score" data-free hidden></button></article><div class="tiles"></div>';
   window.Ink = function (el, on) {
-    const { view, spacer, sheet, tiles, live } = el, lx = live.getContext('2d');
+    const { view, stack, live } = el, lx = live.getContext('2d');
     const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, finger: false };
-    let page = null, z = 1, fit = 1, H = 1200, dpr = 1, ld = 1, tileMap = new Map(), hide = null, limit = Infinity;
+    let page = null, leaves = [], cur = null, z = 1, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
     let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
     const hist = () => { let h = past.get(page); if (!h) past.set(page, h = { undo: [], redo: [] }); return h; };
@@ -84,32 +86,37 @@
     const layer = (t, k) => {
       if (t[k]) return t[k];
       const c = document.createElement('canvas'), b = back(); c.className = k; c.width = Math.round(W * b); c.height = Math.round(TILE * b); c.style.cssText = `top:${t.i * TILE * z}px;width:${W * z}px;height:${TILE * z}px`;
-      if (k === 'hl') tiles.prepend(c); else tiles.append(c);
+      if (k === 'hl') t.l.tiles.prepend(c); else t.l.tiles.append(c);
       t[k] = c.getContext('2d'); return t[k];
     };
     const aim = (x, t) => { const b = back(); x.setTransform(b, 0, 0, b, 0, -t.i * TILE * b); };
-    const shown = () => (limit === Infinity ? page.s : page.s.slice(0, limit));
+    const shown = (l) => (l !== cur || limit === Infinity ? l.page.s : l.page.s.slice(0, limit));
     const redraw = (t, area) => {
       const r = area || [0, t.i * TILE, W, (t.i + 1) * TILE];
       ['hl', 'ink'].forEach((k) => {
-        const mine = shown().filter((s) => (s.k === 'h') === (k === 'hl') && !(hide && hide.has(s)) && hits(s.b, [r[0], Math.max(r[1], t.i * TILE), r[2], Math.min(r[3], (t.i + 1) * TILE)]));
+        const mine = shown(t.l).filter((s) => (s.k === 'h') === (k === 'hl') && !(hide && hide.has(s)) && hits(s.b, [r[0], Math.max(r[1], t.i * TILE), r[2], Math.min(r[3], (t.i + 1) * TILE)]));
         if (!mine.length && !t[k]) return;
         const x = layer(t, k); x.save(); aim(x, t);
         x.beginPath(); x.rect(r[0], r[1], r[2] - r[0], r[3] - r[1]); x.clip(); x.clearRect(r[0], r[1], r[2] - r[0], r[3] - r[1]);
-        mine.forEach((s) => paint(x, s, page.night)); x.restore();
+        mine.forEach((s) => paint(x, s, t.l.page.night)); x.restore();
       });
     };
     const drop = (t) => { ['ink', 'hl'].forEach((k) => { if (t[k]) { t[k].canvas.width = 0; t[k].canvas.remove(); } }); };
     const near = () => (back() > 3.5 ? 60 : 200); // zoomed right in, each tile is big (up to 37 MB), so only the ones in sight are kept
-    const span = () => { const a = view.scrollTop / z, b = a + view.clientHeight / z; return [Math.max(0, Math.floor((a - near()) / TILE)), Math.min(Math.ceil(H / TILE) - 1, Math.floor((b + near()) / TILE))]; };
-    const place = () => { if (!page) return; const [a, b] = span(); tileMap.forEach((t, i) => { const more = back() > 3.5 ? 0 : 1; if (i < a - more || i > b + more) { drop(t); tileMap.delete(i); } }); for (let i = a; i <= b; i++) if (!tileMap.has(i)) { const t = { i }; tileMap.set(i, t); redraw(t); } };
-    const fresh = () => { tileMap.forEach(drop); tileMap.clear(); place(); };
-    const patch = (area) => tileMap.forEach((t) => { if (area[3] > t.i * TILE && area[1] < (t.i + 1) * TILE) redraw(t, [area[0] - 2, area[1] - 2, area[2] + 2, area[3] + 2]); });
-    const stamp = (s) => tileMap.forEach((t) => { if (s.b[3] > t.i * TILE && s.b[1] < (t.i + 1) * TILE) { const x = layer(t, s.k === 'h' ? 'hl' : 'ink'); aim(x, t); paint(x, s, page.night); } });
+    const bare = (l) => { l.map.forEach(drop); l.map.clear(); };
+    const span = (l) => { const a = (view.scrollTop - l.top) / z, b = a + view.clientHeight / z; return [Math.max(0, Math.floor((a - near()) / TILE)), Math.min(Math.ceil(l.H / TILE) - 1, Math.floor((b + near()) / TILE))]; };
+    const place = () => {
+      if (!page || !view.clientWidth) return; const h = view.clientHeight, close = (l) => l.top < view.scrollTop + h * 1.8 && l.top + l.H * z > view.scrollTop - h * 0.8;
+      for (let n = 0; n < 4; n++) { const l = leaves.filter((x) => !x.on && close(x)); if (!l.length) break; steady(() => l.forEach((x) => { x.on = true; on.dress(x); x.H = tall(x); size(x); })); } // a page's height is only known once its question is on it
+      leaves.forEach((l) => { const [a, b] = span(l), more = back() > 3.5 ? 0 : 1; l.map.forEach((t, i) => { if (i < a - more || i > b + more) { drop(t); l.map.delete(i); } }); for (let i = a; i <= b; i++) if (!l.map.has(i)) { const t = { i, l }; l.map.set(i, t); redraw(t); } });
+    };
+    const fresh = () => { leaves.forEach(bare); place(); };
+    const patch = (area) => cur.map.forEach((t) => { if (area[3] > t.i * TILE && area[1] < (t.i + 1) * TILE) redraw(t, [area[0] - 2, area[1] - 2, area[2] + 2, area[3] + 2]); });
+    const stamp = (s) => cur.map.forEach((t) => { if (s.b[3] > t.i * TILE && s.b[1] < (t.i + 1) * TILE) { const x = layer(t, s.k === 'h' ? 'hl' : 'ink'); aim(x, t); paint(x, s, page.night); } });
 
     /* ---- the live layer sits over the window, not the sheet ---- */
     let ox = 0, oy = 0;
-    const where = () => { const a = spacer.getBoundingClientRect(), b = view.getBoundingClientRect(); ox = a.left - b.left; oy = a.top - b.top; return [a.left, a.top]; };
+    const where = () => { const a = cur.root.getBoundingClientRect(), b = view.getBoundingClientRect(); ox = a.left - b.left; oy = a.top - b.top; return [a.left, a.top]; };
     const wipe = () => { if (!dirty) return; lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(...dirty); dirty = null; };
     const begin = (b, pad = 0) => { // b: the part of the sheet about to be drawn
       wipe(); const d = ld, k = d * z, x = Math.floor((b[0] - pad) * k + ox * d) - 3, y = Math.floor((b[1] - pad) * k + oy * d) - 3;
@@ -138,26 +145,31 @@
     const selBox = () => { const b = sel.b, f = (x, y) => [sel.o[0] + (x - sel.o[0]) * sel.m + sel.dx, sel.o[1] + (y - sel.o[1]) * sel.m + sel.dy], p = f(b[0], b[1]), q = f(b[2], b[3]); return [p[0] - 8, p[1] - 8, q[0] + 8, q[1] + 8]; };
 
     /* ---- size ---- */
-    const lowest = () => page.s.reduce((m, s) => Math.max(m, s.b[3]), page.qh || 0);
+    const tall = (l) => { const p = l.page, low = p.s.reduce((m, s) => Math.max(m, s.b[3]), 0) + (p.shift ? 300 : 0); return Math.ceil(Math.max(PAGE, (p.qh || 0) + 360, low + 240, l.H) / 36) * 36; }; // a page is A4, and gets longer as you near the bottom of it
     const whole = (v) => Math.floor(v * dpr * TILE + 0.001) / dpr / TILE; // the nearest zoom at which the paper and each tile are a whole number of screen pixels
-    const size = () => { spacer.style.marginLeft = Math.max(0, Math.round((view.clientWidth - W * z) / 2 * dpr) / dpr) + 'px'; spacer.style.width = W * z + 'px'; spacer.style.height = H * z + 'px'; sheet.style.height = H + 'px'; sheet.style.transform = `scale(${z})`; tiles.style.transform = ''; };
-    const grow = () => { const h = Math.ceil(Math.max(lowest() + 620, (view.clientHeight + 40) / z, H) / 36) * 36; if (h !== H) { H = h; size(); place(); on.height && on.height(H); } }; // the paper never runs out
+    const tops = () => { let t = 0; leaves.forEach((l) => { l.top = t; t += l.h + GAP; }); };
+    const size = (l) => { l.h = Math.round(l.H * z * dpr) / dpr; l.root.style.cssText = `width:${W * z}px;height:${l.h}px;margin-left:${Math.max(0, Math.round((view.clientWidth - W * z) / 2 * dpr) / dpr)}px`; l.sheet.style.height = l.H + 'px'; l.sheet.style.transform = `scale(${z})`; };
+    const sizes = () => { stack.style.transform = ''; leaves.forEach(size); tops(); };
+    const steady = (f) => { const y = cur ? view.scrollTop - cur.top : 0; f(); tops(); if (!cur) return; const d = y + cur.top - view.scrollTop; if (Math.abs(d) > 0.5) { view.scrollTop += d; if (pan && !pan.pinch) pan.top += d; } }; // whatever changes above it, the page you are on stays where it is
+    const grow = () => { if (!cur || !view.clientWidth) return; const h = tall(cur); if (h !== cur.H) { cur.H = h; steady(() => size(cur)); place(); } };
     const measure = () => {
       dpr = devicePixelRatio || 1;
       const w = view.clientWidth, h = view.clientHeight; if (!w) return;
       const d = ld = Math.min(3, dpr); live.width = Math.round(w * d); live.height = Math.round(h * d); live.style.width = live.width / d + 'px'; live.style.height = live.height / d + 'px'; dirty = null;
-      const was = fit; fit = whole(Math.min(1.24, (w - (w > 760 ? 48 : 0)) / W)); z = whole(Math.max(fit * 0.6, Math.min(4, z * (fit / was))));
+      const was = fit; fit = whole(Math.min(1.55, (w - (w > 760 ? 20 : 0)) / W)); z = whole(Math.max(fit * 0.6, Math.min(4, z * (fit / was))));
     };
-    const layout = () => { const y = view.scrollTop / z; measure(); size(); if (page) { grow(); view.scrollTop = y * z; fresh(); drawLive(); } on.zoom && on.zoom(z / fit); };
+    const layout = () => { const y = cur ? (view.scrollTop - cur.top) / z : 0; measure(); sizes(); if (cur) { view.scrollTop = cur.top + y * z; fresh(); grow(); drawLive(); } on.zoom && on.zoom(z / fit); };
+    const leafAt = (cy) => { const y = cy - view.getBoundingClientRect().top + view.scrollTop + GAP / 2; let at = leaves[0]; leaves.forEach((l) => { if (l.top <= y) at = l; }); return at; };
+    const turn = (l) => { if (cur) cur.root.classList.remove('now'); cur = l; page = l.page; hover = null; l.root.classList.add('now'); };
     const zoomTo = (nz, cx, cy) => { // keep the point under (cx, cy) where it is
       nz = Math.max(fit * 0.6, Math.min(fit * 4, nz)); nz = Math.abs(nz / fit - 1) < 0.05 ? fit : whole(nz);
-      const [l, t] = where(), x = (cx - l) / z, y = (cy - t) / z; z = nz; size(); grow();
-      const [l2, t2] = where(); view.scrollLeft += l2 + x * z - cx; view.scrollTop += t2 + y * z - cy; fresh(); drawLive(); on.zoom && on.zoom(z / fit);
+      const a = leafAt(cy), r = a.root.getBoundingClientRect(), x = (cx - r.left) / z, y = (cy - r.top) / z; z = nz; sizes();
+      const q = a.root.getBoundingClientRect(); view.scrollLeft += q.left + x * z - cx; view.scrollTop += q.top + y * z - cy; fresh(); drawLive(); on.zoom && on.zoom(z / fit);
     };
 
     /* ---- changing the page ---- */
     const commit = (change, keep) => { const h = hist(); h.undo.push(snap()); if (h.undo.length > 300) h.undo.shift(); h.redo = []; Object.assign(page, change); page.at = Date.now(); if (!keep) grow(); on.change && on.change(page, change); };
-    const jump = (from, to) => { const h = hist(); if (!h[from].length) return false; h[to].push(snap()); const s = h[from].pop(), q = page.q !== s.q || page.mark !== s.mark; Object.assign(page, s); page.at = Date.now(); clear(); fresh(); on.change && on.change(page, s, q); return true; };
+    const jump = (from, to) => { const h = hist(); if (!h[from].length) return false; h[to].push(snap()); const s = h[from].pop(), q = page.q !== s.q || page.mark !== s.mark; Object.assign(page, s); page.at = Date.now(); clear(); bare(cur); grow(); place(); on.change && on.change(page, s, q); return true; };
     const clear = () => { if (hide) { const b = sel ? sel.b : null; hide = null; if (b) patch(b); } sel = null; wipe(); on.select && on.select(null); };
 
     /* ---- writing ---- */
@@ -201,7 +213,9 @@
     const choose = (list) => { sel = { list, b: all(list), dx: 0, dy: 0, m: 1 }; sel.o = [sel.b[0], sel.b[1]]; drawLive(); on.select && on.select(client()); };
     const client = () => { const b = selBox(), [l, t] = where(); return { left: l + b[0] * z, top: t + b[1] * z, right: l + b[2] * z, bottom: t + b[3] * z }; };
 
+    const inSel = (e) => { const b = client(); return e.clientX > b.left - 14 && e.clientX < b.right + 14 && e.clientY > b.top - 14 && e.clientY < b.bottom + 14; };
     const start = (e) => {
+      const into = leafAt(e.clientY); if (into !== cur && !(sel && tool.name === 'lasso' && inSel(e))) { if (sel) { settle(); clear(); } turn(into); on.turn(); } // you write on the page the pen is on
       const o = where(), [x, y] = [(e.clientX - o[0]) / z, (e.clientY - o[1]) / z]; let name = tool.name;
       if (e.buttons & 32 || (e.pointerType === 'mouse' && e.button === 2)) name = 'rub'; // the pen's own eraser, or the right mouse button
       act = { id: e.pointerId, o, type: e.pointerType, t: Date.now(), lx: x, ly: y, lastT: e.timeStamp };
@@ -260,7 +274,7 @@
     const touchMove = (e) => {
       const f = fingers.get(e.pointerId); if (!f) return; if (taps && Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 10) taps.ok = false;
       f.x = e.clientX; f.y = e.clientY; if (!pan) return;
-      if (pan.pinch) { const m = mid(); if (!m) return; const k = m.d / pan.pinch.d; pan.m = m; pan.k = Math.abs(k - 1) < 0.04 && pan.k === 1 ? 1 : k; const r = spacer.getBoundingClientRect(); if (!pan.r) pan.r = [r.left, r.top]; const px = (pan.pinch.x - pan.r[0]) / pan.z, py = (pan.pinch.y - pan.r[1]) / pan.z, kz = pan.z * pan.k; const to = `translate(${m.x - pan.r[0] - px * kz}px,${m.y - pan.r[1] - py * kz}px)`; sheet.style.transform = `${to} scale(${kz})`; tiles.style.transform = `${to} scale(${pan.k})`; wipe(); return; }
+      if (pan.pinch) { const m = mid(); if (!m) return; const k = m.d / pan.pinch.d; pan.m = m; pan.k = Math.abs(k - 1) < 0.04 && pan.k === 1 ? 1 : k; if (!pan.r) { const r = stack.getBoundingClientRect(); pan.r = [r.left, r.top]; } stack.style.transform = `translate(${m.x - pan.r[0] - (pan.pinch.x - pan.r[0]) * pan.k}px,${m.y - pan.r[1] - (pan.pinch.y - pan.r[1]) * pan.k}px) scale(${pan.k})`; wipe(); return; }
       if (act) return;
       const dy = e.clientY - pan.y, dx = e.clientX - pan.x; if (!pan.on && Math.hypot(dx, dy) < 8) return;
       if (!pan.on) { pan.on = true; pan.y = e.clientY; pan.x = e.clientX; pan.ly = e.clientY; pan.lt = e.timeStamp; return; }
@@ -269,7 +283,7 @@
     };
     const touchUp = (e) => {
       if (!fingers.has(e.pointerId)) return; fingers.delete(e.pointerId);
-      if (pan && pan.pinch) { const p = pan; pan = null; size(); if (p.m && taps && !taps.ok) { view.scrollTop += p.pinch.y - p.m.y; view.scrollLeft += p.pinch.x - p.m.x; if (p.k !== 1) zoomTo(p.z * p.k, p.m.x, p.m.y); } }
+      if (pan && pan.pinch) { const p = pan; pan = null; sizes(); if (p.m && taps && !taps.ok) { view.scrollTop += p.pinch.y - p.m.y; view.scrollLeft += p.pinch.x - p.m.x; if (p.k !== 1) zoomTo(p.z * p.k, p.m.x, p.m.y); } }
       else if (pan && pan.on) { let v = e.timeStamp - pan.lt < 70 ? pan.vy * 16 : 0; pan = null; if (Math.abs(v) > 1) { const go = () => { view.scrollTop -= v; v *= 0.955; if (Math.abs(v) > 0.4) glide = requestAnimationFrame(go); }; go(); } }
       if (!fingers.size && taps) { const t = taps; taps = null; if (t.ok && now() - t.t < 320) { if (t.n === 2) on.tap2 && on.tap2(); else if (t.n === 3) on.tap3 && on.tap3(); else if (t.n === 1 && !tool.finger) on.finger && on.finger(penSeen); } }
     };
@@ -283,7 +297,7 @@
       else {
         penAt = now(); penSeen = true;
         if (pan && !pan.pinch && now() - pan.t < 450) view.scrollTop = pan.top; // the hand landed first: put the page back
-        if (pan && pan.pinch) size(); stopPan(); fingers.clear(); taps = null;
+        if (pan && pan.pinch) sizes(); stopPan(); fingers.clear(); taps = null;
       }
       if (act) { if (act.type === 'touch') { clearTimeout(act.wait); act = null; wipe(); } else return; }
       start(e);
@@ -302,25 +316,38 @@
     ['touchstart', 'touchmove'].forEach((n) => view.addEventListener(n, (e) => { if (!free(e) && e.cancelable) e.preventDefault(); }, { passive: false }));
     ['gesturestart', 'gesturechange'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
     view.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomTo(z * Math.exp(-e.deltaY * 0.004), e.clientX, e.clientY); } }, { passive: false });
-    let raf = 0; view.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; place(); if (sel || hover) { drawLive(); if (sel && !act) on.select && on.select(client()); } on.scroll && on.scroll(view.scrollTop / z); }); });
+    let raf = 0; view.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; place(); if (cur && !act && !sel && limit === Infinity && !(pan && pan.pinch)) { const l = leafAt(view.getBoundingClientRect().top + view.clientHeight * 0.4); if (l !== cur) { turn(l); on.turn(); } } if (sel || hover) { drawLive(); if (sel && !act) on.select && on.select(client()); } on.scroll && cur && on.scroll((view.scrollTop - cur.top) / z); }); });
     new ResizeObserver(() => { if (view.clientWidth) layout(); }).observe(view);
 
     return {
       tool, INKS, W,
-      open(p) { if (sel) settle(); clear(); act = null; limit = Infinity; page = p; H = 0; z = fit; if (!view.clientWidth) return; measure(); z = fit; H = 720; size(); grow(); view.scrollTop = 0; fresh(); on.zoom && on.zoom(1); },
+      // the pages in this scroll, in order. Leaves that are already there are kept as they are
+      run(list) {
+        if (leaves.length === list.length && list.every((p, i) => leaves[i].page === p)) return; const had = new Map(leaves.map((l) => [l.page, l]));
+        if (cur && !list.includes(cur.page)) { if (sel) { sel = null; hide = null; wipe(); } cur = null; }
+        steady(() => {
+          leaves = list.map((p) => { const l = had.get(p); if (l) { had.delete(p); return l; } const root = document.createElement('section'); root.className = 'sheaf'; root.innerHTML = LEAF; const n = { page: p, root, map: new Map(), H: 0, on: false }; ['sheet', 'rule', 'q', 'score', 'tiles', 'gpt'].forEach((k) => { n[k] = root.querySelector('.' + k); }); n.H = tall(n); return n; });
+          had.forEach((l) => { bare(l); l.root.remove(); }); leaves.forEach((l, i) => { if (stack.children[i] !== l.root) stack.insertBefore(l.root, stack.children[i] || null); if (!l.h) size(l); });
+        }); if (cur) place();
+      },
+      open(p) { if (sel) settle(); if (cur) clear(); act = null; limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; z = fit; measure(); z = fit; sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(1); },
+      stale(ids) { leaves.forEach((l) => { if (ids.includes(l.page.id) && l !== cur) { l.on = false; bare(l); } }); place(); }, // changed somewhere else, so drawn again
+      get leaf() { return cur; }, get leaves() { return leaves; }, get y() { return (view.scrollTop - cur.top) / z; },
       get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; },
       get busy() { return !!(act || sel); }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo
-      commit, refresh() { grow(); fresh(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
+      commit, refresh() { bare(cur); grow(); place(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
       can: () => { const h = page && hist(); return [!!h && h.undo.length > 0, !!h && h.redo.length > 0]; },
       deselect() { if (sel) { settle(); clear(); } }, setTool(n) { if (sel) { settle(); clear(); } tool.name = n; hover = null; wipe(); },
       remove() { const gone = new Set(sel.list), b = sel.b; clear(); commit({ s: page.s.filter((s) => !gone.has(s)) }); patch(b); },
       copy() { const list = sel.list.map((s) => make({ ...s, t: Date.now(), p: s.p.map((v, i) => (i % 3 === 2 ? v : v + 26)) })); clear(); commit({ s: page.s.concat(list) }); list.forEach(stamp); choose(list); },
       recolor(c) { swapSel((s) => ({ ...s, c })); },
-      shift(from, by) { return page.s.map((s) => (s.b[1] >= from - 6 ? make({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + by : v)) }) : s)); },
+      shift: (from, by) => shift(page, from, by),
+      go(node) { const l = leaves.find((x) => x.root.contains(node)); if (l && l !== cur) { if (sel) settle(); clear(); turn(l); on.turn(); } }, // on to the page this is on
       resetZoom() { const r = view.getBoundingClientRect(); zoomTo(fit, r.left + r.width / 2, r.top + 80); },
       // replay: show the first n strokes, with the next one part written
-      replay(n, part) { const was = limit; limit = n === null ? Infinity : n; if (n === null || n < was || was === Infinity) fresh(); else for (let i = was; i < n; i++) if (page.s[i]) stamp(page.s[i]); wipe(); const s = part && page.s[n]; if (s) { where(); const v = { ...s, p: s.p.slice(0, Math.max(3, Math.round(s.p.length / 3 * part) * 3)) }; begin(s.b); lx.globalAlpha = s.k === 'h' ? HL : 1; paint(lx, v, page.night, true); lx.globalAlpha = 1; } }
+      replay(n, part) { const was = limit; limit = n === null ? Infinity : n; if (n === null || n < was || was === Infinity) { bare(cur); place(); } else for (let i = was; i < n; i++) if (page.s[i]) stamp(page.s[i]); wipe(); const s = part && page.s[n]; if (s) { where(); const v = { ...s, p: s.p.slice(0, Math.max(3, Math.round(s.p.length / 3 * part) * 3)) }; begin(s.b); lx.globalAlpha = s.k === 'h' ? HL : 1; paint(lx, v, page.night, true); lx.globalAlpha = 1; } }
     };
   };
-  Object.assign(window.Ink, { paint, make, all, W, HL, INKS });
+  const shift = (page, from, by) => page.s.map((s) => (s.b[1] >= from - 6 ? make({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + by : v)) }) : s)); // the writing below a point, moved down
+  Object.assign(window.Ink, { shift, paint, make, all, W, HL, INKS });
 })();
