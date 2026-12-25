@@ -30,12 +30,15 @@
     S.s.session = { access: b.access_token, refresh: b.refresh_token, exp: Date.now() + (b.expires_in || 3600) * 1000, uid: b.user.id, email: email || (b.user && b.user.email) || '' };
     persist();
   }
-  async function token() {
+  let fresh = null; // one new sign-in token at a time, as Space asks for one too (space/cloud.js)
+  const token = () => fresh || (fresh = newToken().finally(() => { fresh = null; }));
+  async function newToken() {
     const se = S.s.session;
     if (!se) throw new Error('Not signed in');
     if (Date.now() < se.exp - 60000) return se.access;
     const r = await fetch(C.url + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: C.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: se.refresh }) });
     let b = {}; try { b = await r.json(); } catch (e) { /* ignore */ }
+    if (r.status >= 500 || r.status === 429) throw new Error('Could not reach Supabase. Trying again soon.'); // its fault, so you stay signed in
     if (!r.ok) { S.s.session = null; persist(); setStatus('off'); throw new Error('Signed out. Please sign in again.'); }
     setSession(b, se.email);
     return S.s.session.access;

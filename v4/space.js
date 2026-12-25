@@ -1,6 +1,6 @@
 /* Space: the notebook and its star map. It is a page of its own (space/index.html) kept alive under this one, so your place is still there
    when you come back. The two talk by message: grades, finished papers and lessons go in, page counts come out. Its pages are kept on
-   this device (IndexedDB, 'arete-notebook'). */
+   this device (IndexedDB, 'arete-notebook') and sync by themselves (space/cloud.js). */
 (function () {
   const A = window.A, V = A.v4, L = A.TOPIC_LADDER, HOME = location.origin;
   let frame = null, ready = false, want = {}, post = [];

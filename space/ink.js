@@ -307,6 +307,7 @@
       tool, INKS, W,
       open(p) { if (sel) settle(); clear(); act = null; limit = Infinity; page = p; H = 0; z = fit; if (!view.clientWidth) return; measure(); z = fit; H = 720; size(); grow(); view.scrollTop = 0; fresh(); on.zoom && on.zoom(1); },
       get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; },
+      get busy() { return !!(act || sel); }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo
       commit, refresh() { grow(); fresh(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
       can: () => { const h = page && hist(); return [!!h && h.undo.length > 0, !!h && h.redo.length > 0]; },
       deselect() { if (sel) { settle(); clear(); } }, setTool(n) { if (sel) { settle(); clear(); } tool.name = n; hover = null; wipe(); },

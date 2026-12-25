@@ -4,13 +4,14 @@
   const icon = (n) => `<svg aria-hidden="true"><use href="#${n}"/></svg>`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const pref = { get(k, d) { try { const v = localStorage.getItem('arete-nb-' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem('arete-nb-' + k, JSON.stringify(v)); } catch (_) { /* storage off */ } } };
 
-  /* ---------- pages, kept on this device ---------- */
-  const pages = new Map(), sets = new Map(); let db = null, dirty = new Set(), wait = 0, since = 0, saveOk = true;
+  /* ---------- pages, kept on this device, and on your others (cloud.js) ---------- */
+  const pages = new Map(), sets = new Map(); let db = null, dirty = new Set(), wait = 0, since = 0, saveOk = true, cloud = null;
   const openDb = () => new Promise((ok) => { try { const r = indexedDB.open('arete-notebook', 1); r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); setTimeout(() => ok(null), 2500); } catch (_) { ok(null); } });
-  const flush = () => new Promise((ok) => { clearTimeout(wait); since = 0; if (!db) { ok(false); return; } if (!dirty.size) { ok(true); return; } try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); dirty.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); dirty.clear(); t.oncomplete = () => ok(true); t.onabort = t.onerror = () => { unsaved(); ok(false); }; } catch (_) { unsaved(); ok(false); } }); // true once it is really on the device
+  const flush = () => new Promise((ok) => { clearTimeout(wait); since = 0; if (cloud && dirty.size) cloud.changed([...dirty]); if (!db) { ok(false); return; } if (!dirty.size) { ok(true); return; } try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); dirty.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); dirty.clear(); t.oncomplete = () => ok(true); t.onabort = t.onerror = () => { unsaved(); ok(false); }; } catch (_) { unsaved(); ok(false); } }); // true once it is really on the device
   const unsaved = () => { if (saveOk) { saveOk = false; toast('This browser is not saving your pages. Copy anything you want to keep.'); } };
   const save = (p) => { dirty.add(p.id); clearTimeout(wait); since = since || Date.now(); wait = setTimeout(flush, Math.max(0, Math.min(180, since + 1500 - Date.now()))); }; // soon after each stroke, and at least every second and a half of steady writing
-  addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  const settle = () => { flush(); if (cloud) cloud.now(); };
+  addEventListener('pagehide', settle); document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); else if (cloud) cloud.now(true); });
   const text = (p) => (p.q || []).map((b) => (b.k === 't' ? b.v : b.k === 'h' ? b.t : '')).join('\n'), subj = (p) => SUBJECTS.find((s) => s.id === p.sid) || SUBJECTS[0], tname = (p) => { const t = Q.topic(p.tid); return t ? t.name : 'Not filed yet'; };
   const real = (p) => (p.q || p.s.length) && !p.quiet; // an untouched blank page isn't worth listing, nor is a page of a lesson you have not got to
   const newest = (list) => list.filter(real).sort((a, b) => b.at - a.at), byTopic = (id) => newest([...pages.values()].filter((p) => p.tid === id));
@@ -24,18 +25,22 @@
   };
 
   // a lesson is sent again whenever it changes in the app. A page you have written on here (own) keeps your writing
-  const free = (p) => { pages.delete(p.id); dirty.add(p.id); if (p.own) { const { set, key, n, lab, quiet, ...o } = p; o.id = 'p' + p.id + Date.now().toString(36); pages.set(o.id, o); dirty.add(o.id); } };
+  const free = (p) => { pages.delete(p.id); dirty.add(p.id); if (p.own) { const { set, key, n, lab, quiet, ...o } = p; o.id = `p${p.id}-kept`.slice(0, 80); if (pages.has(o.id)) o.id = `p${p.id}-${Date.now().toString(36)}`.slice(0, 80); pages.set(o.id, o); dirty.add(o.id); } };
+  // every device sends its own copy of a lesson. So each stroke carries the device it was written on (dv), and a device only replaces its
+  // own; and each device remembers for itself which lessons it has sent, and as they were (sent)
+  const me = pref.get('dev') || Math.random().toString(36).slice(2, 10), sent = pref.get('sent', {}); pref.set('dev', me);
+  const others = (p) => (p ? p.s.filter((k) => k.dv && k.dv !== me).map((k) => (p.shift ? k : Ink.make({ ...k, p: k.p.map((v, i) => (i % 3 === 1 ? v - p.qh : v)) }))) : []);
   const addLesson = (z) => {
-    const { pages: list, ...o } = z, had = new Map(inSet(o.id).map((p) => [p.key, p])); sets.set(o.id, { ...o, tids: [...new Set(list.map((p) => p.tid).filter(Boolean))] }); dirty.add(o.id);
+    const { pages: list, sig, ...o } = z, had = new Map(inSet(o.id).map((p) => [p.key, p])); sent[o.id] = sig; sets.set(o.id, { ...o, tids: [...new Set(list.map((p) => p.tid).filter(Boolean))] }); dirty.add(o.id);
     list.forEach((p, i) => {
       const id = `${o.id}-${p.key}`, was = had.get(p.key), n = i + 1; had.delete(p.key); dirty.add(id);
       if (was && was.own) { Object.assign(was, { n, lab: p.lab, quiet: false }); if (p.mark && !(was.mark && was.mark.t)) was.mark = p.mark; return; }
-      const at = was && was.at || o.at - i, page = { made: o.at, sid: o.sid, night: false, paper: 'lined', ...p, id, at, set: o.id, n, qh: 0, quiet: !p.s.length && !p.mark, shift: p.s.length > 0, s: p.s.map((k) => Ink.make({ ...k, t: o.at + k.t })) };
+      const at = was && was.at || o.at - i, s = [...others(was), ...p.s.map((k) => Ink.make({ ...k, t: o.at + k.t, dv: me }))], page = { made: o.at, sid: o.sid, night: false, paper: 'lined', ...p, id, at, set: o.id, n, qh: 0, quiet: !s.length && !p.mark, shift: s.length > 0, s };
       if (was) Object.assign(was, page); else pages.set(id, page); shots.delete(id); if (was === ink.page && body.dataset.at === 'write') open(was, true);
     });
     had.forEach(free);
   };
-  const lessons = ({ all, sets: list }) => { list.forEach(addLesson); [...sets.values()].filter((z) => z.kind === 'lesson' && !all.includes(z.id)).forEach((z) => { inSet(z.id).forEach(free); sets.delete(z.id); dirty.add(z.id); }); flush(); };
+  const lessons = ({ all, sets: list }) => { list.forEach(addLesson); [...sets.values()].filter((z) => z.kind === 'lesson' && sent[z.id] && !all.includes(z.id)).forEach((z) => { inSet(z.id).forEach(free); sets.delete(z.id); dirty.add(z.id); delete sent[z.id]; }); pref.set('sent', sent); flush(); }; // one that only another device has sent is left: this one hasn't heard of it yet
 
   /* ---------- the pen ---------- */
   const el = { view: $('#view'), spacer: $('#spacer'), sheet: $('#sheet'), tiles: $('#tiles'), live: $('#live') }, qEl = $('#q'), T = {};
@@ -224,16 +229,17 @@
   const develop = async (root) => { for (const b of $$('[data-id]', root).filter((x) => $('canvas', x)).slice(0, 30)) { const p = pages.get(b.dataset.id), c = $('canvas', b); if (!p || !c) continue; const im = await shot(p), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, im.height * c.width / im.width); } };
 
   /* ---------- inside Areté: grades come in, page counts go out, and the logo goes Home ---------- */
-  const inside = window.parent !== window; let GR = {}, started = null; const ready = new Promise((r) => { started = r; });
+  const inside = window.parent !== window; let GR = {}, started = null, visit = 0; const ready = new Promise((r) => { started = r; });
   const tell = (m) => { if (inside) parent.postMessage({ space: 1, ...m }, location.origin); };
-  const report = () => tell({ is: 'pages', sets: [...sets.keys()], lessons: Object.fromEntries([...sets.values()].filter((z) => z.sig).map((z) => [z.id, z.sig])), by: Object.fromEntries(Q.topics.map((t) => [t.id, byTopic(t.id).length]).filter((v) => v[1])) });
-  addEventListener('message', (e) => { const m = e.data; if (!inside || e.source !== parent || e.origin !== location.origin || !m || !m.arete) return; ready.then(() => {
+  const report = () => tell({ is: 'pages', sets: [...sets.keys()], lessons: Object.fromEntries(Object.entries(sent).filter(([id]) => sets.has(id))), by: Object.fromEntries(Q.topics.map((t) => [t.id, byTopic(t.id).length]).filter((v) => v[1])) });
+  addEventListener('message', (e) => { const m = e.data; if (!inside || e.source !== parent || e.origin !== location.origin || !m || !m.arete) return; ready.then(async () => {
     if (m.grades) { GR = m.grades; sky.refresh(); }
     if (m.is === 'paper' && m.set) { addSet(m.set); flush().then((ok) => { if (ok) tell({ is: 'kept', id: m.set.id }); }); report(); if (body.dataset.at === 'sky') { sky.refresh(); books.refresh(); } }
     if (m.is === 'lessons') { lessons(m); report(); if (body.dataset.at === 'sky' && m.sets.length) { sky.refresh(); if (sky.focus) enter(sky.focus); else side(); books.refresh(); } }
+    if (m.is === 'open') { const got = cloud.now(true), v = ++visit; if (m.paper && !sets.has(m.paper)) await Promise.race([got, new Promise((r) => setTimeout(r, 8000))]); if (v !== visit) return; } // it may be on its way from another device
     if (m.is === 'open' && m.paper && !sets.has(m.paper)) { goSky(null); toast(`That ${/^l/.test(m.paper) ? 'lesson' : 'paper'} is not in Space. It may have been deleted.`); }
     else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); if (sky.focus) leave(); if (mode === 'books') books.refresh(); } else goSky(null); }
-    if (m.is === 'away') { flush(); sky.run(false); }
+    if (m.is === 'away') { visit++; settle(); sky.run(false); }
   }); });
 
   /* ---------- the star map ---------- */
@@ -277,7 +283,7 @@
     sky.refresh(); sky.run(true); report();
     if (mode === 'books') { if (!books.open || typeof id === 'string') sid = null; sky.show(null, 0); side(); books.show(); if (typeof id === 'string') enter(id); return; }
     if (typeof id === 'string') { enter(id, 0); return; } if (id === null) { sid = null; body.classList.remove('in'); orbit.hidden = true; sky.show(null, 0); side(); return; }
-    if (p.tid) { sky.into(p.tid, 0); leave(1500); } else { sky.show(null, 0); leave(1500); }
+    if (Q.topic(p.tid)) { sky.into(p.tid, 0); leave(1500); } else { sky.show(null, 0); leave(1500); }
   };
 
   /* ---------- the same things as three books ---------- */
@@ -328,12 +334,31 @@
   addEventListener('message', (e) => { const f = $('#calc iframe'); if (f && e.source === f.contentWindow && e.origin === location.origin && e.data === 'arete:close-calculator') calc(false); });
 
   /* ---------- a copy of everything, saved as a file (copies.js) ---------- */
-  Copies({ $, icon, plural, pages, sets, pref, toast, showPop, closePop, pop, real, shut: (z) => z in KIND, text,
+  const copies = Copies({ cloud: () => cloud, $, icon, plural, pages, sets, pref, toast, showPop, closePop, pop, real, shut: (z) => z in KIND, text,
     async took(list) { // each thing in the file: put in if it isn't here, or if the one in the file is newer
       let n = 0; list.sets.forEach((z) => { if (!sets.has(z.id)) { sets.set(z.id, z); dirty.add(z.id); } });
       list.pages.forEach((p) => { const was = pages.get(p.id); if (was && was.at >= p.at) return; if (p.set && !sets.has(p.set)) { delete p.set; delete p.key; } pages.set(p.id, p); shots.delete(p.id); dirty.add(p.id); if (real(p)) n++; });
       const ok = await flush(); report(); sky.refresh(); side(); if (mode === 'books') books.refresh(); return ok ? n : -1;
     } });
+
+  /* ---------- the same on every device (cloud.js) ---------- */
+  const writing = () => body.dataset.at === 'write' && ink.page;
+  cloud = Cloud({
+    pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp),
+    touch: (ids) => ids.forEach((id) => { dirty.add(id); shots.delete(id); }),
+    show(ids, gone) { // these pages came in, and those were deleted on another device
+      report(); copies.nudge(); const p = ink.page;
+      if (writing()) {
+        const lost = gone.find((x) => x.id === p.id); if (ids.includes(p.id)) { ink.forget(); dress(); if (p.shift) { p.s = ink.shift(-1e9, p.qh); delete p.shift; } ink.refresh(); buttons(); } else if (!lost) label();
+        if (lost) { const next = newest([...pages.values()])[0]; if (next) open(next, true); else open(add({}), true); toast('That page was deleted on another device.', [['Keep it', () => { pages.set(p.id, p); open(p); }]], 12000); }
+        return;
+      }
+      sky.refresh(); if (mode === 'books') books.refresh(); else if (sky.focus) { sheets.innerHTML = cards(onTopic(sky.focus)) || sheets.innerHTML; develop(sheets); }
+      const y = list.scrollTop; side(); list.scrollTop = y;
+    }
+  });
+  let tried = 0; setInterval(() => { if (document.hidden || inside && !parent.document.querySelector('#space.on') || /^(setup|other)$/.test(cloud.state) && Date.now() - tried < 300000) return; tried = Date.now(); cloud.now(); }, 30000);
+  addEventListener('online', () => cloud.now(true));
 
   /* ---------- keys ---------- */
   document.addEventListener('keydown', (e) => {
@@ -354,9 +379,10 @@
     db = await openDb(); let had = [];
     if (db) had = await new Promise((ok) => { const r = db.transaction('pages').objectStore('pages').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => ok([]); });
     had.forEach((p) => (p.kind ? sets : pages).set(p.id, p));
+    if (!pref.get('sorted')) { sets.forEach((z) => { if (z.sig) sent[z.id] = z.sig; }); pages.forEach((p) => { if (p.key && !p.own && p.s.length) { p.s.forEach((k) => { k.dv = k.dv || me; }); dirty.add(p.id); } }); pref.set('sent', sent); pref.set('sorted', true); } // lessons copied here before Space synced: this device's
     setMode(mode); await Promise.race([Promise.all(['20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px "DM Sans"', '20px Bricolage', '20px Plex', 'italic 20px Instrument'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
     if (!db) unsaved(); open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
-    if (inside) { body.classList.add('inside'); goSky(null); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(null);
+    if (inside) { body.classList.add('inside'); goSky(null); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(null); cloud.begin();
   })();
-  window.NB = { ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing
+  window.NB = { cloud, ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing
 })();
