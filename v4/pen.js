@@ -1,5 +1,6 @@
 /* A page you can write on. A pen or mouse writes and a finger scrolls (unless you switch it on). Strokes are points on a
-   page 1000 wide, so they fit any screen. What you write on a paper is kept on this device (IndexedDB) for the last few papers. */
+   page 1000 wide, so they fit any screen. What you write on a paper is kept on this device (IndexedDB) for the last few papers,
+   and what you write in a lesson until the lesson is removed. */
 (function () {
   const A = window.A, V = A.v4, $ = V.$, $$ = V.$$;
   const tool = { rub: false, finger: false, last: [] }, books = new Map(), KEEP = 5;
@@ -15,7 +16,7 @@
     t.oncomplete = () => { d.close(); ok(r && r.result); };
     t.onerror = () => { d.close(); no(t.error); };
   }));
-  const kept = (b) => /^paper:/.test(b.id);
+  const kept = (b) => /^(paper|lesson):/.test(b.id);
   const blank = (id) => { const b = { id, pads: {}, tall: {} }; books.set(id, b); return b; };
   // a book is one paper (kept) or one lap or card session (forgotten when the app closes)
   V.book = (id) => books.get(id) || blank(id);
@@ -32,11 +33,14 @@
     work('readwrite', (s) => {
       s.put({ id, t, pads, tall });
       const r = s.getAll();
-      r.onsuccess = () => r.result.sort((x, y) => y.t - x.t).slice(KEEP).forEach((x) => s['delete'](x.id)); // the oldest papers' ink
+      r.onsuccess = () => r.result.filter((x) => /^paper:/.test(x.id)).sort((x, y) => y.t - x.t).slice(KEEP).forEach((x) => s['delete'](x.id)); // the oldest papers' ink
     }).catch(() => {});
   };
   let wait = 0;
   const save = (b) => { if (!kept(b)) return; b.dirty = true; clearTimeout(wait); wait = setTimeout(() => write(b), 600); };
+  V.saveBook = save;
+  // a lesson that was removed takes its writing with it
+  V.dropBook = (id) => { books.delete(id); work('readwrite', (s) => s['delete'](id)).catch(() => {}); };
   const flush = () => books.forEach((b) => { if (b.dirty) write(b); }); // the last stroke may still be waiting
   addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });

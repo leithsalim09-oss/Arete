@@ -542,8 +542,10 @@ h1 { letter-spacing:-.06em }
 .wC { grid-area:1/7/3/10 }
 .wM { grid-area:1/10/2/13 }
 .wS { grid-area:2/10/3/13 }
-.wT { grid-area:3/1/4/5 }
-.wD { grid-area:3/5/4/10 }
+.wT { grid-area:3/1/4/4 }
+.wL { grid-area:3/4/4/7 }
+.wL>img { object-position:30% 40% }
+.wD { grid-area:3/7/4/10 }
 .wB { grid-area:3/10/4/13 }
 .wS svg { position:absolute;inset:0;z-index:-2;width:100%;height:100%;fill:none;stroke-linecap:round;transition:transform 1.1s var(--ease) }
 .wS>img, .wS svg { object-fit:cover }
@@ -662,7 +664,8 @@ h1 { letter-spacing:-.06em }
   .wS { grid-area:4/8/5/13 }
   .wT { grid-area:5/1/6/7 }
   .wB { grid-area:5/7/6/13 }
-  .wD { grid-area:6/1/7/13 }
+  .wD { grid-area:6/1/7/7 }
+  .wL { grid-area:6/7/7/13 }
   #nav a { width:58px }
   #nav a[aria-current] { width:80px }
   .line .legs span { overflow:hidden;text-overflow:ellipsis }
@@ -998,8 +1001,9 @@ body:not([data-v=home]):not([data-v=quali]):not(.busy) .back { display:flex }
   .wC { grid-area:1/7/3/10 }
   .wM { grid-area:1/10/2/13 }
   .wS { grid-area:2/10/3/13 }
-  .wT { grid-area:3/1/4/5 }
-  .wD { grid-area:3/5/4/10 }
+  .wT { grid-area:3/1/4/4 }
+  .wL { grid-area:3/4/4/7 }
+  .wD { grid-area:3/7/4/10 }
   .wB { grid-area:3/10/4/13 }
 }
 .wM>img { object-position:50% 40% }
@@ -1648,14 +1652,15 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 }
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
-  .wall { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .wall { grid-template-rows: repeat(5, minmax(0, 1fr)); }
   .wR { grid-area: 1/1/3/9; }
   .wC { grid-area: 1/9/3/13; }
   .wM { grid-area: 3/1/4/7; }
   .wS { grid-area: 3/7/4/13; }
-  .wT { grid-area: 4/1/5/5; }
-  .wD { grid-area: 4/5/5/9; }
-  .wB { grid-area: 4/9/5/13; }
+  .wT { grid-area: 4/1/5/7; }
+  .wL { grid-area: 4/7/5/13; }
+  .wD { grid-area: 5/1/6/7; }
+  .wB { grid-area: 5/7/6/13; }
 }
 /* writing on a card: Show answer sits at the top, away from the hand, and a resting hand can't scroll the card */
 #show { flex: none; min-width: 164px; min-height: 48px; padding: 0 22px; }

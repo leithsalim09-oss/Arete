@@ -30,14 +30,14 @@
   V.sheets = (on) => V.$$('link[data-look]').forEach((l) => { const m = (l.dataset.look === 'v4') === on ? 'all' : 'not all'; if (l.media !== m) l.media = m; });
 
   const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate(${i * 30} 20 20)"/>`).join('')}</svg>`;
-  const BACK = { 'cards/study': '#/cards', 'cards/review': '#/cards', 'papers/result': '#/papers', 'papers/sit': '#/papers', 'papers/mark': '#/papers' };
+  const BACK = { 'cards/study': '#/cards', 'cards/review': '#/cards', 'papers/result': '#/papers', 'papers/sit': '#/papers', 'papers/mark': '#/papers', lesson: '#/lessons', 'lesson/done': '#/lessons' }, BACKNAME = { '#/cards': 'Cards', '#/lessons': 'Lessons' };
   const mast = (key) => `<header class="mast"><a class="logo" href="#/" aria-label="Areté, home">${MARK}<span>Areté</span></a>
-    <a class="back" href="${BACK[key] || '#/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>${BACK[key] ? (BACK[key] === '#/cards' ? 'Cards' : 'Race sim') : 'Home'}</a>
-    <div class="dock">${busy(key) ? '' : `<div class="line" id="line">${V.bar()}</div>`}</div>
-    <div class="util">${A.sync ? A.sync.dotHtml() : ''}${A.updateButton()}${A.calculatorButton ? A.calculatorButton() : ''}<a class="gear" href="#/settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a><button class="find" data-act="findPage" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>/</kbd></button></div></header>`;
+    <a class="back" href="${BACK[key] || '#/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>${BACK[key] ? BACKNAME[BACK[key]] || 'Race sim' : 'Home'}</a>
+    <div class="dock">${key === 'lesson' ? V.rail() : busy(key) ? '' : `<div class="line" id="line">${V.bar()}</div>`}</div>
+    <div class="util">${/^lesson/.test(key) ? V.lookButton : ''}${A.sync ? A.sync.dotHtml() : ''}${A.updateButton()}${A.calculatorButton ? A.calculatorButton() : ''}<a class="gear" href="#/settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a><button class="find" data-act="findPage" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>/</kbd></button></div></header>`;
   // pages where you are in the middle of something hide the bar and the way out
   const busy = (key) => /^(cards\/(study|review)|papers\/(sit|mark)|quali(\/ranked)?)$/.test(key);
-  const FULL = { season: 1, cards: 1, topics: 1, drivers: 1 };
+  const FULL = { season: 1, cards: 1, topics: 1, drivers: 1, lessons: 1, lesson: 1, done: 1 };
 
   // the top bar is clear over a page's own top, and solid once anything has scrolled up behind it
   const under = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 8);
@@ -68,7 +68,7 @@
 
   /* ---------- search: every page, topic, test, deck and lesson ---------- */
   const places = () => {
-    const out = [['Today: Qualifying', 'Page', '#/quali'], ['Every today, graded', 'Page', '#/days'], ['Season', 'Page', '#/season'], ['Cards', 'Page', '#/cards'], ['Race sim', 'Page', '#/papers'], ['Build a paper', 'Race sim', '#/papers/build'], ['Mocks', 'Page', '#/test'], ['All mock topics and lessons', 'Mocks', '#/test/list'], ['Topics', 'Page', '#/wheel'], ['Topic list and ratings', 'Page', '#/topics'], ['Drivers', 'Page', '#/drivers'], ['Teams and driver form', 'Drivers', '#/drivers/all'], ['Brain', 'Notes', '#/brain'],
+    const out = [['Today: Qualifying', 'Page', '#/quali'], ['Every today, graded', 'Page', '#/days'], ['Season', 'Page', '#/season'], ['Cards', 'Page', '#/cards'], ['Lessons', 'Page', '#/lessons'], ['Race sim', 'Page', '#/papers'], ['Build a paper', 'Race sim', '#/papers/build'], ['Mocks', 'Page', '#/test'], ['All mock topics and lessons', 'Mocks', '#/test/list'], ['Topics', 'Page', '#/wheel'], ['Topic list and ratings', 'Page', '#/topics'], ['Drivers', 'Page', '#/drivers'], ['Teams and driver form', 'Drivers', '#/drivers/all'], ['Brain', 'Notes', '#/brain'],
       ['Every deck by topic', 'Cards', '#/cards/all'], ['Manage cards', 'Cards', '#/cards/manage'], ['Calculator, fx-CG100', 'Tool', 'cg100-new/index.html#free'], ['Calendar', 'Page', '#/calendar'], ['Exam countdown', 'Page', '#/countdown'], ['Focus timer', 'Tool', '#/focus'], ['Bounty', 'Page', '#/bounty'], ['Question bank', 'Page', '#/questions'], ['Lyceum', 'Page', '#/lyceum'], ['Telos', 'Page', '#/telos'], ['Overview', 'Page', '#/overview'], ['Pit wall', 'Page', '#/pitwall'], ['Settings', 'Page', '#/settings']];
     (A.state.exams || []).filter((e) => e.date).forEach((e) => out.push([e.name, V.date(e.date, { day: 'numeric', month: 'long' }), '#/season?on=' + e.date]));
     A.state.subjects.forEach((s) => s.topics.forEach((t) => {
@@ -76,6 +76,7 @@
       out.push([V.bare(t.name), s.name + ' topic' + (g ? ', grade ' + g.g : ''), '#/wheel?t=' + encodeURIComponent(t.id), t.name]);
       if (A.fc.topicCards(t.id).length) out.push([V.bare(t.name) + ' cards', 'Deck', '#/cards/topic?id=' + encodeURIComponent(t.id), t.name]);
     }));
+    A.taught.all().forEach((l) => out.push([l.title, 'Lesson', '#/lesson?id=' + encodeURIComponent(l.id)]));
     (A.lessons || []).forEach((l) => { if (A.topic(l.topic)) out.push([l.title, l.teacher + ' lesson', '#/topics?s=' + l.subject + '&lesson=' + encodeURIComponent(l.title)]); });
     return out;
   };

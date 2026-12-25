@@ -29,6 +29,7 @@
     }
     return loading;
   }
+  A.loadKatex = load; // true once window.katex is there. Lessons (v4/lessons.js) use it too
 
   // Only emit known symbols and fixed commands. Never interpret pasted text as TeX.
   const functions = /^(?:sin|cos|tan|sec|cot|arcsin|arccos|arctan|log|ln|exp|lim|int)$/;
