@@ -56,7 +56,7 @@
   };
   F.topicCards = (tid) => F.all().filter((c) => c.topicId === tid);
   // what a topic's flashcard deck says about it, on the rating scale: the deck grade's floor plus a little for progress.
-  // Needs 5 cards, so a couple of stray cards do not rate a topic. Used by A.topicGrade (grades.js).
+  // Needs 5 cards. A.topicGrade (grades.js) shows its letter; what cards add to a rating is in card-ratings.js.
   A.cardMemory = (tid) => {
     const held = A.playCards.waiting(), cards = F.topicCards(tid).filter((c) => !held(c) || c.queue !== 'new'); // a deck waiting for after the mocks says nothing yet
     if (cards.length < 5) return null;

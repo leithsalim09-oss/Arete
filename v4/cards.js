@@ -150,8 +150,10 @@
         const all = s.again + s.hard + s.good + s.easy, ok = all - s.again, wait = F.all().filter((x) => F.inDeck(x, s.deck) && /learn/.test(x.queue)).sort((a, b) => a.due - b.due)[0], mins = wait && !s.sprint && !s.cram ? Math.max(1, Math.round((wait.due - Date.now()) / 60000)) : 0;
         const nx = V.legs().find((x) => x.score == null && x.k !== 'c');
         const clock = s.sprint ? `${A.time(s.end - s.start + s.again * 5000 + s.hard * 2000)} with penalties. ` : '';
+        // what the session did to each subject's rating
+        const moved = s.r0 ? A.state.subjects.map((x) => { const a = s.r0[x.id], b = A.subjectRating(x), d = Math.round(b) - Math.round(a || 0); return b == null || (a != null && !d) ? '' : `${esc(x.name)} rating ${A.fmt(b)}${a == null ? ', your first' : d > 0 ? ', up ' + d : ', down ' + -d}.`; }).filter(Boolean).join(' ') : '';
         A.playCards.hide();
-        return fin(`${ok} of ${all} <i>remembered</i>`, clock + (mins && mins < 720 ? `One you were learning comes back in ${V.plural(mins, 'minute')}.` : ''), `${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">Next: ${esc(nx.long)}</button>` : ''}${back}${s.undo.length ? '<button class="ghost" data-act="fcUndo">Undo last answer</button>' : ''}`);
+        return fin(`${ok} of ${all} <i>remembered</i>`, clock + (mins && mins < 720 ? `One you were learning comes back in ${V.plural(mins, 'minute')}. ` : '') + moved, `${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">Next: ${esc(nx.long)}</button>` : ''}${back}${s.undo.length ? '<button class="ghost" data-act="fcUndo">Undo last answer</button>' : ''}`);
       }
       if (A.playCards.is(c)) return '<div class="study"><div></div><div class="fin" id="playhost"></div><div></div></div>'; // the card is laid over this (play-cards.js)
       A.playCards.hide();

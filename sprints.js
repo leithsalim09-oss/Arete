@@ -59,7 +59,7 @@
   SP.next = (now) => SP.upcoming(now)[0] || null;
 
   /* ---------- the rivals' marks ---------- */
-  const userR = (sid) => { const r = A.subjectRating ? A.subjectRating(A.subject(sid)) : null; return r == null ? 1500 : r; };
+  const userR = (sid) => { const r = A.subjectForm ? A.subjectForm(A.subject(sid)) : null; return r == null ? 1500 : r; };
   // qs: [{id, r, marks}]. Every car sits every question; the result is fixed by the sprint's id.
   const field = (s, qs, limit) => {
     const me = userR(s.subjectId), wk = A.rollWeekend(s.subjectId, me, 'sprint-' + s.id);

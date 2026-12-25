@@ -59,7 +59,7 @@ export function makeHandler(env, doFetch) {
         (s.topics || []).forEach((t) => {
           const st = (d.ratings || {})[t.id], n = qs.filter((q) => q.topicId === t.id).length;
           const mine = qs.filter((q) => q.topicId === t.id), nEx = mine.filter((q) => styleOf(q) === 'exam').length;
-          out.push('- ' + t.name + ' | rating ' + (st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + n + ' questions (' + (n - nEx) + ' skill, ' + nEx + ' exam style) | laps are ' + Math.round(examShare(st && st.n ? st.r : 1200) * 100) + '% exam style');
+          out.push('- ' + t.name + ' | rating ' + (st && st.mix != null ? Math.round(st.mix) + (st.n ? '' : ' (from ' + st.cardN + ' flashcards only, no questions done yet)') : st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + n + ' questions (' + (n - nEx) + ' skill, ' + nEx + ' exam style) | laps are ' + Math.round(examShare(st && st.mix != null ? st.mix : st && st.n ? st.r : 1200) * 100) + '% exam style');
         });
       });
       const ex = (d.exams || []).map((e) => '- ' + (e.name || e.title || JSON.stringify(e)) + (e.date ? ' on ' + e.date : '')).join('\n');

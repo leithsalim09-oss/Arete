@@ -52,10 +52,8 @@ It is worked out live, so it drops when cards are forgotten or new cards are add
 
 ### Decks and topic ratings
 
-A topic's deck (5 cards or more) feeds its rating (`A.cardMemory`, used by `A.topicGrade`). The deck grade becomes a rating
-(the grade's floor plus up to 60 for progress). A topic with no rating yet takes its grade from the deck, with low
-confidence. A rated topic's rating moves 35% of the way towards the deck's, so a well memorised deck lifts readiness and a
-leaky one drags it. Papers still decide the grade ladder once a topic has one.
+Every card you play moves its topic's rating and its subject's rating: see `docs/card-ratings.md`. Papers still decide the grade ladder
+once a topic has one.
 
 ### Daily limits
 
@@ -130,7 +128,7 @@ are deleted once (`cardsResetAt`), and any card made before that moment is dropp
 - **Suspend**, **Edit**, **Reset to new** and **Delete** are on each card in Browse.
 - **Delete** next to each deck on the Cards page removes that deck and its subdecks in one go: the cards, their review history and any images no other card uses. **Reset all cards** (open the **Cards** tab in the top menu; the button is at the top of the page, next to Card sprint, and under the deck list) opens a page with two choices: **Make every card new** keeps your cards, decks and images but clears all progress and review history; **Delete all cards** wipes every deck, its history and images (type DELETE in the box). To re-import a deck from scratch, delete it first, then import.
 - **Card sprint** (Cards page, the Card sprint button): clear up to 20 cards from all decks against the clock: due cards first, then today's new cards (they count toward the daily new limit). Every answer is scheduled exactly like a normal review. (It used to be a Qualifying format, "Quali cards", with a deck picker, until Normal laps were removed in December 2026.)
-- **Ratings.** A card linked to a topic nudges that topic's rating a little (about +4 / -4), only if the topic already has a rating. Imported cards are linked only if you pick a subject and topic in the import form (re-importing with a topic picked links existing cards too).
+- **Ratings.** A card linked to a topic counts towards that topic's rating and its subject's (`docs/card-ratings.md`). Imported cards are linked only if you pick a subject and topic in the import form (re-importing with a topic picked links existing cards too).
 
 ## Card types
 
@@ -188,7 +186,7 @@ The connector (`supabase/functions/arete-mcp`) has an `add_cards` tool. Claude s
 ]}
 ```
 
-- Up to 100 cards a call. `subject` and `topic` are optional; with them a card nudges that topic's rating.
+- Up to 100 cards a call. `subject` and `topic` are optional; with them a card counts towards that topic's rating.
 - The cards land in the inbox and appear on the next sync, listed under "Claude left in Areté" on the Claude page.
 - The same "same front, same deck updates instead of duplicating" rule applies.
 - **Changing a front without losing progress:** send the new card with `"replaces": "<old front>"`. The card with the old front in that deck is rewritten in place and keeps its schedule (cloze: numbers still present keep theirs, dropped numbers are deleted, new numbers start new). No leftover card.

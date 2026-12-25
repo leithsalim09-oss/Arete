@@ -33,7 +33,7 @@
           <div class="panel col" style="flex:1 1 320px"><h2 class="label">Ready for Claude</h2>
             <div class="line"><span style="flex:1">Notes in your Brain</span><span class="num">${notes.length}</span></div>
             <div class="line"><span style="flex:1">Reference papers</span><span class="num">${refs}</span></div>
-            <div class="line"><span style="flex:1">Topics rated</span><span class="num">${A.state.subjects.reduce((a, s) => a + s.topics.filter((t) => A.tstate(t.id).n > 0).length, 0)}</span></div>
+            <div class="line"><span style="flex:1">Topics rated</span><span class="num">${A.state.subjects.reduce((a, s) => a + s.topics.filter((t) => A.topicNow(t.id).rated).length, 0)}</span></div>
             </div>
         </section>
         <section class="panel"><h2 class="label">Use today</h2>
