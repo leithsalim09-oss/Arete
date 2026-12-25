@@ -135,7 +135,7 @@ def t_matrix(ctx, rng):
 def t_triple(ctx, rng):
     what, typ = ctx
     data = [41, 67, 52, 88, 35]
-    code = ['Algorithm Triples', 'declare i as integer', 'declare j as integer', 'declare k as integer', 'declare count as integer', '', 'input target', 'set count = 0',
+    code = ['Algorithm Triples', 'declare i as integer', 'declare j as integer', 'declare k as integer', 'declare count as integer', 'declare target as integer', '', 'input target', 'set count = 0',
             'for i = 0 to n - 1', '    for j = 0 to n - 1', '        for k = 0 to n - 1', '            if (myArray[i] + myArray[j] + myArray[k] = target) then',
             '                set count = count + 1', '            end if', '        next k', '    next j', 'next i', 'output count']
     g = pseudo.run(code, {'myArray': data, 'n': 5}, inputs=[41 + 52 + 88])

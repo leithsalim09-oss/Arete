@@ -1,11 +1,11 @@
 """Second check of the built pack: python3 tools/csbank/check.py (from anywhere, standard library only).
 It reads packs-cs.js as the app does and works the answers out again from the printed question text and figures. It
-shares no code with the modules that wrote the questions (only asm.py, to run assembly), so a slip in a writer shows up
+shares no code with the modules that wrote the questions (only asm.py and pseudo.py, to run printed programs), so a slip in a writer shows up
 here. It prints how many questions each check covered and every mismatch."""
 import collections, heapq, json, os, re, sqlite3, sys
 from fractions import Fraction as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import asm
+import asm, check_c1
 
 PACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'packs-cs.js')
 covered, bad = collections.defaultdict(set), []
@@ -296,7 +296,7 @@ def main():
     ids = [i['id'] for i in items]
     assert len(ids) == len(set(ids)), 'an id is used twice'
     for it in items:
-        for f in (structure, sql, numbers, hashing, networks, security, architecture): f(it)
+        for f in (structure, sql, numbers, hashing, networks, security, architecture, lambda i: check_c1.check(i, ok, asks, svg_grid)): f(it)
     for k, v in covered.items(): print('%5d  %s' % (len(v), k))
     print('%d questions, %d problems' % (len(items), len(bad)))
     for b in bad: print(*b)

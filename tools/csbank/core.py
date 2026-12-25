@@ -58,6 +58,10 @@ def pts(points, n=None, note=None):
     head = [['', note or ('Award one mark for any one of the following.' if n == 1 else 'Award one mark for each of the following, up to a maximum of %d marks.' % n)]]
     return head + [['1', p] for p in points[:n]] + [['ALT 1', p] for p in points[n:]]
 
+def art(noun):
+    """'entry code' -> 'an entry code'"""
+    return ('an ' if noun[0].lower() in 'aeiou' else 'a ') + noun
+
 def named(points, n, note):
     """'Describe three ...' where the name and the description are separate marks: each "name: description" becomes two
     1 mark rows, so a learner can tick one without the other. n is the total for the part (twice the number asked for)."""
