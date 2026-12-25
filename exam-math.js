@@ -20,6 +20,7 @@
     'out so box toy any no how up act may per if bar arc non new due sea end air bag tow hit age top van who bed but ten am pm hot nor odd ' +
     'do wet red ice bob bus way rod job aid he him lie bit app gas buy mug pie oil cup tea vat sam we my me get got let say see had his her ' +
     'she our yes off own too via etc old man men boy try put cut lot low big far few let ago lid pen tin jar fan sun ' +
+    'fit now pay paid map gym lap tap nth rth go ore fee lit pet mat net hut kit van jam ham egg pan pot pit age ages arm leg ear eye dog cat cow pig hen fox bee ant bat bid bin bow bun cab cap cup cue dam den dig dip dry due dye end era fat fly fog fun fur gap gel gum gun hat hay hen hip hub hug ink inn jet job jog joy jug key kid lab law lay lap led map mid mix mud nap nut oak oar oat odd owe own pad paw pen pin pip pub pup rag ram ran rat raw rib rim rip rob row rub rug rum sad sat saw sew sip sit six ski sky son soy spy tab tax ten tie tip top two war was wax web wet win won zoo ' +
     'ii iii iv vi vii viii ix xi iqr th st nd rd sum').split(' '));
   // after "a" these words mean "a" is a letter ("where a is", "a and b"), otherwise "a" is the article ("a positive constant")
   const AFTER_VAR = new Set('is and or are to be has have was were must will can cannot so as in at on by of if for such that where when then than should satisfies satisfy lies represents equals'.split(' '));
