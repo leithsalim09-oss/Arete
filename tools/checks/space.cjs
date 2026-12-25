@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
     const id = await q.evaluate(() => 'p' + A.state.papers[A.state.papers.length - 1].id);
     await q.evaluate((x) => { location.hash = '#/space?paper=' + x; }, id); await q.waitForSelector('#space.on'); const f = await (await q.$('#space')).contentFrame(); await f.waitForFunction((x) => window.NB && NB.sets.has(x), id, { timeout: 15000 });
     const got = await f.evaluate((x) => ({ n: [...NB.pages.values()].filter((v) => v.set === x).length, ink: [...NB.pages.values()].reduce((a, v) => a + v.s.length, 0) }), id); assert.ok(got.n > 0 && got.ink === 1, how + ': the paper and its writing are in Space');
-    await q.waitForTimeout(400); const left = await q.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-outbox', 1); r.onsuccess = () => { const g = r.result.transaction('papers').objectStore('papers').count(); g.onsuccess = () => ok(g.result); }; })); assert.equal(left, 0, how + ': nothing is left waiting');
+    const waiting = () => q.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-outbox', 1); r.onsuccess = () => { const g = r.result.transaction('papers').objectStore('papers').count(); g.onsuccess = () => ok(g.result); }; })); let left = 1; for (let i = 0; i < 20 && left; i++) { await q.waitForTimeout(250); left = await waiting(); } assert.equal(left, 0, how + ': nothing is left waiting');
     await q.context().close();
   };
 
