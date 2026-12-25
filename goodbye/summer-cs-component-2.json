@@ -1,0 +1,894 @@
+{
+ "format": 1,
+ "id": "summer-cs-component-2",
+ "title": "Computer Science Component 2: Computer Architecture, Data, Communication and Applications",
+ "subject": "cs",
+ "for": "Summer 2027",
+ "board": "Eduqas-style A level, Component 2",
+ "timeMinutes": 165,
+ "calculator": false,
+ "instructions": [
+  "Answer all questions.",
+  "The number of marks is given in brackets at the end of each question or part-question; you are advised to divide your time accordingly.",
+  "Calculators may not be used."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 13,
+ "questions": [
+  {
+   "id": "goodbye-summer-cs-component-2-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Processor and fetch-execute",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "The program counter of a processor holds the address 2A₁₆. Memory location 2A₁₆ holds the instruction LDA 5F, which means “load the contents of memory location 5F₁₆ into the accumulator”.\n\nDescribe how the registers and the buses of the processor are used when this instruction is fetched and executed.",
+   "scheme": [
+    [
+     "1",
+     "the address 2A₁₆ is copied from the program counter to the memory address register (MAR)"
+    ],
+    [
+     "1",
+     "the address travels along the address bus and a read signal is sent along the control bus"
+    ],
+    [
+     "1",
+     "the instruction LDA 5F returns along the data bus to the memory data register (MDR) and is copied to the current instruction register (CIR)"
+    ],
+    [
+     "1",
+     "the program counter is increased to 2B₁₆ (the address of the next instruction)"
+    ],
+    [
+     "1",
+     "the control unit decodes the instruction, and the operand 5F₁₆ is copied to the MAR"
+    ],
+    [
+     "1",
+     "the contents of location 5F₁₆ return along the data bus to the MDR and are copied to the accumulator"
+    ]
+   ],
+   "marks": 6,
+   "source": "2019 C2 Q2 (shape)",
+   "explanation": "Follow the address first and the data second. There are two reads from memory: one for the instruction and one for the data. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Data representation",
+   "subtopic": "Number representation blocks",
+   "difficulty": 1810,
+   "style": "exam",
+   "q": "This question is about number representation.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "(i) Clearly showing your working, convert −72₁₀ into an 8 bit two’s complement binary number.\n(ii) Carry out an arithmetic shift right of two places on your answer to part (i), and state the effect of this shift on the denary value.",
+     "scheme": [
+      [
+       "1",
+       "(i) 72 = 01001000₂"
+      ],
+      [
+       "1",
+       "(i) −72 = 10111000₂ (invert and add 1)"
+      ],
+      [
+       "1",
+       "(ii) 11101110₂, with the sign bit copied into the empty places"
+      ],
+      [
+       "1",
+       "(ii) the number is divided by 4 (2²), giving −18"
+      ],
+      [
+       "",
+       "Follow through from the answer to part (i)."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "In a certain computer system, real numbers are stored in floating point form using 16 bits. The mantissa uses 10 bits in two’s complement form, with the binary point immediately after the left bit. The exponent uses 6 bits in two’s complement form.\nClearly showing your working, convert −6.625₁₀ into this format. Your final answer should be normalised.",
+     "scheme": [
+      [
+       "1",
+       "6.625 = 110.101₂, which is 0.110101 × 2³"
+      ],
+      [
+       "1",
+       "mantissa for −6.625: two’s complement of 0110101000 = 1001011000"
+      ],
+      [
+       "1",
+       "exponent 000011, so the answer is 1.001011000 000011"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "In a different computer system, real numbers are stored with an 8 bit two’s complement mantissa and a 4 bit two’s complement exponent.\nClearly showing your working, calculate the denary value of 0.1010000 1110₂ in this system.",
+     "scheme": [
+      [
+       "1",
+       "exponent 1110 = −2"
+      ],
+      [
+       "1",
+       "the point is moved two places to the left: 0.001010₂ (or 0.625 × 2⁻²)"
+      ],
+      [
+       "1",
+       "0.15625 (or 5/32)"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "The number 12.3₁₀ is stored in the system in part (c) using truncation.\nShow that the number stored is 12.25₁₀ and calculate the absolute error and the relative error. Give the relative error as a percentage to two decimal places.",
+     "scheme": [
+      [
+       "1",
+       "12.3 = 1100.0100...₂, so the mantissa 0.1100010 (7 bits after the point) and the exponent 0100 give 1100.010₂ = 12.25"
+      ],
+      [
+       "1",
+       "absolute error = 12.3 − 12.25 = 0.05"
+      ],
+      [
+       "1",
+       "relative error = 0.05 ÷ 12.3 = 0.41%"
+      ],
+      [
+       "",
+       "Follow through the relative error from an incorrect absolute error."
+      ]
+     ]
+    }
+   ],
+   "marks": 13,
+   "source": "2023 C2 Q8 and 2021 C2 Q6 (shape)",
+   "explanation": "A right shift in two’s complement copies the sign bit. A negative exponent moves the binary point to the left. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "SQL blocks",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "A community project lends tools to its members. It uses a relational database that contains two tables, TOOL and LOAN:\n\nTOOL (ToolID, ToolName, Category, DailyCharge, NeedsPower)\nLOAN (LoanID, ToolID, MemberName, DateOut, Days)\n\nThe data in the two tables is shown in Figure 1.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Write an SQL command that will create the TOOL table using appropriate data types and sizes, where all the data is required.",
+     "scheme": [
+      [
+       "1",
+       "CREATE TABLE TOOL ( ... ) with all five fields"
+      ],
+      [
+       "1",
+       "ToolID PRIMARY KEY"
+      ],
+      [
+       "1",
+       "suitable types and sizes: ToolID CHAR(4), ToolName VARCHAR(30), Category VARCHAR(20), DailyCharge NUMERIC(5,2) (or CURRENCY), NeedsPower BOOLEAN"
+      ],
+      [
+       "1",
+       "NOT NULL on every field"
+      ],
+      [
+       "",
+       "Model answer: CREATE TABLE TOOL (ToolID CHAR(4) NOT NULL PRIMARY KEY, ToolName VARCHAR(30) NOT NULL, Category VARCHAR(20) NOT NULL, DailyCharge NUMERIC(5,2) NOT NULL, NeedsPower BOOLEAN NOT NULL). Accept other sensible types and sizes."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Write an SQL command to output the ToolName and DailyCharge of all tools in the category Garden that cost less than £5 a day.",
+     "scheme": [
+      [
+       "1",
+       "SELECT ToolName, DailyCharge FROM TOOL"
+      ],
+      [
+       "1",
+       "WHERE Category = ‘Garden’ AND DailyCharge < 5"
+      ],
+      [
+       "",
+       "Output: Lawn rake, 1.50; Loppers, 2.25."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Write an SQL command to output the ToolName and Category of all tools that have been lent for more than 3 days.",
+     "scheme": [
+      [
+       "1",
+       "SELECT ToolName, Category FROM TOOL WHERE ToolID IN ( ... )"
+      ],
+      [
+       "1",
+       "(SELECT ToolID FROM LOAN WHERE Days > 3)"
+      ],
+      [
+       "",
+       "Accept but do not expect a JOIN: ... FROM TOOL, LOAN WHERE TOOL.ToolID = LOAN.ToolID AND Days > 3. Do not accept = in place of IN, since the sub query returns several rows."
+      ],
+      [
+       "",
+       "Output: Long ladder, Building; Loppers, Garden."
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Write an SQL command to:\n(i) change the daily charge of the pressure washer to £9.50\n(ii) remove all loans that began before 1 January 2027.",
+     "scheme": [
+      [
+       "1",
+       "(i) UPDATE TOOL SET DailyCharge = 9.50 WHERE ToolID = ‘T115’ (accept WHERE ToolName = ‘Pressure washer’)"
+      ],
+      [
+       "1",
+       "(ii) DELETE FROM LOAN WHERE DateOut < ‘01/01/2027’"
+      ],
+      [
+       "",
+       "Accept any recognisable date format. No mark if the WHERE clause is missing."
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "2023 C2 Q7 (shape)",
+   "explanation": "Take each clause in order. A query that needs both tables can use one SELECT inside another. Every command here was run in SQLite. Checked on 25 December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "TOOL; LOAN",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 456 358\" style=\"width:456px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">TOOL</text><rect x=\"6.0\" y=\"28.0\" width=\"444.0\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"444.0\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"450.0\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"450.0\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"450.0\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"450.0\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"143.0\" x2=\"450.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">ToolID</text><text x=\"14.0\" y=\"66.0\">T108</text><text x=\"14.0\" y=\"89.0\">T115</text><text x=\"14.0\" y=\"112.0\">T121</text><text x=\"14.0\" y=\"135.0\">T126</text><text x=\"14.0\" y=\"158.0\">T133</text><line x1=\"65.7\" y1=\"28.0\" x2=\"65.7\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"43.0\" font-weight=\"bold\">ToolName</text><text x=\"73.7\" y=\"66.0\">Hedge trimmer</text><text x=\"73.7\" y=\"89.0\">Pressure washer</text><text x=\"73.7\" y=\"112.0\">Long ladder</text><text x=\"73.7\" y=\"135.0\">Lawn rake</text><text x=\"73.7\" y=\"158.0\">Loppers</text><line x1=\"190.9\" y1=\"28.0\" x2=\"190.9\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"198.9\" y=\"43.0\" font-weight=\"bold\">Category</text><text x=\"198.9\" y=\"66.0\">Garden</text><text x=\"198.9\" y=\"89.0\">Cleaning</text><text x=\"198.9\" y=\"112.0\">Building</text><text x=\"198.9\" y=\"135.0\">Garden</text><text x=\"198.9\" y=\"158.0\">Garden</text><line x1=\"265.1\" y1=\"28.0\" x2=\"265.1\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"273.1\" y=\"43.0\" font-weight=\"bold\">DailyCharge</text><text x=\"273.1\" y=\"66.0\">6.50</text><text x=\"273.1\" y=\"89.0\">8.00</text><text x=\"273.1\" y=\"112.0\">4.50</text><text x=\"273.1\" y=\"135.0\">1.50</text><text x=\"273.1\" y=\"158.0\">2.25</text><line x1=\"361.2\" y1=\"28.0\" x2=\"361.2\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"369.2\" y=\"43.0\" font-weight=\"bold\">NeedsPower</text><text x=\"369.2\" y=\"66.0\">TRUE</text><text x=\"369.2\" y=\"89.0\">TRUE</text><text x=\"369.2\" y=\"112.0\">FALSE</text><text x=\"369.2\" y=\"135.0\">FALSE</text><text x=\"369.2\" y=\"158.0\">FALSE</text><text x=\"6\" y=\"196.0\" font-weight=\"bold\">LOAN</text><rect x=\"6.0\" y=\"204.0\" width=\"342.1\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"204.0\" width=\"342.1\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"227.0\" x2=\"348.1\" y2=\"227.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"250.0\" x2=\"348.1\" y2=\"250.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"273.0\" x2=\"348.1\" y2=\"273.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"296.0\" x2=\"348.1\" y2=\"296.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"319.0\" x2=\"348.1\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"219.0\" font-weight=\"bold\">LoanID</text><text x=\"14.0\" y=\"242.0\">5501</text><text x=\"14.0\" y=\"265.0\">5502</text><text x=\"14.0\" y=\"288.0\">5503</text><text x=\"14.0\" y=\"311.0\">5504</text><text x=\"14.0\" y=\"334.0\">5505</text><line x1=\"65.7\" y1=\"204.0\" x2=\"65.7\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"219.0\" font-weight=\"bold\">ToolID</text><text x=\"73.7\" y=\"242.0\">T121</text><text x=\"73.7\" y=\"265.0\">T108</text><text x=\"73.7\" y=\"288.0\">T133</text><text x=\"73.7\" y=\"311.0\">T121</text><text x=\"73.7\" y=\"334.0\">T115</text><line x1=\"125.4\" y1=\"204.0\" x2=\"125.4\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"133.4\" y=\"219.0\" font-weight=\"bold\">MemberName</text><text x=\"133.4\" y=\"242.0\">A Okafor</text><text x=\"133.4\" y=\"265.0\">M Lewis</text><text x=\"133.4\" y=\"288.0\">S Patel</text><text x=\"133.4\" y=\"311.0\">R Hughes</text><text x=\"133.4\" y=\"334.0\">A Okafor</text><line x1=\"214.2\" y1=\"204.0\" x2=\"214.2\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"222.2\" y=\"219.0\" font-weight=\"bold\">DateOut</text><text x=\"222.2\" y=\"242.0\">28/11/2026</text><text x=\"222.2\" y=\"265.0\">12/12/2026</text><text x=\"222.2\" y=\"288.0\">09/01/2027</text><text x=\"222.2\" y=\"311.0\">16/01/2027</text><text x=\"222.2\" y=\"334.0\">06/02/2027</text><line x1=\"303.0\" y1=\"204.0\" x2=\"303.0\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"311.0\" y=\"219.0\" font-weight=\"bold\">Days</text><text x=\"311.0\" y=\"242.0\">5</text><text x=\"311.0\" y=\"265.0\">1</text><text x=\"311.0\" y=\"288.0\">4</text><text x=\"311.0\" y=\"311.0\">2</text><text x=\"311.0\" y=\"334.0\">2</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Memory management",
+   "difficulty": 1770,
+   "style": "exam",
+   "q": "A computer has 8 GB of main memory. A user opens many large programs at the same time, and together they need 14 GB.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Describe how an operating system uses paging to share main memory between programs.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 4 marks."
+      ],
+      [
+       "1",
+       "memory is divided into blocks of equal, fixed size called frames, and programs are divided into pages of the same size"
+      ],
+      [
+       "1",
+       "pages of a program can be loaded into any free frames, so they do not have to be next to each other"
+      ],
+      [
+       "1",
+       "a page table for each program records the frame that holds each page"
+      ],
+      [
+       "1",
+       "an address used by the program is translated into a physical address using the page table"
+      ],
+      [
+       "ALT 1",
+       "a page is loaded only when it is needed"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain how virtual memory allows all of these programs to be open, and why the computer may become very slow.",
+     "scheme": [
+      [
+       "1",
+       "part of secondary storage is used as if it were main memory"
+      ],
+      [
+       "1",
+       "pages that are not in use are moved out to secondary storage, and are moved back when they are needed (swapping)"
+      ],
+      [
+       "1",
+       "secondary storage is much slower to access than main memory"
+      ],
+      [
+       "1",
+       "with too little main memory, pages are moved in and out so often that the processor spends most of its time waiting (thrashing)"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2023 C2 (topic only)",
+   "explanation": "Say how the programs are divided first, then explain where the part that does not fit is kept. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "ER diagrams and normalisation",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "A database is needed to record the objects that museums lend to exhibitions. A museum owns many objects, but each object is owned by one museum. An exhibition is held at one venue, and a venue holds many exhibitions. An object can be lent to many exhibitions over the years, and an exhibition contains many objects. For each loan of an object to an exhibition, the database must store the date on which the object arrives and the value for which it is insured.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Draw an entity relationship diagram to illustrate the scenario described above.",
+     "scheme": [
+      [
+       "1",
+       "MUSEUM to OBJECT, one-to-many"
+      ],
+      [
+       "1",
+       "VENUE to EXHIBITION, one-to-many"
+      ],
+      [
+       "1",
+       "OBJECT to LOAN and EXHIBITION to LOAN, both one-to-many, which replace the many-to-many link"
+      ],
+      [
+       "",
+       "The diagram must show clearly which end of each link is many."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Design a database structure in third normal form, clearly indicating the primary key [P] and the foreign keys [F] in each table.",
+     "scheme": [
+      [
+       "1",
+       "five tables, one for each entity, with a suitable primary key in every table"
+      ],
+      [
+       "1",
+       "MuseumID [F] in OBJECT"
+      ],
+      [
+       "1",
+       "VenueID [F] in EXHIBITION"
+      ],
+      [
+       "1",
+       "ObjectID [F] and ExhibitionID [F] in LOAN"
+      ],
+      [
+       "1",
+       "the arrival date and the insured value stored in LOAN and in no other table"
+      ],
+      [
+       "",
+       "Model design: MUSEUM (MuseumID [P], MuseumName, City); OBJECT (ObjectID [P], Description, MuseumID [F]); VENUE (VenueID [P], VenueName, Address); EXHIBITION (ExhibitionID [P], Title, StartDate, EndDate, VenueID [F]); LOAN (LoanID [P], ObjectID [F], ExhibitionID [F], ArrivalDate, InsuredValue). Accept the two foreign keys together as the primary key of LOAN. Ignore additional fields."
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2021 C2 Q2 (shape)",
+   "explanation": "The many-to-many link between objects and exhibitions needs a table of its own, and that table holds the facts about each loan. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Wireless networks",
+   "difficulty": 1710,
+   "style": "exam",
+   "q": "A village hall has a wireless network that is used by its staff and by members of the public.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Explain how collisions are avoided when many devices share one wireless access point.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "a device that wants to send listens to the channel first (carrier sense)"
+      ],
+      [
+       "1",
+       "if the channel is busy, the device waits for a random time and then listens again"
+      ],
+      [
+       "1",
+       "the device may send a request to send (RTS) and wait until the access point replies clear to send (CTS)"
+      ],
+      [
+       "ALT 1",
+       "the receiver sends an acknowledgement, and data that is not acknowledged is sent again"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Describe two measures that would make this wireless network more secure.",
+     "scheme": [
+      [
+       "1",
+       "encrypt the data with WPA2 or WPA3 and a strong pass phrase"
+      ],
+      [
+       "1",
+       "so that data that is intercepted cannot be read, and only people with the pass phrase can connect"
+      ],
+      [
+       "1",
+       "provide a separate network for the public (guest network)"
+      ],
+      [
+       "1",
+       "so that visitors cannot reach the files and devices of the staff"
+      ],
+      [
+       "ALT 1",
+       "allow only devices with known MAC addresses (MAC filtering)"
+      ],
+      [
+       "ALT 1",
+       "so an unknown device is refused, although an address can be copied"
+      ],
+      [
+       "ALT 1",
+       "change the default administrator password and name of the access point, so that it cannot be guessed"
+      ],
+      [
+       "",
+       "1 mark for each measure and 1 mark for its description, up to 4 marks."
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "2023 C2 Q2 (shape)",
+   "explanation": "On a wireless link a device cannot listen while it sends, so it tries to avoid a collision in place of detecting one. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Assembly language",
+   "difficulty": 1910,
+   "style": "exam",
+   "q": "Eight judges each give a dancer a score. A program is needed that will input the eight scores, one after another, and then output the highest score.\n\nThe assembly language commands available are shown in Figure 1. You may not need to use every command.\n\nUsing only the assembly language commands shown, write a program to carry out this task.",
+   "scheme": [
+    [
+     "1",
+     "inputs the first score and uses it as the highest so far (or sets the highest to a very low value)"
+    ],
+    [
+     "1",
+     "sets up a counter for the number of scores"
+    ],
+    [
+     "1",
+     "IN inside a labelled loop, so that each of the other scores is input"
+    ],
+    [
+     "1",
+     "CMP and a conditional jump the right way round, so that the highest score is replaced only by a larger one"
+    ],
+    [
+     "1",
+     "DEC on the counter and JNZ back to the start of the loop, so that exactly eight scores are input"
+    ],
+    [
+     "1",
+     "outputs the highest score once, after the loop has ended, and stops"
+    ],
+    [
+     "",
+     "Any working solution is accepted. Model answer:"
+    ],
+    [
+     "",
+     "MOV R1, 8 / IN R2 / DEC R1 / next: IN R3 / CMP R3, R2 / JLE skip / MOV R2, R3 / skip: DEC R1 / JNZ next / OUT R2 / HLT"
+    ]
+   ],
+   "marks": 6,
+   "source": "2023 C2 (shape)",
+   "explanation": "Use one register for the highest score so far, one for the new score and one to count down. The model program was run on five sets of scores. Checked on 25 December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 648 275\" style=\"width:648px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"636.2\" height=\"253.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"636.2\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"642.2\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"642.2\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"642.2\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"642.2\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"121.0\" x2=\"642.2\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"144.0\" x2=\"642.2\" y2=\"144.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"167.0\" x2=\"642.2\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"190.0\" x2=\"642.2\" y2=\"190.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"213.0\" x2=\"642.2\" y2=\"213.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"236.0\" x2=\"642.2\" y2=\"236.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">Command</text><text x=\"14.0\" y=\"44.0\">IN Rx</text><text x=\"14.0\" y=\"67.0\">OUT Rx</text><text x=\"14.0\" y=\"90.0\">MOV Rx, n</text><text x=\"14.0\" y=\"113.0\">MOV Rx, Ry</text><text x=\"14.0\" y=\"136.0\">CMP Rx, Ry</text><text x=\"14.0\" y=\"159.0\">DEC Rx</text><text x=\"14.0\" y=\"182.0\">JLE label</text><text x=\"14.0\" y=\"205.0\">JNZ label</text><text x=\"14.0\" y=\"228.0\">JMP label</text><text x=\"14.0\" y=\"251.0\">HLT</text><line x1=\"94.8\" y1=\"6.0\" x2=\"94.8\" y2=\"259.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"102.8\" y=\"21.0\" font-weight=\"bold\">Description</text><text x=\"102.8\" y=\"44.0\">Input a value into register Rx</text><text x=\"102.8\" y=\"67.0\">Output the value in register Rx</text><text x=\"102.8\" y=\"90.0\">Put the value n into register Rx</text><text x=\"102.8\" y=\"113.0\">Copy the value in register Ry into register Rx</text><text x=\"102.8\" y=\"136.0\">Compare the value in register Rx with the value in register Ry</text><text x=\"102.8\" y=\"159.0\">Subtract 1 from register Rx</text><text x=\"102.8\" y=\"182.0\">Jump to label if, in the last comparison, Rx was less than or equal to Ry</text><text x=\"102.8\" y=\"205.0\">Jump to label if the result of the last DEC was not zero</text><text x=\"102.8\" y=\"228.0\">Jump to label</text><text x=\"102.8\" y=\"251.0\">Stop the program</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "File organisation",
+   "difficulty": 1750,
+   "style": "exam",
+   "q": "A leisure park uses files in several different ways:\n- a log of every error message produced by its rides, in the order in which the messages occur\n- the wages file for its 400 employees, all of whom are paid on the last day of each month\n- a file of season tickets, which is searched each time a visitor holds a ticket against the reader at the gate\n- a price list which is kept in order, is printed in full each morning and is searched many times each day.\n\nFor each of these four files, state the most suitable method of file organisation and justify your answer.",
+   "scheme": [
+    [
+     "1",
+     "error log: serial"
+    ],
+    [
+     "1",
+     "new records are simply added at the end as they happen, and no key order is needed"
+    ],
+    [
+     "1",
+     "wages: sequential (in order of employee number)"
+    ],
+    [
+     "1",
+     "almost every record is used in one run, so records are read once from start to end (high hit rate)"
+    ],
+    [
+     "1",
+     "season tickets: direct (random) access with a hashing algorithm"
+    ],
+    [
+     "1",
+     "one record is needed at once, and its location is calculated from the ticket number without reading other records"
+    ],
+    [
+     "1",
+     "price list: indexed sequential"
+    ],
+    [
+     "1",
+     "it can be read in order for printing, and the index gives quick access to one record"
+    ]
+   ],
+   "marks": 8,
+   "source": "2023 C2 and 2019 C2 (shape)",
+   "explanation": "Ask how many records are used each time, and whether the order matters. Name the method, then give the reason from this file. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Control systems",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "The grass on a football pitch is watered automatically by a computer system.\n\nDescribe how sensors, an analogue to digital converter, the processor and actuators work together to keep the soil at the correct level of moisture.",
+   "scheme": [
+    [
+     "",
+     "Award one mark for each of the following, up to a maximum of 6 marks."
+    ],
+    [
+     "1",
+     "sensors in the soil measure the moisture at regular intervals"
+    ],
+    [
+     "1",
+     "the signal from a sensor is analogue, so the analogue to digital converter changes it into binary values"
+    ],
+    [
+     "1",
+     "the processor compares each value with the stored limits (the correct range)"
+    ],
+    [
+     "1",
+     "if the soil is too dry, the processor sends a signal, through a digital to analogue converter if needed, to an actuator"
+    ],
+    [
+     "1",
+     "the actuator opens a valve or switches on a pump, and closes it when the moisture is high enough"
+    ],
+    [
+     "1",
+     "the process repeats without end; the water changes the next reading, so the system uses feedback"
+    ],
+    [
+     "ALT 1",
+     "further inputs, such as a rain forecast, may stop the water from being used without need"
+    ]
+   ],
+   "marks": 6,
+   "source": "2019 C2 Q3 (topic only)",
+   "explanation": "Tell the story once round the loop, from the soil to the valve and back to the soil. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "Big Data and analytics",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "A water company has fitted 900 000 homes with meters that send a reading every hour. It also receives readings from sensors in its pipes, photographs from engineers and messages from customers.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Explain why this data can be described as Big Data.",
+     "scheme": [
+      [
+       "1",
+       "volume: the amount is very large, more than 21 million meter readings a day, too much for one ordinary database server"
+      ],
+      [
+       "1",
+       "velocity: new data arrives all the time and must be processed quickly"
+      ],
+      [
+       "1",
+       "variety: it is a mixture of structured data (readings) and unstructured data (photographs and messages)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Describe how the company could use predictive analytics on this data, and one concern that customers may have.",
+     "scheme": [
+      [
+       "1",
+       "patterns in past readings are used to build a model of normal use"
+      ],
+      [
+       "1",
+       "the model shows where a pipe is likely to leak or how much water will be needed on a hot day, so the company can act early"
+      ],
+      [
+       "1",
+       "privacy: hourly readings may show when a home is empty or how many people live there"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "2023 C2 (topic only); 2020 C2 (shape)",
+   "explanation": "Volume, velocity and variety are the three words to match to facts in the question. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Cyber security",
+   "subtopic": "Cryptography",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "A hospital sends a file of test results to a family doctor over the internet.\n\nExplain how asymmetric encryption and a digital signature can be used so that only the doctor can read the file, and so that the doctor can be sure that it came from the hospital and has not been changed.",
+   "scheme": [
+    [
+     "1",
+     "the hospital encrypts the file with the doctor’s public key"
+    ],
+    [
+     "1",
+     "only the doctor’s private key can decrypt it, and this key is never sent, so nobody else can read the file"
+    ],
+    [
+     "1",
+     "the hospital uses a hashing algorithm to produce a hash (digest) of the file"
+    ],
+    [
+     "1",
+     "the hospital encrypts the hash with its own private key; this is the digital signature"
+    ],
+    [
+     "1",
+     "the doctor decrypts the signature with the hospital’s public key, which shows that it came from the hospital"
+    ],
+    [
+     "1",
+     "the doctor calculates the hash of the file that was received: if the two hashes match, the file has not been changed"
+    ],
+    [
+     "",
+     "Accept an answer in which the file is encrypted with a symmetric key that is itself sent with the doctor’s public key."
+    ]
+   ],
+   "marks": 6,
+   "source": "2023 C2 Q10 (topic only)",
+   "explanation": "There are two pairs of keys. The doctor’s pair keeps the file secret, and the hospital’s pair shows who sent it. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "User interfaces",
+   "difficulty": 1650,
+   "style": "exam",
+   "q": "A railway company is designing a new machine that will sell tickets at its stations. The machine will be used by people of all ages, by visitors from other countries and by people with disabilities.\n\nDescribe three features that the interface of the machine should have, and explain how each one would help the people who use it.",
+   "scheme": [
+    [
+     "",
+     "1 mark for each feature and 1 mark for explaining how it helps the people who use the machine, up to 6 marks."
+    ],
+    [
+     "1",
+     "a choice of languages on the first screen, with clear pictures (icons)"
+    ],
+    [
+     "1",
+     "so that visitors who do not read English can buy a ticket without help"
+    ],
+    [
+     "1",
+     "large text and strong contrast between text and background, or a button that makes the text larger"
+    ],
+    [
+     "1",
+     "so that older people and people with poor sight can read the screen"
+    ],
+    [
+     "1",
+     "instructions that can be heard through a headphone socket, with buttons that can be felt"
+    ],
+    [
+     "1",
+     "so that people who cannot see the screen can use the machine"
+    ],
+    [
+     "ALT 1",
+     "few choices on each screen, in the same place each time, with the usual tickets first"
+    ],
+    [
+     "ALT 1",
+     "so that people who seldom use the machine, or are in a hurry, make fewer mistakes"
+    ],
+    [
+     "ALT 1",
+     "a back button and a summary to confirm before payment"
+    ],
+    [
+     "ALT 1",
+     "so that a mistake can be put right before any money is taken"
+    ],
+    [
+     "ALT 1",
+     "controls that can be moved to the lower part of the screen"
+    ],
+    [
+     "ALT 1",
+     "so that a person in a wheelchair can reach them"
+    ]
+   ],
+   "marks": 6,
+   "source": "2023 C2 Q3 (shape)",
+   "explanation": "Name a feature, then say who it helps and how. A feature that would suit any machine earns less than one that fits these people. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-q13",
+   "n": 13,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Applications",
+   "difficulty": 1960,
+   "style": "exam",
+   "q": "A supermarket chain plans to deliver food in small electric vans that drive themselves. Each van carries cameras, other sensors and a computer, and it is connected to the company’s control room by the mobile phone network.\n\nDiscuss how computer technology makes such a delivery service possible, and the problems that the company must solve before it can use the vans on public roads.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across your computer science course when answering this question.",
+   "scheme": [
+    [
+     "",
+     "Banded question. Decide the band first, then the mark within it."
+    ],
+    [
+     "",
+     "8 to 10 marks: a sustained line of reasoning that is coherent, relevant and logically structured, clear knowledge of the indicative content, a balanced answer justified with examples, and technical terms used confidently and accurately. The best answers explain how input, processing and communication work together in the van, weigh several problems and reach a supported conclusion."
+    ],
+    [
+     "",
+     "4 to 7 marks: an adequate line of reasoning with some structure, sound knowledge of the indicative content, some examples and mostly correct technical terms. Answers that cover only the technology or only the problems cannot score more than 6."
+    ],
+    [
+     "",
+     "1 to 3 marks: a few relevant points, limited structure and few technical terms."
+    ],
+    [
+     "",
+     "Indicative content: tick one row for each valid point that is explained, up to 10."
+    ],
+    [
+     "1",
+     "cameras, radar and distance sensors give a constant stream of input about the road, other vehicles and people"
+    ],
+    [
+     "1",
+     "the data must be processed in real time, because a late answer is a wrong answer when the van has to stop"
+    ],
+    [
+     "1",
+     "several processors or cores work in parallel, since many images each second must be analysed"
+    ],
+    [
+     "1",
+     "software that has learned from millions of examples recognises signs, lanes and people"
+    ],
+    [
+     "1",
+     "the processor sends signals to actuators that control the steering, the motor and the brakes, and the sensors then check the result (feedback)"
+    ],
+    [
+     "1",
+     "satellite navigation and a route algorithm find the shortest or quickest path between customers"
+    ],
+    [
+     "1",
+     "the mobile network lets the control room follow each van, send new orders and take over, but the van must still be safe when there is no signal, so the main decisions are made on board"
+    ],
+    [
+     "1",
+     "safety: a fault may kill, so there must be duplicate sensors and computers, a safe way to stop, and very thorough testing"
+    ],
+    [
+     "1",
+     "security: a criminal who gained access could steer a van or stop them all, so messages must be encrypted and updates must carry a digital signature"
+    ],
+    [
+     "1",
+     "privacy: the cameras film people in the street, so data protection law limits what may be kept and for how long"
+    ],
+    [
+     "ALT 1",
+     "law and ethics: it must be clear who is responsible for an accident, the company, the maker or the programmer"
+    ],
+    [
+     "ALT 1",
+     "drivers may lose their jobs, while new jobs appear in the control room and in maintenance"
+    ],
+    [
+     "ALT 1",
+     "heavy rain, snow or road works may confuse the sensors, so the service cannot run everywhere or all the time"
+    ],
+    [
+     "ALT 1",
+     "high cost of development against lower costs for each delivery later"
+    ],
+    [
+     "ALT 1",
+     "benefits: deliveries at any hour, fewer accidents caused by tired drivers, less pollution"
+    ],
+    [
+     "ALT 1",
+     "a balanced conclusion, for example a trial on a few quiet roads with a person watching each van"
+    ]
+   ],
+   "marks": 10,
+   "source": "2019 C2 Q12 (shape)",
+   "explanation": "Work through the van in order: input, processing, output, communication. Then take the problems: safety, security, privacy, law and jobs. Checked on 25 December 2026."
+  }
+ ]
+}
