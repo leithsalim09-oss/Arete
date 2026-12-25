@@ -72,7 +72,7 @@
    ],
    "marks": 6,
    "source": "New question, Eduqas style",
-   "explanation": "The address bus says where and the data bus carries what. Find the number of writes before the number of clock cycles. Checked on 25 December 2026."
+   "explanation": "The address bus says where and the data bus carries what. Find the number of writes before the number of clock cycles."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q02",
@@ -164,7 +164,7 @@
    ],
    "marks": 13,
    "source": "2023 C2 Q8 and 2021 C2 Q10 (shape)",
-   "explanation": "To subtract, add the two’s complement. To multiply by 10, think of 10 as 8 + 2. Checked on 25 December 2026."
+   "explanation": "To subtract, add the two’s complement. To multiply by 10, think of 10 as 8 + 2."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q03",
@@ -260,7 +260,7 @@
    ],
    "marks": 10,
    "source": "2023 C2 Q7 (shape)",
-   "explanation": "A foreign key is declared with REFERENCES. In UPDATE, SET comes before WHERE. Every query here was run in SQLite. Checked on 25 December 2026.",
+   "explanation": "A foreign key is declared with REFERENCES. In UPDATE, SET comes before WHERE. Every query here was run in SQLite.",
    "diagram": {
     "type": "svg",
     "alt": "BAND; SLOT",
@@ -276,7 +276,7 @@
    "subtopic": "Data transmission",
    "difficulty": 1700,
    "style": "exam",
-   "q": "A block of five characters is sent across a network. Each character has 7 bits of data followed by a parity bit. A last row of parity bits is added for the columns. Even parity is used.\n\nFigure 1 shows the block as it was received. One bit was changed during transmission.",
+   "q": "A block of five characters is sent across a network. Each character has 7 bits of data followed by a parity bit. A last row of parity bits is added for the columns. Even parity is used.\n\nFigure 2 shows the block as it was received. One bit was changed during transmission.",
    "parts": [
     {
      "label": "a",
@@ -331,7 +331,7 @@
    ],
    "marks": 8,
    "source": "New question, Eduqas style",
-   "explanation": "Count the 1s in each row and in each column. The wrong bit is where the odd row meets the odd column. Checked on 25 December 2026.",
+   "explanation": "Count the 1s in each row and in each column. The wrong bit is where the odd row meets the odd column.",
    "diagram": {
     "type": "svg",
     "alt": "Table",
@@ -347,7 +347,7 @@
    "subtopic": "Assembly language",
    "difficulty": 1910,
    "style": "exam",
-   "q": "Sensors at the gate of a car park send a code each time that a car passes. The code is 1 when a car enters and 2 when a car leaves. The code 0 is sent when the car park closes for the night.\n\nThe program must keep count of the cars in the car park, which is empty when the program starts. When the code 0 is input, the program must output the number of cars that are still in the car park and then stop.\n\nFor example, if the codes input are 1, 1, 2, 1 and 0, the program outputs 2.\n\nThe assembly language commands available are shown in Figure 1. You may not need to use every command.\n\nUsing only the assembly language commands shown, write a program to carry out this task.",
+   "q": "Sensors at the gate of a car park send a code each time that a car passes. The code is 1 when a car enters and 2 when a car leaves. The code 0 is sent when the car park closes for the night.\n\nThe program must keep count of the cars in the car park, which is empty when the program starts. When the code 0 is input, the program must output the number of cars that are still in the car park and then stop.\n\nFor example, if the codes input are 1, 1, 2, 1 and 0, the program outputs 2.\n\nThe assembly language commands available are shown in Figure 3. You may not need to use every command.\n\nUsing only the assembly language commands shown, write a program to carry out this task.",
    "scheme": [
     [
      "1",
@@ -384,7 +384,7 @@
    ],
    "marks": 6,
    "source": "2021 C2 Q3 (harder)",
-   "explanation": "Test for 0 first with BRZ. Subtract 1 and test again to find the code 1; anything left is a 2. The model program was run on four sets of codes. Checked on 25 December 2026.",
+   "explanation": "Test for 0 first with BRZ. Subtract 1 and test again to find the code 1; anything left is a 2. The model program was run on four sets of codes.",
    "diagram": {
     "type": "svg",
     "alt": "Table",
@@ -471,7 +471,7 @@
    ],
    "marks": 8,
    "source": "New question, Eduqas style",
-   "explanation": "Turn gigabytes into megabits before dividing by the speed: multiply by 1000 and then by 8. Checked on 25 December 2026."
+   "explanation": "Turn gigabytes into megabits before dividing by the speed: multiply by 1000 and then by 8."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q07",
@@ -482,7 +482,7 @@
    "subtopic": "Scheduling and processes",
    "difficulty": 1810,
    "style": "exam",
-   "q": "Four jobs are waiting to be run by an operating system, which runs one job at a time until it is finished. All four arrived at time 0, in the order shown in Figure 1. None of them has to wait for input or output.\n\nThe waiting time of a job is the time between its arrival and the moment at which it starts to run.",
+   "q": "Four jobs are waiting to be run by an operating system, which runs one job at a time until it is finished. All four arrived at time 0, in the order shown in Figure 4. None of them has to wait for input or output.\n\nThe waiting time of a job is the time between its arrival and the moment at which it starts to run.",
    "parts": [
     {
      "label": "a",
@@ -543,7 +543,7 @@
    ],
    "marks": 8,
    "source": "2023 C2 Q5 (topic only)",
-   "explanation": "The first job waits for 0 ms. Each later job waits for the total length of the jobs before it. Checked on 25 December 2026.",
+   "explanation": "The first job waits for 0 ms. Each later job waits for the total length of the jobs before it.",
    "diagram": {
     "type": "svg",
     "alt": "Table",
@@ -616,7 +616,7 @@
    ],
    "marks": 8,
    "source": "2021 C2 Q2 (harder)",
-   "explanation": "“Many” in both directions needs a link table in the middle, and its key is made of two foreign keys. Checked on 25 December 2026."
+   "explanation": "“Many” in both directions needs a link table in the middle, and its key is made of two foreign keys."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q09",
@@ -684,7 +684,7 @@
    ],
    "marks": 7,
    "source": "2020 C2 Q10 (shape)",
-   "explanation": "Write the value under each letter before adding. Any two words with the same letters have the same sum. Checked on 25 December 2026."
+   "explanation": "Write the value under each letter before adding. Any two words with the same letters have the same sum."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q10",
@@ -762,7 +762,7 @@
    ],
    "marks": 7,
    "source": "New question, Eduqas style",
-   "explanation": "Multiply by 26 for each letter. Every extra letter makes the attack 26 times as long. Checked on 25 December 2026."
+   "explanation": "Multiply by 26 for each letter. Every extra letter makes the attack 26 times as long."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q11",
@@ -830,7 +830,7 @@
    ],
    "marks": 6,
    "source": "New question, Eduqas style",
-   "explanation": "Link each point to this simulator: what goes in, what comes out, and what a real flight would cost or risk. Checked on 25 December 2026."
+   "explanation": "Link each point to this simulator: what goes in, what comes out, and what a real flight would cost or risk."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q12",
@@ -874,7 +874,7 @@
    ],
    "marks": 4,
    "source": "2021 C2 Q7 (harder)",
-   "explanation": "Work out the sequential time first, because it never changes. Then share the rest. Checked on 25 December 2026."
+   "explanation": "Work out the sequential time first, because it never changes. Then share the rest."
   },
   {
    "id": "goodbye-feb-cs-component-2-b-q13",
@@ -970,7 +970,7 @@
    ],
    "marks": 9,
    "source": "2021 C2 Q12 (9 mark banded)",
-   "explanation": "Take reliability, security and privacy in turn, with a benefit or a risk for this group of people in each. End with a decision and a condition. Checked on 25 December 2026."
+   "explanation": "Take reliability, security and privacy in turn, with a benefit or a risk for this group of people in each. End with a decision and a condition."
   }
  ]
 }
