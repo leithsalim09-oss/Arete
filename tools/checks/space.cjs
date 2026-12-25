@@ -82,12 +82,15 @@ const server = http.createServer((req, res) => {
   // one paper for every page, here and on the way in, and Undo puts back what each had
   const style = async () => {
     const p = await open(), f = await space(p), S = (id, i) => ({ id, sid: 'maths', tid: null, made: i, at: i, q: null, qh: 56, s: [{ k: 'p', c: 'ink', w: 2.6, t: i, d: 5, p: [50, 120, 0.5, 90, 124, 0.5] }], paper: i % 2 ? 'dots' : 'lined', night: false, mark: null });
-    const say = () => f.evaluate(() => Object.fromEntries([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.paper + (x.night ? ' night' : '')]))), ink = () => f.evaluate(() => JSON.stringify([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.s.map((k) => k.p)])));
+    const say = () => f.evaluate(() => Object.fromEntries([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.paper + (x.night ? ' night' : '') + (x.tint ? ' ' + x.tint : '')]))), ink = () => f.evaluate(() => JSON.stringify([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.s.map((k) => k.p)])));
     await f.evaluate((l) => { l.forEach((x) => NB.pages.set(x.id, { ...x, s: x.s.map((k) => Ink.make(k)) })); NB.addSet({ id: 'pQ', kind: 'race', sid: 'econ', name: 'A sim', at: 5, got: 1, of: 2, pages: [{ tid: null, q: [{ k: 't', v: 'Q' }], s: l[0].s, mark: { t: '', h: '', got: 1, of: 2 } }] }); NB.open(NB.pages.get('a')); }, [S('a', 1), S('b', 2)]);
     const was = await say(), drawn = await ink(); assert.deepEqual(was, { a: 'dots', b: 'lined', 'pQ-1': 'exam' });
-    await f.click('#paper'); await f.click('[data-p=squared]'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); await f.click('#nightsw'); assert.deepEqual(await say(), { a: 'squared night', b: 'squared night', 'pQ-1': 'squared night' });
+    await f.click('#paper'); await f.click('[data-p=squared]'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); await f.click('[data-shade="7"]'); assert.deepEqual(await say(), { a: 'squared night navy', b: 'squared night navy', 'pQ-1': 'squared night navy' });
     await f.click('#toast button'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); assert.equal(await ink(), drawn, 'the writing has not moved');
-    await f.evaluate(() => NB.addSet({ id: 'pR', kind: 'race', sid: 'econ', name: 'Later', at: 6, got: 1, of: 2, pages: [{ tid: null, q: null, s: [{ k: 'p', c: 'ink', w: 2.6, t: 1, d: 5, p: [50, 20, 0.5, 90, 24, 0.5] }], mark: null }] })); assert.equal((await say())['pR-1'], 'squared', 'a paper that comes later has it too');
+    await f.click('#paper'); await f.click('[data-shade="1"]'); assert.equal((await say()).a, 'squared cream', 'coloured paper');
+    // a colour you mixed is kept in a copy and on its way to another device; anything else falls back to the ordinary ink
+    assert.deepEqual(await f.evaluate(async () => { const st = (c) => ({ k: 'p', c, w: 2.6, t: 1, d: 1, p: [1, 1, 0.5, 9, 9, 0.5] }), k = Copies({ $: (q) => document.querySelector(q), pages: new Map(), sets: new Map(), pref: { get: (a, d) => d, set() {} }, real: () => false, shut: () => false, cloud: () => ({}) }).page({ id: 'x', sid: 'cs', s: ['teal', '#Ff00aa', 'url(x)'].map(st), tint: 'mint' }); return [k.tint, ...k.s.map((s) => s.c)]; }), ['mint', 'teal', '#Ff00aa', 'ink']);
+    await f.evaluate(() => NB.addSet({ id: 'pR', kind: 'race', sid: 'econ', name: 'Later', at: 6, got: 1, of: 2, pages: [{ tid: null, q: null, s: [{ k: 'p', c: 'ink', w: 2.6, t: 1, d: 5, p: [50, 20, 0.5, 90, 24, 0.5] }], mark: null }] })); assert.equal((await say())['pR-1'], 'squared cream', 'a paper that comes later has it too');
     await p.context().close();
   };
 

@@ -27,13 +27,13 @@
   const text = (p) => (p.q || []).map((b) => (b.k === 't' ? b.v : b.k === 'h' ? b.t : '')).join('\n'), subj = (p) => SUBJECTS.find((s) => s.id === p.sid) || SUBJECTS[0], tname = (p) => { const t = Q.topic(p.tid); return t ? t.name : 'Not filed yet'; };
   const real = (p) => (p.q || p.s.length) && !p.quiet; // an untouched blank page isn't worth listing, nor is a page of a lesson you have not got to
   const newest = (list) => list.filter(real).sort((a, b) => b.at - a.at), byTopic = (id) => newest([...pages.values()].filter((p) => p.tid === id));
-  const add = (o) => { const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sid: 'maths', tid: null, made: Date.now(), at: Date.now(), q: null, qh: 0, s: [], paper: pref.get('paper', 'lined'), night: pref.get('night', false), mark: null, ...o }; p.doc = p.doc || p.id; pages.set(p.id, p); return p; };
+  const add = (o) => { const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sid: 'maths', tid: null, made: Date.now(), at: Date.now(), q: null, qh: 0, s: [], paper: pref.get('paper', 'lined'), night: pref.get('night', false), tint: pref.get('tint', '') || undefined, mark: null, ...o }; p.doc = p.doc || p.id; pages.set(p.id, p); return p; };
   // pages that run on from one another are one thing (doc): one entry in the book, one topic. A page without a doc is a thing of its own
   const docOf = (p) => p.doc || p.id, order = (a, b) => a.made - b.made || (a.id < b.id ? -1 : 1), mates = (p) => (p.set ? [p] : [...pages.values()].filter((x) => !x.set && docOf(x) === docOf(p) && (x === p || real(x))).sort(order));
 
   // a finished paper or a lesson is a set: { id, kind: quali | race | mock | lesson, sid, tids, name, at, got, of, mins, limit, rank, grade, place }. Its questions are ordinary pages that carry its id and their number
   const KIND = { quali: 'Qualifying', race: 'Race sim', mock: 'Mock', lesson: 'Lesson' }, inSet = (id) => [...pages.values()].filter((p) => p.set === id).sort((a, b) => a.n - b.n), setOf = (p) => (p && p.set ? sets.get(p.set) : null), latest = () => [...sets.values()].sort((a, b) => b.at - a.at), loose = (id) => byTopic(id).filter((p) => !p.set);
-  const look = () => (pref.get('look') ? { paper: pref.get('paper', 'lined'), night: pref.get('night', false) } : {}); // the paper picked for every page, which new papers and lessons get too
+  const look = () => (pref.get('look') ? { paper: pref.get('paper', 'lined'), night: pref.get('night', false), tint: pref.get('tint', '') || undefined } : {}); // the paper picked for every page, which new papers and lessons get too
   const addSet = (z, at = z.at || Date.now()) => {
     const { pages: list, ago, ...o } = z; if (sets.has(o.id)) return; sets.set(o.id, { ...o, at, tids: [...new Set(list.map((p) => p.tid))] }); dirty.add(o.id);
     list.forEach((p, i) => { const id = `${o.id}-${i + 1}`; pages.set(id, { made: at, at: at - i, sid: o.sid, qh: 0, night: false, paper: 'exam', ...p, ...look(), id, set: o.id, n: i + 1, sample: !!o.sample, shift: p.s.length > 0, s: p.s.map((k) => Ink.make({ ...k, t: at + k.t })) }); dirty.add(id); });
@@ -69,7 +69,7 @@
   });
   const tool = ink.tool; Object.assign(tool.pen, pref.get('pen', {})); Object.assign(tool.hl, pref.get('hl', {})); Object.assign(tool.rub, pref.get('rub', {})); tool.finger = pref.get('finger', false);
   const setFinger = (v) => { tool.finger = v; pref.set('finger', v); };
-  const colour = (c) => Ink.INKS[c][ink.page && ink.page.night ? 1 : 0];
+  const colour = (c) => Ink.colour(c, ink.page && ink.page.night);
   const buttons = () => {
     $$('[data-tool]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.tool === tool.name); const i = $('i', b); if (i) i.style.setProperty('--c', colour(b.dataset.tool === 'hl' ? tool.hl.c : tool.pen.c)); });
     const [u, r] = ink.can(); $('#undo').disabled = !u; $('#redo').disabled = !r; body.dataset.pen = tool.name;
@@ -79,7 +79,7 @@
   // clothe: the question, paper and score on a page's leaf. dress: the same for the page you are on, with its labels
   const laid = new WeakMap(), raw = (p) => { const l = laid.get(p); return l && l.s === p.s ? { ...p, s: l.from, shift: true, qh: 0 } : p; }; // writing that has only been moved below its question to be shown is not a change to send
   const clothe = (l, measure) => {
-    const p = l.page; l.q.className = 'q ' + (p.q ? (p.set ? 'qq sat' : 'qq') : 'clean'); l.q.innerHTML = p.q ? Q.blocks(p.q) : ''; l.sheet.dataset.paper = ruled(p); l.sheet.classList.toggle('night', !!p.night); l.gpt.hidden = !!p.set;
+    const p = l.page; l.q.className = 'q ' + (p.q ? (p.set ? 'qq sat' : 'qq') : 'clean'); l.q.innerHTML = p.q ? Q.blocks(p.q) : ''; l.sheet.dataset.paper = ruled(p); l.sheet.classList.toggle('night', !!p.night); if (p.tint) l.sheet.dataset.tint = p.tint; else delete l.sheet.dataset.tint; l.gpt.hidden = !!p.set;
     if (el.view.clientWidth) { const h = l.q.offsetHeight; if (measure || !p.qh || !p.q) p.qh = h; if (p.shift) { const from = p.s; p.s = Ink.shift(p, -1e9, p.qh); delete p.shift; laid.set(p, { from, s: p.s }); } } l.rule.style.top = p.qh + 'px';
     const s = l.score; s.hidden = !p.mark; if (p.mark) { s.classList.toggle('say', !!p.mark.say); s.textContent = p.mark.say || (p.mark.got === null ? 'Marked' : `${p.mark.got}/${p.mark.of}`); s.setAttribute('aria-label', `Marked ${s.textContent}. Read the marking`); }
   };
@@ -89,7 +89,7 @@
   const line = (p) => {
     if (p.set && sets.has(p.set)) return inSet(p.set);
     const l = [...pages.values()].filter((x) => x === p || !x.set && docOf(x) === docOf(p) && (!blank(x) || spare.has(x))).sort(order), end = l[l.length - 1];
-    if (end === p || !blank(end)) { const n = add({ doc: docOf(end), sid: end.sid, tid: end.tid, paper: end.paper, night: end.night, made: Math.max(Date.now(), end.made + 1) }); spare.add(n); l.push(n); } return l;
+    if (end === p || !blank(end)) { const n = add({ doc: docOf(end), sid: end.sid, tid: end.tid, paper: end.paper, night: end.night, tint: end.tint, made: Math.max(Date.now(), end.made + 1) }); spare.add(n); l.push(n); } return l;
   };
   const restack = () => { if (ink.page && pages.has(ink.page.id)) ink.run(line(ink.page)); };
   const BOARD = { maths: 'edexcel', cs: 'eduqas', econ: 'aqa' }, ruled = (p) => (p.paper === 'exam' ? BOARD[p.sid] || 'edexcel' : p.paper);
@@ -183,17 +183,19 @@
   const showPop = (html, at, kind) => {
     if (kind !== 'sel') pop.className = '';
     pop.innerHTML = html; pop.kind = kind; pop.hidden = false; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : at, w = pop.offsetWidth, h = pop.offsetHeight, x = kind === 'left' ? r.left : (r.left + r.right) / 2 - w / 2;
-    pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, x)) + 'px'; let y = r.bottom + 10; if (kind === 'sel') y = r.top - h - 12 > 130 ? r.top - h - 12 : Math.min(innerHeight - h - 16, r.bottom + 14); pop.style.top = y + 'px';
+    pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, x)) + 'px'; let y = r.bottom + 10; if (kind === 'sel') y = r.top - h - 12 > 130 ? r.top - h - 12 : Math.min(innerHeight - h - 16, r.bottom + 14); pop.style.top = Math.max(10, Math.min(innerHeight - h - 10, y)) + 'px';
   };
   document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,#marks,.score,.gpt,#safe')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
-  const dots = (list, on) => `<div class="row">${list.map((c) => `<button class="dot" data-c="${c}" aria-label="${c}" aria-pressed="${c === on}"><i style="--c:${colour(c)}"></i></button>`).join('')}</div>`;
+  const PENS = ['ink', 'black', 'grey', 'blue', 'teal', 'green', 'orange', 'red', 'pink', 'purple', 'brown'], HLS = ['sun', 'peach', 'rose', 'lilac', 'sky', 'mint'], mixed = pref.get('mixed', []); // mixed: the last few colours you made yourself
+  const dot = (c, on, act = `data-c="${c}"`) => `<button class="dot" ${act} aria-label="${c === 'ink' ? 'navy' : c}" aria-pressed="${c === on}"><i style="--c:${colour(c)}"></i></button>`;
+  const dots = (list, on) => `<div class="inks">${[...list, ...mixed].map((c) => dot(c, on)).join('')}<label class="dot mix" title="Mix your own"><i></i><input type="color" id="mix" aria-label="Mix your own colour" value="${/^#/.test(on) ? on : Ink.colour(on)}"></label></div>`;
   const sizes = (list, on, k = 1) => `<div class="row">${list.map(([n, w]) => `<button class="sz" data-w="${w}" aria-label="${n}" aria-pressed="${w === on}"><i style="--h:${Math.max(2, w * k)}px"></i></button>`).join('')}</div>`;
   const toolPop = (name, at) => {
     if (name === 'lasso') return;
     if (name === 'rub') { showPop(`<h2>Eraser</h2><div class="row"><button data-whole="1" aria-pressed="${tool.rub.whole}">Whole strokes</button><button data-whole="" aria-pressed="${!tool.rub.whole}">Only what I rub</button></div>`, at, 'tool'); $$('[data-whole]', pop).forEach((b) => { b.onclick = () => { tool.rub.whole = !!b.dataset.whole; tool.rub.r = b.dataset.whole ? 11 : 9; pref.set('rub', tool.rub); closePop(); }; }); return; }
     const t = name === 'hl' ? tool.hl : tool.pen;
-    showPop(`<h2>${name === 'hl' ? 'Highlighter' : 'Pen'}</h2>${dots(name === 'hl' ? ['sun', 'rose', 'sky'] : ['ink', 'black', 'red', 'green'], t.c)}${name === 'hl' ? sizes([['Thin', 11], ['Medium', 18], ['Thick', 27]], t.w, 0.7) : sizes([['Fine', 1.8], ['Medium', 2.6], ['Bold', 4]], t.w, 1.3)}<p class="none" style="padding:12px 0 0;font-size:14.500px;color:var(--lo)">Hold still at the end of a line or circle and it straightens.</p>`, at, 'tool');
-    $$('[data-c]', pop).forEach((b) => { b.onclick = () => { t.c = b.dataset.c; keep(); }; }); $$('[data-w]', pop).forEach((b) => { b.onclick = () => { t.w = +b.dataset.w; keep(); }; });
+    showPop(`<h2>${name === 'hl' ? 'Highlighter' : 'Pen'}</h2>${dots(name === 'hl' ? HLS : PENS, t.c)}${name === 'hl' ? sizes([['Thin', 11], ['Medium', 18], ['Thick', 27]], t.w, 0.7) : sizes([['Fine', 1.8], ['Medium', 2.6], ['Bold', 4]], t.w, 1.3)}<p class="none" style="padding:12px 0 0;font-size:14.500px;color:var(--lo)">Hold still at the end of a line or circle and it straightens.</p>`, at, 'tool');
+    $$('[data-c]', pop).forEach((b) => { b.onclick = () => { t.c = b.dataset.c; keep(); }; }); $('#mix').oninput = (e) => { t.c = e.target.value; pref.set(name, t); buttons(); }; $('#mix').onchange = (e) => { const c = t.c = e.target.value; if (!mixed.includes(c)) { mixed.push(c); if (mixed.length > 6) mixed.shift(); pref.set('mixed', mixed); } keep(); }; $$('[data-w]', pop).forEach((b) => { b.onclick = () => { t.w = +b.dataset.w; keep(); }; });
     const keep = () => { pref.set(name, t); buttons(); toolPop(name, at); };
   };
   const setTool = (n) => { closePop(); ink.setTool(n); buttons(); };
@@ -201,7 +203,7 @@
   $('#undo').onclick = () => { ink.undo(); buttons(); }; $('#redo').onclick = () => { ink.redo(); buttons(); };
   const selMenu = (box) => {
     if (pop.kind !== 'sel') { closePop(); pop.className = 'bubble'; }
-    showPop(`<button data-s="copy"><b>Copy this bit</b></button>${['ink', 'red', 'green'].map((c) => `<button class="dot" data-s="${c}" aria-label="Make it ${c}"><i style="--c:${colour(c)}"></i></button>`).join('')}<button data-s="two">Duplicate</button><button data-s="del">Delete</button>`, box, 'sel');
+    showPop(`<button data-s="copy"><b>Copy this bit</b></button>${['ink', 'blue', 'green', 'orange', 'red', 'purple'].map((c) => dot(c, null, `data-s="${c}"`)).join('')}<button data-s="two">Duplicate</button><button data-s="del">Delete</button>`, box, 'sel');
     $$('[data-s]', pop).forEach((b) => { b.onclick = () => { const s = b.dataset.s; if (s === 'copy') copyBit(); else if (s === 'two') ink.copy(); else if (s === 'del') ink.remove(); else ink.recolor(s); buttons(); }; });
   };
   // exam paper: 'exam' is the page's own subject, so a page that moves to another subject changes with it
@@ -211,17 +213,19 @@
     ['cs', 'Comp Sci', 'Eduqas', `linear-gradient(90deg,#0000 17%,#555 17% calc(17% + 1px),#0000 0),${lines('#9aa')}`],
     ['econ', 'Economics', 'AQA', `linear-gradient(#333,#333) 5px 6px/1px 100% no-repeat,linear-gradient(#333,#333) calc(100% - 13px) 6px/1px 100% no-repeat,linear-gradient(#333,#333) 5px 6px/calc(100% - 18px) 1px no-repeat,${lines('#777')} 10px 16px/calc(100% - 28px) 100% no-repeat`]];
   const sw = (id, name, on, note = '') => `<button class="item" id="${id}" role="switch" aria-checked="${on}"><span>${name}${note ? `<br><small>${note}</small>` : ''}</span><i class="sw"></i></button>`;
+  // the colour of the paper: [dark, tint, name, colour]. The same colours are in notebook.css
+  const SHADES = [[false, '', 'White', '#ffffff'], [false, 'cream', 'Cream', '#fbf3df'], [false, 'rose', 'Rose', '#fceaea'], [false, 'mint', 'Mint', '#e6f5ea'], [false, 'sky', 'Sky', '#e5f0fc'], [false, 'lilac', 'Lilac', '#efe9fb'], [true, '', 'Black', '#121417'], [true, 'navy', 'Navy', '#101c38'], [true, 'board', 'Chalkboard', '#142c22'], [true, 'plum', 'Plum', '#28182f']];
   // one paper for every page, in every book: the ones already written on and the ones to come
   const restyle = (o) => {
-    const was = [...pages.values()].map((p) => [p, { paper: p.paper, night: p.night }]), before = { paper: pref.get('paper', 'lined'), night: pref.get('night', false), look: pref.get('look', false) }, now = { paper: ink.page.paper, night: !!ink.page.night, ...o };
-    const wear = (list, pr) => { Object.entries(pr).forEach(([k, v]) => pref.set(k, v)); const ids = list.filter(([p, l]) => pages.get(p.id) === p && (p.paper !== l.paper || !!p.night !== !!l.night)).map(([p, l]) => { Object.assign(p, l); if (!blank(p) || p.set) dirty.add(p.id); return p.id; }); shots.clear(); flush(); ink.stale(ids); dress(false); ink.refresh(); };
-    wear(was.map(([p]) => [p, 'paper' in o ? { paper: o.paper, night: !!p.night } : { paper: p.paper, night: o.night }]), 'paper' in o ? { paper: now.paper, look: true } : { night: now.night, look: true });
-    const many = was.filter(([p]) => real(p)).length; if (many > 1) toast('paper' in o ? (o.paper === 'exam' ? 'Every page now has its own subject\u2019s exam paper.' : 'Changed on every page.') : o.night ? 'Every page is night paper now.' : 'Every page is white paper now.', [['Undo', () => wear(was, before)]]);
+    const of = (p) => ({ paper: p.paper, night: !!p.night, tint: p.tint || undefined }), was = [...pages.values()].map((p) => [p, of(p)]), before = { paper: pref.get('paper', 'lined'), night: pref.get('night', false), tint: pref.get('tint', ''), look: pref.get('look', false) };
+    const wear = (list, pr) => { Object.entries(pr).forEach(([k, v]) => pref.set(k, v || (k === 'tint' ? '' : v))); const ids = list.filter(([p, l]) => { const n = of(p); return pages.get(p.id) === p && (n.paper !== l.paper || n.night !== l.night || n.tint !== l.tint); }).map(([p, l]) => { Object.assign(p, l); if (!blank(p) || p.set) dirty.add(p.id); return p.id; }); shots.clear(); flush(); ink.stale(ids); dress(false); ink.refresh(); };
+    wear(was.map(([p, l]) => [p, { ...l, ...o }]), { ...of(ink.page), ...o, look: true });
+    const many = was.filter(([p]) => real(p)).length; if (many > 1) toast('paper' in o ? (o.paper === 'exam' ? 'Every page now has its own subject\u2019s exam paper.' : 'Changed on every page.') : `Every page is ${SHADES.find((v) => v[0] === o.night && v[1] === (o.tint || ''))[2].toLowerCase()} now.`, [['Undo', () => wear(was, before)]]);
   };
   const paperPop = () => {
-    const p = ink.page, many = p.set ? 1 : mates(p).filter(real).length; showPop(`<h2>Paper</h2><div class="papers">${PAPERS.map(([k, n, b]) => `<button data-p="${k}" aria-pressed="${p.paper === k}"><i style="background:${b === 'none' ? '#fff' : b + ',#fff'}"></i>${n}</button>`).join('')}</div><h3>Exam paper</h3><div class="papers three">${EXAMS.map(([k, n, by, b]) => `<button data-p="${k === p.sid ? 'exam' : BOARD[k]}" aria-pressed="${ruled(p) === BOARD[k]}"><i style="background:${b},#fff"></i>${n}<small>${by}</small></button>`).join('')}</div><hr>${sw('nightsw', 'Night paper', p.night, 'It still copies as black on white')}${sw('fingsw', 'Write with a finger', tool.finger)}${p.s.length > 2 ? '<button class="item" id="rep">Replay my working</button>' : ''}${p.q && !p.set ? '<button class="item" id="noq">Take the question off</button>' : ''}${p.set ? '' : '<button class="item" id="bin">Delete this page</button>'}${many > 1 ? `<button class="item" id="copyall">Copy all ${many} pages</button><button class="item" id="binall">Delete all ${many} pages</button>` : ''}`, $('#paper'), 'paper');
+    const p = ink.page, many = p.set ? 1 : mates(p).filter(real).length; showPop(`<h2>Paper</h2><div class="papers">${PAPERS.map(([k, n, b]) => `<button data-p="${k}" aria-pressed="${p.paper === k}"><i style="background:${b === 'none' ? '#fff' : b + ',#fff'}"></i>${n}</button>`).join('')}</div><h3>Exam paper</h3><div class="papers three">${EXAMS.map(([k, n, by, b]) => `<button data-p="${k === p.sid ? 'exam' : BOARD[k]}" aria-pressed="${ruled(p) === BOARD[k]}"><i style="background:${b},#fff"></i>${n}<small>${by}</small></button>`).join('')}</div><h3>Colour</h3><div class="inks">${SHADES.map(([n, t, name, c], i) => `<button class="dot" data-shade="${i}" aria-label="${name} paper" title="${name}" aria-pressed="${n === !!p.night && t === (p.tint || '')}"><i style="--c:${c}"></i></button>`).join('')}</div><p class="none tip">Copied pages stay black on white.</p><hr>${sw('fingsw', 'Write with a finger', tool.finger)}${p.s.length > 2 ? '<button class="item" id="rep">Replay my working</button>' : ''}${p.q && !p.set ? '<button class="item" id="noq">Take the question off</button>' : ''}${p.set ? '' : '<button class="item" id="bin">Delete this page</button>'}${many > 1 ? `<button class="item" id="copyall">Copy all ${many} pages</button><button class="item" id="binall">Delete all ${many} pages</button>` : ''}`, $('#paper'), 'paper');
     $$('[data-p]', pop).forEach((b) => { b.onclick = () => { restyle({ paper: b.dataset.p }); paperPop(); }; });
-    $('#nightsw').onclick = () => { restyle({ night: !p.night }); paperPop(); }; $('#fingsw').onclick = () => { setFinger(!tool.finger); paperPop(); };
+    $$('[data-shade]', pop).forEach((b) => { b.onclick = () => { const [night, tint] = SHADES[b.dataset.shade]; restyle({ night, tint: tint || undefined }); buttons(); paperPop(); }; }); $('#fingsw').onclick = () => { setFinger(!tool.finger); paperPop(); };
     if ($('#rep')) $('#rep').onclick = () => { closePop(); replay(); }; if ($('#noq')) $('#noq').onclick = () => { closePop(); const was = p.qh, e = ink.leaf.q; e.className = 'q clean'; e.innerHTML = ''; const h = e.offsetHeight; ink.commit({ q: null, qh: h, s: ink.shift(was, h - was) }); dress(false); ink.refresh(); };
     if ($('#copyall')) $('#copyall').onclick = () => { closePop(); copyAll(); };
     if ($('#binall')) $('#binall').onclick = () => { closePop(); const l = mates(p); l.forEach((x) => { pages.delete(x.id); dirty.add(x.id); }); flush(); open(add({ sid: p.sid, tid: p.tid })); toast(`${plural(l.length, 'page')} deleted.`, [['Undo', () => { l.forEach((x) => { pages.set(x.id, x); dirty.add(x.id); }); open(p); }]]); };
@@ -301,9 +305,9 @@
   const whole = async (p) => (await onBench(p)).c;
   // the page as it looks, ruled lines and all, drawn once for each change
   const shot = async (p) => {
-    const hit = shots.get(p.id), key = p.at + ruled(p) + p.s.length + (p.mark ? 1 : 0); if (hit && hit.key === key) return hit.c;
+    const hit = shots.get(p.id), key = p.at + ruled(p) + (p.tint || '') + p.s.length + (p.mark ? 1 : 0); if (hit && hit.key === key) return hit.c;
     const { c, qh } = await onBench(p, [0, 0, 720, 960], 480), x = c.getContext('2d'), k = c.width / 720;
-    x.setTransform(k, 0, 0, k, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ccd3dd';
+    x.setTransform(k, 0, 0, k, 0, 0); x.globalCompositeOperation = 'multiply'; if (p.tint && !p.night) { x.fillStyle = SHADES.find((v) => v[1] === p.tint)[3]; x.fillRect(0, 0, 720, 960); } x.fillStyle = '#ccd3dd';
     const top = p.qh || qh || 130, how = ruled(p), step = how === 'squared' ? 30 : 36, [from, to] = { edexcel: [44, 676], aqa: [66, 658], eduqas: [92, 720] }[how] || [0, 720], bar = (a, b, w, h) => x.fillRect(a, b, w, h);
     if (!/dots|plain/.test(how)) for (let y = top + step; y < 960; y += step) bar(from, y - 1.5, to - from, 1.5); if (how === 'squared') for (let v = step; v < 720; v += step) bar(v - 1.5, top, 1.5, 960 - top);
     if (how === 'edexcel') { x.fillStyle = '#e2e2e2'; bar(0, 0, 30, 960); bar(690, 0, 30, 960); } x.fillStyle = '#777'; if (how === 'aqa') { bar(14, 14, 658, 1.5); bar(14, 14, 1.5, 946); bar(670.5, 14, 1.5, 946); }
@@ -414,7 +418,7 @@
     touch: (ids) => ids.forEach((id) => { dirty.add(id); shots.delete(id); }),
     show(ids, gone) { // these pages came in, and those were deleted on another device
       report(); copies.nudge(); const p = ink.page, all = [...pages.values()].filter(real), same = all[0];
-      if (all.some((x) => !x.set) && all.some((x) => x.set) && all.every((x) => x.paper === same.paper && !!x.night === !!same.night)) { pref.set('paper', same.paper); pref.set('night', !!same.night); pref.set('look', true); } // one paper picked for everything on another device
+      if (all.some((x) => !x.set) && all.some((x) => x.set) && all.every((x) => x.paper === same.paper && !!x.night === !!same.night && (x.tint || '') === (same.tint || ''))) { pref.set('paper', same.paper); pref.set('night', !!same.night); pref.set('tint', same.tint || ''); pref.set('look', true); } // one paper picked for everything on another device
       if (writing()) {
         const lost = gone.find((x) => x.id === p.id); if (ids.includes(p.id)) { ink.forget(); dress(); ink.refresh(); buttons(); } else if (!lost) label(); ink.stale(ids);
         if (lost) { const near = line(p).filter((x) => x !== p && !blank(x)).pop(), next = near || newest([...pages.values()])[0]; if (next) open(next, true); else open(add({}), true); toast('That page was deleted on another device.', [['Keep it', () => { pages.set(p.id, p); open(p); }]], 12000); }

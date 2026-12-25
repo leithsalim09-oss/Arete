@@ -3,7 +3,18 @@
    paper; the stroke being written is drawn on its own layer the moment each point arrives, which is what keeps it from lagging. */
 (function () {
   const W = 720, TILE = 360, PAGE = 1008, GAP = 14, SHARP = 6; // SHARP: the most pixels a unit of paper gets, so a big zoom can't run an iPad out of memory
-  const INKS = { ink: ['#14307c', '#f2efe8'], black: ['#17181b', '#a9b8d8'], red: ['#c4262e', '#ff8a85'], green: ['#12734a', '#7fd4a8'], sun: ['#ffd84a', '#c9a21c'], rose: ['#ff9db0', '#b04a62'], sky: ['#8fd0ff', '#2f7fb8'] };
+  // each colour on light paper, and on dark
+  const INKS = {
+    ink: ['#14307c', '#f2efe8'], black: ['#17181b', '#a9b8d8'], grey: ['#6a7079', '#969daa'], blue: ['#1f6fd6', '#6fb1ff'], teal: ['#0b7a80', '#5fd0d2'], green: ['#12734a', '#7fd4a8'],
+    orange: ['#c4570a', '#ffb06b'], red: ['#c4262e', '#ff8a85'], pink: ['#c42a78', '#ff96c8'], purple: ['#6a37bd', '#c3a4ff'], brown: ['#7a4a24', '#d8ae88'],
+    sun: ['#ffd84a', '#c9a21c'], peach: ['#ffb870', '#b56a22'], rose: ['#ff9db0', '#b04a62'], lilac: ['#c9acff', '#7d5cc9'], sky: ['#8fd0ff', '#2f7fb8'], mint: ['#8fe0ae', '#2c8a58']
+  };
+  // a colour you mixed yourself is kept as it is (#rrggbb), and only moved when it would vanish into the paper
+  const shade = new Map(), colour = (c, night) => {
+    if (INKS[c]) return INKS[c][night ? 1 : 0]; if (!/^#[0-9a-f]{6}$/i.test(c)) return INKS.ink[night ? 1 : 0]; const key = c + !!night; if (shade.has(key)) return shade.get(key);
+    const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), light = (v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11) / 255, to = night ? Math.max(0, (0.42 - light) / (1 - light)) : Math.max(0, 1 - 0.8 / light), end = night ? 255 : 0;
+    const out = '#' + v.map((n) => Math.round(n + (end - n) * to).toString(16).padStart(2, '0')).join(''); shade.set(key, out); return out;
+  };
   const HL = 0.42; // how strong the highlighter is
   const now = () => performance.now(), r2 = (n) => Math.round(n * 100) / 100; // coarser than this and a slow line comes out lumpy
 
@@ -38,7 +49,7 @@
   const shapes = new WeakMap();
   const shape = (s) => { let v = shapes.get(s); if (!v) shapes.set(s, v = s.k === 'h' ? ribbon(s.p) : outline(s.p, s.w)); return v; };
   function paint(x, s, night, fresh) {
-    const c = INKS[s.c] ? INKS[s.c][night ? 1 : 0] : s.c, path = fresh ? (s.k === 'h' ? ribbon(s.p) : outline(s.p, s.w)) : shape(s);
+    const c = colour(s.c, night), path = fresh ? (s.k === 'h' ? ribbon(s.p) : outline(s.p, s.w)) : shape(s);
     if (s.k === 'h') { x.strokeStyle = c; x.lineWidth = s.w; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(path); } else { x.fillStyle = c; x.fill(path); }
   }
   const box = (p, w) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 3) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); } return [a - w, b - w, c + w, d + w]; };
@@ -350,5 +361,5 @@
     };
   };
   const shift = (page, from, by) => page.s.map((s) => (s.b[1] >= from - 6 ? make({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + by : v)) }) : s)); // the writing below a point, moved down
-  Object.assign(window.Ink, { shift, paint, make, all, W, HL, INKS });
+  Object.assign(window.Ink, { shift, paint, make, all, colour, W, HL, INKS });
 })();
