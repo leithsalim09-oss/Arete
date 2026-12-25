@@ -12,6 +12,9 @@ that still exist) is in `docs/flashcards.md`.
 - `play-cards.js`: puts the cards in the save, carries progress over, keeps the old cards, shows the card.
 - `play/index.html`, `card.js`, `card.css`, `kinds.js`, `engines.js`, `tables.js`: the page the card is on. It is laid over the
   study screen as a frame, because its styles and the app's share names. It saves nothing itself.
+- `play/test-card.js`: marks right and wrong answers to a card. `tools/play/check.js` runs it here, and the app runs it on a fix
+  before using it.
+- `card-fixes.js`: the comments on cards, the fixes ChatGPT sends back and the old versions. How it works: `docs/card-fixes.md`.
 
 ## What is in the save
 
@@ -20,7 +23,8 @@ that still exist) is in `docs/flashcards.md`.
   cases already had.
 - `state.cardsOld` holds the old cards the new ones replaced, with their progress. `#/cards/old` lists them and brings any
   back (`kept` marks one that was brought back). Nothing is deleted.
-- `state.playGone`: cards deleted on purpose, so they are not made again. `state.cardNotes`: "Something wrong with this card?".
+- `state.playGone`: cards deleted on purpose, so they are not made again. `state.cardNotes`: "Something wrong with this card?",
+  with the answer and the mark. `state.cardFixes`: cards ChatGPT has fixed (`docs/card-fixes.md`).
 
 `A.upgradeCards` does all of this each time a save is opened or arrives from the cloud, and gives the same result every
 time. A new card takes the progress of the old cards named in its `replaces` (the weakest one that had been studied).
@@ -29,7 +33,8 @@ time. A new card takes the progress of the old cards named in its `replaces` (th
 
 Full marks and quick is Easy, full marks is Good, half or more is Hard, less is Again. A new card is back in 9 days, 4 days
 or 1 day; Again brings it back later in the session and then tomorrow. After that the usual intervals apply, except that Hard
-halves the wait. Good or Easy moves a card up the ladder, Again moves it down.
+halves the wait. Good or Easy moves a card up the ladder, Again moves it down. "I got this wrong" takes off a mark you should not
+have had, and "I said this" adds one, before the answer is saved. Both change the date it comes back.
 
 - Cards are for keeping a topic you have learnt, not for learning it. Only topics that are switched on reach Today, new cards
   and reviews alike: "I've learnt this" on the Cards tab or the topic's page. `state.cardTopics[topicId] = {on, t}` holds the

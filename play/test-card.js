@@ -17,6 +17,10 @@ window.CHECKCARDS = cards => {
           const st = {changed() {}}, no = {changed() {}}; let el = document.createElement('div');
           const words = [...(q.points || []).map(x => x.text), ...(q.steps || []).map(x => typeof x === 'string' ? x : x.say), ...(q.rows && q.cols && q.kind === 'compare' ? q.rows.flatMap(r => r.cells.map(x => x.text)) : [])];
           if (!q.code && q.kind !== 'sql' && q.kind !== 'asm') words.forEach(t => { if (/\((?!x\)|1\))|\be\.g\.|\/| etc/.test(t.replace(/\$[^$]*\$|<[^>]+>|d[uy]\/dx/g, ''))) say(w, 'aside in “' + t + '”'); });
+          if (q.kind === 'type') q.points.forEach(x => {
+            const list = a => Array.isArray(a) && a.length > 0;
+            if (!x.re && !(list(x.ways) && x.ways.every(a => list(a) && a.every(g => list(g) && g.every(s => typeof s === 'string' && s && !s.includes('|')))))) say(w, 'ways must be a list of ways, each a list of groups, each a list of words, in “' + x.text + '”');
+          });
           if (q.kind === 'type' && (q.need || q.points.length) > (q.plan ? 8 : 4)) say(w, `more than ${q.plan ? 8 : 4} marks to type`);
           if (q.kind === 'order' && q.steps.length > 6) say(w, 'more than 6 steps');
           const same = (a, m) => { if (new Set(a).size !== a.length) say(w, m); };

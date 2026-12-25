@@ -83,6 +83,10 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     ['broken JSON', '{"card": {"id": "' + H + '", "why": "x"', /cut off|broken/]
   ];
   for (const [what, args, why] of wrong) { const bad = await send(args, typeof args === 'string'); assert.match(bad, why, what); assert.equal(await now(), null, what); }
+  assert.match(await send({ card: { id: H, Q: good((q) => { q[0].points[0].ways = [['mathematical', 'function|formula']]; }) }, changed: 'x' }), /ways must be a list/);
+  /* the example in the instructions is a fix that works */
+  const eg = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/card-fixes.md'), 'utf8').match(/```json\n([\s\S]*?)\n```/)[1]);
+  assert.ok((await p.evaluate(async (f) => (await A.playCards.page()).tryFix(A.playCards.IDX[f.card.id].file, f.card.id, null, f.card, f.tests), eg)).card, 'the example in docs/card-fixes.md');
   await until(() => /did not pass/.test(A.brain.byTitle('Cards to fix').body), 'the reasons in the list');
   await play(H, mine); assert.equal(await verdict(), '1 of 2'); await done();
 

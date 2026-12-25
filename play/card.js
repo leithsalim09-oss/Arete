@@ -25,7 +25,7 @@ async function current(file, pid, fix) {
 }
 // what may change in a fix. The id, subject, topic and name are the app's, so progress stays on the card
 const PARTS = ['why', 'start', 'ctx', 'steps', 'code', 'J', 'Q', 'K'];
-const BANNED = /<\s*\/?\s*(script|iframe|frame|object|embed|link|style|meta|base|form|input|button|textarea|img|image|video|audio|source|a|use|animate|set|foreignobject)\b|<[^>]*[\s"'\/]on\w+\s*=|javascript:|srcdoc|url\(/i;
+const BANNED = /<\/?(script|iframe|frame|object|embed|link|style|meta|base|form|input|button|textarea|img|image|video|audio|source|a|use|animate|set|foreignobject)\b|<[^>]*[\s"'\/]on\w+\s*=|javascript:|srcdoc|url\(/i;
 // tries a fix on the card it is for: {card, base} when it is safe to play, else {bad: [what is wrong]}
 async function tryFix(file, pid, fix, sent, tests) {
   const now = await current(file, pid, fix), card = JSON.parse(JSON.stringify(now.card)), bad = [];

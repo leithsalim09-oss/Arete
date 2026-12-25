@@ -203,7 +203,7 @@ This matters as much as the question rules. He notices straight away when a Clau
 - **New "cards you play" are being written now, in all three subjects, by the main project.** He answers, Areté marks it,
   and the card gets harder as he gets it right (recognise it, recall it, use it). He loves them. They aren't in the app
   yet, and nothing goes live until he has played them. **Leave all cards alone**, old and new, unless he asks you
-  himself: don't send any with add_cards.
+  himself: don't send any with add_cards. If he says "fix my cards", follow [[How to fix a card in Areté]].
 
 ## 10. Working through the connector
 
