@@ -1,0 +1,4 @@
+/* Space sits over the whole window, like Brain. Always loaded, so it stays hidden on the pages with the old look too. */
+#space { position:fixed;inset:0;width:100%;height:100%;box-sizing:border-box;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0);border:0;background:#07090f;z-index:40;visibility:hidden;opacity:0;pointer-events:none }
+#space.on { visibility:visible;opacity:1;pointer-events:auto;transition:opacity .45s }
+@media(prefers-reduced-motion:reduce) { #space.on { transition:none } }

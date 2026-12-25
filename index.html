@@ -20,12 +20,14 @@
 <link rel="stylesheet" href="calculator.css">
 <link rel="stylesheet" href="cards.css" data-look="old">
 <link rel="stylesheet" href="v4/v4.css" data-look="v4">
+<link rel="stylesheet" href="v4/topics.css" data-look="v4">
+<link rel="stylesheet" href="v4/space.css">
 <link rel="stylesheet" href="v4/lessons.css" data-lessons media="not all">
 <script>
 // the two looks never apply together (v4/core.js switches them). This picks the right one before anything is drawn.
 (function () {
   var p = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
-  var v4 = /^(|home|season|cards|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|lessons|lesson|lesson\/done)$/.test(p);
+  var v4 = /^(|home|season|cards|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|lessons|lesson|lesson\/done|space)$/.test(p);
   document.querySelectorAll('link[data-look]').forEach(function (l) { l.media = (l.dataset.look === 'v4') === v4 ? 'all' : 'not all'; });
   if (/^lesson/.test(p)) document.querySelector('link[data-lessons]').media = 'all';
 })();
@@ -93,6 +95,7 @@
 <script src="v4/today.js"></script>
 <script src="stretch-topics.js"></script>
 <script src="v4/wheel.js"></script>
+<script src="v4/topics.js"></script>
 <script src="v4/home.js"></script>
 <script src="v4/season.js"></script>
 <script src="v4/pen.js"></script>
@@ -103,6 +106,8 @@
 <script src="v4/race.js"></script>
 <script src="v4/quali.js"></script>
 <script src="v4/drivers.js"></script>
+<script src="v4/space.js"></script>
+<script src="v4/keep.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

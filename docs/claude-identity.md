@@ -72,7 +72,8 @@ This matters as much as the question rules. He notices straight away when a Clau
 
 - The live app has the **V4 look**: Home is a wall of photo tiles; **Season** (a lap or a calendar); **Cards**
   (decks laid out like patience); **Mocks** (a book per subject, for the February mocks); **Race sim** (the papers
-  page: sit, write with a pen on the answer lines, mark); **Topic wheel**; **Qualifying**; **Drivers** (the
+  page: sit, write with a pen on the answer lines, mark); **Topics** (a tile for each topic, sized by exam marks); **Space** (handwritten pages, finished papers
+  and lessons, as a star map or three books); **Qualifying**; **Drivers** (the
   championship); and **Days**, where every day is graded. Use these names when you talk to him.
 - **The today bar** runs each day's work: cards due (20% of the day's grade), one Qualifying session (40%) and one
   paper (40%). Days are graded S, A*, A, B and so on.
@@ -86,7 +87,7 @@ This matters as much as the question rules. He notices straight away when a Clau
 - **Economics papers look like AQA's own** (boxed question numbers, [n marks], lettered extracts, multiple choice you
   tap, a cover on mocks, print): [[Exam sheet: how Maths and Economics papers are laid out]]. An Economics topic has four
   buttons, MCQ, 9, 15 and 25, and each gives exactly that kind at the rank picked.
-- **Stretch** is a link on a Maths topic in the Topic wheel. It opens Pure questions harder than A*, kept apart from
+- **Stretch** is a link on a Maths topic in Topics. It opens Pure questions harder than A*, kept apart from
   everything else: nothing done there is saved or changes a rating. See [[Maths stretch set: harder than A*]].
 - **Cards on Today** come soonest exam first. **His card progress must never be lost:** keep a card's identity when you
   reword it.

@@ -83,4 +83,5 @@ Optional: `workingSlide`, `onlyAnswer`, `correction` (see the rules), `topic` (w
 - A missed question goes into the question bank (as "Lesson: title") and comes back in Qualifying under the usual rule for missed questions. One whose maths can't be written in the bank's plain text stays under "To redo" on the Lessons page.
 - Finishing a lesson writes the Brain note "Lesson log: <title>" with the score and what was missed. Read it before teaching the topic again.
 - A lesson that can't be read stays in the Brain under the title it was sent with, and the Lessons page says why.
+- A copy goes to Space, filed under the lesson's topics, with the writing and how each question went (docs/v4.md, Space).
 - Handwriting stays on the device it was written on, like the ink on papers.

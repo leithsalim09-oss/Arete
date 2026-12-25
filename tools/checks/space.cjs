@@ -1,0 +1,74 @@
+// Run with node tools/checks/space.cjs (needs Playwright). Opens the real app and checks Space (docs/v4.md, Space): a marked paper gets
+// there even if the app reloads at that moment, a copy of every page can be saved and loaded, the calculator opens, and topics are guessed.
+const assert = require('node:assert/strict'), http = require('node:http'), fs = require('node:fs'), path = require('node:path');
+const { chromium } = require('playwright');
+const root = path.join(__dirname, '..', '..');
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.webp': 'image/webp' };
+const server = http.createServer((req, res) => {
+  const file = path.join(root, decodeURIComponent(req.url.split(/[?#]/)[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(file, (err, data) => { res.writeHead(err ? 404 : 200, { 'content-type': TYPE[path.extname(file)] || 'application/octet-stream' }); res.end(data); });
+});
+
+(async () => {
+  await new Promise((ok) => server.listen(0, ok));
+  const url = `http://localhost:${server.address().port}/index.html`, browser = await chromium.launch(), errors = [];
+  const open = async () => { const c = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1180, height: 820 } }), p = await c.newPage(); p.on('pageerror', (e) => errors.push(e.message)); p.on('dialog', (d) => d.accept()); return p; };
+  const space = async (p, at = '#/space') => { await p.goto(url + at); await p.waitForSelector('#space.on'); const f = await (await p.$('#space')).contentFrame(); await f.waitForFunction(() => window.NB && document.body.dataset.at === 'sky'); return f; };
+
+  // a paper, marked, with the app reloading (a new version) or closing the moment the marks go in
+  const paper = async (how) => {
+    const p = await open(); await p.goto(url); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000);
+    await p.evaluate(() => { location.hash = '#/wheel?t=' + A.subject('maths').topics.find((t) => t.name.startsWith('1.8.7 ')).id; });
+    await p.click('.mks button:not([disabled])'); await p.waitForFunction(() => location.hash === '#/papers/sit');
+    const pad = await p.waitForSelector('.pad'); await pad.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); const r = await pad.boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); for (let i = 0; i < 20; i++) await p.mouse.move(r.x + 60 + i * 6, r.y + 40 + i % 5); await p.mouse.up();
+    await p.evaluate(() => A.acts.pFinish()); await p.waitForSelector('[data-act=pSubmit]');
+    if (how === 'reload') await p.evaluate(() => addEventListener('hashchange', () => A.saveSettled().then(() => location.reload()), { once: true })); // what app.js does
+    await p.click('[data-act=pSubmit]'); await p.waitForFunction(() => location.hash.startsWith('#/papers/result')); let q = p;
+    if (how === 'close') { await p.waitForTimeout(120); await p.close(); q = null; }
+    if (how === 'close') { q = await p.context().newPage(); await q.goto(url); await q.waitForFunction(() => window.A && (A.state.papers || []).length); } else { await p.waitForTimeout(1500); await p.waitForFunction(() => window.A && A.state && (A.state.papers || []).length); }
+    const id = await q.evaluate(() => 'p' + A.state.papers[A.state.papers.length - 1].id);
+    await q.evaluate((x) => { location.hash = '#/space?paper=' + x; }, id); await q.waitForSelector('#space.on'); const f = await (await q.$('#space')).contentFrame(); await f.waitForFunction((x) => window.NB && NB.sets.has(x), id, { timeout: 15000 });
+    const got = await f.evaluate((x) => ({ n: [...NB.pages.values()].filter((v) => v.set === x).length, ink: [...NB.pages.values()].reduce((a, v) => a + v.s.length, 0) }), id); assert.ok(got.n > 0 && got.ink === 1, how + ': the paper and its writing are in Space');
+    await q.waitForTimeout(400); const left = await q.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-outbox', 1); r.onsuccess = () => { const g = r.result.transaction('papers').objectStore('papers').count(); g.onsuccess = () => ok(g.result); }; })); assert.equal(left, 0, how + ': nothing is left waiting');
+    await q.context().close();
+  };
+
+  const notebook = async () => {
+    const p = await open(); let f = await space(p);
+    // topics: ChatGPT's way of writing them
+    const asked = [['The random variable $X \\sim N(50, 4^2)$. Find $P(X > 52)$', 'Normal distribution'], ['A particle $P$ moves in a straight line with acceleration $a = (3t-2)$ m s$^{-2}$. Find its velocity when $t=4$', 'Calculus in kinematics'], ['Use the substitution $u = 1+x^2$ to find $\\int \\frac{x}{1+x^2}\\,dx$', 'Integration by substitution'], ['Prove that $n^2+n$ is even for all integers $n$', 'Methods of proof'], ['Explain the difference between TCP and UDP', 'Networks'], ['Convert 0110 1011 to hexadecimal', 'Data representation'], ['Assess the view that quantitative easing is the best way to raise economic growth', 'Financial markets and monetary policy']];
+    for (const [q, name] of asked) assert.equal(await f.evaluate((x) => { const id = Q.guess(x); return id && Q.topic(id).name; }, q), name, q);
+    assert.equal(await f.evaluate(() => Q.guess('Hello, can you help me with this one please')), null);
+    // write, open the calculator, shut it
+    await f.click('#newSky'); await f.evaluate(() => NB.arrive({ k: 't', v: 'Convert 0110 1011 to hexadecimal (2 marks)' }));
+    await p.mouse.move(400, 500); await p.mouse.down(); await p.mouse.move(460, 520, { steps: 8 }); await p.mouse.up(); assert.equal(await f.evaluate(() => NB.ink.page.s.length), 1);
+    const wide = await f.evaluate(() => document.querySelector('#view').clientWidth); await f.click('#calcb'); await p.waitForTimeout(300); assert.ok(await f.evaluate(() => document.querySelector('#view').clientWidth) < wide - 300, 'the page makes room for the calculator');
+    await f.click('#calcx'); assert.equal(await f.evaluate(() => document.querySelector('#view').clientWidth), wide);
+    // a copy out and back in, on a device with nothing on it
+    await f.click('#toSky'); await f.click('#safe'); await f.waitForSelector('#cpout:not([disabled])'); const [d] = await Promise.all([p.waitForEvent('download'), f.click('#cpout')]); const file = await d.path(); assert.match(d.suggestedFilename(), /^arete-space-\d{4}-\d\d-\d\d\.json\.gz$/);
+    const two = await open(), g = await space(two); const load = async (buffer) => { await g.evaluate(() => { document.querySelector('#toast').hidden = true; }); await g.click('#safe'); const [c] = await Promise.all([two.waitForEvent('filechooser'), g.click('#cpin')]); await c.setFiles({ name: 'copy.json.gz', mimeType: 'application/octet-stream', buffer }); await g.waitForFunction(() => !document.querySelector('#toast').hidden); return g.evaluate(() => document.querySelector('#toast span').textContent); };
+    assert.equal(await load(fs.readFileSync(file)), '1 page loaded.'); assert.equal(await load(fs.readFileSync(file)), 'You already have everything in that copy.');
+    assert.deepEqual(await g.evaluate(() => [...NB.pages.values()].filter((x) => x.q).map((x) => [x.s.length, Q.topic(x.tid).name, x.q[0].v])), [[1, 'Data representation', 'Convert 0110 1011 to hexadecimal (2 marks)']]);
+    assert.equal(await load(Buffer.from('{"subjects":[]}')), 'That file isn’t a copy of Space.');
+    // a file someone tampered with can't run anything
+    const bad = { arete: 'space', v: 1, sets: [], pages: [{ id: 'x1', sid: 'maths', at: 5, s: [{ k: 'p', p: [1, 2, 0.5], c: 'ink' }, { k: 'p', p: ['a'] }], q: [{ k: 'h', v: '<p onclick="top.hit=1">Hi</p><img src="x" onerror="top.hit=1"><script>top.hit=1</script>', t: 'Hi' }], mark: { say: '<img src=x onerror="top.hit=1">', h: '<svg onload="top.hit=1"></svg>' } }] };
+    assert.equal(await load(Buffer.from(JSON.stringify(bad))), '1 page loaded.'); await g.evaluate(() => NB.open(NB.pages.get('x1'))); await g.click('#score'); await two.waitForTimeout(300);
+    assert.equal(await two.evaluate(() => window.hit), undefined); assert.equal(await g.evaluate(() => NB.ink.page.s.length), 1);
+    await two.reload(); await two.waitForTimeout(1500); f = await (await two.$('#space')).contentFrame(); await f.waitForFunction(() => window.NB && NB.pages.size >= 2); // it was really saved
+    await two.context().close(); await p.context().close();
+  };
+
+  // no name on the topic wall is cut in the middle of a word
+  const wall = async () => {
+    const p = await open(), all = []; await p.goto(url + '#/wheel');
+    for (const [w, h] of [[1180, 820], [1024, 768], [820, 1180], [1366, 768], [1920, 1080]]) for (const s of ['maths', 'cs', 'econ']) {
+      await p.setViewportSize({ width: w, height: h }); await p.click(`[data-act=v4subj][data-s=${s}]`); await p.waitForTimeout(250);
+      const cut = await p.evaluate(() => [...document.querySelectorAll('.tq:not(.tall) b')].filter((b) => {
+        const t = b.firstChild, r = document.createRange(); let y = null, bad = false; for (let i = 0; i < t.length; i++) { r.setStart(t, i); r.setEnd(t, i + 1); const l = r.getClientRects(), q = l[l.length - 1]; if (!q || !q.width) continue; if (y !== null && q.top > y + 4 && /[a-z]/i.test(t.data[i]) && /[a-z]/i.test(t.data[i - 1])) bad = true; y = q.top; } return bad;
+      }).map((b) => b.textContent)); all.push(...cut.map((n) => `${n.replace(/\u00ad/g, '')} at ${w}`));
+    } assert.deepEqual(all, []);
+    await p.context().close();
+  };
+  try { await Promise.all([paper('reload'), paper('close'), notebook(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
+  finally { await browser.close(); server.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });
