@@ -18,6 +18,7 @@
     { id: 'feb-cs-component-2', set: 'feb', sid: 'cs', name: 'Comp Sci mock A', marks: 100, mins: 165, cover: { name: FEB + ', paper A', line: 'component 2', sub: C2 } },
     { id: 'feb-cs-component-2-b', set: 'feb', sid: 'cs', name: 'Comp Sci mock B', marks: 100, mins: 165, cover: { name: FEB + ', paper B', line: 'component 2', sub: C2 } },
     { id: 'summer-economics-paper-1', set: 'summer', sid: 'econ', name: 'Economics Paper 1', marks: 80, mins: 120, cover: { name: 'Paper 1 Markets and Market Failure', rules: CHOOSE, advice: HOURS } },
+    { id: 'summer-economics-paper-1-b', set: 'summer', sid: 'econ', name: 'Economics Paper 1, set B', marks: 80, mins: 120, cover: { name: 'Paper 1 Markets and Market Failure, set B', rules: CHOOSE, advice: HOURS } },
     { id: 'summer-economics-paper-2', set: 'summer', sid: 'econ', name: 'Economics Paper 2', marks: 80, mins: 120, cover: { name: 'Paper 2 National and International Economy', rules: CHOOSE, advice: HOURS } },
     { id: 'summer-economics-paper-3', set: 'summer', sid: 'econ', name: 'Economics Paper 3', marks: 80, mins: 120, cover: { name: 'Paper 3 Economic Principles and Issues' } },
     { id: 'summer-maths-paper-1', set: 'summer', sid: 'maths', name: 'Maths Paper 1', marks: 100, mins: 120, cover: { name: 'Paper 1', line: PURE + ' 1' } },
