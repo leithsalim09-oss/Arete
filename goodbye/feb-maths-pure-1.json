@@ -45,7 +45,7 @@
     ]
    ],
    "marks": 3,
-   "source": "shape of 2024 P1 Q1",
+   "source": "topic of 2024 P1 Q1",
    "explanation": "k is in two terms, so f(4) = 0 gives a linear equation in k. Division is longer and loses marks through slips."
   },
   {
@@ -99,7 +99,7 @@
     }
    ],
    "marks": 4,
-   "source": "shape of 2025 P1 Q1",
+   "source": "topic of 2022 P1 Q1",
    "explanation": "A stretch in x divides by 4, the inverse swaps the coordinates, and in (c) the shift changes only x while the modulus and the stretch change only y."
   },
   {
@@ -143,7 +143,7 @@
     }
    ],
    "marks": 3,
-   "source": "shape of 2025 P1 Q5",
+   "source": "topic of 2025 P1 Q5",
    "explanation": "Read the limit as a definite integral, raise the power by one, then use the exact cube roots 8 and 1."
   },
   {
@@ -195,7 +195,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2025 P1 Q3",
+   "source": "topic of 2025 P1 Q3",
    "explanation": "Equal differences give p. Then the sum is a quadratic in n, and n must be the next whole number up."
   },
   {
@@ -251,7 +251,7 @@
     }
    ],
    "marks": 6,
-   "source": "shape of 2025 P1 Q2",
+   "source": "topic of 2025 P1 Q2",
    "explanation": "Complete the square, then use the right angle between a radius and a tangent. A sketch shows the triangle straight away."
   },
   {
@@ -317,7 +317,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2023 P1 Q7",
+   "source": "topic of 2023 P1 Q7",
    "explanation": "The domain of the inverse is the range from (a). In (c) one root is outside the domain of g."
   },
   {
@@ -379,7 +379,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2025 P1 Q9",
+   "source": "topic of 2018 P1 Q4",
    "explanation": "The product rule gives the derivative; dividing by 2 gives the iteration. Keep full accuracy in the calculator, and only round at the end."
   },
   {
@@ -451,7 +451,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2023 P1 Q11 and 2024 P2 Q13",
+   "source": "topic of 2026 P2 Q9",
    "explanation": "Taking logs gives log N = log a + t log b, so a and b come from the intercept and the gradient. The year needs care: 11.75 years after July 2012 is between the counts in 2023 and 2024.",
    "diagram": {
     "type": "svg",
@@ -524,7 +524,7 @@
     }
    ],
    "marks": 9,
-   "source": "shape of 2025 P1 Q14 and 2024 P2 Q8",
+   "source": "topic of 2025 P1 Q14 and 2024 P2 Q8",
    "explanation": "The compound angle formula turns both terms into fractions in tan theta. In (b) tan^2 becomes sec^2 - 1, a quadratic in sec 2theta, and 2theta runs from 0° to 360°."
   },
   {
@@ -580,7 +580,7 @@
     }
    ],
    "marks": 6,
-   "source": "shape of 2024 P2 Q7 and 2025 P1 Q10",
+   "source": "topic of 2024 P2 Q7 and 2025 P1 Q10",
    "explanation": "Find C from two thirds of AB. The right angle is at C, so AD is the hypotenuse."
   },
   {
@@ -640,7 +640,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2023 P1 Q9",
+   "source": "topic of 2023 P1 Q9",
    "explanation": "The middle term squared equals the product of its neighbours. Both values of k must be tested: one gives a common ratio of 1."
   },
   {
@@ -708,7 +708,7 @@
     }
    ],
    "marks": 9,
-   "source": "shape of 2018 P1 Q9",
+   "source": "topic of 2018 P1 Q9",
    "explanation": "A tangent parallel to the y-axis means the denominator of dy/dx is 0, not the numerator. The curve then gives both points.",
    "diagram": {
     "type": "svg",
@@ -783,7 +783,7 @@
     }
    ],
    "marks": 9,
-   "source": "shape of 2025 P1 Q15 and 2019 P2 Q13",
+   "source": "topic of 2025 P1 Q15",
    "explanation": "The volume gives y in terms of x, which removes y from the surface area. Exact surds cancel, so the stationary value is a whole number.",
    "diagram": {
     "type": "svg",
@@ -858,7 +858,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2022 P1 Q16 and 2023 P2 Q9",
+   "source": "topic of 2022 P1 Q16",
    "explanation": "dx/dt is needed inside the area integral. Writing sin 2t as 2 sin t cos t leaves a multiple of tan t.",
    "diagram": {
     "type": "svg",
@@ -941,7 +941,7 @@
     }
    ],
    "marks": 10,
-   "source": "shape of 2021 Nov P1 Q11 and 2025 P1 Q16",
+   "source": "topic of 2021 Nov P1 Q11",
    "explanation": "The substitution changes dx, the integrand and the limits. Then parts, with ln u differentiated. Part (c) is a rectangle take away R.",
    "diagram": {
     "type": "svg",
