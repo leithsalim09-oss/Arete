@@ -82,13 +82,29 @@ const server = http.createServer((req, res) => {
   // one paper for every page, here and on the way in, and Undo puts back what each had
   const style = async () => {
     const p = await open(), f = await space(p), S = (id, i) => ({ id, sid: 'maths', tid: null, made: i, at: i, q: null, qh: 56, s: [{ k: 'p', c: 'ink', w: 2.6, t: i, d: 5, p: [50, 120, 0.5, 90, 124, 0.5] }], paper: i % 2 ? 'dots' : 'lined', night: false, mark: null });
-    const say = () => f.evaluate(() => Object.fromEntries([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.paper + (x.night ? ' night' : '')]))), ink = () => f.evaluate(() => JSON.stringify([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.s.map((k) => k.p)])));
+    const say = () => f.evaluate(() => Object.fromEntries([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.paper + (x.night ? ' night' : '') + (x.tint ? ' ' + x.tint : '')]))), ink = () => f.evaluate(() => JSON.stringify([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.s.map((k) => k.p)])));
     await f.evaluate((l) => { l.forEach((x) => NB.pages.set(x.id, { ...x, s: x.s.map((k) => Ink.make(k)) })); NB.addSet({ id: 'pQ', kind: 'race', sid: 'econ', name: 'A sim', at: 5, got: 1, of: 2, pages: [{ tid: null, q: [{ k: 't', v: 'Q' }], s: l[0].s, mark: { t: '', h: '', got: 1, of: 2 } }] }); NB.open(NB.pages.get('a')); }, [S('a', 1), S('b', 2)]);
     const was = await say(), drawn = await ink(); assert.deepEqual(was, { a: 'dots', b: 'lined', 'pQ-1': 'exam' });
-    await f.click('#paper'); await f.click('[data-p=squared]'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); await f.click('#nightsw'); assert.deepEqual(await say(), { a: 'squared night', b: 'squared night', 'pQ-1': 'squared night' });
+    await f.click('#paper'); await f.click('[data-p=squared]'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); await f.click('[data-shade="7"]'); assert.deepEqual(await say(), { a: 'squared night navy', b: 'squared night navy', 'pQ-1': 'squared night navy' });
     await f.click('#toast button'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); assert.equal(await ink(), drawn, 'the writing has not moved');
-    await f.evaluate(() => NB.addSet({ id: 'pR', kind: 'race', sid: 'econ', name: 'Later', at: 6, got: 1, of: 2, pages: [{ tid: null, q: null, s: [{ k: 'p', c: 'ink', w: 2.6, t: 1, d: 5, p: [50, 20, 0.5, 90, 24, 0.5] }], mark: null }] })); assert.equal((await say())['pR-1'], 'squared', 'a paper that comes later has it too');
+    await f.click('#paper'); await f.click('[data-shade="1"]'); assert.equal((await say()).a, 'squared cream', 'coloured paper');
+    // a colour you mixed is kept in a copy and on its way to another device; anything else falls back to the ordinary ink
+    assert.deepEqual(await f.evaluate(async () => { const st = (c) => ({ k: 'p', c, w: 2.6, t: 1, d: 1, p: [1, 1, 0.5, 9, 9, 0.5] }), k = Copies({ $: (q) => document.querySelector(q), pages: new Map(), sets: new Map(), pref: { get: (a, d) => d, set() {} }, real: () => false, shut: () => false, cloud: () => ({}) }).page({ id: 'x', sid: 'cs', s: ['teal', '#Ff00aa', 'url(x)'].map(st), tint: 'mint' }); return [k.tint, ...k.s.map((s) => s.c)]; }), ['mint', 'teal', '#Ff00aa', 'ink']);
+    await f.evaluate(() => NB.addSet({ id: 'pR', kind: 'race', sid: 'econ', name: 'Later', at: 6, got: 1, of: 2, pages: [{ tid: null, q: null, s: [{ k: 'p', c: 'ink', w: 2.6, t: 1, d: 5, p: [50, 20, 0.5, 90, 24, 0.5] }], mark: null }] })); assert.equal((await say())['pR-1'], 'squared cream', 'a paper that comes later has it too');
     await p.context().close();
+  };
+
+  // hold at the end of a shape and it straightens; tape hides what is under it, a tap lifts it, and a copied page leaves it off
+  const shapes = async () => {
+    const p = await open(), f = await space(p); await f.evaluate(() => NB.open(NB.ink.page, true)); await p.waitForTimeout(300);
+    const pen = (pts, rest) => f.evaluate(async ([pts, rest]) => { const v = document.querySelector('#view'), ev = (n, [x, y]) => v.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'pen', pressure: 0.4, clientX: x, clientY: y, buttons: 1 })), l = [pts[0]]; ev('pointerdown', pts[0]); for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); for (let k = 1; k <= n; k++) l.push([a[0] + (b[0] - a[0]) * k / n + Math.sin(k) * 1.6, a[1] + (b[1] - a[1]) * k / n + Math.cos(k * 1.3) * 1.6]); } l.slice(1).forEach((q) => ev('pointermove', q)); if (rest) await new Promise((r) => setTimeout(r, 620)); ev('pointerup', l[l.length - 1]); }, [pts, rest]);
+    const turns = () => f.evaluate(() => { const l = NB.ink.page.s, q = l[l.length - 1].p; let n = 0, was = null; for (let i = 3; i < q.length; i += 3) { const x = q[i] - q[i - 3], y = q[i + 1] - q[i - 2]; if (Math.hypot(x, y) < 0.1) continue; const a = Math.atan2(y, x); if (was !== null && Math.abs(Math.atan2(Math.sin(a - was), Math.cos(a - was))) > 0.2) n++; was = a; } return n; });
+    await pen([[280, 190], [420, 194], [424, 280], [278, 276], [281, 193]], true); assert.equal(await turns(), 3, 'a box has square corners'); await pen([[520, 280], [590, 190], [660, 278], [522, 281]], true); assert.equal(await turns(), 2, 'a triangle'); await pen([[280, 330], [282, 480], [470, 476]], true); assert.equal(await turns(), 7, 'axes, with an arrow on each');
+    await pen([[300, 560], [340, 600], [380, 560], [420, 600]]); const n = await f.evaluate(() => NB.ink.page.s.length), dark = () => f.evaluate(() => { const c = Q.snap(NB.ink.page, null, 1), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 90 && d[i] < 60) k++; return k; }), was = await dark();
+    await f.click('[data-tool=tape]'); await pen([[270, 545], [450, 615]]); assert.deepEqual(await f.evaluate(() => [NB.ink.page.s.length, NB.ink.page.s.slice(-1)[0].k]), [n + 1, 't']); assert.equal(await dark(), was, 'tape is not on a copied page'); await f.click('[data-tool=pen]');
+    const at = () => f.evaluate(([x, y]) => { const c = [...document.querySelectorAll('canvas.ink')].find((k) => { const r = k.getBoundingClientRect(); return y > r.top && y < r.bottom && x > r.left && x < r.right; }), r = c.getBoundingClientRect(), z = c.width / r.width; return c.getContext('2d').getImageData((x - r.left) * z, (y - r.top) * z, 1, 1).data[3]; }, [440, 610]);
+    assert.equal(await at(), 255); await pen([[440, 610]]); assert.ok(await at() < 60, 'a tap lifts it'); await pen([[440, 610]]); assert.equal(await at(), 255, 'and another puts it back'); assert.equal(await f.evaluate(() => NB.ink.page.s.length), n + 1, 'without leaving a dot');
+    assert.deepEqual(await f.evaluate(async () => { await NB.flush(); return new Promise((ok) => { const r = indexedDB.open('arete-notebook', 1); r.onsuccess = () => { const g = r.result.transaction('pages').objectStore('pages').get(NB.ink.page.id); g.onsuccess = () => { r.result.close(); ok(g.result.s.length); }; }; }); }), n + 1); await p.context().close();
   };
 
   // no name on the topic wall is cut in the middle of a word
@@ -102,6 +118,6 @@ const server = http.createServer((req, res) => {
     } assert.deepEqual(all, []);
     await p.context().close();
   };
-  try { await Promise.all([paper('reload'), paper('close'), notebook(), scroll(), style(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
+  try { await Promise.all([paper('reload'), paper('close'), notebook(), scroll(), style(), shapes(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
   finally { await browser.close(); server.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

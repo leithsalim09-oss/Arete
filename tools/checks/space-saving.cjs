@@ -1,0 +1,45 @@
+// Run with node tools/checks/space-saving.cjs (needs Playwright). Writing in Space is never lost or swapped for a clean page: not when Areté
+// draws itself again, reloads or is opened from the same link twice, and not when the device drops its storage or is slow to open it.
+const assert = require('node:assert/strict'), http = require('node:http'), fs = require('node:fs'), path = require('node:path');
+const { chromium } = require('playwright');
+const root = path.join(__dirname, '..', '..'), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.webp': 'image/webp' };
+const server = http.createServer((req, res) => fs.readFile(path.join(root, decodeURIComponent(req.url.split(/[?#]/)[0]).replace(/\/$/, '/index.html')), (err, data) => { res.writeHead(err ? 404 : 200, { 'content-type': TYPE[path.extname(req.url.split('?')[0])] || 'text/html' }); res.end(data); }));
+
+(async () => {
+  await new Promise((ok) => server.listen(0, ok)); const url = `http://localhost:${server.address().port}/index.html`, browser = await chromium.launch(), errors = [];
+  const app = async (init) => { const c = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, serviceWorkers: 'block' }), p = await c.newPage(); p.on('pageerror', (e) => { if (!/reading 'update'/.test(e.message)) errors.push(e.message); }); if (init) await p.addInitScript(init); await p.goto(url); await p.waitForFunction(() => window.A && A.v4 && A.state); return p; };
+  const space = async (p) => { const f = await (await p.waitForSelector('#space.on')).contentFrame(); await f.waitForFunction(() => window.NB && document.body.classList.contains('inside'), null, { timeout: 30000 }); await p.waitForTimeout(700); return f; };
+  const go = (p, h) => p.evaluate((x) => { location.hash = x; }, h);
+  const write = (f, y) => f.evaluate((y) => { const v = document.querySelector('#view'), ev = (n, x) => v.dispatchEvent(new PointerEvent(n, { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'pen', pressure: 0.4, clientX: x, clientY: y + (x % 7), buttons: 1 })); ev('pointerdown', 400); for (let i = 1; i < 20; i++) ev('pointermove', 400 + i * 5); ev('pointerup', 500); }, y);
+  const stored = (f) => f.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-notebook', 1); r.onsuccess = () => { const g = r.result.transaction('pages').objectStore('pages').getAll(); g.onsuccess = () => { r.result.close(); ok(g.result.filter((x) => x.s && x.s.length).map((x) => x.s.length)); }; }; }));
+  const now = (f) => f.evaluate(() => ({ at: document.body.dataset.at, id: NB.ink.page.id, s: NB.ink.page.s.length, toast: document.querySelector('#toast').hidden ? '' : document.querySelector('#toast').innerText }));
+
+  const links = async () => {
+    const p = await app(), t = await p.evaluate(() => A.subject('maths').topics.find((x) => x.name.startsWith('1.8.1 ')).id), link = `#/space?t=${encodeURIComponent(t)}&new=1`;
+    await go(p, link); let f = await space(p); await write(f, 350); await write(f, 420); const was = await now(f); assert.equal(was.s, 2);
+    await p.evaluate(() => A.render()); await p.waitForTimeout(400); assert.deepEqual(await now(f), was, 'Areté drawing itself again leaves the page alone'); // the app's own sync does this
+    await f.click('#toSky'); await f.waitForFunction(() => /saved in .*standard integrals/i.test(document.querySelector('#toast').innerText)); await f.click('#toast button'); assert.equal((await now(f)).id, was.id, 'Carry on goes back to it');
+    await write(f, 500); await p.reload(); f = await space(p); await f.waitForFunction(() => /Carry on/.test(document.querySelector('#toast').innerText)); await f.click('#toast button'); assert.deepEqual([(await now(f)).id, (await now(f)).s], [was.id, 3], 'and after a reload straight after writing');
+    await go(p, '#/'); await p.waitForTimeout(300); await go(p, link); await p.waitForTimeout(900); assert.equal((await now(f)).at, 'sky'); assert.equal(await f.evaluate(() => document.querySelectorAll('.card').length), 1, 'the link again shows the page you have, not a clean one'); assert.deepEqual(await stored(f), [3]);
+  };
+  const dropped = async () => { // every link to the storage opened so far stops working, as iPadOS does to an app left in the background
+    const p = await app(() => { const T = IDBDatabase.prototype.transaction, dead = new WeakSet(), all = []; const o = IDBFactory.prototype.open; IDBFactory.prototype.open = function (...a) { const r = o.apply(this, a); r.addEventListener('success', () => all.push(r.result)); return r; }; IDBDatabase.prototype.transaction = function (...a) { if (dead.has(this) || window.full) throw new DOMException('Connection to Indexed Database server lost. Refresh the page to try again', 'UnknownError'); return T.apply(this, a); }; window.drop = () => all.forEach((d) => dead.add(d)); });
+    await go(p, '#/space'); const f = await space(p); await f.evaluate(() => NB.open([...NB.pages.values()][0] || NB.ink.page)); await write(f, 350); await p.waitForTimeout(400); assert.deepEqual(await stored(f), [1]);
+    await f.evaluate(() => drop()); await write(f, 420); await p.waitForTimeout(600); assert.deepEqual(await stored(f), [2], 'it opens the storage again and saves');
+    await f.evaluate(() => { window.full = true; }); await write(f, 500); await f.waitForFunction(() => /Not saved yet/.test(document.querySelector('#toast').innerText)); await f.evaluate(() => { window.full = false; }); await f.waitForFunction(() => /Saving again/.test(document.querySelector('#toast').innerText), null, { timeout: 9000 }); assert.deepEqual(await stored(f), [3], 'and keeps trying until it works');
+  };
+  const slow = async () => { // the storage won't open at first: nothing already there may be written over, and what you write meanwhile is kept too
+    const p = await app(() => { if (!location.pathname.includes('/space/')) return; const o = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, v) { if (n === 'arete-notebook' && sessionStorage.stuck) { const r = {}; setTimeout(() => r.onerror && r.onerror(), 50); return r; } return o.call(this, n, v); }; });
+    await go(p, '#/space'); let f = await space(p); await f.evaluate(() => NB.open(NB.ink.page)); await write(f, 350); await p.waitForTimeout(400); assert.deepEqual(await stored(f), [1]);
+    await f.evaluate(() => { sessionStorage.stuck = 1; }); await p.reload(); f = await space(p); await f.evaluate(() => NB.open(NB.ink.page)); await write(f, 420); await write(f, 480); await f.waitForFunction(() => /Not saved yet/.test(document.querySelector('#toast').innerText));
+    await f.evaluate(() => { delete sessionStorage.stuck; }); await f.waitForFunction(() => [...NB.pages.values()].filter((x) => x.s.length).length === 2, null, { timeout: 9000 }); await p.waitForTimeout(500); assert.deepEqual((await stored(f)).sort(), [1, 2], 'both are there');
+  };
+  const filed = async () => { // the topic you picked wins over what a question looks like
+    const p = await app(), [a, b] = await p.evaluate(() => ['1.8.1 ', '1.8.2 '].map((n) => A.subject('maths').topics.find((x) => x.name.startsWith(n)).id)); await go(p, `#/space?t=${encodeURIComponent(a)}&new=1`); const f = await space(p), Q1 = 'The finite region R is bounded by the curve, the x-axis and the lines x = 1 and x = 4. Use calculus to find the exact area of the finite region R, the area under the curve $\\int_1^4 (3x^2 - 2) \\, dx$. (5 marks)';
+    assert.equal(await f.evaluate((q) => Q.guess(q), Q1), b); await f.evaluate((q) => NB.arrive({ k: 't', v: q }), Q1); assert.equal(await f.evaluate(() => NB.ink.page.tid), a); await write(f, 500); await f.evaluate((q) => NB.arrive({ k: 't', v: q + ' Then find the mean.' }), Q1);
+    assert.deepEqual(await f.evaluate(() => [...NB.pages.values()].filter((x) => x.q).map((x) => [x.tid, x.doc || x.id])).then((l) => [l.length, new Set(l.map((x) => x[0])).size, l[0][0], new Set(l.map((x) => x[1])).size]), [2, 1, a, 1], 'both questions stay on the topic, in one piece of work');
+    await f.click('#toast button:has-text("Move to Definite integrals")'); assert.deepEqual(await f.evaluate(() => [...NB.pages.values()].filter((x) => x.q).map((x) => x.tid)), [a, b], 'and it only moves if you say so');
+    await f.evaluate(() => NB.goSky()); await f.click('[data-book=maths]'); await f.waitForSelector('.pgr [data-t]'); await p.waitForTimeout(900); const first = await f.evaluate(() => document.querySelector('.pgr').innerText); assert.match(first, /Your topics[^]*Standard integrals[^]*Definite integrals and areas[^]*Proof/, 'the topics you have worked on are on the first page'); await f.evaluate((id) => NB.goSky(id), b); await f.waitForSelector('.card'); assert.equal(await f.evaluate(() => document.querySelectorAll('.card').length), 1);
+  };
+  try { await Promise.all([links(), dropped(), slow(), filed()]); assert.deepEqual(errors, []); console.log('Space saving check passed'); } finally { await browser.close(); server.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });
