@@ -49,7 +49,7 @@
     ]
    ],
    "marks": 4,
-   "source": "shape of 2019 P1 and 2023 P2 Q2",
+   "source": "New question, 9MA0 style",
    "explanation": "Each term is a binomial coefficient times a power of 2 times a power of x/4. The 4 is squared in the third term."
   },
   {
@@ -97,7 +97,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2020 Nov P1 and 2022 P2 Q1",
+   "source": "New question, 9MA0 style",
    "explanation": "Perpendicular gradients multiply to -1. The right angle at B means AB and BD can be used as base and height.",
    "diagram": {
     "type": "svg",
@@ -154,7 +154,7 @@
     }
    ],
    "marks": 6,
-   "source": "shape of 2022 P1 Q4 and 2024 P2 Q5",
+   "source": "topic of 2023 P2 Q1",
    "explanation": "Integrate twice. Each integration brings a constant, and each fact about the point (2, -5) fixes one of them."
   },
   {
@@ -216,7 +216,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2021 Nov P1 and 2023 P1 Q5",
+   "source": "topic of 2023 P1 Q7",
    "explanation": "The domain of an inverse is the range of the function. In fg the function g acts first."
   },
   {
@@ -256,7 +256,7 @@
     ]
    ],
    "marks": 5,
-   "source": "shape of 2022 P1 Q6 and 2023 P2 Q7",
+   "source": "topic of 2023 P1 Q8",
    "explanation": "The area gives sin A. An obtuse angle has a negative cosine, so the last term is added."
   },
   {
@@ -324,7 +324,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2018 P1 Q6 and 2021 Nov P1 Q5",
+   "source": "topic of 2018 P2 Q8",
    "explanation": "The greatest height gives the turning point at once, so start from the completed square form.",
    "diagram": {
     "type": "svg",
@@ -365,7 +365,7 @@
     ]
    ],
    "marks": 4,
-   "source": "shape of 2019 P1 and 2021 Nov P2 Q15",
+   "source": "topic of 2023 P1 Q14",
    "explanation": "Assume it equals p/q, then turn the logarithm into a statement about powers of whole numbers."
   },
   {
@@ -427,7 +427,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2019 P2 and 2022 P2 Q9",
+   "source": "New question, 9MA0 style",
    "explanation": "The common ratio is 0.94. In (c) the first term cancels, and dividing by a negative logarithm turns the inequality round."
   },
   {
@@ -487,7 +487,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2020 Nov P1 and 2022 P1 Q14",
+   "source": "New question, 9MA0 style",
    "explanation": "Write the right side with cos 2θ underneath, then factorise the difference of two squares. For (b), divide by cos θ to work in tan θ."
   },
   {
@@ -561,7 +561,7 @@
     }
    ],
    "marks": 10,
-   "source": "shape of 2020 Nov P2 and 2022 P1 Q15",
+   "source": "topic of 2018 P2 Q13",
    "explanation": "Factorise out the exponential each time you differentiate. In the integral keep track of the factor -2 from e^(-x/2).",
    "diagram": {
     "type": "svg",
@@ -628,7 +628,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2019 P2 and 2023 P1 Q9",
+   "source": "New question, 9MA0 style",
    "explanation": "Find the three lengths, then use the cosine rule. The exact area needs sin from cos with Pythagoras."
   },
   {
@@ -664,7 +664,7 @@
     ]
    ],
    "marks": 5,
-   "source": "shape of 2020 Nov P1 and 2024 P2 Q12",
+   "source": "topic of 2023 P1 Q15",
    "explanation": "Write volume and surface area in terms of x. The rate for x links the two."
   },
   {
@@ -734,7 +734,7 @@
     }
    ],
    "marks": 9,
-   "source": "shape of 2018 P2 and 2022 P1 Q13",
+   "source": "topic of 2018 P1 Q10",
    "explanation": "Separate, use the partial fractions, and find the constant before you rearrange."
   },
   {
@@ -800,7 +800,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2019 P1 and 2023 P2 Q14",
+   "source": "topic of 2018 P1 Q14",
    "explanation": "Square and subtract to lose t. When the normal is put into the parameter, you already know that t = 2 is one root."
   },
   {
@@ -860,7 +860,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2021 Nov P2 and 2024 P1 Q15",
+   "source": "New question, 9MA0 style",
    "explanation": "Write the inverse function as sin y first. Part (b) is integration by parts with 1 as the second function, and (a) gives the derivative that you need."
   }
  ]
