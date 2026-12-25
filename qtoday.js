@@ -26,7 +26,7 @@
   const examMap = () => {
     const m = {}, now = Date.now();
     (A.focusExams ? A.focusExams() : []).forEach((e) => {
-      const d = A.daysBetweenKeys(today(), e.date), sub = A.subject(e.subjectId), target = e.target || (sub && sub.target) || 'A';
+      const d = A.daysBetweenKeys(today(), e.date), target = 'A*'; // three A*s is a must (Leith, 25 Dec 2026)
       (e.topicIds || []).forEach((id) => { if (!m[id] || d < m[id].d) m[id] = { d, name: e.name, target }; });
     });
     return m;
@@ -39,7 +39,7 @@
     // One pass over the bank, even with hundreds of topics.
     const pools = new Map();
     for (const q of A.state.questions) {
-      if (q.type === 'trace' || A.fmtOf(q) !== 'exam') continue;
+      if (q.type === 'trace' || A.fmtOf(q) !== 'exam' || !A.qualiFits(q)) continue;
       if (!pools.has(q.topicId)) pools.set(q.topicId, []);
       pools.get(q.topicId).push(q);
     }
@@ -64,7 +64,9 @@
     // only the subject is blocked for a booked sprint; topics of a paper already sat today are done
     const donePapers = (A.state.papers || []).filter((p) => p.ts >= t0).map((p) => ({ subjectId: '', topicIds: p.topicIds || [p.topicId] }));
     const c = A.fc ? A.fc.readyCounts('', now) : { new: 0, learn: 0, review: 0 }, due = c.new + c.learn + c.review;
-    return { now, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
+    // a school holiday counts as a weekend day (the dates are in revise.js)
+    const dayMode = A.revise && A.revise.load(key) > 1 ? 'weekend' : undefined;
+    return { now, dayMode, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
       exams: (A.state.exams || []).filter((e) => e.date).map((e) => ({ subjectId: e.subjectId, name: e.name, date: e.date })) };
   };
 
@@ -95,7 +97,7 @@
     const rows = p.sessions.map((s, i) => {
       const sub = A.subject(s.subjectId) || { name: '', color: 'var(--muted)' }, ans = answerFor(s.topicId), a = ans ? ans.answer : '';
       return `<div class="qt-row"><span class="qt-dot" style="background:${sub.color}" aria-hidden="true"></span>
-        <div class="qt-main"><div class="qt-top"><span class="qt-name">${esc(s.name)}</span><span class="tag2">${s.size === 'standard' ? 'STANDARD · ABOUT 30 MIN' : 'QUICK · ABOUT 10 MIN'}</span></div>
+        <div class="qt-main"><div class="qt-top"><span class="qt-name">${esc(s.name)}</span><span class="tag2">ABOUT ${s.minutes} MIN</span></div>
           <div class="qt-sub" style="color:${sub.color}">${esc(sub.name)}</div>
           <p class="qt-why">${esc(s.why)}</p>
           <div class="qt-act"><button class="btn ghost sm" data-act="qtStart" data-t="${s.topicId}" data-z="${s.size}">Start</button>

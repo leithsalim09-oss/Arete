@@ -6,18 +6,22 @@ Qualifying is a pure test on topics. It adds to topic ratings, scores championsh
 
 ## What it does
 
-`A.qplan.plan(input)` returns what Qualifying to do next today: up to the day's remaining sessions, each with a subject, topic, size (Standard about 30 minutes, Quick about 10), a plain-language reason, and a need score. It is meant to be called again after every session, so the plan adapts. `A.qplan.afterSession(sched, score, now, expected)` returns the topic's new due date after a session, and `A.qplan.judge(score, expected)` says whether a session was good, ok or poor.
+`A.qplan.plan(input)` returns what Qualifying to do next today: up to the day's remaining sessions, each with a subject, topic, length (about 20 minutes: one question in each of Q1, Q2 and Q3), a plain-language reason, and a need score. It is meant to be called again after every session, so the plan adapts. `A.qplan.afterSession(sched, score, now, expected)` returns the topic's new due date after a session, and `A.qplan.judge(score, expected)` says whether a session was good, ok or poor.
 
 ## How many sessions
 
-| Day | Sessions | Standard at most |
+| Day | Sessions | Most, when behind |
 | --- | --- | --- |
-| School day (Mon to Fri by default) | 3 | 2 |
-| Weekend day | 5 | 3 |
-| Light day | 1 Quick | 0 |
+| School day (Mon to Fri by default) | 3 | 5 |
+| Weekend day or school holiday (`HOLIDAYS` in `revise.js`) | 5 | 7 |
+| Light day | 1 | 1 |
 | Off | 0 | 0 |
 
-The caller can pass `dayMode` to override (a holiday counts as `weekend`). Hard caps of 4 and 6 are in `CFG.HARD_CAP` for manual extras later. Nothing here fills time: Qualifying is an extra on top of cards and papers.
+**Behind** (`pace`) is measured against A* in every subject, whatever target is set, because Leith said three A*s is a must (25 December 2026). Each topic on a coming test needs up to 3 sessions, less as its readiness for A* rises, spread over the days left. If that comes to more than a normal day, the day grows to fit, up to the most above. Topics with no grade count as furthest away and get up to half of the day, and a subject further from A* ranks higher. Revise has its own meaning of behind: topics not yet covered.
+
+Always one question in each Q is Leith's rule (25 December 2026). The Standard size is gone; `size` is always `quick`, and old sessions keep the size they were saved with.
+
+The caller can pass `dayMode` to override (a holiday counts as `weekend`). Nothing here fills time: Qualifying is an extra on top of cards and papers.
 
 ## The need score of a topic (0 to about 1)
 
@@ -44,13 +48,13 @@ A Ranked weekend is built from B, A and A* questions, so even a strong student s
 ## Rules that stop bad advice
 
 - **Never** a topic already done today (a session or a paper), a snoozed topic, or any topic of a subject with a paper booked today or its test today.
-- **Thin bank:** a topic needs at least 3 ready (not resting) questions for a Quick, 9 for a Standard. A topic with no grade always gets a Standard first session, never a Quick. Topics that wanted a session but had too few questions come back as `wantedButThin`, so it is clear where the bank needs filling.
+- **Thin bank:** a topic needs at least 3 ready (not resting) questions. Topics that wanted a session but had too few questions come back as `wantedButThin`, so it is clear where the bank needs filling.
 - **Small bank spacing:** under 9 questions in all, at least 14 days between sessions. Under 20, at least 7.
 - **At most 2 sessions a week on one topic**, unless its exam is within 14 days.
-- **Measuring unmeasured topics:** a reserved slot (day slot 2, and 4 on a weekend) goes to a topic with no grade, exam topics first, then the highest need, then spec order. Without the reservation graded topics always win and most of the syllabus is never tested. 1 a school day, 2 a weekend day.
-- **Cards first:** with `cardsDone: false`, at most one Quick, marked after cards.
-- **Two poor sessions in a row:** one easy Quick on a strong topic (not played in 2 days), then stop.
-- **Day before an exam or test:** one light Quick on a strong topic. Test day: nothing for that subject.
+- **Measuring unmeasured topics:** a reserved slot (day slot 2, and 4 on a weekend) goes to a topic with no grade, exam topics first, then the highest need, then spec order. Without the reservation graded topics always win and most of the syllabus is never tested. 1 a school day, 2 a weekend day, or as many as fit when nothing graded is left to offer.
+- **Cards first:** with `cardsDone: false`, at most one, marked after cards.
+- **Two poor sessions in a row:** one easy one on a strong topic (not played in 2 days), then stop.
+- **Day before an exam or test:** one light one on a strong topic. Test day: nothing for that subject.
 - **Subject balance:** each session given to a subject multiplies its other topics by 0.8. The last slot goes to a subject with nothing for 3 days if it has something worth testing. No three in a row on one subject.
 - **Every pick has a reason**, built from its two biggest parts. Exam pressure is only given as a reason within 60 days.
 
@@ -80,8 +84,8 @@ plan({
 
 `qtoday.js` sits between the Home hero and the weakest-topics panel. It builds the scheduler input from the app's data and shows the plan:
 
-- **Reads automatically:** cards due today (`A.fc.counts`; if any are due the plan drops to one Quick and the card says how many more appear after the cards), sprints booked for today and papers sat today (`A.sprint`, `state.papers`), Ranked weekends done today and their history (`state.matches` with `source: 'ranked'`, which gives each topic's due date by replaying `afterSession`, so nothing extra is stored), grades and readiness (`grades.js`), exams that list topics (`A.focusExams`), question counts and resting questions (`A.qPool`, `A.qx.notReady`).
-- **Each suggestion:** topic, subject, size and time, the reason, a **Start** button (`qtStart` in `quali2.js`, the only way to start Qualifying) and **Smart? Yes / No**. The answer is saved in `state.qfeedback` (see `docs/data-format.md`); tapping the same answer again clears it.
+- **Reads automatically:** cards due today (`A.fc.counts`; if any are due the plan drops to one and the card says how many more appear after the cards), sprints booked for today and papers sat today (`A.sprint`, `state.papers`), Ranked weekends done today and their history (`state.matches` with `source: 'ranked'`, which gives each topic's due date by replaying `afterSession`, so nothing extra is stored), grades and readiness (`grades.js`), exams that list topics (`A.focusExams`), question counts and resting questions (`A.qPool`, `A.qx.notReady`).
+- **Each suggestion:** topic, subject and time, the reason, a **Start** button (`qtStart` in `quali2.js`, the only way to start Qualifying) and **Smart? Yes / No**. The answer is saved in `state.qfeedback` (see `docs/data-format.md`); tapping the same answer again clears it.
 - **Also shown:** topics that wanted a session but have too few questions, topics worth a lesson with Claude (3 poor sessions in a row), and the day's notes from the planner.
 - Nothing is booked, no points are scored, and the plan is recomputed on every Home render. The list changes as sessions are done.
 

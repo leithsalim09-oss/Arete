@@ -60,7 +60,7 @@ const build = (now) => topics.map((t) => {
 // ---- one simulated session
 const SEG = [1450, 1650, 1850];
 const sit = (t, size, now) => {
-  const n = size === 'standard' ? 8 : 3, games = []; let right = 0, marks = 0, exp = 0;
+  const n = 3, games = []; let right = 0, marks = 0, exp = 0;
   const known = (A.state.ratings[t.id] || {}).n > 0;
   const s = A.state.ratings[t.id] = A.state.ratings[t.id] || { r: A.START_R, rd: A.START_RD, last: null, n: 0, hist: [] };
   const eff = A.eff(s, now);
@@ -86,12 +86,16 @@ if (process.argv.indexOf('--rules') > -1) {
   const mon = new Date(2026, 11, 14, 9, 0).getTime(), ex = exams.map((e) => ({ subjectId: e.subjectId, name: e.name, date: e.date }));
   const base = () => ({ now: mon, topics: build(mon), exams: ex, sessionsToday: [], papersToday: [], cardsDone: true, subjectLast: {} });
   let fails = 0; const check = (name, ok, extra) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' ' + (extra || ''))); if (!ok) fails++; };
-  let p = Q.plan(base()); check('school day gives 3 sessions, at most 2 Standard', p.sessions.length === 3 && p.sessions.filter((s) => s.size === 'standard').length <= 2, JSON.stringify(p.sessions.map((s) => s.size)));
-  p = Q.plan(Object.assign(base(), { dayMode: 'weekend' })); check('weekend gives 5 sessions, at most 3 Standard', p.sessions.length === 5 && p.sessions.filter((s) => s.size === 'standard').length <= 3);
+  let p = Q.plan(base()); check('school day gives 3 sessions, one question in each Q', p.sessions.length === 3 && p.sessions.every((s) => s.size === 'quick'), JSON.stringify(p.sessions.map((s) => s.size)));
+  p = Q.plan(Object.assign(base(), { dayMode: 'weekend' })); check('weekend gives 5 sessions', p.sessions.length === 5);
   p = Q.plan(Object.assign(base(), { dayMode: 'off' })); check('off day gives none', p.sessions.length === 0);
   p = Q.plan(Object.assign(base(), { dayMode: 'light' })); check('light day gives one Quick', p.sessions.length === 1 && p.sessions[0].size === 'quick', JSON.stringify(p.sessions));
   p = Q.plan(Object.assign(base(), { cardsDone: false })); check('cards not done: one Quick, marked after cards', p.sessions.length === 1 && p.sessions[0].size === 'quick' && p.sessions[0].afterCards);
   p = Q.plan(Object.assign(base(), { papersToday: [{ subjectId: 'maths', topicIds: [] }] })); check('a paper booked: no Maths session', p.sessions.every((s) => s.subjectId !== 'maths'));
+  const near = (ready) => build(mon).map((t) => Object.assign(t, { examDays: 40, readiness: ready, grade: ready > 0.9 ? 'A*' : t.grade }));
+  p = Q.plan(Object.assign(base(), { topics: near(0.2) })); check('far behind: a school day grows to its most, and says why', p.sessions.length === Q.CFG.MOST.school && p.notes.some((n) => /not at A\*/.test(n)), p.sessions.length + JSON.stringify(p.notes));
+  check('on course: the usual day', Q.plan(Object.assign(base(), { topics: near(1) })).cap === 3);
+  check('the subject further from A* comes first', (() => { const l = near(0.6).filter((t) => t.grade).map((t) => Object.assign(t, { r: 1700, conf: 0.8, last: null, sched: null, deltas: [], ready: 20, bank: 50, slipIn: null, slipped: false, readiness: t.subjectId === 'econ' ? 0.1 : 0.8 })); return Q.plan(Object.assign(base(), { topics: l })).sessions[0].subjectId === 'econ'; })());
   const some = Q.plan(base()).sessions[0];
   p = Q.plan(Object.assign(base(), { sessionsToday: [{ topicId: some.topicId, subjectId: some.subjectId, score: 0.6, expected: 0.55, size: 'quick' }] })); check('a topic done today is not offered again', p.sessions.every((s) => s.topicId !== some.topicId));
   const tp = build(mon); tp.find((t) => t.id === some.topicId).snoozeUntil = mon + 3 * A.DAY;
@@ -121,7 +125,7 @@ for (let d = 0; d < DAYS; d++) {
     if (!p.sessions.length) break;
     const s = p.sessions[0], t = topics.find((z) => z.id === s.topicId), res = sit(t, s.size, now), score = res.score;
     if (today.some((z) => z.topicId === s.topicId)) problems.push('same topic twice in a day: ' + s.name);
-    if ((total[t.id] - 0) < (s.size === 'standard' ? 9 : 3)) problems.push('topic with too few questions: ' + s.name);
+    if ((total[t.id] - 0) < 3) problems.push('topic with too few questions: ' + s.name);
     today.push({ topicId: s.topicId, subjectId: s.subjectId, score, expected: res.expected, poor: res.poor, size: s.size, probe: s.probe });
     visits[s.name] = (visits[s.name] || 0) + 1; byKind[s.size]++;
     row.items.push({ s, score }); now += 90 * 60000;
@@ -143,7 +147,7 @@ log.forEach((r) => {
 });
 const per = {}; log.forEach((r) => r.items.forEach((i) => { per[i.s.subjectId] = (per[i.s.subjectId] || 0) + 1; }));
 const vs = Object.entries(visits).sort((a, b) => b[1] - a[1]);
-out += '## Summary\n- Sessions: ' + (byKind.standard + byKind.quick) + ' (' + byKind.standard + ' Standard, ' + byKind.quick + ' Quick) over ' + DAYS + ' days.\n';
+out += '## Summary\n- Sessions: ' + (byKind.standard + byKind.quick) + ' over ' + DAYS + ' days.\n';
 out += '- By subject: ' + Object.entries(per).map(([k, v]) => k + ' ' + v).join(', ') + '.\n';
 const first = {}; log.forEach((l) => l.items.forEach((i) => { if (i.s.probe) first[i.s.name] = 1; }));
 out += '- Topics measured for the first time: ' + Object.keys(first).length + '.\n';

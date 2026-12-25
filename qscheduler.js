@@ -9,24 +9,24 @@
   const CFG = {
     // the need score is a weighted mix of five parts, each 0 to 1
     W: { exam: 0.35, overdue: 0.25, weak: 0.2, slip: 0.1, info: 0.1 },
-    CAP: { school: 3, weekend: 5, light: 1, off: 0 },        // sessions a day (Leith: 3 school day, 5 weekend day)
-    HARD_CAP: { school: 4, weekend: 6 },                      // a person can ask for more; the planner never does
-    STANDARD_MAX: { school: 2, weekend: 3, light: 0, off: 0 }, // how many of the day's sessions may be Standard
+    CAP: { school: 3, weekend: 5, light: 1, off: 0 },        // sessions a day (Leith: 3 school day, 5 weekend day or holiday)
+    MOST: { school: 5, weekend: 7 },                          // the most the planner asks for when he is behind
+    PER_TOPIC: 3,                                             // sessions it takes to get a topic from nothing to an A*
+    MINUTES: 20,                                              // a session is three questions, one in each of Q1, Q2 and Q3
     GAPS: [2, 4, 7, 14, 28],                                  // days until a topic is due again: 2 for a first or middling session, then longer as it keeps going well
     MISS_GAPS: [1, 2, 4, 7],                                  // after 1, 2, 3, 4+ poor sessions in a row on a topic
     LESSON_AFTER: 3,                                          // this many poor sessions in a row: suggest a lesson or a Fix-these paper
     SMALL_BANK: [[9, 14], [20, 7]],                           // a topic with fewer than [questions] questions waits at least [days] between sessions
     EXAM_SHOW: 60,                                            // the exam is only given as a reason when it is this close (days)
     GOOD: 0.75, POOR: 0.5,                                    // a good session, and a poor one (share of the marks)
-    READY: { standard: 9, quick: 3 },                         // ready (not resting) questions a session needs
+    READY: 3,                                                 // ready (not resting) questions a session needs
     EXAM_HALF: 14,                                            // exam pressure is 1/(1 + days/EXAM_HALF)
     TOP_RATING: 1900,                                         // the rating of an A*, what weakness is measured against
     SLIP_WARN: 7,                                             // days before a grade slips when "about to slip" starts to rise
     SUBJECT_FLOOR_DAYS: 3,                                    // a subject with something to test gets a slot at least this often
     SAME_SUBJECT: 0.8,                                        // each slot already given to a subject multiplies its other topics by this
     YESTERDAY: 0.5,                                           // played yesterday and not due: need halves
-    STANDARD_NEED: 0.2,                                       // below this need, a session is Quick
-    EXAM_NEAR: 14,                                            // an exam this close makes its topics Standard
+    EXAM_NEAR: 14,                                            // an exam this close lifts the weekly limit on its topics
     MAX_PER_WEEK: 2,                                          // sessions on one topic in 7 days, unless its exam is near (then no limit)
     PROBES: { school: 1, weekend: 2, light: 0, off: 0 }       // sessions a day on topics with no grade yet (reserved, or the unmeasured ones never get a turn)
   };
@@ -39,6 +39,22 @@
 
   // a day's kind: school day or weekend day unless the caller says otherwise (off, light, or a holiday as a weekend)
   const dayKind = (now, override) => (override && CFG.CAP[override] != null ? override : [0, 6].indexOf(new Date(now).getDay()) >= 0 ? 'weekend' : 'school');
+
+  /* ---------- how far behind he is ---------- */
+  // Leith, 25 Dec 2026: three A*s is a must, so the day gets as many sessions as it takes. Behind means topics on a coming
+  // test that are not at A* yet. rate: sessions a school day needs to get them all there in time (a weekend day holds more).
+  // bySub: how far each subject is from A*, 0 to 1.
+  function pace(topics) {
+    const WEEKEND = CFG.CAP.weekend / CFG.CAP.school, DAY_AVG = (5 + 2 * WEEKEND) / 7, sum = {}, n = {}; let work = 0, short = 0;
+    (topics || []).forEach((t) => {
+      if (t.examDays == null || t.examDays < 1) return;
+      const gap = t.grade ? clamp(1 - (t.readiness || 0), 0, 1) : 1;
+      if (gap >= 0.1) short++;
+      work += gap * CFG.PER_TOPIC / t.examDays; sum[t.subjectId] = (sum[t.subjectId] || 0) + gap; n[t.subjectId] = (n[t.subjectId] || 0) + 1;
+    });
+    const bySub = {}; Object.keys(sum).forEach((s) => { bySub[s] = sum[s] / n[s]; });
+    return { school: work / DAY_AVG, weekend: work / DAY_AVG * WEEKEND, short, bySub };
+  }
 
   /* ---------- how a session went, against what the rating predicted ---------- */
   // A Ranked weekend is built from B, A and A* level questions, so even a well rated student scores about 55%. A flat
@@ -115,14 +131,18 @@
     const now = input.now, notes = [], skipped = [];
     const kind = dayKind(now, input.dayMode), today = key(now);
     const done = input.sessionsToday || [], papers = input.papersToday || [];
-    let cap = CFG.CAP[kind];
+    const p = pace(input.topics), behind = CFG.MOST[kind] && p[kind] > CFG.CAP[kind];
+    let cap = behind ? Math.min(CFG.MOST[kind], Math.ceil(p[kind])) : CFG.CAP[kind];
+    // half the day measures topics with no grade when he is behind, because they are the furthest from A*
+    const PROBES = behind ? Math.max(CFG.PROBES[kind], Math.ceil(cap / 2)) : CFG.PROBES[kind];
+    if (behind) notes.push(p.short + ' topics on your next tests are not at A* yet, so today has ' + cap + '.');
     let dayBefore = false;
     const blocked = {}; (input.subjectsOff || []).forEach((s) => { blocked[s] = 'switched off'; });
     papers.forEach((p) => { if (p.subjectId) blocked[p.subjectId] = 'a paper is booked today'; });
     (input.exams || []).forEach((e) => {
       const d = Math.round((kd(e.date) - mid(now)) / DAY);
       if (d === 0) blocked[e.subjectId] = 'its test is today';
-      if (d === 1) { cap = Math.min(cap, 1); dayBefore = true; notes.push('The day before ' + e.name + ': one light Quick session on something strong, nothing new.'); }
+      if (d === 1) { cap = Math.min(cap, 1); dayBefore = true; notes.push('The day before ' + e.name + ': one light session on something strong, nothing new.'); }
     });
     const doneTopics = {}; done.forEach((s) => { doneTopics[s.topicId] = 1; });
     papers.forEach((p) => (p.topicIds || []).forEach((id) => { doneTopics[id] = 1; }));
@@ -134,8 +154,8 @@
     const lastTwoPoor = done.length >= 2 && done.slice(-2).every(isPoor);
     const easyMode = lastTwoPoor || dayBefore;
     const afterCards = input.cardsDone === false;
-    if (lastTwoPoor) { remaining = Math.min(remaining, 1); notes.push('Two rough sessions in a row: one easy Quick on a strong topic, then stop. Tired tests give poor ratings.'); }
-    if (afterCards) { remaining = Math.min(remaining, 1); notes.push('After your cards: today\'s cards come first, so at most one Quick.'); }
+    if (lastTwoPoor) { remaining = Math.min(remaining, 1); notes.push('Two rough sessions in a row: one easy one on a strong topic, then stop. Tired tests give poor ratings.'); }
+    if (afterCards) { remaining = Math.min(remaining, 1); notes.push('After your cards: today\'s cards come first, so just one for now.'); }
 
     // candidates
     const cands = [], thin = [];
@@ -147,8 +167,7 @@
       const wait = (CFG.SMALL_BANK.find((b) => (t.bank || 0) < b[0]) || [0, 0])[1];
       if (t.last != null && wait && (now - t.last) / DAY < wait) return skipped.push({ topicId: t.id, name: t.name, why: 'small bank, waits ' + wait + ' days between sessions' });
       const n = need(t, now);
-      const must = t.grade ? CFG.READY.quick : CFG.READY.standard; // an ungraded topic always gets a Standard first session
-      if ((t.ready || 0) < must) { thin.push({ topicId: t.id, name: t.name, need: n.need, ready: t.ready || 0, wants: must }); return; }
+      if ((t.ready || 0) < CFG.READY) { thin.push({ topicId: t.id, name: t.name, need: n.need, ready: t.ready || 0, wants: CFG.READY }); return; }
       cands.push({ t, need: n.need, P: n.P });
     });
     thin.sort((a, b) => b.need - a.need);
@@ -158,19 +177,16 @@
     const picks = [], bySub = {}; done.forEach((s) => { bySub[s.subjectId] = (bySub[s.subjectId] || 0) + 1; });
     let probes = done.filter((s) => s.probe).length;
     const pool = cands.slice();
-    let std = done.filter(s => s.size === 'standard').length;
-    const examNear = (t) => t.examDays != null && t.examDays <= CFG.EXAM_NEAR;
     // a probe (a topic with no grade) gets a reserved slot, otherwise graded topics always outrank the unmeasured ones
     // and most of the syllabus is never tested. Exam topics first, then the best need, then spec order.
     // Slots are counted from the start of the day (sessions already done plus this plan's), so re-planning after each
     // session keeps the probe in its place instead of sliding it down the list forever.
-    const isProbeSlot = (slot) => !easyMode && !afterCards && probes < CFG.PROBES[kind] && [1, 3].indexOf(done.length + slot) >= 0;
+    const isProbeSlot = (slot) => !easyMode && probes < PROBES && (done.length + slot) % 2 === 1;
     for (let slot = 0; slot < remaining && pool.length; slot++) {
       let best = null;
-      // A first measurement needs a Standard. Reserve the capacity when picking,
-      // before a Quick-only day or the daily cap can be overridden.
-      const canMeasure = !afterCards && std < CFG.STANDARD_MAX[kind] && probes < CFG.PROBES[kind];
-      const scored = pool.map((c) => ({ c, adj: c.need * Math.pow(CFG.SAME_SUBJECT, bySub[c.t.subjectId] || 0) }))
+      // with nothing graded left to offer, topics with no grade fill the day
+      const canMeasure = probes < PROBES || !pool.some((c) => c.t.grade);
+      const scored = pool.map((c) => ({ c, adj: c.need * Math.pow(CFG.SAME_SUBJECT, bySub[c.t.subjectId] || 0) * (0.75 + 0.5 * (p.bySub[c.t.subjectId] || 0)) }))
         .filter((z) => z.c.t.grade || canMeasure).sort((a, b) => b.adj - a.adj);
       if (easyMode) { // a strong topic, whatever its need
         const rested = pool.filter((c) => c.t.grade && (c.t.last == null || (now - c.t.last) / DAY >= 2));
@@ -178,7 +194,7 @@
         if (best) best = { c: best, adj: 0, easy: true };
       } else {
         if (canMeasure && isProbeSlot(slot)) {
-          const ps = pool.filter((c) => !c.t.grade && probes < CFG.PROBES[kind]).sort((a, b) => ((a.t.examDays == null) - (b.t.examDays == null)) || (b.need - a.need) || ((a.t.order || 0) - (b.t.order || 0)));
+          const ps = pool.filter((c) => !c.t.grade).sort((a, b) => ((a.t.examDays == null) - (b.t.examDays == null)) || (b.need - a.need) || ((a.t.order || 0) - (b.t.order || 0)));
           if (ps.length) best = { c: ps[0], adj: ps[0].need };
         }
         // the last slot goes to a subject with nothing for too long, if it has anything worth testing
@@ -193,15 +209,12 @@
       const t = best.c.t; pool.splice(pool.indexOf(best.c), 1);
       bySub[t.subjectId] = (bySub[t.subjectId] || 0) + 1;
       if (!t.grade) probes++;
-      const standard = !afterCards && !best.easy && std < CFG.STANDARD_MAX[kind] &&
-        t.ready >= CFG.READY.standard && (!t.grade || best.c.need >= CFG.STANDARD_NEED || examNear(t));
-      if (standard) std++;
-      picks.push({ c: best.c, easy: !!best.easy, size: standard ? 'standard' : 'quick' });
+      picks.push({ c: best.c, easy: !!best.easy });
     }
 
     const out = picks.map((p) => {
-      const t = p.c.t, size = p.size;
-      return { topicId: t.id, subjectId: t.subjectId, name: t.name, size, minutes: size === 'standard' ? 30 : 10, need: Math.round(p.c.need * 100) / 100,
+      const t = p.c.t;
+      return { topicId: t.id, subjectId: t.subjectId, name: t.name, size: 'quick', minutes: CFG.MINUTES, need: Math.round(p.c.need * 100) / 100,
         probe: !t.grade, afterCards: afterCards || undefined, why: p.easy ? 'A strong topic, to end on something you can do.' : reasonFor(t, p.c.P, now) };
     });
     // interleave: never three in a row on one subject
@@ -215,7 +228,7 @@
     return { date: today, kind, cap, done: done.length, sessions: out, skipped, notes, wantedButThin: thin.slice(0, 8), lessons };
   }
 
-  const API = { CFG, plan, afterSession, judge, need, reasonFor, dayKind };
+  const API = { CFG, plan, pace, afterSession, judge, need, reasonFor, dayKind };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else (root.A = root.A || {}).qplan = API;
 })(typeof window !== 'undefined' ? window : this);

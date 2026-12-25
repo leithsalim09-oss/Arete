@@ -42,13 +42,21 @@
   };
   // a sort penalty that keeps questions that are not ready behind ready ones. Resting wrong answers sit behind everything.
   const notReady = (z) => (ready(z, true) ? 0 : z.miss ? 20000 : 10000);
+  /* ---------- how many a day, and what a quali is made of ---------- */
+  // Leith, 25 Dec 2026: every subject has Qualifying, always one question in each of Q1, Q2 and Q3, and the scheduler
+  // decides how many suit the day (V.qualiDay in v4/today.js). Nothing stops you doing more.
+  A.qualisToday = () => { const t0 = A.fc.dayStart(); return (A.state.matches || []).filter((m) => m.source === 'ranked' && m.n > 0 && m.ts >= t0).length; }; // from 4am, like the cards. One where no lap was finished does not count
+  // A lap is short, so Economics uses its 6 and 9-mark questions. Its 15 and 25-markers and whole contexts are for papers.
+  const ECON_MOST = 9;
+  A.qualiFits = (q) => q.subjectId !== 'econ' || A.fmtOf(q) !== 'exam' || A.qMarks(q) <= ECON_MOST;
+  A.qualiPool = (x) => A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }).filter(A.qualiFits);
   A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, PEN_DEFAULT, penExam, fresh, notReady, blankPen };
   /* ---------- picking ---------- */
   const mostQuestions = (s) => { let best = s.topics[0].id, n = -1; s.topics.forEach((t) => { const c = A.state.questions.filter((q) => q.topicId === t.id).length; if (c > n) { n = c; best = t.id; } }); return best; };
   const sel = () => {
     if (!A.ui.qsel) {
       const sug = A.suggest(), s = A.subject('maths') || A.state.subjects[0];
-      A.ui.qsel = { mode: 'ranked', subject: s.id, topic: mostQuestions(s), sub: '', fmt: 'exam', rsize: 'standard' };
+      A.ui.qsel = { mode: 'ranked', subject: s.id, topic: mostQuestions(s), sub: '', fmt: 'exam' };
       if (sug && A.state.questions.some((q) => q.topicId === sug.topic.id)) { A.ui.qsel.subject = sug.subject.id; A.ui.qsel.topic = sug.topic.id; }
     }
     const x = A.ui.qsel;
@@ -68,37 +76,30 @@
   /* ---------- the ranked plan, shown on the page and used by ranked.js ---------- */
   // Q1, Q2 and Q3 are picked by difficulty, not by thirds of your bank: about B, A and A* level questions.
   // share: how much should be Exam style (A.examShare). Questions of the other style sort a little further from the target.
-  A.rankedPlan = (pool0, fmt, size, share) => {
+  A.rankedPlan = (pool0, share) => {
     if (share == null) share = 0.5;
-    const need = size === 'quick' ? 3 : fmt === 'exam' ? 3 : 9;
-    if (pool0.length < need) return { error: (size === 'quick' ? 'A quick weekend needs at least 3 questions here.' : fmt === 'exam' ? 'Ranked needs at least 3 exam questions here.' : 'Ranked multiple choice needs at least 9 questions here.') + ' You have ' + pool0.length + '.' };
-    const pool = fresh(pool0, need * 2, true), used = new Set();
-    const budget = size === 'quick' ? [1, 1, 1] : fmt === 'exam' ? [6, 8, 10] : (pool0.length >= 12 ? [3, 4, 5] : [3, 3, 3]), byMarks = size !== 'quick' && fmt === 'exam';
-    const pick = (s, retry = false) => {
-      const want = budget[s], target = A.SEG_Q[s], out = []; let got = 0;
+    if (pool0.length < 3) return { error: 'Qualifying needs at least 3 questions here, one for each session. You have ' + pool0.length + '.' };
+    const pool = fresh(pool0, 6, true), used = new Set();
+    // always one question
+    const pick = (s) => {
+      const target = A.SEG_Q[s];
       // nearest to the target difficulty first, with a little shuffle among near ties
-      // Randomise once per candidate, never inside the comparator. Keep at
-      // least one question for each remaining segment on small exam banks.
+      // Randomise once per candidate, never inside the comparator.
       const remaining = pool.filter(q => !used.has(q.id)).map(q => ({
         q, rest: notReady(q), distance: Math.abs(A.qRating(q) - target) + A.styleBias(q, share) + Math.random() * 60
       })).sort((a,b) => a.rest - b.rest || a.distance - b.distance);
-      const limit = remaining.length - (byMarks && !retry ? 2 - s : 0);
-      for (let i = 0; i < limit && got < want; i++) {
-        const z = remaining[i].q;
-        used.add(z.id); out.push(z); got += byMarks ? A.qMarks(z) : 1;
-      }
-      return { qs: out, got, want };
+      if (!remaining.length) return null;
+      used.add(remaining[0].q.id); return [remaining[0].q];
     };
     const main = [pick(0), pick(1), pick(2)];
-    if (main.some((s) => !s.qs.length)) return { error: 'Not enough questions to fill all three segments.' };
-    // a second set for Q1 and Q3, from the questions that are left, at the same difficulty
-    const alts = [pick(0, true), null, pick(2, true)].map((s) => (s && s.qs.length && (byMarks ? s.got >= s.want * 0.6 : s.qs.length >= Math.min(s.want, 3)) ? s.qs : null));
-    const f = factor(), top = main[2].qs.reduce((a, z) => a + A.qRating(z), 0) / main[2].qs.length;
+    // a second question for Q1 and Q3, from the ones that are left, at the same difficulty
+    const alts = [pick(0), null, pick(2)];
+    const f = factor(), top = A.qRating(main[2][0]);
     return {
       warn: top < A.SEG_Q[2] - 150 ? 'Your hardest questions here are rated about ' + Math.round(top) + '. Q3 should be around ' + A.SEG_Q[2] + ', so pole is easier than it should be. Add harder questions.' : '',
       retry: { q1: !!alts[0], q3: !!alts[2] },
-      segs: main.map((m, i) => {
-        const qs = m.qs, par = qs.reduce((a, z) => a + parOf(z), 0), marks = qs.reduce((a, z) => a + A.qMarks(z), 0), alt = alts[i];
+      segs: main.map((qs, i) => {
+        const par = qs.reduce((a, z) => a + parOf(z), 0), marks = qs.reduce((a, z) => a + A.qMarks(z), 0), alt = alts[i];
         return { qs, par, marks, limit: par * 2.5 * f, cut: A.CUTS[i], cars: A.SEG_CARS[i], alt, altPar: alt ? alt.reduce((a, z) => a + parOf(z), 0) : 0, altMarks: alt ? alt.reduce((a, z) => a + A.qMarks(z), 0) : 0 };
       })
     };
@@ -111,12 +112,12 @@
       // only the Start button on a recommended session (Home, Today's Qualifying) opens this page. Anything else goes Home.
       if (!A.ui.qGate) { setTimeout(() => { location.replace('#/'); }, 0); return ''; }
       const x = sel(), fmts = [['exam', 'Exam questions'], ['mcq', 'Multiple choice']];
-      const pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true });
+      const pool = A.qualiPool(x);
       const subs = A.subtopicsOf(x.subject, x.topic), have = pool.length;
       let plan = null, avail;
       if (!have) avail = 'No questions for this pick yet. Ask your Claude for some, then add them in Settings, under Question bank.';
       else avail = `${have} ${have === 1 ? 'question' : 'questions'} in your bank for this pick.`;
-      if (have) { plan = A.rankedPlan(pool, x.fmt, x.rsize, A.examShare(x.topic)); if (plan.error) avail = plan.error; }
+      if (have) { plan = A.rankedPlan(pool, A.examShare(x.topic)); if (plan.error) avail = plan.error; }
       const ex = Number(PREF().extra) || 0;
       let mixNote = '';
       if (x.fmt === 'exam' && have) {
@@ -128,7 +129,7 @@
       const weekends = (A.state.ranked || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 8).map((z) => { const t = A.topic(z.topicId); return `<div class="line"><span style="flex:1 1 220px;font-size:16px">${esc(t ? t.topic.name : '')}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="tag2 ${z.pole ? 'ok' : ''}">${z.pole ? 'POLE' : 'OUT Q' + z.out}</span><span class="num" style="font-size:14px">${z.finalPos ? 'P' + z.finalPos : ''}</span></div>`; }).join('');
       const tp = A.topic(x.topic), sb = A.subject(x.subject);
       return `<section><div class="label">Qualifying. ${esc(sb ? sb.name : '')}</div><h1 class="h1" style="margin-top:6px">${esc(tp ? tp.topic.name : '')}. <em>Beat the clock.</em></h1>
-        <p class="note" style="margin:10px 0 0">${x.rsize === 'quick' ? 'Quick, one question per segment' : 'Standard'}. ${avail}</p></section>
+        <p class="note" style="margin:10px 0 0">One question in each session. ${avail}</p></section>
         ${A.lessonLinks(x.topic, x.sub)}
         <section class="row" style="align-items:stretch">${right}</section>
         <section class="row"><div style="flex:1 1 300px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" style="min-height:56px;font-size:17px" data-act="qGo" ${!have || !plan || plan.error ? 'disabled' : ''}>Enter Q1</button><a class="btn ghost" style="min-height:56px" href="#/">Back to Home</a></div></section>`;
@@ -139,7 +140,7 @@
   A.acts.qtStart = (el) => {
     const t = A.topic(el.dataset.t); if (!t) return;
     sel(); const x = A.ui.qsel;
-    x.subject = t.subject.id; x.topic = t.topic.id; x.sub = ''; x.fmt = 'exam'; x.rsize = el.dataset.z === 'quick' ? 'quick' : 'standard';
+    x.subject = t.subject.id; x.topic = t.topic.id; x.sub = ''; x.fmt = 'exam';
     A.ui.qGate = true; location.hash = '#/quali';
   };
   // leaving the Qualifying pages closes the gate again
@@ -155,13 +156,13 @@
   A.qSchemeRows = (q, ticks, live, attrs, fix) => A.qRows(q).map((r, i) => {
     if (fix) r = [r[0], fix.text(r[1]), r[2] ? fix.label(r[2]) : ''];
     const m = rowMarks(r), on = !!ticks[i];
-    if (live === 'pTick' && A.levelRow(r)) return `<label class="point lvl ${on ? 'on' : ''}"><input type="number" inputmode="numeric" min="0" max="${m}" step="1" data-act="pMark" data-i="${i}"${attrs || ''} value="${ticks[i] == null || ticks[i] === false ? '' : ticks[i] === true ? m : ticks[i]}" placeholder="–" aria-label="Your mark out of ${m}"><span class="math" style="flex:1"><b class="mono" style="color:var(--accent)">out of ${m}</b> ${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></label>`;
+    if ((live === 'pTick' || live === 'rkTick') && A.levelRow(r)) return `<label class="point lvl ${on ? 'on' : ''}"><input type="number" inputmode="numeric" min="0" max="${m}" step="1" data-act="${live === 'pTick' ? 'pMark' : 'rkMark'}" data-i="${i}"${attrs || ''} value="${ticks[i] == null || ticks[i] === false ? '' : ticks[i] === true ? m : ticks[i]}" placeholder="–" aria-label="Your mark out of ${m}"><span class="math" style="flex:1"><b class="mono" style="color:var(--accent)">out of ${m}</b> ${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></label>`;
     return m ? `<button class="point ${on ? 'on' : ''}" ${live ? `data-act="${live}" data-i="${i}"${attrs || ''}` : 'disabled'}><span class="box">${on ? '&#10003;' : ''}</span><span class="math" style="flex:1">${q.type === 'self' ? '' : `<b class="mono" style="color:var(--accent)">${esc(/^ALT\s+\d+$/i.test(r[0]) ? r[0].replace(/^ALT\s+/i, '') : r[0])}</b> `}${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></button>` : `<div class="note" style="padding:4px 2px">${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</div>`;
   }).join('');
   // never more than the question (or, for a question with parts, each part) is worth, even if alternative rows are
   // ticked as well. Comp Sci "any 3 of these 5 points" parts code the extra points "ALT 1" (tools/csbank/core.py pts)
   const isAlt = (r) => /^ALT\b/i.test(r[0] || '');
-  // one row worth several marks ("25"): marked by level, so a paper asks for the mark and keeps the number in place of a tick
+  // one row worth several marks ("25"): marked by level, so a paper or a quali asks for the mark and keeps the number in place of a tick
   A.levelRow = (r) => /^\d+$/.test(r[0] || '') && +r[0] > 1;
   const worthOf = (r, t) => (!t ? 0 : t === true ? rowMarks(r) : Math.min(rowMarks(r), +t || 0));
   A.earned = (q, ticks) => {
