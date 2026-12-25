@@ -28,6 +28,7 @@
     books.set(id, b); return b;
   };
   const write = (b) => {
+    if (books.get(b.id) !== b) return; // thrown away while its last stroke was waiting to be saved
     b.t = Date.now(); b.dirty = false;
     const { id, t, pads, tall, area } = b;
     work('readwrite', (s) => {
@@ -39,7 +40,7 @@
   let wait = 0;
   const save = (b) => { if (!kept(b)) return; b.dirty = true; clearTimeout(wait); wait = setTimeout(() => write(b), 600); };
   V.saveBook = save;
-  // a lesson that was removed takes its writing with it
+  // a lesson that was removed, or a paper that was thrown away, takes its writing with it
   V.dropBook = (id) => { books.delete(id); work('readwrite', (s) => s['delete'](id)).catch(() => {}); };
   const flush = () => books.forEach((b) => { if (b.dirty) write(b); }); // the last stroke may still be waiting
   addEventListener('pagehide', flush);
