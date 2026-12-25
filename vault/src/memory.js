@@ -88,7 +88,7 @@ export function memory(A, {subject = '', search = '', full = false, personal = t
   }
   const summary = subjects.map(s => {
     const topics = s.topics.map(t => ({...t, ...A.topicNow(t.id,now)}))
-    const rated = topics.filter(t => t.n && Number.isFinite(t.r)).sort((a,b) => a.r - b.r)
+    const rated = topics.filter(t => (t.n || t.rated) && Number.isFinite(t.r)).sort((a,b) => a.r - b.r)
     const score = rating(A.subjectRating(s,now))
     lines.push('\n### ' + [s.name, '#'+s.id, s.board, s.target && 'target '+s.target, 'rating '+score, rated.length+'/'+topics.length+' topics rated'].filter(Boolean).join(' · '))
     const dates = (state.exams || []).filter(e => e.subjectId === s.id && e.date >= day(now))
@@ -101,7 +101,7 @@ export function memory(A, {subject = '', search = '', full = false, personal = t
     if (!full && selected.length && selected.length < topics.length) lines.push('Selected topics by lowest rating, recent work and highest rating.')
     for (const t of selected) {
       const q = lastQuali.get(t.id), p = lastPaper.get(t.id), c = reviews.get(t.id)
-      const stats = [t.name, t.n ? 'rating '+rating(t.r)+' (uncertainty RD '+rating(t.rd)+')' : 'unrated']
+      const stats = [t.name, t.n ? 'rating '+rating(t.r)+' (uncertainty RD '+rating(t.rd)+(t.cards ? ', '+t.cards+' cards counted' : '')+')' : t.rated ? 'rating '+rating(t.r)+' from '+t.cards+' cards only, no questions done yet' : 'unrated']
       if (t.last) stats.push('last rated '+day(t.last))
       if (q) stats.push('Qualifying '+day(q.ts)+' '+Math.round(100*(q.sessionScore ?? q.correct/q.n))+'% over '+q.n+' questions')
       if (p) stats.push('paper '+day(p.ts)+' '+p.got+'/'+p.marks+' marks')

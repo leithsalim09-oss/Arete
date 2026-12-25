@@ -402,7 +402,7 @@
     if (st.ratings && Object.keys(st.ratings).length) { st.ratingsBackup = { at: st.ratingsReset1, ratings: st.ratings }; st.ratings = {}; }
     return true;
   };
-  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.taught) A.taught.adopt(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); if (A.upgradeCards) A.upgradeCards(st); resetRatings1(st); A.mergePacks(st); } return st; };
+  A.upgrade = (st) => { if (st) { resetCards(st); splitFiscal(st); splitBinomial(st); splitIntegration(st); broadSubtopics(st); shelveLongNormal(st); retireMockTopics(st); tagStyles(st); dropOldLap(st); if (A.taught) A.taught.adopt(st); if (A.upgradeGrades) A.upgradeGrades(st); if (A.upgradeMocks) A.upgradeMocks(st); if (A.upgradeRaces) A.upgradeRaces(st); if (A.upgradeRaces2) A.upgradeRaces2(st); if (A.upgradeCards) A.upgradeCards(st); resetRatings1(st); if (A.upgradeCardRates) A.upgradeCardRates(st); A.mergePacks(st); } return st; };
 
   // The save normally lives in localStorage. Safari on iPad allows only about 5 MB there (the Brain's exam knowledge alone
   // is over 2 MB once saved), so when a save no longer fits it moves to IndexedDB, which has far more room, and stays
@@ -466,7 +466,8 @@
     const rc = resetCards(A.state);
     const a = splitFiscal(A.state), e = splitBinomial(A.state), si = splitIntegration(A.state), b = broadSubtopics(A.state), c = shelveLongNormal(A.state), m = retireMockTopics(A.state), d = tagStyles(A.state), f = dropOldLap(A.state), g = A.upgradeGrades ? A.upgradeGrades(A.state) : false, h = A.upgradeMocks ? A.upgradeMocks(A.state) : false, i = resetRatings1(A.state), j = A.upgradeRaces ? A.upgradeRaces(A.state) : false, k = A.upgradeRaces2 ? A.upgradeRaces2(A.state) : false, l = A.taught ? A.taught.adopt(A.state) : false;
     if (A.upgradeCards) A.upgradeCards(A.state); // gives the same result every time, so it does not count as a change to upload
-    if (rc || a || si || b || c || m || d || e || f || g || h || i || j || k || l) A.save();
+    const cr = A.upgradeCardRates ? A.upgradeCardRates(A.state) : false;
+    if (rc || a || si || b || c || m || d || e || f || g || h || i || j || k || l || cr) A.save();
     A.mergePacks(A.state);
   };
   // load the save, from IndexedDB when it lives there, then run go()
@@ -509,14 +510,31 @@
   A.tstate = (id) => A.state.ratings[id] || { r: A.START_R, rd: A.START_RD, last: null, n: 0, hist: [] };
 
   /* ---------- ratings ---------- */
-  A.topicNow = (id, t) => { const s = A.tstate(id); return Object.assign({ n: s.n, last: s.last }, A.eff(s, t || Date.now())); };
-
-  A.subjectRating = (subj, t) => {
-    const vals = subj.topics.map((tp) => A.tstate(tp.id)).filter((s) => s.n > 0).map((s) => A.eff(s, t || Date.now()).r);
-    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  // a topic's rating now: q from its questions, r with its flashcards counted too (card-ratings.js), cards = cards played.
+  // rated: there is enough to go on, from questions or from cards alone
+  A.topicNow = (id, t) => {
+    t = t || Date.now();
+    const s = A.tstate(id), e = A.eff(s, t), C = A.cardRate, p = C ? C.topic(id, t) : { played: 0 };
+    return Object.assign({ n: s.n, last: s.last, cards: p.played, rated: s.n > 0 || !!(C && p.played >= C.MIN_TOPIC) }, e, { q: e.r, r: C ? C.add(e.r, C.weight(e.rd), p) : e.r });
   };
+
+  // The average of the topics with questions done, plus what the subject's whole set of cards adds. With no questions done
+  // it starts from START_R. The more topics have questions, the less the cards count.
+  const rated = (subj) => subj.topics.filter((tp) => A.tstate(tp.id).n > 0);
+  A.subjectRating = (subj, t) => {
+    t = t || Date.now();
+    const on = rated(subj), C = A.cardRate, p = C ? C.subject(subj.id, t) : { played: 0 };
+    if (!on.length && !(C && p.played >= C.MIN_SUBJECT)) return null;
+    const now = on.map((tp) => A.eff(A.tstate(tp.id), t));
+    const q = on.length ? now.reduce((a, e) => a + e.r, 0) / on.length : A.START_R;
+    return C ? C.add(q, (now.reduce((a, e) => a + C.weight(e.rd), 0) + subj.topics.length - on.length) / Math.max(1, subj.topics.length), p) : q;
+  };
+  // the same, or null while a subject has only cards: what rivals are measured against, as cards say how much of a
+  // subject you have covered and not how hard a question you can do
+  A.subjectForm = (subj, t) => (rated(subj).length ? A.subjectRating(subj, t) : null);
+  // the average of your subjects. A subject with only cards waits for its first questions, unless they all have only cards
   A.overall = (t) => {
-    const v = A.state.subjects.map((s) => A.subjectRating(s, t)).filter((x) => x != null);
+    const of = (f) => A.state.subjects.map((s) => f(s, t)).filter((x) => x != null), form = of(A.subjectForm), v = form.length ? form : of(A.subjectRating);
     return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
   };
   A.hasData = () => A.overall() != null;
@@ -531,15 +549,18 @@
     if (A.settleGrade) A.settleGrade(topicId, ts); // a grade that slipped while the topic was left alone stays slipped
     const cur = A.tstate(topicId);
     const e = A.eff(cur, ts);
+    const before = A.topicNow(topicId, ts).r;
     const out = A.glicko(e.r, e.rd, games);
-    const key = A.dayKey(ts);
-    const hist = (cur.hist || []).filter((h) => h[0] !== key);
-    hist.push([key, Math.round(out.r * 10) / 10]);
     // keep the topic grade fields (g, gSrc, gAt, fails, gHist: see grades.js) and anything else saved on the topic
-    A.state.ratings[topicId] = Object.assign({}, cur, { r: out.r, rd: out.rd, last: ts, n: cur.n + games.length, hist: hist.slice(-150) });
+    A.state.ratings[topicId] = Object.assign({}, cur, { r: out.r, rd: out.rd, last: ts, n: cur.n + games.length });
+    const after = A.topicNow(topicId, ts).r, key = A.dayKey(ts);
+    const hist = (cur.hist || []).filter((h) => h[0] !== key).concat([[key, Math.round(after * 10) / 10]]);
+    Object.assign(A.state.ratings[topicId], { hist: hist.slice(-150), mix: Math.round(after * 10) / 10 });
     if (A.firstGrade) A.firstGrade(topicId, 'lap', ts); // an unrated topic gets its first grade from its first lap
     A.markActive(ts);
-    return { before: e.r, after: out.r, parts: out.parts || [] };
+    // the questions' shares are of the move you see, which is a little smaller when the topic's cards count too
+    const k = out.r !== e.r ? (after - before) / (out.r - e.r) : 1;
+    return { before, after, parts: (out.parts || []).map((x) => (k > 0 ? x * k : x)) };
   };
   A.markActive = (ts) => {
     const k = A.dayKey(ts);
@@ -558,6 +579,7 @@
   /* ---------- daily snapshots of your rating (these are the "past you" versions) ---------- */
   A.snapshot = (ts) => {
     ts = ts || Date.now();
+    if (A.cardRate) A.cardRate.refresh(); // the ratings in the save count the cards as they are today
     const o = A.overall(ts);
     if (o == null) return;
     const s = {};
@@ -671,11 +693,11 @@
     const key = A.dayKey(Date.now() - 28 * A.DAY);
     A.state.subjects.forEach((sub) => sub.topics.forEach((tp) => {
       const s = A.tstate(tp.id);
-      if (!s.n || !s.hist.length) return;
+      if (!A.topicNow(tp.id).rated || !(s.hist || []).length) return;
       let past = null;
       s.hist.forEach((h) => { if (h[0] <= key) past = h[1]; });
       if (past == null) past = s.hist[0][1];
-      const now = A.eff(s, Date.now()).r;
+      const now = A.topicNow(tp.id).r;
       out.push({ name: tp.name, subject: sub, delta: now - past });
     }));
     out.sort((a, b) => b.delta - a.delta);
@@ -689,7 +711,7 @@
     A.state.subjects.forEach((sub) => sub.topics.forEach((tp) => {
       const s = A.tstate(tp.id);
       if (!s.n) return;
-      const e = A.eff(s, now);
+      const e = A.topicNow(tp.id, now);
       const score = e.r - 0.9 * (e.rd - A.MIN_RD);
       if (!best || score < best.score) best = { score, subject: sub, topic: tp, e };
     }));
@@ -699,21 +721,7 @@
   };
 
   /* ---------- flashcards: the scheduler lives in flashcards.js ---------- */
-  // a card answered right is a small win on its topic, answered wrong a small loss
-  A.cardPlay = (card, grade) => {
-    A.markActive(Date.now());
-    if (!card.topicId || !A.topic(card.topicId)) return;
-    if (A.settleGrade) A.settleGrade(card.topicId, Date.now());
-    const cur = A.tstate(card.topicId);
-    if (!cur.n) return; // sessions create a rating, cards only nudge an existing one
-    const e = A.eff(cur, Date.now());
-    const score = grade === 0 ? 0 : grade === 1 ? 0.5 : 1;
-    const r = e.r + (score - 0.5) * 8; // about +4 for a good answer, -4 for a miss
-    const key = A.dayKey(Date.now());
-    const hist = (cur.hist || []).filter((h) => h[0] !== key);
-    hist.push([key, Math.round(r * 10) / 10]);
-    A.state.ratings[card.topicId] = Object.assign({}, cur, { r, rd: Math.min(cur.rd, e.rd), last: Date.now(), n: cur.n + 1, hist: hist.slice(-150) });
-  };
+  // what an answer does to the ratings (A.cardPlay) is in card-ratings.js
 
   /* ---------- qualifying ---------- */
   A.qualiKey = (q) => q.mode + ':' + (q.topicId || q.label || '') + (q.n ? ':' + q.n : '');

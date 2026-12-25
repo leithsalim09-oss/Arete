@@ -159,7 +159,7 @@
   /* ---------- windows ---------- */
   const PROMPT = `Add this lesson to Areté. First read the Brain note “${T.NOTE}” and follow it exactly. Use only what’s on the slides, in my teacher’s order and words, and look at every page because the maths is often in pictures. Don’t add explanations of your own. If you had to work out an answer yourself, or one on the slides looks wrong, label it.`;
   const box = (id, label, html) => { if ($('#' + id)) return; const d = document.createElement('dialog'); d.id = id; d.setAttribute('aria-label', label); d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); d.showModal(); };
-  addEventListener('hashchange', () => $$('#look, #add').forEach((d) => d.close()));
+  addEventListener('hashchange', () => $$('dialog#look, dialog#add').forEach((d) => d.close()));
   const acts = {
     look: () => box('look', 'How it looks', `<h1>Look</h1>${Object.entries(LOOKS).map(([k, [name, opts]]) => `<fieldset><legend>${name}</legend><div class="opts ${k}">${opts.map(([v, t]) => `<button data-act="v8set" data-k="${k}" data-v="${v}" aria-pressed="${LOOK[k] === v}"><i class="${k}-${v}"><u></u><u></u></i>${t}</button>`).join('')}</div></fieldset>`).join('')}<button class="plain" data-act="v8shut">Done</button>`),
     set: (el) => { const { k, v } = el.dataset; LOOK[k] = v; V.keepLook(); A.render(); const l = cur(); if (l) toPart(l); $$(`#look [data-k=${k}]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); },

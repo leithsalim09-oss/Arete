@@ -454,6 +454,7 @@
       const cn = F.readyCounts(deck);
       if (!cn.new && !cn.learn && !cn.review && !F.pick(s)) { A.toast('Nothing to study in this deck right now'); return; }
     }
+    if (A.subjectRating) s.r0 = Object.fromEntries((A.state.subjects || []).map((x) => [x.id, A.subjectRating(x)])); // for the line at the end
     A.ui.review = s;
     s.cur = F.pick(s); s.cur = s.cur && s.cur.id;
     F.keep();

@@ -131,8 +131,8 @@
       cur.topics.forEach((t) => { (groups[t.group || 'Topics'] = groups[t.group || 'Topics'] || []).push(t); });
       const html = Object.keys(groups).map((g) => {
         const rows = groups[g].map((t) => {
-          const s = A.tstate(t.id), e = A.eff(s, now), studied = s.n > 0 || !!s.g, tg = A.topicGrade(t.id, now);
-          const meta = studied ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' + s.n + ' QUESTIONS. RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT';
+          const s = A.tstate(t.id), e = A.topicNow(t.id, now), studied = e.rated || !!s.g, tg = A.topicGrade(t.id, now);
+          const meta = studied ? (s.last ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' : '') + (s.n ? s.n + ' QUESTIONS. ' : '') + (e.cards ? e.cards + (e.cards === 1 ? ' CARD' : ' CARDS') + ' PLAYED. ' : '') + 'RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT, OR 3 OF ITS CARDS';
           const head = `<div style="flex:1 1 min(240px, calc(100% - 64px));min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
             ${A.gradeRing(tg)}${studied ? A.gradeBar(tg) : ''}
             ${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
@@ -209,7 +209,7 @@
   };
   function ticketHtml(o) {
     const sub = A.subject(o.subjectId), tp = sub.topics.find((t) => t.id === o.topicId), ty = A.TYRES.find((t) => t.id === o.tyre);
-    const studied = sub.topics.filter((t) => A.tstate(t.id).n > 0).sort((a, b) => A.eff(A.tstate(b.id), Date.now()).r - A.eff(A.tstate(a.id), Date.now()).r);
+    const studied = sub.topics.map((t) => ({ id: t.id, now: A.topicNow(t.id) })).filter((t) => t.now.rated).sort((a, b) => b.now.r - a.now.r);
     const pos = studied.findIndex((t) => t.id === o.topicId);
     const grid = (pos >= 0 ? pos + 1 : studied.length + 1), of = Math.max(studied.length + (pos < 0 ? 1 : 0), 1);
     const d = new Date(o.ts || Date.now());
