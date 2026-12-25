@@ -7,15 +7,6 @@
   const plain = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\{\{c\d+::([\s\S]*?)(::[^}]*)?\}\}/g, '[$1]').replace(/\s+/g, ' ').trim();
   const msg = (id, t) => { const m = document.getElementById(id); if (m) m.textContent = t; };
 
-  // cards you marked as wrong while playing, ready to paste to Claude
-  const cardNotes = () => {
-    const n = A.state.cardNotes || {}, ids = Object.keys(n).filter((k) => A.playCards.IDX[k]); if (!ids.length) return '';
-    const text = ids.map((k) => `${A.playCards.IDX[k].name} (${k}${n[k].lv ? ', ' + n[k].lv : ''}): ${n[k].txt || 'something is wrong'}`).join('\n');
-    return `<section class="panel"><h2 class="label">Cards you said were wrong (${ids.length})</h2><textarea id="fc-notes" readonly rows="${Math.min(10, ids.length + 1)}" style="width:100%">${esc(text)}</textarea><div style="display:flex;gap:10px"><button class="btn sm" data-act="fcCopyNotes">Copy for Claude</button><button class="btn ghost sm" data-act="fcClearNotes">Clear the list</button></div></section>`;
-  };
-  A.acts.fcCopyNotes = () => { const t = document.getElementById('fc-notes'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => A.toast('Copied'), () => A.toast('Press copy on the selected text')); };
-  A.acts.fcClearNotes = () => { if (!confirm('Clear the whole list?')) return; A.state.cardNotes = {}; A.save(); A.render(); };
-
   /* ---------- the Cards page ---------- */
   A.routes.cards = {
     render(q) {
@@ -64,7 +55,7 @@
             <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" type="submit">Save options</button><button class="btn ghost sm" type="button" data-act="fcPrefsReset">Back to defaults</button></div></form></details>
         <section class="panel" id="fc-browse"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end"><h2 class="label">Browse</h2>
           <form data-form="fcFind" class="fr" style="flex:1 1 400px;justify-content:flex-end"><label class="f">Search<input name="find" value="${esc(q.find || '')}" placeholder="Text or tag"></label><label class="f">Deck<select name="deck"><option value="">All decks</option>${deckOpts(fdeck)}</select></label><button class="btn ghost sm" type="submit" style="align-self:flex-end">Find</button></form></div>
-          <p class="note">${shown.length} ${shown.length === 1 ? 'card' : 'cards'}${shown.length > 150 ? ', first 150 shown' : ''}.${fdeck ? ` <button class="btn ghost sm" data-act="fcDelDeck" data-deck="${esc(fdeck)}" style="color:var(--down)">Delete this deck</button>` : ''}</p>${list || '<p class="note">No cards found.</p>'}</section>${(A.state.cardsOld || []).length ? `<section class="panel"><h2 class="label">Old cards</h2><p class="note">${A.plural(A.state.cardsOld.length, 'old card')} set aside when the cards you play took over. <a href="#/cards/old">See them or bring any back</a></p></section>` : ''}${cardNotes()}`;
+          <p class="note">${shown.length} ${shown.length === 1 ? 'card' : 'cards'}${shown.length > 150 ? ', first 150 shown' : ''}.${fdeck ? ` <button class="btn ghost sm" data-act="fcDelDeck" data-deck="${esc(fdeck)}" style="color:var(--down)">Delete this deck</button>` : ''}</p>${list || '<p class="note">No cards found.</p>'}</section>${(A.state.cardsOld || []).length ? `<section class="panel"><h2 class="label">Old cards</h2><p class="note">${A.plural(A.state.cardsOld.length, 'old card')} set aside when the cards you play took over. <a href="#/cards/old">See them or bring any back</a></p></section>` : ''}${A.cardFix.panel()}`;
     }
   };
   A.routes['cards/review'] = { render: () => A.routes['cards/study'].render(), mount: () => A.routes['cards/study'].mount() };

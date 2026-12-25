@@ -113,6 +113,7 @@
     window.addEventListener('hashchange', () => A.v4.go(A.render)); // Home's tiles grow into their pages (v4/core.js)
     A.render();
     if (A.sync) A.sync.start();
+    A.cardFix.start();
   });
 
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
