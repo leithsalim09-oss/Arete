@@ -48,11 +48,11 @@
   V.weakest = (e, marks) => {
     const tgt = e.target || (A.subject(e.subjectId) || {}).target || 'A', pri = e.priorityIds || [];
     return (e.topicIds || []).map((id) => ({ id, s: A.readiness(id, tgt) + (pri.length && pri.indexOf(id) < 0 ? 0.35 : 0) })).sort((a, b) => a.s - b.s)
-      .filter((z) => A.paperPool({ subjectId: e.subjectId, topicIds: [z.id] }).reduce((a, q) => a + A.qMarks(q), 0) >= marks).map((z) => z.id);
+      .filter((z) => !A.parts.unsaid(z.id) && A.paperPool({ subjectId: e.subjectId, topicIds: [z.id], done: true }).reduce((a, q) => a + A.qMarks(q), 0) >= marks).map((z) => z.id);
   };
   let memo = {};
   const plan = () => {
-    const st = A.state, sig = [V.now(), st.questions.length, st.matches.length, (st.papers || []).length, (st.ranked || []).length, (st.exams || []).length, (st.sprints || []).length, A.revise.list().map((x) => x.id)].join();
+    const st = A.state, sig = [V.now(), st.questions.length, st.matches.length, (st.papers || []).length, (st.ranked || []).length, (st.exams || []).length, (st.sprints || []).length, A.revise.list().map((x) => x.id), JSON.stringify(A.state.cardTopics || {}), JSON.stringify((A.state.revise || {}).worked || {})].join();
     if (memo.sig === sig) return memo;
     memo = { sig };
     memo.left = 0;
@@ -105,8 +105,11 @@
   V.drill = (sid, id, marks, grade, sub) => {
     if (A.paperInProgress() && !confirm('A paper is already running. Throw it away and start this one?')) return;
     const kind = sid === 'econ' ? marks : '', n = kind === 'mcq' ? V.MCQ_SET : +marks;
-    const pl = A.paperPlan({ subjectId: sid, topicIds: [id], sub: sub || '', marks: n, grade, kind });
-    if (!pl.qs.length) { A.toast('No questions for this topic yet'); return; }
+    // half revised: only the parts that are done. An S paper is the whole topic, so it is only given when it is asked for
+    const half = !sub && A.parts.partly(id), done = half && grade !== 'S';
+    if (half && grade === 'next' && A.nextPaperGrade([id]) === 'S') grade = 'A*';
+    const pl = A.paperPlan({ subjectId: sid, topicIds: [id], sub: sub || '', marks: n, grade, kind, done });
+    if (!pl.qs.length) { A.toast(done ? 'No questions like that on the parts you’ve done yet' : 'No questions for this topic yet'); return; }
     pl.qs.sort((a, b) => A.qRating(a) - A.qRating(b));
     A.startPaper(pl, { subjectId: sid, topicIds: [id], sub: sub || '', shape: 'drill', grade });
   };

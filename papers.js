@@ -32,6 +32,7 @@
     // the parts of longer questions included (store.js partQuestions)
     const k = f.kind;
     return A.qPool({ subjectId: f.subjectId, topicId: one ? ids[0] : '', sub: one ? f.sub : '', fmt: f.subjectId === 'econ' ? '' : 'exam', style: k === 'mcq' ? '' : 'exam', parts: !!k && k !== 'mcq' })
+      .filter((q) => !f.done || A.parts.ok(q)) // done: only the parts of a half revised topic that are done (parts.js)
       .filter((q) => (!k || (k === 'mcq' ? q.type === 'mcq' : q.type !== 'mcq' && A.qMarks(q) === +k)))
       .filter((q) => q.type !== 'trace' && !(f.noMcq && q.type === 'mcq') && (one || !ids.length || ids.indexOf(q.topicId) >= 0) && (!one || !f.source || (q.source || '') === f.source));
   };

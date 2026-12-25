@@ -26,7 +26,7 @@
   V.mkLabel = (m) => (m === 'mcq' ? 'MCQ' : String(m));
   V.mkUnit = (sid) => (sid === 'econ' ? 'MCQ or marks' : 'marks');
   // a kind with nothing in the bank for this topic is shown but cannot be pressed
-  V.mkHas = (sid, id, m) => sid !== 'econ' || A.paperPool({ subjectId: sid, topicIds: [id], kind: m }).length > 0;
+  V.mkHas = (sid, id, m, done) => sid !== 'econ' || A.paperPool({ subjectId: sid, topicIds: [id], kind: m, done }).length > 0;
   const mval = (v) => (v === 'mcq' ? v : +v);
   V.rank = () => { let g = 'A'; try { g = localStorage.getItem('arete.testRank') || 'A'; if (!GR.includes(g)) { g = 'A'; localStorage.setItem('arete.testRank', g); } } catch (e) { /* blocked */ } return g; };
   V.gseg = () => { const g = V.rank(); return `<div class="gseg" role="group" aria-label="Difficulty">${GR.map((x) => `<button data-act="v4rank" data-g4="${x}" aria-pressed="${x === g}">${x}</button>`).join('')}</div>`; };

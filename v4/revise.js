@@ -7,6 +7,16 @@
   const pad = () => { const d = new Date(A.fromKey(R.today())), say = (o) => d.toLocaleDateString('en-GB', o); return `<svg class="rvpad" viewBox="760 0 1100 793" aria-hidden="true"><image width="1983" height="793" href="gallery/datebook.webp"/><g text-anchor="middle"><text x="1310" y="282" font-size="74" fill="#a22917">${say({ month: 'long' })}</text><text x="1306" y="512" font-size="270" font-weight="500">${d.getDate()}</text><text x="1310" y="590" font-size="56">${say({ weekday: 'long' })}</text></g></svg>`; };
   const tick = (p) => { const on = R.done(p), n = esc(V.tname(p.id)); return `<button class="rvt" data-act="rvTick" data-t="${esc(p.id)}" aria-pressed="${on}" aria-label="${n}: ${on ? 'done' : 'mark as done'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></button>`; };
 
+  // the parts of a topic: tap the ones that are done. Used here and on the topic's page. Behind one button until they are wanted
+  const openParts = new Set();
+  V.parts = (id) => {
+    const all = A.parts.of(id), d = A.parts.done(id); if (!all.length) return '';
+    const n = A.parts.cards(id), some = A.parts.partly(id), rest = all.length - d.length;
+    if (!some && !openParts.has(id)) return `<div class="tparts"><button class="ask" data-act="rvParts" data-t="${esc(id)}" aria-expanded="false">${d.length ? 'Not all of it done?' : 'Only done part of it?'}</button></div>`;
+    return `<div class="tparts"><p>${some ? `${d.length} of ${all.length} parts done. ${n ? V.plural(n, 'card') + ' in Today. ' : ''}The other ${rest === 1 ? 'one stays' : rest + ' stay'} in your plan.` : d.length ? 'Tap any part you haven’t done.' : 'Tap the parts you’ve done.'}</p>
+      <div role="group" aria-label="Parts of ${esc(V.tname(id))} you’ve done">${all.map((x) => `<button data-act="rvPart" data-t="${esc(id)}" data-p="${esc(x)}" aria-pressed="${d.includes(x)}">${esc(x)}</button>`).join('')}</div></div>`;
+  };
+
   /* ---------- Home ---------- */
   V.reviseTile = () => {
     const l = R.list(), left = l.filter((p) => !R.done(p)), show = left.concat(l.filter((p) => R.done(p))).slice(0, 5);
@@ -17,8 +27,8 @@
   /* ---------- the page ---------- */
   const row = (p, main) => {
     const e = p.exam !== main && (A.state.exams || []).find((x) => x.id === p.exam), id = esc(p.id), on = R.done(p), part = R.learntByCards(p.sid) ? R.cards(p).length : 0;
-    return `<li class="rvr${on ? ' did' : ''}">${tick(p)}<div><h3><a href="#/wheel?t=${encodeURIComponent(p.id)}">${esc(V.tname(p.id))}</a><span>${mins(p.m)}</span></h3><p>${e ? esc(`For your ${e.name}, ${V.date(e.date, { day: 'numeric', month: 'long' })}. `) : ''}${esc(p.why)}${p.rest ? ` About ${mins(p.rest)} more after today.` : ''}</p>
-      ${on ? '' : `<p class="acts">${part ? `<button class="go" data-act="rvCards" data-t="${id}">Play ${V.plural(part, 'card')}</button>` : ''}<a class="${part ? 'ghost' : 'go'}" href="#/wheel?t=${encodeURIComponent(p.id)}">Practise</a>${p.rest ? `<button class="ghost" data-act="rvAll" data-t="${id}">All of it is done</button>` : ''}<button class="ghost" data-act="rvSkip" data-t="${id}">Not today</button></p>`}</div></li>`;
+    return `<li class="rvr${on ? ' did' : ''}">${tick(p)}<div><h3><a href="#/wheel?t=${encodeURIComponent(p.id)}">${esc(V.tname(p.id))}</a><span>${mins(p.m)}</span></h3><p>${e ? esc(`For your ${e.name}, ${V.date(e.date, { day: 'numeric', month: 'long' })}. `) : ''}${esc(p.why)}${p.rest && !A.parts.partly(p.id) ? ` About ${mins(p.rest)} more after today.` : ''}</p>${V.parts(p.id)}
+      ${on ? '' : `<p class="acts">${part ? `<button class="go" data-act="rvCards" data-t="${id}">Play ${V.plural(part, 'card')}</button>` : ''}<a class="${part ? 'ghost' : 'go'}" href="#/wheel?t=${encodeURIComponent(p.id)}">Practise</a>${p.rest || A.parts.partly(p.id) ? `<button class="ghost" data-act="rvAll" data-t="${id}">All of it is done</button>` : ''}<button class="ghost" data-act="rvSkip" data-t="${id}">Not today</button></p>`}</div></li>`;
   };
   const late = (b) => `<p class="rvl">You’re about ${mins(Math.max(5, Math.round(b.m / 5) * 5))} behind for your ${esc(b.e.name)}. Your days have extra in them until you’re level.${R.fits() ? '' : ' Not all of it fits before the exams, so the topics worth most come first.'}</p>`;
   const column = (s, list, behind) => {
@@ -41,7 +51,13 @@
   const said = (id, t) => { const d = R.backIn(id); return d ? `${t}. It’s big, so it comes back in about ${V.plural(d, 'day')}` : t; };
   A.acts.rvTick = (el) => {
     const id = el.dataset.t, was = (R.list().find((p) => p.id === id) || {}).again, r = R.tick(id), n = V.tname(id), c = A.fc.topicCards(id).length; again();
-    if (r === 'on') A.toast(said(id, n + (c && !was ? ' is revised. Its cards join Today' : was ? ' is done again' : ' is revised'))); else if (r === 'part') A.toast('Done for today. The rest of ' + n + ' comes next time');
+    if (r === 'on') A.toast(said(id, n + (c && !was ? ' is revised. Its cards join Today' : was ? ' is done again' : ' is revised'))); else if (r === 'part') A.toast(A.parts.unsaid(id) ? 'Done for today. Open Revise and tap the parts you’ve done, so their cards join Today' : 'Done for today. The rest of ' + n + ' comes next time');
+  };
+  A.acts.rvParts = (el) => { const id = el.dataset.t, at = scrollY; openParts.add(id); A.render(); scrollTo(0, at); const b = V.$$('[data-act=rvPart]').find((z) => z.dataset.t === id); if (b) b.focus({ preventScroll: true }); };
+  A.acts.rvPart = (el) => {
+    const id = el.dataset.t, x = el.dataset.p, r = R.part(id, x), at = scrollY, on = r === 'on' || A.parts.done(id).includes(x); again(); scrollTo(0, at);
+    const b = V.$$('[data-act=rvPart]').find((z) => z.dataset.t === id && z.dataset.p === x); if (b) b.focus({ preventScroll: true });
+    A.toast(r === 'on' ? said(id, 'That’s all of ' + V.tname(id)) : on ? x + ' is done. Cards and qualis can use it now' : x + ' is out. Cards and qualis leave it alone');
   };
   A.acts.rvAll = (el) => { const id = el.dataset.t; R.finish(id); again(); A.toast(said(id, V.tname(id) + ' is revised. Its cards join Today')); };
   A.acts.rvSkip = (el) => { R.notToday(el.dataset.t); again(); };
