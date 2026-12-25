@@ -127,7 +127,7 @@
     let fresh = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (fresh || !navigator.serviceWorker.controller) return;
-      fresh = true;
+      fresh = true; A.stale = true;
       const load = () => { (A.saveSettled ? A.saveSettled() : Promise.resolve()).then(() => location.reload()); }; // never mid-write
       if (/^(#\/?(home|cards)?)?$/.test(location.hash) && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) load();
       else window.addEventListener('hashchange', load, { once: true });
