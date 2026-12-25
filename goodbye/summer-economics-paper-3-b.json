@@ -1,0 +1,1009 @@
+{
+ "format": 1,
+ "id": "summer-economics-paper-3-b",
+ "title": "Economics Paper 3: Economic Principles and Issues, paper B",
+ "subject": "econ",
+ "for": "Summer 2027",
+ "board": "AQA-style 7136/3",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in Section A and Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Multiple choice",
+   "marks": 30,
+   "of": [
+    "q01",
+    "q02",
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07",
+    "q08",
+    "q09",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q14",
+    "q15",
+    "q16",
+    "q17",
+    "q18",
+    "q19",
+    "q20",
+    "q21",
+    "q22",
+    "q23",
+    "q24",
+    "q25",
+    "q26",
+    "q27",
+    "q28",
+    "q29",
+    "q30"
+   ]
+  },
+  {
+   "name": "Section B",
+   "title": "Investigation",
+   "marks": 50,
+   "of": [
+    "q31"
+   ]
+  }
+ ],
+ "questionCount": 31,
+ "printedMarks": 80,
+ "questions": [
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q01",
+   "n": 1,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Economic methodology and the economic problem",
+   "subtopic": "Factors of production",
+   "difficulty": 1570,
+   "style": "exam",
+   "q": "Which one of the following is an example of the factor of production capital?",
+   "options": [
+    "The field in which a farmer grows grapes",
+    "The machine that a farmer uses to pick grapes",
+    "The money that a farmer has in a bank account",
+    "The skill of a farmer in growing grapes"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Capital means goods made by people that are used to produce other goods. The field is land, the skill belongs to labour or enterprise, and money is not a factor of production, because it produces nothing until it is used to buy resources.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q02",
+   "n": 2,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Economic methodology and the economic problem",
+   "subtopic": "Scarcity, choice and opportunity cost",
+   "difficulty": 1760,
+   "style": "exam",
+   "q": "Maya won a concert ticket in a competition. She could sell it to a friend for £40. If she does not go to the concert, she can also work that evening and earn £55. She has nothing else that she would like to do.\n\nThe opportunity cost to Maya of going to the concert is",
+   "options": [
+    "£0",
+    "£40",
+    "£55",
+    "£95"
+   ],
+   "answer": 3,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "By going, Maya gives up both the £40 from the sale of the ticket and the £55 from work, because she could have had the two together. The ticket was free, but using it is not.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q03",
+   "n": 3,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Individual economic decision making",
+   "subtopic": "Behavioural economics",
+   "difficulty": 1650,
+   "style": "exam",
+   "q": "Every January a gym sells many yearly memberships to people who plan to come three times a week. Most of them know that exercise is good for them, but each week they put it off until the next week. By March few of them still come.\n\nThis behaviour is best explained by",
+   "options": [
+    "asymmetric information",
+    "availability bias",
+    "bounded self-control",
+    "social norms"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The members know what is best for them but cannot make themselves do it when the time comes. That is bounded self-control. Nothing is hidden from them, and they are not judging by examples that come easily to mind or copying other people.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q04",
+   "n": 4,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Elasticity",
+   "subtopic": "Income elasticity of demand",
+   "difficulty": 1640,
+   "style": "exam",
+   "q": "A restaurant serves 5000 meals a month. The income elasticity of demand for its meals is +2.5. The incomes of its customers fall by 4%, and nothing else changes.\n\nHow many meals a month will the restaurant now serve?",
+   "options": [
+    "4500",
+    "4800",
+    "4875",
+    "5500"
+   ],
+   "answer": 0,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Change in quantity = 2.5 × −4% = −10%, so the restaurant loses 500 meals and serves 4500. 4800 uses only the 4%, 4875 uses only the 2.5, and 5500 has the wrong sign.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q05",
+   "n": 5,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Government intervention",
+   "subtopic": "Taxes and subsidies",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "Figure 1 shows the effect of a specific tax of £3 a unit on the market for a good. S1 is the supply curve before the tax and S2 is the supply curve after it.\n\nWhat is the total amount of the tax that is paid by consumers through a higher price?",
+   "options": [
+    "£7 million",
+    "£14 million",
+    "£16 million",
+    "£21 million"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The price rises from £10 to £12, so consumers pay £2 of the £3 on each unit. 7 million units are sold after the tax: £2 × 7 million = £14 million. Producers pay the other £7 million, and £21 million is the whole tax revenue.",
+   "detail": "Section A",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 1: demand and supply with a specific tax of 3 pounds; price rises from 10 to 12 pounds and quantity falls from 8 to 7 million",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 320\" style=\"width:440px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"416.0\" y2=\"274.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"116.5\" y1=\"274.0\" x2=\"116.5\" y2=\"278.0\" stroke=\"#000\"/><text x=\"116.5\" y=\"291.0\" text-anchor=\"middle\">2</text><line x1=\"170.9\" y1=\"274.0\" x2=\"170.9\" y2=\"278.0\" stroke=\"#000\"/><text x=\"170.9\" y=\"291.0\" text-anchor=\"middle\">4</text><line x1=\"225.4\" y1=\"274.0\" x2=\"225.4\" y2=\"278.0\" stroke=\"#000\"/><text x=\"225.4\" y=\"291.0\" text-anchor=\"middle\">6</text><line x1=\"252.6\" y1=\"274.0\" x2=\"252.6\" y2=\"278.0\" stroke=\"#000\"/><text x=\"252.6\" y=\"291.0\" text-anchor=\"middle\">7</text><line x1=\"279.8\" y1=\"274.0\" x2=\"279.8\" y2=\"278.0\" stroke=\"#000\"/><text x=\"279.8\" y=\"291.0\" text-anchor=\"middle\">8</text><line x1=\"334.3\" y1=\"274.0\" x2=\"334.3\" y2=\"278.0\" stroke=\"#000\"/><text x=\"334.3\" y=\"291.0\" text-anchor=\"middle\">10</text><line x1=\"388.8\" y1=\"274.0\" x2=\"388.8\" y2=\"278.0\" stroke=\"#000\"/><text x=\"388.8\" y=\"291.0\" text-anchor=\"middle\">12</text><line x1=\"58.0\" y1=\"274.0\" x2=\"62.0\" y2=\"274.0\" stroke=\"#000\"/><text x=\"55.0\" y=\"278.0\" text-anchor=\"end\">0</text><line x1=\"58.0\" y1=\"231.3\" x2=\"62.0\" y2=\"231.3\" stroke=\"#000\"/><text x=\"55.0\" y=\"235.3\" text-anchor=\"end\">4</text><line x1=\"58.0\" y1=\"188.7\" x2=\"62.0\" y2=\"188.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"192.7\" text-anchor=\"end\">8</text><line x1=\"58.0\" y1=\"167.3\" x2=\"62.0\" y2=\"167.3\" stroke=\"#000\"/><text x=\"55.0\" y=\"171.3\" text-anchor=\"end\">10</text><line x1=\"58.0\" y1=\"146.0\" x2=\"62.0\" y2=\"146.0\" stroke=\"#000\"/><text x=\"55.0\" y=\"150.0\" text-anchor=\"end\">12</text><line x1=\"58.0\" y1=\"103.3\" x2=\"62.0\" y2=\"103.3\" stroke=\"#000\"/><text x=\"55.0\" y=\"107.3\" text-anchor=\"end\">16</text><line x1=\"58.0\" y1=\"60.7\" x2=\"62.0\" y2=\"60.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"64.7\" text-anchor=\"end\">20</text><line x1=\"58.0\" y1=\"18.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\"/><text x=\"55.0\" y=\"22.0\" text-anchor=\"end\">24</text><path d=\"M62.0 167.3 H279.8 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 146.0 H252.6 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M102.8 28.7 L375.2 242.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"379.2\" y=\"244.0\" font-style=\"italic\">D</text><path d=\"M62.0 252.7 L375.2 130.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"379.2\" y=\"132.0\" font-style=\"italic\">S1</text><path d=\"M62.0 220.7 L375.2 98.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"379.2\" y=\"100.0\" font-style=\"italic\">S2</text><text x=\"239.0\" y=\"312.0\" text-anchor=\"middle\">Quantity (millions of units)</text><text x=\"14\" y=\"146.0\" text-anchor=\"middle\" transform=\"rotate(-90 14 146.0)\">Price (£)</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q06",
+   "n": 6,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Production, costs and revenue",
+   "subtopic": "Returns to scale",
+   "difficulty": 1680,
+   "style": "exam",
+   "q": "A firm doubles the quantity of every factor of production that it employs. Its output rises from 400 to 900 units a day. The prices of the factors do not change.\n\nWhich one of the following correctly describes the returns to scale and the long-run average cost of the firm?",
+   "options": [
+    "Returns to scale are constant and long-run average cost does not change",
+    "Returns to scale are decreasing and long-run average cost rises",
+    "Returns to scale are increasing and long-run average cost falls",
+    "Returns to scale are increasing and long-run average cost rises"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Output has more than doubled, so returns to scale are increasing. Total cost has only doubled, because factor prices are the same, so each unit now costs less.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q07",
+   "n": 7,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Production, costs and revenue",
+   "subtopic": "Revenue",
+   "difficulty": 1730,
+   "style": "exam",
+   "q": "Figure 2 shows the total revenue of a firm that faces a downward-sloping demand curve.\n\nWhich one of the following is correct at point X?",
+   "options": [
+    "Marginal revenue is at its maximum and the price elasticity of demand is −1",
+    "Marginal revenue is negative and demand is price inelastic",
+    "Marginal revenue is zero and the firm makes its maximum profit",
+    "Marginal revenue is zero and the price elasticity of demand is −1"
+   ],
+   "answer": 3,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "At the top of the total revenue curve one more unit adds nothing, so marginal revenue is zero. This is where demand is unit elastic. Profit is at its maximum where MR = MC, so at a smaller output if marginal cost is positive.",
+   "detail": "Section A",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 2: total revenue curve that rises, reaches a maximum at X and then falls",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 320\" style=\"width:440px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"416.0\" y2=\"274.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\" stroke-width=\"1.2\"/><path d=\"M62.0 274.0 L70.0 252.8 L78.1 232.8 L86.1 213.8 L94.2 195.9 L102.2 179.1 L110.3 163.4 L118.3 148.7 L126.4 135.2 L134.4 122.7 L142.5 111.3 L150.5 101.0 L158.5 91.8 L166.6 83.6 L174.6 76.6 L182.7 70.6 L190.7 65.7 L198.8 61.9 L206.8 59.2 L214.9 57.6 L222.9 57.1 L231.0 57.6 L239.0 59.2 L247.0 61.9 L255.1 65.7 L263.1 70.6 L271.2 76.6 L279.2 83.6 L287.3 91.8 L295.3 101.0 L303.4 111.3 L311.4 122.7 L319.5 135.2 L327.5 148.7 L335.5 163.4 L343.6 179.1 L351.6 195.9 L359.7 213.8 L367.7 232.8 L375.8 252.8 L383.8 274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"379.8\" y=\"266.0\" font-style=\"italic\">TR</text><circle cx=\"222.9\" cy=\"57.1\" r=\"3\" fill=\"#000\"/><text x=\"228.9\" y=\"51.1\">X</text><text x=\"239.0\" y=\"312.0\" text-anchor=\"middle\">Output</text><text x=\"14\" y=\"146.0\" text-anchor=\"middle\" transform=\"rotate(-90 14 146.0)\">Total revenue</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q08",
+   "n": 8,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Market structures",
+   "subtopic": "Objectives of firms",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "A firm with monopoly power changes its objective from maximum profit to maximum revenue. Its marginal cost is greater than zero and its costs and demand do not change.\n\nWhich one of the following will happen?",
+   "options": [
+    "Its price will fall and its output will fall",
+    "Its price will fall and its output will rise",
+    "Its price will rise and its output will fall",
+    "Its price will rise and its output will rise"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Profit is greatest where MR = MC and revenue is greatest where MR = 0. As MC is positive, MR = 0 is at a larger output. The demand curve slopes down, so the firm must charge less to sell more.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q09",
+   "n": 9,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Market structures",
+   "subtopic": "Price discrimination",
+   "difficulty": 1670,
+   "style": "exam",
+   "q": "A railway company charges students £20 for a journey and business travellers £32 for the same journey on the same train. The cost of carrying each passenger is the same.\n\nWhich one of the following is necessary for this policy to increase the company’s profit?",
+   "options": [
+    "Business travellers can easily buy a ticket from a student",
+    "The demand of business travellers is less price elastic than that of students",
+    "The demand of students is perfectly price inelastic",
+    "There are many other railway companies on the route"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "A higher price raises profit in the group that reacts least to price. The company also needs price-setting power, and it must be able to keep the groups apart, so resale and strong competition would make the policy fail.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q10",
+   "n": 10,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Market structures",
+   "subtopic": "Concentration ratios",
+   "difficulty": 1620,
+   "style": "exam",
+   "q": "The table shows the yearly sales of all the firms in a market.\n\nFirm            |   A |   B |   C |  D |  E | All other firms\nSales (£ million) | 240 | 180 | 120 | 60 | 50 | 150\n\nEach of the other firms is smaller than E. The four-firm concentration ratio is",
+   "options": [
+    "30.0%",
+    "67.5%",
+    "75.0%",
+    "92.3%"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Total sales are £800 million and the four largest firms sell £600 million: 600 ÷ 800 = 75%. 67.5% counts three firms, 30.0% counts only the largest, and 92.3% leaves the other firms out of the total.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q11",
+   "n": 11,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "The labour market",
+   "subtopic": "Monopsony",
+   "difficulty": 1860,
+   "style": "exam",
+   "q": "The table shows the labour market of a small town in which there is only one employer.\n\nWorkers employed               |  1 |  2 |  3 |  4 |  5\nHourly wage needed (£)         | 10 | 12 | 14 | 16 | 18\nMarginal revenue product (£)   | 26 | 22 | 18 | 15 | 10\n\nThe employer pays the same wage to every worker. To maximise its profit, what hourly wage should it pay?",
+   "options": [
+    "£12",
+    "£14",
+    "£16",
+    "£18"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Total wages are £10, £24, £42, £64 and £90 an hour, so the marginal cost of labour is £10, £14, £18, £22 and £26. The third worker adds £18 to cost and £18 to revenue, and the fourth adds £22 to cost but only £15 to revenue. The firm hires three workers, and three workers will come for £14. £18 is the value of the MRP, not the wage.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q12",
+   "n": 12,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "The labour market",
+   "subtopic": "Supply of labour",
+   "difficulty": 1590,
+   "style": "exam",
+   "q": "The supply of heart surgeons to hospitals is very wage inelastic in the short run. The most likely reason is that",
+   "options": [
+    "a new surgeon needs many years of training",
+    "hospitals have few substitutes for surgeons",
+    "patients do not pay for their operations",
+    "surgeons’ pay is a small part of hospital costs"
+   ],
+   "answer": 0,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "A higher wage today cannot bring more surgeons until they have been trained. Few substitutes and a small share of total cost make the demand for labour inelastic, not the supply.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q13",
+   "n": 13,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Income and wealth distribution",
+   "subtopic": "Income and wealth",
+   "difficulty": 1600,
+   "style": "exam",
+   "q": "Which one of the following is an increase in a household’s wealth, but is not itself an increase in its income?",
+   "options": [
+    "A rise in the dividends paid on the shares that it owns",
+    "A rise in the market value of the shares that it owns",
+    "A rise in the rent that it receives from a flat",
+    "A rise in the State Pension paid to one of its members"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Wealth is a stock of assets at one moment, and income is a flow over a period. Dearer shares add to the stock. Dividends, rent and pensions are flows of income.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q14",
+   "n": 14,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Market failure",
+   "subtopic": "Externalities",
+   "difficulty": 1880,
+   "style": "exam",
+   "q": "Figure 3 shows a market in which each tonne of output causes pollution that costs other people £6. There are no other externalities.\n\nThe welfare loss that results from the free market equilibrium is",
+   "options": [
+    "£9000",
+    "£18 000",
+    "£36 000",
+    "£54 000"
+   ],
+   "answer": 0,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The free market produces 9000 tonnes, where MPB = MPC. The social optimum is 6000 tonnes, where MSB = MSC. The welfare loss is the triangle between MSC and MSB over the extra 3000 tonnes: ½ × 3000 × £6 = £9000. £18 000 forgets the half, and £54 000 is the external cost of all 9000 tonnes, some of which are worth producing.",
+   "detail": "Section A",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 3: marginal private and social cost 6 pounds apart; market quantity 9 thousand tonnes at 11 pounds, optimum 6 thousand tonnes at 14 pounds",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 320\" style=\"width:440px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"416.0\" y2=\"274.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"128.4\" y1=\"274.0\" x2=\"128.4\" y2=\"278.0\" stroke=\"#000\"/><text x=\"128.4\" y=\"291.0\" text-anchor=\"middle\">3</text><line x1=\"194.8\" y1=\"274.0\" x2=\"194.8\" y2=\"278.0\" stroke=\"#000\"/><text x=\"194.8\" y=\"291.0\" text-anchor=\"middle\">6</text><line x1=\"261.1\" y1=\"274.0\" x2=\"261.1\" y2=\"278.0\" stroke=\"#000\"/><text x=\"261.1\" y=\"291.0\" text-anchor=\"middle\">9</text><line x1=\"327.5\" y1=\"274.0\" x2=\"327.5\" y2=\"278.0\" stroke=\"#000\"/><text x=\"327.5\" y=\"291.0\" text-anchor=\"middle\">12</text><line x1=\"393.9\" y1=\"274.0\" x2=\"393.9\" y2=\"278.0\" stroke=\"#000\"/><text x=\"393.9\" y=\"291.0\" text-anchor=\"middle\">15</text><line x1=\"58.0\" y1=\"274.0\" x2=\"62.0\" y2=\"274.0\" stroke=\"#000\"/><text x=\"55.0\" y=\"278.0\" text-anchor=\"end\">0</text><line x1=\"58.0\" y1=\"220.7\" x2=\"62.0\" y2=\"220.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"224.7\" text-anchor=\"end\">5</text><line x1=\"58.0\" y1=\"188.7\" x2=\"62.0\" y2=\"188.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"192.7\" text-anchor=\"end\">8</text><line x1=\"58.0\" y1=\"156.7\" x2=\"62.0\" y2=\"156.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"160.7\" text-anchor=\"end\">11</text><line x1=\"58.0\" y1=\"124.7\" x2=\"62.0\" y2=\"124.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"128.7\" text-anchor=\"end\">14</text><line x1=\"58.0\" y1=\"92.7\" x2=\"62.0\" y2=\"92.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"96.7\" text-anchor=\"end\">17</text><line x1=\"58.0\" y1=\"60.7\" x2=\"62.0\" y2=\"60.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"64.7\" text-anchor=\"end\">20</text><path d=\"M62.0 156.7 H261.1 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 124.7 H194.8 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 60.7 L393.9 220.7\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"331.9\" y=\"234.7\" font-style=\"italic\">MPB = MSB</text><path d=\"M62.0 252.7 L349.6 114.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"353.6\" y=\"116.0\" font-style=\"italic\">MPC</text><path d=\"M62.0 188.7 L349.6 50.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"353.6\" y=\"52.0\" font-style=\"italic\">MSC</text><text x=\"239.0\" y=\"312.0\" text-anchor=\"middle\">Quantity (thousands of tonnes)</text><text x=\"14\" y=\"146.0\" text-anchor=\"middle\" transform=\"rotate(-90 14 146.0)\">Price, costs and benefits (£ per tonne)</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q15",
+   "n": 15,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Market failure",
+   "subtopic": "Public goods and quasi-public goods",
+   "difficulty": 1660,
+   "style": "exam",
+   "q": "A television channel can be watched only by people who pay for a password. When one more household watches the channel, nobody else’s picture gets worse.\n\nThe television channel is",
+   "options": [
+    "excludable and non-rival",
+    "excludable and rival",
+    "non-excludable and non-rival",
+    "non-excludable and rival"
+   ],
+   "answer": 0,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The password keeps out people who do not pay, so the channel is excludable. One household’s use leaves just as much for the others, so it is non-rival. It is therefore not a pure public good.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q16",
+   "n": 16,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Government intervention",
+   "subtopic": "Price controls",
+   "difficulty": 1770,
+   "style": "exam",
+   "q": "Figure 4 shows the market for wheat in a country that does not trade. The government sets a minimum price, Pmin, of £140 a tonne and buys all of the wheat that is left unsold at this price.\n\nHow much will the government have to spend on wheat?",
+   "options": [
+    "£180 million",
+    "£660 million",
+    "£840 million",
+    "£1680 million"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "At £140 farmers supply 12 million tonnes and consumers buy 6 million. The government buys the other 6 million at the minimum price: 6 million × £140 = £840 million. £180 million uses only the rise in the price, £660 million uses the old price, and £1680 million is the income of the farmers.",
+   "detail": "Section A",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 4: wheat market with equilibrium at 110 pounds and 9 million tonnes and a minimum price of 140 pounds, where 6 million is demanded and 12 million supplied",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 320\" style=\"width:440px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"416.0\" y2=\"274.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"128.4\" y1=\"274.0\" x2=\"128.4\" y2=\"278.0\" stroke=\"#000\"/><text x=\"128.4\" y=\"291.0\" text-anchor=\"middle\">3</text><line x1=\"194.8\" y1=\"274.0\" x2=\"194.8\" y2=\"278.0\" stroke=\"#000\"/><text x=\"194.8\" y=\"291.0\" text-anchor=\"middle\">6</text><line x1=\"261.1\" y1=\"274.0\" x2=\"261.1\" y2=\"278.0\" stroke=\"#000\"/><text x=\"261.1\" y=\"291.0\" text-anchor=\"middle\">9</text><line x1=\"327.5\" y1=\"274.0\" x2=\"327.5\" y2=\"278.0\" stroke=\"#000\"/><text x=\"327.5\" y=\"291.0\" text-anchor=\"middle\">12</text><line x1=\"393.9\" y1=\"274.0\" x2=\"393.9\" y2=\"278.0\" stroke=\"#000\"/><text x=\"393.9\" y=\"291.0\" text-anchor=\"middle\">15</text><line x1=\"58.0\" y1=\"274.0\" x2=\"62.0\" y2=\"274.0\" stroke=\"#000\"/><text x=\"55.0\" y=\"278.0\" text-anchor=\"end\">0</text><line x1=\"58.0\" y1=\"250.7\" x2=\"62.0\" y2=\"250.7\" stroke=\"#000\"/><text x=\"55.0\" y=\"254.7\" text-anchor=\"end\">20</text><line x1=\"58.0\" y1=\"204.2\" x2=\"62.0\" y2=\"204.2\" stroke=\"#000\"/><text x=\"55.0\" y=\"208.2\" text-anchor=\"end\">60</text><line x1=\"58.0\" y1=\"146.0\" x2=\"62.0\" y2=\"146.0\" stroke=\"#000\"/><text x=\"55.0\" y=\"150.0\" text-anchor=\"end\">110</text><line x1=\"58.0\" y1=\"111.1\" x2=\"62.0\" y2=\"111.1\" stroke=\"#000\"/><text x=\"55.0\" y=\"115.1\" text-anchor=\"end\">140</text><line x1=\"58.0\" y1=\"41.3\" x2=\"62.0\" y2=\"41.3\" stroke=\"#000\"/><text x=\"55.0\" y=\"45.3\" text-anchor=\"end\">200</text><path d=\"M62.0 146.0 H261.1 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 111.1 H194.8 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 111.1 H327.5 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 41.3 L393.9 215.8\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"397.9\" y=\"217.8\" font-style=\"italic\">D</text><path d=\"M62.0 250.7 L382.8 82.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"386.8\" y=\"84.0\" font-style=\"italic\">S</text><path d=\"M62.0 111.1 L393.9 111.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"397.9\" y=\"115.1\" font-style=\"italic\">Pmin</text><text x=\"239.0\" y=\"312.0\" text-anchor=\"middle\">Quantity (millions of tonnes)</text><text x=\"14\" y=\"146.0\" text-anchor=\"middle\" transform=\"rotate(-90 14 146.0)\">Price (£ per tonne)</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q17",
+   "n": 17,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Measures of economic performance",
+   "subtopic": "Consumer price index",
+   "difficulty": 1640,
+   "style": "exam",
+   "q": "The table shows the weights and price changes used to calculate a price index.\n\nGroup            | Weight (%) | Change in price in one year (%)\nFood             |         20 | +10\nHousing          |         30 | +5\nOther goods and services | 50 | +2\n\nThe rate of inflation is",
+   "options": [
+    "2.0%",
+    "3.5%",
+    "4.5%",
+    "5.7%"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Each price change is multiplied by its weight: 0.2 × 10 + 0.3 × 5 + 0.5 × 2 = 2 + 1.5 + 1 = 4.5%. 2.0% counts only food, 3.5% leaves out the last group, and 5.7% is the simple mean, which treats all of the groups as equally important.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q18",
+   "n": 18,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Aggregate demand and supply",
+   "subtopic": "The circular flow of income",
+   "difficulty": 1610,
+   "style": "exam",
+   "q": "The table shows part of the national accounts of an economy that is in equilibrium.\n\nItem                | £ billion\nSaving              |  60\nTaxation            | 150\nImports             |  90\nGovernment spending | 140\nExports             |  80\n\nThe level of investment is",
+   "options": [
+    "£60 billion",
+    "£70 billion",
+    "£80 billion",
+    "£150 billion"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "In equilibrium injections equal withdrawals. Withdrawals are 60 + 150 + 90 = £300 billion. Government spending and exports are £220 billion, so investment is £80 billion. £60 billion is only the saving, and £70 billion leaves out foreign trade.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q19",
+   "n": 19,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Aggregate demand and supply",
+   "subtopic": "Keynesian aggregate supply",
+   "difficulty": 1600,
+   "style": "exam",
+   "q": "Figure 5 shows a Keynesian long-run aggregate supply curve. Aggregate demand rises from AD1 to AD2.\n\nOutput rises but the price level does not change. This is because",
+   "options": [
+    "the economy is at full employment",
+    "the productive potential of the economy has increased",
+    "the wages of workers rise as fast as output",
+    "there are many unemployed resources in the economy"
+   ],
+   "answer": 3,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "On the flat part of the curve there is so much spare capacity that firms can hire more workers and machines without bidding up wages and other costs. The curve itself has not moved, so potential output is unchanged.",
+   "detail": "Section A",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 5: Keynesian LRAS curve with aggregate demand moving right along its horizontal section",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 320\" style=\"width:440px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"416.0\" y2=\"274.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\" stroke-width=\"1.2\"/><path d=\"M62.0 205.4 H153.6 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 205.4 H216.8 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 205.4 L235.8 205.4 L267.4 200.9 L299.1 187.1 L324.3 164.3 L340.1 136.9 L346.5 102.6 L346.5 36.3\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"332.5\" y=\"30.3\" font-style=\"italic\">LRAS</text><path d=\"M207.4 264.9 L87.3 132.3\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"81.3\" y=\"126.3\" font-style=\"italic\">AD1</text><path d=\"M270.6 264.9 L150.5 132.3\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"144.5\" y=\"126.3\" font-style=\"italic\">AD2</text><text x=\"239.0\" y=\"312.0\" text-anchor=\"middle\">Real national output</text><text x=\"14\" y=\"146.0\" text-anchor=\"middle\" transform=\"rotate(-90 14 146.0)\">Price level</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q20",
+   "n": 20,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Aggregate demand and supply",
+   "subtopic": "The accelerator",
+   "difficulty": 1850,
+   "style": "exam",
+   "q": "Firms in an economy always keep capital equal to three times their yearly output. Their output is £100 billion in Year 1, £110 billion in Year 2 and £115 billion in Year 3. Capital does not wear out.\n\nBetween Year 2 and Year 3, investment",
+   "options": [
+    "does not change",
+    "falls by 50%",
+    "rises by 4.5%",
+    "rises by 5%"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Investment is the change in the stock of capital. The stock is £300 billion, £330 billion and £345 billion, so investment is £30 billion in Year 2 and £15 billion in Year 3. Output still grows, but more slowly, and that is enough to halve investment. Output rises by 4.5% in Year 3, but investment depends on the size of the change in output.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q21",
+   "n": 21,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Economic growth",
+   "subtopic": "Real GDP per head",
+   "difficulty": 1620,
+   "style": "exam",
+   "q": "In one year the nominal GDP of a country grows by 6%. The price level rises by 3% and the population grows by 1%.\n\nReal GDP per head has changed by about",
+   "options": [
+    "+2%",
+    "+3%",
+    "+4%",
+    "+10%"
+   ],
+   "answer": 0,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Real GDP grows by about 6 − 3 = 3%. The population is 1% larger, so real GDP per head rises by about 2%. +3% forgets the population, and +10% adds the figures together.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q22",
+   "n": 22,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Macroeconomic objectives and policy",
+   "subtopic": "Inflation, disinflation and deflation",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "The table shows the rate of inflation in a country in December of each year.\n\nYear                  | 2022 | 2023 | 2024 | 2025\nRate of inflation (%) |  8.0 |  5.0 |  2.0 | −1.0\n\nWhich one of the following is correct?",
+   "options": [
+    "Prices fell in each year from 2023 to 2025",
+    "The price level was higher in December 2022 than in December 2025",
+    "The price level was higher in December 2024 than in December 2025",
+    "There was deflation in 2024"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Prices go on rising as long as inflation is above zero, so they rose until December 2024 and then fell by 1%. A falling rate of inflation is disinflation. Between December 2022 and December 2025 prices rose by about 6%.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q23",
+   "n": 23,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Macroeconomic objectives and policy",
+   "subtopic": "Employment and unemployment",
+   "difficulty": 1710,
+   "style": "exam",
+   "q": "Which one of the following is most likely to reduce the natural rate of unemployment?",
+   "options": [
+    "A cut in interest rates that raises consumer spending",
+    "A new website that helps workers to find vacancies faster",
+    "A rise in benefits paid to people without a job",
+    "A rise in government spending on road repairs in a recession"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The natural rate depends on supply-side matters such as how quickly people find a job. Faster matching reduces frictional unemployment. Higher demand reduces only cyclical unemployment, and higher benefits may make people search for longer.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q24",
+   "n": 24,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Financial markets and monetary policy",
+   "subtopic": "Money",
+   "difficulty": 1580,
+   "style": "exam",
+   "q": "A café owner compares the prices, in pounds, of coffee beans from two suppliers in order to decide which is cheaper.\n\nWhich function of money does this show?",
+   "options": [
+    "Medium of exchange",
+    "Standard of deferred payment",
+    "Store of value",
+    "Unit of account"
+   ],
+   "answer": 3,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Money is being used to measure and compare values. Nothing has been bought yet, so it is not acting as a medium of exchange, and nobody is saving or promising to pay later.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q25",
+   "n": 25,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Financial markets and monetary policy",
+   "subtopic": "Bonds",
+   "difficulty": 1650,
+   "style": "exam",
+   "q": "A government bond with a nominal value of £100 pays a coupon of £5 a year. Its market price is now £80.\n\nIgnoring any change in its price before it matures, the yield on the bond is",
+   "options": [
+    "4.00%",
+    "5.00%",
+    "6.25%",
+    "20.00%"
+   ],
+   "answer": 2,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Yield = coupon ÷ market price = 5 ÷ 80 = 6.25%. The coupon never changes, so 5% would be the yield only at a price of £100. 4% multiplies by the price when it should divide.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q26",
+   "n": 26,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Financial markets and monetary policy",
+   "subtopic": "Regulation of the financial system",
+   "difficulty": 1630,
+   "style": "exam",
+   "q": "The managers of a large bank make many risky loans. They expect that the government will rescue the bank if the loans are not repaid.\n\nThis behaviour is an example of",
+   "options": [
+    "a speculative bubble",
+    "herding",
+    "market rigging",
+    "moral hazard"
+   ],
+   "answer": 3,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Moral hazard exists when people take more risk because somebody else will pay the cost. Herding is copying others, a bubble is a price far above what an asset is really worth, and market rigging is an agreement to control a price.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q27",
+   "n": 27,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Fiscal policy",
+   "subtopic": "The national debt",
+   "difficulty": 1870,
+   "style": "exam",
+   "q": "At the start of a year a country has a national debt of £1200 billion and nominal GDP of £1500 billion. During the year the government has a budget deficit of £45 billion and nominal GDP grows by 5%.\n\nAt the end of the year the national debt as a percentage of nominal GDP is",
+   "options": [
+    "76.2%",
+    "79.0%",
+    "80.0%",
+    "83.0%"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The debt rises by the deficit to £1245 billion and nominal GDP rises to £1575 billion: 1245 ÷ 1575 = 79.0%. The ratio falls although the government has borrowed more, because GDP grew faster than the debt. 83.0% forgets the growth of GDP and 76.2% forgets the deficit.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q28",
+   "n": 28,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "Supply-side policies",
+   "subtopic": "Taxes and incentives",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "Figure 6 shows how the tax revenue of a government depends on the rate of income tax. The rate is now t3.\n\nWhich one of the following is correct?",
+   "options": [
+    "A cut in the rate from t3 to t1 would increase tax revenue",
+    "A cut in the rate from t3 to t2 would increase tax revenue",
+    "A rise in the rate above t3 would increase tax revenue",
+    "Tax revenue is at its maximum when the rate is t3"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Revenue is greatest at t2. Above t2 a lower rate gives people a stronger incentive to work and to declare their income, so revenue rises as the rate is cut. The rates t1 and t3 bring in the same revenue, so a cut from one to the other changes nothing.",
+   "detail": "Section A",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 6: curve of tax revenue against the rate of income tax, with the maximum at t2 and equal revenue at t1 and t3",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 320\" style=\"width:440px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"416.0\" y2=\"274.0\" stroke=\"#000\" stroke-width=\"1.2\"/><line x1=\"62.0\" y1=\"274.0\" x2=\"62.0\" y2=\"18.0\" stroke=\"#000\" stroke-width=\"1.2\"/><path d=\"M62.0 115.7 H137.9 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 57.1 H220.0 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 115.7 H302.2 V274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"0.8\" stroke-dasharray=\"4 3\"/><path d=\"M62.0 274.0 L74.6 240.7 L87.3 210.1 L99.9 182.4 L112.6 157.4 L125.2 135.2 L137.9 115.7 L150.5 99.1 L163.1 85.2 L175.8 74.1 L188.4 65.7 L201.1 60.2 L213.7 57.4 L226.4 57.4 L239.0 60.2 L251.6 65.7 L264.3 74.1 L276.9 85.2 L289.6 99.1 L302.2 115.7 L314.9 135.2 L327.5 157.4 L340.1 182.4 L352.8 210.1 L365.4 240.7 L378.1 274.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"378.1\" y=\"274.0\" font-style=\"italic\"></text><text x=\"131.5\" y=\"291.4\">t1</text><text x=\"213.7\" y=\"291.4\">t2</text><text x=\"295.9\" y=\"291.4\">t3</text><text x=\"371.8\" y=\"291.4\">100</text><text x=\"239.0\" y=\"312.0\" text-anchor=\"middle\">Rate of income tax (%)</text><text x=\"14\" y=\"146.0\" text-anchor=\"middle\" transform=\"rotate(-90 14 146.0)\">Tax revenue</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q29",
+   "n": 29,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Exchange rates",
+   "difficulty": 1610,
+   "style": "exam",
+   "q": "The exchange rate changes from £1 = $1.25 to £1 = $1.40. A British firm sells a shirt for £40 and does not change this price.\n\nIn the United States the price of the shirt",
+   "options": [
+    "falls from $32 to $28.57",
+    "falls from $56 to $50",
+    "rises from $28.57 to $32",
+    "rises from $50 to $56"
+   ],
+   "answer": 3,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "The pound has appreciated: £40 was worth 40 × 1.25 = $50 and is now worth 40 × 1.40 = $56. Dividing by the exchange rate would be right only for changing dollars into pounds.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q30",
+   "n": 30,
+   "type": "mcq",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Terms of trade",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "The table shows price indices for a country’s trade.\n\nYear                   | 2024 | 2026\nIndex of export prices |  100 |  110\nIndex of import prices |  100 |  125\n\nBetween 2024 and 2026 the terms of trade index changed from 100 to",
+   "options": [
+    "85.0, so the country must export more to buy the same quantity of imports",
+    "88.0, so the country must export more to buy the same quantity of imports",
+    "113.6, so the country can export less and buy the same quantity of imports",
+    "115.0, so the country can export less and buy the same quantity of imports"
+   ],
+   "answer": 1,
+   "marks": 1,
+   "source": "New, AQA Paper 3 Section A style",
+   "explanation": "Terms of trade = export price index ÷ import price index × 100 = 110 ÷ 125 × 100 = 88.0. Import prices have risen by more, so each unit exported now buys fewer imports. 85 and 115 come from subtracting the two indices.",
+   "detail": "Section A"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-3-b-q31",
+   "n": 31,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The labour market",
+   "subtopic": "Investigation",
+   "difficulty": 1920,
+   "style": "exam",
+   "q": "Investigation: The State Pension age in the UK\n\nYou are an economist working for an organisation that advises the government on pensions. You have been asked to review the State Pension age and its effects on the economy. As part of this investigation, you are to provide answers to three questions.\n\nStudy Extracts A, B, C and D and then answer Questions 31 to 33.\n\nExtract A: From 70 to 67\n\n 1  In January 1909 the first State Pensions were paid in Britain. A person had to be\n    70 to receive one, and most people did not live that long. Until 2010 men could\n    claim at 65 and women at 60. Since then the age has gone up: first for women, then\n    to 66 for everybody by 2020. Between April 2026 and April 2028 it is rising again,\n 5  to 67.\n    The next step, to 68, is planned for the years 2044 to 2046. The law says that the\n    government must look at the age again from time to time, and the latest review\n    began in 2025. The full new State Pension is £241.30 a week. More than 12 million\n    people receive a State Pension. Workers and firms pay for it through taxes and\n10  National Insurance, because the government does not save the money in advance. In\n    a country with more pensioners and fewer workers this becomes harder every year.\n\nSource: Areté, using government publications and news reports, 2026\n\nExtract B: Pensions, work and health in figures\n\nTable 1: The State Pension age and work at the age of 65 in the UK\n\nIndicator                                              | 2016 | 2021 | 2026\nState Pension age for men                              |   65 |   66 |   66\nEmployment rate, people aged 65 (%)                    | 28.2 | 39.2 | 46.6\n\nSource: Department for Work and Pensions, September 2026. In 2016 the State Pension age for women was between 62 and 64 and was rising. Since October 2020 it has been the same as for men.\n\nTable 2: The UK population and public spending, 2025 and forecast for 2075\n\nIndicator                                              | 2025 | 2075\nMedian age (years)                                     |   40 |   49\nLife expectancy at birth (years)                       | 81.5 | 86.5\nState Pension, increased by the present rule (% of GDP)     |    5 |    9\nState Pension, increased only with earnings (% of GDP)      |    5 |    7\n\nSource: Office for Budget Responsibility, July 2026. Figures are rounded. Spending is for the present and for 2075–76. The forecast assumes that the State Pension age rises to 67 and later to 68 and 69.\n\nFigure 7 and Figure 8 are also part of Extract B.\n\nNote on Figure 7: healthy life expectancy is the number of years that a baby born now can expect to live in good health, if the state of health in each area does not change.\n\nExtract C: Why do people go on working?\n\n 1  Some people cannot wait to stop work, and others never want to. Money matters a\n    great deal. The State Pension is the main income of many older people, so a delay\n    of one year is a large loss. A worker with a good private pension or a house that\n    has gone up in value can stop when they like. Wages count too. People who have\n 5  reached State Pension age no longer pay National Insurance on their earnings, so\n    they keep more of each pound.\n    Health is just as important. Of the people aged 50 to 64 who neither work nor look\n    for a job, 44% say that they are sick, injured or disabled. Work that is easy at\n    40, such as laying bricks or lifting patients, may be impossible at 66. Office\n10  workers can often go on for longer, above all if they can work from home for part\n    of the week.\n    Many people in their sixties also look after a husband, a wife or a parent. At 60,\n    57% of carers have a job, but at 66 only 25% do. Better care services would let\n    some of them return to work.\n15  Employers play a part as well. Since 2011 most firms have not been able to force a\n    worker to retire at 65, but some are slow to train or hire older people. Firms\n    that need experienced workers offer shorter hours. The Institute for Fiscal\n    Studies found that when the pension age went up from 65 to 66 about one person in\n    ten stayed in work because of it. Most of them simply kept the job that they had.\n\nSource: Areté, using reports by the Department for Work and Pensions, the House of Commons and the Institute for Fiscal Studies, 2026\n\nExtract D: Sooner than planned?\n\n 1  Those who want a higher age begin with the cost. The State Pension already takes\n    about 5% of GDP, more than schools. The move from 66 to 67 will save the\n    government about £10.5 billion a year, even after extra benefits for people who\n    are too ill to work. It should also add to the number of workers and so to tax\n 5  revenue. As people live longer, they say, it is only fair that part of the extra\n    time is spent in work.\n    Denmark has done this for years. Its pension age follows life expectancy, and will\n    go up from 67 now to 70 by 2040. Yet trade unions there have marched against the\n    plan, and the prime minister wants to change the system.\n10  Opponents say that an average hides too much. A man from one of the poorest areas\n    of England may be ill for many years before he is 68, while a man from one of the\n    richest areas may still be fit at 69. The first will also have fewer years in\n    which to draw a pension. When the age rose to 66, the share of people aged 65 in\n    poverty reached 24%. Without the change it would have been about 10%. Members of\n15  Parliament have asked the government to consider higher benefits in the last year\n    before the pension begins, which might cost £600 million a year.\n    There are other ways to save. The State Pension now goes up each year by the\n    highest of three figures: the growth of earnings, inflation or 2.5%. If it rose\n    only with earnings, it would cost much less in fifty years’ time. Some would pay\n20  less to rich pensioners, or ask them to pay National Insurance. Others would spend\n    more on health and training, or let in more workers from abroad.\n    Any change needs time. The government has promised to give people at least ten\n    years’ notice. Should it now decide to bring the move to 68 forward to the late\n    2030s?\n\nSource: Areté, using reports by the Office for Budget Responsibility and the House of Commons, and news reports, 2025 and 2026",
+   "parts": [
+    {
+     "label": "31",
+     "q": "To what extent, if at all, do the data suggest that raising the State Pension age makes people stay in work for longer? You must use the data in Extract B to support your assessment.",
+     "scheme": [
+      [
+       "10",
+       "Levels of response: award ONE exact mark from 0 to 10 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (8–10 marks): at least three well-developed issues; effective use of the data in Extract B; some limits of the data are recognised; a supported final judgement"
+      ],
+      [
+       "",
+       "Level 2 (4–7 marks): some relevant issues with reasonable use of the data; limited recognition of what the data do not show; the judgement is weak or not well supported"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; little use of the data; no real judgement"
+      ],
+      [
+       "",
+       "Meaning of the claim: people “stay in work for longer” if the employment rate at a given age rises, and a cause must be separated from other changes at the same time"
+      ],
+      [
+       "",
+       "Support: between 2016 and 2021 the State Pension age for men went from 65 to 66 and the employment rate at 65 rose from 28.2% to 39.2%, by 11.0 percentage points (Table 1)"
+      ],
+      [
+       "",
+       "Support: in 2026 employment is 46.6% at 65, when nobody can claim, and only 33.1% at 66, a gap of 13.5 points at about the age when the pension begins (Figure 8)"
+      ],
+      [
+       "",
+       "Against: from 2021 to 2026 the pension age for a person of 65 did not change, but the employment rate at 65 still rose by 7.4 points, so other causes are at work"
+      ],
+      [
+       "",
+       "Against: the rate also falls before pension age, from 59.2% for people aged 60 to 64 to 46.6% at 65, a fall of 12.6 points (Figure 8)"
+      ],
+      [
+       "",
+       "Against: even at 65 more than half of people do not work, although they cannot claim a State Pension"
+      ],
+      [
+       "",
+       "Against: healthy life expectancy in the poorest areas is about 50 years or less, 49.8 for men and 48.2 for women, so many cannot work for longer whatever the pension age is (Figure 7)"
+      ],
+      [
+       "",
+       "Limits: only three years are shown; the data do not separate men and women, or full-time and part-time work; women’s pension age was rising in the same period"
+      ],
+      [
+       "",
+       "Limits: nothing on wages, private pensions or the demand for labour; 2021 was affected by the pandemic; the age groups in Figure 8 overlap, and people aged 66 in 2026 are partly affected by the rise to 67"
+      ],
+      [
+       "",
+       "Table 2 is about cost and says nothing directly about work"
+      ],
+      [
+       "",
+       "Likely conclusion: the data fit the claim, but only part of the rise can be due to the pension age. Credit any judgement that is supported by the data"
+      ]
+     ]
+    },
+    {
+     "label": "32",
+     "q": "Explain the factors that may affect the supply of older workers to the labour market.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "The supply of labour: the number of people who are willing and able to work at each wage; for older people the decision is mainly when to stop"
+      ],
+      [
+       "",
+       "State Pension age: a delay reduces income and makes work more necessary (Extract C, lines 2–3); about one in ten stayed because of the rise to 66 (Extract C, lines 18–19)"
+      ],
+      [
+       "",
+       "Private pensions and wealth: an income effect allows earlier retirement (Extract C, lines 3–4)"
+      ],
+      [
+       "",
+       "Wages and taxes: a higher wage after tax makes leisure more expensive (substitution effect) but also makes it affordable (income effect); no National Insurance after State Pension age (Extract C, line 5)"
+      ],
+      [
+       "",
+       "Health: 44% of inactive people aged 50 to 64 are sick, injured or disabled (Extract C, line 8); waiting times for treatment matter"
+      ],
+      [
+       "",
+       "Type of work: heavy work is hard to continue, office work is easier (Extract C, line 9)"
+      ],
+      [
+       "",
+       "Caring: the opportunity cost of work is high for carers (Extract C, lines 12–13)"
+      ],
+      [
+       "",
+       "Non-monetary benefits: company, interest, status; working from home and shorter hours"
+      ],
+      [
+       "",
+       "Employers and the law: training, age discrimination and the end of compulsory retirement affect the demand for older workers and so whether it is worth looking for a job (Extract C, line 16)"
+      ],
+      [
+       "",
+       "Demography and migration: the size of the age group changes the total supply"
+      ],
+      [
+       "",
+       "A diagram may be used: the supply of labour curve shifts to the right when the pension age rises, or to the left when health becomes worse"
+      ],
+      [
+       "",
+       "Level 3 answers develop a selection of factors, explain how each changes the decision to work, and may separate movements along the supply curve (wages) from shifts of it"
+      ]
+     ]
+    },
+    {
+     "label": "33",
+     "q": "After considering Extract D, and the original evidence in Extracts A, B and C, would you recommend that the government raise the State Pension age to 68 sooner than planned? Justify your recommendation.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "An answer with no evaluation or no supported recommendation cannot score more than 13 marks"
+      ],
+      [
+       "",
+       "What the policy is: the rise to 68 would come in the late 2030s and not in 2044 to 2046 (Extract A, line 6)"
+      ],
+      [
+       "",
+       "For, public finances: the pension takes 5% of GDP and may take 9% by 2075 (Table 2); the move to 67 saves £10.5 billion a year (Extract D, lines 2–3); opportunity cost: schools, hospitals, lower taxes or less borrowing"
+      ],
+      [
+       "",
+       "For, labour supply: more workers, LRAS shifts to the right (diagram), higher tax revenue; the employment rate at 65 rose from 28.2% to 46.6% between 2016 and 2026 (Table 1)"
+      ],
+      [
+       "",
+       "For, demography: life expectancy is forecast to rise by 5 years and the median age by 9 years (Table 2), so there will be more pensioners for each worker"
+      ],
+      [
+       "",
+       "For, fairness between generations: workers pay today’s pensions (Extract A, line 10)"
+      ],
+      [
+       "",
+       "Against, equity: healthy life expectancy is 49.8 years for men in the poorest areas and 69.2 in the richest, a gap of 19.4 years (Figure 7); poorer people also draw a pension for fewer years"
+      ],
+      [
+       "",
+       "Against, poverty: 24% of people aged 65 in poverty and not about 10% (Extract D, lines 13–14)"
+      ],
+      [
+       "",
+       "Against, limited effect on work: about one person in ten stayed in work, so most of the gain to the government is a loss of income for people who do not work (a transfer); lower spending reduces AD"
+      ],
+      [
+       "",
+       "Against, other costs: higher incapacity benefits, less unpaid care, firms with older workers may have lower productivity in heavy work"
+      ],
+      [
+       "",
+       "Alternatives: link the pension only to earnings, which would bring the cost in 2075 from 9% to 7% of GDP (Table 2); means testing, which weakens the incentive to save; National Insurance for pensioners; better health and training; migration"
+      ],
+      [
+       "",
+       "With conditions: higher benefits in the year before pension age (Extract D, line 16), a small part of the £10.5 billion that the last rise saves"
+      ],
+      [
+       "",
+       "Quality of the evidence: forecasts for 2075 are very uncertain (birth rates, migration, productivity); the saving is for the rise to 67 and may not be the same for 68; averages hide differences between areas and jobs"
+      ],
+      [
+       "",
+       "Depends on: health at 67, demand for older workers, notice given (Extract D, lines 22–23), and what is done with the money saved"
+      ],
+      [
+       "",
+       "Examples: Denmark, 67 now and 70 by 2040, with protests; protests in France in 2023 when the age went from 62 to 64; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Recommendation: a clear decision, such as to bring the date forward with protection for people who are ill, or to keep to 2044 and change how the pension is increased, supported by the extracts and by economic reasoning"
+      ]
+     ]
+    }
+   ],
+   "marks": 50,
+   "source": "AQA 2025 P3 Q31–Q33 (shape)",
+   "explanation": "Sources. Employment rates and reasons for inactivity: Department for Work and Pensions, September 2026. Healthy life expectancy: Office for National Statistics, 2026. Forecasts: Office for Budget Responsibility, Fiscal risks and sustainability, July 2026. Saving, poverty, carers and benefit cost: House of Commons Work and Pensions Committee, July 2026. One in ten: Institute for Fiscal Studies. Denmark: The Local, May 2025. The pension rate is for 2026–27.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract B. Figure 7: Healthy life expectancy at birth in England, 2022 to 2024. Poorest tenth of areas: Men 49.8, Women 48.2; Richest tenth of areas: Men 69.2, Women 68.5 Figure 8: Employment rate by age, UK, 2026. Employment rate: 50 to 64 72.2, 60 to 64 59.2, 65 46.6, 66 33.1",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract B</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 7: Healthy life expectancy at birth in England, 2022 to 2024</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"235.0\" x2=\"542.0\" y2=\"235.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"239.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"176.0\" x2=\"542.0\" y2=\"176.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"180.0\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"117.0\" x2=\"542.0\" y2=\"117.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"121.0\" text-anchor=\"end\">60</text><line x1=\"64.0\" y1=\"58.0\" x2=\"542.0\" y2=\"58.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"62.0\" text-anchor=\"end\">80</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"58.0\" stroke=\"#000\"/><text x=\"183.5\" y=\"310.0\" text-anchor=\"middle\">Men</text><text x=\"422.5\" y=\"310.0\" text-anchor=\"middle\">Women</text><text x=\"12\" y=\"176.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 176.0)\">Years in good health</text><rect x=\"97.5\" y=\"147.1\" width=\"86.0\" height=\"146.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"140.5\" y=\"143.1\" text-anchor=\"middle\" font-size=\"11\">49.8</text><rect x=\"336.5\" y=\"151.8\" width=\"86.0\" height=\"142.2\" fill=\"#555\" stroke=\"#000\"/><text x=\"379.5\" y=\"147.8\" text-anchor=\"middle\" font-size=\"11\">48.2</text><rect x=\"183.5\" y=\"89.9\" width=\"86.0\" height=\"204.1\" fill=\"#fff\" stroke=\"#000\"/><text x=\"226.5\" y=\"85.9\" text-anchor=\"middle\" font-size=\"11\">69.2</text><rect x=\"422.5\" y=\"91.9\" width=\"86.0\" height=\"202.1\" fill=\"#fff\" stroke=\"#000\"/><text x=\"465.5\" y=\"87.9\" text-anchor=\"middle\" font-size=\"11\">68.5</text><rect x=\"12\" y=\"27\" width=\"14\" height=\"10\" fill=\"#555\" stroke=\"#000\"/><text x=\"32\" y=\"36\">Poorest tenth of areas</text><rect x=\"262\" y=\"27\" width=\"14\" height=\"10\" fill=\"#fff\" stroke=\"#000\"/><text x=\"282\" y=\"36\">Richest tenth of areas</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Office for National Statistics, 2026.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 8: Employment rate by age, UK, 2026</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"230.0\" x2=\"542.0\" y2=\"230.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"234.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"166.0\" x2=\"542.0\" y2=\"166.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"170.0\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"102.0\" x2=\"542.0\" y2=\"102.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"106.0\" text-anchor=\"end\">60</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">80</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"123.8\" y=\"310.0\" text-anchor=\"middle\">50 to 64</text><text x=\"243.2\" y=\"310.0\" text-anchor=\"middle\">60 to 64</text><text x=\"362.8\" y=\"310.0\" text-anchor=\"middle\">65</text><text x=\"482.2\" y=\"310.0\" text-anchor=\"middle\">66</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">% of the age group</text><rect x=\"87.9\" y=\"63.0\" width=\"71.7\" height=\"231.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"123.8\" y=\"59.0\" text-anchor=\"middle\" font-size=\"11\">72.2</text><rect x=\"207.4\" y=\"104.6\" width=\"71.7\" height=\"189.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"243.2\" y=\"100.6\" text-anchor=\"middle\" font-size=\"11\">59.2</text><rect x=\"326.9\" y=\"144.9\" width=\"71.7\" height=\"149.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"362.8\" y=\"140.9\" text-anchor=\"middle\" font-size=\"11\">46.6</text><rect x=\"446.4\" y=\"188.1\" width=\"71.7\" height=\"105.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"482.2\" y=\"184.1\" text-anchor=\"middle\" font-size=\"11\">33.1</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Department for Work and Pensions, September 2026.</text></svg></svg>"
+   },
+   "detail": "Section B · Investigation"
+  }
+ ]
+}
