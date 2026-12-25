@@ -49,7 +49,7 @@
     ]
    ],
    "marks": 4,
-   "source": "shape of 2022 P1 Q2 and 2023 P1 Q1",
+   "source": "topic of 2023 P1 Q1",
    "explanation": "Divide every term by 2x^2 before integrating. Watch the power -3/2: adding 1 gives -1/2."
   },
   {
@@ -97,7 +97,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2024 P1 Q5",
+   "source": "topic of 2018 P1 Q11",
    "explanation": "Take out 8^(1/3) = 2 first. The term in x is -3x/8, and it must be squared with its bracket."
   },
   {
@@ -125,7 +125,7 @@
     ]
    ],
    "marks": 3,
-   "source": "shape of 2018 P1 Q1 and 2024 P1 Q4",
+   "source": "topic of 2018 P1 Q1",
    "explanation": "Replace each function, then cancel θ^2. In cos 4θ the whole of 4θ is squared."
   },
   {
@@ -183,7 +183,7 @@
     }
    ],
    "marks": 6,
-   "source": "shape of 2022 P1 Q11 and 2024 P2 Q4",
+   "source": "topic of 2023 P2 Q12",
    "explanation": "The vertex is where the modulus is zero. Solve both branches, then read the inequality from the graph.",
    "diagram": {
     "type": "svg",
@@ -246,7 +246,7 @@
     }
    ],
    "marks": 6,
-   "source": "shape of 2022 P2 Q5 and 2024 P2 Q3",
+   "source": "topic of 2018 P2 Q5",
    "explanation": "Set the calculator to radians. The conclusion in (a) needs a change of sign and the word continuous."
   },
   {
@@ -294,7 +294,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2021 Nov P2 Q3 and 2023 P2 Q3",
+   "source": "topic of 2021 Nov P2 Q3 and 2023 P2 Q3",
    "explanation": "Power law, then the quotient law, then 1 = log_3 3. Each logarithm must have a positive argument."
   },
   {
@@ -342,7 +342,7 @@
     }
    ],
    "marks": 5,
-   "source": "shape of 2021 Nov P1 Q8 and 2024 P1 Q8",
+   "source": "topic of 2023 P2 Q2",
    "explanation": "Write u_2 and u_3 in terms of k. Then work out enough terms to see the pattern repeat, and count how many full cycles fit."
   },
   {
@@ -412,7 +412,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2019 P1 Q3 and 2023 P2 Q10",
+   "source": "topic of 2021 Nov P2 Q7",
    "explanation": "The tangent and the curve share the terms 3x + 9, so the equation for Q has only two terms. Subtract before integrating.",
    "diagram": {
     "type": "svg",
@@ -479,7 +479,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2022 P1 Q9 and 2024 P1 Q10",
+   "source": "topic of 2023 P1 Q11",
    "explanation": "Use t = 0 first, since e^0 = 1 gives A at once. A rate of change needs a derivative, a sign and units."
   },
   {
@@ -541,7 +541,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2020 Nov P1 Q12 and 2023 P1 Q10",
+   "source": "topic of 2023 P1 Q15",
    "explanation": "The denominator squared is always positive, so the sign of the derivative comes from the quadratic on top. As x becomes large f(x) tends to 0, which is why the turning points give the range."
   },
   {
@@ -611,7 +611,7 @@
     }
    ],
    "marks": 8,
-   "source": "shape of 2022 P2 Q8 and 2024 P1 Q9",
+   "source": "topic of 2023 P1 Q10",
    "explanation": "Substitute the line into the circle to get one quadratic in x. Two distinct points means a positive discriminant."
   },
   {
@@ -689,7 +689,7 @@
     }
    ],
    "marks": 10,
-   "source": "shape of 2019 P1 Q11 and 2024 P1 Q13",
+   "source": "topic of 2023 P1 Q13",
    "explanation": "Compare coefficients to find R and α. In (c) use the second angle for the sine, because the depth has passed its highest value before it falls to 8 m."
   },
   {
@@ -745,7 +745,7 @@
     }
    ],
    "marks": 7,
-   "source": "shape of 2022 P2 Q4 and 2024 P2 Q6",
+   "source": "topic of 2023 P1 Q8",
    "explanation": "A tangent is at right angles to the radius, so OAC is a right-angled triangle. R is the triangle without the sector.",
    "diagram": {
     "type": "svg",
@@ -814,7 +814,7 @@
     }
    ],
    "marks": 9,
-   "source": "shape of 2019 P2 Q14 and 2021 Nov P1 Q12",
+   "source": "New question, 9MA0 style",
    "explanation": "Choose x = -2 and x = -1/2 first, then compare the x^2 terms. The term with (x + 2)^2 integrates to a power, not a logarithm."
   },
   {
@@ -892,7 +892,7 @@
     }
    ],
    "marks": 10,
-   "source": "shape of 2023 P1 Q15 and 2025 P2 Q15",
+   "source": "topic of 2025 P2 Q15",
    "explanation": "The substitution turns the root into 2 cos θ, and dx gives a second cos θ. Use sin 2θ, then the double angle formula for cos 4θ.",
    "diagram": {
     "type": "svg",
