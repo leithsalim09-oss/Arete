@@ -75,7 +75,7 @@
   window.Ink = function (el, on) {
     const { view, stack, live } = el, lx = live.getContext('2d');
     const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, finger: false };
-    let page = null, leaves = [], cur = null, z = 1, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
+    let page = null, leaves = [], cur = null, z = 0.75, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
     let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
     const hist = () => { let h = past.get(page); if (!h) past.set(page, h = { undo: [], redo: [] }); return h; };
@@ -161,8 +161,9 @@
     const layout = () => { const y = cur ? (view.scrollTop - cur.top) / z : 0; measure(); sizes(); if (cur) { view.scrollTop = cur.top + y * z; fresh(); grow(); drawLive(); } on.zoom && on.zoom(z / fit); };
     const leafAt = (cy) => { const y = cy - view.getBoundingClientRect().top + view.scrollTop + GAP / 2; let at = leaves[0]; leaves.forEach((l) => { if (l.top <= y) at = l; }); return at; };
     const turn = (l) => { if (cur) cur.root.classList.remove('now'); cur = l; page = l.page; hover = null; l.root.classList.add('now'); };
+    const asOpened = () => (view.clientWidth < 600 ? fit : whole(fit * 0.75)); // how a page opens (Leith, 25 Dec 2026). On a phone it fills the width
     const zoomTo = (nz, cx, cy) => { // keep the point under (cx, cy) where it is
-      nz = Math.max(fit * 0.6, Math.min(fit * 4, nz)); nz = Math.abs(nz / fit - 1) < 0.05 ? fit : whole(nz);
+      nz = Math.max(fit * 0.6, Math.min(fit * 4, nz)); nz = Math.abs(nz / fit - 1) < 0.05 ? fit : Math.abs(nz / asOpened() - 1) < 0.05 ? asOpened() : whole(nz);
       const a = leafAt(cy), r = a.root.getBoundingClientRect(), x = (cx - r.left) / z, y = (cy - r.top) / z; z = nz; sizes();
       const q = a.root.getBoundingClientRect(); view.scrollLeft += q.left + x * z - cx; view.scrollTop += q.top + y * z - cy; fresh(); drawLive(); on.zoom && on.zoom(z / fit);
     };
@@ -330,10 +331,10 @@
           had.forEach((l) => { bare(l); l.root.remove(); }); leaves.forEach((l, i) => { if (stack.children[i] !== l.root) stack.insertBefore(l.root, stack.children[i] || null); if (!l.h) size(l); });
         }); if (cur) place();
       },
-      open(p) { if (sel) settle(); if (cur) clear(); act = null; limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; z = fit; measure(); z = fit; sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(1); },
+      open(p) { if (sel) settle(); if (cur) clear(); act = null; limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; measure(); z = asOpened(); sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(z / fit); },
       stale(ids) { leaves.forEach((l) => { if (ids.includes(l.page.id) && l !== cur) { l.on = false; bare(l); } }); place(); }, // changed somewhere else, so drawn again
       get leaf() { return cur; }, get leaves() { return leaves; }, get y() { return (view.scrollTop - cur.top) / z; },
-      get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; },
+      get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; }, get opened() { return Math.abs(z / asOpened() - 1) < 0.03; },
       get busy() { return !!(act || sel); }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo
       commit, refresh() { bare(cur); grow(); place(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
       can: () => { const h = page && hist(); return [!!h && h.undo.length > 0, !!h && h.redo.length > 0]; },
@@ -343,7 +344,7 @@
       recolor(c) { swapSel((s) => ({ ...s, c })); },
       shift: (from, by) => shift(page, from, by),
       go(node) { const l = leaves.find((x) => x.root.contains(node)); if (l && l !== cur) { if (sel) settle(); clear(); turn(l); on.turn(); } }, // on to the page this is on
-      resetZoom() { const r = view.getBoundingClientRect(); zoomTo(fit, r.left + r.width / 2, r.top + 80); },
+      resetZoom() { const r = view.getBoundingClientRect(); zoomTo(asOpened(), r.left + r.width / 2, r.top + 80); },
       // replay: show the first n strokes, with the next one part written
       replay(n, part) { const was = limit; limit = n === null ? Infinity : n; if (n === null || n < was || was === Infinity) { bare(cur); place(); } else for (let i = was; i < n; i++) if (page.s[i]) stamp(page.s[i]); wipe(); const s = part && page.s[n]; if (s) { where(); const v = { ...s, p: s.p.slice(0, Math.max(3, Math.round(s.p.length / 3 * part) * 3)) }; begin(s.b); lx.globalAlpha = s.k === 'h' ? HL : 1; paint(lx, v, page.night, true); lx.globalAlpha = 1; } }
     };

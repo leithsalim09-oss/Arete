@@ -63,7 +63,7 @@ const server = http.createServer((req, res) => {
     const p = await open(); let f = await space(p); const at = () => f.evaluate(() => ({ n: NB.ink.leaves.length, i: NB.ink.leaves.indexOf(NB.ink.leaf), s: NB.ink.leaves.map((l) => l.page.s.length), q: NB.ink.leaves.map((l) => !!l.page.q) }));
     const line = async (y = 300) => { await p.mouse.move(400, y); await p.mouse.down(); await p.mouse.move(460, y + 10, { steps: 8 }); await p.mouse.up(); }, down = async (y) => { await p.mouse.wheel(0, y); await p.waitForTimeout(150); };
     await f.click('#newSky'); await line(); assert.deepEqual(await at(), { n: 2, i: 0, s: [1, 0], q: [false, false] });
-    assert.ok(await f.evaluate(() => document.querySelector('.sheaf').getBoundingClientRect().width / innerWidth) > 0.9, 'the page fills the screen');
+    assert.ok(await f.evaluate(() => document.querySelector('.sheaf').getBoundingClientRect().width / innerWidth) < 0.75, 'it opens at 75%'); assert.equal(await f.isHidden('#zoom'), true);
     await down(9000); assert.deepEqual(await at(), { n: 3, i: 1, s: [1, 0, 0], q: [false, false, false] }, 'scrolled on to the new page, and there is another after it'); await line(); assert.deepEqual(await at(), { n: 3, i: 1, s: [1, 1, 0], q: [false, false, false] }, 'writing on it');
     await f.evaluate(() => { document.querySelector('#view').scrollTop = NB.ink.leaves[2].top - 500; }); await p.waitForTimeout(150); await line(700); assert.deepEqual((await at()).s, [1, 1, 1, 0], 'the pen writes on the page it touches');
     await f.click('#undo'); assert.deepEqual((await at()).s.slice(0, 3), [1, 1, 0]); await f.click('#redo');
@@ -72,6 +72,18 @@ const server = http.createServer((req, res) => {
     // still there, in order, after a reload, and the clean page at the end was never saved
     await f.evaluate(() => NB.flush()); await p.reload(); await p.waitForSelector('#space.on'); f = await (await p.$('#space')).contentFrame(); await f.waitForFunction(() => window.NB && NB.pages.size); assert.deepEqual(await f.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-notebook'); r.onsuccess = () => { const g = r.result.transaction('pages').objectStore('pages').getAll(); g.onsuccess = () => ok(g.result.map((x) => x.s.length)); }; })), [1, 1, 1]);
     await f.evaluate(() => NB.open([...NB.pages.values()].sort((a, b) => a.made - b.made)[0])); const s = await at(); assert.deepEqual(s, { n: 3, i: 0, s: [1, 1, 0], q: [false, false, false] }, 'the two unfiled pages, and a clean one');
+    await p.context().close();
+  };
+
+  // one paper for every page, here and on the way in, and Undo puts back what each had
+  const style = async () => {
+    const p = await open(), f = await space(p), S = (id, i) => ({ id, sid: 'maths', tid: null, made: i, at: i, q: null, qh: 56, s: [{ k: 'p', c: 'ink', w: 2.6, t: i, d: 5, p: [50, 120, 0.5, 90, 124, 0.5] }], paper: i % 2 ? 'dots' : 'lined', night: false, mark: null });
+    const say = () => f.evaluate(() => Object.fromEntries([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.paper + (x.night ? ' night' : '')]))), ink = () => f.evaluate(() => JSON.stringify([...NB.pages.values()].filter((x) => x.s.length).map((x) => [x.id, x.s.map((k) => k.p)])));
+    await f.evaluate((l) => { l.forEach((x) => NB.pages.set(x.id, { ...x, s: x.s.map((k) => Ink.make(k)) })); NB.addSet({ id: 'pQ', kind: 'race', sid: 'econ', name: 'A sim', at: 5, got: 1, of: 2, pages: [{ tid: null, q: [{ k: 't', v: 'Q' }], s: l[0].s, mark: { t: '', h: '', got: 1, of: 2 } }] }); NB.open(NB.pages.get('a')); }, [S('a', 1), S('b', 2)]);
+    const was = await say(), drawn = await ink(); assert.deepEqual(was, { a: 'dots', b: 'lined', 'pQ-1': 'exam' });
+    await f.click('#paper'); await f.click('[data-p=squared]'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); await f.click('#nightsw'); assert.deepEqual(await say(), { a: 'squared night', b: 'squared night', 'pQ-1': 'squared night' });
+    await f.click('#toast button'); assert.deepEqual(await say(), { a: 'squared', b: 'squared', 'pQ-1': 'squared' }); assert.equal(await ink(), drawn, 'the writing has not moved');
+    await f.evaluate(() => NB.addSet({ id: 'pR', kind: 'race', sid: 'econ', name: 'Later', at: 6, got: 1, of: 2, pages: [{ tid: null, q: null, s: [{ k: 'p', c: 'ink', w: 2.6, t: 1, d: 5, p: [50, 20, 0.5, 90, 24, 0.5] }], mark: null }] })); assert.equal((await say())['pR-1'], 'squared', 'a paper that comes later has it too');
     await p.context().close();
   };
 
@@ -86,6 +98,6 @@ const server = http.createServer((req, res) => {
     } assert.deepEqual(all, []);
     await p.context().close();
   };
-  try { await Promise.all([paper('reload'), paper('close'), notebook(), scroll(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
+  try { await Promise.all([paper('reload'), paper('close'), notebook(), scroll(), style(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
   finally { await browser.close(); server.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

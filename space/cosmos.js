@@ -5,11 +5,11 @@
   let seed = 77; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, bell = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
   const WIDE = 95 * Math.PI / 180, TALL = 50 * Math.PI / 180; // how far the panorama reaches each way
   const QUAD = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
-  /* where a direction lands in the panorama. The gas creeps very slightly, so it is never a still picture */
-  const LOOK = `uniform sampler2D X;uniform vec4 R;uniform float T,G;
+  /* where a direction lands in the panorama. It holds still: Leith, 25 Dec 2026 */
+  const LOOK = `uniform sampler2D X;uniform vec4 R;uniform float G;
 vec3 face(vec3 d){float y=d.y*R.z+d.z*R.w,z=d.z*R.z-d.y*R.w;return vec3(d.x*R.x+z*R.y,y,z*R.x-d.x*R.y);}
 vec3 look(vec3 d){d=normalize(d);vec2 a=vec2(atan(d.x,d.z)/${(2 * WIDE).toFixed(5)},asin(clamp(d.y,-1.,1.))/${(2 * TALL).toFixed(5)});
- a+=vec2(sin(a.y*23.+T*.05)+sin(a.x*31.-T*.037),cos(a.x*27.+T*.043))*.0005;a=abs(fract((a+.5)*.5)*2.-1.);a=1.-a;return texture2D(X,a).rgb*G;}`;
+ a+=vec2(sin(a.y*23.)+sin(a.x*31.),cos(a.x*27.))*.0005;a=abs(fract((a+.5)*.5)*2.-1.);a=1.-a;return texture2D(X,a).rgb*G;}`;
   const SKY = `precision highp float;varying vec2 v;uniform vec2 F;${LOOK}
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){vec3 d=normalize(face(vec3(v*F,1.)));vec3 c=look(d);
@@ -44,7 +44,7 @@ void main(){vec3 d=p;float a=1.,s=m.x;if(m.w>.5){d=(fract(p-Go)-.5)*2.;}
   window.Cosmos = function (canvas) {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null;
     const make = (vs, fs) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, src]) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }); ['p', 'c', 'm'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
-    let quality = 1, slow = 0, frames = 0, P, stars, quad, pano = null, seen = 0, blur = null, w = 0, h = 0, dpr = 1, lost = false, drift = 0, pic = null; const far = field();
+    let quality = 1, slow = 0, frames = 0, P, stars, quad, pano = null, seen = 0, blur = null, w = 0, h = 0, dpr = 1, lost = false, pic = null; const far = field();
     const texture = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); return t; };
     const target = (W, H) => { const t = texture(), f = gl.createFramebuffer(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, W, H }; };
     const drop = (t) => { if (t) { gl.deleteTexture(t.t); gl.deleteFramebuffer(t.f); } };
@@ -66,15 +66,15 @@ void main(){vec3 d=p;float a=1.,s=m.x;if(m.w>.5){d=(fract(p-Go)-.5)*2.;}
       // how the sky is being looked at: angles, and the length in pixels that one unit of slope covers
       aim(o) {
         const f = Math.max(o.wide * 244, h * 0.64, w * 0.5) * Math.exp(clamp(o.zoom, -0.3, 2.5) * 0.1), rx = Math.atan(w / 2 / f), ry = Math.atan(h / 2 / f), per = o.rate / f; // wide: how the whole view is framed, so each cloud sits behind its own subject on any screen. rate: how many pixels the sky moves for one unit of travel, always less than the symbols do
-        const yaw = soft(Math.atan((w / 2 - o.mid[0]) / f) + o.eye.x * per + o.sway[0] * 0.02, Math.max(0.1, WIDE - rx - 0.03)), pitch = soft(Math.atan((o.mid[1] - h / 2) / f) * 0.8 - (o.eye.y - 3) * per - o.sway[1] * 0.015, Math.max(0.05, TALL - ry - 0.02)); return { yaw, pitch, f };
+        const yaw = soft(Math.atan((w / 2 - o.mid[0]) / f) + o.eye.x * per, Math.max(0.1, WIDE - rx - 0.03)), pitch = soft(Math.atan((o.mid[1] - h / 2) / f) * 0.8 - (o.eye.y - 3) * per, Math.max(0.05, TALL - ry - 0.02)); return { yaw, pitch, f };
       },
-      draw(o) { // o: { dt, cam, zoom, time, calm, aim, sky }
+      draw(o) { // o: { dt, cam, zoom, time (in ms), calm, aim, sky }
         if (lost || !blur) return; slow = slow * 0.95 + o.dt * 0.05; if (++frames > 90 && slow > (quality > 0.6 ? 26 : 40) && quality > 0.3) { quality *= 0.7; frames = 0; if (dpr > 1.3) size(w, h, 1.3); } // a slower device gets a coarser sky, not a slower pen
-        const { yaw, pitch, f } = o.aim, F = [w / 2 / f, h / 2 / f], R = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)], time = o.calm ? 8 : o.time; if (pano) seen = Math.min(1, seen + o.dt / 900); drift += o.calm ? 0 : o.dt * 0.000006; const G = o.sky * seen * seen * (3 - 2 * seen);
-        const see = (u) => { gl.bindTexture(gl.TEXTURE_2D, pano); gl.uniform2f(u.F, ...F); gl.uniform4f(u.R, ...R); gl.uniform1f(u.T, time); gl.uniform1f(u.G, G); };
+        const { yaw, pitch, f } = o.aim, F = [w / 2 / f, h / 2 / f], R = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)], time = o.calm ? 8 : o.time / 1000; if (pano) seen = Math.min(1, seen + o.dt / 900); const G = o.sky * seen * seen * (3 - 2 * seen);
+        const see = (u) => { gl.bindTexture(gl.TEXTURE_2D, pano); gl.uniform2f(u.F, ...F); gl.uniform4f(u.R, ...R); gl.uniform1f(u.G, G); };
         gl.disable(gl.BLEND);
         onto(null); gl.clearColor(0.004, 0.005, 0.012, 1); gl.clear(gl.COLOR_BUFFER_BIT); if (pano) { full(P.sky, null); see(P.sky.u); go(); }
-        gl.enable(gl.BLEND); const dots = (to, al) => { onto(to); gl.blendFunc(gl.ONE, gl.ONE); const u = P.star.u; gl.useProgram(P.star.p); gl.bindBuffer(gl.ARRAY_BUFFER, stars); [[3, 0], [3, 12], [4, 24]].forEach(([n, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, at); }); gl.uniform2f(u.F, ...F); gl.uniform4f(u.R, ...R); gl.uniform3f(u.Go, o.cam.x * 0.0006, -o.cam.y * 0.0006, drift % 1 + o.zoom * 0.2); gl.uniform1f(u.T, time); gl.uniform1f(u.Px, to ? dpr / 4 * 1.6 : dpr); gl.uniform1f(u.Al, al); gl.uniform1f(u.Mn, o.calm ? 0 : 1); gl.drawArrays(gl.POINTS, 0, far.length / 10); };
+        gl.enable(gl.BLEND); const dots = (to, al) => { onto(to); gl.blendFunc(gl.ONE, gl.ONE); const u = P.star.u; gl.useProgram(P.star.p); gl.bindBuffer(gl.ARRAY_BUFFER, stars); [[3, 0], [3, 12], [4, 24]].forEach(([n, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, at); }); gl.uniform2f(u.F, ...F); gl.uniform4f(u.R, ...R); gl.uniform3f(u.Go, o.cam.x * 0.0006, -o.cam.y * 0.0006, o.zoom * 0.2); gl.uniform1f(u.T, time); gl.uniform1f(u.Px, to ? dpr / 4 * 1.6 : dpr); gl.uniform1f(u.Al, al); gl.uniform1f(u.Mn, o.calm ? 0 : 1); gl.drawArrays(gl.POINTS, 0, far.length / 10); };
         dots(null, o.sky);
         const [a, b] = blur; onto(a); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); dots(a, o.sky * 0.5); gl.disable(gl.BLEND);
         for (const r of [1, 2.4]) { full(P.blur, b); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform2f(P.blur.u.D, r / a.W, 0); go(); full(P.blur, a); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform2f(P.blur.u.D, 0, r / a.H); go(); }
