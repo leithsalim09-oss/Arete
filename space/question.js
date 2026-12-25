@@ -100,7 +100,7 @@
   const topics = SUBJECTS.flatMap((s) => s.topics.map((t) => ({ ...t, sid: s.id, sname: s.name, color: s.color })));
   Q.topics = topics; Q.topic = (id) => topics.find((t) => t.id === id);
   const rules = Object.entries(KEYS).map(([k, v]) => { const [a, b] = k.split('|'), t = topics.find((x) => x.id[0] === a && (x.code === b || x.name === b)); return t && { id: t.id, re: new RegExp(v, 'gi') }; }).filter(Boolean);
-  Q.guess = (src) => { const best = rules.map((r) => ({ id: r.id, n: [...String(src).matchAll(r.re)].reduce((a, m) => a + (m[0].length > 7 ? 1.6 : 1), 0) })).sort((a, b) => b.n - a.n)[0]; return best && best.n >= 1 ? best.id : null; };
+  Q.rules = (src) => rules.map((r) => ({ id: r.id, n: [...String(src).matchAll(r.re)].reduce((a, m) => a + (m[0].length > 7 ? 1.6 : 1), 0) })).filter((r) => r.n).sort((a, b) => b.n - a.n); // guess.js uses these
 
   /* ---------- pictures ---------- */
   // trims the empty edge and turns a dark-mode screenshot black on white, so it sits on the paper

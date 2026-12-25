@@ -37,6 +37,23 @@
   // the app's ink is on a page 1000 wide; a page in Space is 720, less its margins
   const ink = (S) => { let t = 0; return (S || []).filter((s) => s.length).map((s) => { const d = 60 + s.length * 9, k = { k: 'p', c: 'ink', w: 2.6, t, d, p: s.flatMap(([x, y, p]) => [x * 0.632 + 44, y * 0.632 + 14, p]) }; t += d + 160; return k; }); };
   const page = async (o) => ({ tid: o.q.topicId, q: [await block(o.q, o.picked)], s: ink(o.ink), mark: { t: '', h: await marking(o.q, o.ticks), got: A.earned(o.q, o.ticks), of: A.qMarks(o.q) }, ...(o.lab ? { lab: o.lab } : {}) });
+  /* A paper waits in a small store of its own (IndexedDB, 'arete-outbox') from the moment it is marked until Space says it has it. So it still
+     gets there if the app is closed, or loads a new version, half way through the copying. */
+  const box = (mode, f) => new Promise((ok, no) => {
+    const r = indexedDB.open('arete-outbox', 1); r.onupgradeneeded = () => r.result.createObjectStore('papers', { keyPath: 'id' }); r.onerror = () => no(r.error);
+    r.onsuccess = () => { const d = r.result, t = d.transaction('papers', mode), q = f(t.objectStore('papers')); t.oncomplete = () => { d.close(); ok(q.result); }; t.onabort = t.onerror = () => { d.close(); no(t.error); }; };
+  });
+  const holds = new Set(), settled = A.saveSettled; // a reload waits for A.saveSettled, so it waits for a paper to be put in the box too
+  A.saveSettled = () => Promise.all([settled(), Promise.race([Promise.allSettled([...holds]), new Promise((ok) => setTimeout(ok, 4000))])]);
+  const post = (get) => { // get: the paper, or a promise of it
+    const put = Promise.resolve(get).then(async (o) => { const job = JSON.parse(JSON.stringify(o)); await box('readwrite', (s) => s.put(job)).catch((e) => console.warn('This paper could not wait for Space.', e)); return job; });
+    holds.add(put); put.catch(() => {}).then(() => holds.delete(put)); return put.then((job) => send(job.z, job.list)).catch(fail);
+  };
+  V.arrived = (id) => { box('readwrite', (s) => s.delete(id)).catch(() => {}); };
+  let sweep = null; // whatever was left waiting the last time the app was open
+  V.unsent = () => sweep || (sweep = box('readonly', (s) => s.getAll()).then(async (l) => { for (const o of l) await send(o.z, o.list).catch(fail); }).catch(() => {}));
+  addEventListener('load', () => setTimeout(V.unsent, 3000));
+
   const send = async (z, list) => {
     const pages = []; for (const o of list) pages.push(await page(o)); if (!pages.length) return;
     V.toSpace({ ...z, got: pages.reduce((a, p) => a + p.mark.got, 0), of: pages.reduce((a, p) => a + p.mark.of, 0), pages });
@@ -101,13 +118,13 @@
     const p = A.paperInProgress(), had = (A.state.papers || []).length; if (!p) { submit(el); return; }
     const l = p.ids.map((id) => A.state.questions.find((q) => q.id === id)).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
     const z = (A.state.papers || [])[had]; if (!z || !l.length) return;
-    V.loadBook(id).then((b) => send({ id: 'p' + z.id, kind: p.mocks || /^mock/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, l.map((o) => ({ ...o, ink: b.pads[o.q.id] })))).catch(fail);
+    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^mock/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
   };
 
   /* ---------- Qualifying: each lap is kept as it goes to the stewards, and the lot goes over when the weekend ends ---------- */
   const over = (r) => {
     if (!r || !r.done || r.sent || !(r.kept || []).length) return; r.sent = true; const last = r.res[r.res.length - 1] || {};
-    send({ id: r.tag, kind: 'quali', sid: r.subjectId, name: V.tname(r.topicId), at: Date.now(), mins: mins(r.kept.reduce((a, k) => a + k.lap, 0) * 1000), limit: 0, rank: '', grade: '', place: last.dnf ? 0 : last.pos, runs: r.res.map((x) => (x.dnf ? 0 : x.pos)) }, r.kept.flatMap((k) => k.list)).catch(fail);
+    post({ id: r.tag, z: { id: r.tag, kind: 'quali', sid: r.subjectId, name: V.tname(r.topicId), at: Date.now(), mins: mins(r.kept.reduce((a, k) => a + k.lap, 0) * 1000), limit: 0, rank: '', grade: '', place: last.dnf ? 0 : last.pos, runs: r.res.map((x) => (x.dnf ? 0 : x.pos)) }, list: r.kept.flatMap((k) => k.list) });
   };
   const steward = A.acts.rkSubmit;
   A.acts.rkSubmit = (el) => {

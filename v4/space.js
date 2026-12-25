@@ -19,13 +19,14 @@
   const lessons = () => V.lessonsForSpace(told).then((m) => say({ is: 'lessons', ...m })).catch((e) => console.warn('The lessons did not reach Space.', e));
   const open = async () => {
     const w = want, isLesson = /^l/.test(w.paper || ''); want = {};
-    if (isLesson) await lessons(); // it has to be there before it can be opened
+    if (isLesson) await lessons(); else if (w.paper) await V.unsent(); // it has to be there before it can be opened
     say({ is: 'open', grades: grades(), ...w }); if (!isLesson) lessons();
   };
   window.addEventListener('message', (e) => {
     const m = e.data; if (!frame || e.source !== frame.contentWindow || e.origin !== HOME || !m || !m.space) return;
     if (m.is === 'ready') { ready = true; post.splice(0).forEach((z) => say({ is: 'paper', set: z })); if (on()) open(); else say({ is: 'away' }); }
     if (m.is === 'pages') { by = m.by; held = new Set([...m.sets, ...post.map((z) => z.id)]); told = m.lessons || {}; keep('pages', by); keep('sets', [...held]); }
+    if (m.is === 'kept') V.arrived(m.id); // it is on the device, so the copy waiting to go can be dropped (keep.js)
     if (m.is === 'home') location.hash = '#/';
     if (m.is === 'topic' && A.topic(m.id)) location.hash = '#/wheel?t=' + encodeURIComponent(m.id);
     if (m.is === 'lesson') { const l = A.taught.byId(m.id); if (!l) return; if (m.part >= 0) { const me = A.taught.me(l); me.part = m.part; if (m.q >= 0) me.q[m.part] = m.q; } location.hash = '#/lesson?id=' + encodeURIComponent(l.id); }

@@ -5,11 +5,11 @@
   const pref = { get(k, d) { try { const v = localStorage.getItem('arete-nb-' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem('arete-nb-' + k, JSON.stringify(v)); } catch (_) { /* storage off */ } } };
 
   /* ---------- pages, kept on this device ---------- */
-  const pages = new Map(), sets = new Map(); let db = null, dirty = new Set(), wait = 0, saveOk = true;
+  const pages = new Map(), sets = new Map(); let db = null, dirty = new Set(), wait = 0, since = 0, saveOk = true;
   const openDb = () => new Promise((ok) => { try { const r = indexedDB.open('arete-notebook', 1); r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); setTimeout(() => ok(null), 2500); } catch (_) { ok(null); } });
-  const flush = () => { clearTimeout(wait); if (!db || !dirty.size) return; try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); dirty.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); dirty.clear(); t.onabort = t.onerror = () => unsaved(); } catch (_) { unsaved(); } };
+  const flush = () => new Promise((ok) => { clearTimeout(wait); since = 0; if (!db) { ok(false); return; } if (!dirty.size) { ok(true); return; } try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); dirty.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); dirty.clear(); t.oncomplete = () => ok(true); t.onabort = t.onerror = () => { unsaved(); ok(false); }; } catch (_) { unsaved(); ok(false); } }); // true once it is really on the device
   const unsaved = () => { if (saveOk) { saveOk = false; toast('This browser is not saving your pages. Copy anything you want to keep.'); } };
-  const save = (p) => { dirty.add(p.id); clearTimeout(wait); wait = setTimeout(flush, 350); };
+  const save = (p) => { dirty.add(p.id); clearTimeout(wait); since = since || Date.now(); wait = setTimeout(flush, Math.max(0, Math.min(180, since + 1500 - Date.now()))); }; // soon after each stroke, and at least every second and a half of steady writing
   addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
   const text = (p) => (p.q || []).map((b) => (b.k === 't' ? b.v : b.k === 'h' ? b.t : '')).join('\n'), subj = (p) => SUBJECTS.find((s) => s.id === p.sid) || SUBJECTS[0], tname = (p) => { const t = Q.topic(p.tid); return t ? t.name : 'Not filed yet'; };
   const real = (p) => (p.q || p.s.length) && !p.quiet; // an untouched blank page isn't worth listing, nor is a page of a lesson you have not got to
@@ -86,7 +86,8 @@
   const setMark = (t) => { const s = Q.score(t); ink.commit({ mark: { t, got: s ? s.got : null, of: s ? s.of : null } }); dress(false); if (s && s.got === s.of) flash(s); toast(s ? (s.got === s.of ? 'Full marks.' : `Marked ${s.got}/${s.of}. Tap the score to read it.`) : 'Marking added. Tap it on the page to read it.', [['It\u2019s a new question', () => { ink.undo(); fresh([{ k: 't', v: t }]); }]]); };
   const flash = (s) => { const f = $('#flash'); $('b', f).textContent = `${s.got}/${s.of}`; f.hidden = true; void f.offsetWidth; f.hidden = false; setTimeout(() => { f.hidden = true; }, 1750); };
   const file = (p, src) => { const id = Q.guess(src); if (id) { p.tid = id; p.sid = Q.topic(id).sid; } return id; };
-  const said = (p, found, more = []) => { const n = p.tid ? byTopic(p.tid).filter((x) => x.id !== p.id).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), [p.tid ? 'Change' : 'Choose', () => topicPop()]]); };
+  const ask = (p) => { const l = Q.ranked(text(p)).filter((r) => r.s > 0.2).slice(0, 2).map((r) => Q.topic(r.id)); toast('Which topic is this?', [...l.map((t) => [t.name, () => { p.tid = t.id; p.sid = t.sid; save(p); label(); }]), [l.length ? 'Another' : 'Choose', () => topicPop()]], 12000); }; // too close to call, so you pick
+  const said = (p, found, more = []) => { if (!p.tid && !more.length) { ask(p); return; } const n = p.tid ? byTopic(p.tid).filter((x) => x.id !== p.id).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), [p.tid ? 'Change' : 'Choose', () => topicPop()]]); };
   const fresh = (q) => { const from = ink.page, p = add({ sid: from ? from.sid : 'maths', tid: from ? from.tid : null }); const found = q && file(p, q.map((b) => (b.k === 't' ? b.v : '')).join('\n')); open(p); if (q) { setQuestion(q); p.at = Date.now(); save(p); } return [p, found]; };
   const arrive = async (block) => {
     const sky = body.dataset.at === 'sky', p = ink.page;
@@ -140,7 +141,7 @@
     pop.innerHTML = html; pop.kind = kind; pop.hidden = false; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : at, w = pop.offsetWidth, h = pop.offsetHeight, x = kind === 'left' ? r.left : (r.left + r.right) / 2 - w / 2;
     pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, x)) + 'px'; let y = r.bottom + 10; if (kind === 'sel') y = r.top - h - 12 > 130 ? r.top - h - 12 : Math.min(innerHeight - h - 16, r.bottom + 14); pop.style.top = y + 'px';
   };
-  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,#score')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
+  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,#score,#safe')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
   const dots = (list, on) => `<div class="row">${list.map((c) => `<button class="dot" data-c="${c}" aria-label="${c}" aria-pressed="${c === on}"><i style="--c:${colour(c)}"></i></button>`).join('')}</div>`;
   const sizes = (list, on, k = 1) => `<div class="row">${list.map(([n, w]) => `<button class="sz" data-w="${w}" aria-label="${n}" aria-pressed="${w === on}"><i style="--h:${Math.max(2, w * k)}px"></i></button>`).join('')}</div>`;
   const toolPop = (name, at) => {
@@ -173,7 +174,7 @@
   $('#zoom').onclick = () => ink.resetZoom();
   $('#score').onclick = () => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="unmark">Remove the marking</button>'}`, $('#score'), 'mark'); if ($('#unmark')) $('#unmark').onclick = () => { closePop(); ink.commit({ mark: null }); dress(false); }; };
   const topicPop = () => {
-    const p = ink.page, guess = Q.topic(Q.guess(text(p)));
+    const p = ink.page, guess = Q.topic((Q.ranked(text(p))[0] || {}).id);
     showPop('<input class="field" id="tfind" type="search" placeholder="Find a topic" autocomplete="off" aria-label="Find a topic"><div id="tlist"></div>', $('#topic'), 'left'); const box = $('#tfind');
     const row = (t) => `<button class="item" data-t="${t.id}"><span>${esc(t.name)}</span>${t.id === p.tid ? '<small>Now</small>' : `<small>${esc(t.sname)}</small>`}</button>`;
     const show = () => { const q = box.value.trim().toLowerCase(), list = Q.topics.filter((t) => (q ? (t.name + ' ' + t.sname + ' ' + t.group + ' ' + t.code).toLowerCase().includes(q) : t.sid === p.sid)); let g = ''; $('#tlist').innerHTML = (!q && guess && guess.id !== p.tid ? '<div class="grp">Looks like</div>' + row(guess) : '') + (list.map((t) => { const h = t.sname + t.group !== g ? `<div class="grp">${esc(t.group)}</div>` : ''; g = t.sname + t.group; return h + row(t); }).join('') || '<p class="none">No topic called that.</p>'); };
@@ -203,7 +204,7 @@
   /* ---------- pictures of pages ---------- */
   const bench = $('#bench'), shots = new Map();
   const when = (t) => { const a = new Date(), b = new Date(t), d = Math.round((new Date(a.getFullYear(), a.getMonth(), a.getDate()) - new Date(b.getFullYear(), b.getMonth(), b.getDate())) / 864e5); return d <= 0 ? 'Today, ' + b.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : d === 1 ? 'Yesterday' : d < 7 ? b.toLocaleDateString('en-GB', { weekday: 'long' }) : b.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
-  const first = (p) => text(p).replace(/\\displaystyle/g, '').replace(/\\int(?:_(\{[^}]*\}|\w)\^(\{[^}]*\}|\w))?/g, '\u222b').replace(/\s*\**[[(]\s*\d{1,2}\s*(?:marks?)?\s*[\])]\**/gi, ' ').replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\[()[\]]|\*\*|\$|\\(?:q?quad|,|dfrac|left|right)/g, ' ').replace(/\\([a-z]+)/gi, '$1').replace(/[{}]/g, '').replace(/\^2/g, '\u00b2').replace(/\^3/g, '\u00b3').replace(/\s+/g, ' ').trim() || (p.q ? 'Screenshot' : 'Just working');
+  const first = (p) => text(p).replace(/^\s*In this question you must show all stages of your working\.?\s*/i, '').replace(/^\s*Solutions (?:relying|based)[^.]*\.\s*/i, '').replace(/\\displaystyle/g, '').replace(/\\int(?:_(\{[^}]*\}|\w)\^(\{[^}]*\}|\w))?/g, '\u222b').replace(/\s*\**[[(]\s*\d{1,2}\s*(?:marks?)?\s*[\])]\**/gi, ' ').replace(/\\(?:d?frac)\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\[()[\]]|\*\*|\$|\\(?:q?quad|,|dfrac|left|right)/g, ' ').replace(/\\([a-z]+)/gi, '$1').replace(/[{}]/g, '').replace(/\^2/g, '\u00b2').replace(/\^3/g, '\u00b3').replace(/\s+/g, ' ').trim() || (p.q ? 'Screenshot' : 'Just working');
   const state = (p) => (p.mark ? (p.mark.of ? '' : p.mark.say || 'Marked') : p.s.length ? 'Not marked yet' : 'Not started');
   const tail = (p) => `${when(p.at)}${state(p) ? ' · ' + state(p) : ''}${p.sample ? ' · Sample' : ''}`;
   const leaf = (p, own, now) => `<button class="leaf" data-id="${esc(p.id)}"${now ? ' aria-current="true"' : ''}><canvas width="208" height="156"></canvas><span><b>${esc(own ? first(p).slice(0, 60) : tname(p))}</b><small>${now ? 'Open now' : p.key ? 'Lesson, ' + esc(p.lab) : p.set ? `${KIND[setOf(p).kind]}, question ${p.n}` : tail(p)}</small>${p.mark && p.mark.of ? `<em>${p.mark.got}/${p.mark.of}</em>` : ''}</span></button>`;
@@ -228,7 +229,7 @@
   const report = () => tell({ is: 'pages', sets: [...sets.keys()], lessons: Object.fromEntries([...sets.values()].filter((z) => z.sig).map((z) => [z.id, z.sig])), by: Object.fromEntries(Q.topics.map((t) => [t.id, byTopic(t.id).length]).filter((v) => v[1])) });
   addEventListener('message', (e) => { const m = e.data; if (!inside || e.source !== parent || e.origin !== location.origin || !m || !m.arete) return; ready.then(() => {
     if (m.grades) { GR = m.grades; sky.refresh(); }
-    if (m.is === 'paper' && m.set) { addSet(m.set); flush(); report(); if (body.dataset.at === 'sky') { sky.refresh(); books.refresh(); } }
+    if (m.is === 'paper' && m.set) { addSet(m.set); flush().then((ok) => { if (ok) tell({ is: 'kept', id: m.set.id }); }); report(); if (body.dataset.at === 'sky') { sky.refresh(); books.refresh(); } }
     if (m.is === 'lessons') { lessons(m); report(); if (body.dataset.at === 'sky' && m.sets.length) { sky.refresh(); if (sky.focus) enter(sky.focus); else side(); books.refresh(); } }
     if (m.is === 'open' && m.paper && !sets.has(m.paper)) { goSky(null); toast(`That ${/^l/.test(m.paper) ? 'lesson' : 'paper'} is not in Space. It may have been deleted.`); }
     else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); if (sky.focus) leave(); if (mode === 'books') books.refresh(); } else goSky(null); }
@@ -318,6 +319,22 @@
     $('#mine').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b && b.dataset.id !== p.id) open(pages.get(b.dataset.id), true); else if (b) closePop(); };
   };
 
+  /* ---------- the calculator, beside the page ---------- */
+  const calc = (on) => {
+    const c = $('#calc'); if (on && !$('iframe', c)) { const f = document.createElement('iframe'); f.title = 'fx-CG100'; f.src = '../cg100-new/index.html#paper'; c.append(f); } // loaded the first time you want it
+    c.hidden = !on; body.classList.toggle('calc', on); $('#calcb').setAttribute('aria-expanded', on); closePop(); if (on) $('iframe', c).focus({ preventScroll: true }); else if (c.contains(document.activeElement)) $('#calcb').focus({ preventScroll: true });
+  };
+  $('#calcb').onclick = () => calc($('#calc').hidden); $('#calcx').onclick = () => calc(false);
+  addEventListener('message', (e) => { const f = $('#calc iframe'); if (f && e.source === f.contentWindow && e.origin === location.origin && e.data === 'arete:close-calculator') calc(false); });
+
+  /* ---------- a copy of everything, saved as a file (copies.js) ---------- */
+  Copies({ $, icon, plural, pages, sets, pref, toast, showPop, closePop, pop, real, shut: (z) => z in KIND, text,
+    async took(list) { // each thing in the file: put in if it isn't here, or if the one in the file is newer
+      let n = 0; list.sets.forEach((z) => { if (!sets.has(z.id)) { sets.set(z.id, z); dirty.add(z.id); } });
+      list.pages.forEach((p) => { const was = pages.get(p.id); if (was && was.at >= p.at) return; if (p.set && !sets.has(p.set)) { delete p.set; delete p.key; } pages.set(p.id, p); shots.delete(p.id); dirty.add(p.id); if (real(p)) n++; });
+      const ok = await flush(); report(); sky.refresh(); side(); if (mode === 'books') books.refresh(); return ok ? n : -1;
+    } });
+
   /* ---------- keys ---------- */
   document.addEventListener('keydown', (e) => {
     if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const k = e.key.toLowerCase(), cmd = e.metaKey || e.ctrlKey;
@@ -326,7 +343,7 @@
     else if (cmd && k === 'y') { e.preventDefault(); ink.redo(); buttons(); }
     else if (cmd && k === 'c' && !String(getSelection())) { e.preventDefault(); $('#copy').click(); }
     else if (cmd || e.altKey) return;
-    else if (k === 'escape') { if (rp) endReplay(); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else goSky(); }
+    else if (k === 'escape') { if (rp) endReplay(); else if (!$('#calc').hidden) calc(false); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else goSky(); }
     else if ((k === 'backspace' || k === 'delete') && ink.selection) { ink.remove(); buttons(); }
     else if ({ p: 1, h: 1, e: 1, l: 1 }[k]) setTool({ p: 'pen', h: 'hl', e: 'rub', l: 'lasso' }[k]);
     else if (k === 'n') $('#new').click(); else if (k === 'arrowleft') step(-1); else if (k === 'arrowright') step(1);
@@ -341,5 +358,5 @@
     if (!db) unsaved(); open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
     if (inside) { body.classList.add('inside'); goSky(null); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(null);
   })();
-  window.NB = { ink, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing
+  window.NB = { ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing
 })();

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
 <link rel="stylesheet" href="notebook.css">
 <link rel="stylesheet" href="books.css">
+<link rel="stylesheet" href="extras.css">
 </head>
 <body data-at="write">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,6 +21,8 @@
   <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.3M12 12h.3M16 12h.3M8 16h.3M12 16h.3M16 16h.3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7.500 10.500 12 15l4.500-4.500M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
 </defs></svg>
@@ -36,7 +39,7 @@
       <button id="undo" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
       <button id="redo" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
     </div>
-    <div class="out"><button id="new" class="ic" aria-label="New page"><svg><use href="#i-plus"/></svg></button><button id="paper" class="ic" aria-label="Paper and page"><svg><use href="#i-page"/></svg></button><button id="copy" class="go">Copy page</button></div>
+    <div class="out"><button id="calcb" class="ic" aria-label="Calculator" title="Calculator" aria-expanded="false" aria-controls="calc"><svg><use href="#i-calc"/></svg></button><button id="new" class="ic" aria-label="New page"><svg><use href="#i-plus"/></svg></button><button id="paper" class="ic" aria-label="Paper and page"><svg><use href="#i-page"/></svg></button><button id="copy" class="go">Copy page</button></div>
   </header>
   <div class="desk">
     <div id="view"><div id="spacer"><article id="sheet"><div class="rule"></div><div id="q"></div><div id="tiles"></div><button id="score" data-free hidden></button></article></div></div>
@@ -46,6 +49,7 @@
     <div id="steps" hidden></div>
     <div id="replay" hidden><button id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button><div class="track"><div id="stops"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Where in the replay"></div><span id="gap"></span><button id="endplay">Done</button></div>
   </div>
+  <aside id="calc" aria-label="Calculator" hidden><header><b>fx-CG100</b><button id="calcx" class="ic" aria-label="Close calculator"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></aside>
 </main>
 
 <main id="sky">
@@ -55,7 +59,7 @@
     <button id="toPage" class="logo word" aria-label="Areté, home"><svg><use href="#star"/></svg><span>Areté</span><em>/ Space</em></button>
     <button id="unbook"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg><b></b></button>
     <div class="seg" id="subs"></div>
-    <div class="out"><div class="seg" id="mode" role="group" aria-label="View"><button data-mode="stars">Stars</button><button data-mode="books">Books</button></div><button id="seek1" class="round" aria-label="Find a topic or a page" title="Find a topic or a page" aria-expanded="false" aria-controls="side"><svg><use href="#i-find"/></svg></button><button id="newSky" class="go" aria-label="New page">New page</button></div>
+    <div class="out"><div class="seg" id="mode" role="group" aria-label="View"><button data-mode="stars">Stars</button><button data-mode="books">Books</button></div><button id="seek1" class="round" aria-label="Find a topic or a page" title="Find a topic or a page" aria-expanded="false" aria-controls="side"><svg><use href="#i-find"/></svg></button><button id="safe" class="round" aria-label="Save or load a copy of your pages" title="Save or load a copy" aria-haspopup="dialog"><svg><use href="#i-save"/></svg></button><button id="newSky" class="go" aria-label="New page">New page</button></div>
   </header>
   <div class="head"><h1>Your <i>space.</i></h1><p>Every star is a topic. Drag to look around, scroll to fly in.</p></div>
   <aside class="side" id="side"><label class="search"><svg><use href="#i-find"/></svg><input id="find" type="search" placeholder="Find a topic or a page" autocomplete="off"><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label><div id="list"></div></aside>
@@ -73,11 +77,13 @@
 <script src="topics.js"></script>
 <script src="ink.js"></script>
 <script src="question.js"></script>
+<script src="guess.js"></script>
 <script src="figures.js"></script>
 <script src="books.js"></script>
 <script src="bodies.js"></script>
 <script src="cosmos.js"></script>
 <script src="sky.js"></script>
+<script src="copies.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
