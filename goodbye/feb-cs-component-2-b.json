@@ -1,0 +1,976 @@
+{
+ "format": 1,
+ "id": "feb-cs-component-2-b",
+ "title": "Computer Science February mock: Component 2, paper B",
+ "subject": "cs",
+ "for": "February mock 2027",
+ "board": "Eduqas-style A level, Component 2",
+ "timeMinutes": 165,
+ "calculator": false,
+ "instructions": [
+  "Answer all questions.",
+  "The number of marks is given in brackets at the end of each question or part-question.",
+  "Calculators may not be used."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 13,
+ "questions": [
+  {
+   "id": "goodbye-feb-cs-component-2-b-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Processor and fetch-execute",
+   "difficulty": 1650,
+   "style": "exam",
+   "q": "The processor in a small embedded computer is connected to main memory by an address bus, a data bus and a control bus.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Describe how the three buses are used when the processor writes a number to main memory.",
+     "scheme": [
+      [
+       "1",
+       "the address of the location is placed on the address bus (from the MAR), and this bus works in one direction only"
+      ],
+      [
+       "1",
+       "the number is placed on the data bus (from the MDR), which works in both directions"
+      ],
+      [
+       "1",
+       "a memory write signal is sent on the control bus"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The data bus has 16 lines, so two bytes can be written at a time. The clock runs at 8 MHz and each write takes 4 clock cycles. Calculate the time, in milliseconds, that the processor needs to write 64 000 bytes to main memory. You must show your working.",
+     "scheme": [
+      [
+       "1",
+       "64 000 ÷ 2 = 32 000 writes, which take 32 000 × 4 = 128 000 clock cycles"
+      ],
+      [
+       "1",
+       "128 000 ÷ 8 000 000 = 0.016 seconds = 16 milliseconds"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "State the effect on this time of using a data bus with 32 lines.",
+     "scheme": [
+      [
+       "1",
+       "the time is halved (8 milliseconds), because four bytes are written at a time"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "The address bus says where and the data bus carries what. Find the number of writes before the number of clock cycles. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Data representation",
+   "subtopic": "Number representation blocks",
+   "difficulty": 1770,
+   "style": "exam",
+   "q": "This question is about number representation.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Convert the hexadecimal numbers 9C₁₆ and 47₁₆ into 8 bit binary. Use two’s complement to subtract 47₁₆ from 9C₁₆, giving your answer in 8 bit binary. You must show all of your working. Any carry out of the left bit should be ignored.",
+     "scheme": [
+      [
+       "1",
+       "9C₁₆ = 10011100₂ and 47₁₆ = 01000111₂"
+      ],
+      [
+       "1",
+       "the two’s complement of 01000111 is 10111001"
+      ],
+      [
+       "1",
+       "10011100 + 10111001 = 01010101₂ with the carry bits shown and the last carry ignored (85₁₀)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Show how the number 13₁₀, held in an 8 bit register, can be multiplied by 10 using only shifts and one binary addition. You must show all of your working.",
+     "scheme": [
+      [
+       "1",
+       "13 = 00001101, shifted left by 3 places to multiply by 8: 01101000"
+      ],
+      [
+       "1",
+       "shifted left by 1 place to multiply by 2: 00011010"
+      ],
+      [
+       "1",
+       "01101000 + 00011010 = 10000010 (130₁₀)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "In a certain computer system, real numbers are stored in floating point form using 16 bits. The mantissa uses 10 bits in two’s complement form, with the binary point immediately after the left bit. The exponent uses 6 bits in two’s complement form.\nClearly showing your working, convert −9.25₁₀ into this format. Your final answer should be normalised.",
+     "scheme": [
+      [
+       "1",
+       "9.25 = 1001.01₂, or 0.100101 × 2⁴"
+      ],
+      [
+       "1",
+       "two’s complement of the mantissa: 0100101000 becomes 1011011000"
+      ],
+      [
+       "1",
+       "mantissa 1011011000, exponent 000100"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "In a different computer system, real numbers are stored with an 8 bit two’s complement mantissa and a 4 bit two’s complement exponent.\n(i) Clearly showing your working, calculate the denary value of 0.1100100 1101₂ in this system. You may leave your answer as a fraction.\n(ii) The system is changed so that the mantissa has 6 bits and the exponent has 6 bits. State the effect on the numbers that can be stored.",
+     "scheme": [
+      [
+       "1",
+       "(i) the exponent 1101 = −3"
+      ],
+      [
+       "1",
+       "(i) the mantissa is 0.5 + 0.25 + 0.03125 = 0.78125 = 25/32"
+      ],
+      [
+       "1",
+       "(i) 25/32 ÷ 8 = 25/256 (0.09765625)"
+      ],
+      [
+       "1",
+       "(ii) the range is greater but the precision is lower (both needed)"
+      ]
+     ]
+    }
+   ],
+   "marks": 13,
+   "source": "2023 C2 Q8 and 2021 C2 Q10 (shape)",
+   "explanation": "To subtract, add the two’s complement. To multiply by 10, think of 10 as 8 + 2. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "SQL blocks",
+   "difficulty": 1760,
+   "style": "exam",
+   "q": "The organisers of a music weekend use a relational database to store details of the bands and the times at which they play. It contains two tables, BAND and SLOT:\n\nBAND (BandID, BandName, Style, Members)\nSLOT (SlotID, BandID, Stage, StartTime, Fee)\n\nThe data in the two tables is shown in Figure 1.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "The BAND table already exists. Write an SQL command that will create the SLOT table using appropriate data types and sizes, where all the data is required.",
+     "scheme": [
+      [
+       "1",
+       "CREATE TABLE SLOT ( ... ) with all five fields"
+      ],
+      [
+       "1",
+       "SlotID PRIMARY KEY"
+      ],
+      [
+       "1",
+       "suitable types and sizes, with NOT NULL on every field: SlotID CHAR(5), BandID CHAR(4), Stage VARCHAR(10), StartTime TIME, Fee INT"
+      ],
+      [
+       "1",
+       "BandID declared as a foreign key: FOREIGN KEY (BandID) REFERENCES BAND (BandID)"
+      ],
+      [
+       "",
+       "Accept other sensible types and sizes, such as a currency or decimal type for Fee."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Write an SQL command to output the BandName of all folk bands with fewer than 5 members.",
+     "scheme": [
+      [
+       "1",
+       "SELECT BandName FROM BAND"
+      ],
+      [
+       "1",
+       "WHERE Style = ‘Folk’ AND Members < 5"
+      ],
+      [
+       "",
+       "Output: Marram."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "All bands that play on the Barn stage are to be paid 50 more for each slot. Write an SQL command to change the data.",
+     "scheme": [
+      [
+       "1",
+       "UPDATE SLOT SET Fee = Fee + 50"
+      ],
+      [
+       "1",
+       "WHERE Stage = ‘Barn’"
+      ],
+      [
+       "",
+       "SL103 becomes 650, SL104 becomes 500 and SL105 becomes 550."
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Write an SQL command to output the BandName and StartTime of each slot on the River stage, with the earliest slot first.",
+     "scheme": [
+      [
+       "1",
+       "SELECT BandName, StartTime FROM BAND, SLOT WHERE BAND.BandID = SLOT.BandID (accept INNER JOIN ... ON)"
+      ],
+      [
+       "1",
+       "AND Stage = ‘River’ ORDER BY StartTime"
+      ],
+      [
+       "",
+       "Output: Night Bus, 18:00; Copper Kettle, 19:30."
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "2023 C2 Q7 (shape)",
+   "explanation": "A foreign key is declared with REFERENCES. In UPDATE, SET comes before WHERE. Every query here was run in SQLite. Checked on 25 December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "BAND; SLOT",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 303 335\" style=\"width:303px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">BAND</text><rect x=\"6.0\" y=\"28.0\" width=\"289.7\" height=\"115.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"289.7\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"295.7\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"295.7\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"295.7\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"295.7\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">BandID</text><text x=\"14.0\" y=\"66.0\">B011</text><text x=\"14.0\" y=\"89.0\">B017</text><text x=\"14.0\" y=\"112.0\">B023</text><text x=\"14.0\" y=\"135.0\">B030</text><line x1=\"65.7\" y1=\"28.0\" x2=\"65.7\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"43.0\" font-weight=\"bold\">BandName</text><text x=\"73.7\" y=\"66.0\">Copper Kettle</text><text x=\"73.7\" y=\"89.0\">Night Bus</text><text x=\"73.7\" y=\"112.0\">Marram</text><text x=\"73.7\" y=\"135.0\">Low Tide</text><line x1=\"176.3\" y1=\"28.0\" x2=\"176.3\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"184.3\" y=\"43.0\" font-weight=\"bold\">Style</text><text x=\"184.3\" y=\"66.0\">Folk</text><text x=\"184.3\" y=\"89.0\">Rock</text><text x=\"184.3\" y=\"112.0\">Folk</text><text x=\"184.3\" y=\"135.0\">Jazz</text><line x1=\"228.7\" y1=\"28.0\" x2=\"228.7\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"236.7\" y=\"43.0\" font-weight=\"bold\">Members</text><text x=\"236.7\" y=\"66.0\">5</text><text x=\"236.7\" y=\"89.0\">4</text><text x=\"236.7\" y=\"112.0\">3</text><text x=\"236.7\" y=\"135.0\">6</text><text x=\"6\" y=\"173.0\" font-weight=\"bold\">SLOT</text><rect x=\"6.0\" y=\"181.0\" width=\"291.1\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"181.0\" width=\"291.1\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"204.0\" x2=\"297.1\" y2=\"204.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"227.0\" x2=\"297.1\" y2=\"227.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"250.0\" x2=\"297.1\" y2=\"250.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"273.0\" x2=\"297.1\" y2=\"273.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"296.0\" x2=\"297.1\" y2=\"296.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"196.0\" font-weight=\"bold\">SlotID</text><text x=\"14.0\" y=\"219.0\">SL101</text><text x=\"14.0\" y=\"242.0\">SL102</text><text x=\"14.0\" y=\"265.0\">SL103</text><text x=\"14.0\" y=\"288.0\">SL104</text><text x=\"14.0\" y=\"311.0\">SL105</text><line x1=\"65.7\" y1=\"181.0\" x2=\"65.7\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"196.0\" font-weight=\"bold\">BandID</text><text x=\"73.7\" y=\"219.0\">B017</text><text x=\"73.7\" y=\"242.0\">B011</text><text x=\"73.7\" y=\"265.0\">B030</text><text x=\"73.7\" y=\"288.0\">B023</text><text x=\"73.7\" y=\"311.0\">B011</text><line x1=\"125.4\" y1=\"181.0\" x2=\"125.4\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"133.4\" y=\"196.0\" font-weight=\"bold\">Stage</text><text x=\"133.4\" y=\"219.0\">River</text><text x=\"133.4\" y=\"242.0\">River</text><text x=\"133.4\" y=\"265.0\">Barn</text><text x=\"133.4\" y=\"288.0\">Barn</text><text x=\"133.4\" y=\"311.0\">Barn</text><line x1=\"177.8\" y1=\"181.0\" x2=\"177.8\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"185.8\" y=\"196.0\" font-weight=\"bold\">StartTime</text><text x=\"185.8\" y=\"219.0\">18:00</text><text x=\"185.8\" y=\"242.0\">19:30</text><text x=\"185.8\" y=\"265.0\">20:00</text><text x=\"185.8\" y=\"288.0\">18:30</text><text x=\"185.8\" y=\"311.0\">21:30</text><line x1=\"259.3\" y1=\"181.0\" x2=\"259.3\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"267.3\" y=\"196.0\" font-weight=\"bold\">Fee</text><text x=\"267.3\" y=\"219.0\">900</text><text x=\"267.3\" y=\"242.0\">750</text><text x=\"267.3\" y=\"265.0\">600</text><text x=\"267.3\" y=\"288.0\">450</text><text x=\"267.3\" y=\"311.0\">500</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Data transmission",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "A block of five characters is sent across a network. Each character has 7 bits of data followed by a parity bit. A last row of parity bits is added for the columns. Even parity is used.\n\nFigure 1 shows the block as it was received. One bit was changed during transmission.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Identify the bit that was changed. Give a reason for your answer.",
+     "scheme": [
+      [
+       "1",
+       "character 3, bit 5"
+      ],
+      [
+       "1",
+       "that row and that column are the only ones with an odd number of 1s"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain why a parity bit on each character, without the parity row, would be a weaker check.",
+     "scheme": [
+      [
+       "1",
+       "it could show that a character is wrong but not which bit, so the character must be sent again"
+      ],
+      [
+       "1",
+       "two changed bits in the same character would leave the number of 1s even, so the error would not be noticed"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Describe the purpose of each of the following protocols.\n(i) SMTP\n(ii) FTP\n(iii) HTTPS\n(iv) DHCP",
+     "scheme": [
+      [
+       "1",
+       "(i) SMTP sends email from a client to a mail server and between mail servers"
+      ],
+      [
+       "1",
+       "(ii) FTP transfers files between a client and a server"
+      ],
+      [
+       "1",
+       "(iii) HTTPS sends web pages in encrypted form, and lets the browser check the identity of the site"
+      ],
+      [
+       "1",
+       "(iv) DHCP gives an IP address automatically to a device when it joins a network"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "New question, Eduqas style",
+   "explanation": "Count the 1s in each row and in each column. The wrong bit is where the odd row meets the odd column. Checked on 25 December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 534 183\" style=\"width:534px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"522.6\" height=\"161.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"522.6\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"528.6\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"528.6\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"528.6\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"528.6\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"121.0\" x2=\"528.6\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"144.0\" x2=\"528.6\" y2=\"144.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\"></text><text x=\"14.0\" y=\"44.0\">Character 1</text><text x=\"14.0\" y=\"67.0\">Character 2</text><text x=\"14.0\" y=\"90.0\">Character 3</text><text x=\"14.0\" y=\"113.0\">Character 4</text><text x=\"14.0\" y=\"136.0\">Character 5</text><text x=\"14.0\" y=\"159.0\">Parity row</text><line x1=\"102.1\" y1=\"6.0\" x2=\"102.1\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"110.1\" y=\"21.0\" font-weight=\"bold\">Bit 1</text><text x=\"110.1\" y=\"44.0\">1</text><text x=\"110.1\" y=\"67.0\">0</text><text x=\"110.1\" y=\"90.0\">1</text><text x=\"110.1\" y=\"113.0\">0</text><text x=\"110.1\" y=\"136.0\">1</text><text x=\"110.1\" y=\"159.0\">1</text><line x1=\"154.5\" y1=\"6.0\" x2=\"154.5\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"162.5\" y=\"21.0\" font-weight=\"bold\">Bit 2</text><text x=\"162.5\" y=\"44.0\">0</text><text x=\"162.5\" y=\"67.0\">1</text><text x=\"162.5\" y=\"90.0\">1</text><text x=\"162.5\" y=\"113.0\">0</text><text x=\"162.5\" y=\"136.0\">0</text><text x=\"162.5\" y=\"159.0\">0</text><line x1=\"206.9\" y1=\"6.0\" x2=\"206.9\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"214.9\" y=\"21.0\" font-weight=\"bold\">Bit 3</text><text x=\"214.9\" y=\"44.0\">1</text><text x=\"214.9\" y=\"67.0\">1</text><text x=\"214.9\" y=\"90.0\">0</text><text x=\"214.9\" y=\"113.0\">1</text><text x=\"214.9\" y=\"136.0\">1</text><text x=\"214.9\" y=\"159.0\">0</text><line x1=\"259.3\" y1=\"6.0\" x2=\"259.3\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"267.3\" y=\"21.0\" font-weight=\"bold\">Bit 4</text><text x=\"267.3\" y=\"44.0\">1</text><text x=\"267.3\" y=\"67.0\">0</text><text x=\"267.3\" y=\"90.0\">0</text><text x=\"267.3\" y=\"113.0\">1</text><text x=\"267.3\" y=\"136.0\">0</text><text x=\"267.3\" y=\"159.0\">0</text><line x1=\"311.7\" y1=\"6.0\" x2=\"311.7\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"319.7\" y=\"21.0\" font-weight=\"bold\">Bit 5</text><text x=\"319.7\" y=\"44.0\">0</text><text x=\"319.7\" y=\"67.0\">1</text><text x=\"319.7\" y=\"90.0\">1</text><text x=\"319.7\" y=\"113.0\">1</text><text x=\"319.7\" y=\"136.0\">1</text><text x=\"319.7\" y=\"159.0\">1</text><line x1=\"364.1\" y1=\"6.0\" x2=\"364.1\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"372.1\" y=\"21.0\" font-weight=\"bold\">Bit 6</text><text x=\"372.1\" y=\"44.0\">0</text><text x=\"372.1\" y=\"67.0\">1</text><text x=\"372.1\" y=\"90.0\">1</text><text x=\"372.1\" y=\"113.0\">0</text><text x=\"372.1\" y=\"136.0\">1</text><text x=\"372.1\" y=\"159.0\">1</text><line x1=\"416.5\" y1=\"6.0\" x2=\"416.5\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"424.5\" y=\"21.0\" font-weight=\"bold\">Bit 7</text><text x=\"424.5\" y=\"44.0\">1</text><text x=\"424.5\" y=\"67.0\">0</text><text x=\"424.5\" y=\"90.0\">1</text><text x=\"424.5\" y=\"113.0\">0</text><text x=\"424.5\" y=\"136.0\">0</text><text x=\"424.5\" y=\"159.0\">0</text><line x1=\"468.9\" y1=\"6.0\" x2=\"468.9\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"476.9\" y=\"21.0\" font-weight=\"bold\">Parity</text><text x=\"476.9\" y=\"44.0\">0</text><text x=\"476.9\" y=\"67.0\">0</text><text x=\"476.9\" y=\"90.0\">0</text><text x=\"476.9\" y=\"113.0\">1</text><text x=\"476.9\" y=\"136.0\">0</text><text x=\"476.9\" y=\"159.0\">1</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Assembly language",
+   "difficulty": 1910,
+   "style": "exam",
+   "q": "Sensors at the gate of a car park send a code each time that a car passes. The code is 1 when a car enters and 2 when a car leaves. The code 0 is sent when the car park closes for the night.\n\nThe program must keep count of the cars in the car park, which is empty when the program starts. When the code 0 is input, the program must output the number of cars that are still in the car park and then stop.\n\nFor example, if the codes input are 1, 1, 2, 1 and 0, the program outputs 2.\n\nThe assembly language commands available are shown in Figure 1. You may not need to use every command.\n\nUsing only the assembly language commands shown, write a program to carry out this task.",
+   "scheme": [
+    [
+     "1",
+     "INP inside a loop, so that every code is input"
+    ],
+    [
+     "1",
+     "a branch out of the loop when the code is 0 (BRZ end)"
+    ],
+    [
+     "1",
+     "a correct test that separates the code 1 from the code 2, for example SUB one then BRZ enter"
+    ],
+    [
+     "1",
+     "1 is added to the count and stored when a car enters"
+    ],
+    [
+     "1",
+     "1 is subtracted from the count and stored when a car leaves"
+    ],
+    [
+     "1",
+     "an unconditional branch back to the start of the loop on both paths, and the count is output before HLT"
+    ],
+    [
+     "",
+     "Any working solution is accepted. Memory locations must be set up with DAT. Model answer:"
+    ],
+    [
+     "",
+     "loop INP / BRZ end / SUB one / BRZ enter / LDA cars / SUB one / STA cars / BRA loop / enter LDA cars / ADD one / STA cars / BRA loop / end LDA cars / OUT / HLT / cars DAT 0 / one DAT 1"
+    ]
+   ],
+   "marks": 6,
+   "source": "2021 C2 Q3 (harder)",
+   "explanation": "Test for 0 first with BRZ. Subtract 1 and test again to find the code 1; anything left is a 2. The model program was run on four sets of codes. Checked on 25 December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 546 298\" style=\"width:546px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"534.3\" height=\"276.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"534.3\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"540.3\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"540.3\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"540.3\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"540.3\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"121.0\" x2=\"540.3\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"144.0\" x2=\"540.3\" y2=\"144.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"167.0\" x2=\"540.3\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"190.0\" x2=\"540.3\" y2=\"190.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"213.0\" x2=\"540.3\" y2=\"213.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"236.0\" x2=\"540.3\" y2=\"236.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"259.0\" x2=\"540.3\" y2=\"259.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">Command</text><text x=\"14.0\" y=\"44.0\">INP</text><text x=\"14.0\" y=\"67.0\">OUT</text><text x=\"14.0\" y=\"90.0\">STA x</text><text x=\"14.0\" y=\"113.0\">LDA x</text><text x=\"14.0\" y=\"136.0\">ADD x</text><text x=\"14.0\" y=\"159.0\">SUB x</text><text x=\"14.0\" y=\"182.0\">BRP label</text><text x=\"14.0\" y=\"205.0\">BRZ label</text><text x=\"14.0\" y=\"228.0\">BRA label</text><text x=\"14.0\" y=\"251.0\">HLT</text><text x=\"14.0\" y=\"274.0\">DAT n</text><line x1=\"87.5\" y1=\"6.0\" x2=\"87.5\" y2=\"282.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"95.5\" y=\"21.0\" font-weight=\"bold\">Description</text><text x=\"95.5\" y=\"44.0\">Input a value into the accumulator</text><text x=\"95.5\" y=\"67.0\">Output the value in the accumulator</text><text x=\"95.5\" y=\"90.0\">Store the accumulator in memory location x</text><text x=\"95.5\" y=\"113.0\">Load the value in memory location x into the accumulator</text><text x=\"95.5\" y=\"136.0\">Add the value in memory location x to the accumulator</text><text x=\"95.5\" y=\"159.0\">Subtract the value in memory location x from the accumulator</text><text x=\"95.5\" y=\"182.0\">Branch to label if the accumulator is zero or positive</text><text x=\"95.5\" y=\"205.0\">Branch to label if the accumulator is zero</text><text x=\"95.5\" y=\"228.0\">Branch always to label</text><text x=\"95.5\" y=\"251.0\">Stop the program</text><text x=\"95.5\" y=\"274.0\">Reserve a memory location holding the value n</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Purpose and utilities",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "A firm of architects stores 400 GB of files on its server. A full backup was copied to a disk and taken to the provider of an online backup service. Every night, backup software sends the files that have changed that day to the service over the internet. On most days the changed files hold 8 GB of data. The upload speed is 50 Mbps.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the time, in minutes and seconds, needed to send 8 GB of data. You must show your working. Assume that 1 GB = 1000 MB and 1 MB = 8 Mb.",
+     "scheme": [
+      [
+       "1",
+       "8 × 1000 × 8 = 64 000 Mb"
+      ],
+      [
+       "1",
+       "64 000 ÷ 50 = 1280 seconds"
+      ],
+      [
+       "1",
+       "21 minutes 20 seconds"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain why the first full backup was sent on a disk and not over the internet.",
+     "scheme": [
+      [
+       "1",
+       "it is 50 times as large, so sending it would take 64 000 seconds (nearly 18 hours)"
+      ],
+      [
+       "1",
+       "during that time the connection would be too busy for other work, or a failure part of the way through could mean starting again"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Describe three other precautions that the firm should take so that it can rely on its backups.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "test regularly that files can be restored from the service"
+      ],
+      [
+       "1",
+       "encrypt the backups before they are sent, and limit who can reach them"
+      ],
+      [
+       "1",
+       "keep several versions of each file, so that a file damaged some time ago can still be found"
+      ],
+      [
+       "ALT 1",
+       "keep a second copy in another place, in case the online service fails or closes"
+      ],
+      [
+       "ALT 1",
+       "keep one copy disconnected from the network so that ransomware cannot reach it"
+      ],
+      [
+       "ALT 1",
+       "check each day that the backup of the night before was completed"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "New question, Eduqas style",
+   "explanation": "Turn gigabytes into megabits before dividing by the speed: multiply by 1000 and then by 8. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Scheduling and processes",
+   "difficulty": 1810,
+   "style": "exam",
+   "q": "Four jobs are waiting to be run by an operating system, which runs one job at a time until it is finished. All four arrived at time 0, in the order shown in Figure 1. None of them has to wait for input or output.\n\nThe waiting time of a job is the time between its arrival and the moment at which it starts to run.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the mean waiting time of the four jobs when they are run\n(i) in the order in which they arrived,\n(ii) with the shortest job first.\nYou must show your working.",
+     "scheme": [
+      [
+       "1",
+       "(i) waiting times 0, 60, 70 and 100 ms"
+      ],
+      [
+       "1",
+       "(i) mean = 230 ÷ 4 = 57.5 ms"
+      ],
+      [
+       "1",
+       "(ii) order X, Z, Y, W, with waiting times 0, 10, 30 and 60 ms"
+      ],
+      [
+       "1",
+       "(ii) mean = 100 ÷ 4 = 25 ms"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain why running the shortest job first gives a lower mean waiting time.",
+     "scheme": [
+      [
+       "1",
+       "a long job at the start makes every other job wait, but a short job at the start delays the others only a little"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The shortest job first method is used. A fifth job, V, arrives at 35 ms and needs 15 ms of processor time. A job that is running is never interrupted. State when V starts to run and calculate its waiting time.",
+     "scheme": [
+      [
+       "1",
+       "V starts at 60 ms, when job Y finishes, because it is shorter than W"
+      ],
+      [
+       "1",
+       "waiting time 60 − 35 = 25 ms"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "State one reason why the operating system may not be able to use this method.",
+     "scheme": [
+      [
+       "1",
+       "it does not know in advance how much processor time each job will need"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2023 C2 Q5 (topic only)",
+   "explanation": "The first job waits for 0 ms. Each later job waits for the total length of the jobs before it. Checked on 25 December 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 255 137\" style=\"width:255px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"243.1\" height=\"115.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"243.1\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"249.1\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"249.1\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"249.1\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"249.1\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">Job</text><text x=\"14.0\" y=\"44.0\">W</text><text x=\"14.0\" y=\"67.0\">X</text><text x=\"14.0\" y=\"90.0\">Y</text><text x=\"14.0\" y=\"113.0\">Z</text><line x1=\"43.8\" y1=\"6.0\" x2=\"43.8\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"51.8\" y=\"21.0\" font-weight=\"bold\">Processor time needed (ms)</text><text x=\"51.8\" y=\"44.0\">60</text><text x=\"51.8\" y=\"67.0\">10</text><text x=\"51.8\" y=\"90.0\">30</text><text x=\"51.8\" y=\"113.0\">20</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "ER diagrams and normalisation",
+   "difficulty": 1840,
+   "style": "exam",
+   "q": "A food bank wants a database to record the food that it is given. A donor may make many donations over the year, and each donation comes from one donor. Each donation is received by one volunteer, and a volunteer receives many donations. One donation may contain many types of item, such as rice and soup, with a different quantity of each. The same type of item is found in many donations.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Draw an entity relationship diagram to illustrate the scenario described above.",
+     "scheme": [
+      [
+       "1",
+       "DONOR to DONATION one-to-many"
+      ],
+      [
+       "1",
+       "VOLUNTEER to DONATION one-to-many"
+      ],
+      [
+       "1",
+       "DONATION to ITEM many-to-many, or shown correctly with a link entity between them"
+      ],
+      [
+       "",
+       "The link must show clearly which end is many."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Design a database structure in third normal form for the food bank, clearly indicating the primary key [P] and the foreign keys [F] in each table.",
+     "scheme": [
+      [
+       "1",
+       "tables for DONOR, VOLUNTEER and ITEM, each with a suitable primary key"
+      ],
+      [
+       "1",
+       "DONATION with its own primary key"
+      ],
+      [
+       "1",
+       "DonorID [F] and VolunteerID [F] in DONATION"
+      ],
+      [
+       "1",
+       "a link table such as DONATIONLINE with DonationID [F] and ItemID [F], which together form its primary key"
+      ],
+      [
+       "1",
+       "Quantity is stored in the link table"
+      ],
+      [
+       "",
+       "Model design: DONOR (DonorID [P], DonorName, Postcode); VOLUNTEER (VolunteerID [P], Surname, Forename); ITEM (ItemID [P], ItemName, StorageLife); DONATION (DonationID [P], DonationDate, DonorID [F], VolunteerID [F]); DONATIONLINE (DonationID [P][F], ItemID [P][F], Quantity). Ignore additional fields."
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2021 C2 Q2 (harder)",
+   "explanation": "“Many” in both directions needs a link table in the middle, and its key is made of two foreign keys. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Hash tables",
+   "subtopic": "Hashing calculations",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "A program stores words in a hash table with 10 locations, numbered 0 to 9. Each letter is given a value: A = 1, B = 2, C = 3 and so on, up to Z = 26. The location of a word is calculated with the hashing algorithm\n\nlocation = (sum of the values of its letters) MOD 10",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the location for each of the words DESK and SEAT.",
+     "scheme": [
+      [
+       "1",
+       "DESK: 4 + 5 + 19 + 11 = 39, location 9"
+      ],
+      [
+       "1",
+       "SEAT: 19 + 5 + 1 + 20 = 45, location 5"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain why the words LAMP and PALM are always given the same location, and state the name for this problem.",
+     "scheme": [
+      [
+       "1",
+       "they contain the same letters, so the sum is the same in any order"
+      ],
+      [
+       "1",
+       "a collision"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Suggest a change to the hashing algorithm which would usually give LAMP and PALM different locations.",
+     "scheme": [
+      [
+       "1",
+       "multiply the value of each letter by its position in the word before adding (1 × L + 2 × A + ...), or any method in which the order of the letters matters"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "The table is now almost full. Explain why it takes longer to find a word, and describe how the program can put this right.",
+     "scheme": [
+      [
+       "1",
+       "there are more collisions, so more locations have to be checked for each search"
+      ],
+      [
+       "1",
+       "create a larger table and calculate a new location for every word with the new size (rehashing)"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "2020 C2 Q10 (shape)",
+   "explanation": "Write the value under each letter before adding. Any two words with the same letters have the same sum. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Cyber security",
+   "subtopic": "Protecting data",
+   "difficulty": 1760,
+   "style": "exam",
+   "q": "A website lets its users choose a password that is made of lower case letters only (a to z).",
+   "parts": [
+    {
+     "label": "a",
+     "q": "There are 11 881 376 possible passwords with 5 letters. An attacker has a copy of the encrypted passwords and a program that can try 2 million passwords every second.\n(i) Show that all the possible passwords with 5 letters can be tried in less than 6 seconds.\n(ii) Calculate how long, to the nearest second, it takes to try all the possible passwords with 6 letters.",
+     "scheme": [
+      [
+       "1",
+       "(i) 11 881 376 ÷ 2 000 000 = 5.94 seconds"
+      ],
+      [
+       "1",
+       "(ii) 26 times as many passwords: 11 881 376 × 26 = 308 915 776"
+      ],
+      [
+       "1",
+       "(ii) 308 915 776 ÷ 2 000 000 = 154 seconds"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain why the website should store a hash of each password and not the password itself.",
+     "scheme": [
+      [
+       "1",
+       "a hash cannot be turned back into the password, so a person who steals the file cannot read the passwords"
+      ],
+      [
+       "1",
+       "when a user logs in, the password that is typed is hashed and compared with the stored hash, so the site never needs the password itself"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Other than longer passwords, describe two measures that would make it harder for an attacker to get into a user’s account.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 2 marks."
+      ],
+      [
+       "1",
+       "two factor authentication, such as a code sent to the user’s phone"
+      ],
+      [
+       "1",
+       "lock the account, or add a delay, after a few wrong attempts"
+      ],
+      [
+       "ALT 1",
+       "allow or require capital letters, digits and symbols, so that there are more possible characters"
+      ],
+      [
+       "ALT 1",
+       "refuse common passwords and ones that are known to have been stolen"
+      ],
+      [
+       "ALT 1",
+       "warn the user about a log in from a new device or place"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "Multiply by 26 for each letter. Every extra letter makes the attack 26 times as long. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Applications",
+   "difficulty": 1650,
+   "style": "exam",
+   "q": "An airline trains its pilots in a flight simulator. The simulator is a copy of the inside of an aircraft, controlled by a computer, which can move and which has large screens in place of windows.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Describe how the computer uses input and output to make the training realistic.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "the controls and switches are input devices, and sensors read their positions many times a second"
+      ],
+      [
+       "1",
+       "the computer uses a mathematical model of the aircraft to work out its new speed, height and angle"
+      ],
+      [
+       "1",
+       "the screens and instruments are changed at once to match, and motors tilt the cabin"
+      ],
+      [
+       "ALT 1",
+       "sound and vibration are produced through speakers and motors"
+      ],
+      [
+       "ALT 1",
+       "it must work in real time, since any delay would feel wrong to the pilot"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain two benefits and one limitation of using the simulator in place of a real aircraft.",
+     "scheme": [
+      [
+       "1",
+       "benefit: dangerous events, such as an engine fire, can be practised with no risk to anyone"
+      ],
+      [
+       "1",
+       "benefit: a flight costs less (no fuel or aircraft needed), or it can be stopped, repeated and recorded so that the trainer can review it"
+      ],
+      [
+       "1",
+       "limitation: the simulator is only as good as its model, so an event that was not included or was modelled wrongly may be learned wrongly (or: a pilot may not feel the same pressure as in a real emergency)"
+      ],
+      [
+       "",
+       "Accept other valid benefits and limitations. At most 2 marks for benefits."
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "Link each point to this simulator: what goes in, what comes out, and what a real flight would cost or risk. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Parallel processing",
+   "difficulty": 1840,
+   "style": "exam",
+   "q": "A program takes 50 minutes on one processor. 90% of the work can be shared equally between processors. The other 10% must be done in sequence on one processor.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the time taken by the program on 4 processors.",
+     "scheme": [
+      [
+       "1",
+       "sequential part 5 minutes; parallel part 45 ÷ 4 = 11.25 minutes"
+      ],
+      [
+       "1",
+       "total 16.25 minutes (16 minutes 15 seconds)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Calculate the smallest number of processors for which the program takes 10 minutes or less.",
+     "scheme": [
+      [
+       "1",
+       "5 + 45 ÷ N ≤ 10, so 45 ÷ N ≤ 5"
+      ],
+      [
+       "1",
+       "N = 9"
+      ]
+     ]
+    }
+   ],
+   "marks": 4,
+   "source": "2021 C2 Q7 (harder)",
+   "explanation": "Work out the sequential time first, because it never changes. Then share the rest. Checked on 25 December 2026."
+  },
+  {
+   "id": "goodbye-feb-cs-component-2-b-q13",
+   "n": 13,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Internet and applications",
+   "difficulty": 1950,
+   "style": "exam",
+   "q": "A housing association runs 200 flats for elderly people who live alone. It plans to put networked devices in each flat: motion sensors, door sensors, a smart speaker that answers spoken questions, and a wrist band that detects a fall. The devices will send data over the internet to a control centre, where software looks for anything unusual and staff can call the resident or send help.\n\nDiscuss the benefits and the risks of this plan. Your answer should refer to the reliability of the system, to the security of the data and to the privacy of the residents.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across your computer science course when answering this question.",
+   "scheme": [
+    [
+     "",
+     "Banded question. Decide the band first, then the mark within it."
+    ],
+    [
+     "",
+     "7 to 9 marks: a sustained line of reasoning that is coherent, relevant and logically structured, clear knowledge of the indicative content, a balanced answer justified with examples, and technical terms used confidently and accurately. The best answers cover reliability, security and privacy, apply them to the residents and reach a supported conclusion."
+    ],
+    [
+     "",
+     "4 to 6 marks: an adequate line of reasoning with some structure, sound knowledge of the indicative content, some examples and mostly correct technical terms. Answers that cover only benefits or only risks cannot score more than 6."
+    ],
+    [
+     "",
+     "1 to 3 marks: a few relevant points, limited structure and few technical terms."
+    ],
+    [
+     "",
+     "Indicative content: tick one row for each valid point that is explained, up to 9."
+    ],
+    [
+     "1",
+     "help can be sent quickly after a fall, even when the resident cannot reach a telephone"
+    ],
+    [
+     "1",
+     "the software can learn the usual pattern of movement and notice a slow change, such as fewer visits to the kitchen"
+    ],
+    [
+     "1",
+     "people can live on their own for longer, and staff can look after more flats at a lower cost"
+    ],
+    [
+     "1",
+     "the system depends on power, on the wireless network and on the internet connection, so batteries and a second connection (such as mobile data) are needed"
+    ],
+    [
+     "1",
+     "false alarms waste the time of staff, who may begin to ignore them; a missed alarm could cost a life"
+    ],
+    [
+     "1",
+     "the control centre needs its own backup equipment and staff at all hours, since a failure there affects all 200 flats"
+    ],
+    [
+     "1",
+     "cheap devices often have weak or default passwords and are seldom updated, so an attacker may enter the network through them"
+    ],
+    [
+     "1",
+     "data must be encrypted while it is sent and stored, with access levels so that only the staff who need it can see it"
+    ],
+    [
+     "1",
+     "the data shows when a flat is empty or when a person is asleep, which would help a burglar"
+    ],
+    [
+     "ALT 1",
+     "the residents are watched in their own homes, so they must give informed consent and be able to refuse or to switch devices off"
+    ],
+    [
+     "ALT 1",
+     "health data is specially protected by data protection law: it must be used only for the stated purpose and not kept for longer than needed"
+    ],
+    [
+     "ALT 1",
+     "a smart speaker may record private conversations and send them to another company"
+    ],
+    [
+     "ALT 1",
+     "residents may find the devices hard to use, so the design must be simple and training is needed"
+    ],
+    [
+     "ALT 1",
+     "machines may take the place of visits, so that people become more lonely"
+    ],
+    [
+     "ALT 1",
+     "a balanced conclusion, for example giving the wrist band and door sensors to everyone, and the speaker only to those who ask for it"
+    ]
+   ],
+   "marks": 9,
+   "source": "2021 C2 Q12 (9 mark banded)",
+   "explanation": "Take reliability, security and privacy in turn, with a benefit or a risk for this group of people in each. End with a decision and a condition. Checked on 25 December 2026."
+  }
+ ]
+}
