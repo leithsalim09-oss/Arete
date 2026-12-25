@@ -52,10 +52,27 @@ const server = http.createServer((req, res) => {
     assert.equal(await load(Buffer.from('{"subjects":[]}')), 'That file isn’t a copy of Space.');
     // a file someone tampered with can't run anything
     const bad = { arete: 'space', v: 1, sets: [], pages: [{ id: 'x1', sid: 'maths', at: 5, s: [{ k: 'p', p: [1, 2, 0.5], c: 'ink' }, { k: 'p', p: ['a'] }], q: [{ k: 'h', v: '<p onclick="top.hit=1">Hi</p><img src="x" onerror="top.hit=1"><script>top.hit=1</script>', t: 'Hi' }], mark: { say: '<img src=x onerror="top.hit=1">', h: '<svg onload="top.hit=1"></svg>' } }] };
-    assert.equal(await load(Buffer.from(JSON.stringify(bad))), '1 page loaded.'); await g.evaluate(() => NB.open(NB.pages.get('x1'))); await g.click('#score'); await two.waitForTimeout(300);
+    assert.equal(await load(Buffer.from(JSON.stringify(bad))), '1 page loaded.'); await g.evaluate(() => NB.open(NB.pages.get('x1'))); await g.click('.sheaf.now .score'); await two.waitForTimeout(300);
     assert.equal(await two.evaluate(() => window.hit), undefined); assert.equal(await g.evaluate(() => NB.ink.page.s.length), 1);
     await two.reload(); await two.waitForTimeout(1500); f = await (await two.$('#space')).contentFrame(); await f.waitForFunction(() => window.NB && NB.pages.size >= 2); // it was really saved
     await two.context().close(); await p.context().close();
+  };
+
+  // pages run on in one scroll, with a clean one always waiting at the end
+  const scroll = async () => {
+    const p = await open(); let f = await space(p); const at = () => f.evaluate(() => ({ n: NB.ink.leaves.length, i: NB.ink.leaves.indexOf(NB.ink.leaf), s: NB.ink.leaves.map((l) => l.page.s.length), q: NB.ink.leaves.map((l) => !!l.page.q) }));
+    const line = async (y = 300) => { await p.mouse.move(400, y); await p.mouse.down(); await p.mouse.move(460, y + 10, { steps: 8 }); await p.mouse.up(); }, down = async (y) => { await p.mouse.wheel(0, y); await p.waitForTimeout(150); };
+    await f.click('#newSky'); await line(); assert.deepEqual(await at(), { n: 2, i: 0, s: [1, 0], q: [false, false] });
+    assert.ok(await f.evaluate(() => document.querySelector('.sheaf').getBoundingClientRect().width / innerWidth) > 0.9, 'the page fills the screen');
+    await down(9000); assert.deepEqual(await at(), { n: 3, i: 1, s: [1, 0, 0], q: [false, false, false] }, 'scrolled on to the new page, and there is another after it'); await line(); assert.deepEqual(await at(), { n: 3, i: 1, s: [1, 1, 0], q: [false, false, false] }, 'writing on it');
+    await f.evaluate(() => { document.querySelector('#view').scrollTop = NB.ink.leaves[2].top - 500; }); await p.waitForTimeout(150); await line(700); assert.deepEqual((await at()).s, [1, 1, 1, 0], 'the pen writes on the page it touches');
+    await f.click('#undo'); assert.deepEqual((await at()).s.slice(0, 3), [1, 1, 0]); await f.click('#redo');
+    // ChatGPT: only its logo, until it is pressed
+    assert.equal(await f.locator('#box').count(), 0); await f.locator('.gpt').nth(2).click(); await f.click('#typeit'); await f.fill('#typed', 'Convert 0110 1011 to hexadecimal (2 marks)'); await f.click('#use'); await f.waitForFunction(() => NB.ink.page.q); assert.deepEqual((await at()).q.slice(0, 3), [false, false, true]); assert.equal(await f.locator('#box').count(), 0);
+    // still there, in order, after a reload, and the clean page at the end was never saved
+    await f.evaluate(() => NB.flush()); await p.reload(); await p.waitForSelector('#space.on'); f = await (await p.$('#space')).contentFrame(); await f.waitForFunction(() => window.NB && NB.pages.size); assert.deepEqual(await f.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-notebook'); r.onsuccess = () => { const g = r.result.transaction('pages').objectStore('pages').getAll(); g.onsuccess = () => ok(g.result.map((x) => x.s.length)); }; })), [1, 1, 1]);
+    await f.evaluate(() => NB.open([...NB.pages.values()].sort((a, b) => a.made - b.made)[0])); const s = await at(); assert.deepEqual(s, { n: 3, i: 0, s: [1, 1, 0], q: [false, false, false] }, 'the two unfiled pages, and a clean one');
+    await p.context().close();
   };
 
   // no name on the topic wall is cut in the middle of a word
@@ -69,6 +86,6 @@ const server = http.createServer((req, res) => {
     } assert.deepEqual(all, []);
     await p.context().close();
   };
-  try { await Promise.all([paper('reload'), paper('close'), notebook(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
+  try { await Promise.all([paper('reload'), paper('close'), notebook(), scroll(), wall()]); assert.deepEqual(errors, []); console.log('Space checks passed'); }
   finally { await browser.close(); server.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -36,16 +36,17 @@
       const id = `${o.id}-${p.key}`, was = had.get(p.key), n = i + 1; had.delete(p.key); dirty.add(id);
       if (was && was.own) { Object.assign(was, { n, lab: p.lab, quiet: false }); if (p.mark && !(was.mark && was.mark.t)) was.mark = p.mark; return; }
       const at = was && was.at || o.at - i, s = [...others(was), ...p.s.map((k) => Ink.make({ ...k, t: o.at + k.t, dv: me }))], page = { made: o.at, sid: o.sid, night: false, paper: 'lined', ...p, id, at, set: o.id, n, qh: 0, quiet: !s.length && !p.mark, shift: s.length > 0, s };
-      if (was) Object.assign(was, page); else pages.set(id, page); shots.delete(id); if (was === ink.page && body.dataset.at === 'write') open(was, true);
+      if (was) Object.assign(was, page); else pages.set(id, page); shots.delete(id); ink.stale([id]); if (was === ink.page && body.dataset.at === 'write') open(was, true);
     });
     had.forEach(free);
   };
   const lessons = ({ all, sets: list }) => { list.forEach(addLesson); [...sets.values()].filter((z) => z.kind === 'lesson' && sent[z.id] && !all.includes(z.id)).forEach((z) => { inSet(z.id).forEach(free); sets.delete(z.id); dirty.add(z.id); delete sent[z.id]; }); pref.set('sent', sent); flush(); }; // one that only another device has sent is left: this one hasn't heard of it yet
 
   /* ---------- the pen ---------- */
-  const el = { view: $('#view'), spacer: $('#spacer'), sheet: $('#sheet'), tiles: $('#tiles'), live: $('#live') }, qEl = $('#q'), T = {};
+  const el = { view: $('#view'), stack: $('#stack'), live: $('#live') };
   const ink = Ink(el, {
-    change(p, what, whole) { if (p.key && ('s' in what || 'q' in what || 'mark' in what)) { p.own = true; p.quiet = false; } save(p); if (whole || 'q' in what && !('s' in what && Object.keys(what).length === 1)) dress(false); buttons(); if (what.s && !pref.get('wrote')) pref.set('wrote', true); },
+    dress: (l) => clothe(l), turn() { closePop(); pref.set('last', ink.page.id); label(); buttons(); }, // scrolled, or wrote, on to another page
+    change(p, what, whole) { if (p.key && ('s' in what || 'q' in what || 'mark' in what)) { p.own = true; p.quiet = false; } save(p); restack(); if (whole || 'q' in what && !('s' in what && Object.keys(what).length === 1)) dress(false); buttons(); if (what.s && !pref.get('wrote')) pref.set('wrote', true); },
     select(box, moving) { if (!box) { if (pop.kind === 'sel' || moving) closePop(); return; } selMenu(box); },
     scroll(y) { peek(y); }, zoom(k) { const b = $('#zoom'); b.hidden = Math.abs(k - 1) < 0.03; b.textContent = Math.round(k * 100) + '%'; },
     finger(pen) { if (!pen && !pref.get('told')) { pref.set('told', true); toast('A finger scrolls, so your palm can rest. Write with your Pencil.', [['Write with my finger', () => setFinger(true)]], 9000); } },
@@ -60,28 +61,34 @@
   };
 
   /* ---------- showing a page ---------- */
-  const slotHtml = () => `<div class="slot" data-free><div class="box" id="box" contenteditable="true" inputmode="none" role="textbox" aria-label="Paste a question here" spellcheck="false"></div><button id="pick">Picture</button><button id="typeit">Type it</button></div>`;
-  const boxText = '<b>Paste a question</b>ChatGPT\u2019s text or a screenshot';
-  const dress = (measure = true) => { // the question, paper and labels of the open page
-    const p = ink.page; qEl.className = p.q ? (p.set ? 'qq sat' : 'qq') : ''; qEl.innerHTML = p.q ? Q.blocks(p.q) : slotHtml();
-    if (!p.q) { const b = $('#box'); b.innerHTML = boxText; }
-     el.sheet.classList.toggle('night', !!p.night);
-    const h = qEl.offsetHeight; if (measure || !p.qh) p.qh = h; $('.rule').style.top = p.qh + 'px';
-    const s = $('#score'); s.hidden = !p.mark; if (p.mark) { s.classList.toggle('say', !!p.mark.say); s.textContent = p.mark.say || (p.mark.got === null ? 'Marked' : `${p.mark.got}/${p.mark.of}`); s.setAttribute('aria-label', `Marked ${s.textContent}. Read the marking`); }
-    label(); buttons(); peek(el.view.scrollTop / ink.zoom);
+  // clothe: the question, paper and score on a page's leaf. dress: the same for the page you are on, with its labels
+  const laid = new WeakMap(), raw = (p) => { const l = laid.get(p); return l && l.s === p.s ? { ...p, s: l.from, shift: true, qh: 0 } : p; }; // writing that has only been moved below its question to be shown is not a change to send
+  const clothe = (l, measure) => {
+    const p = l.page; l.q.className = 'q ' + (p.q ? (p.set ? 'qq sat' : 'qq') : 'clean'); l.q.innerHTML = p.q ? Q.blocks(p.q) : ''; l.sheet.dataset.paper = ruled(p); l.sheet.classList.toggle('night', !!p.night); l.gpt.hidden = !!p.set;
+    if (el.view.clientWidth) { const h = l.q.offsetHeight; if (measure || !p.qh || !p.q) p.qh = h; if (p.shift) { const from = p.s; p.s = Ink.shift(p, -1e9, p.qh); delete p.shift; laid.set(p, { from, s: p.s }); } } l.rule.style.top = p.qh + 'px';
+    const s = l.score; s.hidden = !p.mark; if (p.mark) { s.classList.toggle('say', !!p.mark.say); s.textContent = p.mark.say || (p.mark.got === null ? 'Marked' : `${p.mark.got}/${p.mark.of}`); s.setAttribute('aria-label', `Marked ${s.textContent}. Read the marking`); }
   };
+  const dress = (measure = true) => { clothe(ink.leaf, measure); label(); buttons(); peek(ink.y); };
+  // the pages that share a scroll: a paper's questions, or everything on the topic, oldest first, with a clean page waiting at the end
+  const spare = new Set(), blank = (p) => !p.q && !p.s.length && !p.mark; // spare: clean pages you have scrolled to and not written on. They are not kept
+  const line = (p, now = []) => { // now: the pages on screen already, which stay even if one is filed under another topic
+    if (p.set && sets.has(p.set)) return inSet(p.set);
+    const l = [...pages.values()].filter((x) => x === p || now.includes(x) || !x.set && x.sid === p.sid && (x.tid || null) === (p.tid || null) && (!blank(x) || spare.has(x))).sort((a, b) => a.made - b.made || (a.id < b.id ? -1 : 1)), end = l[l.length - 1];
+    if (end === p || !blank(end)) { const n = add({ sid: end.sid, tid: end.tid, paper: end.paper, night: end.night, made: Math.max(Date.now(), end.made + 1) }); spare.add(n); l.push(n); } return l;
+  };
+  const restack = () => { if (ink.page && pages.has(ink.page.id)) ink.run(line(ink.page, ink.page.set ? [] : ink.leaves.map((l) => l.page).filter((x) => !x.set))); };
   const BOARD = { maths: 'edexcel', cs: 'eduqas', econ: 'aqa' }, ruled = (p) => (p.paper === 'exam' ? BOARD[p.sid] || 'edexcel' : p.paper);
-  const label = () => { const p = ink.page, m = Q.marks(text(p)), t = Q.topic(p.tid), n = byTopic(p.tid).length; el.sheet.dataset.paper = ruled(p); $('#topic b').textContent = t ? t.name : 'Choose a topic'; $('#topic small').textContent = [subj(p).name, m ? `${plural(m, 'mark')}, about ${Math.round(m * 1.2)} min` : n > 1 && !p.set ? plural(n, 'page') : '', p.set ? KIND[setOf(p).kind] : ''].filter(Boolean).join(' · ') + (p.sample ? ' · Sample' : ''); steps(); };
+  const label = () => { const p = ink.page, m = Q.marks(text(p)), t = Q.topic(p.tid), n = byTopic(p.tid).length; restack(); ink.leaf.sheet.dataset.paper = ruled(p); $('#topic b').textContent = t ? t.name : 'Choose a topic'; $('#topic small').textContent = [subj(p).name, m ? `${plural(m, 'mark')}, about ${Math.round(m * 1.2)} min` : n > 1 && !p.set ? plural(n, 'page') : '', p.set ? KIND[setOf(p).kind] : ''].filter(Boolean).join(' · ') + (p.sample ? ' · Sample' : ''); steps(); };
   // a paper's questions, one after another
   const steps = () => { const p = ink.page, z = setOf(p), b = $('#steps'); b.hidden = !z; if (!z) return; const l = inSet(z.id), i = l.indexOf(p); b.innerHTML = `<button data-step="-1" aria-label="Question before"${i ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><button data-whole><b>${p.key ? esc(p.lab) : `${p.lab ? esc(p.lab) + ', q' : 'Q'}uestion ${p.n} of ${l.length}`}</b><small>${esc(z.name)}${p.key ? `, ${p.n} of ${l.length}` : ''}</small></button><button data-step="1" aria-label="Next question"${i < l.length - 1 ? '' : ' disabled'}><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>${p.key ? '<button data-lesson aria-label="Open the lesson">Open<span> the lesson</span></button>' : '<button data-again>Try it again</button>'}`; };
   const step = (d) => { const z = setOf(ink.page); if (!z) return; const l = inSet(z.id), n = l[l.indexOf(ink.page) + d]; if (n) open(n, true); };
   $('#steps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) step(+b.dataset.step); else if ('whole' in b.dataset) toSet(ink.page.set); else if ('lesson' in b.dataset) toLesson(ink.page); else { const p = ink.page; open(add({ sid: p.sid, tid: p.tid, q: p.q })); toast(`A clean copy, kept with your ${tname(p)} pages.`); } };
   const open = (p, still) => {
-    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); } const go = () => { ink.open(p); const first = !p.qh; dress(first); if (p.shift) { p.s = ink.shift(-1e9, p.qh); delete p.shift; } ink.refresh(); buttons(); };
-    go(); pref.set('last', p.id); if (!still) save(p);
+    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); } if (!ink.page || !ink.leaves.some((l) => l.page === p)) { spare.forEach((x) => { if (x !== p && blank(x)) pages.delete(x.id); }); spare.clear(); if (blank(p)) p.made = Date.now(); }
+    ink.run(line(p)); ink.open(p); dress(false); ink.refresh(); buttons(); pref.set('last', p.id); if (!still && !blank(p)) save(p);
   };
   const setQuestion = (q) => { // the writing underneath moves with the question's height
-    const p = ink.page, was = p.qh; qEl.className = 'qq'; qEl.innerHTML = Q.blocks(q); const h = qEl.offsetHeight;
+    const p = ink.page, was = p.qh, e = ink.leaf.q; e.className = 'q qq'; e.innerHTML = Q.blocks(q); const h = e.offsetHeight;
     ink.commit({ q, qh: h, s: h === was ? p.s : ink.shift(was, h - was) }); dress(false); ink.refresh();
   };
   const peek = (y) => { const p = ink.page; $('#peek').hidden = !(p && p.q && y > p.qh * 0.8); if ($('#peek').hidden) $('#lens').hidden = true; };
@@ -96,6 +103,7 @@
   const said = (p, found, more = []) => { if (!p.tid && !more.length) { ask(p); return; } const n = p.tid ? byTopic(p.tid).filter((x) => x.id !== p.id).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), [p.tid ? 'Change' : 'Choose', () => topicPop()]]); };
   const fresh = (q) => { const from = ink.page, p = add({ sid: from ? from.sid : 'maths', tid: from ? from.tid : null }); const found = q && file(p, q.map((b) => (b.k === 't' ? b.v : '')).join('\n')); open(p); if (q) { setQuestion(q); p.at = Date.now(); save(p); } return [p, found]; };
   const arrive = async (block) => {
+    if (/^(gpt|mark)$/.test(pop.kind)) closePop();
     const sky = body.dataset.at === 'sky', p = ink.page;
     if (!sky && block.k === 't' && p.q && p.s.length && looksMarked(block.v)) { setMark(block.v); return; }
     if (!sky && !p.q) { const found = block.k === 't' && file(p, block.v); setQuestion([block]); label(); save(p); said(p, found); return; }
@@ -113,7 +121,10 @@
   document.addEventListener('dragleave', () => { const s = $('.slot'); if (s) s.classList.remove('over'); });
   document.addEventListener('drop', (e) => { e.preventDefault(); const s = $('.slot'); if (s) s.classList.remove('over'); if (e.dataTransfer.types.includes('application/x-own')) return; take(e.dataTransfer); });
   const choose = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => i.files[0] && picture(i.files[0]); i.click(); };
-  qEl.addEventListener('click', async (e) => {
+  // the ChatGPT logo at the top of a page
+  const gptPop = (at) => showPop('<h2>From ChatGPT</h2><div class="slot"><div class="box" id="box" contenteditable="true" inputmode="none" role="textbox" aria-label="Paste here" spellcheck="false"><b>Paste</b>A question, its marking or a screenshot</div><button id="pick">Picture</button><button id="typeit">Type it</button></div>', at, 'gpt');
+  el.view.addEventListener('click', (e) => { const g = e.target.closest('.gpt'), k = e.target.closest('.score'); if (!g && !k) return; ink.go(e.target); if (g) { const shut = pop.kind === 'gpt'; closePop(); if (!shut) gptPop(g); } else readMark(k); });
+  $('#pop').addEventListener('click', async (e) => {
     if (e.target.closest('#pick')) choose();
     else if (e.target.closest('#typeit')) { const s = $('.slot'); s.innerHTML = '<textarea id="typed" placeholder="Type the question. x^2, sqrt(x) and LaTeX all work." aria-label="Question"></textarea><button id="use">Put it on the page</button>'; $('#typed').focus(); }
     else if (e.target.closest('#use')) { const v = $('#typed').value.trim(); if (v) arrive({ k: 't', v }); }
@@ -121,14 +132,14 @@
       try { const items = await navigator.clipboard.read(); for (const i of items) { const im = i.types.find((t) => /^image\//.test(t)); if (im) { await picture(await i.getType(im)); return; } const g = async (t) => (i.types.includes(t) ? (await i.getType(t)).text() : ''); const t = Q.pick(await g('text/plain'), await g('text/html')); if (t) { arrive({ k: 't', v: t }); return; } } } catch (_) { /* not allowed here */ }
     }
   });
-  qEl.addEventListener('beforeinput', (e) => { if (e.target.id === 'box' && !/paste/i.test(e.inputType)) e.preventDefault(); });
+  $('#pop').addEventListener('beforeinput', (e) => { if (e.target.id === 'box' && !/paste/i.test(e.inputType)) e.preventDefault(); });
 
   /* ---------- getting the page out ---------- */
   let clipUrl = '', clipWait = 0;
   const copy = async (area) => {
     const p = ink.page; if (!p.q && !p.s.length) { toast('There is nothing on this page yet.'); return; }
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.catch(() => {});
-    const c = Q.snap(p, p.q ? qEl : null, ink.zoom, area), blob = new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('empty'))), 'image/png')); let ok = true;
+    const c = Q.snap(p, p.q ? ink.leaf.q : null, ink.zoom, area), blob = new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('empty'))), 'image/png')); let ok = true;
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); } catch (_) { ok = false; }
     let b; try { b = await blob; } catch (_) { toast('That page is too long to copy in one go. Lasso part of it and copy that.'); return; }
     URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(b); const k = $('#clip'); k.hidden = true; k.className = ok ? '' : 'big'; clearTimeout(clipWait);
@@ -147,7 +158,7 @@
     pop.innerHTML = html; pop.kind = kind; pop.hidden = false; const r = at.getBoundingClientRect ? at.getBoundingClientRect() : at, w = pop.offsetWidth, h = pop.offsetHeight, x = kind === 'left' ? r.left : (r.left + r.right) / 2 - w / 2;
     pop.style.left = Math.max(10, Math.min(innerWidth - w - 10, x)) + 'px'; let y = r.bottom + 10; if (kind === 'sel') y = r.top - h - 12 > 130 ? r.top - h - 12 : Math.min(innerHeight - h - 16, r.bottom + 14); pop.style.top = y + 'px';
   };
-  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,#score,#safe')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
+  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && pop.kind !== 'sel' && !pop.contains(e.target) && !e.target.closest('[data-tool],#paper,#topic,.score,.gpt,#safe')) closePop(); if (!$('#lens').hidden && !e.target.closest('#lens,#peek')) { $('#lens').hidden = true; $('#peek').textContent = 'Show question'; } }, true);
   const dots = (list, on) => `<div class="row">${list.map((c) => `<button class="dot" data-c="${c}" aria-label="${c}" aria-pressed="${c === on}"><i style="--c:${colour(c)}"></i></button>`).join('')}</div>`;
   const sizes = (list, on, k = 1) => `<div class="row">${list.map(([n, w]) => `<button class="sz" data-w="${w}" aria-label="${n}" aria-pressed="${w === on}"><i style="--h:${Math.max(2, w * k)}px"></i></button>`).join('')}</div>`;
   const toolPop = (name, at) => {
@@ -177,13 +188,13 @@
     const p = ink.page; showPop(`<h2>Paper</h2><div class="papers">${PAPERS.map(([k, n, b]) => `<button data-p="${k}" aria-pressed="${p.paper === k}"><i style="background:${b === 'none' ? '#fff' : b + ',#fff'}"></i>${n}</button>`).join('')}</div><h3>Exam paper</h3><div class="papers three">${EXAMS.map(([k, n, by, b]) => `<button data-p="${k === p.sid ? 'exam' : BOARD[k]}" aria-pressed="${ruled(p) === BOARD[k]}"><i style="background:${b},#fff"></i>${n}<small>${by}</small></button>`).join('')}</div><hr>${sw('nightsw', 'Night paper', p.night, 'It still copies as black on white')}${sw('fingsw', 'Write with a finger', tool.finger)}${p.s.length > 2 ? '<button class="item" id="rep">Replay my working</button>' : ''}${p.q && !p.set ? '<button class="item" id="noq">Take the question off</button>' : ''}${p.set ? '' : '<button class="item" id="bin">Delete this page</button>'}`, $('#paper'), 'paper');
     $$('[data-p]', pop).forEach((b) => { b.onclick = () => { p.paper = b.dataset.p; pref.set('paper', p.paper); save(p); dress(false); paperPop(); }; });
     $('#nightsw').onclick = () => { p.night = !p.night; pref.set('night', p.night); save(p); dress(false); ink.refresh(); paperPop(); }; $('#fingsw').onclick = () => { setFinger(!tool.finger); paperPop(); };
-    if ($('#rep')) $('#rep').onclick = () => { closePop(); replay(); }; if ($('#noq')) $('#noq').onclick = () => { closePop(); const was = p.qh; qEl.className = ''; qEl.innerHTML = slotHtml(); const h = qEl.offsetHeight; ink.commit({ q: null, qh: h, s: ink.shift(was, h - was) }); dress(false); ink.refresh(); };
-    if ($('#bin')) $('#bin').onclick = () => { closePop(); const next = newest([...pages.values()].filter((x) => x.id !== p.id))[0]; pages.delete(p.id); dirty.add(p.id); flush(); if (next) open(next, true); else open(add({})); toast('Page deleted.', [['Undo', () => { pages.set(p.id, p); open(p); }]]); };
+    if ($('#rep')) $('#rep').onclick = () => { closePop(); replay(); }; if ($('#noq')) $('#noq').onclick = () => { closePop(); const was = p.qh, e = ink.leaf.q; e.className = 'q clean'; e.innerHTML = ''; const h = e.offsetHeight; ink.commit({ q: null, qh: h, s: ink.shift(was, h - was) }); dress(false); ink.refresh(); };
+    if ($('#bin')) $('#bin').onclick = () => { closePop(); const l = ink.leaves.map((x) => x.page), i = l.indexOf(p), next = l[i + 1] && !blank(l[i + 1]) ? l[i + 1] : l[i - 1] || l[i + 1]; pages.delete(p.id); dirty.add(p.id); flush(); if (next) open(next, true); else open(add({ sid: p.sid, tid: p.tid })); toast('Page deleted.', [['Undo', () => { pages.set(p.id, p); open(p); }]]); };
   };
   $('#paper').onclick = () => { const shut = pop.kind === 'paper'; closePop(); if (!shut) paperPop(); };
-  $('#new').onclick = () => { fresh(null); toast('New page. Paste a question, or just write.'); };
+  $('#new').onclick = () => { fresh(null); toast('New page.'); };
   $('#zoom').onclick = () => ink.resetZoom();
-  $('#score').onclick = () => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="unmark">Remove the marking</button>'}`, $('#score'), 'mark'); if ($('#unmark')) $('#unmark').onclick = () => { closePop(); ink.commit({ mark: null }); dress(false); }; };
+  const readMark = (at) => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="unmark">Remove the marking</button>'}`, at, 'mark'); if ($('#unmark')) $('#unmark').onclick = () => { closePop(); ink.commit({ mark: null }); dress(false); }; };
   const topicPop = () => {
     const p = ink.page, guess = Q.topic((Q.ranked(text(p))[0] || {}).id);
     showPop('<input class="field" id="tfind" type="search" placeholder="Find a topic" autocomplete="off" aria-label="Find a topic"><div id="tlist"></div>', $('#topic'), 'left'); const box = $('#tfind');
@@ -204,10 +215,10 @@
     const s = ink.page.s; let v = 0, end = null; const plan = [], stops = [];
     s.forEach((k) => { const gap = end === null ? 0 : Math.max(0, k.t - end); if (gap > 45000) stops.push({ v, gap }); v += Math.min(end === null ? 0 : gap > 45000 ? 900 : 260, gap / 2.2); plan.push([v, v += Math.min(1400, Math.max(40, k.d / 2.2))]); end = Math.max(end || 0, k.t + k.d); });
     rp = { plan, stops, len: v, at: 0, on: false, last: 0, raf: 0 }; ink.deselect(); $('#replay').hidden = false; $('#steps').hidden = true; $('#stops').innerHTML = stops.map((g) => `<b style="left:calc(8px + (100% - 16px)*${g.v / v})"></b>`).join('');
-    const big = [...stops].sort((a, b) => b.gap - a.gap)[0]; $('#gap').textContent = big ? `Longest pause ${mins(big.gap)}` : 'No long pauses'; el.view.scrollTop = 0; run(true);
+    const big = [...stops].sort((a, b) => b.gap - a.gap)[0]; $('#gap').textContent = big ? `Longest pause ${mins(big.gap)}` : 'No long pauses'; el.view.scrollTop = ink.leaf.top; run(true);
   };
   const mins = (ms) => { const m = Math.floor(ms / 60000), s = Math.round(ms % 60000 / 1000); return m ? `${m} min ${s} s` : `${s} s`; };
-  const showAt = () => { const i = rp.plan.findIndex((p) => p[1] > rp.at), n = i < 0 ? rp.plan.length : i, p = rp.plan[n], part = p && rp.at > p[0] ? (rp.at - p[0]) / (p[1] - p[0]) : 0; ink.replay(n, part); $('#seek').value = rp.at / rp.len * 1000; const s = ink.page.s[Math.min(n, rp.plan.length - 1)], y = s.b[3] * ink.zoom, low = el.view.scrollTop + el.view.clientHeight - 130; if (y > low) el.view.scrollTop += y - low; if (s.b[1] * ink.zoom < el.view.scrollTop) el.view.scrollTop = s.b[1] * ink.zoom - 60; const g = rp.stops.find((q) => rp.at >= q.v - 30 && rp.at <= q.v + 930); if (g) $('#gap').textContent = `Paused ${mins(g.gap)} here`; };
+  const showAt = () => { const i = rp.plan.findIndex((p) => p[1] > rp.at), n = i < 0 ? rp.plan.length : i, p = rp.plan[n], part = p && rp.at > p[0] ? (rp.at - p[0]) / (p[1] - p[0]) : 0; ink.replay(n, part); $('#seek').value = rp.at / rp.len * 1000; const s = ink.page.s[Math.min(n, rp.plan.length - 1)], top = ink.leaf.top, y = top + s.b[3] * ink.zoom, low = el.view.scrollTop + el.view.clientHeight - 130; if (y > low) el.view.scrollTop += y - low; if (top + s.b[1] * ink.zoom < el.view.scrollTop) el.view.scrollTop = top + s.b[1] * ink.zoom - 60; const g = rp.stops.find((q) => rp.at >= q.v - 30 && rp.at <= q.v + 930); if (g) $('#gap').textContent = `Paused ${mins(g.gap)} here`; };
   const run = (on) => { rp.on = on; $('#play').innerHTML = icon(on ? 'i-stop' : 'i-play'); $('#play').setAttribute('aria-label', on ? 'Pause' : 'Play'); cancelAnimationFrame(rp.raf); if (!on) return; if (rp.at >= rp.len) rp.at = 0; rp.last = performance.now(); const step = (t) => { if (!rp || !rp.on) return; rp.at = Math.min(rp.len, rp.at + t - rp.last); rp.last = t; showAt(); if (rp.at >= rp.len) run(false); else rp.raf = requestAnimationFrame(step); }; rp.raf = requestAnimationFrame(step); };
   const endReplay = () => { if (!rp) return; cancelAnimationFrame(rp.raf); rp = null; $('#replay').hidden = true; ink.replay(null); steps(); };
   $('#play').onclick = () => run(!rp.on); $('#endplay').onclick = endReplay; $('#seek').oninput = (e) => { run(false); rp.at = e.target.value / 1000 * rp.len; showAt(); };
@@ -331,14 +342,14 @@
 
   /* ---------- the same on every device (cloud.js) ---------- */
   const writing = () => body.dataset.at === 'write' && ink.page;
-  cloud = Cloud({
+  cloud = Cloud({ raw,
     pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp),
     touch: (ids) => ids.forEach((id) => { dirty.add(id); shots.delete(id); }),
     show(ids, gone) { // these pages came in, and those were deleted on another device
       report(); copies.nudge(); const p = ink.page;
       if (writing()) {
-        const lost = gone.find((x) => x.id === p.id); if (ids.includes(p.id)) { ink.forget(); dress(); if (p.shift) { p.s = ink.shift(-1e9, p.qh); delete p.shift; } ink.refresh(); buttons(); } else if (!lost) label();
-        if (lost) { const next = newest([...pages.values()])[0]; if (next) open(next, true); else open(add({}), true); toast('That page was deleted on another device.', [['Keep it', () => { pages.set(p.id, p); open(p); }]], 12000); }
+        const lost = gone.find((x) => x.id === p.id); if (ids.includes(p.id)) { ink.forget(); dress(); ink.refresh(); buttons(); } else if (!lost) label(); ink.stale(ids);
+        if (lost) { const near = line(p).filter((x) => x !== p && !blank(x)).pop(), next = near || newest([...pages.values()])[0]; if (next) open(next, true); else open(add({}), true); toast('That page was deleted on another device.', [['Keep it', () => { pages.set(p.id, p); open(p); }]], 12000); }
         return;
       }
       books.refresh();
