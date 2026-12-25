@@ -1,0 +1,991 @@
+{
+ "format": 1,
+ "id": "summer-economics-paper-2-b",
+ "title": "Economics Paper 2: National and International Economy, paper B",
+ "subject": "econ",
+ "for": "Summer 2027",
+ "board": "AQA-style 7136/2",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in either Context 1 or Context 2 in Section A.",
+  "Answer one essay from Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Data response",
+   "choose": 1,
+   "of": [
+    "q01",
+    "q02"
+   ],
+   "marks": 40
+  },
+  {
+   "name": "Section B",
+   "title": "Essays",
+   "choose": 1,
+   "of": [
+    "q03",
+    "q04",
+    "q05"
+   ],
+   "marks": 40
+  }
+ ],
+ "questionCount": 5,
+ "printedMarks": 200,
+ "questions": [
+  {
+   "id": "goodbye-summer-economics-paper-2-b-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Economic growth",
+   "subtopic": "Investment, convergence and public finances",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "Context 1: Poland catches up\n\nStudy Extracts A, B and C and then answer all parts of Context 1 which follow.\n\nExtract B: Catching up\n\n 1  In 1995 the average income in Poland, after allowing for prices, was 44% of the\n    average in what is now the European Union. In 2004, when Poland joined the EU, it\n    was about half. In 2025 it reached 81%, the same as in Portugal. No large country\n    in Europe has grown so steadily. The economy grew by 3.6% in 2025, when the EU as\n 5  a whole grew by 1.5%, and only about 3% of workers had no job.\n    Several things came together. Foreign firms built factories near the German\n    border, where they found skilled workers at much lower wages. Goods could be sold\n    without tariffs in a market of more than 400 million people. The EU paid for a\n    large part of the new motorways, railways and city trams. New roads, railways and\n10  factories add to demand while they are built and to output for many years\n    afterwards.\n    The easy part may be over. Wages of firms’ employees rose by 11% in 2024 and 8% in\n    2025, much faster than prices, so Poland is no longer a cheap place to make\n    things. Spending on research is low. The population is ageing and shrinking,\n15  although workers from Ukraine and other countries have filled some of the gaps.\n    The large EU recovery fund came to an end in 2026.\n\nSource: Areté, using data from Eurostat, the International Monetary Fund and BNP Paribas, 2025 and 2026\n\nExtract C: Living beyond its means?\n\n 1  Fast growth has not balanced the government’s books. In 2025 the budget deficit\n    was 7.2% of GDP, one of the largest in the EU. The government spends almost 5% of\n    GDP on defence, more than nearly any other member of NATO, because of the war in\n    Ukraine next door. It has also raised child benefit and pensions. The European\n 5  Commission expects the deficit to stay near 7% until 2028 and debt to pass 73% of\n    GDP by then.\n    Ministers point out that debt is still lower than in France, Italy or Spain. A\n    country at risk of attack, they say, cannot choose when to arm itself, and a\n    sudden cut in spending would end the best years that Poland has known. With growth\n10  of 3% a year and more, income rises almost as fast as debt.\n    Economists at BNP Paribas calculate that the deficit would have to fall below 3.5%\n    of GDP to stop debt from rising as a share of GDP. The International Monetary Fund\n    also warns that an ageing country will have fewer taxpayers and more pensioners.\n    It is easier to save in a good year than in a bad one. In the opinion of many of\n15  them, Poland should cut its budget deficit without delay.\n\nSource: Areté, using reports by the European Commission, the International Monetary Fund and BNP Paribas, 2026",
+   "parts": [
+    {
+     "label": "01",
+     "q": "Using the data in Extract A (Figure 1), calculate the percentage increase in real GDP per head in Poland between 2004 and 2025. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place, with the % sign: 125.9%. Working: (18804 − 8323) / 8323 × 100 = 125.928..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: 125.9 without the % sign; OR the right answer to the wrong number of decimal places (126%, 125.93%); OR a correct method with one arithmetic slip. 225.9% (2025 as a percentage of 2004) scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "02",
+     "q": "Explain how the data in Extract A show that government spending may have helped economic growth in Poland to recover after 2023.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: a larger budget deficit, from higher spending or lower taxes, adds to aggregate demand"
+      ],
+      [
+       "",
+       "Table 1: growth of real GDP rose from 0.2% in 2023 to 3.0% in 2024 and 3.6% in 2025"
+      ],
+      [
+       "",
+       "Table 1: over the same years the budget deficit rose from 5.2% to 6.5% and 7.2% of GDP"
+      ],
+      [
+       "",
+       "Public debt rose from 49.5% to 59.6% of GDP between 2023 and 2025, about 10 percentage points"
+      ],
+      [
+       "",
+       "Figure 1: GDP per head was higher in 2025 than in 2022, so the recovery raised average income"
+      ],
+      [
+       "",
+       "Why this is evidence: a government normally borrows less when growth recovers, so a deficit that rises while growth rises suggests that fiscal policy was expansionary"
+      ],
+      [
+       "",
+       "Good answers may note limits: the data do not separate spending from taxation; growth was fastest in 2021, when the deficit was smallest; consumption, EU funds and exports may explain the recovery"
+      ]
+     ]
+    },
+    {
+     "label": "03",
+     "q": "Extract B (lines 9–11) states that ‘New roads, railways and factories add to demand while they are built and to output for many years afterwards’.\n\nWith the help of a diagram, explain how investment in infrastructure and factories may affect real national output in the short run and in the long run.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: AD/AS with AD shifting right (AD1 to AD2) and then LRAS shifting right (LRAS1 to LRAS2); real output Y1, Y2 and Y3 marked"
+      ],
+      [
+       "",
+       "Investment is a component of AD: building work creates jobs and incomes (Extract B, lines 8–9)"
+      ],
+      [
+       "",
+       "Multiplier: incomes of builders and suppliers are spent again, so output rises by more than the first spending"
+      ],
+      [
+       "",
+       "Money from the EU is an injection that Poland does not have to borrow"
+      ],
+      [
+       "",
+       "Long run: a larger and better stock of capital raises productivity; faster transport cuts firms’ costs and widens markets"
+      ],
+      [
+       "",
+       "Foreign factories bring technology and training (Extract B, lines 6–7)"
+      ],
+      [
+       "",
+       "The rise in LRAS lets output grow with less pressure on prices, which matters when only about 3% of workers have no job"
+      ],
+      [
+       "",
+       "The size of each effect depends on spare capacity, on leakages through imports, on depreciation and on whether projects are well chosen"
+      ],
+      [
+       "",
+       "Good answers keep the two effects apart and link each to a shift in the diagram"
+      ]
+     ]
+    },
+    {
+     "label": "04",
+     "q": "Extract C (line 15) states that ‘Poland should cut its budget deficit without delay’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that Poland should reduce its budget deficit now, while its economy is growing.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: budget deficit, public debt, cyclical and structural deficit, fiscal policy"
+      ],
+      [
+       "",
+       "Context: deficit of 7.2% of GDP with growth of 3.6% and unemployment of 3.0% in 2025 (Table 1), so most of the deficit is likely to be structural"
+      ],
+      [
+       "",
+       "Case for: counter-cyclical policy means saving in good years; little spare capacity, so less demand would lower the risk of inflation (diagram: AD shifts left on the steep part of AS)"
+      ],
+      [
+       "",
+       "Debt rises from 59.6% towards 73% of GDP (Extract C, lines 5–6); interest has an opportunity cost; higher risk may raise bond yields and crowd out private investment"
+      ],
+      [
+       "",
+       "Ageing: fewer taxpayers and more pensioners (Extract C, line 13), so it gets harder later"
+      ],
+      [
+       "",
+       "Room for the next crisis: a country with low debt can borrow when it needs to"
+      ],
+      [
+       "",
+       "Case against: lower AD, a negative multiplier effect, slower growth, just as EU money ends (Extract B, line 16)"
+      ],
+      [
+       "",
+       "Defence against attack is a public good whose timing cannot be chosen (Extract C, lines 7–8); cuts elsewhere may hit investment and so LRAS"
+      ],
+      [
+       "",
+       "Growth itself lowers the ratio of debt to GDP (Extract C, line 10); debt is lower than in several larger countries"
+      ],
+      [
+       "",
+       "How it is done matters: higher taxes on spending or property, slower growth of benefits, a later retirement age, or cuts in investment have very different effects on AD, LRAS and equity"
+      ],
+      [
+       "",
+       "Alternatives: a slow plan over several years that markets believe; joint EU borrowing for defence; supply-side reform to raise growth and tax revenue"
+      ],
+      [
+       "",
+       "Examples: Germany’s debt brake; Greece after 2009, where rapid cuts deepened the recession; Canada in the 1990s, where cuts went with growth; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: depends on the multiplier, on interest rates compared with growth, and on how lenders see Poland; the state of the cycle favours action now, the risk of war does not"
+      ],
+      [
+       "",
+       "The word ‘now’ is the heart of the question: many who agree on the aim would differ on the speed"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion that deals with timing as well as with the size of the deficit"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P2 Q01–Q04 (shape)",
+   "explanation": "Figures. GDP per head: World Bank (constant 2010 US dollars). Growth, unemployment, deficit and debt: IMF Country Report on Poland, January 2026, with 2025 outturns from Eurostat and the European Commission. Share of the EU average: Eurostat, March 2026. Wages and the 3.5% estimate: BNP Paribas, 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract A. Figure 1: Real GDP per head, Poland, 2004 to 2025. GDP per head: 2004 8 323, 2007 9 761, 2010 10 808, 2013 11 628, 2016 13 026, 2019 15 221, 2022 17 304, 2025 18 804 Table 1: Economic growth and the public finances, Poland, 2021 to 2025",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract A</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 1: Real GDP per head, Poland, 2004 to 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"242.8\" x2=\"542.0\" y2=\"242.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"246.8\" text-anchor=\"end\">5 000</text><line x1=\"64.0\" y1=\"191.6\" x2=\"542.0\" y2=\"191.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"195.6\" text-anchor=\"end\">10 000</text><line x1=\"64.0\" y1=\"140.4\" x2=\"542.0\" y2=\"140.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"144.4\" text-anchor=\"end\">15 000</text><line x1=\"64.0\" y1=\"89.2\" x2=\"542.0\" y2=\"89.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"93.2\" text-anchor=\"end\">20 000</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">25 000</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"93.9\" y=\"310.0\" text-anchor=\"middle\">2004</text><text x=\"153.6\" y=\"310.0\" text-anchor=\"middle\">2007</text><text x=\"213.4\" y=\"310.0\" text-anchor=\"middle\">2010</text><text x=\"273.1\" y=\"310.0\" text-anchor=\"middle\">2013</text><text x=\"332.9\" y=\"310.0\" text-anchor=\"middle\">2016</text><text x=\"392.6\" y=\"310.0\" text-anchor=\"middle\">2019</text><text x=\"452.4\" y=\"310.0\" text-anchor=\"middle\">2022</text><text x=\"512.1\" y=\"310.0\" text-anchor=\"middle\">2025</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">US dollars, 2010 prices</text><path d=\"M93.9 208.8 L153.6 194.0 L213.4 183.3 L273.1 174.9 L332.9 160.6 L392.6 138.1 L452.4 116.8 L512.1 101.4\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"93.9\" cy=\"208.8\" r=\"3.2\" fill=\"#000\"/><text x=\"93.9\" y=\"200.8\" text-anchor=\"middle\" font-size=\"11\">8 323</text><circle cx=\"153.6\" cy=\"194.0\" r=\"3.2\" fill=\"#000\"/><circle cx=\"213.4\" cy=\"183.3\" r=\"3.2\" fill=\"#000\"/><circle cx=\"273.1\" cy=\"174.9\" r=\"3.2\" fill=\"#000\"/><circle cx=\"332.9\" cy=\"160.6\" r=\"3.2\" fill=\"#000\"/><circle cx=\"392.6\" cy=\"138.1\" r=\"3.2\" fill=\"#000\"/><circle cx=\"452.4\" cy=\"116.8\" r=\"3.2\" fill=\"#000\"/><circle cx=\"512.1\" cy=\"101.4\" r=\"3.2\" fill=\"#000\"/><text x=\"512.1\" y=\"93.4\" text-anchor=\"middle\" font-size=\"11\">18 804</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: World Bank, 2026. Every third year is shown.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"181\" viewBox=\"0 0 560 181\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">Table 1: Economic growth and the public finances, Poland, 2021 to 2025</text><rect x=\"6.0\" y=\"28.0\" width=\"423.6\" height=\"115.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"423.6\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"429.6\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"429.6\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"429.6\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"429.6\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\"></text><text x=\"14.0\" y=\"66.0\">Growth of real GDP (%)</text><text x=\"14.0\" y=\"89.0\">Unemployment rate (%)</text><text x=\"14.0\" y=\"112.0\">Budget deficit (% of GDP)</text><text x=\"14.0\" y=\"135.0\">Public debt (% of GDP)</text><line x1=\"204.0\" y1=\"28.0\" x2=\"204.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"212.0\" y=\"43.0\" font-weight=\"bold\">2021</text><text x=\"212.0\" y=\"66.0\">6.9</text><text x=\"212.0\" y=\"89.0\">3.4</text><text x=\"212.0\" y=\"112.0\">1.7</text><text x=\"212.0\" y=\"135.0\">53.0</text><line x1=\"249.1\" y1=\"28.0\" x2=\"249.1\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"257.1\" y=\"43.0\" font-weight=\"bold\">2022</text><text x=\"257.1\" y=\"66.0\">5.3</text><text x=\"257.1\" y=\"89.0\">2.9</text><text x=\"257.1\" y=\"112.0\">3.4</text><text x=\"257.1\" y=\"135.0\">48.8</text><line x1=\"294.2\" y1=\"28.0\" x2=\"294.2\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"302.2\" y=\"43.0\" font-weight=\"bold\">2023</text><text x=\"302.2\" y=\"66.0\">0.2</text><text x=\"302.2\" y=\"89.0\">2.8</text><text x=\"302.2\" y=\"112.0\">5.2</text><text x=\"302.2\" y=\"135.0\">49.5</text><line x1=\"339.4\" y1=\"28.0\" x2=\"339.4\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"347.4\" y=\"43.0\" font-weight=\"bold\">2024</text><text x=\"347.4\" y=\"66.0\">3.0</text><text x=\"347.4\" y=\"89.0\">2.9</text><text x=\"347.4\" y=\"112.0\">6.5</text><text x=\"347.4\" y=\"135.0\">55.1</text><line x1=\"384.5\" y1=\"28.0\" x2=\"384.5\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"392.5\" y=\"43.0\" font-weight=\"bold\">2025</text><text x=\"392.5\" y=\"66.0\">3.6</text><text x=\"392.5\" y=\"89.0\">3.0</text><text x=\"392.5\" y=\"112.0\">7.2</text><text x=\"392.5\" y=\"135.0\">59.6</text><text x=\"8\" y=\"167\" font-size=\"11\" font-style=\"italic\">Source: International Monetary Fund, European Commission and Eurostat, 2026.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-b-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Macroeconomic objectives and policy",
+   "subtopic": "Structural unemployment and slow growth",
+   "difficulty": 1880,
+   "style": "exam",
+   "q": "Context 2: Out of work in South Africa\n\nStudy Extracts D, E and F and then answer all parts of Context 2 which follow.\n\nExtract E: Two lost decades\n\n 1  In the autumn of 2026 8.6 million South Africans were looking for work and could\n    not find it. One worker in three had no job, one of the highest rates in the\n    world. If those who have given up looking are counted as well, the figure is 44%.\n    For people aged under 35 the official rate was 47%.\n 5  The economy has hardly grown. Real GDP rose by 0.5% in 2024 and 1.1% in 2025, more\n    slowly than the population. Investment fell by 2.2% in 2025. For years the state\n    electricity company could not produce enough power. In 2023 homes, mines and\n    factories were cut off in turn, often for several hours a day. When the power\n    fails, a firm can produce less and each unit costs it more. Repairs and new solar\n10  panels have helped, and by the autumn of 2026 there had been no planned power cuts\n    for more than 500 days. Yet goods still wait for weeks because railways and ports\n    work badly.\n    Prices are another worry. Inflation reached 5.2% in October 2026, when fuel cost\n    about 40% more than a year before. The central bank aims at 3%, so it has kept its\n15  interest rate at 7.25%, a high rate for a country with so many people out of work.\n\nSource: Areté, using data from Statistics South Africa and the South African Reserve Bank, 2026\n\nExtract F: A cure for joblessness\n\n 1  Who has a job depends greatly on school. In early 2025 the unemployment rate among\n    young people who had not finished secondary school was 51.6%. Among those with a\n    university degree it was 23.9%. Firms say that they cannot find engineers, nurses\n    and electricians, while millions of people with few skills compete for a small\n 5  number of simple jobs.\n    History matters too. Under apartheid black people were given worse schools and\n    were made to live far from the cities. Many still do. A day’s search for work can\n    cost more in bus fares than a day’s food. Some economists blame rules that make it\n    hard to dismiss workers, or wages agreed between unions and large firms that small\n10  firms cannot pay.\n    Others put growth first. The Organisation for Economic Co-operation and\n    Development wants more public investment, less regulation, better public transport\n    and a competitive market for electricity. It thinks that firms will hire when they\n    can sell. Teachers and many parents take a longer view. A child who starts school\n15  today will look for work in the 2040s. They believe that better education and\n    training is the only lasting cure for unemployment.\n\nSource: Areté, using reports by Statistics South Africa and the OECD, 2025 and 2026",
+   "parts": [
+    {
+     "label": "05",
+     "q": "Using the data in Extract D (Figure 2), calculate the index of real GDP per head in South Africa in 2025, if 2013 = 100. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place: 91.2. Working: 5629 / 6171 × 100 = 91.217..."
+      ],
+      [
+       "",
+       "No unit is needed. Award 1 mark only for: 91.2% (an index has no % sign); OR the right answer to the wrong number of decimal places (91, 91.22); OR a correct method with one arithmetic slip. −8.8 on its own scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "06",
+     "q": "Explain how the data in Extract D show that a lack of economic growth may have led to higher unemployment in South Africa.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: the demand for labour is derived from the demand for goods and services, so output that does not grow with the population means too few jobs"
+      ],
+      [
+       "",
+       "Figure 2: real GDP per head fell from $6171 in 2013 to $5629 in 2025, a fall of $542 or about 9%"
+      ],
+      [
+       "",
+       "Figure 3: the unemployment rate rose from 24.7% in 2013 to 32.4% in 2025, a rise of 7.7 percentage points"
+      ],
+      [
+       "",
+       "The largest fall in GDP per head, in 2020 to $5522, was followed by the highest rate of unemployment, 34.3% in 2021"
+      ],
+      [
+       "",
+       "Why this is evidence: over the whole period output per head and unemployment move in opposite directions, and the worst year for jobs comes just after the worst year for output"
+      ],
+      [
+       "",
+       "Good answers may note limits: GDP per head recovered a little in 2021 when unemployment rose, so there is a time lag; the pandemic explains 2020; the figures do not show skills or wages; unemployment may itself lower output"
+      ]
+     ]
+    },
+    {
+     "label": "07",
+     "q": "Extract E (lines 8–9) states that ‘When the power fails, a firm can produce less and each unit costs it more’.\n\nWith the help of a diagram, explain how frequent power cuts may affect real national output and the price level in an economy.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: AD/AS with SRAS shifting left (SRAS1 to SRAS2): price level rises from P1 to P2 and real output falls from Y1 to Y2; LRAS may also shift left"
+      ],
+      [
+       "",
+       "Machines and workers stand idle, so less can be produced with the same resources"
+      ],
+      [
+       "",
+       "Costs per unit rise: firms pay wages for lost hours, buy generators and fuel and throw away spoiled goods: cost-push inflation"
+      ],
+      [
+       "",
+       "Application: homes, mines and factories were cut off for several hours a day (Extract E, lines 7–8)"
+      ],
+      [
+       "",
+       "If the cuts last for years, productive potential suffers: firms do not invest or move abroad, so LRAS shifts left or grows more slowly (Extract E, line 6)"
+      ],
+      [
+       "",
+       "AD may fall as well: lower investment, lower incomes and lower exports of minerals, which adds to the fall in output and limits the rise in prices"
+      ],
+      [
+       "",
+       "Higher unemployment, because less labour is needed at each wage"
+      ],
+      [
+       "",
+       "A dilemma for the central bank: inflation above target with weak output (Extract E, line 14)"
+      ],
+      [
+       "",
+       "Good answers trace the chain from the power cut to costs, to SRAS and then to output and prices"
+      ]
+     ]
+    },
+    {
+     "label": "08",
+     "q": "Extract F (lines 15–16) states that ‘better education and training is the only lasting cure for unemployment’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that improving education and training is the best way to reduce unemployment in South Africa.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: unemployment, structural, cyclical and real wage unemployment, supply-side policies"
+      ],
+      [
+       "",
+       "Context: unemployment up from 24.7% to 32.4% (Figure 3); 47% for people aged under 35 (Extract E, line 4)"
+      ],
+      [
+       "",
+       "Case for: rate of 51.6% for young people who did not finish school and 23.9% for graduates (Extract F, line 2), which points to a mismatch of skills"
+      ],
+      [
+       "",
+       "Firms cannot find engineers, nurses and electricians (Extract F, lines 3–4): training cuts occupational immobility, raises productivity and LRAS (diagram) and may attract foreign investment"
+      ],
+      [
+       "",
+       "Equity: better schools for poor children repair part of the damage of the past; positive externalities of education"
+      ],
+      [
+       "",
+       "Case against: very slow; a child who starts school now looks for work in the 2040s (Extract F, line 15); the quality of teaching is hard to change; cost and opportunity cost when growth is low"
+      ],
+      [
+       "",
+       "Graduates also have high unemployment, 23.9%, so skills without jobs do not solve the problem: too little demand for labour; skilled people may leave the country"
+      ],
+      [
+       "",
+       "Alternative, growth and AD: public investment in power, railways and ports raises AD now and LRAS later; but public debt and inflation of 5.2% limit fiscal and monetary policy"
+      ],
+      [
+       "",
+       "Alternative, labour market reform: easier rules on hiring, wage subsidies for young workers, lower minimum rates for small firms; but risks for job security and pay, and resistance from unions"
+      ],
+      [
+       "",
+       "Alternative, geography: cheaper transport and housing nearer to jobs (Extract F, lines 7–8)"
+      ],
+      [
+       "",
+       "Lower interest rates would help investment, but inflation is above the target of 3%"
+      ],
+      [
+       "",
+       "Examples: apprenticeships in Germany; South Africa’s tax incentive for firms that employ young people; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: short run and long run; which kind of unemployment is largest; policies depend on each other, since training works only if firms are growing and firms grow only if they find skills"
+      ],
+      [
+       "",
+       "The quotation says ‘only’ and the question says ‘best’: education may be necessary but not sufficient"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion that compares education with at least one other policy for South Africa"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q05–Q08 (shape)",
+   "explanation": "Figures. Unemployment: OECD series for people aged 15 and over; Quarterly Labour Force Survey, third quarter of 2026, and Stats SA, May 2025, for education. GDP per head: World Bank (constant 2010 US dollars). Growth and investment in 2025: Stats SA, March 2026. Inflation and interest rate: Reserve Bank, November 2026. Power cuts: sanews.gov.za, October 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract D. Figure 2: Real GDP per head, South Africa, 2013 to 2025. GDP per head: ’13 6 171, ’14 6 155, ’15 6 112, ’16 6 095, ’17 6 126, ’18 6 117, ’19 6 021, ’20 5 522, ’21 5 684, ’22 5 727, ’23 5 686, ’24 5 641, ’25 5 629 Figure 3: Unemployment rate, South Africa, 2013 to 2025. Unemployment: ’13 24.7, ’14 25.1, ’15 25.4, ’16 26.7, ’17 27.5, ’18 27.1, ’19 28.7, ’20 29.2, ’21 34.3, ’22 33.5, ’23 32.4, ’24 32.6, ’25 32.4",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract D</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 2: Real GDP per head, South Africa, 2013 to 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">5 000</text><line x1=\"64.0\" y1=\"230.0\" x2=\"542.0\" y2=\"230.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"234.0\" text-anchor=\"end\">5 500</text><line x1=\"64.0\" y1=\"166.0\" x2=\"542.0\" y2=\"166.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"170.0\" text-anchor=\"end\">6 000</text><line x1=\"64.0\" y1=\"102.0\" x2=\"542.0\" y2=\"102.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"106.0\" text-anchor=\"end\">6 500</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">7 000</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"82.4\" y=\"310.0\" text-anchor=\"middle\">’13</text><text x=\"119.2\" y=\"310.0\" text-anchor=\"middle\">’14</text><text x=\"155.9\" y=\"310.0\" text-anchor=\"middle\">’15</text><text x=\"192.7\" y=\"310.0\" text-anchor=\"middle\">’16</text><text x=\"229.5\" y=\"310.0\" text-anchor=\"middle\">’17</text><text x=\"266.2\" y=\"310.0\" text-anchor=\"middle\">’18</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">’19</text><text x=\"339.8\" y=\"310.0\" text-anchor=\"middle\">’20</text><text x=\"376.5\" y=\"310.0\" text-anchor=\"middle\">’21</text><text x=\"413.3\" y=\"310.0\" text-anchor=\"middle\">’22</text><text x=\"450.1\" y=\"310.0\" text-anchor=\"middle\">’23</text><text x=\"486.8\" y=\"310.0\" text-anchor=\"middle\">’24</text><text x=\"523.6\" y=\"310.0\" text-anchor=\"middle\">’25</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">US dollars, 2010 prices</text><path d=\"M82.4 144.1 L119.2 146.2 L155.9 151.7 L192.7 153.8 L229.5 149.9 L266.2 151.0 L303.0 163.3 L339.8 227.2 L376.5 206.4 L413.3 200.9 L450.1 206.2 L486.8 212.0 L523.6 213.5\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"82.4\" cy=\"144.1\" r=\"3.2\" fill=\"#000\"/><text x=\"82.4\" y=\"136.1\" text-anchor=\"middle\" font-size=\"11\">6 171</text><circle cx=\"119.2\" cy=\"146.2\" r=\"3.2\" fill=\"#000\"/><circle cx=\"155.9\" cy=\"151.7\" r=\"3.2\" fill=\"#000\"/><circle cx=\"192.7\" cy=\"153.8\" r=\"3.2\" fill=\"#000\"/><circle cx=\"229.5\" cy=\"149.9\" r=\"3.2\" fill=\"#000\"/><circle cx=\"266.2\" cy=\"151.0\" r=\"3.2\" fill=\"#000\"/><circle cx=\"303.0\" cy=\"163.3\" r=\"3.2\" fill=\"#000\"/><circle cx=\"339.8\" cy=\"227.2\" r=\"3.2\" fill=\"#000\"/><text x=\"339.8\" y=\"242.2\" text-anchor=\"middle\" font-size=\"11\">5 522</text><circle cx=\"376.5\" cy=\"206.4\" r=\"3.2\" fill=\"#000\"/><circle cx=\"413.3\" cy=\"200.9\" r=\"3.2\" fill=\"#000\"/><circle cx=\"450.1\" cy=\"206.2\" r=\"3.2\" fill=\"#000\"/><circle cx=\"486.8\" cy=\"212.0\" r=\"3.2\" fill=\"#000\"/><circle cx=\"523.6\" cy=\"213.5\" r=\"3.2\" fill=\"#000\"/><text x=\"523.6\" y=\"205.5\" text-anchor=\"middle\" font-size=\"11\">5 629</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: World Bank, 2026. The vertical axis does not start at zero.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 3: Unemployment rate, South Africa, 2013 to 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"230.0\" x2=\"542.0\" y2=\"230.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"234.0\" text-anchor=\"end\">10</text><line x1=\"64.0\" y1=\"166.0\" x2=\"542.0\" y2=\"166.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"170.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"102.0\" x2=\"542.0\" y2=\"102.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"106.0\" text-anchor=\"end\">30</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">40</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"82.4\" y=\"310.0\" text-anchor=\"middle\">’13</text><text x=\"119.2\" y=\"310.0\" text-anchor=\"middle\">’14</text><text x=\"155.9\" y=\"310.0\" text-anchor=\"middle\">’15</text><text x=\"192.7\" y=\"310.0\" text-anchor=\"middle\">’16</text><text x=\"229.5\" y=\"310.0\" text-anchor=\"middle\">’17</text><text x=\"266.2\" y=\"310.0\" text-anchor=\"middle\">’18</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">’19</text><text x=\"339.8\" y=\"310.0\" text-anchor=\"middle\">’20</text><text x=\"376.5\" y=\"310.0\" text-anchor=\"middle\">’21</text><text x=\"413.3\" y=\"310.0\" text-anchor=\"middle\">’22</text><text x=\"450.1\" y=\"310.0\" text-anchor=\"middle\">’23</text><text x=\"486.8\" y=\"310.0\" text-anchor=\"middle\">’24</text><text x=\"523.6\" y=\"310.0\" text-anchor=\"middle\">’25</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">% of the labour force</text><rect x=\"71.4\" y=\"135.9\" width=\"22.1\" height=\"158.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"82.4\" y=\"131.9\" text-anchor=\"middle\" font-size=\"11\">24.7</text><rect x=\"108.1\" y=\"133.4\" width=\"22.1\" height=\"160.6\" fill=\"#555\" stroke=\"#000\"/><rect x=\"144.9\" y=\"131.4\" width=\"22.1\" height=\"162.6\" fill=\"#555\" stroke=\"#000\"/><rect x=\"181.7\" y=\"123.1\" width=\"22.1\" height=\"170.9\" fill=\"#555\" stroke=\"#000\"/><rect x=\"218.4\" y=\"118.0\" width=\"22.1\" height=\"176.0\" fill=\"#555\" stroke=\"#000\"/><rect x=\"255.2\" y=\"120.6\" width=\"22.1\" height=\"173.4\" fill=\"#555\" stroke=\"#000\"/><rect x=\"292.0\" y=\"110.3\" width=\"22.1\" height=\"183.7\" fill=\"#555\" stroke=\"#000\"/><rect x=\"328.7\" y=\"107.1\" width=\"22.1\" height=\"186.9\" fill=\"#555\" stroke=\"#000\"/><rect x=\"365.5\" y=\"74.5\" width=\"22.1\" height=\"219.5\" fill=\"#555\" stroke=\"#000\"/><text x=\"376.5\" y=\"70.5\" text-anchor=\"middle\" font-size=\"11\">34.3</text><rect x=\"402.3\" y=\"79.6\" width=\"22.1\" height=\"214.4\" fill=\"#555\" stroke=\"#000\"/><rect x=\"439.0\" y=\"86.6\" width=\"22.1\" height=\"207.4\" fill=\"#555\" stroke=\"#000\"/><rect x=\"475.8\" y=\"85.4\" width=\"22.1\" height=\"208.6\" fill=\"#555\" stroke=\"#000\"/><rect x=\"512.6\" y=\"86.6\" width=\"22.1\" height=\"207.4\" fill=\"#555\" stroke=\"#000\"/><text x=\"523.6\" y=\"82.6\" text-anchor=\"middle\" font-size=\"11\">32.4</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: OECD, 2026. People aged 15 and over.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-b-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Economic growth",
+   "subtopic": "Migration and the economy",
+   "difficulty": 1750,
+   "style": "exam",
+   "q": "Essay 1\n\nIn the year to June 2026 738 000 people moved to the UK for the long term and 661 000 left. Net migration was therefore 77 000, the lowest figure since 1997, apart from the years of the pandemic. In the year to March 2023 it had been 944 000, the highest on record. Among arrivals from outside the European Union, 47% came to study and 25% came to work.",
+   "parts": [
+    {
+     "label": "09",
+     "q": "Explain how a fall in net migration may affect aggregate demand and aggregate supply in the UK economy.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Net migration: immigration less emigration; here down from 944 000 to 77 000"
+      ],
+      [
+       "",
+       "AD: fewer new consumers, so slower growth of consumption, above all for housing; fewer foreign students, whose fees and spending count as exports; less government spending on some services"
+      ],
+      [
+       "",
+       "Investment may fall if firms expect smaller markets, or rise if they replace workers with machines"
+      ],
+      [
+       "",
+       "LRAS: a smaller labour force and fewer skilled workers, so potential output grows more slowly"
+      ],
+      [
+       "",
+       "SRAS: shortages of workers in care, farming and building push up wages and costs"
+      ],
+      [
+       "",
+       "Diagram: AD and LRAS both move right by less than before; the effect on the price level depends on which changes more"
+      ],
+      [
+       "",
+       "Dependency ratio: migrants are mostly of working age, so fewer arrivals mean fewer taxpayers for each pensioner"
+      ],
+      [
+       "",
+       "GDP and GDP per head may move in different ways"
+      ],
+      [
+       "",
+       "Level 3 answers deal with both sides of the economy and link them in a diagram"
+      ]
+     ]
+    },
+    {
+     "label": "10",
+     "q": "Evaluate the view that the UK needs a high level of net migration if its economy is to grow.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: economic growth, actual and potential, total and per head"
+      ],
+      [
+       "",
+       "Case for: larger labour force; people of working age whose schooling was paid for elsewhere; tax revenue supports pensions and health as the population ages"
+      ],
+      [
+       "",
+       "Skills: doctors, engineers and researchers; new firms and ideas; fills shortages quickly, which training cannot do"
+      ],
+      [
+       "",
+       "AD: more consumers and students; multiplier effects"
+      ],
+      [
+       "",
+       "Case against: GDP rises but GDP per head may not; growth that depends on more people does not raise living standards by itself"
+      ],
+      [
+       "",
+       "Firms may use cheap labour in place of investment and training, so productivity stays low"
+      ],
+      [
+       "",
+       "Pressure on housing, transport and health in some areas; higher house prices, supply of homes is inelastic; external costs and social tension"
+      ],
+      [
+       "",
+       "Effects on wages: usually small overall, but may be negative for some low-paid workers"
+      ],
+      [
+       "",
+       "Alternatives: higher productivity through investment, education and technology; bringing people who are not working back into the labour force; later retirement; more childcare"
+      ],
+      [
+       "",
+       "Depends on: the skills and ages of those who come, not only the number; how fast houses and services can be built; whether migrants stay"
+      ],
+      [
+       "",
+       "Examples: Canada and Australia, which choose by skill; Japan, with low migration, a falling population and slow total growth but better growth for each worker"
+      ],
+      [
+       "",
+       "‘Needs’ is a strong word: migration may help growth without being necessary for it"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P2 Q09–Q10 (shape)",
+   "explanation": "Figures. ONS, Long-term international migration, provisional, year ending June 2026 (November 2026).",
+   "detail": "Section B · Essay 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-b-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Fiscal policy",
+   "subtopic": "Direct and indirect taxes",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "Essay 2\n\nIn 2025–26 the UK government was expected to collect about £329 billion in income tax, 27% of all its receipts, and about £180 billion in value added tax (VAT), 15% of all its receipts. The standard rate of VAT is 20%. Most food, books and children’s clothes carry no VAT, and gas and electricity for homes are taxed at 5%.",
+   "parts": [
+    {
+     "label": "11",
+     "q": "Explain how a change that raises VAT and lowers income tax may affect the performance of the UK economy.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Direct tax: on income or profit, paid by the person who earns it; indirect tax: on spending, collected by the seller"
+      ],
+      [
+       "",
+       "Incentives: lower marginal rates of income tax raise the reward for extra work, saving and enterprise; LRAS may shift right (substitution effect; the income effect may work the other way)"
+      ],
+      [
+       "",
+       "Higher VAT raises prices: cost-push effect, SRAS shifts left, a rise in the rate of inflation that lasts about a year"
+      ],
+      [
+       "",
+       "Saving: a tax on spending makes saving more attractive, which may lower consumption now and leave more for investment"
+      ],
+      [
+       "",
+       "AD: more disposable income but higher prices; the net effect depends on who gains and on the marginal propensity to consume"
+      ],
+      [
+       "",
+       "Trade: imports carry VAT and exports do not, so the change may improve the current account slightly"
+      ],
+      [
+       "",
+       "Second-round effects: workers may ask for higher pay, and the Bank of England may raise interest rates"
+      ],
+      [
+       "",
+       "Tax base: harder to avoid tax on spending than on some incomes, but goods with no VAT and cash payments limit revenue"
+      ],
+      [
+       "",
+       "Level 3 answers cover incentives, prices and demand, and use AD/AS"
+      ]
+     ]
+    },
+    {
+     "label": "12",
+     "q": "Evaluate the view that the UK government should raise more of its revenue from taxes on spending and less from taxes on income.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: progressive, proportional and regressive taxes; canons of taxation: equity, certainty, convenience, economy, efficiency"
+      ],
+      [
+       "",
+       "Case for: stronger incentives to work, save and invest; people choose how much tax to pay by choosing what to buy; revenue is broad and hard to avoid; can correct externalities (fuel, tobacco, sugar)"
+      ],
+      [
+       "",
+       "An ageing population: pensioners pay little tax on earnings but do spend"
+      ],
+      [
+       "",
+       "Case against: VAT takes a larger share of a low income, so inequality rises (Lorenz curve moves out); income tax is the main progressive tax"
+      ],
+      [
+       "",
+       "Those who pay no income tax, such as many pensioners and people on benefits, lose from higher prices and gain nothing"
+      ],
+      [
+       "",
+       "One-off rise in inflation; lower real incomes; lower consumer confidence"
+      ],
+      [
+       "",
+       "The effect on incentives may be small: many people cannot choose their hours, and the income effect may cancel the substitution effect"
+      ],
+      [
+       "",
+       "Reducing harm: raise benefits, keep zero rates on necessities; or end zero rates and compensate the poorest, which raises more money at less cost"
+      ],
+      [
+       "",
+       "Alternatives: taxes on wealth, land, inheritance or carbon; removing reliefs from income tax"
+      ],
+      [
+       "",
+       "Depends on: which bands of income tax are cut, how the poorest are compensated, elasticities of demand and of labour supply"
+      ],
+      [
+       "",
+       "Examples: the rise in VAT from 17.5% to 20% in January 2011; Denmark, with VAT of 25% and high income tax; a student’s own examples"
+      ],
+      [
+       "",
+       "A trade-off between efficiency and equity, and so partly a normative question"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA Nov 2021 P2 Q11–Q12 (shape)",
+   "explanation": "Figures. OBR, tax by tax pages for income tax and VAT (forecasts for 2025–26 made in November 2025). VAT rates: gov.uk.",
+   "detail": "Section B · Essay 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-2-b-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Customs unions and economic integration",
+   "difficulty": 1910,
+   "style": "exam",
+   "q": "Essay 3\n\nThe UK left the customs union of the European Union (EU) at the end of 2020. Goods still cross the border without tariffs if firms can show where they were made, but there are more forms to fill in and more checks. In the year to June 2026 the UK sold goods and services worth £385 billion to the EU, about 41% of all its exports. Since 2021 it has signed its own trade agreements with other countries, among them Australia and India.",
+   "parts": [
+    {
+     "label": "13",
+     "q": "Explain how joining a customs union may lead both to trade creation and to trade diversion.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Customs union: free trade between members and a common external tariff on goods from other countries"
+      ],
+      [
+       "",
+       "Difference from a free trade area (no common tariff) and from a single market (also free movement of services, capital and people)"
+      ],
+      [
+       "",
+       "Trade creation: production moves from a high-cost producer at home to a lower-cost producer in the union once tariffs are removed"
+      ],
+      [
+       "",
+       "Diagram: tariff removed; price falls from Pw + tariff to the partner’s price; imports rise; two triangles of welfare gain"
+      ],
+      [
+       "",
+       "Trade diversion: imports move from a low-cost producer outside to a higher-cost producer inside because of the common tariff"
+      ],
+      [
+       "",
+       "The country then loses tariff revenue and pays more for its imports in real terms"
+      ],
+      [
+       "",
+       "Example: buying food from other members in place of cheaper food from the rest of the world"
+      ],
+      [
+       "",
+       "Net effect: gains are larger if members had high tariffs before, are close neighbours and produce similar goods at different costs, and if the common tariff is low"
+      ],
+      [
+       "",
+       "Level 3 answers explain both effects with a numerical example or a diagram"
+      ]
+     ]
+    },
+    {
+     "label": "14",
+     "q": "Evaluate the view that the UK would benefit from joining a customs union with the EU again.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Case for: no proof of origin needed for goods sent to the EU, lower costs at the border, faster supply chains for cars, food and chemicals"
+      ],
+      [
+       "",
+       "The EU is near and large, 41% of UK exports; lower costs raise X and I, so AD rises, and stronger competition and economies of scale raise LRAS"
+      ],
+      [
+       "",
+       "Small firms gain most, since the cost of forms does not fall with the size of the order"
+      ],
+      [
+       "",
+       "Foreign firms may again see the UK as a base from which to supply the EU"
+      ],
+      [
+       "",
+       "Case against: the UK would have to charge the EU’s common external tariff and could no longer set its own; agreements with India, Australia and others would have to be changed"
+      ],
+      [
+       "",
+       "A customs union covers goods only, while more than half of UK exports are services; most of the barriers come from leaving the single market, so the gain may be small"
+      ],
+      [
+       "",
+       "Trade diversion from cheaper producers outside; higher prices for some food and clothes"
+      ],
+      [
+       "",
+       "Little say over trade policy if the UK is not a member of the EU"
+      ],
+      [
+       "",
+       "Costs of change: firms have already paid to adjust; uncertainty while terms are agreed"
+      ],
+      [
+       "",
+       "Alternatives: agreements on food standards and on testing, joining the single market, deeper trade with fast-growing Asian economies"
+      ],
+      [
+       "",
+       "Depends on: the terms, the size of the EU’s tariffs, whether the UK has a voice, and how trade with the rest of the world develops"
+      ],
+      [
+       "",
+       "Examples: Turkey, which has a customs union with the EU for industrial goods but is not a member; Norway, which is in the single market but not in the customs union"
+      ],
+      [
+       "",
+       "‘Benefit’ is partly political, for example the value placed on an independent trade policy; keep economic and political arguments apart"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q13–Q14 (shape)",
+   "explanation": "Figures. Trade: Department for Business and Trade, UK trade in numbers, 2026 (share worked out from its figures). Effect of the single market: Centre for European Reform.",
+   "detail": "Section B · Essay 3"
+  }
+ ]
+}
