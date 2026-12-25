@@ -10,17 +10,24 @@
   const CHOOSE = '<li>In Section A, answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.</li><li>In Section B, answer <b>ONE</b> essay.</li>';
   const HOURS = 'You are advised to spend 1 hour on Section A and 1 hour on Section B.';
   const LIST = [
-    { id: 'feb-economics', set: 'feb', sid: 'econ', name: 'Economics mock', marks: 80, mins: 120, cover: { name: FEB, rules: CHOOSE, advice: HOURS } },
+    { id: 'feb-economics', set: 'feb', sid: 'econ', name: 'Economics mock A', marks: 80, mins: 120, cover: { name: FEB + ', paper A', rules: CHOOSE, advice: HOURS } },
+    { id: 'feb-economics-2', set: 'feb', sid: 'econ', name: 'Economics mock B', marks: 80, mins: 120, cover: { name: FEB + ', paper B', rules: CHOOSE, advice: HOURS } },
     { id: 'feb-maths-pure-1', set: 'feb', sid: 'maths', name: 'Maths mock A', marks: 100, mins: 120, cover: { name: FEB + ', paper A', line: PURE } },
     { id: 'feb-maths-pure-2', set: 'feb', sid: 'maths', name: 'Maths mock B', marks: 100, mins: 120, cover: { name: FEB + ', paper B', line: PURE } },
-    { id: 'feb-cs-component-2', set: 'feb', sid: 'cs', name: 'Comp Sci mock', marks: 100, mins: 165, cover: { name: FEB, line: 'component 2', sub: C2 } },
+    { id: 'feb-maths-pure-3', set: 'feb', sid: 'maths', name: 'Maths mock C', marks: 100, mins: 120, cover: { name: FEB + ', paper C', line: PURE } },
+    { id: 'feb-cs-component-2', set: 'feb', sid: 'cs', name: 'Comp Sci mock A', marks: 100, mins: 165, cover: { name: FEB + ', paper A', line: 'component 2', sub: C2 } },
+    { id: 'feb-cs-component-2-b', set: 'feb', sid: 'cs', name: 'Comp Sci mock B', marks: 100, mins: 165, cover: { name: FEB + ', paper B', line: 'component 2', sub: C2 } },
     { id: 'summer-economics-paper-1', set: 'summer', sid: 'econ', name: 'Economics Paper 1', marks: 80, mins: 120, cover: { name: 'Paper 1 Markets and Market Failure', rules: CHOOSE, advice: HOURS } },
     { id: 'summer-economics-paper-2', set: 'summer', sid: 'econ', name: 'Economics Paper 2', marks: 80, mins: 120, cover: { name: 'Paper 2 National and International Economy', rules: CHOOSE, advice: HOURS } },
     { id: 'summer-economics-paper-3', set: 'summer', sid: 'econ', name: 'Economics Paper 3', marks: 80, mins: 120, cover: { name: 'Paper 3 Economic Principles and Issues' } },
     { id: 'summer-maths-paper-1', set: 'summer', sid: 'maths', name: 'Maths Paper 1', marks: 100, mins: 120, cover: { name: 'Paper 1', line: PURE + ' 1' } },
+    { id: 'summer-maths-paper-1-b', set: 'summer', sid: 'maths', name: 'Maths Paper 1, set B', marks: 100, mins: 120, cover: { name: 'Paper 1, set B', line: PURE + ' 1' } },
     { id: 'summer-maths-paper-2', set: 'summer', sid: 'maths', name: 'Maths Paper 2', marks: 100, mins: 120, cover: { name: 'Paper 2', line: PURE + ' 2' } },
+    { id: 'summer-maths-paper-2-b', set: 'summer', sid: 'maths', name: 'Maths Paper 2, set B', marks: 100, mins: 120, cover: { name: 'Paper 2, set B', line: PURE + ' 2' } },
     { id: 'summer-cs-component-1', set: 'summer', sid: 'cs', name: 'Comp Sci Component 1', marks: 100, mins: 165, cover: { name: 'Summer mock', line: 'component 1', sub: C1 } },
-    { id: 'summer-cs-component-2', set: 'summer', sid: 'cs', name: 'Comp Sci Component 2', marks: 100, mins: 165, cover: { name: 'Summer mock', line: 'component 2', sub: C2 } }
+    { id: 'summer-cs-component-1-b', set: 'summer', sid: 'cs', name: 'Comp Sci Component 1, set B', marks: 100, mins: 165, cover: { name: 'Summer mock, set B', line: 'component 1', sub: C1 } },
+    { id: 'summer-cs-component-2', set: 'summer', sid: 'cs', name: 'Comp Sci Component 2', marks: 100, mins: 165, cover: { name: 'Summer mock', line: 'component 2', sub: C2 } },
+    { id: 'summer-cs-component-2-b', set: 'summer', sid: 'cs', name: 'Comp Sci Component 2, set B', marks: 100, mins: 165, cover: { name: 'Summer mock, set B', line: 'component 2', sub: C2 } }
   ];
   const U = (A.unseen = { LIST });
   const KEY = /^unseen:(.+)$/;

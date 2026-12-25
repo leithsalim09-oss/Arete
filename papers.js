@@ -419,7 +419,7 @@
     return fig.replace('<figure class="dia">', `<figure class="dia ed-fig${d.type === 'svg' ? '' : ' ed-dark'}">`).replace(/<\/figure>$/, own ? '</figure>' : `<figcaption>Figure ${esc(figNo(q))}</figcaption></figure>`);
   };
   const mathsQuestion = (q, n, total) => {
-    const format = (text) => (A.examText ? A.examText(text) : A.questionMath(A.stripMarks(text), 'maths'));
+    const format = (text, stem) => (A.examText ? A.examText(text, stem) : A.questionMath(A.stripMarks(text), 'maths'));
     const marks = (m) => '<div class="ed-marks">(' + m + ')</div>';
     const parts = q.parts || [];
     const lines = Math.min(36, Math.max(4, total * 3));
@@ -427,7 +427,7 @@
       <b class="ed-number">${n}.</b>
       <div class="ppr-qt ed-text">${format(q.q)}</div>
       ${examFigure(q)}${A.codeHtml ? A.codeHtml(q.code) : ''}
-      ${parts.length ? parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">(${esc(pt.label)})</span><div class="math ed-text">${format(pt.q)}</div>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
+      ${parts.length ? parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">(${esc(pt.label)})</span><div class="math ed-text">${format(pt.q, q.q)}</div>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
       <div class="ed-lines" aria-hidden="true">${'<div></div>'.repeat(lines)}</div>
       <div class="ed-total">(Total for Question ${n} is ${plural(total, 'mark')})</div>
     </article>`;

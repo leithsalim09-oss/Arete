@@ -1,0 +1,883 @@
+{
+ "format": 1,
+ "id": "summer-maths-paper-1-b",
+ "title": "Maths Paper 1: Pure Mathematics, paper B",
+ "subject": "maths",
+ "for": "Summer 2027",
+ "board": "Edexcel-style 9MA0/01",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer ALL questions.",
+  "You should show sufficient working to make your methods clear. Answers without working may not gain full credit.",
+  "Inexact answers should be given to three significant figures unless otherwise stated."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 15,
+ "questions": [
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.1 Surds",
+   "subtopic": "Surds and indices",
+   "difficulty": 1570,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+   "parts": [
+    {
+     "label": "i",
+     "q": "Solve the equation\nx sqrt(3) = x + 4\ngiving your answer in the form a + b sqrt(3), where a and b are integers.",
+     "scheme": [
+      [
+       "M1",
+       "collects the terms in x and factorises: x(sqrt(3) - 1) = 4"
+      ],
+      [
+       "M1",
+       "multiplies top and bottom of 4/(sqrt(3) - 1) by sqrt(3) + 1"
+      ],
+      [
+       "A1",
+       "x = 2 + 2 sqrt(3)"
+      ]
+     ]
+    },
+    {
+     "label": "ii",
+     "q": "Given that\n8^p = (4^q)/2\nexpress q in terms of p.",
+     "scheme": [
+      [
+       "M1",
+       "2^(3p) = 2^(2q - 1), so 3p = 2q - 1"
+      ],
+      [
+       "A1",
+       "q = (3p + 1)/2 oe"
+      ]
+     ]
+    }
+   ],
+   "marks": 5,
+   "source": "New question, 9MA0 style",
+   "explanation": "In (i) factorise before dividing, then rationalise. In (ii) write every number as a power of 2."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "subtopic": "Normal to a curve",
+   "difficulty": 1590,
+   "style": "exam",
+   "q": "The curve C has equation\ny = 6 sqrt(x) - x^2/2   x > 0\nThe point P lies on C and has x coordinate 4\nThe normal to C at P crosses the x-axis at the point Q.\n\nFind the coordinates of Q.",
+   "scheme": [
+    [
+     "M1",
+     "differentiates with at least one term correct: 3x^(-1/2) or x"
+    ],
+    [
+     "A1",
+     "dy/dx = 3x^(-1/2) - x"
+    ],
+    [
+     "B1",
+     "y = 4 when x = 4"
+    ],
+    [
+     "M1",
+     "gradient of the tangent -5/2, so the normal has gradient 2/5, used with their point (4, 4)"
+    ],
+    [
+     "A1",
+     "Q(-6, 0)"
+    ]
+   ],
+   "marks": 5,
+   "source": "New question, 9MA0 style",
+   "explanation": "Write the square root as a power first. The normal is perpendicular to the tangent, so use the negative reciprocal of the gradient, then put y = 0."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.4.0 Binomial expansion",
+   "subtopic": "Unknown constant",
+   "difficulty": 1610,
+   "style": "exam",
+   "q": "In the binomial expansion of\n(2 + kx)^6\nwhere k is a non-zero constant, the coefficient of x^3 is twice the coefficient of x^2.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that k = 3",
+     "scheme": [
+      [
+       "M1",
+       "a correct form for one of the terms: 6C2 (2^4)(k^2) or 6C3 (2^3)(k^3)"
+      ],
+      [
+       "A1",
+       "240k^2 and 160k^3"
+      ],
+      [
+       "M1",
+       "160k^3 = 2(240k^2) and divides by k^2"
+      ],
+      [
+       "A1*",
+       "k = 3 with no errors, using k not equal to 0"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence find the constant term in the expansion of\n(1 + 1/x)(2 + 3x)^6",
+     "scheme": [
+      [
+       "M1",
+       "2^6 + the coefficient of x in (2 + 3x)^6, which is 6(2^5)(3)"
+      ],
+      [
+       "A1",
+       "64 + 576 = 640"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "New question, 9MA0 style",
+   "explanation": "Write down both coefficients in full, with the powers of 2 and of k. In (b) find every pair of terms whose powers of x cancel."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.10.1 Magnitude and direction",
+   "subtopic": "Lengths and unknowns",
+   "difficulty": 1620,
+   "style": "exam",
+   "q": "The vectors a and b are given by\na = 2i - j + 2k   b = i + 2j",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find the vector that has magnitude 12 and is in the opposite direction to the vector a.",
+     "scheme": [
+      [
+       "M1",
+       "|a| = sqrt(2^2 + (-1)^2 + 2^2) = 3 and multiplies a by ±12/3"
+      ],
+      [
+       "A1",
+       "-8i + 4j - 8k"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Given that |a + λb| = sqrt(29), where λ is a constant, find the possible values of λ.",
+     "scheme": [
+      [
+       "M1",
+       "a + λb = (2 + λ)i + (-1 + 2λ)j + 2k"
+      ],
+      [
+       "M1",
+       "(2 + λ)^2 + (2λ - 1)^2 + 4 = 29, which simplifies to 5λ^2 = 20"
+      ],
+      [
+       "A1",
+       "λ = 2 and λ = -2"
+      ]
+     ]
+    }
+   ],
+   "marks": 5,
+   "source": "New question, 9MA0 style",
+   "explanation": "Find the length of a first. In (b) write a + λb as one vector, square each component and set the total equal to the square of the length."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "subtopic": "Two circles",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "Figure 1 shows two circles with centres A and B.\nEach circle has radius 6 cm and the distance AB is 6 sqrt(3) cm.\nThe circles meet at the points P and Q.\nThe region R, shown shaded in Figure 1, lies inside both circles.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that angle PAQ = pi/3 radians.",
+     "scheme": [
+      [
+       "M1",
+       "the midpoint of AB is 3 sqrt(3) cm from A: cos(PAB) = (3 sqrt(3))/6, or the cosine rule in triangle APB"
+      ],
+      [
+       "A1*",
+       "angle PAB = pi/6, so angle PAQ = 2(pi/6) = pi/3"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find the exact area of R.",
+     "scheme": [
+      [
+       "M1",
+       "area of one segment: (1/2)(6)^2(pi/3) - (1/2)(6)^2 sin(pi/3)"
+      ],
+      [
+       "M1",
+       "doubles their segment"
+      ],
+      [
+       "A1",
+       "(12 pi - 18 sqrt(3)) cm^2"
+      ]
+     ]
+    }
+   ],
+   "marks": 5,
+   "source": "New question, 9MA0 style",
+   "explanation": "The line AB cuts angle PAQ in half. R is made of two equal segments, one from each circle.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Two equal circles with centres A and B that meet at P above and Q below the line AB, with the region inside both circles shaded",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" style=\"width:504px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M180.0,76.0 A78,78 0 0 1 180.0,154.0 A78,78 0 0 1 180.0,76.0 Z\" fill=\"#bbb\"/>\n<circle cx=\"112.5\" cy=\"115.0\" r=\"78\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/><circle cx=\"112.5\" cy=\"115.0\" r=\"2.5\"/>\n<circle cx=\"247.5\" cy=\"115.0\" r=\"78\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/><circle cx=\"247.5\" cy=\"115.0\" r=\"2.5\"/>\n<text x=\"100.5\" y=\"120.0\" text-anchor=\"middle\" font-style=\"italic\">A</text>\n<text x=\"259.5\" y=\"120.0\" text-anchor=\"middle\" font-style=\"italic\">B</text>\n<text x=\"180.0\" y=\"64.0\" text-anchor=\"middle\" font-style=\"italic\">P</text>\n<text x=\"180.0\" y=\"172.0\" text-anchor=\"middle\" font-style=\"italic\">Q</text>\n<text x=\"180.0\" y=\"120.0\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "subtopic": "Restricted domain",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "The function f is defined by\nf(x) = x^2 - 8x + 18   x ≥ k\nwhere k is a constant.\n\nGiven that k has the smallest value for which f has an inverse function,",
+   "parts": [
+    {
+     "label": "a",
+     "q": "state the value of k.",
+     "scheme": [
+      [
+       "B1",
+       "k = 4"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find f^(-1)(x) and state its domain.",
+     "scheme": [
+      [
+       "M1",
+       "completes the square: y = (x - 4)^2 + 2 and starts to make x the subject"
+      ],
+      [
+       "A1",
+       "f^(-1)(x) = 4 + sqrt(x - 2), with the positive root only"
+      ],
+      [
+       "B1",
+       "x ≥ 2"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Solve the equation f(x) = f^(-1)(x), giving a reason for your answer.",
+     "scheme": [
+      [
+       "M1",
+       "uses f(x) = x (or f^(-1)(x) = x): x^2 - 9x + 18 = 0"
+      ],
+      [
+       "A1",
+       "x = 3 and x = 6"
+      ],
+      [
+       "A1",
+       "x = 6 only, because x = 3 is not in the domain x ≥ 4"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, 9MA0 style",
+   "explanation": "Complete the square to find the turning point. The graphs of f and its inverse meet on the line y = x, so solve f(x) = x and check the domain."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.4.4 Geometric series",
+   "subtopic": "Convergence and sum",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "The first three terms of a geometric series are\n1, (2x - 1), (2x - 1)^2\nwhere x is a constant.\nThe series is convergent.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find the range of possible values of x.",
+     "scheme": [
+      [
+       "M1",
+       "|2x - 1| < 1, so -1 < 2x - 1 < 1"
+      ],
+      [
+       "A1",
+       "0 < x < 1"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Given that the sum to infinity of the series is 3, find the value of x.",
+     "scheme": [
+      [
+       "M1",
+       "1/(1 - (2x - 1)) = 3"
+      ],
+      [
+       "A1",
+       "x = 5/6"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Show that the sum of the first 5 terms is greater than 2.6",
+     "scheme": [
+      [
+       "B1",
+       "r = 2/3, so the sum is (1 - (2/3)^5)/(1 - 2/3) = 211/81 = awrt 2.605, which is greater than 2.6"
+      ]
+     ]
+    }
+   ],
+   "marks": 5,
+   "source": "New question, 9MA0 style",
+   "explanation": "The common ratio is 2x - 1. A geometric series converges only when the ratio lies between -1 and 1."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.6.5 Log graphs",
+   "subtopic": "Logarithmic scale",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "The loudness of a sound, L decibels, is modelled by the equation\nL = 10 log_10 (I/I_0)\nwhere I is the intensity of the sound and I_0 is a positive constant.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that, when the intensity of a sound is doubled, its loudness increases by approximately 3 decibels.",
+     "scheme": [
+      [
+       "M1",
+       "considers 10 log_10 (2I/I_0) - 10 log_10 (I/I_0)"
+      ],
+      [
+       "A1*",
+       "10 log_10 2 = 3.01..., which is approximately 3"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The intensity of the sound of a siren is inversely proportional to the square of the distance from the siren.\nAt a distance of 10 metres the loudness of the siren is 94 decibels.\nFind, according to the model, the distance at which the loudness of the siren is 70 decibels, giving your answer to the nearest metre.",
+     "scheme": [
+      [
+       "M1",
+       "I = c/d^2, so the ratio of the two intensities is (d/10)^2"
+      ],
+      [
+       "M1",
+       "94 - 70 = 10 log_10 ((d/10)^2)"
+      ],
+      [
+       "A1",
+       "20 log_10 (d/10) = 24 oe"
+      ],
+      [
+       "A1",
+       "d = 158"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "State one limitation of the model in part (b).",
+     "scheme": [
+      [
+       "B1",
+       "a valid reason, for example: buildings, wind or other sounds are ignored, or the model gives an infinite intensity as d approaches 0"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, 9MA0 style",
+   "explanation": "Use the laws of logarithms so that I_0 cancels. In (b) the intensity ratio is a square, so the power law gives 20 log."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.3 Chain, product, quotient",
+   "subtopic": "Stationary points and roots",
+   "difficulty": 1750,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nFigure 2 shows a sketch of the curve C with equation y = f(x), where\nf(x) = (x^2 - 3)e^x   x ∈ ℝ",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Use calculus to find the exact coordinates of the stationary points of C.",
+     "scheme": [
+      [
+       "M1",
+       "product rule: 2x e^x + (x^2 - 3)e^x"
+      ],
+      [
+       "A1",
+       "f'(x) = (x^2 + 2x - 3)e^x"
+      ],
+      [
+       "M1",
+       "(x + 3)(x - 1) = 0, since e^x is never 0"
+      ],
+      [
+       "A1",
+       "(1, -2e) and (-3, 6e^(-3))"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find the values of x at which C has a point of inflection, giving your answers as exact values.",
+     "scheme": [
+      [
+       "M1",
+       "f''(x) = (x^2 + 4x - 1)e^x and sets f''(x) = 0"
+      ],
+      [
+       "A1",
+       "x = -2 ± sqrt(5)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "State the range of values of the constant k for which the equation f(x) = k has exactly three real roots.",
+     "scheme": [
+      [
+       "M1",
+       "uses the maximum value 6e^(-3) and the fact that f(x) approaches 0 as x becomes large and negative"
+      ],
+      [
+       "A1ft",
+       "0 < k < 6e^(-3)"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "New question, 9MA0 style",
+   "explanation": "Take out the factor e^x, which is never zero. The number of roots of f(x) = k is the number of times that a horizontal line meets C.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A curve that rises slowly from the x-axis to a small maximum, falls to a minimum below the x-axis and then rises steeply",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<line x1=\"28.0\" y1=\"115.3\" x2=\"350.0\" y2=\"115.3\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"245.1\" y1=\"230.0\" x2=\"245.1\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"131.3\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"253.1\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"233.1\" y=\"131.3\" text-anchor=\"middle\">O</text>\n<path d=\"M35.2,114.1 L35.7,114.0 L36.2,114.0 L36.7,114.0 L37.1,114.0 L37.6,114.0 L38.1,114.0 L38.6,114.0 L39.0,114.0 L39.5,114.0 L40.0,113.9 L40.4,113.9 L40.9,113.9 L41.4,113.9 L41.9,113.9 L42.3,113.9 L42.8,113.9 L43.3,113.9 L43.8,113.9 L44.2,113.8 L44.7,113.8 L45.2,113.8 L45.7,113.8 L46.1,113.8 L46.6,113.8 L47.1,113.8 L47.5,113.8 L48.0,113.8 L48.5,113.7 L49.0,113.7 L49.4,113.7 L49.9,113.7 L50.4,113.7 L50.9,113.7 L51.3,113.7 L51.8,113.7 L52.3,113.6 L52.8,113.6 L53.2,113.6 L53.7,113.6 L54.2,113.6 L54.7,113.6 L55.1,113.6 L55.6,113.6 L56.1,113.5 L56.5,113.5 L57.0,113.5 L57.5,113.5 L58.0,113.5 L58.4,113.5 L58.9,113.5 L59.4,113.4 L59.9,113.4 L60.3,113.4 L60.8,113.4 L61.3,113.4 L61.8,113.4 L62.2,113.4 L62.7,113.4 L63.2,113.3 L63.6,113.3 L64.1,113.3 L64.6,113.3 L65.1,113.3 L65.5,113.3 L66.0,113.3 L66.5,113.2 L67.0,113.2 L67.4,113.2 L67.9,113.2 L68.4,113.2 L68.9,113.2 L69.3,113.2 L69.8,113.1 L70.3,113.1 L70.8,113.1 L71.2,113.1 L71.7,113.1 L72.2,113.1 L72.6,113.0 L73.1,113.0 L73.6,113.0 L74.1,113.0 L74.5,113.0 L75.0,113.0 L75.5,113.0 L76.0,112.9 L76.4,112.9 L76.9,112.9 L77.4,112.9 L77.9,112.9 L78.3,112.9 L78.8,112.8 L79.3,112.8 L79.7,112.8 L80.2,112.8 L80.7,112.8 L81.2,112.8 L81.6,112.7 L82.1,112.7 L82.6,112.7 L83.1,112.7 L83.5,112.7 L84.0,112.7 L84.5,112.7 L85.0,112.6 L85.4,112.6 L85.9,112.6 L86.4,112.6 L86.8,112.6 L87.3,112.6 L87.8,112.5 L88.3,112.5 L88.7,112.5 L89.2,112.5 L89.7,112.5 L90.2,112.5 L90.6,112.4 L91.1,112.4 L91.6,112.4 L92.1,112.4 L92.5,112.4 L93.0,112.4 L93.5,112.3 L94.0,112.3 L94.4,112.3 L94.9,112.3 L95.4,112.3 L95.8,112.3 L96.3,112.2 L96.8,112.2 L97.3,112.2 L97.7,112.2 L98.2,112.2 L98.7,112.2 L99.2,112.1 L99.6,112.1 L100.1,112.1 L100.6,112.1 L101.1,112.1 L101.5,112.1 L102.0,112.0 L102.5,112.0 L102.9,112.0 L103.4,112.0 L103.9,112.0 L104.4,112.0 L104.8,112.0 L105.3,111.9 L105.8,111.9 L106.3,111.9 L106.7,111.9 L107.2,111.9 L107.7,111.9 L108.2,111.8 L108.6,111.8 L109.1,111.8 L109.6,111.8 L110.0,111.8 L110.5,111.8 L111.0,111.8 L111.5,111.7 L111.9,111.7 L112.4,111.7 L112.9,111.7 L113.4,111.7 L113.8,111.7 L114.3,111.7 L114.8,111.6 L115.3,111.6 L115.7,111.6 L116.2,111.6 L116.7,111.6 L117.2,111.6 L117.6,111.6 L118.1,111.6 L118.6,111.5 L119.0,111.5 L119.5,111.5 L120.0,111.5 L120.5,111.5 L120.9,111.5 L121.4,111.5 L121.9,111.5 L122.4,111.5 L122.8,111.4 L123.3,111.4 L123.8,111.4 L124.3,111.4 L124.7,111.4 L125.2,111.4 L125.7,111.4 L126.1,111.4 L126.6,111.4 L127.1,111.4 L127.6,111.4 L128.0,111.4 L128.5,111.3 L129.0,111.3 L129.5,111.3 L129.9,111.3 L130.4,111.3 L130.9,111.3 L131.4,111.3 L131.8,111.3 L132.3,111.3 L132.8,111.3 L133.3,111.3 L133.7,111.3 L134.2,111.3 L134.7,111.3 L135.1,111.3 L135.6,111.3 L136.1,111.3 L136.6,111.3 L137.0,111.3 L137.5,111.3 L138.0,111.3 L138.5,111.3 L138.9,111.3 L139.4,111.3 L139.9,111.3 L140.4,111.3 L140.8,111.3 L141.3,111.3 L141.8,111.3 L142.2,111.3 L142.7,111.3 L143.2,111.3 L143.7,111.3 L144.1,111.4 L144.6,111.4 L145.1,111.4 L145.6,111.4 L146.0,111.4 L146.5,111.4 L147.0,111.4 L147.5,111.4 L147.9,111.4 L148.4,111.5 L148.9,111.5 L149.3,111.5 L149.8,111.5 L150.3,111.5 L150.8,111.5 L151.2,111.6 L151.7,111.6 L152.2,111.6 L152.7,111.6 L153.1,111.6 L153.6,111.7 L154.1,111.7 L154.6,111.7 L155.0,111.7 L155.5,111.8 L156.0,111.8 L156.5,111.8 L156.9,111.8 L157.4,111.9 L157.9,111.9 L158.3,111.9 L158.8,112.0 L159.3,112.0 L159.8,112.0 L160.2,112.1 L160.7,112.1 L161.2,112.2 L161.7,112.2 L162.1,112.2 L162.6,112.3 L163.1,112.3 L163.6,112.4 L164.0,112.4 L164.5,112.5 L165.0,112.5 L165.4,112.6 L165.9,112.6 L166.4,112.7 L166.9,112.7 L167.3,112.8 L167.8,112.8 L168.3,112.9 L168.8,112.9 L169.2,113.0 L169.7,113.1 L170.2,113.1 L170.7,113.2 L171.1,113.2 L171.6,113.3 L172.1,113.4 L172.6,113.4 L173.0,113.5 L173.5,113.6 L174.0,113.7 L174.4,113.7 L174.9,113.8 L175.4,113.9 L175.9,114.0 L176.3,114.1 L176.8,114.2 L177.3,114.2 L177.8,114.3 L178.2,114.4 L178.7,114.5 L179.2,114.6 L179.7,114.7 L180.1,114.8 L180.6,114.9 L181.1,115.0 L181.5,115.1 L182.0,115.2 L182.5,115.3 L183.0,115.4 L183.4,115.5 L183.9,115.6 L184.4,115.8 L184.9,115.9 L185.3,116.0 L185.8,116.1 L186.3,116.2 L186.8,116.4 L187.2,116.5 L187.7,116.6 L188.2,116.8 L188.6,116.9 L189.1,117.0 L189.6,117.2 L190.1,117.3 L190.5,117.4 L191.0,117.6 L191.5,117.7 L192.0,117.9 L192.4,118.1 L192.9,118.2 L193.4,118.4 L193.9,118.5 L194.3,118.7 L194.8,118.9 L195.3,119.0 L195.8,119.2 L196.2,119.4 L196.7,119.6 L197.2,119.7 L197.6,119.9 L198.1,120.1 L198.6,120.3 L199.1,120.5 L199.5,120.7 L200.0,120.9 L200.5,121.1 L201.0,121.3 L201.4,121.5 L201.9,121.7 L202.4,121.9 L202.9,122.1 L203.3,122.3 L203.8,122.6 L204.3,122.8 L204.7,123.0 L205.2,123.2 L205.7,123.5 L206.2,123.7 L206.6,124.0 L207.1,124.2 L207.6,124.5 L208.1,124.7 L208.5,125.0 L209.0,125.2 L209.5,125.5 L210.0,125.7 L210.4,126.0 L210.9,126.3 L211.4,126.5 L211.9,126.8 L212.3,127.1 L212.8,127.4 L213.3,127.7 L213.7,128.0 L214.2,128.3 L214.7,128.6 L215.2,128.9 L215.6,129.2 L216.1,129.5 L216.6,129.8 L217.1,130.1 L217.5,130.4 L218.0,130.8 L218.5,131.1 L219.0,131.4 L219.4,131.8 L219.9,132.1 L220.4,132.4 L220.8,132.8 L221.3,133.1 L221.8,133.5 L222.3,133.9 L222.7,134.2 L223.2,134.6 L223.7,135.0 L224.2,135.3 L224.6,135.7 L225.1,136.1 L225.6,136.5 L226.1,136.9 L226.5,137.3 L227.0,137.7 L227.5,138.1 L227.9,138.5 L228.4,138.9 L228.9,139.3 L229.4,139.7 L229.8,140.1 L230.3,140.6 L230.8,141.0 L231.3,141.4 L231.7,141.8 L232.2,142.3 L232.7,142.7 L233.2,143.2 L233.6,143.6 L234.1,144.1 L234.6,144.5 L235.1,145.0 L235.5,145.5 L236.0,145.9 L236.5,146.4 L236.9,146.9 L237.4,147.4 L237.9,147.8 L238.4,148.3 L238.8,148.8 L239.3,149.3 L239.8,149.8 L240.3,150.3 L240.7,150.8 L241.2,151.3 L241.7,151.8 L242.2,152.3 L242.6,152.8 L243.1,153.3 L243.6,153.9 L244.0,154.4 L244.5,154.9 L245.0,155.4 L245.5,156.0 L245.9,156.5 L246.4,157.0 L246.9,157.6 L247.4,158.1 L247.8,158.6 L248.3,159.2 L248.8,159.7 L249.3,160.2 L249.7,160.8 L250.2,161.3 L250.7,161.9 L251.2,162.4 L251.6,163.0 L252.1,163.5 L252.6,164.1 L253.0,164.6 L253.5,165.2 L254.0,165.7 L254.5,166.3 L254.9,166.8 L255.4,167.4 L255.9,167.9 L256.4,168.5 L256.8,169.0 L257.3,169.6 L257.8,170.1 L258.3,170.6 L258.7,171.2 L259.2,171.7 L259.7,172.3 L260.1,172.8 L260.6,173.3 L261.1,173.9 L261.6,174.4 L262.0,174.9 L262.5,175.4 L263.0,175.9 L263.5,176.4 L263.9,176.9 L264.4,177.4 L264.9,177.9 L265.4,178.4 L265.8,178.9 L266.3,179.4 L266.8,179.8 L267.2,180.3 L267.7,180.7 L268.2,181.2 L268.7,181.6 L269.1,182.0 L269.6,182.5 L270.1,182.9 L270.6,183.3 L271.0,183.6 L271.5,184.0 L272.0,184.4 L272.5,184.7 L272.9,185.1 L273.4,185.4 L273.9,185.7 L274.4,186.0 L274.8,186.3 L275.3,186.5 L275.8,186.8 L276.2,187.0 L276.7,187.2 L277.2,187.4 L277.7,187.6 L278.1,187.8 L278.6,187.9 L279.1,188.0 L279.6,188.1 L280.0,188.2 L280.5,188.3 L281.0,188.3 L281.5,188.3 L281.9,188.3 L282.4,188.3 L282.9,188.2 L283.3,188.1 L283.8,188.0 L284.3,187.8 L284.8,187.6 L285.2,187.4 L285.7,187.1 L286.2,186.8 L286.7,186.5 L287.1,186.2 L287.6,185.8 L288.1,185.3 L288.6,184.9 L289.0,184.4 L289.5,183.8 L290.0,183.2 L290.5,182.6 L290.9,181.9 L291.4,181.2 L291.9,180.4 L292.3,179.6 L292.8,178.7 L293.3,177.8 L293.8,176.8 L294.2,175.8 L294.7,174.7 L295.2,173.5 L295.7,172.3 L296.1,171.1 L296.6,169.7 L297.1,168.4 L297.6,166.9 L298.0,165.4 L298.5,163.8 L299.0,162.1 L299.4,160.4 L299.9,158.6 L300.4,156.7 L300.9,154.7 L301.3,152.7 L301.8,150.5 L302.3,148.3 L302.8,146.0 L303.2,143.6 L303.7,141.1 L304.2,138.6 L304.7,135.9 L305.1,133.1 L305.6,130.2 L306.1,127.3 L306.5,124.2 L307.0,121.0 L307.5,117.7 L308.0,114.3 L308.4,110.7 L308.9,107.1 L309.4,103.3 L309.9,99.4 L310.3,95.4 L310.8,91.2 L311.3,86.9 L311.8,82.5 L312.2,77.9 L312.7,73.2 L313.2,68.3 L313.7,63.3 L314.1,58.1 L314.6,52.8 L315.1,47.3 L315.5,41.6 L316.0,35.8 L316.5,29.8\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.2 Definite integrals and areas",
+   "subtopic": "Line and a reciprocal curve",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nFigure 3 shows a sketch of the curve C with equation y = 4/x, x > 0, and the line l with equation x + y = 5\nThe line l meets C at the points A and B.\nThe region R, shown shaded in Figure 3, is bounded by C and l.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Use algebra to find the coordinates of A and the coordinates of B.",
+     "scheme": [
+      [
+       "M1",
+       "5 - x = 4/x, so x^2 - 5x + 4 = 0"
+      ],
+      [
+       "A1",
+       "A(1, 4) and B(4, 1)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find the exact area of R, giving your answer in the form p + q ln 2, where p and q are rational numbers.",
+     "scheme": [
+      [
+       "M1",
+       "int_1^4 (5 - x - 4/x) dx, or the area of the trapezium 15/2 minus the area under C"
+      ],
+      [
+       "B1",
+       "∫ 4/x dx = 4 ln x"
+      ],
+      [
+       "A1",
+       "[5x - x^2/2 - 4 ln x] oe"
+      ],
+      [
+       "dM1",
+       "uses the limits 4 and 1 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "15/2 - 8 ln 2"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, 9MA0 style",
+   "explanation": "Find where the line and the curve meet, then integrate the upper graph minus the lower graph. The integral of 4/x is 4 ln x.",
+   "diagram": {
+    "type": "svg",
+    "alt": "The curve y = 4/x and the line x + y = 5 meeting at A and B, with the region between them shaded",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M104.0,79.8 L106.4,85.2 L108.8,90.2 L111.1,94.7 L113.5,98.9 L115.9,102.7 L118.2,106.3 L120.6,109.6 L123.0,112.6 L125.4,115.4 L127.8,118.1 L130.1,120.6 L132.5,122.9 L134.9,125.1 L137.2,127.1 L139.6,129.0 L142.0,130.9 L144.4,132.6 L146.8,134.2 L149.1,135.8 L151.5,137.2 L153.9,138.7 L156.3,140.0 L158.6,141.3 L161.0,142.5 L163.4,143.6 L165.8,144.8 L168.1,145.8 L170.5,146.8 L172.9,147.8 L175.3,148.8 L177.6,149.7 L180.0,150.5 L182.4,151.4 L184.8,152.2 L187.1,152.9 L189.5,153.7 L191.9,154.4 L194.2,155.1 L196.6,155.8 L199.0,156.4 L201.4,157.0 L203.8,157.7 L206.1,158.2 L208.5,158.8 L210.9,159.4 L213.2,159.9 L215.6,160.4 L218.0,160.9 L220.4,161.4 L222.8,161.9 L225.1,162.4 L227.5,162.8 L229.9,163.2 L232.2,163.7 L234.6,164.1 L237.0,164.5 L239.4,164.9 L241.8,165.3 L244.1,165.6 L246.5,166.0 Z\" fill=\"#bbb\"/>\n<line x1=\"28.0\" y1=\"194.8\" x2=\"350.0\" y2=\"194.8\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"56.5\" y1=\"230.0\" x2=\"56.5\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"210.8\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"64.5\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"44.5\" y=\"210.8\" text-anchor=\"middle\">O</text>\n<path d=\"M90.7,35.0 L91.3,37.7 L91.9,40.3 L92.4,42.8 L93.0,45.2 L93.6,47.5 L94.2,49.8 L94.8,52.0 L95.3,54.1 L95.9,56.2 L96.5,58.2 L97.1,60.1 L97.7,62.0 L98.2,63.9 L98.8,65.7 L99.4,67.4 L100.0,69.1 L100.6,70.7 L101.1,72.4 L101.7,73.9 L102.3,75.5 L102.9,76.9 L103.4,78.4 L104.0,79.8 L104.6,81.2 L105.2,82.6 L105.8,83.9 L106.3,85.2 L106.9,86.4 L107.5,87.7 L108.1,88.9 L108.7,90.0 L109.2,91.2 L109.8,92.3 L110.4,93.4 L111.0,94.5 L111.6,95.5 L112.1,96.6 L112.7,97.6 L113.3,98.6 L113.9,99.6 L114.5,100.5 L115.0,101.4 L115.6,102.4 L116.2,103.2 L116.8,104.1 L117.4,105.0 L117.9,105.8 L118.5,106.7 L119.1,107.5 L119.7,108.3 L120.3,109.1 L120.8,109.8 L121.4,110.6 L122.0,111.3 L122.6,112.1 L123.2,112.8 L123.7,113.5 L124.3,114.2 L124.9,114.9 L125.5,115.5 L126.0,116.2 L126.6,116.9 L127.2,117.5 L127.8,118.1 L128.4,118.7 L128.9,119.4 L129.5,119.9 L130.1,120.5 L130.7,121.1 L131.3,121.7 L131.8,122.2 L132.4,122.8 L133.0,123.3 L133.6,123.9 L134.2,124.4 L134.7,124.9 L135.3,125.4 L135.9,126.0 L136.5,126.5 L137.1,126.9 L137.6,127.4 L138.2,127.9 L138.8,128.4 L139.4,128.8 L140.0,129.3 L140.5,129.7 L141.1,130.2 L141.7,130.6 L142.3,131.1 L142.9,131.5 L143.4,131.9 L144.0,132.3 L144.6,132.7 L145.2,133.1 L145.8,133.5 L146.3,133.9 L146.9,134.3 L147.5,134.7 L148.1,135.1 L148.7,135.5 L149.2,135.8 L149.8,136.2 L150.4,136.6 L151.0,136.9 L151.5,137.3 L152.1,137.6 L152.7,138.0 L153.3,138.3 L153.9,138.6 L154.4,139.0 L155.0,139.3 L155.6,139.6 L156.2,140.0 L156.8,140.3 L157.3,140.6 L157.9,140.9 L158.5,141.2 L159.1,141.5 L159.7,141.8 L160.2,142.1 L160.8,142.4 L161.4,142.7 L162.0,143.0 L162.6,143.2 L163.1,143.5 L163.7,143.8 L164.3,144.1 L164.9,144.3 L165.5,144.6 L166.0,144.9 L166.6,145.1 L167.2,145.4 L167.8,145.7 L168.4,145.9 L168.9,146.2 L169.5,146.4 L170.1,146.7 L170.7,146.9 L171.3,147.1 L171.8,147.4 L172.4,147.6 L173.0,147.9 L173.6,148.1 L174.1,148.3 L174.7,148.5 L175.3,148.8 L175.9,149.0 L176.5,149.2 L177.0,149.4 L177.6,149.7 L178.2,149.9 L178.8,150.1 L179.4,150.3 L179.9,150.5 L180.5,150.7 L181.1,150.9 L181.7,151.1 L182.3,151.3 L182.8,151.5 L183.4,151.7 L184.0,151.9 L184.6,152.1 L185.2,152.3 L185.7,152.5 L186.3,152.7 L186.9,152.9 L187.5,153.0 L188.1,153.2 L188.6,153.4 L189.2,153.6 L189.8,153.8 L190.4,153.9 L191.0,154.1 L191.5,154.3 L192.1,154.5 L192.7,154.6 L193.3,154.8 L193.9,155.0 L194.4,155.1 L195.0,155.3 L195.6,155.5 L196.2,155.6 L196.7,155.8 L197.3,156.0 L197.9,156.1 L198.5,156.3 L199.1,156.4 L199.6,156.6 L200.2,156.7 L200.8,156.9 L201.4,157.0 L202.0,157.2 L202.5,157.3 L203.1,157.5 L203.7,157.6 L204.3,157.8 L204.9,157.9 L205.4,158.1 L206.0,158.2 L206.6,158.4 L207.2,158.5 L207.8,158.6 L208.3,158.8 L208.9,158.9 L209.5,159.0 L210.1,159.2 L210.7,159.3 L211.2,159.4 L211.8,159.6 L212.4,159.7 L213.0,159.8 L213.6,160.0 L214.1,160.1 L214.7,160.2 L215.3,160.3 L215.9,160.5 L216.5,160.6 L217.0,160.7 L217.6,160.8 L218.2,161.0 L218.8,161.1 L219.3,161.2 L219.9,161.3 L220.5,161.4 L221.1,161.6 L221.7,161.7 L222.2,161.8 L222.8,161.9 L223.4,162.0 L224.0,162.1 L224.6,162.2 L225.1,162.4 L225.7,162.5 L226.3,162.6 L226.9,162.7 L227.5,162.8 L228.0,162.9 L228.6,163.0 L229.2,163.1 L229.8,163.2 L230.4,163.3 L230.9,163.4 L231.5,163.5 L232.1,163.6 L232.7,163.7 L233.3,163.8 L233.8,163.9 L234.4,164.0 L235.0,164.1 L235.6,164.2 L236.2,164.3 L236.7,164.4 L237.3,164.5 L237.9,164.6 L238.5,164.7 L239.1,164.8 L239.6,164.9 L240.2,165.0 L240.8,165.1 L241.4,165.2 L241.9,165.3 L242.5,165.4 L243.1,165.5 L243.7,165.6 L244.3,165.7 L244.8,165.7 L245.4,165.8 L246.0,165.9 L246.6,166.0 L247.2,166.1 L247.7,166.2 L248.3,166.3 L248.9,166.4 L249.5,166.4 L250.1,166.5 L250.6,166.6 L251.2,166.7 L251.8,166.8 L252.4,166.9 L253.0,166.9 L253.5,167.0 L254.1,167.1 L254.7,167.2 L255.3,167.3 L255.9,167.3 L256.4,167.4 L257.0,167.5 L257.6,167.6 L258.2,167.7 L258.8,167.7 L259.3,167.8 L259.9,167.9 L260.5,168.0 L261.1,168.0 L261.7,168.1 L262.2,168.2 L262.8,168.3 L263.4,168.3 L264.0,168.4 L264.5,168.5 L265.1,168.6 L265.7,168.6 L266.3,168.7 L266.9,168.8 L267.4,168.9 L268.0,168.9 L268.6,169.0 L269.2,169.1 L269.8,169.1 L270.3,169.2 L270.9,169.3 L271.5,169.3 L272.1,169.4 L272.7,169.5 L273.2,169.5 L273.8,169.6 L274.4,169.7 L275.0,169.7 L275.6,169.8 L276.1,169.9 L276.7,169.9 L277.3,170.0 L277.9,170.1 L278.5,170.1 L279.0,170.2 L279.6,170.3 L280.2,170.3 L280.8,170.4 L281.4,170.5 L281.9,170.5 L282.5,170.6 L283.1,170.6 L283.7,170.7 L284.3,170.8 L284.8,170.8 L285.4,170.9 L286.0,170.9 L286.6,171.0 L287.2,171.1 L287.7,171.1 L288.3,171.2 L288.9,171.2 L289.5,171.3 L290.0,171.4 L290.6,171.4 L291.2,171.5 L291.8,171.5 L292.4,171.6 L292.9,171.6 L293.5,171.7 L294.1,171.8 L294.7,171.8 L295.3,171.9 L295.8,171.9 L296.4,172.0 L297.0,172.0 L297.6,172.1 L298.2,172.1 L298.7,172.2 L299.3,172.3 L299.9,172.3 L300.5,172.4 L301.1,172.4 L301.6,172.5 L302.2,172.5 L302.8,172.6 L303.4,172.6 L304.0,172.7 L304.5,172.7 L305.1,172.8 L305.7,172.8 L306.3,172.9 L306.9,172.9 L307.4,173.0 L308.0,173.0 L308.6,173.1 L309.2,173.1 L309.8,173.2 L310.3,173.2 L310.9,173.3 L311.5,173.3 L312.1,173.4 L312.6,173.4 L313.2,173.5 L313.8,173.5 L314.4,173.6 L315.0,173.6 L315.5,173.7 L316.1,173.7 L316.7,173.8 L317.3,173.8 L317.9,173.9 L318.4,173.9 L319.0,173.9 L319.6,174.0 L320.2,174.0 L320.8,174.1 L321.3,174.1 L321.9,174.2 L322.5,174.2\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<line x1=\"37.5\" y1=\"39.5\" x2=\"313.0\" y2=\"206.2\" stroke=\"#000\" stroke-width=\"1.4\"/>\n<circle cx=\"104.0\" cy=\"79.8\" r=\"2.5\"/>\n<circle cx=\"246.5\" cy=\"166.0\" r=\"2.5\"/>\n<text x=\"115.9\" y=\"69.7\" text-anchor=\"middle\" font-style=\"italic\">A</text>\n<text x=\"258.4\" y=\"155.9\" text-anchor=\"middle\" font-style=\"italic\">B</text>\n<text x=\"161.0\" y=\"130.1\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n<text x=\"308.2\" y=\"164.6\" text-anchor=\"middle\" font-style=\"italic\">C</text>\n<text x=\"310.6\" y=\"186.1\" text-anchor=\"middle\" font-style=\"italic\">l</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.5.7 Trig proofs",
+   "subtopic": "Double angles",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Prove that\n(1 + sin 2θ)/(cos 2θ) ≡ (1 + tan θ)/(1 - tan θ)",
+     "scheme": [
+      [
+       "M1",
+       "uses sin 2θ = 2 sin θ cos θ and cos 2θ = cos^2 θ - sin^2 θ"
+      ],
+      [
+       "M1",
+       "numerator = sin^2 θ + cos^2 θ + 2 sin θ cos θ = (cos θ + sin θ)^2"
+      ],
+      [
+       "A1",
+       "cancels to (cos θ + sin θ)/(cos θ - sin θ)"
+      ],
+      [
+       "A1*",
+       "divides top and bottom by cos θ to reach the given result with no errors"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence solve, for 0° < θ < 360°, the equation\n(1 + sin 2θ)/(cos 2θ) = 3\ngiving your answers to one decimal place.",
+     "scheme": [
+      [
+       "M1",
+       "1 + tan θ = 3(1 - tan θ), so tan θ = 1/2"
+      ],
+      [
+       "A1",
+       "θ = awrt 26.6°"
+      ],
+      [
+       "A1",
+       "θ = awrt 206.6° and no others in the range"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, 9MA0 style",
+   "explanation": "Write everything in terms of sin θ and cos θ, and use 1 = sin^2 θ + cos^2 θ on the top. Then divide by cos θ."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.4 Implicit and parametric",
+   "subtopic": "Implicit differentiation",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "The curve C has equation\ny^3 - 3xy + x^2 = -1",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that\ndy/dx = (3y - 2x)/(3y^2 - 3x)",
+     "scheme": [
+      [
+       "M1",
+       "y^3 differentiates to 3y^2 dy/dx"
+      ],
+      [
+       "M1",
+       "the product rule on 3xy: 3y + 3x dy/dx"
+      ],
+      [
+       "A1*",
+       "3y^2 dy/dx - 3y - 3x dy/dx + 2x = 0, rearranged to the given result cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find an equation of the tangent to C at the point (2, 1).",
+     "scheme": [
+      [
+       "M1",
+       "substitutes x = 2, y = 1: gradient 1/3"
+      ],
+      [
+       "A1",
+       "y - 1 = (1/3)(x - 2), or x - 3y + 1 = 0"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The curve C has a stationary point whose coordinates are integers. Find the coordinates of this point.",
+     "scheme": [
+      [
+       "M1",
+       "3y - 2x = 0, so x = (3/2)y"
+      ],
+      [
+       "M1",
+       "substitutes into C: 4y^3 - 9y^2 + 4 = 0 and looks for an integer root"
+      ],
+      [
+       "A1",
+       "(3, 2), with y = 2 shown to satisfy the equation"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "New question, 9MA0 style",
+   "explanation": "The term 3xy needs the product rule. At a stationary point the numerator of dy/dx is zero, which links x and y."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q13",
+   "n": 13,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.6 Differential equations",
+   "subtopic": "Seasonal growth",
+   "difficulty": 1860,
+   "style": "exam",
+   "q": "The number of fish in a lake, P, at time t years after the lake was first stocked is modelled by the differential equation\ndP/dt = (P/10)(1 + sin t)   t ≥ 0\nwhere t is measured in radians.\n\nGiven that there were 500 fish in the lake when it was first stocked,",
+   "parts": [
+    {
+     "label": "a",
+     "q": "solve the differential equation to show that\nln(P/500) = (t + 1 - cos t)/10",
+     "scheme": [
+      [
+       "B1",
+       "separates: ∫ (1/P) dP = ∫ (1/10)(1 + sin t) dt"
+      ],
+      [
+       "M1",
+       "integrates to the form ln P = αt + β cos t"
+      ],
+      [
+       "A1",
+       "ln P = (1/10)(t - cos t) + c"
+      ],
+      [
+       "M1",
+       "uses P = 500 when t = 0: c = ln 500 + 1/10"
+      ],
+      [
+       "A1*",
+       "combines the logarithms to reach the given result with no errors"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find, to 3 significant figures, the number of fish predicted by the model when t = pi",
+     "scheme": [
+      [
+       "B1",
+       "awrt 836, from ln(P/500) = (pi + 2)/10"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Explain why, according to the model, the number of fish never decreases.",
+     "scheme": [
+      [
+       "M1",
+       "considers the sign of dP/dt, using sin t ≥ -1"
+      ],
+      [
+       "A1",
+       "1 + sin t ≥ 0 and P > 0, so dP/dt ≥ 0 for all t"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "New question, 9MA0 style",
+   "explanation": "Put P with dP and t with dt. The integral of sin t is -cos t, so the constant is not just ln 500."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q14",
+   "n": 14,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.4 Integration by substitution",
+   "subtopic": "Substitution then parts",
+   "difficulty": 1890,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nFigure 4 shows a sketch of the curve with equation\ny = sin(sqrt(x))   0 ≤ x ≤ pi^2\nwhere x is measured in radians.\nThe region R, shown shaded in Figure 4, is bounded by the curve and the x-axis.\n\nUse the substitution x = u^2, where u ≥ 0, to find the exact area of R.",
+   "scheme": [
+    [
+     "B1",
+     "dx/du = 2u"
+    ],
+    [
+     "M1",
+     "full substitution: ∫ 2u sin u du"
+    ],
+    [
+     "B1",
+     "limits 0 and pi, or returns to x before substituting"
+    ],
+    [
+     "M1",
+     "integration by parts in the correct direction: -2u cos u + ∫ 2 cos u du"
+    ],
+    [
+     "A1",
+     "-2u cos u + 2 sin u"
+    ],
+    [
+     "A1",
+     "2 pi"
+    ]
+   ],
+   "marks": 6,
+   "source": "New question, 9MA0 style",
+   "explanation": "Differentiate x = u^2 to replace dx, and change both limits. The new integral needs integration by parts.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A curve from the origin that rises to a maximum and falls to meet the x-axis again, with the region under it shaded",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M52.9,174.1 L52.9,174.1 L54.1,150.3 L55.4,140.7 L56.6,133.5 L57.8,127.6 L59.1,122.5 L60.3,118.1 L61.5,114.1 L62.8,110.5 L64.0,107.2 L65.2,104.2 L66.4,101.4 L67.7,98.8 L68.9,96.4 L70.1,94.2 L71.4,92.1 L72.6,90.1 L73.8,88.3 L75.1,86.6 L76.3,84.9 L77.5,83.4 L78.7,82.0 L80.0,80.7 L81.2,79.4 L82.4,78.2 L83.7,77.1 L84.9,76.1 L86.1,75.1 L87.3,74.2 L88.6,73.4 L89.8,72.6 L91.0,71.9 L92.3,71.2 L93.5,70.5 L94.7,70.0 L96.0,69.4 L97.2,68.9 L98.4,68.5 L99.6,68.1 L100.9,67.7 L102.1,67.4 L103.3,67.1 L104.6,66.8 L105.8,66.6 L107.0,66.4 L108.3,66.2 L109.5,66.1 L110.7,66.0 L111.9,65.9 L113.2,65.9 L114.4,65.9 L115.6,65.9 L116.9,65.9 L118.1,66.0 L119.3,66.1 L120.5,66.2 L121.8,66.3 L123.0,66.5 L124.2,66.7 L125.5,66.9 L126.7,67.1 L127.9,67.3 L129.2,67.6 L130.4,67.9 L131.6,68.2 L132.8,68.5 L134.1,68.8 L135.3,69.2 L136.5,69.5 L137.8,69.9 L139.0,70.3 L140.2,70.7 L141.5,71.2 L142.7,71.6 L143.9,72.1 L145.1,72.6 L146.4,73.0 L147.6,73.5 L148.8,74.1 L150.1,74.6 L151.3,75.1 L152.5,75.7 L153.7,76.2 L155.0,76.8 L156.2,77.4 L157.4,78.0 L158.7,78.6 L159.9,79.2 L161.1,79.8 L162.4,80.5 L163.6,81.1 L164.8,81.7 L166.0,82.4 L167.3,83.1 L168.5,83.8 L169.7,84.4 L171.0,85.1 L172.2,85.8 L173.4,86.6 L174.7,87.3 L175.9,88.0 L177.1,88.7 L178.3,89.5 L179.6,90.2 L180.8,91.0 L182.0,91.7 L183.3,92.5 L184.5,93.3 L185.7,94.0 L187.0,94.8 L188.2,95.6 L189.4,96.4 L190.6,97.2 L191.9,98.0 L193.1,98.8 L194.3,99.6 L195.6,100.4 L196.8,101.2 L198.0,102.1 L199.2,102.9 L200.5,103.7 L201.7,104.6 L202.9,105.4 L204.2,106.2 L205.4,107.1 L206.6,107.9 L207.9,108.8 L209.1,109.6 L210.3,110.5 L211.5,111.4 L212.8,112.2 L214.0,113.1 L215.2,114.0 L216.5,114.8 L217.7,115.7 L218.9,116.6 L220.2,117.5 L221.4,118.3 L222.6,119.2 L223.8,120.1 L225.1,121.0 L226.3,121.9 L227.5,122.8 L228.8,123.6 L230.0,124.5 L231.2,125.4 L232.4,126.3 L233.7,127.2 L234.9,128.1 L236.1,129.0 L237.4,129.9 L238.6,130.8 L239.8,131.7 L241.1,132.6 L242.3,133.5 L243.5,134.4 L244.7,135.3 L246.0,136.2 L247.2,137.1 L248.4,138.0 L249.7,138.9 L250.9,139.8 L252.1,140.7 L253.4,141.6 L254.6,142.5 L255.8,143.4 L257.0,144.3 L258.3,145.2 L259.5,146.1 L260.7,147.0 L262.0,147.8 L263.2,148.7 L264.4,149.6 L265.6,150.5 L266.9,151.4 L268.1,152.3 L269.3,153.2 L270.6,154.1 L271.8,155.0 L273.0,155.9 L274.3,156.7 L275.5,157.6 L276.7,158.5 L277.9,159.4 L279.2,160.3 L280.4,161.1 L281.6,162.0 L282.9,162.9 L284.1,163.8 L285.3,164.6 L286.6,165.5 L287.8,166.4 L289.0,167.3 L290.2,168.1 L291.5,169.0 L292.7,169.8 L293.9,170.7 L295.2,171.6 L296.4,172.4 L297.6,173.3 L298.8,174.1 L298.8,174.1 Z\" fill=\"#bbb\" stroke=\"none\"/>\n<line x1=\"28.0\" y1=\"174.1\" x2=\"350.0\" y2=\"174.1\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"52.9\" y1=\"230.0\" x2=\"52.9\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"190.1\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"60.9\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"40.9\" y=\"190.1\" text-anchor=\"middle\">O</text>\n<path d=\"M52.9,174.1 L53.3,160.3 L53.7,154.6 L54.1,150.3 L54.6,146.7 L55.0,143.5 L55.4,140.7 L55.8,138.1 L56.2,135.7 L56.6,133.5 L57.0,131.4 L57.4,129.5 L57.8,127.6 L58.2,125.8 L58.7,124.1 L59.1,122.5 L59.5,121.0 L59.9,119.5 L60.3,118.1 L60.7,116.7 L61.1,115.4 L61.5,114.1 L61.9,112.9 L62.3,111.7 L62.8,110.5 L63.2,109.4 L63.6,108.3 L64.0,107.2 L64.4,106.2 L64.8,105.2 L65.2,104.2 L65.6,103.2 L66.0,102.3 L66.4,101.4 L66.9,100.5 L67.3,99.6 L67.7,98.8 L68.1,98.0 L68.5,97.2 L68.9,96.4 L69.3,95.6 L69.7,94.9 L70.1,94.2 L70.5,93.4 L71.0,92.7 L71.4,92.1 L71.8,91.4 L72.2,90.7 L72.6,90.1 L73.0,89.5 L73.4,88.9 L73.8,88.3 L74.2,87.7 L74.6,87.1 L75.1,86.6 L75.5,86.0 L75.9,85.5 L76.3,84.9 L76.7,84.4 L77.1,83.9 L77.5,83.4 L77.9,82.9 L78.3,82.5 L78.7,82.0 L79.2,81.5 L79.6,81.1 L80.0,80.7 L80.4,80.2 L80.8,79.8 L81.2,79.4 L81.6,79.0 L82.0,78.6 L82.4,78.2 L82.8,77.9 L83.2,77.5 L83.7,77.1 L84.1,76.8 L84.5,76.4 L84.9,76.1 L85.3,75.8 L85.7,75.5 L86.1,75.1 L86.5,74.8 L86.9,74.5 L87.3,74.2 L87.8,73.9 L88.2,73.7 L88.6,73.4 L89.0,73.1 L89.4,72.9 L89.8,72.6 L90.2,72.3 L90.6,72.1 L91.0,71.9 L91.4,71.6 L91.9,71.4 L92.3,71.2 L92.7,71.0 L93.1,70.8 L93.5,70.5 L93.9,70.3 L94.3,70.2 L94.7,70.0 L95.1,69.8 L95.5,69.6 L96.0,69.4 L96.4,69.3 L96.8,69.1 L97.2,68.9 L97.6,68.8 L98.0,68.6 L98.4,68.5 L98.8,68.3 L99.2,68.2 L99.6,68.1 L100.1,67.9 L100.5,67.8 L100.9,67.7 L101.3,67.6 L101.7,67.5 L102.1,67.4 L102.5,67.3 L102.9,67.2 L103.3,67.1 L103.7,67.0 L104.2,66.9 L104.6,66.8 L105.0,66.7 L105.4,66.7 L105.8,66.6 L106.2,66.5 L106.6,66.5 L107.0,66.4 L107.4,66.3 L107.8,66.3 L108.3,66.2 L108.7,66.2 L109.1,66.1 L109.5,66.1 L109.9,66.1 L110.3,66.0 L110.7,66.0 L111.1,66.0 L111.5,66.0 L111.9,65.9 L112.4,65.9 L112.8,65.9 L113.2,65.9 L113.6,65.9 L114.0,65.9 L114.4,65.9 L114.8,65.9 L115.2,65.9 L115.6,65.9 L116.0,65.9 L116.5,65.9 L116.9,65.9 L117.3,66.0 L117.7,66.0 L118.1,66.0 L118.5,66.0 L118.9,66.1 L119.3,66.1 L119.7,66.1 L120.1,66.2 L120.5,66.2 L121.0,66.2 L121.4,66.3 L121.8,66.3 L122.2,66.4 L122.6,66.4 L123.0,66.5 L123.4,66.6 L123.8,66.6 L124.2,66.7 L124.6,66.7 L125.1,66.8 L125.5,66.9 L125.9,66.9 L126.3,67.0 L126.7,67.1 L127.1,67.2 L127.5,67.3 L127.9,67.3 L128.3,67.4 L128.7,67.5 L129.2,67.6 L129.6,67.7 L130.0,67.8 L130.4,67.9 L130.8,68.0 L131.2,68.1 L131.6,68.2 L132.0,68.3 L132.4,68.4 L132.8,68.5 L133.3,68.6 L133.7,68.7 L134.1,68.8 L134.5,68.9 L134.9,69.1 L135.3,69.2 L135.7,69.3 L136.1,69.4 L136.5,69.5 L136.9,69.7 L137.4,69.8 L137.8,69.9 L138.2,70.1 L138.6,70.2 L139.0,70.3 L139.4,70.5 L139.8,70.6 L140.2,70.7 L140.6,70.9 L141.0,71.0 L141.5,71.2 L141.9,71.3 L142.3,71.5 L142.7,71.6 L143.1,71.8 L143.5,71.9 L143.9,72.1 L144.3,72.2 L144.7,72.4 L145.1,72.6 L145.6,72.7 L146.0,72.9 L146.4,73.0 L146.8,73.2 L147.2,73.4 L147.6,73.5 L148.0,73.7 L148.4,73.9 L148.8,74.1 L149.2,74.2 L149.7,74.4 L150.1,74.6 L150.5,74.8 L150.9,74.9 L151.3,75.1 L151.7,75.3 L152.1,75.5 L152.5,75.7 L152.9,75.9 L153.3,76.0 L153.7,76.2 L154.2,76.4 L154.6,76.6 L155.0,76.8 L155.4,77.0 L155.8,77.2 L156.2,77.4 L156.6,77.6 L157.0,77.8 L157.4,78.0 L157.8,78.2 L158.3,78.4 L158.7,78.6 L159.1,78.8 L159.5,79.0 L159.9,79.2 L160.3,79.4 L160.7,79.6 L161.1,79.8 L161.5,80.0 L161.9,80.2 L162.4,80.5 L162.8,80.7 L163.2,80.9 L163.6,81.1 L164.0,81.3 L164.4,81.5 L164.8,81.7 L165.2,82.0 L165.6,82.2 L166.0,82.4 L166.5,82.6 L166.9,82.9 L167.3,83.1 L167.7,83.3 L168.1,83.5 L168.5,83.8 L168.9,84.0 L169.3,84.2 L169.7,84.4 L170.1,84.7 L170.6,84.9 L171.0,85.1 L171.4,85.4 L171.8,85.6 L172.2,85.8 L172.6,86.1 L173.0,86.3 L173.4,86.6 L173.8,86.8 L174.2,87.0 L174.7,87.3 L175.1,87.5 L175.5,87.8 L175.9,88.0 L176.3,88.2 L176.7,88.5 L177.1,88.7 L177.5,89.0 L177.9,89.2 L178.3,89.5 L178.8,89.7 L179.2,90.0 L179.6,90.2 L180.0,90.5 L180.4,90.7 L180.8,91.0 L181.2,91.2 L181.6,91.5 L182.0,91.7 L182.4,92.0 L182.9,92.2 L183.3,92.5 L183.7,92.7 L184.1,93.0 L184.5,93.3 L184.9,93.5 L185.3,93.8 L185.7,94.0 L186.1,94.3 L186.5,94.5 L187.0,94.8 L187.4,95.1 L187.8,95.3 L188.2,95.6 L188.6,95.9 L189.0,96.1 L189.4,96.4 L189.8,96.7 L190.2,96.9 L190.6,97.2 L191.0,97.5 L191.5,97.7 L191.9,98.0 L192.3,98.3 L192.7,98.5 L193.1,98.8 L193.5,99.1 L193.9,99.3 L194.3,99.6 L194.7,99.9 L195.1,100.1 L195.6,100.4 L196.0,100.7 L196.4,101.0 L196.8,101.2 L197.2,101.5 L197.6,101.8 L198.0,102.1 L198.4,102.3 L198.8,102.6 L199.2,102.9 L199.7,103.2 L200.1,103.4 L200.5,103.7 L200.9,104.0 L201.3,104.3 L201.7,104.6 L202.1,104.8 L202.5,105.1 L202.9,105.4 L203.3,105.7 L203.8,106.0 L204.2,106.2 L204.6,106.5 L205.0,106.8 L205.4,107.1 L205.8,107.4 L206.2,107.6 L206.6,107.9 L207.0,108.2 L207.4,108.5 L207.9,108.8 L208.3,109.1 L208.7,109.4 L209.1,109.6 L209.5,109.9 L209.9,110.2 L210.3,110.5 L210.7,110.8 L211.1,111.1 L211.5,111.4 L212.0,111.6 L212.4,111.9 L212.8,112.2 L213.2,112.5 L213.6,112.8 L214.0,113.1 L214.4,113.4 L214.8,113.7 L215.2,114.0 L215.6,114.2 L216.1,114.5 L216.5,114.8 L216.9,115.1 L217.3,115.4 L217.7,115.7 L218.1,116.0 L218.5,116.3 L218.9,116.6 L219.3,116.9 L219.7,117.2 L220.2,117.5 L220.6,117.7 L221.0,118.0 L221.4,118.3 L221.8,118.6 L222.2,118.9 L222.6,119.2 L223.0,119.5 L223.4,119.8 L223.8,120.1 L224.3,120.4 L224.7,120.7 L225.1,121.0 L225.5,121.3 L225.9,121.6 L226.3,121.9 L226.7,122.2 L227.1,122.5 L227.5,122.8 L227.9,123.1 L228.3,123.3 L228.8,123.6 L229.2,123.9 L229.6,124.2 L230.0,124.5 L230.4,124.8 L230.8,125.1 L231.2,125.4 L231.6,125.7 L232.0,126.0 L232.4,126.3 L232.9,126.6 L233.3,126.9 L233.7,127.2 L234.1,127.5 L234.5,127.8 L234.9,128.1 L235.3,128.4 L235.7,128.7 L236.1,129.0 L236.5,129.3 L237.0,129.6 L237.4,129.9 L237.8,130.2 L238.2,130.5 L238.6,130.8 L239.0,131.1 L239.4,131.4 L239.8,131.7 L240.2,132.0 L240.6,132.3 L241.1,132.6 L241.5,132.9 L241.9,133.2 L242.3,133.5 L242.7,133.8 L243.1,134.1 L243.5,134.4 L243.9,134.7 L244.3,135.0 L244.7,135.3 L245.2,135.6 L245.6,135.9 L246.0,136.2 L246.4,136.5 L246.8,136.8 L247.2,137.1 L247.6,137.4 L248.0,137.7 L248.4,138.0 L248.8,138.3 L249.3,138.6 L249.7,138.9 L250.1,139.2 L250.5,139.5 L250.9,139.8 L251.3,140.1 L251.7,140.4 L252.1,140.7 L252.5,141.0 L252.9,141.3 L253.4,141.6 L253.8,141.9 L254.2,142.2 L254.6,142.5 L255.0,142.8 L255.4,143.1 L255.8,143.4 L256.2,143.7 L256.6,144.0 L257.0,144.3 L257.5,144.6 L257.9,144.9 L258.3,145.2 L258.7,145.5 L259.1,145.8 L259.5,146.1 L259.9,146.4 L260.3,146.7 L260.7,147.0 L261.1,147.2 L261.5,147.5 L262.0,147.8 L262.4,148.1 L262.8,148.4 L263.2,148.7 L263.6,149.0 L264.0,149.3 L264.4,149.6 L264.8,149.9 L265.2,150.2 L265.6,150.5 L266.1,150.8 L266.5,151.1 L266.9,151.4 L267.3,151.7 L267.7,152.0 L268.1,152.3 L268.5,152.6 L268.9,152.9 L269.3,153.2 L269.7,153.5 L270.2,153.8 L270.6,154.1 L271.0,154.4 L271.4,154.7 L271.8,155.0 L272.2,155.3 L272.6,155.6 L273.0,155.9 L273.4,156.2 L273.8,156.4 L274.3,156.7 L274.7,157.0 L275.1,157.3 L275.5,157.6 L275.9,157.9 L276.3,158.2 L276.7,158.5 L277.1,158.8 L277.5,159.1 L277.9,159.4 L278.4,159.7 L278.8,160.0 L279.2,160.3 L279.6,160.6 L280.0,160.9 L280.4,161.1 L280.8,161.4 L281.2,161.7 L281.6,162.0 L282.0,162.3 L282.5,162.6 L282.9,162.9 L283.3,163.2 L283.7,163.5 L284.1,163.8 L284.5,164.1 L284.9,164.4 L285.3,164.6 L285.7,164.9 L286.1,165.2 L286.6,165.5 L287.0,165.8 L287.4,166.1 L287.8,166.4 L288.2,166.7 L288.6,167.0 L289.0,167.3 L289.4,167.5 L289.8,167.8 L290.2,168.1 L290.7,168.4 L291.1,168.7 L291.5,169.0 L291.9,169.3 L292.3,169.6 L292.7,169.8 L293.1,170.1 L293.5,170.4 L293.9,170.7 L294.3,171.0 L294.8,171.3 L295.2,171.6 L295.6,171.8 L296.0,172.1 L296.4,172.4 L296.8,172.7 L297.2,173.0 L297.6,173.3 L298.0,173.6 L298.4,173.8 L298.8,174.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<text x=\"152.6\" y=\"125.4\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-b-q15",
+   "n": 15,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.3.3 Parametric modelling",
+   "subtopic": "A curve that crosses itself",
+   "difficulty": 1950,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nFigure 5 shows a sketch of the curve C with parametric equations\nx = t^2   y = t^3 - 3t   t ∈ ℝ\nThe curve C crosses itself at the point P, which lies on the x-axis.\nThe region R, shown shaded in Figure 5, is enclosed by the loop of C.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find the coordinates of P and the two values of t at P.",
+     "scheme": [
+      [
+       "M1",
+       "y = 0: t(t^2 - 3) = 0"
+      ],
+      [
+       "A1",
+       "P(3, 0) with t = ± sqrt(3) (t = 0 gives the origin)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The two tangents to C at P meet the y-axis at the points A and B.\nShow that the area of triangle PAB is 9 sqrt(3)",
+     "scheme": [
+      [
+       "M1",
+       "dy/dx = (3t^2 - 3)/(2t)"
+      ],
+      [
+       "A1",
+       "gradients sqrt(3) and - sqrt(3) at P"
+      ],
+      [
+       "M1",
+       "finds A and B: y = ± sqrt(3)(x - 3) meets x = 0 at (0, -3 sqrt(3)) and (0, 3 sqrt(3))"
+      ],
+      [
+       "A1*",
+       "area = (1/2)(6 sqrt(3))(3) = 9 sqrt(3) with no errors"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Find the exact area of R.",
+     "scheme": [
+      [
+       "M1",
+       "area = ∫ y (dx/dt) dt = ∫ (t^3 - 3t)(2t) dt"
+      ],
+      [
+       "A1",
+       "±2 ∫ (2t^4 - 6t^2) dt with limits 0 and sqrt(3), or limits - sqrt(3) and sqrt(3) without the 2"
+      ],
+      [
+       "M1",
+       "integrates to (2/5)t^5 - 2t^3"
+      ],
+      [
+       "dM1",
+       "uses their limits (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "(24 sqrt(3))/5"
+      ]
+     ]
+    }
+   ],
+   "marks": 11,
+   "source": "New question, 9MA0 style",
+   "explanation": "Two values of t give the same point P. By symmetry R is twice the area above the x-axis, and you can use y dx/dt.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A curve symmetric about the x-axis that forms a loop between the origin and the point P on the x-axis, where it crosses itself; the inside of the loop is shaded",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M227.8,120.0 L223.5,116.3 L219.2,112.8 L215.1,109.5 L211.0,106.3 L207.0,103.3 L203.0,100.5 L199.1,97.9 L195.3,95.4 L191.6,93.2 L188.0,91.0 L184.4,89.0 L180.9,87.2 L177.4,85.5 L174.1,84.0 L170.8,82.7 L167.6,81.4 L164.4,80.3 L161.3,79.4 L158.3,78.5 L155.4,77.8 L152.5,77.3 L149.7,76.8 L147.0,76.5 L144.4,76.3 L141.8,76.2 L139.3,76.2 L136.9,76.3 L134.5,76.6 L132.3,76.9 L130.1,77.3 L127.9,77.8 L125.9,78.5 L123.9,79.2 L122.0,79.9 L120.1,80.8 L118.3,81.8 L116.6,82.8 L115.0,83.9 L113.4,85.0 L112.0,86.3 L110.6,87.6 L109.2,88.9 L107.9,90.3 L106.8,91.8 L105.6,93.3 L104.6,94.9 L103.6,96.5 L102.7,98.1 L101.9,99.8 L101.1,101.6 L100.4,103.3 L99.8,105.1 L99.3,106.9 L98.8,108.7 L98.4,110.6 L98.1,112.4 L97.8,114.3 L97.6,116.2 L97.5,118.1 L97.5,120.0 L97.5,121.9 L97.6,123.8 L97.8,125.7 L98.1,127.6 L98.4,129.4 L98.8,131.3 L99.3,133.1 L99.8,134.9 L100.4,136.7 L101.1,138.4 L101.9,140.2 L102.7,141.9 L103.6,143.5 L104.6,145.1 L105.6,146.7 L106.8,148.2 L107.9,149.7 L109.2,151.1 L110.6,152.4 L112.0,153.7 L113.4,155.0 L115.0,156.1 L116.6,157.2 L118.3,158.2 L120.1,159.2 L122.0,160.1 L123.9,160.8 L125.9,161.5 L127.9,162.2 L130.1,162.7 L132.3,163.1 L134.5,163.4 L136.9,163.7 L139.3,163.8 L141.8,163.8 L144.4,163.7 L147.0,163.5 L149.7,163.2 L152.5,162.7 L155.4,162.2 L158.3,161.5 L161.3,160.6 L164.4,159.7 L167.6,158.6 L170.8,157.3 L174.1,156.0 L177.4,154.5 L180.9,152.8 L184.4,151.0 L188.0,149.0 L191.6,146.8 L195.3,144.6 L199.1,142.1 L203.0,139.5 L207.0,136.7 L211.0,133.7 L215.1,130.5 L219.2,127.2 L223.5,123.7 L227.8,120.0 Z\" fill=\"#bbb\"/>\n<line x1=\"28.0\" y1=\"120.0\" x2=\"350.0\" y2=\"120.0\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"97.5\" y1=\"230.0\" x2=\"97.5\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"136.0\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"105.5\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"85.5\" y=\"136.0\" text-anchor=\"middle\">O</text>\n<path d=\"M292.7,189.4 L288.8,184.6 L284.9,179.9 L281.1,175.4 L277.4,170.9 L273.6,166.6 L270.0,162.4 L266.3,158.3 L262.7,154.4 L259.1,150.5 L255.6,146.8 L252.1,143.1 L248.6,139.6 L245.2,136.2 L241.8,132.9 L238.5,129.8 L235.2,126.7 L231.9,123.7 L228.7,120.8 L225.5,118.1 L222.4,115.4 L219.3,112.8 L216.2,110.4 L213.2,108.0 L210.2,105.7 L207.3,103.6 L204.4,101.5 L201.5,99.5 L198.7,97.6 L195.9,95.8 L193.1,94.1 L190.4,92.4 L187.7,90.9 L185.1,89.4 L182.5,88.1 L180.0,86.8 L177.4,85.6 L175.0,84.4 L172.5,83.4 L170.1,82.4 L167.8,81.5 L165.4,80.7 L163.1,79.9 L160.9,79.2 L158.7,78.6 L156.5,78.1 L154.4,77.6 L152.3,77.2 L150.3,76.9 L148.3,76.6 L146.3,76.4 L144.3,76.3 L142.5,76.2 L140.6,76.2 L138.8,76.2 L137.0,76.3 L135.3,76.5 L133.6,76.7 L131.9,77.0 L130.3,77.3 L128.7,77.6 L127.2,78.0 L125.7,78.5 L124.2,79.0 L122.8,79.6 L121.4,80.2 L120.0,80.8 L118.7,81.5 L117.5,82.3 L116.2,83.0 L115.1,83.8 L113.9,84.7 L112.8,85.6 L111.7,86.5 L110.7,87.4 L109.7,88.4 L108.7,89.4 L107.8,90.5 L106.9,91.6 L106.1,92.7 L105.3,93.8 L104.5,95.0 L103.8,96.1 L103.1,97.3 L102.5,98.6 L101.9,99.8 L101.3,101.1 L100.8,102.3 L100.3,103.6 L99.8,105.0 L99.4,106.3 L99.1,107.6 L98.7,109.0 L98.4,110.3 L98.2,111.7 L98.0,113.1 L97.8,114.4 L97.7,115.8 L97.6,117.2 L97.5,118.6 L97.5,120.0 L97.5,121.4 L97.6,122.8 L97.7,124.2 L97.8,125.6 L98.0,126.9 L98.2,128.3 L98.4,129.7 L98.7,131.0 L99.1,132.4 L99.4,133.7 L99.8,135.0 L100.3,136.4 L100.8,137.7 L101.3,138.9 L101.9,140.2 L102.5,141.4 L103.1,142.7 L103.8,143.9 L104.5,145.0 L105.3,146.2 L106.1,147.3 L106.9,148.4 L107.8,149.5 L108.7,150.6 L109.7,151.6 L110.7,152.6 L111.7,153.5 L112.8,154.4 L113.9,155.3 L115.1,156.2 L116.2,157.0 L117.5,157.7 L118.7,158.5 L120.0,159.2 L121.4,159.8 L122.8,160.4 L124.2,161.0 L125.7,161.5 L127.2,162.0 L128.7,162.4 L130.3,162.7 L131.9,163.0 L133.6,163.3 L135.3,163.5 L137.0,163.7 L138.8,163.8 L140.6,163.8 L142.5,163.8 L144.3,163.7 L146.3,163.6 L148.3,163.4 L150.3,163.1 L152.3,162.8 L154.4,162.4 L156.5,161.9 L158.7,161.4 L160.9,160.8 L163.1,160.1 L165.4,159.3 L167.8,158.5 L170.1,157.6 L172.5,156.6 L175.0,155.6 L177.4,154.4 L180.0,153.2 L182.5,151.9 L185.1,150.6 L187.7,149.1 L190.4,147.6 L193.1,145.9 L195.9,144.2 L198.7,142.4 L201.5,140.5 L204.4,138.5 L207.3,136.4 L210.2,134.3 L213.2,132.0 L216.2,129.6 L219.3,127.2 L222.4,124.6 L225.5,121.9 L228.7,119.2 L231.9,116.3 L235.2,113.3 L238.5,110.2 L241.8,107.1 L245.2,103.8 L248.6,100.4 L252.1,96.9 L255.6,93.2 L259.1,89.5 L262.7,85.6 L266.3,81.7 L270.0,77.6 L273.6,73.4 L277.4,69.1 L281.1,64.6 L284.9,60.1 L288.8,55.4 L292.7,50.6\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.7\"/>\n<circle cx=\"227.8\" cy=\"120.0\" r=\"2.5\"/>\n<text x=\"227.8\" y=\"103.6\" text-anchor=\"middle\" font-style=\"italic\">P</text>\n<text x=\"158.3\" y=\"109.0\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n<text x=\"297.3\" y=\"49.9\" text-anchor=\"middle\" font-style=\"italic\">C</text>\n</svg>"
+   }
+  }
+ ]
+}
