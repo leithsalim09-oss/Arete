@@ -1695,6 +1695,7 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .rvg { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start }
 .rvs h2 { display:flex;align-items:center;gap:12px }
 .rvs>.soft { margin-top:4px }
+.rvl { margin-top:10px;color:var(--pink);font-size:15px }
 .rvs>ul { display:grid;margin-top:14px }
 .rvr { display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:14px 0;border-top:1px solid var(--line) }
 .rvr .rvt { justify-self:start;margin:-8px 0 0 -8px }

@@ -10,7 +10,7 @@
   /* ---------- Home ---------- */
   V.reviseTile = () => {
     const l = R.list(), left = l.filter((p) => !R.done(p)), show = left.concat(l.filter((p) => R.done(p))).slice(0, 5);
-    return `<article class="tile wN" data-to="revise">${pad()}<a href="#/revise" aria-label="Revise today"></a><div class="wrv"><div class="chd"><h2>Revise</h2><span>${left.length ? mins(sum(left)) : l.length ? 'Done for today' : 'Nothing set'}</span></div>
+    return `<article class="tile wN" data-to="revise">${pad()}<a href="#/revise" aria-label="Revise today"></a><div class="wrv"><div class="chd"><h2>Revise</h2><span>${left.length ? (R.behind().length ? 'Catching up, ' : '') + mins(sum(left)) : l.length ? 'Done for today' : 'Nothing set'}</span></div>
       <ul>${show.map((p) => `<li class="${p.sid}${R.done(p) ? ' did' : ''}">${V.pip(p.sid)}<b>${esc(V.tname(p.id))}</b>${tick(p)}</li>`).join('')}</ul>${l.length > show.length ? `<span class="rvm">and ${l.length - show.length} more</span>` : ''}</div></article>`;
   };
 
@@ -20,19 +20,20 @@
     return `<li class="rvr${on ? ' did' : ''}">${tick(p)}<div><h3><a href="#/wheel?t=${encodeURIComponent(p.id)}">${esc(V.tname(p.id))}</a><span>${mins(p.m)}</span></h3><p>${e ? esc(`For your ${e.name}, ${V.date(e.date, { day: 'numeric', month: 'long' })}. `) : ''}${esc(p.why)}${p.rest ? ` About ${mins(p.rest)} more after today.` : ''}</p>
       ${on ? '' : `<p class="acts">${part ? `<button class="go" data-act="rvCards" data-t="${id}">Play ${V.plural(part, 'card')}</button>` : ''}<a class="${part ? 'ghost' : 'go'}" href="#/wheel?t=${encodeURIComponent(p.id)}">Practise</a>${p.rest ? `<button class="ghost" data-act="rvAll" data-t="${id}">All of it is done</button>` : ''}<button class="ghost" data-act="rvSkip" data-t="${id}">Not today</button></p>`}</div></li>`;
   };
-  const column = (s, list) => {
+  const late = (b) => `<p class="rvl">You’re about ${mins(Math.max(5, Math.round(b.m / 5) * 5))} behind for your ${esc(b.e.name)}. Your days have extra in them until you’re level.${R.fits() ? '' : ' Not all of it fits before the exams, so the topics worth most come first.'}</p>`;
+  const column = (s, list, behind) => {
     const l = list.filter((p) => p.sid === s.id), then = R.after(s.id, 4), go = R.left(s.id), blank = R.blank(s.id);
     const test = (A.state.exams || []).some((e) => e.subjectId === s.id && e.date === R.today());
     return `<section class="panel rvs ${s.id}" style="--c:${s.color}"><div class="phead"><h2>${V.pip(s.id)}${esc(s.name)}</h2>${l.length > 1 ? `<span class="soft">${mins(sum(l))}</span>` : ''}</div>
-      ${go ? `<p class="soft">${esc(go.e.name)} in ${V.plural(R.gap(R.today(), go.e.date), 'day')}, ${V.plural(go.n, 'topic')} still to revise.</p>` : ''}
+      ${go ? `<p class="soft">${esc(go.e.name)} in ${V.plural(R.gap(R.today(), go.e.date), 'day')}, ${V.plural(go.n, 'topic')} still to revise.</p>` : ''}${behind ? late(behind) : ''}
       ${l.length ? `<ul>${l.map((p) => row(p, go && go.e.id)).join('')}</ul>` : `<p class="soft">${test ? 'Your test is today, so nothing new.' : go ? 'Nothing left on today’s list.' : 'Every topic is revised. The cards in Today keep them there.'}</p>`}
       ${blank ? `<p class="rvb"><a href="#/countdown?id=${encodeURIComponent(blank.id)}">Pick the topics on your ${esc(blank.name)}</a>${V.date(blank.date, { weekday: 'short', day: 'numeric', month: 'short' })}, so they come first here.</p>` : ''}
       ${then.length ? `<div class="rvn"><h3>Next</h3><p>${then.map((t) => `<a href="#/wheel?t=${encodeURIComponent(t.id)}">${esc(V.tname(t.id))}</a>`).join('')}</p><button class="ghost" data-act="rvMore" data-s="${s.id}">Add one to today</button></div>` : ''}</section>`;
   };
   A.routes.revise = {
     render() {
-      const l = R.list(), did = l.filter(R.done).length, left = sum(l.filter((p) => !R.done(p)));
-      return `<div class="dhead"><h1>Revise <i>today.</i></h1><dl><div><dt>Left</dt><dd>${left ? mins(left) : 'Done'}</dd></div><div><dt>Topics</dt><dd>${did} of ${l.length}</dd></div></dl></div><div class="rvg">${V.subjects().map((s) => column(s, l)).join('')}</div>`;
+      const l = R.list(), B = R.behind(), did = l.filter(R.done).length, left = sum(l.filter((p) => !R.done(p)));
+      return `<div class="dhead"><h1>Revise <i>today.</i></h1><dl><div><dt>Left</dt><dd>${left ? mins(left) : 'Done'}</dd></div><div><dt>Topics</dt><dd>${did} of ${l.length}</dd></div></dl></div><div class="rvg">${V.subjects().map((s) => column(s, l, B.find((b) => b.sid === s.id))).join('')}</div>`;
     }
   };
 

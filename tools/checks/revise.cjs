@@ -26,11 +26,25 @@ const add = (k, n) => new Date(Date.parse(k) + n * 864e5).toISOString().slice(0,
   assert.deepEqual([21, 45, 60, 130].map(R.visits), [0, 1, 2, 3]);
   const t = { size: 60, n: 0, days: 4, ready: 0, rated: false };
   assert.equal(R.due(t), 0); assert.equal(R.due({ ...t, days: 3 }), -1); assert.equal(R.due({ ...t, n: 1, days: 8 }), -1); assert.equal(R.due({ ...t, n: 1, days: 11 }), 2);
-  assert.equal(R.due({ ...t, n: 2, days: 60 }), -1, 'looked at enough'); assert.equal(R.due({ ...t, size: 21, days: 60 }), -1, 'a small topic stays done');
-  assert.equal(R.due({ ...t, rated: true, ready: 0.9 }), -1); assert.equal(R.due({ ...t, n: 2, days: 15, rated: true, ready: 0.3 }), 1, 'a weak one still returns');
+  assert.equal(R.due({ ...t, n: 2, days: 60 }), -1, 'looked at enough, and no questions done to say otherwise'); assert.equal(R.due({ ...t, size: 21, days: 60 }), -1, 'a small topic stays done');
+  assert.equal(R.due({ ...t, rated: true, ready: 0.9 }), -1); assert.equal(R.due({ ...t, n: 2, days: 8, rated: true, ready: 0.3 }), 1, 'a weak one still returns');
+  assert.equal(R.due({ ...t, n: 2, days: 14, rated: true, ready: 0.7 }), 0, 'short of an A* it keeps coming back');
   // one on a school day, two on a full day, never two of a subject, and a subject with nothing new left gets its own
-  const b = (id, sid, n = 0, late = 0, i = 0) => ({ id, sid, n, late, i }), l = [b('a', 'maths', 1, 9), b('b', 'econ'), b('c', 'cs', 0, 3), b('d', 'cs', 0, 1)], go = (d, free = [], has = {}) => R.backs(l, d, free, has).map((x) => x.id).join('');
+  const b = (id, sid, n = 0, late = 0, i = 0) => ({ id, sid, n, late, i }), l = [b('a', 'maths', 1, 4), b('b', 'econ'), b('c', 'cs', 0, 3), b('d', 'cs', 0, 1)], go = (d, free = [], has = {}) => R.backs(l, d, free, has).map((x) => x.id).join('');
   assert.equal(go('2027-01-11'), 'c'); assert.equal(go('2027-01-16'), 'cb'); assert.equal(go('2027-01-11', ['cs']), 'cb'); assert.equal(go('2027-01-11', [], { econ: 1 }), '');
+  assert.equal(R.backs([b('a', 'maths', 0, 6), b('b', 'econ')], '2027-01-11', [], {}).length, 2, 'a pile of them clears faster');
+}
+{
+  // behind: measured against the plan made on the first day, so a missed week still shows after it is spread out again
+  const plan = { from: '2027-01-11', days: 14, left: 540 }; // 18 school days' worth, so 30 minutes each
+  assert.equal(R.behindBy(plan, 540, '2027-01-11'), 0); assert.equal(R.behindBy(plan, 510, '2027-01-12'), 0); assert.equal(R.behindBy(plan, 540, '2027-01-12'), 0, 'one school day is not behind');
+  assert.equal(R.behindBy(plan, 540, '2027-01-18'), 270); assert.equal(R.behindBy(plan, 200, '2027-01-18'), 0, 'ahead');
+  // a subject that is behind does its normal pace and a share of what it missed. One that is not stays as it was
+  const sub = (sid, quota, behind, left, days) => ({ sid, quota, rate: 30, behind, must: [left, days] });
+  assert.deepEqual(R.share([sub('maths', 30, 0, 500, 25), sub('econ', 35, 140, 600, 25)], '2027-01-18').quota, [30, 50]);
+  // far behind, the day stays one that can be finished, and it says when not everything fits
+  const far = R.share([sub('maths', 200, 1000, 1500, 23), sub('econ', 150, 800, 900, 22), sub('cs', 80, 500, 600, 24)], '2027-01-18'); assert.ok(far.fits && far.quota.reduce((a, b) => a + b, 0) <= 155.1);
+  const lost = R.share([sub('maths', 300, 1500, 1700, 5), sub('econ', 250, 900, 900, 4)], '2027-02-04'); assert.ok(!lost.fits && lost.quota.reduce((a, b) => a + b, 0) <= 155.1 && lost.quota[1] > 0);
 }
 // follow the plan every day: every topic is finished by its date, and days stay sensible
 for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 110]]) {
@@ -81,6 +95,12 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
       A.render(); o.page = document.querySelectorAll('#v-revise .rvs').length; location.hash = '#/'; return o;
     }, o.csId);
     await page.waitForSelector('.wN li');
+    // two weeks without opening it: every subject says it is behind, the list is bigger, and nothing far off is on it
+    await page.clock.setFixedTime(new Date('2027-01-12T10:00:00'));
+    const gone = await page.evaluate(() => { const R = A.revise, l = R.list(), mock = new Set(A.state.exams.filter((e) => e.ctg).flatMap((e) => e.topicIds)); A.render(); location.hash = '#/revise'; return { b: R.behind().map((x) => [x.sid, x.m, x.days]), m: l.reduce((a, p) => a + p.m, 0), off: l.filter((p) => !mock.has(p.id)).length }; });
+    await page.waitForSelector('.rvl'); gone.says = await page.locator('.rvl').first().textContent();
+    assert.ok(gone.b.length >= 2 && gone.b.every((x) => x[1] > 30 && x[2] >= 1) && gone.m <= 230 && !gone.off); assert.ok(/behind for your/.test(gone.says)); console.log(JSON.stringify(gone));
+    await page.clock.setFixedTime(new Date('2026-12-29T10:00:00'));
     // a big topic finished today is back in four days, does not touch the switch, and its tick can be taken back
     const big = await page.evaluate(() => { const R = A.revise, id = A.subject('econ').topics.find((t) => t.name === 'Market failure').id; A.playCards.setTopic(id, true); return { id, t: A.playCards.revisedAt(id), soon: R.backIn(id) }; });
     await page.clock.setFixedTime(new Date('2027-01-02T10:00:00'));

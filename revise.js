@@ -9,10 +9,13 @@
     FULL_DAY: 2,                               // a weekend or holiday holds twice what a school day does
     HOLIDAYS: [['2026-12-19', '2027-01-03']],
     LEAST: 30,                                 // minutes: a topic is never cut into pieces smaller than this
-    AGAIN_DAYS: 14, AGAIN_READY: 0.5,          // a revised topic comes back after this long, if your questions on it say it has gone
+    AGAIN_DAYS: 14, AGAIN_READY: 0.5, WEAK_DAYS: 7, // after its looks, a topic short of BACK_READY still comes back this often, and one under AGAIN_READY sooner
     BIG: [40, 50, 110],                        // minutes: a topic this big comes back once, twice, three times after it is revised
     BACK_AFTER: [4, 9, 14],                    // days from the last time to each of those
-    BACK_READY: 0.8                            // no need, if your questions on it already say this
+    BACK_READY: 0.8,                           // no need, if your questions on it already say this
+    CATCH: 7,                                  // school days' worth of days to get back on plan after falling behind
+    DAY: [120, 180],                           // the most minutes on a school day: normally, and when that would not fit before the exams. A full day is twice that. Leaves room for cards and Qualifying
+    SOON: 60                                   // days: an exam this close has a plan you can fall behind on
   };
   const at = (k) => { const p = k.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
   const add = (k, n) => new Date(at(k) + n * DAY).toISOString().slice(0, 10), gap = (a, b) => Math.round((at(b) - at(a)) / DAY);
@@ -40,9 +43,10 @@
   };
   // the part of a topic to do today: all of it, unless it is much bigger than the time there is
   const part = (t, mins) => { const m = Math.max(CFG.LEAST, mins), all = t.left <= m * 1.35 || t.left - m < CFG.LEAST * 0.7; return { id: t.id, m: round5(all ? t.left : m), all }; };
+  // x.quota: the minutes to fill, when share has worked them out
   const pick = (x) => {
     if (x.exams.some((e) => e.date === x.today)) return [];
-    const { list, quota } = order(x), out = []; let used = 0;
+    const o = order(x), list = o.list, quota = x.quota == null ? o.quota : x.quota, out = []; let used = 0;
     for (const t of list) {
       const free = quota - used;
       if (out.length && free < 8) break;
@@ -56,19 +60,39 @@
   const backMins = (size) => round5(Math.min(40, Math.max(20, size * 0.3)));
   // days it is overdue (0 is today), or -1 when it is not due. t: { size, n, days (since the last time), ready, rated }
   const due = (t) => {
-    if (t.n < visits(t.size) && !(t.rated && t.ready >= CFG.BACK_READY)) return Math.max(-1, t.days - CFG.BACK_AFTER[t.n]);
-    return t.rated && t.ready < CFG.AGAIN_READY ? Math.max(-1, t.days - CFG.AGAIN_DAYS) : -1;
+    if (t.rated && t.ready >= CFG.BACK_READY) return -1;
+    if (t.n < visits(t.size)) return Math.max(-1, t.days - CFG.BACK_AFTER[t.n]);
+    return t.rated ? Math.max(-1, t.days - (t.ready < CFG.AGAIN_READY ? CFG.WEAK_DAYS : CFG.AGAIN_DAYS)) : -1;
+  };
+
+  /* Behind: more left than an even plan would have by this morning. plan: { from, days, left } is kept from the first day an
+     exam is planned for, so missed days are not forgotten by spreading them out again. Up to a school day's work is not behind. */
+  const rateOf = (plan) => plan.left / Math.max(1, room(plan.from, plan.days));
+  const behindBy = (plan, left, today) => {
+    const gone = Math.min(plan.days, Math.max(0, gap(plan.from, today))), m = left - plan.left * (1 - room(plan.from, gone) / Math.max(1, room(plan.from, plan.days)));
+    return m > Math.max(30, rateOf(plan)) ? Math.round(m) : 0;
+  };
+  // what each subject should do today. subs: [{ sid, quota (from order), rate and behind (minutes), must: [minutes left, days to the exam] }]
+  // Behind means the plan's own pace and a share of what was missed. Then all of it is fitted into a day that can be finished.
+  const share = (subs, today) => {
+    const l = load(today), want = subs.map((s) => (s.behind ? Math.max(s.quota, s.rate * l + s.behind * l / CFG.CATCH) : s.quota)), sum = want.reduce((a, b) => a + b, 0);
+    const must = subs.map((s) => (s.must ? s.must[0] / Math.max(1, room(today, s.must[1])) : 0)), need = must.reduce((a, b) => a + b, 0);
+    const most = Math.min(CFG.DAY[1], Math.max(CFG.DAY[0], need + 25)), cap = (most - 25) * l; // 25 is kept for a topic that is back
+    // too much for one day: what each exam cannot do without comes first, so the soonest exam is not squeezed, then the rest by share
+    const over = want.map((w, i) => Math.max(0, w - must[i] * l)), extra = over.reduce((a, b) => a + b, 0), spare = cap - need * l;
+    const fit = (i) => (spare <= 0 ? must[i] * l * cap / (need * l) : must[i] * l + (extra ? over[i] * Math.min(1, spare / extra) : 0));
+    return { quota: want.map((w, i) => (sum > cap ? fit(i) : w)), fits: need + 25 <= CFG.DAY[1] };
   };
   // which of the due ones to do today. They come on top of the new topics, so they never push one past its date: one on a
-  // school day and two on a full day across the subjects, and one for each subject in free (its mock topics are all revised).
+  // school day and two on a full day across the subjects (one more when some have waited 5 days), and one for each subject in free (its mock topics are all revised).
   // list: [{ id, sid, i (0 is the soonest exam), n, late }], has: how many of each subject today already holds
   const backs = (list, today, free, has) => {
     const l = list.slice().sort((a, b) => a.i - b.i || a.n - b.n || b.late - a.late || (a.id < b.id ? -1 : 1)), out = [], took = Object.assign({}, has);
-    let room = load(today) - Object.keys(took).filter((s) => !free.includes(s)).reduce((n, s) => n + took[s], 0);
-    l.forEach((t) => { if (took[t.sid]) return; if (!free.includes(t.sid)) { if (room < 1) return; room--; } took[t.sid] = 1; out.push(t); });
+    let spare = load(today) + (l.some((t) => t.late >= 5) ? 1 : 0) - Object.keys(took).filter((s) => !free.includes(s)).reduce((n, s) => n + took[s], 0);
+    l.forEach((t) => { if (took[t.sid]) return; if (!free.includes(t.sid)) { if (spare < 1) return; spare--; } took[t.sid] = 1; out.push(t); });
     return out;
   };
-  const API = { CFG, pick, order, part, daysFor, load, gap, visits, backMins, due, backs };
+  const API = { CFG, pick, order, part, daysFor, load, gap, visits, backMins, due, backs, behindBy, rateOf, share };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
 
   const A = root.A, R = (A.revise = API), F = A.fc, PC = A.playCards;
@@ -76,7 +100,7 @@
   const CS = { 'Databases and SQL': 23, 'Operating systems': 19, 'Computer architecture': 17, 'Data representation': 14, Networks: 10, 'Cyber security': 10, 'Hash tables': 4 };
   const CARD = 2.5; // minutes to learn one new Comp Sci card, with its repeats
   R.today = () => A.dayKey(F.dayStart()); // from 4am, like the cards
-  const S = () => { const r = (A.state.revise = A.state.revise || {}); ['worked', 'off', 'ticked', 'back'].forEach((k) => { r[k] = r[k] || {}; }); r.picks = r.picks || []; return r; };
+  const S = () => { const r = (A.state.revise = A.state.revise || {}); ['worked', 'off', 'ticked', 'back', 'plan'].forEach((k) => { r[k] = r[k] || {}; }); r.picks = r.picks || []; return r; };
 
   /* ---------- the app's data, in the planner's shape ---------- */
   const exams = (sid, today) => (A.state.exams || []).filter((e) => e.subjectId === sid && e.date && e.date >= today && !e.result).map((e) => {
@@ -102,9 +126,27 @@
       if (R.learntByCards(sid) && n) left = Math.min(left, 15 + CARD * fresh(t.id).length);
       return { id: t.id, left: Math.max(15, left), value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || (r.over || []).includes(t.id), ready, e, say: t.say };
     }).filter(Boolean);
-    return { sid, today, exams: ex, topics, back, next: soon.find((e) => e.ids.length) };
+    return { sid, today, exams: ex, topics, back, next: soon.find((e) => e.ids.length), soon: soon.filter((e) => e.ids.length && gap(today, e.date) <= CFG.SOON) };
   };
   const open = (x, r) => Object.assign({}, x, ['topics', 'back'].reduce((o, k) => { o[k] = x[k].filter((t) => r.off[t.id] !== x.today && !r.picks.some((p) => p.id === t.id)); return o; }, {}));
+
+  /* ---------- behind ---------- */
+  const leftOn = (x, e) => x.topics.reduce((n, t) => n + (e.ids.includes(t.id) ? t.left : 0), 0);
+  // each exam's plan starts the day it is first planned for, and again if its date or topics change
+  const plans = (x) => {
+    const P = S().plan; let made = false;
+    x.soon.forEach((e) => { const k = e.date + ':' + e.ids.length; if (!P[e.id] || P[e.id].k !== k) { P[e.id] = { k, from: x.today, days: daysFor(e, x.sid, x.today), left: Math.round(leftOn(x, e)) }; made = true; } });
+    return made;
+  };
+  const worst = (x) => x.soon.reduce((w, e) => { const p = S().plan[e.id], m = p ? behindBy(p, leftOn(x, e), x.today) : 0; return m > w.m ? { m, e, rate: rateOf(p) } : w; }, { m: 0, e: null, rate: 0 });
+  // subjects that are behind now: [{ sid, m (minutes), days (school days' worth), e (the exam) }]. Ticking today's list brings it down
+  R.behind = () => { R.list(); const t = R.today(); return A.state.subjects.map((s) => { const w = worst(input(s.id, t)); return { sid: s.id, m: w.m, days: Math.max(1, Math.round(w.m / Math.max(1, w.rate))), e: w.e }; }).filter((b) => b.m); };
+  const shares = (xs, today) => {
+    const ws = xs.map(worst), quota = xs.map((x) => order(x).quota);
+    return Object.assign(share(xs.map((x, i) => { const e = x.soon[x.soon.length - 1]; return { sid: x.sid, quota: quota[i], rate: ws[i].rate, behind: ws[i].m, must: e && [leftOn(x, e), gap(today, e.date)] }; }), today), { any: ws.some((w) => w.m) });
+  };
+  // false when what is left cannot all be done before the exams, even on long days
+  R.fits = () => { const t = R.today(); return shares(A.state.subjects.map((s) => input(s.id, t)), t).fits; };
 
   /* ---------- today's list: made once a day, or when the exams change ---------- */
   const sig = (today) => A.state.subjects.map((s) => exams(s.id, today).map((e) => e.date + ':' + e.ids.length).join()).join('|');
@@ -115,8 +157,14 @@
     const kept = r.day === today ? r.picks.filter((p) => r.ticked[p.id]) : []; // a test added at lunchtime does not undo the morning
     if (r.day !== today) { r.over = r.picks.filter((p) => !p.again && !r.ticked[p.id] && r.off[p.id] !== r.day).map((p) => p.id); r.ticked = {}; r.off = {}; }
     r.day = today; r.sig = g; r.picks = kept;
-    A.state.subjects.forEach((s) => { const x = open(input(s.id, today), r); if (kept.some((p) => p.sid === s.id) && !x.topics.length) return; pick(x).forEach((p) => r.picks.push(stamp(p, x))); });
-    const xs = A.state.subjects.map((s) => input(s.id, today)).filter((x) => !x.exams.some((e) => e.date === today)), has = {};
+    const all = A.state.subjects.map((s) => input(s.id, today)); all.forEach(plans);
+    const sh = shares(all, today);
+    all.forEach((full, i) => {
+      const x = open(full, r); if (kept.some((p) => p.sid === x.sid) && !x.topics.length) return;
+      if (sh.any) x.topics = x.topics.filter((t) => x.soon.includes(t.e)); // no time for far-off topics while something is behind
+      x.quota = sh.quota[i]; pick(x).forEach((p) => r.picks.push(stamp(p, x)));
+    });
+    const xs = all.filter((x) => !x.exams.some((e) => e.date === today)), has = {};
     r.picks.forEach((p) => { if (p.again) has[p.sid] = (has[p.sid] || 0) + 1; });
     const free = xs.filter((x) => x.next && !x.topics.some((t) => t.e === x.next)).map((x) => x.sid);
     backs(xs.flatMap((x) => open(x, r).back), today, free, has).forEach((t) => r.picks.push(bring(t)));
