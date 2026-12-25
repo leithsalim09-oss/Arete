@@ -12,7 +12,8 @@ const root = path.join(__dirname, '../..'), TYPES = { '.html': 'text/html', '.js
   try {
     const ctx = await br.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), errors = [];
     await page.route((u) => u.hostname !== 'localhost', (r) => r.abort());
-    page.on('pageerror', (e) => errors.push(e.message));
+    // blocking service workers leaves app.js without one to update, which is this check's doing
+    page.on('pageerror', (e) => /reading 'update'/.test(e.message) && /app\.js/.test(e.stack) ? 0 : errors.push(e.stack));
     await page.goto(url); await page.waitForFunction(() => window.A && A.state && A.cardRate);
     const out = await page.evaluate(() => {
       const F = A.fc, real = Date.now, o = {}; let t = real(); Date.now = () => t; const save = A.save; A.save = () => true; // writing the whole save 1,500 times is slow and not what is checked
@@ -73,7 +74,7 @@ const root = path.join(__dirname, '../..'), TYPES = { '.html': 'text/html', '.js
     assert.deepEqual(up.slice(3), [1586, 1852, 1609]);
 
     // the pages that show ratings open without an error
-    for (const h of ['#/season', '#/wheel?s=cs', '#/topics?s=cs', '#/overview', '#/pitwall', '#/drivers', '#/quali', '#/test', '#/lyceum', '#/cards', '#/']) { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(250); }
+    for (const h of ['#/season', '#/wheel?s=cs', '#/topics?s=cs', '#/space', '#/overview', '#/pitwall', '#/drivers', '#/quali', '#/test', '#/lyceum', '#/cards', '#/']) { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(250); }
     if (process.env.SHOTS) { // a fresh save with one Comp Sci session on it, to look at
       const p = await (await br.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } })).newPage(), snap = async (n) => { await p.waitForTimeout(900); await p.screenshot({ path: process.env.SHOTS + '/' + n + '.png' }); };
       await p.route((u) => u.hostname !== 'localhost', (r) => r.abort());

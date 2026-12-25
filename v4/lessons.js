@@ -90,14 +90,19 @@
   const MARKS = [['got', 'Got it'], ['slip', 'Slipped up'], ['lost', 'Couldn’t start']];
   const list = (ls) => ls.map((x) => `<li>${line(x)}</li>`).join('');
   const inkKey = (i, j) => (LOOK.board === 'white' ? V.boardKey(i, j) : i + '.' + j);
+  const workHtml = (l, i, j) => {
+    const a = l.parts[i].ask[j], whose = a.workingSlide ? `Your teacher’s working, ${unit(l).toLowerCase()}${a.workingSlide}` : a.onlyAnswer ? `The ${l.page ? 'page' : 'slide'} only gives ${text(a.onlyAnswer)}. This working isn’t your teacher’s.` : `There’s no answer on the ${l.page ? 'pages' : 'slides'}. This working isn’t your teacher’s.`;
+    return `<h2>${whose}</h2>${a.parts ? a.parts.map((x, n) => `<div class="pt"><span>(${'abcdefgh'[n]})</span><ol>${list(x.working)}</ol></div>`).join('') : `<ol>${list(a.working)}</ol>`}${a.correction ? `<p class="flag"><b>Correction, not from your teacher</b> ${text(a.correction)}</p>` : ''}`;
+  };
+  V.lessonBits = { block, ask, after, work: workHtml, MARKS }; // Space draws a lesson from the same pieces (keep.js)
   const paperHtml = (l, i, j, bare) => {
     const p = l.parts[i], a = p.ask[j], k = i + '.' + j, m = T.me(l), pens = LOOK.board === 'white' ? '' : V.TOOLS;
     if (!a) return `<div class="paper"><header><b>Your notes</b>${pens}</header><div class="pad" data-ink-key="${inkKey(i, 'n')}"><p>Write anything you want to keep</p></div></div>`;
-    const tabs = LOOK.lay !== 'page' && p.ask.length > 1, whose = a.workingSlide ? `Your teacher’s working, ${unit(l).toLowerCase()}${a.workingSlide}` : a.onlyAnswer ? `The ${l.page ? 'page' : 'slide'} only gives ${text(a.onlyAnswer)}. This working isn’t your teacher’s.` : `There’s no answer on the ${l.page ? 'pages' : 'slides'}. This working isn’t your teacher’s.`;
+    const tabs = LOOK.lay !== 'page' && p.ask.length > 1;
     return `<div class="paper" data-k="${k}"><header>${tabs ? `<div class="qs" role="group" aria-label="Questions">${p.ask.map((_, x) => `<button data-act="v8q" data-n="${x}" aria-pressed="${x === j}" class="${m.marks[i + '.' + x] || ''}">${x + 1}</button>`).join('')}</div>` : `<b>${p.ask.length > 1 ? 'Question ' + (j + 1) : 'Your turn'}</b>`}${pens}</header>
       ${bare ? '' : ask(l, i, j) + after(l, i, j)}
       <div class="pad" data-ink-key="${inkKey(i, j)}"><p>Work it out here</p></div>
-      ${m.open[k] ? `<div class="work"><h2>${whose}</h2>${a.parts ? a.parts.map((x, n) => `<div class="pt"><span>(${'abcdefgh'[n]})</span><ol>${list(x.working)}</ol></div>`).join('') : `<ol>${list(a.working)}</ol>`}${a.correction ? `<p class="flag"><b>Correction, not from your teacher</b> ${text(a.correction)}</p>` : ''}</div>` : ''}</div>`;
+      ${m.open[k] ? `<div class="work">${workHtml(l, i, j)}</div>` : ''}</div>`;
   };
   const answer = (l, i, j) => {
     const k = i + '.' + j, m = T.me(l); if (!l.parts[i].ask[j]) return '';
@@ -149,6 +154,7 @@
       <aside class="side went"><h1>Where it goes</h1>
         ${n ? `<article><h2>Qualifying</h2><p>${!sl.length ? 'Nothing to redo.' : back ? `${back === 1 ? 'The question you missed is' : `The ${back} you missed are`} in your question bank now, and come${back === 1 ? 's' : ''} back in Qualifying on ${back === 1 ? 'that topic' : 'those topics'} after a couple of laps.` : 'The ones you missed stay under To redo on the Lessons page.'}</p>${sl.length ? `<ul>${sl.map((x) => `<li><button data-act="v8back" data-id="${esc(l.id)}" data-i="${x.i}" data-j="${x.j}">${esc(slipName(x))}</button></li>`).join('')}</ul>` : ''}</article>` : ''}
         ${decks.length ? `<article><h2>Cards</h2>${decks.map((d) => `<label class="sw"><input type="checkbox" data-act="v8cards" data-id="${esc(d.t.id)}" ${d.on ? 'checked' : ''}><span></span>${esc(V.bare(d.t.name))}, ${V.plural(d.n, 'card')} in Today</label>`).join('')}</article>` : ''}
+        ${V.inSpaceKind(l.subject) ? `<article><h2>Space</h2><p>Kept with your pages${topics.length ? ' on ' + esc(V.bare(topics[0].name)) : ''}: the board, your writing and how each question went.</p><ul><li><a href="#/space?paper=l${esc(l.id)}">Open in Space</a></li></ul></article>` : ''}
         ${topics.length ? `<article><h2>Topics</h2><ul>${topics.map((t) => `<li><a href="#/wheel?t=${encodeURIComponent(t.id)}">${esc(V.bare(t.name))}</a></li>`).join('')}</ul></article>` : ''}
         <article><h2>Brain</h2><p>What you got and what you missed is written up, so ChatGPT can start from there.</p></article>
         <a class="go" href="#/lessons">Back to Lessons</a></aside>`;
