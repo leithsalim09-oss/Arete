@@ -56,3 +56,7 @@ Economics papers, drills, mocks and single Economics questions (Ranked, the stew
 ## Checking a change
 
 Render every Economics question through `A.aqa.question`, in one paper (`A.aqa.plan`) and on its own, in the browser: no errors, no "is shown below", no question totals, every extract a part names is headed in its stem, and the [n marks] add up to the question's marks (151 questions on 23 Dec 2026, no problems). Then sit a paper, fill in some circles, finish, and check the ticks; and print a mock to PDF.
+
+# The Computer Science exam sheet (Eduqas A500U)
+
+`eduqas-sheet.js`, used by the unseen papers (docs/unseen-papers.md). From the real 2019 and 2021 Component 2 papers: Arial, bold question numbers with a full stop, italic part letters in brackets, marks as `[3]` at the end of the last line, "Answer all questions." in italics at the top, no border, no margin strip, no question totals, "END OF PAPER". The bank questions keep the plain layout.

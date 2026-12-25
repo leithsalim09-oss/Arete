@@ -12,6 +12,7 @@
   const due = () => { const c = A.fc.readyCounts(''); return c.new + c.learn + c.review; };
   V.paperName = (z) => {
     const sp = z.sprintId && A.sprint.byId(z.sprintId), s = A.subject(z.subjectId), ids = z.topicIds && z.topicIds.length ? z.topicIds : [z.topicId];
+    if (z.title) return z.title; // an unseen paper (unseen.js)
     if (sp) return A.sprint.title(sp).replace(/\. .*/, '') + ', ' + (s ? s.name : '');
     if (/^mock/.test(z.shape || '')) return (s ? s.name : '') + ' mock';
     return ids.length === 1 ? V.tname(ids[0]) : (s ? s.name : '') + ', ' + ids.length + ' topics';
