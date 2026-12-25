@@ -360,7 +360,7 @@
     }
    ],
    "marks": 8,
-   "source": "2020 C2 Q6 (shape)",
+   "source": "2023 C2 Q11 (shape)",
    "explanation": "Work out the cost of every link first, then add up along each route. Turn bytes into bits before dividing by the speed. Checked on 25 December 2026.",
    "diagram": {
     "type": "svg",
@@ -701,7 +701,7 @@
     }
    ],
    "marks": 7,
-   "source": "2020 C2 Q8 (shape)",
+   "source": "2020 C2 Q10 (shape)",
    "explanation": "Do the MOD first, then look for the next free location. To see why an empty location matters, trace a search. Checked on 25 December 2026."
   },
   {
@@ -763,7 +763,7 @@
     }
    ],
    "marks": 7,
-   "source": "2023 C2 Q10 (shape)",
+   "source": "2023 C2 Q9 (topic only)",
    "explanation": "Draw the grid first. To decrypt, divide the number of letters by the length of the key word to find the number of rows. Checked on 25 December 2026.",
    "diagram": {
     "type": "svg",
