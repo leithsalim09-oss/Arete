@@ -155,35 +155,16 @@ body[data-at=write] #sky, body[data-at=sky] #write { visibility:hidden;pointer-e
 #stops b { position:absolute;top:1px;width:9px;height:9px;translate:-50% 0;border-radius:50%;background:#ff8a85 }
 #gap { font-size:14px;color:var(--soft);white-space:nowrap }
 #bench { position:fixed;left:-3000px;top:0;width:720px;background:#fff;color:#111;visibility:visible }
-/* the star map */
+/* the sky and what is on it */
 #sky { overflow:hidden;background:radial-gradient(90% 80% at 45% 45%,#0e1420 0,#08090c 75%) }
 #sky>canvas { position:absolute;inset:0;width:100%;height:100% }
-#stars { touch-action:none;cursor:grab }
 #sky .bar { position:relative;z-index:2;pointer-events:none }
 #sky .bar>* { pointer-events:auto }
 #sky .out { pointer-events:none }
 #sky .out>* { pointer-events:auto }
-.head { position:absolute;left:24px;top:88px;z-index:1;pointer-events:none;transition:opacity .4s }
-.head p { max-width:250px }
-.head h1 { white-space:nowrap }
-.in .head { opacity:0 }
-h1 { font:400 clamp(34px,3.600vw,50px)/1.040 var(--head);letter-spacing:-.055em }
-h1 i { font:italic 1.060em/1 Instrument,serif;letter-spacing:-.02em;color:var(--pink) }
-.head p { color:var(--soft);font-size:15.500px;margin-top:10px }
-.seg { background:#0b0d10b0;display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:40px }
-.seg button { min-height:42px;padding:0 19px;border-radius:30px;color:var(--soft);font-size:15px;white-space:nowrap }
-.seg button[aria-pressed=true] { background:var(--hi);color:#101014;font-weight:560 }
 .side { position:absolute;z-index:2;right:24px;top:80px;bottom:24px;width:372px;display:flex;flex-direction:column;background:#101215e0;border:1px solid var(--line2);border-radius:17px;overflow:hidden;transition:transform .7s var(--ease),opacity .4s,visibility .7s }
-.in .side { transform:translateX(60px);opacity:0;visibility:hidden }
-/* inside a star */
-#orbit { position:absolute;inset:72px 0 0;z-index:2;pointer-events:none }
-#hero { position:absolute;left:24px;width:calc(38% - 48px);margin-top:-72px;text-align:center;display:grid;justify-items:center;gap:8px }
-#hero h2 { font:400 clamp(28px,3vw,46px)/1.05 var(--head);letter-spacing:-.05em;text-wrap:balance }
-#hero p { color:var(--soft);font-size:16px }
+/* pages as cards */
 .acts { display:flex;gap:10px;flex-wrap:wrap }
-#hero .acts { margin-top:12px;pointer-events:auto;justify-content:center }
-#hero .ghost { min-height:46px;border-radius:15px;background:#0b0d10a0 }
-#sheets { position:absolute;left:38%;right:0;top:0;bottom:0;overflow:auto;padding:22px 34px 40px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:30px 26px;align-content:safe center;pointer-events:auto }
 .card { text-align:left;display:block }
 .card:nth-child(even) { margin-top:26px;margin-bottom:-26px }
 .pic { display:block;position:relative;border-radius:7px;transition:transform .45s var(--ease),box-shadow .45s;box-shadow:0 0 0 1px #ffffff30,0 0 34px -4px var(--c),0 22px 50px #000a }
@@ -193,9 +174,6 @@ h1 i { font:italic 1.060em/1 Instrument,serif;letter-spacing:-.02em;color:var(--
 .pic em { position:absolute;right:10px;top:10px;min-width:52px;text-align:center;font:italic 29px/38px Instrument,serif;color:#c4262e;border:2px solid #c4262e;border-radius:50%;rotate:-7deg;background:#fffffff0;padding:0 8px }
 .card b { display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:460 17px/1.25 var(--head);letter-spacing:-.02em;margin:14px 0 4px }
 .card small { color:var(--soft);font-size:14px }
-.empty { grid-column:1/-1;justify-self:center;text-align:center;padding:30px }
-.empty b { font:400 30px/1.1 var(--head);letter-spacing:-.04em }
-.empty p { color:var(--soft);margin-top:8px }
 #pop.hub { width:400px }
 .hub .top { display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px }
 #pop.hub .top h2 { margin:0;font-size:21px }
@@ -203,7 +181,7 @@ h1 i { font:italic 1.060em/1 Instrument,serif;letter-spacing:-.02em;color:var(--
 .hub .acts { padding-top:14px }
 .leaf[aria-current] { background:#f7d6cf14;border-radius:10px }
 @media (prefers-reduced-motion:no-preference) {
-  .card { animation:born .8s var(--ease) calc(.55s + var(--i)*.07s) both } #hero { animation:rise .7s var(--ease) .5s both } #hero .acts { animation:rise .7s var(--ease) .65s both }
+  .card { animation:born .8s var(--ease) calc(.55s + var(--i)*.07s) both }
   [data-at=write] #write { animation:land .45s var(--ease) both }
 }
 @keyframes born { from { opacity:0;transform:translateX(-26vw) scale(.15) rotate(-14deg) } }
@@ -235,38 +213,24 @@ h1 i { font:italic 1.060em/1 Instrument,serif;letter-spacing:-.02em;color:var(--
 }
 @media (max-width:820px) {
   .side { left:10px;right:10px;width:auto;top:57%;bottom:10px }
-  .in .side { transform:translateY(60px) }
-  .head { left:16px;top:74px }
-  .head p { display:none }
   .word span { display:none }
-  .seg button { padding:0 13px }
-  #hero { position:static;width:auto;margin:0;padding:calc(24vh + 4px) 16px 16px }
-  #orbit { overflow:auto;pointer-events:auto }
-  #sheets { position:static;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;padding:6px 16px 40px }
 }
-@media (max-width:430px) { .chip small, .head { display:none } #sky .bar { gap:4px;padding:0 6px;grid-template-columns:auto 1fr auto } #sky .go { padding:0 11px;font-size:14px } #sky .logo { width:38px } .seg { justify-self:center } .seg button { padding:0 8px;font-size:13.500px } #newSky { font-size:0!important } #newSky:after { content:"New";font-size:14px } }
+@media (max-width:430px) { .chip small { display:none } #sky .bar { gap:4px;padding:0 6px;grid-template-columns:auto 1fr auto } #sky .go { padding:0 11px;font-size:14px } #sky .logo { width:38px } #newSky { font-size:0!important } #newSky:after { content:"New";font-size:14px } }
 
 /* inside Areté */
 .logo em { font:15px/1 var(--sans,"DM Sans",sans-serif);letter-spacing:0;color:var(--soft);margin-left:4px;white-space:nowrap }
-.head p { transition:opacity .4s }
-.one .head p { opacity:0 }
 @media (max-width:700px) { .logo em { display:none } }
-/* words over the sky keep a little dark behind them */
-#sky .head::before { content:"";position:absolute;z-index:-1;inset:-90px -70px -60px -80px;background:radial-gradient(closest-side,#05070cd9,#05070c8c 55%,#05070c00);pointer-events:none }
-#sky .head p { color:#e2dfd9 }
-#sky .head::before { transition:opacity .4s } .one .head::before { opacity:.3 }
 /* the list waits behind the Find button */
-#sky .out { display:flex;align-items:center;gap:8px }
+#sky .out { display:flex;align-items:center;gap:8px;grid-column:3;grid-row:1;justify-self:end }
 .round { width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#0b0d10b0;border:1px solid var(--line2);color:var(--hi);transition:background .2s,color .2s,opacity .3s }
 .round svg { width:20px;height:20px }
 .round:hover { background:#22252a }
 .finding .round { background:var(--hi);color:#101014 }
-.in .round { opacity:0;visibility:hidden }
 body:not(.finding) .side { transform:translateX(60px);opacity:0;visibility:hidden }
 #shut { width:44px;height:44px;margin-right:-12px;display:grid;place-items:center;border-radius:12px;color:var(--soft);flex:none }
 #shut svg { width:18px;height:18px }
 #shut:hover { color:var(--hi) }
 #find::-webkit-search-cancel-button { display:none }
 @media (max-width:820px) { body:not(.finding) .side { transform:translateY(60px) } }
-@media (max-width:430px) { .round { width:42px;height:42px } #sky .out { gap:4px } #sky .go { min-width:42px;min-height:42px;padding:0 } #newSky:after { content:"+";font-size:23px;font-weight:450 } #subs button { padding:0 5px } }
+@media (max-width:430px) { .round { width:42px;height:42px } #sky .out { gap:4px } #sky .go { min-width:42px;min-height:42px;padding:0 } #newSky:after { content:"+";font-size:23px;font-weight:450 } }
 .finding .side { transition:transform .7s var(--ease),opacity .4s,visibility 0s }

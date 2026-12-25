@@ -1,4 +1,4 @@
-/* The notebook itself: pages, saving, tools, paste, copy, replay and the star map. */
+/* The notebook itself: pages, saving, tools, paste, copy, replay and finding things. The books: books.js. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = Q.esc, body = document.body;
   const icon = (n) => `<svg aria-hidden="true"><use href="#${n}"/></svg>`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -71,7 +71,7 @@
   const step = (d) => { const z = setOf(ink.page); if (!z) return; const l = inSet(z.id), n = l[l.indexOf(ink.page) + d]; if (n) open(n, true); };
   $('#steps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) step(+b.dataset.step); else if ('whole' in b.dataset) toSet(ink.page.set); else if ('lesson' in b.dataset) toLesson(ink.page); else { const p = ink.page; open(add({ sid: p.sid, tid: p.tid, q: p.q })); toast(`A clean copy, kept with your ${tname(p)} pages.`); } };
   const open = (p, still) => {
-    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; body.classList.remove('in'); $('#orbit').hidden = true; sky.run(false); } const go = () => { ink.open(p); const first = !p.qh; dress(first); if (p.shift) { p.s = ink.shift(-1e9, p.qh); delete p.shift; } ink.refresh(); buttons(); };
+    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); } const go = () => { ink.open(p); const first = !p.qh; dress(first); if (p.shift) { p.s = ink.shift(-1e9, p.qh); delete p.shift; } ink.refresh(); buttons(); };
     go(); pref.set('last', p.id); if (!still) save(p);
   };
   const setQuestion = (q) => { // the writing underneath moves with the question's height
@@ -228,93 +228,70 @@
   const tell = (m) => { if (inside) parent.postMessage({ space: 1, ...m }, location.origin); };
   const report = () => tell({ is: 'pages', sets: [...sets.keys()], lessons: Object.fromEntries([...sets.values()].filter((z) => z.sig).map((z) => [z.id, z.sig])), by: Object.fromEntries(Q.topics.map((t) => [t.id, byTopic(t.id).length]).filter((v) => v[1])) });
   addEventListener('message', (e) => { const m = e.data; if (!inside || e.source !== parent || e.origin !== location.origin || !m || !m.arete) return; ready.then(() => {
-    if (m.grades) { GR = m.grades; sky.refresh(); }
-    if (m.is === 'paper' && m.set) { addSet(m.set); flush().then((ok) => { if (ok) tell({ is: 'kept', id: m.set.id }); }); report(); if (body.dataset.at === 'sky') { sky.refresh(); books.refresh(); } }
-    if (m.is === 'lessons') { lessons(m); report(); if (body.dataset.at === 'sky' && m.sets.length) { sky.refresh(); if (sky.focus) enter(sky.focus); else side(); books.refresh(); } }
-    if (m.is === 'open' && m.paper && !sets.has(m.paper)) { goSky(null); toast(`That ${/^l/.test(m.paper) ? 'lesson' : 'paper'} is not in Space. It may have been deleted.`); }
-    else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); if (sky.focus) leave(); if (mode === 'books') books.refresh(); } else goSky(null); }
+    if (m.grades) { GR = m.grades; }
+    if (m.is === 'paper' && m.set) { addSet(m.set); flush().then((ok) => { if (ok) tell({ is: 'kept', id: m.set.id }); }); report(); if (body.dataset.at === 'sky') books.refresh(); }
+    if (m.is === 'lessons') { lessons(m); report(); if (body.dataset.at === 'sky' && m.sets.length) { side(); books.refresh(); } }
+    if (m.is === 'open' && m.paper && !sets.has(m.paper)) { goSky(); toast(`That ${/^l/.test(m.paper) ? 'lesson' : 'paper'} is not in Space. It may have been deleted.`); }
+    else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); books.refresh(); } else goSky(); }
     if (m.is === 'away') { flush(); sky.run(false); }
   }); });
 
-  /* ---------- the star map ---------- */
-  let sid = 'maths'; const list = $('#list'), orbit = $('#orbit'), sheets = $('#sheets'), narrow = () => innerWidth <= 820;
-  const count = (id) => { const m = byTopic(id), s = m.filter((p) => p.mark && p.mark.of); return { n: m.length, lv: GR[id] ? GR[id].at / 6 : 0, got: s.length ? s.reduce((a, p) => a + p.mark.got, 0) / s.reduce((a, p) => a + p.mark.of, 0) : 0, age: m.length ? (Date.now() - m[0].at) / 864e5 : 0 }; };
-  // the list is tucked behind the Find button; the sky makes room for it as it slides in
+  /* ---------- the way in: the books on the sky, and the list behind Find ---------- */
+  let sid = null; const list = $('#list'), narrow = () => innerWidth <= 820;
+  // the list is tucked behind the Find button; the books make room for it as it slides in
   let wide = { open: false, from: 0, t: -1e9 }; const opened = () => { const t = Math.min(1, (performance.now() - wide.t) / 520), e = 1 - (1 - t) ** 3; return wide.from + ((wide.open ? 1 : 0) - wide.from) * e; };
-  const seek = (on) => { if (on === wide.open) return; wide = { from: opened(), open: on, t: performance.now() }; body.classList.toggle('finding', on); $('#seek1').setAttribute('aria-expanded', on); if (on) { side(); if (matchMedia('(hover:hover)').matches) $('#find').focus({ preventScroll: true }); } else { $('#find').blur(); if ($('#find').value) { $('#find').value = ''; side(); } } sky.poke(); if (mode === 'books') { const slide = (t) => { books.place(); if (t - wide.t < 560) requestAnimationFrame(slide); }; slide(performance.now()); } };
-  const sky = Sky($('#stars'), $('#gas'), {
-    count, caption: (id) => { const n = [...pages.values()].filter((p) => p.sid === id && real(p)).length; return n ? plural(n, 'page') : ''; }, pick: (id) => enter(id), subject(id, press) { sid = id; if (press) sky.show(id, 1300); side(); },
-    room: () => { const W = innerWidth, H = innerHeight, o = opened(); return narrow() ? { l: 8, t: 76, r: W - 8, b: H - 20 - (H * 0.44 - 20) * o } : { l: 24, t: 92, r: W - 24 - 390 * o, b: H - 24 }; },
-    anchor: () => (narrow() ? [innerWidth / 2, 72 + innerHeight * 0.12] : [innerWidth * 0.19, innerHeight * 0.38]),
-    tethers: () => (narrow() ? [] : $$('.card', sheets).slice(0, 12).map((c) => { const r = c.getBoundingClientRect(); return [r.left + 4, r.top + Math.min(90, r.height / 3)]; }).filter((t) => t[1] > 60 && t[1] < innerHeight))
-  });
-  const enter = (id, ms) => { // into a star: every page on that topic. With the books out, its book turns to it
-    if (mode === 'books') { const k = Q.topic(id).sid; seek(false); $('#toast').hidden = true; sid = k; books.go(k, { v: 'topic', id }); return; }
-    const t = Q.topic(id), ps = byTopic(id), c = count(id), A = narrow() ? null : innerHeight * 0.38 + Math.min(innerWidth, innerHeight) * 0.24; sid = t.sid; seek(false); body.classList.add('in'); $('#toast').hidden = true; sky.into(id, ms);
-    orbit.style.setProperty('--c', t.color); $('#hero').style.top = A ? A + 'px' : '';
-    $('#hero').innerHTML = `<h2>${esc(t.name)}</h2><p>${[esc(t.group), GR[t.id] ? 'Grade ' + GR[t.id].g : '', ps.length ? plural(ps.length, 'page') : 'No pages yet', c.got ? Math.round(c.got * 100) + '% of marks' : ''].filter(Boolean).join(' · ')}</p><div class="acts"><button class="go" data-new="${t.id}">New page</button>${inside ? `<button class="ghost" data-topic="${t.id}">Practise</button>` : ''}<button class="ghost" data-back>All stars</button></div>`;
-    sheets.innerHTML = cards(onTopic(id)) || `<div class="empty"><b>Nothing here yet.</b><p>Start a page on ${esc(t.name)}, or finish a paper with it in.</p></div>`;
-    sheets.scrollTop = 0; orbit.hidden = true; void orbit.offsetWidth; orbit.hidden = false; subs(); develop(sheets);
-  };
-  const leave = (ms = 1000) => { body.classList.remove('in'); orbit.hidden = true; sky.show(sid, ms); side(); };
-  const subs = () => { if (mode === 'books') return; body.classList.toggle('one', !!sid); $('#subs').innerHTML = [{ id: '', name: 'All' }, ...SUBJECTS].map((x) => `<button data-sub="${x.id}" aria-pressed="${x.id === (sid || '')}">${esc(x.name)}</button>`).join(''); };
+  const seek = (on) => { if (on === wide.open) return; wide = { from: opened(), open: on, t: performance.now() }; body.classList.toggle('finding', on); $('#seek1').setAttribute('aria-expanded', on); if (on) { side(); if (matchMedia('(hover:hover)').matches) $('#find').focus({ preventScroll: true }); } else { $('#find').blur(); if ($('#find').value) { $('#find').value = ''; side(); } } const slide = (t) => { books.place(); if (t - wide.t < 560) requestAnimationFrame(slide); }; slide(performance.now()); };
+  const sky = Sky($('#gas'), () => { const W = innerWidth, H = innerHeight, o = opened(); return narrow() ? { l: 8, t: 76, r: W - 8, b: H - 20 - (H * 0.44 - 20) * o } : { l: 24, t: 92, r: W - 24 - 390 * o, b: H - 24 }; });
+  const enter = (id) => { const k = Q.topic(id).sid; seek(false); $('#toast').hidden = true; sid = k; books.go(k, { v: 'topic', id }); }; // its book turns to it
   const isPaper = (z) => z.kind !== 'lesson', group = (name, l, gap) => (l.length ? `<div class="grp"${gap ? ' style="padding-top:22px"' : ''}>${name}</div>${papers(l)}` : '');
   const side = () => {
     const q = $('#find').value.trim().toLowerCase(), every = [...pages.values()], some = SUBJECTS.filter((x) => !sid || x.id === sid); let h = '';
     if (q) {
       const ts = Q.topics.filter((t) => (t.name + ' ' + t.group + ' ' + t.code).toLowerCase().includes(q)), ps = newest(every.filter((p) => (text(p) + ' ' + tname(p)).toLowerCase().includes(q))), zs = latest().filter((z) => (z.name + ' ' + KIND[z.kind] + ' ' + z.tids.map((t) => tname({ tid: t })).join(' ')).toLowerCase().includes(q));
-      sky.find(new Set([...ts.map((t) => t.id), ...ps.map((p) => p.tid)])); h = (ts.length ? '<div class="grp">Topics</div>' : '') + ts.slice(0, 12).map(row).join('') + (ps.some((p) => !p.set) ? '<div class="grp">Pages</div>' : '') + ps.filter((p) => !p.set).slice(0, 12).map((p) => leaf(p)).join('') + group('Papers', zs.filter(isPaper).slice(0, 8)) + group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 8)) || '<p class="none">Nothing called that yet.</p>';
+      h = (ts.length ? '<div class="grp">Topics</div>' : '') + ts.slice(0, 12).map(row).join('') + (ps.some((p) => !p.set) ? '<div class="grp">Pages</div>' : '') + ps.filter((p) => !p.set).slice(0, 12).map((p) => leaf(p)).join('') + group('Papers', zs.filter(isPaper).slice(0, 8)) + group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 8)) || '<p class="none">Nothing called that yet.</p>';
     } else {
-      sky.find(null); const ps = newest(every.filter((p) => !p.set && (!sid || p.sid === sid))), zs = latest().filter((z) => !sid || z.sid === sid); let g = '';
+      const ps = newest(every.filter((p) => !p.set && (!sid || p.sid === sid))), zs = latest().filter((z) => !sid || z.sid === sid); let g = '';
       h = `<div class="top"><div><h2>Latest pages</h2></div></div>${ps.slice(0, 5).map((p) => leaf(p)).join('') || '<p class="none">No pages yet. Pick a topic to start one.</p>'}${group('Lessons', zs.filter((z) => !isPaper(z)).slice(0, 5), 1)}${group('Papers', zs.filter(isPaper).slice(0, 5), 1)}`;
       h += '<div class="grp" style="padding-top:22px">Every topic</div>' + some.map((s) => s.topics.map((t) => { const k = t.group !== g ? `<div class="grp">${esc(t.group)}</div>` : ''; g = t.group; return k + row(t); }).join('')).join('');
     }
-    list.innerHTML = h; list.scrollTop = 0; subs(); develop(list);
+    list.innerHTML = h; list.scrollTop = 0; develop(list);
   };
   const row = (t) => { const n = byTopic(t.id).length; return `<button class="item" data-t="${t.id}"><span>${esc(t.name)}</span><small>${n ? plural(n, 'page') : ''}</small></button>`; };
-  const goSky = (id) => { // out of the page, through its own star, to the whole constellation
-    const p = ink.page; endReplay(); $('#clip').hidden = $('#toast').hidden = true; ink.deselect(); closePop(); flush(); $('#lens').hidden = true; body.dataset.at = 'sky'; $('#find').value = ''; sid = p.sid;
-    sky.refresh(); sky.run(true); report();
-    if (mode === 'books') { if (!books.open || typeof id === 'string') sid = null; sky.show(null, 0); side(); books.show(); if (typeof id === 'string') enter(id); return; }
-    if (typeof id === 'string') { enter(id, 0); return; } if (id === null) { sid = null; body.classList.remove('in'); orbit.hidden = true; sky.show(null, 0); side(); return; }
-    if (p.tid) { sky.into(p.tid, 0); leave(1500); } else { sky.show(null, 0); leave(1500); }
+  const goSky = (id) => { // out of the page, to the books. With a topic, to its place in its book
+    endReplay(); $('#clip').hidden = $('#toast').hidden = true; ink.deselect(); closePop(); flush(); $('#lens').hidden = true; body.dataset.at = 'sky'; $('#find').value = '';
+    sky.run(true); report(); if (!books.open || id) sid = null; side(); books.show(); if (id) enter(id);
   };
 
-  /* ---------- the same things as three books ---------- */
-  let mode = pref.get('mode', 'stars') === 'books' ? 'books' : 'stars'; const books = Books($('#books'), {
+  /* ---------- the three books ---------- */
+  const books = Books($('#books'), {
     esc, plural, inside, develop, spots: () => sky.spots(), badge: (z) => (z.kind === 'lesson' ? '<b class="rk pgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v11h-17zM8 20l2-4M16 20l-2-4M7.500 9h6M7.500 12h9"/></svg></b>' : z.place ? `<b class="rk num">P${z.place}</b>` : grade(z.grade)), grade: (g) => grade(g), when: (t) => when(t).replace(/, .*/, '').replace(/^(Today|Yesterday)$/, (d) => d.toLowerCase()),
-    subject: (k) => { const l = [...pages.values()].filter((p) => p.sid === k && real(p)); return { name: SUBJECTS.find((x) => x.id === k).name, pages: l.length, papers: latest().filter((z) => z.sid === k && isPaper(z)).length, lessons: latest().filter((z) => z.sid === k && !isPaper(z)).length }; },
+    subject: (k) => SUBJECTS.find((x) => x.id === k),
     items: (k, kind) => [...(kind && kind !== 'note' ? [] : newest([...pages.values()].filter((p) => p.sid === k && !p.set)).map((p) => ({ id: p.id, at: p.at, name: first(p).slice(0, 70), topic: tname(p), sample: p.sample, end: p.mark && p.mark.of ? `${p.mark.got}/${p.mark.of}` : '' }))), ...latest().filter((z) => z.sid === k && (!kind || z.kind === kind))].sort((a, b) => b.at - a.at),
     topics: (k) => { const l = SUBJECTS.find((x) => x.id === k).topics.map((t) => ({ ...t, n: byTopic(t.id).length, g: GR[t.id] && GR[t.id].g })), on = l.filter((t) => t.n).sort((a, b) => b.n - a.n), out = on.length ? [{ sec: 'Written on' }, ...on] : []; let g = ''; l.filter((t) => !t.n).forEach((t) => { if (t.group !== g) out.push({ sec: g = t.group }); out.push(t); }); return out; },
     topic: (id) => ({ ...Q.topic(id), g: GR[id] && GR[id].g, n: byTopic(id).length, cards: onTopic(id) }),
     set: (id) => (sets.has(id) ? { ...sets.get(id), pages: inSet(id).map((p) => ({ ...p, topic: tname(p), name: first(p).slice(0, 60) })) } : null), cards: (l, short) => cards(l, short),
-    changed() { if (mode !== 'books') return; const o = books.open; sid = o || null; body.classList.toggle('inbook', !!o); $('#unbook b').textContent = o ? books.name : ''; if (wide.open) side(); }
+    changed() { const o = books.open; sid = o || null; body.classList.toggle('inbook', !!o); $('#unbook b').textContent = o ? books.name : ''; if (wide.open) side(); }
   });
   const grade = (g) => `<b class="rk" data-g="${esc(g || '')}">${esc(g || '')}</b>`;
-  const setMode = (m) => {
-    mode = m; body.dataset.mode = m; $$('[data-mode]', $('#mode')).forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === m)); seek(false); $('#toast').hidden = true;
-    if (body.dataset.at !== 'sky') return; body.classList.remove('in', 'inbook', 'one'); orbit.hidden = true; const was = sid; sid = null; sky.show(m === 'books' ? null : (sid = was), 900); if (m === 'books') books.show(); else { books.hide(); side(); }
-  };
-  const toSet = (id) => { const z = sets.get(id); if (!z) return; if (mode !== 'books') setMode('books'); if (body.dataset.at !== 'sky') goSky(null); seek(false); books.go(z.sid, { v: 'set', id }); };
+  const toSet = (id) => { const z = sets.get(id); if (!z) return; if (body.dataset.at !== 'sky') goSky(); seek(false); books.go(z.sid, { v: 'set', id }); };
   const toLesson = (p) => { const [part, q] = p.key.split('.'); flush(); tell({ is: 'lesson', id: setOf(p).lesson, part: +part, q: q === undefined ? -1 : +q }); };
-  const binSet = (id) => { const z = sets.get(id), l = inSet(id); sets.delete(id); dirty.add(id); l.forEach((p) => { pages.delete(p.id); dirty.add(p.id); }); flush(); report(); sky.refresh(); books.back(); toast('Paper deleted.', [['Undo', () => { sets.set(id, z); dirty.add(id); l.forEach((p) => { pages.set(p.id, p); dirty.add(p.id); }); flush(); report(); sky.refresh(); toSet(id); }]]); };
-  $('#mode').onclick = (e) => { const b = e.target.closest('[data-mode]'); if (b && b.dataset.mode !== mode) { pref.set('mode', b.dataset.mode); setMode(b.dataset.mode); } }; $('#unbook').onclick = () => books.back();
+  const binSet = (id) => { const z = sets.get(id), l = inSet(id); sets.delete(id); dirty.add(id); l.forEach((p) => { pages.delete(p.id); dirty.add(p.id); }); flush(); report(); books.back(); toast('Paper deleted.', [['Undo', () => { sets.set(id, z); dirty.add(id); l.forEach((p) => { pages.set(p.id, p); dirty.add(p.id); }); flush(); report(); toSet(id); }]]); };
+  $('#unbook').onclick = () => books.back();
   $('#toSky').onclick = () => goSky(); $('#toPage').onclick = () => { if (inside) { tell({ is: 'home' }); return; } const p = pages.get(ink.page.id); open(p || newest([...pages.values()])[0] || add({}), true); };
-  $('#subs').onclick = (e) => { const b = e.target.closest('[data-sub]'); if (!b) return; sid = b.dataset.sub || null; $('#find').value = ''; leave(1300); };
   $('#find').oninput = side; $('#seek1').onclick = () => seek(!wide.open); $('#shut').onclick = (e) => { e.preventDefault(); seek(false); $('#seek1').focus({ preventScroll: true }); };
-  $('#find').onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); seek(false); $('#stars').focus(); } else if (e.key === 'Enter') { const b = list.querySelector('.item,[data-id]'); if (b && $('#find').value.trim()) b.click(); } };
-  $('#newSky').onclick = () => { const f = sky.focus; const t = f || (mode === 'books' && books.open && books.at.v === 'topic' ? books.at.id : null); open(add({ sid: t ? Q.topic(t).sid : sid || 'maths', tid: t })); };
+  $('#find').onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); seek(false); $('#seek1').focus({ preventScroll: true }); } else if (e.key === 'Enter') { const b = list.querySelector('.item,[data-id]'); if (b && $('#find').value.trim()) b.click(); } };
+  $('#newSky').onclick = () => { const t = books.open && books.at.v === 'topic' ? books.at.id : null; open(add({ sid: t ? Q.topic(t).sid : sid || 'maths', tid: t })); };
   $('#sky').addEventListener('click', (e) => {
     const a = e.target.closest('[data-id]'), t = e.target.closest('[data-t]'), n = e.target.closest('[data-new]');
     const z = e.target.closest('[data-set]'), bin = e.target.closest('[data-bin]');
     const les = e.target.closest('[data-lesson]'); if (les) { tell({ is: 'lesson', id: les.dataset.lesson, part: -1 }); return; }
-    if (z) toSet(z.dataset.set); else if (bin) binSet(bin.dataset.bin); else if (a) open(pages.get(a.dataset.id), true); else if (n) open(add({ sid: Q.topic(n.dataset.new).sid, tid: n.dataset.new })); else if (e.target.closest('[data-topic]')) tell({ is: 'topic', id: e.target.closest('[data-topic]').dataset.topic }); else if (e.target.closest('[data-back]')) leave(); else if (t) enter(t.dataset.t);
+    if (z) toSet(z.dataset.set); else if (bin) binSet(bin.dataset.bin); else if (a) open(pages.get(a.dataset.id), true); else if (n) open(add({ sid: Q.topic(n.dataset.new).sid, tid: n.dataset.new })); else if (e.target.closest('[data-topic]')) tell({ is: 'topic', id: e.target.closest('[data-topic]').dataset.topic }); else if (t) enter(t.dataset.t);
   });
 
   /* ---------- while writing: the other pages on this topic ---------- */
   const hubPop = () => {
     const p = ink.page, t = Q.topic(p.tid); if (!t) { topicPop(); return; } const ps = byTopic(t.id);
-    showPop(`<div class="top"><h2>${esc(t.name)}</h2><button class="ghost" id="other">Change topic</button></div><div id="mine">${ps.map((x) => leaf(x, true, x.id === p.id)).join('') || '<p class="none">This is your first page on it.</p>'}</div><div class="acts"><button class="go" id="more">New page</button><button class="ghost" id="its">See its star</button></div>`, $('#topic'), 'left'); pop.classList.add('hub');
+    showPop(`<div class="top"><h2>${esc(t.name)}</h2><button class="ghost" id="other">Change topic</button></div><div id="mine">${ps.map((x) => leaf(x, true, x.id === p.id)).join('') || '<p class="none">This is your first page on it.</p>'}</div><div class="acts"><button class="go" id="more">New page</button><button class="ghost" id="its">See them in the book</button></div>`, $('#topic'), 'left'); pop.classList.add('hub');
     develop(pop); $('#other').onclick = topicPop; $('#its').onclick = () => goSky(t.id); $('#more').onclick = () => { open(add({ sid: t.sid, tid: t.id })); };
     $('#mine').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b && b.dataset.id !== p.id) open(pages.get(b.dataset.id), true); else if (b) closePop(); };
   };
@@ -332,13 +309,13 @@
     async took(list) { // each thing in the file: put in if it isn't here, or if the one in the file is newer
       let n = 0; list.sets.forEach((z) => { if (!sets.has(z.id)) { sets.set(z.id, z); dirty.add(z.id); } });
       list.pages.forEach((p) => { const was = pages.get(p.id); if (was && was.at >= p.at) return; if (p.set && !sets.has(p.set)) { delete p.set; delete p.key; } pages.set(p.id, p); shots.delete(p.id); dirty.add(p.id); if (real(p)) n++; });
-      const ok = await flush(); report(); sky.refresh(); side(); if (mode === 'books') books.refresh(); return ok ? n : -1;
+      const ok = await flush(); report(); side(); books.refresh(); return ok ? n : -1;
     } });
 
   /* ---------- keys ---------- */
   document.addEventListener('keydown', (e) => {
     if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const k = e.key.toLowerCase(), cmd = e.metaKey || e.ctrlKey;
-    if (body.dataset.at === 'sky') { if (k === '/' && !sky.focus) { e.preventDefault(); seek(true); } else if (k === 'escape') { if (wide.open) seek(false); else if (mode === 'books' && books.back()) return; else if (sky.focus) leave(); else $('#toPage').click(); } return; }
+    if (body.dataset.at === 'sky') { if (k === '/') { e.preventDefault(); seek(true); } else if (k === 'escape') { if (wide.open) seek(false); else if (books.back()) return; else $('#toPage').click(); } return; }
     if (cmd && k === 'z') { e.preventDefault(); if (e.shiftKey) ink.redo(); else ink.undo(); buttons(); }
     else if (cmd && k === 'y') { e.preventDefault(); ink.redo(); buttons(); }
     else if (cmd && k === 'c' && !String(getSelection())) { e.preventDefault(); $('#copy').click(); }
@@ -354,9 +331,9 @@
     db = await openDb(); let had = [];
     if (db) had = await new Promise((ok) => { const r = db.transaction('pages').objectStore('pages').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => ok([]); });
     had.forEach((p) => (p.kind ? sets : pages).set(p.id, p));
-    setMode(mode); await Promise.race([Promise.all(['20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px "DM Sans"', '20px Bricolage', '20px Plex', 'italic 20px Instrument'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+    await Promise.race([Promise.all(['20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px "DM Sans"', '20px Bricolage', '20px Plex', 'italic 20px Instrument'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
     if (!db) unsaved(); open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
-    if (inside) { body.classList.add('inside'); goSky(null); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(null);
+    if (inside) { body.classList.add('inside'); goSky(); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky();
   })();
   window.NB = { ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing
 })();
