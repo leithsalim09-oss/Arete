@@ -6,9 +6,21 @@
 
   /* ---------- pages, kept on this device, and on your others (cloud.js) ---------- */
   const pages = new Map(), sets = new Map(); let db = null, dirty = new Set(), wait = 0, since = 0, saveOk = true, cloud = null;
-  const openDb = () => new Promise((ok) => { try { const r = indexedDB.open('arete-notebook', 1); r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); setTimeout(() => ok(null), 2500); } catch (_) { ok(null); } });
-  const flush = () => new Promise((ok) => { clearTimeout(wait); since = 0; if (cloud && dirty.size) cloud.changed([...dirty]); if (!db) { ok(false); return; } if (!dirty.size) { ok(true); return; } try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); dirty.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); dirty.clear(); t.oncomplete = () => ok(true); t.onabort = t.onerror = () => { unsaved(); ok(false); }; } catch (_) { unsaved(); ok(false); } }); // true once it is really on the device
-  const unsaved = () => { if (saveOk) { saveOk = false; toast('This browser is not saving your pages. Copy anything you want to keep.'); } };
+  // iPadOS can drop the link to the device's storage while Areté is in the background, so a save that fails opens it again and has another go
+  const openDb = () => new Promise((ok) => { let late = false; const t = setTimeout(() => { late = true; ok(null); }, 5000); try { const r = indexedDB.open('arete-notebook', 1); r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'id' }); r.onsuccess = () => { const d = r.result; if (late) { d.close(); return; } clearTimeout(t); d.onclose = () => { if (db === d) db = null; }; ok(d); }; r.onerror = () => { clearTimeout(t); ok(null); }; } catch (_) { clearTimeout(t); ok(null); } });
+  const kept = () => new Promise((ok) => { const t = setTimeout(() => ok(null), 8000), end = (v) => { clearTimeout(t); ok(v); }; try { const r = db.transaction('pages').objectStore('pages').getAll(); r.onsuccess = () => end(r.result); r.onerror = () => end(null); } catch (_) { end(null); } }); // everything on the device; null if it couldn't be read
+  const write = (ids) => new Promise((ok) => { const w = setTimeout(() => ok(false), 5000), end = (v) => { clearTimeout(w); ok(v); }; try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); ids.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); if (t.commit) t.commit(); t.oncomplete = () => end(true); t.onabort = t.onerror = () => end(false); } catch (_) { end(false); } });
+  let loaded = false, mending = null; // loaded: what was on the device has been read. Nothing is written over it before that
+  const adopt = (had) => { had.forEach((p) => { const now = (p.kind ? sets : pages).get(p.id); if (!now) (p.kind ? sets : pages).set(p.id, p); else if (!p.kind && p.s.length) { const mine = new Set(now.s.map((k) => k.t + '|' + k.p.length)), more = p.s.filter((k) => !mine.has(k.t + '|' + k.p.length)); if (more.length) { now.s = [...more, ...now.s]; if (p.own) now.own = true; dirty.add(p.id); } } }); loaded = true; };
+  const mend = () => mending || (mending = (async () => { db = await openDb(); if (db && !loaded) { const had = await kept(); if (had) { adopt(had); if (body.dataset.at === 'sky') { side(); books.refresh(); } else if (ink.page) { ink.forget(); dress(); ink.refresh(); } } else db = null; } mending = null; return !!db; })());
+  const flush = () => { // true once it is really on the device
+    clearTimeout(wait); since = 0; const ids = [...dirty]; if (cloud && ids.length) cloud.changed(ids); if (!ids.length && db) return Promise.resolve(true); dirty.clear();
+    return (db && loaded ? write(ids) : Promise.resolve(false)).then(async (ok) => ok || await mend() && write(ids)).then((ok) => {
+      if (ok) { if (!saveOk) { saveOk = true; toast('Saving again. Everything here is kept.'); } return true; }
+      ids.forEach((id) => dirty.add(id)); unsaved(); clearTimeout(wait); wait = setTimeout(flush, 4000); return false;
+    });
+  };
+  const unsaved = () => { saveOk = false; toast('Not saved yet. Trying again, so keep this open.', [], 6000); };
   const save = (p) => { dirty.add(p.id); clearTimeout(wait); since = since || Date.now(); wait = setTimeout(flush, Math.max(0, Math.min(180, since + 1500 - Date.now()))); }; // soon after each stroke, and at least every second and a half of steady writing
   const settle = () => { flush(); if (cloud) cloud.now(); };
   addEventListener('pagehide', settle); document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); else if (cloud) cloud.now(true); });
@@ -102,12 +114,14 @@
   const setMark = (t) => { const s = Q.score(t); ink.commit({ mark: { t, got: s ? s.got : null, of: s ? s.of : null } }); dress(false); if (s && s.got === s.of) flash(s); toast(s ? (s.got === s.of ? 'Full marks.' : `Marked ${s.got}/${s.of}. Tap the score to read it.`) : 'Marking added. Tap it on the page to read it.', [['It\u2019s a new question', () => { ink.undo(); fresh([{ k: 't', v: t }]); }]]); };
   const flash = (s) => { const f = $('#flash'); $('b', f).textContent = `${s.got}/${s.of}`; f.hidden = true; void f.offsetWidth; f.hidden = false; setTimeout(() => { f.hidden = true; }, 1750); };
   const refile = (p, id) => [...pages.values()].filter((x) => x === p || !p.set && !x.set && docOf(x) === docOf(p)).forEach((x) => { x.tid = id; x.sid = Q.topic(id).sid; if (!blank(x)) save(x); }); // every page of it goes with it
-  const file = (p, src) => { const id = Q.guess(src); if (!id || p.tid && mates(p).some((x) => x !== p)) return null; refile(p, id); return id; }; // further pages stay with the first
+  const file = (p, src) => { const id = Q.guess(src); if (!id || p.tid) return null; refile(p, id); return id; }; // the topic you picked always wins (Leith, 25 Dec 2026). Only a page with none is filed by its question
+  const apart = (p, id) => { delete p.doc; p.tid = id; p.sid = Q.topic(id).sid; save(p); open(p, true); toast(`Moved to ${tname(p)}.`); }; // this page only, to another topic
+  const other = (p) => { const id = p.tid && Q.guess(text(p)); return id && id !== p.tid ? [[`Move to ${Q.topic(id).name}`, () => (mates(p).some((x) => x !== p) ? apart(p, id) : (refile(p, id), label(), toast(`Moved to ${tname(p)}.`)))]] : []; }; // it looks like something else, so it offers
   const ask = (p) => { const l = Q.ranked(text(p)).filter((r) => r.s > 0.2).slice(0, 2).map((r) => Q.topic(r.id)); toast('Which topic is this?', [...l.map((t) => [t.name, () => { refile(p, t.id); label(); }]), [l.length ? 'Another' : 'Choose', () => topicPop()]], 12000); }; // too close to call, so you pick
-  const said = (p, found, more = []) => { if (!p.tid && !more.length) { ask(p); return; } const n = p.tid ? byTopic(p.tid).filter((x) => x.set || docOf(x) !== docOf(p)).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), [p.tid ? 'Change' : 'Choose', () => topicPop()]]); };
-  const fresh = (q) => { // a second question goes on the next page of what you are writing, unless it is clearly on something else
-    const from = ink.page, id = q && Q.guess(q.map((b) => (b.k === 't' ? b.v : '')).join('\n')), on = q && body.dataset.at === 'write' && from && !from.set && (!id || id === from.tid) ? { doc: docOf(from), made: Math.max(Date.now(), ...ink.leaves.filter((l) => !blank(l.page)).map((l) => l.page.made + 1)) } : {};
-    const p = add({ sid: from ? from.sid : 'maths', tid: from ? from.tid : null, ...on }); const found = q && file(p, q.map((b) => (b.k === 't' ? b.v : '')).join('\n')); open(p); if (q) { setQuestion(q); p.at = Date.now(); save(p); } return [p, found]; };
+  const said = (p, found, more = []) => { if (!p.tid && !more.length) { ask(p); return; } const n = p.tid ? byTopic(p.tid).filter((x) => x.set || docOf(x) !== docOf(p)).length : 0; toast(p.tid ? `${found ? 'Filed under' : 'Kept with'} ${tname(p)}${n ? `, with ${plural(n, 'other page')}` : ''}.` : 'Which topic is this?', [...more, ...(n ? [['See them', () => hubPop()]] : []), ...(other(p).length ? other(p) : [[p.tid ? 'Change' : 'Choose', () => topicPop()]])]); };
+  const fresh = (q) => { // a second question goes on the next page of what you are writing. From the books it goes under the topic that is open, or the one it looks like
+    const from = ink.page, sky = body.dataset.at === 'sky', at = sky && books.open && books.at.v === 'topic' ? books.at.id : null, on = q && !sky && from && !from.set ? { doc: docOf(from), made: Math.max(Date.now(), ...ink.leaves.filter((l) => !blank(l.page)).map((l) => l.page.made + 1)) } : {};
+    const p = add({ sid: at ? Q.topic(at).sid : from ? from.sid : 'maths', tid: sky ? at : from ? from.tid : null, ...on }); const found = q && file(p, q.map((b) => (b.k === 't' ? b.v : '')).join('\n')); open(p); if (q) { setQuestion(q); p.at = Date.now(); save(p); } return [p, found]; };
   const arrive = async (block) => {
     if (/^(gpt|mark)$/.test(pop.kind)) closePop();
     const sky = body.dataset.at === 'sky', p = ink.page;
@@ -227,7 +241,7 @@
   };
   $('#topic').onclick = () => { const shut = pop.kind === 'left'; closePop(); if (!shut) hubPop(); };
   let toastWait = 0;
-  const toast = (msg, acts = [], ms = 6500) => { const t = $('#toast'); t.innerHTML = '<span></span>'; $('span', t).textContent = msg; acts.forEach(([n, f]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { t.hidden = true; f(); }; t.append(b); }); t.hidden = false; clearTimeout(toastWait); toastWait = setTimeout(() => { t.hidden = true; }, acts.length ? ms : 3200); };
+  const toast = (msg, acts = [], ms = 6500) => { const t = $('#toast'); t.innerHTML = '<span></span>'; $('span', t).textContent = msg; acts.forEach(([n, f]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { t.hidden = true; f(); }; t.append(b); }); t.hidden = false; clearTimeout(toastWait); toastWait = setTimeout(() => { t.hidden = true; }, acts.length || ms !== 6500 ? ms : 3200); };
 
   el.view.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' && !e.target.closest('[data-free]')) $('#toast').hidden = true; }); // writing clears it
 
@@ -293,7 +307,7 @@
     if (m.is === 'lessons') { lessons(m); report(); if (body.dataset.at === 'sky' && m.sets.length) { side(); books.refresh(); } }
     if (m.is === 'open') { const got = cloud.now(true), v = ++visit; if (m.paper && !sets.has(m.paper)) await Promise.race([got, new Promise((r) => setTimeout(r, 8000))]); if (v !== visit) return; } // it may be on its way from another device
     if (m.is === 'open' && m.paper && !sets.has(m.paper)) { goSky(); toast(`That ${/^l/.test(m.paper) ? 'lesson' : 'paper'} is not in Space. It may have been deleted.`); }
-    else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); books.refresh(); } else goSky(); }
+    else if (m.is === 'open') { if (m.paper && sets.has(m.paper)) toSet(m.paper); else if (m.fresh && !byTopic(m.fresh).some((p) => !p.set)) open(add({ sid: Q.topic(m.fresh).sid, tid: m.fresh })); else if (m.fresh) goSky(m.fresh); else if (m.topic) goSky(m.topic); else if (body.dataset.at === 'sky') { sky.run(true); books.refresh(); where(); } else goSky(); }
     if (m.is === 'away') { visit++; settle(); sky.run(false); }
   }); });
 
@@ -321,15 +335,18 @@
   const row = (t) => { const n = byTopic(t.id).length; return `<button class="item" data-t="${t.id}"><span>${esc(t.name)}</span><small>${n ? plural(n, 'page') : ''}</small></button>`; };
   const goSky = (id) => { // out of the page, to the books. With a topic, to its place in its book
     endReplay(); $('#clip').hidden = $('#toast').hidden = true; ink.deselect(); closePop(); flush(); $('#lens').hidden = true; body.dataset.at = 'sky'; $('#find').value = '';
-    sky.run(true); report(); if (!books.open || id) sid = null; side(); books.show(); if (id) enter(id);
+    sky.run(true); report(); if (!books.open || id) sid = null; side(); books.show(); if (id) enter(id); else where();
   };
+  // back at the books: says the last thing you wrote is saved, and takes you back to it
+  const where = async () => { const p = newest([...pages.values()].filter((x) => !blank(x) && x.s.length && !x.sample))[0]; if (!p || Date.now() - p.at > 2 * 36e5 || !await flush() || body.dataset.at !== 'sky' || books.open) return; toast(`Your writing is saved in ${p.set ? setOf(p).name : p.tid ? tname(p) : subj(p).name}.`, [['Carry on', () => open(p)]], 9000); };
 
   /* ---------- the three books ---------- */
   const books = Books($('#books'), {
     esc, plural, inside, develop, spots: () => sky.spots(), home: (now) => sky.home(now), badge: (z) => (z.kind === 'lesson' ? '<b class="rk pgi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17v11h-17zM8 20l2-4M16 20l-2-4M7.500 9h6M7.500 12h9"/></svg></b>' : z.place ? `<b class="rk num">P${z.place}</b>` : grade(z.grade)), grade: (g) => grade(g), when: (t) => when(t).replace(/, .*/, '').replace(/^(Today|Yesterday)$/, (d) => d.toLowerCase()),
     subject: (k) => SUBJECTS.find((x) => x.id === k),
     items: (k, kind) => [...(kind && kind !== 'note' ? [] : docs(newest([...pages.values()].filter((p) => p.sid === k && !p.set))).map((d) => ({ id: d.last.id, at: d.at, name: d.name.slice(0, 70), topic: tname(d.last) + (d.k > 1 ? `, ${plural(d.k, 'page')}` : ''), sample: d.last.sample, end: d.mark ? `${d.mark.got}/${d.mark.of}` : '' }))), ...latest().filter((z) => z.sid === k && (!kind || z.kind === kind))].sort((a, b) => b.at - a.at),
-    topics: (k) => { const l = SUBJECTS.find((x) => x.id === k).topics.map((t) => ({ ...t, n: byTopic(t.id).length, g: GR[t.id] && GR[t.id].g })), on = l.filter((t) => t.n).sort((a, b) => b.n - a.n), out = on.length ? [{ sec: 'Written on' }, ...on] : []; let g = ''; l.filter((t) => !t.n).forEach((t) => { if (t.group !== g) out.push({ sec: g = t.group }); out.push(t); }); return out; },
+    // the ones you have worked on come first, and every topic is also in its own section
+    topics: (k) => { const l = SUBJECTS.find((x) => x.id === k).topics.map((t) => ({ ...t, n: byTopic(t.id).length, g: GR[t.id] && GR[t.id].g })), on = l.filter((t) => t.n || t.g).sort((a, b) => b.n - a.n).slice(0, 9), out = on.length ? [{ sec: 'Your topics' }, ...on] : []; let g = ''; l.forEach((t) => { if (t.group !== g) out.push({ sec: g = t.group }); out.push(t); }); return out; },
     topic: (id) => ({ ...Q.topic(id), g: GR[id] && GR[id].g, n: byTopic(id).length, cards: onTopic(id) }),
     set: (id) => (sets.has(id) ? { ...sets.get(id), pages: inSet(id).map((p) => ({ ...p, topic: tname(p), name: first(p).slice(0, 60) })) } : null), cards: (l, short) => cards(l, short),
     changed() { const o = books.open; sid = o || null; body.classList.toggle('inbook', !!o); $('#unbook b').textContent = o ? books.name : ''; if (wide.open) side(); }
@@ -412,12 +429,10 @@
   // on the evening of 25 Dec 2026 pages already ran on in one scroll, by topic, but were kept as separate things. Those become one thing. Older pages stay apart
   const gather = () => { const by = new Map(); pages.forEach((p) => { if (p.doc || p.set || !real(p) || p.made < Date.UTC(2026, 11, 25, 18, 49) || !/^p[a-z0-9]{9,}$/.test(p.id)) return; const k = p.sid + '|' + (p.tid || ''); by.set(k, [...(by.get(k) || []), p]); }); by.forEach((l) => { if (l.length > 1) l.sort(order).forEach((p) => { p.doc = l[0].id; dirty.add(p.id); }); }); };
   (async () => {
-    db = await openDb(); let had = [];
-    if (db) had = await new Promise((ok) => { const r = db.transaction('pages').objectStore('pages').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => ok([]); });
-    had.forEach((p) => (p.kind ? sets : pages).set(p.id, p));
+    for (let i = 0; i < 3 && !loaded; i++) { db = await openDb(); const had = db && await kept(); if (had) adopt(had); }
     if (!pref.get('sorted')) { sets.forEach((z) => { if (z.sig) sent[z.id] = z.sig; }); pages.forEach((p) => { if (p.key && !p.own && p.s.length) { p.s.forEach((k) => { k.dv = k.dv || me; }); dirty.add(p.id); } }); pref.set('sent', sent); pref.set('sorted', true); } // lessons copied here before Space synced: this device's
     gather(); await Promise.race([Promise.all(['20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px "DM Sans"', '20px Bricolage', '20px Plex', 'italic 20px Instrument'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
-    if (!db) unsaved(); open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
+    open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
     if (inside) { body.classList.add('inside'); goSky(); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(); cloud.begin();
   })();
   window.NB = { cloud, ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing

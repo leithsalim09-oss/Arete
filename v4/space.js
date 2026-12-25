@@ -35,8 +35,11 @@
   V.toSpace = (z) => { if (!V.inSpaceKind(z.sid)) return; held.add(z.id); keep('sets', [...held]); if (ready) say({ is: 'paper', set: z }); else { post.push(z); build(); } };
   V.pages.space = 'space';
   A.routes.space = {
-    render(q) { want = q.paper ? { paper: q.paper } : q.t && A.topic(q.t) ? (q.new ? { fresh: q.t } : { topic: q.t }) : {}; return '<div class="bg"></div>'; },
-    mount() { const w = Object.keys(want).length; if (on() && !w) return; build(); frame.classList.add('on'); if (ready) open(); frame.focus(); }
+    render(q) { const w = q.paper ? { paper: q.paper } : q.t && A.topic(q.t) ? (q.new ? { fresh: q.t } : { topic: q.t }) : {}; if (!on() || Object.keys(w).length) want = w; return '<div class="bg"></div>'; },
+    mount() {
+      const w = Object.keys(want).length, was = on(); if (location.hash !== '#/space') history.replaceState(history.state, '', '#/space'); // a link into Space is used once: Areté drawing itself again, a reload or Back mustn't swap the page you are writing on for a new one
+      if (was && (!w || !ready)) return; build(); frame.classList.add('on'); if (ready) open(); frame.focus();
+    }
   };
   const shell = A.shell;
   A.shell = (name, inner) => { if (on() && A.parseRoute().key !== 'space') { frame.classList.remove('on'); say({ is: 'away' }); } return shell(name, inner); };
