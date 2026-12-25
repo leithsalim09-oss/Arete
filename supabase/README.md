@@ -44,3 +44,6 @@ After pulling a new version of `index.ts`, paste it into the function again and 
 - Anyone who has the address can read your Areté data and add questions to it. Do not share it or put it in the repo.
 - To change the secret: set a new `ARETE_TOKEN`, then edit the connector's URL in Claude.
 - To switch the connector off: delete the function, or change `ARETE_TOKEN` and do not update Claude.
+
+## Space on every device
+Run `supabase/space.sql` once in the SQL Editor. It makes the table Space keeps its pages in, readable only by you. Nothing needs deploying.

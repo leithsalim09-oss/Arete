@@ -42,7 +42,7 @@
     <div class="out"><button id="calcb" class="ic" aria-label="Calculator" title="Calculator" aria-expanded="false" aria-controls="calc"><svg><use href="#i-calc"/></svg></button><button id="new" class="ic" aria-label="New page"><svg><use href="#i-plus"/></svg></button><button id="paper" class="ic" aria-label="Paper and page"><svg><use href="#i-page"/></svg></button><button id="copy" class="go">Copy page</button></div>
   </header>
   <div class="desk">
-    <div id="view"><div id="spacer"><article id="sheet"><div class="rule"></div><div id="q"></div><div id="tiles"></div><button id="score" data-free hidden></button></article></div></div>
+    <div id="view"><div id="spacer"><article id="sheet"><div class="rule"></div><div id="q"></div><button id="score" data-free hidden></button></article><div id="tiles"></div></div></div>
     <canvas id="live"></canvas>
     <button id="peek" class="pill" hidden>Show question</button>
     <button id="zoom" class="pill" hidden></button>
@@ -54,17 +54,14 @@
 
 <main id="sky">
   <canvas id="gas" aria-hidden="true"></canvas>
-  <canvas id="stars" role="img" aria-label="Star map of topics. The Find button lists the same topics."></canvas>
   <header class="bar">
     <button id="toPage" class="logo word" aria-label="Areté, home"><svg><use href="#star"/></svg><span>Areté</span><em>/ Space</em></button>
     <button id="unbook"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg><b></b></button>
-    <div class="seg" id="subs"></div>
-    <div class="out"><div class="seg" id="mode" role="group" aria-label="View"><button data-mode="stars">Stars</button><button data-mode="books">Books</button></div><button id="seek1" class="round" aria-label="Find a topic or a page" title="Find a topic or a page" aria-expanded="false" aria-controls="side"><svg><use href="#i-find"/></svg></button><button id="safe" class="round" aria-label="Save or load a copy of your pages" title="Save or load a copy" aria-haspopup="dialog"><svg><use href="#i-save"/></svg></button><button id="newSky" class="go" aria-label="New page">New page</button></div>
+    <div class="out"><button id="seek1" class="round" aria-label="Find a topic or a page" title="Find a topic or a page" aria-expanded="false" aria-controls="side"><svg><use href="#i-find"/></svg></button><button id="safe" class="round" aria-label="Save or load a copy of your pages" title="Save or load a copy" aria-haspopup="dialog"><svg><use href="#i-save"/></svg></button><button id="newSky" class="go" aria-label="New page">New page</button></div>
   </header>
-  <div class="head"><h1>Your <i>space.</i></h1><p>Every star is a topic. Drag to look around, scroll to fly in.</p></div>
   <aside class="side" id="side"><label class="search"><svg><use href="#i-find"/></svg><input id="find" type="search" placeholder="Find a topic or a page" autocomplete="off"><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label><div id="list"></div></aside>
   <div id="books"></div>
-  <section id="orbit" hidden><div id="hero"></div><div id="sheets"></div></section>
+  <button id="home4">Back to the books</button>
 </main>
 
 <div id="pop" role="dialog" hidden></div>
@@ -78,12 +75,11 @@
 <script src="ink.js"></script>
 <script src="question.js"></script>
 <script src="guess.js"></script>
-<script src="figures.js"></script>
 <script src="books.js"></script>
-<script src="bodies.js"></script>
 <script src="cosmos.js"></script>
 <script src="sky.js"></script>
 <script src="copies.js"></script>
+<script src="cloud.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
