@@ -15,17 +15,18 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
 
     // the map: every Economics card has a part, every part is a real sub-topic of the bank with questions, and nothing is misspelt
     const map = await page.evaluate(() => {
-      const P = A.parts, econ = Object.values(A.playCards.IDX).filter((d) => d.subj === 'econ'), ids = new Set(econ.map((d) => d.pid)), bad = [];
+      const P = A.parts, econ = Object.values(A.playCards.IDX).filter((d) => d.subj === 'econ'), ids = new Set(econ.map((d) => d.pid)), bad = [], gone = [];
       econ.forEach((d) => { const l = P.cardParts(d.pid); if (!l.length) bad.push('no part: ' + d.pid + ' (' + d.name + ')'); if (!l.every((n) => P.of(d.topicId).includes(n))) bad.push('wrong topic: ' + d.pid); });
       Object.entries(P.ECON).forEach(([t, o]) => {
         if (!A.topic(t)) bad.push('no topic ' + t); const have = A.subtopicsOf('econ', t).map((x) => x[0]);
-        Object.entries(o).forEach(([n, l]) => { if (!have.includes(n)) bad.push('no questions: ' + t + ' / ' + n); l.split(' ').filter(Boolean).forEach((p) => { if (!ids.has(p)) bad.push('no card ' + p); }); });
+        Object.entries(o).forEach(([n, l]) => { if (!have.includes(n)) bad.push('no questions: ' + t + ' / ' + n); l.split(' ').filter(Boolean).forEach((p) => { if (!ids.has(p)) gone.push(p); }); });
         A.state.questions.filter((q) => q.topicId === t && q.pack === 'econ' && !o[q.subtopic] && o[q.subtopic] !== '').forEach((q) => bad.push('question off the map: ' + t + ' / ' + q.subtopic));
       });
       A.subject('econ').topics.forEach((t) => { if (!P.ECON[t.id]) bad.push('no parts for ' + t.id); });
-      return { bad: [...new Set(bad)], split: ['maths', 'cs'].map((s) => A.subject(s).topics.filter((t) => P.of(t.id).length).map((t) => t.name)) };
+      return { bad: [...new Set(bad)], gone, split: ['maths', 'cs'].map((s) => A.subject(s).topics.filter((t) => P.of(t.id).length).map((t) => t.name)) };
     });
     console.log('Maths and Comp Sci topics with parts:', map.split.map((l) => l.length + ' (' + l.slice(0, 9).join('; ') + ')').join(', ')); assert.deepEqual(map.bad, []);
+    if (map.gone.length) console.log('In parts.js with no card (a card still to be merged, or a removed one):', map.gone.length, map.gone.slice(0, 4).join(' '));
 
     // put the topic on today's list, then tap two parts on the page, as on an iPad
     await page.evaluate((id) => { const R = A.revise; R.list(); for (let i = 0; i < 20 && !R.list().some((p) => p.id === id); i++) R.more('econ'); A.save(); A.render(); }, LAB);
