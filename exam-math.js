@@ -84,9 +84,12 @@
         t.k = 'i'; continue;
       }
       if (display) { t.k = 'i'; continue; }
+      if (/^[A-D]{4}$/.test(w)) { t.k = 'i'; continue; } // the parallelogram ABCD
       if (w.length >= 4) continue;
       // AB, OAB, BE: points and lines, except a few abbreviations
       if (/^[A-Z]{2,3}$/.test(w)) { if (!/^(?:IQR|GDP|UK|USA|ID|TV|PIN|CO|OK|DNA)$/.test(w)) t.k = 'i'; continue; }
+      // two letters between signs are a product, not the word: ax + by + c, a + be^-2
+      if (w.length === 2 && /^[+−=-]$/.test(ps) && n >= 0 && (toks[n].sup || /^[+−=-]$/.test(ns))) { t.k = 'i'; continue; }
       // a capital short word is a word only at the start of a sentence: "Be" in A + Be^-4 is B times e
       if (WORDS.has(lw) && (w === lw || w.length > 2 || p < 0 || /^[.:?!“"(‘]$/.test(ps))) continue;
       // AB, OAB, kx, bt, dy: letters for numbers or points

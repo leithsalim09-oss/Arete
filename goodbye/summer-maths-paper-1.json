@@ -1,0 +1,867 @@
+{
+ "format": 1,
+ "id": "summer-maths-paper-1",
+ "title": "Maths Paper 1: Pure Mathematics 1",
+ "subject": "maths",
+ "for": "Summer 2027",
+ "board": "Edexcel-style 9MA0/01",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer ALL questions.",
+  "You should show sufficient working to make your methods clear. Answers without working may not gain full credit.",
+  "Inexact answers should be given to three significant figures unless otherwise stated."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 15,
+ "questions": [
+  {
+   "id": "goodbye-summer-maths-paper-1-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.4.0 Binomial expansion",
+   "subtopic": "Positive integer power",
+   "difficulty": 1560,
+   "style": "exam",
+   "q": "Find the first 3 terms, in ascending powers of x, of the binomial expansion of\n(2 + x/4)^9\ngiving each term in simplest form.",
+   "scheme": [
+    [
+     "B1",
+     "512 as the first term"
+    ],
+    [
+     "M1",
+     "9C1 (2)^8 (x/4) or 9C2 (2)^7 (x/4)^2 with a correct coefficient and matching powers (condone a missing bracket round x/4)"
+    ],
+    [
+     "A1",
+     "one of 576x or 288x^2"
+    ],
+    [
+     "A1",
+     "512 + 576x + 288x^2"
+    ],
+    [
+     "",
+     "Accept the terms written as a list. Ignore any extra terms."
+    ]
+   ],
+   "marks": 4,
+   "source": "shape of 2019 P1 and 2023 P2 Q2",
+   "explanation": "Each term is a binomial coefficient times a power of 2 times a power of x/4. The 4 is squared in the third term."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.3.0 Straight lines",
+   "subtopic": "Perpendicular line and a triangle",
+   "difficulty": 1600,
+   "style": "exam",
+   "q": "Figure 1 shows the points A(-2, 7) and B(4, -1).\nThe line l passes through B and is perpendicular to AB.\nThe line l crosses the x-axis at the point D.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find an equation for l, giving your answer in the form ax + by + c = 0, where a, b and c are integers.",
+     "scheme": [
+      [
+       "M1",
+       "gradient of AB = (-1 - 7)/(4 - (-2)) = -4/3, and uses the perpendicular gradient 3/4"
+      ],
+      [
+       "M1",
+       "y + 1 = (3/4)(x - 4) with their changed gradient"
+      ],
+      [
+       "A1",
+       "3x - 4y - 16 = 0 oe with integer coefficients"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find the exact area of triangle ABD.",
+     "scheme": [
+      [
+       "M1",
+       "D(16/3, 0) from their l, and a complete method such as (1/2) × AB × BD = (1/2) × 10 × 5/3"
+      ],
+      [
+       "A1",
+       "25/3 oe"
+      ]
+     ]
+    }
+   ],
+   "marks": 5,
+   "source": "shape of 2020 Nov P1 and 2022 P2 Q1",
+   "explanation": "Perpendicular gradients multiply to -1. The right angle at B means AB and BD can be used as base and height.",
+   "diagram": {
+    "type": "svg",
+    "alt": "The points A and B, with the line l through B at right angles to AB meeting the x-axis at D",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<line x1=\"28.0\" y1=\"164.0\" x2=\"350.0\" y2=\"164.0\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"133.7\" y1=\"230.0\" x2=\"133.7\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"180.0\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"141.7\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"121.7\" y=\"180.0\" text-anchor=\"middle\">O</text>\n<line x1=\"54.4\" y1=\"30.7\" x2=\"279.1\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"1.4\"/>\n<line x1=\"170.7\" y1=\"211.2\" x2=\"326.7\" y2=\"140.4\" stroke=\"#000\" stroke-width=\"1.4\"/>\n<text x=\"67.7\" y=\"63.2\" text-anchor=\"middle\" font-style=\"italic\">A</text>\n<circle cx=\"80.9\" cy=\"52.0\" r=\"2.5\"/>\n<text x=\"248.7\" y=\"191.2\" text-anchor=\"middle\" font-style=\"italic\">B</text>\n<circle cx=\"239.5\" cy=\"180.0\" r=\"2.5\"/>\n<text x=\"281.8\" y=\"152.0\" text-anchor=\"middle\" font-style=\"italic\">D</text>\n<circle cx=\"274.7\" cy=\"164.0\" r=\"2.5\"/>\n<text x=\"328.0\" y=\"132.0\" text-anchor=\"middle\" font-style=\"italic\">l</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.2 Applications",
+   "subtopic": "Second derivative back to the curve",
+   "difficulty": 1640,
+   "style": "exam",
+   "q": "A curve C has equation y = f(x).\nGiven that\n- f''(x) = 12x - 14\n- C has a stationary point at (2, -5)",
+   "parts": [
+    {
+     "label": "a",
+     "q": "find f(x), giving your answer in simplest form.",
+     "scheme": [
+      [
+       "M1",
+       "integrates once to 6x^2 - 14x + c"
+      ],
+      [
+       "dM1",
+       "uses f'(2) = 0 to find c = 4 (dependent on the previous M1)"
+      ],
+      [
+       "M1",
+       "integrates again, including a second constant: 2x^3 - 7x^2 + 4x + d"
+      ],
+      [
+       "A1",
+       "f(x) = 2x^3 - 7x^2 + 4x - 1"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find the x coordinate of the other stationary point of C and determine its nature, giving a reason for your answer.",
+     "scheme": [
+      [
+       "B1",
+       "6x^2 - 14x + 4 = 0 gives x = 1/3"
+      ],
+      [
+       "B1",
+       "f''(1/3) = -10 < 0, so a maximum"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "shape of 2022 P1 Q4 and 2024 P2 Q5",
+   "explanation": "Integrate twice. Each integration brings a constant, and each fact about the point (2, -5) fixes one of them."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.7 Composite and inverse functions",
+   "subtopic": "Functions with domains",
+   "difficulty": 1670,
+   "style": "exam",
+   "q": "The functions f and g are defined by\nf(x) = (4x + 1)/(x - 2)   x > 2\ng(x) = x^2 + 3   x >= 0",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Write f(x) in the form 4 + k/(x - 2), where k is a constant, and hence state the range of f.",
+     "scheme": [
+      [
+       "B1",
+       "4 + 9/(x - 2)"
+      ],
+      [
+       "B1",
+       "f(x) > 4"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Find f^(-1)(x), stating its domain.",
+     "scheme": [
+      [
+       "M1",
+       "y(x - 2) = 4x + 1, so x(y - 4) = 2y + 1 (or from y - 4 = 9/(x - 2))"
+      ],
+      [
+       "A1",
+       "f^(-1)(x) = (2x + 1)/(x - 4), x > 4 (both parts needed; accept 2 + 9/(x - 4))"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Solve the equation\nfg(x) = 7\n(Solutions relying entirely on calculator technology are not acceptable.)",
+     "scheme": [
+      [
+       "M1",
+       "(4(x^2 + 3) + 1)/(x^2 + 3 - 2) = 7, in the correct order"
+      ],
+      [
+       "dM1",
+       "4x^2 + 13 = 7x^2 + 7, so x^2 = 2 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "x = sqrt(2) only, with x = -sqrt(2) rejected because x >= 0"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2021 Nov P1 and 2023 P1 Q5",
+   "explanation": "The domain of an inverse is the range of the function. In fg the function g acts first."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.5.0 Sine and cosine rules, radians",
+   "subtopic": "Obtuse angle from an area",
+   "difficulty": 1650,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nIn triangle ABC\n- AB = 9 cm\n- AC = 14 cm\n- the area of the triangle is 42 cm^2\n- angle BAC is obtuse\nFind the exact length of BC, giving your answer in the form sqrt(a + b sqrt(5)) cm, where a and b are integers.",
+   "scheme": [
+    [
+     "M1",
+     "(1/2)(9)(14) sin A = 42"
+    ],
+    [
+     "A1",
+     "sin A = 2/3"
+    ],
+    [
+     "M1",
+     "cos^2 A = 1 - (2/3)^2, so cos A = ±sqrt(5)/3"
+    ],
+    [
+     "dM1",
+     "BC^2 = 81 + 196 - 2(9)(14) cos A with their negative cosine (dependent on both previous M marks)"
+    ],
+    [
+     "A1",
+     "BC = sqrt(277 + 84 sqrt(5)) (cm)"
+    ],
+    [
+     "",
+     "A decimal answer (awrt 21.6) with no exact form scores a maximum of 4 marks."
+    ]
+   ],
+   "marks": 5,
+   "source": "shape of 2022 P1 Q6 and 2023 P2 Q7",
+   "explanation": "The area gives sin A. An obtuse angle has a negative cosine, so the last term is added."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.2.10 Functions in modelling",
+   "subtopic": "Quadratic model",
+   "difficulty": 1680,
+   "style": "exam",
+   "q": "An athlete throws a javelin over level ground.\nThe javelin leaves the athlete's hand at a height of 1.6 metres.\nIt reaches its greatest height, 16 metres, when it is at a horizontal distance of 24 metres from the athlete.\nThe height, H metres, of the javelin is modelled by a quadratic function of x, where x metres is the horizontal distance from the athlete.\nFigure 2 shows a sketch of H against x.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find a complete equation linking H and x.",
+     "scheme": [
+      [
+       "M1",
+       "H = 16 - a(x - 24)^2 oe"
+      ],
+      [
+       "dM1",
+       "uses x = 0, H = 1.6: 1.6 = 16 - 576a (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "H = 16 - 0.025(x - 24)^2 oe, for example H = 1.6 + 1.2x - 0.025x^2"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Use the model to find the horizontal distance of the javelin from the athlete when it hits the ground. Give your answer to 3 significant figures.",
+     "scheme": [
+      [
+       "M1",
+       "sets H = 0: (x - 24)^2 = 640 oe"
+      ],
+      [
+       "A1",
+       "awrt 49.3 (metres) only"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "A coach says that a safety barrier 10 metres high, placed 40 metres from the athlete, would stop this javelin.\nDetermine whether the model supports the coach.",
+     "scheme": [
+      [
+       "B1",
+       "H = 9.6 when x = 40, and 9.6 < 10, so the javelin hits the barrier and the model supports the coach"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Give one limitation of the model.",
+     "scheme": [
+      [
+       "B1",
+       "a valid reason, for example: the javelin has length and is not a single point, or the model ignores wind or air resistance"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2018 P1 Q6 and 2021 Nov P1 Q5",
+   "explanation": "The greatest height gives the turning point at once, so start from the completed square form.",
+   "diagram": {
+    "type": "svg",
+    "alt": "A quadratic curve of height against horizontal distance starting above the origin, rising to a maximum and falling to the horizontal axis",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<line x1=\"28.0\" y1=\"191.6\" x2=\"350.0\" y2=\"191.6\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"48.3\" y1=\"230.0\" x2=\"48.3\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"207.6\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"56.3\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">H</text>\n<text x=\"36.3\" y=\"207.6\" text-anchor=\"middle\">O</text>\n<path d=\"M48.3,178.5 L48.9,177.3 L49.5,176.1 L50.1,174.9 L50.8,173.7 L51.4,172.5 L52.0,171.3 L52.6,170.2 L53.3,169.0 L53.9,167.8 L54.5,166.7 L55.1,165.5 L55.8,164.4 L56.4,163.3 L57.0,162.2 L57.6,161.0 L58.3,159.9 L58.9,158.8 L59.5,157.7 L60.1,156.6 L60.8,155.5 L61.4,154.4 L62.0,153.4 L62.6,152.3 L63.3,151.2 L63.9,150.2 L64.5,149.1 L65.1,148.1 L65.7,147.0 L66.4,146.0 L67.0,145.0 L67.6,144.0 L68.2,143.0 L68.9,141.9 L69.5,140.9 L70.1,140.0 L70.7,139.0 L71.4,138.0 L72.0,137.0 L72.6,136.0 L73.2,135.1 L73.9,134.1 L74.5,133.2 L75.1,132.2 L75.7,131.3 L76.4,130.3 L77.0,129.4 L77.6,128.5 L78.2,127.6 L78.9,126.7 L79.5,125.8 L80.1,124.9 L80.7,124.0 L81.4,123.1 L82.0,122.2 L82.6,121.4 L83.2,120.5 L83.9,119.6 L84.5,118.8 L85.1,117.9 L85.7,117.1 L86.4,116.3 L87.0,115.4 L87.6,114.6 L88.2,113.8 L88.8,113.0 L89.5,112.2 L90.1,111.4 L90.7,110.6 L91.3,109.8 L92.0,109.0 L92.6,108.3 L93.2,107.5 L93.8,106.7 L94.5,106.0 L95.1,105.2 L95.7,104.5 L96.3,103.8 L97.0,103.0 L97.6,102.3 L98.2,101.6 L98.8,100.9 L99.5,100.2 L100.1,99.5 L100.7,98.8 L101.3,98.1 L102.0,97.4 L102.6,96.8 L103.2,96.1 L103.8,95.4 L104.5,94.8 L105.1,94.1 L105.7,93.5 L106.3,92.9 L107.0,92.2 L107.6,91.6 L108.2,91.0 L108.8,90.4 L109.5,89.8 L110.1,89.2 L110.7,88.6 L111.3,88.0 L111.9,87.4 L112.6,86.9 L113.2,86.3 L113.8,85.7 L114.4,85.2 L115.1,84.6 L115.7,84.1 L116.3,83.5 L116.9,83.0 L117.6,82.5 L118.2,82.0 L118.8,81.5 L119.4,81.0 L120.1,80.5 L120.7,80.0 L121.3,79.5 L121.9,79.0 L122.6,78.5 L123.2,78.1 L123.8,77.6 L124.4,77.1 L125.1,76.7 L125.7,76.3 L126.3,75.8 L126.9,75.4 L127.6,75.0 L128.2,74.5 L128.8,74.1 L129.4,73.7 L130.1,73.3 L130.7,72.9 L131.3,72.6 L131.9,72.2 L132.6,71.8 L133.2,71.4 L133.8,71.1 L134.4,70.7 L135.0,70.4 L135.7,70.0 L136.3,69.7 L136.9,69.4 L137.5,69.0 L138.2,68.7 L138.8,68.4 L139.4,68.1 L140.0,67.8 L140.7,67.5 L141.3,67.2 L141.9,66.9 L142.5,66.7 L143.2,66.4 L143.8,66.1 L144.4,65.9 L145.0,65.6 L145.7,65.4 L146.3,65.1 L146.9,64.9 L147.5,64.7 L148.2,64.5 L148.8,64.3 L149.4,64.0 L150.0,63.8 L150.7,63.6 L151.3,63.5 L151.9,63.3 L152.5,63.1 L153.2,62.9 L153.8,62.8 L154.4,62.6 L155.0,62.5 L155.7,62.3 L156.3,62.2 L156.9,62.0 L157.5,61.9 L158.2,61.8 L158.8,61.7 L159.4,61.6 L160.0,61.5 L160.6,61.4 L161.3,61.3 L161.9,61.2 L162.5,61.1 L163.1,61.1 L163.8,61.0 L164.4,60.9 L165.0,60.9 L165.6,60.9 L166.3,60.8 L166.9,60.8 L167.5,60.8 L168.1,60.7 L168.8,60.7 L169.4,60.7 L170.0,60.7 L170.6,60.7 L171.3,60.7 L171.9,60.7 L172.5,60.8 L173.1,60.8 L173.8,60.8 L174.4,60.9 L175.0,60.9 L175.6,61.0 L176.3,61.0 L176.9,61.1 L177.5,61.2 L178.1,61.3 L178.8,61.3 L179.4,61.4 L180.0,61.5 L180.6,61.6 L181.3,61.7 L181.9,61.9 L182.5,62.0 L183.1,62.1 L183.7,62.2 L184.4,62.4 L185.0,62.5 L185.6,62.7 L186.2,62.8 L186.9,63.0 L187.5,63.2 L188.1,63.4 L188.7,63.5 L189.4,63.7 L190.0,63.9 L190.6,64.1 L191.2,64.3 L191.9,64.6 L192.5,64.8 L193.1,65.0 L193.7,65.2 L194.4,65.5 L195.0,65.7 L195.6,66.0 L196.2,66.2 L196.9,66.5 L197.5,66.8 L198.1,67.1 L198.7,67.3 L199.4,67.6 L200.0,67.9 L200.6,68.2 L201.2,68.5 L201.9,68.9 L202.5,69.2 L203.1,69.5 L203.7,69.8 L204.4,70.2 L205.0,70.5 L205.6,70.9 L206.2,71.2 L206.8,71.6 L207.5,72.0 L208.1,72.4 L208.7,72.7 L209.3,73.1 L210.0,73.5 L210.6,73.9 L211.2,74.3 L211.8,74.7 L212.5,75.2 L213.1,75.6 L213.7,76.0 L214.3,76.5 L215.0,76.9 L215.6,77.4 L216.2,77.8 L216.8,78.3 L217.5,78.8 L218.1,79.2 L218.7,79.7 L219.3,80.2 L220.0,80.7 L220.6,81.2 L221.2,81.7 L221.8,82.2 L222.5,82.7 L223.1,83.3 L223.7,83.8 L224.3,84.3 L225.0,84.9 L225.6,85.4 L226.2,86.0 L226.8,86.6 L227.5,87.1 L228.1,87.7 L228.7,88.3 L229.3,88.9 L229.9,89.5 L230.6,90.1 L231.2,90.7 L231.8,91.3 L232.4,91.9 L233.1,92.5 L233.7,93.2 L234.3,93.8 L234.9,94.4 L235.6,95.1 L236.2,95.7 L236.8,96.4 L237.4,97.1 L238.1,97.8 L238.7,98.4 L239.3,99.1 L239.9,99.8 L240.6,100.5 L241.2,101.2 L241.8,101.9 L242.4,102.7 L243.1,103.4 L243.7,104.1 L244.3,104.8 L244.9,105.6 L245.6,106.3 L246.2,107.1 L246.8,107.9 L247.4,108.6 L248.1,109.4 L248.7,110.2 L249.3,111.0 L249.9,111.8 L250.6,112.6 L251.2,113.4 L251.8,114.2 L252.4,115.0 L253.1,115.8 L253.7,116.6 L254.3,117.5 L254.9,118.3 L255.5,119.2 L256.2,120.0 L256.8,120.9 L257.4,121.8 L258.0,122.6 L258.7,123.5 L259.3,124.4 L259.9,125.3 L260.5,126.2 L261.2,127.1 L261.8,128.0 L262.4,128.9 L263.0,129.8 L263.7,130.8 L264.3,131.7 L264.9,132.7 L265.5,133.6 L266.2,134.6 L266.8,135.5 L267.4,136.5 L268.0,137.5 L268.7,138.4 L269.3,139.4 L269.9,140.4 L270.5,141.4 L271.2,142.4 L271.8,143.4 L272.4,144.4 L273.0,145.5 L273.7,146.5 L274.3,147.5 L274.9,148.6 L275.5,149.6 L276.2,150.7 L276.8,151.7 L277.4,152.8 L278.0,153.9 L278.6,155.0 L279.3,156.0 L279.9,157.1 L280.5,158.2 L281.1,159.3 L281.8,160.4 L282.4,161.6 L283.0,162.7 L283.6,163.8 L284.3,164.9 L284.9,166.1 L285.5,167.2 L286.1,168.4 L286.8,169.5 L287.4,170.7 L288.0,171.9 L288.6,173.1 L289.3,174.2 L289.9,175.4 L290.5,176.6 L291.1,177.8 L291.8,179.0 L292.4,180.3 L293.0,181.5 L293.6,182.7 L294.3,183.9 L294.9,185.2 L295.5,186.4 L296.1,187.7 L296.8,188.9 L297.4,190.2 L298.0,191.5\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<text x=\"37.1\" y=\"173.6\" text-anchor=\"middle\" font-style=\"italic\">A</text>\n<circle cx=\"48.3\" cy=\"178.5\" r=\"2.5\"/>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.1.0 Methods of proof",
+   "subtopic": "Contradiction with a logarithm",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "Use proof by contradiction to prove that log_6 10 is irrational.",
+   "scheme": [
+    [
+     "M1",
+     "starts the proof: assume that log_6 10 is rational, so log_6 10 = p/q where p and q are positive integers"
+    ],
+    [
+     "M1",
+     "converts to powers: 6^(p/q) = 10, so 6^p = 10^q"
+    ],
+    [
+     "A1",
+     "explains why this is impossible: 6^p is a multiple of 3 (as p >= 1), but 10^q = 2^q × 5^q is not (or 10^q ends in 0 and 6^p ends in 6)"
+    ],
+    [
+     "A1",
+     "a correct proof with no errors, which states that this is a contradiction and that log_6 10 is therefore irrational"
+    ],
+    [
+     "",
+     "For the final mark p and q must be stated to be integers and at least p >= 1 must be used or implied."
+    ]
+   ],
+   "marks": 4,
+   "source": "shape of 2019 P1 and 2021 Nov P2 Q15",
+   "explanation": "Assume it equals p/q, then turn the logarithm into a statement about powers of whole numbers."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.4.5 Sequences in modelling",
+   "subtopic": "Geometric model",
+   "difficulty": 1750,
+   "style": "exam",
+   "q": "In its first year an oil well produced 12 000 barrels of oil.\nIn each year after the first, the well is modelled as producing 6% less oil than in the year before.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find, according to the model, the amount of oil produced in the 5th year. Give your answer to 3 significant figures.",
+     "scheme": [
+      [
+       "B1",
+       "12 000 × 0.94^4 = awrt 9370 (barrels)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Show that, according to the model, the well will never produce more than 200 000 barrels of oil in total.",
+     "scheme": [
+      [
+       "M1",
+       "sum to infinity = 12000/(1 - 0.94)"
+      ],
+      [
+       "A1",
+       "= 200 000, and because every term is positive each total is less than the sum to infinity"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The well will be closed at the end of the first year in which the total amount of oil that it has produced is more than 90% of 200 000 barrels.\nFind the number of years for which the well will be open.",
+     "scheme": [
+      [
+       "M1",
+       "(12000(1 - 0.94^N))/(1 - 0.94) > 180 000 (condone = or the inequality the wrong way round)"
+      ],
+      [
+       "A1",
+       "0.94^N < 0.1"
+      ],
+      [
+       "M1",
+       "uses logarithms correctly: N > (log 0.1)/(log 0.94)"
+      ],
+      [
+       "A1",
+       "N = 38 (from awrt 37.2)"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2019 P2 and 2022 P2 Q9",
+   "explanation": "The common ratio is 0.94. In (c) the first term cancels, and dividing by a negative logarithm turns the inequality round."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.5.7 Trig proofs",
+   "subtopic": "Identity then equation",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that\n(cos θ + sin θ)/(cos θ - sin θ) ≡ sec 2θ + tan 2θ   θ ≠ (45 + 90n)°, n ∈ ℤ",
+     "scheme": [
+      [
+       "M1",
+       "sec 2θ + tan 2θ = (1 + sin 2θ)/(cos 2θ), or multiplies the left side top and bottom by (cos θ + sin θ)"
+      ],
+      [
+       "M1",
+       "uses sin 2θ = 2 sin θ cos θ and cos 2θ = cos^2 θ - sin^2 θ"
+      ],
+      [
+       "dM1",
+       "(cos^2 θ + sin^2 θ + 2 sin θ cos θ)/(cos^2 θ - sin^2 θ) = (cos θ + sin θ)^2/((cos θ - sin θ)(cos θ + sin θ)) (dependent on both previous M marks)"
+      ],
+      [
+       "A1*",
+       "cancels to the given result with no errors and consistent use of θ"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence solve, for 0 <= θ < 180°, θ ≠ 45°, θ ≠ 135°, the equation\nsec 2θ + tan 2θ = 1 + 4 tan θ\ngiving your answers to one decimal place where appropriate.\n(Solutions relying entirely on calculator technology are not acceptable.)",
+     "scheme": [
+      [
+       "M1",
+       "divides by cos θ: (1 + tan θ)/(1 - tan θ) = 1 + 4 tan θ"
+      ],
+      [
+       "A1",
+       "4 tan^2 θ - 2 tan θ = 0 oe"
+      ],
+      [
+       "dM1",
+       "solves for tan θ and finds at least one value of θ: tan θ = 0 or tan θ = 1/2 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "θ = 0 and θ = awrt 26.6° and no others in the range"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "shape of 2020 Nov P1 and 2022 P1 Q14",
+   "explanation": "Write the right side with cos 2θ underneath, then factorise the difference of two squares. For (b), divide by cos θ to work in tan θ."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.7 Integration by parts",
+   "subtopic": "Curve, inflection and area",
+   "difficulty": 1810,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.\nFigure 3 shows a sketch of the curve C with equation\ny = 4xe^(-x/2)   x >= 0\nThe point M is the maximum point of C and the point P is the point of inflection of C.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find the exact coordinates of M.",
+     "scheme": [
+      [
+       "M1",
+       "product rule: 4e^(-x/2) - 2xe^(-x/2)"
+      ],
+      [
+       "dM1",
+       "sets this equal to 0 and solves, using e^(-x/2) ≠ 0 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "M(2, 8e^(-1)) oe"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Show that the x coordinate of P is 4",
+     "scheme": [
+      [
+       "M1",
+       "differentiates again: d^2y/dx^2 = -2e^(-x/2) - 2e^(-x/2) + xe^(-x/2)"
+      ],
+      [
+       "A1",
+       "(x - 4)e^(-x/2)"
+      ],
+      [
+       "A1*",
+       "sets equal to 0 to give x = 4, and states that d^2y/dx^2 changes sign there (negative for x < 4, positive for x > 4)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The region R, shown shaded in Figure 3, is bounded by C, the x-axis and the line through P parallel to the y-axis.\nFind the exact area of R, giving your answer in the form a + be^(-2), where a and b are integers.",
+     "scheme": [
+      [
+       "M1",
+       "parts the right way round: ∫4xe^(-x/2) dx = -8xe^(-x/2) + ∫8e^(-x/2) dx (condone sign or constant slips)"
+      ],
+      [
+       "A1",
+       "-8xe^(-x/2) - 16e^(-x/2)"
+      ],
+      [
+       "dM1",
+       "uses the limits 4 and 0 and subtracts (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "16 - 48e^(-2)"
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "shape of 2020 Nov P2 and 2022 P1 Q15",
+   "explanation": "Factorise out the exponential each time you differentiate. In the integral keep track of the factor -2 from e^(-x/2).",
+   "diagram": {
+    "type": "svg",
+    "alt": "A curve C from the origin rising to a maximum M and falling towards the x-axis, with point of inflection P and the region R under the curve up to P shaded",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" style=\"width:503px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><defs><marker id=\"ar\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6\" fill=\"none\" stroke=\"#000\"/></marker></defs>\n<path d=\"M48.3,182.7 L48.3,182.7 L48.9,179.4 L49.6,176.2 L50.3,173.0 L51.0,169.9 L51.6,166.8 L52.3,163.8 L53.0,160.9 L53.7,158.0 L54.3,155.2 L55.0,152.5 L55.7,149.8 L56.4,147.1 L57.0,144.5 L57.7,142.0 L58.4,139.5 L59.1,137.1 L59.8,134.7 L60.4,132.4 L61.1,130.2 L61.8,127.9 L62.5,125.8 L63.1,123.7 L63.8,121.6 L64.5,119.6 L65.2,117.6 L65.8,115.7 L66.5,113.8 L67.2,111.9 L67.9,110.1 L68.5,108.4 L69.2,106.7 L69.9,105.0 L70.6,103.4 L71.2,101.8 L71.9,100.2 L72.6,98.7 L73.3,97.2 L73.9,95.8 L74.6,94.4 L75.3,93.0 L76.0,91.7 L76.6,90.4 L77.3,89.1 L78.0,87.9 L78.7,86.7 L79.3,85.6 L80.0,84.5 L80.7,83.4 L81.4,82.3 L82.0,81.3 L82.7,80.3 L83.4,79.3 L84.1,78.4 L84.7,77.5 L85.4,76.6 L86.1,75.7 L86.8,74.9 L87.4,74.1 L88.1,73.3 L88.8,72.6 L89.5,71.8 L90.2,71.1 L90.8,70.5 L91.5,69.8 L92.2,69.2 L92.9,68.6 L93.5,68.0 L94.2,67.5 L94.9,66.9 L95.6,66.4 L96.2,65.9 L96.9,65.5 L97.6,65.0 L98.3,64.6 L98.9,64.2 L99.6,63.8 L100.3,63.5 L101.0,63.1 L101.6,62.8 L102.3,62.5 L103.0,62.2 L103.7,61.9 L104.3,61.6 L105.0,61.4 L105.7,61.2 L106.4,61.0 L107.0,60.8 L107.7,60.6 L108.4,60.5 L109.1,60.3 L109.7,60.2 L110.4,60.1 L111.1,60.0 L111.8,59.9 L112.4,59.8 L113.1,59.8 L113.8,59.7 L114.5,59.7 L115.1,59.7 L115.8,59.7 L116.5,59.7 L117.2,59.7 L117.8,59.7 L118.5,59.8 L119.2,59.8 L119.9,59.9 L120.6,59.9 L121.2,60.0 L121.9,60.1 L122.6,60.2 L123.3,60.3 L123.9,60.5 L124.6,60.6 L125.3,60.8 L126.0,60.9 L126.6,61.1 L127.3,61.2 L128.0,61.4 L128.7,61.6 L129.3,61.8 L130.0,62.0 L130.7,62.2 L131.4,62.5 L132.0,62.7 L132.7,62.9 L133.4,63.2 L134.1,63.4 L134.7,63.7 L135.4,63.9 L136.1,64.2 L136.8,64.5 L137.4,64.8 L138.1,65.0 L138.8,65.3 L139.5,65.6 L140.1,66.0 L140.8,66.3 L141.5,66.6 L142.2,66.9 L142.8,67.2 L143.5,67.6 L144.2,67.9 L144.9,68.2 L145.5,68.6 L146.2,68.9 L146.9,69.3 L147.6,69.7 L148.2,70.0 L148.9,70.4 L149.6,70.8 L150.3,71.1 L151.0,71.5 L151.6,71.9 L152.3,72.3 L153.0,72.7 L153.7,73.1 L154.3,73.5 L155.0,73.9 L155.7,74.3 L156.4,74.7 L157.0,75.1 L157.7,75.5 L158.4,75.9 L159.1,76.3 L159.7,76.7 L160.4,77.1 L161.1,77.6 L161.8,78.0 L162.4,78.4 L163.1,78.8 L163.8,79.3 L164.5,79.7 L165.1,80.1 L165.8,80.6 L166.5,81.0 L167.2,81.4 L167.8,81.9 L168.5,82.3 L169.2,82.7 L169.9,83.2 L170.5,83.6 L171.2,84.1 L171.9,84.5 L172.6,85.0 L173.2,85.4 L173.9,85.9 L174.6,86.3 L175.3,86.8 L175.9,87.2 L176.6,87.7 L177.3,88.1 L178.0,88.6 L178.6,89.0 L179.3,89.5 L180.0,89.9 L180.7,90.4 L181.4,90.8 L182.0,91.3 L182.7,91.7 L183.4,92.2 L183.4,182.7 Z\" fill=\"#bbb\" stroke=\"none\"/>\n<line x1=\"28.0\" y1=\"182.7\" x2=\"350.0\" y2=\"182.7\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<line x1=\"48.3\" y1=\"230.0\" x2=\"48.3\" y2=\"10\" stroke=\"#000\" marker-end=\"url(#ar)\"/>\n<text x=\"346.0\" y=\"198.7\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<text x=\"56.3\" y=\"18.0\" text-anchor=\"start\" font-style=\"italic\">y</text>\n<text x=\"36.3\" y=\"198.7\" text-anchor=\"middle\">O</text>\n<path d=\"M48.3,182.7 L49.0,179.3 L49.7,176.0 L50.3,172.8 L51.0,169.6 L51.7,166.4 L52.4,163.4 L53.1,160.4 L53.8,157.5 L54.5,154.6 L55.2,151.8 L55.9,149.0 L56.6,146.3 L57.3,143.7 L58.0,141.1 L58.7,138.6 L59.3,136.2 L60.0,133.8 L60.7,131.4 L61.4,129.1 L62.1,126.9 L62.8,124.7 L63.5,122.5 L64.2,120.4 L64.9,118.4 L65.6,116.4 L66.3,114.4 L67.0,112.5 L67.7,110.7 L68.3,108.9 L69.0,107.1 L69.7,105.4 L70.4,103.7 L71.1,102.0 L71.8,100.4 L72.5,98.9 L73.2,97.4 L73.9,95.9 L74.6,94.5 L75.3,93.1 L76.0,91.7 L76.7,90.4 L77.3,89.1 L78.0,87.8 L78.7,86.6 L79.4,85.4 L80.1,84.3 L80.8,83.2 L81.5,82.1 L82.2,81.0 L82.9,80.0 L83.6,79.0 L84.3,78.1 L85.0,77.2 L85.7,76.3 L86.4,75.4 L87.0,74.6 L87.7,73.8 L88.4,73.0 L89.1,72.2 L89.8,71.5 L90.5,70.8 L91.2,70.1 L91.9,69.5 L92.6,68.8 L93.3,68.2 L94.0,67.7 L94.7,67.1 L95.4,66.6 L96.0,66.1 L96.7,65.6 L97.4,65.1 L98.1,64.7 L98.8,64.3 L99.5,63.9 L100.2,63.5 L100.9,63.1 L101.6,62.8 L102.3,62.5 L103.0,62.2 L103.7,61.9 L104.4,61.6 L105.0,61.4 L105.7,61.2 L106.4,61.0 L107.1,60.8 L107.8,60.6 L108.5,60.4 L109.2,60.3 L109.9,60.2 L110.6,60.0 L111.3,59.9 L112.0,59.9 L112.7,59.8 L113.4,59.7 L114.0,59.7 L114.7,59.7 L115.4,59.7 L116.1,59.7 L116.8,59.7 L117.5,59.7 L118.2,59.7 L118.9,59.8 L119.6,59.8 L120.3,59.9 L121.0,60.0 L121.7,60.1 L122.4,60.2 L123.1,60.3 L123.7,60.4 L124.4,60.6 L125.1,60.7 L125.8,60.9 L126.5,61.0 L127.2,61.2 L127.9,61.4 L128.6,61.6 L129.3,61.8 L130.0,62.0 L130.7,62.2 L131.4,62.5 L132.1,62.7 L132.7,62.9 L133.4,63.2 L134.1,63.4 L134.8,63.7 L135.5,64.0 L136.2,64.2 L136.9,64.5 L137.6,64.8 L138.3,65.1 L139.0,65.4 L139.7,65.7 L140.4,66.1 L141.1,66.4 L141.7,66.7 L142.4,67.0 L143.1,67.4 L143.8,67.7 L144.5,68.1 L145.2,68.4 L145.9,68.8 L146.6,69.1 L147.3,69.5 L148.0,69.9 L148.7,70.2 L149.4,70.6 L150.1,71.0 L150.7,71.4 L151.4,71.8 L152.1,72.2 L152.8,72.6 L153.5,73.0 L154.2,73.4 L154.9,73.8 L155.6,74.2 L156.3,74.6 L157.0,75.0 L157.7,75.5 L158.4,75.9 L159.1,76.3 L159.8,76.7 L160.4,77.2 L161.1,77.6 L161.8,78.0 L162.5,78.5 L163.2,78.9 L163.9,79.3 L164.6,79.8 L165.3,80.2 L166.0,80.7 L166.7,81.1 L167.4,81.6 L168.1,82.0 L168.8,82.5 L169.4,82.9 L170.1,83.4 L170.8,83.8 L171.5,84.3 L172.2,84.7 L172.9,85.2 L173.6,85.6 L174.3,86.1 L175.0,86.6 L175.7,87.0 L176.4,87.5 L177.1,87.9 L177.8,88.4 L178.4,88.9 L179.1,89.3 L179.8,89.8 L180.5,90.3 L181.2,90.7 L181.9,91.2 L182.6,91.7 L183.3,92.1 L184.0,92.6 L184.7,93.0 L185.4,93.5 L186.1,94.0 L186.8,94.4 L187.4,94.9 L188.1,95.4 L188.8,95.8 L189.5,96.3 L190.2,96.8 L190.9,97.2 L191.6,97.7 L192.3,98.1 L193.0,98.6 L193.7,99.1 L194.4,99.5 L195.1,100.0 L195.8,100.4 L196.4,100.9 L197.1,101.3 L197.8,101.8 L198.5,102.3 L199.2,102.7 L199.9,103.2 L200.6,103.6 L201.3,104.1 L202.0,104.5 L202.7,105.0 L203.4,105.4 L204.1,105.9 L204.8,106.3 L205.5,106.7 L206.1,107.2 L206.8,107.6 L207.5,108.1 L208.2,108.5 L208.9,109.0 L209.6,109.4 L210.3,109.8 L211.0,110.3 L211.7,110.7 L212.4,111.1 L213.1,111.6 L213.8,112.0 L214.5,112.4 L215.1,112.8 L215.8,113.3 L216.5,113.7 L217.2,114.1 L217.9,114.5 L218.6,115.0 L219.3,115.4 L220.0,115.8 L220.7,116.2 L221.4,116.6 L222.1,117.0 L222.8,117.4 L223.5,117.9 L224.1,118.3 L224.8,118.7 L225.5,119.1 L226.2,119.5 L226.9,119.9 L227.6,120.3 L228.3,120.7 L229.0,121.1 L229.7,121.5 L230.4,121.9 L231.1,122.3 L231.8,122.6 L232.5,123.0 L233.1,123.4 L233.8,123.8 L234.5,124.2 L235.2,124.6 L235.9,124.9 L236.6,125.3 L237.3,125.7 L238.0,126.1 L238.7,126.4 L239.4,126.8 L240.1,127.2 L240.8,127.6 L241.5,127.9 L242.2,128.3 L242.8,128.7 L243.5,129.0 L244.2,129.4 L244.9,129.7 L245.6,130.1 L246.3,130.4 L247.0,130.8 L247.7,131.1 L248.4,131.5 L249.1,131.8 L249.8,132.2 L250.5,132.5 L251.2,132.9 L251.8,133.2 L252.5,133.5 L253.2,133.9 L253.9,134.2 L254.6,134.5 L255.3,134.9 L256.0,135.2 L256.7,135.5 L257.4,135.9 L258.1,136.2 L258.8,136.5 L259.5,136.8 L260.2,137.2 L260.8,137.5 L261.5,137.8 L262.2,138.1 L262.9,138.4 L263.6,138.7 L264.3,139.0 L265.0,139.3 L265.7,139.6 L266.4,139.9 L267.1,140.2 L267.8,140.5 L268.5,140.8 L269.2,141.1 L269.8,141.4 L270.5,141.7 L271.2,142.0 L271.9,142.3 L272.6,142.6 L273.3,142.9 L274.0,143.2 L274.7,143.5 L275.4,143.7 L276.1,144.0 L276.8,144.3 L277.5,144.6 L278.2,144.8 L278.9,145.1 L279.5,145.4 L280.2,145.7 L280.9,145.9 L281.6,146.2 L282.3,146.5 L283.0,146.7 L283.7,147.0 L284.4,147.2 L285.1,147.5 L285.8,147.8 L286.5,148.0 L287.2,148.3 L287.9,148.5 L288.5,148.8 L289.2,149.0 L289.9,149.3 L290.6,149.5 L291.3,149.8 L292.0,150.0 L292.7,150.3 L293.4,150.5 L294.1,150.7 L294.8,151.0 L295.5,151.2 L296.2,151.4 L296.9,151.7 L297.5,151.9 L298.2,152.1 L298.9,152.4 L299.6,152.6 L300.3,152.8 L301.0,153.0 L301.7,153.3 L302.4,153.5 L303.1,153.7 L303.8,153.9 L304.5,154.1 L305.2,154.3 L305.9,154.6 L306.5,154.8 L307.2,155.0 L307.9,155.2 L308.6,155.4 L309.3,155.6 L310.0,155.8 L310.7,156.0 L311.4,156.2 L312.1,156.4 L312.8,156.6 L313.5,156.8 L314.2,157.0 L314.9,157.2 L315.6,157.4 L316.2,157.6 L316.9,157.8 L317.6,158.0 L318.3,158.2 L319.0,158.4 L319.7,158.5 L320.4,158.7 L321.1,158.9 L321.8,159.1 L322.5,159.3 L323.2,159.5 L323.9,159.6 L324.6,159.8 L325.2,160.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.6\"/>\n<line x1=\"183.4\" y1=\"182.7\" x2=\"183.4\" y2=\"92.2\" stroke=\"#000\" stroke-width=\"1.2\"/>\n<text x=\"115.8\" y=\"42.6\" text-anchor=\"middle\" font-style=\"italic\">M</text>\n<circle cx=\"115.8\" cy=\"59.7\" r=\"2.5\"/>\n<text x=\"195.2\" y=\"76.1\" text-anchor=\"middle\" font-style=\"italic\">P</text>\n<circle cx=\"183.4\" cy=\"92.2\" r=\"2.5\"/>\n<text x=\"122.6\" y=\"132.5\" text-anchor=\"middle\" font-style=\"italic\">R</text>\n<text x=\"305.0\" y=\"136.7\" text-anchor=\"middle\" font-style=\"italic\">C</text>\n</svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.10.2 Vector operations",
+   "subtopic": "Triangle in three dimensions",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "Relative to a fixed origin O\n- the point A has position vector (i + 3j - 2k)\n- the point B has position vector (4i + j + 4k)\n- the point C has position vector (5i + 7j - 4k)",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Find the vector AB.",
+     "scheme": [
+      [
+       "M1",
+       "subtracts position vectors: (4i + j + 4k) - (i + 3j - 2k), at least two components correct"
+      ],
+      [
+       "A1",
+       "3i - 2j + 6k"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Show that cos BAC = -4/21",
+     "scheme": [
+      [
+       "M1",
+       "finds two of |AB| = 7, |AC| = 6 (AC = 4i + 4j - 2k) and |BC| = sqrt(101)"
+      ],
+      [
+       "dM1",
+       "cosine rule: (49 + 36 - 101)/(2 × 7 × 6) (dependent on the previous M1)"
+      ],
+      [
+       "A1*",
+       "-16/84 = -4/21 cso"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The point D is such that ABDC is a parallelogram.\nFind the exact area of ABDC, giving your answer in simplest form.",
+     "scheme": [
+      [
+       "M1",
+       "sin BAC = sqrt(1 - 16/441) = sqrt(425)/21 and area = 7 × 6 × sin BAC"
+      ],
+      [
+       "A1",
+       "10 sqrt(17)"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "shape of 2019 P2 and 2023 P1 Q9",
+   "explanation": "Find the three lengths, then use the cosine rule. The exact area needs sin from cos with Pythagoras."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.7.3 Chain, product, quotient",
+   "subtopic": "Connected rates of change",
+   "difficulty": 1780,
+   "style": "exam",
+   "q": "A cuboid block of soap has a square base of side x cm and a height of 3x cm.\nThe block is dissolving in such a way that\n- it keeps the same proportions\n- its volume decreases at a constant rate of 48 cm^3 per hour\nFind the rate at which the total surface area of the block is decreasing at the instant when x = 8",
+   "scheme": [
+    [
+     "B1",
+     "V = 3x^3 and S = 14x^2"
+    ],
+    [
+     "M1",
+     "dV/dx = 9x^2 and uses the chain rule: dx/dt = dV/dt ÷ (9x^2)"
+    ],
+    [
+     "A1",
+     "dx/dt = -48/576 = -1/12 at x = 8 (condone the sign)"
+    ],
+    [
+     "dM1",
+     "dS/dt = 28x × dx/dt with x = 8 (dependent on the previous M1)"
+    ],
+    [
+     "A1",
+     "56/3 cm^2 per hour (accept awrt 18.7 and -56/3)"
+    ]
+   ],
+   "marks": 5,
+   "source": "shape of 2020 Nov P1 and 2024 P2 Q12",
+   "explanation": "Write volume and surface area in terms of x. The rate for x links the two."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q13",
+   "n": 13,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.8.6 Differential equations",
+   "subtopic": "Partial fractions model",
+   "difficulty": 1900,
+   "style": "exam",
+   "q": "In a chemical reaction, x grams of a substance have been formed t minutes after the reaction begins.\nThe reaction is modelled by the differential equation\ndx/dt = (1/30)(6 - x)(9 - x)   0 <= x < 6\nGiven that x = 0 when t = 0",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Express 1/((6 - x)(9 - x)) in partial fractions.",
+     "scheme": [
+      [
+       "M1",
+       "1 = A(9 - x) + B(6 - x) and a method for A or B"
+      ],
+      [
+       "A1",
+       "1/(3(6 - x)) - 1/(3(9 - x)) oe"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence show that\nx = (18(e^(t/10) - 1))/(3e^(t/10) - 2)",
+     "scheme": [
+      [
+       "M1",
+       "separates the variables: ∫ 1/((6 - x)(9 - x)) dx = ∫ (1/30) dt"
+      ],
+      [
+       "A1ft",
+       "-(1/3) ln(6 - x) + (1/3) ln(9 - x) = t/30 (+ c), following through their partial fractions"
+      ],
+      [
+       "M1",
+       "uses x = 0, t = 0 to find the constant: c = (1/3) ln(3/2)"
+      ],
+      [
+       "dM1",
+       "removes the logarithms correctly: (9 - x)/(6 - x) = (3/2)e^(t/10) (dependent on the first M1)"
+      ],
+      [
+       "A1*",
+       "rearranges to the given answer with no errors: x(3e^(t/10) - 2) = 18e^(t/10) - 18"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Find the mass of the substance that will have been formed after a long time, according to the model. Give a reason for your answer.",
+     "scheme": [
+      [
+       "M1",
+       "divides top and bottom by e^(t/10): 18(1 - e^(-t/10))/(3 - 2e^(-t/10)) and lets t → ∞"
+      ],
+      [
+       "A1",
+       "6 grams"
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "shape of 2018 P2 and 2022 P1 Q13",
+   "explanation": "Separate, use the partial fractions, and find the constant before you rearrange."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q14",
+   "n": 14,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.3.2 Parametric equations",
+   "subtopic": "Normal meeting the curve again",
+   "difficulty": 1870,
+   "style": "exam",
+   "q": "A curve C has parametric equations\nx = t + 1/t   y = t - 1/t   t ≠ 0",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show that a Cartesian equation of C is\nx^2 - y^2 = 4",
+     "scheme": [
+      [
+       "B1",
+       "(t^2 + 2 + 1/t^2) - (t^2 - 2 + 1/t^2) = 4 cso"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Show that\ndy/dx = (t^2 + 1)/(t^2 - 1)",
+     "scheme": [
+      [
+       "M1",
+       "dy/dt = 1 + 1/t^2 and dx/dt = 1 - 1/t^2, and divides the right way round"
+      ],
+      [
+       "A1*",
+       "multiplies top and bottom by t^2 to reach the given answer"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The normal to C at the point where t = 2 meets C again at the point Q.\nFind the exact coordinates of Q.\n(Solutions relying entirely on calculator technology are not acceptable.)",
+     "scheme": [
+      [
+       "B1",
+       "the point (5/2, 3/2) and gradient of the normal -3/5"
+      ],
+      [
+       "M1",
+       "3x + 5y = 15 oe, then substitutes x = t + 1/t and y = t - 1/t"
+      ],
+      [
+       "A1",
+       "8t^2 - 15t - 2 = 0"
+      ],
+      [
+       "dM1",
+       "(8t + 1)(t - 2) = 0, and uses t = -1/8 (dependent on the previous M1)"
+      ],
+      [
+       "A1",
+       "Q(-65/8, 63/8)"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "shape of 2019 P1 and 2023 P2 Q14",
+   "explanation": "Square and subtract to lose t. When the normal is put into the parameter, you already know that t = 2 is one root."
+  },
+  {
+   "id": "goodbye-summer-maths-paper-1-q15",
+   "n": 15,
+   "type": "exam",
+   "subject": "maths",
+   "topic": "1.5.3 Reciprocal and inverse trig",
+   "subtopic": "Inverse sine and an integral",
+   "difficulty": 1960,
+   "style": "exam",
+   "q": "In this question you must show all stages of your working.\nSolutions relying entirely on calculator technology are not acceptable.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Given that\ny = arcsin(x/3)   −3 < x < 3\nshow that\ndy/dx = 1/sqrt(9 - x^2)",
+     "scheme": [
+      [
+       "M1",
+       "x = 3 sin y, so dx/dy = 3 cos y"
+      ],
+      [
+       "M1",
+       "cos y = sqrt(1 - sin^2 y) = sqrt(1 - (x^2)/9)"
+      ],
+      [
+       "A1*",
+       "dy/dx = 1/(3 sqrt(1 - (x^2)/9)) = 1/sqrt(9 - x^2), stating that cos y > 0 for these values of y"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Hence, using integration by parts, find the exact value of\nint_0^(3/2) arcsin(x/3) dx",
+     "scheme": [
+      [
+       "M1",
+       "writes 1 × arcsin(x/3) and integrates by parts: x arcsin(x/3) - ∫ x × dy/dx dx"
+      ],
+      [
+       "A1",
+       "x arcsin(x/3) - ∫ x/sqrt(9 - x^2) dx"
+      ],
+      [
+       "dM1",
+       "∫ x/sqrt(9 - x^2) dx = -sqrt(9 - x^2), or uses a substitution (dependent on the previous M1)"
+      ],
+      [
+       "dM1",
+       "uses the limits 3/2 and 0 with x arcsin(x/3) + sqrt(9 - x^2) (dependent on both previous M marks)"
+      ],
+      [
+       "A1",
+       "pi/4 + (3 sqrt(3))/2 - 3"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "shape of 2021 Nov P2 and 2024 P1 Q15",
+   "explanation": "Write the inverse function as sin y first. Part (b) is integration by parts with 1 as the second function, and (a) gives the derivative that you need."
+  }
+ ]
+}

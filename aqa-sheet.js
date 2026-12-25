@@ -123,7 +123,7 @@
   AQ.question = (q, info, o) => {
     info = info || AQ.solo(q); o = o || {};
     const fix = AQ.fix(info), fig = figure(q, info, fix), m = A.qMarks(q);
-    const head = info.paper && info.ctx ? `<div class="aq-ctx"><b>Context ${info.ctx}</b><span>Total for this context: ${plural(m, 'mark')}</span></div>`
+    const head = info.paper && info.ctx ? `<div class="aq-ctx"><b>${q.heading || 'Context ' + info.ctx}</b><span>Total for this ${q.heading ? q.heading.toLowerCase() : 'context'}: ${plural(m, 'mark')}</span></div>`
       : info.paper && info.essay ? `<div class="aq-ctx"><b>Essay ${info.essay}</b></div>` : '';
     if (q.type === 'mcq') {
       const opts = (q.options || []).map((t, i) => {

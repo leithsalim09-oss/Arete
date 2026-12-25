@@ -1,0 +1,922 @@
+{
+ "format": 1,
+ "id": "summer-cs-component-1",
+ "title": "Computer Science Component 1: Programming and System Development",
+ "subject": "cs",
+ "for": "Summer 2027",
+ "board": "Eduqas-style A level, Component 1",
+ "timeMinutes": 165,
+ "calculator": false,
+ "instructions": [
+  "Answer all questions.",
+  "The number of marks is given in brackets at the end of each question or part-question; you are advised to divide your time accordingly."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "goodbye-summer-cs-component-1-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Trees",
+   "subtopic": "Binary trees",
+   "difficulty": 1610,
+   "style": "exam",
+   "q": "A nature reserve stores details of the birds seen there in a binary tree structure. The tree structure uses the names of the birds as key values.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Draw a representation of the binary tree using the following key values in this order:\nHeron, Curlew, Osprey, Avocet, Egret, Linnet, Puffin, Dunlin",
+     "scheme": [
+      [
+       "1",
+       "Heron as the root, with Curlew as its left child and Osprey as its right child"
+      ],
+      [
+       "1",
+       "Avocet to the left and Egret to the right of Curlew; Linnet to the left and Puffin to the right of Osprey"
+      ],
+      [
+       "1",
+       "Dunlin as the left child of Egret"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Add Knot to the binary tree.",
+     "scheme": [
+      [
+       "1",
+       "Knot as the left child of Linnet"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "List the key values in the order that a post-order traversal of the tree in part (b) would produce.",
+     "scheme": [
+      [
+       "1",
+       "Avocet, Dunlin, Egret, Curlew come first, in this order"
+      ],
+      [
+       "1",
+       "Knot, Linnet, Puffin, Osprey, Heron follow, in this order"
+      ],
+      [
+       "",
+       "Follow through the candidate’s tree from part (b)."
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "A second reserve builds its own binary tree in the same way. It starts with an empty tree and types in the names of 200 birds in alphabetical order.\nExplain why searching this tree is slow.",
+     "scheme": [
+      [
+       "1",
+       "each new key is larger than every key before it, so it is always added as a right child and the tree becomes one long branch (unbalanced), like a linked list"
+      ],
+      [
+       "1",
+       "a search may then have to visit almost every key, O(n), and not halve the number of keys at each step, O(log n)"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2023 C1 and 2018 C1 Q11 (shape)",
+   "explanation": "Smaller (earlier) keys go left and larger keys go right, always starting from the root. Post-order visits left, right, then the node itself. The tree was built by a script."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Boolean logic",
+   "subtopic": "Simplification",
+   "difficulty": 1780,
+   "style": "exam",
+   "q": "Clearly showing each step, simplify the following Boolean expressions using Boolean algebra, identities and De Morgan’s Law.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "NOT(A + NOT(B)) + A.B + B.C",
+     "scheme": [
+      [
+       "1",
+       "NOT(A).NOT(NOT(B)) + A.B + B.C (De Morgan)"
+      ],
+      [
+       "1",
+       "NOT(A).B + A.B + B.C (double negation)"
+      ],
+      [
+       "1",
+       "B.(NOT(A) + A) + B.C (distributive)"
+      ],
+      [
+       "1",
+       "B.1 + B.C = B + B.C (complement, identity)"
+      ],
+      [
+       "1",
+       "B (absorption: B + B.C = B)"
+      ],
+      [
+       "",
+       "Any correct route that ends in B earns 5 marks. If the final answer is wrong, award 1 mark for each correct step up to 4."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "(X + Y).(X + NOT(Z)) + NOT(NOT(X) + Y)",
+     "scheme": [
+      [
+       "1",
+       "X + Y.NOT(Z) + NOT(NOT(X) + Y) (distributive)"
+      ],
+      [
+       "1",
+       "X + Y.NOT(Z) + NOT(NOT(X)).NOT(Y) (De Morgan)"
+      ],
+      [
+       "1",
+       "X + Y.NOT(Z) + X.NOT(Y) (double negation)"
+      ],
+      [
+       "1",
+       "X.(1 + NOT(Y)) + Y.NOT(Z) (grouping, or absorption of X.NOT(Y))"
+      ],
+      [
+       "1",
+       "X + Y.NOT(Z)"
+      ],
+      [
+       "",
+       "Any correct route that ends in X + Y.NOT(Z) earns 5 marks. If the final answer is wrong, award 1 mark for each correct step up to 4."
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "2022 C1 Q2 and 2021 C1 Q4 (shape)",
+   "explanation": "Use De Morgan first, then look for a common factor and for a term that absorbs another. Both answers were checked against all eight rows of a truth table."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Stacks and queues",
+   "subtopic": "Circular queue",
+   "difficulty": 1770,
+   "style": "exam",
+   "q": "A print server keeps the jobs that are waiting to be printed in a circular queue. The queue is held in a one-dimensional array, jobs, which has six elements. Figure 1 shows the array at one point in time.\nThe variable front holds the index of the job at the front of the queue, rear holds the index of the job at the rear of the queue and count holds the number of jobs in the queue.\nAt this point front = 3, rear = 5 and count = 3.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "The following operations are carried out in this order:\n- a job is removed from the queue\n- job J17 is added to the queue\n- job J18 is added to the queue\n- a job is removed from the queue\nDraw the array after these operations and state the new values of front and rear.",
+     "scheme": [
+      [
+       "1",
+       "J17 at index 0 and J18 at index 1, with J16 still at index 5"
+      ],
+      [
+       "1",
+       "front = 5"
+      ],
+      [
+       "1",
+       "rear = 1"
+      ],
+      [
+       "",
+       "J14 and J15 may still be shown at indexes 3 and 4, because removing a job only moves the pointer."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Write an algorithm, in pseudo-code, that will add a job (newJob) to this circular queue. The algorithm should output a message if the queue is full.",
+     "scheme": [
+      [
+       "1",
+       "tests whether the queue is full (count = 6) and outputs a suitable message"
+      ],
+      [
+       "1",
+       "moves rear on by one"
+      ],
+      [
+       "1",
+       "returns rear to 0 after index 5, using MOD 6 or a selection"
+      ],
+      [
+       "1",
+       "stores newJob at jobs[rear] and adds 1 to count"
+      ],
+      [
+       "",
+       "An indicative solution is in the explanation."
+      ],
+      [
+       "",
+       "Accept a solution that finds a full queue from front and rear, if it can tell a full queue from an empty one."
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "2019 C1 Q12 (shape)",
+   "explanation": "After index 5 the pointers go back to index 0. MOD 6 does this in one line. The operations and the algorithm were run in a script.\nModel answer for (b):\nif (count = 6) then\n    output \"The queue is full\"\nelse\n    set rear = (rear + 1) MOD 6\n    set jobs[rear] = newJob\n    set count = count + 1\nend if",
+   "diagram": {
+    "type": "svg",
+    "alt": "Figure 1: jobs",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 247 90\" style=\"width:247px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">jobs</text><rect x=\"6.0\" y=\"28.0\" width=\"235.8\" height=\"46.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"235.8\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"241.8\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">Index</text><text x=\"14.0\" y=\"66.0\">Job</text><line x1=\"58.4\" y1=\"28.0\" x2=\"58.4\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"66.4\" y=\"43.0\" font-weight=\"bold\">0</text><text x=\"66.4\" y=\"66.0\"></text><line x1=\"81.7\" y1=\"28.0\" x2=\"81.7\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"89.7\" y=\"43.0\" font-weight=\"bold\">1</text><text x=\"89.7\" y=\"66.0\"></text><line x1=\"105.0\" y1=\"28.0\" x2=\"105.0\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"113.0\" y=\"43.0\" font-weight=\"bold\">2</text><text x=\"113.0\" y=\"66.0\"></text><line x1=\"128.2\" y1=\"28.0\" x2=\"128.2\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"136.2\" y=\"43.0\" font-weight=\"bold\">3</text><text x=\"136.2\" y=\"66.0\">J14</text><line x1=\"166.1\" y1=\"28.0\" x2=\"166.1\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"174.1\" y=\"43.0\" font-weight=\"bold\">4</text><text x=\"174.1\" y=\"66.0\">J15</text><line x1=\"203.9\" y1=\"28.0\" x2=\"203.9\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"211.9\" y=\"43.0\" font-weight=\"bold\">5</text><text x=\"211.9\" y=\"66.0\">J16</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Programming fundamentals",
+   "subtopic": "Backus-Naur Form",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "A marina uses a unique mooring code for each boat that stays there. The mooring code comprises:\n- the pontoon, which is one upper case letter from A to F\n- a forward slash (/)\n- the berth number, from 1 to 99, with no leading zero\n- a hyphen (-)\n- the name of the boat, which is one or more lower case letters\n- a hyphen (-)\n- the type of boat, which is S (sailing boat) or M (motor boat)\n\nExample: C/27-kittiwake-S\n\nProduce a Backus-Naur Form (BNF) definition for the mooring code.",
+   "scheme": [
+    [
+     "1",
+     "<pontoon> ::= A|B|C|D|E|F"
+    ],
+    [
+     "1",
+     "<nonzero> ::= 1|2|3|4|5|6|7|8|9 and <digit> ::= 0|<nonzero> (or all ten digits listed)"
+    ],
+    [
+     "1",
+     "<berth> ::= <nonzero>|<nonzero><digit>"
+    ],
+    [
+     "1",
+     "<letter> ::= a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z"
+    ],
+    [
+     "1",
+     "<name> ::= <letter>|<letter><name>"
+    ],
+    [
+     "1",
+     "<type> ::= S|M"
+    ],
+    [
+     "1",
+     "<mooringcode> ::= <pontoon>/<berth>-<name>-<type>"
+    ],
+    [
+     "",
+     "Accept <name> ::= <letter>|<name><letter>. The slash and both hyphens must be included for the last mark. An answer is not correct if BNF notation is used incorrectly. Extended BNF, such as { } or [ ], is not accepted."
+    ]
+   ],
+   "marks": 7,
+   "source": "2019 C1 Q8 and 2022 C1 Q7 (shape)",
+   "explanation": "A name of any length needs a rule that uses itself. No leading zero needs a separate rule for the digits 1 to 9."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Testing and debugging",
+   "subtopic": "Test data and test methods",
+   "difficulty": 1640,
+   "style": "exam",
+   "q": "A ski school takes bookings on its website. A child must be from 5 to 17 years old. The age is entered as a whole number and the program rejects any other value.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Giving an example of each for this program, describe three types of test data that should be used to test the input of the age.",
+     "scheme": [
+      [
+       "1",
+       "normal (valid) data, which should be accepted, for example 11"
+      ],
+      [
+       "1",
+       "boundary (extreme) data at or next to the limits, for example 5 and 17, which should be accepted, or 4 and 18, which should be rejected"
+      ],
+      [
+       "1",
+       "erroneous (invalid) data, which should be rejected, for example 40, −3, 9.5 or “ten”"
+      ],
+      [
+       "",
+       "Both the type and a suitable example are needed for each mark."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Compare black box testing with white box testing.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 4 marks."
+      ],
+      [
+       "1",
+       "black box testing checks that inputs give the expected outputs, without looking at the code"
+      ],
+      [
+       "1",
+       "black box tests are designed from the specification, so they can be carried out by someone who did not write the program"
+      ],
+      [
+       "1",
+       "white box testing uses knowledge of the code, so that every path, loop and selection is run at least once"
+      ],
+      [
+       "1",
+       "white box testing finds errors in code that is seldom used, but it takes longer and needs a programmer"
+      ],
+      [
+       "ALT 1",
+       "black box testing can show that a feature is missing, which white box testing of the existing code may not show"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "2020 C1 Q11 and 2019 C1 Q4 (shape)",
+   "explanation": "Boundary data sits on each edge and just outside it. Black box testing looks at inputs and outputs only; white box testing looks at the paths through the code."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Boolean logic",
+   "subtopic": "Truth table proof",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "Draw a truth table to prove or disprove the following Boolean rule:\n\nA AND (B XOR C) = (A AND B) XOR (A AND C)",
+   "scheme": [
+    [
+     "1",
+     "all eight combinations of A, B and C"
+    ],
+    [
+     "1",
+     "B XOR C: 0 1 1 0 0 1 1 0"
+    ],
+    [
+     "1",
+     "A AND (B XOR C): 0 0 0 0 0 1 1 0"
+    ],
+    [
+     "1",
+     "A AND B: 0 0 0 0 0 0 1 1 and A AND C: 0 0 0 0 0 1 0 1"
+    ],
+    [
+     "1",
+     "(A AND B) XOR (A AND C): 0 0 0 0 0 1 1 0"
+    ],
+    [
+     "1",
+     "states that the rule is true because the columns for the two sides are the same in every row"
+    ],
+    [
+     "",
+     "Columns are given for the rows in the order 000, 001, 010, 011, 100, 101, 110, 111. Award the marks for any order of rows."
+    ]
+   ],
+   "marks": 6,
+   "source": "2024 C1 Q2 and 2020 C1 Q4 (shape)",
+   "explanation": "Give each part of the rule its own column. The two final columns must match in all eight rows. The table was produced by a script."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Complexity and Big O",
+   "subtopic": "Big O of a given algorithm",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "The names of the runners in a race are held in two one-dimensional arrays. The array thisYear holds the names of the n runners in this year’s race and the array lastYear holds the names of the n runners in last year’s race. Neither array is in order and no name appears twice in the same array.\nThe algorithm counts the runners who took part in both years. You can assume that n is the number of runners and that both arrays have already been populated with data.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Evaluate the efficiency of the algorithm and, using Big O notation, determine the growth rate for the time performance.",
+     "scheme": [
+      [
+       "1",
+       "the outer loop always runs n times"
+      ],
+      [
+       "1",
+       "in the worst case the inner loop runs n times for each pass of the outer loop, so its instructions are carried out n × n = n² times"
+      ],
+      [
+       "1",
+       "the total number of operations is about 2n² + 4n + 2 (accept any total of the form an² + bn + c that matches the candidate’s count)"
+      ],
+      [
+       "1",
+       "the total is dominated by the n² term, so the other terms and the constants are ignored"
+      ],
+      [
+       "1",
+       "the growth rate is O(n²)"
+      ],
+      [
+       "ALT 1",
+       "in the best case each name is found after few comparisons because the inner loop stops early, but the worst case still decides the Big O"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Determine the growth rate of memory space during a single run of the algorithm.",
+     "scheme": [
+      [
+       "1",
+       "the algorithm uses the two arrays that it is given and a fixed number of single variables, and it makes no new data structure"
+      ],
+      [
+       "1",
+       "the extra memory does not grow with n, so the growth rate is constant, O(1)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Identify the type of time complexity and draw a graph of the algorithm above to illustrate the order of time performance. Graph paper is not required.",
+     "scheme": [
+      [
+       "1",
+       "polynomial (quadratic), O(n²)"
+      ],
+      [
+       "1",
+       "vertical axis labelled time (or number of operations)"
+      ],
+      [
+       "1",
+       "horizontal axis labelled n (or size of the data)"
+      ],
+      [
+       "1",
+       "a curve from near the origin that becomes steeper as n increases"
+      ]
+     ]
+    }
+   ],
+   "marks": 11,
+   "source": "2024 C1 Q7 and 2021 C1 Q3 (shape)",
+   "explanation": "Count the passes of each loop for the worst case, in which no runner took part in both years. Multiply the nested loops, then keep only the largest term. The count was checked by running the algorithm for three values of n.",
+   "code": [
+    "Algorithm Returning",
+    "declare i, j, total, n as integer",
+    "declare found as Boolean",
+    "set total = 0",
+    "set i = 0",
+    "while (i < n)",
+    "    set j = 0",
+    "    set found = FALSE",
+    "    while (j < n AND found = FALSE)",
+    "        if (thisYear[i] = lastYear[j]) then",
+    "            set found = TRUE",
+    "        end if",
+    "        set j = j + 1",
+    "    end while",
+    "    if (found = TRUE) then",
+    "        set total = total + 1",
+    "    end if",
+    "    set i = i + 1",
+    "end while",
+    "output \"Returning runners: \" , total"
+   ]
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Object-oriented programming",
+   "subtopic": "Classes and inheritance",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "An animal rescue centre uses a program that was written in an object-oriented language. Below is a segment of the code.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Using examples from the code, explain each of the following terms:\n(i) class and object\n(ii) inheritance\n(iii) polymorphism (overriding).",
+     "scheme": [
+      [
+       "1",
+       "(i) a class is a template that defines attributes and methods, for example Animal"
+      ],
+      [
+       "1",
+       "(i) an object is one instance of a class, for example pet1, which is made from Dog"
+      ],
+      [
+       "1",
+       "(ii) a class can take on the attributes and methods of another class and add its own"
+      ],
+      [
+       "1",
+       "(ii) Dog inherits name, daysInCentre and addDay() from Animal and adds walksPerDay"
+      ],
+      [
+       "1",
+       "(iii) a method with the same name can behave differently in different classes"
+      ],
+      [
+       "1",
+       "(iii) feedCost() returns 4.20 for a Dog and 2.50 for other animals, because Dog has its own version"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The attributes in the class Animal are private.\nExplain why this is good practice.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "private attributes can only be used by the methods of their own class (encapsulation)"
+      ],
+      [
+       "1",
+       "other code must call a public method such as addDay(), so it cannot give daysInCentre a wrong value by accident"
+      ],
+      [
+       "1",
+       "the way in which the data is stored can be changed later without changing the rest of the program"
+      ],
+      [
+       "ALT 1",
+       "errors are easier to find, because only a few methods can change the data"
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "2020 C1 Q9 and 2017 C1 Q2 (shape)",
+   "explanation": "Take each term, say what it means, then point to the line that shows it. An answer without the code loses the example marks.",
+   "code": [
+    "class Animal",
+    "    private name as string",
+    "    private daysInCentre as integer",
+    "    public procedure new(n)",
+    "        set name = n",
+    "        set daysInCentre = 0",
+    "    end procedure",
+    "    public procedure addDay()",
+    "        set daysInCentre = daysInCentre + 1",
+    "    end procedure",
+    "    public function feedCost()",
+    "        return 2.50",
+    "    end function",
+    "end class",
+    "",
+    "class Dog inherits Animal",
+    "    private walksPerDay as integer",
+    "    public function feedCost()",
+    "        return 4.20",
+    "    end function",
+    "end class",
+    "",
+    "set pet1 = new Dog(\"Biscuit\")",
+    "set pet2 = new Animal(\"Shelly\")"
+   ]
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Algorithms",
+   "subtopic": "Writing an algorithm",
+   "difficulty": 1930,
+   "style": "exam",
+   "q": "An electricity meter in a house records the number of kilowatt hours (kWh) used in each half hour of a day. The 48 readings are held in a one-dimensional array called use. The reading for 00:00 to 00:30 is in use[0], the reading for 00:30 to 01:00 is in use[1] and so on.\nElectricity costs 40 pence for each kWh from 16:00 to 19:00, which is use[32] to use[37], and 20 pence for each kWh at all other times.\n\nWrite an algorithm, in pseudo-code, that will calculate and output:\n- the total cost of the electricity used in the day, in pounds\n- the highest reading and the time at which that half hour began\n- the number of readings that were greater than the mean reading for the day.\n\nYou can assume that the array has already been populated with data.",
+   "scheme": [
+    [
+     "",
+     "Award one mark for each of the following up to a maximum of 9."
+    ],
+    [
+     "1",
+     "declares and initialises the variables for the cost, the sum and the count"
+    ],
+    [
+     "1",
+     "loops through all 48 readings, with a correct start and end"
+    ],
+    [
+     "1",
+     "selects the peak times correctly (index 32 to 37 inclusive)"
+    ],
+    [
+     "1",
+     "adds reading × rate to the cost for both rates, giving pounds (divides by 100 if pence are used)"
+    ],
+    [
+     "1",
+     "compares each reading with the highest so far, which starts at use[0] or at a very low value"
+    ],
+    [
+     "1",
+     "stores both the new highest value and its position"
+    ],
+    [
+     "1",
+     "works out the time from the position: hours = position DIV 2, minutes = (position MOD 2) × 30"
+    ],
+    [
+     "1",
+     "works out the mean after the first loop ends, and uses a second loop to count the readings greater than the mean"
+    ],
+    [
+     "1",
+     "outputs all of the results"
+    ],
+    [
+     "",
+     "An indicative solution is in the explanation."
+    ],
+    [
+     "",
+     "Alternative solutions are acceptable if correct."
+    ]
+   ],
+   "marks": 9,
+   "source": "2024 C1 Q8 and 2018 C1 Q10 (shape)",
+   "explanation": "The mean is only known after every reading has been added, so the count needs a second loop. An index of 33 means 33 half hours after midnight: DIV gives the hours and MOD gives the half hour. The solution was run on test data in Python.\nModel answer:\nAlgorithm Meter\ndeclare i, position, above as integer\ndeclare cost, sum, mean, highest as real\nset cost = 0\nset sum = 0\nset above = 0\nset highest = use[0]\nset position = 0\nfor i = 0 to 47\n    set sum = sum + use[i]\n    if (i >= 32 AND i <= 37) then\n        set cost = cost + use[i] * 0.40\n    else\n        set cost = cost + use[i] * 0.20\n    end if\n    if (use[i] > highest) then\n        set highest = use[i]\n        set position = i\n    end if\nnext i\nset mean = sum / 48\nfor i = 0 to 47\n    if (use[i] > mean) then\n        set above = above + 1\n    end if\nnext i\noutput \"Cost in pounds: \" , cost\noutput \"Highest reading: \" , highest , \" at \" , position DIV 2 , \":\" , (position MOD 2) * 30\noutput \"Readings above the mean: \" , above"
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Recursion",
+   "subtopic": "Tracing and the stack",
+   "difficulty": 1780,
+   "style": "exam",
+   "q": "Below is a recursive function.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "State the value that is returned when score(13) is called. Show each call that is made.",
+     "scheme": [
+      [
+       "1",
+       "the calls in order: score(13), score(12), score(6), score(3), score(2), score(1)"
+      ],
+      [
+       "1",
+       "the values returned on the way back: score(1) = 1, score(2) = 2, score(3) = 4, score(6) = 5, score(12) = 6"
+      ],
+      [
+       "1",
+       "8"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain how a stack is used when this function runs, and what would happen if the first selection (n <= 1) were left out.",
+     "scheme": [
+      [
+       "1",
+       "each time the function calls itself, a stack frame that holds the value of n and the return address is pushed onto the stack"
+      ],
+      [
+       "1",
+       "when a call returns, its frame is popped, so the last call to be made is the first to finish"
+      ],
+      [
+       "1",
+       "without the base case the function would never stop calling itself, so the stack would run out of memory (stack overflow) and the program would crash"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "2020 C1 Q1 (shape)",
+   "explanation": "Write the calls going down until n is 1, then add the numbers on the way back up. The trace was run in Python.",
+   "code": [
+    "declare function score(n)",
+    "startfunction",
+    "    if (n <= 1) then",
+    "        return 1",
+    "    elseif (n MOD 2 = 0) then",
+    "        return score(n DIV 2) + 1",
+    "    else",
+    "        return score(n - 1) + 2",
+    "    end if",
+    "endfunction"
+   ]
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Legal and ethical issues",
+   "subtopic": "Computer law",
+   "difficulty": 1680,
+   "style": "exam",
+   "q": "An employee of a company that makes computer games does the following:\n- uses the password of a colleague, without permission, to look at how much other employees are paid\n- deletes the plans for a new game from the company’s file server, so that other employees cannot use them\n- copies the source code of a game and sells it to another company.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "For each of these three actions, identify the law that may have been broken and explain how it applies.",
+     "scheme": [
+      [
+       "1",
+       "looking at the pay: Computer Misuse Act 1990"
+      ],
+      [
+       "1",
+       "because this is unauthorised access to computer material, even if nothing is changed"
+      ],
+      [
+       "1",
+       "deleting the plans: Computer Misuse Act 1990 (a more serious offence)"
+      ],
+      [
+       "1",
+       "because this is an unauthorised act that is meant to impair the operation of a computer or to prevent access to data"
+      ],
+      [
+       "1",
+       "selling the source code: Copyright, Designs and Patents Act 1988"
+      ],
+      [
+       "1",
+       "because software is protected by copyright, so it cannot be copied or sold without the permission of the owner"
+      ],
+      [
+       "",
+       "Accept the Data Protection Act 2018 for the first action if the answer explains that personal data was obtained without the consent of the controller."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Describe two duties that the company has under data protection law for the details of its employees’ pay.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 2 marks."
+      ],
+      [
+       "1",
+       "it must keep the data secure, for example with access levels, so that only staff who need it can see it"
+      ],
+      [
+       "1",
+       "it must use the data only for the purpose for which it was collected"
+      ],
+      [
+       "ALT 1",
+       "it must keep the data accurate and up to date and hold it no longer than necessary"
+      ],
+      [
+       "ALT 1",
+       "it must report a serious breach to the Information Commissioner’s Office, normally within 72 hours"
+      ],
+      [
+       "ALT 1",
+       "it must let employees see the data that is held about them"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "2022 C1 Q5 and 2024 C1 Q3 (shape)",
+   "explanation": "Name the Act, then say which part of it fits this action. A law with no link to the case earns only half of the marks."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Software development",
+   "subtopic": "Extended response",
+   "difficulty": 1950,
+   "style": "exam",
+   "q": "A company employs 30 programmers who work together on one large program. The program has been in use for eight years, new features are added every month and many of the programmers who wrote the first version have left.\n\nDiscuss the methods and the tools that the company could use to make sure that the program stays reliable and easy to maintain.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across your computer science course when answering this question.",
+   "scheme": [
+    [
+     "",
+     "Banded question. Decide the band first, then the mark within it."
+    ],
+    [
+     "",
+     "9 to 12 marks: a sustained line of reasoning that is coherent, relevant and logically structured, clear knowledge of the indicative content, a balanced answer justified with examples, and technical terms used confidently and accurately. The best answers link their points to the size and the age of the program and to staff who have left, and reach a supported conclusion."
+    ],
+    [
+     "",
+     "5 to 8 marks: an adequate line of reasoning with some structure, sound knowledge of the indicative content, some examples and mostly correct technical terms. Answers that describe tools with no link to the company cannot score more than 8."
+    ],
+    [
+     "",
+     "1 to 4 marks: a few relevant points, limited structure and few technical terms."
+    ],
+    [
+     "",
+     "Indicative content: tick one row for each valid point that is explained, up to 12."
+    ],
+    [
+     "1",
+     "modular design: the program is divided into subroutines or classes, so each part can be written, tested and changed on its own"
+    ],
+    [
+     "1",
+     "parameters and local variables in place of global variables, so that a change in one module does not affect others"
+    ],
+    [
+     "1",
+     "object-oriented programming: encapsulation and inheritance allow code to be reused and changed safely"
+    ],
+    [
+     "1",
+     "self-documenting code: meaningful identifiers, named constants, indentation and comments help programmers who did not write the code"
+    ],
+    [
+     "1",
+     "coding standards that every programmer follows, so all of the code looks the same"
+    ],
+    [
+     "1",
+     "technical documentation: algorithms, data dictionary, class diagrams and test plans, kept up to date because people leave"
+    ],
+    [
+     "1",
+     "version control: a shared repository records who changed what and why, and an earlier version can be restored"
+    ],
+    [
+     "1",
+     "branches and merging allow 30 programmers to work at the same time without overwriting each other’s work"
+    ],
+    [
+     "1",
+     "tools in an IDE: debugger, breakpoints, trace and watch, automatic completion and syntax checking"
+    ],
+    [
+     "1",
+     "unit, integration and regression testing: tests that run automatically after each change show whether something that worked has been broken"
+    ],
+    [
+     "1",
+     "alpha, beta and acceptance testing before the monthly release; error reports from users"
+    ],
+    [
+     "1",
+     "an agile approach suits monthly features, with regular review of code by another programmer"
+    ],
+    [
+     "ALT 1",
+     "corrective, adaptive and perfective maintenance, with time set aside to rewrite old code"
+    ],
+    [
+     "ALT 1",
+     "reusing tested library routines reduces new errors, but the company depends on whoever maintains the library"
+    ],
+    [
+     "ALT 1",
+     "backups and access levels for the source code"
+    ],
+    [
+     "ALT 1",
+     "costs: documentation, reviews and tests take time that could be spent on new features, and automatic tests must be maintained too"
+    ],
+    [
+     "ALT 1",
+     "no testing can prove that a large program has no errors, so the methods reduce the risk and do not remove it"
+    ],
+    [
+     "ALT 1",
+     "a balanced conclusion, for example that version control and automatic regression tests matter most when so many people change the program each month"
+    ]
+   ],
+   "marks": 12,
+   "source": "2020 C1 Q12 and 2024 C1 Q12 (shape)",
+   "explanation": "Plan four short sections: how the code is written, how it is documented, how the team shares it, and how it is tested. For each one say what the company gains and what it costs."
+  }
+ ]
+}
