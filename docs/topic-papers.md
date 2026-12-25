@@ -109,7 +109,7 @@ Time allowed is the paper's marks at the real exam's pace, plus the extra time s
 The clock counts down and keeps going past zero (shown in red as time over). A paper in progress is saved in
 `localStorage` under `arete.paper`, so a reload or closing the tab does not lose it.
 
-**Throwing it away.** A paper that is not handed in can be thrown away from the bar at the top while you sit it or mark it
+**DNF.** (Leith's name for throwing a paper away.) A paper that is not handed in can be thrown away from the bar at the top while you sit it or mark it
 (on a phone, the end of the paper), and on its card on the Race sim page (`A.acts.v4drop`, `v4/race.js`). It asks first. The paper and its writing go for good,
 and nothing is marked or rated. Its questions still rest for 14 days, so the next paper is a different one. Mocks go back to Mocks. A sprint stays booked while it is open.
 Papers you have already marked cannot be thrown away, because their marks have moved your ratings. The check is
