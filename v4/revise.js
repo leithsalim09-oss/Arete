@@ -22,11 +22,11 @@
   };
   const late = (b) => `<p class="rvl">You’re about ${mins(Math.max(5, Math.round(b.m / 5) * 5))} behind for your ${esc(b.e.name)}. Your days have extra in them until you’re level.${R.fits() ? '' : ' Not all of it fits before the exams, so the topics worth most come first.'}</p>`;
   const column = (s, list, behind) => {
-    const l = list.filter((p) => p.sid === s.id), then = R.after(s.id, 4), go = R.left(s.id), blank = R.blank(s.id);
+    const l = list.filter((p) => p.sid === s.id), then = R.after(s.id, 4), go = R.left(s.id), blank = R.blank(s.id), got = !go && R.covered(s.id);
     const test = (A.state.exams || []).some((e) => e.subjectId === s.id && e.date === R.today());
     return `<section class="panel rvs ${s.id}" style="--c:${s.color}"><div class="phead"><h2>${V.pip(s.id)}${esc(s.name)}</h2>${l.length > 1 ? `<span class="soft">${mins(sum(l))}</span>` : ''}</div>
-      ${go ? `<p class="soft">${esc(go.e.name)} in ${V.plural(R.gap(R.today(), go.e.date), 'day')}, ${V.plural(go.n, 'topic')} still to revise.</p>` : ''}${behind ? late(behind) : ''}
-      ${l.length ? `<ul>${l.map((p) => row(p, go && go.e.id)).join('')}</ul>` : `<p class="soft">${test ? 'Your test is today, so nothing new.' : go ? 'Nothing left on today’s list.' : 'Every topic is revised. The cards in Today keep them there.'}</p>`}
+      ${go ? `<p class="soft">${esc(go.e.name)} in ${V.plural(R.gap(R.today(), go.e.date), 'day')}, ${V.plural(go.n, 'topic')} still to revise.</p>` : got ? `<p class="soft">Every topic on your ${esc(got.name)} is revised, so this goes back over them until it’s done.</p>` : ''}${behind ? late(behind) : ''}
+      ${l.length ? `<ul>${l.map((p) => row(p, go && go.e.id)).join('')}</ul>` : `<p class="soft">${test ? 'Your test is today, so nothing new.' : go || got ? 'Nothing left on today’s list.' : 'Every topic is revised. The cards in Today keep them there.'}</p>`}
       ${blank ? `<p class="rvb"><a href="#/countdown?id=${encodeURIComponent(blank.id)}">Pick the topics on your ${esc(blank.name)}</a>${V.date(blank.date, { weekday: 'short', day: 'numeric', month: 'short' })}, so they come first here.</p>` : ''}
       ${then.length ? `<div class="rvn"><h3>Next</h3><p>${then.map((t) => `<a href="#/wheel?t=${encodeURIComponent(t.id)}">${esc(V.tname(t.id))}</a>`).join('')}</p><button class="ghost" data-act="rvMore" data-s="${s.id}">Add one to today</button></div>` : ''}</section>`;
   };

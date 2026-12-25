@@ -15,7 +15,8 @@
     BACK_READY: 0.8,                           // no need, if your questions on it already say this
     CATCH: 7,                                  // school days' worth of days to get back on plan after falling behind
     DAY: [120, 180],                           // the most minutes on a school day: normally, and when that would not fit before the exams. A full day is twice that. Leaves room for cards and Qualifying
-    SOON: 60                                   // days: an exam this close has a plan you can fall behind on
+    REST_DAYS: 3,                              // the shortest wait before a revised topic is repeated because it is one of the weakest
+    SOON: 60                                   // days: an exam this close has a plan you can fall behind on, and nothing that is not on one this close is listed
   };
   const at = (k) => { const p = k.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
   const add = (k, n) => new Date(at(k) + n * DAY).toISOString().slice(0, 10), gap = (a, b) => Math.round((at(b) - at(a)) / DAY);
@@ -92,7 +93,9 @@
     l.forEach((t) => { if (took[t.sid]) return; if (!free.includes(t.sid)) { if (spare < 1) return; spare--; } took[t.sid] = 1; out.push(t); });
     return out;
   };
-  const API = { CFG, pick, order, part, daysFor, load, gap, visits, backMins, due, backs, behindBy, rateOf, share };
+  // the weakest revised topics first, for a subject with nothing new and nothing due before its mock
+  const weakest = (list) => list.filter((t) => t.days >= CFG.REST_DAYS).sort((a, b) => a.ready - b.ready || b.days - a.days || b.size - a.size || (a.id < b.id ? -1 : 1));
+  const API = { CFG, weakest, pick, order, part, daysFor, load, gap, visits, backMins, due, backs, behindBy, rateOf, share };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
 
   const A = root.A, R = (A.revise = API), F = A.fc, PC = A.playCards;
@@ -113,22 +116,23 @@
   const sizeOf = (sid, t) => { const n = F.topicCards(t.id).length; return sid === 'maths' ? 15 + 8 * worth(sid, t) + 2 * n : sid === 'econ' ? 40 + 3 * n : 15 + CARD * n; };
   const input = (sid, today) => {
     const s = A.subject(sid), r = S(), ex = exams(sid, today), rows = A.v4.topicsOf(sid);
-    const soon = ex.filter((e) => e.date > today).sort((a, b) => (a.date < b.date ? -1 : 1)), back = [];
+    const soon = ex.filter((e) => e.date > today).sort((a, b) => (a.date < b.date ? -1 : 1)), back = [], rest = [];
+    const close = soon.filter((e) => e.ids.length && gap(today, e.date) <= CFG.SOON); // with a mock or test coming, only what is on one (Leith, 25 Dec 2026)
     const topics = rows.map((t) => {
-      const i = soon.findIndex((x) => x.ids.includes(t.id)), e = soon[i]; if (!e) return null;
+      const i = soon.findIndex((x) => x.ids.includes(t.id)), e = soon[i]; if (!e || (close.length && !close.includes(e))) return null;
       const ready = A.readiness(t.id, (A.state.exams.find((x) => x.id === e.id) || {}).target || s.target || 'A'), n = F.topicCards(t.id).length;
       const w = worth(sid, t), all = sizeOf(sid, t);
       if (PC.topicOn(sid, t.id)) {
         const b = { id: t.id, sid, i, e, ready, say: t.say, size: all, n: r.back[t.id] || 0, days: gap(A.dayKey(PC.revisedAt(t.id)), today), rated: (A.state.ratings[t.id] || {}).n > 0 };
-        b.late = due(b); if (b.late >= 0) back.push(b); return null;
+        b.late = due(b); if (b.late >= 0) back.push(b); else if (close.length) rest.push(b); return null;
       }
       let left = all * (1 - 0.6 * ready) - (r.worked[t.id] || 0);
       if (R.learntByCards(sid) && n) left = Math.min(left, 15 + CARD * fresh(t.id).length);
       return { id: t.id, left: Math.max(15, left), value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || (r.over || []).includes(t.id), ready, e, say: t.say };
     }).filter(Boolean);
-    return { sid, today, exams: ex, topics, back, next: soon.find((e) => e.ids.length), soon: soon.filter((e) => e.ids.length && gap(today, e.date) <= CFG.SOON) };
+    return { sid, today, exams: ex, topics, back, rest, next: soon.find((e) => e.ids.length), soon: close };
   };
-  const open = (x, r) => Object.assign({}, x, ['topics', 'back'].reduce((o, k) => { o[k] = x[k].filter((t) => r.off[t.id] !== x.today && !r.picks.some((p) => p.id === t.id)); return o; }, {}));
+  const open = (x, r) => Object.assign({}, x, ['topics', 'back', 'rest'].reduce((o, k) => { o[k] = x[k].filter((t) => r.off[t.id] !== x.today && !r.picks.some((p) => p.id === t.id)); return o; }, {}));
 
   /* ---------- behind ---------- */
   const leftOn = (x, e) => x.topics.reduce((n, t) => n + (e.ids.includes(t.id) ? t.left : 0), 0);
@@ -143,7 +147,7 @@
   R.behind = () => { R.list(); const t = R.today(); return A.state.subjects.map((s) => { const w = worst(input(s.id, t)); return { sid: s.id, m: w.m, days: Math.max(1, Math.round(w.m / Math.max(1, w.rate))), e: w.e }; }).filter((b) => b.m); };
   const shares = (xs, today) => {
     const ws = xs.map(worst), quota = xs.map((x) => order(x).quota);
-    return Object.assign(share(xs.map((x, i) => { const e = x.soon[x.soon.length - 1]; return { sid: x.sid, quota: quota[i], rate: ws[i].rate, behind: ws[i].m, must: e && [leftOn(x, e), gap(today, e.date)] }; }), today), { any: ws.some((w) => w.m) });
+    return share(xs.map((x, i) => { const e = x.soon[x.soon.length - 1]; return { sid: x.sid, quota: quota[i], rate: ws[i].rate, behind: ws[i].m, must: e && [leftOn(x, e), gap(today, e.date)] }; }), today);
   };
   // false when what is left cannot all be done before the exams, even on long days
   R.fits = () => { const t = R.today(); return shares(A.state.subjects.map((s) => input(s.id, t)), t).fits; };
@@ -161,13 +165,14 @@
     const sh = shares(all, today);
     all.forEach((full, i) => {
       const x = open(full, r); if (kept.some((p) => p.sid === x.sid) && !x.topics.length) return;
-      if (sh.any) x.topics = x.topics.filter((t) => x.soon.includes(t.e)); // no time for far-off topics while something is behind
       x.quota = sh.quota[i]; pick(x).forEach((p) => r.picks.push(stamp(p, x)));
     });
     const xs = all.filter((x) => !x.exams.some((e) => e.date === today)), has = {};
     r.picks.forEach((p) => { if (p.again) has[p.sid] = (has[p.sid] || 0) + 1; });
     const free = xs.filter((x) => x.next && !x.topics.some((t) => t.e === x.next)).map((x) => x.sid);
     backs(xs.flatMap((x) => open(x, r).back), today, free, has).forEach((t) => r.picks.push(bring(t)));
+    // nothing new and nothing due before the mock: the weakest topic again, so the subject still has something every day
+    xs.forEach((x) => { if (!x.topics.length && !r.picks.some((p) => p.sid === x.sid)) { const t = weakest(open(x, r).rest)[0]; if (t) r.picks.push(bring(t, 1)); } });
     A.save(); return r;
   };
   const why = (t) => {
@@ -175,8 +180,9 @@
     return s + '.';
   };
   const stamp = (p, x) => { const t = x.topics.find((z) => z.id === p.id); return Object.assign(p, { sid: x.sid, why: why(t), exam: t.e.id, rest: p.all ? 0 : round5(t.left - p.m) }); };
-  // a topic that is back. was: when it was last revised, in case the tick is taken back
-  const bring = (t) => ({ id: t.id, m: backMins(t.size), all: true, sid: t.sid, why: why(t), exam: t.e.id, rest: 0, again: 1, was: PC.revisedAt(t.id) });
+  const weakWhy = (t) => { const g = A.topicGrade(t.id); return (g ? 'Grade ' + g.g + ', one of your weakest' : 'No grade yet') + ', so go over it again.'; };
+  // a topic that is back. extra: here only because it is weak, so it is not one of its looks. was: when it was last revised, in case the tick is taken back
+  const bring = (t, extra) => Object.assign(extra ? { extra: 1 } : {}, { id: t.id, m: backMins(t.size), all: true, sid: t.sid, why: extra ? weakWhy(t) : why(t), exam: t.e.id, rest: 0, again: 1, was: PC.revisedAt(t.id) });
 
   // a Comp Sci topic with every card met is revised
   const settle = (r) => {
@@ -185,32 +191,34 @@
     if (hit) A.save();
   };
   R.list = () => { const r = make(); settle(r); return r.picks; };
-  R.next = (sid) => { const p = R.list().find((x) => (!sid || x.sid === sid) && !R.done(x)); return p ? p.id : ''; };
+  R.next = (sid) => { const p = R.list().find((x) => (!sid || x.sid === sid) && !R.done(x)); if (p) return p.id; const t = sid && R.after(sid, 1)[0]; return t ? t.id : ''; };
   // days until a revised topic comes back, or 0 when it does not
   R.backIn = (id) => {
     const sid = (A.topic(id) || {}).subject.id, t = A.v4.topicsOf(sid).find((x) => x.id === id), k = S().back[id] || 0; if (!t) return 0;
     return k < visits(sizeOf(sid, t)) ? CFG.BACK_AFTER[k] : 0;
   };
   // what comes after today, in order
-  R.after = (sid, n) => order(open(input(sid, R.today()), S())).list.slice(0, n);
+  R.after = (sid, n) => { const x = open(input(sid, R.today()), S()), l = order(x).list; return (l.length ? l : x.back.concat(weakest(x.rest))).slice(0, n); };
   R.left = (sid) => { const x = input(sid, R.today()), e = x.exams.find((z) => z.date > x.today && x.topics.some((t) => z.ids.includes(t.id))); return e ? { e, n: x.topics.filter((t) => e.ids.includes(t.id)).length } : null; };
   // tests close by that do not say what is on them, so the plan cannot aim at them
   R.blank = (sid) => (A.state.exams || []).find((e) => e.subjectId === sid && e.test && !e.result && !(e.topicIds || []).length && e.date > R.today() && gap(R.today(), e.date) <= 35);
 
   /* ---------- what you can do with a topic on the list ---------- */
   const find = (id) => R.list().find((p) => p.id === id);
-  R.finish = (id) => { const p = find(id), r = S(); if (!p) return; if (r.ticked[id] === 'part') r.worked[id] -= p.m; PC.setTopic(id, true); r.ticked[id] = 'on'; delete r.worked[id]; if (p.again) r.back[id] = (r.back[id] || 0) + 1; else delete r.back[id]; };
+  R.finish = (id) => { const p = find(id), r = S(); if (!p) return; if (r.ticked[id] === 'part') r.worked[id] -= p.m; PC.setTopic(id, true); r.ticked[id] = 'on'; delete r.worked[id]; if (p.again) r.back[id] = (r.back[id] || 0) + (p.extra ? 0 : 1); else delete r.back[id]; };
   R.tick = (id) => {
     const p = find(id), r = S(); if (!p) return '';
     if (R.done(p)) {
-      if (r.ticked[id] === 'part') r.worked[id] = Math.max(0, r.worked[id] - p.m); else if (p.again) { r.back[id] = Math.max(0, (r.back[id] || 0) - 1); if (p.was) A.state.cardTopics[id].t = p.was; } else PC.setTopic(id, false);
+      if (r.ticked[id] === 'part') r.worked[id] = Math.max(0, r.worked[id] - p.m); else if (p.again) { r.back[id] = Math.max(0, (r.back[id] || 0) - (p.extra ? 0 : 1)); if (p.was) A.state.cardTopics[id].t = p.was; } else PC.setTopic(id, false);
       delete r.ticked[id]; return 'open';
     }
     if (p.all) { R.finish(id); return 'on'; }
     r.worked[id] = (r.worked[id] || 0) + p.m; r.ticked[id] = 'part'; return 'part';
   };
-  R.more = (sid) => { const r = make(), x = open(input(sid, R.today()), r), t = order(x).list[0], b = x.back[0]; if (t) r.picks.push(stamp(part(t, 60), x)); else if (b) r.picks.push(bring(b)); return !!(t || b); };
-  R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : t && !p.again ? [stamp(part(t, p.m), x)] : [])); };
+  R.more = (sid) => { const r = make(), x = open(input(sid, R.today()), r), t = order(x).list[0], b = x.back[0], k = weakest(x.rest)[0]; if (t) r.picks.push(stamp(part(t, 60), x)); else if (b) r.picks.push(bring(b)); else if (k) r.picks.push(bring(k, 1)); return !!(t || b || k); };
+  // the coming mock or test whose topics are all revised, or null
+  R.covered = (sid) => { const x = input(sid, R.today()); return x.soon.length && !x.topics.length ? x.soon[x.soon.length - 1] : null; };
+  R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0], k = p.again && !b && !t && weakest(x.rest)[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : k ? [bring(k, 1)] : t && !p.again ? [stamp(part(t, p.m), x)] : [])); };
   // today's cards of a topic you learn from cards: the ones due again, then today's share of new ones
   R.cards = (p) => {
     const l = F.topicCards(p.id), end = F.dayAdd(Date.now(), 1), t0 = F.dayStart(), mine = new Set(l.map((c) => c.id));

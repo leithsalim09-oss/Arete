@@ -29,6 +29,7 @@ const add = (k, n) => new Date(Date.parse(k) + n * 864e5).toISOString().slice(0,
   assert.equal(R.due({ ...t, n: 2, days: 60 }), -1, 'looked at enough, and no questions done to say otherwise'); assert.equal(R.due({ ...t, size: 21, days: 60 }), -1, 'a small topic stays done');
   assert.equal(R.due({ ...t, rated: true, ready: 0.9 }), -1); assert.equal(R.due({ ...t, n: 2, days: 8, rated: true, ready: 0.3 }), 1, 'a weak one still returns');
   assert.equal(R.due({ ...t, n: 2, days: 14, rated: true, ready: 0.7 }), 0, 'short of an A* it keeps coming back');
+  assert.deepEqual(R.weakest([{ id: 'a', ready: 0.6, days: 9 }, { id: 'b', ready: 0.2, days: 4 }, { id: 'c', ready: 0, days: 1 }]).map((x) => x.id), ['b', 'a']);
   // one on a school day, two on a full day, never two of a subject, and a subject with nothing new left gets its own
   const b = (id, sid, n = 0, late = 0, i = 0) => ({ id, sid, n, late, i }), l = [b('a', 'maths', 1, 4), b('b', 'econ'), b('c', 'cs', 0, 3), b('d', 'cs', 0, 1)], go = (d, free = [], has = {}) => R.backs(l, d, free, has).map((x) => x.id).join('');
   assert.equal(go('2027-01-11'), 'c'); assert.equal(go('2027-01-16'), 'cb'); assert.equal(go('2027-01-11', ['cs']), 'cb'); assert.equal(go('2027-01-11', [], { econ: 1 }), '');
@@ -100,6 +101,14 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
     const gone = await page.evaluate(() => { const R = A.revise, l = R.list(), mock = new Set(A.state.exams.filter((e) => e.ctg).flatMap((e) => e.topicIds)); A.render(); location.hash = '#/revise'; return { b: R.behind().map((x) => [x.sid, x.m, x.days]), m: l.reduce((a, p) => a + p.m, 0), off: l.filter((p) => !mock.has(p.id)).length }; });
     await page.waitForSelector('.rvl'); gone.says = await page.locator('.rvl').first().textContent();
     assert.ok(gone.b.length >= 2 && gone.b.every((x) => x[1] > 30 && x[2] >= 1) && gone.m <= 230 && !gone.off); assert.ok(/behind for your/.test(gone.says)); console.log(JSON.stringify(gone));
+    await page.clock.setFixedTime(new Date('2026-12-29T10:00:00'));
+    // every Comp Sci mock topic revised a month early: still something each day, and nothing that is not on the mock until it is over
+    await page.clock.setFixedTime(new Date('2027-01-20T10:00:00'));
+    const keep = await page.evaluate(() => { const was = JSON.stringify([A.state.cardTopics, A.state.revise]), e = A.state.exams.find((x) => x.ctg === 'cs-mock'); if (!A.state.exams.some((x) => x.id === 'final')) A.state.exams.push({ id: 'final', subjectId: 'cs', name: 'Paper 1', date: '2027-06-07', topicIds: [] }); e.topicIds.forEach((id) => { A.playCards.setTopic(id, true); A.state.cardTopics[id].t = Date.now() - 3 * 864e5; }); A.state.revise = null; window.__was = was; const l = A.revise.list().filter((p) => p.sid === 'cs'); return { n: l.length, on: l.every((p) => e.topicIds.includes(p.id)), next: A.revise.after('cs', 9).every((t) => e.topicIds.includes(t.id)), more: A.revise.more('cs') && A.revise.list().filter((p) => p.sid === 'cs').every((p) => e.topicIds.includes(p.id)), got: (A.revise.covered('cs') || {}).id === e.id }; });
+    assert.deepEqual(keep, { n: 1, on: true, next: true, more: true, got: true });
+    await page.clock.setFixedTime(new Date('2027-02-12T10:00:00'));
+    assert.ok(await page.evaluate(() => { const e = A.state.exams.find((x) => x.ctg === 'cs-mock'), l = A.revise.list().filter((p) => p.sid === 'cs'); return l.some((p) => !e.topicIds.includes(p.id)); }), 'after the mock the rest of the subject comes');
+    await page.evaluate(() => { [A.state.cardTopics, A.state.revise] = JSON.parse(window.__was); A.state.exams = A.state.exams.filter((x) => x.id !== 'final'); });
     await page.clock.setFixedTime(new Date('2026-12-29T10:00:00'));
     // a big topic finished today is back in four days, does not touch the switch, and its tick can be taken back
     const big = await page.evaluate(() => { const R = A.revise, id = A.subject('econ').topics.find((t) => t.name === 'Market failure').id; A.playCards.setTopic(id, true); return { id, t: A.playCards.revisedAt(id), soon: R.backIn(id) }; });
