@@ -191,5 +191,5 @@
   Object.keys(acts).forEach((k) => { A.acts['v8' + k] = acts[k]; });
 
   /* ---------- the tile on Home ---------- */
-  V.lessonTile = () => { const L = T.all().slice().sort((a, b) => b.added - a.added), l = L.find((x) => T.doneParts(x) < x.parts.length); return !L.length ? 'Your teacher’s lessons, to work through' : !l ? 'All ' + V.plural(L.length, 'lesson') + ' done' : (T.doneParts(l) ? 'Carry on: ' : 'New: ') + l.title; };
+  V.lessonTile = () => { const L = T.all().slice().sort((a, b) => b.added - a.added), l = L.find((x) => T.doneParts(x) < x.parts.length); return !L.length ? '' : !l ? 'All ' + V.plural(L.length, 'lesson') + ' done' : (T.doneParts(l) ? 'Carry on: ' : 'New: ') + l.title; };
 })();
