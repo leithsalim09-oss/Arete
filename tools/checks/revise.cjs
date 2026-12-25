@@ -21,6 +21,17 @@ const add = (k, n) => new Date(Date.parse(k) + n * 864e5).toISOString().slice(0,
   assert.equal(rush.length, 8, 'the day before a test gets everything that is left');
   assert.ok(rush.every((p) => p.all));
 }
+{
+  // bigger topics come back more often, and not when they are already known
+  assert.deepEqual([21, 45, 60, 130].map(R.visits), [0, 1, 2, 3]);
+  const t = { size: 60, n: 0, days: 4, ready: 0, rated: false };
+  assert.equal(R.due(t), 0); assert.equal(R.due({ ...t, days: 3 }), -1); assert.equal(R.due({ ...t, n: 1, days: 8 }), -1); assert.equal(R.due({ ...t, n: 1, days: 11 }), 2);
+  assert.equal(R.due({ ...t, n: 2, days: 60 }), -1, 'looked at enough'); assert.equal(R.due({ ...t, size: 21, days: 60 }), -1, 'a small topic stays done');
+  assert.equal(R.due({ ...t, rated: true, ready: 0.9 }), -1); assert.equal(R.due({ ...t, n: 2, days: 15, rated: true, ready: 0.3 }), 1, 'a weak one still returns');
+  // one on a school day, two on a full day, never two of a subject, and a subject with nothing new left gets its own
+  const b = (id, sid, n = 0, late = 0, i = 0) => ({ id, sid, n, late, i }), l = [b('a', 'maths', 1, 9), b('b', 'econ'), b('c', 'cs', 0, 3), b('d', 'cs', 0, 1)], go = (d, free = [], has = {}) => R.backs(l, d, free, has).map((x) => x.id).join('');
+  assert.equal(go('2027-01-11'), 'c'); assert.equal(go('2027-01-16'), 'cb'); assert.equal(go('2027-01-11', ['cs']), 'cb'); assert.equal(go('2027-01-11', [], { econ: 1 }), '');
+}
 // follow the plan every day: every topic is finished by its date, and days stay sensible
 for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 110]]) {
   let topics = Array.from({ length: ids }, (_, i) => T('t' + i, size * (0.5 + (i % 5) / 4), ids - i)), day = '2026-12-25', most = 0; const exam = mock('2027-02-09', topics.map((t) => t.id)), start = topics.length;
@@ -70,7 +81,15 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
       A.render(); o.page = document.querySelectorAll('#v-revise .rvs').length; location.hash = '#/'; return o;
     }, o.csId);
     await page.waitForSelector('.wN li');
-    console.log(JSON.stringify({ o, p }, null, 1));
+    // a big topic finished today is back in four days, does not touch the switch, and its tick can be taken back
+    const big = await page.evaluate(() => { const R = A.revise, id = A.subject('econ').topics.find((t) => t.name === 'Market failure').id; A.playCards.setTopic(id, true); return { id, t: A.playCards.revisedAt(id), soon: R.backIn(id) }; });
+    await page.clock.setFixedTime(new Date('2027-01-02T10:00:00'));
+    const back = await page.evaluate(({ id }) => {
+      const R = A.revise, PC = A.playCards, p = R.list().find((x) => x.id === id), o = { again: p && p.again, why: p && p.why, m: p && p.m, was: PC.revisedAt(id) };
+      R.tick(id); o.n = A.state.revise.back[id]; o.moved = PC.revisedAt(id) > o.was; o.next = R.backIn(id); R.tick(id); o.undo = [A.state.revise.back[id], PC.revisedAt(id) === o.was, PC.topicOn('econ', id)]; return o;
+    }, big);
+    assert.equal(big.soon, 4); assert.deepEqual([back.again, back.n, back.moved, back.next], [1, 1, true, 9]); assert.ok(/look 2 of 4/.test(back.why) && back.m >= 20 && back.m <= 40); assert.deepEqual(back.undo, [0, true, true]);
+    console.log(JSON.stringify({ o, p, back }, null, 1));
     assert.deepEqual(o.start.filter(Boolean), [o.MOD]); assert.deepEqual(o.held, [0, 0, 9]); assert.deepEqual(o.first, o.same); assert.deepEqual(o.subs, ['cs', 'econ', 'maths']);
     assert.ok(!o.first.includes(o.MOD)); assert.ok(o.cs[1] > 5 && o.cs[1] < o.cs[2]);
     assert.deepEqual([o.part, o.inToday, o.back, o.worked], ['part', false, 'open', 0]); assert.deepEqual(o.whole, [true, 'on', true, true]); assert.deepEqual(o.undo, ['open', false]);

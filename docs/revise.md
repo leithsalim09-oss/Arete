@@ -11,7 +11,16 @@ The planner and the day's list are in `revise.js`, the tile and page in `v4/revi
 
 - Only topics that are not revised yet and are on a coming exam or test. The soonest exam comes first. A final with no topics picked means the whole subject. A school test with no topics picked cannot be planned for, so the page asks for them.
 - Inside an exam: a started topic first, then the most marks to gain, which is what the topic is worth times how far its grade is from the top. Worth is marks per paper for Maths, how often a topic is set for Economics, and the Component 2 weights agreed with ChatGPT for Comp Sci.
-- A revised topic comes back after 14 days if your questions on it put it under 50% ready.
+
+## Bigger topics come back
+
+Leith, 25 Dec 2026: "arete should know that some topics are bigger than others and may need to come back up in future days".
+
+- How often depends on the topic's rough size: from 40 minutes it comes back once after it is revised, from 50 twice, from 110 three times. Smaller topics stay done.
+- The first time is 4 days after it was revised, then 9 days after that, then 14. Each is a short look, 20 to 40 minutes.
+- They come on top of the new topics and never push one past its date: one on a school day and two on a weekend or holiday day, across the three subjects. A subject whose mock topics are all revised gets one of its own each day. One that does not fit waits for the next day.
+- It is skipped when your questions on the topic already put it at 80% ready. A topic that has had all its looks (or is small) still comes back after 14 days if your questions put it under 50%.
+- The sizes, gaps and limits are `BIG`, `BACK_AFTER`, `BACK_READY` and `backs` in `revise.js`.
 
 ## How much in a day
 
@@ -28,4 +37,4 @@ The planner and the day's list are in `revise.js`, the tile and page in `v4/revi
 
 ## Saved data
 
-`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId] }`. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages.
+`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], back: { topicId: times it has come back } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages.

@@ -37,11 +37,12 @@
   };
 
   const again = () => { A.save(); A.render(); };
+  const said = (id, t) => { const d = R.backIn(id); return d ? `${t}. It’s big, so it comes back in about ${V.plural(d, 'day')}` : t; };
   A.acts.rvTick = (el) => {
-    const id = el.dataset.t, r = R.tick(id), n = V.tname(id), c = A.fc.topicCards(id).length; again();
-    if (r === 'on') A.toast(n + (c ? ' is revised. Its cards join Today' : ' is revised')); else if (r === 'part') A.toast('Done for today. The rest of ' + n + ' comes next time');
+    const id = el.dataset.t, was = (R.list().find((p) => p.id === id) || {}).again, r = R.tick(id), n = V.tname(id), c = A.fc.topicCards(id).length; again();
+    if (r === 'on') A.toast(said(id, n + (c && !was ? ' is revised. Its cards join Today' : was ? ' is done again' : ' is revised'))); else if (r === 'part') A.toast('Done for today. The rest of ' + n + ' comes next time');
   };
-  A.acts.rvAll = (el) => { const id = el.dataset.t; R.finish(id); again(); A.toast(V.tname(id) + ' is revised. Its cards join Today'); };
+  A.acts.rvAll = (el) => { const id = el.dataset.t; R.finish(id); again(); A.toast(said(id, V.tname(id) + ' is revised. Its cards join Today')); };
   A.acts.rvSkip = (el) => { R.notToday(el.dataset.t); again(); };
   A.acts.rvMore = (el) => { R.more(el.dataset.s); again(); };
   A.acts.rvCards = (el) => { const p = R.list().find((x) => x.id === el.dataset.t); if (p) A.fc.start('', false, { ids: R.cards(p), label: V.tname(p.id), empty: 'Those cards are done for today' }); };
