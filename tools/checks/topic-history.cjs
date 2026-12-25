@@ -20,6 +20,7 @@ const server = http.createServer((req, res) => fs.readFile(path.join(root, decod
     const old = ['Qualifying 80%', 'Race sim 7/10', 'Session 6/10'];
     await go('#/wheel?t=' + t); assert.match(await p.innerText('.tgo[href*="#/history"]'), /Done 3 times/); await p.click('[data-act=v4vids]'); assert.ok(await p.isVisible('#tvids a[href^="https://www.youtube.com/watch?v="]'));
     await p.click('.tgo[href*="#/history"]'); await p.waitForSelector('.hlist li'); assert.deepEqual(await rows(), old);
+    await go('#/wheel?t=e-the-labour-market&videos=1'); assert.equal(await p.locator('#tvids a').count(), await p.evaluate(() => A.lessons.filter((l) => l.topic === 'e-the-labour-market').length)); assert.equal(await p.locator('a[href*="playlist"]').count(), 0); assert.match(await p.innerText('#tvids'), /Monopsony/);
 
     await go(`#/space?t=${t}&new=1`); const f = await (await p.waitForSelector('#space.on')).contentFrame(); await f.waitForFunction(() => window.NB && document.body.classList.contains('inside')); await p.waitForTimeout(700);
     const mark = async (got, of) => { await f.click('#marks'); await f.fill('#mgot', String(got)); await f.fill('#mof', String(of)); await f.click('#msave'); };
