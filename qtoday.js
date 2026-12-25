@@ -39,7 +39,7 @@
     // One pass over the bank, even with hundreds of topics.
     const pools = new Map();
     for (const q of A.state.questions) {
-      if (q.type === 'trace' || A.fmtOf(q) !== 'exam' || !A.qualiFits(q)) continue;
+      if (q.type === 'trace' || A.fmtOf(q) !== 'exam' || !A.qualiFits(q) || !A.parts.ok(q) || A.parts.unsaid(q.topicId)) continue;
       if (!pools.has(q.topicId)) pools.set(q.topicId, []);
       pools.get(q.topicId).push(q);
     }

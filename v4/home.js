@@ -19,7 +19,7 @@
       const decks = Object.entries(by).sort((a, b) => b[1] - a[1]);
       return { s, decks, n: decks.reduce((a, x) => a + x[1], 0) };
     };
-    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${s.topics.some((t) => A.playCards.topicOn(s.id, t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
+    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${s.topics.some((t) => A.playCards.topicOn(s.id, t.id) || A.parts.partly(t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
   };
 
   /* ---------- what each tile says ---------- */

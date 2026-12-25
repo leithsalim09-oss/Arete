@@ -1703,6 +1703,15 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .rvr h3 span { flex:none;color:var(--soft);font-size:15px;font-weight:400;letter-spacing:0 }
 .rvr p { color:var(--soft);font-size:15px;margin-top:4px }
 .rvr .acts { margin-top:12px;gap:8px }
+.tparts { margin:12px 0 4px }
+.tparts p { color:var(--soft);font-size:15px;margin:0 0 8px }
+.tparts div { display:flex;flex-wrap:wrap;gap:8px }
+.tparts button { min-height:44px;padding:8px 15px;border-radius:22px;border:1px solid #ffffff3d;color:#fff;font-size:15px;line-height:1.2;text-align:left;touch-action:manipulation }
+.tparts button:hover { border-color:#ffffff8c }
+.tparts button[aria-pressed=true] { background:var(--pink);border-color:var(--pink);color:#17120f }
+.tparts button[aria-pressed=true]:before { content:'✓';margin-right:7px }
+.tparts .ask { border:0;padding:8px 0;color:var(--pink);text-decoration:underline;text-underline-offset:4px }
+.tdo .tparts { margin:0 0 18px }
 .rvs .go, .rvs .ghost { min-height:44px;padding:0 17px;font-size:14px }
 .rvr.did h3 a { color:var(--soft) }
 .rvb { margin-top:6px;padding:14px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px }

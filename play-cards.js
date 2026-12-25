@@ -38,7 +38,7 @@
   PC.topicOn = (subjectId, topicId) => isOn(A.state.cardTopics || {}, subjectId, topicId) && !(allLate(topicId) && !PC.mocksOver() && !(A.state.cardTopics || {})[topicId]);
   PC.setTopic = (topicId, on) => { (A.state.cardTopics = A.state.cardTopics || {})[topicId] = { on: on ? 1 : 0, t: Date.now() }; };
   // topics switched on by hand take turns, so one learnt today is not stuck behind the last one's cards
-  PC.chosen = (c) => { const e = (A.state.cardTopics || {})[c.topicId]; return !!(e && e.on); };
+  PC.chosen = (c) => { const e = (A.state.cardTopics || {})[c.topicId]; return !!(e && (e.on || (e.parts || []).length)); };
   // big question cards (ma-big-) take a few minutes each, so Today gives one new one a day, before the quick Maths ones.
   // The rest wait at the back
   PC.long = (c) => isPlay(c) && /^ma-big-/.test(c.pid || '');
@@ -54,7 +54,7 @@
     A.toast(on ? name + ' is in Today now' : name + ' is out of Today. Its progress is kept');
   };
   // everything Today must not offer
-  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !isOn(T, c.subjectId, c.topicId) || wait(c); };
+  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !(isOn(T, c.subjectId, c.topicId) || A.parts.card(c)) || wait(c); }; // half a topic: only the cards on the parts that are done (parts.js)
   PC.held = (c, now) => PC.holder(now)(c);
 
   /* ---------- the new cards join the save, the old ones are set aside ---------- */
