@@ -36,10 +36,11 @@ or 1 day; Again brings it back later in the session and then tomorrow. After tha
 halves the wait. Good or Easy moves a card up the ladder, Again moves it down. "I got this wrong" takes off a mark you should not
 have had, and "I said this" adds one, before the answer is saved. Both change the date it comes back.
 
-- Cards are for keeping a topic you have learnt, not for learning it. Only topics that are switched on reach Today, new cards
-  and reviews alike: "I've learnt this" on the Cards tab or the topic's page. `state.cardTopics[topicId] = {on, t}` holds the
-  switches (latest one wins in a sync); a topic nobody has switched is off in Economics and on in the other subjects (`OFF` in
-  `play-cards.js`). Switching never changes progress. Topics switched on by hand come first among the new cards and take turns.
+- Today only goes over topics that are already revised, in every subject (Leith, 25 Dec 2026). A topic is off until it is ticked
+  in Revise (`docs/revise.md`) or switched on with "I've revised this" on the Cards tab or the topic's page, new cards and reviews
+  alike. `state.cardTopics[topicId] = {on, t}` holds the switches (latest one wins in a sync); a topic nobody has switched is off,
+  except the ones in `START` in `play-cards.js` (Graphs of functions). Switching never changes progress. Topics switched on by
+  hand come first among the new cards and take turns.
 - Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3.
 - Big question cards (`play/cards-maths-big.js`, ids `ma-big-`) take a few minutes each, so at most one of the new Maths cards
   a day is one of them (`PC.spread`).

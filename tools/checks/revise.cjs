@@ -1,0 +1,82 @@
+// Does the daily revision plan do what docs/revise.md says? node tools/checks/revise.cjs   (the second half needs Playwright)
+const assert = require('node:assert/strict'), http = require('http'), fs = require('fs'), path = require('path');
+const R = require('../../revise.js');
+const T = (id, left, value = 1, first) => ({ id, left, value, first });
+const mock = (date, ids, big = true) => ({ id: date, name: 'Mock', date, big, ids });
+const add = (k, n) => new Date(Date.parse(k) + n * 864e5).toISOString().slice(0, 10);
+{
+  // nothing to revise, a test today, and topics that are on no exam
+  assert.deepEqual(R.pick({ sid: 'econ', today: '2027-01-11', exams: [], topics: [T('a', 60)] }), []);
+  assert.deepEqual(R.pick({ sid: 'econ', today: '2027-01-11', exams: [mock('2027-01-11', ['a'])], topics: [T('a', 60)] }), []);
+  // the soonest test comes before a more valuable topic, and a started topic before a new one
+  const ex = [mock('2027-02-09', ['a', 'b', 'c']), mock('2027-01-20', ['c'], false)];
+  assert.equal(R.pick({ sid: 'econ', today: '2027-01-11', exams: ex, topics: [T('a', 60, 9), T('c', 60, 1)] })[0].id, 'c');
+  assert.equal(R.pick({ sid: 'econ', today: '2027-01-11', exams: ex, topics: [T('a', 60, 9), T('b', 60, 1, true)] })[0].id, 'b');
+  // small topics share a day, a big one is cut up, and a rushed day has several
+  const small = R.pick({ sid: 'maths', today: '2027-01-11', exams: [mock('2027-01-19', ['a', 'b', 'c', 'd', 'e', 'f'], false)], topics: 'abcdef'.split('').map((i) => T(i, 20)) });
+  assert.ok(small.length > 1 && small.every((p) => p.all));
+  const big = R.pick({ sid: 'econ', today: '2027-01-11', exams: [mock('2027-02-09', ['a'])], topics: [T('a', 150)] });
+  assert.equal(big.length, 1); assert.equal(big[0].all, false); assert.ok(big[0].m >= R.CFG.LEAST);
+  const ids = 'abcdefgh'.split(''), rush = R.pick({ sid: 'maths', today: '2027-01-11', exams: [mock('2027-01-12', ids, false)], topics: ids.map((i) => T(i, 60)) });
+  assert.equal(rush.length, 8, 'the day before a test gets everything that is left');
+  assert.ok(rush.every((p) => p.all));
+}
+// follow the plan every day: every topic is finished by its date, and days stay sensible
+for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 110]]) {
+  let topics = Array.from({ length: ids }, (_, i) => T('t' + i, size * (0.5 + (i % 5) / 4), ids - i)), day = '2026-12-25', most = 0; const exam = mock('2027-02-09', topics.map((t) => t.id)), start = topics.length;
+  while (topics.length && day < exam.date) {
+    const p = R.pick({ sid, today: day, exams: [exam], topics }); assert.ok(p.length >= 1, sid + ' has something every day'); most = Math.max(most, p.reduce((a, x) => a + x.m, 0));
+    p.forEach((x) => { const t = topics.find((z) => z.id === x.id); if (x.all) topics = topics.filter((z) => z !== t); else { t.left -= x.m; t.first = true; } }); day = add(day, 1);
+  }
+  console.log(`${sid}: ${start} topics done by ${day}, longest day ${most} min`);
+  assert.equal(topics.length, 0); assert.ok(day <= add(exam.date, -R.CFG.READY_BY[sid] + 1), sid + ' late: ' + day); assert.ok(most < 200);
+}
+(async () => {
+  const { chromium } = require('playwright'), root = path.join(__dirname, '../..'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+  const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : b); }); }).listen(0);
+  const br = await chromium.launch();
+  try {
+    const page = await (await br.newContext({ serviceWorkers: 'block' })).newPage(), errors = [];
+    await page.route((u) => u.hostname !== 'localhost', (r) => r.abort());
+    page.on('pageerror', (e) => (/reading 'update'/.test(e.message) && /app\.js/.test(e.stack) ? 0 : errors.push(e.stack)));
+    await page.clock.setFixedTime(new Date('2026-12-28T10:00:00'));
+    await page.goto('http://localhost:' + srv.address().port + '/#/revise'); await page.waitForFunction(() => !!(window.A && A.state && A.revise));
+    const o = await page.evaluate(() => {
+      const R = A.revise, F = A.fc, PC = A.playCards, o = {}, by = (l) => l.map((p) => p.id), MOD = 'm-1-2-6-graphs-of-functions', now = Date.now();
+      const today = () => new Set(F.all().filter((c) => !PC.held(c)).map((c) => c.topicId));
+      o.start = [...today()];
+      // a review that is due in a topic that is not revised stays out, with its progress
+      const c = F.topicCards('c-networks')[0]; Object.assign(c, { queue: 'review', ivl: 9, due: now - 864e5, reps: 3 }); o.held = [F.counts('').review, A.dueCards().length, c.ivl];
+      A.state.revise = null; o.first = by(R.list()); o.same = by(R.list()); o.subs = [...new Set(R.list().map((p) => p.sid))].sort();
+      // Comp Sci: today's cards are the one due, then new ones; in a session of their own
+      const cs = R.list().find((p) => p.sid === 'cs'); o.cs = [cs.all, R.cards(cs).length, F.topicCards(cs.id).length];
+      // ticking: a part comes first again tomorrow, a whole topic joins Today, and both can be taken back
+      o.part = R.tick(cs.id); o.inToday = PC.topicOn('cs', cs.id); o.back = R.tick(cs.id); o.worked = A.state.revise.worked[cs.id]; R.tick(cs.id);
+      const m = R.list().find((p) => p.sid === 'maths'); o.whole = [m.all, R.tick(m.id), PC.topicOn('maths', m.id), today().has(m.id)]; o.undo = [R.tick(m.id), PC.topicOn('maths', m.id)]; R.tick(m.id);
+      const e = R.list().find((p) => p.sid === 'econ').id; R.notToday(e); o.swap = [by(R.list()).includes(e), R.list().filter((p) => p.sid === 'econ').length];
+      const n = R.list().length; R.more('econ'); o.more = R.list().length - n; o.after = R.after('econ', 9).some((t) => by(R.list()).includes(t.id) || t.id === e);
+      // a test with its topics picked goes to the front the same day, and the morning's ticks stay
+      const jan = A.state.exams.find((x) => x.subjectId === 'maths' && x.test && !x.result && !x.ctg); o.blank = (R.blank('maths') || {}).id === jan.id;
+      jan.topicIds = ['m-1-4-2-sigma-notation', 'm-1-3-0-straight-lines']; o.test = R.list().filter((p) => p.sid === 'maths').map((p) => p.id); o.keep = by(R.list()).includes(m.id); o.gone = !R.blank('maths');
+      return Object.assign(o, { MOD, cs: o.cs, csId: cs.id, m: m.id });
+    });
+    await page.clock.setFixedTime(new Date('2026-12-29T10:00:00'));
+    const p = await page.evaluate((id) => {
+      const R = A.revise, F = A.fc, l = R.list(), cs = l.find((x) => x.sid === 'cs'), o = { cs: cs.id, days: A.state.revise.day };
+      // every card met: the topic is revised without a tick
+      F.topicCards(id).forEach((c) => { if (c.queue === 'new') Object.assign(c, { queue: 'review', ivl: 4, due: Date.now() + 3 * 864e5, reps: 1 }); }); R.list(); o.auto = A.playCards.topicOn('cs', id);
+      // a switch somebody set by hand wins over all of it
+      A.playCards.setTopic('m-1-2-6-graphs-of-functions', false); o.off = A.playCards.topicOn('maths', 'm-1-2-6-graphs-of-functions');
+      A.render(); o.page = document.querySelectorAll('#v-revise .rvs').length; location.hash = '#/'; return o;
+    }, o.csId);
+    await page.waitForSelector('.wN li');
+    console.log(JSON.stringify({ o, p }, null, 1));
+    assert.deepEqual(o.start.filter(Boolean), [o.MOD]); assert.deepEqual(o.held, [0, 0, 9]); assert.deepEqual(o.first, o.same); assert.deepEqual(o.subs, ['cs', 'econ', 'maths']);
+    assert.ok(!o.first.includes(o.MOD)); assert.ok(o.cs[1] > 5 && o.cs[1] < o.cs[2]);
+    assert.deepEqual([o.part, o.inToday, o.back, o.worked], ['part', false, 'open', 0]); assert.deepEqual(o.whole, [true, 'on', true, true]); assert.deepEqual(o.undo, ['open', false]);
+    assert.deepEqual(o.swap, [false, 1]); assert.equal(o.more, 1); assert.equal(o.after, false);
+    assert.ok(o.blank && o.gone && o.keep); assert.ok(o.test.some((x) => /sigma|straight/.test(x)));
+    assert.equal(p.cs, o.csId, 'an unfinished topic carries on'); assert.equal(p.days, '2026-12-29'); assert.equal(p.auto, true); assert.equal(p.off, false); assert.equal(p.page, 3);
+    assert.deepEqual(errors, []); console.log('Revise checks passed');
+  } finally { await br.close(); srv.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });
