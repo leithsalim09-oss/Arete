@@ -407,19 +407,19 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
 | Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
-| The labour market | 2, 2, 2 | 6, 1, 3 | 2, 4, 4 |
-| Market failure | 2, 2, 2 | 6, 2, 4 | 2, 4, 4 |
+| The labour market | 2, 2, 2 | 7, 1, 3 | 2, 4, 4 |
+| Market failure | 2, 2, 2 | 7, 2, 4 | 2, 4, 4 |
 | Government intervention | 2, 2, 2 | 6, 1, 2 | 2, 4, 5 |
 | Aggregate demand and supply | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
 | Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 | Financial markets and monetary policy | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
-| Fiscal policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Supply-side policies | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| The international economy | 2, 2, 2 | 7, 2, 2 | 2, 3, 5 |
+| Fiscal policy | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
+| Supply-side policies | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
+| The international economy | 2, 2, 2 | 7, 2, 2 | 2, 3, 6 |
 | Elasticity | 2, 2, 2 | 9, 3, 5 | 2, 3, 3 |
 | Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
-| Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 5 |
+| Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 5 |
 | Economic methodology and the economic problem | 3, 2, 2 | 4, 2, 3 | 2, 3, 4 |
 | Individual economic decision making | 2, 2, 2 | 5, 2, 2 | 2, 3, 5 |
 | Market structures | 2, 2, 2 | 5, 3, 4 | 2, 2, 3 |
@@ -431,6 +431,20 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
 
 ## Review log
 
+- **25 Dec 2026, twists (Leith asked for new questions, "like ones u think [the board] may ask or a twist"):** 107 new questions in the
+  13 topics with most to gain, 7 to 9 each (`x_twist_micro.py`, `x_twist_macro.py`): 100 multiple choice (18 B, 67 A, 15 A\*), two
+  9-markers and five 25-markers. Each starts from something AQA often asks and changes one thing. The bank is now 1,487
+  questions and 9,981 marks; no old question or id changed. The counts under "What is in it" are those of 23 December.
+  - *Checked:* 63 of the numeric answers worked out again by a separate script, the other three by hand; every question,
+    option and explanation read once more; all 1,487 run through the app.
+  - *Ids:* `finalise()` now holds every question already in the pack to the options it has, so a topic can grow without
+    changing the ids of the old ones. While drafting, restore `packs-econ.js` from git before each new build.
+  - *Before writing essays,* compare the last line of each with the unseen papers (by script where possible); some drafts were left out
+    for this reason.
+  - *Recheck when new figures come out:* UK net migration (77,000, year to June 2026), long-term sick (2.70 million), OBR receipts
+    for 2026–27, the 65p minimum unit price in Scotland, the New York charge ($9), the higher-rate threshold and £100,000 rule.
+- **25 Dec 2026, ninth review, second part:** the other seven topics read in full as text. No faults found, so all 19 topics and the 27
+  mock options have been read.
 - **25 Dec 2026, ninth review (Leith asked for every question to be checked):** first part: the 12 topics in the February mock
   and the 27 mock options read in full as text (question, options, key, scheme, extract, explanation; figures by their labels).
   No wrong key and no wrong sum found.

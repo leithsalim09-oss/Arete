@@ -27,12 +27,17 @@ def old_by_question(path):
         if it['type'] != 'mcq': seen[(it['topic'], it['parts'][-1]['q'])].append(it['id'])
     return {k: v[0] for k, v in seen.items() if len(v) == 1}
 
+def old_options(path):
+    if not os.path.exists(path): return {}
+    s = open(path).read()
+    return {(it['topic'], it['q']): it['options'] for it in json.loads(s[s.index('= [') + 2:s.rindex(']') + 1]) if it['type'] == 'mcq'}
+
 def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
 
 def main():
     B = Bank()
     for m in MODULES: m.register(B)
-    B.finalise()   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
+    B.finalise(old_options(OUT))   # multiple choice keys spread evenly over A to D in each topic (asserted inside)
     ranks.apply(B.items, B.rated)   # every question's rating and sub-topic, judged one by one (ranks.py)
     for it in B.items:   # never point at the figure (Leith, 23 Dec 2026): AQA does not
         assert 'shown below' not in it['q'] + ''.join(p['q'] for p in it.get('parts', [])), it['q'][:80]

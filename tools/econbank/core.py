@@ -45,9 +45,14 @@ class Bank:
         self.pending.append(dict(topic=topic, subtopic=subtopic, q=q, variants=variants, source=source, rating=rating,
                                  explanation=explanation, tpl=tpl, diagram=diagram, order=len(self.pending)))
 
-    def finalise(self):
-        """greedy: most constrained question first, each to its least-used letter (ties: A, B, C, D in turn)"""
+    def finalise(self, printed=None):
+        """greedy: most constrained question first, each to its least-used letter (ties: A, B, C, D in turn).
+        `printed` ({(topic, q): options} of the pack as it stands) holds every question already in the bank to the options it
+        has, so that adding questions to a topic never changes the options, and with them the ids, of the old ones."""
         by_topic = collections.defaultdict(list)
+        for p in self.pending:
+            keep = {k: v for k, v in p['variants'].items() if v[0] == (printed or {}).get((p['topic'], p['q'].strip()))}
+            if keep: p['variants'] = keep
         for p in self.pending: by_topic[p['topic']].append(p)
         for topic, ps in by_topic.items():
             used = collections.Counter()
