@@ -7,7 +7,7 @@ window.Sky = function (canvas, host, room, on) {
   const FAR = [250, 165], NEAR = 2.6, OUT = 0.6; // how far you can wander from the middle, and how close or far off you can stand
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), beyond = (v, l) => v - clamp(v, -l, l);
   const deep = window.Cosmos && Cosmos(canvas), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let live = false, raf = 0, last = 0, born = 0, mouse = [0, 0], ease = [0, 0];
+  let live = false, raf = 0, last = 0, born = 0;
   let cam = { x: 0, y: 0, k: 1 }, vx = 0, vy = 0, glide = null, trip = null; // k: 1 is the whole view. glide: a scroll on its way to { k }. trip: on the way back to the middle
   if (!deep) { const s = document.createElement('script'); s.src = 'panorama.js'; s.onload = () => { canvas.style.background = `url(${window.PANORAMA}) center/cover`; window.PANORAMA = null; }; document.head.append(s); }
   const frame = () => { const r = room(); return { x: (r.l + r.r) / 2, y: (r.t + r.b) / 2, k: Math.min((r.r - r.l) / 272, (r.b - r.t) / 214) }; };
@@ -27,9 +27,9 @@ window.Sky = function (canvas, host, room, on) {
   };
   const draw = (time) => {
     raf = 0; if (!live) return; raf = requestAnimationFrame(draw); if (!canvas.clientWidth) return;
-    const dt = Math.min(50, time - last || 16), f = frame(), eye = { x: cam.x, y: cam.y + 3 }, zoom = Math.log(cam.k); last = time; ease = ease.map((v, i) => v + (mouse[i] - v) * Math.min(1, dt / 400)); // it leans a little with the mouse
+    const dt = Math.min(50, time - last || 16), f = frame(), eye = { x: cam.x, y: cam.y + 3 }, zoom = Math.log(cam.k); last = time;
     if (move(dt)) on.move(); if (!deep) return;
-    deep.draw({ dt, cam: eye, time, calm, zoom, aim: deep.aim({ eye, zoom, rate: f.k * cam.k * 0.6, wide: f.k, mid: [f.x, f.y], sway: ease }), sky: 0.92 * clamp((time - born) / 700, 0.25, 1) });
+    deep.draw({ dt, cam: eye, time, calm, zoom, aim: deep.aim({ eye, zoom, rate: f.k * cam.k * 0.6, wide: f.k, mid: [f.x, f.y] }), sky: 0.92 * clamp((time - born) / 700, 0.25, 1) });
   };
   const home = (now) => { vx = vy = 0; glide = null; if (now || calm) { trip = null; cam = { x: 0, y: 0, k: 1 }; on.move(); } else trip = { t: 0, from: { ...cam } }; };
 
@@ -67,7 +67,6 @@ window.Sky = function (canvas, host, room, on) {
 
   const size = () => { if (deep && canvas.clientWidth) deep.size(canvas.clientWidth, canvas.clientHeight, Math.min(2, devicePixelRatio || 1)); };
   addEventListener('resize', () => { if (live) size(); });
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !calm) mouse = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
   return {
     run(v) { if (v === live) return; live = v; cancelAnimationFrame(raf); hands.clear(); host.classList.remove('held'); vx = vy = 0; if (v) { size(); born = performance.now(); raf = requestAnimationFrame(draw); } },
     // k: pixels to a unit in the whole view; z: how much closer than that you are; at: where each book stands

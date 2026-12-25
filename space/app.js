@@ -19,9 +19,10 @@
 
   // a finished paper or a lesson is a set: { id, kind: quali | race | mock | lesson, sid, tids, name, at, got, of, mins, limit, rank, grade, place }. Its questions are ordinary pages that carry its id and their number
   const KIND = { quali: 'Qualifying', race: 'Race sim', mock: 'Mock', lesson: 'Lesson' }, inSet = (id) => [...pages.values()].filter((p) => p.set === id).sort((a, b) => a.n - b.n), setOf = (p) => (p && p.set ? sets.get(p.set) : null), latest = () => [...sets.values()].sort((a, b) => b.at - a.at), loose = (id) => byTopic(id).filter((p) => !p.set);
+  const look = () => (pref.get('look') ? { paper: pref.get('paper', 'lined'), night: pref.get('night', false) } : {}); // the paper picked for every page, which new papers and lessons get too
   const addSet = (z, at = z.at || Date.now()) => {
     const { pages: list, ago, ...o } = z; if (sets.has(o.id)) return; sets.set(o.id, { ...o, at, tids: [...new Set(list.map((p) => p.tid))] }); dirty.add(o.id);
-    list.forEach((p, i) => { const id = `${o.id}-${i + 1}`; pages.set(id, { made: at, at: at - i, sid: o.sid, qh: 0, night: false, paper: 'exam', ...p, id, set: o.id, n: i + 1, sample: !!o.sample, shift: p.s.length > 0, s: p.s.map((k) => Ink.make({ ...k, t: at + k.t })) }); dirty.add(id); });
+    list.forEach((p, i) => { const id = `${o.id}-${i + 1}`; pages.set(id, { made: at, at: at - i, sid: o.sid, qh: 0, night: false, paper: 'exam', ...p, ...look(), id, set: o.id, n: i + 1, sample: !!o.sample, shift: p.s.length > 0, s: p.s.map((k) => Ink.make({ ...k, t: at + k.t })) }); dirty.add(id); });
   };
 
   // a lesson is sent again whenever it changes in the app. A page you have written on here (own) keeps your writing
@@ -35,7 +36,7 @@
     list.forEach((p, i) => {
       const id = `${o.id}-${p.key}`, was = had.get(p.key), n = i + 1; had.delete(p.key); dirty.add(id);
       if (was && was.own) { Object.assign(was, { n, lab: p.lab, quiet: false }); if (p.mark && !(was.mark && was.mark.t)) was.mark = p.mark; return; }
-      const at = was && was.at || o.at - i, s = [...others(was), ...p.s.map((k) => Ink.make({ ...k, t: o.at + k.t, dv: me }))], page = { made: o.at, sid: o.sid, night: false, paper: 'lined', ...p, id, at, set: o.id, n, qh: 0, quiet: !s.length && !p.mark, shift: s.length > 0, s };
+      const at = was && was.at || o.at - i, s = [...others(was), ...p.s.map((k) => Ink.make({ ...k, t: o.at + k.t, dv: me }))], page = { made: o.at, sid: o.sid, night: false, paper: 'lined', ...p, ...look(), id, at, set: o.id, n, qh: 0, quiet: !s.length && !p.mark, shift: s.length > 0, s };
       if (was) Object.assign(was, page); else pages.set(id, page); shots.delete(id); ink.stale([id]); if (was === ink.page && body.dataset.at === 'write') open(was, true);
     });
     had.forEach(free);
@@ -48,7 +49,7 @@
     dress: (l) => clothe(l), turn() { closePop(); pref.set('last', ink.page.id); label(); buttons(); }, // scrolled, or wrote, on to another page
     change(p, what, whole) { if (p.key && ('s' in what || 'q' in what || 'mark' in what)) { p.own = true; p.quiet = false; } save(p); restack(); if (whole || 'q' in what && !('s' in what && Object.keys(what).length === 1)) dress(false); buttons(); if (what.s && !pref.get('wrote')) pref.set('wrote', true); },
     select(box, moving) { if (!box) { if (pop.kind === 'sel' || moving) closePop(); return; } selMenu(box); },
-    scroll(y) { peek(y); }, zoom(k) { const b = $('#zoom'); b.hidden = Math.abs(k - 1) < 0.03; b.textContent = Math.round(k * 100) + '%'; },
+    scroll(y) { peek(y); }, zoom(k) { const b = $('#zoom'); b.hidden = ink.opened; b.textContent = Math.round(k * 100) + '%'; },
     finger(pen) { if (!pen && !pref.get('told')) { pref.set('told', true); toast('A finger scrolls, so your palm can rest. Write with your Pencil.', [['Write with my finger', () => setFinger(true)]], 9000); } },
     tap2() { ink.undo(); buttons(); }, tap3() { ink.redo(); buttons(); }
   });
@@ -184,10 +185,17 @@
     ['cs', 'Comp Sci', 'Eduqas', `linear-gradient(90deg,#0000 17%,#555 17% calc(17% + 1px),#0000 0),${lines('#9aa')}`],
     ['econ', 'Economics', 'AQA', `linear-gradient(#333,#333) 5px 6px/1px 100% no-repeat,linear-gradient(#333,#333) calc(100% - 13px) 6px/1px 100% no-repeat,linear-gradient(#333,#333) 5px 6px/calc(100% - 18px) 1px no-repeat,${lines('#777')} 10px 16px/calc(100% - 28px) 100% no-repeat`]];
   const sw = (id, name, on, note = '') => `<button class="item" id="${id}" role="switch" aria-checked="${on}"><span>${name}${note ? `<br><small>${note}</small>` : ''}</span><i class="sw"></i></button>`;
+  // one paper for every page, in every book: the ones already written on and the ones to come
+  const restyle = (o) => {
+    const was = [...pages.values()].map((p) => [p, { paper: p.paper, night: p.night }]), before = { paper: pref.get('paper', 'lined'), night: pref.get('night', false), look: pref.get('look', false) }, now = { paper: ink.page.paper, night: !!ink.page.night, ...o };
+    const wear = (list, pr) => { Object.entries(pr).forEach(([k, v]) => pref.set(k, v)); const ids = list.filter(([p, l]) => pages.get(p.id) === p && (p.paper !== l.paper || !!p.night !== !!l.night)).map(([p, l]) => { Object.assign(p, l); if (!blank(p) || p.set) dirty.add(p.id); return p.id; }); shots.clear(); flush(); ink.stale(ids); dress(false); ink.refresh(); };
+    wear(was.map(([p]) => [p, 'paper' in o ? { paper: o.paper, night: !!p.night } : { paper: p.paper, night: o.night }]), 'paper' in o ? { paper: now.paper, look: true } : { night: now.night, look: true });
+    const many = was.filter(([p]) => real(p)).length; if (many > 1) toast('paper' in o ? (o.paper === 'exam' ? 'Every page now has its own subject\u2019s exam paper.' : 'Changed on every page.') : o.night ? 'Every page is night paper now.' : 'Every page is white paper now.', [['Undo', () => wear(was, before)]]);
+  };
   const paperPop = () => {
     const p = ink.page; showPop(`<h2>Paper</h2><div class="papers">${PAPERS.map(([k, n, b]) => `<button data-p="${k}" aria-pressed="${p.paper === k}"><i style="background:${b === 'none' ? '#fff' : b + ',#fff'}"></i>${n}</button>`).join('')}</div><h3>Exam paper</h3><div class="papers three">${EXAMS.map(([k, n, by, b]) => `<button data-p="${k === p.sid ? 'exam' : BOARD[k]}" aria-pressed="${ruled(p) === BOARD[k]}"><i style="background:${b},#fff"></i>${n}<small>${by}</small></button>`).join('')}</div><hr>${sw('nightsw', 'Night paper', p.night, 'It still copies as black on white')}${sw('fingsw', 'Write with a finger', tool.finger)}${p.s.length > 2 ? '<button class="item" id="rep">Replay my working</button>' : ''}${p.q && !p.set ? '<button class="item" id="noq">Take the question off</button>' : ''}${p.set ? '' : '<button class="item" id="bin">Delete this page</button>'}`, $('#paper'), 'paper');
-    $$('[data-p]', pop).forEach((b) => { b.onclick = () => { p.paper = b.dataset.p; pref.set('paper', p.paper); save(p); dress(false); paperPop(); }; });
-    $('#nightsw').onclick = () => { p.night = !p.night; pref.set('night', p.night); save(p); dress(false); ink.refresh(); paperPop(); }; $('#fingsw').onclick = () => { setFinger(!tool.finger); paperPop(); };
+    $$('[data-p]', pop).forEach((b) => { b.onclick = () => { restyle({ paper: b.dataset.p }); paperPop(); }; });
+    $('#nightsw').onclick = () => { restyle({ night: !p.night }); paperPop(); }; $('#fingsw').onclick = () => { setFinger(!tool.finger); paperPop(); };
     if ($('#rep')) $('#rep').onclick = () => { closePop(); replay(); }; if ($('#noq')) $('#noq').onclick = () => { closePop(); const was = p.qh, e = ink.leaf.q; e.className = 'q clean'; e.innerHTML = ''; const h = e.offsetHeight; ink.commit({ q: null, qh: h, s: ink.shift(was, h - was) }); dress(false); ink.refresh(); };
     if ($('#bin')) $('#bin').onclick = () => { closePop(); const l = ink.leaves.map((x) => x.page), i = l.indexOf(p), next = l[i + 1] && !blank(l[i + 1]) ? l[i + 1] : l[i - 1] || l[i + 1]; pages.delete(p.id); dirty.add(p.id); flush(); if (next) open(next, true); else open(add({ sid: p.sid, tid: p.tid })); toast('Page deleted.', [['Undo', () => { pages.set(p.id, p); open(p); }]]); };
   };
@@ -346,7 +354,8 @@
     pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp),
     touch: (ids) => ids.forEach((id) => { dirty.add(id); shots.delete(id); }),
     show(ids, gone) { // these pages came in, and those were deleted on another device
-      report(); copies.nudge(); const p = ink.page;
+      report(); copies.nudge(); const p = ink.page, all = [...pages.values()].filter(real), same = all[0];
+      if (all.some((x) => !x.set) && all.some((x) => x.set) && all.every((x) => x.paper === same.paper && !!x.night === !!same.night)) { pref.set('paper', same.paper); pref.set('night', !!same.night); pref.set('look', true); } // one paper picked for everything on another device
       if (writing()) {
         const lost = gone.find((x) => x.id === p.id); if (ids.includes(p.id)) { ink.forget(); dress(); ink.refresh(); buttons(); } else if (!lost) label(); ink.stale(ids);
         if (lost) { const near = line(p).filter((x) => x !== p && !blank(x)).pop(), next = near || newest([...pages.values()])[0]; if (next) open(next, true); else open(add({}), true); toast('That page was deleted on another device.', [['Keep it', () => { pages.set(p.id, p); open(p); }]], 12000); }
