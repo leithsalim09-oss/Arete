@@ -32,23 +32,3 @@ checked a second way (numerically or by substitution).
 | 1.3.2 | Range of k for a line to meet a parametric curve twice, including the end point | A* |
 
 Status: LIVE, 155 questions.
-
-## Statistics and Mechanics (25 Dec 2026)
-
-75 longer questions in 15 kinds, built by `t_twist_stats.py` and `t_twist_mech.py` into `packs-maths-stats.js` and
-`packs-maths-mech.js`. No real 9MA0 Paper 3 is held, so these follow the specification and Paper 1 and 2 wording habits, and
-`source` says "9MA0 Paper 3 style". They have not been compared with a real Paper 3.
-
-| Topic | Shapes |
-|---|---|
-| 2.4.1 | Normal, then binomial, then a test on the sample mean; quartiles and the chance of an outlier |
-| 2.3.0 | Independent events with an unknown overlap (quadratic) |
-| 2.5.1 | Binomial test, critical region, then the smallest sample that could reject H0 |
-| 2.4.2 | Binomial inside a binomial, then a normal approximation |
-| 2.2.2, 2.2.1 | Adding two values without changing the mean; coded exponential regression with a correlation test |
-| 3.7.4 | Projectile that just clears a point, U unknown |
-| 3.8.3, 3.8.5 | Table and pulley after the string goes slack; up and back down a rough plane |
-| 3.9.0 | How far a person can climb a ladder; mass and centre of mass from two tilting facts |
-| 3.7.1, 3.7.2, 3.7.3 | Train journey with unknown T; two balls meeting; vector velocity, force and distance |
-
-Status: LIVE, 75 questions.
