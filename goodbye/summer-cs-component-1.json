@@ -88,7 +88,7 @@
     }
    ],
    "marks": 8,
-   "source": "2023 C1 and 2018 C1 Q11 (shape)",
+   "source": "2018 C1 Q11 (shape)",
    "explanation": "Smaller (earlier) keys go left and larger keys go right, always starting from the root. Post-order visits left, right, then the node itself. The tree was built by a script. Checked on 25 December 2026."
   },
   {
