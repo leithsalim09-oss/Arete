@@ -1,0 +1,45 @@
+"""Diagrams and number formats shared by the multiple choice files m_*.py. Curves are straight lines at 45 degrees on a
+0 to 100 grid, so every crossing point is exact: demand y = 100 + d - x, supply y = x + s."""
+from topic import *
+
+PC0 = lambda v: fmt(v, 0) + '%'
+PC1 = lambda v: fmt(v, 1) + '%'
+SP0 = lambda v: fmt(v, 0, True) + '%'
+SP1 = lambda v: fmt(v, 1, True) + '%'
+E1 = lambda v: fmt(v, 1, True)
+E2 = lambda v: fmt(v, 2, True)
+P0 = lambda v: money(v, 0)
+P2 = lambda v: money(v, 2)
+TH = lambda v: num(v)
+N1 = lambda v: fmt(v, 1)
+N2 = lambda v: fmt(v, 2)
+BN = lambda v: ('−' if v < 0 else '') + '£%s billion' % num(abs(F(v)))
+MN = lambda v: ('−' if v < 0 else '') + '£%s million' % num(abs(F(v)))
+UP = lambda v: ('No change' if v == 0 else 'A %s of %s' % ('rise' if v > 0 else 'fall', fmt(abs(F(v)), 1) + '%'))
+
+def dem(d=0):
+    a, b = max(6, 6 + d), min(94, 94 + d)
+    return [(a, 100 + d - a), (b, 100 + d - b)]
+def sup(s=0):
+    a, b = max(6, 6 - s), min(94, 94 - s)
+    return [(a, a + s), (b, b + s)]
+def cross(d, s): x = (100 + d - s) / 2; return x, x + s
+
+def ds(xl, yl, alt, d=(0,), s=(0,), dn=None, sn=None, eq=(), names=None, extra=(), areas=(), pts=(), guides=()):
+    """d, s: shifts of the demand and supply curves drawn; eq: pairs (index of d, index of s) marked with guides P1 Q1, P2 Q2 ..."""
+    dn = dn or (['D'] if len(d) == 1 else ['D%d' % (i + 1) for i in range(len(d))])
+    sn = sn or (['S'] if len(s) == 1 else ['S%d' % (i + 1) for i in range(len(s))])
+    ls = [(dem(v), n) for v, n in zip(d, dn)] + [(sup(v), n) for v, n in zip(s, sn)] + list(extra)
+    g, w = list(guides), 'W' if 'age' in yl else 'P'
+    for k, (i, j) in enumerate(eq):
+        x, y = cross(d[i], s[j]); q, p = (names[k] if names else ('Q%d' % (k + 1), w + '%d' % (k + 1)))
+        g.append((x, y, q, p))
+    return sketch(ls, xl, yl, alt, guides=g, areas=areas, pts=pts)
+
+def adas(alt, ad=(0,), sras=(), lras=(), eq=(), pts=()):
+    """aggregate demand and supply; lras: x positions of vertical curves"""
+    ls = [(dem(v), 'AD' if len(ad) == 1 else 'AD%d' % (i + 1)) for i, v in enumerate(ad)]
+    ls += [(sup(v), 'SRAS' if len(sras) == 1 else 'SRAS%d' % (i + 1)) for i, v in enumerate(sras)]
+    ls += [([(x, 0), (x, 95)], 'LRAS' if len(lras) == 1 else 'LRAS%d' % (i + 1), -14, -5) for i, x in enumerate(lras)]
+    g = [(x, y, 'Y%d' % (k + 1), 'P%d' % (k + 1)) for k, (x, y) in enumerate(eq)]
+    return sketch(ls, 'Real GDP', 'Price level', alt, guides=g, pts=pts)

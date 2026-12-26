@@ -92,7 +92,7 @@
     const ids = tidsOf(f), g = f.grade === 'next' ? A.nextPaperGrade(ids) : f.grade || 'any';
     let pool = A.paperPool(f);
     if (g === 'S') pool = pool.filter((q) => A.qRating(q) < 2250); // beyond-spec stretch questions never go in an S paper
-    const have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks;
+    const have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks, slack = f.kind === 'mcq' ? 0 : 1; // one mark each, so a set of 10 can be exactly 10
     // a question, or another of its family, set in a paper in the last 30 days goes to the back, the most recent last
     const famAt = {}; pool.forEach((q) => { const f = famOf(q); if ((q.paperAt || 0) > (famAt[f] || 0)) famAt[f] = q.paperAt; });
     const seenK = (q) => { const t = Math.max(q.paperAt || 0, famAt[famOf(q)] || 0); return t ? 3000 - Math.min(30, (Date.now() - t) / 86400000) * 100 + (q.paperAt ? 500 : 0) : 0; };
@@ -115,14 +115,14 @@
     let sCover = null;
     // a drill of one Economics kind (9, 15, 25) is a single question, so it comes from the grade picked, not from the
     // ladder around it. Once every one at the grade was sat recently, the usual filling below takes over.
-    if (f.kind && f.kind !== 'mcq' && g !== 'S' && GRADE_R[g]) mixed.forEach((q) => { if (total < target - 1 && fresh(q, true) && A.gradeFor(A.qRating(q)) === g && total + A.qMarks(q) <= target + 2) take(q); });
+    if (f.kind && f.kind !== 'mcq' && g !== 'S' && GRADE_R[g]) mixed.forEach((q) => { if (total < target - slack && fresh(q, true) && A.gradeFor(A.qRating(q)) === g && total + A.qMarks(q) <= target + 2) take(q); });
     if (g === 'S') sCover = sFill();
     // each part of the ladder first takes one question per family; only if the window runs dry does a second of a family go in
     else [false, true].forEach((rep) => {
       upTo = 0;
       slots.forEach((s) => {
         upTo += target * s.share;
-        mixed.forEach((q) => { if (!fresh(q, rep)) return; const r = A.qRating(q), m = A.qMarks(q); if (r >= s.lo && r <= s.hi && total < upTo - 1 && total + m <= upTo + 2) take(q); });
+        mixed.forEach((q) => { if (!fresh(q, rep)) return; const r = A.qRating(q), m = A.qMarks(q); if (r >= s.lo && r <= s.hi && total < upTo - slack && total + m <= upTo + 2) take(q); });
       });
     });
     // short at this grade: the nearest questions by rating fill the rest, new families first. Questions not sat
@@ -131,11 +131,11 @@
     const nearest = () => {
       const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
       const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: Math.floor(dist(q) / 100) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
-      [0, 1].forEach((t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - 1 && total + m <= target + 2) take(z.q); })));
+      [0, 1].forEach((t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - slack && total + m <= target + 2) take(z.q); })));
     };
-    if (!sCover && total < target - 1) nearest();
+    if (!sCover && total < target - slack) nearest();
     // the written questions ran out: multiple choice fills the rest rather than leave the paper short
-    if (!sCover && total < target - 1 && capOn) { capOn = false; nearest(); }
+    if (!sCover && total < target - slack && capOn) { capOn = false; nearest(); }
     // still well short, because the questions left are long: add the shortest one that is left
     if (!sCover && total < target * 0.85) {
       const left = mixed.filter((q) => free(q, true)).sort((a, b) => A.qMarks(a) - A.qMarks(b));
@@ -179,7 +179,7 @@
         for (let more = true; more && total < target - 1;) {
           more = false;
           groups.forEach((gr) => {
-            if (total >= target - 1) return;
+            if (total >= target - slack) return;
             const q = gr.top.find((z) => free(z, rep) && total + A.qMarks(z) <= target + 2);
             if (q) { take(q); more = true; }
           });
