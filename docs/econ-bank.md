@@ -540,6 +540,14 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
 topics have three each. Every figure is real and dated in the explanation. Before adding another, check the titles in
 `packs-econ-mock.js` as well as the bank: social care, cocoa, vapes, Turkey and the UK's own budget are taken there.
 
+### Multiple choice at A* (26 Dec 2026)
+
+`x_mcq_astar.py` adds 75 questions over all 19 topics (4 or 5 for each February mock topic, 2 to 5 for the rest). The
+bank had 668 multiple choice questions at B and 123 at A*, and a topic's A* grade is claimed partly on multiple choice.
+Each one joins two ideas or changes the usual routine, stays inside the 7136 specification, and every wrong number is a
+named slip. The answers were worked out a second time without looking at the keys, and each stem was compared with every
+multiple choice question already in the bank and in the mock pack.
+
 ## Adding a topic
 
 From the third topic on, topics are written with `tools/econbank/topic.py`: one file `t_<topic>.py` holding everything
