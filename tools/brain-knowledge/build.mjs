@@ -159,6 +159,7 @@ const FILES = {
     ['docs/card-fixes.md', 'How to fix a card in Areté', '#core ' + APP, 'Read this when Leith says "fix my cards": where the list is, how to fix a flashcard and how to send it back.'],
     ['docs/play-card-format.md', 'Card format: cards you play', APP, 'Every kind of question a flashcard can be, with its fields and how it is marked.'],
     ['docs/question-format.md', 'Question format: writing maths in questions', APP, 'How to write maths as plain text in questions and mark schemes (powers, fractions, integrals, roots), so the app draws it.'],
+    ['docs/revise.md', 'Areté: how Revise and Today decide each day', APP, 'What is picked each day and why, up to the last exam on 16 June 2027, and the check to run after changing it (26 Dec 2026).'],
     ['docs/flashcards.md', 'Areté flashcards: decks, format and add_cards', APP, 'How the Cards page works, card types, and how to send cards through the connector.'],
     ['docs/sources.md', 'Sources: every resource and what is missing', APP, 'Every paper and resource Leith has sent, where its breakdown lives, and what is still missing.'],
     ['docs/topic-grades.md', 'Areté topic grades and ranks', APP, 'How topic grades E to S, ranks and decay work.'],

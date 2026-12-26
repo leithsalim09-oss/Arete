@@ -15,9 +15,25 @@
   F.DEF = { newBy: { cs: 15, econ: 10, maths: 3 }, newPerDay: 20, revPerDay: 200, steps: [1, 10], relearn: [10], gradIvl: 1, easyIvl: 4, startEase: 2.5, easyBonus: 1.3, hardIvl: 1.2, ivlMod: 1, maxIvl: 36500, minIvl: 1, leech: 8, learnAhead: 20 };
   F.prefs = () => { const p = Object.assign({}, F.DEF, A.state.cardPrefs || {}); p.newBy = Object.assign({}, F.DEF.newBy, (A.state.cardPrefs || {}).newBy || {}); return p; };
   // the new cards a day for a deck: its subject's own number, else newPerDay
-  F.newLimit = (deck, p) => {
+  F.newLimit = (deck, p, now) => {
     p = p || F.prefs(); const top = String(deck || '').split('::')[0], s = (A.state.subjects || []).find((x) => x.name === top);
-    return s && p.newBy[s.id] != null ? p.newBy[s.id] : p.newPerDay;
+    return s && p.newBy[s.id] != null ? Math.max(p.newBy[s.id], F.newNeed(s.id, now)) : p.newPerDay;
+  };
+  // The new cards a day it takes to have met every card on a coming exam a week before it. Your own number is the least, so a
+  // missed week or more cards from ChatGPT make the day bigger by themselves. A number set to 0 stays 0.
+  F.PACE = { by: 7, most: 40 };
+  F.newNeed = (sid, now) => {
+    if (!A.focusExams || !F.prefs().newBy[sid]) return 0;
+    const t0 = F.dayStart(now), wait = A.playCards ? A.playCards.waiting(now) : () => false, met = {}, left = {}; let sum = 0, need = 0;
+    A.state.cards.forEach((c) => { if (c.subjectId !== sid || c.topicId === '' || c.queue !== 'new' || wait(c)) return; left[c.topicId] = (left[c.topicId] || 0) + 1; });
+    (A.state.revlog || []).forEach((r) => { if (r.t >= t0 && r.q === 'new') met[r.c] = 1; });
+    A.state.cards.forEach((c) => { if (met[c.id] && c.subjectId === sid) left[c.topicId] = (left[c.topicId] || 0) + 1; }); // today's number does not shrink as you play
+    A.focusExams().filter((e) => e.subjectId === sid).forEach((e) => {
+      const d = Math.round((examTs(e) - t0) / A.DAY); if (d < 2) return;
+      e.topicIds.forEach((id) => { sum += left[id] || 0; delete left[id]; });
+      need = Math.max(need, sum / Math.max(1, d - F.PACE.by));
+    });
+    return Math.min(F.PACE.most, Math.ceil(need));
   };
 
   /* ---------- exams: a card's next exam is the soonest one (with topics) that has the card's topic ---------- */
@@ -29,8 +45,11 @@
   };
   // a review never jumps over the card's next exam: it lands 2 days before it instead (only when that is 1 day away or
   // more), so every card is seen once more just before the exam. Plain Anki intervals take over again after it.
-  const EXAM_GAP = 2;
-  F.examCap = (c, now) => { const d = F.examDays(c, now); return d - EXAM_GAP >= 1 ? d - EXAM_GAP : Infinity; };
+  // They do not all land on one day: each card has its own day, 2 to 9 days before, or the last days would hold hundreds. A card
+  // seen in those last 9 days comes back once more only if its own wait is short (under twice the days left).
+  const EXAM_GAP = 2, EXAM_SPREAD = 8;
+  const ownDay = (id) => { let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % EXAM_SPREAD; };
+  F.examCap = (c, now, ivl = 0) => { const d = F.examDays(c, now), far = d - EXAM_GAP; if (far < 1) return Infinity; if (far > EXAM_SPREAD) return far - ownDay(c.id); return ivl >= 2 * d ? Infinity : far; };
 
   /* ---------- siblings (a reversed card's two sides, a cloze's numbers) wait for tomorrow once one is studied ---------- */
   F.buried = (now) => {
@@ -94,8 +113,8 @@
     const p = F.prefs(), q = c.queue || 'new';
     now = now || Date.now();
     const cap = (n) => Math.min(p.maxIvl, Math.max(p.minIvl, n));
-    const exam = F.examCap(c, now);
-    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); if (ivl > exam) ivl = exam; return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
+    const near = F.examDays(c, now) !== Infinity;
+    const toReview = (ivl, extra, floor = 1, ceiling = Infinity) => { ivl = cap(Math.max(floor, Math.min(ceiling, real ? fuzz(ivl) : Math.round(ivl)))); if (near) ivl = Math.min(ivl, F.examCap(c, now, ivl)); return Object.assign({ queue: 'review', ivl, step: 0, due: F.dayAdd(now, ivl) }, extra || {}); };
     if (c.type === 'play') { const o = A.playCards.next(c, g, now, { toReview, p }); if (o) return o; }
     if (q === 'new' || q === 'learn' || q === 'relearn') {
       const re = q === 'relearn', steps = (re ? p.relearn : p.steps).filter((x) => x > 0), step = q === 'new' ? 0 : Math.min(c.step || 0, Math.max(0, steps.length - 1));
@@ -166,11 +185,18 @@
     const end = F.dayAdd(now, 1);
     const nw = cards.filter((c) => c.queue === 'new').length, rv = cards.filter((c) => c.queue === 'review' && c.due <= now).length;
     return {
-      new: Math.max(0, Math.min(nw, F.newLimit(deck, p) - newDone)),
+      new: Math.max(0, Math.min(nw, F.newLimit(deck, p, now) - newDone)),
       learn: cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn') && c.due < end).length,
-      review: Math.max(0, Math.min(rv, p.revPerDay - revDone)),
+      review: Math.max(0, Math.min(rv, Math.min(p.revPerDay, F.catchUp(deck, rv + revDone, now)) - revDone)),
       total: mine.length, studied: log.length
     };
+  };
+  // After days away the reviews that piled up come back over about three days, the longest overdue first, not all at once. In the
+  // last two weeks before the subject's exam nothing is held back
+  F.catchUp = (deck, n, now) => {
+    if (n <= 90) return n;
+    const s = (A.state.subjects || []).find((x) => x.name === String(deck).split('::')[0]), e = s && A.focusExams && A.focusExams().find((x) => x.subjectId === s.id);
+    return e && (examTs(e) - F.dayStart(now)) / A.DAY > 14 ? Math.max(90, Math.ceil(n / 3)) : n;
   };
   F.tops = () => Array.from(new Set(F.all().map((c) => c.deck.split('::')[0])));
   F.counts = (deck, now) => {
