@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race sim, race weekend</title>
+<meta name="claude:search" content="Clickable mock-up of an exam practice page styled as a night motor race. You pick a paper over an aerial view of a floodlit circuit, wait for five red lights to go out, write on white exam pages beside a timing tower and a live track map with a pace car, mark each question as a sector time in purple, green or yellow, then read a telemetry trace of time gained and lost. Practice paper simulator, past paper timer.">
+<link rel="stylesheet" href="sheet.css">
+<link rel="stylesheet" href="race.css">
+</head>
+<body data-view="before">
+<div id="stage" aria-hidden="true"></div>
+<div id="view"></div>
+<div id="wins"></div>
+<canvas id="flag" aria-hidden="true" hidden></canvas>
+<script>window.A = { esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) };</script>
+<script src="question-math.js"></script>
+<script src="papers.js"></script>
+<script src="formulae.js"></script>
+<script src="track.js"></script>
+<script src="circuit.js"></script>
+<script src="flag.js"></script>
+<script src="windows.js"></script>
+<script src="race.js"></script>
+</body>
+</html>
