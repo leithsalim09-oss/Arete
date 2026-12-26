@@ -66,8 +66,8 @@ implicit_stat (1950: Nov 2020 P1 Q15), de_model (1900), par_area (1850), harm_ct
 
 Leith asked for A* and S to be removed on topics that don't need them. Rule used: a Maths pure topic keeps A* and S
 only if a real 9MA0 question mainly on that topic has been A* (from the ten papers in `docs/papers/` and the examiner
-reports). The list is in `grades.js` (`A.TOPIC_CAP`) and `docs/topic-grades.md`. Statistics and Mechanics are left
-uncapped until Paper 3 papers are broken down.
+reports). The list is in `grades.js` (`A.TOPIC_CAP`) and `docs/topic-grades.md`. Statistics and Mechanics were
+capped on 26 Dec 2026 from the real Paper 3s: see `docs/paper3-guide.md`.
 
 ## 5. How the rating fixes were applied (17 Dec 2026)
 

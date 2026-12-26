@@ -22,8 +22,8 @@
     { fin: 'cs-2', sid: 'cs', name: 'Component 2', date: '2027-06-15', marks: 100, mins: 165, topics: names(C2) },
     { fin: 'maths-3', sid: 'maths', name: 'Paper 3', date: '2027-06-16', marks: 100, mins: 120, topics: APPLIED }
   ];
-  /* Marks each Statistics and Mechanics topic is worth on Paper 3, so the big ones come first. These are estimates: no real
-     Paper 3 is broken down in Areté yet. They order the list and are never shown. */
+  /* Marks each Statistics and Mechanics topic is worth on Paper 3, so the big ones come first. These are estimates,
+     in line with the real papers (docs/paper3-guide.md). They order the list and are never shown. */
   A.APPLIED_WORTH = { '2.4.1': 8, '2.5.2': 6, '2.5.1': 6, '2.4.0': 6, '2.3.1': 6, '2.2.1': 5, '2.2.2': 4, '2.3.0': 3, '2.1.0': 2, '2.2.0': 3, '2.2.3': 2, '2.4.2': 3, '2.3.2': 2, '2.5.0': 2,
     '3.7.4': 9, '3.9.0': 9, '3.8.5': 8, '3.7.3': 8, '3.8.3': 7, '3.7.2': 6, '3.8.4': 5, '3.8.1': 4, '3.7.1': 3, '3.8.2': 2, '3.8.0': 2, '3.7.0': 1, '3.6.0': 1 };
 

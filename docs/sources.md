@@ -46,6 +46,7 @@ checked 23 December 2026. Original files are in project files `resources/maths/`
 | Edexcel June 2022 Paper 2 (question paper) | 17 Dec 2026 | `docs/papers/2022-p2.md` |
 | Edexcel June 2024 Paper 1 (question paper) | 17 Dec 2026 | `docs/papers/2024-p1.md` |
 | MadasMaths topic books: integration (structured, part I), trigonometry, exponentials and logarithms, transformations of graphs, binomial series, differentiation practice II | 17 Dec 2026 | `docs/papers/madas-topic-books.md`, scale check in `docs/difficulty-calibration.md` |
+| Edexcel 9MA0 Paper 3, 2018 to 2025: all eight question papers (Statistics 31 and Mechanics 32), every mark scheme but 2018, every examiner report. From Pearson's own past paper pages | 26 Dec 2026 | `docs/paper3-guide.md`, `docs/papers/paper3-statistics.md`, `docs/papers/paper3-mechanics.md` |
 | Edexcel 9MA0 examiner reports: Paper 1 June 2022, 2023, 2025; Paper 2 June 2023 and June 2025 (modified version); Paper 3 Statistics June 2023 | 17 Dec 2026 | `docs/maths-examiner-reports.md` |
 | Edexcel June 2019 Paper 2 (question paper) | 17 Dec 2026 | `docs/papers/2019-p2.md` |
 | Edexcel November 2021 Paper 1 (question paper, mark scheme, examiner report) | 17 Dec 2026 | `docs/papers/2021-nov-p1.md` |
@@ -83,11 +84,10 @@ Leith asked on 17 Dec 2026 for a definitive 1:1 Pure guide built from every reso
 - Other MadasMaths MP1 papers (C, D, K, P, Q, S, X, Y), MadasMaths integration part II (areas, volumes, differential
   equations) and the differentiation, parametric and series topic books, and CWC 2026 (the 2A Week 7 homework turned out to be Computer Science, broken down 22 Dec).
 - Examiner reports still missing: Paper 1 June 2018 and Nov 2020; Paper 2 June 2018, 2019, Nov 2020, Nov 2021, 2022,
-  2025 (standard); the June 2025 Paper 2 modified question paper (its report came without it); Paper 3 papers for
-  the 2023 Statistics report.
+  2025 (standard); the June 2025 Paper 2 modified question paper (its report came without it).
 - Leith's marked school scripts (to see where he loses marks).
 - June 2026 Paper 1 PDF and mark scheme (only photos of a solution so far).
-- Any Paper 3 (Statistics and Mechanics).
+- The mark scheme for June 2018 Paper 3. Every other real Paper 3 from 2018 to 2025 is held (below).
 - Economics (AQA): question paper for June 2019 Paper 2 (only its scheme came); mark schemes for June 2019 Paper 1
   and June 2024 Paper 2; the standard-print June 2025 Paper 3 Insert (only the large-print version came, its line
   numbers differ); an uncut June 2023 Insert (Figure 6, the tea price chart, is removed in the copy sent). Examiner

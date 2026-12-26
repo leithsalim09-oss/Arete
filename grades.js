@@ -12,7 +12,7 @@
   /* Top grade per topic (Leith, 17 Dec 2026: "if a topic doesn't need A* or S, remove those levels").
      Maths pure topics whose real Edexcel questions never go above A stop at A. The rest keep A* and S.
      Evidence: ten real 9MA0 papers and the examiner reports, see docs/difficulty-calibration.md section 4.
-     Statistics, Mechanics and Economics are not capped yet (no evidence). */
+     Statistics and Mechanics: every real Paper 3 from 2018 to 2025, see docs/paper3-guide.md. Economics is not capped (no evidence). */
   const TO_A_STAR = ['1.1.0', '1.2.6', '1.3.1', '1.3.2', '1.4.4', '1.5.5', '1.5.6', '1.5.7', '1.5.8', '1.6.6', '1.7.0', '1.7.2', '1.7.3',
     '1.7.4', '1.7.5', '1.8.2', '1.8.4', '1.8.7', '1.8.5', '1.8.6', '1.9.1', '1.10.4'];
   A.TOPIC_CAP = {};
@@ -23,6 +23,9 @@
   // 26 Dec 2026: these stop at B. No real 9MA0 question mainly on them has gone above B (indices, surds, lines and logs earn
   // their A marks inside other topics, which have those questions), so there is nothing honest to test at A.
   ['1.2.0', '1.2.1', '1.3.0', '1.6.0', '1.6.2', '1.8.3', '1.10.0'].forEach((c) => { A.TOPIC_CAP[c] = 'B'; });
+  // 26 Dec 2026, from the real Paper 3s: how high a question mainly on each Statistics or Mechanics topic has gone
+  ['2.2.0', '2.2.1', '2.2.2', '2.2.3', '2.3.0', '2.4.0', '2.4.2', '2.5.1', '2.5.2', '3.7.1', '3.7.2', '3.8.1', '3.8.4'].forEach((c) => { A.TOPIC_CAP[c] = 'A'; });
+  ['2.1.0', '2.5.0', '3.6.0', '3.7.0', '3.8.0', '3.8.2'].forEach((c) => { A.TOPIC_CAP[c] = 'B'; });
   A.TOPIC_CAP_FULL = TO_A_STAR; // listed for the docs: these keep A* and S
   // Comp Sci (docs/cs-bank.md, "How high the real exam goes"): Boolean logic has never been a hard item, 52 to 82% every year
   A.TOPIC_CAP_CS = { 'Boolean logic': 'A' };
