@@ -315,7 +315,7 @@ def rest(B):
           'Two firms each choose a high or a low price. The table shows the yearly profit (£ million) of firm X, and firm Y is in the same position.\n\nPrices    | Y high | Y low\nX high    |     10 |     2\nX low     |     14 |     6\n\nA trade body can fine a member for charging the low price. How large must the fine be, at least, for a high price to be as good a choice as a low one?',
           4, [8, 12, 2, 10], lambda v: '£%d million' % v,
           'Without a fine a low price is better whatever the rival does: 14 is more than 10, and 6 is more than 2. The difference is £4 million in both cases, so a fine of £4 million makes the two equal. Collusion is hard to keep up without a penalty, and such an agreement would break competition law.')
-    T.num('Contestable markets', (1920, 'only the part of the investment that cannot be recovered is a sunk cost'), 'Spec 4.1.5.9 (contestable markets)',
+    T.num('Contestability and competition', (1920, 'only the part of the investment that cannot be recovered is a sunk cost'), 'Spec 4.1.5.9 (contestable markets)',
           'To enter a market a firm must buy equipment for £500 000. It would make £60 000 a year before the cost of the equipment. It expects large rivals to drive it out after two years, when it could sell the equipment for 70% of what it paid.\n\nWhat would it gain or lose in all?',
           -30, [-380, 120, -150, -80], lambda v: ('A gain' if v > 0 else 'A loss') + ' of £%d 000' % abs(v),
           'The firm earns 2 × 60 000 = £120 000. It gets back 0.7 × 500 000 = £350 000, so the sunk cost is £150 000. The total is 120 000 − 150 000 = −£30 000, and it stays out. If the equipment could be sold for 80% it would enter: low sunk costs make a market contestable.')
