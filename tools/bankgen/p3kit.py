@@ -130,7 +130,8 @@ def slope(tan_, name, mass='', pulley=None, force=None, ang='α'):
     s = Lp * .45; cx, cy = x0 + s * ux, base + s * uy; hw, hh = 17, 24; q = lambda u, v: (cx + u * ux + v * nx, cy + u * uy + v * ny)
     b.append(Pg([q(-hw, 0), q(hw, 0), q(hw, hh), q(-hw, hh)], '#fff')); m = q(0, hh / 2); lb = q(-hw - 4, hh + 16)
     b.append(T(m[0], m[1] + 5, name, True)); 
-    if mass: b.append(T(lb[0] - 4, lb[1], '(%s)' % mass))
+    rb = q(hw + 4, hh + 2)
+    if mass: b.append(T(rb[0] + 4, rb[1], '(%s)' % mass, a='start') if force and force[0] == 'push' else T(lb[0] - 4, lb[1], '(%s)' % mass))
     if pulley:
         px, py = tx + 9 * ux + 10 * nx, ty + 9 * uy + 10 * ny; b.append(C(px, py, 11, '#fff')); b.append(L(tx, ty, px, py)); e = q(hw, hh / 2); st = (px + 11 * nx, py + 11 * ny)
         b.append(L(*e, *st)); b.append(L(px + 11, py, px + 11, py + 75)); b.append(Pg([(px - 2, py + 75), (px + 24, py + 75), (px + 24, py + 101), (px - 2, py + 101)], '#fff'))
@@ -160,7 +161,7 @@ def ladder(tan_, foot='A', top='B', ang='θ', at_top=False, mark=None):
     if at_top: b += ['<path d="M%.1f,%.1f A36,36 0 0 1 %.1f,%.1f" fill="none" stroke="#000"/>' % (wx, wy + 36, wx - 36 * math.cos(a), wy + 36 * math.sin(a)), T(wx - 48 * math.sin((math.pi / 2 - a) / 2), wy + 50 * math.cos((math.pi / 2 - a) / 2) + 5, ang, True)]
     else: b += ['<path d="M%.1f,%.1f A36,36 0 0 0 %.1f,%.1f" fill="none" stroke="#000"/>' % (gx + 36, gy, gx + 36 * math.cos(a), gy - 36 * math.sin(a)), T(gx + 50 * math.cos(a / 2), gy - 50 * math.sin(a / 2) + 5, ang, True)]
     if mark:
-        f, nm, lb_ = mark; x, y = gx + f * R * math.cos(a), gy - f * R * math.sin(a); b += [C(x, y, 4.5, '#000'), T(x - 10, y - 8, nm, True, 'end'), T(x + 12, y + 16, lb_, a='start')]
+        f, nm, lb_ = mark; x, y = gx + f * R * math.cos(a), gy - f * R * math.sin(a); b += [C(x, y, 4.5, '#000'), T(x - 12, y - 8, '%s <tspan font-style="normal">%s</tspan>' % (nm, lb_), True, 'end')]
     return _svg(400, 245, b)
 
 
@@ -178,19 +179,19 @@ def rod_peg(tan_, frac, peg='P', label=None, ang='θ', mark=None, string=False):
 def flight(U, tan_, h=0, X=None, start='O', end='A', foot='N', hl=None, xl=None, ul='', ang='α', through=None, g=G):
     """the path of a projectile, h above the ground at the start. through: (x, y, name) a point it passes"""
     a = math.atan(tan_); vx, vy = U * math.cos(a), U * math.sin(a); tl = (vy + math.sqrt(vy * vy + 2 * g * h)) / g; xe = vx * tl; top = h + vy * vy / (2 * g); W, H = 430, 260
-    k = min((W - 110) / xe, 185 / top); X_ = lambda x: 62 + x * k; Y_ = lambda y: 215 - y * k; te = tl if not through else through[0] / vx
+    k = min((W - 110) / xe, 185 / top); gy = max(top * k + 30, h * k + 62 * math.sin(a) + 32); X_ = lambda x: 62 + x * k; Y_ = lambda y: gy - y * k; te = tl if not through else through[0] / vx
     pts = [(vx * te * i / 60, h + vy * te * i / 60 - g / 2 * (te * i / 60) ** 2) for i in range(61)]
-    b = [L(35, 215, W - 20, 215)] + ([L(X_(0), 215, X_(0), Y_(h)), T(X_(0) - 10, 232, foot, True)] if h else [])
+    b = [L(35, gy, W - 20, gy)] + ([L(X_(0), gy, X_(0), Y_(h)), T(X_(0) - 10, gy + 17, foot, True)] if h else [])
     b.append('<path d="M%s" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="6,4"/>' % ' L'.join('%.1f,%.1f' % (X_(x), Y_(y)) for x, y in pts))
-    ox, oy = X_(0), Y_(h); b += [L(ox, oy, ox + 62 * math.cos(a), oy - 62 * math.sin(a), 1.8, ar=True), T(ox + 66 * math.cos(a) + 2, oy - 66 * math.sin(a) - 7, ul, a='start'), T(ox - 10, oy + 5, start, True, 'end')]
+    ox, oy = X_(0), Y_(h); b += [L(ox, oy, ox + 62 * math.cos(a), oy - 62 * math.sin(a), 1.8, ar=True), T(ox + 62 * math.cos(a) - 4, oy - 62 * math.sin(a) - 7, ul, a='end' if a > .4 else 'middle'), T(ox - 10, oy + (5 if h else 17), start, True, 'end')]
     if h: b.append(L(ox, oy, ox + 60, oy, .9, True))
-    b.append(T(ox + 36 * math.cos(a / 2), oy - 36 * math.sin(a / 2) + 5, ang, True, 'start'))
-    if through: x, y = X_(through[0]), Y_(through[1]); b += [C(x, y, 3, '#000'), T(x + 8, y - 8, through[2], True), L(x, y, x, 215, .9, True)]; ex = x
-    else: ex = X_(xe); b.append(T(ex + 4, 232, end, True))
-    if through and hl: b.append(T(ex + 6, (y + 215) / 2 + 5, hl, a='start'))
-    elif hl: b.append(T(ox - 8, (oy + 215) / 2 + 5, hl, a='end'))
-    if xl: b += [L(ox + 2, 240, ex, 240, .9, ar=True), L(ex, 240, ox + 2, 240, .9, ar=True), T((ox + ex) / 2, 256, xl)]
-    return _svg(W, 262, b)
+    b.append(T(ox + 36 * math.cos(a / 2), oy - 36 * math.sin(a / 2) + 5, ang, not ang[:1].isdigit(), 'start'))
+    if through: x, y = X_(through[0]), Y_(through[1]); b += [C(x, y, 3, '#000'), T(x + 8, y - 8, through[2], True), L(x, y, x, gy, .9, True)]; ex = x
+    else: ex = X_(xe); b.append(T(ex + 4, gy + 17, end, True))
+    if through and hl: b.append(T(ex + 6, (y + gy) / 2 + 5, hl, a='start'))
+    elif hl: b.append(T(ox - 8, (oy + gy) / 2 + 5, hl, a='end'))
+    if xl: b += [L(ox + 2, gy + 25, ex, gy + 25, .9, ar=True), L(ex, gy + 25, ox + 2, gy + 25, .9, ar=True), T((ox + ex) / 2, gy + 41, xl)]
+    return _svg(W, gy + 47, b)
 
 
 def vt(pts, xt, yt, xl='t (s)', yl='speed (m s<tspan baseline-shift="super" font-size="10">-1</tspan>)', drop=()):
@@ -202,3 +203,35 @@ def vt(pts, xt, yt, xl='t (s)', yl='speed (m s<tspan baseline-shift="super" font
     for v, s in yt.items(): b.append(T(54, Y(v) + 5, s, s[:1].isalpha(), 'end'))
     for x, y in drop: b += [L(X(x), 200, X(x), Y(y), .9, True), L(60, Y(y), X(x), Y(y), .9, True)]
     return _svg(W, H, b)
+
+
+TRI = {'3/4': (3, 4, 5), '4/3': (4, 3, 5), '5/12': (5, 12, 13), '12/5': (12, 5, 13), '7/24': (7, 24, 25), '24/7': (24, 7, 25), '8/15': (8, 15, 17), '15/8': (15, 8, 17)}
+
+
+def m23(v, unit=''):
+    """an answer that uses g = 9.8: 3 or 2 significant figures, as the real schemes allow"""
+    return ('%s %s' % (n3(v) if n3(v) == n2(v) else '%s or %s' % (n3(v), n2(v)), unit)).strip()
+
+
+def beam(Lh, sup=(), ropes=(), loads=(), dist=(), names=True):
+    """a horizontal rod AB of length Lh. sup: (x, name); ropes: (x, name) going up; loads: (x, label); dist: (x1, x2, label) under the rod"""
+    W = 420; X = lambda v: 40 + v / Lh * (W - 80); y = 95 if ropes else 65; b = [L(X(0), y, X(Lh), y, 4)]
+    used = [s[0] for s in list(sup) + list(ropes)]
+    for v, s in ((0, 'A'), (Lh, 'B')):
+        b.append(T(X(v) + (-14 if v == 0 else 20 if any(q[0] == Lh for q in loads) else 14), y + 5, s, True))
+    for v, s in sup: b += [Pg([(X(v), y + 3), (X(v) - 10, y + 22), (X(v) + 10, y + 22)], '#fff')] + ([T(X(v) + 17, y + 20, s, True)] if s not in ('A', 'B') else [])
+    for v, s in ropes: b += [L(X(v), y, X(v), 22)] + ([T(X(v) + 11, y - 8, s, True)] if s not in ('A', 'B') else [])
+    for v, s in loads: b += [Pg([(X(v) - 9, y - 20), (X(v) + 9, y - 20), (X(v) + 9, y - 2), (X(v) - 9, y - 2)], '#ddd'), T(X(v), y - 27, s)]
+    for i, (p, q, s) in enumerate(dist):
+        yy = y + 42; b += [L(X(p), yy, X(q), yy, .9, ar=True), L(X(q), yy, X(p), yy, .9, ar=True), T((X(p) + X(q)) / 2, yy + 17, s)]
+    return _svg(W, y + 66, b)
+
+
+def wall_rod(tan_, frac=1, cname='C', dname='D', ang='α', load=None):
+    """a horizontal rod AB fixed at a wall at A, held by a string from C (frac of AB) up to D on the wall. load: (frac, label)"""
+    R = 270; x0, y0 = 60, 205; cx = x0 + frac * R; up = min(175, frac * R * tan_); a = math.atan2(up, frac * R); dy = y0 - up
+    b = [L(x0, 14, x0, 235)] + [L(x0, y, x0 - 8, y + 8, .8) for y in range(18, 230, 13)] + [L(x0, y0, x0 + R, y0, 4), L(cx, y0, x0, dy), T(x0 + 10, y0 + 20, 'A', True), T(x0 + R + (20 if load and load[0] == 1 else 12), y0 + 5, 'B', True), T(x0 - 18, dy + 5, dname, True)]
+    if frac < 1: b.append(T(cx + 4, y0 + 20, cname, True))
+    b += ['<path d="M%.1f,%.1f A36,36 0 0 1 %.1f,%.1f" fill="none" stroke="#000"/>' % (cx - 36, y0, cx - 36 * math.cos(a), y0 - 36 * math.sin(a)), T(cx - 52 * math.cos(a / 2), y0 - 52 * math.sin(a / 2) + 5, ang, True)]
+    if load: lx = x0 + load[0] * R; b += [Pg([(lx - 9, y0 - 20), (lx + 9, y0 - 20), (lx + 9, y0 - 2), (lx - 9, y0 - 2)], '#ddd'), T(lx, y0 - 27, load[1])]
+    return _svg(400, 245, b)
