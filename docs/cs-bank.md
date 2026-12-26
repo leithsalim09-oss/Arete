@@ -136,6 +136,19 @@ Component 1 (same day):
 - Before adding to either component, compare the draft with the `goodbye/` papers and the papers kept unseen, and never
   repeat them.
 
+## Filling every grade (26 Dec 2026)
+
+Leith asked for plenty of different questions at every grade a topic really reaches. New modules, each question with a
+`why` and compared with the unseen and `goodbye/` papers:
+
+- `t_feb_top2.py` (41): the February topics that were light on A* (databases, hashing, security, operating systems,
+  networks). Update and rehash algorithms, page swapping, priority timelines, partitions, double buffering, a man in the
+  middle of Diffie-Hellman, signing then encrypting, packets and acknowledgements.
+- `t_c1_structs2.py` (57): linked lists in arrays, arrays and records, procedures and parameters, graphs and shortest paths.
+- `t_c1_algos2.py` (66): algorithms, searching, sorting, stacks and queues, testing.
+- `runs.py`: shared helpers. `out` runs a listing with `pseudo.py` and returns its output, so that every trace, model
+  answer and "state the output" is asserted when the bank is built.
+
 ## Adding more
 
 Write a `t_<area>.py` module with a `register(B)` function, add it to `MODULES` in `gen.py`, run it, bump `VERSION`

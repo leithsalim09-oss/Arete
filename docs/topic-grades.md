@@ -1,25 +1,69 @@
 # Topic grades
 
-Every topic is rated by grade, on the same ladder as Papers: **E, D, C, B, A, A\*, S**. Code: `grades.js` (rules),
-`countdown.js` (exam countdown and the Home panels), `elo.js` (rating maths). Built December 2026.
+Every topic has one of four grades: **B, A, A\*, S**. There is no C, D or E anywhere in Areté (Leith, 26 December 2026). A topic
+under B shows no letter, only how far it is towards B. Real school results keep whatever letter the school gave.
 
-## How a topic gets and changes its grade
+Code: `climb.js` (the rules, `A.climb`), `v4/climb.js` and `v4/climb.css` (the pages, `#/climb?t=<topic id>`), `grades.js`
+(what grade a topic holds), `countdown.js` (exam countdown), `elo.js` (rating maths). Check: `node tools/checks/climb.cjs`.
+All the numbers below sit together in `C.SET` and `C.pole` at the top of `climb.js`.
 
-- **First grade.** A topic with no grade gets one from its first paper (the grade earned on it, or the paper's rank if
-  passed) or from its first lap (the grade its rating reads as). There is no placement test.
-- **Up.** Passing a paper at a grade above the topic's grade makes the topic that grade. A mixed paper is passed or not
-  overall, so a pass lifts every topic in it. S is the "topic completed" tier and needs A\* first: passing an S paper
-  from below A\* clears A\*. An S paper is built from the topic's A\* questions and covers every sub-topic (no S
-  questions exist, see topic-papers.md).
-- **Defended.** Passing at or below your grade keeps it and resets the fail count.
-- **Down.** Two papers not passed in a row at or below your grade drop the topic one grade. A failed attempt at a
-  higher grade costs nothing.
-- **Decay.** A topic with no work for 4 weeks slips one grade, then one more every 3 weeks (`A.DECAY_START`,
-  `A.DECAY_STEP`). The slip is shown straight away and written to the save at the next lap or paper on that topic.
-- **Ranked weekends and other laps** move the rating, not the grade (except for a topic's first grade).
+It replaced the 10, 20 and 40 mark buttons in the Mocks books. Those gave no way to finish a grade, and saved nothing between sittings.
 
-`A.paperGrade` returns what happened (first, up, held, warn, down, try). Saved papers keep it in `gradeMoves`, and
-the paper result shows it.
+## Rounds fill a bar
+
+- Each grade has a bar. A **round** is about two questions at the grade being climbed, marked straight away and saved. Stop after any round.
+- A mark gained fills the bar a little and a mark lost drains half as much. 24 marks of perfect answers fill it (14 written marks in
+  Economics). A question seen in the last 14 days counts for less.
+- Questions go to sub-topics not tried yet first, then to the weakest.
+- **A round under half marks is a bad one. Two in a row rest the grade for 3 days**, and Areté offers cards, videos and easier rounds.
+  A good easier round brings it back a day sooner. Nothing is lost by resting.
+- The grade can be claimed once the bar is full, every sub-topic has been tried and there were good rounds on two different days.
+- Papers from Race sim and Mocks fill the bars too (`C.paper`). They never give a grade by themselves.
+
+## Claiming the grade: a pole lap
+
+- "Claim your grade" opens a lap of about 22 marks in Q1, Q2 and Q3, on the clock, against a tower with a fixed pole. Pole is 75% of the marks
+  for B, A and A\*, and 85% for S. The clock is shown but only the marks decide.
+- **Economics:** Q1 is ten multiple choice, Q2 a 9-marker, Q3 a 15 or 25-marker. Pole is 65, 70, 75 and 85%, because an essay with 70% of its
+  marks is already an A\* answer. Each part is marked as it finishes.
+- Pole gives the grade and opens the next bar. A miss keeps the grade held and leaves the bar at 70 at most, and the lap can be tried again
+  another day on new questions.
+
+## Economics multiple choice
+
+Leith: "economics also needs strong mcq performance". Good essays can't cover for weak multiple choice, or the other way round.
+
+| Grade | Right out of the last ten, and in Q1 of the claim lap |
+|---|---|
+| B | 6 |
+| A | 7 |
+| A\* | 8 |
+| S | 9 |
+
+These four numbers are an estimate by Claude, not AQA's. The national average on Paper 3 multiple choice is 50 to 62%
+(`docs/econ-examiner-reports.md`), so B is about the average and A\* is well above it. AQA sets no grade boundary for multiple choice alone.
+The Economics bar is the average of two halves, multiple choice and written, and both have to be full.
+
+## Losing a grade
+
+- After 28 days with no work on a topic its grade has to be **defended**: one short lap at the grade held. Until then the topic says "Defend".
+- Pole keeps it. A miss gives one more try another day. A second miss drops the topic one grade, with the bar of the lost grade half full.
+- The rules live in `C.settle`, `C.lose` and `C.finish`.
+
+## Which grades a topic has
+
+`C.rungs(id)` works the ladder out from the question bank each time it changes, so new questions open new grades by themselves. A grade needs 8
+questions (or 5 of two different kinds) and 15 marks. A thin grade joins the one above it. S is the hardest half of the topic's A\* questions, because
+no real paper goes higher. Below that, the caps in the next section apply.
+
+## A subject's grade
+
+`C.subject(id)`: the grades of its topics weighted by the marks each carries in the real papers. It shows in the Mocks books and on Topics.
+
+## Old grades
+
+`C.migrate` ran once (`state.grade4`). B, A, A\* and S were kept, with their history. C, D and E became "working towards B" with the
+bar already part full, by rating.
 
 ## Top grade per topic (17 Dec 2026)
 
@@ -35,23 +79,30 @@ and decay, first principles and second derivative, applications, chain/product/q
 forming DEs, areas, integration by substitution, integration by parts (1.8.7, split from 1.8.4 on 22 Dec 2026), partial fractions in integration, DEs, iteration, vector problem solving).
 Statistics, Mechanics, Comp Sci and Economics are not capped. Evidence: `docs/difficulty-calibration.md` section 4.
 
+**26 Dec 2026 (grade fill, `docs/mock-bank/grade-fill.md`).** Three changes, each from the 17 real papers held:
+
+- **Top grade B:** indices, surds, straight lines, exponential functions, logarithms, limit of a sum and vectors 1.10.0. No
+  real question mainly on one of these has been above B. Their A marks come inside other topics.
+- **Top grade A:** parametric modelling (1.3.3). Its one real question (2024 P2 Q10) is A.
+- **Top grade S again:** circles (1.3.1). 2023 P1 Q10(b) and Nov 2021 P1 Q13 are real A* questions on circles.
+
+A question's grade also no longer depends on its small random nudge: the kind sets the grade (`ratings.py`), and a twin
+of a question whose main part is A* is rated A* (`docs/pure-guide.md` section 3).
+
 Pack ratings were recalibrated on the same day (`docs/difficulty-calibration.md` sections 2 and 5): 9 templates
 lowered (e.g. first principles trig 1950 to 1720, logistic DE 2050 to 1900) and 4 raised (transformations, first
 principles polynomial, Newton-Raphson).
 
 - A capped topic's grade, its first grade and a paper pass never go above the cap; a saved grade above it reads as the
-  cap. At the cap there is no next grade: the topic is completed ("A is the top grade for this topic").
-- "Next up" papers on a topic at its cap are at the cap (defend it). Readiness for an exam uses the lower of the
+  cap. At the cap there is no next grade: the topic is completed.
+- Readiness for an exam uses the lower of the
   target and the cap, so an A* target counts A as full marks on a capped topic.
 
-## The rating inside a grade
+## The rating underneath
 
-The Glicko rating (elo.js) still moves with every question, and flashcards count on top of it (`docs/card-ratings.md`). Grade floors: E 1100, D 1250, C 1400, B 1550, A 1700,
-A\* 1900, S 2050 (`A.GRADE_FLOOR`, the same numbers as the paper grades in papers.js).
-
-- **Progress bar:** where the rating sits between the grade's floor and the next one. "Ready for A" once within 40.
-- **Confidence ring:** around the grade badge, `1 - (RD - 40) / (350 - 40)`. A new or long-idle topic has an empty ring.
-- **Falling under:** if the rating is 60 or more below the grade's floor, the topic says to defend the grade.
+The Glicko rating (elo.js) still moves with every question, and flashcards count on top of it (`docs/card-ratings.md`). It no longer gives or
+takes a grade. It chooses what to revise and feeds readiness, Qualifying and Drivers. `A.topicLevel` turns a topic into a number from 0 to 5 for those sums
+(3 is B, 4 is A, 5 is A\*). Question difficulty still uses the wider scale in `A.GRADE_FLOOR`: B 1550, A 1700, A\* 1900, S 2050.
 
 ### Weighting by difficulty and marks
 
@@ -71,6 +122,12 @@ and dropping marks on an easy question costs more than on a hard one. Each quest
 - **Papers:** a "Next up" grade (one above the lowest grade in the pick, C for a topic with no grade) is the default,
   and "This paper" shows your grade on each topic.
 - **Ranked result:** the topic grade after the weekend.
+
+## Where it shows
+
+- **Mocks:** each topic in a book has its grade, its bar and one button that says what to do next.
+- **Topics:** the tile's colour is the grade; a topic's page has the ladder, the bar and what is still needed.
+- **Papers:** "Next up" is the lowest grade being climbed among the topics picked.
 
 ## Exam countdown (`#/countdown?id=`)
 

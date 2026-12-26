@@ -78,7 +78,7 @@
     const r = C.rec(id), next = (C.rungs(id).find((x) => gi(x.g) > gi(held)) || {}).g || null, b = (r && next && r.b[next]) || { p: 0, parts: [], days: [], bad: 0 }, now = today();
     const left = next ? C.partsOf(id, next).filter((x) => !b.parts.includes(x)) : [], full = b.p >= 100, days = b.days.length, rest = b.rest && now < b.rest ? b.rest : '';
     const due = !!held && !!(r && r.due || idle >= S.IDLE), wait = b.miss && b.miss >= now;
-    return { next, p: next ? Math.min(100, b.p) : 100, left, days, full, rest, due, wait: !!wait, cur: (r && r.cur) || null, ready: !!next && full && !left.length && days >= 2 && !rest && !wait && !due, n: b.n || 0, was: b.was || '', half: next && sidOf(id) === 'econ' && halves(id, next).mc && halves(id, next).wr ? { mc: (b.mc || []).reduce((a, x) => a + x, 0), of: S.MC[next], w: Math.round(b.w || 0) } : null };
+    return { next, p: next ? Math.min(100, b.p) : 100, left, days, full, rest, due, wait: !!wait, cur: (r && r.cur) || null, ready: !!next && full && !left.length && days >= 2 && !rest && !wait && !due, n: b.n || 0, was: b.was || '', half: next && sidOf(id) === 'econ' && halves(id, next).mc && halves(id, next).wr ? { mc: (b.mc || []).reduce((a, x) => a + x, 0), done: (b.mc || []).length, of: S.MC[next], w: Math.round(b.w || 0) } : null };
   };
   // one line on what is left. Used on the topic page, in the book and at the end of a round
   C.say = (t) => {
@@ -90,7 +90,7 @@
     if (t.ready) return `The bar is full. Take pole and ${t.next} is yours.`;
     if (c.full) return c.wait ? 'The bar is full. You can go for pole again tomorrow.' : c.left.length ? `Nearly there. Still to try: ${c.left.slice(0, 2).join(' and ')}${c.left.length > 2 ? ' and ' + pl(c.left.length - 2, 'more part') : ''}.` : 'The bar is full. One good round on another day unlocks the claim.';
     if (c.was === 'missed') return 'Pole got away. Fill the bar again and have another go on a different day.';
-    if (c.half && (c.n || c.p)) return c.half.mc < c.half.of ? `Multiple choice: ${c.half.mc} right of your last ten, and ${t.next} needs ${c.half.of}. ${c.half.w >= 100 ? 'Written answers are there.' : `Written answers are ${c.half.w}% there.`}` : `Multiple choice is there. Written answers are ${c.half.w}% there.`;
+    if (c.half && (c.n || c.p)) return !c.half.done ? `No multiple choice yet, and ${t.next} needs ${c.half.of} of your last ten right. Written answers are ${c.half.w}% there.` : c.half.mc < c.half.of ? `Multiple choice: ${c.half.mc} right of your last ten, and ${t.next} needs ${c.half.of}. ${c.half.w >= 100 ? 'Written answers are there.' : `Written answers are ${c.half.w}% there.`}` : `Multiple choice is there. Written answers are ${c.half.w}% there.`;
     return c.n || c.p ? `${Math.round(c.p)}% of the way to ${t.next}.` : `Short rounds fill the bar. Then you claim ${t.next}.`;
   };
   // what the button says

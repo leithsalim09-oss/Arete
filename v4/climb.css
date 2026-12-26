@@ -30,4 +30,4 @@
 @media(prefers-reduced-motion:reduce) { .mega2 { animation:none } .fillb s { transition:none } }
 @media(max-width:1000px) { .cbr { grid-template-columns:minmax(0,1fr) } }
 @media(max-width:1300px) { .ct .ink { width:160px } .inkbar { flex-basis:44px } .inkgo { font-size:17px } }
-@media(max-width:760px) { .ct .ink { width:auto } .ct:not(.on) .inkbar { display:none } .ct>em { display:none } .ct>i { display:none } .ct { justify-content:space-between } .mega2 { font-size:110px } }
+@media(max-width:760px) { #v-papers .sit:has(.cbp) .psplitb { display:none } .sit:has(.cbp) :is(.t, .go) { white-space:nowrap } #v-papers .sit:has(.cbp) .t { font-size:20px } #v-papers .sit:has(.cbp) .go { padding-inline:16px } .ct .ink { width:auto } .ct .inkbar { display:none } .ct>em { display:none } .ct>i { display:none } .ct { justify-content:space-between } .mega2 { font-size:110px } }

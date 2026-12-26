@@ -70,7 +70,7 @@ def translate(lines, shared=(), trace=False):
         if (m := re.match(r'return (.+)$', line)): emit('return %s' % value(m.group(1))); continue
         if (m := re.match(r'input (\w+(?:\[.+\])?)$', line)): emit('%s = INP.pop(0)' % value(m.group(1))); continue
         if (m := re.match(r'output (.+)$', line)): emit('OUT.append((%s,))' % value(m.group(1))); continue
-        if (m := re.match(r'(?:set )?(\w+(?:\[[^\]]+\])?) = (.+)$', line)):
+        if (m := re.match(r'(?:set )?(\w+(?:\[[^\]]+\])?(?:\.\w+)?) = (.+)$', line)):
             emit('%s = %s' % (value(m.group(1)), value(m.group(2))))
             if trace: emit('TR.append((%r, %s))' % (m.group(1).split('[')[0], m.group(1).split('[')[0]))
             continue

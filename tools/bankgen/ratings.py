@@ -199,6 +199,9 @@ R = {
 }
 
 
+FLOORS = [0, 1100, 1250, 1400, 1550, 1700, 1900, 2050]  # the grade floors in grades.js
+
+
 def rating(it):
     """starting rating for one generated question, with its +-40 nudge"""
     key = it['tpl'] + ':' + it['difficulty']
@@ -211,4 +214,7 @@ def rating(it):
         q = it['q']
         base = 1750 if ('/x' in q and 'e^' in q) else 1650 if 'ln(x)' in q else 1600
     nudge = int(it['id'][:4], 16) % 81 - 40
-    return base + nudge
+    if not it['topic'].startswith('1.'): return base + nudge
+    # Pure: the kind sets the grade, so the nudge never carries a question over a grade line (26 Dec 2026)
+    lo = max(f for f in FLOORS if f <= base); hi = min([f for f in FLOORS if f > base] + [9999]) - 1
+    return min(max(base + nudge, lo), hi)
