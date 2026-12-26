@@ -26,6 +26,22 @@ Leith, 26 Dec 2026: "make sure that it doesnt need you to run it aswell and its 
 - **The short paper in Today** takes turns between the subjects: the one that has waited longest, sooner when its exam is close, on a revised topic (`paperToday` in `v4/today.js`).
 - **Check**: `node tools/checks/season.cjs` plays every day to the last exam and fails if a subject is left with nothing, a topic or card on an exam was never met, or a day has no paper. Give it two dates to see what happens when those days are missed. Run it after any change to Revise, Today, Qualifying, exams or cards.
 
+## A close test with weak topics takes over
+
+Leith, 26 Dec 2026: "if i have a maths test the next day and all my topics on it are low it shouldnt be telling me to revise econ or comp sci", and "everything is adaptive once i put the topics on".
+
+- **The day before**: when at least a quarter of a test's topics (by worth) are under 80% ready, the whole day is for it, 2 to 3 hours on a school day and twice that on a full one, with every weak topic getting a turn. Only a test with too few topics to fill the day leaves room for something else.
+- **The week before** it takes more each day: enough to get through its weak topics in the days left, and at least its weak part of 20% a week before up to 70% two days before. It never takes more than 40% a week before up to 90% two days before, so the others keep something.
+- **When its topics are strong** nothing changes and the other subjects stay.
+- **Exams a day apart** (mocks on 9, 10 and 11 February): each has the day before it, and in the days before that they share, with none counting on another one's last day.
+- **Qualifying** the day before is only on the test's topics, as many as a normal day, and a booked paper or a small bank does not hold it up. Before that, subjects are picked by their part of the day. **The paper**, whole unseen papers too, is in that subject. A sprint for another subject waits.
+- **Cards** (Claude's choice): the day before, other subjects' cards wait until tomorrow, unless they have an exam within 3 days too. Their own decks still open.
+- **Afterwards**: what other exams would have had that day is kept in `plan[exam].put`. It is caught up like missed work, but it is not called being behind. The same goes for a day too full for every subject's share.
+- **It re-plans the same day** when a test is added or moved, or its topics or target change, even one topic swapped for another. What is already ticked stays. New grades change tomorrow's list, and Qualifying after every session.
+- A test with no topics picked cannot take over anything.
+
+The rule is `takeover` in `revise.js`. `R.focus()` is today's, `R.only()` the subjects the paper may be in and `R.rests(sid)` whether a subject's cards wait. Check with `node tools/checks/takeover.cjs`.
+
 ## Bigger topics come back
 
 Leith, 25 Dec 2026: "arete should know that some topics are bigger than others and may need to come back up in future days".
@@ -73,4 +89,4 @@ Leith, 25 Dec 2026: "im revising labour markets but obviously i cant do the whol
 
 ## Saved data
 
-`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], days: { day: 1 or 2, set by hand }, back: { topicId: times it has come back }, plan: { examId: { k, from, days, left, size: { topicId: minutes } } } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages. A half revised topic is `{ on: 0, t, parts: [names] }` there, so an older copy of the app reads it as not revised.
+`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], days: { day: 1 or 2, set by hand }, back: { topicId: times it has come back }, plan: { examId: { k, from, days, left, size: { topicId: minutes }, put: { day: minutes put off } } }, focus: { day, whole, close, exam, ids, share, only } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages. A half revised topic is `{ on: 0, t, parts: [names] }` there, so an older copy of the app reads it as not revised.

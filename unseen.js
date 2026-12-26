@@ -57,10 +57,11 @@
     return x.set === 'feb' ? ex.find((e) => e.ctg === CTG[x.sid]) : ex.find((e) => e.fin === x.id.replace(/^summer-/, '').replace('economics', 'econ').replace(/-(paper|component)/, '').replace(/-b$/, ''));
   };
   // the whole paper for today, or null. The one sat today stays, so the day does not ask for a second
-  U.today = (today) => {
+  // only: the subjects it may be in, when a close exam has taken over the day (R.only in revise.js)
+  U.today = (today, only) => {
     const day = today || A.revise.today(), st = A.state;
     if ((st.papers || []).some((p) => U.is(p) && A.dayKey(A.fc.dayStart(p.ts)) === day)) return null;
-    const papers = LIST.filter((x) => !U.sat(x.id)).map((x) => { const e = examFor(x), ids = (e && e.topicIds) || []; return e && e.date ? { id: x.id, set: x.set, sid: x.sid, date: e.date, ready: ids.length ? ids.filter((id) => A.playCards.topicOn(x.sid, id)).length / ids.length : 0 } : null; }).filter(Boolean);
+    const papers = LIST.filter((x) => !U.sat(x.id) && (!only || only.includes(x.sid))).map((x) => { const e = examFor(x), ids = (e && e.topicIds) || []; return e && e.date ? { id: x.id, set: x.set, sid: x.sid, date: e.date, ready: ids.length ? ids.filter((id) => A.playCards.topicOn(x.sid, id)).length / ids.length : 0 } : null; }).filter(Boolean);
     const p = U.next({ today: day, full: A.revise.load(day) > 1, load: A.revise.load, papers, busy: (st.exams || []).filter((e) => !e.result).map((e) => e.date) });
     return p ? U.get(p.id) : null;
   };
