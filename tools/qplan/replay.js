@@ -54,7 +54,7 @@ const examFor = (t, now) => { // the soonest exam with this topic
 };
 const build = (now) => topics.map((t) => {
   const g = A.topicGrade(t.id, now), ex = examFor(t, now);
-  return { id: t.id, subjectId: t.subjectId, name: t.name, grade: g ? g.g : null, slipped: g ? g.slip > 0 : false, slipIn: g ? g.slipIn : null, r: g ? g.r : A.START_R, conf: g ? g.conf : 0,
+  return { id: t.id, subjectId: t.subjectId, name: t.name, grade: g ? g.g || 'under B' : null, slipped: g ? g.due : false, slipIn: g ? g.slipIn : null, r: g ? g.r : A.START_R, conf: g ? g.conf : 0,
     last: A.tstate(t.id).last, sessions7: (hist[t.id] || []).filter((x) => now - x < 7 * A.DAY).length, scores: scoresBy[t.id] || [], deltas: deltasBy[t.id] || [], sched: sched[t.id], ready: ready(t, now), bank: total[t.id], order: t.order, examDays: ex ? ex.d : null, examName: ex ? ex.e.name : null,
     readiness: ex ? A.readiness(t.id, ex.e.target) : null };
 });
