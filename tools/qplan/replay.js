@@ -13,10 +13,12 @@ const DAYS = Number(arg('days', 21)), SEED = Number(arg('seed', 1)), MD = arg('m
 global.window = global; global.document = { addEventListener() {}, getElementById() { return null; }, querySelector() { return null; } };
 global.localStorage = { getItem() { return null; }, setItem() {} }; global.location = { hash: '' };
 ['util.js', 'data.js', 'elo.js'].forEach((f) => vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f }));
-const A = window.A; A.state = { ratings: {} };
+const A = window.A; A.state = { ratings: {}, subjects: A.defaultSubjects(), questions: [], papers: [] };
+A.topic = (id) => A.state.subjects.flatMap((s) => s.topics.map((t) => ({ subject: s, topic: t }))).find((x) => x.topic.id === id) || null;
+A.paperPool = () => []; A.fc = { dayStart: () => Date.now() };
 A.tstate = (id) => A.state.ratings[id] || { r: A.START_R, rd: A.START_RD, last: null, n: 0, hist: [] };
 A.topicNow = (id, t) => { const s = A.tstate(id); return Object.assign({ n: s.n, last: s.last, cards: 0, rated: s.n > 0 }, A.eff(s, t || Date.now())); };
-vm.runInThisContext(fs.readFileSync(path.join(root, 'grades.js'), 'utf8'), { filename: 'grades.js' });
+['climb.js', 'grades.js'].forEach((f) => vm.runInThisContext(fs.readFileSync(path.join(root, f), 'utf8'), { filename: f }));
 const Q = require(path.join(root, 'qscheduler.js'));
 
 // ---- the snapshot: topics, built-in question counts, ratings, exams
@@ -52,7 +54,7 @@ const examFor = (t, now) => { // the soonest exam with this topic
 };
 const build = (now) => topics.map((t) => {
   const g = A.topicGrade(t.id, now), ex = examFor(t, now);
-  return { id: t.id, subjectId: t.subjectId, name: t.name, grade: g ? g.g : null, slipped: g ? g.slip > 0 : false, slipIn: g ? g.slipIn : null, r: g ? g.r : A.START_R, conf: g ? g.conf : 0,
+  return { id: t.id, subjectId: t.subjectId, name: t.name, grade: g ? g.g || 'under B' : null, slipped: g ? g.due : false, slipIn: g ? g.slipIn : null, r: g ? g.r : A.START_R, conf: g ? g.conf : 0,
     last: A.tstate(t.id).last, sessions7: (hist[t.id] || []).filter((x) => now - x < 7 * A.DAY).length, scores: scoresBy[t.id] || [], deltas: deltasBy[t.id] || [], sched: sched[t.id], ready: ready(t, now), bank: total[t.id], order: t.order, examDays: ex ? ex.d : null, examName: ex ? ex.e.name : null,
     readiness: ex ? A.readiness(t.id, ex.e.target) : null };
 });

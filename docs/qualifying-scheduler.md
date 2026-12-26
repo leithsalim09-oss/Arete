@@ -32,7 +32,7 @@ A weighted mix of five parts, each 0 to 1 (`CFG.W`):
 | Exam pressure | 0.35 | Not ready for its soonest exam or test, times `1 / (1 + days / 14)`, so it whispers months out and dominates in the last weeks |
 | Overdue | 0.25 | Days past its due date, against its gap |
 | Weak | 0.20 | Rating below an A* (1900), blended with how recent sessions went against what the rating predicted |
-| About to slip | 0.10 | Rises in the last 7 days before the grade would slip, 1 if it already has |
+| About to slip | 0.10 | Rises in the last 7 days before the grade has to be defended, 1 if it already does |
 | Not sure yet | 0.10 | Low confidence. A topic with no grade is 1 |
 
 Multipliers: a topic not due yet is held back (less so with an exam near), played yesterday halves it, a pinned topic is 1.5 times.

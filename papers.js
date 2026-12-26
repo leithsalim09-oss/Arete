@@ -47,9 +47,10 @@
   // S is the "topic completed" paper (Leith, 8 Dec 2026): top-end real exam questions on every sub-topic, never harder
   // than the exam. The bank has no S questions (dropped 17 Dec, A* is the top question rank), so an S paper is built from
   // the pick's A* questions, hardest first, with every sub-topic in it (see sFill in A.paperPlan). Pass mark 85%.
-  A.PAPER_GRADES = ['S', 'A*', 'A', 'B', 'C', 'D'];
-  const GRADE_R = { S: 2050, 'A*': 1900, A: 1700, B: 1550, C: 1400, D: 1250 };
-  const LADDER = ['S', 'A*', 'A', 'B', 'C', 'D', 'E', 'U'];
+  A.PAPER_GRADES = ['S', 'A*', 'A', 'B'];
+  const GRADE_R = { S: 2050, 'A*': 1900, A: 1700, B: 1550 };
+  const LADDER = ['S', 'A*', 'A', 'B', '']; // under B is no grade
+  A.rankOf = (r) => A.shownGrade(A.gradeFor(r)) || 'B'; // the grade a paper of this rating is set at. The easiest is B
   A.passMark = (g) => (g === 'S' ? 85 : 75);
   // the ladder of a paper at rating R: openers, the core of the paper, then the differentiators at the end
   // Grades are 150 to 200 points apart, so the windows are kept tight: neighbouring grades share only their edges.
@@ -71,7 +72,7 @@
     const pass = A.passMark(g), steps = pc >= pass ? 0 : Math.min(4, 1 + Math.floor((pass - pc - 0.0001) / 15));
     return LADDER[Math.min(LADDER.length - 1, i + steps)];
   };
-  A.rankBadge = (g, extra) => (g ? `<span class="rk" data-g="${esc(g)}"${extra || ''}>${esc(g)}</span>` : '');
+  A.rankBadge = (g, extra) => (A.shownGrade(g) ? `<span class="rk" data-g="${esc(g)}"${extra || ''}>${esc(g)}</span>` : '');
   // the rating a "My level" paper is set at: the average current rating of the topics in it
   const myR = (ids) => { const v = ids.map((id) => A.topicNow(id).r); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 1500; };
 
@@ -193,7 +194,7 @@
     const atGrade = pool.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
     const avg = chosen.length ? chosen.reduce((a, q) => a + A.qRating(q), 0) / chosen.length : 0;
     // the paper's rank: the grade picked, or for "Any" and "My level" the grade of its average question
-    const rank = GRADE_R[g] ? g : chosen.length ? A.gradeFor(avg) : '';
+    const rank = GRADE_R[g] ? g : chosen.length ? A.rankOf(avg) : '';
     const kinds = new Set(pool.filter(inGrade).map(famOf)).size; // different kinds of question at the grade, not number swaps
     const types = Object.keys(fams).length, thin = total < target - 3 && pool.length > chosen.length;
     const topicsIn = {}; chosen.forEach((q) => { topicsIn[q.topicId] = (topicsIn[q.topicId] || 0) + A.qMarks(q); });
@@ -297,7 +298,7 @@
     if (!plan.R) return thin.trim();
     if (plan.sCover) {
       const c = plan.sCover, amb = (t) => `<b style="color:var(--amber);font-weight:500">${t}</b>`;
-      let t = `S paper: the hardest A* questions in the bank on this pick, with all ${plural(c.subs, 'sub-topic')} in it. Pass it (${A.passMark('S')}%) and the topic is completed.`;
+      let t = `S paper: the hardest A* questions in the bank on this pick, with all ${plural(c.subs, 'sub-topic')} in it. `;
       if (c.missing.length) t += ' ' + amb('No A* question yet on ' + c.missing.map(esc).join(', ') + ',') + ' so the hardest question there stands in.';
       if (c.none.length) t += ' ' + amb('No exam questions at all on ' + c.none.map(esc).join(', ') + ',') + ' so the paper cannot cover ' + (c.none.length === 1 ? 'it' : 'them') + ' yet.';
       if (plan.marks < x.marks - 3) t += ` It is ${plan.marks} of ${x.marks} marks: the bank has ${plural(plan.atGrade, 'mark')} of A* questions here, and an S paper never pads with easier ones.`;
@@ -335,7 +336,7 @@
       const ex = Number((A.state.prefs || {}).extra) || 0;
       const custom = A.PAPER_SIZES.indexOf(x.marks) < 0;
       const split = Object.keys(plan.topicsIn).length > 1 ? Object.keys(plan.topicsIn).map((id) => `<div class="line"><span style="flex:1;font-size:14px">${esc(tName(id))}</span><span class="num" style="font-size:14px">${plan.topicsIn[id]}</span></div>`).join('') : '';
-      const past = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts).slice(0, 12).map(pastRow).join('');
+      const past = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts).slice(0, 12).map(pastRow).join('');
       return `<section><div class="label">Race Simulator${A.testNext && A.testNext() ? ' &middot; <a href="#/test" style="color:inherit">Mocks</a>' : ''}</div><h1 class="h1" style="margin-top:6px">Pick the topics. <em>Sit a real paper.</em></h1><p class="soft" style="font-size:16px;line-height:1.55;margin-top:12px;max-width:620px">One topic, several, or whole chapters mixed like a real paper. Pick a grade and the paper is built at that level: marks on every question, a time allowance, then the mark scheme. Tick the marks you earned and it is scored, graded and rated. A Race Simulator paper scores no championship points, but it moves your ratings and grades, and the time you spend on it is the only study time the app counts.</p></section>
         ${live ? `<section class="panel out" style="gap:10px"><div class="label">Paper in progress</div><p class="note" style="margin:0">${live.rank ? A.rankBadge(live.rank) + ' ' : ''}${esc(A.paperLabel(live))}, ${plural(live.marks, 'mark')}, started ${esc(new Date(live.start).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))}.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sm" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}">Carry on</a><button class="btn ghost sm" data-act="pDrop">DNF</button></div></section>` : ''}
         <section class="panel" style="gap:18px">
@@ -365,13 +366,13 @@
   // one row in "Your papers": topics, the paper's rank, marks, and the grade you earned on it
   const pastRow = (z) => {
     const pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0, s = A.subject(z.subjectId);
-    const earned = z.earned || (z.rank ? A.paperEarned(z.rank, pc) : '');
+    const earned = A.shownGrade(z.earned || (z.rank ? A.paperEarned(z.rank, pc) : ''));
     return `<a class="line" href="#/papers/result?id=${z.id}" style="text-decoration:none;flex-wrap:wrap"><span style="width:10px;height:10px;border-radius:3px;background:${s ? s.color : 'var(--muted)'}"></span>${z.rank ? A.rankBadge(z.rank, ' title="Paper rank"') : ''}<span style="flex:1 1 220px;font-size:16px">${esc(A.paperLabel(z))}${z.sub ? ' <span class="mono muted" style="font-size:11px">' + esc(z.sub.toUpperCase()) + '</span>' : ''}</span><span class="mono muted" style="font-size:12px">${esc(new Date(z.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span><span class="num" style="font-size:16px">${z.got}/${z.marks}</span><span class="tag2 ${pc >= 70 ? 'ok' : pc < 40 ? 'rust' : ''}">${pc}%</span>${earned ? `<span class="mono" style="font-size:12px">grade ${A.rankBadge(earned)}</span>` : ''}${z.rank ? `<span class="tag2 ${z.passed ? 'ok' : 'rust'}">${z.passed ? 'Passed' : 'Not passed'}</span>` : ''}</a>`;
   };
   A.acts.pPrompt = () => {
     const x = sel(), id = x.topics.slice().sort((a, b) => (marksByTopic(x.subject)[a] || 0) - (marksByTopic(x.subject)[b] || 0))[0], t = A.topic(id);
     if (!t || !A.questionPrompt) return;
-    const g = x.grade, band = g === 'S' || g === 'A*' ? 'exam' : g === 'A' ? 'hard' : g === 'B' || g === 'C' ? 'standard' : g === 'D' ? 'easy' : 'exam';
+    const g = x.grade, band = g === 'S' || g === 'A*' ? 'exam' : g === 'A' ? 'hard' : g === 'B' ? 'standard' : 'exam';
     const text = A.questionPrompt({ subjectId: x.subject, topicName: t.topic.name, sub: x.topics.length === 1 ? x.sub : '', n: 10, fmt: 'exam', style: 'exam', band });
     const out = document.getElementById('pPromptOut');
     if (out) out.innerHTML = `<section class="panel" style="gap:12px"><span class="label">Prompt for 10 Exam style questions on ${esc(t.topic.name)}</span><textarea readonly rows="9" id="pPromptText" style="font-family:var(--mono);font-size:12px" aria-label="Prompt to paste into Claude">${esc(text)}</textarea><div><button class="btn sm" data-act="pCopy">Copy prompt</button></div><p class="note" style="margin:0">${x.topics.length > 1 ? 'This is for the topic in your pick with the fewest marks. ' : ''}Paste it into Claude, then paste the reply into the <a href="#/questions">question bank</a>. With the connector on, ask Claude to send them with add_questions instead.</p></section>`;
@@ -553,16 +554,14 @@
     const used = Math.max(1000, (p.end || now) - p.start), marks = res.reduce((a, x) => a + x.marks, 0), got = res.reduce((a, x) => a + x.got, 0);
     const byT = {}, order = [];
     res.forEach((x) => { const t = x.q.topicId || p.topicId; if (!byT[t]) { byT[t] = []; order.push(t); } byT[t].push(x); });
-    const pcAll = marks ? (got / marks) * 100 : 0, rank0 = p.rank || '', passed0 = !!rank0 && pcAll >= A.passMark(rank0), gradeMoves = [];
+    const gradeMoves = [];
     const matchIds = order.map((tid) => {
       // each question counts by its marks too (A.markW), and its share of the rating move is kept for the result page
       A.settleGrade(tid, now);
-      const had = (A.state.ratings[tid] || {}).g || '';
       const rs = byT[tid], before = A.topicNow(tid).r, games = rs.map((x) => ({ opp: A.qRating(x.q), score: x.score, w: A.retryW(x.q) * A.markW(x.marks) }));
       const rated = A.play(tid, games, now);
       rs.forEach((x, i) => { x.d = rated.parts[i] || 0; });
-      const tGot = rs.reduce((a, x) => a + x.got, 0), tMarks = rs.reduce((a, x) => a + x.marks, 0);
-      const mv = rank0 ? A.paperGrade(tid, { rank: rank0, passed: passed0, pc: tMarks ? (tGot / tMarks) * 100 : 0, had, ts: now }) : null;
+      const mv = A.climb.paper(tid, rs, now); // its questions at the level you are climbing fill that bar (climb.js)
       if (mv) gradeMoves.push(Object.assign({ topicId: tid }, mv));
       A.lapDone(tid);
       rs.forEach((x) => { A.markQuestion(x.q, before, x.score); x.q.paperAt = now; });
@@ -590,7 +589,7 @@
       if (!z) return '<section class="panel"><h2 class="label">Paper not found</h2><a class="btn" href="#/papers">Back to Papers</a></section>';
       const s = A.subject(z.subjectId), tids = pTids(z), multi = tids.length > 1, pc = z.marks ? Math.round((z.got / z.marks) * 100) : 0;
       const ms = (z.matchIds || [z.matchId]).map((id) => A.state.matches.find((x) => x.id === id)).filter(Boolean);
-      const earned = z.earned || (z.rank ? A.paperEarned(z.rank, pc) : '');
+      const earned = A.shownGrade(z.earned || (z.rank ? A.paperEarned(z.rank, pc) : ''));
       const short = (id) => { const t = A.topic(id); return t ? t.topic.name : ''; };
       const bySub = {}; z.qres.forEach((x) => { const k = (multi && x.topicId ? short(x.topicId) + ': ' : '') + (x.subtopic || 'Other'); bySub[k] = bySub[k] || [0, 0]; bySub[k][0] += x.got; bySub[k][1] += x.marks; });
       const subRows = Object.keys(bySub).sort((a, b) => bySub[a][0] / bySub[a][1] - bySub[b][0] / bySub[b][1]).map((k) => { const v = bySub[k], r = Math.round((v[0] / v[1]) * 100); return `<div class="line"><span style="flex:1 1 200px">${esc(k)}</span><span class="num" style="font-size:15px">${v[0]}/${v[1]}</span><span class="tag2 ${r >= 70 ? 'ok' : r < 40 ? 'rust' : ''}">${r}%</span></div>`; }).join('');
@@ -608,7 +607,7 @@
           <div class="panel col" style="flex:1 1 260px"><span class="label">Time</span><div class="line"><span style="flex:1">Used</span><span class="num">${mins(z.time)} min</span></div><div class="line"><span style="flex:1">Allowed</span><span class="num">${mins(z.limit)} min</span></div><p class="note" style="margin:0;${over ? 'color:var(--down)' : ''}">${over ? 'Over time by ' + mins(z.time - z.limit) + ' min. Speed is part of the exam too.' : 'Inside the time.'}</p></div>
           <div class="panel col" style="flex:1 1 260px"><span class="label">Topic rating${ms.length > 1 ? 's' : ''}</span>${ratings || '<p class="note">Not rated.</p>'}</div></section>
         ${z.sprintId && A.sprint ? A.sprint.resultHtml(z) : ''}
-        ${(z.gradeMoves || []).length ? `<section class="panel col"><h2 class="label">Topic grade${z.gradeMoves.length > 1 ? 's' : ''}</h2>${z.gradeMoves.map((m) => `<div class="line" style="flex-wrap:wrap"><span style="flex:1 1 200px;font-size:15px">${esc(short(m.topicId))}</span>${m.from && m.from !== m.to ? A.rankBadge(m.from) + '<span class="mono muted">&rarr;</span>' : ''}${A.rankBadge(m.to)}<span class="tag2 ${m.kind === 'up' || m.kind === 'first' || m.kind === 'held' ? 'ok' : m.kind === 'down' ? 'rust' : m.kind === 'warn' ? 'am' : ''}">${esc(m.kind === 'up' ? 'Up to ' + m.to : m.kind === 'down' ? 'Down to ' + m.to : m.kind === 'first' ? 'First grade' : m.kind === 'held' ? 'Defended' : m.kind === 'warn' ? 'Warning' : 'Kept')}</span><span class="note" style="flex:1 1 100%;margin:0">${esc(m.why)}</span></div>`).join('')}</section>` : ''}
+        ${(z.gradeMoves || []).length ? `<section class="panel col"><h2 class="label">Topic grade${z.gradeMoves.length > 1 ? 's' : ''}</h2>${z.gradeMoves.map((m) => `<div class="line" style="flex-wrap:wrap"><span style="flex:1 1 200px;font-size:15px">${esc(short(m.topicId))}</span>${A.rankBadge(m.to)}<span class="note" style="flex:1 1 100%;margin:0">${esc(m.why)}</span></div>`).join('')}</section>` : ''}
         <section class="panel col"><h2 class="label">By sub-topic, weakest first</h2>${subRows}</section>
         <section class="panel col"><h2 class="label">Question by question</h2>${rows}<p class="note">The coloured number is what each question did to the topic rating: a hard question right or an easy one dropped moves it most, and longer questions count for more. Questions you dropped marks on rest for a while, then come back in Qualifying, the same as a missed lap question.</p></section>
         <section class="row">${z.shape ? '<a class="btn" href="#/test">Back to the Test area</a>' : ''}<a class="btn ${z.shape ? 'ghost' : ''}" href="#/papers">Another paper</a></section>`;

@@ -146,6 +146,10 @@ Leith asked for plenty of different questions at every grade a topic really reac
   middle of Diffie-Hellman, signing then encrypting, packets and acknowledgements.
 - `t_c1_structs2.py` (57): linked lists in arrays, arrays and records, procedures and parameters, graphs and shortest paths.
 - `t_c1_algos2.py` (66): algorithms, searching, sorting, stacks and queues, testing.
+- `t_c1_theory2.py` (48): trees, recursion, Big O and objects, in kinds the bank did not have.
+- `t_feb_more2.py` (60): second February round, aimed at the items with the lowest facility (TCP handshake, multiplexing,
+  scheduling, virtual memory, distributed data, precedence in SQL conditions, reading a log).
+- `t_c1_society2.py` (31): software development, legal and ethical issues, programming fundamentals, Boolean laws.
 - `runs.py`: shared helpers. `out` runs a listing with `pseudo.py` and returns its output, so that every trace, model
   answer and "state the output" is asserted when the bank is built.
 

@@ -51,7 +51,7 @@
       const g = A.topicGrade(t.id, now), h = hist[t.id] || [], e = ex[t.id];
       const pool = pools.get(t.id) || [];
       h.forEach((x) => { if (!subjectLast[s.id] || x.ts > subjectLast[s.id]) subjectLast[s.id] = x.ts; });
-      topics.push({ id: t.id, tier: tier(s.id, t.id), subjectId: s.id, name: t.name, order: i, grade: g ? g.g : null, slipped: g ? g.slip > 0 : false, slipIn: g ? g.slipIn : null,
+      topics.push({ id: t.id, tier: tier(s.id, t.id), subjectId: s.id, name: t.name, order: i, grade: g ? g.g || 'under B' : null, slipped: g ? g.due : false, slipIn: g ? g.slipIn : null,
         r: g ? g.r : A.START_R, conf: g ? g.conf : 0, last: A.tstate(t.id).last, scores: h.map((x) => x.score), deltas: h.filter((x) => x.expected != null).map((x) => x.score - x.expected),
         sched: h.sched || null, sessions7: h.filter((x) => now - x.ts < 7 * DAY).length, bank: pool.length, ready: pool.filter((q) => A.qx.notReady(q) === 0).length,
         examDays: e ? e.d : null, examName: e ? e.name : null, readiness: e ? A.readiness(t.id, e.target) : null });

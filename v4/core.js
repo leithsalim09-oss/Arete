@@ -11,7 +11,7 @@
   V.setSplit = (on) => { try { localStorage.setItem('arete-qsplit', on ? '1' : ''); } catch (_) {} };
   V.img = (name) => `v4/img/${name}.webp?v=${{ desk: 4, 'flashcards-tile': 3 }[name] || 2}`;
   V.mmss = (t) => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600); return (h ? h + ':' + String(Math.floor(t % 3600 / 60)).padStart(2, '0') : Math.floor(t / 60)) + ':' + String(t % 60).padStart(2, '0'); };
-  V.rk = (g) => `<span class="rk" data-g="${g || ''}">${g || '–'}</span>`;
+  V.rk = (g, real) => { if (!real) g = A.shownGrade(g); return `<span class="rk" data-g="${g || ''}">${g || '–'}</span>`; }; // real: a grade from school, shown whatever it is
   V.plural = A.plural;
   V.an = (g) => (/^[AES]/.test(g) ? 'an ' : 'a ') + g; // a B, an A, an S
   V.today = () => A.dayKey();
@@ -23,7 +23,7 @@
   V.listen = (el, map) => { if (el) Object.keys(map).forEach((k) => el.addEventListener(k, map[k])); };
 
   /* ---------- which pages wear the V4 look ---------- */
-  const PAGES = { home: 'home', season: 'season', cards: 'cards', 'cards/study': 'study', 'cards/review': 'study', test: 'mocks', papers: 'papers', unseen: 'papers', 'papers/sit': 'papers', 'papers/mark': 'papers', 'papers/result': 'papers', wheel: 'topics', quali: 'quali', 'quali/ranked': 'quali', drivers: 'drivers', days: 'days' };
+  const PAGES = { home: 'home', season: 'season', cards: 'cards', 'cards/study': 'study', 'cards/review': 'study', test: 'mocks', papers: 'papers', unseen: 'papers', 'papers/sit': 'papers', 'papers/mark': 'papers', 'papers/result': 'papers', climb: 'papers', wheel: 'topics', quali: 'quali', 'quali/ranked': 'quali', drivers: 'drivers', days: 'days' };
   V.key = () => PAGES[A.parseRoute().key] || '';
   V.pages = PAGES;
   // the old look and this one never load together: one set of stylesheets is off while the other is on
@@ -36,7 +36,7 @@
     <div class="dock">${key === 'lesson' ? V.rail() : busy(key) ? '' : `<div class="line" id="line">${V.bar()}</div>`}</div>
     <div class="util">${/^lesson/.test(key) ? V.lookButton : ''}${A.sync ? A.sync.dotHtml() : ''}${A.updateButton()}${A.calculatorButton ? A.calculatorButton() : ''}<a class="gear" href="#/settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a><button class="find" data-act="findPage" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>/</kbd></button></div></header>`;
   // pages where you are in the middle of something hide the bar and the way out
-  const busy = (key) => /^(cards\/(study|review)|papers\/(sit|mark)|quali(\/ranked)?)$/.test(key);
+  const busy = (key) => /^(cards\/(study|review)|papers\/(sit|mark)|climb|quali(\/ranked)?)$/.test(key);
   const FULL = { season: 1, cards: 1, topics: 1, drivers: 1, lessons: 1, lesson: 1, done: 1 };
 
   // the top bar is clear over a page's own top, and solid once anything has scrolled up behind it
