@@ -38,6 +38,14 @@
   U.is = (p) => !!idOf(p);
   U.get = (id) => LIST.find((x) => x.id === id);
   U.cover = (p) => (U.get(idOf(p)) || {}).cover;
+  // what its front cover says (exam-covers.js): which real paper it stands for and its name, never its topics
+  U.front = (p) => {
+    const x = U.get(p.id && U.get(p.id) ? p.id : idOf(p)), c = x.cover, no = +(/-(?:paper|component)-(\d)/.exec(x.id) || [])[1] || (x.sid === 'cs' ? +/\d/.exec(c.line)[0] : x.sid === 'maths' ? 1 : 0), name = c.name.replace(/^Paper \d,? ?/, '');
+    const o = { topicIds: [], advice: c.advice, choose: !!c.rules };
+    if (x.sid === 'maths') return Object.assign(o, { paper: { no, ref: '9MA0/0' + no, name: c.line }, topic: name.replace(/^s/, 'S') });
+    if (x.sid === 'econ') return Object.assign(o, { paper: { no, ref: no ? '7136/' + no : '7136' }, topic: name });
+    return Object.assign(o, { paper: { no, ref: `A500U${no}0-1`, name: c.sub }, topic: '', extra: name });
+  };
   /* ---------- when to sit each one: one whole paper on a day off, in the run-up to its exam ---------- */
   // x: { today, full (a day off), load, papers: [{ id, date (its exam), ready (share of its topics revised) }] not sat yet, busy: dates of
   // every exam and test }. Never the day of an exam or the day before one. The exam with the most papers left for its days off goes first

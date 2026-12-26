@@ -423,58 +423,41 @@
   const mathsQuestion = (q, n, total) => {
     const format = (text, stem) => (A.examText ? A.examText(text, stem) : A.questionMath(A.stripMarks(text), 'maths'));
     const marks = (m) => '<div class="ed-marks">(' + m + ')</div>';
-    const parts = q.parts || [];
+    const parts = q.parts || [], roman = (t) => (/^\(i\)\s/.test(t) ? t.replace(/[ \t]+(?=\((?:ii|iii|iv|v)\)\s)/g, '\n') : t); // (i) and (ii) each start a line
     const lines = Math.min(36, Math.max(4, total * 3));
     return `<article class="ed-question ppr-q">
       <b class="ed-number">${n}.</b>
       <div class="ppr-qt ed-text">${format(q.q)}</div>
       ${examFigure(q)}${A.codeHtml ? A.codeHtml(q.code) : ''}
-      ${parts.length ? parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">(${esc(pt.label)})</span><div class="math ed-text">${format(pt.q, q.q)}</div>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
+      ${parts.length ? parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">(${esc(pt.label)})</span><div class="math ed-text">${format(roman(pt.q), q.q)}</div>${marks(partMarks(pt))}</div>`).join('') : marks(total)}
       <div class="ed-lines" aria-hidden="true">${'<div></div>'.repeat(lines)}</div>
       <div class="ed-total">(Total for Question ${n} is ${plural(total, 'mark')})</div>
     </article>`;
   };
   A.acts.pPrint = () => window.print();
-  // An actual mock (the Test area's mocks) opens with the front cover. Drills and practice papers start at question 1.
   const isMock = (p) => p.shape === 'mock' || /^(mock|unseen):/.test(p.shape || '');
   const mockName = (p) => { if (p.title) return p.title; const id = /^mock:(.+)$/.exec(p.shape || ''); const e = id && (A.state.exams || []).find((x) => x.id === id[1]); return e ? e.name : 'Mock'; };
-  A.paperIsMock = isMock; A.paperMockName = mockName; // the AQA sheet's cover (aqa-sheet.js)
-  const examCover = (p, qs) => { const c = (A.unseen && A.unseen.cover(p)) || {}; return `<section class="ed-cover" aria-label="Front cover">
-      <div class="edc-box">
-        <div class="edc-check">Please check the examination details below before entering your candidate information</div>
-        <div class="edc-name"><span>Candidate surname</span><span>Other names</span></div>
-        <div class="edc-nums"><div><span>Centre Number</span><i></i><i></i><i></i><i></i><i></i></div><div><span>Candidate Number</span><i></i><i></i><i></i><i></i></div></div>
-        <div class="edc-level">Edexcel-style Level 3 GCE</div>
-        <div class="edc-title">${esc(c.name || mockName(p))}</div>
-        <div class="edc-row"><span>Mock (Time: ${mins(p.limit)} minutes)</span><span class="edc-ref"><b>Mock<br>paper</b><span>9MA0</span></span></div>
-        <div class="edc-subj"><b>Mathematics</b><b class="edc-adv">Advanced</b><span>${esc(c.line || A.topicsLabel(p.subjectId, pTids(p)))}</span></div>
-        <div class="edc-have"><div><b>You must have:</b><br>Mathematical Formulae and Statistical Tables (Green), calculator</div><div class="edc-tot"><span>Total Marks</span></div></div>
-      </div>
-      <p class="edc-calc">Candidates may use any calculator allowed by Pearson regulations. Calculators must not have the facility for symbolic algebra manipulation, differentiation and integration, or have retrievable mathematical formulae stored in them.</p>
-      <div class="edc-inst">
-        <h3>Instructions</h3><ul><li>Use <b>black</b> ink or ball-point pen.</li><li>If pencil is used for diagrams/sketches/graphs it must be dark (HB or B).</li><li>Answer <b>all</b> questions and ensure that your answers to parts of questions are clearly labelled.</li><li>Answer the questions in the spaces provided – <i>there may be more space than you need</i>.</li><li>You should show sufficient working to make your methods clear. Answers without working may not gain full credit.</li><li>Inexact answers should be given to three significant figures unless otherwise stated.</li></ul>
-        <h3>Information</h3><ul><li>A booklet ‘Mathematical Formulae and Statistical Tables’ is provided.</li><li>There ${qs.length === 1 ? 'is 1 question' : 'are ' + qs.length + ' questions'} in this question paper. The total mark for this paper is ${p.marks}.</li><li>The marks for <b>each</b> question are shown in brackets – <i>use this as a guide as to how much time to spend on each question</i>.</li></ul>
-        <h3>Advice</h3><ul><li>Read each question carefully before you start to answer it.</li><li>Try to answer every question.</li><li>Check your answers if you have time at the end.</li></ul>
-      </div>
-      <div class="edc-foot"><span class="edc-code">MOCK</span><span class="edc-turn">Turn over ▶</span></div>
-      <div class="edc-small">Areté mock. Written in the style of Edexcel 9MA0. Not a Pearson publication.</div>
-    </section>`; };
+  A.paperIsMock = isMock; A.paperMockName = mockName; // the front cover (exam-covers.js)
+  /* A paper is a booklet: the front cover (exam-covers.js), then its pages. A.examPage puts one page round what is on it: the page number,
+     this paper's own barcode and, on a right-hand page, "Turn over". The first page after the cover is page 2, as printed. */
+  A.examPage = (p, n, last, cls, html) => {
+    const odd = n % 2 === 1, code = A.coverCode(p), side = cls === 'ed' ? `<aside aria-hidden="true">${'<span>DO NOT WRITE IN THIS AREA</span>'.repeat(3)}</aside>` : cls === 'aq' ? '<aside aria-hidden="true"><span>Do not write outside the box</span></aside>' : '';
+    return `<section class="ppr ed-sheet xpg ${cls}-xpg${odd ? ' odd' : ''}${A.paperIsMock(p) ? ' ed-mock' : ''}">${side}${html}
+      <div class="xpf" aria-hidden="true"><b class="xpn">${n}</b><span class="xpb">${A.barcode(cls === 'aq' ? String(n).padStart(2, '0') : code + String(n).padStart(2, '0'))}<i>${cls === 'aq' ? String(n).padStart(2, '0') : [...(code + String(n).padStart(2, '0'))].join(' ')}</i></span>${cls === 'eq' ? '<span class="xpc">Areté practice paper. Not published by WJEC.</span>' : ''}<em class="xpt">${odd && !last ? (cls === 'eq' ? 'Turn over.' : 'Turn over <u></u>') : ''}</em></div></section>`;
+  };
+  // one question starts each page, as in the real booklet
   const mathsSheet = (p, qs) => `<div class="ed-wrap">
     <div class="ed-tools"><span class="ed-what"><b>${esc(A.paperLabel(p))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${mins(p.limit)} minutes</span>
       <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"> Working lines</label>
       <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
-    ${isMock(p) ? examCover(p, qs) : ''}
-    <section class="ppr ed-sheet${isMock(p) ? ' ed-mock' : ''}">
-      <aside aria-hidden="true">${'<span>DO NOT WRITE IN THIS AREA</span>'.repeat(3)}</aside>
-      ${qs.map((q, i) => mathsQuestion(q, i + 1, A.qMarks(q))).join('')}
-      <footer>TOTAL FOR PAPER IS ${p.marks} MARK${p.marks === 1 ? '' : 'S'}</footer>
-    </section></div>`;
+    ${A.paperCover(p, { n: qs.length })}
+    ${qs.map((q, i) => A.examPage(p, i + 2, i === qs.length - 1, 'ed', mathsQuestion(q, i + 1, A.qMarks(q)) + (i === qs.length - 1 ? `<footer>TOTAL FOR PAPER IS ${p.marks} MARK${p.marks === 1 ? '' : 'S'}</footer>` : ''))).join('')}</div>`;
   // info: the question's place in an Economics paper (A.aqa.plan); without it an Economics question stands on its own
   const qBlock = (q, n, info) => {
     const total = A.qMarks(q);
     if (q.subjectId === "maths") return mathsQuestion(q, n, total);
     if (q.subjectId === 'econ' && A.aqa) return A.aqa.question(q, info, { pick: info && info.paper ? ((A.ui.paper || {}).picks || {})[q.id] : undefined });
-    if (q.sheet === 'eduqas' && A.eduqas) return A.eduqas.question(q, n);
+    if (A.eduqas && (q.sheet === 'eduqas' || (q.subjectId === 'cs' && info && info.paper))) return A.eduqas.question(q, n);
     const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.questionMath(A.stripMarks(pt.q), q.subjectId)}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
     return `<article class="ppr-q"><div class="ppr-qn">${n}.</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
       <div class="ppr-qt">${A.questionMath(A.stripMarks(q.q), q.subjectId)}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
@@ -499,7 +482,7 @@
       if (!p) return noPaper;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
       const qs = qsOf(p);
-      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : p.subjectId === 'econ' && A.aqa ? A.aqa.sheet(p, qs) : A.eduqas && A.unseen.is(p) ? A.eduqas.sheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
+      const sheet = p.subjectId === "maths" ? mathsSheet(p, qs) : p.subjectId === 'econ' && A.aqa ? A.aqa.sheet(p, qs) : p.subjectId === 'cs' && A.eduqas ? A.eduqas.sheet(p, qs) : `<section class="panel ppr" style="gap:22px">${paperHead(p)}
         <ul class="ppr-rules"><li>Answer every question. Work on paper and show your working.</li><li>The marks for each question and part are in brackets.</li><li>When you finish, or the time runs out, open the mark scheme and mark your own answers.</li></ul>
         ${qs.map((q, i) => qBlock(q, i + 1)).join('')}<div class="ppr-end mono muted">END OF PAPER. TOTAL ${p.marks} MARKS</div></section>`;
       return `${timerBar(p)}${sheet}
