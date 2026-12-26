@@ -266,12 +266,12 @@ function hidden(db, sqls, seed) {
 const kindOf = t => TEXT.test(t) ? 'text' : INTS.test(t) ? 'int' : NUMS.test(t) ? 'num' : DATES.test(t) ? 'date' : 'bool';
 // One mark of a CREATE TABLE: 'fields', 'pk', 'notnull', 'optional', 'notnull:Field+Field' (written out, key or not), 'text:Field' or 'money:Field:digits before the point'
 function checkCreate(chk, me, model) {
-  const [what, f, n] = chk.split(':'), get = (d, x) => d.fields.find(y => y.n.toLowerCase() === x.toLowerCase()), pk = d => d.pk.map(x => x.toLowerCase()).sort().join(), F = f && get(me, f);
+  const [what, f, n] = chk.split(':'), get = (d, x) => d.fields.find(y => y.n.toLowerCase() === x.toLowerCase()), pk = d => d.pk.map(x => x.toLowerCase()).sort().join(), F = f && get(me, f); // 'fields:open' means the question doesn't show what an ID looks like, so it can be a number or text
   if (what === 'pk') return pk(me) === pk(model);
   if (what === 'fields') return me.name.toLowerCase() === model.name.toLowerCase() && me.fields.length === model.fields.length && model.fields.every(m => {
     const x = get(me, m.n); if (!x) return false; const a = kindOf(x.ty), b = kindOf(m.ty), key = model.pk.some(k => k.toLowerCase() === m.n.toLowerCase()) || /(ID|No|Code)$/.test(m.n);
     if (a === 'text' && x.a == null && !/^(TEXT|STRING)$/.test(x.ty)) return false; // CHAR and VARCHAR need a size
-    return a === b || (b === 'int' && (key ? a !== 'date' && a !== 'bool' : a === 'num' && !x.b)) || (b === 'bool' && a === 'text' && x.a === 1);
+    return a === b || (f === 'open' && key && a === 'int') || (b === 'int' && (key ? a !== 'date' && a !== 'bool' : a === 'num' && !x.b)) || (b === 'bool' && a === 'text' && x.a === 1);
   });
   if (what === 'notnull') return f ? f.split('+').every(x => (get(me, x) || {}).nn) : model.fields.filter(m => m.nn).every(m => { const x = get(me, m.n); return x && (x.nn || me.pk.some(k => k.toLowerCase() === m.n.toLowerCase())); });
   if (what === 'optional') return model.fields.filter(m => !m.nn).every(m => { const x = get(me, m.n); return x && !x.nn; });

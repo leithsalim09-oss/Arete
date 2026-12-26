@@ -224,7 +224,7 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Objects, classes and methods | `cs-c1-class-object` JQ, `cs-c1-inheritance` QK, `cs-c1-encapsulation` QK, `cs-c1-class-code` K, `cs-c1-oop-proscons` Q, `cs-c1-write-class` QK |
 | Why languages are standardised | `cs-c1-lang-standards` QK |
 | Ambiguity in natural language | `cs-c1-ambiguous-sentence` K, `cs-c1-unambiguous` JQ |
-| Syntax diagrams and BNF | `cs-c1-bnf-allowed` Q, `cs-c1-bnf-write` QK, `cs-c1-syntax-diagram` QK, `cs-c1-bnf-spot` K |
+| Syntax diagrams and BNF | `cs-c1-bnf-allowed` Q, `cs-c1-bnf-write` JQK, `cs-c1-syntax-diagram` QK, `cs-c1-bnf-spot` K |
 | High and low level languages | `cs-c1-high-low` JQ, `cs-c1-low-only` QK |
 
 ### 5 Systems analysis

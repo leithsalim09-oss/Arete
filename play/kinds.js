@@ -614,7 +614,7 @@ KINDS.sql = {
   mark(p, st) {
     const r = ENG.checkSql(st.val, p.model, p.db ? TABLES[p.db].tables : []), flat = st.val.replace(/\s+/g, ' ').trim(), made = r.what === 'create' && !r.err;
     // CREATE TABLE is marked point by point. Anything else that gives the right result on every set of data has full marks
-    const pts = p.points.map(x => made && x.chk ? ENG.checkCreate(x.chk, r.def, r.want) : x.chk === 'fields' ? false : r.ok || new RegExp(x.re, 'i').test(flat)); let got = pts.filter(Boolean).length;
+    const pts = p.points.map(x => made && x.chk ? ENG.checkCreate(x.chk, r.def, r.want) : /^fields/.test(x.chk) ? false : r.ok || new RegExp(x.re, 'i').test(flat)); let got = pts.filter(Boolean).length;
     if (!made && !r.ok && got === pts.length) { got--; pts[pts.length - 1] = false; }
     const out = o => o.rows.length ? tableHTML(o.name || '', o.cols, o.types, o.rows) : '<p class="why">No records.</p>', w = r.what === 'write';
     return {got, total: pts.length, html: `<p class="lab">Your command</p><div class="yours code">${esc(st.val)}</div>
