@@ -34,6 +34,13 @@
   const tuck = (on, from) => { body.classList.toggle('tucked', on); dock.inert = on; pref.set('tucked', on); if (from) (on ? tab : $('#tuck')).focus({ preventScroll: true }); };
   tab.onclick = () => tuck(false, true); tuck(pref.get('tucked', false));
 
+  // the app if it is on this device. A page can't ask whether it is, so if nothing took over there is a button for the website. Firefox swaps the page for an error if there is no app, so it gets the website
+  $('a', dock).onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || /Firefox\//.test(navigator.userAgent)) return; e.preventDefault(); const top = window.parent, web = e.currentTarget.href; let went = false; const gone = () => { went = true; };
+    top.addEventListener('blur', gone); window.addEventListener('blur', gone); document.addEventListener('visibilitychange', gone); top.location.href = 'chatgpt://chatgpt.com/';
+    setTimeout(() => { top.removeEventListener('blur', gone); window.removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone); if (!went) NB.toast('Did the ChatGPT app not open?', [['Use the website', () => window.open(web, '_blank', 'noopener')]], 9000); }, 1800);
+  };
+
   /* ---------- the windows ---------- */
   let wins = [], z = 1, n = 0, at = '', filling = false; const SIZE = { list: [360, 470], video: [600, 430], forms: [460, 560], quest: [540, 520], pages: [460, 460], calc: [360, 720] }, GAP = 10, KIND = {};
   const area = () => ({ l: 6, t: Math.round($('#write>.bar').offsetHeight || 58) + 8, r: innerWidth - 6, b: innerHeight - (small() && !body.classList.contains('tucked') ? 84 : 8) });
