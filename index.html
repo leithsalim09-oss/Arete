@@ -21,13 +21,14 @@
 <link rel="stylesheet" href="cards.css" data-look="old">
 <link rel="stylesheet" href="v4/v4.css" data-look="v4">
 <link rel="stylesheet" href="v4/topics.css" data-look="v4">
+<link rel="stylesheet" href="v4/climb.css" data-look="v4">
 <link rel="stylesheet" href="v4/space.css">
 <link rel="stylesheet" href="v4/lessons.css" data-lessons media="not all">
 <script>
 // the two looks never apply together (v4/core.js switches them). This picks the right one before anything is drawn.
 (function () {
   var p = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
-  var v4 = /^(|home|season|cards|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|lessons|lesson|lesson\/done|space)$/.test(p);
+  var v4 = /^(|home|season|cards|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|climb|lessons|lesson|lesson\/done|space)$/.test(p);
   document.querySelectorAll('link[data-look]').forEach(function (l) { l.media = (l.dataset.look === 'v4') === v4 ? 'all' : 'not all'; });
   if (/^lesson/.test(p)) document.querySelector('link[data-lessons]').media = 'all';
 })();
@@ -64,6 +65,7 @@
 <script src="unseen.js"></script>
 <script src="test.js"></script>
 <script src="grades.js"></script>
+<script src="climb.js"></script>
 <script src="mocks.js"></script>
 <script src="finals.js"></script>
 <script src="countdown.js"></script>
@@ -114,6 +116,7 @@
 <script src="v4/swipe.js"></script>
 <script src="v4/mocks.js"></script>
 <script src="v4/race.js"></script>
+<script src="v4/climb.js"></script>
 <script src="v4/quali.js"></script>
 <script src="v4/drivers.js"></script>
 <script src="v4/space.js"></script>

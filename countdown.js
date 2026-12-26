@@ -28,7 +28,7 @@
   };
   const rowHtml = (z, e) => {
     const p = pct(z.ready);
-    const why = !z.g ? 'Not started. One lap or paper sets the grade.' : A.gradeTip(z.g);
+    const why = !z.g ? 'Not started. A round on it starts the bar to B.' : A.gradeTip(z.g);
     return `<div class="line" style="flex-wrap:wrap"><div style="flex:1 1 220px;min-width:0"><div style="font-size:16px;font-weight:600">${esc(z.t.topic.name)}</div><div class="note" style="margin:2px 0 0;font-size:13px">${esc(why)}</div></div>
       ${A.gradeRing(z.g)}<span class="rdy"><span class="bar"><i class="${tone(p)}" style="width:${Math.max(2, p)}%"></i></span><span class="mono">${z.g ? p + '% READY' : 'NOT GRADED YET'}</span></span>
       <button class="btn ghost sm" data-act="gPaper" data-s="${e.subjectId}" data-ids="${z.id}" data-g="next" data-m="25">Paper</button></div>`;
@@ -72,7 +72,7 @@
         ${tabs}
         <section class="row" style="align-items:stretch"><div class="panel col out" style="flex:1 1 260px;gap:6px"><span class="label">To go</span><span class="big" style="font-size:clamp(72px,14vw,140px)">${d}</span><span class="soft">${d === 1 ? 'day' : 'days'}</span></div>
           <div class="panel col" style="flex:2 1 380px;gap:12px"><span class="label">Readiness</span><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">${ring(all, true)}<p class="note" style="margin:0;flex:1 1 200px">Your chance of a good mark on each topic at grade ${esc(tgt)}, from its rating, shrunk when the rating is unsure. 100% means you would expect to pass ${/^[AE]/.test(tgt) ? 'an' : 'a'} ${esc(tgt)} paper on it.</p></div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label">Target</span><div class="seg pseg" role="group" aria-label="Target grade">${['C', 'B', 'A', 'A*'].map((g) => `<button class="${g === tgt ? 'on' : ''}" data-act="cdTarget" data-e="${e.id}" data-v="${g}">${g}</button>`).join('')}</div></div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label">Target</span><div class="seg pseg" role="group" aria-label="Target grade">${['B', 'A', 'A*'].map((g) => `<button class="${g === tgt ? 'on' : ''}" data-act="cdTarget" data-e="${e.id}" data-v="${g}">${g}</button>`).join('')}</div></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">${rows.length ? `<button class="btn sm" data-act="gPaper" data-s="${e.subjectId}" data-ids="${fix}" data-g="next" data-m="50">Fix the weakest 3</button><button class="btn ghost sm" data-act="gPaper" data-s="${e.subjectId}" data-ids="${every}" data-g="next" data-m="${e.test ? 50 : 100}">Mock on every topic</button>` : ''}</div></div></section>
         <section class="panel col" aria-label="Topics on this exam"><h2 class="label">${rows.length} ${rows.length === 1 ? 'topic' : 'topics'}</h2>${rows.map((z) => rowHtml(z, e)).join('') || '<p class="note">No topics picked yet. Pick them below.</p>'}</section>
         <details class="panel sm"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span class="label">Change the topics on this ${e.test ? 'test' : 'exam'}</span></summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">${picker}</div></details>`;

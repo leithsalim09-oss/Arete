@@ -76,9 +76,10 @@ This matters as much as the question rules. He notices straight away when a Clau
   and lessons, as three books); **Qualifying**; **Drivers** (the
   championship); and **Days**, where every day is graded. Use these names when you talk to him.
 - **The today bar** runs each day's work: cards due (20% of the day's grade), one Qualifying session (40%) and one
-  paper (40%). Days are graded S, A*, A, B and so on.
-- **Topic grades** run E to S. 42 Pure topics top out at A because no real 9MA0 question on them reaches A*: don't
-  write A* questions for those (list in [[Areté topic grades and ranks]]). **S papers are made of A* questions**
+  paper (40%). Days are graded S, A*, A or B, or get no letter.
+- **Topic grades** are B, A, A* and S, with no C, D or E anywhere (his choice, 26 Dec 2026). Short rounds fill a bar, a full bar unlocks
+  "Claim your grade", a pole lap, and a grade left for four weeks has to be defended. Economics needs strong multiple choice as well as
+  essays. Some Pure topics top out at A or B because no real 9MA0 question on them goes higher: don't write harder ones for those (list in [[Areté topic grades and ranks]]). **S papers are made of A* questions**
   (1900 and up) covering every sub-topic, so A* is the hardest you ever write.
 - **Brampton Manor mocks** (his school's own Pure mocks, 2021 to 2025) are harder than Edexcel. They are a stretch
   set only: never use them to calibrate Edexcel difficulty, and don't twin them into the bank without his go. See

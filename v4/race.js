@@ -29,7 +29,7 @@
       if (out.length > 2) return;
       const e = V.examFor(sid), m = (sid === 'econ' ? [40, 25, 15] : [40, 25, 20]).find((k) => V.weakest(e, k).length && (sid !== 'econ' || V.mkHas(sid, V.weakest(e, k)[0], k))), id = m && V.weakest(e, m)[0]; if (!id) return;
       const g = A.topicGrade(id), next = A.nextPaperGrade([id]);
-      out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. Pass it to reach ${V.an(next)}.` : `No grade yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
+      out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. ${g.next ? `It fills your bar to ${g.next}.` : 'Keep it warm.'}` : `Not started yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
     });
     return out;
   };
@@ -77,7 +77,7 @@
     };
   });
   const history4 = () => {
-    const l = (A.state.papers || []).slice().sort((a, b) => b.ts - a.ts); if (!l.length) return '';
+    const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return '';
     return `<section class="panel hist"><h2>Your race sims</h2>${l.slice(0, 10).map((z) => `<a class="stat" href="#/papers/result?id=${encodeURIComponent(z.id)}"><span>${esc(nameOf(z))}</span><span class="dt">${V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' })}</span><span>${z.got} / ${z.marks}</span>${V.rk(z.earned || (z.rank ? A.paperEarned(z.rank, pc(z)) : ''))}</a>`).join('')}</section>`;
   };
   A.routes.papers = {
@@ -189,7 +189,7 @@
   A.acts.pNone = (el) => quietly(zero, el, '[data-act=pNone]');
 
   /* ---------- the result ---------- */
-  const KIND = { up: 'Up to ', down: 'Down to ', first: 'First grade: ', held: 'Kept ', warn: 'One more miss drops ' };
+  const KIND = { up: 'Up to ', down: 'Down to ', first: 'First grade: ', held: 'Kept ', warn: 'Kept ' }, moved = (g) => (/^(bar|due|still|held)$/.test(g.kind) && g.why ? g.why : A.shownGrade(g.to) ? (KIND[g.kind] || 'Still ') + g.to : 'Working towards B'); // papers from before 26 Dec 2026 have the old kinds
   A.routes['papers/result'] = {
     render(q) {
       const z = (A.state.papers || []).find((x) => x.id === q.id); if (!z) return none;
@@ -199,8 +199,8 @@
       const h1 = z.rank ? (z.passed ? `Passed <i>at grade ${esc(z.rank)}.</i>` : 'Not yet. <i>Close the gap.</i>') : `${pc(z)}% <i>of the marks.</i>`;
       const say = [short && z.rank && !z.passed ? `You needed ${short} more for grade ${z.rank}.` : '', lost && multi ? `${V.tname(worst)} cost the most, ${V.plural(lost, 'mark')}.` : '', !lost ? 'Full marks.' : '', over > 0 ? `You went ${V.plural(over, 'minute')} over.` : `Done in ${mins(z.time)} of ${V.plural(mins(z.limit), 'minute')}.`].filter(Boolean).join(' ');
       return `${desk}<div class="head"><h1>${h1}</h1><p class="soft">${esc(nameOf(z))}</p></div>
-        <div class="res"><section class="panel rs1"><p class="posbig">${z.got}<small>out of ${z.marks}</small></p>${z.earned ? `<p class="earn">${V.rk(z.earned)} on a grade ${esc(z.rank)} paper</p>` : ''}<p class="rsay">${esc(say)}</p>
-          ${moves.length || ms.length ? `<div>${ms.map((m) => { const g = moves.find((v) => v.topicId === m.topicId), d = Math.round(m.delta); return `<div class="stat"><span>${esc(V.tname(m.topicId))}${g ? `<small>${esc((KIND[g.kind] || 'Still ') + g.to)}</small>` : ''}</span><b>${A.fmt(m.after)} <em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(d)}</em></b></div>`; }).join('')}</div>` : ''}
+        <div class="res"><section class="panel rs1"><p class="posbig">${z.got}<small>out of ${z.marks}</small></p>${A.shownGrade(z.earned) ? `<p class="earn">${V.rk(z.earned)} on a grade ${esc(z.rank)} paper</p>` : ''}<p class="rsay">${esc(say)}</p>
+          ${moves.length || ms.length ? `<div>${ms.map((m) => { const g = moves.find((v) => v.topicId === m.topicId), d = Math.round(m.delta); return `<div class="stat"><span>${esc(V.tname(m.topicId))}${g ? `<small>${esc(moved(g))}</small>` : ''}</span><b>${A.fmt(m.after)} <em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(d)}</em></b></div>`; }).join('')}</div>` : ''}
           <p class="acts">${lost && A.state.questions.some((x) => x.topicId === worst) ? `<button class="go" data-act="qtStart" data-t="${esc(worst)}" data-z="standard">Practise ${esc(V.tname(worst))}</button>` : ''}<a class="${lost ? 'ghost' : 'go'}" href="${home(z)}">Back to ${A.unseen.is(z) ? 'Unseen papers' : z.shape ? 'Mocks' : 'Race sim'}</a></p></section>
         <section class="panel rs2"><h2>Mark by mark</h2>${z.qres.map((x, i) => `<div class="meter" style="--c:${s.color}"><span>${i + 1}. ${esc(x.subtopic || V.tname(x.topicId))}</span><span>${x.got} / ${x.marks}</span><i><b style="width:${x.marks ? x.got / x.marks * 100 : 0}%"></b></i></div>`).join('')}</section></div>${z.sprintId ? `<div class="oldies">${A.sprint.resultHtml(z)}</div>` : ''}`;
     }

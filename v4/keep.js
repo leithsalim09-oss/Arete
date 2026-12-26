@@ -49,6 +49,7 @@
     const put = Promise.resolve(get).then(async (o) => { const job = JSON.parse(JSON.stringify(o)); await box('readwrite', (s) => s.put(job)).catch((e) => console.warn('This paper could not wait for Space.', e)); return job; });
     holds.add(put); put.catch(() => {}).then(() => holds.delete(put)); return put.then((job) => send(job.z, job.list)).catch(fail);
   };
+  V.keepPaper = post; // claim and defend laps (climb.js) go over the same way
   V.arrived = (id) => { box('readwrite', (s) => s.delete(id)).catch(() => {}); };
   let sweep = null; // whatever was left waiting the last time the app was open
   V.unsent = () => sweep || (sweep = box('readonly', (s) => s.getAll()).then(async (l) => { for (const o of l) await send(o.z, o.list).catch(fail); }).catch(() => {}));
@@ -112,7 +113,6 @@
   };
 
   /* ---------- Race sim and Mocks: when the marks are submitted ---------- */
-  const drill = A.acts.v4sit; A.acts.v4sit = (el) => { const was = A.paperInProgress(); drill(el); const p = A.paperInProgress(); if (p && p !== was) { p.mocks = true; A.paperKeep(); } }; // picked out of a Mocks book
   const submit = A.acts.pSubmit;
   A.acts.pSubmit = (el) => {
     const p = A.paperInProgress(), had = (A.state.papers || []).length; if (!p) { submit(el); return; }

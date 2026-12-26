@@ -1,6 +1,6 @@
 /* A page you can write on. A pen or mouse writes and a finger scrolls (unless you switch it on). Strokes are points on a
    page 1000 wide, so they fit any screen. What you write on a paper is kept on this device (IndexedDB) for the last few papers,
-   and what you write in a lesson until the lesson is removed. */
+   what you write in a round until it is marked (v4/climb.js), and what you write in a lesson until the lesson is removed. */
 (function () {
   const A = window.A, V = A.v4, $ = V.$, $$ = V.$$;
   const tool = { rub: false, finger: false, last: [] }, books = new Map(), KEEP = 5;
@@ -16,7 +16,7 @@
     t.oncomplete = () => { d.close(); ok(r && r.result); };
     t.onerror = () => { d.close(); no(t.error); };
   }));
-  const kept = (b) => /^(paper|lesson):/.test(b.id);
+  const kept = (b) => /^(paper|lesson|climb):/.test(b.id);
   const blank = (id) => { const b = { id, pads: {}, tall: {} }; books.set(id, b); return b; };
   // a book is one paper (kept) or one lap or card session (forgotten when the app closes)
   V.book = (id) => books.get(id) || blank(id);

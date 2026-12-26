@@ -123,7 +123,7 @@
     out.playGone = Object.assign({}, a.playGone || {}, b.playGone || {});
     const notes = Object.assign({}, a.cardNotes || {}); Object.keys(b.cardNotes || {}).forEach((k) => { if (!notes[k] || (b.cardNotes[k].t || 0) > (notes[k].t || 0)) notes[k] = b.cardNotes[k]; });
     out.cardNotes = notes;
-    A.cardFix.merge(a, b, out);
+    A.cardFix.merge(a, b, out); A.climb.merge(a, b, out);
     const T = Object.assign({}, a.cardTopics || {}); Object.keys(b.cardTopics || {}).forEach((k) => { if (!T[k] || (b.cardTopics[k].t || 0) > (T[k].t || 0)) T[k] = b.cardTopics[k]; });
     out.cardTopics = T;
     return out;
