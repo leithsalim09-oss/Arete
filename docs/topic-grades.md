@@ -77,7 +77,7 @@ roots, Newton-Raphson, trapezium rule, numerical methods in context, vectors 1.1
 topics keep A* and S (proof, parametric, geometric series, harmonic form, trig equations, proofs and models, growth
 and decay, first principles and second derivative, applications, chain/product/quotient, implicit and parametric,
 forming DEs, areas, integration by substitution, integration by parts (1.8.7, split from 1.8.4 on 22 Dec 2026), partial fractions in integration, DEs, iteration, vector problem solving).
-Statistics, Mechanics, Comp Sci and Economics are not capped. Evidence: `docs/difficulty-calibration.md` section 4.
+Statistics, Mechanics and Economics are not capped. In Comp Sci only Boolean logic is, at A (26 Dec 2026, `docs/cs-bank.md`). Evidence: `docs/difficulty-calibration.md` section 4.
 
 **26 Dec 2026 (grade fill, `docs/mock-bank/grade-fill.md`).** Three changes, each from the 17 real papers held:
 
