@@ -534,6 +534,25 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
   instead of an unsourced "record profits in 2024"). Watch for: explanations that name wrong options the question does
   not show, and stimulus facts that sound precise but have no source.
 
+## Multiple choice batch, 26 Dec 2026
+
+Leith asked for every past multiple choice question on every topic "as well as loads more". `tools/econbank/m_*.py` adds
+566 multiple choice questions (937 before, 1 503 now); every topic has between 61 and 104. `python3 tools/econbank/coverage.py` lists
+which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018, 2019, Nov 2020, Nov 2021, June 2022,
+2023, 2024, 2025, specimen) and all 100 from five AS papers (P1 2022, 2023; P2 2018, 2022, 2023).
+
+- They are twins: same idea and shape, new context and numbers, the real question named in `source`. This repository is
+  public, so AQA's own wording is never copied into it.
+- 2017 to Nov 2020, 2024, the specimen and the AS papers were read from the web as machine-made summaries of the
+  question papers. Those twins were worked out from scratch and were not compared with AQA's mark schemes.
+- Not found: the other AS papers and June 2026 Paper 3. Papers before 2017 belong to the old specification.
+- `mcfig.py` holds the shared diagrams. A repeated equilibrium value shares one label ("P1, P2").
+- **Families** (`tpl`): a paper takes at most two questions of a family. `topic.py` used to give all of a topic's
+  multiple choice one family, so a set had 4 to 9 questions in place of 10. Each call line now has its own family, and
+  `papers.js` no longer stops one mark short for multiple choice sets.
+- Known weakness, old and new alike: the right option is the longest of the four in about 45% of questions (25% would be
+  chance).
+
 ## Adding a topic
 
 From the third topic on, topics are written with `tools/econbank/topic.py`: one file `t_<topic>.py` holding everything

@@ -36,10 +36,10 @@ def objectives(T):
        'Output fell while inflation rose. This is the sign of a negative supply shock: costs went up. Lower demand, from more saving or a higher Bank Rate, would have lowered inflation, and a tax cut would have raised growth.')
     mc(IN, (1570, 'demand-pull cause'), 'AQA AS 2023 P2 MCQ 02', 'Which one of the following is most likely to cause demand-pull inflation?',
        'Banks making it much easier to borrow', ['A fall in the exchange rate that makes raw materials dearer', 'A higher minimum wage', 'A poor harvest', 'Higher duties paid by producers'],
-       'Easier credit raises spending on goods and homes, and demand grows faster than supply. The other events raise the costs of firms, which causes cost-push inflation.')
+       'Easier credit raises spending on goods and homes, and demand grows faster than supply. Dearer materials, wages or duties raise the costs of firms, which causes cost-push inflation.')
     mc(DE, (1650, 'good deflation'), 'AQA AS 2023 P2 MCQ 17', 'Prices in a country fall for a year while real GDP grows quickly. What is the most likely cause?',
        'New technology has raised productive capacity', ['Consumers have delayed their spending', 'The central bank has raised its interest rate', 'The government has cut its spending', 'Oil has become scarcer'],
-       'Falling prices with rising output come from an increase in aggregate supply. The first two wrong answers and lower government spending reduce demand, so output would fall along with prices. Scarcer oil would raise prices.')
+       'Falling prices with rising output come from an increase in aggregate supply. Delayed spending, higher interest rates and lower government spending reduce demand, so output would fall along with prices. Scarcer oil would raise prices.')
     mc(OB, (1560, 'recognises an objective'), 'AQA AS 2022 P2 MCQ 01', 'Which one of the following is a macroeconomic objective and not a policy instrument?',
        'Low unemployment', ['Bank Rate', 'Government spending', 'Tax rates', 'The purchase of bonds by the central bank'],
        'Objectives are what a government wants to reach; instruments are what it can change to get there. Bank Rate and bond purchases belong to monetary policy, and spending and taxes to fiscal policy.')
@@ -88,10 +88,10 @@ def objectives(T):
        'Each time people expect the higher inflation, wages catch up and unemployment moves back to the natural rate. To keep it lower, demand must surprise people again with even higher inflation. A one-off rise in inflation is not enough: this is the accelerationist view.')
     mc(OB, (1690, 'why trade-offs may vanish in the long run'), 'AQA 2023 P3 MCQ 25 (shape)', 'Which change would let a government reach faster growth, lower unemployment and lower inflation at the same time?',
        'A lasting rise in the productivity of labour', ['A cut in interest rates', 'A fall in the exchange rate', 'A rise in consumer confidence', 'A rise in public spending on pensions'],
-       'Higher productivity lowers costs and raises capacity, so output can grow without pressure on prices. The other four raise aggregate demand: growth and jobs would improve in the short run, but inflation would rise.')
+       'Higher productivity lowers costs and raises capacity, so output can grow without pressure on prices. Lower interest rates, a lower exchange rate, confidence and public spending raise aggregate demand: growth and jobs would improve in the short run, but inflation would rise.')
     mc(OB, (1660, 'conflict between environment and growth'), 'AQA 2023 P3 MCQ 25 (shape)', 'Which policy is most likely to reduce the conflict between economic growth and protecting the environment?',
        'A tax on carbon, with its revenue spent on clean energy', ['A lower tax on petrol, to raise spending', 'Fewer rules for factories, to lower their costs', 'A subsidy for coal mines, to save jobs', 'A tax on all investment by firms'],
-       'The tax makes firms count the cost of their pollution, and the spending raises both demand and cleaner capacity. The first three wrong answers raise output at the price of more pollution. A tax on investment would slow growth and delay cleaner machines.')
+       'The tax makes firms count the cost of their pollution, and the spending raises both demand and cleaner capacity. Cheaper petrol, fewer rules and coal subsidies raise output at the price of more pollution. A tax on investment would slow growth and delay cleaner machines.')
 
 def growth(T):
     CA, CY, GP, CB, SH = 'Causes of economic growth', 'The economic cycle', 'Output gaps', 'Costs, benefits and sustainability', 'Shocks and instability'
@@ -108,7 +108,7 @@ def growth(T):
        0, [6, -1.5, 1.5, -0.5, 1], lambda v: 'No output gap' if v == 0 else SP1(v), 'Actual output: 1.03 × 1.025 × 1.005 = 1.061. Potential: 1.02 × 1.02 × 1.02 = 1.061. The gap was +1.0% after year 1 and about +1.5% after year 2, and slow growth in year 3 closed it. Slow growth alone does not mean a negative gap.')
     mc(GP, (1690, 'pair of causes that raise demand'), 'AQA Nov 2021 P3 MCQ 22', 'An economy moves from a negative to a positive output gap in two years. Which pair of events could best explain this?',
        'The marginal propensity to consume rises and the currency weakens', ['The marginal propensity to consume rises and the currency strengthens', 'The marginal propensity to consume falls and the currency weakens', 'The marginal propensity to save rises and exports fall', 'Tax rates rise and the currency strengthens'],
-       'Aggregate demand has to rise faster than capacity. With a higher marginal propensity to consume more is spent and the multiplier is larger, and a weaker currency raises exports and lowers imports. In the other pairs at least one event lowers demand.')
+       'Aggregate demand has to rise faster than capacity. With a higher marginal propensity to consume more is spent and the multiplier is larger, and a weaker currency raises exports and lowers imports. A stronger currency, more saving, fewer exports or higher taxes would lower demand.')
     mc(CY, (1620, 'cyclical indicator'), 'AQA AS 2023 P2 MCQ 07', 'Which one of the following usually rises when an economy goes into recession?',
        'The number of firms that go out of business', ['Business investment', 'Imports', 'Revenue from VAT', 'The number of job vacancies'],
        'Weak demand cuts revenue, and some firms cannot cover their costs. Investment, imports, tax revenue and vacancies all move with the cycle and fall in a recession.')

@@ -87,7 +87,7 @@ def adsr(T):
        'Both curves have shifted left. Fewer exports reduce aggregate demand, and dearer energy raises costs. Here the two effects on the price level cancel, but both lower real GDP.', f)
     mc(MU, (1620, 'accelerator'), 'AQA AS 2022 P2 MCQ 10', 'Which statement describes the accelerator?',
        'A faster rise in national income leads firms to invest more', ['A rise in investment leads to a larger rise in national income', 'A rise in investment leads to lower interest rates', 'A rise in national income leads households to save more', 'A rise in the price level leads firms to produce more'],
-       'Firms need more machines when output is growing, so net investment depends on the change in income. The first wrong answer is the multiplier. The two can work together and make the economic cycle stronger.')
+       'Firms need more machines when output is growing, so net investment depends on the change in income. A rise in investment that leads to a larger rise in income is the multiplier. The two can work together and make the economic cycle stronger.')
     mc(EQ, (1590, 'short-lived shock to supply'), 'AQA AS 2022 P2 MCQ 13', 'A hurricane destroys crops, but does no other damage. What is the most likely short-run effect on the country?',
        'A higher price level and lower real GDP', ['A higher price level and higher real GDP', 'A lower price level and higher real GDP', 'A lower price level and lower real GDP', 'No change, as crops are a primary product'],
        'Food becomes scarcer and dearer, and costs rise for firms that use it, so SRAS shifts left. Next year\'s harvest can be normal again, so LRAS is hardly affected.')
@@ -168,7 +168,7 @@ def finance(T):
        'Bonds are borrowing, so debt becomes a larger share of the total. A highly geared company has to pay interest in bad years as well, so it is riskier. New shares and profit that is kept raise the owners\' share and lower gearing.')
     mc(MP, (1690, 'why inflation may stay low after QE'), 'AQA 2019 P3 MCQ 21', 'A central bank has bought many bonds, but inflation is still below target. Which event would be most likely to bring inflation up to the target?',
        'Banks start to lend more of their extra money', ['Households repay more of their debts', 'The exchange rate rises', 'The velocity of circulation falls', 'The government cuts its spending'],
-       'New money raises prices only if it is spent. When banks lend it, spending goes up and aggregate demand rises. In all of the other cases there is less demand or imports are cheaper, which holds inflation down.')
+       'New money raises prices only if it is spent. When banks lend it, spending goes up and aggregate demand rises. Repaying debts, public spending cuts and slower circulation of money mean less demand, and a higher exchange rate makes imports cheaper.')
     mc(RG, (1680, 'purpose of capital and liquidity ratios'), 'AQA 2019 P3 MCQ 23', 'Regulators set a minimum liquidity ratio for banks. What is it meant to make sure of?',
        'That a bank can pay customers who want their money back', ['That a bank\'s owners bear its losses', 'That a bank makes a profit each year', 'That a bank lends only to customers with a job', 'That a bank keeps its interest rates low'],
        'Liquidity means having enough cash, or assets that can be turned into cash quickly. The rule that owners\' money must be there to absorb losses is the capital ratio. A bank can fail for lack of either.')
@@ -196,7 +196,7 @@ def finance(T):
     nu(MM, (1700, 'velocity from a table'), 'AQA Specimen P3 MCQ 23', 'The table shows an economy in two years.\n\n' + tab(['Year', 'M (£bn)', 'P (index)', 'Q (£bn)'], [1, 500, '1.00', '2 000'], [2, 600, '1.08', '2 000']) + '\n\nM is the money supply, P the price level and Q real output. How did the velocity of circulation change?',
        -10, [8, 20, -12, 0, -11.1], lambda v: 'It did not change' if v == 0 else ('It rose by ' if v > 0 else 'It fell by ') + fmt(abs(F(v)), 1) + '%', 'V = PQ ÷ M. Year 1: 2 000 ÷ 500 = 4. Year 2: 1.08 × 2 000 ÷ 600 = 3.6. That is a fall of 10%. As money was spent less often, prices rose by 8% and not by 20%.')
     nu(BS, (1690, 'price change when the yield changes'), 'AQA Specimen P3 MCQ 25', 'A bond with no maturity date pays £50 a year and costs £1 000. The yield on similar bonds rises to 8%.\n\nBy how much is the price of the bond likely to fall?',
-       375, [30, 80, 625, 300, 400], P0, 'The new price gives a yield of 8%: 50 ÷ 0.08 = £625. So the price falls by £375. The answer £625 is the new price and not the fall.')
+       375, [30, 80, 625, 300, 400], P0, 'The new price gives a yield of 8%: 50 ÷ 0.08 = £625. So the price falls by £375. £625 is the new price and not the fall.')
     mc(MM, (1640, 'instrument of the money market'), 'AQA Nov 2021 P3 MCQ 14', 'A government needs money for three months, until its tax revenue comes in. What is it most likely to sell?',
        'Treasury bills', ['Corporate bonds', 'Ordinary shares', 'Thirty-year bonds', 'Reserves of gold'],
        'Treasury bills are short-term loans, often for three months, sold in the money market. Long-term bonds belong to the capital market and would cost interest for thirty years.')

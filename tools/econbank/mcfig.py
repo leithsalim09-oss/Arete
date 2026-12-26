@@ -65,3 +65,8 @@ def smooth(pts, n=8):
 def cycle(trend, actual, pts, alt):
     """actual and trend real GDP over time, in units 0 to 100"""
     return sketch([(trend, 'Trend', -14, 20, True), (smooth(actual), 'Actual', -44, -2)], 'Time', 'Real GDP', alt, pts=pts, origin=False)
+
+_tab = tab
+def tab(head, *rows):
+    """a value table with real minus signs"""
+    return _tab(head, *[[('−' + str(c)[1:]) if str(c)[:1] == '-' and str(c)[1:2].isdigit() else c for c in r] for r in rows])

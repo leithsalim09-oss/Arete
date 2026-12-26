@@ -44,7 +44,7 @@ def register(B):
        'People sell the currency to pay for imports, and few need it to pay for exports. Supply is above demand, so it falls. The deficit shrinks if the demand for exports and imports is elastic enough (the Marshall–Lerner condition). Capital flows can stop this from happening for years.')
     mc(DV, (1590, 'market-based strategy'), 'AQA 2024 P3 MCQ 29', 'Which one of the following is an example of a market-based strategy for development?',
        'Selling state farms to private owners', ['A price paid to farmers above the market price', 'Building state hospitals with foreign aid', 'Quotas on imported food', 'State-run factories that replace imports'],
-       'Market-based strategies rely on private ownership, prices and trade. The other four depend on the state to spend, to plan or to limit trade: interventionist strategies.')
+       'Market-based strategies rely on private ownership, prices and trade. Hospitals, state factories, fixed prices and quotas depend on the state to spend, to plan or to limit trade: interventionist strategies.')
     mc(ER, (1590, 'effects of a weaker pound'), 'AQA Specimen P3 MCQ 05', 'Who in the UK is most likely to gain when the pound falls in value?',
        'A hotel in Scotland with many guests from abroad', ['A baker who buys wheat from Canada', 'A family about to go on holiday to Italy', 'A garage that sells imported cars', 'An airline that pays for its fuel in dollars'],
        'With a weaker pound foreign visitors get more pounds for their money, so a stay in Scotland is cheaper for them. The others all pay for something in foreign money, and it now costs more in pounds.')
