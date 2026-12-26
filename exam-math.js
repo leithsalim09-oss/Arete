@@ -83,6 +83,8 @@
         }
         // (i) as a label stays upright
         if (w === 'i' && ps === '(' && ns === ')') continue;
+        // so does the letter in "part (a)"
+        if (/^[a-h]$/.test(w) && ps === '(' && ns === ')' && prev(p) >= 0 && /^parts?$/i.test(toks[prev(p)].s)) continue;
         // a / A as words: "a positive constant", "A particle"
         if (!display && /^[aA]$/.test(w) && n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()) && !FUNCS.has(ns) && !UNITS.has(ns)) continue;
         t.k = 'i'; continue;

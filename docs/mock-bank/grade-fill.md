@@ -34,3 +34,18 @@ really reaches, February mock topics first.
 | `t_fill5.py`, `fe_` | 1.3.3, 1.5.1 to 1.5.4, 1.7.1, 1.8.1, 1.10.1 to 1.10.3 | Clearing a wall; two ships; big wheel; small-angle limits and equations; symmetry of trig graphs; exact values by quadrant; sec + tan; arccos and arcsin; two-fraction identities; sec², cosec² quadratics; tangent through the origin; a, b from stationary points; squared trig integrals; integrating twice; least magnitude; unknown direction; collinear ratio; vector proofs; rectangles in 3D; a point on a line |
 
 Vectors named a, b, c now print in bold in vector geometry, as on the real paper (`exam-math.js`).
+
+## Batch 4: the topics after February, and the last thin A* topics
+
+143 questions, 29 kinds, in `t_fill6.py` (`fg_`).
+
+| Topics | Kinds |
+|---|---|
+| 1.9.0, 1.9.2, 1.9.4 | Exactly one root; a sign change at an asymptote; why Newton-Raphson overestimates a square root; starting values that fail; an area equation; two plants; a flight that lands; a tin with a fixed surface area |
+| 1.9.1 | Twins of 2023 P1 Q15 and 2019 P2 Q11; proving that an iteration converges; two formulas for one root; a segment of a circle; a speed model |
+| 1.1.0 | No rational roots; a sum of two surds; irrational logs |
+| 1.7.5, 1.8.6 | A leaking cone; a chemical reaction with partial fractions |
+| 1.3.2, 1.8.0, 1.10.3, 1.10.4 | A rectangle in an ellipse; a normal that meets the curve again; differentiate, hence integrate; a locus circle; a point equidistant from two others; three lines through one point |
+| 1.5.5, 1.5.7, 1.6.6, 1.7.0 | Exact values from a cubic; identities for the angles of a triangle; cooling with an unknown room temperature; convex for all x |
+
+"part (a)" now prints upright, as on the real paper (`exam-math.js`).
