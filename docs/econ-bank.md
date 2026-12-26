@@ -406,20 +406,20 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
-| Price determination in a competitive market | 5, 5, 5 | 6, 4, 5 | 4, 5, 5 |
-| The labour market | 5, 5, 5 | 7, 3, 4 | 4, 6, 6 |
-| Market failure | 5, 5, 5 | 7, 4, 5 | 4, 6, 6 |
-| Government intervention | 5, 5, 5 | 6, 3, 3 | 4, 6, 7 |
-| Aggregate demand and supply | 5, 5, 5 | 6, 4, 4 | 4, 5, 6 |
+| Price determination in a competitive market | 5, 5, 5 | 7, 4, 6 | 4, 5, 5 |
+| The labour market | 5, 5, 5 | 8, 3, 5 | 4, 6, 6 |
+| Market failure | 5, 5, 5 | 8, 4, 6 | 4, 6, 6 |
+| Government intervention | 5, 5, 5 | 7, 3, 4 | 4, 6, 7 |
+| Aggregate demand and supply | 5, 5, 5 | 7, 4, 4 | 4, 5, 7 |
 | Measures of economic performance | 5, 5, 5 | 5, 4, 4 | 4, 5, 6 |
-| Financial markets and monetary policy | 5, 5, 5 | 6, 6, 4 | 4, 5, 6 |
-| Fiscal policy | 5, 5, 5 | 5, 4, 5 | 4, 5, 6 |
-| Supply-side policies | 5, 5, 5 | 5, 4, 5 | 4, 5, 6 |
-| The international economy | 5, 5, 5 | 7, 7, 3 | 4, 5, 8 |
-| Elasticity | 5, 5, 5 | 9, 5, 6 | 4, 5, 5 |
+| Financial markets and monetary policy | 5, 5, 5 | 7, 6, 4 | 4, 5, 7 |
+| Fiscal policy | 5, 5, 5 | 6, 4, 5 | 4, 5, 7 |
+| Supply-side policies | 5, 5, 5 | 6, 4, 5 | 4, 5, 7 |
+| The international economy | 5, 5, 5 | 8, 7, 3 | 4, 5, 9 |
+| Elasticity | 5, 5, 5 | 10, 5, 7 | 4, 5, 5 |
 | Production, costs and revenue | 5, 5, 5 | 8, 5, 6 | 4, 5, 5 |
-| Macroeconomic objectives and policy | 5, 5, 5 | 5, 4, 4 | 4, 5, 7 |
-| Economic growth | 5, 5, 5 | 5, 4, 4 | 4, 5, 7 |
+| Macroeconomic objectives and policy | 5, 5, 5 | 6, 4, 4 | 4, 5, 8 |
+| Economic growth | 5, 5, 5 | 6, 4, 4 | 4, 5, 8 |
 | Economic methodology and the economic problem | 6, 5, 5 | 5, 4, 4 | 3, 5, 6 |
 | Individual economic decision making | 5, 5, 5 | 5, 4, 3 | 4, 5, 7 |
 | Market structures | 5, 5, 5 | 5, 6, 5 | 4, 3, 5 |
@@ -533,6 +533,12 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
   exact (Kodak filed for bankruptcy protection in 2012; food producers' profits rose with food prices in 2022 to 2023,
   instead of an unsourced "record profits in 2024"). Watch for: explanations that name wrong options the question does
   not show, and stimulus facts that sound precise but have no source.
+
+### Third contexts (26 Dec 2026)
+
+`x_ctx_micro.py` and `x_ctx_macro.py` hold one more full 40-mark context for each of the 12 February mock topics, so those
+topics have three each. Every figure is real and dated in the explanation. Before adding another, check the titles in
+`packs-econ-mock.js` as well as the bank: social care, cocoa, vapes, Turkey and the UK's own budget are taken there.
 
 ## Adding a topic
 
