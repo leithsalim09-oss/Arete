@@ -4,14 +4,9 @@ symmetric against asymmetric) or is a full algorithm or a banded essay is A*. Ev
 algorithm is worked out or run here."""
 import math
 import pseudo
-from core import svg_tables
 from more import S, Set, essay, SYN
+from runs import out, model, table
 from t_sql2 import D, model as sql
-
-def out(lines, env=None, inputs=None): return [t[0] if len(t) == 1 else t for t in pseudo.run(lines, env, inputs)['OUT']]
-def model(lines, more=''): return 'Model answer (run on test data):\n' + '\n'.join(lines) + '\nAlternative solutions are acceptable if correct.' + more
-def sp(n): return format(n, ',').replace(',', ' ')
-def table(head, rows, cap=''): return svg_tables([(cap, head, [[str(c) for c in r] for r in rows])])
 
 def register(B):
     databases(B); hashing(B); security(B); systems(B); networks(B)
