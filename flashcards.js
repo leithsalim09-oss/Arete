@@ -198,12 +198,15 @@
     const s = (A.state.subjects || []).find((x) => x.name === String(deck).split('::')[0]), e = s && A.focusExams && A.focusExams().find((x) => x.subjectId === s.id);
     return e && (examTs(e) - F.dayStart(now)) / A.DAY > 14 ? Math.max(90, Math.ceil(n / 3)) : n;
   };
+  // the day before a test with weak topics, "all decks" is without the other subjects' reviews and new cards (R.rests in revise.js).
+  // Their own decks still open. A card half learnt today is finished
+  F.resting = (top) => { const s = (A.state.subjects || []).find((x) => x.name === top); return !!(s && A.revise && A.revise.rests && A.revise.rests(s.id)); };
   F.tops = () => Array.from(new Set(F.all().map((c) => c.deck.split('::')[0])));
   F.counts = (deck, now) => {
     now = now || Date.now();
     if (!deck) {
       const out = { new: 0, learn: 0, review: 0, total: 0, studied: 0 };
-      F.tops().forEach((t) => { const c = own(t, now); Object.keys(out).forEach((k) => { out[k] += c[k]; }); });
+      F.tops().forEach((t) => { const c = own(t, now); if (F.resting(t)) c.new = c.review = 0; Object.keys(out).forEach((k) => { out[k] += c[k]; }); });
       return out;
     }
     const c = own(deck, now), top = deck.split('::')[0];
@@ -230,7 +233,7 @@
     const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
     if (learning.length && learning[0].due <= now) return learning[0];
     const cn = F.counts(s.deck, now);
-    const room = {}, ok = (c, k) => { const t = c.deck.split('::')[0]; if (!room[t]) room[t] = F.counts(s.deck && s.deck.split('::')[0] === t ? s.deck : t, now); return room[t][k] > 0; };
+    const room = {}, ok = (c, k) => { const t = c.deck.split('::')[0]; if (!room[t]) room[t] = !s.deck && F.resting(t) ? { new: 0, review: 0 } : F.counts(s.deck && s.deck.split('::')[0] === t ? s.deck : t, now); return room[t][k] > 0; };
     const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now && ok(c, 'review')).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
     const news = cn.new ? F.newOrder(cards.filter((c) => c.queue === 'new' && ok(c, 'new')), now) : [];
     if (reviews.length && news.length) {

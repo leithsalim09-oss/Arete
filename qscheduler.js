@@ -127,8 +127,9 @@
   // input: { now, dayMode ('school'|'weekend'|'light'|'off', optional), topics [], exams [{subjectId, name, date, test}],
   //          sessionsToday [{topicId, subjectId, score, expected, poor, size, probe}], papersToday [{subjectId, topicIds}], cardsDone (false when the
   //          day's cards target is not done), subjectLast {subjectId: ts of the last session}, subjectsOff [subjectId] }
+  // focus: { whole (a test tomorrow with weak topics: only its topics), ids, share { subjectId: its part of today, 0 to 1 }, name }, or null
   function plan(input) {
-    const now = input.now, notes = [], skipped = [];
+    const F = input.focus, whole = !!(F && F.whole), inTest = {}, now = input.now, notes = [], skipped = [];
     const kind = dayKind(now, input.dayMode), today = key(now);
     const done = input.sessionsToday || [], papers = input.papersToday || [];
     const p = pace(input.topics), behind = CFG.MOST[kind] && p[kind] > CFG.CAP[kind];
@@ -136,13 +137,14 @@
     // half the day measures topics with no grade when he is behind, because they are the furthest from A*
     const PROBES = behind ? Math.max(CFG.PROBES[kind], Math.ceil(cap / 2)) : CFG.PROBES[kind];
     if (behind) notes.push(p.short + ' topics on your next tests are not at A* yet, so today has ' + cap + '.');
+    if (whole) { F.ids.forEach((id) => { inTest[id] = 1; }); notes.push('Your ' + F.name + ' is tomorrow and parts of it are weak, so every session is on it.'); }
     let dayBefore = false;
     const blocked = {}; (input.subjectsOff || []).forEach((s) => { blocked[s] = 'switched off'; });
     papers.forEach((p) => { if (p.subjectId) blocked[p.subjectId] = 'a paper is booked today'; });
     (input.exams || []).forEach((e) => {
       const d = Math.round((kd(e.date) - mid(now)) / DAY);
       if (d === 0) blocked[e.subjectId] = 'its test is today';
-      if (d === 1) { cap = Math.min(cap, 1); dayBefore = true; notes.push('The day before ' + e.name + ': one light session on something strong, nothing new.'); }
+      if (d === 1 && !whole) { cap = Math.min(cap, 1); dayBefore = true; notes.push('The day before ' + e.name + ': one light session on something strong, nothing new.'); }
     });
     const doneTopics = {}; done.forEach((s) => { doneTopics[s.topicId] = 1; });
     papers.forEach((p) => (p.topicIds || []).forEach((id) => { doneTopics[id] = 1; }));
@@ -161,11 +163,12 @@
     const cands = [], thin = [];
     (input.topics || []).forEach((t) => {
       if (blocked[t.subjectId]) return skipped.push({ topicId: t.id, name: t.name, why: blocked[t.subjectId] });
+      if (whole && !inTest[t.id]) return skipped.push({ topicId: t.id, name: t.name, why: 'not on tomorrow\'s test' });
       if (doneTopics[t.id]) return skipped.push({ topicId: t.id, name: t.name, why: 'done today' });
       if (t.snoozeUntil && t.snoozeUntil > now) return skipped.push({ topicId: t.id, name: t.name, why: 'snoozed' });
       if ((t.sessions7 || 0) >= CFG.MAX_PER_WEEK && !(t.examDays != null && t.examDays <= CFG.EXAM_NEAR)) return skipped.push({ topicId: t.id, name: t.name, why: 'already ' + t.sessions7 + ' sessions this week' });
       const wait = (CFG.SMALL_BANK.find((b) => (t.bank || 0) < b[0]) || [0, 0])[1];
-      if (t.last != null && wait && (now - t.last) / DAY < wait) return skipped.push({ topicId: t.id, name: t.name, why: 'small bank, waits ' + wait + ' days between sessions' });
+      if (!whole && t.last != null && wait && (now - t.last) / DAY < wait) return skipped.push({ topicId: t.id, name: t.name, why: 'small bank, waits ' + wait + ' days between sessions' });
       const n = need(t, now);
       if ((t.ready || 0) < CFG.READY) { thin.push({ topicId: t.id, name: t.name, need: n.need, ready: t.ready || 0, wants: CFG.READY }); return; }
       cands.push({ t, need: n.need, P: n.P });
@@ -190,7 +193,7 @@
       let best = null;
       // with nothing graded left to offer, topics with no grade fill the day
       const canMeasure = probes < PROBES || !pool.some((c) => c.t.grade);
-      const scored = pool.map((c) => ({ c, adj: c.need * Math.pow(CFG.SAME_SUBJECT, bySub[c.t.subjectId] || 0) * (0.75 + 0.5 * (p.bySub[c.t.subjectId] || 0)) }))
+      const scored = pool.map((c) => ({ c, adj: c.need * Math.pow(CFG.SAME_SUBJECT, bySub[c.t.subjectId] || 0) * (0.75 + 0.5 * (p.bySub[c.t.subjectId] || 0)) * (F && F.share ? 0.2 + 2 * (F.share[c.t.subjectId] || 0) : 1) }))
         .filter((z) => z.c.t.grade || canMeasure).sort((a, b) => b.adj - a.adj);
       if (easyMode) { // a strong topic, whatever its need
         const rested = pool.filter((c) => c.t.grade && (c.t.last == null || (now - c.t.last) / DAY >= 2));
@@ -198,11 +201,11 @@
         if (best) best = { c: best, adj: 0, easy: true };
       } else {
         if (canMeasure && isProbeSlot(slot)) {
-          const ps = pool.filter((c) => !c.t.grade).sort((a, b) => ((a.t.examDays == null) - (b.t.examDays == null)) || (b.need - a.need) || ((a.t.order || 0) - (b.t.order || 0)));
+          const ps = pool.filter((c) => !c.t.grade).sort((a, b) => ((a.t.examDays == null) - (b.t.examDays == null)) || (F && F.share ? (F.share[b.t.subjectId] || 0) - (F.share[a.t.subjectId] || 0) : 0) || (b.need - a.need) || ((a.t.order || 0) - (b.t.order || 0)));
           if (ps.length) best = { c: ps[0], adj: ps[0].need };
         }
         // the last slot goes to a subject with nothing for too long, if it has anything worth testing
-        const lastSlot = slot === remaining - 1 && picks.length > 0;
+        const lastSlot = !F && slot === remaining - 1 && picks.length > 0;
         if (!best && lastSlot) {
           const lonely = scored.filter((z) => !bySub[z.c.t.subjectId] && z.adj >= 0.1 && (!(input.subjectLast || {})[z.c.t.subjectId] || (now - input.subjectLast[z.c.t.subjectId]) / DAY >= CFG.SUBJECT_FLOOR_DAYS));
           if (lonely.length) best = lonely[0];

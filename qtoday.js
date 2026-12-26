@@ -62,6 +62,7 @@
     const papersToday = [];
     ((A.sprint && A.sprint.all && A.sprint.all()) || []).forEach((sp) => {
       if (sp.status !== 'booked' || sp.day !== key) return;
+      const f = A.revise && A.revise.focus ? A.revise.focus() : null; if (f && (f.whole.length || f.close.includes(sp.subjectId))) return; // with a weak test this close, a booked paper does not hold its Qualifying up
       const e = (A.state.exams || []).find((z) => z.id === sp.examId);
       if (!e || !(e.topicIds || []).length) return; // it cannot be sat until its topics are picked, so it holds nothing up
       papersToday.push({ subjectId: sp.subjectId, topicIds: e.topicIds });
@@ -71,7 +72,9 @@
     const c = A.fc ? A.fc.readyCounts('', now) : { new: 0, learn: 0, review: 0 }, due = c.new + c.learn + c.review;
     // a school holiday counts as a weekend day (the dates are in revise.js)
     const dayMode = A.revise && A.revise.load(key) > 1 ? 'weekend' : undefined;
-    return { now, dayMode, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
+    // a close test with weak topics takes over Qualifying too (R.focus in revise.js)
+    const f = A.revise && A.revise.focus ? A.revise.focus() : null, fe = f && (A.state.exams || []).find((e) => e.id === f.exam);
+    return { now, dayMode, focus: f && { whole: f.whole.length > 0, ids: f.ids, share: f.share, name: fe ? fe.name : 'exam' }, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
       exams: (A.state.exams || []).filter((e) => e.date).map((e) => ({ subjectId: e.subjectId, name: e.name, date: e.date })) };
   };
 
