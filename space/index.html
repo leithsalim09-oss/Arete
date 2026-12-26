@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="notebook.css">
 <link rel="stylesheet" href="books.css">
 <link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="formulas.css">
+<link rel="stylesheet" href="windows.css">
 </head>
 <body data-at="write">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -42,7 +44,7 @@
       <button id="undo" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
       <button id="redo" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
     </div>
-    <div class="out"><button id="calcb" class="ic" aria-label="Calculator" title="Calculator" aria-expanded="false" aria-controls="calc"><svg><use href="#i-calc"/></svg></button><button id="new" class="ic" aria-label="Start something new" title="Start something new"><svg><use href="#i-plus"/></svg></button><button id="paper" class="ic" aria-label="Paper and page"><svg><use href="#i-page"/></svg></button><button id="marks" class="ghost" aria-haspopup="dialog">Marks</button><button id="copy" class="go">Copy page</button></div>
+    <div class="out"><button id="calcb" class="ic" aria-label="Calculator" title="Calculator" aria-expanded="false"><svg><use href="#i-calc"/></svg></button><button id="new" class="ic" aria-label="Start something new" title="Start something new"><svg><use href="#i-plus"/></svg></button><button id="paper" class="ic" aria-label="Paper and page"><svg><use href="#i-page"/></svg></button><button id="marks" class="ghost" aria-haspopup="dialog">Marks</button><button id="copy" class="go">Copy page</button></div>
   </header>
   <div class="desk">
     <div id="view"><div id="stack"></div></div>
@@ -52,7 +54,6 @@
     <div id="steps" hidden></div>
     <div id="replay" hidden><button id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button><div class="track"><div id="stops"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Where in the replay"></div><span id="gap"></span><button id="endplay">Done</button></div>
   </div>
-  <aside id="calc" aria-label="Calculator" hidden><header><b>fx-CG100</b><button id="calcx" class="ic" aria-label="Close calculator"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></aside>
 </main>
 
 <main id="sky">
@@ -85,5 +86,9 @@
 <script src="copies.js"></script>
 <script src="cloud.js"></script>
 <script src="app.js"></script>
+<script src="formulas.js"></script>
+<script src="ink-layer.js"></script>
+<script src="video.js"></script>
+<script src="windows.js"></script>
 </body>
 </html>

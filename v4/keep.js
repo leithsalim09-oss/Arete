@@ -34,6 +34,10 @@
     const d = document.createElement('div'); d.innerHTML = A.qRows(q).map((r, i) => `<p class="${A.qx.rowMarks(r) ? (ticks[i] ? 'yes' : 'no') : ''}">${q.type === 'self' ? '' : `<b>${esc(r[0])}</b> `}${r[2] ? `(${esc(r[2])}) ` : ''}${A.questionMath(r[1], q.subjectId)}</p>`).join('');
     away().append(d); try { if (A.typesetNow) await A.typesetNow(d); breaks(d); return d.innerHTML; } finally { d.remove(); }
   };
+  // the question bank for the Questions window in Space (space/windows.js): what a topic has, and one question set as exam paper with its answer.
+  // Unseen papers and the stretch set are kept in files of their own, so they are never in here
+  V.bankFor = (tid) => A.state.questions.filter((q) => q.topicId === tid && !q.partOf && (q.style === 'exam' || q.type === 'mcq')).sort((a, b) => A.qRating(a) - A.qRating(b)).map((q) => ({ id: q.id, marks: A.qMarks(q), kind: q.subjectId === 'econ' ? (q.type === 'mcq' ? 'Multiple choice' : A.qMarks(q) + ' marks') : A.rankOf(A.qRating(q)) }));
+  V.bankQuestion = async (id) => { const q = A.state.questions.find((x) => x.id === id); if (!q) return null; const b = await block(q); return { ...b, scheme: (await marking(q, [])).replace(/<p class="no">/g, '<p>'), marks: A.qMarks(q) }; };
   // the app's ink is on a page 1000 wide; a page in Space is 720, less its margins
   const ink = (S) => { let t = 0; return (S || []).filter((s) => s.length).map((s) => { const d = 60 + s.length * 9, k = { k: 'p', c: 'ink', w: 2.6, t, d, p: s.flatMap(([x, y, p]) => [x * 0.632 + 44, y * 0.632 + 14, p]) }; t += d + 160; return k; }); };
   const page = async (o) => ({ tid: o.q.topicId, q: [await block(o.q, o.picked)], s: ink(o.ink), mark: { t: '', h: await marking(o.q, o.ticks), got: A.earned(o.q, o.ticks), of: A.qMarks(o.q) }, ...(o.lab ? { lab: o.lab } : {}) });

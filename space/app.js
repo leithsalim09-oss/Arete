@@ -396,14 +396,6 @@
     $('#mine').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b && b.dataset.id !== p.id) open(pages.get(b.dataset.id), true); else if (b) closePop(); };
   };
 
-  /* ---------- the calculator, beside the page ---------- */
-  const calc = (on) => {
-    const c = $('#calc'); if (on && !$('iframe', c)) { const f = document.createElement('iframe'); f.title = 'fx-CG100'; f.src = '../cg100-new/index.html#paper'; c.append(f); } // loaded the first time you want it
-    c.hidden = !on; body.classList.toggle('calc', on); $('#calcb').setAttribute('aria-expanded', on); closePop(); if (on) $('iframe', c).focus({ preventScroll: true }); else if (c.contains(document.activeElement)) $('#calcb').focus({ preventScroll: true });
-  };
-  $('#calcb').onclick = () => calc($('#calc').hidden); $('#calcx').onclick = () => calc(false);
-  addEventListener('message', (e) => { const f = $('#calc iframe'); if (f && e.source === f.contentWindow && e.origin === location.origin && e.data === 'arete:close-calculator') calc(false); });
-
   /* ---------- a copy of everything, saved as a file (copies.js) ---------- */
   const copies = Copies({ cloud: () => cloud, $, icon, plural, pages, sets, pref, toast, showPop, closePop, pop, real, shut: (z) => z in KIND, text,
     async took(list) { // each thing in the file: put in if it isn't here, or if the one in the file is newer
@@ -440,7 +432,7 @@
     else if (cmd && k === 'y') { e.preventDefault(); ink.redo(); buttons(); }
     else if (cmd && k === 'c' && !String(getSelection())) { e.preventDefault(); $('#copy').click(); }
     else if (cmd || e.altKey) return;
-    else if (k === 'escape') { if (rp) endReplay(); else if (!$('#calc').hidden) calc(false); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else goSky(); }
+    else if (k === 'escape') { if (rp) endReplay(); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else goSky(); }
     else if ((k === 'backspace' || k === 'delete') && ink.selection) { ink.remove(); buttons(); }
     else if ({ p: 1, h: 1, e: 1, l: 1, t: 1 }[k]) setTool({ p: 'pen', h: 'hl', e: 'rub', l: 'lasso', t: 'tape' }[k]);
     else if (k === 'n') $('#new').click(); else if (k === 'arrowleft') step(-1); else if (k === 'arrowright') step(1);
@@ -456,5 +448,5 @@
     open(pages.get(pref.get('last')) || newest([...pages.values()])[0] || add({}), true); flush();
     if (inside) { body.classList.add('inside'); goSky(); started(); tell({ is: 'ready' }); } else if (location.hash === '#sky') goSky(); cloud.begin();
   })();
-  window.NB = { cloud, ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet }; // for testing
+  window.NB = { cloud, ink, flush, pages, sets, open, goSky, arrive, sky, enter, books, toSet, addSet, toast }; // for windows.js, and testing
 })();
