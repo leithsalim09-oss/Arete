@@ -578,7 +578,7 @@ which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018
   - Four options built the same way and about as long as each other, each wrong one a real mistake (right cause and wrong
     direction, right method and wrong base). Give four or more wrong options, so that the keys can be spread over A to D.
   - The right option was the longest in 58% of the worded questions in the draft and clearly the longest in 26%. Now it is
-    42% and 4%. The older questions in the bank have not been changed.
+    42% and 4%. The older questions have been given the same wording: see "Rewording" below.
 - `aqa-sheet.js` prints "the table" in a multiple choice question as "Table 1", with that name in bold above the table.
 
 ## Adding a topic
@@ -596,3 +596,19 @@ wrong options, so the keys can be balanced), add it to `MODULES` in `gen.py`, gi
 sub-topic has a question that really is A*), run it, bump
 `VERSION` in `sw.js`, and add the topic above with its spec coverage. Keep ids stable: `gen.py` keeps the id an older
 pack gave the same question text.
+
+## Rewording (26 Dec 2026)
+
+The multiple choice written before 26 Dec 2026 had the right economics in plainer words than AQA uses, and the right
+option was the longest one in more than half of them. `tools/econbank/reword.json` holds the new wording, one entry per
+question id: `was` (the old question and options, still what the topic files write), then the new `q`, `options`, `answer`
+and `explanation`. `gen.py` builds the bank from the old wording first, so ids, ratings, sub-topics and saved progress
+stay as they were, and puts the new wording in last. It stops if a topic file no longer matches `was`.
+
+- To change a question that has been reworded, edit its entry in `reword.json`, not the topic file.
+- The rules are the ones in "Multiple choice batch, 26 Dec 2026". Four options of similar length, every wrong one a real
+  mistake, and the explanation must not talk about an option that is no longer there.
+- Letters stay evenly spread in each topic (`gen.py` checks). If you add an entry, choose the order of its options so that
+  this still holds.
+- Row labels in a table are 14 characters at most, or the row is not drawn as a table. Put the long name in the text.
+- Done: all 19 topics (1,072 questions), the 12 February mock topics first.
