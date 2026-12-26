@@ -77,6 +77,10 @@ roots, Newton-Raphson, trapezium rule, numerical methods in context, vectors 1.1
 topics keep A* and S (proof, parametric, geometric series, harmonic form, trig equations, proofs and models, growth
 and decay, first principles and second derivative, applications, chain/product/quotient, implicit and parametric,
 forming DEs, areas, integration by substitution, integration by parts (1.8.7, split from 1.8.4 on 22 Dec 2026), partial fractions in integration, DEs, iteration, vector problem solving).
+**Changed 26 Dec 2026** (`docs/mock-bank/grade-fill.md`). Indices, surds, straight lines, exponential functions, logarithms,
+limit of a sum, and vectors in two and three dimensions now stop at **B**: no real question mainly on them has gone above
+B. Circles (1.3.1) and functions (1.2.6) are no longer capped, because real papers have had A* parts there. Parametric
+modelling (1.3.3) stops at A. The live list is `A.TOPIC_CAP` in `grades.js`.
 Statistics, Mechanics and Economics are not capped. In Comp Sci only Boolean logic is, at A (26 Dec 2026, `docs/cs-bank.md`). Evidence: `docs/difficulty-calibration.md` section 4.
 
 **26 Dec 2026 (grade fill, `docs/mock-bank/grade-fill.md`).** Three changes, each from the 17 real papers held:
