@@ -75,7 +75,7 @@ function findPhrase(toks, phrase, taken) {
   return null;
 }
 function markPoint(text, pt) {
-  if (pt.re) return {hit: pt.re.some(r => new RegExp(r, 'i').test(text.replace(/\s+/g, ' ').trim())), used: []};
+  if (pt.re) return {hit: (pt.line ? text.split(/\n|;/) : [text]).some(t => pt.re.some(r => new RegExp(r, 'i').test(t.replace(/\s+/g, ' ').trim()))), used: []};
   const toks = tokens(text);
   // `not` holds the phrases that turn a right answer into a wrong one, such as 'do not reject'
   if (pt.not && pt.not.some(x => findPhrase(toks, x))) return {hit: false, used: []};

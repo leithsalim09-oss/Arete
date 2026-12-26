@@ -221,7 +221,7 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Spec line | Cards |
 |---|---|
 | Types of language | `cs-c1-paradigms` JQ, `cs-c1-lang-types` JQ, `cs-c1-lang-fit` K, `cs-c1-procedural-pros` Q, `cs-c1-plan-paradigms` Q |
-| Objects, classes and methods | `cs-c1-class-object` JQ, `cs-c1-inheritance` QK, `cs-c1-encapsulation` QK, `cs-c1-class-code` K, `cs-c1-oop-proscons` Q **(more to come)** |
+| Objects, classes and methods | `cs-c1-class-object` JQ, `cs-c1-inheritance` QK, `cs-c1-encapsulation` QK, `cs-c1-class-code` K, `cs-c1-oop-proscons` Q, `cs-c1-write-class` QK |
 | Why languages are standardised | `cs-c1-lang-standards` QK |
 | Ambiguity in natural language | `cs-c1-ambiguous-sentence` K, `cs-c1-unambiguous` JQ |
 | Syntax diagrams and BNF | `cs-c1-bnf-allowed` Q, `cs-c1-bnf-write` QK, `cs-c1-syntax-diagram` QK, `cs-c1-bnf-spot` K |
@@ -235,8 +235,8 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Feasibility, cost, time and budget | `cs-c1-feasibility` QK |
 | Ways to investigate | `cs-c1-investigate-which` K, `cs-c1-investigate-proscons` Q |
 | Abstraction and decomposition | `cs-c1-abstraction` Q, `cs-c1-decomposition` Q, `cs-c1-abstraction-or` J |
-| Data flow diagrams | `cs-c1-dfd-symbols` J, `cs-c1-dfd-spot` K **(more to come)** |
-| Choosing hardware and software | **No card yet** |
+| Data flow diagrams | `cs-c1-dfd-symbols` J, `cs-c1-dfd-spot` K, `cs-c1-dfd-draw` QK |
+| Choosing hardware and software | `cs-c1-choose-kit` JQK |
 | Changeover | `cs-c1-changeover` JQ, `cs-c1-changeover-which` K |
 | Alpha, beta and acceptance testing | `cs-c1-test-types` JQK |
 | Maintenance | `cs-c1-maintenance` JQ |
@@ -247,7 +247,7 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 
 | Spec line | Cards |
 |---|---|
-| Current approaches to interface design | `cs-c1-nl-interface` Q **(more to come)** |
+| Current approaches to interface design | `cs-c1-hci-approaches` JQK, `cs-c1-nl-interface` Q |
 | Natural language interfaces and spoken ambiguity | `cs-c1-nl-interface` Q, `cs-c1-spoken-ambiguous` QK |
 | Design review | `cs-c1-design-review` Q |
 | Judging a finished system | `cs-c1-judge-system` JQ |
@@ -256,7 +256,7 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 
 | Spec line | Cards |
 |---|---|
-| Tools for analysis, specification, design and testing | `cs-c1-tools-stages` J **(more to come)** |
+| Tools for analysis, specification, design and testing | `cs-c1-tools-stages` J, `cs-c1-case-tools` QK |
 | IDEs and debugging tools | `cs-c1-ide` JQ, `cs-c1-debug-tools` JQK |
 | Version management | `cs-c1-version-management` JQK |
 

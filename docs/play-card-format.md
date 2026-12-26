@@ -69,7 +69,7 @@ A whole part can be a case: with `cases: [{a: part}]` and `parts: ['{a}']`, each
 | spot | find the wrong line | `lines`, `wrong`, `fix` |
 | draw | draw and read a diagram | below |
 
-CREATE TABLE uses `type` with `code: true` and `re` on each point.
+CREATE TABLE uses `type` with `code: true` and `re` on each point. A point with `line: true` has to be found on one line, which stops the parts of a list of arrows mixing.
 
 **Marking typed answers.** `ways` is a list of ways to earn the point. Each way is a list of groups, and one phrase from every group must appear. `'rais*'` matches any ending. Small spelling slips are allowed. Write the synonyms a student would really use. "I said this" covers the rest. Copying out the question must earn nothing. One loose word must not earn a mark either, unless that word is the whole answer: "fixed" is not "fixed length". If a point has a direction, the marking must need it: "interest rates" alone is not "interest rates fall". `not: ['do not reject']` on a point stops a phrase that makes it wrong.
 
