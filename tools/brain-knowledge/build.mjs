@@ -110,6 +110,10 @@ const FILES = {
     [P + '2025-p2.md', 'Edexcel 2025 Paper 2', MATHS, 'June 2025 Paper 2, with the real mark scheme.'],
     [P + '2026-p1.md', 'Edexcel 2026 Paper 1', MATHS, 'June 2026 Paper 1: every question described with answers (from the question paper, no mark scheme).'],
     [P + '2026-p2.md', 'Edexcel 2026 Paper 2', MATHS, 'June 2026 Paper 2 Q2 to Q15: every question described with answers (from the question paper, no mark scheme).'],
+    ['docs/paper3-guide.md', 'Edexcel Paper 3 guide: Statistics and Mechanics', MATHS, 'What Paper 3 looks like, how often each topic comes up, how high each goes, wording, mark scheme rules and where students lose marks. From every real Paper 3, 2018 to 2025. Read before any question on a 2.x or 3.x topic.'],
+    [P + 'paper3-statistics.md', 'Edexcel Paper 3 Statistics, 2018 to 2025', MATHS, 'Every real 9MA0/31 question: marks, topic, shape and rank.'],
+    [P + 'paper3-mechanics.md', 'Edexcel Paper 3 Mechanics, 2018 to 2025', MATHS, 'Every real 9MA0/32 question: marks, topic, shape and rank.'],
+    ['docs/mock-bank/paper3-fill.md', 'Paper 3 questions written for the bank', MATHS, 'Every kind of Statistics and Mechanics question written from the real Paper 3s, by topic and grade.'],
     [P + 'madasmaths-mp1.md', 'MadasMaths MP1 practice papers', MATHS, 'IYGB MP1 papers A, B, E, H, J and R.'],
     [P + 'madas-topic-books.md', 'MadasMaths topic books: stars to ranks', MATHS, 'Six Madas topic books (integration, trig, exp and logs, transformations, binomial, differentiation): question shapes by star and what each star means on the B/A/A*/S scale.'],
     ['docs/maths-stretch.md', 'Maths stretch set: harder than A*', MATHS, 'The separate set of Pure questions above A*: where it lives, why it never touches ratings or papers, the level, how each answer is checked, how to add one.'],
@@ -198,7 +202,7 @@ notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Cl
     const src = read(f), m = src.match(/A\.SEEDS\.packs\["([^"]+)"\] = (\[[\s\S]*\]);/);
     if (m) packs[m[1]] = JSON.parse(m[2]);
   }
-  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', econ: 'AQA topic bank', 'econ-mock': 'February mock options', 'maths-pure': 'old generated', 'maths-stats': 'old generated', 'maths-mech': 'old generated' };
+  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', econ: 'AQA topic bank', 'econ-mock': 'February mock options', 'maths-pure': 'old generated', 'maths-stats': '1:1 Paper 3 and older drills', 'maths-mech': '1:1 Paper 3 and older drills' };
   const rank = (r) => (r < 1550 ? 'below B' : r < 1700 ? 'B' : r < 1900 ? 'A' : 'A*');
   const rows = {};
   for (const [name, list] of Object.entries(packs)) for (const q of list) {
@@ -215,7 +219,7 @@ notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Cl
   const stretch = { count: stretchQs.length, marks: stretchQs.reduce((a, q) => a + q.marks, 0) };
   const total = (k) => (packs[k] || []).length;
   notes.push({ title: LEDGER, body: '#core #claude #claim\n\n# ' + LEDGER + '\n\nBuilt from the packs in the Areté repo, so it is up to date with every release. **The connector can\'t see these questions:** arete_overview, bank_summary and read_questions count only questions saved through the connector, so a topic showing 0 there may already be full. Check this table before claiming a topic, and see [[Claim board: how Claudes share the bank]]. Back to [[Claude identity chip (read this first)]].\n\n' +
-    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', Economics ' + total('econ') + ' plus ' + total('econ-mock') + ' February mock options, older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel. All of Pure has been rebuilt; Statistics and Mechanics have not. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
+    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', Economics ' + total('econ') + ' plus ' + total('econ-mock') + ' February mock options, older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel. All of Pure has been rebuilt. In Statistics and Mechanics, everything at B or above written since 26 Dec 2026 is 1:1 from the real Paper 3s; the older ones are drills, mostly below B. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
     '## Maths\n' + table('maths') + '\n\n## Computer Science\n' + table('cs') + '\n\n## Economics\nThe February mock options are whole 40-mark contexts and essay pairs. See [[Economics question bank: standard, ranks and review log]].\n\n' + table('econ') + '\n\n## Maths stretch set (not in the totals)\n' + stretch.count + ' Pure questions, ' + stretch.marks + ' marks, all S (harder than A*), kept out of ratings and normal papers. See [[Maths stretch set: harder than A*]].\n' });
 }
 
