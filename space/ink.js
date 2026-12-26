@@ -72,6 +72,20 @@
   const hits = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
   const segDist = (x, y, a, b, c, d) => { const dx = c - a, dy = d - b, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / l)) : 0; return Math.hypot(x - a - t * dx, y - b - t * dy); };
 
+  /* ---------- scribble over writing and it is rubbed out ---------- */
+  // a scribble goes back and forth at least five times, close together. It rubs out what it mostly covers; over nothing, it is just ink
+  const scribble = (s, list) => {
+    const p = s.p, n = p.length / 3; if (s.k !== 'p' || n < 12) return []; let mx = 0, my = 0, xx = 0, yy = 0, xy = 0; for (let i = 0; i < p.length; i += 3) { mx += p[i] / n; my += p[i + 1] / n; }
+    for (let i = 0; i < p.length; i += 3) { const a = p[i] - mx, b = p[i + 1] - my; xx += a * a; yy += b * b; xy += a * b; }
+    const t = Math.atan2(2 * xy, xx - yy) / 2, turns = (c, d) => { // how many times it doubles back along one direction, and how wide it is the other way
+      let lo = 1e9, hi = -1e9, l2 = 1e9, h2 = -1e9; const v = []; for (let i = 0; i < p.length; i += 3) { const a = p[i] * c + p[i + 1] * d, b = p[i + 1] * c - p[i] * d; v.push(a); lo = Math.min(lo, a); hi = Math.max(hi, a); l2 = Math.min(l2, b); h2 = Math.max(h2, b); }
+      const step = (hi - lo) * 0.3; let dir = 0, top = v[0], k = 0; v.forEach((a) => { if (dir >= 0 && a > top || dir <= 0 && a < top) { if (!dir && Math.abs(a - top) > step) dir = Math.sign(a - top); if (dir) top = a; } else if (dir && Math.abs(a - top) > step) { dir = -dir; top = a; k++; } }); return { k, long: hi - lo, wide: h2 - l2 };
+    };
+    if (![t, t + Math.PI / 2].some((a) => { const r = turns(Math.cos(a), Math.sin(a)); return r.k >= 4 && r.long > 10 && r.wide / (r.k + 1) < 16; })) return [];
+    const on = (x, y) => { for (let i = 3; i < p.length; i += 3) if (segDist(x, y, p[i - 3], p[i - 2], p[i], p[i + 1]) < 9) return true; return false; };
+    return list.filter((o) => { if (o.k === 't' || !hits(o.b, s.b)) return false; let all = 0, got = 0; for (let i = 0; i < o.p.length; i += 3) { const j = Math.min(i + 3, o.p.length - 3), l = Math.hypot(o.p[j] - o.p[i], o.p[j + 1] - o.p[i + 1]), m = Math.max(1, Math.ceil(l / 5)); for (let q = 0; q < m; q++) { all++; if (on(o.p[i] + (o.p[j] - o.p[i]) * q / m, o.p[i + 1] + (o.p[j + 1] - o.p[i + 1]) * q / m)) got++; } } return got / all >= 0.45; });
+  };
+
   /* ---------- hold still at the end of a stroke and it straightens ---------- */
   function tidy(p) {
     const n = p.length / 3, x0 = p[0], y0 = p[1], x1 = p[p.length - 3], y1 = p[p.length - 2], b = box(p, 0), w = b[2] - b[0], h = b[3] - b[1], chord = Math.hypot(x1 - x0, y1 - y0);
@@ -322,6 +336,7 @@
         if (!a.snap && a.tail) a.s.p.push(a.lx, a.ly, a.s.p[a.s.p.length - 1] * (a.type === 'pen' ? 0.8 : 0.75));
         a.s.d = stop - a.t; const s = make(a.s); wipe();
         if (lost && s.p.length < 9) return;
+        const gone = a.snap || lost ? [] : scribble(s, page.s); if (gone.length) { const g = new Set(gone); commit({ s: page.s.filter((o) => !g.has(o)) }); patch(all(gone)); return; }
         commit({ s: page.s.concat(s) }); stamp(s);
       } else if (a.kind === 'rub') { if (a.did) { page.at = Date.now(); on.change && on.change(page, { s: page.s }); } if (a.type !== 'mouse') hover = null; drawLive(); }
       else if (a.kind === 'lasso') { const list = page.s.filter((s) => { let n = 0; for (let i = 0; i < s.p.length; i += 3) if (inside(a.p, s.p[i], s.p[i + 1])) n++; return n > s.p.length / 3 * 0.55; }); wipe(); if (list.length) choose(list); }
@@ -431,5 +446,5 @@
     };
   };
   const shift = (page, from, by) => page.s.map((s) => (s.b[1] >= from - 6 ? make({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + by : v)) }) : s)); // the writing below a point, moved down
-  Object.assign(window.Ink, { shift, paint, make, all, colour, W, HL, INKS });
+  Object.assign(window.Ink, { scribble, shift, paint, make, all, colour, W, HL, INKS });
 })();

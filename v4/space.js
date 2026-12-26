@@ -14,12 +14,12 @@
   V.inSpaceKind = (sid) => /^(maths|cs|econ)$/.test(sid); // the subjects that have a symbol and a book
   const grades = () => { const o = {}; A.state.subjects.forEach((s) => s.topics.forEach((t) => { const g = A.topicGrade(t.id); if (g) o[t.id] = { g: g.g, at: A.topicLevel(g) }; })); return o; };
   const say = (m) => { if (ready) frame.contentWindow.postMessage({ arete: 1, ...m }, HOME); };
-  const build = () => { if (frame && had !== names()) { frame.remove(); frame = null; ready = false; } if (!frame) { had = names(); frame = document.createElement('iframe'); frame.id = 'space'; frame.title = 'Space'; frame.allow = 'clipboard-read; clipboard-write'; frame.src = 'space/index.html'; document.body.append(frame); } };
+  const build = () => { if (frame && had !== names()) { frame.remove(); frame = null; ready = false; } if (!frame) { had = names(); frame = document.createElement('iframe'); frame.id = 'space'; frame.title = 'Space'; frame.allow = 'clipboard-read; clipboard-write; autoplay; fullscreen; encrypted-media; picture-in-picture'; frame.src = 'space/index.html'; document.body.append(frame); } };
   // Space reads the topics once, as it loads, so it starts again if they have changed since
   let had = ''; const names = () => A.state.subjects.map((s) => s.topics.map((t) => t.id + t.name).join()).join(';');
   const on = () => !!frame && frame.classList.contains('on');
   // the pen is moving in Space. Areté's own sync waits for a gap: reading everything back in the middle of a stroke makes the pen stick
-  A.penDown = () => { try { return on() && frame.contentWindow.NB.ink.writing; } catch (e) { return false; } };
+  A.penDown = () => { try { const f = frame.contentWindow; return on() && (f.NB.ink.writing || f.WINS.writing); } catch (e) { return false; } };
   const lessons = () => V.lessonsForSpace(told).then((m) => say({ is: 'lessons', ...m })).catch((e) => console.warn('The lessons did not reach Space.', e));
   const open = async () => {
     const w = want, isLesson = /^l/.test(w.paper || ''); want = {};

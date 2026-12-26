@@ -36,6 +36,7 @@ const server = http.createServer((req, res) => {
 
   // one very long stroke: no slower at the end than at the start, and the same shape while it is written as when it is down
   const long = await f.evaluate(async () => {
+    while (count()) NB.ink.undo(); // on a clean page: going back and forth over writing rubs it out
     const at = (i) => [350 + (i * 3) % 460, 340 + Math.sin(i / 5) * 80]; ev('pointerdown', ...at(0), { pointerId: 20 }); const t = performance.now(); for (let i = 1; i < 1500; i++) ev('pointermove', ...at(i), { pointerId: 20 }); const ms = performance.now() - t;
     const r = document.querySelector('#view').getBoundingClientRect(), px = (list) => { const o = document.createElement('canvas'); o.width = 1180; o.height = 500; const x = o.getContext('2d', { willReadFrequently: true }); list.forEach((v) => { const b = v.getBoundingClientRect(); x.drawImage(v, b.left - r.left, b.top - r.top, b.width, b.height); }); return x.getImageData(0, 230, 1180, 140).data; };
     const during = px([...canvas(), document.querySelector('#wet'), document.querySelector('#live')]); const t2 = performance.now(); ev('pointerup', ...at(1499), { pointerId: 20 }); const after = px(canvas()), up = performance.now() - t2; let off = 0, ink = 0; for (let i = 3; i < after.length; i += 4) { if (after[i] > 128) ink++; if (Math.abs(after[i] - during[i]) > 100) off++; }

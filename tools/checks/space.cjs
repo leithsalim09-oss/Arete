@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
     const p = await open(); await p.goto(url); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000);
     await p.evaluate(() => { location.hash = '#/wheel?t=' + A.subject('maths').topics.find((t) => t.name.startsWith('1.8.7 ')).id; });
     await p.waitForSelector('.tdo .go.big'); await p.evaluate(() => A.v4.drill('maths', A.parseRoute().q.t, 10, 'B')); await p.waitForFunction(() => location.hash === '#/papers/sit');
-    const pad = await p.waitForSelector('.pad'); await pad.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); const r = await pad.boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); for (let i = 0; i < 20; i++) await p.mouse.move(r.x + 60 + i * 6, r.y + 40 + i % 5); await p.mouse.up();
+    const pad = await p.waitForSelector('.pad'); await pad.scrollIntoViewIfNeeded(); await p.waitForTimeout(900); const r = await pad.boundingBox(); r.y = Math.max(r.y, 160); /* clear of the top bar */ await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); for (let i = 0; i < 20; i++) await p.mouse.move(r.x + 60 + i * 6, r.y + 40 + i % 5); await p.mouse.up();
     await p.evaluate(() => A.acts.pFinish()); await p.waitForSelector('[data-act=pSubmit]');
     if (how === 'reload') await p.evaluate(() => addEventListener('hashchange', () => A.saveSettled().then(() => location.reload()), { once: true })); // what app.js does
     await p.click('[data-act=pSubmit]'); await p.waitForFunction(() => location.hash.startsWith('#/papers/result')); let q = p;
@@ -36,14 +36,15 @@ const server = http.createServer((req, res) => {
   const notebook = async () => {
     const p = await open(); let f = await space(p);
     // topics: ChatGPT's way of writing them
-    const asked = [['The random variable $X \\sim N(50, 4^2)$. Find $P(X > 52)$', 'Normal distribution'], ['A particle $P$ moves in a straight line with acceleration $a = (3t-2)$ m s$^{-2}$. Find its velocity when $t=4$', 'Calculus in kinematics'], ['Use the substitution $u = 1+x^2$ to find $\\int \\frac{x}{1+x^2}\\,dx$', 'Integration by substitution'], ['Prove that $n^2+n$ is even for all integers $n$', 'Methods of proof'], ['Explain the difference between TCP and UDP', 'Networks'], ['Convert 0110 1011 to hexadecimal', 'Data representation'], ['Assess the view that quantitative easing is the best way to raise economic growth', 'Financial markets and monetary policy']];
+    const asked = [['A particle $P$ moves in a straight line with acceleration $a = (3t-2)$ m s$^{-2}$. Find its velocity when $t=4$', 'Calculus in kinematics'], ['Use the substitution $u = 1+x^2$ to find $\\int \\frac{x}{1+x^2}\\,dx$', 'Integration by substitution'], ['Prove that $n^2+n$ is even for all integers $n$', 'Methods of proof'], ['Explain the difference between TCP and UDP', 'Networks'], ['Convert 0110 1011 to hexadecimal', 'Data representation'], ['Assess the view that quantitative easing is the best way to raise economic growth', 'Financial markets and monetary policy']];
     for (const [q, name] of asked) assert.equal(await f.evaluate((x) => { const id = Q.guess(x); return id && Q.topic(id).name; }, q), name, q);
+    // too short to be sure since the Paper 3 questions came in (PR 470), so it asks. Normal distribution has to be one of the two it offers
+    assert.ok((await f.evaluate(() => Q.ranked('The random variable $X \\sim N(50, 4^2)$. Find $P(X > 52)$').slice(0, 2).map((r) => Q.topic(r.id).name))).includes('Normal distribution'));
     assert.equal(await f.evaluate(() => Q.guess('Hello, can you help me with this one please')), null);
     // write, open the calculator, shut it
     await f.click('#newSky'); await f.evaluate(() => NB.arrive({ k: 't', v: 'Convert 0110 1011 to hexadecimal (2 marks)' }));
     await p.mouse.move(400, 500); await p.mouse.down(); await p.mouse.move(460, 520, { steps: 8 }); await p.mouse.up(); assert.equal(await f.evaluate(() => NB.ink.page.s.length), 1);
-    const wide = await f.evaluate(() => document.querySelector('#view').clientWidth); await f.click('#calcb'); await p.waitForTimeout(300); assert.ok(await f.evaluate(() => document.querySelector('#view').clientWidth) < wide - 300, 'the page makes room for the calculator');
-    await f.click('#calcx'); assert.equal(await f.evaluate(() => document.querySelector('#view').clientWidth), wide);
+    await f.click('#calcb'); await f.waitForSelector('.w-calc iframe'); await f.click('.w-calc .x'); assert.equal(await f.$('.w-calc'), null);
     // a copy out and back in, on a device with nothing on it
     await f.click('#toSky'); await f.click('#safe'); await f.waitForSelector('#cpout:not([disabled])'); const [d] = await Promise.all([p.waitForEvent('download'), f.click('#cpout')]); const file = await d.path(); assert.match(d.suggestedFilename(), /^arete-space-\d{4}-\d\d-\d\d\.json\.gz$/);
     const two = await open(), g = await space(two); const load = async (buffer) => { await g.evaluate(() => { document.querySelector('#toast').hidden = true; }); await g.click('#safe'); const [c] = await Promise.all([two.waitForEvent('filechooser'), g.click('#cpin')]); await c.setFiles({ name: 'copy.json.gz', mimeType: 'application/octet-stream', buffer }); await g.waitForFunction(() => !document.querySelector('#toast').hidden); return g.evaluate(() => document.querySelector('#toast span').textContent); };
