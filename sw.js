@@ -1,5 +1,5 @@
 /* Lets the app open offline. Bump VERSION whenever you change any file, so devices pick up the update. */
-const VERSION = 'arete-v478';
+const VERSION = 'arete-v479';
 const FILES = ['./', 'index.html', 'calculator.js', 'calculator.css',
   'cg100-new/index.html', 'cg100-new/apps-3d.js', 'cg100-new/apps-graph.js', 'cg100-new/apps-maths.js', 'cg100-new/apps-more.js', 'cg100-new/apps-stats.js', 'cg100-new/body-down.webp', 'cg100-new/body-up.webp', 'cg100-new/engine.js', 'cg100-new/fonts/barlow-semi-condensed-latin-500-normal.woff2', 'cg100-new/fonts/barlow-semi-condensed-latin-600-normal.woff2', 'cg100-new/fonts/barlow-semi-condensed-latin-700-normal.woff2', 'cg100-new/fonts/dots-fine.woff2', 'cg100-new/fonts/dots-large-curly.woff2', 'cg100-new/fonts/dots-large.woff2', 'cg100-new/fonts/dots-medium-curly.woff2', 'cg100-new/fonts/dots-medium.woff2', 'cg100-new/fonts/dots-narrow.woff2', 'cg100-new/fonts/share-tech-latin-400-normal.woff2', 'cg100-new/fonts/share-tech-mono-latin-400-normal.woff2', 'cg100-new/keys.js', 'cg100-new/practice.js', 'cg100-new/screen.js', 'cg100-new/style.css', 'cg100-new/ui.js',
   'styles.css', 'sheet.css', 'manifest.webmanifest', 'icon-192-v3.png',
