@@ -59,7 +59,9 @@ const YT = `window.YT = { Player: function (el, o) {
     assert.deepEqual(await g.evaluate(() => WINS.all.map((w) => w.type).sort()), before); assert.equal(await g.evaluate(async () => (await WINS.box.get('v-' + WINS.all.find((w) => w.type === 'video').d.v)).length), 1); assert.equal(await g.getAttribute('.w-video .pp', 'aria-label'), 'Play');
     // the calculator is a window as well, and the bar hides
     await g.click('#calcb'); assert.equal(await g.$$eval('.w-calc iframe', (l) => l.length), 1); await g.click('#calcb'); assert.equal(await g.$$eval('.w-calc', (l) => l.length), 0); await g.click('#tuck'); await p.waitForTimeout(400); assert.equal(await g.isVisible('#dock'), false); await g.click('#untuck'); await p.waitForTimeout(400); assert.equal(await g.isVisible('#dock'), true);
-    assert.equal(await g.getAttribute('#dock a', 'href'), 'https://chatgpt.com/'); await c.close();
+    assert.equal(await g.getAttribute('#dock a', 'href'), 'https://chatgpt.com/');
+    // the ChatGPT button tries the app. There is none here, so Areté stays put and offers the website
+    const was = p.url(); await g.click('#dock a'); await g.waitForFunction(() => /ChatGPT app/.test(document.querySelector('#toast').textContent) && !document.querySelector('#toast').hidden, null, { timeout: 6000 }); assert.equal(p.url(), was); assert.equal(await g.isVisible('#dock'), true); await c.close();
   };
 
   // Economics gets EconplusDal and no booklet, on an iPad; and a video that may not be shown here says so
