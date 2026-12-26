@@ -9,7 +9,7 @@ CARDS.push(
   start: "Q",
   why: "Demand is willing and able to buy. This is the mirror image.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The quantity of a good that firms are willing and able to sell at each price over a period of time.",options: ["Supply","Effective demand","Total output","Stock"],answer: 0,why: "Demand is willing and able to buy. This is the mirror image."}],
-  Q: [{kind: "type",prompt: "Define supply. [2]",points: [{text: "Firms are willing and able to sell",ways: [[["willing","able","prepared"],["sell","produce","offer","provide","sold"]]]},{text: "At each price",ways: [[["price*"]]]}],model: "The quantity of a good that firms are willing and able to sell at each price over a period of time."}]
+  Q: [{kind: "type",prompt: "Define supply. [2]",points: [{text: "Firms are willing and able to sell",ways: [[["willing","able","prepared"],["sell","produce","offer","provide","sold"]]],not: ["consumer* willing","consumer* able","consumer* want","people willing","able buy","willing buy","able pay","willing pay"]},{text: "At each price",ways: [[["price*"]]]}],model: "The quantity of a good that firms are willing and able to sell at each price over a period of time."}]
 },
 {
   id: "ec-word-market",
@@ -29,7 +29,7 @@ CARDS.push(
   start: "Q",
   why: "The demand and supply model assumes one, so say it in a word when you use the model.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A market with many buyers and sellers, where no single one can set the price.",options: ["Competitive market","Monopoly","Monopsony","Oligopoly"],answer: 0,why: "The demand and supply model assumes one, so say it in a word when you use the model."}],
-  Q: [{kind: "type",prompt: "Define a competitive market. [2]",points: [{text: "Many buyers and sellers",ways: [[["many","lots","large number","numerous"],["buyer*","seller*","firm*","producer*","consumer*"]]]},{text: "No single one can set the price",ways: [[["price taker*","take the price"]],[["no","cannot","cant","can't","not","none","unable","too small"],["price*"]]]}],model: "A market with many buyers and sellers, where no single one can set the price."}]
+  Q: [{kind: "type",prompt: "Define a competitive market. [2]",points: [{text: "Many buyers and sellers",ways: [[["many","lots","large number","numerous"],["buyer*","seller*","firm*","producer*","consumer*"]]],not: ["no buyers","no sellers","few firms","few sellers"]},{text: "No single one can set the price",ways: [[["price taker*","take the price","accept the price","given the price"]],[["no","cannot","can't","cant","not","none","unable","too small","nobody","no one","neither"],["set*","control*","influenc*","affect*","power","decid*","determin*","chang*","fix*"],["price*"]]]}],model: "A market with many buyers and sellers, where no single one can set the price."}]
 },
 {
   id: "ec-word-ceteris-paribus",
@@ -59,7 +59,7 @@ CARDS.push(
   start: "Q",
   why: "Say percentage. A big change in units is not the same thing.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When a change in price leads to a larger percentage change in quantity demanded, so PED is greater than 1, ignoring the minus sign.",options: ["Price elastic demand","Price inelastic demand","Unitary elastic demand","Inferior good"],answer: 0,why: "Say percentage. A big change in units is not the same thing."}],
-  Q: [{kind: "type",prompt: "Define price elastic demand. [2]",points: [{text: "A larger percentage change in quantity demanded",ways: [[["larg*","bigger","greater","more","highly"],["demanded","quantity","percent*","proportion*"]]]},{text: "PED is greater than 1",ways: [[["greater","more","above","bigger","larger","over",">"],["1","one"]],[[">1"]]]}],model: "When a change in price leads to a larger percentage change in quantity demanded, so PED is greater than 1, ignoring the minus sign."}]
+  Q: [{kind: "type",prompt: "Define price elastic demand, and give the size of its PED. [2]",points: [{text: "A larger percentage change in quantity demanded",ways: [[["larg*","bigger","greater","more","highly"],["demanded","quantity","percent*","proportion*"]],[["very","highly","more"],["respons*","sensitiv*"]]],not: ["not very","not respons*","less respons*"]},{text: "PED is greater than 1",ways: [[["greater 1","greater one","more 1","more one","above 1","above one","bigger 1","bigger one","larger 1","larger one","over 1","over one","higher 1","higher one","> 1","> one"]],[[">1"]]],not: ["less 1","less one","below 1","below one","under 1","under one","smaller 1","smaller one","< 1","< one"]}],model: "When a change in price leads to a larger percentage change in quantity demanded, so PED is greater than 1, ignoring the minus sign."}]
 },
 {
   id: "ec-word-inelastic",
@@ -69,7 +69,7 @@ CARDS.push(
   start: "Q",
   why: "Inelastic does not mean demand never changes. It changes by less.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When a change in price leads to a smaller percentage change in quantity demanded, so PED is between 0 and 1, ignoring the minus sign.",options: ["Price inelastic demand","Price elastic demand","Perfectly elastic demand","Normal good"],answer: 0,why: "Inelastic does not mean demand never changes. It changes by less."}],
-  Q: [{kind: "type",prompt: "Define price inelastic demand. [2]",points: [{text: "A smaller percentage change in quantity demanded",ways: [[["small*","less","lower","little","not very"],["demanded","quantity","percent*","proportion*","respons*"]]]},{text: "PED is between 0 and 1",ways: [[["between"],["0","zero"],["1","one"]],[["less","below","under","smaller"],["1","one"]]]}],model: "When a change in price leads to a smaller percentage change in quantity demanded, so PED is between 0 and 1, ignoring the minus sign."}]
+  Q: [{kind: "type",prompt: "Define price inelastic demand, and give the size of its PED. [2]",points: [{text: "A smaller percentage change in quantity demanded",ways: [[["small*","less","lower","little","not very"],["demanded","quantity","percent*","proportion*","respons*"]]]},{text: "PED is between 0 and 1",ways: [[["between"],["0","zero"],["1","one"]],[["less 1","less one","below 1","below one","under 1","under one","smaller 1","smaller one","lower 1","lower one"]]],not: ["greater 1","greater one","more 1","more one","above 1","above one","over 1","over one","> 1","> one"]}],model: "When a change in price leads to a smaller percentage change in quantity demanded, so PED is between 0 and 1, ignoring the minus sign."}]
 },
 {
   id: "ec-word-unitary",
@@ -79,7 +79,7 @@ CARDS.push(
   start: "Q",
   why: "This is where total revenue is at its highest.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When a change in price leads to an equal percentage change in quantity demanded, so total revenue stays the same.",options: ["Unitary elastic demand","Perfectly inelastic demand","Price elastic demand","Cross elasticity of demand"],answer: 0,why: "This is where total revenue is at its highest."}],
-  Q: [{kind: "type",prompt: "Define unitary elastic demand. [2]",points: [{text: "An equal percentage change in quantity demanded",ways: [[["equal*","same","exactly","identical"],["demanded","quantity","percent*","proportion*"]]]},{text: "Total revenue stays the same",ways: [[["revenue"],["same","constant","unchanged","not change","doesn't change","maxim*"]],[["ped","elasticity"],["1","one"]]]}],model: "When a change in price leads to an equal percentage change in quantity demanded, so total revenue stays the same."}]
+  Q: [{kind: "type",prompt: "Define unitary elastic demand, and say what happens to total revenue when the price changes. [2]",points: [{text: "An equal percentage change in quantity demanded",ways: [[["equal*","same","exactly","identical"],["percent*","proportion*","amount"]]]},{text: "Total revenue stays the same",ways: [[["revenue same","revenue constant","revenue unchanged","revenue not change","revenue doesn't change","revenue does not change","revenue unaffected","revenue maxim*","same revenue","constant revenue","maxim* revenue","no effect revenue","no change revenue"]]]}],model: "When a change in price leads to an equal percentage change in quantity demanded, so total revenue stays the same."}]
 },
 {
   id: "ec-word-perfectly-elastic",
@@ -89,7 +89,7 @@ CARDS.push(
   start: "Q",
   why: "It is the demand curve of one firm in perfect competition.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When any rise in price makes quantity demanded fall to zero. The demand curve is horizontal.",options: ["Perfectly elastic demand","Perfectly inelastic demand","Unitary elastic demand","Price inelastic demand"],answer: 0,why: "It is the demand curve of one firm in perfect competition."}],
-  Q: [{kind: "type",prompt: "Define perfectly elastic demand. [2]",points: [{text: "Any rise in price cuts quantity demanded to zero",ways: [[["zero","0","nothing*","no one","nobody","none","infinit*","all"]]]},{text: "The demand curve is horizontal",ways: [[["horizontal","flat","straight across"]]]}],model: "When any rise in price makes quantity demanded fall to zero. The demand curve is horizontal."}]
+  Q: [{kind: "type",prompt: "Define perfectly elastic demand, and describe its demand curve. [2]",points: [{text: "Any rise in price cuts quantity demanded to zero",ways: [[["zero","0","nothing*","no one","nobody","none","infinit*","all"]]]},{text: "The demand curve is horizontal",ways: [[["horizontal","flat","straight across"]]]}],model: "When any rise in price makes quantity demanded fall to zero. The demand curve is horizontal."}]
 },
 {
   id: "ec-word-perfectly-inelastic",
@@ -99,7 +99,7 @@ CARDS.push(
   start: "Q",
   why: "The curve stands straight up. Students often draw it flat.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When a change in price has no effect on quantity demanded. The demand curve is vertical.",options: ["Perfectly inelastic demand","Perfectly elastic demand","Unitary elastic demand","Joint demand"],answer: 0,why: "The curve stands straight up. Students often draw it flat."}],
-  Q: [{kind: "type",prompt: "Define perfectly inelastic demand. [2]",points: [{text: "Price has no effect on quantity demanded",ways: [[["no effect","no change","not change","doesn't change","does not change","same","unchanged","constant","not affect*","zero","0"]]]},{text: "The demand curve is vertical",ways: [[["vertical","upright","straight up"]]]}],model: "When a change in price has no effect on quantity demanded. The demand curve is vertical."}]
+  Q: [{kind: "type",prompt: "Define perfectly inelastic demand, and describe its demand curve. [2]",points: [{text: "Price has no effect on quantity demanded",ways: [[["no effect","no change","not change","doesn't change","does not change","same","unchanged","constant","not affect*","ped zero","ped 0","elasticity zero","elasticity 0","equal zero","equal 0","equals zero","equals 0"]]],not: ["fall* zero","fall* 0","fall* nothing","drop* zero","drop* 0","drop* nothing"]},{text: "The demand curve is vertical",ways: [[["vertical","upright","straight up"]]]}],model: "When a change in price has no effect on quantity demanded. The demand curve is vertical."}]
 },
 {
   id: "ec-word-normal-good",
@@ -109,7 +109,7 @@ CARDS.push(
   start: "Q",
   why: "It is about income, never about price.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A good for which demand rises when income rises, so YED is positive.",options: ["Normal good","Inferior good","Merit good","Public good"],answer: 0,why: "It is about income, never about price."}],
-  Q: [{kind: "type",prompt: "Define a normal good. [2]",points: [{text: "Demand rises when income rises",ways: [[["ris*","increas*","more","higher","grow*","up"],["income*","richer"]]],not: ["demand fall*","demand less","less demand*","buy less"]},{text: "YED is positive",ways: [[["positive","above 0","above zero","greater than 0","greater than zero","more than 0"]]]}],model: "A good for which demand rises when income rises, so YED is positive."}]
+  Q: [{kind: "type",prompt: "Define a normal good, and give the sign of its YED. [2]",points: [{text: "Demand rises when income rises",ways: [[["rise*","rising","increas*","higher","grow*","up","more","bigger","larger","expand*"],["rise*","rising","increas*","higher","grow*","up","more","bigger","larger","expand*"],["income*"]],[["rise*","rising","increas*","higher","grow*","up","more","bigger","larger","expand*"],["richer","wealthier","better off"]],[["fall*","fell","decreas*","lower*","drop*","declin*","down","less","reduc*","smaller","fewer"],["fall*","fell","decreas*","lower*","drop*","declin*","down","less","reduc*","smaller","fewer"],["income*"]],[["fall*","fell","decreas*","lower*","drop*","declin*","down","less","reduc*","smaller","fewer"],["poorer"]],[["rise* with","increas* with","grow* with"],["income*"]],[["together","same direction"],["income*"]]]},{text: "YED is positive",ways: [[["positive","above 0","above zero","greater than 0","greater than zero","more than 0"]]]}],model: "A good for which demand rises when income rises, so YED is positive."}]
 },
 {
   id: "ec-word-inferior-good",
@@ -119,7 +119,7 @@ CARDS.push(
   start: "Q",
   why: "It does not mean poor quality. It means people buy less as they get richer.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A good for which demand falls when income rises, so YED is negative.",options: ["Inferior good","Normal good","Demerit good","Complementary good"],answer: 0,why: "It does not mean poor quality. It means people buy less as they get richer."}],
-  Q: [{kind: "type",prompt: "Define an inferior good. [2]",points: [{text: "Demand falls when income rises",ways: [[["fall*","decreas*","less","lower","drop*","declin*"],["income*","richer"]]]},{text: "YED is negative",ways: [[["negative","below 0","below zero","less than 0","less than zero"]]]}],model: "A good for which demand falls when income rises, so YED is negative."}]
+  Q: [{kind: "type",prompt: "Define an inferior good, and give the sign of its YED. [2]",points: [{text: "Demand falls when income rises",ways: [[["rise*","rising","increas*","higher","grow*","up","more","bigger","larger","expand*"],["fall*","fell","decreas*","lower*","drop*","declin*","down","less","reduc*","smaller","fewer"],["income*"]],[["fall*","fell","decreas*","lower*","drop*","declin*","down","less","reduc*","smaller","fewer"],["richer","wealthier","better off"]],[["rise*","rising","increas*","higher","grow*","up","more","bigger","larger","expand*"],["poorer"]]]},{text: "YED is negative",ways: [[["negative","below 0","below zero","less than 0","less than zero"]]]}],model: "A good for which demand falls when income rises, so YED is negative."}]
 },
 {
   id: "ec-word-total-revenue",
@@ -139,7 +139,7 @@ CARDS.push(
   start: "Q",
   why: "Firms are the buyers here. Workers are the sellers.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The number of workers firms are willing and able to employ at each wage rate.",options: ["Demand for labour","Supply of labour","Derived demand","Labour productivity"],answer: 0,why: "Firms are the buyers here. Workers are the sellers."}],
-  Q: [{kind: "type",prompt: "Define the demand for labour. [2]",points: [{text: "The number of workers firms want to employ",ways: [[["firm*","employer*","business*","compan*"],["employ","hire*","willing","able","want*","take on"]]]},{text: "At each wage rate",ways: [[["wage*","pay"]]]}],model: "The number of workers firms are willing and able to employ at each wage rate."}]
+  Q: [{kind: "type",prompt: "Define the demand for labour. [2]",points: [{text: "The number of workers firms want to employ",ways: [[["firm*","employer*","business*","compan*"],["employ","hire*","willing","able","want*","take on"]]],not: ["willing work","able work","want work"]},{text: "At each wage rate",ways: [[["wage*","pay"]]]}],model: "The number of workers firms are willing and able to employ at each wage rate."}]
 },
 {
   id: "ec-word-labour-supply",
@@ -159,7 +159,7 @@ CARDS.push(
   start: "Q",
   why: "Output, not money. Multiply it by marginal revenue and you get MRP.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The extra output produced by employing one more worker.",options: ["Marginal physical product","Marginal revenue product","Marginal cost of labour","Total product"],answer: 0,why: "Output, not money. Multiply it by marginal revenue and you get MRP."}],
-  Q: [{kind: "type",prompt: "Define the marginal physical product of labour. [2]",points: [{text: "The extra output",ways: [[["extra","additional","added","change","increas*"],["output","produc*","units","goods"]]]},{text: "From one more worker",ways: [[["one","another","extra","additional","1"],["worker*","person","employee*","labour"]]]}],model: "The extra output produced by employing one more worker."}]
+  Q: [{kind: "type",prompt: "Define the marginal physical product of labour. [2]",points: [{text: "The extra output",ways: [[["extra","additional","added","change","increas*","more"],["output","produc*","units","goods"]]]},{text: "From one more worker",ways: [[["one","another","extra","additional","1"],["worker*","person","employee*","labour"]]]}],model: "The extra output produced by employing one more worker."}]
 },
 {
   id: "ec-word-mcl",
@@ -179,7 +179,7 @@ CARDS.push(
   start: "Q",
   why: "Name what it does, not just what it is.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>An organisation of workers that aims to protect and improve its members’ pay and working conditions.",options: ["Trade union","Cartel","Monopsony","Regulator"],answer: 0,why: "Name what it does, not just what it is."}],
-  Q: [{kind: "type",prompt: "Define a trade union. [2]",points: [{text: "An organisation of workers",ways: [[["organisation*","organization*","group*","association*","body","join*","represent*"],["worker*","employee*","member*","labour"]]]},{text: "To improve pay and working conditions",ways: [[["pay","wage*","condition*","rights","interests","bargain*","negotiat*"]]]}],model: "An organisation of workers that aims to protect and improve its members’ pay and working conditions."}]
+  Q: [{kind: "type",prompt: "Define a trade union. [2]",points: [{text: "An organisation of workers",re: ["(organi[sz]ation|group|association|body|join|represent|people|together).*(work|employees|members|labour|staff)","(work|employees|members|staff).*(organi[sz]|group|join|together|represent|associat)"]},{text: "To improve pay and working conditions",ways: [[["pay","wage*","condition*","rights","interests","bargain*","negotiat*"]]]}],model: "An organisation of workers that aims to protect and improve its members’ pay and working conditions."}]
 },
 {
   id: "ec-word-collective-bargaining",
@@ -199,7 +199,7 @@ CARDS.push(
   start: "Q",
   why: "It only matters when it is set above the equilibrium wage.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A legal wage floor. Employers are not allowed to pay less than it.",options: ["National minimum wage","Equilibrium wage","Real wage","Maximum price"],answer: 0,why: "It only matters when it is set above the equilibrium wage."}],
-  Q: [{kind: "type",prompt: "Define the national minimum wage. [2]",points: [{text: "Set by law",ways: [[["legal*","law","illegal","government","statut*","allowed"]]]},{text: "Employers cannot pay below it",ways: [[["lowest","least","floor","below","less","under"]]]}],model: "A legal wage floor. Employers are not allowed to pay less than it."}]
+  Q: [{kind: "type",prompt: "Define the national minimum wage. [2]",points: [{text: "Set by law",ways: [[["legal*","law","illegal","government","statut*","allowed"]]]},{text: "Employers cannot pay below it",ways: [[["lowest","least","floor","below","less","under"]]],not: ["most firm*","highest","above"]}],model: "A legal wage floor. Employers are not allowed to pay less than it."}]
 },
 {
   id: "ec-word-wage-differential",
@@ -208,8 +208,8 @@ CARDS.push(
   topic: "The labour market",
   start: "Q",
   why: "Explain one with MRP and with the elasticity of labour supply.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A difference in the wages paid to different groups of workers.",options: ["Wage differential","Real wage","Wage discrimination","Minimum wage"],answer: 0,why: "Explain one with MRP and with the elasticity of labour supply."}],
-  Q: [{kind: "type",prompt: "Define a wage differential. [2]",points: [{text: "A difference in wages",ways: [[["difference","different","differ","gap","unequal","higher","more"],["wage*","pay","paid","earn*"]]]},{text: "Between groups of workers",ways: [[["worker*","group*","job*","occupation*","people","industr*","region*","sector*"]]]}],model: "A difference in the wages paid to different groups of workers."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A difference in the wages paid to different groups of workers.",options: ["Wage differential","Real wage","Collective bargaining","Minimum wage"],answer: 0,why: "Explain one with MRP and with the elasticity of labour supply."}],
+  Q: [{kind: "type",prompt: "Define a wage differential. [2]",points: [{text: "A difference in wages",ways: [[["difference","different","differ","gap","unequal","higher","more"],["wage*","pay","paid","earn*"]]],not: ["same job","same work","discriminat*"]},{text: "Between groups of workers",ways: [[["worker*","group*","job*","occupation*","people","industr*","region*","sector*"]]]}],model: "A difference in the wages paid to different groups of workers."}]
 },
 {
   id: "ec-word-ed-labour",
@@ -219,7 +219,7 @@ CARDS.push(
   start: "Q",
   why: "It decides how many jobs are lost when a wage floor rises.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The responsiveness of the quantity of labour demanded to a change in the wage rate.",options: ["Wage elasticity of demand for labour","Wage elasticity of supply of labour","Marginal revenue product of labour","Price elasticity of supply"],answer: 0,why: "It decides how many jobs are lost when a wage floor rises."}],
-  Q: [{kind: "type",prompt: "Define the wage elasticity of demand for labour. [2]",points: [{text: "The responsiveness of the quantity of labour demanded",ways: [[["respons*","sensitiv*","react*","how much","how far"],["demand*","hire*","employ","employed","employment"]]]},{text: "To a change in the wage rate",ways: [[["chang*","rise*","fall*","increas*"],["wage*","pay"]]]}],model: "The responsiveness of the quantity of labour demanded to a change in the wage rate."}]
+  Q: [{kind: "type",prompt: "Define the wage elasticity of demand for labour. [2]",points: [{text: "The responsiveness of the quantity of labour demanded",ways: [[["respons*","sensitiv*","react*","how much","how far","respond*","percent*"],["demand*","hire*","employ","employed","employment"]]],not: ["responsive wages are","responsiveness wages to","sensitive wages are","sensitivity wages to","how much wage*"]},{text: "To a change in the wage rate",ways: [[["chang*","rise*","fall*","increas*"],["wage*","pay"]]]}],model: "The responsiveness of the quantity of labour demanded to a change in the wage rate."}]
 },
 {
   id: "ec-word-es-labour",
@@ -229,7 +229,7 @@ CARDS.push(
   start: "Q",
   why: "Long training makes it low, which is why surgeons are paid so much.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The responsiveness of the quantity of labour supplied to a change in the wage rate.",options: ["Wage elasticity of supply of labour","Wage elasticity of demand for labour","Income elasticity of demand","Marginal physical product of labour"],answer: 0,why: "Long training makes it low, which is why surgeons are paid so much."}],
-  Q: [{kind: "type",prompt: "Define the wage elasticity of supply of labour. [2]",points: [{text: "The responsiveness of the quantity of labour supplied",ways: [[["respons*","sensitiv*","react*","how much","how far"],["suppl*","offer*","willing","want*"]]]},{text: "To a change in the wage rate",ways: [[["chang*","rise*","fall*","increas*"],["wage*","pay"]]]}],model: "The responsiveness of the quantity of labour supplied to a change in the wage rate."}]
+  Q: [{kind: "type",prompt: "Define the wage elasticity of supply of labour. [2]",points: [{text: "The responsiveness of the quantity of labour supplied",ways: [[["respons*","sensitiv*","react*","how much","how far","respond*","percent*"],["suppl*","offer*","willing","want*"]]],not: ["responsive wages are","responsiveness wages to","sensitive wages are","sensitivity wages to","how much wage*"]},{text: "To a change in the wage rate",ways: [[["chang*","rise*","fall*","increas*"],["wage*","pay"]]]}],model: "The responsiveness of the quantity of labour supplied to a change in the wage rate."}]
 },
 {
   id: "ec-word-non-monetary",
@@ -239,7 +239,7 @@ CARDS.push(
   start: "Q",
   why: "They shift labour supply. The wage only moves you along it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The advantages of a job other than pay, such as long holidays and job satisfaction.",options: ["Non-monetary benefits","Wage differentials","Welfare benefits","External benefits"],answer: 0,why: "They shift labour supply. The wage only moves you along it."}],
-  Q: [{kind: "type",prompt: "Define the non-monetary benefits of a job. [2]",points: [{text: "Advantages other than pay",ways: [[["not","other","apart","besides","without","except","nonpay","nonfinancial","aside","rather","aren't","isn't"],["pay","wage*","money","income","salary","financial"]]]},{text: "A correct example",ways: [[["holiday*","satisfaction","condition*","flexib*","hours","security","status","location","enjoy*","training","promotion","car","home"]]]}],model: "The advantages of a job other than pay, such as long holidays and job satisfaction."}]
+  Q: [{kind: "type",prompt: "Define the non-monetary benefits of a job, with an example. [2]",points: [{text: "Advantages other than pay",ways: [[["not","other","apart","besides","without","except","nonpay","nonfinancial","aside","rather","aren't","isn't"],["pay","wage*","money","income","salary","financial"]]]},{text: "A correct example",ways: [[["holiday*","satisfaction","condition*","flexib*","hours","security","status","location","enjoy*","training","promotion","car","home"]]]}],model: "The advantages of a job other than pay, such as long holidays and job satisfaction."}]
 },
 {
   id: "ec-word-price-mechanism",
@@ -259,7 +259,7 @@ CARDS.push(
   start: "Q",
   why: "Rival and excludable. A public good is the opposite on both.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A good that is rival and excludable, so one person’s use leaves less for others and non-payers can be kept out.",options: ["Private good","Public good","Quasi-public good","Merit good"],answer: 0,why: "Rival and excludable. A public good is the opposite on both."}],
-  Q: [{kind: "type",prompt: "Define a private good. [2]",points: [{text: "It is rival",ways: [[["rival*","leaves less","less for others","less available","used up"]]]},{text: "It is excludable",ways: [[["excludable","exclud*","prevent*","stop*","kept out","have to pay","must pay"]]]}],model: "A good that is rival and excludable, so one person’s use leaves less for others and non-payers can be kept out."}]
+  Q: [{kind: "type",prompt: "Define a private good. [2]",points: [{text: "It is rival",ways: [[["rival*","leaves less","less for others","less available","used up"]]],not: ["non rival*","not rival*","nonrival*","isn't rival*"]},{text: "It is excludable",ways: [[["excludable","exclud*","prevent*","stop*","kept out","have to pay","must pay"]]],not: ["non excludable","not excludable","nonexcludable","isn't excludable","cannot stop","cannot exclude","can't stop","can't exclude","cannot be stopped","cannot be excluded"]}],model: "A good that is rival and excludable, so one person’s use leaves less for others and non-payers can be kept out."}]
 },
 {
   id: "ec-word-missing-market",
@@ -268,8 +268,8 @@ CARDS.push(
   topic: "Market failure",
   start: "Q",
   why: "It is complete market failure. Do not use it for a good that is only underprovided.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>When there is demand for a good but the free market does not supply it at all, such as street lighting.",options: ["Missing market","Partial market failure","Contestable market","Excess supply"],answer: 0,why: "It is complete market failure. Do not use it for a good that is only underprovided."}],
-  Q: [{kind: "type",prompt: "Define a missing market. [2]",points: [{text: "The free market does not supply it at all",ways: [[["no","not","none","never","zero","isn't","doesn't","fail*"],["suppl*","provid*","produc*","market"]]]},{text: "People still want it",ways: [[["demand*","want*","need*","benefit*","desire*","complete"]]]}],model: "When there is demand for a good but the free market does not supply it at all, such as street lighting."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>When there is demand for a good but the free market does not supply it at all.",options: ["Missing market","Partial market failure","Contestable market","Excess supply"],answer: 0,why: "It is complete market failure. Do not use it for a good that is only underprovided."}],
+  Q: [{kind: "type",prompt: "Define a missing market. [2]",points: [{text: "The free market does not supply it at all",ways: [[["no","not","none","never","zero","isn't","doesn't","fail*"],["suppl*","provid*","produc*","market"]]]},{text: "People still want it",ways: [[["demand*","want*","need*","benefit*","desire*","complete"]]]}],model: "When there is demand for a good but the free market does not supply it at all."}]
 },
 {
   id: "ec-word-private-cost",
@@ -288,8 +288,8 @@ CARDS.push(
   topic: "Market failure",
   start: "Q",
   why: "Always say who the third party is.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A cost to a third party who is not involved in the transaction, such as pollution harming people living nearby.",options: ["External cost","Private cost","External benefit","Sunk cost"],answer: 0,why: "Always say who the third party is."}],
-  Q: [{kind: "type",prompt: "Define an external cost. [2]",points: [{text: "A cost to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover"]]],not: ["benefit*","gain*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","compensat*"]]]}],model: "A cost to a third party who is not involved in the transaction, such as pollution harming people living nearby."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A cost to a third party who is not involved in the transaction.",options: ["External cost","Private cost","External benefit","Sunk cost"],answer: 0,why: "Always say who the third party is."}],
+  Q: [{kind: "type",prompt: "Define an external cost. [2]",points: [{text: "A cost to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover","people not involved","people outside","someone not involved","anyone not involved","not involved","aren't involved","arent involved"]]],not: ["benefit*","gain*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","compensat*"]]]}],model: "A cost to a third party who is not involved in the transaction."}]
 },
 {
   id: "ec-word-social-cost",
@@ -299,7 +299,7 @@ CARDS.push(
   start: "Q",
   why: "Social is not the same as external. It includes the private cost.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The full cost to society: private cost plus external cost.",options: ["Social cost","External cost","Private cost","Welfare loss"],answer: 0,why: "Social is not the same as external. It includes the private cost."}],
-  Q: [{kind: "type",prompt: "Define social cost. [2]",points: [{text: "Private cost",ways: [[["private"]]],not: ["benefit*"]},{text: "Plus external cost",ways: [[["external*","third party","third parties"]]],not: ["benefit*"]}],model: "The full cost to society: private cost plus external cost."}]
+  Q: [{kind: "type",prompt: "Define social cost. [2]",points: [{text: "Private cost",ways: [[["private"]]],not: ["benefit*","minus","without","subtract*","not includ*"]},{text: "Plus external cost",ways: [[["external*","third party","third parties"]]],not: ["benefit*","minus","without","subtract*","not includ*"]}],model: "The full cost to society: private cost plus external cost."}]
 },
 {
   id: "ec-word-external-benefit",
@@ -308,8 +308,8 @@ CARDS.push(
   topic: "Market failure",
   start: "Q",
   why: "It is why education and vaccines are underconsumed.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A benefit to a third party who is not involved in the transaction, such as fewer people catching a disease when others are vaccinated.",options: ["External benefit","Private benefit","External cost","Consumer surplus"],answer: 0,why: "It is why education and vaccines are underconsumed."}],
-  Q: [{kind: "type",prompt: "Define an external benefit. [2]",points: [{text: "A benefit to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover"]]],not: ["cost*","harm*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","pay*"]]]}],model: "A benefit to a third party who is not involved in the transaction, such as fewer people catching a disease when others are vaccinated."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A benefit to a third party who is not involved in the transaction.",options: ["External benefit","Private benefit","External cost","Consumer surplus"],answer: 0,why: "It is why education and vaccines are underconsumed."}],
+  Q: [{kind: "type",prompt: "Define an external benefit. [2]",points: [{text: "A benefit to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover","people not involved","people outside","someone not involved","anyone not involved","not involved","aren't involved","arent involved"]]],not: ["cost*","harm*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","pay*"]]]}],model: "A benefit to a third party who is not involved in the transaction."}]
 },
 {
   id: "ec-word-social-benefit",
@@ -319,7 +319,7 @@ CARDS.push(
   start: "Q",
   why: "MSB is the curve that sets the social optimum, along with MSC.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The full benefit to society: private benefit plus external benefit.",options: ["Social benefit","External benefit","Private benefit","Welfare gain"],answer: 0,why: "MSB is the curve that sets the social optimum, along with MSC."}],
-  Q: [{kind: "type",prompt: "Define social benefit. [2]",points: [{text: "Private benefit",ways: [[["private"]]],not: ["cost*"]},{text: "Plus external benefit",ways: [[["external*","third party","third parties"]]],not: ["cost*"]}],model: "The full benefit to society: private benefit plus external benefit."}]
+  Q: [{kind: "type",prompt: "Define social benefit. [2]",points: [{text: "Private benefit",ways: [[["private"]]],not: ["cost*","minus","without","subtract*","not includ*"]},{text: "Plus external benefit",ways: [[["external*","third party","third parties"]]],not: ["cost*","minus","without","subtract*","not includ*"]}],model: "The full benefit to society: private benefit plus external benefit."}]
 },
 {
   id: "ec-word-social-optimum",
@@ -329,7 +329,7 @@ CARDS.push(
   start: "Q",
   why: "Mark it on every externality diagram. Without it there is no welfare loss to show.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The output where marginal social benefit equals marginal social cost, so economic welfare is maximised.",options: ["Social optimum","Market equilibrium","Productive efficiency","Full capacity output"],answer: 0,why: "Mark it on every externality diagram. Without it there is no welfare loss to show."}],
-  Q: [{kind: "type",prompt: "Define the socially optimal level of output. [2]",points: [{text: "Marginal social benefit equals marginal social cost",ways: [[["msb"],["msc"]],[["social benefit*"],["social cost*"]]]},{text: "Economic welfare is maximised",ways: [[["welfare","maximis*","maximiz*","highest","best","efficient*","no loss"]]]}],model: "The output where marginal social benefit equals marginal social cost, so economic welfare is maximised."}]
+  Q: [{kind: "type",prompt: "Define the socially optimal level of output. [2]",points: [{text: "Marginal social benefit equals marginal social cost",ways: [[["msb"],["msc"]],[["social benefit*"],["social cost*"]]],not: ["than msb","than msc","than marginal","msb exceed*","msc exceed*","above msb","above msc","below msb","below msc","msb above","msc above"]},{text: "Economic welfare is maximised",ways: [[["welfare","maximis*","maximiz*","highest","best","efficient*","no loss"]]]}],model: "The output where marginal social benefit equals marginal social cost, so economic welfare is maximised."}]
 },
 {
   id: "ec-word-welfare-loss",
@@ -339,7 +339,7 @@ CARDS.push(
   start: "Q",
   why: "Shade it and name it. It points towards the social optimum.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The loss of economic welfare to society when output is not at the social optimum.",options: ["Welfare loss","External cost","Accounting loss","Budget deficit"],answer: 0,why: "Shade it and name it. It points towards the social optimum."}],
-  Q: [{kind: "type",prompt: "Define a deadweight welfare loss. [2]",points: [{text: "Lost welfare that nobody gains",ways: [[["lost","loss","lower","less","reduc*","fall*"],["society","social","economic","nobody","no one","consumer*","producer*","surplus"]]]},{text: "Because output is not at the social optimum",ways: [[["optim*","msb","msc","efficien*","misallocat*","overprod*","underprod*","overconsum*","underconsum*","too much","too little","allocat*"]]]}],model: "The loss of economic welfare to society when output is not at the social optimum."}]
+  Q: [{kind: "type",prompt: "Define a deadweight welfare loss. [2]",points: [{text: "Lost welfare that nobody gains",ways: [[["lost","loss","lower","less","reduc*","fall*","lose*","losing"],["society","social","economic","nobody","no one","consumer*","producer*","surplus","total","overall"]],[["welfare lost","lost welfare","loss welfare"]]]},{text: "Because output is not at the social optimum",ways: [[["optim*","msb","msc","efficien*","inefficien*","misallocat*","overprod*","underprod*","overconsum*","underconsum*","too much","too little","allocat*"]]]}],model: "The loss of economic welfare to society when output is not at the social optimum."}]
 },
 {
   id: "ec-word-property-rights",
@@ -348,8 +348,8 @@ CARDS.push(
   topic: "Market failure",
   start: "Q",
   why: "When nobody has them, nobody protects the resource.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>The legal right to own a resource and decide how it is used.",options: ["Property rights","Pollution permits","State ownership","Patents"],answer: 0,why: "When nobody has them, nobody protects the resource."}],
-  Q: [{kind: "type",prompt: "Define property rights. [2]",points: [{text: "The legal right to own a resource",ways: [[["own*","legal*","law"]]]},{text: "To decide how it is used",ways: [[["decid*","control*","use*","using","sell*","charge*","exclude*","stop*"]]]}],model: "The legal right to own a resource and decide how it is used."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>The legal right to own a resource and decide how it is used.",options: ["Property rights","Pollution permits","State ownership","Regulation"],answer: 0,why: "When nobody has them, nobody protects the resource."}],
+  Q: [{kind: "type",prompt: "Define property rights. [2]",points: [{text: "The legal right to own a resource",ways: [[["own","owns","owner*","owning","ownership","legal right","legal rights","legal control","belong*","possess*"]]]},{text: "To decide how it is used",ways: [[["decid*","control*","use*","using","sell*","charge*","exclude*","stop*"]]]}],model: "The legal right to own a resource and decide how it is used."}]
 },
 {
   id: "ec-word-factor-immobility",
@@ -359,7 +359,7 @@ CARDS.push(
   start: "Q",
   why: "It is a cause of market failure in its own right, not just a labour market problem.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When factors of production cannot move easily from one use to another, so resources are misallocated.",options: ["Factor immobility","Factor substitution","Free riding","Diminishing returns"],answer: 0,why: "It is a cause of market failure in its own right, not just a labour market problem."}],
-  Q: [{kind: "type",prompt: "Define factor immobility. [2]",points: [{text: "Factors cannot move easily between uses",ways: [[["not","cannot","can't","cant","difficult*","hard*","unable","lack*","struggle*"],["move*","moving","switch*","transfer*","chang*","mobil*"]]]},{text: "A correct factor, or the misallocation it causes",ways: [[["labour","worker*","capital","land","resource*","misallocat*","production","job*"]]]}],model: "When factors of production cannot move easily from one use to another, so resources are misallocated."}]
+  Q: [{kind: "type",prompt: "Define factor immobility. [2]",points: [{text: "Factors cannot move easily between uses",ways: [[["not","cannot","can't","cant","difficult*","hard*","unable","lack*","struggle*"],["move*","moving","switch*","transfer*","chang*","mobil*"]]],not: ["not want","don't want"]},{text: "A correct factor, or the misallocation it causes",ways: [[["labour","worker*","capital","land","resource*","misallocat*","production","job*"]]]}],model: "When factors of production cannot move easily from one use to another, so resources are misallocated."}]
 },
 {
   id: "ec-word-subsidy",
@@ -369,7 +369,7 @@ CARDS.push(
   start: "Q",
   why: "It goes to producers, so it is supply that shifts.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A payment from the government to producers that lowers their costs and encourages output.",options: ["Subsidy","Indirect tax","Transfer payment","Maximum price"],answer: 0,why: "It goes to producers, so it is supply that shifts."}],
-  Q: [{kind: "type",prompt: "Define a subsidy. [2]",points: [{text: "A payment from the government to producers",ways: [[["payment*","pays","pay","paid","money","grant*","fund*","financial"],["government*","state"]]]},{text: "To lower costs and encourage output",ways: [[["cost*","cheaper","encourag*","incentiv*","boost*","lower*","increas*","more"]]]}],model: "A payment from the government to producers that lowers their costs and encourages output."}]
+  Q: [{kind: "type",prompt: "Define a subsidy. [2]",points: [{text: "A payment from the government to producers",ways: [[["payment*","pays","pay","paid","money","grant*","fund*","financial"],["government*","state"]]],not: ["tax on","paid to government","pay to government","firms pay*","pension*"]},{text: "To lower costs and encourage output",ways: [[["cost*","cheaper","encourag*","incentiv*","boost*","lower*","increas*","more"]]]}],model: "A payment from the government to producers that lowers their costs and encourages output."}]
 },
 {
   id: "ec-word-maximum-price",
@@ -379,7 +379,7 @@ CARDS.push(
   start: "Q",
   why: "It has to go below equilibrium to do anything. Students often draw it above.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A legal price ceiling, set below equilibrium, that sellers cannot charge above.",options: ["Maximum price","Minimum price","Specific tax","Subsidy"],answer: 0,why: "It has to go below equilibrium to do anything. Students often draw it above."}],
-  Q: [{kind: "type",prompt: "Define a maximum price. [2]",points: [{text: "A legal limit that sellers cannot charge above",ways: [[["ceiling","cap","highest","upper","exceed*","not above","cannot above","can't above","illegal above","charge above","charge more","no more than","no higher than","not higher","not more","go above","go over","rise above"]]]},{text: "Set below equilibrium to have an effect",ways: [[["below equilibrium","below market price","below free market","under equilibrium","under market price","under free market","lower equilibrium","lower market price","lower free market","less equilibrium","less market price","less free market"]]]}],model: "A legal price ceiling, set below equilibrium, that sellers cannot charge above."}]
+  Q: [{kind: "type",prompt: "Define a maximum price, and say where it is set. [2]",points: [{text: "A legal limit that sellers cannot charge above",ways: [[["ceiling","cap","highest","upper","exceed*","not above","cannot above","can't above","illegal above","charge above","charge more","no more than","no higher than","not higher","not more","go above","go over","rise above","limit how high","how high","cannot go higher"]]]},{text: "Set below equilibrium to have an effect",ways: [[["below equilibrium","below market price","below free market","under equilibrium","under market price","under free market","lower equilibrium","lower market price","lower free market","less equilibrium","less market price","less free market"]]]}],model: "A legal price ceiling, set below equilibrium, that sellers cannot charge above."}]
 },
 {
   id: "ec-word-minimum-price",
@@ -389,7 +389,7 @@ CARDS.push(
   start: "Q",
   why: "It has to go above equilibrium to do anything. Students often draw it below.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A legal price floor, set above equilibrium, that sellers cannot charge below.",options: ["Minimum price","Maximum price","Ad valorem tax","Equilibrium price"],answer: 0,why: "It has to go above equilibrium to do anything. Students often draw it below."}],
-  Q: [{kind: "type",prompt: "Define a minimum price. [2]",points: [{text: "A legal limit that sellers cannot charge below",ways: [[["floor","lowest","lower limit","not below","cannot below","can't below","illegal below","charge below","charge less","no less than","no lower than","not lower","not less","go below","go under","fall below"]]]},{text: "Set above equilibrium to have an effect",ways: [[["above equilibrium","above market price","above free market","over equilibrium","over market price","over free market","higher equilibrium","higher market price","higher free market","greater equilibrium","greater market price","greater free market","more equilibrium","more market price","more free market"]]]}],model: "A legal price floor, set above equilibrium, that sellers cannot charge below."}]
+  Q: [{kind: "type",prompt: "Define a minimum price, and say where it is set. [2]",points: [{text: "A legal limit that sellers cannot charge below",ways: [[["floor","lowest","lower limit","not below","cannot below","can't below","illegal below","charge below","charge less","no less than","no lower than","not lower","not less","go below","go under","fall below","limit how low","how low","cannot go lower"]]]},{text: "Set above equilibrium to have an effect",ways: [[["above equilibrium","above market price","above free market","over equilibrium","over market price","over free market","higher equilibrium","higher market price","higher free market","greater equilibrium","greater market price","greater free market","more equilibrium","more market price","more free market"]]]}],model: "A legal price floor, set above equilibrium, that sellers cannot charge below."}]
 },
 {
   id: "ec-word-permit",
@@ -408,8 +408,8 @@ CARDS.push(
   topic: "Government intervention",
   start: "Q",
   why: "Say how it is enforced, because that is where it fails.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties such as fines.",options: ["Regulation","Deregulation","Privatisation","Nudge"],answer: 0,why: "Say how it is enforced, because that is where it fails."}],
-  Q: [{kind: "type",prompt: "Define regulation. [2]",points: [{text: "Rules set by the government",ways: [[["rule*","law*","legal*","legislat*","ban*","restrict*","standard*"]]]},{text: "To control behaviour, backed by penalties",ways: [[["control*","behav*","fine*","penalt*","enforc*","stop*","prevent*","limit*","punish*","protect*","firm*","consumer*"]]]}],model: "Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties such as fines."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties.",options: ["Regulation","Deregulation","Privatisation","Nudge"],answer: 0,why: "Say how it is enforced, because that is where it fails."}],
+  Q: [{kind: "type",prompt: "Define regulation. [2]",points: [{text: "Rules set by the government",ways: [[["rule*","law*","legal*","legislat*","ban*","restrict*","standard*"]]],not: ["remov*","deregulat*","reduc* rule*","fewer rule*","abolish*","scrap*"]},{text: "To control behaviour, backed by penalties",ways: [[["control*","behav*","fine*","penalt*","enforc*","stop*","prevent*","limit*","punish*","protect*","firm*","consumer*"]]]}],model: "Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties."}]
 },
 {
   id: "ec-word-state-provision",
@@ -418,8 +418,8 @@ CARDS.push(
   topic: "Government intervention",
   start: "Q",
   why: "Free at the point of use still has an opportunity cost.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>When the government supplies a good directly, paid for from taxation, such as the NHS.",options: ["State provision","Subsidy","Privatisation","Free market provision"],answer: 0,why: "Free at the point of use still has an opportunity cost."}],
-  Q: [{kind: "type",prompt: "Define state provision. [2]",points: [{text: "The government supplies the good",ways: [[["suppl*","provid*","produc*","given","gives","run*","offer*"],["government","public sector","directly","good*","service*"]]]},{text: "Paid for from taxation",ways: [[["tax*","free","public money","public funds","government spending","public spending"]]]}],model: "When the government supplies a good directly, paid for from taxation, such as the NHS."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>When the government supplies a good directly, paid for from taxation.",options: ["State provision","Subsidy","Privatisation","Free market provision"],answer: 0,why: "Free at the point of use still has an opportunity cost."}],
+  Q: [{kind: "type",prompt: "Define state provision, and say how it is paid for. [2]",points: [{text: "The government supplies the good",ways: [[["suppl*","provid*","produc*","given","gives","run*","offer*"],["government","public sector","directly","good*","service*"]]]},{text: "Paid for from taxation",ways: [[["tax*","free","public money","public funds","government spending","public spending"]]]}],model: "When the government supplies a good directly, paid for from taxation."}]
 },
 {
   id: "ec-word-competition-policy",
@@ -438,8 +438,8 @@ CARDS.push(
   topic: "Government intervention",
   start: "Q",
   why: "Name one and you have an evaluation point.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>An effect of a policy that the government did not plan for, such as illegal markets when a tax is high.",options: ["Unintended consequences","External cost","Regulatory capture","Moral hazard"],answer: 0,why: "Name one and you have an evaluation point."}],
-  Q: [{kind: "type",prompt: "Define an unintended consequence of government intervention. [2]",points: [{text: "The government did not plan for it",ways: [[["not","didn't","unexpected","unplanned","unforeseen","didnt"],["plan*","expect*","mean*","foresee*","predict*","want*","aim*","anticipat*"]],[["unexpected","unplanned","unforeseen"]]]},{text: "It results from a policy",ways: [[["effect*","result*","outcome*","caus*","happen*","policy","side"]]]}],model: "An effect of a policy that the government did not plan for, such as illegal markets when a tax is high."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>An effect of a policy that the government did not plan for.",options: ["Unintended consequences","External cost","Regulatory capture","Moral hazard"],answer: 0,why: "Name one and you have an evaluation point."}],
+  Q: [{kind: "type",prompt: "Define an unintended consequence of government intervention. [2]",points: [{text: "The government did not plan for it",re: ["(\\bnot|n['’]t|didnt|wasnt|isnt|never|no one|nobody)\\b.{0,25}(plan|expect|mean|foresee|predict|want|aim|anticipat|intend)","un(expect|plan|fores|predict|want|anticip)","side.?effect"]},{text: "It results from a policy",ways: [[["effect*","result*","outcome*","caus*","happen*","policy","side"]]]}],model: "An effect of a policy that the government did not plan for."}]
 },
 {
   id: "ec-word-merger",
@@ -449,7 +449,7 @@ CARDS.push(
   start: "Q",
   why: "Bigger can mean lower costs as well as less competition.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When two or more firms join together to become one firm.",options: ["Merger","Cartel","Nationalisation","Joint supply"],answer: 0,why: "Bigger can mean lower costs as well as less competition."}],
-  Q: [{kind: "type",prompt: "Define a merger. [2]",points: [{text: "Two or more firms",ways: [[["two","more","firm*","companies","businesses"]]]},{text: "Become one",ways: [[["single","join*","combin*","together","unit*","integrat*","one firm","one company","one business","become one","into one"]]]}],model: "When two or more firms join together to become one firm."}]
+  Q: [{kind: "type",prompt: "Define a merger. [2]",points: [{text: "Two or more firms",ways: [[["two","more","firm*","companies","businesses"]]],not: ["split*"]},{text: "Become one",ways: [[["single","join*","combin*","together","unit*","integrat*","one firm","one company","one business","become one","into one"]]],not: ["split*","fix*"]}],model: "When two or more firms join together to become one firm."}]
 },
 {
   id: "ec-word-illegal-market",
@@ -459,7 +459,7 @@ CARDS.push(
   start: "Q",
   why: "A price ceiling creates one because some buyers still pay more.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A market where goods are traded outside the law, often because of a maximum price, a high tax or a ban.",options: ["Illegal market","Missing market","Contestable market","Competitive market"],answer: 0,why: "A price ceiling creates one because some buyers still pay more."}],
-  Q: [{kind: "type",prompt: "Define an illegal market. [2]",points: [{text: "Goods are traded outside the law",ways: [[["against the law","outside the law","unlawful*","break* the law","law","unofficial*","secret*","hidden","evad*"]]]},{text: "Often caused by a maximum price, a tax or a ban",ways: [[["maximum price","price ceiling","tax*","ban*","shortage*","price control*","ceiling","regulat*"]]]}],model: "A market where goods are traded outside the law, often because of a maximum price, a high tax or a ban."}]
+  Q: [{kind: "type",prompt: "Define an illegal market, and give one cause. [2]",points: [{text: "Goods are traded outside the law",ways: [[["against law","outside law","break* law","not legal","not allowed","unlawful*","unofficial*","secret*","hidden","evad*","black market","banned goods","sold illegal*","sell* illegal*","traded illegal*","trad* illegal*","bought illegal*","buy* illegal*","illegal goods","illegal trad*"]]]},{text: "Often caused by a maximum price, a tax or a ban",ways: [[["maximum price","price ceiling","tax*","ban","bans","shortage*","price control*","ceiling","regulat*"]]]}],model: "A market where goods are traded outside the law, often because of a maximum price, a high tax or a ban."}]
 },
 {
   id: "ec-word-gdp",
@@ -469,7 +469,7 @@ CARDS.push(
   start: "Q",
   why: "Total output inside the country, whoever owns the firm.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The total value of all goods and services produced in a country in a year.",options: ["GDP","Current account","Price level","National debt"],answer: 0,why: "Total output inside the country, whoever owns the firm."}],
-  Q: [{kind: "type",prompt: "Define gross domestic product. [2]",points: [{text: "The value of all goods and services produced",ways: [[["value","total","all","amount"],["good*","service*","output"]]]},{text: "In a country in a year",ways: [[["year","period","time","annual*","quarter","12 months","country","economy"]]]}],model: "The total value of all goods and services produced in a country in a year."}]
+  Q: [{kind: "type",prompt: "Define gross domestic product. [2]",points: [{text: "The value of all goods and services produced",ways: [[["value","total","all","amount"],["good*","service*","output","everything"]]],not: ["other countries","imported"]},{text: "In a country in a year",ways: [[["year","period","time","annual*","quarter","12 months","country","economy"]]]}],model: "The total value of all goods and services produced in a country in a year."}]
 },
 {
   id: "ec-word-nominal-gdp",
@@ -479,7 +479,7 @@ CARDS.push(
   start: "Q",
   why: "It can rise just because prices did.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The value of output measured at current prices, so it has not been adjusted for inflation.",options: ["Nominal GDP","Real GDP","GDP per head","Potential output"],answer: 0,why: "It can rise just because prices did."}],
-  Q: [{kind: "type",prompt: "Define nominal GDP. [2]",points: [{text: "Not adjusted for inflation",ways: [[["not","without","before","unadjusted","ignor*","includ*","no","hasn't"],["inflation","price*","adjust*"]]]},{text: "The value of output",ways: [[["output","good*","service*","produced","value"]]]}],model: "The value of output measured at current prices, so it has not been adjusted for inflation."}]
+  Q: [{kind: "type",prompt: "Define nominal GDP. [2]",points: [{text: "Not adjusted for inflation",ways: [[["not adjust*","not tak*","not account*","not been","without","before","ignor*","hasn't","includ*","not remov*","no adjust*","isn't"],["inflation","price*","adjust*"]],[["current price*"]]],not: ["constant price*","with inflation removed","not current"]},{text: "The value of output",ways: [[["output","good*","service*","produced","value"]]]}],model: "The value of output measured at current prices, so it has not been adjusted for inflation."}]
 },
 {
   id: "ec-word-ad",
@@ -489,7 +489,7 @@ CARDS.push(
   start: "Q",
   why: "Total planned spending, not demand for one good.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The total planned spending on an economy’s goods and services at each price level.",options: ["Aggregate demand","Aggregate supply","National income","Consumption"],answer: 0,why: "Total planned spending, not demand for one good."}],
-  Q: [{kind: "type",prompt: "Define aggregate demand. [2]",points: [{text: "Total planned spending on goods and services",ways: [[["total","all","sum","overall","c i g","planned"],["spend*","spent","expenditure","good*","services","consumption"]]]},{text: "At each price level",ways: [[["price level*","given price","any price","time","period"]]]}],model: "The total planned spending on an economy’s goods and services at each price level."}]
+  Q: [{kind: "type",prompt: "Define aggregate demand. [2]",points: [{text: "Total planned spending on goods and services",ways: [[["total","all","sum","overall","c i g","planned"],["spend*","spent","expenditure","good*","services","consumption"]],[["c + i + g","c i g","c+i+g*","total demand","all demand","demand all","overall demand"]],[["consumption"],["investment"],["government"],["exports"]]],not: ["firms willing","firms produc*","total output","total supply"]},{text: "At each price level",ways: [[["price level*","given price","any price","time","period"]]]}],model: "The total planned spending on an economy’s goods and services at each price level."}]
 },
 {
   id: "ec-word-as",
@@ -499,7 +499,7 @@ CARDS.push(
   start: "Q",
   why: "The whole economy, not one market.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The total output that firms in an economy are willing and able to produce at each price level.",options: ["Aggregate supply","Aggregate demand","Productivity","Real GDP"],answer: 0,why: "The whole economy, not one market."}],
-  Q: [{kind: "type",prompt: "Define aggregate supply. [2]",points: [{text: "The total output firms are willing to produce",ways: [[["total","all","overall","sum"],["output","produc*","make","firm*"]]],not: ["spending","expenditure"]},{text: "At each price level",ways: [[["price level*","given price","any price","time","period"]]]}],model: "The total output that firms in an economy are willing and able to produce at each price level."}]
+  Q: [{kind: "type",prompt: "Define aggregate supply. [2]",points: [{text: "The total output firms are willing to produce",ways: [[["total","all","overall","sum"],["output","produc*","make","firm*"]],[["total supply","overall supply","supply all","total amount supplied"]]],not: ["spending","expenditure","demand"]},{text: "At each price level",ways: [[["price level*","given price","any price","time","period"]]]}],model: "The total output that firms in an economy are willing and able to produce at each price level."}]
 },
 {
   id: "ec-word-sras",
@@ -508,8 +508,8 @@ CARDS.push(
   topic: "Aggregate demand and supply",
   start: "Q",
   why: "Costs shift it. That is the quickest way to tell it from LRAS.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>Total planned output at each price level when factor prices, such as wages, are fixed.",options: ["Short-run aggregate supply","Long-run aggregate supply","Aggregate demand","Trend growth"],answer: 0,why: "Costs shift it. That is the quickest way to tell it from LRAS."}],
-  Q: [{kind: "type",prompt: "Define short-run aggregate supply. [2]",points: [{text: "Total output at each price level",ways: [[["output","produc*","good*","total"]]]},{text: "When factor prices are fixed",ways: [[["wage*","cost*","factor price*","factor*","input*","resource price*"],["fixed","constant","same","unchanged","not chang*","given","don't change"]]]}],model: "Total planned output at each price level when factor prices, such as wages, are fixed."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>Total planned output at each price level when factor prices are fixed.",options: ["Short-run aggregate supply","Long-run aggregate supply","Aggregate demand","Trend growth"],answer: 0,why: "Costs shift it. That is the quickest way to tell it from LRAS."}],
+  Q: [{kind: "type",prompt: "Define short-run aggregate supply. [2]",points: [{text: "Total output at each price level",ways: [[["output","produc*","goods","amount"],["total","all","economy","firms","price level","overall"]]],not: ["spending","expenditure"]},{text: "When factor prices are fixed",ways: [[["wage*","cost*","factor price*","factor*","input*","resource price*"],["fixed","constant","same","unchanged","not chang*","given","don't change"]]]}],model: "Total planned output at each price level when factor prices are fixed."}]
 },
 {
   id: "ec-word-lras",
@@ -529,7 +529,7 @@ CARDS.push(
   start: "Q",
   why: "The biggest part of AD, at roughly 60% in the UK.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Spending by households on goods and services.",options: ["Consumption","Investment","Government spending","Saving"],answer: 0,why: "The biggest part of AD, at roughly 60% in the UK."}],
-  Q: [{kind: "type",prompt: "Define consumption. [2]",points: [{text: "Spending by households",ways: [[["household*","consumer*","people","individual*","families"]]]},{text: "On goods and services",ways: [[["spend*","spent","expenditure","purchas*","buy*"]]],not: ["not spend*","not spent","don't spend*","unspent"]}],model: "Spending by households on goods and services."}]
+  Q: [{kind: "type",prompt: "Define consumption. [2]",points: [{text: "Spending by households",ways: [[["household*","consumer*","people","individual*","families"]]],not: ["government","by firms","by businesses"]},{text: "On goods and services",ways: [[["spend*","spent","expenditure","purchas*","buy*"]]],not: ["not spend*","not spent","don't spend*","unspent"]}],model: "Spending by households on goods and services."}]
 },
 {
   id: "ec-word-investment",
@@ -559,7 +559,7 @@ CARDS.push(
   start: "Q",
   why: "Income tax changes hit consumption through this.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The income households have left after direct taxes are taken off and benefits are added.",options: ["Disposable income","National income","Real income","Primary income"],answer: 0,why: "Income tax changes hit consumption through this."}],
-  Q: [{kind: "type",prompt: "Define disposable income. [2]",points: [{text: "Income after direct taxes",ways: [[["after","minus","less","taken","remov*","subtract*","deduct*","left","net"],["tax*"]]]},{text: "With benefits added",ways: [[["benefit*","transfer*","welfare","save","spend*"]]]}],model: "The income households have left after direct taxes are taken off and benefits are added."}]
+  Q: [{kind: "type",prompt: "Define disposable income. [2]",points: [{text: "Income after direct taxes",ways: [[["after","minus","less","taken","remov*","subtract*","deduct*","left","net"],["tax*"]]],not: ["before tax*"]},{text: "With benefits added",ways: [[["benefit*","transfer*","welfare","save","spend*"]]],not: ["before","benefit* taken","benefit* deducted","minus benefit*","without benefit*"]}],model: "The income households have left after direct taxes are taken off and benefits are added."}]
 },
 {
   id: "ec-word-net-exports",
@@ -569,7 +569,7 @@ CARDS.push(
   start: "Q",
   why: "It is the X − M in AD.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The value of exports minus the value of imports.",options: ["Net exports","Gross exports","Terms of trade","Foreign direct investment"],answer: 0,why: "It is the X − M in AD."}],
-  Q: [{kind: "type",prompt: "Define net exports. [1]",points: [{text: "Exports minus imports",ways: [[["export*","x"],["minus","less","subtract*","take away","difference","over","exceed*"],["import*","m"]]]}],model: "The value of exports minus the value of imports."}]
+  Q: [{kind: "type",prompt: "Define net exports. [1]",points: [{text: "Exports minus imports",re: ["(export\\w*|\\bx) *(minus|less|subtract|take away|-|–|−).{0,20}(import|\\bm\\b)","difference between.*(export.*import|import.*export)","export\\w* (exceed|over|above|greater|more|than|are more|are greater).*import","(more|much).*export.* than .*import","(subtract|tak|deduct|minus)\\w* (away )?(the )?(value of )?(total )?imports from"]}],model: "The value of exports minus the value of imports."}]
 },
 {
   id: "ec-word-circular-flow",
@@ -589,7 +589,7 @@ CARDS.push(
   start: "Q",
   why: "Learn the three: investment, government spending and exports.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Spending that enters the circular flow from outside it: investment, government spending and exports.",options: ["Injection","Withdrawal","Multiplier","Transfer"],answer: 0,why: "Learn the three: investment, government spending and exports."}],
-  Q: [{kind: "type",prompt: "Define an injection. [2]",points: [{text: "Spending that enters the circular flow",ways: [[["enter*","add*","into","put","new","extra","increas*","comes"],["spend*","money","flow*","income"]]]},{text: "Two correct examples",ways: [[["investment","i"],["government","exports","g"]],[["government","g"],["exports","x"]]]}],model: "Spending that enters the circular flow from outside it: investment, government spending and exports."}]
+  Q: [{kind: "type",prompt: "Define an injection, with two examples. [2]",points: [{text: "Spending that enters the circular flow",ways: [[["enter*","add*","into","put","new","extra","increas*","comes"],["spend*","money","flow*","income"]]]},{text: "Two correct examples",ways: [[["investment","i"],["government","exports","g"]],[["government","g"],["exports","x"]]]}],model: "Spending that enters the circular flow from outside it: investment, government spending and exports."}]
 },
 {
   id: "ec-word-withdrawal",
@@ -599,7 +599,7 @@ CARDS.push(
   start: "Q",
   why: "Learn the three: saving, taxation and imports. They are also called leakages.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Income that leaves the circular flow: saving, taxation and imports.",options: ["Withdrawal","Injection","Investment","Accelerator"],answer: 0,why: "Learn the three: saving, taxation and imports. They are also called leakages."}],
-  Q: [{kind: "type",prompt: "Define a withdrawal. [2]",points: [{text: "Income that leaves the circular flow",ways: [[["leav*","leak*","out","taken","remov*","lost","not passed"],["income","money","spend*","flow*"]]]},{text: "Two correct examples",ways: [[["sav*","s"],["tax*","import*"]],[["tax*"],["import*"]]]}],model: "Income that leaves the circular flow: saving, taxation and imports."}]
+  Q: [{kind: "type",prompt: "Define a withdrawal, with two examples. [2]",points: [{text: "Income that leaves the circular flow",ways: [[["leav*","leak*","out","taken","remov*","lost","not passed"],["income","money","spend*","flow*"]]]},{text: "Two correct examples",ways: [[["sav*","s"],["tax*","import*"]],[["tax*"],["import*"]]]}],model: "Income that leaves the circular flow: saving, taxation and imports."}]
 },
 {
   id: "ec-word-mpc",
@@ -609,7 +609,7 @@ CARDS.push(
   start: "Q",
   why: "The multiplier is 1 ÷ (1 − MPC), so this is the number you need.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The proportion of an increase in income that is spent on consumption.",options: ["Marginal propensity to consume","Marginal propensity to save","Average propensity to consume","Accelerator coefficient"],answer: 0,why: "The multiplier is 1 ÷ (1 − MPC), so this is the number you need."}],
-  Q: [{kind: "type",prompt: "Define the marginal propensity to consume. [2]",points: [{text: "The proportion of extra income",ways: [[["extra","additional","increas*","chang*","rise*","more","next","another","each"],["income","pound","earn*"]]]},{text: "That is spent",ways: [[["spent","spend*","consumption"]]],not: ["saved"]}],model: "The proportion of an increase in income that is spent on consumption."}]
+  Q: [{kind: "type",prompt: "Define the marginal propensity to consume. [2]",points: [{text: "The proportion of extra income",ways: [[["extra","additional","increas*","chang*","rise*","more","next","another","each"],["income","pound","earn*"]]]},{text: "That is spent",ways: [[["spent","spend*","consumption","is consumed","are consumed","gets consumed","goes consumption"]]],not: ["saved"]}],model: "The proportion of an increase in income that is spent on consumption."}]
 },
 {
   id: "ec-word-national-income",
@@ -639,7 +639,7 @@ CARDS.push(
   start: "Q",
   why: "Label the AD/AS axis with this, never with “price”.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The average of the prices of all goods and services in an economy.",options: ["Price level","Inflation rate","Market price","Real value"],answer: 0,why: "Label the AD/AS axis with this, never with “price”."}],
-  Q: [{kind: "type",prompt: "Define the general price level. [2]",points: [{text: "The average of prices",ways: [[["average","overall","mean","weighted"]]]},{text: "Of all goods and services in the economy",ways: [[["all","economy","good*","service*","basket"]]]}],model: "The average of the prices of all goods and services in an economy."}]
+  Q: [{kind: "type",prompt: "Define the general price level. [2]",points: [{text: "The average of prices",ways: [[["average","overall","mean","weighted"]]],not: ["income*","wage*","rate","one good"]},{text: "Of all goods and services in the economy",ways: [[["all","economy","good*","service*","basket"]]]}],model: "The average of the prices of all goods and services in an economy."}]
 },
 {
   id: "ec-word-spare-capacity",
@@ -648,8 +648,8 @@ CARDS.push(
   topic: "Aggregate demand and supply",
   start: "Q",
   why: "It decides whether higher AD raises output, prices, or both.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>When an economy has unused resources, such as unemployed workers, so it could produce more.",options: ["Spare capacity","Full employment output","Positive output gap","Diseconomies of scale"],answer: 0,why: "It decides whether higher AD raises output, prices, or both."}],
-  Q: [{kind: "type",prompt: "Define spare capacity. [2]",points: [{text: "Resources are unused",ways: [[["unused","unemploy*","idle","not used","not being used","underus*","underutili*","not fully","spare resources","available"]]]},{text: "The economy could produce more",ways: [[["more","increas*","below","under","potential","expand*","less than"]]]}],model: "When an economy has unused resources, such as unemployed workers, so it could produce more."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>When an economy has unused resources so it could produce more.",options: ["Spare capacity","Full employment output","Positive output gap","Diseconomies of scale"],answer: 0,why: "It decides whether higher AD raises output, prices, or both."}],
+  Q: [{kind: "type",prompt: "Define spare capacity. [2]",points: [{text: "Resources are unused",ways: [[["unused","unemploy*","idle","not used","not being used","underus*","underutili*","not fully","spare resources","available"]]]},{text: "The economy could produce more",ways: [[["more","increas*","below","under","potential","expand*","less than","rise*","higher","grow*"]]]}],model: "When an economy has unused resources so it could produce more."}]
 },
 {
   id: "ec-word-wealth-effect",
@@ -658,8 +658,8 @@ CARDS.push(
   topic: "Aggregate demand and supply",
   start: "Q",
   why: "Link it to house prices and Bank Rate.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>When a rise in the value of people’s assets, such as houses, makes them spend more.",options: ["Wealth effect","Multiplier effect","Income effect","Accelerator effect"],answer: 0,why: "Link it to house prices and Bank Rate."}],
-  Q: [{kind: "type",prompt: "Define the wealth effect. [2]",points: [{text: "The value of assets rises",ways: [[["house*","asset*","share*","propert*","value"],["ris*","increas*","up","higher","chang*","more","grow*"]]]},{text: "People spend more",ways: [[["spend*","consum*","spent","confiden*"]]]}],model: "When a rise in the value of people’s assets, such as houses, makes them spend more."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>When a rise in the value of people’s assets makes them spend more.",options: ["Wealth effect","Multiplier effect","Income effect","Accelerator effect"],answer: 0,why: "Link it to house prices and Bank Rate."}],
+  Q: [{kind: "type",prompt: "Define the wealth effect. [2]",points: [{text: "The value of assets rises",ways: [[["house*","asset*","share*","propert*","value"],["ris*","increas*","up","higher","chang*","more","grow*"]]],not: ["house* fall*","house* decreas*","house* drop*","price* fall*","price* decreas*","price* drop*","asset* fall*","asset* decreas*","asset* drop*","value* fall*","value* decreas*","value* drop*","wealth fall*","wealth decreas*","wealth drop*"]},{text: "People spend more",ways: [[["spend*","consum*","spent"],["more","increas*","rise*","rising","higher","up","encourag*","confiden*","extra"]]],not: ["spend* less","less spend*","consum* less","consum* fall*","spend* fall*"]}],model: "When a rise in the value of people’s assets makes them spend more."}]
 },
 {
   id: "ec-word-short-run-growth",
@@ -668,8 +668,8 @@ CARDS.push(
   topic: "Economic growth",
   start: "Q",
   why: "AD causes it, and it needs spare capacity.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>An increase in real GDP from using spare capacity, usually caused by a rise in aggregate demand.",options: ["Short-run growth","Long-run economic growth","Economic development","Economic recovery"],answer: 0,why: "AD causes it, and it needs spare capacity."}],
-  Q: [{kind: "type",prompt: "Define short-run economic growth. [2]",points: [{text: "Real GDP rises",ways: [[["gdp","output"],["ris*","increas*","up","higher","more","grow*"]]]},{text: "By using spare capacity",ways: [[["spare","unused","idle","existing","ad","aggregate demand","demand"]]]}],model: "An increase in real GDP from using spare capacity, usually caused by a rise in aggregate demand."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>An increase in real GDP from using spare capacity, usually caused by a rise in aggregate demand.",options: ["Short-run growth","Long-run economic growth","Economic development","Trend growth"],answer: 0,why: "AD causes it, and it needs spare capacity."}],
+  Q: [{kind: "type",prompt: "Define short-run economic growth. [2]",points: [{text: "Real GDP rises",ways: [[["gdp","output"],["ris*","increas*","up","higher","more","grow*"]]],not: ["fall*","lras"]},{text: "By using spare capacity",ways: [[["spare","unused","idle","existing","ad","aggregate demand","demand"]]]}],model: "An increase in real GDP from using spare capacity, usually caused by a rise in aggregate demand."}]
 },
 {
   id: "ec-word-long-run-growth",
@@ -679,7 +679,7 @@ CARDS.push(
   start: "Q",
   why: "Say productive potential, then shift LRAS.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>An increase in the productive potential of the economy, shown by LRAS shifting right.",options: ["Long-run growth","Short-run economic growth","Sustainable growth","Economic recovery"],answer: 0,why: "Say productive potential, then shift LRAS."}],
-  Q: [{kind: "type",prompt: "Define long-run economic growth. [2]",points: [{text: "Productive potential rises",ways: [[["potential","capacity","ability to produce","lras","ppf","aggregate supply","maximum output"]]],not: ["spare","unused"]},{text: "It rises, so LRAS shifts right",ways: [[["ris*","increas*","right","outward*","expand*","higher","more"]]],not: ["spare","unused"]}],model: "An increase in the productive potential of the economy, shown by LRAS shifting right."}]
+  Q: [{kind: "type",prompt: "Define long-run economic growth. [2]",points: [{text: "Productive potential rises",ways: [[["potential","capacity","ability to produce","lras","ppf","aggregate supply","maximum output"]]],not: ["spare","unused","fall*"]},{text: "It rises, so LRAS shifts right",ways: [[["ris*","increas*","right","outward*","expand*","higher","more","growth capacity","growth potential","growth productive"]]],not: ["spare","unused"]}],model: "An increase in the productive potential of the economy, shown by LRAS shifting right."}]
 },
 {
   id: "ec-word-economic-cycle",
@@ -699,7 +699,7 @@ CARDS.push(
   start: "Q",
   why: "It means inflation is likely to speed up.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When actual output is above the economy’s potential output.",options: ["Positive output gap","Negative output gap","Trade surplus","Spare capacity"],answer: 0,why: "It means inflation is likely to speed up."}],
-  Q: [{kind: "type",prompt: "Define a positive output gap. [1]",points: [{text: "Actual output is above potential output",ways: [[["actual","real","output","gdp","current"],["above","greater","exceed*","higher","more","beyond","over","bigger"],["potential","trend","capacity","normal","full employment","lras"]]]}],model: "When actual output is above the economy’s potential output."}]
+  Q: [{kind: "type",prompt: "Define a positive output gap. [1]",points: [{text: "Actual output is above potential output",re: ["(actual|real|current|gdp|output|economy|produc).*(above|greater|exceed|higher|more|beyond|over|bigger|larger).*(pot\\w*|trend|capacity|normal|full employment|lras|maximum)","(pot\\w*|trend|capacity|normal|full employment|lras|maximum).*(below|less|lower|under|smaller|beneath).*(actual|real|current)"]}],model: "When actual output is above the economy’s potential output."}]
 },
 {
   id: "ec-word-negative-gap",
@@ -709,7 +709,7 @@ CARDS.push(
   start: "Q",
   why: "It means spare capacity and unemployment.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When actual output is below the economy’s potential output.",options: ["Negative output gap","Positive output gap","Budget deficit","Trade deficit"],answer: 0,why: "It means spare capacity and unemployment."}],
-  Q: [{kind: "type",prompt: "Define a negative output gap. [1]",points: [{text: "Actual output is below potential output",ways: [[["actual","real","output","gdp","current"],["below","less","lower","under","smaller","beneath"],["potential","trend","capacity","normal","full employment","lras"]]]}],model: "When actual output is below the economy’s potential output."}]
+  Q: [{kind: "type",prompt: "Define a negative output gap. [1]",points: [{text: "Actual output is below potential output",re: ["(actual|real|current|gdp|output|economy|produc).*(below|less|lower|under|smaller|beneath).*(pot\\w*|trend|capacity|normal|full employment|lras|maximum)","(pot\\w*|trend|capacity|normal|full employment|lras|maximum).*(above|greater|exceed|higher|more|beyond|over|bigger|larger).*(actual|real|current)"]}],model: "When actual output is below the economy’s potential output."}]
 },
 {
   id: "ec-word-potential-output",
@@ -729,7 +729,7 @@ CARDS.push(
   start: "Q",
   why: "It is how fast LRAS moves, about 2.5% a year in the UK before 2008.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The average rate at which an economy’s productive potential grows over the long run.",options: ["Trend growth","Actual growth","Nominal growth","Recovery"],answer: 0,why: "It is how fast LRAS moves, about 2.5% a year in the UK before 2008."}],
-  Q: [{kind: "type",prompt: "Define the trend rate of growth. [2]",points: [{text: "The average rate of growth",ways: [[["average","sustain*","mean","typical","normal"]]]},{text: "Over the long run",ways: [[["long*","time","years","period","potential","capacity"]]]}],model: "The average rate at which an economy’s productive potential grows over the long run."}]
+  Q: [{kind: "type",prompt: "Define the trend rate of growth. [2]",points: [{text: "The average rate of growth",ways: [[["average","sustain*","mean","typical","normal"]]],not: ["price*","inflation"]},{text: "Over the long run",ways: [[["long*","time","years","period","potential","capacity"]]]}],model: "The average rate at which an economy’s productive potential grows over the long run."}]
 },
 {
   id: "ec-word-boom",
@@ -748,8 +748,8 @@ CARDS.push(
   topic: "Economic growth",
   start: "Q",
   why: "The 2008 crisis followed one in housing.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>When the price of an asset, such as housing, rises far above its true value and then usually crashes.",options: ["Asset price bubble","Cost-push inflation","Boom","Currency appreciation"],answer: 0,why: "The 2008 crisis followed one in housing."}],
-  Q: [{kind: "type",prompt: "Define an asset price bubble. [2]",points: [{text: "The price rises far above its true value",ways: [[["above","over*","beyond","more","exceed*","higher","unsustainabl*","far"],["value","worth","real","true","price*","fundamental*"]]]},{text: "An asset, often followed by a crash",ways: [[["house*","housing","share*","stock*","propert*","crash*","burst*","collaps*","speculat*"]]]}],model: "When the price of an asset, such as housing, rises far above its true value and then usually crashes."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>When the price of an asset rises far above its true value and then crashes.",options: ["Asset price bubble","Cost-push inflation","Boom","Currency appreciation"],answer: 0,why: "The 2008 crisis followed one in housing."}],
+  Q: [{kind: "type",prompt: "Define an asset price bubble, and say how it usually ends. [2]",points: [{text: "The price rises far above its true value",ways: [[["above","over*","beyond","more","exceed*","higher","unsustainabl*","far"],["value","worth","real","true","price*","fundamental*"]]]},{text: "The price then crashes",ways: [[["crash*","burst*","collaps*","fall*","drop*","pop*","plummet*"]]]}],model: "When the price of an asset rises far above its true value and then crashes."}]
 },
 {
   id: "ec-word-animal-spirits",
@@ -768,8 +768,8 @@ CARDS.push(
   topic: "Economic growth",
   start: "Q",
   why: "It turns a small rise in price into a bubble.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>When people copy the decisions of others instead of making their own judgement, such as buying shares because everyone else is.",options: ["Herding","Animal spirits","Speculation","Anchoring"],answer: 0,why: "It turns a small rise in price into a bubble."}],
-  Q: [{kind: "type",prompt: "Define herding. [2]",points: [{text: "People copy others",ways: [[["copy*","follow*","same as","imitat*","crowd","mimic*"],["other*","people","everyone","crowd","group","majority","each"]]]},{text: "Instead of using their own judgement",ways: [[["instead","own","without","rather","share*","invest*","asset*","independent*"]]]}],model: "When people copy the decisions of others instead of making their own judgement, such as buying shares because everyone else is."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>When people copy the decisions of others instead of making their own judgement.",options: ["Herding","Animal spirits","Speculation","Anchoring"],answer: 0,why: "It turns a small rise in price into a bubble."}],
+  Q: [{kind: "type",prompt: "Define herding. [2]",points: [{text: "People copy others",ways: [[["copy*","follow*","same as","imitat*","crowd","mimic*"],["other*","people","everyone","crowd","group","majority","each"]]],not: ["instead cop*","rather cop*","without cop*","not cop*","instead follow*","not follow*"]},{text: "Instead of using their own judgement",ways: [[["instead","own","without","rather","share*","invest*","asset*","independent*"]]]}],model: "When people copy the decisions of others instead of making their own judgement."}]
 },
 {
   id: "ec-word-speculation",
@@ -779,7 +779,7 @@ CARDS.push(
   start: "Q",
   why: "Money moves on what people expect, not on what is true today.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Buying an asset in the hope of selling it later at a higher price to make a profit.",options: ["Speculation","Investment","Hedging","Arbitrage"],answer: 0,why: "Money moves on what people expect, not on what is true today."}],
-  Q: [{kind: "type",prompt: "Define speculation. [2]",points: [{text: "Buying an asset",ways: [[["buy*","bought","purchas*","trad*","invest*","sell*"]]]},{text: "Hoping to profit from a change in price",ways: [[["profit*","gain*","higher price","price"],["ris*","chang*","hope","hoping","expect*","later","future","go"]],[["profit*"]]]}],model: "Buying an asset in the hope of selling it later at a higher price to make a profit."}]
+  Q: [{kind: "type",prompt: "Define speculation. [2]",points: [{text: "Buying an asset",ways: [[["buy*","bought","purchas*","trad*","invest*","sell*"]]]},{text: "Hoping to profit from a change in price",ways: [[["profit*","gain*","higher price","price"],["rise*","rising","chang*","hope","hoping","expect*","later","future","go"]],[["profit*"]],[["sell*"],["more","higher","later","profit*"]]]}],model: "Buying an asset in the hope of selling it later at a higher price to make a profit."}]
 },
 {
   id: "ec-word-inflation",
@@ -789,7 +789,7 @@ CARDS.push(
   start: "Q",
   why: "It is the general price level, not the price of one good.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A sustained rise in the general price level.",options: ["Inflation","Deflation","Disinflation","Real wage growth"],answer: 0,why: "It is the general price level, not the price of one good."}],
-  Q: [{kind: "type",prompt: "Define inflation. [2]",points: [{text: "A sustained rise",ways: [[["ris*","rise","increas*","up","grow*","higher"]]],not: ["fall*","slow*","decreas*","deflation"]},{text: "In the general price level",ways: [[["price level*","general","average","overall","cost of living","prices"]]]}],model: "A sustained rise in the general price level."}]
+  Q: [{kind: "type",prompt: "Define inflation. [2]",points: [{text: "A sustained rise",ways: [[["ris*","rise","increas*","up","grow*","higher"]]],not: ["fall*","slow*","decreas*","deflation"]},{text: "In the general price level",ways: [[["price level*","general","average","overall","cost of living","prices"]]],not: ["one good","single good","one product","one item"]}],model: "A sustained rise in the general price level."}]
 },
 {
   id: "ec-word-deflation",
@@ -799,7 +799,7 @@ CARDS.push(
   start: "Q",
   why: "The inflation rate is negative. That is not the same as a falling inflation rate.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A sustained fall in the general price level.",options: ["Deflation","Disinflation","Depreciation","Recession"],answer: 0,why: "The inflation rate is negative. That is not the same as a falling inflation rate."}],
-  Q: [{kind: "type",prompt: "Define deflation. [2]",points: [{text: "A fall",ways: [[["fall*","decreas*","drop*","declin*","negative","reduc*","down","lower*"]]],not: ["rate falls","rate of inflation","still ris*","slow*","more slowly"]},{text: "In the general price level",ways: [[["price level*","general","average","overall","prices"]]]}],model: "A sustained fall in the general price level."}]
+  Q: [{kind: "type",prompt: "Define deflation. [2]",points: [{text: "A fall",ways: [[["fall*","decreas*","drop*","declin*","negative","reduc*","down","lower*"]]],not: ["rate falls","rate of inflation","still ris*","slow*","more slowly"]},{text: "In the general price level",ways: [[["price level*","general","average","overall","prices"]]],not: ["one good","single good","one product","one item"]}],model: "A sustained fall in the general price level."}]
 },
 {
   id: "ec-word-disinflation",
@@ -819,7 +819,7 @@ CARDS.push(
   start: "Q",
   why: "Higher interest rates work on this kind.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A rise in the general price level caused by aggregate demand growing faster than aggregate supply.",options: ["Demand-pull inflation","Cost-push inflation","Disinflation","Hyperinflation"],answer: 0,why: "Higher interest rates work on this kind."}],
-  Q: [{kind: "type",prompt: "Define demand-pull inflation. [2]",points: [{text: "Aggregate demand grows",ways: [[["ad","aggregate demand","total demand","spending","excess demand"],["ris*","increas*","grow*","faster","shift*","excess","exceed*","high*","more","too much","outstrip*"]]]},{text: "Faster than the economy can supply",ways: [[["supply","faster","capacity","exceed*","excess","produc*","output","right","outstrip*","as"]]]}],model: "A rise in the general price level caused by aggregate demand growing faster than aggregate supply."}]
+  Q: [{kind: "type",prompt: "Define demand-pull inflation. [2]",points: [{text: "Aggregate demand grows",ways: [[["ad","aggregate demand","total demand","spending","excess demand"],["rise*","rising","increas*","grow*","faster","shift*","excess","exceed*","high*","more","too much","outstrip*"]],[["too much demand","high* demand","more demand","excess* demand","demand exceed*","demand outstrip*","demand rise*","demand increas*","demand grow*"]]]},{text: "Faster than the economy can supply",ways: [[["supply","faster","capacity","exceed*","excess","produc*","output","right","outstrip*","as"]]]}],model: "A rise in the general price level caused by aggregate demand growing faster than aggregate supply."}]
 },
 {
   id: "ec-word-cost-push",
@@ -828,8 +828,8 @@ CARDS.push(
   topic: "Macroeconomic objectives and policy",
   start: "Q",
   why: "Higher interest rates do not cure the cause, which is a good evaluation point.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A rise in the general price level caused by higher costs of production, such as wages and energy.",options: ["Cost-push inflation","Demand-pull inflation","Deflation","Asset price inflation"],answer: 0,why: "Higher interest rates do not cure the cause, which is a good evaluation point."}],
-  Q: [{kind: "type",prompt: "Define cost-push inflation. [2]",points: [{text: "Costs rise",ways: [[["ris*","increas*","higher","up","grow*","more","expensive","dearer"]]]},{text: "These are costs of production",ways: [[["production","wage*","raw material*","energy","oil","firm*","import*","sras","input*","factor*"]]]}],model: "A rise in the general price level caused by higher costs of production, such as wages and energy."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A rise in the general price level caused by higher costs of production.",options: ["Cost-push inflation","Demand-pull inflation","Deflation","Asset price inflation"],answer: 0,why: "Higher interest rates do not cure the cause, which is a good evaluation point."}],
+  Q: [{kind: "type",prompt: "Define cost-push inflation. [2]",points: [{text: "Costs rise",ways: [[["ris*","increas*","higher","up","grow*","more","expensive","dearer"]]],not: ["cost* fall*","cost* decreas*","lower cost*","falling cost*","wage* fall*"]},{text: "These are costs of production",ways: [[["production","wage*","raw material*","energy","oil","firm*","import*","sras","input*","factor*"]]]}],model: "A rise in the general price level caused by higher costs of production."}]
 },
 {
   id: "ec-word-stagflation",
@@ -839,7 +839,7 @@ CARDS.push(
   start: "Q",
   why: "A supply shock causes it, and policy cannot fix both halves at once.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When an economy has high inflation together with low growth and high unemployment.",options: ["Stagflation","Demand-pull inflation","Disinflation","Economic boom"],answer: 0,why: "A supply shock causes it, and policy cannot fix both halves at once."}],
-  Q: [{kind: "type",prompt: "Define stagflation. [2]",points: [{text: "High inflation",ways: [[["high*","ris*","increas*","up"],["inflation","price*"]]]},{text: "Low growth and high unemployment",ways: [[["unemployment","low growth","slow growth","no growth","stagnant","stagnat*","recession","weak growth","falling output","negative growth"]]]}],model: "When an economy has high inflation together with low growth and high unemployment."}]
+  Q: [{kind: "type",prompt: "Define stagflation. [2]",points: [{text: "High inflation",re: ["^(?!.*\\b(low|lower|falling|no) inflation).*(inflation|rising price|price\\w* (are |is )?(ris|increas|going up)|higher price)"]},{text: "Low growth and high unemployment",re: ["^(?!.*\\b(low|lower|falling) unemployment).*(unemploy|(low|slow|no|weak|negative|falling|little)\\b.{0,12}(growth|output|gdp)|stagnan|stagnat|recession|shrink)"]}],model: "When an economy has high inflation together with low growth and high unemployment."}]
 },
 {
   id: "ec-word-unemployment",
@@ -849,7 +849,7 @@ CARDS.push(
   start: "Q",
   why: "Not working is not enough. The person must want a job and be looking.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>People of working age without a job who are willing and able to work and are looking for a job.",options: ["Unemployment","Economic inactivity","Underemployment","Labour immobility"],answer: 0,why: "Not working is not enough. The person must want a job and be looking."}],
-  Q: [{kind: "type",prompt: "Define unemployment. [2]",points: [{text: "Without a job",ways: [[["without","no","not","out of","don't have","jobless","lack"],["job*","work*","employ*"]]]},{text: "Willing and able to work, and looking",ways: [[["willing","able","seeking","looking","search*","actively","want*"]]]}],model: "People of working age without a job who are willing and able to work and are looking for a job."}]
+  Q: [{kind: "type",prompt: "Define unemployment. [2]",points: [{text: "Without a job",ways: [[["without","no","not","out of","don't have","jobless","lack","can't find","cannot find","unable find"],["job*","work*","employ*"]]]},{text: "Willing and able to work, and looking",ways: [[["willing","able","seeking","looking","search*","actively","want*"]]],not: ["not want","not looking","not seeking","not willing","not actively","don't want","aren't looking","isn't looking"]}],model: "People of working age without a job who are willing and able to work and are looking for a job."}]
 },
 {
   id: "ec-word-frictional",
@@ -869,7 +869,7 @@ CARDS.push(
   start: "Q",
   why: "Statistics are adjusted for it, so month to month changes can be compared.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Unemployment caused by regular changes in demand at certain times of the year, such as in tourism.",options: ["Seasonal unemployment","Frictional unemployment","Structural unemployment","Real wage unemployment"],answer: 0,why: "Statistics are adjusted for it, so month to month changes can be compared."}],
-  Q: [{kind: "type",prompt: "Define seasonal unemployment. [2]",points: [{text: "Demand changes at certain times of the year",ways: [[["time*","month*","winter","summer","part*","period*"],["year","winter","summer","christmas","demand"]]]},{text: "A correct industry",ways: [[["touris*","ski*","farm*","agricultur*","fruit","hotel*","retail","santa","holiday*","ice cream","harvest*","lifeguard*","resort*","construction","shop*"]]]}],model: "Unemployment caused by regular changes in demand at certain times of the year, such as in tourism."}]
+  Q: [{kind: "type",prompt: "Define seasonal unemployment, and name an industry it affects. [2]",points: [{text: "Demand changes at certain times of the year",ways: [[["time*","month*","part*","period*"],["year","demand"]],[["summer","winter","christmas","spring","autumn"]]]},{text: "A correct industry",ways: [[["touris*","ski*","farm*","agricultur*","fruit","hotel*","retail","santa","holiday*","ice cream","harvest*","lifeguard*","resort*","construction","shop*"]]]}],model: "Unemployment caused by regular changes in demand at certain times of the year, such as in tourism."}]
 },
 {
   id: "ec-word-voluntary",
@@ -898,8 +898,8 @@ CARDS.push(
   topic: "Macroeconomic objectives and policy",
   start: "Q",
   why: "It is the clearest way to show two objectives in conflict.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>An inverse relationship between inflation and unemployment.",options: ["An inverse relationship between inflation and unemployment","A direct relationship between growth and inflation","A direct relationship between tax rates and tax revenue","An inverse relationship between bond prices and yields"],answer: 0,why: "It is the clearest way to show two objectives in conflict."}],
-  Q: [{kind: "type",prompt: "Define the relationship shown by the short-run Phillips curve. [2]",points: [{text: "Inverse relationship",ways: [[["inverse*","negative","tradeoff","trade off","opposite","falls","lower*","decreas*","fall"]]]},{text: "Between inflation and unemployment",ways: [[["inflation","wage*","price*"],["unemploy*"]]]}],model: "An inverse relationship between inflation and unemployment."}]
+  J: [{kind: "pick",prompt: "Which of these does the short-run Phillips curve show?",options: ["An inverse relationship between inflation and unemployment","A direct relationship between growth and inflation","A direct relationship between tax rates and tax revenue","An inverse relationship between bond prices and yields"],answer: 0,why: "It is the clearest way to show two objectives in conflict."}],
+  Q: [{kind: "type",prompt: "Define the relationship shown by the short-run Phillips curve. [2]",points: [{text: "Inverse relationship",ways: [[["inverse*","tradeoff","trade off","opposite","negative relationship","negative correlation"]],[["fall*","lower*","decreas*","low","drop*"],["rise*","rising","increas*","high*","up"]],[["goes down","go down","down"],["up","goes up","rise*","increas*"]]],not: ["positive","direct relationship"]},{text: "Between inflation and unemployment",ways: [[["inflation","wage*","price*"],["unemploy*"]]]}],model: "An inverse relationship between inflation and unemployment."}]
 },
 {
   id: "ec-word-price-stability",
@@ -909,7 +909,7 @@ CARDS.push(
   start: "Q",
   why: "Stable does not mean zero. The UK target is 2%.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When the general price level rises slowly and steadily, at the UK target of 2% CPI inflation a year.",options: ["Price stability","Deflation","Full employment","Fixed exchange rate"],answer: 0,why: "Stable does not mean zero. The UK target is 2%."}],
-  Q: [{kind: "type",prompt: "Define price stability. [2]",points: [{text: "Inflation is low and steady",ways: [[["low*","slow*","stead*","constant","little","small","not chang*","predictab*","near","close","target"]]]},{text: "The UK target is 2% a year",ways: [[["cpi","target","2 percent","two percent","two per cent","2 per cent"]]]}],model: "When the general price level rises slowly and steadily, at the UK target of 2% CPI inflation a year."}]
+  Q: [{kind: "type",prompt: "Define price stability, and give the UK target. [2]",points: [{text: "Inflation is low and steady",ways: [[["low*","slow*","stead*","stable","constant","little","small","not chang*","predictab*","near","close"]]],not: ["high inflation","inflation high","above"]},{text: "The UK target is 2% a year",ways: [[["two","2 percent","2 per cent","2 target","2 year","2 cpi","2 inflation","is 2","of 2","at 2","around 2","about 2","near 2"]]]}],model: "When the general price level rises slowly and steadily, at the UK target of 2% CPI inflation a year."}]
 },
 {
   id: "ec-word-real-wage",
@@ -919,7 +919,7 @@ CARDS.push(
   start: "Q",
   why: "It can fall while your pay packet grows.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A wage adjusted for inflation, which shows how many goods and services it can buy.",options: ["Real wage","Nominal wage","Minimum wage","Gross wage"],answer: 0,why: "It can fall while your pay packet grows."}],
-  Q: [{kind: "type",prompt: "Define the real wage. [2]",points: [{text: "Adjusted for inflation",ways: [[["inflation","price*","adjust*","cost of living"]]]},{text: "Shows what the wage can buy",ways: [[["buy*","purchas*","good*","worth","afford*","after","adjust*","minus","remov*","account"]]]}],model: "A wage adjusted for inflation, which shows how many goods and services it can buy."}]
+  Q: [{kind: "type",prompt: "Define the real wage. [2]",points: [{text: "Adjusted for inflation",ways: [[["inflation","price*","adjust*","cost of living"]]],not: ["not adjust*","before adjust*","before inflation","without adjust*","not tak*","not account*"]},{text: "Shows what the wage can buy",ways: [[["buy*","purchas*","good*","worth","afford*","after","adjust*","minus","remov*","account"]]]}],model: "A wage adjusted for inflation, which shows how many goods and services it can buy."}]
 },
 {
   id: "ec-word-inflation-expectations",
@@ -929,7 +929,7 @@ CARDS.push(
   start: "Q",
   why: "If people expect inflation, they help to cause it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>What people and firms think inflation will be in the future, which affects the wages they ask for and the prices they set.",options: ["Inflation expectations","Inflation target","Inflation rate","Consumer confidence"],answer: 0,why: "If people expect inflation, they help to cause it."}],
-  Q: [{kind: "type",prompt: "Define inflation expectations. [2]",points: [{text: "What people think inflation will be in future",ways: [[["think*","believ*","predict*","future","forecast*","will be","anticipat*","going to"]]]},{text: "It affects wage claims and prices",ways: [[["wage*","pay","price*","spend*"]]]}],model: "What people and firms think inflation will be in the future, which affects the wages they ask for and the prices they set."}]
+  Q: [{kind: "type",prompt: "Define inflation expectations, and say what they affect. [2]",points: [{text: "What people think inflation will be in future",ways: [[["think*","believ*","predict*","future","forecast*","will be","anticipat*","going to"]]]},{text: "It affects wage claims and prices",ways: [[["wage*","pay","price*","spend*"]]]}],model: "What people and firms think inflation will be in the future, which affects the wages they ask for and the prices they set."}]
 },
 {
   id: "ec-word-wage-price-spiral",
@@ -939,7 +939,7 @@ CARDS.push(
   start: "Q",
   why: "It shows how one shock can keep inflation going.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again.",options: ["Wage-price spiral","Wage discrimination","Accelerator effect","J-curve effect"],answer: 0,why: "It shows how one shock can keep inflation going."}],
-  Q: [{kind: "type",prompt: "Define a wage-price spiral. [2]",points: [{text: "Higher prices lead to higher wages",ways: [[["worker*","demand*","ask*","claim*","union*","higher wages","wage rises","wage increases","pay rise*"]]]},{text: "Higher wages raise costs and prices again",ways: [[["cost*","again","repeat*","cycle","further","turn","back","loop","pass*"]]]}],model: "When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again."}]
+  Q: [{kind: "type",prompt: "Define a wage-price spiral. [2]",points: [{text: "Higher prices lead to higher wages",ways: [[["worker*","demand*","ask*","claim*","union*","higher wages","wage rises","wage increases","pay rise*"]]],not: ["paid less","wages fall*","lower wages"]},{text: "Higher wages raise costs and prices again",ways: [[["cost*","again","repeat*","cycle","further","turn","back","loop","pass*"]]]}],model: "When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again."}]
 },
 {
   id: "ec-word-velocity",
@@ -949,7 +949,7 @@ CARDS.push(
   start: "Q",
   why: "It is V in MV = PQ, and monetarists assume it is constant.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The average number of times a unit of money is spent in a period of time.",options: ["Velocity of circulation","Money supply","Rate of inflation","Money multiplier"],answer: 0,why: "It is V in MV = PQ, and monetarists assume it is constant."}],
-  Q: [{kind: "type",prompt: "Define the velocity of circulation. [2]",points: [{text: "The number of times money is spent",ways: [[["times","often","speed","rate","frequen*","fast","quick*"],["money","spent","pound*","used","changes hands","note*"]]]},{text: "In a period of time",ways: [[["period","year","time","given"]]]}],model: "The average number of times a unit of money is spent in a period of time."}]
+  Q: [{kind: "type",prompt: "Define the velocity of circulation. [2]",points: [{text: "The number of times money is spent",ways: [[["times","often","speed","rate","frequen*","fast","quick*"],["money","spent","pound*","used","changes hands","note*"]]],not: ["total amount","amount of money"]},{text: "In a period of time",ways: [[["period","year","time","given"]]]}],model: "The average number of times a unit of money is spent in a period of time."}]
 },
 {
   id: "ec-word-money",
@@ -969,7 +969,7 @@ CARDS.push(
   start: "Q",
   why: "Short term is the word that earns the mark.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The market for short-term borrowing and lending, usually for less than a year.",options: ["Money market","Capital market","Foreign exchange market","Labour market"],answer: 0,why: "Short term is the word that earns the mark."}],
-  Q: [{kind: "type",prompt: "Define the money market. [2]",points: [{text: "For borrowing and lending",ways: [[["borrow*","lend*","loan*","finance","debt*","funds"]]]},{text: "For the short term",ways: [[["short*","year","overnight","12 months"]]]}],model: "The market for short-term borrowing and lending, usually for less than a year."}]
+  Q: [{kind: "type",prompt: "Define the money market. [2]",points: [{text: "For borrowing and lending",ways: [[["borrow*","lend*","loan*","finance","debt*","funds"]]]},{text: "For the short term",ways: [[["short*","year","overnight","12 months"]]],not: ["long*"]}],model: "The market for short-term borrowing and lending, usually for less than a year."}]
 },
 {
   id: "ec-word-capital-market",
@@ -1009,7 +1009,7 @@ CARDS.push(
   start: "Q",
   why: "The dividend can be cut to nothing, unlike the coupon on a bond.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A part ownership of a company, which can pay its holder a dividend from profit.",options: ["Share","Bond","Loan","Treasury bill"],answer: 0,why: "The dividend can be cut to nothing, unlike the coupon on a bond."}],
-  Q: [{kind: "type",prompt: "Define a share. [2]",points: [{text: "Part ownership of a company",ways: [[["own*","part","stake","equity"]]]},{text: "Can pay a dividend from profit",ways: [[["dividend*","profit*","vote*"]]]}],model: "A part ownership of a company, which can pay its holder a dividend from profit."}]
+  Q: [{kind: "type",prompt: "Define a share, and say what its holder can receive. [2]",points: [{text: "Part ownership of a company",ways: [[["part","stake","equity","ownership","owner*","piece","portion","own some","own percent*"]]],not: ["loan*","lend*"]},{text: "Can pay a dividend from profit",ways: [[["dividend*","profit*","vote*"]]]}],model: "A part ownership of a company, which can pay its holder a dividend from profit."}]
 },
 {
   id: "ec-word-coupon",
@@ -1019,7 +1019,7 @@ CARDS.push(
   start: "Q",
   why: "It never changes, which is why the yield does.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The fixed amount of interest a bond pays each year.",options: ["Coupon","Yield","Maturity","Dividend"],answer: 0,why: "It never changes, which is why the yield does."}],
-  Q: [{kind: "type",prompt: "Define the coupon on a bond. [2]",points: [{text: "A fixed amount of interest",ways: [[["interest","payment*","amount","return"],["fixed","set","guaranteed","same","interest"]]]},{text: "Paid each year",ways: [[["year*","annual*","regular*","every","per"]]]}],model: "The fixed amount of interest a bond pays each year."}]
+  Q: [{kind: "type",prompt: "Define the coupon on a bond. [2]",points: [{text: "A fixed amount of interest",ways: [[["interest","fixed payment","fixed amount","set amount","fixed return","fixed sum","guaranteed payment"]]],not: ["that changes","which changes","yield"]},{text: "Paid each year",ways: [[["year*","annual*","regular*","every","per"]]]}],model: "The fixed amount of interest a bond pays each year."}]
 },
 {
   id: "ec-word-yield",
@@ -1029,7 +1029,7 @@ CARDS.push(
   start: "Q",
   why: "When the bond’s price rises, this falls.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The annual coupon as a percentage of the bond’s current market price.",options: ["Yield on a bond","Coupon","Face value","Capital gain"],answer: 0,why: "When the bond’s price rises, this falls."}],
-  Q: [{kind: "type",prompt: "Define the yield on a bond. [2]",points: [{text: "The coupon",ways: [[["coupon","interest","return","payment*"]]]},{text: "As a percentage of the market price",ways: [[["percent*","divid*","proportion","over","per cent","%"],["price","value","cost"]]]}],model: "The annual coupon as a percentage of the bond’s current market price."}]
+  Q: [{kind: "type",prompt: "Define the yield on a bond. [2]",points: [{text: "The coupon",ways: [[["coupon","interest","return","payment*"]]],not: ["percent* coupon","percent* interest","divid* coupon","divid* interest","proportion coupon","proportion interest"]},{text: "As a percentage of the market price",ways: [[["percent*","divid*","proportion","over","per cent","%"],["price","value","cost"]]]}],model: "The annual coupon as a percentage of the bond’s current market price."}]
 },
 {
   id: "ec-word-maturity",
@@ -1039,7 +1039,7 @@ CARDS.push(
   start: "Q",
   why: "The nearer it is, the closer the price gets to the face value.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The date when the borrower repays the face value of the bond.",options: ["Maturity date","Issue date","Yield","Coupon"],answer: 0,why: "The nearer it is, the closer the price gets to the face value."}],
-  Q: [{kind: "type",prompt: "Define the maturity date of a bond. [1]",points: [{text: "When the borrower repays the bond",ways: [[["repaid","repay*","paid back","pays back","pay back","returned","end*","expire*","redeem*"]]]}],model: "The date when the borrower repays the face value of the bond."}]
+  Q: [{kind: "type",prompt: "Define the maturity date of a bond. [1]",points: [{text: "When the borrower repays the bond",ways: [[["repaid","repay*","paid back","pays back","pay back","returned","end*","expire*","redeem*","value back","money back","loan back"]]]}],model: "The date when the borrower repays the face value of the bond."}]
 },
 {
   id: "ec-word-commercial-bank",
@@ -1049,7 +1049,7 @@ CARDS.push(
   start: "Q",
   why: "This is the high street kind. An investment bank does not take your savings.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A bank that takes deposits from households and firms and lends to them.",options: ["Commercial bank","Investment bank","Central bank","Hedge fund"],answer: 0,why: "This is the high street kind. An investment bank does not take your savings."}],
-  Q: [{kind: "type",prompt: "Define a commercial bank. [2]",points: [{text: "Takes deposits",ways: [[["deposit*","saving*","store*","current account*"]]]},{text: "Makes loans",ways: [[["loan*","lend*","mortgage*","borrow*","overdraft*","credit"]]]}],model: "A bank that takes deposits from households and firms and lends to them."}]
+  Q: [{kind: "type",prompt: "Define a commercial bank. [2]",points: [{text: "Takes deposits",ways: [[["deposit*","saving*","store*","current account*","save","savers"]]],not: ["not take*","not accept*"]},{text: "Makes loans",ways: [[["loan*","lend*","mortgage*","borrow*","overdraft*","credit"]]]}],model: "A bank that takes deposits from households and firms and lends to them."}]
 },
 {
   id: "ec-word-investment-bank",
@@ -1069,7 +1069,7 @@ CARDS.push(
   start: "Q",
   why: "Name the UK one: the Bank of England.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The bank that carries out a country’s monetary policy, issues its currency and acts as banker to the banks and the government.",options: ["Central bank","Commercial bank","Investment bank","Treasury"],answer: 0,why: "Name the UK one: the Bank of England."}],
-  Q: [{kind: "type",prompt: "Define a central bank. [2]",points: [{text: "Carries out monetary policy",ways: [[["monetary policy","interest rate*","bank rate","money supply","inflation"]]]},{text: "One other function",ways: [[["issu*","note*","currency","banker*","lender of last resort","last resort","government*","stability","regulat*"]]]}],model: "The bank that carries out a country’s monetary policy, issues its currency and acts as banker to the banks and the government."}]
+  Q: [{kind: "type",prompt: "Define a central bank, with two of its jobs. [2]",points: [{text: "Carries out monetary policy",ways: [[["monetary policy","bank rate","base rate","money supply","set* interest*","set* inflation","control* interest*","control* inflation","chang* interest*","chang* inflation","decid* interest*","decid* inflation"]]]},{text: "One other function",ways: [[["issu*","note*","currency","banker*","lender of last resort","last resort","government*","stability","regulat*"]]]}],model: "The bank that carries out a country’s monetary policy, issues its currency and acts as banker to the banks and the government."}]
 },
 {
   id: "ec-word-monetary-policy",
@@ -1089,7 +1089,7 @@ CARDS.push(
   start: "Q",
   why: "Other interest rates usually follow it, but they do not have to.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates.",options: ["Bank Rate","Exchange rate","Bond yield","Inflation rate"],answer: 0,why: "Other interest rates usually follow it, but they do not have to."}],
-  Q: [{kind: "type",prompt: "Define Bank Rate. [2]",points: [{text: "An interest rate set by the Bank of England",ways: [[["bank of england","mpc","central bank","monetary policy committee","boe"]]]},{text: "It influences other interest rates",ways: [[["other","influenc*","affect*","commercial","reserve*","mortgage*","borrow*","lend*","loan*"]]]}],model: "The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates."}]
+  Q: [{kind: "type",prompt: "Define Bank Rate, and say what it affects. [2]",points: [{text: "An interest rate set by the Bank of England",ways: [[["bank of england","mpc","central bank","monetary policy committee","boe"]]]},{text: "It influences other interest rates",ways: [[["other","commercial","reserve*","mortgage*","borrow*","lend*","loan*","saving*","spending"]]]}],model: "The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates."}]
 },
 {
   id: "ec-word-money-supply",
@@ -1099,7 +1099,7 @@ CARDS.push(
   start: "Q",
   why: "Most of it is bank deposits, not notes and coins.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The total amount of money in an economy, including cash and bank deposits.",options: ["Money supply","Money market","National income","Government borrowing"],answer: 0,why: "Most of it is bank deposits, not notes and coins."}],
-  Q: [{kind: "type",prompt: "Define the money supply. [2]",points: [{text: "The total amount of money in an economy",ways: [[["total","amount","stock","quantity","all","how much"]]]},{text: "Includes cash and bank deposits",ways: [[["cash","note*","coin*","deposit*","circulat*","econom*","bank*"]]]}],model: "The total amount of money in an economy, including cash and bank deposits."}]
+  Q: [{kind: "type",prompt: "Define the money supply, and say what it includes. [2]",points: [{text: "The total amount of money in an economy",ways: [[["total","amount","stock","quantity","all","how much"],["money","cash","note*","coin*"]]]},{text: "Cash and bank deposits",ways: [[["cash","note*","coin*"],["deposit*","bank account*","account*"]]]}],model: "The total amount of money in an economy, including cash and bank deposits."}]
 },
 {
   id: "ec-word-liquidity",
@@ -1109,7 +1109,7 @@ CARDS.push(
   start: "Q",
   why: "Cash is the most liquid asset. A house is not.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>How quickly an asset can be turned into cash without losing value.",options: ["Liquidity","Profitability","Solvency","Security"],answer: 0,why: "Cash is the most liquid asset. A house is not."}],
-  Q: [{kind: "type",prompt: "Define liquidity. [2]",points: [{text: "How easily an asset turns into cash",ways: [[["cash","money","spent"]]]},{text: "Quickly, without losing value",ways: [[["quick*","eas*","fast","speed","without","soon","value"]]]}],model: "How quickly an asset can be turned into cash without losing value."}]
+  Q: [{kind: "type",prompt: "Define liquidity. [2]",points: [{text: "How easily an asset turns into cash",ways: [[["turn*","convert*","chang*","sold","sell","into","exchang*","access*","become*","spent"],["cash","money"]]]},{text: "Quickly, without losing value",ways: [[["quick*","eas*","fast","speed","without","soon","value"]]]}],model: "How quickly an asset can be turned into cash without losing value."}]
 },
 {
   id: "ec-word-capital-ratio",
@@ -1119,7 +1119,7 @@ CARDS.push(
   start: "Q",
   why: "More capital means a bigger cushion when loans go bad.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A bank’s own capital as a percentage of its loans and other assets.",options: ["Capital ratio","Liquidity ratio","Bank Rate","Debt to GDP ratio"],answer: 0,why: "More capital means a bigger cushion when loans go bad."}],
-  Q: [{kind: "type",prompt: "Define a bank’s capital ratio. [2]",points: [{text: "The bank’s capital",ways: [[["own*","shareholder*","equity","reserves","funds","retained"]]]},{text: "Compared with its loans and other assets",ways: [[["loan*","asset*","lend*","lent"]]]}],model: "A bank’s own capital as a percentage of its loans and other assets."}]
+  Q: [{kind: "type",prompt: "Define a bank’s capital ratio. [2]",points: [{text: "The bank’s capital",ways: [[["own*","shareholder*","equity","reserves","funds","retained","capital percent*","capital compared","capital divid*","capital relative","capital proportion","capital assets","capital loans","capital against"]]]},{text: "Compared with its loans and other assets",ways: [[["loan*","asset*","lend*","lent"]]]}],model: "A bank’s own capital as a percentage of its loans and other assets."}]
 },
 {
   id: "ec-word-liquidity-ratio",
@@ -1139,7 +1139,7 @@ CARDS.push(
   start: "Q",
   why: "It stops one bank’s cash problem becoming a crisis.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When the central bank lends to banks that are short of cash and cannot borrow from anyone else.",options: ["Lender of last resort","Forward guidance","Commercial lending","Capital market"],answer: 0,why: "It stops one bank’s cash problem becoming a crisis."}],
-  Q: [{kind: "type",prompt: "Define a lender of last resort. [2]",points: [{text: "The central bank lends to banks",ways: [[["central bank","bank of england","boe","banks"]]]},{text: "When they cannot borrow elsewhere",ways: [[["cannot","can't","cant","short*","no one","nobody","run out","emergenc*","crisis","unable","liquidity","else*","fail*"]]]}],model: "When the central bank lends to banks that are short of cash and cannot borrow from anyone else."}]
+  Q: [{kind: "type",prompt: "Define a lender of last resort. [2]",points: [{text: "The central bank lends to banks",ways: [[["central bank","bank of england","boe"]]]},{text: "When they cannot borrow elsewhere",ways: [[["cannot","can't","cant","short*","no one","nobody","run out","emergenc*","crisis","unable","liquidity","else*","fail*"]]]}],model: "When the central bank lends to banks that are short of cash and cannot borrow from anyone else."}]
 },
 {
   id: "ec-word-transmission",
@@ -1158,8 +1158,8 @@ CARDS.push(
   topic: "Fiscal policy",
   start: "Q",
   why: "Average rate, not amount. Richer people pay more under every type.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A tax where the average rate paid rises as income rises, such as UK income tax.",options: ["Progressive tax","Regressive tax","Proportional tax","Ad valorem tax"],answer: 0,why: "Average rate, not amount. Richer people pay more under every type."}],
-  Q: [{kind: "type",prompt: "Define a progressive tax. [2]",points: [{text: "A rising share of income",ways: [[["rate","percent*","proportion*","share","higher","larger","bigger","more"]]],not: ["falls","smaller","same"]},{text: "As income rises",ways: [[["income*","earn*","richer"],["ris*","increas*","higher","more","grow*","up","richer"]]]}],model: "A tax where the average rate paid rises as income rises, such as UK income tax."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A tax where the average rate paid rises as income rises.",options: ["Progressive tax","Regressive tax","Proportional tax","Ad valorem tax"],answer: 0,why: "Average rate, not amount. Richer people pay more under every type."}],
+  Q: [{kind: "type",prompt: "Define a progressive tax. [2]",points: [{text: "A rising share of income",ways: [[["rate","percent*","proportion*","share","higher","larger","bigger","more"]]],not: ["falls","smaller","same","falls income","falls percent*","smaller income","smaller percent*","same income","same percent*","poor* higher","poor* larger","poor* bigger","poor* more","poor* greater","low* income* higher","low* income* larger","low* income* bigger","low* income* more","low* income* greater","low* earner* higher","low* earner* larger","low* earner* bigger","low* earner* more","low* earner* greater","higher for poor*","higher from poor*","larger for poor*","larger from poor*","bigger for poor*","bigger from poor*","more for poor*","more from poor*","greater for poor*","greater from poor*"]},{text: "As income rises",ways: [[["income*","earn*","richer"],["rise*","rising","increas*","higher","more","grow*","up","richer"]],[["rich*","wealthy","high* income*","high* earner*"]]]}],model: "A tax where the average rate paid rises as income rises."}]
 },
 {
   id: "ec-word-regressive",
@@ -1168,8 +1168,8 @@ CARDS.push(
   topic: "Fiscal policy",
   start: "Q",
   why: "The rate on the good is the same for everyone. The share of income is not.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A tax where the average rate paid falls as income rises, so it takes a larger share of a poor person’s income, such as VAT.",options: ["Regressive tax","Progressive tax","Proportional tax","Direct tax"],answer: 0,why: "The rate on the good is the same for everyone. The share of income is not."}],
-  Q: [{kind: "type",prompt: "Define a regressive tax. [2]",points: [{text: "A falling share of income as income rises",ways: [[["fall*","lower*","less","smaller","decreas*","declin*"],["income*","earn*","richer"]],[["larg*","bigger","more","higher","greater"],["poor*","low* income*"]]]},{text: "A share of income, not an amount",ways: [[["rate","percent*","proportion*","share"]]]}],model: "A tax where the average rate paid falls as income rises, so it takes a larger share of a poor person’s income, such as VAT."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A tax where the average rate paid falls as income rises, so it takes a larger share of a poor person’s income.",options: ["Regressive tax","Progressive tax","Proportional tax","Direct tax"],answer: 0,why: "The rate on the good is the same for everyone. The share of income is not."}],
+  Q: [{kind: "type",prompt: "Define a regressive tax. [2]",points: [{text: "A falling share of income as income rises",ways: [[["fall*","lower*","less","smaller","decreas*","declin*"],["income*","earn*","richer"]],[["larg*","bigger","more","higher","greater"],["poor*","low* income*"]]],not: ["poor* smaller","poor* less","poor* lower","low* income* smaller","low* income* less","low* income* lower","low* earner* smaller","low* earner* less","low* earner* lower","higher from rich*","higher for rich*","larger from rich*","larger for rich*","bigger from rich*","bigger for rich*","more from rich*","more for rich*","greater from rich*","greater for rich*","smaller from poor*","smaller for poor*","less from poor*","less for poor*","lower from poor*","lower for poor*"]},{text: "A share of income, not an amount",ways: [[["rate","percent*","proportion*","share"]]]}],model: "A tax where the average rate paid falls as income rises, so it takes a larger share of a poor person’s income."}]
 },
 {
   id: "ec-word-proportional",
@@ -1179,7 +1179,7 @@ CARDS.push(
   start: "Q",
   why: "It is also called a flat tax.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A tax where the average rate paid stays the same at every level of income.",options: ["Proportional tax","Progressive tax","Regressive tax","Specific tax"],answer: 0,why: "It is also called a flat tax."}],
-  Q: [{kind: "type",prompt: "Define a proportional tax. [2]",points: [{text: "The rate stays the same",ways: [[["same","constant","flat","fixed","equal","unchanged"]]]},{text: "At every level of income",ways: [[["income*","earn*","everyone"]]]}],model: "A tax where the average rate paid stays the same at every level of income."}]
+  Q: [{kind: "type",prompt: "Define a proportional tax. [2]",points: [{text: "The rate stays the same",ways: [[["same","constant","flat","fixed","equal","unchanged"],["percent*","proportion","rate","share","tax rate"]],[["flat"]]],not: ["same amount","fixed amount","set amount","same money"]},{text: "At every level of income",ways: [[["income*","earn*","everyone"]]]}],model: "A tax where the average rate paid stays the same at every level of income."}]
 },
 {
   id: "ec-word-direct-tax",
@@ -1189,7 +1189,7 @@ CARDS.push(
   start: "Q",
   why: "The person taxed cannot pass it on.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A tax on income or wealth, paid straight to the government, such as income tax.",options: ["Direct tax","Indirect tax","Regressive tax","Tariff"],answer: 0,why: "The person taxed cannot pass it on."}],
-  Q: [{kind: "type",prompt: "Define a direct tax. [2]",points: [{text: "A tax on income or wealth",ways: [[["income","wealth","profit*","earn*","wage*"]]]},{text: "A correct example",ways: [[["income tax","corporation tax","national insurance","inheritance tax","capital gains","council tax"]]]}],model: "A tax on income or wealth, paid straight to the government, such as income tax."}]
+  Q: [{kind: "type",prompt: "Define a direct tax, with an example. [2]",points: [{text: "A tax on income or wealth",ways: [[["income","wealth","profit*","earn*","wage*"]]]},{text: "A correct example",ways: [[["income tax","corporation tax","national insurance","inheritance tax","capital gains","council tax"]]]}],model: "A tax on income or wealth, paid straight to the government, such as income tax."}]
 },
 {
   id: "ec-word-indirect-tax",
@@ -1199,7 +1199,7 @@ CARDS.push(
   start: "Q",
   why: "The firm pays it but can pass some on in a higher price.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A tax on spending, collected from the seller, such as VAT.",options: ["Indirect tax","Direct tax","Progressive tax","Subsidy"],answer: 0,why: "The firm pays it but can pass some on in a higher price."}],
-  Q: [{kind: "type",prompt: "Define an indirect tax. [2]",points: [{text: "A tax on spending",ways: [[["spend*","good*","service*","expenditure","consum*","sale*","product*"]]]},{text: "A correct example",ways: [[["vat","value added","duty","duties","excise","sugar","levy","tariff*"]]]}],model: "A tax on spending, collected from the seller, such as VAT."}]
+  Q: [{kind: "type",prompt: "Define an indirect tax, with an example. [2]",points: [{text: "A tax on spending",ways: [[["spend*","good*","service*","expenditure","consum*","sale*","product*"]]]},{text: "A correct example",ways: [[["vat","value added","duty","duties","excise","sugar","levy","tariff*"]]]}],model: "A tax on spending, collected from the seller, such as VAT."}]
 },
 {
   id: "ec-word-budget-deficit",
@@ -1209,7 +1209,7 @@ CARDS.push(
   start: "Q",
   why: "It is for one year. The national debt is the running total.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When government spending is greater than tax revenue in a year.",options: ["Budget deficit","National debt","Budget surplus","Trade deficit"],answer: 0,why: "It is for one year. The national debt is the running total."}],
-  Q: [{kind: "type",prompt: "Define a budget deficit. [1]",points: [{text: "Government spending is greater than tax revenue",ways: [[["spend* greater","spend* more","spend* exceed*","spend* higher","spend* above","spend* bigger","spend* larger","spend* over","spent greater","spent more","spent exceed*","spent higher","spent above","spent bigger","spent larger","spent over","expenditure greater","expenditure more","expenditure exceed*","expenditure higher","expenditure above","expenditure bigger","expenditure larger","expenditure over","outgoing* greater","outgoing* more","outgoing* exceed*","outgoing* higher","outgoing* above","outgoing* bigger","outgoing* larger","outgoing* over","tax* less","tax* lower","tax* below","tax* smaller","tax* under","revenue less","revenue lower","revenue below","revenue smaller","revenue under","income less","income lower","income below","income smaller","income under","receipts less","receipts lower","receipts below","receipts smaller","receipts under","more spend*","more spent"]]],not: ["tax* greater","tax* more","tax* exceed*","tax* higher","tax* above","tax* bigger","tax* larger","tax* over","revenue greater","revenue more","revenue exceed*","revenue higher","revenue above","revenue bigger","revenue larger","revenue over","income greater","income more","income exceed*","income higher","income above","income bigger","income larger","income over","receipts greater","receipts more","receipts exceed*","receipts higher","receipts above","receipts bigger","receipts larger","receipts over","spend* less","spend* lower","spend* below","spend* smaller","spend* under","spent less","spent lower","spent below","spent smaller","spent under","expenditure less","expenditure lower","expenditure below","expenditure smaller","expenditure under","outgoing* less","outgoing* lower","outgoing* below","outgoing* smaller","outgoing* under"]}],model: "When government spending is greater than tax revenue in a year."}]
+  Q: [{kind: "type",prompt: "Define a budget deficit. [1]",points: [{text: "Government spending is greater than tax revenue",ways: [[["spend* greater","spend* more","spend* exceed*","spend* higher","spend* above","spend* bigger","spend* larger","spend* over","spent greater","spent more","spent exceed*","spent higher","spent above","spent bigger","spent larger","spent over","expenditure greater","expenditure more","expenditure exceed*","expenditure higher","expenditure above","expenditure bigger","expenditure larger","expenditure over","outgoing* greater","outgoing* more","outgoing* exceed*","outgoing* higher","outgoing* above","outgoing* bigger","outgoing* larger","outgoing* over","tax* less","tax* lower","tax* below","tax* smaller","tax* under","revenue less","revenue lower","revenue below","revenue smaller","revenue under","income less","income lower","income below","income smaller","income under","receipts less","receipts lower","receipts below","receipts smaller","receipts under","more spend*","more spent"]],[["g greater t","g more t","g exceed* t","g higher t","g above t","g bigger t","g larger t","g over t","g > t","t less g","t lower g","t below g","t smaller g","t under g","t < g"]]],not: ["tax* greater","tax* more","tax* exceed*","tax* higher","tax* above","tax* bigger","tax* larger","tax* over","revenue greater","revenue more","revenue exceed*","revenue higher","revenue above","revenue bigger","revenue larger","revenue over","income greater","income more","income exceed*","income higher","income above","income bigger","income larger","income over","receipts greater","receipts more","receipts exceed*","receipts higher","receipts above","receipts bigger","receipts larger","receipts over","spend* less","spend* lower","spend* below","spend* smaller","spend* under","spent less","spent lower","spent below","spent smaller","spent under","expenditure less","expenditure lower","expenditure below","expenditure smaller","expenditure under","outgoing* less","outgoing* lower","outgoing* below","outgoing* smaller","outgoing* under"]}],model: "When government spending is greater than tax revenue in a year."}]
 },
 {
   id: "ec-word-budget-surplus",
@@ -1219,7 +1219,7 @@ CARDS.push(
   start: "Q",
   why: "It cuts the national debt. It does not wipe it out.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When tax revenue is greater than government spending in a year.",options: ["Budget surplus","Budget deficit","Trade surplus","Consumer surplus"],answer: 0,why: "It cuts the national debt. It does not wipe it out."}],
-  Q: [{kind: "type",prompt: "Define a budget surplus. [1]",points: [{text: "Tax revenue is greater than government spending",ways: [[["tax* greater","tax* more","tax* exceed*","tax* higher","tax* above","tax* bigger","tax* larger","tax* over","revenue greater","revenue more","revenue exceed*","revenue higher","revenue above","revenue bigger","revenue larger","revenue over","income greater","income more","income exceed*","income higher","income above","income bigger","income larger","income over","receipts greater","receipts more","receipts exceed*","receipts higher","receipts above","receipts bigger","receipts larger","receipts over","spend* less","spend* lower","spend* below","spend* smaller","spend* under","spent less","spent lower","spent below","spent smaller","spent under","expenditure less","expenditure lower","expenditure below","expenditure smaller","expenditure under","outgoing* less","outgoing* lower","outgoing* below","outgoing* smaller","outgoing* under","collect* more","receiv* more","earn* more","more tax*","more revenue"]]],not: ["spend* greater","spend* more","spend* exceed*","spend* higher","spend* above","spend* bigger","spend* larger","spend* over","spent greater","spent more","spent exceed*","spent higher","spent above","spent bigger","spent larger","spent over","expenditure greater","expenditure more","expenditure exceed*","expenditure higher","expenditure above","expenditure bigger","expenditure larger","expenditure over","outgoing* greater","outgoing* more","outgoing* exceed*","outgoing* higher","outgoing* above","outgoing* bigger","outgoing* larger","outgoing* over","tax* less","tax* lower","tax* below","tax* smaller","tax* under","revenue less","revenue lower","revenue below","revenue smaller","revenue under","income less","income lower","income below","income smaller","income under","receipts less","receipts lower","receipts below","receipts smaller","receipts under"]}],model: "When tax revenue is greater than government spending in a year."}]
+  Q: [{kind: "type",prompt: "Define a budget surplus. [1]",points: [{text: "Tax revenue is greater than government spending",ways: [[["tax* greater","tax* more","tax* exceed*","tax* higher","tax* above","tax* bigger","tax* larger","tax* over","revenue greater","revenue more","revenue exceed*","revenue higher","revenue above","revenue bigger","revenue larger","revenue over","income greater","income more","income exceed*","income higher","income above","income bigger","income larger","income over","receipts greater","receipts more","receipts exceed*","receipts higher","receipts above","receipts bigger","receipts larger","receipts over","spend* less","spend* lower","spend* below","spend* smaller","spend* under","spent less","spent lower","spent below","spent smaller","spent under","expenditure less","expenditure lower","expenditure below","expenditure smaller","expenditure under","outgoing* less","outgoing* lower","outgoing* below","outgoing* smaller","outgoing* under","collect* more","receiv* more","earn* more","more tax*","more revenue"]],[["t greater g","t more g","t exceed* g","t higher g","t above g","t bigger g","t larger g","t over g","t > g","g less t","g lower t","g below t","g smaller t","g under t","g < t"]]],not: ["spend* greater","spend* more","spend* exceed*","spend* higher","spend* above","spend* bigger","spend* larger","spend* over","spent greater","spent more","spent exceed*","spent higher","spent above","spent bigger","spent larger","spent over","expenditure greater","expenditure more","expenditure exceed*","expenditure higher","expenditure above","expenditure bigger","expenditure larger","expenditure over","outgoing* greater","outgoing* more","outgoing* exceed*","outgoing* higher","outgoing* above","outgoing* bigger","outgoing* larger","outgoing* over","tax* less","tax* lower","tax* below","tax* smaller","tax* under","revenue less","revenue lower","revenue below","revenue smaller","revenue under","income less","income lower","income below","income smaller","income under","receipts less","receipts lower","receipts below","receipts smaller","receipts under"]}],model: "When tax revenue is greater than government spending in a year."}]
 },
 {
   id: "ec-word-national-debt",
@@ -1229,7 +1229,7 @@ CARDS.push(
   start: "Q",
   why: "A stock, not a flow. It can rise while the deficit is falling.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The total amount the government owes, built up from past borrowing.",options: ["National debt","Budget deficit","Current account deficit","Household debt"],answer: 0,why: "A stock, not a flow. It can rise while the deficit is falling."}],
-  Q: [{kind: "type",prompt: "Define the national debt. [2]",points: [{text: "The total amount the government owes",ways: [[["total","all","stock","amount","sum","accumulat*","cumulat*"],["owe*","borrow*","deficit*","debts"]]]},{text: "Built up over time",ways: [[["past","time","years","accumulat*","built","build*","cumulat*","previous"]]]}],model: "The total amount the government owes, built up from past borrowing."}]
+  Q: [{kind: "type",prompt: "Define the national debt. [2]",points: [{text: "The total amount the government owes",ways: [[["total","all","stock","amount","sum","accumulat*","cumulat*"],["owe*","borrow*","deficit*","debts"]]],not: ["household*","one year","owed to government","people owe"]},{text: "Built up over time",ways: [[["past","time","years","accumulat*","built","build*","cumulat*","previous"]]]}],model: "The total amount the government owes, built up from past borrowing."}]
 },
 {
   id: "ec-word-current-spending",
@@ -1239,7 +1239,7 @@ CARDS.push(
   start: "Q",
   why: "It keeps services running today. It adds nothing to future capacity by itself.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Government spending on the day-to-day running of public services, such as nurses’ wages.",options: ["Current government spending","Capital government spending","Transfer payments","Private investment"],answer: 0,why: "It keeps services running today. It adds nothing to future capacity by itself."}],
-  Q: [{kind: "type",prompt: "Define current government spending. [2]",points: [{text: "On day-to-day running of services",ways: [[["day*","daily","everyday","running","regular*","short*","recurring","ongoing"]]]},{text: "A correct example",ways: [[["wage*","salar*","pay","medicine*","drug*","nurse*","teacher*","electricity","supplies"]]]}],model: "Government spending on the day-to-day running of public services, such as nurses’ wages."}]
+  Q: [{kind: "type",prompt: "Define current government spending, with an example. [2]",points: [{text: "On day-to-day running of services",ways: [[["day*","daily","everyday","running","regular*","short*","recurring","ongoing"]]]},{text: "A correct example",ways: [[["wage*","salar*","pay","medicine*","drug*","nurse*","teacher*","electricity","supplies"]]]}],model: "Government spending on the day-to-day running of public services, such as nurses’ wages."}]
 },
 {
   id: "ec-word-capital-spending",
@@ -1249,7 +1249,7 @@ CARDS.push(
   start: "Q",
   why: "This is the kind that can shift LRAS.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Government spending on long-lasting assets, such as roads and hospitals.",options: ["Capital government spending","Current government spending","Transfer payments","Interest payments"],answer: 0,why: "This is the kind that can shift LRAS."}],
-  Q: [{kind: "type",prompt: "Define capital government spending. [2]",points: [{text: "On long-lasting assets",ways: [[["long*","asset*","infrastructure","invest*","future","last*","building*"]]]},{text: "A correct example",ways: [[["road*","hospital*","school*","rail*","hs2","bridge*","building*","infrastructure","equipment"]]]}],model: "Government spending on long-lasting assets, such as roads and hospitals."}]
+  Q: [{kind: "type",prompt: "Define capital government spending, with an example. [2]",points: [{text: "On long-lasting assets",ways: [[["long*","asset*","infrastructure","invest*","future","last*","building*"]]],not: ["day*","daily","pay","wage*","salar*","running"]},{text: "A correct example",ways: [[["road*","hospital*","school*","rail*","hs2","bridge*","building*","infrastructure","equipment"]]]}],model: "Government spending on long-lasting assets, such as roads and hospitals."}]
 },
 {
   id: "ec-word-transfer",
@@ -1259,7 +1259,7 @@ CARDS.push(
   start: "Q",
   why: "It is not counted in the G of AD, because nothing is produced in return.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Money the government gives to people with no good or service in return, such as the state pension.",options: ["Transfer payment","Subsidy","Current spending","Public sector wages"],answer: 0,why: "It is not counted in the G of AD, because nothing is produced in return."}],
-  Q: [{kind: "type",prompt: "Define a transfer payment. [2]",points: [{text: "Paid with nothing in return",ways: [[["nothing*","no","without","not"],["return","exchange","produc*","work*","good*","service*"]]]},{text: "A correct example",ways: [[["pension*","benefit*","universal credit","welfare","jobseeker*","child"]]]}],model: "Money the government gives to people with no good or service in return, such as the state pension."}]
+  Q: [{kind: "type",prompt: "Define a transfer payment, with an example. [2]",points: [{text: "Paid with nothing in return",ways: [[["nothing*","no","without","not"],["return","exchange","produc*","work*","good*","service*"]]]},{text: "A correct example",ways: [[["pension*","benefit*","universal credit","welfare","jobseeker*","child"]]]}],model: "Money the government gives to people with no good or service in return, such as the state pension."}]
 },
 {
   id: "ec-word-expansionary",
@@ -1269,7 +1269,7 @@ CARDS.push(
   start: "Q",
   why: "Use it with spare capacity, or it mostly raises prices.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Raising government spending or cutting taxes to increase aggregate demand.",options: ["Expansionary fiscal policy","Contractionary fiscal policy","Quantitative easing","Supply-side policy"],answer: 0,why: "Use it with spare capacity, or it mostly raises prices."}],
-  Q: [{kind: "type",prompt: "Define expansionary fiscal policy. [2]",points: [{text: "More spending or lower taxes",ways: [[["rais* spend*","rais* expenditure","increas* spend*","increas* expenditure","higher spend*","higher expenditure","more spend*","more expenditure","spend* more","spend* up","reduc* tax*","cut* tax*","lower* tax*","decreas* tax*","slow* tax*","less tax*","fall* tax*"]]]},{text: "To increase aggregate demand",ways: [[["increas* ad","increas* demand","increas* growth","increas* econom*","increas* output","increas* spending","rais* ad","rais* demand","rais* growth","rais* econom*","rais* output","rais* spending","boost* ad","boost* demand","boost* growth","boost* econom*","boost* output","boost* spending","stimulat* ad","stimulat* demand","stimulat* growth","stimulat* econom*","stimulat* output","stimulat* spending","higher ad","higher demand","higher growth","higher econom*","higher output","higher spending","grow* ad","grow* demand","grow* growth","grow* econom*","grow* output","grow* spending","more ad","more demand","more growth","more econom*","more output","more spending","ad ris*","ad increas*","ad up","ad right","demand ris*","demand increas*","demand up","demand right"]]]}],model: "Raising government spending or cutting taxes to increase aggregate demand."}]
+  Q: [{kind: "type",prompt: "Define expansionary fiscal policy. [2]",points: [{text: "More spending or lower taxes",ways: [[["rais* spend*","rais* expenditure","increas* spend*","increas* expenditure","higher spend*","higher expenditure","more spend*","more expenditure","spend* more","spend* up","reduc* tax*","cut* tax*","lower* tax*","decreas* tax*","slow* tax*","less tax*","fall* tax*","spend* rise*","tax* fall*"]]]},{text: "To increase aggregate demand",ways: [[["increas* ad","increas* demand","increas* growth","increas* econom*","increas* output","increas* spending","rais* ad","rais* demand","rais* growth","rais* econom*","rais* output","rais* spending","boost* ad","boost* demand","boost* growth","boost* econom*","boost* output","boost* spending","stimulat* ad","stimulat* demand","stimulat* growth","stimulat* econom*","stimulat* output","stimulat* spending","higher ad","higher demand","higher growth","higher econom*","higher output","higher spending","grow* ad","grow* demand","grow* growth","grow* econom*","grow* output","grow* spending","more ad","more demand","more growth","more econom*","more output","more spending","ad ris*","ad increas*","ad up","ad right","demand ris*","demand increas*","demand up","demand right"]]]}],model: "Raising government spending or cutting taxes to increase aggregate demand."}]
 },
 {
   id: "ec-word-contractionary",
@@ -1279,7 +1279,7 @@ CARDS.push(
   start: "Q",
   why: "It is also called austerity when the aim is a smaller deficit.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Cutting government spending or raising taxes to reduce aggregate demand.",options: ["Contractionary fiscal policy","Expansionary fiscal policy","Forward guidance","Crowding out"],answer: 0,why: "It is also called austerity when the aim is a smaller deficit."}],
-  Q: [{kind: "type",prompt: "Define contractionary fiscal policy. [2]",points: [{text: "Less spending or higher taxes",ways: [[["reduc* spend*","reduc* expenditure","cut* spend*","cut* expenditure","lower* spend*","lower* expenditure","decreas* spend*","decreas* expenditure","slow* spend*","slow* expenditure","less spend*","less expenditure","fall* spend*","fall* expenditure","spend* less","spend* down","increas* tax*","rais* tax*","higher tax*","more tax*"]]]},{text: "To reduce aggregate demand",ways: [[["reduc* ad","reduc* demand","reduc* growth","reduc* econom*","reduc* inflation","reduc* deficit","reduc* borrow*","cut* ad","cut* demand","cut* growth","cut* econom*","cut* inflation","cut* deficit","cut* borrow*","lower* ad","lower* demand","lower* growth","lower* econom*","lower* inflation","lower* deficit","lower* borrow*","decreas* ad","decreas* demand","decreas* growth","decreas* econom*","decreas* inflation","decreas* deficit","decreas* borrow*","slow* ad","slow* demand","slow* growth","slow* econom*","slow* inflation","slow* deficit","slow* borrow*","less ad","less demand","less growth","less econom*","less inflation","less deficit","less borrow*","fall* ad","fall* demand","fall* growth","fall* econom*","fall* inflation","fall* deficit","fall* borrow*","ad fall*","ad decreas*","ad down","ad left","demand fall*","demand decreas*","demand down","demand left"]]]}],model: "Cutting government spending or raising taxes to reduce aggregate demand."}]
+  Q: [{kind: "type",prompt: "Define contractionary fiscal policy. [2]",points: [{text: "Less spending or higher taxes",ways: [[["reduc* spend*","reduc* expenditure","cut* spend*","cut* expenditure","lower* spend*","lower* expenditure","decreas* spend*","decreas* expenditure","slow* spend*","slow* expenditure","less spend*","less expenditure","fall* spend*","fall* expenditure","spend* less","spend* down","increas* tax*","rais* tax*","higher tax*","more tax*","spend* cut*","tax* rise*","tax* increas*"]]]},{text: "To reduce aggregate demand",ways: [[["reduc* ad","reduc* demand","reduc* growth","reduc* econom*","reduc* inflation","reduc* deficit","reduc* borrow*","cut* ad","cut* demand","cut* growth","cut* econom*","cut* inflation","cut* deficit","cut* borrow*","lower* ad","lower* demand","lower* growth","lower* econom*","lower* inflation","lower* deficit","lower* borrow*","decreas* ad","decreas* demand","decreas* growth","decreas* econom*","decreas* inflation","decreas* deficit","decreas* borrow*","slow* ad","slow* demand","slow* growth","slow* econom*","slow* inflation","slow* deficit","slow* borrow*","less ad","less demand","less growth","less econom*","less inflation","less deficit","less borrow*","fall* ad","fall* demand","fall* growth","fall* econom*","fall* inflation","fall* deficit","fall* borrow*","ad fall*","ad decreas*","ad down","ad left","demand fall*","demand decreas*","demand down","demand left"]]]}],model: "Cutting government spending or raising taxes to reduce aggregate demand."}]
 },
 {
   id: "ec-word-discretionary",
@@ -1289,7 +1289,7 @@ CARDS.push(
   start: "Q",
   why: "Automatic stabilisers are the opposite: nobody has to decide anything.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Deliberate changes to government spending and taxation, rather than automatic ones.",options: ["Discretionary fiscal policy","Automatic stabilisers","Monetary policy","Balanced budget"],answer: 0,why: "Automatic stabilisers are the opposite: nobody has to decide anything."}],
-  Q: [{kind: "type",prompt: "Define discretionary fiscal policy. [2]",points: [{text: "Deliberate changes",ways: [[["deliberate*","decid*","decision*","chosen","choos*","choice","purpose*","intention*","active*","not automatic","planned"]]]},{text: "To government spending and taxation",ways: [[["spend*","tax*","expenditure"]]]}],model: "Deliberate changes to government spending and taxation, rather than automatic ones."}]
+  Q: [{kind: "type",prompt: "Define discretionary fiscal policy. [2]",points: [{text: "Deliberate changes",ways: [[["deliberate*","decid*","decision*","chosen","choos*","choice","purpose*","intention*","active*","not automatic","planned"]]],not: ["without decision*","no decision*"]},{text: "To government spending and taxation",ways: [[["spend*","tax*","expenditure"]]]}],model: "Deliberate changes to government spending and taxation, rather than automatic ones."}]
 },
 {
   id: "ec-word-supply-side-policy",
@@ -1309,7 +1309,7 @@ CARDS.push(
   start: "Q",
   why: "Often faster and cheaper, but it can widen inequality.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A policy that raises productive potential by freeing up markets and improving incentives, such as tax cuts and deregulation.",options: ["Free-market supply-side policy","Interventionist supply-side policy","Expansionary monetary policy","Protectionist policy"],answer: 0,why: "Often faster and cheaper, but it can widen inequality."}],
-  Q: [{kind: "type",prompt: "Define free-market supply-side policy. [2]",points: [{text: "Frees up markets and improves incentives",ways: [[["incentiv*","less government","competit*","reduc* government","private","remov*","free up","freeing","frees","less intervention","barrier*"]]]},{text: "A correct example",ways: [[["tax*","deregulat*","privatis*","privatiz*","union*","benefit*","labour market reform*","trade barriers"]]]}],model: "A policy that raises productive potential by freeing up markets and improving incentives, such as tax cuts and deregulation."}]
+  Q: [{kind: "type",prompt: "Define free-market supply-side policy, with an example. [2]",points: [{text: "Frees up markets and improves incentives",ways: [[["incentiv*","less government","competit*","reduc* government","private","remov*","free up","freeing","frees","less intervention","barrier*"]]],not: ["more government","government spend* more","spend* more"]},{text: "A correct example",ways: [[["tax*","deregulat*","privatis*","privatiz*","union*","benefit*","labour market reform*","trade barriers"]]]}],model: "A policy that raises productive potential by freeing up markets and improving incentives, such as tax cuts and deregulation."}]
 },
 {
   id: "ec-word-interventionist-ssp",
@@ -1319,7 +1319,7 @@ CARDS.push(
   start: "Q",
   why: "It tackles market failure, but it costs money and takes years.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A policy where the government spends or acts directly to raise productive potential, such as education and training.",options: ["Interventionist supply-side policy","Free-market supply-side policy","Contractionary fiscal policy","Deregulation"],answer: 0,why: "It tackles market failure, but it costs money and takes years."}],
-  Q: [{kind: "type",prompt: "Define interventionist supply-side policy. [2]",points: [{text: "The government spends or acts directly",ways: [[["government*","state","spend*","spending","direct*","public"]]]},{text: "A correct example",ways: [[["education","training","infrastructure","research","r d","industrial","subsid*","school*","road*","health*"]]]}],model: "A policy where the government spends or acts directly to raise productive potential, such as education and training."}]
+  Q: [{kind: "type",prompt: "Define interventionist supply-side policy, with an example. [2]",points: [{text: "The government spends or acts directly",ways: [[["government*","state","spend*","spending","direct*","public"]]],not: ["deregulat*","privatis*","privatiz*","less government","cut* tax*"]},{text: "A correct example",ways: [[["education","training","infrastructure","research","r d","industrial","subsid*","school*","road*","health*"]]]}],model: "A policy where the government spends or acts directly to raise productive potential, such as education and training."}]
 },
 {
   id: "ec-word-human-capital",
@@ -1339,7 +1339,7 @@ CARDS.push(
   start: "Q",
   why: "Good for firms and jobs. Less good for job security.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>How easily wages, hours and workers can adjust when market conditions change.",options: ["Labour market flexibility","Labour productivity","Collective bargaining","Occupational immobility"],answer: 0,why: "Good for firms and jobs. Less good for job security."}],
-  Q: [{kind: "type",prompt: "Define labour market flexibility. [2]",points: [{text: "Wages, hours and workers can adjust",ways: [[["wage*","hour*","worker*","hire*","fire*","contract*","number*","skill*"]]]},{text: "When conditions change",ways: [[["chang*","adjust*","adapt*","respond*","respons*","eas*","quick*","move*"]]]}],model: "How easily wages, hours and workers can adjust when market conditions change."}]
+  Q: [{kind: "type",prompt: "Define labour market flexibility. [2]",points: [{text: "Wages, hours and workers can adjust",ways: [[["wage*","hour*","worker*","hire*","fire*","contract*","number*","skill*"]]]},{text: "When conditions change",ways: [[["chang*","adjust*","adapt*","respond*","respons*","eas*","quick*","move*"]]],not: ["cannot chang*","can't chang*","not chang*","not adjust*","cannot adjust*","hard","difficult*"]}],model: "How easily wages, hours and workers can adjust when market conditions change."}]
 },
 {
   id: "ec-word-infrastructure",
@@ -1349,7 +1349,7 @@ CARDS.push(
   start: "Q",
   why: "Improving it cuts costs for every firm, so LRAS shifts right.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The basic systems an economy needs to work, such as roads, railways, power and broadband.",options: ["Infrastructure","Human capital","Working capital","Industry"],answer: 0,why: "Improving it cuts costs for every firm, so LRAS shifts right."}],
-  Q: [{kind: "type",prompt: "Define infrastructure. [2]",points: [{text: "Basic systems an economy needs",ways: [[["basic","system*","facilit*","structure*","physical","network*","need*","support*","essential","underl*"]]]},{text: "A correct example",ways: [[["road*","rail*","power","electric*","broadband","internet","port*","airport*","water","transport","school*","hospital*","energy","bridge*"]]]}],model: "The basic systems an economy needs to work, such as roads, railways, power and broadband."}]
+  Q: [{kind: "type",prompt: "Define infrastructure, with an example. [2]",points: [{text: "Basic systems an economy needs",ways: [[["basic","system*","facilit*","structure*","physical","network*","need*","support*","essential","underl*"]]]},{text: "A correct example",ways: [[["road*","rail*","power","electric*","broadband","internet","port*","airport*","water","transport","school*","hospital*","energy","bridge*"]]]}],model: "The basic systems an economy needs to work, such as roads, railways, power and broadband."}]
 },
 {
   id: "ec-word-industrial-policy",
@@ -1359,7 +1359,7 @@ CARDS.push(
   start: "Q",
   why: "The evaluation is that governments can pick the wrong industries.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Government support for chosen industries, to help them grow and compete.",options: ["Industrial policy","Competition policy","Free trade policy","Monetary policy"],answer: 0,why: "The evaluation is that governments can pick the wrong industries."}],
-  Q: [{kind: "type",prompt: "Define industrial policy. [2]",points: [{text: "Government support",ways: [[["government*","state","subsid*","support*","help*","fund*","invest*"]]]},{text: "For chosen industries",ways: [[["chosen","certain","specific","particular","key","sector*","strategic","select*","some","new"]]]}],model: "Government support for chosen industries, to help them grow and compete."}]
+  Q: [{kind: "type",prompt: "Define industrial policy. [2]",points: [{text: "Government support",ways: [[["support*","help*","subsid*","fund*","invest*","protect*","promot*","grant*"]]]},{text: "For chosen industries",ways: [[["chosen","certain","specific","particular","key","strategic","select*","some","new","important","sector*"],["industr*","sector*","firm*","business*","compan*"]]]}],model: "Government support for chosen industries, to help them grow and compete."}]
 },
 {
   id: "ec-word-trickle-down",
@@ -1369,7 +1369,7 @@ CARDS.push(
   start: "Q",
   why: "Use it to argue for tax cuts, then question whether it happens.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The idea that tax cuts for the rich lead to more spending and investment, which creates jobs and income for everyone.",options: ["Trickle-down effect","Multiplier effect","Wealth effect","Crowding out"],answer: 0,why: "Use it to argue for tax cuts, then question whether it happens."}],
-  Q: [{kind: "type",prompt: "Define the trickle-down effect. [2]",points: [{text: "The rich gain first",ways: [[["rich*","wealth*","high* earner*","high income*","top","firm*"]]]},{text: "Everyone then benefits",ways: [[["everyone","poor*","job*","all","low* income*","rest","society","others","employ*","workers"]]]}],model: "The idea that tax cuts for the rich lead to more spending and investment, which creates jobs and income for everyone."}]
+  Q: [{kind: "type",prompt: "Define the trickle-down effect. [2]",points: [{text: "The rich gain first",ways: [[["rich*","wealth*","high* earner*","high income*","top","firm*"]]],not: ["taken rich","taxing rich","take rich"]},{text: "Everyone then benefits",ways: [[["everyone","poor*","job*","all","low* income*","rest","society","others","employ*","workers"]]],not: ["poorer","given poor"]}],model: "The idea that tax cuts for the rich lead to more spending and investment, which creates jobs and income for everyone."}]
 },
 {
   id: "ec-word-exchange-rate",
@@ -1379,7 +1379,7 @@ CARDS.push(
   start: "Q",
   why: "It is a price, so demand and supply set it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The price of one currency in terms of another.",options: ["Exchange rate","Interest rate","Terms of trade","Balance of trade"],answer: 0,why: "It is a price, so demand and supply set it."}],
-  Q: [{kind: "type",prompt: "Define an exchange rate. [2]",points: [{text: "The price of a currency",ways: [[["price","value","worth","how much","cost","amount"]]]},{text: "In terms of another currency",ways: [[["another","other","against","terms","foreign","dollar*","euro*"]]]}],model: "The price of one currency in terms of another."}]
+  Q: [{kind: "type",prompt: "Define an exchange rate. [2]",points: [{text: "The price of a currency",ways: [[["price","value","worth","how much","cost","amount"]]]},{text: "In terms of another currency",ways: [[["another","other","against","terms","foreign","dollar*","euro*"],["currenc*","pound*","dollar*","euro*","yen"]]]}],model: "The price of one currency in terms of another."}]
 },
 {
   id: "ec-word-appreciation",
@@ -1389,7 +1389,7 @@ CARDS.push(
   start: "Q",
   why: "SPICED: strong pound, imports cheaper, exports dearer.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A rise in the value of a currency caused by market forces under a floating exchange rate.",options: ["Appreciation","Depreciation","Revaluation","Inflation"],answer: 0,why: "SPICED: strong pound, imports cheaper, exports dearer."}],
-  Q: [{kind: "type",prompt: "Define an appreciation of a currency. [2]",points: [{text: "The currency rises in value",ways: [[["ris*","increas*","up","higher","strong*","grow*","gain*","more"]]]},{text: "Through market forces",ways: [[["market*","float*","demand","supply","against","another","other","relative","exchange rate"]]]}],model: "A rise in the value of a currency caused by market forces under a floating exchange rate."}]
+  Q: [{kind: "type",prompt: "Define an appreciation of a currency. [2]",points: [{text: "The currency rises in value",ways: [[["ris*","increas*","up","higher","strong*","grow*","gain*","more"]]],not: ["goes down","go down","weak*","value fall*","currency fall*","pound fall*","fall* value","decreas* value","value decreas*","lower value"]},{text: "Through market forces",ways: [[["market*","float*","demand","supply","against","another","other","relative","exchange rate"]]],not: ["government","fixed","deliberate*"]}],model: "A rise in the value of a currency caused by market forces under a floating exchange rate."}]
 },
 {
   id: "ec-word-depreciation",
@@ -1399,7 +1399,7 @@ CARDS.push(
   start: "Q",
   why: "WPIDEC: weak pound, imports dearer, exports cheaper.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A fall in the value of a currency caused by market forces under a floating exchange rate.",options: ["Depreciation","Appreciation","Devaluation","Deflation"],answer: 0,why: "WPIDEC: weak pound, imports dearer, exports cheaper."}],
-  Q: [{kind: "type",prompt: "Define a depreciation of a currency. [2]",points: [{text: "The currency falls in value",ways: [[["fall*","decreas*","down","lower*","weak*","drop*","los*","less","declin*"]]]},{text: "Through market forces",ways: [[["market*","float*","demand","supply","against","another","other","relative","exchange rate"]]]}],model: "A fall in the value of a currency caused by market forces under a floating exchange rate."}]
+  Q: [{kind: "type",prompt: "Define a depreciation of a currency. [2]",points: [{text: "The currency falls in value",ways: [[["fall*","decreas*","down","lower*","weak*","drop*","los*","less","declin*"]]],not: ["stronger","goes up","go up","value rise*","currency rise*","pound rise*","rise* value","increas* value","value increas*","higher value"]},{text: "Through market forces",ways: [[["market*","float*","demand","supply","against","another","other","relative","exchange rate"]]],not: ["government","fixed","deliberate*"]}],model: "A fall in the value of a currency caused by market forces under a floating exchange rate."}]
 },
 {
   id: "ec-word-devaluation",
@@ -1429,7 +1429,7 @@ CARDS.push(
   start: "Q",
   why: "It can correct a current account deficit by itself.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>An exchange rate set by demand for and supply of the currency, with no government target.",options: ["Floating exchange rate","Fixed exchange rate","Single currency","Managed trade"],answer: 0,why: "It can correct a current account deficit by itself."}],
-  Q: [{kind: "type",prompt: "Define a floating exchange rate. [2]",points: [{text: "Set by demand and supply",ways: [[["demand","market forces","market"],["supply","market forces","forces","set*","determin*"]]]},{text: "No government target",ways: [[["no","not","without","free*","market forces","isn't"],["government*","intervention","interfer*","target*","central bank","forces","floats","move"]]]}],model: "An exchange rate set by demand for and supply of the currency, with no government target."}]
+  Q: [{kind: "type",prompt: "Define a floating exchange rate. [2]",points: [{text: "Set by demand and supply",ways: [[["demand","market forces","market"],["supply","market forces","forces","set*","determin*"]]],not: ["government sets","not matter"]},{text: "No government target",ways: [[["no","not","without","free*","market forces","isn't"],["government*","intervention","interfer*","target*","central bank","forces","floats","move"]]]}],model: "An exchange rate set by demand for and supply of the currency, with no government target."}]
 },
 {
   id: "ec-word-fixed",
@@ -1439,7 +1439,7 @@ CARDS.push(
   start: "Q",
   why: "The cost is that interest rates must defend it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>An exchange rate held at a set value by the government or central bank, which buys and sells the currency to keep it there.",options: ["Fixed exchange rate","Floating exchange rate","Common external tariff","Currency appreciation"],answer: 0,why: "The cost is that interest rates must defend it."}],
-  Q: [{kind: "type",prompt: "Define a fixed exchange rate. [2]",points: [{text: "Held at a set value",ways: [[["held","peg*","kept","constant","same","specific","certain","tied","maintain*","set value","set level","set at","not chang*"]]]},{text: "By the government or central bank",ways: [[["government*","central bank","authorit*","bank of","reserve*","buy*"]]]}],model: "An exchange rate held at a set value by the government or central bank, which buys and sells the currency to keep it there."}]
+  Q: [{kind: "type",prompt: "Define a fixed exchange rate. [2]",points: [{text: "Held at a set value",ways: [[["held","peg*","kept","constant","same","specific","certain","tied","maintain*","not chang*","set value","set level","set at","set by government","set by central bank","set by authorit*","controlled by government","decided by government","one level","same level","keep*"]]],not: ["not intervene","not set","market forces"]},{text: "By the government or central bank",ways: [[["government*","central bank","authorit*","bank of","reserve*","buy*"]]]}],model: "An exchange rate held at a set value by the government or central bank, which buys and sells the currency to keep it there."}]
 },
 {
   id: "ec-word-tariff-def",
@@ -1459,7 +1459,7 @@ CARDS.push(
   start: "Q",
   why: "Unlike a tariff, it earns the government nothing.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A limit on the quantity of a good that can be imported.",options: ["Quota","Tariff","Export subsidy","Trade bloc"],answer: 0,why: "Unlike a tariff, it earns the government nothing."}],
-  Q: [{kind: "type",prompt: "Define a quota. [2]",points: [{text: "A limit on quantity",ways: [[["limit*","maximum","restrict*","cap*","quantity","amount","number"]]]},{text: "On imports",ways: [[["import*","foreign","abroad","from other countries","enter*","coming in","come in"]]]}],model: "A limit on the quantity of a good that can be imported."}]
+  Q: [{kind: "type",prompt: "Define a quota. [2]",points: [{text: "A limit on quantity",ways: [[["limit*","maximum","restrict*","cap*","quantity","amount","number"]]],not: ["tax*"]},{text: "On imports",ways: [[["import*","foreign","abroad","from other countries","enter*","coming in","come in"]]]}],model: "A limit on the quantity of a good that can be imported."}]
 },
 {
   id: "ec-word-export-subsidy",
@@ -1469,7 +1469,7 @@ CARDS.push(
   start: "Q",
   why: "It helps exporters but the taxpayer pays for it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A government payment to domestic firms that sell abroad, so they can charge lower prices there.",options: ["Export subsidy","Import quota","Tariff","Income subsidy"],answer: 0,why: "It helps exporters but the taxpayer pays for it."}],
-  Q: [{kind: "type",prompt: "Define an export subsidy. [2]",points: [{text: "A government payment to firms",ways: [[["payment*","paid","pays","pay","grant*","fund*","financial","money","gives","given"],["government*","state"]]]},{text: "So they can sell abroad more cheaply",ways: [[["abroad","overseas","foreign","cheap*","lower","competit*","other countries","international*"]]]}],model: "A government payment to domestic firms that sell abroad, so they can charge lower prices there."}]
+  Q: [{kind: "type",prompt: "Define an export subsidy. [2]",points: [{text: "A government payment to firms",ways: [[["payment*","paid","pays","pay","grant*","fund*","financial","money","gives","given"],["government*","state"]]],not: ["tax*","paid to government","firms to import","limit*"]},{text: "So they can sell abroad more cheaply",ways: [[["abroad","overseas","foreign","cheap*","lower","competit*","other countries","international*"]]]}],model: "A government payment to domestic firms that sell abroad, so they can charge lower prices there."}]
 },
 {
   id: "ec-word-protectionism",
@@ -1479,7 +1479,7 @@ CARDS.push(
   start: "Q",
   why: "Follow it with the risk of retaliation.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Government policies that restrict imports to protect domestic industries from foreign competition.",options: ["Protectionism","Free trade","Globalisation","Privatisation"],answer: 0,why: "Follow it with the risk of retaliation."}],
-  Q: [{kind: "type",prompt: "Define protectionism. [2]",points: [{text: "Restricts imports",ways: [[["restrict*","limit*","reduc*","tariff*","quota*","barrier*","block*","less","stop*"]]]},{text: "To shield domestic industries from foreign competition",ways: [[["domestic","home","local","foreign compet*","own industr*","national","infant"]]]}],model: "Government policies that restrict imports to protect domestic industries from foreign competition."}]
+  Q: [{kind: "type",prompt: "Define protectionism. [2]",points: [{text: "Restricts imports",ways: [[["restrict*","limit*","reduc*","tariff*","quota*","barrier*","block*","less","stop*"]]],not: ["remov*","without tariff*","reduc* tariff*","lower* tariff*","cut* tariff*","reduc* barrier*"]},{text: "To shield domestic industries from foreign competition",ways: [[["domestic","home","local","foreign compet*","own industr*","national","infant"]]]}],model: "Government policies that restrict imports to protect domestic industries from foreign competition."}]
 },
 {
   id: "ec-word-free-trade",
@@ -1488,8 +1488,8 @@ CARDS.push(
   topic: "The international economy",
   start: "Q",
   why: "Comparative advantage is the case for it.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>International trade without barriers, such as tariffs and quotas.",options: ["Free trade","Protectionism","Fair competition","Foreign aid"],answer: 0,why: "Comparative advantage is the case for it."}],
-  Q: [{kind: "type",prompt: "Define free trade. [2]",points: [{text: "Between countries",ways: [[["countr*","international*","import*","abroad","nation*","border*","global*"]]]},{text: "Without barriers",ways: [[["without","no","remov*","absen*","zero","lack"],["barrier*","tariff*","quota*","restrict*","protection*"]]]}],model: "International trade without barriers, such as tariffs and quotas."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>International trade without barriers.",options: ["Free trade","Protectionism","Fair competition","Foreign aid"],answer: 0,why: "Comparative advantage is the case for it."}],
+  Q: [{kind: "type",prompt: "Define free trade. [2]",points: [{text: "Between countries",ways: [[["countr*","international*","import*","abroad","nation*","border*","global*"]]]},{text: "Without barriers",ways: [[["without","no","remov*","absen*","zero","lack"],["barrier*","tariff*","quota*","restrict*","protection*"]]]}],model: "International trade without barriers."}]
 },
 {
   id: "ec-word-free-trade-area",
@@ -1528,8 +1528,8 @@ CARDS.push(
   topic: "The international economy",
   start: "Q",
   why: "Members lose control of their own interest rates.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>A group of countries that share one currency and one monetary policy, such as the eurozone.",options: ["Currency union","Customs union","Free trade area","Fixed exchange rate"],answer: 0,why: "Members lose control of their own interest rates."}],
-  Q: [{kind: "type",prompt: "Define a currency union. [2]",points: [{text: "Countries share one currency",ways: [[["share*","same","one","single","common","euro*"],["currency","euro*"]]]},{text: "And one monetary policy",ways: [[["monetary policy","interest rate*","central bank","ecb","eurozone","euro"]]]}],model: "A group of countries that share one currency and one monetary policy, such as the eurozone."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>A group of countries that share one currency and one monetary policy.",options: ["Currency union","Customs union","Free trade area","Fixed exchange rate"],answer: 0,why: "Members lose control of their own interest rates."}],
+  Q: [{kind: "type",prompt: "Define a currency union. [2]",points: [{text: "Countries share one currency",ways: [[["share*","same","one","single","common","euro*"],["currency","euro*"]]]},{text: "And one monetary policy",ways: [[["monetary policy","interest rate*","central bank","ecb","eurozone","euro"]]]}],model: "A group of countries that share one currency and one monetary policy."}]
 },
 {
   id: "ec-word-balance-of-payments",
@@ -1539,7 +1539,7 @@ CARDS.push(
   start: "Q",
   why: "The current account is only one part of it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A record of all the money flowing between one country and the rest of the world over a period of time.",options: ["Balance of payments","Government budget","National debt","Terms of trade"],answer: 0,why: "The current account is only one part of it."}],
-  Q: [{kind: "type",prompt: "Define the balance of payments. [2]",points: [{text: "A record of money flows",ways: [[["record*","all","statement","summary","every","total"]]]},{text: "Between one country and the rest of the world",ways: [[["world","countr*","other","abroad","international","foreign"]]]}],model: "A record of all the money flowing between one country and the rest of the world over a period of time."}]
+  Q: [{kind: "type",prompt: "Define the balance of payments. [2]",points: [{text: "A record of money flows",ways: [[["record*","all","statement","summary","every","total"]]]},{text: "Between one country and the rest of the world",ways: [[["world","countr*","other","abroad","international","foreign"]]],not: ["government spending","government's spending"]}],model: "A record of all the money flowing between one country and the rest of the world over a period of time."}]
 },
 {
   id: "ec-word-current-account",
@@ -1568,8 +1568,8 @@ CARDS.push(
   topic: "The international economy",
   start: "Q",
   why: "It is earned. Secondary income is given.",
-  J: [{kind: "pick",prompt: "Which term does this define?<br>Income earned from abroad, such as profit, interest and dividends on overseas investments, minus the same income paid abroad.",options: ["Primary income","Secondary income","Trade in services","Portfolio investment"],answer: 0,why: "It is earned. Secondary income is given."}],
-  Q: [{kind: "type",prompt: "Define primary income in the current account. [2]",points: [{text: "Income from investments and work",ways: [[["invest*","wage*","earn*","asset*","work*"]]]},{text: "A correct example",ways: [[["profit*","interest","dividend*","wage*"]]]}],model: "Income earned from abroad, such as profit, interest and dividends on overseas investments, minus the same income paid abroad."}]
+  J: [{kind: "pick",prompt: "Which term does this define?<br>Income that flows between countries from work and investments, such as profit, interest and dividends.",options: ["Primary income","Secondary income","Trade in services","Portfolio investment"],answer: 0,why: "It is earned. Secondary income is given."}],
+  Q: [{kind: "type",prompt: "Define primary income in the current account, with an example. [2]",points: [{text: "Income from work and investments abroad",ways: [[["invest*","wage*","earn*","asset*","work*"],["abroad","overseas","foreign*","countr*","international*"]]]},{text: "A correct example",ways: [[["profit*","interest","dividend*","wage*"]]]}],model: "Income that flows between countries from work and investments, such as profit, interest and dividends."}]
 },
 {
   id: "ec-word-secondary-income",
@@ -1579,7 +1579,7 @@ CARDS.push(
   start: "Q",
   why: "Nothing is received in return. That is the test.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Transfers of money between countries with nothing received in return, such as foreign aid.",options: ["Secondary income","Primary income","Trade in goods","Foreign direct investment"],answer: 0,why: "Nothing is received in return. That is the test."}],
-  Q: [{kind: "type",prompt: "Define secondary income in the current account. [2]",points: [{text: "Transfers with nothing in return",ways: [[["transfer*","nothing*","gift*","sent","send*","in return"]]]},{text: "A correct example",ways: [[["aid","remittance*","sent home","sending money","send money","gift*","charit*","family","eu"]]]}],model: "Transfers of money between countries with nothing received in return, such as foreign aid."}]
+  Q: [{kind: "type",prompt: "Define secondary income in the current account, with an example. [2]",points: [{text: "Transfers with nothing in return",ways: [[["transfer*","nothing*","gift*","sent","send*","in return"]]],not: ["profit*","dividend*","invest*"]},{text: "A correct example",ways: [[["aid","remittance*","sent home","sending money","send money","gift*","charit*","family","eu"]]]}],model: "Transfers of money between countries with nothing received in return, such as foreign aid."}]
 },
 {
   id: "ec-word-switching",
@@ -1589,7 +1589,7 @@ CARDS.push(
   start: "Q",
   why: "Tariffs and a weaker currency both do it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A policy that makes consumers buy domestic goods instead of imports, such as a tariff.",options: ["Expenditure-switching policy","Expenditure-reducing policy","Expansionary fiscal policy","Free trade policy"],answer: 0,why: "Tariffs and a weaker currency both do it."}],
-  Q: [{kind: "type",prompt: "Define an expenditure-switching policy. [2]",points: [{text: "Moves buyers from imports to domestic goods",ways: [[["import*","foreign"],["domestic","home*","exports","local","own","british","uk"]]]},{text: "A correct example",ways: [[["tariff*","quota*","depreciat*","devalu*","protection*","exchange rate","currency","supply side"]]]}],model: "A policy that makes consumers buy domestic goods instead of imports, such as a tariff."}]
+  Q: [{kind: "type",prompt: "Define an expenditure-switching policy, with an example. [2]",points: [{text: "Moves buyers from imports to domestic goods",ways: [[["import*","foreign"],["domestic","home*","exports","local","own","british","uk"]]],not: ["instead domestic","rather domestic","instead home","rather home","than domestic","than home"]},{text: "A correct example",ways: [[["tariff*","quota*","depreciat*","devalu*","protection*","exchange rate","currency","supply side"]]]}],model: "A policy that makes consumers buy domestic goods instead of imports, such as a tariff."}]
 },
 {
   id: "ec-word-reducing",
@@ -1599,7 +1599,7 @@ CARDS.push(
   start: "Q",
   why: "It fixes the deficit but costs jobs and growth.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A policy that cuts total spending in the economy, and so spending on imports, such as higher income tax.",options: ["Expenditure-reducing policy","Expenditure-switching policy","Quantitative easing","Import quota"],answer: 0,why: "It fixes the deficit but costs jobs and growth."}],
-  Q: [{kind: "type",prompt: "Define an expenditure-reducing policy. [2]",points: [{text: "Cuts total spending, including on imports",ways: [[["spend*","demand","ad","import*","consum*"],["cut*","reduc*","lower*","less","fall*","decreas*"]]]},{text: "A correct example",ways: [[["tax*","interest rate*","bank rate","government spending","contractionary","deflationary","austerity","fiscal","monetary"]]]}],model: "A policy that cuts total spending in the economy, and so spending on imports, such as higher income tax."}]
+  Q: [{kind: "type",prompt: "Define an expenditure-reducing policy, with an example. [2]",points: [{text: "Cuts total spending, including on imports",ways: [[["spend*","demand","ad","import*","consum*"],["cut*","reduc*","lower*","less","fall*","decreas*"]]],not: ["increas* demand","increas* spending","increas* ad","boost* demand","boost* spending","boost* ad","higher demand","higher spending","higher ad"]},{text: "A correct example",ways: [[["tax*","interest rate*","bank rate","government spending","contractionary","deflationary","austerity","fiscal","monetary"]]]}],model: "A policy that cuts total spending in the economy, and so spending on imports, such as higher income tax."}]
 },
 {
   id: "ec-word-infant-industry",
@@ -1619,7 +1619,7 @@ CARDS.push(
   start: "Q",
   why: "Countries are allowed to put a tariff on goods sold this way.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Selling goods abroad at a price below their cost of production.",options: ["Dumping","Comparative advantage","Import substitution","Price leadership"],answer: 0,why: "Countries are allowed to put a tariff on goods sold this way."}],
-  Q: [{kind: "type",prompt: "Define dumping. [2]",points: [{text: "Selling goods abroad",ways: [[["abroad","foreign","overseas","export*","another country","other countr*","other market*","international*"]]]},{text: "Below the cost of production",ways: [[["below","less","under","lower","cheap*"],["cost*","domestic","home"]]]}],model: "Selling goods abroad at a price below their cost of production."}]
+  Q: [{kind: "type",prompt: "Define dumping. [2]",points: [{text: "Selling goods abroad",ways: [[["abroad","foreign","overseas","export*","another country","other countr*","other market*","international*"]]],not: ["buy*","import*"]},{text: "Below the cost of production",ways: [[["below","less","under","lower","cheap*"],["cost*","domestic","home"]]]}],model: "Selling goods abroad at a price below their cost of production."}]
 },
 {
   id: "ec-word-hot-money",
@@ -1629,7 +1629,7 @@ CARDS.push(
   start: "Q",
   why: "It is the link from Bank Rate to the exchange rate.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Money that moves quickly between countries in search of the highest short-term return.",options: ["Hot money","Foreign direct investment","Foreign aid","Broad money"],answer: 0,why: "It is the link from Bank Rate to the exchange rate."}],
-  Q: [{kind: "type",prompt: "Define hot money. [2]",points: [{text: "Moves between countries",ways: [[["mov*","flow*","invest*","shift*","transfer*"],["countr*","abroad","border*","international*","world","currenc*","around","quick*"]]]},{text: "In search of the highest return",ways: [[["interest*","return*","profit*","yield*"]]]}],model: "Money that moves quickly between countries in search of the highest short-term return."}]
+  Q: [{kind: "type",prompt: "Define hot money. [2]",points: [{text: "Moves between countries",ways: [[["mov*","flow*","invest*","shift*","transfer*"],["countr*","abroad","border*","international*","world","currenc*","around","quick*"]]],not: ["long term","long run","factories"]},{text: "In search of the highest return",ways: [[["interest*","return*","profit*","yield*"]]]}],model: "Money that moves quickly between countries in search of the highest short-term return."}]
 },
 {
   id: "ec-word-competitiveness",
@@ -1639,7 +1639,7 @@ CARDS.push(
   start: "Q",
   why: "Price is only half of it. Quality sells exports too.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>How well a country’s firms can sell their goods in world markets, on price and on quality.",options: ["International competitiveness","Comparative advantage","Economic integration","Trade creation"],answer: 0,why: "Price is only half of it. Quality sells exports too."}],
-  Q: [{kind: "type",prompt: "Define international competitiveness. [2]",points: [{text: "How well firms sell in world markets",ways: [[["sell","sold","sales","export*","compete","competing","attract*"],["world","abroad","foreign","other countr*","global*","overseas"]]]},{text: "On price and quality",ways: [[["price*","quality","cost*","cheap*","productiv*"]]]}],model: "How well a country’s firms can sell their goods in world markets, on price and on quality."}]
+  Q: [{kind: "type",prompt: "Define international competitiveness, and say what it depends on. [2]",points: [{text: "How well firms sell in world markets",ways: [[["sell","sold","sales","export*","compete","competing","attract*"],["world","abroad","foreign","other countr*","global*","overseas","exports"]]]},{text: "On price and quality",ways: [[["price*","quality","cost*","cheap*","productiv*"]]]}],model: "How well a country’s firms can sell their goods in world markets, on price and on quality."}]
 },
 {
   id: "ec-word-development",
@@ -1649,7 +1649,7 @@ CARDS.push(
   start: "Q",
   why: "Growth can happen without it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>An improvement in people’s living standards and welfare, including income, health and education.",options: ["Economic development","Economic growth","Globalisation","Productivity growth"],answer: 0,why: "Growth can happen without it."}],
-  Q: [{kind: "type",prompt: "Define economic development. [2]",points: [{text: "Living standards improve",ways: [[["living standard*","standard* of living","welfare","quality of life","wellbeing","life","lives"]]]},{text: "Includes health and education",ways: [[["health*","education","freedom","life expectancy","literacy","poverty","income*"]]]}],model: "An improvement in people’s living standards and welfare, including income, health and education."}]
+  Q: [{kind: "type",prompt: "Define economic development, and name one thing it includes. [2]",points: [{text: "Living standards improve",ways: [[["living standard*","standard* of living","welfare","quality of life","wellbeing","life","lives"]]],not: ["fall*","decreas*","worse*","declin*"]},{text: "Includes health and education",ways: [[["health*","education","freedom","life expectancy","literacy","poverty","income*"]]]}],model: "An improvement in people’s living standards and welfare, including income, health and education."}]
 },
 {
   id: "ec-word-aid",
@@ -1659,6 +1659,6 @@ CARDS.push(
   start: "Q",
   why: "It counts as secondary income in the current account.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The transfer of money, goods or services to a poorer country, as a gift or a cheap loan.",options: ["Foreign aid","Foreign direct investment","Hot money","Primary income"],answer: 0,why: "It counts as secondary income in the current account."}],
-  Q: [{kind: "type",prompt: "Define foreign aid. [2]",points: [{text: "Help given to another country",ways: [[["transfer*","help*","giv*","assist*","support*","gift*","loan*","grant*","donat*"]]]},{text: "To a poorer country",ways: [[["poor*","developing","less developed","need*","low income*","ldc*"]]]}],model: "The transfer of money, goods or services to a poorer country, as a gift or a cheap loan."}]
+  Q: [{kind: "type",prompt: "Define foreign aid. [2]",points: [{text: "Help given to another country",ways: [[["transfer*","help*","giv*","assist*","support*","gift*","loan*","grant*","donat*"]]]},{text: "To a poorer country",ways: [[["poor*","developing","less developed","need*","low income*"],["countr*","nation*","econom*","world","abroad"]],[["ldc*"]]]}],model: "The transfer of money, goods or services to a poorer country, as a gift or a cheap loan."}]
 }
 );

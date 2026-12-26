@@ -54,4 +54,5 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
 1. Edit or add a `play/cards-*.js` file. Keep a card's `id` for ever: its progress hangs on it.
 2. `node tools/play/check.js` (needs Playwright) marks a right and a wrong answer to every case of every card.
 3. `node tools/play/build.js`. An old card with no new version is set aside, unless it is listed in `tools/play/waiting.json`.
-4. New file: add it to `FILES` in `sw.js`. Always bump `VERSION`.
+4. An Economics card also needs its part in `parts.js` (`docs/revise.md`, "Half a topic"). `node tools/checks/parts.cjs` lists any without one.
+5. New file: add it to `FILES` in `sw.js`. Always bump `VERSION`.

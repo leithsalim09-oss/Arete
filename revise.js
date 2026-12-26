@@ -114,6 +114,7 @@
   R.learntByCards = (sid) => sid === 'cs';
   const worth = (sid, t) => (sid === 'cs' ? CS[t.n] || 3 : t.w);
   const sizeOf = (sid, t) => { const n = F.topicCards(t.id).length; return sid === 'maths' ? 15 + 8 * worth(sid, t) + 2 * n : sid === 'econ' ? 40 + 3 * n : 15 + CARD * n; };
+  R.size = (id) => { const sid = A.topic(id).subject.id, t = A.v4.topicsOf(sid).find((x) => x.id === id); return t ? sizeOf(sid, t) : 0; };
   const input = (sid, today) => {
     const s = A.subject(sid), r = S(), ex = exams(sid, today), rows = A.v4.topicsOf(sid);
     const soon = ex.filter((e) => e.date > today).sort((a, b) => (a.date < b.date ? -1 : 1)), back = [], rest = [];
@@ -126,9 +127,11 @@
         const b = { id: t.id, sid, i, e, ready, say: t.say, size: all, n: r.back[t.id] || 0, days: gap(A.dayKey(PC.revisedAt(t.id)), today), rated: (A.state.ratings[t.id] || {}).n > 0 };
         b.late = due(b); if (b.late >= 0) back.push(b); else if (close.length) rest.push(b); return null;
       }
-      let left = all * (1 - 0.6 * ready) - (r.worked[t.id] || 0);
+      // half revised: the parts that are left. Comp Sci counts its cards instead, below
+      const some = A.parts.partly(t.id) && !(R.learntByCards(sid) && n);
+      let left = all * (1 - 0.6 * ready) * (some ? A.parts.left(t.id) : 1) - (some ? 0 : r.worked[t.id] || 0);
       if (R.learntByCards(sid) && n) left = Math.min(left, 15 + CARD * fresh(t.id).length);
-      return { id: t.id, left: Math.max(15, left), band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || (r.over || []).includes(t.id), ready, e, say: t.say };
+      return { id: t.id, left: Math.max(15, left), band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || A.parts.partly(t.id) || (r.over || []).includes(t.id), ready, e, say: t.say };
     }).filter(Boolean);
     return { sid, today, exams: ex, topics, back, rest, next: soon.find((e) => e.ids.length), soon: close };
   };
@@ -187,7 +190,7 @@
   // a Comp Sci topic with every card met is revised
   const settle = (r) => {
     let hit = false;
-    r.picks.forEach((p) => { if (!R.learntByCards(p.sid) || R.done(p) || (A.state.cardTopics || {})[p.id]) return; const l = F.topicCards(p.id); if (l.length && !fresh(p.id).length && !l.some((c) => c.queue === 'learn')) { PC.setTopic(p.id, true); r.ticked[p.id] = 'on'; hit = true; } });
+    r.picks.forEach((p) => { if (!R.learntByCards(p.sid) || R.done(p)) return; const e = (A.state.cardTopics || {})[p.id]; if (e && !e.parts) return; const l = F.topicCards(p.id); if (l.length && !fresh(p.id).length && !l.some((c) => c.queue === 'learn')) { PC.setTopic(p.id, true); r.ticked[p.id] = 'on'; hit = true; } });
     if (hit) A.save();
   };
   R.list = () => { const r = make(); settle(r); return r.picks; };
@@ -205,15 +208,23 @@
 
   /* ---------- what you can do with a topic on the list ---------- */
   const find = (id) => R.list().find((p) => p.id === id);
-  R.finish = (id) => { const p = find(id), r = S(); if (!p) return; if (r.ticked[id] === 'part') r.worked[id] -= p.m; PC.setTopic(id, true); r.ticked[id] = 'on'; delete r.worked[id]; if (p.again) r.back[id] = (r.back[id] || 0) + (p.extra ? 0 : 1); else delete r.back[id]; };
+  R.finish = (id) => { const p = find(id), r = S(); if (!p) return; if (r.ticked[id] === 'part') r.worked[id] -= p.m; p.had = A.parts.partly(id) ? A.parts.done(id) : undefined; PC.setTopic(id, true); r.ticked[id] = 'on'; delete r.worked[id]; if (p.again) r.back[id] = (r.back[id] || 0) + (p.extra ? 0 : 1); else delete r.back[id]; };
   R.tick = (id) => {
     const p = find(id), r = S(); if (!p) return '';
     if (R.done(p)) {
-      if (r.ticked[id] === 'part') r.worked[id] = Math.max(0, r.worked[id] - p.m); else if (p.again) { r.back[id] = Math.max(0, (r.back[id] || 0) - (p.extra ? 0 : 1)); if (p.was) A.state.cardTopics[id].t = p.was; } else PC.setTopic(id, false);
+      if (r.ticked[id] === 'part') r.worked[id] = Math.max(0, r.worked[id] - p.m); else if (p.again) { r.back[id] = Math.max(0, (r.back[id] || 0) - (p.extra ? 0 : 1)); if (p.was) A.state.cardTopics[id].t = p.was; } else if (p.had) A.parts.set(id, p.had); else PC.setTopic(id, false);
       delete r.ticked[id]; return 'open';
     }
-    if (p.all) { R.finish(id); return 'on'; }
+    if (p.all && !A.parts.partly(id)) { R.finish(id); return 'on'; } // with parts still to do, a tick is only today's share
     r.worked[id] = (r.worked[id] || 0) + p.m; r.ticked[id] = 'part'; return 'part';
+  };
+  // one part done, or not done after all. The last one finishes the topic. Returns 'on', 'some' or 'none'
+  R.part = (id, name) => {
+    const r = S(), p = find(id), d = A.parts.done(id), now = d.includes(name) ? d.filter((n) => n !== name) : d.concat(name);
+    if (now.length === A.parts.of(id).length) { if (p) { R.finish(id); p.had = d; } else { PC.setTopic(id, true); delete r.worked[id]; } return 'on'; }
+    if (p && r.ticked[id] === 'on') { delete r.ticked[id]; if (p.again) r.back[id] = Math.max(0, (r.back[id] || 0) - (p.extra ? 0 : 1)); }
+    if (p && p.again) { delete p.again; delete p.extra; delete p.was; } // it was revised, and now it is not
+    return A.parts.set(id, now) ? 'some' : 'none';
   };
   R.more = (sid) => { const r = make(), x = open(input(sid, R.today()), r), t = order(x).list[0], b = x.back[0], k = weakest(x.rest)[0]; if (t) r.picks.push(stamp(part(t, 60), x)); else if (b) r.picks.push(bring(b)); else if (k) r.picks.push(bring(k, 1)); return !!(t || b || k); };
   // the coming mock or test whose topics are all revised, or null

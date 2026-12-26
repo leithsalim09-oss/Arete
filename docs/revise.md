@@ -39,6 +39,18 @@ Leith, 25 Dec 2026: "if im behind the system needs to be rigourous 3 a stars isn
 - A day stays one you can finish: about 2 hours on a school day and 4 on a full one, across the three subjects, which leaves room for cards and Qualifying. That rises to 3 and 6 hours only when the topics would not fit before the exams otherwise. Topics are not cut into tiny pieces, so a day can run a little over. If even that is not enough, the page says so, the soonest exam gets its share first, and the topics worth most come first.
 - `A.revise.behind()` gives the subjects that are behind, for other pages: `[{ sid, m (minutes), days (school days' worth), e (the exam) }]`. The numbers are `CATCH`, `DAY` and `SOON` in `revise.js`.
 
+## Half a topic
+
+Leith, 25 Dec 2026: "im revising labour markets but obviously i cant do the whole of it", so recall on it, in cards or a quali, would only ask what has not been covered.
+
+- A big topic (40 minutes or more) has parts. "Only done part of it?" on its row in Revise, and on its page in Topics, shows them. Tap the ones that are done. Tapping again takes one back, and a topic ticked whole by mistake can have a part taken off.
+- A part is a sub-topic of the question bank, so Qualifying, the paper in Today and the practice papers on the topic's page ask only about the parts that are done. An S paper is the whole topic, so it is not cut down, and Today does not set one. Papers and mocks on several topics are not cut down either.
+- Today deals only the cards on those parts. Which part an Economics card is on is `ECON` in `parts.js`. A card under two parts waits for both. **A new Economics card needs a line there**, or it waits for the whole topic. Maths cards have no parts, so they wait for the whole topic. Comp Sci is learnt from its cards, so its parts only change the questions.
+- Nothing is lost: the topic is not revised until every part is. It comes first in its subject the next day, sized by the parts that are left, and it still counts towards being behind. A tick on a half done topic is only today's share. The last part, or "All of it is done", finishes it.
+- If a part of a topic was ticked off for the day but no part was named, Qualifying and today's paper leave the topic out until one is.
+- A topic that has not been started is still offered in Qualifying, as before.
+- Check: `node tools/checks/parts.cjs`.
+
 ## Using it
 
 - The list is made once a day (from 4am) and stays put, unless an exam's date or topics change.
@@ -48,4 +60,4 @@ Leith, 25 Dec 2026: "if im behind the system needs to be rigourous 3 a stars isn
 
 ## Saved data
 
-`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], back: { topicId: times it has come back }, plan: { examId: { k, from, days, left } } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages.
+`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], back: { topicId: times it has come back }, plan: { examId: { k, from, days, left } } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages. A half revised topic is `{ on: 0, t, parts: [names] }` there, so an older copy of the app reads it as not revised.
