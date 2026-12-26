@@ -132,7 +132,7 @@ KINDS.multi = {
 KINDS.type = {
   target: p => p.plan ? (p.need || p.points.length) * 14 : 35,
   draw(p, el, st) {
-    el.innerHTML = `<textarea class="${p.code ? 'code' : ''}${p.plan ? ' plan' : ''}" placeholder="${p.code ? 'Write your SQL here' : p.plan ? 'One point on each line' : 'Write or type your answer'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></textarea>`;
+    el.innerHTML = `<textarea class="${p.code ? 'code' : ''}${p.plan ? ' plan' : ''}" placeholder="${p.code ? (p.kind === 'type' ? 'One on each line' : 'Write your SQL here') : p.plan ? 'One point on each line' : 'Write or type your answer'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></textarea>`;
     const ta = $('textarea', el); ta.value = st.val || '';
     ta.oninput = () => { st.val = ta.value; st.changed(); };
     st.focus = () => ta.focus();
