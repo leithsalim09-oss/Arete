@@ -77,7 +77,7 @@
 
   /* ---------- how it went ---------- */
   const fixes = (id) => { // what to go over when a grade rests
-    const e = enc(id), n = A.fc.topicCards(id).length, v = (A.lessons || []).filter((x) => x.topic === id)[0], weak = A.subStats(id).filter((z) => z.pct != null).sort((a, b) => a.pct - b.pct)[0];
+    const e = enc(id), n = A.fc.topicCards(id).length, v = A.lessonsFor(id)[0], weak = A.subStats(id).filter((z) => z.pct != null).sort((a, b) => a.pct - b.pct)[0];
     return `${weak && weak.pct < 0.7 ? `<p class="soft">${esc(weak.name)} is the part costing you most.</p>` : ''}<p class="acts">${n ? `<a class="ghost" href="#/cards/topic?id=${e}">Cards</a>` : ''}${v ? `<a class="ghost" href="${home(id)}&videos=1">Videos</a>` : ''}</p>`;
   };
   const result = (id, o) => {

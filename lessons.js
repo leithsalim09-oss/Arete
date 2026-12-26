@@ -1,7 +1,9 @@
 /* The exact videos for each topic: public links, never save data. No whole playlists (Leith: "how do i know which one").
-   Titles, IDs and lengths read from the Bicen Maths and EconplusDal channels on YouTube, 25 Dec 2026.
+   Titles, IDs and lengths read from the Bicen Maths and EconplusDal channels on YouTube, 25 Dec 2026, and both channels gone through in full on 26 Dec.
    A row is [title, video, minutes, 1 if it is one to start with, bank category]. A bare string is a heading for the rows below it.
-   Maths 1.8.3, limit of a sum, has none: Bicen Maths has no video on it. */
+   Maths 1.8.3, limit of a sum, has none of its own: Bicen Maths has no video on it.
+   Left out on purpose: past paper walkthroughs (they would spoil a paper not sat yet), live streams, one-minute shorts, exam reactions,
+   Further Maths, other exam boards, and older recordings of a video that is here. */
 (function () {
   const A = window.A;
   const byCode = new Map(A.defaultSubjects().find(s => s.id === 'maths').topics.map(t => [t.name.split(' ')[0], t.id]));
@@ -15,11 +17,22 @@
       ['Disproof by counter example', 'VbmegBnClAc', 5, 1],
       ['Proof by contradiction', 'uNArov8brVQ', 17, 1],
       ['Contradiction with rational and irrational numbers', 'OIE4ldG_vqc', 16],
-      ['Infinitely many primes', 'ExzvufPOwDs', 5]
+      ['Infinitely many primes', 'ExzvufPOwDs', 5],
+      'More on this',
+      ['Proof recap, before contradiction', 'kZZUpO9wMaM', 15],
+      ['Always, sometimes, never true: exam questions', 'LInHLjh14MI', 10],
+      ['Proof by contradiction exam question', 'QVyzQ4DngtU', 5],
+      'The whole chapter in one video',
+      ['Proof, Year 1 chapter', '1Sbs7Dc3pc4', 17],
+      ['Proof by contradiction chapter', 'MfTmjQnGOA8', 18]
     ],
     '1.2.0': [
       ['Index laws', 'iMIGYz9YD8M', 9, 1],
-      ['Fractional and negative indices', 'o-uBjrBpMnU', 19]
+      ['Fractional and negative indices', 'o-uBjrBpMnU', 19],
+      'More on this',
+      ['Index laws, extra examples', 'xsvX_6RlxiE', 6],
+      'The whole chapter in one video',
+      ['Algebraic expressions chapter', 'iBtJyBIGRMc', 19]
     ],
     '1.2.1': [
       ['Surds', '-c4BqayKIxY', 9, 1],
@@ -31,11 +44,20 @@
       ['Completing the square', '5GSoMAVQ7cM', 11],
       ['The discriminant', 'unnOd-YRKhg', 9],
       ['Discriminant problems', 'Az2KFO386pE', 6],
-      ['Sketching quadratics', 'fFQqWxVIXcc', 20]
+      ['Sketching quadratics', 'fFQqWxVIXcc', 20],
+      'More on this',
+      ['Solving by completing the square', '3snxMRh4P2A', 6],
+      ['Function notation and roots', 'QKFPgOSOjw0', 5],
+      ['Maximum and minimum of a quadratic', 'pE8-n9GG0aw', 11],
+      ['Finding a quadratic from its graph', 'f0Pa4tAdkUY', 11],
+      'The whole chapter in one video',
+      ['Quadratics chapter', 'HssHkcd68e8', 27]
     ],
     '1.2.3': [
       ['Simultaneous equations', 'e8x-HJMTZW8', 16, 1],
-      ['Simultaneous equations and the discriminant', 'SeA856Q53yg', 16]
+      ['Simultaneous equations and the discriminant', 'SeA856Q53yg', 16],
+      'The whole chapter in one video',
+      ['Equations and inequalities chapter', 'fdKMpPw52ms', 19]
     ],
     '1.2.4': [
       ['Linear inequalities', 'w1nAb7F6I6g', 6],
@@ -49,7 +71,15 @@
       ['Algebraic division', 'sgiJo-NdTkw', 12],
       ['Factor theorem', '9_Byxo3Ivgg', 13, 1],
       ['Finding unknown coefficients', 'iuFPKlrqx10', 13],
-      ['Simplifying algebraic fractions', '6A7PUA4UAPM', 17]
+      ['Simplifying algebraic fractions', '6A7PUA4UAPM', 17],
+      'More on this',
+      ['Dividing when an x term is missing', '-PBfmL1VFJc', 13],
+      ['Dividing by a quadratic', 'DU-S1Rn7TIo', 7],
+      ['Factorising with the factor theorem', 'Xn6mBrvCHX0', 6],
+      ['Factor theorem exam question', 'WB-jCanB8MM', 5],
+      ['Algebraic fractions, all operations', '8e7R4LMlGuM', 16],
+      'The whole chapter in one video',
+      ['Factor theorem chapter', 'dbqqrGmDqSc', 18]
     ],
     '1.2.6': [
       ['Sketching polynomials', 'Ou5lHk9dsPQ', 16, 1],
@@ -58,24 +88,47 @@
       ['Reciprocal graphs', 'IHinfFk-6Jo', 20],
       ['The modulus function', '8XbWXjYWaJ8', 24],
       ['Modulus graphs', 'bBv0xUeVfB0', 4, 1],
-      ['Solving modulus problems', '8fOUTL-aKKs', 21]
+      ['Solving modulus problems', '8fOUTL-aKKs', 21],
+      'More on this',
+      ['Finding the equation from a cubic graph', '3Lq0Z4rBa1c', 8],
+      ['Where graphs meet, part 1', 'M2Oa6DQk6G0', 11],
+      ['Where graphs meet, part 2', 'D64RQoDOJsY', 7],
+      ['Where graphs meet, with unknown constants', 'dhpQDZta-hw', 15],
+      ['Tricky modulus questions', 'UWcBptp9bXE', 4],
+      'The whole chapter in one video',
+      ['Graphs and transformations chapter', 'v4L2ztR9y44', 22]
     ],
     '1.2.7': [
       ['What a function is', 'EH2PzkZ_Vvw', 18],
       ['Domain and range', 'n_FRybmo5pM', 18],
       ['Composite functions', 'qV9Ls9DFlmQ', 20, 1],
-      ['Inverse functions', 'TS6rY_8fBis', 34, 1]
+      ['Inverse functions', 'TS6rY_8fBis', 34, 1],
+      'More on this',
+      ['Domain and range summary', 'krzajuHrbGo', 6],
+      ['Piecewise functions', 'f_qXXRj6yYc', 16],
+      ['Inverse functions with exponentials', '8hLmJ8LWVBA', 5],
+      ['Functions exam question', 'kAymEvJML84', 6],
+      'The whole chapter in one video',
+      ['Functions and graphs, Year 2 chapter', 'D0MktIanHus', 26]
     ],
     '1.2.8': [
       ['Translations', '8D2BeVhTChU', 21],
       ['Stretches', 'y7-mpPQwdCc', 33],
       ['Reflections', 'V_F7yiRNr1Q', 14],
       ['Graph transformations', 'vOjvgkcxpoA', 7, 1],
-      ['Combining transformations', '7-wFBKG6f1w', 27]
+      ['Combining transformations', '7-wFBKG6f1w', 27],
+      'More on this',
+      ['Translations, problem solving', 'wsf72Rp9LF0', 7],
+      ['What transformations do to coordinates', 'lo0u4nc35g8', 9]
     ],
     '1.2.9': [
       ['Partial fractions', '_daeMthfQVg', 21, 1],
-      ['Repeated factor in the denominator', 'PmY4MKI6Ruk', 15]
+      ['Repeated factor in the denominator', 'PmY4MKI6Ruk', 15],
+      'More on this',
+      ['Improper fractions without partial fractions', '_3bYKHaRnpI', 14],
+      ['Improper partial fractions', 'y04FEYTO54I', 19],
+      'The whole chapter in one video',
+      ['Partial fractions chapter', 'h81lFl87hRo', 19]
     ],
     '1.2.10': [
       ['Quadratic models', '_MGogrpz-aw', 7, 1],
@@ -86,7 +139,11 @@
       ['Finding the equation of a line', 's_bzuiWC2RI', 19],
       ['Parallel and perpendicular lines', 'jO9NV5RRmlQ', 22],
       ['Distances and areas', 'KtL4LZ6hoIo', 34],
-      ['Linear modelling', 'KuWAC8SJdnE', 34]
+      ['Linear modelling', 'KuWAC8SJdnE', 34],
+      'More on this',
+      ['Where two lines meet', 'Yk6A_oK2pUM', 18],
+      'The whole chapter in one video',
+      ['Straight line graphs chapter', 'QUM7VzuffyQ', 22]
     ],
     '1.3.1': [
       ['Equation of a circle', '8CIS0N9pBN4', 12, 1],
@@ -94,14 +151,26 @@
       ['Where lines meet circles', 'FcOnrBQJE3g', 23],
       ['Tangents and radii', 'EAs_c9E2Mx0', 19],
       ['Chords and perpendicular bisectors', 'HmNBGCY8fTI', 15],
-      ['Triangle in a semicircle', 'gfTspPBgFv4', 10]
+      ['Triangle in a semicircle', 'gfTspPBgFv4', 10],
+      'More on this',
+      ['Midpoints and perpendicular bisectors', 'zYcXzpdmmMk', 13],
+      ['Circle through the corners of a triangle', 'xfD4vE5B41I', 13],
+      ['Circles exam questions, part 1', 'dkKybMNCmeI', 16],
+      ['Circles exam questions, part 2', 'O6JlQN62KVI', 25],
+      ['One more circles exam question', 'fL_iJBEBubI', 7],
+      'The whole chapter in one video',
+      ['Circles chapter', '-SZG9b_ubQs', 21]
     ],
     '1.3.2': [
       ['Parametric equations', 'BwnkPIzH55g', 22, 1],
       ['Trig parametrics to Cartesian', 'PEG8pZYu7dg', 21],
       ['Sketching parametric curves', 'B7OciYqGmvQ', 5],
       ['Points of intersection', 'odT7tCmvYkc', 24],
-      [A.parametricArea.title, 'lW55do5piCs', 15, 1, A.parametricArea.sub]
+      [A.parametricArea.title, 'lW55do5piCs', 15, 1, A.parametricArea.sub],
+      'More on this',
+      ['Trig parametrics to Cartesian, harder example', 'd7hSUMBcWfA', 10],
+      'The whole chapter in one video',
+      ['Parametric equations chapter', 'q2Cmdn6gqWE', 21]
     ],
     '1.3.3': [
       ['Parametric modelling', 'AlgSF10MtiM', 15, 1],
@@ -111,7 +180,15 @@
       ['Binomial expansion', '5NWWKRuANMk', 10, 1],
       ['Finding a single term', 'WNcTLiJDliE', 6],
       ['Estimating powers', '2cFUQIdZpM4', 9],
-      ['Binomial expansion exam questions', 'eyKWGmFYS0E', 17]
+      ['Binomial expansion exam questions', 'eyKWGmFYS0E', 17],
+      'More on this',
+      ['Small powers using Pascal\'s triangle', 'H7GxjBFG6tA', 13],
+      ['A single term, small powers', 'RxVZ55XfH-8', 8],
+      ['Factorials and choose', 'FcCucmGk-74', 14],
+      ['Exploring n choose r', '2U6DVewPzc0', 6],
+      ['Why Pascal\'s triangle and n choose r match', 'IAWZvuEAU3A', 3],
+      'The whole chapter in one video',
+      ['Binomial expansion, Year 1 chapter', 'xSlaqfbbGAk', 19]
     ],
     '1.4.1': [
       ['Recurrence relations', 'ipbrzJwCN4g', 22, 1],
@@ -128,7 +205,11 @@
     '1.4.4': [
       ['Geometric sequences', 'lM1WTTbjaA4', 23],
       ['Geometric series', 'iFxOYeio06w', 15, 1],
-      ['Sum to infinity', 'gQW6JuEId78', 19]
+      ['Sum to infinity', 'gQW6JuEId78', 19],
+      'More on this',
+      ['Geometric series exam question', 'FYUh_wEmtpE', 8],
+      'The whole chapter in one video',
+      ['Sequences and series chapter', '5G7VKXarees', 23]
     ],
     '1.4.5': [
       ['Modelling with sequences', 'ra9D_KvtZgI', 36, 1]
@@ -136,7 +217,11 @@
     '1.4.6': [
       ['Binomial expansion with rational powers', 'gBSCE8w2aC0', 45, 1],
       ['Expanding (a + b) to a rational power', 'dD5D3EUSwiQ', 29],
-      ['Binomial expansion with partial fractions', 'KT7EoQ01FcY', 16]
+      ['Binomial expansion with partial fractions', 'KT7EoQ01FcY', 16],
+      'More on this',
+      ['Partial fractions and binomial exam question', '4JkHSpJcBU4', 10],
+      'The whole chapter in one video',
+      ['Binomial expansion, Year 2 chapter', '8c0fUgxG4wM', 21]
     ],
     '1.5.0': [
       ['Cosine rule', 'PJJReQUkfOQ', 25],
@@ -146,7 +231,16 @@
       ['Area of a triangle', 'msfm4LgHjZc', 7],
       ['Radians', 'NyLFNJhi6G0', 10, 1],
       ['Arc length', 'p3doZ87PG9w', 18],
-      ['Sector and segment areas', 'NBf8j_Pdeuw', 24]
+      ['Sector and segment areas', 'NBf8j_Pdeuw', 24],
+      'More on this',
+      ['Triangle problems with several steps', 'JhE1mQDLWDc', 13],
+      ['Triangle problems, extra examples', 'PKaMFpEkTMU', 9],
+      ['Converting degrees and radians', 'J64ehDpvdNs', 17],
+      ['Tricky arc length questions', 'sVOouZTgAho', 16],
+      ['Sector exam question', '8srIxGYF2R0', 5],
+      'The whole chapter in one video',
+      ['Trigonometric ratios chapter', 'OkYGhvKIYiE', 15],
+      ['Radians chapter', 'pQTn-lgT_ko', 18]
     ],
     '1.5.1': [
       ['Small angle approximations', 'mWAZTRm5yew', 18, 1]
@@ -154,24 +248,48 @@
     '1.5.2': [
       ['Trig graphs', 'x9TdHhhFAtg', 23, 1],
       ['Transforming trig graphs', 'tE7oTObUv-k', 25],
-      ['Exact trig values', 'O6m4alSvOyc', 10, 1]
+      ['Exact trig values', 'O6m4alSvOyc', 10, 1],
+      'More on this',
+      ['Trig recap', 'Dg5fGWv2-eA', 7],
+      ['The unit circle', 'Q7Bd7DiWUts', 15],
+      ['Exploring the unit circle', 'mAO2XHJf_28', 19],
+      ['Unit circle examples', 'exbSz3CatCk', 29],
+      ['Trig angle rules', '5dBm_ZWU-9A', 8],
+      ['Trig graphs in radians', '2-cnL1skE5c', 10]
     ],
     '1.5.3': [
       ['Reciprocal trig functions', 'QnPYdChKlmY', 12, 1],
       ['Graphs of sec, cosec and cot', 'gzfJci05tvc', 7],
-      ['Inverse trig graphs', 'icSEPZxWdik', 2, 1]
+      ['Inverse trig graphs', 'icSEPZxWdik', 2, 1],
+      'More on this',
+      ['Reciprocal trig, extra examples', '3Gb04TXXhD0', 4]
     ],
     '1.5.4': [
       ['Pythagorean identity', 'CGcNPtihiCA', 10, 1],
       ['Proving identities, part 1', 'F0WHfaRqSoQ', 9],
       ['Proving identities, part 2', 'zgL5UthmQfA', 10],
-      ['Identities with sec, cosec and cot', '8L4AieGeb4I', 37]
+      ['Identities with sec, cosec and cot', '8L4AieGeb4I', 37],
+      'More on this',
+      ['Using exact values to find other ratios', 'TaQCgr3JSHM', 12],
+      'The whole chapter in one video',
+      ['Trigonometry explained, Years 1 and 2', 'uXw6XsDe8j4', 48],
+      ['Trig identities and equations chapter', '8spZW7G6yV0', 20]
     ],
     '1.5.5': [
       ['Addition formulae', 'R_8xC1W-DCQ', 21, 1],
       ['Double angle', 'anpz_zD8Dsw', 11, 1],
       ['Harmonic form', 'Fa0pb4xywPo', 28, 1],
-      ['Maximum and minimum from harmonic form', 'E5cAbzdSMNs', 7]
+      ['Maximum and minimum from harmonic form', 'E5cAbzdSMNs', 7],
+      'More on this',
+      ['Making tan appear in expressions', 'q4m0xce84jo', 18],
+      ['Uses of the addition formulae', 'gbb2UhO0dOI', 15],
+      ['Using the double angle formulae', '3DcljZMbRlM', 6],
+      ['Harmonic form in radians', 'iVLXR5xIGA4', 9],
+      ['Harder maximum and minimum questions', 'LxJJ-BwH2o8', 21],
+      ['Maximum and minimum with squaring', 'x7zhnXnsqbc', 14],
+      ['Harmonic form exam question', 'V1h4lm0l9lQ', 9],
+      'The whole chapter in one video',
+      ['Trigonometry, Year 2 chapter', 'I4wYR72Duzg', 30]
     ],
     '1.5.6': [
       ['Solving trig equations', 'QhYaIrxM098', 17, 1],
@@ -180,12 +298,23 @@
       ['Solving in radians', '2H3MsDNSTWg', 31],
       ['Equations with sec, cosec and cot', 'RjQRQvWAnsk', 13],
       ['Equations using double angle', '64tW6fxEOKg', 15],
-      ['Equations using harmonic form', 'PhieiE1cmXw', 8]
+      ['Equations using harmonic form', 'PhieiE1cmXw', 8],
+      'More on this',
+      ['More equations, using your calculator', 'a6fUEEwpEWI', 13],
+      ['Trig equations exam questions', 'lHsZSnRrUxk', 26],
+      ['Equations using addition formulae', 'Ebq1HZrJOEs', 6],
+      ['What goes wrong when you cancel in a trig equation', '8bbR20nsrSU', 3],
+      ['Equations with addition and double angle', 'BFBIa-hldYk', 12],
+      ['Double angle equation exam question', 'Tjuhmwi-jxQ', 4],
+      ['A tricky trig equation', 'ODduImm8EdE', 7],
+      ['Trig identities and equations exam question', 'tr_v3sK0j2Q', 7]
     ],
     '1.5.7': [
       ['Proving trig identities', 'pHD1XML9vn8', 11, 1],
       ['Proofs using double angle', '2yMM3Q559ns', 13],
-      ['Proofs with reciprocal trig', 'do1o204gB_Q', 22]
+      ['Proofs with reciprocal trig', 'do1o204gB_Q', 22],
+      'More on this',
+      ['Proving an identity, exam question', 'DmV5PxeIoq4', 8]
     ],
     '1.5.8': [
       ['Trig modelling', 'XG6Lso1du38', 17, 1]
@@ -193,14 +322,22 @@
     '1.6.0': [
       ['Exponential functions', 'lKl67oxtuhE', 7, 1],
       ['Sketching exponential graphs', '6So3IOaDrh4', 19],
-      ['The number e', 'qqLVaUIdGAg', 9]
+      ['The number e', 'qqLVaUIdGAg', 9],
+      'More on this',
+      ['More exponential graph sketching', 'f0qEAGpSIOw', 6]
     ],
     '1.6.1': [
-      ['Exponential modelling', 'ehGfMY0V2IU', 13, 1]
+      ['Exponential modelling', 'ehGfMY0V2IU', 13, 1],
+      'More on this',
+      ['Modelling with logarithms exam question', 'kE6YR3t1S84', 6]
     ],
     '1.6.2': [
       ['Logarithms', 'o3bCxOSzEC0', 19, 1],
-      ['Graphs of logarithms', 'vx5r64GjG1A', 5]
+      ['Graphs of logarithms', 'vx5r64GjG1A', 5],
+      'More on this',
+      ['Logs on your calculator', 'DHp2QqitiDk', 7],
+      'The whole chapter in one video',
+      ['Exponentials and logarithms chapter', 'EdN6irvBYqc', 32]
     ],
     '1.6.3': [
       ['Proving the laws of logs', '4oRHOsWR-JI', 11],
@@ -211,7 +348,9 @@
     '1.6.4': [
       ['Exponential equations', 'pzlWDeHQzEo', 18, 1],
       ['Quadratic exponential equations', '2R3-mRdeJKs', 12],
-      ['More on ln', 'SBrbge_kWm8', 14]
+      ['More on ln', 'SBrbge_kWm8', 14],
+      'More on this',
+      ['Exponentials and logs exam questions', 'uLIvVTFsnEI', 13]
     ],
     '1.6.5': [
       ['Log graphs and non-linear data', 'C7AAtX3kBlc', 7, 1],
@@ -227,13 +366,25 @@
       ['First principles', 'JvThxP47e_U', 12, 1],
       ['First principles for sin x', '53cj-YVARFo', 12],
       ['Second derivatives', 'xgAiZwc5lp0', 10, 1],
-      ['Concave, convex and inflection', 'zsqUbl8XISo', 10]
+      ['Concave, convex and inflection', 'zsqUbl8XISo', 10],
+      'More on this',
+      ['What a gradient function is', 'pMWsP9xbcgY', 12],
+      ['Sketching gradient functions', 'TDGJZLp5Ue4', 10],
+      ['Points of inflection, short version', 'Yk_e6gvzRws', 2],
+      ['Concave, convex and inflection problems', 'DK2QA-ukSds', 9]
     ],
     '1.7.1': [
       ['Differentiating powers of x', 'VDH93FmzogA', 9],
       ['Differentiating sine and cosine', 'B9zi17X5OUY', 15, 1],
       ['Differentiating exponentials and logs', 'aChIW7I0qrE', 8, 1],
-      ['Differentiating tan, sec, cot and cosec', 'zY5al0e4sN0', 20]
+      ['Differentiating tan, sec, cot and cosec', 'zY5al0e4sN0', 20],
+      'More on this',
+      ['Several terms and problem solving', 'pNuDaMW4SqY', 14],
+      ['Harder expressions', 'DR1ihLeKwOU', 10],
+      ['Seeing the derivative of sin x and cos x', '-xSFUcVe_kE', 7],
+      ['Exponentials and ln x, practice and problems', 'Jua4T85OIB4', 18],
+      'The whole chapter in one video',
+      ['Differentiation, Year 1 chapter', '5NPmPUeUe8o', 30]
     ],
     '1.7.2': [
       ['Tangents and normals', 'cvQldby4e0Q', 14],
@@ -243,20 +394,45 @@
       ['Optimisation', '-WOcOj0OcME', 8, 1],
       ['Optimisation, part 2', 'EhWQK5EhCpY', 24],
       ['Connected rates of change', '7VNln7-Zmp8', 15, 1],
-      ['Connected rates of change, part 2', 'GZksdf6YH2E', 7]
+      ['Connected rates of change, part 2', 'GZksdf6YH2E', 7],
+      'More on this',
+      ['Sketching harder graphs with calculus', 'oMnzXgJd4YI', 11],
+      ['With respect to, and rates', 'EGtuudmgopg', 9],
+      ['Differentiation exam questions, part 1', 'Y586c9t0ZdI', 8],
+      ['Differentiation exam questions, part 2', '2MNoVMcmvbM', 19],
+      ['Connected rates exam question', 'sk7E2AcZZOw', 7],
+      ['Connected rates with three variables', 'N6wAfDT678Q', 6],
+      ['Modelling and differentiation exam question', 'vt8vJZtEZE4', 14]
     ],
     '1.7.3': [
       ['Chain rule', 'VgV23HsA8Og', 18, 1],
       ['Chain rule practice', 'dtqBWlzRylM', 12],
       ['Product rule', '6xYGJWM0WBY', 18, 1],
-      ['Quotient rule', 'o3zp371Qydo', 16, 1]
+      ['Quotient rule', 'o3zp371Qydo', 16, 1],
+      'More on this',
+      ['Chain rule with polynomials', 'diBrcsTRgqg', 6],
+      ['Chain rule with powers of trig', 'SVc4-cULZsg', 7],
+      ['Using the chain rule twice', 'padvdNuYBJA', 7],
+      ['Chain rule challenges', 'mLypBelFE0Q', 6],
+      ['dx/dy', '0-eUQNCpPe0', 5],
+      ['Differentiation recap so far', 'Dxc7EMTQjeM', 6],
+      ['Trig in terms of y', 'EiDZSkC1bvQ', 6],
+      ['Differentiating trig exam question', 'GeBlEOqPu30', 9],
+      'The whole chapter in one video',
+      ['Differentiation explained, Years 1 and 2', 'HlciHC45FMQ', 58],
+      ['Differentiation, Year 2 chapter', 'taQ-cYbpwQs', 42]
     ],
     '1.7.4': [
       ['Parametric differentiation', 'A2F1WLg8vrU', 7, 1],
       ['Parametric differentiation exam question', 'ILExau4ioZc', 5],
       ['Implicit differentiation', '14DIiu3QA6o', 12, 1],
       ['Implicit with the product rule', 'JPDP9pkUY44', 3],
-      ['Implicit differentiation problems', 'AUa0AC5vB8M', 15]
+      ['Implicit differentiation problems', 'AUa0AC5vB8M', 15],
+      'More on this',
+      ['Implicit with simultaneous equations', 'bYb_Oy_PJ7k', 10],
+      ['Implicit: tangents parallel to the axes', 'fmeBrsKwWUA', 11],
+      ['Implicit differentiation exam question', 'xmGnnQd8V-g', 6],
+      ['Parametric calculus exam question', 'f2ESsHR-QsI', 14]
     ],
     '1.7.5': [
       ['Forming differential equations', '75kVAry3dH0', 30, 1],
@@ -271,7 +447,14 @@
       ['Standard integrals', '4Nl5SDTtvpY', 19, 1],
       ['Integrating f(ax + b)', 'wCeBeGUrHaU', 18],
       ['Integrating with trig identities', '9DV-THaD6gU', 24],
-      ['Reverse chain rule', 'z2NXiLu1Amg', 17]
+      ['Reverse chain rule', 'z2NXiLu1Amg', 17],
+      'More on this',
+      ['Reverse chain rule, part 2', '3R2JQmOWxl0', 3],
+      ['Reverse chain rule with trig', 'YthbA_mH-rg', 8],
+      ['Reverse chain rule, more examples', 'J_cq_I55XNk', 8],
+      ['Mixed Year 1 integration questions', 'E03fM_-cBZI', 9],
+      'The whole chapter in one video',
+      ['Integration, Year 1 chapter', '-DnyVWEzBhE', 25]
     ],
     '1.8.2': [
       ['Definite integrals', 'ZIVHguFx2yo', 18, 1],
@@ -279,7 +462,9 @@
       ['Areas below the axis', 'rPDrl0V0eJE', 21],
       ['Area between curves', 'XgGZAbU1Mr4', 22, 1],
       ['Tricky area questions', 'oEqoGnaBmr4', 15],
-      ['Finding areas, Year 2', 'WFQy_OC5jZ0', 16]
+      ['Finding areas, Year 2', 'WFQy_OC5jZ0', 16],
+      'More on this',
+      ['Challenging area exam question', 'gohzZGx0l74', 9]
     ],
     '1.8.4': [
       ['Integration by substitution', 'uakEgrddu-c', 11, 1],
@@ -287,13 +472,22 @@
       ['Substitution, part 3: trig and limits', '9sGe-WuJ7qY', 19],
       ['Substitution, part 4: a difficult question', 'XFMnVDqKkDE', 12],
       ['Substitution, part 5: exam questions', 'ytkqjMnedzg', 9],
-      ['Which technique should I use?', '-13v172YSCY', 18]
+      ['Which technique should I use?', '-13v172YSCY', 18],
+      'More on this',
+      ['Integration by substitution exam question', '-EEr9V3k5tk', 8],
+      'The whole chapter in one video',
+      ['How to integrate anything: techniques', 'L6UkjiDVmWk', 19],
+      ['How to integrate anything: examples', 'p33XoGW7_V8', 37],
+      ['Integration, Year 2 chapter', 'uR-4D966gcE', 62]
     ],
     '1.8.7': [
       ['Integration by parts', '_1Vf-6kCfCo', 21, 1],
       ['By parts, twice', 'YgI6BbJhZu0', 10],
       ['By parts with ln x and limits', 'ue-MfN1Sc8k', 7],
-      ['The D.I. method, a faster way', 'UjiJ7AtmxKY', 25]
+      ['The D.I. method, a faster way', 'UjiJ7AtmxKY', 25],
+      'More on this',
+      ['By parts twice, another example', '4lVUdCJPkag', 4],
+      ['By parts, an unusual question', 'fgKUannFJ-Y', 13]
     ],
     '1.8.5': [
       ['Integration by partial fractions', 'YaxNwLuQvis', 18, 1],
@@ -301,14 +495,18 @@
     ],
     '1.8.6': [
       ['Differential equations', 'Tc2mCzlPpQc', 24, 1],
-      ['Differential equations, exam practice', '07PjefDob_0']
+      ['Differential equations, exam practice', '07PjefDob_0', 12]
     ],
     '1.9.0': [
       ['Locating roots', 'd0xf-g7a2_c', 20, 1]
     ],
     '1.9.1': [
       ['Iteration', 'k9pjAnl_rFs', 30, 1],
-      ['Iteration exam questions', 'ZbqBirx5S6Q', 13]
+      ['Iteration exam questions', 'ZbqBirx5S6Q', 13],
+      'More on this',
+      ['Another iteration exam question', 'l_qzNLhOtDo', 8],
+      'The whole chapter in one video',
+      ['Numerical methods chapter', 'WwnSdkPXctk', 21]
     ],
     '1.9.2': [
       ['Newton-Raphson', 'ZgsPur2kG6k', 17, 1]
@@ -321,36 +519,64 @@
     ],
     '1.10.0': [
       ['Vectors in 2D', 'E2H0W3eXpkg', 22],
-      ['Vectors in 3D', 'H1vcSAO42wY', 32, 1]
+      ['Vectors in 3D', 'H1vcSAO42wY', 32, 1],
+      'More on this',
+      ['Drawing vectors and parallel problems', 'R9EbFjvQFkk', 24],
+      'The whole chapter in one video',
+      ['Vectors, Year 1 chapter', 'EJ3dwJfmzpI', 20],
+      ['Vectors, Year 2 chapter', 'OVSxCyNkKjw', 14]
     ],
     '1.10.1': [
       ['Magnitude and unit vectors', 'vgg6jKwDpXQ', 20, 1],
-      ['Angles with the axes', 'ox5KkJVjc5s', 18]
+      ['Angles with the axes', 'ox5KkJVjc5s', 18],
+      'More on this',
+      ['Magnitude, unit vectors and direction', 'QNuSJ4ypVd0', 30],
+      ['Angles between vectors', 'nl4jzEhzj1s', 8],
+      ['A harder direction question', 'BmqB6mco4aM', 4]
     ],
     '1.10.2': [
       ['Vector operations and parallel vectors', 'VfR2ssAflzQ', 22, 1]
     ],
     '1.10.3': [
-      ['Position vectors', 'B2tqxz2BkZQ', 20, 1]
+      ['Position vectors', 'B2tqxz2BkZQ', 20, 1],
+      'More on this',
+      ['Position vectors, AB = b - a', 'JxR96iOhLOU', 21],
+      ['The fourth corner of a parallelogram', 'EGoNduhYHIA', 8]
     ],
     '1.10.4': [
       ['Vector geometry', '305Biocew_Y', 27, 1],
       ['Comparing coefficients', 'Nv5WzU7zvh4', 22],
       ['Problems in 3D', 'pFD4cojznmM', 13],
-      ['Vectors in mechanics', 'cfHDUx_L5FE', 12]
+      ['Vectors in mechanics', 'cfHDUx_L5FE', 12],
+      'More on this',
+      ['Comparing coefficients, longer lesson', 'u4P7xKo0uK0', 32],
+      ['Comparing coefficients, part 2', 'qYNRJlK2xgM', 9],
+      ['Areas of triangles with vectors', 'U_tBMyoG0DU', 13],
+      ['Modelling with vectors', 'MhdElzn3Whs', 4],
+      ['Vectors exam question', 'yF1y2Y7byhI', 5]
     ],
     '2.1.0': [
       ['Populations and samples', 'cFqLQ9965So', 8, 1],
       ['Random sampling', 'oZNsts7d634', 25, 1],
       ['Non-random sampling', 'LOWxtLhLj5A', 8, 1],
       ['Which sampling method?', 'SuXoKpVbm4Q', 6],
-      ['The large data set', 'hVjseRsfUvM', 18]
+      ['The large data set', 'hVjseRsfUvM', 18],
+      'More on this',
+      ['Types of data', '0nG6jmeiwl4', 7],
+      ['Large data set, simple examples', 'xUPnpBXzwdg', 14],
+      ['The large data set in full', 'g2GiZkWVPBs', 30],
+      'The whole chapter in one video',
+      ['Data handling chapters', 'cM9u_hmYIDI', 36]
     ],
     '2.2.0': [
       ['Box plots', '_BwJOeoVb7w', 19, 1],
       ['Cumulative frequency', 'vrohS8fGcVw', 9],
       ['Histograms', 'vs4sr2lCwus', 13, 1],
-      ['Width and height of histogram bars', 'ZpyeVcKWu88', 10]
+      ['Width and height of histogram bars', 'ZpyeVcKWu88', 10],
+      'More on this',
+      ['Histograms with gaps', '7fIzd1ga5XA', 10],
+      ['Frequency polygons and more histograms', 'OJNMwMt1oaE', 3],
+      ['Large data set diagram questions', 'WZ5zShiEDZg', 23]
     ],
     '2.2.1': [
       ['Correlation', 'yvwtNh4AOEo', 14, 1],
@@ -358,7 +584,14 @@
       ['Interpreting a and b', 'HQ8nGRTU8uc', 7],
       ['Interpolation and extrapolation', 'TOSsR-8NqYQ', 4],
       ['Exponential models and coding with logs', 'IQReD18zzE0', 23],
-      ['Calculating the PMCC', 'g78sBzVgq4s', 15]
+      ['Calculating the PMCC', 'g78sBzVgq4s', 15],
+      'More on this',
+      ['Exponential models, both variables coded', 'Z2dDJ6qqyhg', 2],
+      ['Correlation exam questions', '5WQPkO6vWBw', 8],
+      ['Correlation with the large data set', '9tC9mTPQM6g', 6],
+      'The whole chapter in one video',
+      ['Correlation, Year 1 chapter', 'Fr1t7R8yWSU', 7],
+      ['Regression and correlation, Year 2 chapter', 'JMxBXKsx6UA', 16]
     ],
     '2.2.2': [
       ['Mean from a table', 'ENcPDq6vEjc', 12, 1],
@@ -366,7 +599,16 @@
       ['Median by linear interpolation', 'fmBcB7LNh9E', 11],
       ['Variance and standard deviation', 'RtFDVm8PsxQ', 24, 1],
       ['Coding, worked examples', 'Bg9uBdXDfIU', 16, 1],
-      ['Coding, the theory', '9c2q5FXkE7g', 12]
+      ['Coding, the theory', '9c2q5FXkE7g', 12],
+      'More on this',
+      ['Averages and types of variable', 'gftoj2ojRcs', 6],
+      ['Mean of a list on your calculator', 'OmpqVKiSwcs', 7],
+      ['Median: which item?', 'Q2ISswNQr1E', 7],
+      ['True class limits', '43rwA43P1bY', 10],
+      ['Quartiles', 'IcsKNGCByJ8', 6],
+      ['Percentiles, deciles and notation', 'hLIidUx2NBI', 5],
+      ['Location and spread with the large data set', 'LfsJNzew_yI', 25],
+      ['Location and spread exam question', 'VicjGViesLQ', 14]
     ],
     '2.2.3': [
       ['Interquartile range', 'L82gDU_x8eg', 17],
@@ -376,14 +618,25 @@
     '2.3.0': [
       ['Venn diagrams', 'K7-t0A8ap6M', 16],
       ['Mutually exclusive and independent events', 'BSKv5rRCv1I', 8, 1],
-      ['Mutually exclusive and independent, worked examples', 'tuhqTKk7XSk', 14]
+      ['Mutually exclusive and independent, worked examples', 'tuhqTKk7XSk', 14],
+      'More on this',
+      ['Probability basics', 'KpdYeRt1_TI', 9],
+      ['Tree diagrams and repeated events', 'lOOGKlURO08', 8],
+      ['Probability exam questions', '44VHj-LklgU', 19],
+      ['Probability and Venn diagrams exam question', 'Xn5-pl7pTAE', 10],
+      'The whole chapter in one video',
+      ['Probability, Year 1 chapter', 'j6yMS-vkL6g', 20]
     ],
     '2.3.1': [
       ['Conditional probability', '06CJAvpOEyI', 23, 1],
       ['Sets and Venn diagrams', '-capMQSUEwo', 35],
       ['Using the probability formulae', '-cxkrN8n0qE', 25],
       ['Tree diagrams', '2Ft6fhvP6cw', 13, 1],
-      ['Conditional probability exam questions', 'atl3FP32W1E', 17]
+      ['Conditional probability exam questions', 'atl3FP32W1E', 17],
+      'More on this',
+      ['Conditional probability exam questions, part 2', 'Vk5KEbLPBP8', 21],
+      'The whole chapter in one video',
+      ['Conditional probability chapter', 'K1TihRcT0hU', 29]
     ],
     '2.3.2': [
       ['Discrete distributions', 'JsL1cowjxTE', 21, 1],
@@ -393,18 +646,35 @@
       ['Repeated trials', '1v8zptK0CoA', 23],
       ['Binomial distribution', '8AY2ufFuYvA', 23, 1],
       ['Cumulative binomial probabilities', '5mEO3lO8Dns', 26, 1],
-      ['Binomial within binomial', 'pnuc3sUP3o4', 9]
+      ['Binomial within binomial', 'pnuc3sUP3o4', 9],
+      'More on this',
+      ['Binomial on your calculator', 'JnHmBqxHB-0', 5],
+      ['Finding the unknown in a probability range', 'DkE7ZkQKCL0', 16],
+      ['Binomial distribution exam question', 'VlwJXT3WPLo', 13],
+      'The whole chapter in one video',
+      ['Statistical distributions chapter', 'T77mtUNbfCc', 29]
     ],
     '2.4.1': [
       ['Normal distribution', 'RKMBTgFrT_A', 24, 1],
       ['Finding normal probabilities', 'jB6IR86ynr0', 10],
       ['Inverse normal', 'hdhHxMdVbDQ', 21],
       ['Finding a missing mean or standard deviation', 'hiRH9ASVQpA', 19],
-      ['Approximating a binomial', 'cgQxW6_cU34', 25]
+      ['Approximating a binomial', 'cgQxW6_cU34', 25],
+      'More on this',
+      ['The standard normal and z-values', 'UxYzHT9pmCY', 27],
+      ['z-values practice', 'IYvD-ralBVM', 4],
+      ['Approximating a binomial, full example', '8ziMqD8pICA', 14],
+      ['Approximating a binomial, extra example', '0LIjlacM4Oo', 10],
+      ['Normal distribution exam question', 'mLDrsKFr6ks', 12],
+      'The whole chapter in one video',
+      ['Normal distribution chapter', 'eTvD9Rc8qvM', 31]
     ],
     '2.4.2': [
       ['Binomial or normal? An exam question', 'R0yQ0afUsKM', 11, 1],
-      ['Normal combined with binomial', 'Oisld38RDm0', 6]
+      ['Normal combined with binomial', 'Oisld38RDm0', 6],
+      'More on this',
+      ['Normal distribution, mixed exam question', 'ffM_HC04ldo', 9],
+      ['Normal with conditional probability', 'DI8dP-c0bGI', 10]
     ],
     '2.5.0': [
       ['Introduction to hypothesis testing', '_U6x8TnbbWk', 19, 1],
@@ -415,18 +685,24 @@
     '2.5.1': [
       ['One-tailed binomial tests', 'EOgpWUJVg5A', 15, 1],
       ['Two-tailed binomial tests', 'Jd0NFGNgXx8', 17, 1],
-      ['Two-tailed critical regions', 'nc4q-OF--Uo', 16]
+      ['Two-tailed critical regions', 'nc4q-OF--Uo', 16],
+      'The whole chapter in one video',
+      ['Binomial hypothesis testing chapter', 'z4kccxhR53k', 24]
     ],
     '2.5.2': [
       ['Testing a normal mean', 'pPVNU-1Cto4', 31, 1],
       ['Critical regions for the mean', 'H-x1BXZFyls', 22]
     ],
     '3.6.0': [
-      ['Modelling, assumptions and units', 'EoBMMVW96ag', 20, 1]
+      ['Modelling, assumptions and units', 'EoBMMVW96ag', 20, 1],
+      'The whole chapter in one video',
+      ['Modelling in mechanics chapter', 'msBwHFAdcak', 9]
     ],
     '3.7.0': [
       ['Scalars and vectors in motion', 'EDhZyRo2dVA', 8, 1],
-      ['Modelling motion with vectors', 'J_OfGLxWD84', 10]
+      ['Modelling motion with vectors', 'J_OfGLxWD84', 10],
+      'More on this',
+      ['Moving with vectors, full lesson', 'fOCTHO739Fc', 37]
     ],
     '3.7.1': [
       ['Displacement and velocity time graphs', 'qjazCsnLpqU', 41, 1],
@@ -438,32 +714,58 @@
       ['SUVAT, part 2', 'jQqkxgBb0zA', 38, 1],
       ['SUVAT with simultaneous equations', 'kW4-Gnz7eT8', 17],
       ['Vertical motion under gravity', 'cYrmYMaewRc', 31, 1],
-      ['Vertical motion with simultaneous equations', 'O_8EhIPgDEk', 10]
+      ['Vertical motion with simultaneous equations', 'O_8EhIPgDEk', 10],
+      'More on this',
+      ['Where SUVAT comes from', 'degTtfgcNLo', 8],
+      'The whole chapter in one video',
+      ['Constant acceleration chapter', '19Yc4i5QSfA', 31]
     ],
     '3.7.3': [
       ['Differentiating in kinematics', 'EV6BGpFQY3Q', 31, 1],
       ['Integrating in kinematics', 'Ot93kS8xQvY', 19, 1],
       ['Greatest and least values', 'cXFxRCJKjbY', 19],
       ['Differentiating vectors', 'jCO5ytrjq8E', 15],
-      ['Integrating vectors', 'qzqAxfTfDU0', 14]
+      ['Integrating vectors', 'qzqAxfTfDU0', 14],
+      'More on this',
+      ['Variable acceleration, further problems', 'zPWB4MYLuqA', 6],
+      ['Greatest values, another problem', 'qimkiDNs9yA', 7],
+      ['Variable acceleration, Year 2', 'N9ErZAMlDAo', 17],
+      ['Vector kinematics exam question', 'BCG171896uI', 6],
+      'The whole chapter in one video',
+      ['Variable acceleration chapter', 'rpR8XiGEx1w', 12],
+      ['Further kinematics chapter', 'DVjYEozrTko', 28]
     ],
     '3.7.4': [
       ['Projected horizontally', 'k0kdtWArGnA', 20, 1],
       ['Projected at an angle', 'AKhJiULUt1M', 27, 1],
       ['Speed at a given point', 'FYpmwbDbvzY', 27],
       ['General projectile formulae', 'IusADK8Bl30', 27],
-      ['Projectiles recap', '1MdNSXzR0cM', 25]
+      ['Projectiles recap', '1MdNSXzR0cM', 25],
+      'More on this',
+      ['Projectiles with vectors', 'ajzsUkAub0M', 10],
+      ['Projectiles, extra exam question', 'I8GC3fYr24k', 6],
+      ['Projectiles with simultaneous equations', '911F6TFbiVQ', 10],
+      ['Projectiles exam question', 'YxCbRJLq65w', 11]
     ],
     '3.8.0': [
       ['Simple equilibrium', '5T6wsUdbk04', 3, 1],
       ['Equilibrium with angled forces', 'srNpA7VeA8Q', 29],
-      ['Equilibrium problems', 'U8xIGRwF4RM', 21]
+      ['Equilibrium problems', 'U8xIGRwF4RM', 21],
+      'More on this',
+      ['Range of values for equilibrium', 'kEqOlhevbyg', 10]
     ],
     '3.8.1': [
       ['F = ma', 'U9hX2j85g5s', 24, 1],
       ['F = ma, harder questions', 'PKSFpyez250', 18],
       ['F = ma with vectors', '0Dvnpa6JdRU', 14],
-      ['Lifts', 'MCw8awa032Q', 10, 1]
+      ['Lifts', 'MCw8awa032Q', 10, 1],
+      'More on this',
+      ['Slowing down with F = ma', 'hszVXeDvZq8', 6],
+      ['Forces and motion in words', 'QYglx3saNVg', 5],
+      ['Forces in lifts exam question', '09E_36KIZSk', 6],
+      ['Boxes on boxes in lifts', 'csaF10Nhp_g', 16],
+      'The whole chapter in one video',
+      ['Forces and motion, Year 1 chapter', 'OjCmuVK-KJo', 37]
     ],
     '3.8.2': [
       ['Force, mass and acceleration', 'U9hX2j85g5s', 24, 1],
@@ -475,14 +777,24 @@
       ['Pulleys', 'LRKwMQbfXCk', 24, 1],
       ['Pulleys: what happens next', 'odJnm7oKo3w', 41],
       ['Pulley on a table', 'ZZX3h6Fy87E', 22],
-      ['Connected particles with friction', '5k_VMLzvRWs', 30]
+      ['Connected particles with friction', '5k_VMLzvRWs', 30],
+      'More on this',
+      ['Thrust, extra example', 'QVufPCkHFxI', 8],
+      ['Pulleys, extra example', 'LGleoirLRGQ', 6],
+      ['Pulleys: what happens next, extra example', 'Voy2cKb3lPU', 14],
+      ['Connected particles at rest, no friction', 'ixJLeK6MXJA', 16]
     ],
     '3.8.4': [
       ['Resultant forces', '_5al_NNGXyg', 19, 1],
       ['Forces as vectors', 'qpwN5z3MmIw', 16],
       ['Resolving with acceleration', 'HCa3ZtcuU7I', 10],
       ['Slopes', 'ijF4ACnBnto', 15, 1],
-      ['Slopes, part 2', 'qlSYpJchdxM', 16]
+      ['Slopes, part 2', 'qlSYpJchdxM', 16],
+      'More on this',
+      ['Forces as vectors, extra example', '70BObdluNRY', 6],
+      ['Resultant forces as vectors', 'cJ40YgLH-nU', 13],
+      'The whole chapter in one video',
+      ['Forces, Year 2 chapter', 'dy8dAIvLnqM', 44]
     ],
     '3.8.5': [
       ['Friction', '1PnuKOmfIIs', 25, 1],
@@ -499,7 +811,20 @@
       ['On the point of tilting', 'mJlGPX97Ebg', 7],
       ['Ladders', 'nKoLmiZ3pS0', 24, 1],
       ['Hinges', 'N-SyAAQkM90', 27],
-      ['Moments recap', 'Nb0J2MleIEM', 31]
+      ['Moments recap', 'Nb0J2MleIEM', 31],
+      'More on this',
+      ['Hanging beams, another example', 'fYe_KavS6Xo', 7],
+      ['Equilibrium problems in words', 'rl0InNZ22Ew', 17],
+      ['An unusual rods exam question', '870tsY6_vQg', 22],
+      ['Point of tilting, extra example', '5eBS6g5cdBQ', 6],
+      ['Moments with angled forces', 'hCGaW3J1Nx4', 20],
+      ['Angled rods on floors and pegs', '8hHwuolgGXw', 36],
+      ['Resting on a drum', 'iod3-wVQOYk', 8],
+      ['Ladders with a range of values', 'KffurfGKWHI', 12],
+      ['Hinges, extra example', 'U4OwHB37EM8', 6],
+      ['Resting on two pegs', 'CkZr9Iqb__k', 9],
+      ['Horizontal beam with an angled rope', 'AgtatoRrcjU', 10],
+      ['Ladders exam question', 'gD0FlWIGxMc', 15]
     ]
   };
   const economics = {
@@ -532,7 +857,9 @@
       ['Microeconomic Equilibrium Shifts', 'tm1R2Bns8c4', 3],
       ['Consumer and Producer Surplus', 'r1Xq9FcxDB8', 9],
       'Related markets',
-      ['Interrelated Markets (Complements, Substitutes, Derived & Composite Demand, Joint Supply)', 'R5sdemSwBNc', 9, 1]
+      ['Interrelated Markets (Complements, Substitutes, Derived & Composite Demand, Joint Supply)', 'R5sdemSwBNc', 9, 1],
+      'More on this',
+      ['Primary Commodities Price Volatility - Causes and Consequences', 'rrkeKkyL4c4', 5]
     ],
     'elasticity': [
       'Price elasticity of demand',
@@ -564,7 +891,12 @@
       ['Shifting Revenue Curves - AR & MR', 'bxwjWJ4KCZI', 4],
       ['Profit - Normal, Supernormal (Abnormal) and Subnormal', '9ASX-_oAmiA', 6, 1],
       'Technological change',
-      ['Technological Change - Invention, Innovation, Efficiency, Barriers to Entry', 'd9XQo1ej5xs', 10]
+      ['Technological Change - Invention, Innovation, Efficiency, Barriers to Entry', 'd9XQo1ej5xs', 10],
+      'More on this',
+      ['Why is Average Cost Shaped the Way It Is?', 'kfT5vozFbzA', 7],
+      ['Why Does MC Cut AC at Its Lowest Point?', 'YDG7T0ZrOK4', 6],
+      ['Why is MR Twice as Steep as AR?', 'dHjALT9uROw', 8],
+      ['Total Revenue Curves in Perfect and Imperfect Competition', 'kOPKf53JLSc', 4]
     ],
     'perfect-competition-and-monopoly': [
       'Perfect competition',
@@ -577,7 +909,19 @@
       ['Monopoly - Pros, Cons and Evaluation (Essay Plan)', 'GgsDqQ2IU4Y', 8],
       ['Natural Monopoly', 'jmtUbKeDiuE', 9],
       'Price discrimination',
-      ['Price Discrimination - First, Second and Third Degree', 'bNyqPR4ch70', 11, 1]
+      ['Price Discrimination - First, Second and Third Degree', 'bNyqPR4ch70', 11, 1],
+      'More on this',
+      ['Perfect Competition Short Run Supernormal Profit', 'KvwtdJNJwlI', 6],
+      ['Perfect Competition Short Run Loss', 'lSAUWlFw3UI', 5],
+      ['Perfect Competition Long Run Equilibrium', 'zU-1S4o3kIQ', 2],
+      ['Perfect Competition Efficiency Analysis', 'ioIhTmw1-qA', 3],
+      ['Perfect Competition - Shutdown Condition', 'o0nhrNWWfZs', 11],
+      ['Why Do Only Some Firms Leave a Loss Making Industry?', 'd06bIx0jMwY', 7],
+      ['Monopoly Efficiency Analysis', '3Qb8kWM3s2c', 3],
+      ['Why Do Monopolies Cause a Deadweight Loss?', 'QuJXVOVToKg', 5],
+      ['Why Do Some Monopolies Make Losses?', 'GQRCZP-coqs', 2],
+      ['Monopoly Economies of Scale Evaluation', 'fQYSGhRdk6Y', 3],
+      ['Perfect Competition vs Monopoly with Essay Plan', 'rTvitfYWG98', 5]
     ],
     'market-structures': [
       'What firms aim for',
@@ -593,7 +937,15 @@
       ['Oligopoly - Game Theory', 'Z_S0VA4jKes', 8],
       ['Oligopoly Conclusions - Collude or Compete?', 'zTacZJ98mUk', 7],
       'Contestable markets',
-      ['Contestable Markets', 'UxTbiVOW9bU', 10, 1]
+      ['Contestable Markets', 'UxTbiVOW9bU', 10, 1],
+      'More on this',
+      ['Why is MC=MR Profit Maximisation?', 'dsxK018YXLI', 4],
+      ['Why is MR=0 Revenue Maximisation?', 'a1NzLFwM9QM', 5],
+      ['Why is Allocative Efficiency Where P=MC?', '9a3wXj1o91k', 8],
+      ['Monopolistic Competition Short Run', '0P7IHQMxQY0', 3],
+      ['Monopolistic Competition Long Run', 'clAtwdsf1V4', 3],
+      ['Oligopoly Behaviour', 'qNIiBJYeO_c', 6],
+      ['Why is There a Vertical Discontinuity with Kinked Demand?', '8RK7aV5tAwk', 2]
     ],
     'the-labour-market': [
       'Demand for labour',
@@ -618,7 +970,13 @@
       ['National Minimum Wage - Arguments For and Against With Evaluation', 'U2DcQfJyQP0', 10, 1],
       'Wage discrimination',
       ['Wage Differentials - Why Do Men Earn More Than Women?', '0fzDKStEg5Y', 7],
-      ['Wage Differentials - Why Do Certain Ethnic Groups Earn More Than Others?', 'oquWyPYAJLk', 4]
+      ['Wage Differentials - Why Do Certain Ethnic Groups Earn More Than Others?', 'oquWyPYAJLk', 4],
+      'More on this',
+      ['Criticisms of MRP and Labour Demand', 'W0WHJZtr_n8', 3],
+      ['Backward Bending Labour Supply Curve', 'V9FtLDdtAgk', 7],
+      ['Wage Differentials - Advantages and Disadvantages with Evaluation', 't-SaT_9pygE', 12],
+      ['Wage Differentials - Why Do Footballers Earn More Than Teachers?', 'FGQFUdmfcKM', 6],
+      ['Wage Differentials - Why Do Londoners Get Paid More Than Northerners?', 'aQ7JZn_O_VA', 5]
     ],
     'income-and-wealth-distribution': [
       'Income and wealth',
@@ -648,7 +1006,14 @@
       ['Positive Externalities in Consumption and Production', 'mcQvtKDiTho', 8, 1],
       'Merit goods and information',
       ['Merit and De-Merit Goods - Imperfect Information', 'wiHjVeX3DKc', 7, 1],
-      ['Imperfect Information - Information Failure and Asymmetric Information', 'kLHCCdSsT4g', 7]
+      ['Imperfect Information - Information Failure and Asymmetric Information', 'kLHCCdSsT4g', 7],
+      'More on this',
+      ['Negative Externality in Production Diagram', 'vAJ304scz-w', 4],
+      ['Negative Externality in Consumption Diagram', '3AF_Q_CkycM', 4],
+      ['Positive Externality in Production Diagram', 'nLwxXLDWgKw', 4],
+      ['Positive Externality in Consumption Diagram', 'bbboV96bvM8', 4],
+      ['Environmental Market Failure', '2Oj0sc7MO_s', 6],
+      ['Market Failure Stats & Questions - A* Content', 'hOz1TkvAhT8', 18]
     ],
     'government-intervention': [
       'Taxes and subsidies',
@@ -674,7 +1039,20 @@
       ['Deregulation', 'cnBu3Zigwxo', 8],
       ['Nationalisation', 'B1cSqP0ziLM', 13],
       'Government failure',
-      ['Government Failure', 'WN8LEjGIkrA', 7, 1]
+      ['Government Failure', 'WN8LEjGIkrA', 7, 1],
+      'More on this',
+      ['Indirect Tax and Elasticity (Consumer, Producer and Government Evaluation)', 'uKemzVqloYg', 5],
+      ['Indirect Tax to Solve a Negative Externality in Production', 'VSSGFzyFHEQ', 4],
+      ['Indirect Tax to Solve a Negative Externality in Consumption', '6XO8O4szNj0', 4],
+      ['Subsidy to Solve a Positive Externality in Production', 'EKpCkJZGFnk', 3],
+      ['Subsidy to Solve a Positive Externality in Consumption', 'qowvXCwDBtI', 3],
+      ['Indirect Taxation and Deadweight Welfare Loss', 'v8uLcvEdgzg', 5],
+      ['Subsidy and Deadweight Welfare Loss', 'WTTtyxaCl9s', 6],
+      ['Maximum Price and Deadweight Welfare Loss', 'fBtwoOIlk4s', 4],
+      ['Minimum Price and Deadweight Welfare Loss', '56A9lfZn_gM', 3],
+      ['Environmental Market Failure and Government Intervention', 'O13NTLOPWNQ', 7],
+      ['Negative Externalities and the Coase Theorem', 'NV1d3EyTpk4', 8],
+      ['Deregulation in Monopoly and Natural Monopoly Markets', 'kzL8n9DPwGc', 12]
     ],
     'measures-of-economic-performance': [
       'GDP and living standards',
@@ -684,7 +1062,9 @@
       ['Index Numbers', '2WOB5AnCZt4', 6, 1],
       ['The CPI Inflation Measure - Constructing and Calculating a CPI Index', '9VVlc1QDnE0', 12, 1],
       'Unemployment',
-      ['How is Unemployment Measured? - Labour Force Survey (LFS)', 'ErOa47rsDcE', 8, 1]
+      ['How is Unemployment Measured? - Labour Force Survey (LFS)', 'ErOa47rsDcE', 8, 1],
+      'More on this',
+      ['UK Economy Stats 2026 - A* Gold for Macro Exams', '-0VhWVj-1mk', 24]
     ],
     'aggregate-demand-and-supply': [
       'Circular flow',
@@ -704,7 +1084,13 @@
       ['Macroeconomic Equilibrium Shifts - AD, SRAS, LRAS', 'sSjg1tUBgbQ', 6, 1],
       ['AS/AD Shifts & Macro Indicators - Exam Technique', 'Qvl1z-AzyLU', 7],
       'The multiplier',
-      ['Multiplier Effect and Accelerator', '25KlFCoDW34', 10, 1]
+      ['Multiplier Effect and Accelerator', '25KlFCoDW34', 10, 1],
+      'More on this',
+      ['Classical AS/AD Model - Short Run and Long Run', 'spQmUVGQf5k', 14],
+      ['Inflationary Gap', 'clcWkX7iIZQ', 2],
+      ['Inflationary Gap and Adjustment', '0-RUxAQiuvw', 2],
+      ['Deflationary (Recessionary) Gap', 'Q2HTbnQLASE', 2],
+      ['Deflationary (Recessionary) Gap and Adjustment', 'Vz7JusX2h3Q', 3]
     ],
     'economic-growth': [
       'Causes of growth',
@@ -713,7 +1099,9 @@
       ['The Economic Cycle (Business Cycle) - Stages, Characteristics and Causes', 'CBvM3YqsJYs', 9, 1],
       ['Output Gaps', 'Dp-TEzdmfrg', 9, 1],
       'Costs and benefits',
-      ['Costs and Benefits of Economic Growth for Living Standards (With Evaluation)', 'j20SzgOqAIc', 7, 1]
+      ['Costs and Benefits of Economic Growth for Living Standards (With Evaluation)', 'j20SzgOqAIc', 7, 1],
+      'More on this',
+      ['Short Run and Long Run Growth Diagrams', 'UWRPTPRhlnI', 4]
     ],
     'macroeconomic-objectives-and-policy': [
       'The objectives',
@@ -732,7 +1120,13 @@
       ['Policies to Reduce Inflation (Demand Pull, Cost Push) - With Evaluation', 'UvRlKWfTR4o', 10],
       'Phillips curves',
       ['Short Run Phillips Curve', 'VasoRAY1fGw', 13, 1],
-      ['Long Run Phillips Curve', '7K62Pfg27rg', 7]
+      ['Long Run Phillips Curve', '7K62Pfg27rg', 7],
+      'More on this',
+      ['Cyclical (Demand Deficient) Unemployment Diagram', 'YeiruouyRCI', 3],
+      ['Structural and Frictional Unemployment Diagram', 'b6z22dRkjCg', 3],
+      ['Real Wage (Classical) Unemployment', 'PCKMZboHMTA', 2],
+      ['Demand Pull and Cost Push Inflation Diagrams', 'eZbSOw26aO0', 3],
+      ['Stagflation', 'ZrvIm5QdWno', 1]
     ],
     'financial-markets-and-monetary-policy': [
       'Money and financial markets',
@@ -754,7 +1148,16 @@
       ['Bank Failure - Liquidity Crisis (Bank Run) & Insolvency', 'AHF8mxKf48Y', 7],
       ['Regulators of Financial Markets - FPC, PRA & FCA', 'bGo5OOTnmvw', 8],
       ['Types of Financial Market Regulation', '5wLrEPR8n6A', 8, 1],
-      ['Problems With Financial Market Regulation (Evaluation)', 'GENt1bJgfas', 10]
+      ['Problems With Financial Market Regulation (Evaluation)', 'GENt1bJgfas', 10],
+      'More on this',
+      ['Contractionary Monetary Policy - Higher Interest Rates', 'cyXFd6-2lG8', 8],
+      ['Monetary Policy Transmission Mechanism', 'rNJNsV_ZaaM', 6],
+      ['How Monetary Policy Works (OMOs, Reserve Requirements, Discount Rate)', 'mOPklLMd0jc', 7],
+      ['Monetary Policy UK Themes 2026', 'Dwk4-YXk4y4', 10],
+      ['Recordings on a Commercial Bank\'s Balance Sheet', 'yHAtri5nlvM', 13],
+      ['Capital Ratios and Liquidity Ratios', 'vF1ZOO74kAk', 16],
+      ['Financial Market Failure', '4raPjecIZ1Q', 7],
+      ['Types of Financial Market Failure - Speculation, Bubbles, Asymmetric Info', 'uIkhN9tGrLg', 11]
     ],
     'fiscal-and-supply-side-policies': [
       'Spending and tax',
@@ -767,12 +1170,19 @@
       ['Crowding Out Effect (Fiscal Policy Evaluation)', 'SL6txpCqdcM', 4],
       'Deficits and debt',
       ['Rising Budget Deficits and National Debt - Pros, Cons and Evaluation', '9JwgvxduhBA', 11, 1],
-      ['Contractionary Fiscal Policy (Deficit & Debt Reduction) Pros, Cons & Eval', 'a-I86jelPiQ', 11]
+      ['Contractionary Fiscal Policy (Deficit & Debt Reduction) Pros, Cons & Eval', 'a-I86jelPiQ', 11],
+      'More on this',
+      ['UK Fiscal Policy Themes 2025', 'Dyf-zkpPDwY', 15],
+      ['Borrowing and Government Bonds', 'lG68XBZzB4w', 15],
+      ['Bonds and Yield Curves', 'DwHjkNclFgQ', 7]
     ],
     'supply-side-policies': [
       ['Supply Side Policies (Interventionist and Market Based) - With Evaluation', 'PvfdPfEd-gk', 11, 1],
       ['Policies to Increase Growth & Living Standards - With Evaluation', 'y944DbL0vMA', 6],
-      ['Laffer Curve', 'XuZg93Bm4_Y', 6]
+      ['Laffer Curve', 'XuZg93Bm4_Y', 6],
+      'More on this',
+      ['Supply Side Policy Themes 2024', 'vKjqzbBqYD8', 14],
+      ['UK Economy - Supply Side Policies', 'hBJjoKXCZ8I', 10]
     ],
     'the-international-economy': [
       'Globalisation',
@@ -805,9 +1215,203 @@
       ['Political Stability, Corruption and Development', 'SiUMzqfxLRU', 6],
       ['Market Based Policies and Development', '7cCnD0VzY7E', 8],
       ['Interventionist Policies and Development (Role of Government)', 'XkE35iRtFvI', 8],
-      ['Foreign Aid and Development', 'SyFV65I6y9E', 7]
+      ['Foreign Aid and Development', 'SyFV65I6y9E', 7],
+      'More on this',
+      ['Comparative Advantage - Consuming Beyond the PPF', 'xX_XT6FmL68', 6],
+      ['Free Trade - Diagram and Details', 'ZIJw2n2GSKA', 9],
+      ['Terms of Trade', 'n2EWnTBiyvE', 11],
+      ['Terms of Trade Analysis', 'FVbbRnlm4Xo', 10],
+      ['Tariff Elasticity Evaluation', 'lESIk2bmZpw', 6],
+      ['Import Quota', 'N_NFidpfwpE', 6],
+      ['Trade Subsidy', '02RfOryl_08', 6],
+      ['Trump\'s Tariffs 2025', 'hm8VKJ7uueg', 14],
+      ['UK Trade Deals Post Brexit 2025', '0zWwzDt7aPw', 11],
+      ['Trade Creation', 'qeNR93aW4ug', 7],
+      ['Trade Diversion', 'irpERJXoKxs', 8],
+      ['International Competitiveness', 'd4HL_-9p7fo', 12],
+      ['Policies to Improve International Competitiveness', 'kHwNGndi78g', 10],
+      ['Current Account Surplus - Causes and Consequences', 'zMqGn4tIuTM', 6],
+      ['Fixed Exchange Rates - How Do They Work?', 'rnakkzEbI4Y', 7],
+      ['Managed Exchange Rates', 'Xi9UwcTLPFg', 5],
+      ['Weak Exchange Rate - Consequences and Evaluation', 'M-bDFJnSihY', 10],
+      ['Strong Exchange Rate - Consequences and Evaluation', 'Q1NhXCcN7yQ', 8],
+      ['Floating Exchange Rate and Current Account Imbalances', 'D660GjrJk0A', 5],
+      ['Development - Factors, Barriers and Policies', 'PS4swvGel9M', 5],
+      ['Poverty Cycle (Trap)', 'h4RNUw--mXY', 6],
+      ['Barriers to Trade and Development', 'HfSB4FjGopY', 10],
+      ['Prebisch Singer Hypothesis', 'KQztxCrCI5s', 5],
+      ['FDI (Foreign Direct Investment) and Development', 'b3xFhPphQVA', 9],
+      ['Microfinance and Development', 'nL5hJQG3HXk', 9],
+      ['Indebtedness and Development', 'NK2-CnCoJx0', 11],
+      ['Import Substitution and Export Promotion', 'vjwcDXDpyQI', 8]
     ]
   };
+  /* Videos filed under one topic that also teach part of another: the page's own videos first, then these, each saying which topic it is from.
+     So Functions in modelling has trig, linear, exponential and sequence modelling too. Checked by tools/checks/lessons.cjs. */
+  const also = {
+    '1.1.0': 'pHD1XML9vn8 4oRHOsWR-JI',
+    '1.2.0': 'VDH93FmzogA',
+    '1.2.2': '_MGogrpz-aw IWw5byc1GtA SeA856Q53yg Crmt4Q97sDg 2R3-mRdeJKs',
+    '1.2.3': 'FcOnrBQJE3g M2Oa6DQk6G0 Yk6A_oK2pUM',
+    '1.2.4': 'unnOd-YRKhg Az2KFO386pE',
+    '1.2.5': '_3bYKHaRnpI PriLXnitW1U',
+    '1.2.6': 'fFQqWxVIXcc x9TdHhhFAtg 6So3IOaDrh4 gzfJci05tvc',
+    '1.2.7': 'icSEPZxWdik vx5r64GjG1A',
+    '1.2.8': 'tE7oTObUv-k f0qEAGpSIOw',
+    '1.2.9': 'KT7EoQ01FcY YaxNwLuQvis PriLXnitW1U',
+    '1.2.10': 'KuWAC8SJdnE XG6Lso1du38 LxJJ-BwH2o8 x7zhnXnsqbc ehGfMY0V2IU kE6YR3t1S84 QgTjPVEfqCw yepQ32CBx2M XJjtJ8AmGRs C7AAtX3kBlc ra9D_KvtZgI AlgSF10MtiM clrHP_gkrxA -WOcOj0OcME EhWQK5EhCpY vt8vJZtEZE4 75kVAry3dH0 eK-eCVs4I_4 MhdElzn3Whs',
+    '1.3.0': 'zYcXzpdmmMk cvQldby4e0Q',
+    '1.3.1': 'jO9NV5RRmlQ PEG8pZYu7dg',
+    '1.3.2': 'AlgSF10MtiM A2F1WLg8vrU f2ESsHR-QsI',
+    '1.3.3': 'XG6Lso1du38 E5cAbzdSMNs LxJJ-BwH2o8 IusADK8Bl30',
+    '1.4.0': 'gBSCE8w2aC0 8AY2ufFuYvA',
+    '1.4.1': 'aGz2V-uXn90 lM1WTTbjaA4 IvT3V9yB0Y8',
+    '1.4.2': 'rE2oQ32STDU iFxOYeio06w gQW6JuEId78',
+    '1.4.3': 'An_TyVC_WoU ra9D_KvtZgI',
+    '1.4.4': 'An_TyVC_WoU ra9D_KvtZgI',
+    '1.4.5': 'rE2oQ32STDU iFxOYeio06w gQW6JuEId78',
+    '1.4.6': '5NWWKRuANMk _daeMthfQVg',
+    '1.5.0': '2H3MsDNSTWg mWAZTRm5yew',
+    '1.5.1': '53cj-YVARFo NyLFNJhi6G0',
+    '1.5.2': 'QhYaIrxM098 2H3MsDNSTWg icSEPZxWdik gzfJci05tvc',
+    '1.5.3': '8L4AieGeb4I RjQRQvWAnsk do1o204gB_Q zY5al0e4sN0',
+    '1.5.4': 'pHD1XML9vn8 do1o204gB_Q Crmt4Q97sDg 9DV-THaD6gU',
+    '1.5.5': '2yMM3Q559ns 64tW6fxEOKg PhieiE1cmXw XG6Lso1du38 9DV-THaD6gU',
+    '1.5.6': 'O6m4alSvOyc CGcNPtihiCA anpz_zD8Dsw Fa0pb4xywPo XG6Lso1du38',
+    '1.5.7': 'CGcNPtihiCA F0WHfaRqSoQ zgL5UthmQfA 8L4AieGeb4I anpz_zD8Dsw',
+    '1.5.8': 'Fa0pb4xywPo E5cAbzdSMNs LxJJ-BwH2o8 x7zhnXnsqbc PhieiE1cmXw clrHP_gkrxA tE7oTObUv-k',
+    '1.6.0': 'ehGfMY0V2IU aChIW7I0qrE',
+    '1.6.1': 'QgTjPVEfqCw yepQ32CBx2M XJjtJ8AmGRs C7AAtX3kBlc pzlWDeHQzEo',
+    '1.6.2': '-P-RjU37qng 8hLmJ8LWVBA',
+    '1.6.3': 'pzlWDeHQzEo 2R3-mRdeJKs',
+    '1.6.4': 'w2b99d9sFBw -P-RjU37qng QgTjPVEfqCw',
+    '1.6.5': 'IQReD18zzE0 kE6YR3t1S84 -P-RjU37qng',
+    '1.6.6': 'ehGfMY0V2IU kE6YR3t1S84 C7AAtX3kBlc 75kVAry3dH0 Tc2mCzlPpQc',
+    '1.7.0': 'F9rZ3Hl7-zY mWAZTRm5yew',
+    '1.7.1': 'VgV23HsA8Og o-uBjrBpMnU',
+    '1.7.2': 'xgAiZwc5lp0 zsqUbl8XISo ILExau4ioZc cXFxRCJKjbY',
+    '1.7.3': 'zY5al0e4sN0 14DIiu3QA6o 7VNln7-Zmp8',
+    '1.7.4': 'BwnkPIzH55g 6xYGJWM0WBY lW55do5piCs cvQldby4e0Q',
+    '1.7.5': '7VNln7-Zmp8 Tc2mCzlPpQc 07PjefDob_0 QgTjPVEfqCw',
+    '1.8.0': '4Nl5SDTtvpY ZIVHguFx2yo',
+    '1.8.1': '3kSgGBHMdjo -13v172YSCY anpz_zD8Dsw',
+    '1.8.2': 'lW55do5piCs 4lSuPwccd8Y',
+    '1.8.4': 'z2NXiLu1Amg lW55do5piCs',
+    '1.8.7': '-13v172YSCY L6UkjiDVmWk p33XoGW7_V8',
+    '1.8.5': '_daeMthfQVg PmY4MKI6Ruk y04FEYTO54I -13v172YSCY',
+    '1.8.6': '75kVAry3dH0 1isSCDzP7nc YaxNwLuQvis -13v172YSCY QgTjPVEfqCw',
+    '1.9.0': 'k9pjAnl_rFs ZgsPur2kG6k',
+    '1.9.1': 'd0xf-g7a2_c eK-eCVs4I_4',
+    '1.9.2': 'eK-eCVs4I_4 d0xf-g7a2_c',
+    '1.9.3': 'ZIVHguFx2yo YGH2mqHs2ow',
+    '1.9.4': 'k9pjAnl_rFs ZbqBirx5S6Q d0xf-g7a2_c 4lSuPwccd8Y',
+    '1.10.0': 'VfR2ssAflzQ vgg6jKwDpXQ',
+    '1.10.1': 'E2H0W3eXpkg EDhZyRo2dVA qpwN5z3MmIw',
+    '1.10.2': 'R9EbFjvQFkk 305Biocew_Y',
+    '1.10.3': 'E2H0W3eXpkg pFD4cojznmM J_OfGLxWD84',
+    '1.10.4': 'VfR2ssAflzQ B2tqxz2BkZQ J_OfGLxWD84 0Dvnpa6JdRU',
+    '2.1.0': 'WZ5zShiEDZg LfsJNzew_yI 9tC9mTPQM6g',
+    '2.2.0': 'L82gDU_x8eg Ota-Qzc54po',
+    '2.2.1': 'YaJgYR4nQqM C7AAtX3kBlc',
+    '2.2.2': 'L82gDU_x8eg _BwJOeoVb7w vrohS8fGcVw',
+    '2.2.3': 'RtFDVm8PsxQ IcsKNGCByJ8',
+    '2.3.0': '2Ft6fhvP6cw -capMQSUEwo',
+    '2.3.1': 'K7-t0A8ap6M tuhqTKk7XSk DI8dP-c0bGI',
+    '2.3.2': '8AY2ufFuYvA R0yQ0afUsKM',
+    '2.4.0': 'JsL1cowjxTE cgQxW6_cU34 R0yQ0afUsKM EOgpWUJVg5A 5NWWKRuANMk',
+    '2.4.1': 'R0yQ0afUsKM Oisld38RDm0 DI8dP-c0bGI pPVNU-1Cto4',
+    '2.4.2': '8AY2ufFuYvA RKMBTgFrT_A cgQxW6_cU34',
+    '2.5.0': 'EOgpWUJVg5A pPVNU-1Cto4',
+    '2.5.1': 'AiD9MuF1dkA Nm7ZrFnkwZ8 5mEO3lO8Dns',
+    '2.5.2': 'AiD9MuF1dkA Nm7ZrFnkwZ8 RKMBTgFrT_A hdhHxMdVbDQ YaJgYR4nQqM',
+    '3.7.0': 'vgg6jKwDpXQ qjazCsnLpqU',
+    '3.7.1': 'TAJDierW87g EV6BGpFQY3Q',
+    '3.7.2': 'qjazCsnLpqU k0kdtWArGnA PKSFpyez250',
+    '3.7.3': 'J_OfGLxWD84 qjazCsnLpqU K2PXLsL9sp4 cfHDUx_L5FE',
+    '3.7.4': 'cYrmYMaewRc jQqkxgBb0zA J_OfGLxWD84 clrHP_gkrxA',
+    '3.8.0': '_5al_NNGXyg notchRJNOCA ijF4ACnBnto ixJLeK6MXJA',
+    '3.8.1': 'HCa3ZtcuU7I ijF4ACnBnto bhiEAXvob4U TAJDierW87g ihOyUVvQ5nk',
+    '3.8.2': 'MCw8awa032Q j6h73AkpbpM',
+    '3.8.3': 'U9hX2j85g5s MCw8awa032Q 1PnuKOmfIIs csaF10Nhp_g',
+    '3.8.4': 'srNpA7VeA8Q 0Dvnpa6JdRU 1PnuKOmfIIs vgg6jKwDpXQ',
+    '3.8.5': 'ijF4ACnBnto qlSYpJchdxM srNpA7VeA8Q 5k_VMLzvRWs nKoLmiZ3pS0',
+    '3.9.0': '5T6wsUdbk04 srNpA7VeA8Q 1PnuKOmfIIs notchRJNOCA',
+    'economic-methodology-and-the-economic-problem': 'X7gs1918s80 952XMJ03lCs hPGyxvUW6as',
+    'individual-economic-decision-making': 'kLHCCdSsT4g wiHjVeX3DKc aH_XC6EAzXE',
+    'price-determination-in-a-competitive-market': '952XMJ03lCs Q6bf-7fhvI8 41p5WFd-y5A EQnhi6P-nng pswcCfqqmuM',
+    'elasticity': 'uKemzVqloYg _dxoco_5uzE WjMkqtmJsYc lESIk2bmZpw rrkeKkyL4c4',
+    'production-costs-and-revenue': 'AZr_038EMsU dsxK018YXLI a1NzLFwM9QM 6y5qhOwOEkc',
+    'perfect-competition-and-monopoly': '9ASX-_oAmiA 6y5qhOwOEkc fz13um-i3oU xMApZi370_w UxTbiVOW9bU 9a3wXj1o91k kzL8n9DPwGc',
+    'market-structures': 'w1H8XG1C3-U 2BqFpSN4IsE UXC51iTDEJI bNyqPR4ch70 fXSL39eKksA d9XQo1ej5xs',
+    'the-labour-market': 'DWLv6JHa7YE cBNbU-6RhkM pswcCfqqmuM A7nfEmZsuiY',
+    'income-and-wealth-distribution': 'SZ2LDUCbETE U2DcQfJyQP0 g3CracDK7NQ j20SzgOqAIc',
+    'market-failure': '6D_qvKjiye4 KTsXGkK7Lkg 5Ht0Nb0sjZU D21dOHBAGT8 O13NTLOPWNQ NV1d3EyTpk4 WN8LEjGIkrA HhJprcSMKCA',
+    'government-intervention': 'KlhvmKKctqs U2DcQfJyQP0 jmtUbKeDiuE 2bI_EX3U5xc mcQvtKDiTho fQy9mVR3I1o wiHjVeX3DKc',
+    'measures-of-economic-performance': '2BINy9AzHhQ OPV1BOs1ISI 6_1c9s-KGJo ns9f2FOc26M',
+    'aggregate-demand-and-supply': '5vDHdxjtSTU Dp-TEzdmfrg q8LwZkid740 NEcfy0HpewQ uBaTPugw3M4 ogLWduNVhOg',
+    'economic-growth': 'sSjg1tUBgbQ y944DbL0vMA PvfdPfEd-gk 25KlFCoDW34 aq6bIUXotDo 0-RUxAQiuvw Vz7JusX2h3Q NVApqkV1Llg',
+    'macroeconomic-objectives-and-policy': 'PvfdPfEd-gk uBaTPugw3M4 NEcfy0HpewQ 9VVlc1QDnE0 ErOa47rsDcE sSjg1tUBgbQ -0VhWVj-1mk',
+    'financial-markets-and-monetary-policy': 'pArvddxqPUM UvRlKWfTR4o c7YC2PKab7M q8LwZkid740 igczvZOfuqs',
+    'fiscal-and-supply-side-policies': '25KlFCoDW34 XuZg93Bm4_Y _OwppAqFPIw m_Jwn2H801I igczvZOfuqs CdbRkYyZZU8',
+    'supply-side-policies': '9jvz6sSWzQA cnBu3Zigwxo 0QKb_b2WGdU BtgMwqHcRMc 5vDHdxjtSTU kHwNGndi78g SZ2LDUCbETE',
+    'the-international-economy': 'jOKO8k4KzCA BvPiX2WX9CM uBaTPugw3M4'
+  };
+  /* For the whole exam and not one topic: only shown in Space's list of videos. */
+  const exam = { maths: [
+    'Remember for the exam',
+    ['Everything to memorise: Pure', 'OnZGBQyWK1g', 33],
+    ['Everything to memorise: Statistics', 'WwvVuP96Xjc', 39],
+    ['Everything to memorise: Mechanics', 'TW-iMkF5iJw', 31],
+    ['Common mistakes to avoid in your exams', 'SBXYyToK1lQ', 24],
+    ['Top 10 exam techniques', 'eQF0yMW8iRw', 5],
+    'The hardest questions',
+    ['Top 5 hardest A level questions', 'GoIE5wkn3Uo', 40],
+    ['Top 10 hardest Pure questions', 'CtbremWlV8M', 40],
+    'Your fx-CG100',
+    ['How to use the fx-CG100', 'fq2SXeMuzYw', 32],
+    ['fx-CG100: finding your way around', 'M_IEJOyFOkI', 15],
+    ['Using the fx-CG100 to be more accurate in exams', 'PyGwTdagMD8', 23]
+  ], econ: [
+    'Answering AQA questions',
+    ['2 Marker - AQA Papers 1 & 2', 'NBV8rxFCVMg', 2],
+    ['4 Marker - AQA Papers 1 & 2', 'GQfQr2WGuqA', 2],
+    ['9 Marker - AQA Papers 1 & 2', 'xprKgiFMy50', 5],
+    ['15 Marker - AQA Papers 1, 2 & 3', 'tyKFh5ygs3w', 6],
+    ['25 Marker - AQA Papers 1 & 2', '6N9Lt6YDm6E', 9],
+    ['Dal Writes a Model 25 Marker - AQA Paper 3', '6cgkZFBeMR0', 18],
+    ['AQA Papers 1 & 2 - Walkthrough and Advice', 'NMp0Hkbicro', 13],
+    ['AQA Paper 3 - Walkthrough and Advice', '5pHZ1dOhKK4', 19],
+    'Writing',
+    ['How to Write an Amazing Analysis Paragraph', 'xW7gVhSx1jQ', 8],
+    ['How to Evaluate Perfectly', 'isBVq4MRuHs', 7],
+    ['How to Write an Amazing Judgement', '2dDPjUtYUnE', 8],
+    ['A* Essay Plans for Paper 1', 'f-REL1SWzf0', 21],
+    ['6 Paper 1 Mistakes That Will Cost You an A*', 'Vfr3ztbMjcw', 14],
+    'Diagrams and formulas',
+    ['5 Micro Diagrams for Paper 1', 'LuVmxYVN-p8', 13],
+    ['5 Macro Diagrams for Paper 2', 'ogLWduNVhOg', 9],
+    ['All the Micro Formulas and Conditions', 'tSalk7P_RDo', 9],
+    ['All the Macro Formulas and Conditions', '7ngvhtWV_Xs', 10],
+    'Real examples to use',
+    ['Micro Examples for Everything', 'au4qzoN2r_U', 19],
+    ['Macro Examples for Everything', '6rzYbj-mskc', 31],
+    ['9 Ways to Show Off in Paper 2', 'yvG5WA_ZPNU', 12],
+    ['10 Ways to Show Off in Paper 1', 'oTMs5njhFh0', 14],
+    'Hard multiple choice',
+    ['Multiple Choice for Paper 3, 2026', 'UcyNDR7iMM4', 7],
+    ['Hard Multiple Choice, 2025', 'kc900B5htvE', 15],
+    ['Hard Multiple Choice - Challenging Theory', 'nhTxtnHjf6g', 11],
+    ['Hard Multiple Choice - Tough Calculations', '27VKHkPwteE', 12],
+    ['Hard Multiple Choice - Crucial Equations', 'wHvAOEsLjck', 11],
+    ['Hard Multiple Choice - Calculations and Tricky Concepts', 'U_v7SKNKsj4', 15],
+    'Micro and macro effects',
+    ['What Are Micro and Macro Effects?', 'qqxWkfpi_bA', 6],
+    ['Micro and Macro Effects - Common Topics', 'UJtUw88_Tzk', 6],
+    ['Macro Policy - Micro and Macro Effects', '_Czt3xhBipE', 6],
+    ['Labour Market - Micro and Macro Effects', 'A7nfEmZsuiY', 7],
+    ['Trade and Protectionism - Micro and Macro Effects', 'D1htBcYzUy8', 6],
+    ['Income Inequality - Micro and Macro Effects', 'xlh_Ounqk-o', 9]
+  ] };
   const read = (subject, teacher, book, idOf) => Object.entries(book).flatMap(([key, rows]) => {
     let part = '';
     return rows.flatMap((r) => {
@@ -817,4 +1421,8 @@
     });
   });
   A.lessons = read('maths', 'Bicen Maths', maths, (k) => byCode.get(k)).concat(read('econ', 'EconplusDal', economics, (k) => 'e-' + k));
+  A.lessonExtras = read('maths', 'Bicen Maths', { exam: exam.maths }, () => '').concat(read('econ', 'EconplusDal', { exam: exam.econ }, () => ''));
+  const byVideo = new Map(A.lessonExtras.concat(A.lessons).map((l) => [l.video, l])), near = new Map(Object.entries(also).map(([k, v]) => [byCode.get(k) || 'e-' + k, v.split(' ')]));
+  // everything worth watching for one topic. A linked one keeps its own topic, and `also` says it is here as a guest
+  A.lessonsFor = (topicId) => { const own = A.lessons.filter((l) => l.topic === topicId); return own.concat((near.get(topicId) || []).map((v) => ({ ...byVideo.get(v), start: false, part: 'From other topics', also: true }))); };
 })();

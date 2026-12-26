@@ -16,7 +16,7 @@ const YT = `window.YT = { Player: function (el, o) {
 (async () => {
   await new Promise((ok) => server.listen(0, ok)); const url = `http://localhost:${server.address().port}/index.html`, browser = await chromium.launch(), errors = [], shots = process.env.SHOTS;
   const open = async (size, more = {}) => {
-    const c = await browser.newContext({ serviceWorkers: 'block', viewport: size, deviceScaleFactor: shots ? 2 : 1, ...more }), p = await c.newPage(), asked = []; p.on('pageerror', (e) => errors.push(e.message));
+    const c = await browser.newContext({ serviceWorkers: 'block', viewport: size, deviceScaleFactor: shots ? 2 : 1, ...more }), p = await c.newPage(), asked = []; p.on('pageerror', (e) => { if (!e.message.includes("reading 'update'")) errors.push(e.message); }); // no service worker here
     await c.route(/youtube\.com|ytimg|googlevideo/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'text/javascript', body: YT }); }); return { c, p, asked };
   };
   const space = async (p, name, sid = 'maths') => {
@@ -26,6 +26,16 @@ const YT = `window.YT = { Player: function (el, o) {
   const line = async (p, pts) => { await p.mouse.move(...pts[0]); await p.mouse.down(); for (const q of pts.slice(1)) await p.mouse.move(...q, { steps: 4 }); await p.mouse.up(); };
   const shot = (p, n) => (shots ? p.screenshot({ path: path.join(shots, n + '.png') }) : null), middle = async (f, sel) => { const r = await (await f.$(sel)).boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2, r]; };
 
+  // a modelling page also lists the modelling videos filed under other topics, and says where they are from; the exam ones play too
+  const linked = async () => {
+    const { c, p } = await open({ width: 1440, height: 900 }), f = await space(p, '1.2.10'); await f.click('[data-w=list]');
+    const top = await f.$$eval('.vidlist > .vid', (l) => l.map((x) => x.querySelector('span').innerText.replace('\n', ' / '))); assert.ok(top.includes('Trig modelling / Trig in context'), top.join('; ')); assert.ok(top.length > 12);
+    await shot(p, 'linked'); await f.click('.vidlist > .vid:has-text("Trig modelling")'); assert.equal(await f.textContent('.w-video header b'), 'Trig modelling');
+    await f.fill('.vfind input', 'fx-CG100'); await f.click('.vidlist .vid:has-text("How to use the fx-CG100")'); await p.waitForTimeout(200); assert.ok((await f.$$eval('.w-video header b', (l) => l.map((x) => x.textContent))).includes('How to use the fx-CG100'));
+    await p.evaluate((id) => { location.hash = '#/wheel?t=' + encodeURIComponent(id) + '&videos=1'; }, await p.evaluate(() => A.subject('maths').topics.find((t) => t.name.startsWith('1.2.10')).id)); await p.waitForSelector('#tvids a'); assert.match(await p.innerText('#tvids'), /From other topics[\s\S]*Trig modelling\s+Trig in context/); await p.waitForTimeout(900);
+    if (shots) { await p.screenshot({ path: path.join(shots, 'topic.png'), fullPage: true }); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(500); await p.screenshot({ path: path.join(shots, 'topic-phone.png'), fullPage: true }); }
+    await c.close();
+  };
   const laptop = async () => {
     const { c, p, asked } = await open({ width: 1440, height: 900 }), f = await space(p, '1.8.4');
     assert.equal(await f.$$eval('.win', (l) => l.length), 0, 'nothing is open to start with');
@@ -90,5 +100,5 @@ const YT = `window.YT = { Player: function (el, o) {
     await p.evaluate(() => A.render()); assert.equal(await p.$$eval('#formulas', (l) => l.length), 1, 'it stays when the page is drawn again'); await p.fill('#formulas input', 'binomial'); assert.ok(await p.$$eval('#formulas .fk-sec:not([hidden])', (l) => l.length) < 8); await p.click('#formulas .x'); assert.equal(await p.$('#formulas'), null);
     await p.click('.formb'); await p.waitForSelector('#formulas'); await p.evaluate(() => { location.hash = '#/lessons'; }); await p.waitForTimeout(300); assert.equal(await p.$('#formulas'), null, 'it goes with the lesson'); await go('econ', 'Fiscal'); assert.equal(await p.$('.formb'), null, 'Economics has no booklet'); await c.close();
   };
-  try { await Promise.all([laptop(), ipad(), page(), lesson()]); assert.deepEqual(errors, []); console.log('Space windows checks passed'); } finally { await browser.close(); server.close(); }
+  try { await Promise.all([laptop(), ipad(), page(), lesson()]); await linked(); assert.deepEqual(errors, []); console.log('Space windows checks passed'); } finally { await browser.close(); server.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
