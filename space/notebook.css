@@ -54,7 +54,7 @@ body[data-at=write] #sky, body[data-at=sky] #write { visibility:hidden;pointer-e
 #stack [data-tint=cream] { --sheet:#fbf3df } #stack [data-tint=rose] { --sheet:#fceaea } #stack [data-tint=mint] { --sheet:#e6f5ea } #stack [data-tint=sky] { --sheet:#e5f0fc } #stack [data-tint=lilac] { --sheet:#efe9fb }
 #stack .night[data-tint=navy] { --sheet:#101c38 } #stack .night[data-tint=board] { --sheet:#142c22 } #stack .night[data-tint=plum] { --sheet:#28182f }
 #stack .sheet[data-tint]:not(.night) .qq img { mix-blend-mode:multiply } /* a white screenshot takes the colour of the paper */
-#live { position:absolute;left:0;top:0;pointer-events:none }
+#live, #wet { position:absolute;left:0;top:0;pointer-events:none }
 #stack .tiles { position:absolute;inset:0;overflow:hidden;transform-origin:0 0;pointer-events:none } /* beside the sheet, not in it: the sheet is scaled, and writing that is scaled goes soft */
 #stack .tiles canvas { position:absolute;left:0 }
 #stack .tiles .hl { opacity:.42 }
@@ -269,3 +269,17 @@ body:not(.finding) .side { transform:translateX(60px);opacity:0;visibility:hidde
 @media (max-width:1180px) { #write .out .ghost { padding:0 13px } }
 @media (max-width:430px) { #write .out .ic { width:38px } #write .out .ghost { padding:0 10px;font-size:14px } #write #copy { padding:0 12px;font-size:0 } #copy:after { content:"Copy";font-size:14px } }
 @media (min-width:941px) and (max-width:1120px) { #write .tools button { width:43px } #write .out { gap:3px } #write .out .ic { width:41px } #write #copy { padding:0 16px;font-size:0 } #copy:after { content:"Copy";font-size:15.500px } }
+
+/* writing: back, then the tools, then the page's topic, all from the top left (Leith, 26 Dec 2026) */
+@media (min-width:941px) {
+  body:not(.calc) #write>.bar { grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px }
+  body:not(.calc) #write .who { display:contents } body:not(.calc) #write .tools { order:1 } body:not(.calc) #topic { order:2;justify-self:start;max-width:100% } body:not(.calc) #write .out { order:3 }
+}
+@media (min-width:1181px) {
+  .calc #write>.bar { grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px }
+  .calc #write .who { display:contents } .calc #write .tools { order:1 } .calc #topic { order:2;justify-self:start;max-width:100% } .calc #write .out { order:3 }
+}
+/* no room for one row: the tools go under, still from the left */
+@media (max-width:940px) { #write .tools { justify-self:start } #write .tools button { flex:0 1 48px } }
+@media (max-width:1180px) { .calc #write .tools { justify-self:start } .calc #write .tools button { flex:0 1 48px } }
+#toSky { border-radius:14px } #toSky:hover { background:#ffffff0d } #toSky svg { width:26px;height:26px;stroke:currentColor;stroke-width:2 } #toSky:hover svg { transform:none }

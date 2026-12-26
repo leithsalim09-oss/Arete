@@ -415,7 +415,7 @@
   /* ---------- the same on every device (cloud.js) ---------- */
   const writing = () => body.dataset.at === 'write' && ink.page;
   cloud = Cloud({ raw,
-    pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp),
+    pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp), writing: () => writing() && ink.writing,
     touch: (ids) => ids.forEach((id) => { dirty.add(id); shots.delete(id); }),
     show(ids, gone) { // these pages came in, and those were deleted on another device
       report(); copies.nudge(); const p = ink.page, all = [...pages.values()].filter(real), same = all[0];
@@ -429,7 +429,7 @@
       const y = list.scrollTop; side(); list.scrollTop = y;
     }
   });
-  let tried = 0; setInterval(() => { if (document.hidden || inside && !parent.document.querySelector('#space.on') || /^(setup|other)$/.test(cloud.state) && Date.now() - tried < 300000) return; tried = Date.now(); cloud.now(); }, 30000);
+  let tried = 0; setInterval(() => { if (document.hidden || writing() && ink.writing || inside && !parent.document.querySelector('#space.on') || /^(setup|other)$/.test(cloud.state) && Date.now() - tried < 300000) return; tried = Date.now(); cloud.now(); }, 30000);
   addEventListener('online', () => cloud.now(true));
 
   /* ---------- keys ---------- */

@@ -192,7 +192,7 @@
     window.addEventListener('pagehide', leave);
     window.addEventListener('online', () => S.sync());
     window.addEventListener('offline', () => setStatus('offline'));
-    setInterval(() => { if (!document.hidden) S.sync(); }, 60000);
+    setInterval(() => { if (!document.hidden && !(A.penDown && A.penDown())) S.sync(); }, 60000);
   };
 
   /* ---------- the Settings panel ---------- */

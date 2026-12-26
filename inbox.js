@@ -24,7 +24,7 @@
   let checking = false;
   setInterval(async () => {
     const S = A.sync;
-    if (checking || I.busy || document.hidden || !navigator.onLine ||
+    if (checking || I.busy || document.hidden || A.penDown && A.penDown() || !navigator.onLine ||
         !S?.signedIn() || S.busy || !S.syncedThisRun || S.s.dirty) return;
     checking = true;
     try {
