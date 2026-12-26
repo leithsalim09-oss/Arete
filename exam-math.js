@@ -49,7 +49,7 @@
     .replace(/,\s*(?=(?:[A-Za-zθ]|[A-Za-z]\(x\)|−?-?\d+(?:\.\d+)?)\s*(?:∈|>=|<=|!=|>|<|≥|≤|≠|=)\s*\S)/g, GAP);
 
   // vector questions write i and j as bold letters
-  const isVectorText = (s) => /(?:^|[\s(+−-])(?:\d+(?:\.\d+)?|[a-z]|\([^()\n]*\))?i\s*[+−-]\s*(?:\(?(?:\d+(?:\.\d+)?|[a-z])?\)?|\([^()\n]*\))j\b/.test(s);
+  const isVectorText = (s) => /(?:^|[\s(+−-])(?:\d+(?:\.\d+)?|[a-z]|\d*t(?:\^(?:\d+|\([^()\n]*\)))?|\([^()\n]*\))?i\s*[+−-]\s*(?:\(?(?:\d+(?:\.\d+)?|[a-z]|\d*t(?:\^(?:\d+|\([^()\n]*\)))?)?\)?|\([^()\n]*\))j\b/.test(s);
 
   function classify(toks, display, vectors, names) {
     const prev = (i) => { for (let j = i - 1; j >= 0; j--) if (!/^\s+$/.test(toks[j].s)) return j; return -1; };
@@ -73,14 +73,14 @@
       if (names && names.has(w) && !(ps === '(' && ns === ')') && !(n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()))) { t.k = 'v'; continue; }
       // the vector AB is written with an arrow over it
       if (/^[A-Z]{2}$/.test(w) && /^vectors?$/i.test(ps)) { t.k = 'arrow'; continue; }
-      if (vectors && /^(?:[a-hl-z])?[ijk]$/.test(w) && !(ps === '(' && ns === ')')) { t.k = w.length === 1 ? 'v' : 'cv'; continue; }
+      if (vectors && (vectors === 'ij' ? /^t?[ij]$/ : /^(?:[a-hl-z])?[ijk]$/).test(w) && !(ps === '(' && ns === ')')) { t.k = w.length === 1 ? 'v' : 'cv'; continue; }
       if (w === 'C' && ps === '°' && !spaced(p, i)) continue; // 13 °C
       if (w.length === 1) {
         // units: 40 m, 50 m², H m, radius r cm, v m s⁻¹
         if (UNIT1.has(w) && p >= 0 && spaced(p, i)) {
           const pt = toks[p];
           const pp = prev(p), pps = pp >= 0 ? toks[pp].s : ',';
-          if (/^\d/.test(pt.s) || pt.k === 'unit' || (pt.k === 'i' && pt.s.length === 1 && (pps === ',' || (LETTERS.test(pps) && pps.length >= 2 && !FUNCS.has(pps))))) {
+          if (/^\d/.test(pt.s) || pt.k === 'unit' || (vectors && pt.s === ')') || ((pt.k === 'i' || pt.k === 'v') && pt.s.length === 1 && (pps === ',' || (LETTERS.test(pps) && pps.length >= 2 && !FUNCS.has(pps))))) {
             if (!(n >= 0 && !toks[n].sup && /^[=<>≤≥+−×(]$/.test(ns))) { t.k = 'unit'; continue; }
           }
         }
@@ -88,9 +88,9 @@
         if (w === 'i' && ps === '(' && ns === ')') continue;
         // so does the letter in "part (a)"
         if (/^[a-h]$/.test(w) && ps === '(' && ns === ')' && prev(p) >= 0 && /^parts?$/i.test(toks[prev(p)].s)) continue;
-        // a / A as words: "a positive constant", "A particle"
+        // a / A as words: "a positive constant", "A particle". In "before A moves" the A is a point
         if (!display && w === 'a' && n >= 0 && spaced(i, n) && /^\d/.test(ns) && /^%$/.test((toks[next(n)] || {}).s || '')) continue; // a 5% level
-        if (!display && /^[aA]$/.test(w) && n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()) && !FUNCS.has(ns) && !UNITS.has(ns)) continue;
+        if (!display && /^[aA]$/.test(w) && !(w === 'A' && p >= 0 && toks[p].ni === t.ni && /^(?!(?:company|coach|machine|method|group|class|choir|forest|tree|town|farm|team|site|feed|squad|model|type|brand|factory|school|shop|plan|region|supplier)$)[a-z]+$/.test(ps)) && n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()) && !FUNCS.has(ns) && !UNITS.has(ns)) continue;
         t.k = 'i'; continue;
       }
       if (display) { t.k = 'i'; continue; }
@@ -154,13 +154,14 @@
   // stem: the question's own text when s is one of its parts, so a vector named in the stem is bold in the part too
   A.examText = (s, stem) => {
     const text = A.stripMarks(String(s == null ? '' : s)).replace(/\r/g, '');
-    const vectors = isVectorText(text);
+    // 'ij': the question says that i and j are unit vectors, though this part only names one of them
+    const vectors = isVectorText(text) || (/\bi and j are\b/.test(text + ' ' + String(stem || '')) ? 'ij' : false);
     // "pi + qj" in a vector is p times i, not π
-    const src = vectors ? text.replace(/\bpi(?=\s*[+−-]|\s*$|\s*[,.)])/g, 'p\uE001i') : text;
+    const src = vectors === true ? text.replace(/\bpi(?=\s*[+−-]|\s*$|\s*[,.)])/g, 'p\uE001i') : text;
     const lines = src.split('\n');
     // a = i − 3j + 4k: a and b name vectors, which the paper prints in bold
     const names = new Set();
-    for (const src2 of [text, String(stem || '')]) if (isVectorText(src2)) for (const m of src2.matchAll(/(?:^|[\s,(])([a-hl-z]) = (?=[^=\n]*?(?:^|[\s()+−-])(?:\d*(?:\.\d+)?|[a-hl-z])[ijk]\b)/g)) names.add(m[1]);
+    for (const src2 of [text, String(stem || '')]) if (isVectorText(src2)) for (const m of src2.matchAll(/(?:^|[\s,(])([a-hl-su-z]) = (?=[^=\n]*?(?:^|[\s()+−-])(?:\d*(?:\.\d+)?|[a-hl-z]|\d*t(?:\^(?:\d+|\([^()\n]*\)))?)[ijk]\b)/g)) names.add(m[1]);
     // geometry with vectors: vec(OA) = 2a, vec(AB) = b - a, so a, b and c are bold as well, and r in r = a + λb
     for (const src2 of [text, String(stem || '')]) if (!isVectorText(src2)) for (const m of src2.matchAll(/vec\([A-Z]{2}\) = ([^,\n]*?)(?= and |[,.;\n]|$)/g)) for (const l of m[1].matchAll(/(?<![a-z])[k-zλμ]?([abc])(?![a-z])/g)) names.add(l[1]);
     for (const src2 of [text, String(stem || '')]) { const m = /\bvectors ([abc]) and ([abc])\b/.exec(src2); if (m) { names.add(m[1]); names.add(m[2]); } }
