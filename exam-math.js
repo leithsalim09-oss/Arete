@@ -63,6 +63,7 @@
       const ps = p >= 0 ? toks[p].s : '', ns = n >= 0 ? toks[n].s : '';
       if (t.sup) { t.k = UNITS.has(w) || FUNCS.has(w) ? 'u' : 'i'; continue; } // powers and subscripts: e^(2x), u_n
       if (FUNCS.has(w) || (w.length > 1 && UNITS.has(w))) continue;
+      if (w === 'mg' && /^\d/.test(ps) && spaced(p, i)) continue; // 200 mg is milligrams, but 2mg and mg are mass times g
       // nth, rth: the letter is italic, the ending upright
       if (/^[a-z](?:th)$/.test(w) && w !== 'th') { t.k = 'ord'; continue; }
       if (names && names.has(w) && !(n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()))) { t.k = 'v'; continue; }

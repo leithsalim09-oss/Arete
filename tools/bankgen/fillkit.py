@@ -130,3 +130,9 @@ class Fill:
                 B.seen.add(key); it.pop('_r', None)
                 it['id'] = hashlib.sha1(key.encode()).hexdigest()[:12]
                 B.items.append(it)
+
+
+def poly_tight(terms):
+    """'3n^2 + 5n', with no gap between a number and its letter"""
+    import re
+    return re.sub(r'(?<=\d) (?=[a-zA-Z])', '', poly_txt(terms))
