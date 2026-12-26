@@ -163,7 +163,7 @@ This matters as much as the question rules. He notices straight away when a Clau
 - Statistics questions that need the large data set: ask Leith for the data rather than inventing it.
 - Figures: send `"diagram":{"type":"svg","svg":"<svg ...>"}`, black on white, labelled "Figure 1", only where the
   real question has a figure.
-- **Papers and drills (layout):** a real mock gets a front cover; other papers don't. Drills have no writing space.
+- **Papers and drills (layout):** every paper you sit opens with the front cover of the real one (Leith, 26 Dec 2026), then a page for each question (`docs/exam-sheet.md`).
   Printed papers must look like the real Edexcel booklet (answer lines, marks, totals), not typed text in chat.
 
 ## 8. Computer Science rules

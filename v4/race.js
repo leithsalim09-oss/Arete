@@ -15,21 +15,23 @@
   const nameOf = (p) => V.paperName(p);
 
   /* ---------- the papers on the desk ---------- */
-  const cover = (o) => `<div class="cover"><span class="nm">Name</span><h3>${esc(o.subject)}</h3><h4>${esc(o.name)}</h4><div class="bx"><span>Time<b>${o.mins} min</b></span><span>Total marks<b>${o.marks}</b></span></div><ul><li>Answer all questions.</li><li>Show your working.</li></ul><div class="ft"><span>${esc(o.code || '')}</span><span>Areté practice paper</span></div></div>`;
+  // each card is the front of the real paper for that subject (exam-covers.js), dated today
+  const plain = (o) => `<div class="cover"><span class="nm">Name</span><h3>${esc(o.subject)}</h3><h4>${esc(o.name)}</h4><div class="bx"><span>Time<b>${o.mins} min</b></span><span>Total marks<b>${o.marks}</b></span></div><ul><li>Answer all questions.</li><li>Show your working.</li></ul><div class="ft"><span>${esc(o.code || '')}</span><span>Areté practice paper</span></div></div>`; // a subject Leith added himself has no real paper to copy
+  const cover = (o) => A.examCover(Object.assign({ sid: o.sid, topicIds: o.topicIds || [], topic: o.name, mins: o.mins, marks: o.marks, card: true }, o.front)) || plain(o);
   // the paper in progress is a card with two buttons in it, so it can also be thrown away; the others are one big button
-  const offer = (o) => { const t = o.bin ? 'div' : 'button'; return `<${t} class="panel offer" data-act="${o.act}" ${o.data} style="--c:${A.color(o.sid)}">${cover(o)}<span class="tx"><span class="mono">${esc(o.tag)}</span><h2>${esc(o.name)}</h2><p>${esc(o.why)}</p>${o.bin ? `<span class="two"><button class="go" data-act="${o.act}">${esc(o.go)}</button><button class="ghost" data-act="v4drop">DNF</button></span>` : `<span class="go">${esc(o.go)}</span>`}</span></${t}>`; };
+  const offer = (o) => { const t = o.bin ? 'div' : 'button'; return `<${t} class="panel offer" data-act="${o.act}" ${o.data} style="--c:${A.color(o.sid)}">${o.pic || cover(o)}<span class="tx"><span class="mono">${esc(o.tag)}</span><h2>${esc(o.name)}</h2><p>${esc(o.why)}</p>${o.bin ? `<span class="two"><button class="go" data-act="${o.act}">${esc(o.go)}</button><button class="ghost" data-act="v4drop">DNF</button></span>` : `<span class="go">${esc(o.go)}</span>`}</span></${t}>`; };
   V.offer = offer; // the unseen papers' page (unseen.js) uses the same cards
   const offers = () => {
     const out = [], run = P(), S = (id) => (A.subject(id) || {}).name || '';
-    if (run) { const left = mins(run.start + run.limit - Date.now()); out.push({ act: 'v4carry', bin: true, data: '', sid: run.subjectId, subject: S(run.subjectId), name: nameOf(run), mins: mins(run.limit), marks: run.marks, tag: S(run.subjectId) + (run.rank ? ', grade ' + run.rank : ''), why: run.phase === 'mark' ? 'You have finished this one. It is waiting to be marked.' : left > 0 ? `${V.plural(left, 'minute')} left on the clock.` : 'The time has run out, but you can still finish it.', go: run.phase === 'mark' ? 'Mark it' : 'Carry on' }); }
+    if (run) { const left = mins(run.start + run.limit - Date.now()); out.push({ pic: A.paperCover(run, { card: true, n: run.ids.length }), act: 'v4carry', bin: true, data: '', sid: run.subjectId, subject: S(run.subjectId), name: nameOf(run), mins: mins(run.limit), marks: run.marks, tag: S(run.subjectId) + (run.rank ? ', grade ' + run.rank : ''), why: run.phase === 'mark' ? 'You have finished this one. It is waiting to be marked.' : left > 0 ? `${V.plural(left, 'minute')} left on the clock.` : 'The time has run out, but you can still finish it.', go: run.phase === 'mark' ? 'Mark it' : 'Carry on' }); }
     const sp = A.sprint.all().find((s) => A.sprint.isOpen(s));
-    if (sp && !(run && run.sprintId === sp.id)) { const t = A.sprint.title(sp).split('. '); out.push({ act: 'spSit', data: `data-id="${esc(sp.id)}"`, sid: sp.subjectId, subject: S(sp.subjectId), name: t[0], mins: Math.round(sp.marks * pace(sp.subjectId)), marks: sp.marks, tag: S(sp.subjectId) + ' sprint, open now', why: 'Scores championship points against the grid.', go: 'Start the sprint' }); }
+    if (sp && !(run && run.sprintId === sp.id)) { const t = A.sprint.title(sp).split('. '); out.push({ act: 'spSit', data: `data-id="${esc(sp.id)}"`, sid: sp.subjectId, subject: S(sp.subjectId), name: t[0], topicIds: ((A.state.exams || []).find((e) => e.id === sp.examId) || {}).topicIds, mins: Math.round(sp.marks * pace(sp.subjectId)), marks: sp.marks, tag: S(sp.subjectId) + ' sprint, open now', why: 'Scores championship points against the grid.', go: 'Start the sprint' }); }
     // the topic holding each subject back the most, next exam first
     A.focusExams().map((e) => e.subjectId).filter((s, i, a) => a.indexOf(s) === i).forEach((sid) => {
       if (out.length > 2) return;
       const e = V.examFor(sid), m = (sid === 'econ' ? [40, 25, 15] : [40, 25, 20]).find((k) => V.weakest(e, k).length && (sid !== 'econ' || V.mkHas(sid, V.weakest(e, k)[0], k))), id = m && V.weakest(e, m)[0]; if (!id) return;
       const g = A.topicGrade(id), next = A.nextPaperGrade([id]);
-      out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. ${g.next ? `It fills your bar to ${g.next}.` : 'Keep it warm.'}` : `Not started yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
+      out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), topicIds: [id], name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. ${g.next ? `It fills your bar to ${g.next}.` : 'Keep it warm.'}` : `Not started yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
     });
     return out;
   };
@@ -98,44 +100,48 @@
     const on = !V.splitOn(); V.setSplit(on);
     $$('.pgrid').forEach((g) => g.classList.toggle('split', on));
     $$('.psplitb').forEach((b) => { b.textContent = on ? 'One column' : 'Split view'; });
+    fill();
   };
   A.acts.v4to = (el) => { const q = $$('[data-leaf]')[+el.dataset.i]; if (q) q.scrollIntoView({ behavior: V.calm ? 'auto' : 'smooth', block: 'start' }); };
   const lines = (q) => { const m = A.qMarks(q); return q.subjectId === 'maths' ? Math.min(26, m * 2 + 3) : m > 9 ? 26 : m * 2 + 2; };
   const padHtml = (q) => `<div class="pad" data-q="${esc(q.id)}" style="height:${lines(q) * 34}px"></div><button class="more" data-act="v4taller">Add more lines</button>`;
   // a diagram drawn for the dark app is turned black on white, like the paper
-  V.question = (q, n, info) => (q.diagram && q.diagram.type !== 'svg' && q.subjectId !== 'maths' && q.subjectId !== 'econ' ? A.paperQ(q, n).replace('<figure class="dia">', '<figure class="dia ed-dark">') : A.paperQ(q, n, info));
+  V.question = (q, n, info) => (q.diagram && q.diagram.type !== 'svg' && q.subjectId !== 'maths' && q.subjectId !== 'econ' && !(info && info.paper) ? A.paperQ(q, n).replace('<figure class="dia">', '<figure class="dia ed-dark">') : A.paperQ(q, n, info));
   const clock = (p) => {
     const el = $('#left'); if (!el) return; const used = (Date.now() - p.start) / 1000, all = p.limit / 1000, left = all - used;
     el.textContent = left >= 0 ? V.mmss(left) : '+' + V.mmss(-left); el.classList.toggle('late', left < 0);
     $('#should').style.left = Math.min(100, used / all * 100) + '%';
   };
+  // the writing space runs to the foot of the page, as the printed lines do. A page with more on it than fits is simply longer
+  const fill = () => {
+    if (V.splitOn() || innerWidth < 760) return;
+    $$('.xpg').forEach((g) => { const l = $$('.pad', g), h = l[l.length - 1], gap = Math.floor((g.clientWidth * 1.404 - g.offsetHeight) / 34) * 34; if (h && gap > 0) h.style.height = h.offsetHeight + gap + 'px'; });
+  };
   A.routes['papers/sit'] = {
     render() {
       const p = P(); if (!p) return none;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
-      const qs = qsOf(p), s = A.subject(p.subjectId), end = '<div class="endbar"><button class="go" data-act="pFinish">Finish and mark it</button><a class="ghost" href="#/papers">Leave, the clock keeps running</a><button class="ghost bine" data-act="v4drop">DNF</button></div>';
-      if (p.subjectId === 'maths' || p.subjectId === 'econ' || A.unseen.is(p)) {
-        // the real exam sheet (Edexcel for Maths, AQA for Economics), exactly as papers.js sets it, with the writing
-        // space where its printed lines go: one pad at the end of each question, none for multiple choice
-        const d = document.createElement('div'); d.innerHTML = old.sit.render({});
-        const w = $('.ed-wrap', d); $$('.ed-question', w).forEach((a, i) => {
-          a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i])}</div>`;
-          if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
-          ls.forEach((l) => l.remove());
-          const box = $(':scope > .padbox', a); if (!box) return;
-          // split view: everything but the writing (stem, extracts, parts) goes in the left column
-          const L = document.createElement('div'), Rt = document.createElement('div'); L.className = 'psq'; Rt.className = 'psw';
-          [...a.childNodes].forEach((n) => { if (n !== box) L.append(n); }); Rt.append(box); a.append(L, Rt); a.classList.add('psh');
-        });
-        w.classList.add('pgrid'); if (V.splitOn()) w.classList.add('split');
-        const t = $('.ed-toggle', w); if (t) t.closest('label').remove();
-        return `${desk}${sitBar(p, qs)}${w.outerHTML}${end}`;
-      }
-      return `${desk}${sitBar(p, qs)}<div class="sheets pgrid${V.splitOn() ? ' split' : ''}"><div class="leaf cv">${cover({ subject: s.name, name: nameOf(p), mins: mins(p.limit), marks: p.marks, code: p.rank ? 'Grade ' + p.rank : '' })}</div>${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`;
+      const qs = qsOf(p), end = '<div class="endbar"><button class="go" data-act="pFinish">Finish and mark it</button><a class="ghost" href="#/papers">Leave, the clock keeps running</a><button class="ghost bine" data-act="v4drop">DNF</button></div>';
+      // the real booklet (Edexcel for Maths, AQA for Economics, Eduqas for Computer Science), exactly as papers.js sets it, with the
+      // writing space where its printed lines go: one pad at the end of each question, none for multiple choice
+      const d = document.createElement('div'); d.innerHTML = old.sit.render({});
+      const w = $('.ed-wrap', d); if (!w) return `${desk}${sitBar(p, qs)}<div class="sheets pgrid${V.splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`; // a subject he added himself
+      $$('.ed-question', w).forEach((a, i) => {
+        a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i])}</div>`;
+        if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
+        ls.forEach((l) => l.remove());
+        const box = $(':scope > .padbox', a); if (!box) return;
+        // split view: everything but the writing (stem, extracts, parts) goes in the left column
+        const L = document.createElement('div'), Rt = document.createElement('div'); L.className = 'psq'; Rt.className = 'psw';
+        [...a.childNodes].forEach((n) => { if (n !== box) L.append(n); }); Rt.append(box); const sum = $(':scope > .ed-total', L); if (sum) Rt.append(sum); a.append(L, Rt); a.classList.add('psh'); // "(Total for Question 1 is 4 marks)" is printed under the lines
+      });
+      w.classList.add('pgrid'); if (V.splitOn()) w.classList.add('split');
+      const t = $('.ed-toggle', w); if (t) t.closest('label').remove();
+      return `${desk}${sitBar(p, qs)}${w.outerHTML}${end}`;
     },
     mount() {
       const p = P(); if (!p || p.phase === 'mark') return;
-      clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
+      fill(); clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
       V.loadBook('paper:' + p.start).then((b) => { if (P() === p) $$('.pad[data-q]').forEach((h) => V.pad(h, b, h.dataset.q)); });
     }
   };
@@ -150,7 +156,7 @@
       if (p.phase !== 'mark') { location.replace('#/papers/sit'); return ''; }
       const qs = qsOf(p), pl = A.paperPlanInfo(p, qs) || [];
       return `${desk}<div class="marking"><div class="panel sit"><span class="t" id="left">${total(p, qs)} / ${p.marks}</span><div class="pace">${strip(p, qs)}</div><span class="sitr">${BIN}<button class="go" data-act="pSubmit">See your grade</button></span></div>
-        <div class="sheets">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper${p.subjectId === 'econ' ? ' aq-paper' : A.unseen.is(p) && p.subjectId === 'cs' ? ' eq-paper' : ''}">${V.question(q, i + 1, pl[i])}<div class="pad" data-q="${esc(q.id)}" hidden></div></article><section class="panel msc" data-ms="${esc(q.id)}">${scheme(p, q, i, pl[i])}</section></div>`).join('')}</div><div class="endbar"><button class="go" data-act="pSubmit">See your grade</button></div></div>`;
+        <div class="sheets">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper${p.subjectId === 'econ' ? ' aq-paper' : p.subjectId === 'cs' ? ' eq-paper' : ''}">${V.question(q, i + 1, pl[i] || { paper: true })}<div class="pad" data-q="${esc(q.id)}" hidden></div></article><section class="panel msc" data-ms="${esc(q.id)}">${scheme(p, q, i, pl[i])}</section></div>`).join('')}</div><div class="endbar"><button class="go" data-act="pSubmit">See your grade</button></div></div>`;
     },
     mount() {
       const p = P(); if (!p || p.phase !== 'mark') return; pips(p);

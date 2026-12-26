@@ -215,8 +215,9 @@ h2 { font:460 20px/1.2 var(--head);letter-spacing:-.025em }
 .offer { display:grid;grid-template-columns:46% 1fr;gap:24px;padding:24px;text-align:left;align-items:stretch;transition:border-color .25s,background .25s;width:100% }
 .offer:hover { border-color:#ffffff4d;background:#1d1e21 }
 .cover { background:#fff;color:#111;aspect-ratio:210/297;padding:9% 8%;font-family:Arial,'Liberation Sans',sans-serif;display:flex;flex-direction:column;border-radius:2px;container-type:inline-size;box-shadow:0 2px 0 #cfcfcf,0 5px 0 #8d8d8d33;transition:transform .45s var(--ease);line-height:1.25 }
-.offer .cover { align-self:start;width:100% }
-.offer:hover .cover { transform:translateY(-6px) rotate(-.6deg) }
+.offer .cover, .offer .xc { align-self:start;width:100%;margin:0 }
+.offer .xc { box-shadow:0 2px 0 #cfcfcf,0 5px 0 #8d8d8d33;transition:transform .45s var(--ease) }
+.offer:hover .cover, .offer:hover .xc { transform:translateY(-6px) rotate(-.6deg) }
 .cover .nm { border:1px solid #111;font-size:3.4cqw;padding:1.6cqw 2cqw 6cqw;display:block }
 .cover h3 { font-size:10.4cqw;line-height:1.05;letter-spacing:-.02em;margin:7cqw 0 1.5cqw }
 .cover h4 { font-size:5.6cqw;font-weight:400 }
@@ -263,7 +264,6 @@ div.offer { cursor:pointer }
 .leaf .paper { padding:34px 74px 30px 40px;scroll-margin-top:110px }
 .leaf .paper:after { content:"DO NOT WRITE IN THIS AREA";position:absolute;right:0;top:0;bottom:0;width:36px;writing-mode:vertical-rl;text-align:center;font:13px/36px Arial,sans-serif;letter-spacing:.08em;color:#8b8b8b;background:repeating-linear-gradient(135deg,#fff 0 5px,#e9e9e9 5px 7px);border-left:1px solid #bbb;overflow:hidden }
 .leaf .pad { margin:18px 0 12px }
-.leaf .cover { width:min(100%,560px);margin:auto }
 .marking .leaf { grid-template-columns:minmax(0,860px) minmax(320px,1fr) }
 .marking .leaf.cv { display:none }
 .msc label { display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px }
