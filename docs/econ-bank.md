@@ -578,7 +578,7 @@ which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018
   - Four options built the same way and about as long as each other, each wrong one a real mistake (right cause and wrong
     direction, right method and wrong base). Give four or more wrong options, so that the keys can be spread over A to D.
   - The right option was the longest in 58% of the worded questions in the draft and clearly the longest in 26%. Now it is
-    42% and 4%. The older questions are being given the same wording, topic by topic: see "Rewording" below.
+    42% and 4%. The older questions have been given the same wording: see "Rewording" below.
 - `aqa-sheet.js` prints "the table" in a multiple choice question as "Table 1", with that name in bold above the table.
 
 ## Adding a topic
@@ -611,6 +611,4 @@ stay as they were, and puts the new wording in last. It stops if a topic file no
 - Letters stay evenly spread in each topic (`gen.py` checks). If you add an entry, choose the order of its options so that
   this still holds.
 - Row labels in a table are 14 characters at most, or the row is not drawn as a table. Put the long name in the text.
-- Done: the 12 topics for the February mock (Aggregate demand and supply, Economic growth, Elasticity, Financial markets,
-  Fiscal policy, Government intervention, Macroeconomic objectives, Market failure, Price determination, Supply-side
-  policies, The international economy, The labour market).
+- Done: all 19 topics (1,072 questions), the 12 February mock topics first.
