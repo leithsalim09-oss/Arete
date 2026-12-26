@@ -6,7 +6,7 @@
    on another device, it can tell what each side did and keep both: stroke by stroke for writing. A row is only ever changed if it is still
    at the version this device last saw; if not, the newer one is fetched and merged first. Deleting is only passed on when you delete
    something: a page that is merely missing here comes back. If one device deletes a page and another writes on it, the page stays. */
-window.Cloud = function (S) { // S: { pages, sets, pref, raw, clean, worth, busy, flush, touch, show, gone }
+window.Cloud = function (S) { // S: { pages, sets, pref, raw, clean, worth, busy, writing, flush, touch, show, gone }
   const { pages, sets, pref, clean } = S, TABLE = '/rest/v1/space_pages', recs = new Map(), todo = new Set();
   const app = () => { try { return parent !== window && parent.A && parent.A.sync || null; } catch (_) { return null; } };
   const uid = () => { const a = app(); return a && a.signedIn() ? a.s.session.uid : ''; };
@@ -141,7 +141,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, raw, clean, worth, busy
     clearTimeout(timer); timer = first = 0; if (busy) return more || (more = busy.then(() => { more = null; return now(full); }));
     return (busy = go(full).catch((e) => console.warn('Space could not sync.', e)).then(() => { busy = null; }));
   };
-  const soon = () => { first = first || Date.now(); clearTimeout(timer); timer = setTimeout(() => now(), Math.max(0, Math.min(4000, first + 20000 - Date.now()))); }; // four seconds after you stop writing, or every twenty while you go on
+  const soon = () => { first = first || Date.now(); clearTimeout(timer); const due = () => { if (S.writing() && Date.now() - first < 90000) timer = setTimeout(due, 700); else now(); }; timer = setTimeout(due, Math.max(0, Math.min(4000, first + 20000 - Date.now()))); }; // four seconds after you stop writing, or in the first gap after twenty while you go on, as it is too much work to do under a moving pen
   return {
     begin() { const o = pref.get('owner', ''); ready = true; if (o && app()) start(o); return now(true); }, // once the pages are loaded; deletions are noted even while signed out
     now, changed(ids) { if (!app()) return; changed(ids); soon(); },
