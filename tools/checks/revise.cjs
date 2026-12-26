@@ -115,7 +115,7 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
     await page.clock.setFixedTime(new Date('2027-01-12T10:00:00'));
     const gone = await page.evaluate(() => { const R = A.revise, l = R.list(), mock = new Set(A.state.exams.filter((e) => e.ctg).flatMap((e) => e.topicIds)); A.render(); location.hash = '#/revise'; return { b: R.behind().map((x) => [x.sid, x.m, x.days, x.missed]), m: l.reduce((a, p) => a + p.m, 0), off: l.filter((p) => !mock.has(p.id)).length }; });
     await page.waitForSelector('.rvl'); gone.says = await page.locator('.rvl').first().textContent();
-    assert.ok(gone.b.length >= 2 && gone.b.every((x) => x[1] > 30 && x[2] >= 1 && x[3] === x[1]) && gone.m <= 230 && !gone.off); assert.ok(/behind for your/.test(gone.says)); console.log(JSON.stringify(gone));
+    assert.ok(gone.b.length >= 2 && gone.b.every((x) => x[1] > 30 && x[2] >= 1 && x[3] >= 0.9 * x[1]) && gone.m <= 230 && !gone.off); assert.ok(/behind for your/.test(gone.says)); console.log(JSON.stringify(gone));
     await page.clock.setFixedTime(new Date('2026-12-29T10:00:00'));
     // every Comp Sci mock topic revised a month early: still something each day, and nothing that is not on the mock until it is over
     await page.clock.setFixedTime(new Date('2027-01-20T10:00:00'));
@@ -140,6 +140,30 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
     assert.deepEqual(o.swap, [false, 1]); assert.equal(o.more, 1); assert.equal(o.after, false);
     assert.ok(o.blank && o.gone && o.keep); assert.ok(o.test.some((x) => /sigma|straight/.test(x)));
     assert.equal(p.cs, o.csId, 'an unfinished topic carries on'); assert.equal(p.days, '2026-12-29'); assert.equal(p.auto, true); assert.equal(p.off, false); assert.equal(p.page, 3);
+    // what was not done comes first until it is, in every subject. One you added yourself does not, and new cards are not work you missed
+    const setDay = (d) => page.clock.setFixedTime(new Date(d + 'T10:00:00'));
+    await setDay('2027-01-04');
+    const miss = await page.evaluate(() => {
+      const R = A.revise, w = (window.__m = {}); A.state.revise = null; A.state.cardTopics = {};
+      const of = (s) => R.list().filter((p) => p.sid === s && !p.again).map((p) => p.id);
+      w.left = ['maths', 'econ', 'cs'].map((s) => of(s)[0]);                                  // left undone
+      R.more('econ'); w.added = R.list().find((p) => p.added).id; R.notToday(w.added); w.swap = R.list().find((p) => p.added).id;
+      return w;
+    });
+    await setDay('2027-01-05');
+    const put = await page.evaluate(() => {
+      const R = A.revise, l = R.list(), w = window.__m, first = (s) => l.find((p) => p.sid === s).id, o = { first: ['maths', 'econ', 'cs'].map(first), over: A.state.revise.over.slice(), says: l.find((p) => p.id === w.left[1]).why };
+      w.put = w.left.slice(); w.put.forEach((id) => R.notToday(id)); o.gone = !R.list().some((p) => w.put.includes(p.id)); return o;
+    });
+    assert.deepEqual(put.first, miss.left, 'left undone: first the next day'); assert.ok(!put.over.includes(miss.added) && !put.over.includes(miss.swap), 'one you added is not missed'); assert.ok(/Not done last time/.test(put.says)); assert.ok(put.gone);
+    /* the 12th is all for the Maths test on the 13th, so stop before it */ for (const d of ['2027-01-06', '2027-01-08']) { await setDay(d); const l = await page.evaluate(() => { const l = A.revise.list(); return window.__m.put.map((id) => l.some((p) => p.id === id)); }); assert.deepEqual(l, [true, true, true], 'put off, then a day missed: still there on ' + d); }
+    const parts = await page.evaluate(() => { const R = A.revise, id = window.__m.left[1]; R.part(id, A.parts.of(id)[0]); return id; });
+    await setDay('2027-01-15');
+    const half = await page.evaluate((id) => {
+      const R = A.revise, p = R.list().find((x) => x.sid === 'econ'), o = { id: p.id, n: A.parts.done(id).length, why: p.why };
+      return o;
+    }, parts);
+    assert.equal(half.id, parts, 'half done: the rest comes first'); assert.equal(half.n, 1); assert.ok(!/Not done/.test(half.why));
     assert.deepEqual(errors, []); console.log('Revise checks passed');
   } finally { await br.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

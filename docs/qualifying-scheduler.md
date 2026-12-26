@@ -58,6 +58,10 @@ A Ranked weekend is built from B, A and A* questions, so even a strong student s
 - **Subject balance:** each session given to a subject multiplies its other topics by 0.8. The last slot goes to a subject with nothing for 3 days if it has something worth testing. No three in a row on one subject.
 - **Every pick has a reason**, built from its two biggest parts. Exam pressure is only given as a reason within 60 days.
 
+## A weak test tomorrow
+
+`input.focus` (from `A.revise.focus()`): when `whole`, only the test's topics are offered, up to the usual number of sessions, and the "one light session" rule for the day before a test is off. It stays on for a test whose topics are strong. In the week before, `share` weights each subject. See `docs/revise.md`.
+
 ## Revised topics first
 
 Since 26 December 2026 each topic carries `tier`: 0 revised before today, 1 revised today, 2 not revised yet. The plan uses up tier 0 before 1 and 1 before 2, so Qualifying is a test of what has been revised, and the first test of a topic ticked in Revise comes soon after it. While a mock or school test is within 60 days only its topics count as on an exam. A booked sprint whose test has no topics picked no longer blocks its subject.
