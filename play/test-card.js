@@ -1,5 +1,7 @@
 // Marks a right and a wrong answer to every case of a card and lints its wording. tools/play/check.js runs it on the cards in
 // the repo; the app runs it on a card ChatGPT has fixed (card-fixes.js) before that card is ever dealt.
+// $\overline{A\cdot B}$ as it would be typed: NOT(A.B)
+const plainBool = l => { let s = l.replace(/<[^>]*>|&nbsp;/g, ' ').replace(/^[^$]*\$/, '').replace(/\$[^$]*$/, '').replace(/\\cdot/g, '.').replace(/\\oplus/g, ' XOR ').replace(/^\s*=/, ''); for (let i = 0; i < 6; i++) s = s.replace(/\\overline\{((?:[^{}])*)\}/g, 'NOT($1)'); return s; };
 window.CHECKCARDS = cards => {
   const T = PK, bad = [], n = {levels: 0, cases: 0, parts: 0}; const say = (w, m) => bad.push(w + ': ' + m);
   const ids = new Set();
@@ -16,7 +18,7 @@ window.CHECKCARDS = cards => {
           n.parts++; const K = T.KINDS[q.kind]; if (!K) return say(w, 'unknown kind ' + q.kind);
           const st = {changed() {}}, no = {changed() {}}; let el = document.createElement('div');
           const words = [...(q.points || []).map(x => x.text), ...(q.steps || []).map(x => typeof x === 'string' ? x : x.say), ...(q.rows && q.cols && q.kind === 'compare' ? q.rows.flatMap(r => r.cells.map(x => x.text)) : [])];
-          if (!q.code && q.kind !== 'sql' && q.kind !== 'asm') words.forEach(t => { if (/\((?!x\)|1\))|\be\.g\.|\/| etc/.test(t.replace(/\$[^$]*\$|<[^>]+>|d[uy]\/dx/g, ''))) say(w, 'aside in “' + t + '”'); });
+          if (!q.code && !['sql', 'asm', 'algo'].includes(q.kind)) words.forEach(t => { if (/\((?!x\)|1\))|\be\.g\.|\/| etc/.test(t.replace(/\$[^$]*\$|<[^>]+>|d[uy]\/dx/g, ''))) say(w, 'aside in “' + t + '”'); });
           if (q.kind === 'type') q.points.forEach(x => {
             const list = a => Array.isArray(a) && a.length > 0;
             if (!x.re && !(list(x.ways) && x.ways.every(a => list(a) && a.every(g => list(g) && g.every(s => typeof s === 'string' && s && !s.includes('|')))))) say(w, 'ways must be a list of ways, each a list of groups, each a list of words, in “' + x.text + '”');
@@ -46,7 +48,11 @@ window.CHECKCARDS = cards => {
           if (q.kind === 'tiles') { st.fill = q.answer.slice(); no.fill = q.answer.map((a, i) => q.answer[(i + 1) % q.answer.length]); }
           if (q.kind === 'sort') { if (q.items.length < q.show) say(w, 'too few items'); K.draw(q, el, st); st.put = st.pool.map(i => q.items[i].bin); no.pool = st.pool; no.put = st.put.map(x => (x + 1) % q.bins.length); q.bins.forEach((_, i) => { if (!q.items.some(t => t.bin === i)) say(w, 'nothing goes in ' + q.bins[i]); }); }
           if (q.kind === 'compare') { st.v = q.rows.map(r => r.cells.map(x => x.text)); no.v = q.rows.map(() => ['zzz', 'zzz']); no.swap = q.rows.map(r => r.cells.map(x => x.text).reverse()); const s = K.mark(q, {v: no.swap}); if (s.got > 1) say(w, `answers the wrong way round score ${s.got}`); }
-          if (q.kind === 'sql' || q.kind === 'asm') { st.val = q.model; no.val = q.kind === 'sql' ? 'SELECT * FROM NOTHING' : 'ADD'; q.points.forEach(x => { if (!new RegExp(x.re, 'im').test(q.kind === 'sql' ? q.model.replace(/\s+/g, ' ') : q.model)) say(w, 'model misses “' + x.text + '”'); }); if (q.kind === 'sql') { const r = ENG.checkSql(q.model, q.model, TABLES[q.db].tables); if (!r.ok || !r.out.rows.length) say(w, 'model does not run or finds nothing'); } }
+          if (['sql', 'asm', 'algo'].includes(q.kind)) { st.val = q.model; no.val = {sql: 'SELECT * FROM NOTHING', asm: 'ADD', algo: 'I do not know'}[q.kind]; q.points.forEach(x => { if (!x.re && !x.chk) say(w, 'no re on “' + x.text + '”'); if (x.re && !new RegExp(x.re, 'im').test(q.kind === 'sql' ? q.model.replace(/\s+/g, ' ') : q.model)) say(w, 'model misses “' + x.text + '”'); }); }
+          if (q.kind === 'sql') { const r = ENG.checkSql(q.model, q.model, q.db ? TABLES[q.db].tables : []); if (r.what === 'create' ? r.err : !r.ok || !r.out.rows.length) say(w, 'model does not run or finds nothing' + (r.err ? ': ' + r.err : '')); if (r.what === 'create' && !q.points.every(x => x.chk)) say(w, 'every point of a CREATE TABLE needs chk'); }
+          if (q.kind === 'algo') { const r = ENG.checkCode(q.model, q.tests); if (!r.ok) say(w, 'the model algorithm does not pass its tests: ' + (r.err || JSON.stringify(r.r.find(x => !x.ok)).slice(0, 300))); if (q.points.length > 9) say(w, 'more than 9 marks'); }
+          if (q.kind === 'asm') { const r = ENG.checkAsm(q.model, q.tests, q.set, q.forever, q); if (!r.ok) say(w, 'the model program does not pass its tests' + (r.err ? ': ' + r.err : '')); }
+          if (q.kind === 'bool') { st.val = q.model.map(l => plainBool(l)).join('\n'); no.val = 'Q'; const r = ENG.checkBool(st.val, q.from, q.answer, q.marks); if (!r.done || r.bad) say(w, 'the model working is wrong: ' + (r.bad ? r.bad.s : st.val.split('\n').pop())); if (!ENG.boolSame(ENG.boolParse(q.from), ENG.boolParse(q.answer))) say(w, 'the answer is not equal to the question'); }
           if (q.kind === 'draw') {
             q.curves.forEach(c => { const z = T.scene(q, 0).cur[c.id]; if (T.polyOf(z).length < 2) say(w, `curve ${c.id} is empty`); });
             const D = T.scene(q, q.steps.length); D.dots.forEach(d => d.at.some(v => !isFinite(v)) && say(w, 'a point on the diagram cannot be found: ' + (d.px || d.qx || '')));
