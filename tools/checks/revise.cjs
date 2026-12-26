@@ -65,8 +65,23 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
     const page = await (await br.newContext({ serviceWorkers: 'block' })).newPage(), errors = [];
     await page.route((u) => u.hostname !== 'localhost', (r) => r.abort());
     page.on('pageerror', (e) => (/reading 'update'/.test(e.message) && /app\.js/.test(e.stack) ? 0 : errors.push(e.stack)));
-    await page.clock.setFixedTime(new Date('2026-12-28T10:00:00'));
+    // new cards are more work, not missed days: a plan from before the definition cards, as saved then (no sizes), is not behind when they come
+    await page.clock.setFixedTime(new Date('2026-12-25T18:00:00'));
     await page.goto('http://localhost:' + srv.address().port + '/#/revise'); await page.waitForFunction(() => !!(window.A && A.state && A.revise));
+    const old = await page.evaluate(() => {
+      const R = A.revise, F = A.fc, all = F.topicCards, e = A.state.exams.find((x) => x.ctg === 'econ-feb'); A.state.revise = null;
+      F.topicCards = (id) => all(id).filter((c) => !/^ec-word-/.test(c.pid)); R.list(); const none = R.behind().length; F.topicCards = all;
+      Object.values(A.state.revise.plan).forEach((p) => { delete p.size; }); const b = R.behind(); A.render(); return { none, b: b.map((x) => [x.sid, x.m, x.missed, x.added]), says: [...document.querySelectorAll('.rvl')].map((x) => x.textContent), e: e.name };
+    });
+    console.log(JSON.stringify(old)); assert.equal(old.none, 0); assert.equal(old.b.length, 1); assert.ok(old.b[0][0] === 'econ' && old.b[0][1] > 400 && old.b[0][2] === 0 && old.b[0][3] === old.b[0][1], 'new cards are not missed days');
+    assert.ok(old.says.length === 1 && /^You’re not behind\. New cards add about 8 h/.test(old.says[0]), old.says[0]);
+    // ... the days are still made bigger for them, and days missed after that are behind, at the old sizes
+    await page.clock.setFixedTime(new Date('2026-12-26T10:00:00'));
+    const next = await page.evaluate(() => { const R = A.revise, sum = () => R.list().filter((p) => p.sid === 'econ').reduce((a, p) => a + p.m, 0), was = JSON.stringify(A.state.revise), big = sum(); A.state.revise = null; const even = sum(); A.state.revise = JSON.parse(was); return { big, even }; });
+    await page.clock.setFixedTime(new Date('2027-01-01T10:00:00'));
+    const missed = await page.evaluate(() => { A.revise.list(); const b = A.revise.behind().find((x) => x.sid === 'econ'); A.render(); return { m: b.m, missed: b.missed, added: b.added, says: [...document.querySelectorAll('.rvs.econ .rvl')].map((x) => x.textContent)[0] }; });
+    console.log(JSON.stringify({ next, missed })); assert.ok(next.big > next.even); assert.ok(missed.missed > 200 && missed.added > 400 && missed.missed + missed.added === missed.m); assert.ok(/^You’re about .* behind for your .*new cards add about/.test(missed.says));
+    await page.clock.setFixedTime(new Date('2026-12-28T10:00:00')); await page.evaluate(() => { A.state.revise = null; });
     const o = await page.evaluate(() => {
       const R = A.revise, F = A.fc, PC = A.playCards, o = {}, by = (l) => l.map((p) => p.id), MOD = 'm-1-2-6-graphs-of-functions', now = Date.now();
       const today = () => new Set(F.all().filter((c) => !PC.held(c)).map((c) => c.topicId));
@@ -98,9 +113,9 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
     await page.waitForSelector('.wN li');
     // two weeks without opening it: every subject says it is behind, the list is bigger, and nothing far off is on it
     await page.clock.setFixedTime(new Date('2027-01-12T10:00:00'));
-    const gone = await page.evaluate(() => { const R = A.revise, l = R.list(), mock = new Set(A.state.exams.filter((e) => e.ctg).flatMap((e) => e.topicIds)); A.render(); location.hash = '#/revise'; return { b: R.behind().map((x) => [x.sid, x.m, x.days]), m: l.reduce((a, p) => a + p.m, 0), off: l.filter((p) => !mock.has(p.id)).length }; });
+    const gone = await page.evaluate(() => { const R = A.revise, l = R.list(), mock = new Set(A.state.exams.filter((e) => e.ctg).flatMap((e) => e.topicIds)); A.render(); location.hash = '#/revise'; return { b: R.behind().map((x) => [x.sid, x.m, x.days, x.missed]), m: l.reduce((a, p) => a + p.m, 0), off: l.filter((p) => !mock.has(p.id)).length }; });
     await page.waitForSelector('.rvl'); gone.says = await page.locator('.rvl').first().textContent();
-    assert.ok(gone.b.length >= 2 && gone.b.every((x) => x[1] > 30 && x[2] >= 1) && gone.m <= 230 && !gone.off); assert.ok(/behind for your/.test(gone.says)); console.log(JSON.stringify(gone));
+    assert.ok(gone.b.length >= 2 && gone.b.every((x) => x[1] > 30 && x[2] >= 1 && x[3] >= 0.9 * x[1]) && gone.m <= 230 && !gone.off); assert.ok(/behind for your/.test(gone.says)); console.log(JSON.stringify(gone));
     await page.clock.setFixedTime(new Date('2026-12-29T10:00:00'));
     // every Comp Sci mock topic revised a month early: still something each day, and nothing that is not on the mock until it is over
     await page.clock.setFixedTime(new Date('2027-01-20T10:00:00'));
@@ -141,18 +156,14 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
       w.put = w.left.slice(); w.put.forEach((id) => R.notToday(id)); o.gone = !R.list().some((p) => w.put.includes(p.id)); return o;
     });
     assert.deepEqual(put.first, miss.left, 'left undone: first the next day'); assert.ok(!put.over.includes(miss.added) && !put.over.includes(miss.swap), 'one you added is not missed'); assert.ok(/Not done last time/.test(put.says)); assert.ok(put.gone);
-    for (const d of ['2027-01-06', '2027-01-07', '2027-01-12']) { await setDay(d); const l = await page.evaluate(() => { const l = A.revise.list(); return window.__m.put.map((id) => l.some((p) => p.id === id)); }); assert.deepEqual(l, [true, true, true], 'put off, then days missed: still there on ' + d); }
+    /* the 12th is all for the Maths test on the 13th, so stop before it */ for (const d of ['2027-01-06', '2027-01-08']) { await setDay(d); const l = await page.evaluate(() => { const l = A.revise.list(); return window.__m.put.map((id) => l.some((p) => p.id === id)); }); assert.deepEqual(l, [true, true, true], 'put off, then a day missed: still there on ' + d); }
     const parts = await page.evaluate(() => { const R = A.revise, id = window.__m.left[1]; R.part(id, A.parts.of(id)[0]); return id; });
-    await setDay('2027-01-13');
+    await setDay('2027-01-15');
     const half = await page.evaluate((id) => {
-      const R = A.revise, p = R.list().find((x) => x.sid === 'econ'), o = { id: p.id, n: A.parts.done(id).length, why: p.why }, b = () => R.behind().map((x) => [x.sid, x.m]);
-      // cards added by an update: the same amount behind as before, and word cards make nothing longer
-      const c = A.fc.topicCards('e-market-failure')[0] || A.fc.topicCards(id)[0], tid = c.topicId; o.size = R.size(tid); o.was = b(); const real = A.fc.topicCards;
-      A.fc.topicCards = (t) => (t === tid ? real(t).concat(Array.from({ length: 60 }, () => Object.assign({}, c, { pid: 'ec-word-x', queue: 'new', topicId: t }))) : real(t)); o.words = R.size(tid);
-      A.fc.topicCards = (t) => (t === tid ? real(t).concat(Array.from({ length: 60 }, () => Object.assign({}, c, { pid: 'ec-x', queue: 'new', topicId: t }))) : real(t)); o.more = R.size(tid); o.now = b(); A.fc.topicCards = real; return o;
+      const R = A.revise, p = R.list().find((x) => x.sid === 'econ'), o = { id: p.id, n: A.parts.done(id).length, why: p.why };
+      return o;
     }, parts);
-    assert.equal(half.id, parts, 'half done: the rest comes first'); assert.equal(half.n, 1); assert.ok(!/Not done/.test(half.why)); assert.equal(half.words, half.size); assert.equal(half.more, half.size + 180);
-    half.was.forEach(([sid, m], i) => assert.ok(half.now[i] && half.now[i][0] === sid && Math.abs(half.now[i][1] - m) <= 15, 'new cards are not work you missed: ' + JSON.stringify(half)));
+    assert.equal(half.id, parts, 'half done: the rest comes first'); assert.equal(half.n, 1); assert.ok(!/Not done/.test(half.why));
     assert.deepEqual(errors, []); console.log('Revise checks passed');
   } finally { await br.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

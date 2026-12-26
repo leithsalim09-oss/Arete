@@ -50,18 +50,35 @@
     return (e.topicIds || []).map((id) => ({ id, s: A.readiness(id, tgt) + (pri.length && pri.indexOf(id) < 0 ? 0.35 : 0) })).sort((a, b) => a.s - b.s)
       .filter((z) => !A.parts.unsaid(z.id) && A.paperPool({ subjectId: e.subjectId, topicIds: [z.id], done: true }).reduce((a, q) => a + A.qMarks(q), 0) >= marks).map((z) => z.id);
   };
+  // Today's short paper. The subjects take turns: the one that has waited longest for a paper, sooner when its exam is close. It
+  // goes on a topic you are revising today when it can, then on the weakest one you have already revised
+  const paperToday = (q) => {
+    const today = A.revise.today(), only = A.revise.only(), rev = A.revise.list().map((x) => x.id), last = {};
+    (A.state.papers || []).forEach((z) => { last[z.subjectId] = Math.max(last[z.subjectId] || 0, z.ts); });
+    const l = V.subjects().filter((s) => !only || only.includes(s.id)).map((s) => {
+      const e = V.examsOf(s.id).find((x) => !x.result && x.date > today); if (!e || V.examsOf(s.id).some((x) => x.date === today)) return null;
+      const d = A.daysBetweenKeys(today, e.date), wait = last[s.id] ? A.clamp((Date.now() - last[s.id]) / A.DAY, 0, 14) : 14;
+      return { s, e, pull: (wait + 0.5) * (1 + 14 / (14 + d)) * (d <= 3 ? 4 : 1) };
+    }).filter(Boolean).sort((a, b) => b.pull - a.pull);
+    // when a close exam has the day, a topic with few questions still gets a shorter paper before another subject does
+    for (const small of only ? [0, 1] : [0]) for (const { s, e } of l) {
+      const m = s.id === 'econ' ? (small ? 9 : 25) : small ? 8 : 20, W = V.weakest(e, m), on = W.filter((x) => A.playCards.topicOn(s.id, x) || A.parts.partly(x)), two = (a) => a.find((x) => !q || x !== q.topicId);
+      const id = W.find((x) => rev.includes(x)) || two(on) || two(W); if (id) return { sid: s.id, id, marks: m };
+    }
+    return null;
+  };
   let memo = {};
   const plan = () => {
-    const st = A.state, sig = [V.now(), st.questions.length, st.matches.length, (st.papers || []).length, (st.ranked || []).length, (st.exams || []).length, (st.sprints || []).length, A.revise.list().map((x) => x.id), JSON.stringify(A.state.cardTopics || {}), JSON.stringify((A.state.revise || {}).worked || {})].join();
+    const st = A.state, sig = [V.now(), st.questions.length, st.matches.length, (st.papers || []).length, (st.ranked || []).length, JSON.stringify((st.exams || []).map((e) => [e.date, e.topicIds, e.result])), (st.sprints || []).length, A.revise.list().map((x) => x.id), JSON.stringify(A.state.cardTopics || {}), JSON.stringify([(A.state.revise || {}).worked, (A.state.revise || {}).days])].join();
     if (memo.sig === sig) return memo;
     memo = { sig };
     memo.left = 0;
     try { const x = A.qtodayInput(); memo.q = A.qplan.plan(x).sessions[0] || null; const all = A.qplan.plan(Object.assign(x, { cardsDone: true })); memo.left = all.sessions.length; memo.why = all.notes.find((n) => /not at A\*/.test(n)) || ''; } catch (e) { memo.q = null; }
     const exam = A.focusExams()[0];
     if (!memo.q) { const id = exam && V.weakest(exam, 15)[0]; if (id) memo.q = { topicId: id, subjectId: exam.subjectId, name: A.topic(id).topic.name, size: 'quick', minutes: 20 }; }
-    if (!memo.q) memo.q = V.qualiPicks()[0] || null;
-    // the paper goes on a topic you are revising today when it can
-    if (exam) { const m = exam.subjectId === 'econ' ? 25 : 20, W = V.weakest(exam, m), rev = A.revise.list().map((x) => x.id), id = W.find((x) => rev.includes(x)) || W.find((x) => !memo.q || x !== memo.q.topicId); if (id) memo.p = { sid: exam.subjectId, id, marks: m }; }
+    if (!memo.q) { const l = V.qualiPicks(), only = A.revise.only(); memo.q = (only && l.find((q) => only.includes(q.subjectId))) || l[0] || null; }
+    memo.whole = A.unseen.today('', A.revise.only());
+    memo.p = paperToday(memo.q);
     return memo;
   };
   V.plan = plan;
@@ -71,7 +88,7 @@
   V.qualiPicks = () => {
     const x = A.qtodayInput(), subs = V.subjects(), done = new Set(x.sessionsToday.map((s) => s.topicId));
     return subs.map((s) => {
-      const q = A.qplan.plan(Object.assign({}, x, { dayMode: 'school', cardsDone: true, sessionsToday: [], exams: [], papersToday: [{ subjectId: '', topicIds: [...done] }], subjectsOff: subs.filter((z) => z !== s).map((z) => z.id) })).sessions[0];
+      const q = A.qplan.plan(Object.assign({}, x, { dayMode: 'school', cardsDone: true, focus: null, sessionsToday: [], exams: [], papersToday: [{ subjectId: '', topicIds: [...done] }], subjectsOff: subs.filter((z) => z !== s).map((z) => z.id) })).sessions[0];
       if (q) return q;
       const t = x.topics.filter((z) => z.subjectId === s.id && z.bank >= A.qplan.CFG.READY).sort((a, b) => done.has(a.id) - done.has(b.id) || (b.ready >= 3) - (a.ready >= 3) || (a.examDays == null) - (b.examDays == null) || (a.readiness || 0) - (b.readiness || 0))[0];
       return t ? { topicId: t.id, subjectId: s.id, name: t.name, size: 'quick', minutes: A.qplan.CFG.MINUTES } : null;
@@ -82,10 +99,11 @@
     if (d.v[0] !== -1 || n) out.push({ k: 'c', name: 'Cards', long: V.plural(n, 'card'), min: cardMins(n), score: d.v[0] >= 0 ? d.v[0] : null });
     const Q = V.qualiDay();
     out.push({ k: 'q', name: 'Qualify', long: d.v[1] != null ? (Q.left ? V.plural(Q.left, 'more quali') : 'Qualifying done') : m.q ? 'Qualify on ' + V.bare(m.q.name) : 'Qualify', min: m.q ? m.q.minutes : 20, score: d.v[1], tally: d.v[1] != null ? `${Q.done}/${Q.all}` : '' });
-    const run = A.paperInProgress(), sp = A.sprint.all().find((s) => A.sprint.isOpen(s));
+    const run = A.paperInProgress(), un = m.whole, fo = A.revise.focus(), sp = A.sprint.all().find((s) => A.sprint.isOpen(s) && !(fo && fo.whole.length && !fo.whole.includes(s.subjectId)) && ((A.state.exams || []).find((e) => e.id === s.examId) || { topicIds: [] }).topicIds.length); // a sprint with no topics picked cannot be sat
     const p = d.v[2] != null ? { name: d.names[2], min: 0 } : run ? { name: 'Carry on your paper', min: run.phase === 'mark' ? 5 : Math.max(1, Math.round((run.start + run.limit - Date.now()) / 60000)), run }
+      : un ? { name: un.name, sub: 'Unseen paper', min: Math.ceil(A.unseen.limit(un)), unseen: un }
       : sp ? { name: A.sprint.title(sp).replace(/\. .*/, ''), sub: (A.subject(sp.subjectId) || {}).name, min: Math.round(sp.marks * pace(sp.subjectId)), sp } : m.p ? { name: V.tname(m.p.id), min: Math.round(m.p.marks * pace(m.p.sid)), drill: m.p } : { name: 'Sit a paper', min: 30 };
-    out.push(Object.assign({ k: 'p', long: p.sp ? p.name + ', ' + p.sub : p.run || !p.drill ? p.name : p.name + ' paper', score: d.v[2] }, p));
+    out.push(Object.assign({ k: 'p', long: p.sp ? p.name + ', ' + p.sub : p.run || p.unseen || !p.drill ? p.name : p.name + ' paper', score: d.v[2] }, p));
     return out;
   };
   V.legs = () => { collect(); return legs(); };
@@ -95,6 +113,7 @@
     p: () => {
       const l = legs().find((x) => x.k === 'p');
       if (l.run) location.hash = l.run.phase === 'mark' ? '#/papers/mark' : '#/papers/sit';
+      else if (l.unseen) A.acts.unStart({ dataset: { id: l.unseen.id } });
       else if (l.sp) A.acts.spSit({ dataset: { id: l.sp.id } });
       else if (l.drill && l.score == null) V.drill(l.drill.sid, l.drill.id, l.drill.marks, 'next');
       else location.hash = '#/papers';

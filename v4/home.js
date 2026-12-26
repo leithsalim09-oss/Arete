@@ -11,7 +11,7 @@
     const row = (s) => {
       const by = {}, put = (c) => { const n = V.tname(c.topicId) || V.bare(c.deck.split('::').pop()); by[n] = (by[n] || 0) + 1; };
       new Set(all.filter((c) => c.subjectId === s.id).map((c) => c.deck.split('::')[0])).forEach((top) => {
-        const n = F.readyCounts(top), l = all.filter((c) => c.subjectId === s.id && F.inDeck(c, top)), until = now + F.prefs().learnAhead * 60000;
+        const n = F.readyCounts(top); if (F.resting(top)) n.review = n.new = 0; const l = all.filter((c) => c.subjectId === s.id && F.inDeck(c, top)), until = now + F.prefs().learnAhead * 60000;
         l.filter((c) => /learn$/.test(c.queue) && c.due <= until).forEach(put);
         l.filter((c) => c.queue === 'review' && c.due <= now).sort((a, b) => a.due - b.due).slice(0, n.review).forEach(put);
         F.newOrder(l.filter((c) => c.queue === 'new'), now).slice(0, n.new).forEach(put);
@@ -19,7 +19,7 @@
       const decks = Object.entries(by).sort((a, b) => b[1] - a[1]);
       return { s, decks, n: decks.reduce((a, x) => a + x[1], 0) };
     };
-    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${s.topics.some((t) => A.playCards.topicOn(s.id, t.id) || A.parts.partly(t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
+    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${F.resting(s.name) ? 'Back tomorrow' : s.topics.some((t) => A.playCards.topicOn(s.id, t.id) || A.parts.partly(t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
   };
 
   /* ---------- what each tile says ---------- */
@@ -28,7 +28,7 @@
   V.nextExam = () => (A.state.exams || []).filter((e) => e.date && e.date >= V.today() && !e.result).sort((a, b) => (a.date < b.date ? -1 : 1))[0] || null;
   const seasonTile = () => {
     const e = V.nextExam(); if (!e) return '<h1>The <i>season.</i></h1><span>Add a test to start the countdown</span>';
-    const n = V.daysTo(e.date), head = n === 0 ? `<h1>${esc(e.name)} <i>today.</i></h1>` : `<h1>${V.plural(n, 'day')} to the <i>${esc(e.name)}.</i></h1>`;
+    const n = V.daysTo(e.date), head = n === 0 ? `<h1>${esc(e.name)} <i>today.</i></h1>` : `<h1>${V.plural(n, 'day')} to ${e.test ? 'the' : esc((A.subject(e.subjectId) || {}).name || '')} <i>${esc(e.name)}.</i></h1>`;
     const tgt = e.target || (A.subject(e.subjectId) || {}).target || 'A', worst = (e.topicIds || []).map((id) => [id, A.readiness(id, tgt)]).sort((a, b) => a[1] - b[1])[0];
     return head + `<span>${worst ? `${Math.round(A.examReadiness(e) * 100)}% ready. ${esc(V.tname(worst[0]))} is the weak one.` : V.date(e.date)}</span>`;
   };

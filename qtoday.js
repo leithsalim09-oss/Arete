@@ -24,8 +24,10 @@
 
   // the soonest upcoming exam or test that lists this topic
   const examMap = () => {
-    const m = {}, now = Date.now();
-    (A.focusExams ? A.focusExams() : []).forEach((e) => {
+    const m = {}, all = A.focusExams ? A.focusExams() : [], soon = {}, SOON = A.revise ? A.revise.CFG.SOON : 60;
+    all.forEach((e) => { if (e.test && A.daysBetweenKeys(today(), e.date) <= SOON) soon[e.subjectId] = 1; });
+    // with a mock or school test close, only what is on one counts, the same rule as Revise
+    all.filter((e) => !soon[e.subjectId] || A.daysBetweenKeys(today(), e.date) <= SOON).forEach((e) => {
       const d = A.daysBetweenKeys(today(), e.date), target = 'A*'; // three A*s is a must (Leith, 25 Dec 2026)
       (e.topicIds || []).forEach((id) => { if (!m[id] || d < m[id].d) m[id] = { d, name: e.name, target }; });
     });
@@ -43,11 +45,13 @@
       if (!pools.has(q.topicId)) pools.set(q.topicId, []);
       pools.get(q.topicId).push(q);
     }
+    // Qualifying is a test of what is already revised (Leith, 25 Dec 2026). 0: revised before today, 1: revised today, 2: not yet
+    const PC = A.playCards, day0 = A.fc ? A.fc.dayStart(now) : t0, tier = (sid, id) => (!PC || A.parts.partly(id) ? 0 : !PC.topicOn(sid, id) ? 2 : PC.revisedAt(id) >= day0 ? 1 : 0);
     A.state.subjects.forEach((s) => s.topics.forEach((t, i) => {
       const g = A.topicGrade(t.id, now), h = hist[t.id] || [], e = ex[t.id];
       const pool = pools.get(t.id) || [];
       h.forEach((x) => { if (!subjectLast[s.id] || x.ts > subjectLast[s.id]) subjectLast[s.id] = x.ts; });
-      topics.push({ id: t.id, subjectId: s.id, name: t.name, order: i, grade: g ? g.g : null, slipped: g ? g.slip > 0 : false, slipIn: g ? g.slipIn : null,
+      topics.push({ id: t.id, tier: tier(s.id, t.id), subjectId: s.id, name: t.name, order: i, grade: g ? g.g : null, slipped: g ? g.slip > 0 : false, slipIn: g ? g.slipIn : null,
         r: g ? g.r : A.START_R, conf: g ? g.conf : 0, last: A.tstate(t.id).last, scores: h.map((x) => x.score), deltas: h.filter((x) => x.expected != null).map((x) => x.score - x.expected),
         sched: h.sched || null, sessions7: h.filter((x) => now - x.ts < 7 * DAY).length, bank: pool.length, ready: pool.filter((q) => A.qx.notReady(q) === 0).length,
         examDays: e ? e.d : null, examName: e ? e.name : null, readiness: e ? A.readiness(t.id, e.target) : null });
@@ -58,15 +62,19 @@
     const papersToday = [];
     ((A.sprint && A.sprint.all && A.sprint.all()) || []).forEach((sp) => {
       if (sp.status !== 'booked' || sp.day !== key) return;
+      const f = A.revise && A.revise.focus ? A.revise.focus() : null; if (f && (f.whole.length || f.close.includes(sp.subjectId))) return; // with a weak test this close, a booked paper does not hold its Qualifying up
       const e = (A.state.exams || []).find((z) => z.id === sp.examId);
-      papersToday.push({ subjectId: sp.subjectId, topicIds: (e && e.topicIds) || [] });
+      if (!e || !(e.topicIds || []).length) return; // it cannot be sat until its topics are picked, so it holds nothing up
+      papersToday.push({ subjectId: sp.subjectId, topicIds: e.topicIds });
     });
     // only the subject is blocked for a booked sprint; topics of a paper already sat today are done
     const donePapers = (A.state.papers || []).filter((p) => p.ts >= t0).map((p) => ({ subjectId: '', topicIds: p.topicIds || [p.topicId] }));
     const c = A.fc ? A.fc.readyCounts('', now) : { new: 0, learn: 0, review: 0 }, due = c.new + c.learn + c.review;
     // a school holiday counts as a weekend day (the dates are in revise.js)
     const dayMode = A.revise && A.revise.load(key) > 1 ? 'weekend' : undefined;
-    return { now, dayMode, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
+    // a close test with weak topics takes over Qualifying too (R.focus in revise.js)
+    const f = A.revise && A.revise.focus ? A.revise.focus() : null, fe = f && (A.state.exams || []).find((e) => e.id === f.exam);
+    return { now, dayMode, focus: f && { whole: f.whole.length > 0, ids: f.ids, share: f.share, name: fe ? fe.name : 'exam' }, topics, sessionsToday, papersToday: papersToday.concat(donePapers), cardsDone: due === 0, cardsDue: due, subjectLast,
       exams: (A.state.exams || []).filter((e) => e.date).map((e) => ({ subjectId: e.subjectId, name: e.name, date: e.date })) };
   };
 

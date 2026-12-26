@@ -41,7 +41,11 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
   alike. `state.cardTopics[topicId] = {on, t}` holds the switches (latest one wins in a sync); a topic nobody has switched is off,
   except the ones in `START` in `play-cards.js` (Graphs of functions). Switching never changes progress. Topics switched on by
   hand come first among the new cards and take turns.
-- Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3.
+- Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3. Those are the least: the number goes up by
+  itself (`F.newNeed`, at most 40) when it would not get through every card on a coming exam a week before it.
+- The last look at a card before an exam is spread over days 2 to 9 before it, not all on one day (`F.examCap`).
+- After days away, a pile of over 90 reviews in a subject is dealt over about three days, longest overdue first, unless its exam
+  is within two weeks (`F.catchUp`).
 - Big question cards (`play/cards-maths-big.js`, ids `ma-big-`) take a few minutes each, so at most one of the new Maths cards
   a day is one of them (`PC.spread`).
 - Cards with `tier: 3` (after the mock) stay out of Today until the last February mock is over (`PC.mocksOver`). They are on the
