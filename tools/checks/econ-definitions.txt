@@ -1,0 +1,1822 @@
+# Answers to the Economics definition cards. "+ " must get full marks, "- " must not. Run: node tools/checks/econ-definitions.cjs
+positive
++ a statement that can be proven true or false using evidence
++ a factual claim you can test with data
++ a statement of fact that can be tested
++ something you can check against data to see if it's true or false
+- an opinion that cannot be tested
+- a statement that cannot be proven true or false
+- a statement based on opinion about what should happen
+- a value judgement
+normative
++ an opinion that can't be proved right or wrong
++ a value judgement about what should happen, it can't be tested
++ a subjective statement that cannot be verified
++ an opinion using words like should which can't be tested
++ a subjective view that cannot be proved
+- a fact that can be tested
+- a statement that should be tested against evidence
+- a factual statement not based on opinion
+enterprise
++ taking risks and organising the other factors of production
++ the person who combines land labour and capital and takes the risk
++ the risk taker who organises production
++ someone who takes risks to bring together the factors of production
+- the workers who make goods
+- money invested in a business
+capital-factor
++ man made resources used to make other goods
++ machinery and equipment used in production
++ man-made goods that help to make other goods
++ tools and machines used to make things
+- money used to start a business
+- natural resources used to produce goods
+- workers used to produce goods
+trade-off
++ getting more of one thing means giving up some of another
++ if you choose one thing you have to sacrifice something else
++ you have to give something up to gain something else
++ when you gain one thing you lose another
++ having to sacrifice one thing to get more of another
+- making the most of what you have
+- exchanging goods for money
+utility
++ the satisfaction you get from using a good
++ happiness gained from consumption
++ the benefit a person gets when they consume something
++ how much enjoyment you get out of consuming something
+- the extra satisfaction from consuming one more unit
+- the usefulness of a good to a firm
+marginal-utility
++ the extra satisfaction from consuming one more unit
++ additional happiness gained from another unit of a good
++ the change in total utility when one more unit is consumed
++ extra happiness from having one more of a good
++ additional satisfaction from the next unit consumed
+- the total satisfaction from consuming a good
+- the extra cost of one more unit
+- satisfaction from consuming all units
+rule-of-thumb
++ a mental shortcut people use to make decisions
++ a simple way of making a quick decision
+- relying on the first information you see to decide
+- when the government makes choices simple
+anchoring-def
++ relying too heavily on the first piece of information you get
++ when people base their decision on the first number they see
+- judging by the most recent example you remember
+- relying on what other people do
+availability
++ judging the probability of something by how easy it is to remember examples
++ thinking something is more likely because you can recall recent examples of it
+- relying on the first piece of information
+- when goods are available in shops
+social-norm
++ behaviour that is seen as normal in society so people follow it
++ what most people do, which influences others to do the same
++ the accepted way to behave in a group
+- relying on the first information you see
+- behaviour that is against the law
+altruism
++ helping others without expecting anything back
++ being selfless and caring about other people's welfare
++ doing something for others even though it costs you
++ being kind to others with no reward for yourself
++ acting for the good of other people without gain
++ when people care about others and not just themselves
+- acting to maximise your own utility
+- acting in your own self interest rather than helping others
+framing
++ how information is presented to influence decisions
++ the way a choice is worded affects what people pick
+- judging by the first information seen
+- making the option automatic
+default
++ the option you get automatically if you don't choose
++ what happens if you do nothing, you are automatically enrolled
++ a preselected option you have to opt out of
+- having to make a choice
+- a choice with fewer options
+restricted
++ limiting the number of options so it is easier to choose
++ giving people fewer choices to make decisions simpler
+- forcing people to make a decision
+- giving people more options so it is easier to choose
+- an option you get automatically
+mandated
++ when people are forced to make a choice
++ people have to make a decision by law
++ you must choose one of the options
++ where a person is forced to decide
++ you are legally required to choose
+- people choose nothing and get the default
+- people have fewer options to choose from
+- when people do not have to make a decision
+- when a person can choose to do nothing
+specialisation
++ when a worker focuses on one task
++ a firm or country concentrating on making one product
++ when workers concentrate on a particular task
+- when a firm makes lots of different products
+- when firms sell to a certain type of person
+fixed-cost
++ costs that don't change when output changes
++ costs that stay the same no matter how much is produced
++ costs you have to pay even if output is zero
++ costs which are constant whatever the output
++ costs that do not vary with the quantity produced
++ they stay the same when output rises
++ a cost that is paid even when nothing is made
+- costs that change with output
+- costs that rise as output rises
+- costs that are not the same when output changes
+- costs that vary with output
+variable-cost
++ costs that vary with output
++ costs that go up when you produce more
++ costs that depend on how much is made
++ costs that increase with output
++ costs which change depending on output
++ costs that rise when more is produced
+- costs that do not vary with output
+- costs that stay the same as output rises
+- costs that don't change with output
+- costs that never change
+marginal-cost
++ the cost of producing one extra unit
++ the change in total cost from producing one more unit
++ additional cost of making another unit
+- the cost per unit of output
+- total cost divided by output
+- the extra revenue from one more unit
+average-cost
++ cost per unit
++ total cost divided by quantity
++ total costs / output
++ how much each unit costs to make
++ total cost per unit of output
++ the cost of each unit on average
++ TC divided by Q
+- the cost of one more unit
+- total revenue divided by output
+- the cost of all units
+- marginal cost
+marginal-revenue
++ the revenue from selling one more unit
++ the change in total revenue from selling an extra unit
++ additional income from one extra sale
++ the extra money made from selling another unit
++ extra revenue when output rises by one unit
+- revenue per unit
+- the extra cost of making one more unit
+- total revenue divided by output
+economies-of-scale
++ when average costs fall as output increases
++ unit costs decrease as a firm grows
++ long run average cost goes down when a firm gets bigger
++ long run average costs falling as output rises
++ a reduction in average cost as the scale of production increases
++ cost per unit falls when the firm gets larger
++ LRAC falls as output increases
++ lower unit costs from producing more
++ the cost per unit goes down as you produce more
++ falling LRAC as output goes up
+- when average costs rise as output increases
+- when total costs fall as output falls
+- when average cost increases as output falls
+- average costs rising as output rises
+diseconomies-def
++ when average costs rise as output increases
++ unit costs go up because the firm has become too big
++ LRAC increases as a firm expands too much
++ when unit costs start to rise as the firm gets too big
++ rising long run average costs as output increases
++ an increase in average cost as output expands
++ LRAC rises when output gets too large
+- when average costs fall as output increases
+- when a firm makes a loss as it grows
+- falling unit costs as output rises
+mes
++ the lowest output where LRAC is minimised
++ the smallest level of output at which average costs are lowest
++ the first level of output where all economies of scale are used up
++ the lowest level of output at which LRAC is minimised
++ the minimum output needed to get the lowest average cost
+- the highest output where average cost is lowest
+- the lowest possible price a firm can charge
+- when output is produced at the lowest average cost
+productive-efficiency
++ producing at the lowest point on the average cost curve
++ when average cost is minimised
++ output at minimum ATC
++ output where average cost is at its lowest
++ producing at the least cost per unit
+- when price equals marginal cost
+- producing at the highest average cost
+- producing the lowest output
+allocative-efficiency
++ producing what consumers want where P = MC
++ when resources match consumer preferences, price equals marginal cost
++ maximises society's welfare, P=MC
+- producing at the lowest average cost
+- when marginal revenue equals marginal cost to maximise profit
+perfect-competition
++ lots of small firms selling the same product with no barriers to entry
++ many firms with homogeneous products and free entry
++ a very competitive market with many firms, identical goods and perfect information
++ homogenous products and no barriers to entry
+- many firms selling slightly different products with low barriers to entry
+- one firm with high barriers to entry
+- a few large firms selling the same product with high barriers to entry
+price-maker
++ a firm that can set its own price
++ a firm with the power to control the market price
++ a firm that can influence price
++ a firm which sets the price itself
++ it has market power so can raise prices
++ a business able to choose its own price
++ a firm that decides the price it charges
++ has the power to raise price without losing all its customers
+- a firm that has to accept the market price
+- a firm that cannot influence the price
+- a firm that cannot set its own price
+- a firm that takes the price set by the market
+- it must accept the going market price
+- it has no power over price
+oligopoly
++ a few large firms dominate the market
++ a small number of interdependent firms
++ a market dominated by a few big firms
++ a handful of large firms control most of the market
+- one firm dominates the market
+- many small firms in the market
+- a large number of small firms that compete
+monopolistic-competition
++ many firms selling differentiated products with low barriers to entry
++ lots of firms with similar but not identical products and easy entry
++ lots of firms selling slightly different products and it is easy to enter
++ many sellers, differentiated goods, few barriers to entry
+- one firm selling a unique product with high barriers to entry
+- many firms selling identical products with no barriers to entry
+differentiation
++ making your product stand out from competitors
++ making a product different through branding or quality
+- selling the same good at different prices to different people
+- making a range of products
+- making a product the same as its rivals
+collusion
++ when firms work together to fix prices
++ firms cooperating to restrict competition
++ an agreement between firms to keep prices high
++ firms making a secret agreement to keep prices up
++ rival firms work together instead of competing
+- when firms compete by cutting prices
+- when two firms join together to become one
+- when firms agree to compete more
+barrier
++ something that stops new firms entering a market
++ obstacles that make it difficult for firms to enter the industry
++ anything preventing new competitors from joining
++ something that prevents new firms from entering
++ anything that makes entering an industry difficult
+- something that makes it easy for new firms to enter
+- costs that stop firms leaving a market
+- a tax on imports
+price-war
++ when firms continually undercut each other
++ rivals keep lowering prices in response to each other
+- when firms agree to fix prices
+- when firms raise prices in response to each other
+- when one firm sets the price and others follow
+principal-agent
++ when managers act in their own interests instead of the shareholders'
++ when an agent such as a manager has different objectives from the owners
++ the conflict between owners and managers who have different aims
+- when managers act in the interests of shareholders
+- when firms take risks because someone else pays
+income
++ a flow of money over time such as wages
++ money earned over a period, for example rent or salary
+- a stock of assets such as houses
+- the total value of assets owned such as savings
+- the value of what you own at a point in time such as shares
+wealth
++ the stock of assets someone owns such as property
++ the value of assets owned, for example houses and shares
+- a flow of money such as wages
+- money earned each year such as rent from property
+equity
++ fairness in how income is distributed
++ when income is shared fairly
+- when everyone has the same income
+- when income is unfairly shared
+- equal distribution of income
+means-tested
++ a benefit given only to people on low incomes
++ a benefit that depends on your income being below a certain level
++ benefits only for those with income below a threshold
++ payments for people whose income is low enough
++ given to people who earn under a certain amount
+- a benefit everyone gets whatever their income
+- a benefit paid only to people with high income
+poverty-trap
++ when people on low pay are no better off from working more as they lose benefits
++ there is little incentive to earn more because benefits are withdrawn
++ when getting a job makes you worse off as you lose benefits
++ when working more hardly raises your income because you lose benefits and pay tax
++ when there is no incentive to work because benefits would be lost
+- when people are poor and cannot afford food
+- when people gain a lot from working more because they get benefits
+supply
++ the amount producers are willing and able to sell at a given price
++ how much firms are prepared to offer for sale at each price
++ the quantity firms are willing and able to sell at a given price
++ the amount producers will offer for sale at each price and are able to sell
++ how much of a good producers want and are able to sell at each price
+- the amount consumers are willing and able to buy at each price
+- how much consumers are willing and able to pay for a good firms sell at each price
+- the total stock of goods a firm has
+market
++ where buyers and sellers meet to trade
++ anywhere buyers and sellers exchange goods
++ a place where consumers and producers buy and sell goods
+- a group of firms making the same good
+- where firms make goods to sell
+competitive-market
++ a market with lots of buyers and sellers who are price takers
++ many firms and consumers so nobody can influence the price
++ many buyers and sellers, none of them can control the price
++ lots of buyers and sellers with no control over price
++ many small firms and many buyers, each a price taker
++ many buyers and sellers so no one has power to change price
+- a market where one firm sets the price
+- a few firms and many buyers where firms have power over price
+- a market with no buyers and many sellers where price is high
+ceteris-paribus
++ all else being equal
++ everything else stays constant
++ other factors are held constant
++ all other things being equal
++ nothing else changes
++ everything else stays the same
++ all other variables held constant
+- all other things change
+- everything is different
+disequilibrium
++ when demand does not equal supply so price changes
++ when there is excess demand or excess supply so price will move
++ quantity demanded and supplied are not equal, so price adjusts
++ when quantity demanded is greater than quantity supplied so price will rise
++ a surplus or shortage that puts pressure on price
+- when demand equals supply so price does not change
+- when demand equals supply
+- when price stays the same as demand and supply are equal
+elastic
++ when quantity demanded changes by a greater percentage than price, PED is more than 1
++ demand is very responsive to price, PED > 1
++ a proportionally larger change in demand than in price, PED above one
++ a change in price causes a more than proportionate change in quantity demanded, PED is above 1
++ quantity demanded is highly responsive to price, PED greater than 1
++ larger percentage change in quantity than price, >1
++ a rise in price causes a bigger percentage fall in quantity demanded, PED is greater than one
+- quantity demanded changes by a smaller percentage than price, PED less than 1
+- demand is not very responsive to price, PED is less than 1
+- price changes by a larger percentage than quantity demanded, PED less than 1
+inelastic
++ quantity demanded changes by a smaller percentage than price, PED less than 1
++ demand is not very responsive to price, PED between 0 and 1
++ a change in price causes a less than proportionate change in quantity demanded, PED below 1
++ quantity demanded responds little to price, PED less than one
++ a price rise leads to a smaller percentage fall in demand and PED is less than 1
+- quantity demanded changes by a greater percentage than price, PED more than 1
+- demand is very responsive to price, PED > 1
+- demand does not change at all when price changes, PED is 0
+unitary
++ quantity demanded changes by the same percentage as price so revenue does not change
++ PED is 1, demand changes by an equal percentage so total revenue is constant
++ a price change causes an equal percentage change in quantity demanded so revenue stays constant
++ the percentage changes are the same and total revenue is unchanged
++ demand changes by the same percentage as the price, so total revenue doesn't change
+- quantity demanded changes by a larger percentage so revenue rises
+- demand stays the same when price changes so revenue rises
+- quantity demanded does not change so total revenue changes
+- revenue falls as demand changes by a smaller percentage
+perfectly-elastic
++ if price rises demand falls to zero, the curve is horizontal
++ consumers buy nothing if price goes up, flat demand curve
++ any price increase means no one buys it, the demand curve is horizontal
+- price has no effect on demand, vertical curve
+- demand does not change when price rises, the curve is horizontal
+- demand falls to zero when price rises, vertical curve
+perfectly-inelastic
++ demand doesn't change when price changes, vertical demand curve
++ PED is 0 and the curve is vertical
++ quantity demanded stays the same whatever the price, demand curve is vertical
+- demand falls to zero when price rises, horizontal curve
+- demand falls to zero if price rises, vertical curve
+- demand does not change, horizontal curve
+normal-good
++ demand increases as income increases, YED positive
++ people buy more of it when they get richer, YED is above 0
++ when income rises demand rises, positive YED
++ as people's income goes up they buy more, YED is positive
++ demand goes up with higher income, YED greater than 0
++ if income falls demand falls, YED positive
++ demand and income increase together, YED is positive
++ demand goes up when incomes go up, YED positive
+- demand falls when income rises, YED negative
+- demand rises when price falls, YED is positive
+- demand increases when income falls, YED positive
+- as income goes up they buy less, YED negative
+inferior-good
++ demand decreases as income increases, YED negative
++ people buy less of it when incomes rise, YED is below 0
++ when income rises demand falls, negative YED
++ as income goes up people buy less, YED is negative
++ people buy more when income falls, YED negative
++ demand goes down when incomes go up, YED negative
+- demand rises when income rises, YED positive
+- a low quality good with negative YED
+- demand falls when income falls, YED negative
+- demand goes up when incomes go up, YED positive
+total-revenue
++ price x quantity, the money a firm gets from sales
++ the total income a firm receives from selling its goods, price times quantity
++ price times quantity sold, the money coming into the firm from sales
++ how much a business earns from sales, P x Q
+- the money a firm has left after costs, price minus cost
+- price per unit sold
+labour-demand
++ the number of workers employers want to hire at each wage
++ how many workers firms are willing and able to employ at a given wage rate
++ how many workers firms want to hire at each wage
++ the quantity of labour employers are willing and able to employ at each wage
+- the number of workers willing to work for firms at each wage
+- how many people want jobs at each wage
+labour-supply
++ the number of people willing and able to work at each wage
++ how many workers are willing to work at a given wage rate
++ the number of hours people are willing and able to work at each wage
++ how many people are willing to work at each wage
++ number of people able and willing to do a job at each wage rate
+- the number of workers firms are willing to employ at each wage
+- the number of workers firms want to hire at each wage
+mpp
++ the extra output from employing one more worker
++ the change in total output when another worker is hired
++ additional output made by one extra worker
++ how much more output is produced by hiring another worker
+- the extra revenue from one more worker
+- the output per worker
+- the extra cost of hiring one more worker
+mcl
++ the extra cost of hiring one more worker
++ the additional cost of employing an extra worker
++ how much it costs to hire one extra worker, the additional cost
++ the change in total wage cost from one more worker
+- the extra output from one more worker
+- the average wage paid to each worker
+- the extra revenue from hiring another worker
+trade-union
++ a group of workers who join together to negotiate for better pay
++ an organisation that represents workers and protects their rights
++ workers joining together to get better pay and conditions
++ a body representing employees which negotiates wages
++ an organization of workers protecting their interests
+- a group of firms that fix wages
+- a group of countries that trade with each other
+- a group of employers who negotiate wages
+collective-bargaining
++ when a union negotiates with employers over wages
++ workers negotiate together with the employer for better pay
++ a trade union negotiating pay with the employers for all its members
++ unions bargaining with firms about wages
+- when each worker negotiates their own pay with the employer
+- when firms agree on prices
+minimum-wage
++ the lowest wage employers can legally pay
++ a legal wage floor firms cannot pay below
++ the legal minimum hourly pay, it is illegal to pay less
++ the lowest legal wage
++ the legal minimum hourly pay that a firm can give, it can't pay less
+- the most a firm can legally pay
+- the highest wage set by the government that firms can't pay above
+- the wage where labour demand equals supply
+wage-differential
++ the difference in wages between different workers
++ the gap in pay between occupations
++ when one job pays more than another job
++ different wages being paid in different jobs
++ the gap between the pay of skilled and unskilled workers
+- paying workers different wages for the same job because of gender
+- when everyone is paid the same wage
+- a change in the wage rate of a worker
+ed-labour
++ how responsive demand for labour is to a change in wages
++ how much the quantity of workers demanded changes when wages change
++ how much demand for labour responds when wages change
++ the sensitivity of labour demanded to changes in the wage rate
++ percentage change in quantity of labour demanded over percentage change in wage
+- how responsive supply of labour is to a change in wages
+- how responsive wages are to a change in demand for labour
+es-labour
++ how responsive supply of labour is to a change in wages
++ how much the quantity of labour supplied changes when the wage changes
++ how much supply of labour responds when wages change
++ the sensitivity of labour supplied to changes in the wage rate
++ percentage change in quantity of labour supplied over percentage change in wage
+- how responsive demand for labour is to a change in wages
+- how responsive wages are to a change in the supply of labour
+non-monetary
++ benefits of a job that are not pay such as holidays
++ things apart from the wage, like job satisfaction
++ perks other than money such as flexible hours
++ things you get from a job apart from pay like job security
+- extra pay such as bonuses
+- money such as wages and overtime for long hours
+price-mechanism
++ how changes in demand and supply change prices and allocate resources
++ the way market forces allocate resources through price changes
++ prices moving because of demand and supply and so allocating scarce resources
++ the interaction of demand and supply that decides how resources are allocated
+- when the government allocates resources
+- when supply and demand are equal
+private-good
++ a good that is rival and excludable
++ if one person uses it there is less for others, and you can stop people who don't pay
++ rival and excludable
++ one person's use stops another using it so it is rival, and people can be excluded if they don't pay
++ a good that is both excludable and rival
+- a good that is non-rival and non-excludable
+- a good that is non rival and non excludable
+- a good that is not rival and not excludable
+- a good sold by private firms
+missing-market
++ when a good people want isn't provided by the market at all
++ there is demand but no supply from the free market
++ when the free market provides none of a good that people need
++ demand exists but no firm will supply it
+- when the market underprovides a good people want
+- when supply is greater than demand
+- when nobody wants a good
+private-cost
++ the cost to the producer or consumer making the transaction
++ costs paid by the firm itself
++ the cost to the individual who buys or makes the good
+- a cost to a third party
+- a cost to people not involved in the transaction
+- the cost to society as a whole
+external-cost
++ a cost to third parties outside the transaction
++ negative effect on people not involved in the transaction
++ harm to a third party who did not buy or sell the good
++ a negative effect on a third party who is not part of the transaction
++ costs to people outside the transaction
++ a harmful spillover on others who are not involved
++ a cost that falls on people who aren't involved in buying or selling the good
+- a benefit to a third party outside the transaction
+- a cost to the producer in the transaction
+- the private cost to the firm of taking part in the transaction
+social-cost
++ private costs plus external costs
++ the total cost to society, private and external costs added together
++ private cost plus external cost
++ the sum of private and external costs
+- the cost to third parties
+- external cost minus private cost
+- private benefit plus external benefit
+- the external cost without the private cost
+external-benefit
++ a benefit to third parties not involved in the transaction
++ a positive effect on others outside the transaction
++ a positive effect on a third party who is not part of the transaction
++ benefits to people outside the transaction
+- a cost to a third party not involved in the transaction
+- a benefit to the consumer who buys it
+- the private benefit to people involved in the transaction
+social-benefit
++ private benefits plus external benefits
++ total benefit to society, private and external
++ private benefit plus external benefit
++ the sum of private and external benefits
+- private cost plus external cost
+- the benefit to third parties
+- external benefit minus private benefit
+social-optimum
++ where MSB = MSC so welfare is maximised
++ the output where social benefit equals social cost, no welfare loss
++ when marginal social cost equals marginal social benefit and welfare is maximised
++ MSB=MSC, the most efficient output
++ where MSB equals MSC, maximising society's welfare
+- where MPB equals MPC so profit is maximised
+- where MSC is greater than MSB so there is welfare loss
+- where demand equals supply
+welfare-loss
++ the loss of welfare to society because output is not at the social optimum
++ lost consumer and producer surplus from an inefficient level of output
++ society's loss from overproduction, where MSC is above MSB
++ a fall in total welfare when the market overproduces or underproduces
++ society loses surplus because output is above the socially optimal level
++ the welfare lost when output is not where MSB equals MSC
+- the profit a firm loses
+- when the government cuts benefits
+property-rights
++ the legal right to own something and decide how it is used
++ legal ownership of a resource and control over it
++ owning a resource and being able to control its use
++ the legal rights of owners to use or sell something
+- the right to buy a house
+- a law that stops firms polluting
+factor-immobility
++ when workers cannot easily move between jobs
++ factors of production can't move easily from one use to another
++ when it is hard for labour or capital to switch uses
++ when labour finds it hard to move between jobs or areas
++ land labour and capital cannot be moved easily to other uses
+- when workers can easily move between jobs
+- when resources move from one use to another
+- when workers do not want to move so stay in their job for higher pay
+subsidy
++ money given by the government to firms to lower costs
++ a government payment to producers to encourage production
++ a grant from the state to increase output
++ a payment made by the government to firms to reduce their costs
++ government money paid to producers so they produce more
++ a payment from the state to firms that lowers production costs
+- a tax on firms by the government to lower output
+- money paid to the government by firms which increases their costs
+- money the government gives to people with nothing in return such as a pension
+maximum-price
++ a price ceiling set below equilibrium
++ the highest price a seller can legally charge, below the equilibrium price
++ a legal cap on price, below the market price
++ the highest legal price, set below equilibrium
++ a limit on how high the price can go, it must be below the equilibrium
+- a price floor set above equilibrium
+- a price ceiling set above equilibrium
+- the lowest price that can be charged, set below equilibrium
+minimum-price
++ a price floor set above equilibrium
++ the lowest price that can legally be charged, above the equilibrium price
++ price can't go below this level, set above the market equilibrium
++ the lowest legal price, set above equilibrium
++ a limit on how low the price can go, it must be above the equilibrium
+- a price ceiling set below equilibrium
+- a price floor set below equilibrium
+- the highest price that can be charged, set above equilibrium
+permit
++ a permit allowing a firm to pollute up to a limit that can be traded
++ a licence giving the right to emit a certain amount of carbon, which firms can buy and sell
++ a right to emit a set amount of pollution that firms can buy and sell
++ firms are allowed a certain level of emissions and can trade the permits
+- a tax on each unit of pollution firms emit
+- a ban on pollution above a set limit
+- permission to sell goods in a market
+regulation
++ laws set by the government to control firms
++ rules that firms must follow or face fines
++ government rules that limit what firms can do
++ legal restrictions on firms with fines if broken
++ laws that limit what firms can do
+- removing rules on firms
+- removing government laws that control firms
+- a tax on firms to change behaviour
+state-provision
++ when the government provides a good funded by taxes
++ goods supplied by the public sector, paid for by taxation
++ the government provides a service directly using tax money
++ goods provided by the state for free, funded from tax
+- when the government pays private firms to lower their costs from tax revenue
+- when firms provide goods for profit
+- when the government taxes a good
+competition-policy
++ policies to increase competition and prevent monopolies abusing power
++ government action to promote competition by blocking mergers
++ government policy that stops mergers and cartels to increase competition
++ it prevents monopolies exploiting consumers and encourages competition
+- policy to reduce competition and create monopolies
+- policies to protect home firms from foreign firms
+unintended
++ an unexpected effect of a policy
++ something the government did not expect to happen as a result of its policy
++ a side effect of a policy that wasn't planned
++ an outcome of the policy that was not expected
++ when a policy causes effects that weren't foreseen
++ unplanned results of a policy
++ when a policy has results the government didn't plan
+- the effect the government wanted from the policy
+- an effect of the policy that was planned and expected
+merger
++ when two firms join to become one
++ two companies combine into a single company
++ when two businesses agree to join together
++ two firms joining together to form one firm
++ the combining of two businesses into one
+- when one firm splits into two
+- when two firms agree to fix prices
+- when more firms enter the market
+illegal-market
++ a market where goods are sold illegally, caused by a maximum price
++ a black market where goods are traded against the law, because of high taxes
++ goods being bought and sold illegally because of a price ceiling
++ trading that breaks the law, caused by high tax
++ an underground market where people sell banned goods because of a ban
+- a market with no goods because of tax
+- a market that is regulated by law and taxed
+gdp
++ the value of all goods and services produced in a country in a year
++ total output of an economy in a year
++ the total value of goods and services produced within a country in one year
++ the value of everything produced in an economy in a year
+- the value of all goods and services bought from other countries in a year
+- the total amount of money in an economy
+- the total tax the government collects in a year
+nominal-gdp
++ the value of output not adjusted for inflation
++ GDP at current prices, without taking inflation into account, so the value of output
++ the total value of goods produced before adjusting for inflation
++ the value of GDP before inflation has been taken into account
++ the value of output in current prices
++ output measured at current prices
++ GDP that hasn't been adjusted for inflation, the value of output
+- the value of output adjusted for inflation
+- the value of output with inflation removed
+- the value of output at constant prices, adjusted for inflation, not current prices
+ad
++ total spending on goods and services in an economy at a given price level
++ C+I+G+X-M at each price level
++ total demand in the economy at each price level
++ the total demand for goods and services in an economy at a given price level
++ consumption, investment, government spending and net exports added up at each price level
++ all planned spending in an economy at each price level
++ C+I+G+(X-M) at a given price level
++ total spending in the economy at each price level
+- the total output firms are willing to produce at each price level
+- demand for one good at each price
+as
++ the total output firms are willing to produce at each price level
++ total supply of goods and services in the economy at a given price level
++ the total amount of goods and services firms in the economy will produce at each price level
++ total supply in the economy at each price level
++ total output producers are willing to supply at each price level
+- total spending in the economy at each price level
+- the total demand for goods and services at each price level
+- the output of one firm at each price
+sras
++ the total output firms will supply at each price level when wages are fixed
++ output in the economy when costs of production are constant
++ total output at each price level assuming wages and other costs stay the same
++ how much the economy's firms produce at each price level with factor prices constant
++ total output at each price level when factor prices do not change
+- total output when all factors are fully employed, not dependent on price
+- total spending at each price level when wages are fixed
+- costs that do not change with output
+lras
++ the maximum output of an economy when all resources are fully employed, it doesn't depend on price level
++ potential output of the economy, vertical curve
++ what the economy can produce when all factors are fully employed, whatever the price level, so it is vertical
++ full capacity output that is independent of the price level
+- total output at each price level when wages are fixed
+- output rises when the price level rises
+consumption
++ spending by households on goods and services
++ how much consumers spend on goods
++ household spending on goods and services
++ what consumers spend on goods and services
+- spending by firms on machines
+- the income households do not spend
+- spending by the government on goods and services for people
+investment
++ spending by firms on capital goods
++ when businesses buy machinery
++ firms spending on capital like machines
++ business spending on new equipment
+- when households buy shares
+- spending by households on goods
+- when firms save money
+- when people put money in a bank to earn interest from business
+saving
++ income that is not spent
++ the part of disposable income left over after spending
++ money people put aside for the future instead of spending
++ the part of income households don't spend
++ not spending some of your income
+- income that is spent on goods
+- spending on capital goods
+- money left after tax is taken off income
+disposable-income
++ income after tax plus benefits
++ what households have left after direct tax and benefits received
++ earnings minus tax plus any benefits
++ what you have to spend after tax and with benefits added
++ income minus direct taxes plus transfer payments
++ income after direct taxes and with benefits added on
+- income before tax and benefits
+- total income before tax
+- income after tax and benefits are taken away
+net-exports
++ exports minus imports
++ X-M
++ the difference between exports and imports
++ how much more a country exports than it imports
++ exports-imports
++ the value of exports less imports
++ total exports take away total imports
++ the difference between a country's exports and imports
+- imports minus exports
+- the total of exports and imports
+- exports plus imports
+- M-X
+- imports less exports
+circular-flow
++ the flow of money and goods between households and firms
++ how income and spending move between firms and households in an economy
++ how money moves between households and firms through wages and spending
++ a model showing income and spending going round between firms and consumers
+- the regular rises and falls in GDP over time
+- money flowing between countries
+injection
++ money added to the circular flow such as investment and exports
++ spending entering the circular flow, government spending and exports
++ spending put into the circular flow from outside like exports and investment
++ extra money coming into the economy, government spending and investment
+- money leaving the circular flow such as saving and tax
+- money leaving the circular flow such as investment and exports
+- money added to the circular flow such as savings and imports
+withdrawal
++ money leaving the circular flow such as savings and taxes
++ income taken out of the circular flow, imports and tax
++ money that leaks out of the circular flow like imports and saving
++ spending taken out of the economy through tax and savings
+- money entering the circular flow such as investment and exports
+- money added to the circular flow such as saving and tax
+mpc
++ the proportion of extra income that is spent
++ how much of each extra pound people spend
++ the fraction of an increase in income which is consumed
++ how much of an extra pound of income is spent
++ the change in consumption divided by the change in income
++ the share of additional income that gets spent
+- the proportion of extra income that is saved
+- the total amount people spend
+- the proportion of total income that is spent
+national-income
++ the total income earned in an economy over a year
++ total value of output in an economy in a year
++ total income in an economy over a year
++ the sum of all incomes earned in a year
+- the income of one household in a year
+- income after tax in a year
+- the total debt of a country built up over time
+macro-equilibrium
++ where AD equals AS
++ when aggregate demand meets aggregate supply
++ AD = AS
++ where the AD and SRAS curves cross
++ AD=AS
++ where aggregate demand is equal to aggregate supply
++ the point where AD intersects SRAS
+- where demand for a good equals supply
+- when aggregate demand is greater than aggregate supply
+- full employment
+price-level
++ the average price of goods and services in the economy
++ the average level of prices across all goods
++ the average level of prices in an economy
++ a weighted average of the prices of goods and services
+- the rate at which prices rise
+- the price of one good
+- the average income in the economy
+spare-capacity
++ when an economy has unemployed resources so could make more
++ resources are not being fully used, so output is below potential
++ when factors of production are lying idle and output could rise
++ unused labour and capital, so the economy is below full capacity
+- when all resources are fully used so the economy cannot produce more
+- when an economy is producing above its potential
+wealth-effect
++ when house prices rise people feel richer and spend more
++ an increase in the value of assets leads to more consumption
++ people spend more because their houses or shares have gone up in value
++ as asset prices rise consumers feel wealthier so consumption rises
++ rising house prices make people more confident so they spend more
++ when assets rise in value consumers spend more
+- when incomes rise people spend more
+- when house prices rise people spend less
+- when house prices fall people spend more
+short-run-growth
++ a rise in real GDP using up spare capacity
++ an increase in output caused by higher aggregate demand
++ when real GDP increases because AD rises
++ an increase in actual output from using idle resources
++ real GDP goes up because aggregate demand has increased
+- an increase in the productive potential of the economy
+- a fall in real GDP caused by lower demand
+- LRAS shifting right due to better technology
+long-run-growth
++ an increase in the economy's productive capacity
++ LRAS shifts to the right
++ a rise in potential output
++ an increase in potential output, LRAS moves right
++ growth in the capacity of the economy to produce goods
++ an outward shift of the PPF
++ when the productive potential of the economy increases
++ LRAS shifting right
+- a rise in real GDP from using spare capacity
+- when AD increases using spare capacity
+- a fall in productive potential
+economic-cycle
++ fluctuations in GDP around the trend rate
++ the ups and downs of economic growth over time
++ booms and recessions around the long run trend
++ the pattern of booms and recessions in GDP over time
++ how growth goes up and down around the trend
+- steady growth of the economy over time
+- the flow of money between households and firms
+positive-gap
++ when actual GDP is above potential GDP
++ actual output is greater than trend output
++ output exceeds the full employment level
++ real GDP is higher than trend GDP
++ the economy is producing more than its potential output
++ when potential GDP is below actual GDP
+- when actual output is below potential output
+- when potential output is greater than actual output
+- when potential output exceeds actual output
+- the economy is producing less than its potential output
+negative-gap
++ when actual GDP is below potential GDP
++ actual output is less than trend output
++ when potential output is above actual output
++ real GDP is lower than trend GDP
++ the economy is producing less than its potential output
++ potential GDP is higher than actual GDP
+- when actual output is above potential output
+- when potential output is less than actual output
+- the economy is producing more than its potential output
+potential-output
++ the maximum output an economy can produce when all resources are used
++ what an economy could produce at full employment
++ the most an economy can make using all its factors of production
++ what the economy can produce if all factors are fully employed
++ the maximum possible output with all resources in use
+- what an economy actually produces
+- the output of an economy with spare capacity
+trend-growth
++ the average growth rate over a long period
++ the average rate of growth of potential output over time
++ the sustainable average growth rate over many years
++ the average growth of the economy over the long term
++ the average rate of growth over the long run
+- growth in one year
+- the fastest growth ever reached
+- the average price rise over time
+boom
++ a period when the economy is growing quickly, a phase of the cycle
++ the stage of the economic cycle when growth is above trend
++ when GDP is growing rapidly and there is low unemployment
++ the peak of the economic cycle when growth is high
+- a phase of the cycle when GDP falls
+- a period of the cycle when growth is slow
+- the stage of the cycle when output is below trend
+asset-bubble
++ when house prices rise far above their real value and then crash
++ the price of an asset goes way above what it is worth, then it bursts
++ when house prices go far above their true value and then collapse
++ asset prices rising too high above what they're really worth until the bubble bursts
+- when house prices fall below their value
+- when all prices rise over time
+animal-spirits
++ the confidence of businesses and consumers which affects spending
++ emotions and instincts that drive investment decisions
++ how optimistic or pessimistic businesses feel, which affects investment
++ consumer and business confidence driving spending
+- making rational decisions about investment
+- copying the decisions of others
+herding
++ when people follow the crowd rather than thinking for themselves
++ copying what other investors are doing instead of using your own judgement
++ following what everyone else does instead of deciding for yourself
++ copying other people's decisions without your own judgement
+- making your own decision instead of copying others
+- buying an asset to sell later for a profit
+speculation
++ buying assets hoping the price will rise to make a profit
++ buying shares because you expect to sell them for more later
++ buying something hoping its price goes up so you can sell at a profit
++ trading assets to make money from expected price changes
+- buying machinery to increase output
+- copying other investors without thinking
+- saving money in a bank
+inflation
++ a sustained increase in the general price level
++ when prices in general rise over time
++ the rate at which average prices increase
++ prices rising on average over time
++ a general and sustained rise in prices
++ an increase in the cost of living
++ a persistent increase in the average price level
+- a fall in the general price level
+- when the price of one good rises
+- when prices stay the same
+- a fall in average prices
+deflation
++ a sustained fall in the general price level
++ when average prices decrease
++ negative inflation, prices are falling
++ a sustained decrease in average prices
++ when the overall price level goes down
++ falling prices in general across the economy
+- a fall in the rate of inflation
+- when prices rise more slowly
+- when inflation falls but prices still rise
+- a rise in the general price level
+- when the price of one good falls
+- a slower rise in the price level
+disinflation
++ when the rate of inflation falls but prices are still rising
++ prices are rising more slowly
++ inflation slows down, prices still go up
++ a falling rate of inflation, prices are still going up
++ inflation decreases but is still positive
++ prices increase at a slower rate
++ when inflation falls from 5% to 3% but prices still rise
+- when prices fall
+- when inflation rises faster
+- when prices are rising faster
+- the general price level falls
+- a negative inflation rate
+demand-pull
++ inflation caused by AD rising faster than AS
++ prices rise because there is too much demand and the economy can't supply enough
++ excess aggregate demand pulls prices up
++ a rise in prices because aggregate demand increases more than supply
++ when AD is growing faster than the economy's capacity
++ when aggregate demand rises faster than aggregate supply and pushes up prices
+- inflation caused by rising costs of production
+- prices rise because aggregate supply falls
+- prices rise because wages go up
+cost-push
++ inflation caused by an increase in costs of production
++ prices rise because wages and raw materials cost more
++ firms pass on higher energy costs
++ when higher production costs force firms to raise prices
++ inflation from rising wages and raw material prices
++ when the cost of oil goes up so firms put prices up
++ when firms face higher costs such as wages and raise their prices
+- inflation caused by rising aggregate demand
+- prices rise because consumers spend more
+- prices rise when costs of production fall
+- when demand for goods increases
+stagflation
++ high inflation and high unemployment at the same time
++ rising prices with low growth
++ inflation with recession
++ high inflation with high unemployment
++ low growth, high unemployment and high inflation
++ when inflation is high while the economy is in recession
++ stagnant growth and rising prices
++ rising inflation alongside rising unemployment
+- low inflation and high growth
+- low inflation and high unemployment
+- high inflation and low unemployment
+- high growth and high inflation
+unemployment
++ people without a job who are willing and able to work and looking for one
++ when someone is out of work but actively seeking work
++ when people who want to work can't find a job
++ those able and willing to work but who do not have a job
++ people who are jobless and seeking work
++ those without work who are actively looking for a job
+- people without a job who do not want one
+- people who have a job but want more hours
+- people not looking for work and without a job
+- people who have retired and are not working
+frictional
++ people who are between jobs for a short time
++ temporary unemployment while someone looks for a new job
++ when people have left one job and are looking for another, short term
++ the short time between leaving one job and starting a new job
+- long term unemployment because skills don't match new jobs
+- unemployment caused by a fall in demand
+- unemployment at certain times of year
+seasonal
++ unemployment at certain times of year such as in tourism
++ when workers like fruit pickers are only needed in the summer
++ when people are out of work at some times of the year such as ski instructors
++ jobs only needed in summer such as in farming
+- unemployment caused by a recession, such as in construction
+- people between jobs for a short time in retail
+- short term unemployment when changing jobs in tourism
+voluntary
++ when people choose not to work at the current wage
++ someone refuses a job at the going wage rate
++ when workers decide not to accept jobs at the current wage
++ choosing to be unemployed because the wage is too low
+- people who want to work at the going wage but can't find a job
+- people who can't find a job at the going wage
+- when there are no jobs at the current wage
+involuntary
++ people want to work at the current wage but can't find a job
++ workers are willing to accept a job at the going wage but there aren't enough jobs
++ wanting to work at the current wage rate but no jobs are available
++ being willing to work at the going wage but unable to find work
+- people who choose not to work at the going wage
+- people who are not willing to work at the going wage and cannot find a better job
+- people who are willing to work and have found a job
+phillips
++ an inverse relationship between inflation and unemployment
++ as unemployment falls inflation rises
++ a trade-off between unemployment and inflation
++ inflation goes up when unemployment goes down
++ a negative relationship between inflation and unemployment
++ when unemployment is low inflation is high
++ higher inflation comes with lower unemployment
+- as unemployment rises inflation rises
+- as unemployment falls inflation falls
+- a positive relationship between inflation and unemployment
+- as inflation rises unemployment rises
+price-stability
++ when inflation is low and stable, the target is 2%
++ prices rise slowly at around the 2% target
++ low steady inflation of 2%
++ a low and stable rate of inflation, 2% target
++ prices rising slowly by about 2 percent a year
++ inflation kept close to two percent
++ a low and steady inflation rate of 2%
++ inflation is low and stable at 2%
+- when inflation is high, above the 2% target
+- when inflation is at 10%
+- when prices keep changing quickly
+real-wage
++ wages adjusted for inflation
++ what your wage can actually buy after inflation
++ the purchasing power of your pay once price changes are taken into account
++ the wage after taking inflation into account
++ the purchasing power of wages, adjusted for prices
++ how much your wages can buy given price levels
++ nominal wage adjusted for inflation
+- the wage before adjusting for inflation
+- the amount of money you are paid
+- wages not adjusted for inflation
+inflation-expectations
++ what people think inflation will be, which affects wage demands
++ how much people expect prices to rise in the future, it affects pay claims
++ how much people believe prices will go up, which influences wage bargaining
++ predictions of future inflation that affect wages and prices
+- the current rate of inflation
+- the inflation target set by the government
+- what inflation was last year
+wage-price-spiral
++ when prices rise workers ask for higher wages which raises costs and prices again
++ higher wages lead to higher prices and then workers want even higher wages, and it repeats
++ higher prices lead workers to ask for pay rises, which push up firms' costs and prices
++ wages push prices up which push wages up in a cycle, as workers demand more
+- when wages fall so prices fall again
+- when wages are higher than prices
+- when workers are paid less for the same job again
+velocity
++ the number of times money changes hands in a year
++ how often a pound is spent in a given time
++ the speed money moves round the economy in a period
++ how many times a pound is used in a year
++ the rate at which money is spent over a period of time
+- the total amount of money in an economy at a time
+- how fast prices rise each year
+money
++ anything widely accepted to pay for goods and services
++ something people accept as a means of exchange
++ something widely accepted in exchange for goods
++ anything people accept as payment
+- a stock of assets a person owns
+- money earned from work
+- something you trade by barter
+money-market
++ where short term loans are made
++ the market for short-term borrowing and lending
++ the market for loans of less than a year
++ where banks borrow and lend to each other overnight
+- the market for long-term borrowing, shares and bonds
+- where currencies are bought and sold
+- where long term loans are made over many years
+capital-market
++ the market for long-term finance through shares and bonds
++ where firms raise long term money by selling shares
++ where governments and companies raise long term funds using bonds and shares
++ market for long term borrowing by issuing bonds
+- the market for short term loans
+- where machines are bought and sold
+- where currencies are traded over a long time
+- the market for short term borrowing using bonds
+forex
++ where currencies are traded
++ a market for buying and selling foreign currency
++ where you exchange one currency for another
++ the market where people trade currencies
++ buying and selling pounds for dollars
+- where goods are bought from other countries
+- where shares are bought and sold
+- the price of one currency in terms of another
+bond
++ a loan to the government which pays interest
++ an IOU from a company that pays a fixed coupon and is repaid at maturity
++ when a government borrows money and pays interest on it
++ debt issued by a firm which pays interest and is repaid later
+- part ownership of a company that pays dividends
+- a loan from a bank to a household
+- money put in a savings account that earns interest
+share
++ part ownership of a company that pays dividends
++ owning a stake in a firm and getting some of the profits
++ owning part of a company and receiving dividends
++ a unit of ownership of a firm that gives a dividend
++ a stake in a company that entitles you to dividends
+- a loan to a company that pays interest
+- a loan to a firm paid back from its profits
+- all of the profits a firm owns
+coupon
++ the fixed interest paid each year on a bond
++ the annual interest payment
++ a set amount paid to the bondholder every year
++ the interest paid on a bond every year
++ a fixed yearly payment to the bondholder
+- the price of the bond each year
+- the yield as a percentage of the price
+- the amount repaid when the bond ends
+- interest that changes every year with the market price
+yield
++ the coupon divided by the market price as a percentage
++ the interest as a percentage of the bond's price
++ the interest on a bond as a percent of its price
++ annual return divided by the bond's price
+- the fixed interest paid each year
+- the price of the bond as a percentage of the coupon
+- the price of the bond divided by the coupon
+- the amount repaid at the end
+maturity
++ when the bond is repaid
++ the date the loan is paid back
++ when the lender gets the face value back
++ the day the bond has to be repaid
++ when the bond ends and the money is returned
+- the date when the bond is issued
+- when the bond is sold
+- the date interest is paid
+commercial-bank
++ a bank that takes deposits and gives loans to people
++ a high street bank where people save and borrow money
++ it accepts deposits and makes loans
++ a bank for the public where you can save and get a mortgage
+- a bank that advises firms on mergers
+- the bank that sets interest rates
+- a bank that does not take deposits but makes loans to firms
+investment-bank
++ a bank that helps firms issue shares and advises on mergers
++ helps companies raise finance and trades in assets
++ a bank that arranges share issues for firms and advises on takeovers
++ it raises finance for companies and trades shares
+- a bank that takes deposits from households and lends to them
+- the bank that sets interest rates for the government
+- a bank that sells mortgages to people and helps them with trading up
+central-bank
++ the bank that sets interest rates and is lender of last resort
++ the bank of a country that controls monetary policy and issues banknotes
++ the Bank of England, it sets the interest rate and issues notes
++ it controls the money supply and acts as lender of last resort
++ it sets interest rates and regulates banks
+- a bank that takes deposits and gives loans
+- a bank with high interest rates on its savings accounts and good notes
+- a bank that helps firms issue shares
+monetary-policy
++ using interest rates and the money supply to control inflation
++ changing interest rates to influence aggregate demand
++ changing interest rates and the money supply to hit the inflation target
++ the central bank's use of interest rates to manage the economy
+- using government spending and tax to influence the economy
+- using taxes to control inflation
+- setting laws to control banks in the economy
+bank-rate
++ the interest rate set by the Bank of England which affects other interest rates
++ the MPC sets it and it influences mortgage rates
++ the base rate set by the Bank of England that influences mortgages and loans
++ the rate the central bank pays commercial banks on reserves, it affects other rates
+- the interest rate your bank pays on savings
+- the rate at which currencies are exchanged
+- the price banks charge customers for loans
+money-supply
++ the total amount of money in an economy including cash and bank deposits
++ all the notes, coins and bank deposits in circulation
++ the total stock of money in the economy, notes coins and deposits
++ the amount of cash and deposits in the economy
++ all the money in the economy, cash plus deposits
+- how often money is spent in an economy
+- the total income of an economy
+- the amount of tax banks collect
+- the total amount of loans made by banks
+liquidity
++ how easily an asset can be turned into cash
++ how quickly something can be converted into money without losing value
++ how easy it is to turn an asset into cash
++ the ability to sell an asset quickly for cash without it losing value
++ how fast you can convert an asset to cash
++ how easily assets can be converted to cash
+- how much profit an asset makes
+- how much money a bank has
+- the amount of cash you earn easily from an asset
+capital-ratio
++ a bank's capital as a percentage of its assets
++ shareholders' funds compared to loans
++ the bank's own capital divided by its loans
++ capital compared to the bank's assets
++ a bank's capital as a percentage of its loans
+- cash compared with deposits
+- the loans a bank makes as a share of deposits
+- a bank's cash as a percentage of its deposits
+liquidity-ratio
++ a bank's liquid assets compared to its deposits
++ cash as a proportion of what customers might withdraw
++ cash and liquid assets compared to deposits
++ how much cash a bank holds relative to withdrawals it may face
+- a bank's own capital compared to its loans
+- the share capital a bank holds against bad loans
+- loans compared with deposits
+last-resort
++ when the central bank lends to banks that can't borrow from anywhere else
++ the Bank of England giving emergency loans to banks
++ the Bank of England lends to a bank which has run out of cash
++ a central bank that lends to banks in a crisis when no one else will
+- when a commercial bank lends to people who cannot get a loan anywhere else
+- when banks refuse to lend in a crisis
+- when the government runs out of money
+transmission
++ how a change in interest rates affects AD and inflation
++ the way Bank Rate changes work through to spending and prices
++ how changes in the base rate feed through to spending and inflation
++ the process by which interest rates affect aggregate demand
+- how demand and supply set prices
+- how government spending raises national income
+- how a change in tax affects aggregate demand
+progressive
++ a tax where the rate rises as income rises
++ people on higher incomes pay a larger percentage of their income
++ takes a bigger proportion of income from the rich
++ as income rises you pay a higher percentage in tax
++ a tax that takes a larger share from those on higher incomes
++ the average tax rate goes up as you earn more
++ richer people pay a higher proportion of income
++ the higher your income the higher the percentage of tax you pay
+- a tax where the percentage paid falls as income rises
+- everyone pays the same percentage of income
+- the percentage of income paid is higher for poor people
+- people with low income pay a larger proportion
+- richer people pay a smaller proportion of income
+- as income rises the share paid falls
+regressive
++ a tax that takes a larger percentage of income from the poor
++ the proportion of income paid in tax falls as income rises
++ poorer people pay a higher share of their income
++ takes a higher percentage of income from poorer people
++ as income increases the percentage of it paid in tax decreases
++ low income households pay a larger proportion of income
++ poor people pay a larger percentage of their income than rich people
+- a tax where the rate rises as income rises
+- a tax that takes a larger percentage of income from the rich
+- richer people pay a larger share of their income
+- people on low incomes pay a smaller percentage
+- as income increases a higher percentage is paid in tax
+proportional
++ everyone pays the same percentage of their income
++ the tax rate is constant at all income levels
++ a flat tax rate on income
++ everybody pays the same rate of tax whatever they earn
++ the same percentage of income is paid at all incomes
++ the percentage of income paid is the same for all incomes
+- everyone pays the same amount of tax
+- the percentage rises as income rises
+- a tax that takes the same amount of money from every income
+direct-tax
++ a tax on income such as income tax
++ a tax on profits, for example corporation tax
++ tax taken from income or wealth like inheritance tax
++ tax paid directly on income such as national insurance
++ a tax on earnings like income tax
+- a tax on spending such as VAT
+- a tax on goods and services such as fuel duty
+- a tax on income such as VAT
+indirect-tax
++ a tax on spending such as VAT
++ a tax on goods and services, for example fuel duty
++ a tax on goods and services such as VAT
++ tax added to the price of products such as excise duty
+- a tax on income such as income tax
+- a tax on wealth such as inheritance tax
+- a tax on goods such as income tax
+budget-deficit
++ when government spending is more than tax revenue
++ the government spends more than it receives in tax
++ tax revenue is less than government spending
++ government expenditure exceeds tax revenue
++ when the government spends more than it gets in
++ G is greater than T
+- when tax revenue is greater than government spending
+- when imports are greater than exports
+- the government collects more tax than it spends
+- the total amount the government owes
+- T is greater than G
+budget-surplus
++ when tax revenue is more than government spending
++ the government receives more in tax than it spends
++ government spending is less than tax revenue
++ tax revenue exceeds government expenditure
++ when the government gets more tax than it spends
++ T is greater than G
+- when government spending is greater than tax revenue
+- the government spends more than it collects in tax
+- when exports are greater than imports
+- G is greater than T
+national-debt
++ the total amount the government owes from past borrowing
++ the accumulated total of past budget deficits
++ all the money the government has borrowed over time
++ how much the government owes in total after borrowing for years
++ the total stock of government borrowing over time
+- when spending is greater than tax in one year
+- the total amount households owe over time
+- the amount the government borrows in one year
+- the total money owed to the government over the years
+current-spending
++ day-to-day government spending such as nurses' wages
++ spending on running public services like teachers' pay
++ spending on the day to day running of services such as teachers' salaries
++ regular spending such as medicines
+- spending on long-term assets such as roads
+- spending on infrastructure such as schools
+- government spending on benefits such as pensions
+capital-spending
++ government spending on long-term assets such as roads
++ spending on infrastructure like hospitals
++ investment spending on things like new roads and railways
++ government spending on infrastructure such as bridges
+- day-to-day spending such as nurses' wages
+- daily spending on running hospitals
+- spending on teachers pay in schools for the long term
+transfer
++ money paid by the government with nothing given in return, such as pensions
++ a payment not in exchange for any work, for example universal credit
++ money from the government for which no good or service is given, like universal credit
++ benefits paid without any work in return
+- a payment to firms to lower costs
+- wages paid to public sector workers for their work
+- payment for goods and services such as school meals
+expansionary
++ increasing government spending or cutting tax to increase AD
++ lower taxes and higher spending to boost growth
++ the government spends more to raise aggregate demand
++ when the government cuts taxes or spends more to increase aggregate demand
++ tax cuts and more government spending to stimulate the economy
++ increased government spending which raises AD
++ raising government spending to increase AD
++ increasing spending or cutting taxes to boost demand
+- cutting spending and raising taxes to reduce AD
+- lowering interest rates to increase AD
+- raising taxes to increase AD
+- cutting government spending to increase growth
+- reducing spending to lower AD
+contractionary
++ cutting government spending or raising taxes to reduce AD
++ higher taxes and lower spending to lower demand
++ the government spends less to reduce inflation
++ when the government raises taxes or spends less to decrease aggregate demand
++ tax rises and spending cuts to reduce AD
++ cutting spending to reduce demand
+- increasing spending and cutting taxes to increase AD
+- raising interest rates to reduce AD
+- cutting taxes to reduce AD
+- increasing government spending to reduce AD
+- increasing spending to boost AD
+discretionary
++ deliberate changes in government spending or tax
++ when the government chooses to change taxes or spending
++ when the government deliberately changes tax and spending
++ a decision by the government to alter spending or taxes
+- automatic changes in spending and tax over the cycle
+- deliberate changes in interest rates
+- tax changes that happen automatically without a decision
+supply-side-policy
++ government policies to increase productive capacity
++ policies that aim to increase aggregate supply
++ measures by the government to shift LRAS right
++ government policy to improve the productive potential of the economy
++ actions by the government that raise productivity and shift LRAS to the right
+- policies to increase aggregate demand
+- government spending to increase AD in the short run
+- using tax to increase demand
+free-market-ssp
++ policies that reduce government involvement and increase incentives, such as tax cuts
++ making markets freer, for example deregulation
++ increasing competition through privatisation
++ removing regulation to increase competition, such as privatisation
++ letting markets work more freely with better incentives, like lower income tax
+- more government spending on education
+- government spending more on training to increase incentives and benefits
+- raising taxes to pay for schools
+interventionist-ssp
++ the government spends money to improve the supply side, such as on education
++ direct government action, for example spending on infrastructure
++ government spending to raise productivity such as training
++ the state steps in directly, like building infrastructure
+- cutting taxes to improve incentives
+- the government deregulates and privatises industries
+- less government spending and lower taxes
+human-capital
++ the skills and knowledge of workers
++ the education and training of the workforce that makes it productive
++ the skills, education and experience of the workforce
++ workers' knowledge and training
+- the machines used by workers
+- the number of workers
+- money people save
+labour-flexibility
++ how easily wages and workers adjust to changes in the market
++ how quickly the labour market responds when demand changes, by changing hours or wages
++ how easily firms can hire and fire workers
++ how easy it is for workers to change hours and jobs
++ how quickly wages adjust to demand and supply
+- how much each worker produces
+- when workers have fixed wages that cannot change
+- when workers find it hard to change jobs
+infrastructure
++ basic facilities an economy needs such as roads
++ physical systems that support the economy, like railways and broadband
++ the basic structures a country needs like roads and railways
++ networks such as transport and energy that support the economy
+- the skills of workers such as nurses in hospitals
+- goods sold in shops
+- the number of firms in the energy industry
+industrial-policy
++ when the government supports certain industries
++ government help such as subsidies for key sectors
++ government supporting particular industries to help them grow
++ subsidies to specific sectors
+- government policy to help all firms equally by cutting tax
+- policy to increase competition between firms
+- using interest rates to help some people
+trickle-down
++ tax cuts for the rich eventually benefit the poor
++ when the wealthy spend and invest more it creates jobs for others
++ when the rich get tax cuts they spend more and create jobs
++ wealth of the rich passes down to the poor through jobs and spending
++ tax cuts for the rich that end up helping poor people through more jobs
+- when the rich get richer and the poor get poorer
+- when money is taken from the rich by tax and given to the poor
+exchange-rate
++ the price of one currency in terms of another
++ how much one currency is worth against another
++ the value of the pound against the dollar
++ how much of one currency you get for another currency
++ the value of one currency against other currencies
++ the price of one currency against another
+- the price of goods from another country
+- the interest rate in another country
+- the amount of goods you can exchange
+appreciation
++ a rise in the value of a currency due to market forces
++ when the pound gets stronger against other currencies
++ an increase in the value of the pound against other currencies
++ when a currency becomes worth more because of demand for it
++ when a floating currency rises in value
++ when the pound rises in value because demand for it increases
+- a fall in the value of a currency due to market forces
+- when the government raises the value of a fixed exchange rate
+- when a currency gets weaker against another
+- the value goes down as supply increases
+depreciation
++ a fall in the value of a currency due to market forces
++ when the pound gets weaker against other currencies
++ a decrease in the value of the pound against other currencies
++ when a currency becomes worth less because supply rises
++ when a floating currency falls in value
++ when the pound falls in value because supply of it increases
+- a rise in the value of a currency due to market forces
+- when the government lowers the value of a fixed currency
+- when a currency gets stronger as supply falls
+devaluation
++ when the government lowers the value of its fixed currency
++ a deliberate reduction in the value of a fixed exchange rate
++ the government cuts the value of its fixed exchange rate
++ when a pegged currency is lowered on purpose
+- when market forces lower the value of a floating currency
+- when the government raises the value of a fixed currency
+- the value falls because of demand and supply
+revaluation
++ when the government raises the value of its fixed currency
++ a deliberate increase in a fixed exchange rate
++ the government increases the value of its fixed exchange rate
++ when a pegged currency is raised on purpose
+- when market forces raise a floating currency
+- when the government lowers the value of a fixed currency
+- a deliberate reduction in the fixed exchange rate
+floating
++ an exchange rate determined by demand and supply without government intervention
++ set by market forces, the government does not intervene
++ demand and supply decide the exchange rate with no intervention
++ market forces set the exchange rate and the central bank does not get involved
+- an exchange rate set by the government
+- an exchange rate fixed by the central bank, not by market forces
+- the government sets it and demand and supply do not matter
+fixed
++ an exchange rate kept at a certain level by the central bank
++ when the government pegs its currency to another
++ an exchange rate set by the government
++ a currency tied to the dollar by the central bank
++ the government keeps the exchange rate at one level
++ when the central bank keeps the currency at a set value
+- an exchange rate set by demand and supply
+- when the government does not intervene in the same market
+- a rate that is not set by the government
+tariff-def
++ a tax on imports
++ a charge on goods coming into a country
++ tax on imported goods
++ a tax placed on goods from abroad
+- a limit on the amount of imports
+- a tax on exports
+- a payment to firms that export
+quota
++ a limit on the number of goods imported
++ a maximum amount of a good that can be imported
++ a restriction on how much of a good can be imported
++ a cap on the volume of imports
+- a tax on imports
+- the amount of tax paid on imports
+- a limit on exports
+- a ban on all imports
+export-subsidy
++ money the government gives to exporters so they can sell more cheaply abroad
++ a government grant to domestic firms to lower the price of their exports overseas
++ the government pays domestic firms so their exports are cheaper abroad
++ a payment by the government to exporters to make them more competitive
+- a tax on goods sold abroad paid to the government
+- a government payment to firms to import cheap goods from abroad
+- a government limit on foreign goods
+protectionism
++ when a government restricts imports to protect domestic firms
++ using tariffs and quotas to help home industries
++ limiting imports to help domestic producers
++ policies such as tariffs that protect home industries from foreign competition
++ government policies that limit imports so domestic firms are protected
+- when a government removes barriers so foreign goods can compete with home firms
+- reducing tariffs to help domestic consumers
+- trade between countries without tariffs
+free-trade
++ trade between countries without tariffs or quotas
++ international trade with no barriers
++ countries trading without any barriers
++ imports and exports with no tariffs or quotas
+- trade between countries with tariffs
+- when countries protect their industries with no imports
+- trade within a country with no taxes
+free-trade-area
++ countries with no tariffs between them but each sets its own tariffs on other countries
++ no trade barriers between members, who keep their own tariffs on non-members
++ countries remove tariffs between each other but keep their own tariffs for outsiders
++ no tariffs between members, each country decides its own external tariffs
+- countries with no tariffs between them and a common external tariff
+- one country with no tariffs
+customs-union
++ countries with no tariffs between them and a common external tariff
++ free trade between members and the same tariff on non-members
++ countries have no tariffs between them and all charge the same external tariff
++ free trade inside and a common tariff on outside countries
+- countries with free trade that each set their own tariffs on non-members
+- countries that share a currency
+single-market
++ countries with free movement of goods, services, capital and labour
++ no barriers to the movement of goods and people between members
++ goods, services, people and capital can move freely between countries
++ a group of countries with no barriers to the movement of labour, goods and capital
+- countries that share one currency
+- countries with tariffs on goods and services
+- a market with one seller of services
+currency-union-def
++ countries that share a currency and a central bank
++ countries using the same currency with one interest rate, like the eurozone
++ countries which use one currency and have a common monetary policy
++ countries sharing the euro with interest rates set by the ECB
+- countries with free trade and a common external tariff
+- when countries fix their exchange rates to one currency
+- countries that each have their own currency and central bank
+balance-of-payments
++ a record of all transactions between a country and the rest of the world
++ all the money flowing in and out of a country to other countries
++ a record of a country's transactions with other countries
++ a summary of money going in and out of a country from abroad
+- government spending minus tax revenue
+- exports minus imports
+- a record of the government's spending in a country
+current-account
++ the part of the balance of payments covering trade in goods and services and income flows
++ exports minus imports plus primary and secondary income
++ trade in goods and services plus primary and secondary income
++ records exports, imports, investment income and transfers
+- a record of investment flows such as FDI between countries
+- trade in goods
+- a record of buying and selling assets abroad and the income
+- a bank account you use for daily payments
+ca-deficit
++ when imports of goods and services are greater than exports
++ more money leaves the country than comes in from trade and income
++ when a country spends more on imports than it earns from exports
++ when the value of imports exceeds the value of exports
++ money going out is greater than money coming in from trade and income flows
+- when exports are greater than imports
+- when government spending is greater than tax revenue
+- more money comes in than goes out from trade
+- when imports are less than exports
+- when a country earns more from exports than it spends on imports
+primary-income
++ income from investments abroad such as dividends
++ money earned from overseas assets, for example interest and profits
++ income earned on overseas investments like interest and profits
++ profits and dividends earned from assets abroad
++ income from assets owned abroad like dividends
+- money sent abroad with nothing in return such as aid
+- money from selling exports of goods
+- wages paid by UK firms to UK workers
+secondary-income
++ transfers with nothing in return such as foreign aid
++ money sent home by migrant workers, remittances, nothing is given in return
++ money transferred between countries for nothing in return like aid
++ gifts and transfers such as remittances
+- income from investments abroad such as dividends
+- profits sent home
+- money from exports of goods
+switching
++ policies that make people buy domestic goods instead of imports, such as tariffs
++ getting consumers to switch from imports to home goods by devaluing the currency
++ policy to get people to buy home produced goods rather than imports, like quotas
++ making imports more expensive so people buy domestic goods, such as with a tariff
++ a tariff that makes people buy home goods instead of imports
+- reducing spending on imports by raising income tax to lower demand at home
+- policies that make consumers buy imports instead of domestic goods, such as a currency appreciation
+- cutting total spending in the economy
+reducing
++ policies that reduce total demand so people buy fewer imports, such as higher taxes
++ cutting aggregate demand to cut imports, for example raising interest rates
++ policy which lowers aggregate demand to cut imports, such as higher taxes
++ reducing consumer spending through higher interest rates
++ raising income tax to reduce spending on imports
++ higher taxes to lower aggregate demand
+- a tariff that makes people buy home goods instead of imports
+- policies that increase demand such as lower taxes
+- lowering taxes to increase spending
+infant-industry
++ a new industry that can't compete with foreign firms yet
++ a young industry that has not gained economies of scale
++ a young industry that needs protection from foreign competition
++ a newly set up industry not yet able to compete
+- an old industry that can no longer compete
+- an industry that makes baby goods
+- an established industry that competes with foreign firms
+dumping
++ selling goods abroad below the cost of production
++ when a country exports goods at less than cost price
++ selling a product in a foreign market for less than at home
++ exporting goods at below cost
++ selling in another country for less than it cost to make
+- throwing waste in other countries
+- selling goods abroad above the cost of production
+- selling goods at home below cost
+- buying cheap goods from abroad at lower cost
+hot-money
++ money moving between countries to get the highest interest rate
++ short-term flows of money chasing better returns abroad
++ money that flows round the world looking for the best interest rates
++ short term investment moving to countries with high interest rates
+- money invested in factories abroad for the long term to make a profit
+- money the government gives to other countries
+- stolen money moved abroad
+competitiveness
++ how well a country can sell its goods abroad in terms of price and quality
++ the ability of firms to compete in global markets on cost and quality
++ how able a country is to sell exports based on price and quality
++ being able to compete with foreign firms on price
+- how many firms are in a market selling abroad
+- when a country can make goods at a lower opportunity cost
+- buying goods from abroad at a cheap price
+development
++ an improvement in living standards including health and education
++ a rise in people's quality of life, such as life expectancy
++ improving the quality of life and health of people in a country
++ better living standards, education and health
+- an increase in real GDP
+- a rise in the productive potential of a country
+- a fall in living standards and health
+aid
++ money given to a poorer country
++ help such as grants or cheap loans to developing countries
++ rich countries giving money to developing countries
++ gifts or loans to less developed countries
+- money a firm invests in a poorer country to make a profit
+- a tax on goods from poorer countries
+- benefits given to poor people by their government

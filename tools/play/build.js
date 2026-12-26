@@ -26,7 +26,7 @@ const topicOf = (c) => {
 const files = fs.readdirSync(at('play')).filter((f) => /^cards-.*\.js$/.test(f)).sort(), box = vm.createContext({ console }); box.window = box;
 vm.runInContext(read('play/tables.js'), box); box.CARDS = [];
 files.forEach((f, i) => { const n = box.CARDS.length; vm.runInContext(read('play/' + f), box, { filename: f }); box.CARDS.slice(n).forEach((c) => { c.file = i; }); });
-const AFTER = ['cards-econ-rest.js']; // files where a card with no tier waits until after the mock
+const AFTER = ['cards-econ-rest.js', 'cards-econ-definitions-rest.js']; // files where a card with no tier waits until after the mock
 const cards = box.CARDS.filter((c) => LIVE.includes(c.subj)), ids = new Set(), names = new Set(), bad = [];
 cards.forEach((c, i) => {
   c.i = i; c.t = topicOf(c); c.tier = c.tier || (AFTER.includes(files[c.file]) ? 3 : 1);
