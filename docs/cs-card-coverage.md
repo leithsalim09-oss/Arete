@@ -152,15 +152,15 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Integrity when data is updated online | `cs-lost-update` JQK, `cs-double-booking` Q |
 | Dangers of holding personal data | `cs-data-dangers` Q |
 | Clerical procedures, access levels, passwords and write protection | `cs-clerical` Q, `cs-access-levels` QK, `cs-password-rules` QK, `cs-two-factor` QK, `cs-write-protect` QK, `cs-firewall` QK |
-| Why cryptography is needed | `cs-sym-why` Q, `cs-update-check` Q **(more to come)** |
+| Why cryptography is needed | `cs-crypto-why` QK, `cs-sym-why` Q, `cs-update-check` Q |
 | Cryptography techniques | `cs-sym-asym` JQK, `cs-sym-steps` JQ, `cs-asym-steps` JQK, `cs-digital-signature` JQK, `cs-dh-process` JQK, `cs-password-hash` JQK |
 | Following a cryptography algorithm | `cs-cipher-code` QK, `cs-caesar` QK, `cs-mod-encrypt` QK, `cs-dh-calc` QK, `cs-xor-encrypt` JQK |
-| Comparing the strength of techniques | **No card yet** |
+| Comparing the strength of techniques | `cs-cipher-strength` JQK |
 | Biometrics and where they are used | `cs-biometrics` JQ |
-| Gains and drawbacks of biometrics | `cs-biometric-objections` Q **(more to come)** |
-| Problems of capturing, storing and processing biometric data | `cs-biometric-steps` JQ **(more to come)** |
-| Threats | `cs-malicious` JQ, `cs-phishing` QK **(more to come)** |
-| Contingency planning | `cs-dr-options` JQK, `cs-backup-plan` Q **(more to come)** |
+| Gains and drawbacks of biometrics | `cs-biometric-compare` QK, `cs-biometric-objections` Q |
+| Problems of capturing, storing and processing biometric data | `cs-biometric-steps` JQ, `cs-biometric-problems` JQK |
+| Threats | `cs-malicious` JQ, `cs-attack-kinds` JQK, `cs-phishing` QK |
+| Contingency planning | `cs-contingency` JQK, `cs-dr-options` JQK, `cs-backup-plan` Q |
 | Malicious and accidental damage | `cs-malicious` JQ |
 | Malware and how it gets in | `cs-malware-types` JQK, `cs-malware-entry` QK, `cs-byod-risks` Q, `cs-byod-measures` JQ, `cs-plan-attacks` Q |
 | Black hat and white hat hacking, and penetration testing | `cs-hats` QK, `cs-pen-test` Q, `cs-plan-hotel` Q |
