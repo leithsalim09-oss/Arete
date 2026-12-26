@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
   const paper = async (how) => {
     const p = await open(); await p.goto(url); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000);
     await p.evaluate(() => { location.hash = '#/wheel?t=' + A.subject('maths').topics.find((t) => t.name.startsWith('1.8.7 ')).id; });
-    await p.click('.mks button:not([disabled])'); await p.waitForFunction(() => location.hash === '#/papers/sit');
+    await p.waitForSelector('.tdo .go.big'); await p.evaluate(() => A.v4.drill('maths', A.parseRoute().q.t, 10, 'B')); await p.waitForFunction(() => location.hash === '#/papers/sit');
     const pad = await p.waitForSelector('.pad'); await pad.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); const r = await pad.boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); for (let i = 0; i < 20; i++) await p.mouse.move(r.x + 60 + i * 6, r.y + 40 + i % 5); await p.mouse.up();
     await p.evaluate(() => A.acts.pFinish()); await p.waitForSelector('[data-act=pSubmit]');
     if (how === 'reload') await p.evaluate(() => addEventListener('hashchange', () => A.saveSettled().then(() => location.reload()), { once: true })); // what app.js does

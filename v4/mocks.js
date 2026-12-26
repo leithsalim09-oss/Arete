@@ -1,5 +1,5 @@
-/* Mocks: three leather books. Open one, and its pages list the exam's topics in order of importance. Pick how hard and
-   how many marks, and the paper opens. The papers themselves are the app's own (A.startPaper, test.js A.acts.tMock2). */
+/* Mocks: three leather books. Open one, and its pages list the exam's topics in order of importance. Each
+   row carries on the climb to that topic's next grade (climb.js, v4/climb.js). The whole mock is the app's own (test.js A.acts.tMock2). */
 (function () {
   const A = window.A, V = A.v4, esc = A.esc, $ = V.$, $$ = V.$$;
   A.routes['test/list'] = Object.assign({}, A.routes.test); // every topic with its lessons, cards and last drills
@@ -50,8 +50,8 @@
   /* ---------- the open book ---------- */
   const tome = (k) => `<div class="bg tablet" style="--k:${INK[k]}"></div><div class="tome ${k}" style="--bk:url(${new URL(V.img('open-' + k), location.href.split('#')[0]).href})"><section class="pg pgl">${head(k)}</section><section class="pg pgr"></section></div>`;
   const head = (k) => {
-    const e = exam(k), marks = e.marks || 100, mins = Math.ceil(marks * (A.PAPER_PACE[k] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rest = V.examsOf(k).filter((x) => x !== e);
-    return `<div class="pgh"><h1>${esc(A.subject(k).name)}<button class="lock-dot" data-act="entryGoals" aria-label="View entry requirements">.</button></h1><p>${esc(e.name)}, ${V.date(e.date, { day: 'numeric', month: 'long' })}. ${marks} marks, ${mins >= 60 ? `${Math.floor(mins / 60)} h${mins % 60 ? ' ' + mins % 60 + ' min' : ''}` : mins + ' min'}.</p><div class="hrow">${V.gseg()}<button class="go" data-act="v4mock" data-e="${esc(e.id)}">Sit the whole mock</button></div><p class="tl4">${rest.map((x) => `<a href="#/test?exam=${encodeURIComponent(x.id)}">${esc(x.name)}</a>`).join('')}<a href="#/test/list?exam=${encodeURIComponent(e.id)}">Lessons and decks</a><a href="#/unseen">Unseen papers</a></p></div>`;
+    const e = exam(k), marks = e.marks || 100, mins = Math.ceil(marks * (A.PAPER_PACE[k] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rest = V.examsOf(k).filter((x) => x !== e), line = V.subjectLine(V.subjectGrade(k, e.topicIds));
+    return `<div class="pgh"><h1>${esc(A.subject(k).name)}<button class="lock-dot" data-act="entryGoals" aria-label="View entry requirements">.</button></h1><p>${esc(e.name)}, ${V.date(e.date, { day: 'numeric', month: 'long' })}. ${marks} marks, ${mins >= 60 ? `${Math.floor(mins / 60)} h${mins % 60 ? ' ' + mins % 60 + ' min' : ''}` : mins + ' min'}.</p>${line ? `<p class="sgr">${line}</p>` : ''}<div class="hrow">${V.gseg()}<button class="go" data-act="v4mock" data-e="${esc(e.id)}">Sit the whole mock</button></div><p class="tl4">${rest.map((x) => `<a href="#/test?exam=${encodeURIComponent(x.id)}">${esc(x.name)}</a>`).join('')}<a href="#/test/list?exam=${encodeURIComponent(e.id)}">Lessons and decks</a><a href="#/unseen">Unseen papers</a></p></div>`;
   };
   // the topics, dealt out over as many pages as they need
   let headH = 230; // how tall the first page's heading is, remembered while another page is open
@@ -66,7 +66,7 @@
     const L = list(k), any = L.some((x) => x.pri), stats = L.some((x) => x.w);
     return `<ol>${l.map((x) => {
       const i = L.indexOf(x), g = A.topicGrade(x.id), sec = !any ? (i ? '' : 'Topics') : i === 0 && x.pri ? 'Priority' : !x.pri && (i === 0 || L[i - 1].pri) ? 'Also on the paper' : '';
-      return `${sec ? `<li class="sec">${sec}${i === 0 && stats ? '<b>Marks a paper</b>' : ''}</li>` : ''}<li class="ct${key(x) === picked ? ' on' : ''}${x.has ? '' : ' none'}" data-n="${esc(key(x))}"><button class="nm" data-act="v4row"${x.has ? '' : ' disabled'}>${V.rk(g ? g.g : '')}<span>${esc(x.n)}</span></button><i></i><em>${x.has ? (x.w ? Math.round(x.w * 10) / 10 : '') : 'No questions yet'}</em>${x.has ? `<div class="mk">${V.marksFor(k).map((m) => `<button data-act="v4sit" data-m="${m}"${V.mkHas(k, x.id, m) ? '' : ' disabled'} aria-label="${m === 'mcq' ? 'Multiple choice' : m + ' marks'} on ${esc(x.n)}">${V.mkLabel(m)}</button>`).join('')}<small>${k === 'econ' ? '' : 'marks'}</small></div>` : ''}</li>`;
+      return `${sec ? `<li class="sec">${sec}${i === 0 && stats ? '<b>Marks a paper</b>' : ''}</li>` : ''}<li class="ct${key(x) === picked ? ' on' : ''}${x.has ? '' : ' none'}" data-n="${esc(key(x))}"><button class="nm" data-act="v4row"${x.has ? '' : ' disabled'}>${V.rk(g ? g.g : '')}<span>${esc(x.n)}</span></button><i></i><em>${x.has ? (x.w ? Math.round(x.w * 10) / 10 : '') : 'No questions yet'}</em>${x.has ? `<div class="ink">${V.climbInk(g, x.id, x.sub)}</div>` : ''}</li>`;
     }).join('')}</ol>`;
   };
   const fill = () => {
@@ -153,7 +153,6 @@
     lift(k); history.pushState(null, '', '#/test?exam=' + encodeURIComponent(exam(k).id)); // so the browser's own Back shuts the book
   };
   A.acts.v4row = (el) => { picked = el.closest('.ct').dataset.n; $$('.ct').forEach((c) => c.classList.toggle('on', c.dataset.n === picked)); };
-  A.acts.v4sit = (el) => { const [id, sub] = el.closest('.ct').dataset.n.split('|'); V.drill(open, id, el.dataset.m === 'mcq' ? 'mcq' : +el.dataset.m, V.rank(), sub); };
   A.acts.v4mock = (el) => { V.rank(); if (!A.paperInProgress() || confirm('A paper is already running. Throw it away and start this one?')) A.acts.tMock2(el); };
   A.acts.v4turn = (el) => { if (!$('.lf')) flip(+el.dataset.d); };
   Swipe(() => open && !moving && V.key() === 'mocks' && $('.tome') && !$('.lf'), (d) => { if (!$(`.tome .turn.${d > 0 ? 'r' : 'l'}`) || narrow()) return false; flip(d); });

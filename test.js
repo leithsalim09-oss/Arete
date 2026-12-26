@@ -46,8 +46,8 @@
   const doneShape = (id) => (A.state.papers || []).filter((p) => p.shape === id).sort((a, b) => b.ts - a.ts);
 
   // the rank you pick sets the paper's grade, so questions are chosen by rating around it (the same windows as Race sim papers)
-  const RANKS = [['any', 'Any'], ['D', 'D'], ['C', 'C'], ['B', 'B'], ['A', 'A'], ['A*', 'A*'], ['S', 'S']];
-  const RATE = { D: 1250, C: 1400, B: 1550, A: 1700, 'A*': 1900, S: 2050 };
+  const RANKS = [['any', 'Any'], ['B', 'B'], ['A', 'A'], ['A*', 'A*'], ['S', 'S']];
+  const RATE = { B: 1550, A: 1700, 'A*': 1900, S: 2050 };
   const rank = () => { const g = localStorage.getItem('arete.testRank') || 'A'; return RANKS.some((r) => r[0] === g) ? g : 'A'; };
   A.acts.tRank = (el) => { try { localStorage.setItem('arete.testRank', el.dataset.v); } catch (e) { /* blocked */ } A.render(); };
   const near = (q, g) => RATE[g] ? A.qRating(q) >= RATE[g] - 125 && A.qRating(q) <= RATE[g] + 175 : true;
@@ -126,7 +126,7 @@
     const a = A1[0], b = a && B1.find((q) => half(q) !== half(a));
     if (!a || !b) return null;
     const qs = [a, b], tot = marksOf(qs), avg = (A.qRating(a) + A.qRating(b)) / 2;
-    return { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: A.gradeFor(avg), R: 0, on: 0 };
+    return { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: A.rankOf(avg), R: 0, on: 0 };
   };
   // the mock: one paper over every topic of the exam, its marks and the subject's own pace (papers.js A.PAPER_PACE)
   const startMock = (e) => {

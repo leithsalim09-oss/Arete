@@ -22,7 +22,7 @@
     READY: 3,                                                 // ready (not resting) questions a session needs
     EXAM_HALF: 14,                                            // exam pressure is 1/(1 + days/EXAM_HALF)
     TOP_RATING: 1900,                                         // the rating of an A*, what weakness is measured against
-    SLIP_WARN: 7,                                             // days before a grade slips when "about to slip" starts to rise
+    SLIP_WARN: 7,                                             // days before a grade has to be defended when that starts to count
     SUBJECT_FLOOR_DAYS: 3,                                    // a subject with something to test gets a slot at least this often
     SAME_SUBJECT: 0.8,                                        // each slot already given to a subject multiplies its other topics by this
     YESTERDAY: 0.5,                                           // played yesterday and not due: need halves
@@ -82,7 +82,7 @@
   }
 
   /* ---------- the need score of one topic ---------- */
-  // t: { id, subjectId, name, grade (E..S or null), slipped (bool), slipIn (days to the next slip, 0 if slipped), r, conf (0..1),
+  // t: { id, subjectId, name, grade (B..S, 'under B', or null when never tested), slipped (its grade has to be defended), slipIn (days until it has to be, or null), r, conf (0..1),
   //      last (ts or null), scores (recent session scores, newest last), sched {gapIdx, missN, due, gap}, sessions7 (sessions in the last 7 days), bank (all its questions), order (spec order), ready (questions not resting),
   //      examDays (days to its soonest exam or test, or null), examName, readiness (0..1 for that exam), snoozeUntil, pinned }
   function need(t, now) {
@@ -116,8 +116,8 @@
     if (!t.grade) bits.push([9, t.tier === 2 ? 'You have not revised this yet, so it only finds out where you are starting from.' : t.tier != null ? 'You have revised this but not been tested on it yet.' : 'Not measured yet, so the app cannot tell where you stand.']);
     if (t.examDays != null && t.examDays <= CFG.EXAM_SHOW) add('exam', (t.examName || 'An exam') + ' is in ' + t.examDays + ' days and this topic is ' + pct(t.readiness || 0) + '% ready.');
     if (P.overdue > 0) add('overdue', 'It was due ' + Math.max(1, Math.round(late)) + (Math.round(late) <= 1 ? ' day' : ' days') + ' ago' + (t.scores && t.scores.length ? ', and you scored ' + pct(t.scores[t.scores.length - 1]) + '% last time.' : '.'));
-    if (P.slip > 0) add('slip', t.slipped ? 'Its grade has slipped after time without work.' : 'Slips a grade in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' without work.');
-    if (P.weak > 0.3) add('weak', 'One of your weaker topics' + (t.grade ? ' (grade ' + t.grade + ')' : '') + '.');
+    if (P.slip > 0) add('slip', t.slipped ? 'It was left so long that its grade has to be defended.' : 'Its grade has to be defended in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' if you leave it.');
+    if (P.weak > 0.3) add('weak', 'One of your weaker topics' + (!t.grade ? '' : t.grade === 'under B' ? ' (working towards B)' : ' (grade ' + t.grade + ')') + '.');
     if (t.grade && P.info > 0.5) add('info', 'The app is not sure of this grade yet.');
     bits.sort((a, b) => b[0] - a[0]);
     return bits.slice(0, 2).map((b) => b[1]).join(' ') || 'Keeps the topic warm.';

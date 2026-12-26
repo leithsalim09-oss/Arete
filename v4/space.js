@@ -2,7 +2,7 @@
    when you come back. The two talk by message: grades, finished papers and lessons go in, page counts come out. Its pages are kept on
    this device (IndexedDB, 'arete-notebook') and sync by themselves (space/cloud.js). */
 (function () {
-  const A = window.A, V = A.v4, L = A.TOPIC_LADDER, HOME = location.origin;
+  const A = window.A, V = A.v4, HOME = location.origin;
   let frame = null, ready = false, want = {}, post = [];
   const kept = (k, d) => { try { return JSON.parse(localStorage.getItem('arete-space-' + k)) || d; } catch (e) { return d; } }, keep = (k, v) => { try { localStorage.setItem('arete-space-' + k, JSON.stringify(v)); } catch (e) { /* blocked */ } };
   let by = kept('pages', {}), held = new Set(kept('sets', [])), told = {}; // pages on each topic, papers in Space, and each lesson as Space last had it
@@ -12,7 +12,7 @@
   // what Space says about one topic: marks you gave its loose pages, and the Qualifying papers with it in
   let scored = kept('marks', {}); V.spaceMarks = (id) => ({ marks: (scored.marks || []).filter((x) => x.tid === id), laps: (scored.laps || []).filter((x) => x.tids.includes(id)) });
   V.inSpaceKind = (sid) => /^(maths|cs|econ)$/.test(sid); // the subjects that have a symbol and a book
-  const grades = () => { const o = {}; A.state.subjects.forEach((s) => s.topics.forEach((t) => { const g = A.topicGrade(t.id); if (g) o[t.id] = { g: g.g, at: L.indexOf(g.g) + g.prog }; })); return o; };
+  const grades = () => { const o = {}; A.state.subjects.forEach((s) => s.topics.forEach((t) => { const g = A.topicGrade(t.id); if (g) o[t.id] = { g: g.g, at: A.topicLevel(g) }; })); return o; };
   const say = (m) => { if (ready) frame.contentWindow.postMessage({ arete: 1, ...m }, HOME); };
   const build = () => { if (frame && had !== names()) { frame.remove(); frame = null; ready = false; } if (!frame) { had = names(); frame = document.createElement('iframe'); frame.id = 'space'; frame.title = 'Space'; frame.allow = 'clipboard-read; clipboard-write'; frame.src = 'space/index.html'; document.body.append(frame); } };
   // Space reads the topics once, as it loads, so it starts again if they have changed since

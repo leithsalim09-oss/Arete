@@ -1,0 +1,33 @@
+/* Rounds, claim laps and the bar to the next grade (v4/climb.js) */
+/* in a Mocks book: written on the page */
+.ct .ink { position:relative;display:flex;align-items:center;gap:12px;width:186px;flex:none;justify-content:flex-end;pointer-events:none }
+.inkbar { display:block;flex:0 0 58px;height:7px;border:1.3px solid #6d4a2c;border-radius:9px 6px 8px 5px;overflow:hidden;rotate:-.6deg }
+.inkbar s { display:block;height:100%;background:color-mix(in srgb,var(--g) 72%,#4a2a12) }
+.inkgo { pointer-events:auto;height:38px;padding:0 2px;background:none;font:18px/1 Fell,serif;color:#6e2412;white-space:nowrap;min-width:96px;text-align:right;text-decoration:underline;text-decoration-color:#6e241255;text-decoration-thickness:1.3px;text-underline-offset:4px }
+.inkgo:hover, .ct.on .inkgo { color:#a3231a;text-decoration-color:currentColor }
+.inkgo.hot { color:#a3231a;text-decoration-color:#a3231a;text-decoration-style:wavy }
+.inkbar[data-g=S] s { background:#7f98de }
+.pg .sgr { display:flex;align-items:center;gap:10px;margin:-4px 0 14px }
+.tside .sgr { display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--soft) }
+.pg .rk[data-g=""], .pg .rk[data-g="–"] { color:#6d543a;border-color:#6d543a80 }
+/* the bar */
+.fillb { display:grid;gap:7px }
+.fillb span { display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--hi) } .fillb em { font-style:normal;color:var(--soft) }
+.fillb u { display:block;height:12px;border-radius:9px;background:#ffffff1c;overflow:hidden } .fillb s { display:block;height:100%;border-radius:9px;background:color-mix(in srgb,var(--g) 78%,#fff);transition:width 1.1s cubic-bezier(.3,.8,.2,1) }
+.fillb.wide { padding:16px 0 4px } .fillb.wide u { height:16px } .fillb.wide span { font-size:18px }
+.two2 { display:grid;gap:13px }
+/* on a topic's page */
+.tdo .go.big { width:100%;min-height:66px;border-radius:14px;font-size:21px;display:grid;place-content:center;justify-items:center;gap:3px;margin-top:4px } .tdo .go.big small { font:14px 'DM Sans';opacity:.75;margin:0 }
+.cparts { list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft) } .cparts li:before { content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #ffffff66;margin-right:7px } .cparts .on { color:var(--hi) } .cparts .on:before { background:var(--pink);border-color:var(--pink) }
+.kinds { font-size:15px;color:var(--soft);margin:2px 0 0 } .kinds button { background:none;color:var(--pink);min-height:40px;padding:0 5px;text-decoration:underline;text-underline-offset:3px } .kinds button:disabled { color:var(--soft);opacity:.5;text-decoration:none }
+/* sitting one */
+.cbh { max-width:860px;margin:0 auto 14px } .marking .cbh { max-width:1240px } .cbh h1 { font-size:26px;letter-spacing:-.03em } .cbh p { color:var(--soft);font-size:15px;margin-top:3px }
+.cbp i { background:#ffffff12;border-radius:5px;display:grid;place-items:center;font:normal 14px var(--mono);color:var(--soft);min-width:0;overflow:hidden } .cbp .cur { box-shadow:inset 0 0 0 1.5px var(--pink);color:var(--pink) } .cbp .done { background:#3fb88140;color:var(--hi) } .cbp .part { background:#e8bd2e33;color:var(--hi) } .cbp .miss { background:#e5716b33;color:var(--hi) } .cbp .gap { margin-left:10px }
+#v-papers .sitr a.plain { display:grid;place-items:center }
+.cbr { grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr) } .cbt { position:static } .cbt #tower { --row:38px } .cbt #tower .r { height:35px;font-size:15px;grid-template-columns:26px 4px 1fr auto }
+.cbr+.rs2 { margin-top:16px }
+.busy #v-papers .head.cbhd { margin-top:7vh } .cbwin { display:block } .cbwin .soft { margin-top:8px } .mega2 { display:block;font:italic 150px/.9 Instrument,serif;color:color-mix(in srgb,var(--g) 60%,#fff);text-shadow:0 0 60px var(--g);animation:cbwin .9s cubic-bezier(.2,1.3,.4,1) } @keyframes cbwin { from { transform:scale(.4) rotate(-8deg);opacity:0 } }
+@media(prefers-reduced-motion:reduce) { .mega2 { animation:none } .fillb s { transition:none } }
+@media(max-width:1000px) { .cbr { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:1300px) { .ct .ink { width:160px } .inkbar { flex-basis:44px } .inkgo { font-size:17px } }
+@media(max-width:760px) { .ct .ink { width:auto } .ct:not(.on) .inkbar { display:none } .ct>em { display:none } .ct>i { display:none } .ct { justify-content:space-between } .mega2 { font-size:110px } }

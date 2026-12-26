@@ -1,14 +1,12 @@
-/* Topic grades: every topic is rated by grade, E to S, on the same ladder as Papers. See docs/topic-grades.md.
-   - Passing a paper at a grade makes the topic that grade. A topic moves up by passing the next grade's paper.
-   - An unrated topic gets its first grade from its first paper (the grade it earned) or its first lap (from the rating).
-   - Two failed papers in a row at or below your grade drop the topic one grade.
-   - A topic left alone slips: one grade after 4 weeks without any work on it, then one more every 3 weeks.
-   The rating (Glicko, elo.js) still moves with every question. Inside a grade it is the progress bar to the next one,
-   and its uncertainty is the confidence ring. */
+/* Topic grades: B, A, A* and S. See docs/topic-grades.md.
+   - A topic starts out working towards B. Short rounds fill the bar to the next grade, and pole on the claim lap wins it (climb.js).
+   - A grade left alone for 4 weeks has to be defended. Two defend laps missed and it drops one.
+   - There is no C, D or E (Leith, 26 Dec 2026). A topic with no grade yet has g: ''.
+   The rating (Glicko, elo.js) still moves with every question. It picks questions and says how ready you are; it never gives a grade. */
 (function () {
   const A = window.A;
-  const L = A.TOPIC_LADDER = ['E', 'D', 'C', 'B', 'A', 'A*', 'S'];
-  // the rating at the bottom of each grade (A.GRADES in data.js, plus S, the same as the S paper in papers.js)
+  const L = A.TOPIC_LADDER = ['B', 'A', 'A*', 'S'];
+  // the rating at the bottom of each grade (A.GRADES in data.js, plus S, the same as the S paper in papers.js). The ones under B are only for sums
   A.GRADE_FLOOR = { E: 1100, D: 1250, C: 1400, B: 1550, A: 1700, 'A*': 1900, S: 2050 };
   const gi = A.gradeIdx = (g) => L.indexOf(g);
   /* Top grade per topic (Leith, 17 Dec 2026: "if a topic doesn't need A* or S, remove those levels").
@@ -31,94 +29,48 @@
   };
   const capG = (id, g) => { const c = A.topicCap(id); return gi(g) > gi(c) ? c : g; };
   A.capGrade = capG;
+  // a grade as it is shown: anything under B is no grade
+  A.shownGrade = (g) => (gi(g) < 0 ? '' : g);
   // the grade a rating reads as. Never S: S is only earned by passing an S paper.
   A.ratingGrade = (r) => { const g = A.gradeFor(r); return g === 'U' ? 'E' : g; };
-  A.DECAY_START = 28; A.DECAY_STEP = 21; // days
-  A.gradeSlip = (days) => (days < A.DECAY_START ? 0 : 1 + Math.floor((days - A.DECAY_START) / A.DECAY_STEP));
+  // where a topic is from 0 to 5 for sums (what to revise next, marks still to win): 3 is B, 4 is A, 5 is A*. Under B it goes by the rating
+  A.topicLevel = (t) => {
+    if (!t) return 0;
+    const F = [1100, 1250, 1400, 1550, 1700, 1900]; let i = 0; while (i < 5 && t.r >= F[i + 1]) i++;
+    const byRating = i < 5 ? i + A.clamp((t.r - F[i]) / (F[i + 1] - F[i]), 0, 1) : 5;
+    return Math.max(byRating, t.g ? 3 + gi(t.g) + t.prog * 0.99 : 0);
+  };
   // how sure the rating is, 0 to 1, from its uncertainty: a brand new topic is 0, a well played one near 1
   A.confidence = (rd) => A.clamp(1 - (rd - A.MIN_RD) / (A.START_RD - A.MIN_RD), 0, 1);
 
   /* ---------- a topic's grade right now ---------- */
+  // g: the grade it holds, or '' while it is working towards its first. next: the grade being climbed. prog: how full its bar is.
+  // ready: it can be claimed now. due: it has to be defended. climb: the details (climb.js C.look)
   A.topicGrade = (id, now) => {
-    now = now || Date.now();
-    const s = A.tstate(id);
-    const mem = A.cardMemory ? A.cardMemory(id) : null;
-    const e = A.topicNow(id, now); // with the topic's flashcards counted (card-ratings.js)
-    if (!e.rated && !s.g) return null;
+    now = now || Date.now(); A.climb.migrate();
+    const s = A.tstate(id), e = A.topicNow(id, now), rec = A.climb.rec(id); // e: with the topic's flashcards counted (card-ratings.js)
+    if (!e.rated && !s.g && !rec) return null;
     if (!s.n) e.rd = A.START_RD * 0.8; // known from cards alone
-    const cap = A.topicCap(id);
-    const base = capG(id, s.g || A.ratingGrade(e.r));
-    const slip = Math.min(A.gradeSlip(e.days), gi(base));
-    const g = L[gi(base) - slip], next = gi(g) < gi(cap) ? L[gi(g) + 1] : null;
-    const lo = A.GRADE_FLOOR[g], hi = next ? A.GRADE_FLOOR[next] : lo + 150;
+    const mem = A.cardMemory ? A.cardMemory(id) : null, cap = A.topicCap(id), g = A.shownGrade(capG(id, s.g || '')), c = A.climb.look(id, g, e.days);
     return {
-      g, base, slip, next, cap, r: e.r, rd: e.rd, days: e.days, conf: A.confidence(e.rd),
-      prog: next ? A.clamp((e.r - lo) / (hi - lo), 0, 1) : 1,
-      ready: !!next && e.r >= hi - 40,            // the rating says the next paper is within reach
-      below: e.r < lo - 60,                        // the rating has fallen under the grade: defend it with a paper
-      slipIn: slip ? 0 : Math.max(0, Math.ceil(A.DECAY_START - e.days)),
-      fails: s.fails || 0, cards: mem ? mem.g : '', src: s.gSrc || (s.n ? 'rating' : 'cards'), hist: s.gHist || []
+      g, next: c.next, cap, r: e.r, rd: e.rd, days: e.days, conf: A.confidence(e.rd), prog: c.p / 100, ready: c.ready, due: c.due, climb: c,
+      slipIn: !g || c.due ? null : Math.max(0, Math.ceil(A.climb.SET.IDLE - e.days)), // days until it has to be defended
+      fails: ((rec || {}).df || {}).n || 0, cards: mem ? mem.g : '', src: s.gSrc || (s.n ? 'rating' : 'cards'), hist: s.gHist || []
     };
   };
-  const setG = (s, g, src, ts, why) => {
+  A.setGrade = (id, g, src, ts, why) => {
+    const s = A.state.ratings[id] = A.state.ratings[id] || A.tstate(id);
     s.gHist = (s.gHist || []).concat([[ts, g, why]]).slice(-30);
     s.g = g; s.gSrc = src; s.gAt = ts;
   };
-  // write a slip from time off into the save, so a lap after a long break starts from the slipped grade
-  A.settleGrade = (id, ts) => {
-    const s = A.state.ratings[id];
-    if (!s || !s.g || !s.last) return;
-    const slip = A.gradeSlip((ts - s.last) / A.DAY);
-    if (!slip) return;
-    const to = L[Math.max(0, gi(s.g) - slip)];
-    if (to !== s.g) { setG(s, to, 'decay', ts, 'Slipped from ' + s.g + ' after ' + Math.round((ts - s.last) / A.DAY) + ' days without work'); s.fails = 0; }
-  };
-  A.firstGrade = (id, src, ts) => {
-    const s = A.state.ratings[id];
-    if (s && !s.g && s.n > 0) setG(s, capG(id, A.ratingGrade(A.topicNow(id, ts).r)), src, ts, 'First grade, from your first ' + (src === 'paper' ? 'paper' : 'lap'));
-  };
+  // called before any work on a topic is saved: a defend lap that was already owed stays owed
+  A.settleGrade = (id, ts) => { A.climb.migrate(); A.climb.settle(id, ts); };
 
-  // after a paper: o = { rank, passed, pc (this topic's own score, 0 to 100), had (grade before the paper, or ''), ts }
-  // returns what happened, for the result page: { from, to, kind: first|up|held|warn|down|try, why }
-  A.paperGrade = (id, o) => {
-    const s = A.state.ratings[id];
-    if (!s || gi(o.rank) < 0) return null;
-    const ts = o.ts || Date.now();
-    if (!o.had) {
-      const earned = A.paperEarned(o.rank, o.pc), g = capG(id, o.passed ? o.rank : (gi(earned) < 0 ? 'E' : earned));
-      setG(s, g, 'paper', ts, 'First grade, from ' + aRank(o.rank) + ' paper'); s.fails = 0;
-      return { from: '', to: g, kind: 'first', why: 'First grade, from this paper' };
-    }
-    const cur = o.had;
-    if (o.passed) {
-      s.fails = 0;
-      // S is the "topic completed" tier: it needs A* first, so passing an S paper from lower clears A*
-      const to = capG(id, o.rank === 'S' && gi(cur) < gi('A*') ? 'A*' : o.rank);
-      if (gi(to) > gi(cur)) { setG(s, to, 'paper', ts, 'Passed ' + aRank(o.rank) + ' paper'); return { from: cur, to, kind: 'up', why: 'Passed ' + aRank(o.rank) + ' paper' }; }
-      s.gAt = ts;
-      return { from: cur, to: cur, kind: 'held', why: 'Grade defended' };
-    }
-    if (gi(o.rank) <= gi(cur)) {
-      s.fails = (s.fails || 0) + 1;
-      if (s.fails >= 2 && gi(cur) > 0) {
-        const to = L[gi(cur) - 1]; setG(s, to, 'paper', ts, 'Failed two papers in a row at ' + cur + ' or below'); s.fails = 0;
-        return { from: cur, to, kind: 'down', why: 'Two papers in a row not passed at your grade' };
-      }
-      return { from: cur, to: cur, kind: 'warn', why: 'Not passed at your grade. One more and it drops to ' + (L[gi(cur) - 1] || cur) };
-    }
-    return { from: cur, to: cur, kind: 'try', why: 'Not passed yet. Your grade stays ' + cur };
-  };
-  const aRank = (g) => (/^[AE]/.test(g) ? 'an ' : 'a ') + g;
-
-  // the grade of paper to sit next on these topics: one above the lowest grade among them (C for a topic with no grade yet)
+  // the grade of paper to sit next on these topics: the lowest one being climbed among them
   A.nextPaperGrade = (ids) => {
     let best = null;
-    (ids || []).forEach((id) => {
-      const t = A.topicGrade(id), n = t ? t.next || t.g : 'C';
-      if (best == null || gi(n) < gi(best)) best = n;
-    });
-    best = best || 'C';
-    return best === 'E' ? 'D' : best;
+    (ids || []).forEach((id) => { const t = A.topicGrade(id), n = t ? t.next || t.g || 'B' : 'B'; if (best == null || gi(n) < gi(best)) best = n; });
+    return best || 'B';
   };
 
   /* ---------- readiness for an exam: how likely you are to do well on these topics at the target grade ---------- */
@@ -126,7 +78,7 @@
   A.readiness = (id, target) => {
     const t = A.topicGrade(id);
     if (!t) return 0;
-    const e = A.expected(t.r, A.GRADE_FLOOR[capG(id, target)] + 75);
+    const e = A.expected(t.r, (A.GRADE_FLOOR[capG(id, target)] || A.GRADE_FLOOR.B) + 75);
     return A.clamp(Math.min(1, e / 0.75) * (0.7 + 0.3 * t.conf), 0, 1);
   };
 
@@ -168,26 +120,17 @@
   A.gradeRing = (t, big) => {
     if (!t) return `<span class="gring${big ? ' big' : ''} none" title="No grade yet"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="17" pathLength="100"/></svg><span class="rk" data-g="">--</span></span>`;
     const c = Math.round(t.conf * 100);
-    return `<span class="gring${big ? ' big' : ''}" data-g="${A.esc(t.g)}" title="Grade ${A.esc(t.g)}, ${c}% sure" role="img" aria-label="Grade ${A.esc(t.g)}, ${c} percent sure"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="17" pathLength="100"/><circle class="fg" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="${Math.max(2, c)} 100"/></svg><span class="rk" data-g="${A.esc(t.g)}">${A.esc(t.g)}</span></span>`;
+    return `<span class="gring${big ? ' big' : ''}" data-g="${A.esc(t.g)}" title="${t.g ? 'Grade ' + A.esc(t.g) : 'Working towards ' + A.esc(t.next || 'B')}" role="img" aria-label="${t.g ? 'Grade ' + A.esc(t.g) : 'Working towards ' + A.esc(t.next || 'B')}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bg" cx="20" cy="20" r="17" pathLength="100"/><circle class="fg" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="${Math.max(2, c)} 100"/></svg><span class="rk" data-g="${A.esc(t.g)}">${A.esc(t.g) || '--'}</span></span>`;
   };
   // progress to the next grade
   A.gradeBar = (t) => {
     if (!t) return '';
     const pct = Math.round(t.prog * 100);
-    const label = t.next ? (t.ready ? 'Ready for ' + t.next : pct + '% to ' + t.next) : 'Top grade';
+    const label = t.next ? (t.due ? 'Defend ' + t.g : t.ready ? 'Claim ' + t.next : pct + '% to ' + t.next) : 'Top grade';
     return `<span class="gbar" title="${A.esc(label)}"><span class="bar"><i data-g="${A.esc(t.next || t.g)}" style="width:${pct}%"></i></span><span class="mono">${A.esc(label.toUpperCase())}</span></span>`;
   };
   // one line on what to do with a topic
-  A.gradeTip = (t) => {
-    if (!t) return 'No grade yet. Your first paper or lap sets it, or 3 of its cards.';
-    if (t.src === 'cards') return 'This grade is from your flashcards alone. A paper or lap makes it surer, and cards stop at A.';
-    if (t.slip) return 'Slipped from ' + t.base + ' to ' + t.g + ' after ' + Math.round(t.days) + ' days untouched. Pass ' + aRank(t.next || t.g) + ' paper to climb back.';
-    if (t.below) return 'Your rating has fallen under ' + t.g + '. Sit ' + aRank(t.g) + ' paper to defend it.';
-    if (t.fails) return 'One paper not passed at ' + t.g + '. Another drops it to ' + (L[gi(t.g) - 1] || t.g) + '.';
-    if (!t.next) return t.g === 'S' ? 'S: topic completed. Keep it warm.' : t.g + ' is the top grade for this topic: real papers never ask harder. Topic completed, keep it warm.';
-    if (t.slipIn && t.slipIn <= 7) return 'Slips to ' + (L[gi(t.g) - 1] || t.g) + ' in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' without work.';
-    return t.ready ? 'Ready for ' + aRank(t.next) + ' paper. Pass it to move up.' : 'Pass ' + aRank(t.next) + ' paper to move up.';
-  };
+  A.gradeTip = (t) => (t ? (t.g ? '' : `Working towards ${t.next || 'B'}. `) + A.climb.say(t) : 'Not started. A round on it starts the bar to B.');
 
   /* ---------- upgrades to saved data (run once each, see docs/data-format.md) ---------- */
   // Dec 2026: the December assessment on 10 Dec 2026, with its topics, so its countdown works from the start.
@@ -198,7 +141,7 @@
     // every topic you have started gets a grade: the highest paper you passed on it, otherwise the grade its rating reads as
     if (!st.gradeSeed1) {
       st.gradeSeed1 = 1; changed = true;
-      const passed = {};
+      const passed = {}, setG = (s, g, src, ts, why) => { s.gHist = (s.gHist || []).concat([[ts, g, why]]).slice(-30); s.g = g; s.gSrc = src; s.gAt = ts; };
       (st.papers || []).forEach((p) => { if (!p.passed || gi(p.rank) < 0) return; (p.topicIds && p.topicIds.length ? p.topicIds : [p.topicId]).forEach((id) => { if (!passed[id] || gi(p.rank) > gi(passed[id])) passed[id] = p.rank; }); });
       Object.keys(st.ratings || {}).forEach((id) => {
         const s = st.ratings[id];

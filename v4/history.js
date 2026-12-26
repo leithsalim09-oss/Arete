@@ -29,8 +29,8 @@
     return `<li>${x.link ? `<a href="${esc(x.link)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
   };
   const moves = (id) => { // the grade each time it changed
-    const l = ((A.state.ratings[id] || {}).gHist || []).filter((x, i, all) => !i || x[1] !== all[i - 1][1]).slice(-8).reverse();
-    return l.length ? `<h2>Grades</h2><ol class="hg">${l.map(([ts, g], i) => { const was = l[i + 1]; return `<li>${V.rk(g)}<span>${was ? (L.indexOf(g) > L.indexOf(was[1]) ? 'Up from ' : 'Down from ') + was[1] : 'First grade'}</span><small>${day(ts)}</small></li>`; }).join('')}</ol>` : '';
+    const l = ((A.state.ratings[id] || {}).gHist || []).map(([ts, g]) => [ts, A.shownGrade(g)]).filter((x, i, all) => !i || x[1] !== all[i - 1][1]).slice(-8).reverse();
+    return l.length ? `<h2>Grades</h2><ol class="hg">${l.map(([ts, g], i) => { const was = l[i + 1]; return `<li>${V.rk(g)}<span>${was ? (L.indexOf(g) > L.indexOf(was[1]) ? 'Up from ' : 'Down from ') + (was[1] || 'under B') : g ? 'First grade' : 'Working towards B'}</span><small>${day(ts)}</small></li>`; }).join('')}</ol>` : '';
   };
   V.pages.history = 'topics';
   A.routes.history = {

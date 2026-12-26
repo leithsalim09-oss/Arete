@@ -46,7 +46,7 @@ const server = http.createServer((req, res) => {
 
   // a topic drill goes back to Mocks
   await p.evaluate(() => { location.hash = '#/wheel?t=' + A.subject('maths').topics.find((t) => t.name.startsWith('1.8.7 ')).id; });
-  await p.click('.mks button:not([disabled])'); await hash('#/papers/sit'); const shape = await p.evaluate(() => A.paperInProgress().shape);
+  await p.waitForSelector('.tdo .go.big'); await p.evaluate(() => A.v4.drill('maths', A.parseRoute().q.t, 10, 'B')); await hash('#/papers/sit'); const shape = await p.evaluate(() => A.paperInProgress().shape);
   await p.click('.sit [data-act=v4drop]'); await hash(shape ? '#/test?subject=maths' : '#/papers');
   assert.deepEqual(await saved(), before, 'nothing was marked or rated');
 

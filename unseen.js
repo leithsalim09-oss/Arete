@@ -96,7 +96,7 @@
   U.q = (id) => { for (const k in open) { const q = open[k].qs.find((x) => x.id === id); if (q) return q; } return null; };
   U.start = (x) => U.load(x.id).then(({ qs, choose }) => {
     const topicIds = qs.map((q) => q.topicId).filter((t, i, a) => a.indexOf(t) === i);
-    A.ui.paper = { subjectId: x.sid, topicId: topicIds[0], topicIds, sub: '', source: '', shape: 'unseen:' + x.id, title: x.name, grade: 'any', rank: A.gradeFor(qs.reduce((a, q) => a + A.qRating(q), 0) / qs.length), onGrade: null, sprintId: '',
+    A.ui.paper = { subjectId: x.sid, topicId: topicIds[0], topicIds, sub: '', source: '', shape: 'unseen:' + x.id, title: x.name, grade: 'any', rank: A.rankOf(qs.reduce((a, q) => a + A.qRating(q), 0) / qs.length), onGrade: null, sprintId: '',
       ids: qs.map((q) => q.id), all: qs.map((q) => q.id), choose, pick: {}, marks: x.marks, limit: Math.ceil(U.limit(x)) * 60000, start: Date.now(), end: 0, phase: 'sit', ticks: {} };
     A.paperKeep(); location.hash = '#/papers/sit';
   });

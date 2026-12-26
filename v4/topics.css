@@ -43,8 +43,6 @@
 .facts { font-size:18px;color:#ffffffd6;margin:18px 0 30px;max-width:36em;line-height:1.5 }
 .rungs { display:flex;gap:8px;list-style:none;padding:0;margin:0;max-width:640px } .rungs li { flex:1;display:grid;gap:8px;font:italic 23px/1 Instrument,serif;color:#ffffffa0 } .rungs u { display:block;height:7px;border-radius:9px;background:#ffffff26;overflow:hidden } .rungs s { display:block;height:100%;border-radius:9px;background:color-mix(in srgb,var(--g) 65%,#fff) } .rungs .now { color:#fff }
 .tdo { align-self:center;display:grid;gap:10px;padding:26px;border-radius:22px;background:#111214e6;border:1px solid var(--line2) }
-.tdo h2 { font-size:30px;font-weight:430;letter-spacing:-.045em } .tdo>.soft { margin-top:4px } .tdo .gseg, .tdo .mks { width:100% } .tdo .gseg button { flex:1;min-width:0;min-height:46px } .tdo .gseg [aria-pressed=true] { background:var(--pink);color:#1a1210 }
-.tdo .mks { display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px } .tdo .mks button { min-width:0;min-height:76px }
 .tgos { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px } .tgo { display:grid;gap:3px;align-content:center;text-align:left;min-height:64px;padding:10px 15px;border-radius:13px;background:#ffffff0c;border:1px solid var(--line);transition:.2s } .tgo:hover { background:#ffffff1c } .tgo b { font:460 18px/1.15 var(--head);letter-spacing:-.025em } .tgo small { color:var(--soft);font-size:14px }
 .tafter { display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;padding:12px 4px 0;margin-top:6px;border-top:1px solid var(--line) } .tafter small { display:block;color:var(--soft);font-size:14px } .tafter b { font-weight:450 }
 .tgos>:last-child:nth-child(odd) { grid-column:1/-1 }
