@@ -69,7 +69,13 @@ console.log('Study checks passed');
   A.state.revlog = [];
   // a review never jumps over its exam
   const rc = { id: 'r', deck: 'Maths::A', subjectId: 'maths', topicId: 't1', queue: 'review', due: t0, ivl: 20, ease: 2.5 };
-  for (let g = 1; g <= 3; g++) assert.equal(F.next(rc, g, now, true).ivl, 8);
+  for (let g = 1; g <= 3; g++) assert.ok(F.next(rc, g, now, true).ivl >= 21, 'a strong card seen in the last ten days is not asked for again');
+  for (let g = 1; g <= 3; g++) assert.equal(F.next({ ...rc, ivl: 5 }, g, now, true).ivl <= 8, true, 'a weaker one comes once more');
+  // further out, reviews land 2 to 9 days before the exam and are spread over those days
+  A.focusExams = () => [{ subjectId: 'maths', date: key(30), topicIds: ['t1'] }];
+  { const n = {}; for (let i = 0; i < 160; i++) { const v = F.next({ ...rc, id: 'play-card-' + i, ivl: 40 }, 2, now, true).ivl; n[v] = (n[v] || 0) + 1; } assert.deepEqual(Object.keys(n).map(Number), [21, 22, 23, 24, 25, 26, 27, 28]); assert.ok(Math.max(...Object.values(n)) < 45, JSON.stringify(n)); }
+  // more new cards a day when your own number would not get through them a week before the exam
+  { const was = A.state.cards; A.state.cards = Array.from({ length: 115 }, (_, i) => mk('n' + i, 'Maths::A', 'maths', { topicId: 't1' })); assert.equal(F.newLimit('Maths', null, now), 5); A.state.cards.length = 20; assert.equal(F.newLimit('Maths', null, now), 3); A.state.cardPrefs.newBy = { maths: 0 }; assert.equal(F.newLimit('Maths', null, now), 0); delete A.state.cardPrefs.newBy; A.state.cards = was; }
   assert.ok(F.next({ ...rc, topicId: 't3' }, 2, now, true).ivl > 40);
   A.focusExams = () => [{ subjectId: 'maths', date: key(2), topicIds: ['t1'] }];
   assert.ok(F.next(rc, 2, now, true).ivl > 40, 'no cap once the exam is too close');

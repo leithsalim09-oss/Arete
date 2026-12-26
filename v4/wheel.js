@@ -10,10 +10,10 @@
   const worth = (txt) => { const m = /^(under |about )?([\d.]+)(?: to ([\d.]+))? marks?/.exec(txt || ''); return !m ? 0 : m[1] === 'under ' ? 0.7 : m[3] ? (+m[2] + +m[3]) / 2 : +m[2]; };
   V.worth = worth;
   const topicsOf = (sid) => {
-    const s = A.subject(sid), e = V.examFor(sid), stats = (e && e.stats) || null, order = (e && (e.order || e.topicIds)) || [];
+    const s = A.subject(sid), e = V.examFor(sid), stats = (e && e.stats) || null, order = (e && (e.rank || e.order || e.topicIds)) || [], extra = (sid === 'maths' && A.APPLIED_WORTH) || {};
     return s.topics.map((t) => {
       const g = A.topicGrade(t.id), i = order.indexOf(t.id);
-      return { id: t.id, n: V.bare(t.name), group: t.group || '', g, at: g ? L.indexOf(g.g) + g.prog : 0, say: stats ? stats[t.id] || '' : '', w: stats ? worth(stats[t.id]) || 0.7 : i >= 0 ? 4 - i * 0.12 : 1.7 };
+      return { id: t.id, n: V.bare(t.name), group: t.group || '', g, at: g ? L.indexOf(g.g) + g.prog : 0, say: stats ? stats[t.id] || '' : '', w: extra[t.name.split(' ')[0]] || (stats ? worth(stats[t.id]) || 0.7 : i >= 0 ? 4 - i * 0.12 : 1.7) };
     }).sort((a, b) => b.w - a.w);
   };
   V.topicsOf = topicsOf;

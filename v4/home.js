@@ -28,7 +28,7 @@
   V.nextExam = () => (A.state.exams || []).filter((e) => e.date && e.date >= V.today() && !e.result).sort((a, b) => (a.date < b.date ? -1 : 1))[0] || null;
   const seasonTile = () => {
     const e = V.nextExam(); if (!e) return '<h1>The <i>season.</i></h1><span>Add a test to start the countdown</span>';
-    const n = V.daysTo(e.date), head = n === 0 ? `<h1>${esc(e.name)} <i>today.</i></h1>` : `<h1>${V.plural(n, 'day')} to the <i>${esc(e.name)}.</i></h1>`;
+    const n = V.daysTo(e.date), head = n === 0 ? `<h1>${esc(e.name)} <i>today.</i></h1>` : `<h1>${V.plural(n, 'day')} to ${e.test ? 'the' : esc((A.subject(e.subjectId) || {}).name || '')} <i>${esc(e.name)}.</i></h1>`;
     const tgt = e.target || (A.subject(e.subjectId) || {}).target || 'A', worst = (e.topicIds || []).map((id) => [id, A.readiness(id, tgt)]).sort((a, b) => a[1] - b[1])[0];
     return head + `<span>${worst ? `${Math.round(A.examReadiness(e) * 100)}% ready. ${esc(V.tname(worst[0]))} is the weak one.` : V.date(e.date)}</span>`;
   };

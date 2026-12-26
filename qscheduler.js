@@ -113,7 +113,7 @@
     const late = t.sched && t.sched.due != null && now != null ? (now - t.sched.due) / DAY : 0;
     const bits = [];
     const add = (k, text) => bits.push([P[k] * CFG.W[k], text]);
-    if (!t.grade) bits.push([9, 'Not measured yet, so the app cannot tell where you stand.']);
+    if (!t.grade) bits.push([9, t.tier === 2 ? 'You have not revised this yet, so it only finds out where you are starting from.' : t.tier != null ? 'You have revised this but not been tested on it yet.' : 'Not measured yet, so the app cannot tell where you stand.']);
     if (t.examDays != null && t.examDays <= CFG.EXAM_SHOW) add('exam', (t.examName || 'An exam') + ' is in ' + t.examDays + ' days and this topic is ' + pct(t.readiness || 0) + '% ready.');
     if (P.overdue > 0) add('overdue', 'It was due ' + Math.max(1, Math.round(late)) + (Math.round(late) <= 1 ? ' day' : ' days') + ' ago' + (t.scores && t.scores.length ? ', and you scored ' + pct(t.scores[t.scores.length - 1]) + '% last time.' : '.'));
     if (P.slip > 0) add('slip', t.slipped ? 'Its grade has slipped after time without work.' : 'Slips a grade in ' + t.slipIn + (t.slipIn === 1 ? ' day' : ' days') + ' without work.');
@@ -176,13 +176,17 @@
     // choose slots one at a time, giving each subject a fair share and a floor
     const picks = [], bySub = {}; done.forEach((s) => { bySub[s.subjectId] = (bySub[s.subjectId] || 0) + 1; });
     let probes = done.filter((s) => s.probe).length;
-    const pool = cands.slice();
+    // topics revised before today come first, then the ones revised today, and one not revised yet only when those run out
+    const tiers = [0, 1, 2].map((k) => cands.filter((c) => (c.t.tier || 0) === k)).filter((l) => l.length);
+    let pool = tiers.shift() || [];
     // a probe (a topic with no grade) gets a reserved slot, otherwise graded topics always outrank the unmeasured ones
     // and most of the syllabus is never tested. Exam topics first, then the best need, then spec order.
     // Slots are counted from the start of the day (sessions already done plus this plan's), so re-planning after each
     // session keeps the probe in its place instead of sliding it down the list forever.
     const isProbeSlot = (slot) => !easyMode && probes < PROBES && (done.length + slot) % 2 === 1;
-    for (let slot = 0; slot < remaining && pool.length; slot++) {
+    for (let slot = 0; slot < remaining; slot++) {
+      while (!pool.length && tiers.length) pool = tiers.shift();
+      if (!pool.length) break;
       let best = null;
       // with nothing graded left to offer, topics with no grade fill the day
       const canMeasure = probes < PROBES || !pool.some((c) => c.t.grade);
@@ -205,7 +209,7 @@
         }
         if (!best) best = scored[0];
       }
-      if (!best || (!best.easy && best.adj < 0.04)) break;
+      if (!best || (!best.easy && best.adj < 0.04)) { if (!tiers.length) break; pool = tiers.shift(); slot--; continue; }
       const t = best.c.t; pool.splice(pool.indexOf(best.c), 1);
       bySub[t.subjectId] = (bySub[t.subjectId] || 0) + 1;
       if (!t.grade) probes++;

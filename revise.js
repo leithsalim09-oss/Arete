@@ -7,7 +7,11 @@
     READY_BY: { cs: 28, econ: 14, maths: 10 }, // days before a mock that every topic should be done: Comp Sci is learnt from cards, which need a month of reviews
     READY_BY_OTHER: 10, TEST_READY_BY: 4,      // a school test needs less
     FULL_DAY: 2,                               // a weekend or holiday holds twice what a school day does
-    HOLIDAYS: [['2026-12-19', '2027-01-03']],
+    // Newham's 2026 to 2027 dates (half term, Easter, May Day), then exam season, when there are no lessons. One that is wrong
+    // is put right by hand with "Day off today" on the Revise page (state.revise.days)
+    HOLIDAYS: [['2026-12-19', '2027-01-03'], ['2027-02-13', '2027-02-21'], ['2027-03-26', '2027-04-11'], ['2027-05-03', '2027-05-03'], ['2027-05-08', '2027-06-16']],
+    LAST: 7,                                   // days: this close to an exam, only its own topics come back
+    FREE: 40,                                  // minutes a subject gets on a school day once everything on its next exam is revised. A full day is twice that
     LEAST: 30,                                 // minutes: a topic is never cut into pieces smaller than this
     AGAIN_DAYS: 14, AGAIN_READY: 0.5, WEAK_DAYS: 7, // after its looks, a topic short of BACK_READY still comes back this often, and one under AGAIN_READY sooner
     BIG: [40, 50, 110],                        // minutes: a topic this big comes back once, twice, three times after it is revised
@@ -20,7 +24,8 @@
   };
   const at = (k) => { const p = k.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); };
   const add = (k, n) => new Date(at(k) + n * DAY).toISOString().slice(0, 10), gap = (a, b) => Math.round((at(b) - at(a)) / DAY);
-  const load = (k) => ([0, 6].includes(new Date(at(k)).getUTCDay()) || CFG.HOLIDAYS.some((h) => k >= h[0] && k <= h[1]) ? CFG.FULL_DAY : 1);
+  const mine = (k) => { const A = root.A, d = A && A.state && A.state.revise && A.state.revise.days; return d && d[k]; }; // a day set by hand: 1 school day, 2 day off
+  const load = (k) => mine(k) || ([0, 6].includes(new Date(at(k)).getUTCDay()) || CFG.HOLIDAYS.some((h) => k >= h[0] && k <= h[1]) ? CFG.FULL_DAY : 1);
   const room = (from, days) => { let n = 0; for (let i = 0; i < days; i++) n += load(add(from, i)); return n; }; // today counts
   const round5 = (m) => Math.max(5, Math.round(m / 5) * 5);
 
@@ -93,8 +98,10 @@
     l.forEach((t) => { if (took[t.sid]) return; if (!free.includes(t.sid)) { if (spare < 1) return; spare--; } took[t.sid] = 1; out.push(t); });
     return out;
   };
-  // the weakest revised topics first, for a subject with nothing new and nothing due before its mock
-  const weakest = (list) => list.filter((t) => t.days >= CFG.REST_DAYS).sort((a, b) => a.ready - b.ready || b.days - a.days || b.size - a.size || (a.id < b.id ? -1 : 1));
+  // which revised topic to go over again: how far it is from an A*, times how long it has been left, times what it is worth. Weak
+  // ones come round every week or two and strong ones about monthly, so none is forgotten and no few of them take every day
+  const pull = (t) => Math.max(0.25, 1 - t.ready) * Math.sqrt(t.days) * Math.sqrt(Math.max(0.5, t.value || 1));
+  const weakest = (list) => list.filter((t) => t.days >= CFG.REST_DAYS).sort((a, b) => pull(b) - pull(a) || b.size - a.size || (a.id < b.id ? -1 : 1));
   const API = { CFG, weakest, pick, order, part, daysFor, load, gap, visits, backMins, due, backs, behindBy, rateOf, share };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
 
@@ -103,12 +110,12 @@
   const CS = { 'Databases and SQL': 23, 'Operating systems': 19, 'Computer architecture': 17, 'Data representation': 14, Networks: 10, 'Cyber security': 10, 'Hash tables': 4 };
   const CARD = 2.5; // minutes to learn one new Comp Sci card, with its repeats
   R.today = () => A.dayKey(F.dayStart()); // from 4am, like the cards
-  const S = () => { const r = (A.state.revise = A.state.revise || {}); ['worked', 'off', 'ticked', 'back', 'plan'].forEach((k) => { r[k] = r[k] || {}; }); r.picks = r.picks || []; return r; };
+  const S = () => { const r = (A.state.revise = A.state.revise || {}); ['worked', 'off', 'ticked', 'back', 'plan', 'days'].forEach((k) => { r[k] = r[k] || {}; }); r.picks = r.picks || []; return r; };
 
   /* ---------- the app's data, in the planner's shape ---------- */
   const exams = (sid, today) => (A.state.exams || []).filter((e) => e.subjectId === sid && e.date && e.date >= today && !e.result).map((e) => {
     const ids = (e.topicIds || []).length ? e.topicIds : e.test ? [] : A.subject(sid).topics.map((t) => t.id); // a final covers the whole subject
-    return { id: e.id, name: e.name, date: e.date, ids, bands: e.bands, big: !e.test || (e.marks || 0) >= 80 };
+    return { id: e.id, name: e.name, date: e.date, ids, test: !!e.test, bands: e.bands, big: !e.test || (e.marks || 0) >= 80 };
   });
   const fresh = (id) => { const wait = PC.waiting(); return F.topicCards(id).filter((c) => c.queue === 'new' && !wait(c)); };
   R.learntByCards = (sid) => sid === 'cs';
@@ -119,13 +126,14 @@
     const s = A.subject(sid), r = S(), ex = exams(sid, today), rows = A.v4.topicsOf(sid);
     const soon = ex.filter((e) => e.date > today).sort((a, b) => (a.date < b.date ? -1 : 1)), back = [], rest = [];
     const close = soon.filter((e) => e.ids.length && gap(today, e.date) <= CFG.SOON); // with a mock or test coming, only what is on one (Leith, 25 Dec 2026)
+    const only = close.some((e) => e.test) ? close : soon; // before the real exams every paper counts: Paper 3 is not left until Paper 1 is over
     const topics = rows.map((t) => {
-      const i = soon.findIndex((x) => x.ids.includes(t.id)), e = soon[i]; if (!e || (close.length && !close.includes(e))) return null;
+      const i = soon.findIndex((x) => x.ids.includes(t.id)), e = soon[i]; if (!e || !only.includes(e)) return null;
       const ready = A.readiness(t.id, (A.state.exams.find((x) => x.id === e.id) || {}).target || s.target || 'A'), n = F.topicCards(t.id).length;
       const w = worth(sid, t), all = sizeOf(sid, t);
       if (PC.topicOn(sid, t.id)) {
-        const b = { id: t.id, sid, i, e, ready, say: t.say, size: all, n: r.back[t.id] || 0, days: gap(A.dayKey(PC.revisedAt(t.id)), today), rated: (A.state.ratings[t.id] || {}).n > 0 };
-        b.late = due(b); if (b.late >= 0) back.push(b); else if (close.length) rest.push(b); return null;
+        const b = { id: t.id, sid, i, e, ready, say: t.say, size: all, value: w, n: r.back[t.id] || 0, days: gap(A.dayKey(PC.revisedAt(t.id)), today), rated: (A.state.ratings[t.id] || {}).n > 0 };
+        b.late = due(b); (b.late >= 0 ? back : rest).push(b); return null;
       }
       // half revised: the parts that are left. Comp Sci counts its cards instead, below
       const some = A.parts.partly(t.id) && !(R.learntByCards(sid) && n);
@@ -189,17 +197,30 @@
     const xs = all.filter((x) => !x.exams.some((e) => e.date === today)), has = {};
     r.picks.forEach((p) => { if (p.again) has[p.sid] = (has[p.sid] || 0) + 1; });
     const free = xs.filter((x) => x.next && !x.topics.some((t) => t.e === x.next)).map((x) => x.sid);
-    backs(xs.flatMap((x) => open(x, r).back), today, free, has).forEach((t) => r.picks.push(bring(t)));
-    // nothing new and nothing due before the mock: the weakest topic again, so the subject still has something every day
-    xs.forEach((x) => { if (!x.topics.length && !r.picks.some((p) => p.sid === x.sid)) { const t = weakest(open(x, r).rest)[0]; if (t) r.picks.push(bring(t, 1)); } });
+    const on = (x) => (t) => !x.next || gap(today, x.next.date) > CFG.LAST || x.next.ids.includes(t.id); // the last week is for what is on that exam
+    backs(xs.flatMap((x) => open(x, r).back.filter(on(x))), today, free, has).forEach((t) => r.picks.push(bring(t)));
+    // everything on its next exam is revised: the subject still gets its time every day, on what is due and then on what most
+    // needs it. A whole unseen paper today takes the place of the second half. The nearer a subject's exam, the bigger its part of
+    // the day, and in the last week only what is on that exam comes back
+    const whole = A.unseen && A.unseen.today && A.unseen.today(today), near = {}, far = {}, out = xs.filter((x) => x.next && (free.includes(x.sid) || !x.topics.length));
+    out.forEach((x) => { near[x.sid] = 1 / (3 + gap(today, x.next.date)); });
+    // far: the work between a subject and an A*, so the subject furthest away gets more
+    out.forEach((x) => { far[x.sid] = 1 + x.back.concat(x.rest).reduce((n, t) => n + t.size * (1 - t.ready), 0); });
+    const sum = out.reduce((n, x) => n + near[x.sid], 0), work = out.reduce((n, x) => n + far[x.sid], 0), full = CFG.FREE * (whole ? 1 : load(today)) * out.length;
+    out.forEach((x) => {
+      const o = open(x, r), l = o.back.filter(on(x)).concat(weakest(o.rest.filter(on(x))));
+      // half of the time is shared by how far each subject is from an A* and half by how near its exam is
+      const mins = full * (0.5 * far[x.sid] / work + 0.5 * near[x.sid] / sum); let m = r.picks.reduce((n, p) => n + (p.sid === x.sid ? p.m : 0), 0);
+      while (l.length && m < mins - 10) { const t = l.shift(), p = bring(t, t.late < 0); r.picks.push(p); m += p.m; }
+    });
     A.save(); return r;
   };
   const why = (t) => {
-    const g = A.topicGrade(t.id), w = A.v4.worth(t.say), s = [t.size ? (t.n < visits(t.size) ? `Big topic, so it’s back: look ${t.n + 2} of ${visits(t.size) + 1}` : 'Slipped since you revised it') : g ? 'Grade ' + g.g : 'No grade yet', w >= 1 ? `about ${A.plural(Math.round(w), 'mark')} a paper` : ''].filter(Boolean).join(', ');
+    const g = A.topicGrade(t.id), w = A.v4.worth(t.say), s = [t.late >= 0 ? (t.n < visits(t.size) ? `Big topic, so it’s back: look ${t.n + 2} of ${visits(t.size) + 1}` : 'Not at A* yet, so it’s back') : g ? 'Grade ' + g.g : 'No grade yet', w >= 1 ? `about ${A.plural(Math.round(w), 'mark')} a paper` : ''].filter(Boolean).join(', ');
     return s + '.';
   };
   const stamp = (p, x) => { const t = x.topics.find((z) => z.id === p.id); return Object.assign(p, { sid: x.sid, why: why(t), exam: t.e.id, rest: p.all ? 0 : round5(t.left - p.m) }); };
-  const weakWhy = (t) => { const g = A.topicGrade(t.id); return (g ? 'Grade ' + g.g + ', one of your weakest' : 'No grade yet') + ', so go over it again.'; };
+  const weakWhy = (t) => { const g = A.topicGrade(t.id); return t.days >= 21 ? `Not looked at for ${t.days} days, so go over it again.` : (g ? 'Grade ' + g.g + ', one of your weakest' : 'No grade yet') + ', so go over it again.'; };
   // a topic that is back. extra: here only because it is weak, so it is not one of its looks. was: when it was last revised, in case the tick is taken back
   const bring = (t, extra) => Object.assign(extra ? { extra: 1 } : {}, { id: t.id, m: backMins(t.size), all: true, sid: t.sid, why: extra ? weakWhy(t) : why(t), exam: t.e.id, rest: 0, again: 1, was: PC.revisedAt(t.id) });
 
@@ -209,6 +230,9 @@
     r.picks.forEach((p) => { if (!R.learntByCards(p.sid) || R.done(p)) return; const e = (A.state.cardTopics || {})[p.id]; if (e && !e.parts) return; const l = F.topicCards(p.id); if (l.length && !fresh(p.id).length && !l.some((c) => c.queue === 'learn')) { PC.setTopic(p.id, true); r.ticked[p.id] = 'on'; hit = true; } });
     if (hit) A.save();
   };
+  // today set by hand as a day off or a school day. The list is made again for it, and what is ticked stays
+  R.dayOff = () => load(R.today()) > 1;
+  R.setDay = (off) => { const r = S(), k = R.today(); r.days[k] = off ? CFG.FULL_DAY : 1; Object.keys(r.days).forEach((d) => { if (gap(d, k) > 7) delete r.days[d]; }); r.sig = ''; A.save(); };
   R.list = () => { const r = make(); settle(r); return r.picks; };
   R.next = (sid) => { const p = R.list().find((x) => (!sid || x.sid === sid) && !R.done(x)); if (p) return p.id; const t = sid && R.after(sid, 1)[0]; return t ? t.id : ''; };
   // days until a revised topic comes back, or 0 when it does not
@@ -244,7 +268,7 @@
   };
   R.more = (sid) => { const r = make(), x = open(input(sid, R.today()), r), t = order(x).list[0], b = x.back[0], k = weakest(x.rest)[0]; if (t) r.picks.push(stamp(part(t, 60), x)); else if (b) r.picks.push(bring(b)); else if (k) r.picks.push(bring(k, 1)); return !!(t || b || k); };
   // the coming mock or test whose topics are all revised, or null
-  R.covered = (sid) => { const x = input(sid, R.today()); return x.soon.length && !x.topics.length ? x.soon[x.soon.length - 1] : null; };
+  R.covered = (sid) => { const x = input(sid, R.today()); return x.soon.length && !x.topics.length ? x.soon[x.soon[0].test ? x.soon.length - 1 : 0] : null; };
   R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0], k = p.again && !b && !t && weakest(x.rest)[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : k ? [bring(k, 1)] : t && !p.again ? [stamp(part(t, p.m), x)] : [])); };
   // today's cards of a topic you learn from cards: the ones due again, then today's share of new ones
   R.cards = (p) => {

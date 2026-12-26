@@ -38,6 +38,32 @@
   U.is = (p) => !!idOf(p);
   U.get = (id) => LIST.find((x) => x.id === id);
   U.cover = (p) => (U.get(idOf(p)) || {}).cover;
+  /* ---------- when to sit each one: one whole paper on a day off, in the run-up to its exam ---------- */
+  // x: { today, full (a day off), load, papers: [{ id, date (its exam), ready (share of its topics revised) }] not sat yet, busy: dates of
+  // every exam and test }. Never the day of an exam or the day before one. The exam with the most papers left for its days off goes first
+  // The second paper for a summer exam is kept for its last four weeks
+  const AHEAD = { feb: 28, summer: 56 }, ahead = (p) => (p.set === 'summer' && /-b$/.test(p.id) ? 28 : AHEAD[p.set]);
+  U.next = (x) => {
+    const gap = A.daysBetweenKeys, on = (i) => A.dayKey(A.fromKey(x.today) + i * A.DAY), next = on(1); // fromKey is midday, so the clocks changing does no harm
+    if (!x.full || x.busy.includes(x.today) || x.busy.includes(next)) return null;
+    const by = {};
+    x.papers.forEach((p) => { const d = gap(x.today, p.date); if (d < 2 || d > ahead(p) || (p.ready < 0.5 && d > 14)) return; (by[p.date + p.sid] = by[p.date + p.sid] || []).push(p); });
+    const need = (l) => { let n = 0; for (let i = 0, d = gap(x.today, l[0].date); i <= d - 2; i++) if (x.load(on(i)) > 1) n++; return l.length / Math.max(1, n); };
+    return Object.values(by).sort((a, b) => need(b) - need(a) || (a[0].date < b[0].date ? -1 : 1)).map((l) => l[0])[0] || null;
+  };
+  // which exam each paper is for
+  const examFor = (x) => {
+    const ex = A.state.exams || [], CTG = { econ: 'econ-feb', maths: 'maths-mid', cs: 'cs-mock' };
+    return x.set === 'feb' ? ex.find((e) => e.ctg === CTG[x.sid]) : ex.find((e) => e.fin === x.id.replace(/^summer-/, '').replace('economics', 'econ').replace(/-(paper|component)/, '').replace(/-b$/, ''));
+  };
+  // the whole paper for today, or null. The one sat today stays, so the day does not ask for a second
+  U.today = (today) => {
+    const day = today || A.revise.today(), st = A.state;
+    if ((st.papers || []).some((p) => U.is(p) && A.dayKey(A.fc.dayStart(p.ts)) === day)) return null;
+    const papers = LIST.filter((x) => !U.sat(x.id)).map((x) => { const e = examFor(x), ids = (e && e.topicIds) || []; return e && e.date ? { id: x.id, set: x.set, sid: x.sid, date: e.date, ready: ids.length ? ids.filter((id) => A.playCards.topicOn(x.sid, id)).length / ids.length : 0 } : null; }).filter(Boolean);
+    const p = U.next({ today: day, full: A.revise.load(day) > 1, load: A.revise.load, papers, busy: (st.exams || []).filter((e) => !e.result).map((e) => e.date) });
+    return p ? U.get(p.id) : null;
+  };
   U.limit = (x) => x.mins * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100);
   U.sat = (id) => (A.state.papers || []).find((z) => z.shape === 'unseen:' + id);
 

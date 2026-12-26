@@ -10,9 +10,21 @@ The planner and the day's list are in `revise.js`, the tile and page in `v4/revi
 ## Which topics
 
 - Only topics that are not revised yet and are on a coming exam or test. The soonest exam comes first. A final with no topics picked means the whole subject.
-- **Mock topics only** (Leith chose this, 25 Dec 2026): while a subject has a mock or test with topics in the next 60 days, topics that are on none of them stay off the list until it is over. When all of its topics are revised, the list goes back over them: the ones that are due (see below), or the weakest, not sooner than 3 days after the last time.
+- **Mock topics only** (Leith chose this, 25 Dec 2026): while a subject has a mock or test with topics in the next 60 days, topics that are on none of them stay off the list until it is over. When all of its topics are revised, the list goes back over them: the ones that are due (see below), or the weakest, not sooner than 3 days after the last time (see below).
 - A school test with no topics picked cannot be planned for, so the page asks for them.
 - Inside an exam: a started topic first, then the exam's bands if it has them (the Maths mock: the main pure topics, then the 2026 Paper 1, then the rest, which is the order Leith asked for), then the most marks to gain, which is what the topic is worth times how far its grade is from the top. Worth is marks per paper for Maths, how often a topic is set for Economics, and the Component 2 weights agreed with ChatGPT for Comp Sci.
+
+## The whole year, without anyone running it
+
+Leith, 26 Dec 2026: "make sure that it doesnt need you to run it aswell and its the ultimate system for an a star". Claude stops on 26 December, so everything up to the last exam (16 June 2027) is decided by the code.
+
+- **The real exams** are in `finals.js`: all eight papers with their dates and topics, added once to the save (`finals27`), keeping any date already there. Before this there was only each subject's first paper, with no topics, and Revise, Qualifying, papers and card dates lost their target after the February mocks. To move an exam, change its date in Telos.
+- **Mock topics only** holds while a mock or school test is near. Before the real exams every paper counts, so Paper 3 is not left until Paper 1 is over.
+- **When everything on a subject's next exam is revised**, it still gets its time each day: about 40 minutes a subject on a school day and twice that on a full one (`FREE`). Half is shared by how far each subject is from an A*, half by how near its exam is. It goes on what is due, then on `weakest`: distance from an A*, times how long it has been left, times what it is worth. In the last 7 days (`LAST`) only what is on that exam comes back.
+- **Days off** (`HOLIDAYS`): Newham's half term, Easter and May Day, then every day from 8 May. The button at the top of the Revise page changes today ("Day off today", "I have school today"), kept in `state.revise.days`.
+- **Whole unseen papers** (`U.next` in `unseen.js`): one takes the paper's place in the today bar on a day off, from 28 days before a February mock and 56 before a summer exam, once half its topics are revised. The second paper for a summer exam waits for its last 28 days. Never on the day of an exam or the day before one. Revise is about half as long that day.
+- **The short paper in Today** takes turns between the subjects: the one that has waited longest, sooner when its exam is close, on a revised topic (`paperToday` in `v4/today.js`).
+- **Check**: `node tools/checks/season.cjs` plays every day to the last exam and fails if a subject is left with nothing, a topic or card on an exam was never met, or a day has no paper. Give it two dates to see what happens when those days are missed. Run it after any change to Revise, Today, Qualifying, exams or cards.
 
 ## Bigger topics come back
 
@@ -61,4 +73,4 @@ Leith, 25 Dec 2026: "im revising labour markets but obviously i cant do the whol
 
 ## Saved data
 
-`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], back: { topicId: times it has come back }, plan: { examId: { k, from, days, left, size: { topicId: minutes } } } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages. A half revised topic is `{ on: 0, t, parts: [names] }` there, so an older copy of the app reads it as not revised.
+`state.revise = { day, sig, picks: [{ id, sid, m, all, rest, why, exam, again }], ticked: { topicId: 'on' | 'part' }, worked: { topicId: minutes }, off: { topicId: day }, over: [topicId], days: { day: 1 or 2, set by hand }, back: { topicId: times it has come back }, plan: { examId: { k, from, days, left, size: { topicId: minutes } } } }`. A pick that is a topic coming back has `again: 1` and `was`, when it was last revised. Whether a topic is revised is `state.cardTopics[topicId]`, the same switch as "I've revised this" on the Cards pages. A half revised topic is `{ on: 0, t, parts: [names] }` there, so an older copy of the app reads it as not revised.
