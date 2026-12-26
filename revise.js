@@ -113,7 +113,7 @@
   const fresh = (id) => { const wait = PC.waiting(); return F.topicCards(id).filter((c) => c.queue === 'new' && !wait(c)); };
   R.learntByCards = (sid) => sid === 'cs';
   const worth = (sid, t) => (sid === 'cs' ? CS[t.n] || 3 : t.w);
-  const sizeOf = (sid, t) => { const n = F.topicCards(t.id).length; return sid === 'maths' ? 15 + 8 * worth(sid, t) + 2 * n : sid === 'econ' ? 40 + 3 * n : 15 + CARD * n; };
+  const sizeOf = (sid, t, n = F.topicCards(t.id).length) => sid === 'maths' ? 15 + 8 * worth(sid, t) + 2 * n : sid === 'econ' ? 40 + 3 * n : 15 + CARD * n;
   R.size = (id) => { const sid = A.topic(id).subject.id, t = A.v4.topicsOf(sid).find((x) => x.id === id); return t ? sizeOf(sid, t) : 0; };
   const input = (sid, today) => {
     const s = A.subject(sid), r = S(), ex = exams(sid, today), rows = A.v4.topicsOf(sid);
@@ -129,9 +129,12 @@
       }
       // half revised: the parts that are left. Comp Sci counts its cards instead, below
       const some = A.parts.partly(t.id) && !(R.learntByCards(sid) && n);
-      let left = all * (1 - 0.6 * ready) * (some ? A.parts.left(t.id) : 1) - (some ? 0 : r.worked[t.id] || 0);
-      if (R.learntByCards(sid) && n) left = Math.min(left, 15 + CARD * fresh(t.id).length);
-      return { id: t.id, left: Math.max(15, left), band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || A.parts.partly(t.id) || (r.over || []).includes(t.id), ready, e, say: t.say };
+      // the minutes left if the whole topic takes size
+      const leftAt = (size) => {
+        const l = size * (1 - 0.6 * ready) * (some ? A.parts.left(t.id) : 1) - (some ? 0 : r.worked[t.id] || 0);
+        return Math.max(15, R.learntByCards(sid) && n ? Math.min(l, 15 + (size - 15) * fresh(t.id).length / n) : l);
+      };
+      return { id: t.id, left: leftAt(all), leftAt, size: all, band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), first: !!r.worked[t.id] || A.parts.partly(t.id) || (r.over || []).includes(t.id), ready, e, say: t.say };
     }).filter(Boolean);
     return { sid, today, exams: ex, topics, back, rest, next: soon.find((e) => e.ids.length), soon: close };
   };
@@ -139,15 +142,28 @@
 
   /* ---------- behind ---------- */
   const leftOn = (x, e) => x.topics.reduce((n, t) => n + (e.ids.includes(t.id) ? t.left : 0), 0);
+  /* How big each topic was when the plan was made. Work that arrives later (new cards) is done as well, in the same bigger days
+     as missed work, but it is not called being behind. Plans from 25 Dec 2026 or before have no sizes: they were made before the
+     Economics definition cards (ec-word-…) came that night, so their sizes are the ones without those. */
+  const sizes = (x, e) => x.topics.reduce((o, t) => { if (e.ids.includes(t.id)) o[t.id] = Math.round(t.size); return o; }, {});
+  const before = (x, e) => A.v4.topicsOf(x.sid).reduce((o, t) => { if (e.ids.includes(t.id)) o[t.id] = Math.round(sizeOf(x.sid, t, F.topicCards(t.id).filter((c) => !/^ec-word-/.test(c.pid || '')).length)); return o; }, {});
+  const leftThen = (x, e, p) => x.topics.reduce((n, t) => n + (e.ids.includes(t.id) ? t.leftAt(p.size[t.id] || t.size) : 0), 0);
   // each exam's plan starts the day it is first planned for, and again if its date or topics change
   const plans = (x) => {
     const P = S().plan; let made = false;
-    x.soon.forEach((e) => { const k = e.date + ':' + e.ids.length; if (!P[e.id] || P[e.id].k !== k) { P[e.id] = { k, from: x.today, days: daysFor(e, x.sid, x.today), left: Math.round(leftOn(x, e)) }; made = true; } });
+    x.soon.forEach((e) => { const k = e.date + ':' + e.ids.length; if (!P[e.id] || P[e.id].k !== k) { P[e.id] = { k, from: x.today, days: daysFor(e, x.sid, x.today), left: Math.round(leftOn(x, e)), size: sizes(x, e) }; made = true; } });
     return made;
   };
-  const worst = (x) => x.soon.reduce((w, e) => { const p = S().plan[e.id], m = p ? behindBy(p, leftOn(x, e), x.today) : 0; return m > w.m ? { m, e, rate: rateOf(p) } : w; }, { m: 0, e: null, rate: 0 });
-  // subjects that are behind now: [{ sid, m (minutes), days (school days' worth), e (the exam) }]. Ticking today's list brings it down
-  R.behind = () => { R.list(); const t = R.today(); return A.state.subjects.map((s) => { const w = worst(input(s.id, t)); return { sid: s.id, m: w.m, days: Math.max(1, Math.round(w.m / Math.max(1, w.rate))), e: w.e }; }).filter((b) => b.m); };
+  // m: all the minutes over the plan, which is what the days are made bigger for. missed: the part from missed days. added: the part from new cards
+  const over = (x, e) => {
+    const p = S().plan[e.id]; if (!p) return { m: 0 };
+    if (!p.size) p.size = p.from <= '2026-12-25' ? before(x, e) : sizes(x, e);
+    const now = leftOn(x, e), then = leftThen(x, e, p), m = behindBy(p, now, x.today), missed = Math.min(m, behindBy(p, then, x.today));
+    return { m, missed, added: Math.max(0, Math.min(m - missed, Math.round(now - then))), e, rate: rateOf(p) };
+  };
+  const worst = (x) => x.soon.reduce((w, e) => { const o = over(x, e); return o.m > w.m ? o : w; }, { m: 0, missed: 0, added: 0, e: null, rate: 0 });
+  // subjects with more to do than their plan: [{ sid, m (minutes), missed, added, days (school days' worth missed), e (the exam) }]. Ticking today's list brings it down
+  R.behind = () => { R.list(); const t = R.today(); return A.state.subjects.map((s) => { const w = worst(input(s.id, t)); return { sid: s.id, m: w.m, missed: w.missed, added: w.added, days: Math.round(w.missed / Math.max(1, w.rate)), e: w.e }; }).filter((b) => b.m); };
   const shares = (xs, today) => {
     const ws = xs.map(worst), quota = xs.map((x) => order(x).quota);
     return share(xs.map((x, i) => { const e = x.soon[x.soon.length - 1]; return { sid: x.sid, quota: quota[i], rate: ws[i].rate, behind: ws[i].m, must: e && [leftOn(x, e), gap(today, e.date)] }; }), today);

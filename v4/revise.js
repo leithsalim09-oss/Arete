@@ -20,7 +20,7 @@
   /* ---------- Home ---------- */
   V.reviseTile = () => {
     const l = R.list(), left = l.filter((p) => !R.done(p)), show = left.concat(l.filter((p) => R.done(p))).slice(0, 5);
-    return `<article class="tile wN" data-to="revise">${pad()}<a href="#/revise" aria-label="Revise today"></a><div class="wrv"><div class="chd"><h2>Revise</h2><span>${left.length ? (R.behind().length ? 'Catching up, ' : '') + mins(sum(left)) : l.length ? 'Done for today' : 'Nothing set'}</span></div>
+    return `<article class="tile wN" data-to="revise">${pad()}<a href="#/revise" aria-label="Revise today"></a><div class="wrv"><div class="chd"><h2>Revise</h2><span>${left.length ? (R.behind().some((b) => b.missed) ? 'Catching up, ' : '') + mins(sum(left)) : l.length ? 'Done for today' : 'Nothing set'}</span></div>
       <ul>${show.map((p) => `<li class="${p.sid}${R.done(p) ? ' did' : ''}">${V.pip(p.sid)}<b>${esc(V.tname(p.id))}</b>${tick(p)}</li>`).join('')}</ul>${l.length > show.length ? `<span class="rvm">and ${l.length - show.length} more</span>` : ''}</div></article>`;
   };
 
@@ -30,7 +30,13 @@
     return `<li class="rvr${on ? ' did' : ''}">${tick(p)}<div><h3><a href="#/wheel?t=${encodeURIComponent(p.id)}">${esc(V.tname(p.id))}</a><span>${mins(p.m)}</span></h3><p>${e ? esc(`For your ${e.name}, ${V.date(e.date, { day: 'numeric', month: 'long' })}. `) : ''}${esc(p.why)}${p.rest && !A.parts.partly(p.id) ? ` About ${mins(p.rest)} more after today.` : ''}</p>${V.parts(p.id)}
       ${on ? '' : `<p class="acts">${part ? `<button class="go" data-act="rvCards" data-t="${id}">Play ${V.plural(part, 'card')}</button>` : ''}<a class="${part ? 'ghost' : 'go'}" href="#/wheel?t=${encodeURIComponent(p.id)}">Practise</a>${p.rest || A.parts.partly(p.id) ? `<button class="ghost" data-act="rvAll" data-t="${id}">All of it is done</button>` : ''}<button class="ghost" data-act="rvSkip" data-t="${id}">Not today</button></p>`}</div></li>`;
   };
-  const late = (b) => `<p class="rvl">You’re about ${mins(Math.max(5, Math.round(b.m / 5) * 5))} behind for your ${esc(b.e.name)}. Your days have extra in them until you’re level.${R.fits() ? '' : ' Not all of it fits before the exams, so the topics worth most come first.'}</p>`;
+  // missed days are being behind. New cards are more to do, in the same bigger days, but nobody is behind because of them
+  const more = (b) => {
+    const t = (m) => mins(Math.max(5, Math.round(m / 5) * 5)), name = esc(b.e.name), extra = b.added >= 5;
+    if (b.missed) return `You’re about ${t(b.missed)} behind for your ${name}${extra ? `, and new cards add about ${t(b.added)} more` : ''}. Your days have extra in them until you’re level.`;
+    return extra ? `You’re not behind. New cards add about ${t(b.added)} of work for your ${name}, so your days have extra in them to fit it in.` : `Your days have a bit extra in them to stay on track for your ${name}.`;
+  };
+  const late = (b) => `<p class="rvl">${more(b)}${R.fits() ? '' : ' Not all of it fits before the exams, so the topics worth most come first.'}</p>`;
   const column = (s, list, behind) => {
     const l = list.filter((p) => p.sid === s.id), then = R.after(s.id, 4), go = R.left(s.id), blank = R.blank(s.id), got = !go && R.covered(s.id);
     const test = (A.state.exams || []).some((e) => e.subjectId === s.id && e.date === R.today());
