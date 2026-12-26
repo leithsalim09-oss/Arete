@@ -175,7 +175,7 @@
         const l = size * (1 - 0.6 * ready) * (some ? A.parts.left(t.id) : 1) - (some ? 0 : r.worked[t.id] || 0);
         return Math.max(15, R.learntByCards(sid) && n ? Math.min(l, 15 + (size - 15) * fresh(t.id).length / n) : l);
       };
-      return { id: t.id, left: leftAt(all), leftAt, size: all, band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), worth: w, first: !!r.worked[t.id] || A.parts.partly(t.id) || (r.over || []).includes(t.id), ready, e, say: t.say };
+      return { id: t.id, left: leftAt(all), leftAt, size: all, band: (e.bands || {})[t.id] || 0, value: w * (1 - Math.min(1, t.at / 5)), worth: w, first: !!r.worked[t.id] || A.parts.partly(t.id) || (r.over || []).includes(t.id), missed: (r.over || []).includes(t.id) && !A.parts.partly(t.id), ready, e, say: t.say };
     }).filter(Boolean);
     return { sid, today, exams: ex, topics, back, rest, next: soon.find((e) => e.ids.length), soon: close };
   };
@@ -221,7 +221,14 @@
     const today = R.today(), r = S(), g = sig(today);
     if (r.day === today && r.sig === g) return r;
     const kept = r.day === today ? r.picks.filter((p) => r.ticked[p.id]) : []; // a test added at lunchtime does not undo the morning
-    if (r.day !== today) { r.over = r.picks.filter((p) => !p.again && !r.ticked[p.id] && r.off[p.id] !== r.day).map((p) => p.id); r.ticked = {}; r.off = {}; }
+    if (r.day !== today) {
+      // what was not done comes first until it is: left unticked, put off with Not today, or still waiting from days before.
+      // One you added yourself was never due, so it is not missed. A list from before skip was kept (26 Dec 2026) has no mark on those: they are the ones after a cut topic
+      const added = (p, i) => p.added || (!r.skip && r.picks.slice(0, i).some((q) => q.sid === p.sid && !q.again && q.rest));
+      const undone = r.picks.filter((p, i) => !p.again && !added(p, i)).map((p) => p.id);
+      r.over = [...new Set((r.over || []).concat(undone, Object.keys(r.skip || {})))].filter((id) => !r.ticked[id] && A.topic(id) && !PC.topicOn(A.topic(id).subject.id, id));
+      r.ticked = {}; r.off = {}; r.skip = {};
+    }
     r.day = today; r.sig = g; r.picks = kept;
     const all = A.state.subjects.map((s) => input(s.id, today)); all.forEach(plans);
     const sh = shares(all, today), ask = (half) => focus(all.filter((x) => !x.exams.some((e) => e.date === today)).map((x) => {
@@ -291,7 +298,7 @@
   R.rests = (sid) => { const f = R.focus(); return !!f && f.whole.length > 0 && f.whole.reduce((n, s) => n + f.share[s], 0) > 0.9 && !f.whole.includes(sid) && !(A.state.exams || []).some((e) => e.subjectId === sid && !e.result && (e.topicIds || []).length && e.date > f.day && gap(f.day, e.date) <= CFG.NEXT); };
   const why = (t) => {
     const g = A.topicGrade(t.id), w = A.v4.worth(t.say), s = [t.late >= 0 ? (t.n < visits(t.size) ? `Big topic, so it’s back: look ${t.n + 2} of ${visits(t.size) + 1}` : 'Not at A* yet, so it’s back') : g ? 'Grade ' + g.g : 'No grade yet', w >= 1 ? `about ${A.plural(Math.round(w), 'mark')} a paper` : ''].filter(Boolean).join(', ');
-    return s + '.';
+    return (t.missed ? 'Not done last time, so it comes first. ' : '') + s + '.';
   };
   const stamp = (p, x) => { const t = x.topics.find((z) => z.id === p.id); return Object.assign(p, { sid: x.sid, why: why(t), exam: t.e.id, rest: p.all ? 0 : round5(t.left - p.m) }); };
   const weakWhy = (t) => { const g = A.topicGrade(t.id); return t.days >= 21 ? `Not looked at for ${t.days} days, so go over it again.` : (g ? 'Grade ' + g.g + ', one of your weakest' : 'No grade yet') + ', so go over it again.'; };
@@ -340,10 +347,10 @@
     if (p && p.again) { delete p.again; delete p.extra; delete p.was; } // it was revised, and now it is not
     return A.parts.set(id, now) ? 'some' : 'none';
   };
-  R.more = (sid) => { const r = make(), x = open(input(sid, R.today()), r), t = order(x).list[0], b = x.back[0], k = weakest(x.rest)[0]; if (t) r.picks.push(stamp(part(t, 60), x)); else if (b) r.picks.push(bring(b)); else if (k) r.picks.push(bring(k, 1)); return !!(t || b || k); };
+  R.more = (sid) => { const r = make(), x = open(input(sid, R.today()), r), t = order(x).list[0], b = x.back[0], k = weakest(x.rest)[0]; if (t) r.picks.push(Object.assign(stamp(part(t, 60), x), { added: 1 })); else if (b) r.picks.push(bring(b)); else if (k) r.picks.push(bring(k, 1)); return !!(t || b || k); };
   // the coming mock or test whose topics are all revised, or null
   R.covered = (sid) => { const x = input(sid, R.today()); return x.soon.length && !x.topics.length ? x.soon[x.soon[0].test ? x.soon.length - 1 : 0] : null; };
-  R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0], k = p.again && !b && !t && weakest(x.rest)[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : k ? [bring(k, 1)] : t && !p.again ? [stamp(part(t, p.m), x)] : [])); };
+  R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; if (!p.again && !p.added) (r.skip = r.skip || {})[id] = 1; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0], k = p.again && !b && !t && weakest(x.rest)[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : k ? [bring(k, 1)] : t && !p.again ? [Object.assign(stamp(part(t, p.m), x), p.added ? { added: 1 } : {})] : [])); };
   // today's cards of a topic you learn from cards: the ones due again, then today's share of new ones
   R.cards = (p) => {
     const l = F.topicCards(p.id), end = F.dayAdd(Date.now(), 1), t0 = F.dayStart(), mine = new Set(l.map((c) => c.id));
