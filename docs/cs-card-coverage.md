@@ -171,11 +171,11 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 
 | Spec line | Cards |
 |---|---|
-| Arrays of up to three dimensions | `cs-c1-array-read` QK, `cs-c1-array-bounds` QK, `cs-c1-array-why` Q **(more to come)** |
-| Records | `cs-c1-array-record` JQ **(more to come)** |
+| Arrays of up to three dimensions | `cs-c1-array-read` QK, `cs-c1-array-bounds` QK, `cs-c1-array-why` Q, `cs-c1-array-code` QK |
+| Records | `cs-c1-array-record` JQ, `cs-c1-record-code` JQK |
 | Stacks and queues, with pointers and arrays | `cs-c1-stack-trace` QK, `cs-c1-push-pop` JQK, `cs-c1-stack-overflow` QK, `cs-c1-queue-trace` QK, `cs-c1-enqueue` JQK |
-| Linked lists, with pointers and arrays | `cs-c1-ll-node` JQ, `cs-c1-ll-insert` JK, `cs-c1-ll-delete` QK, `cs-c1-ll-array` QK **(more to come)** |
-| Trees, with pointers and arrays | `cs-c1-tree-build` QK, `cs-c1-tree-array` QK, `cs-c1-tree-delete` JQK **(more to come)** |
+| Linked lists, with pointers and arrays | `cs-c1-ll-node` JQ, `cs-c1-ll-insert` JK, `cs-c1-ll-delete` QK, `cs-c1-ll-array` QK, `cs-c1-ll-code` QK |
+| Trees, with pointers and arrays | `cs-c1-tree-build` QK, `cs-c1-tree-array` QK, `cs-c1-tree-delete` JQK, `cs-c1-tree-code` QK |
 | Hash tables | `cs-c1-key-value` QK, `cs-c1-hash-update` QK |
 | Choosing a structure | `cs-c1-pick-structure` JK, `cs-c1-stack-or-queue` JK |
 
@@ -183,7 +183,7 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 
 | Spec line | Cards |
 |---|---|
-| Truth tables for AND, OR, NOT, XOR, NAND and NOR | `cs-c1-truth-table` QK, `cs-c1-name-gate` JK **(more to come)** |
+| Truth tables for AND, OR, NOT, XOR, NAND and NOR | `cs-c1-truth-table` QK, `cs-c1-name-gate` JK, `cs-c1-expression-table` QK |
 | Clearing registers, masking and encryption | `cs-c1-mask` QK, `cs-c1-set-clear` JQ, `cs-c1-xor-key` QK |
 | Simplifying with identities and De Morgan | `cs-c1-identities` JQK, `cs-c1-de-morgan` QK, `cs-c1-which-law` JQK, `cs-c1-bool-spot` K, `cs-c1-bool-first` J |
 
@@ -191,30 +191,30 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 
 | Spec line | Cards |
 |---|---|
-| Algorithms, pseudocode and flowcharts | `cs-c1-algorithm` Q, `cs-c1-flowchart` J **(more to come)** |
+| Algorithms, pseudocode and flowcharts | `cs-c1-algorithm` Q, `cs-c1-flowchart` J, `cs-c1-flow-to-code` Q |
 | Variables and constants | `cs-c1-var-const` QK |
 | Self-documenting names, comments and layout | `cs-c1-self-doc` Q, `cs-c1-improve-code` K |
 | Scope and lifetime | `cs-c1-scope-life` JQ, `cs-c1-scope-trace` K |
-| Procedures, parameters and return values | `cs-c1-by-value` QK, `cs-c1-param-trace` JK **(more to come)** |
-| Recursion | `cs-c1-rec-trace` QK, `cs-c1-rec-needs` QK, `cs-c1-rec-loop` QK **(more to come)** |
-| DIV and MOD | `cs-c1-divmod` QK, `cs-c1-divmod-what` Q **(more to come)** |
-| Validation and verification in a program | **No card yet** |
-| How sorts work, and comparing them | `cs-c1-name-sort` JK, `cs-c1-bubble-pass` QK, `cs-c1-insertion-pass` QK, `cs-c1-quick-split` JQK, `cs-c1-sort-compare` Q **(more to come)** |
+| Procedures, parameters and return values | `cs-c1-by-value` QK, `cs-c1-param-trace` JK, `cs-c1-function-code` QK |
+| Recursion | `cs-c1-rec-trace` QK, `cs-c1-rec-needs` QK, `cs-c1-rec-loop` QK, `cs-c1-rec-code` QK |
+| DIV and MOD | `cs-c1-divmod` QK, `cs-c1-divmod-what` Q, `cs-c1-digits-code` QK |
+| Validation and verification in a program | `cs-c1-validate-code` JQK |
+| How sorts work, and comparing them | `cs-c1-name-sort` JK, `cs-c1-bubble-pass` QK, `cs-c1-insertion-pass` QK, `cs-c1-quick-split` JQK, `cs-c1-sort-compare` Q, `cs-c1-why-sorts` QK |
 | Linear and binary searches, and when each is suitable | `cs-c1-linear-binary` QK, `cs-c1-binary-trace` K |
 | Shortest path algorithms | `cs-c1-shortest` QK |
 | Big O of sorts and searches | `cs-c1-bigo-table` JQ, `cs-c1-bigo-graph` JQ, `cs-c1-bigo-double` JK, `cs-c1-bigo-memory` QK |
 | Working out and comparing the Big O of an algorithm | `cs-c1-bigo-code` K, `cs-c1-bigo-count` QK |
 | Writing sorts and searches | `cs-c1-code-bubble` JQK, `cs-c1-code-insertion` JQK, `cs-c1-code-quick` JQK, `cs-c1-code-binary` JQK, `cs-c1-code-linear` JQK |
 | Sequence, selection and repetition | `cs-c1-constructs` QK, `cs-c1-which-loop` JK, `cs-c1-loop-bug` K |
-| Counts and rogue values | **No card yet** |
-| Writing algorithms for unfamiliar problems | **No card yet** |
+| Counts and rogue values | `cs-c1-rogue-code` QK |
+| Writing algorithms for unfamiliar problems | `cs-c1-digits-code` QK, `cs-c1-string-code` QK, `cs-c1-array-code` QK |
 | Standard functions, modules and subprograms | `cs-c1-modules` Q, `cs-c1-plan-modular` Q |
 | Logical operators in programs | `cs-c1-logic-code` QK |
-| Traversals | `cs-c1-traversal` JQK, `cs-c1-traversal-use` JQ **(more to come)** |
-| Compression, and comparing methods | `cs-c1-lossy` JQ, `cs-c1-ratio` QK, `cs-c1-rle` QK **(more to come)** |
+| Traversals | `cs-c1-traversal` JQK, `cs-c1-traversal-use` JQ, `cs-c1-tree-code` QK |
+| Compression, and comparing methods | `cs-c1-lossy` JQ, `cs-c1-ratio` QK, `cs-c1-rle` QK, `cs-c1-rle-code` QK |
 | Test data | `cs-c1-test-data` JQ |
 | Dry runs | `cs-c1-dry-run` K |
-| Finding what an algorithm is for | **No card yet** |
+| Finding what an algorithm is for | `cs-c1-purpose` K |
 
 ### 4 Principles of programming
 

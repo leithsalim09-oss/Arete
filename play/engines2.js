@@ -48,7 +48,7 @@ function parser(toks, ln) {
   return {expr, pk, sym, need, done: () => p >= toks.length, rest: () => { if (p < toks.length) throw new CodeError(`Line ${ln}: I don’t follow “${pk().raw || pk().v}”.`); }, more: () => p};
 }
 const tidy = s => s.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/≠/g, '<>').replace(/←|:=|<-(?=\s*\S)/g, m => m === '<-' ? '=' : '=').replace(/[−–]/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/²/g, '^2');
-const PARAM = p => { const by = /\bby\s*ref|\bbyref|\breference\b/i.test(p); const n = p.replace(/\b(by\s*ref(erence)?|by\s*val(ue)?|byref|byval|reference|value)\b/gi, '').replace(/\bas\b.*$|\bis\b.*$|:.*$|\[.*?\]/gi, '').trim().split(/\s+/).pop() || ''; return {n: n.toLowerCase(), by}; };
+const PARAM = p => { const by = /\bby\s*ref|\bbyref|\bref\b|\breference\b/i.test(p); const n = p.replace(/\b(by\s*ref(erence)?|by\s*val(ue)?|byref|byval|ref|reference|value)\b/gi, '').replace(/\bas\b.*$|\bis\b.*$|:.*$|\[.*?\]/gi, '').trim().split(/\s+/).pop() || ''; return {n: n.toLowerCase(), by}; };
 const T0 = '(?:integer|int|real|float|double|string|str|boolean|bool|char|character|array|number|date|record)';
 // one line to one instruction
 function read(line, n) {
