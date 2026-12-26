@@ -12,7 +12,7 @@ Which paper each report matches:
 - June 2025 P2 **modified version**: a different paper from the standard June 2025 P2 in `docs/papers/2025-p2.md`
   (its questions do not match). We do not hold the modified paper, so its notes describe the questions from the
   report alone.
-- June 2023 Paper 3 Section A (Statistics, 9MA0/31): we do not hold this paper.
+- June 2023 Paper 3 Section A (Statistics, 9MA0/31): this paper is now held, and all the Paper 3 reports are drawn together in `docs/paper3-guide.md`.
 
 ## 1. Lessons that repeat across the reports (teach these first)
 

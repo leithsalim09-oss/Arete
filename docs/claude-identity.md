@@ -158,8 +158,8 @@ This matters as much as the question rules. He notices straight away when a Clau
   Pure is a standing claim of the main project: more Pure only when Leith asks.
 - Volumes of revolution are not on 9MA0. Leave them out.
 - Leith wants questions written on Opus.
-- Statistics and Mechanics still hold mostly older generated questions. Leith said Paper 3 can wait until he sends real
-  Paper 3s, so don't start on them unless he asks.
+- Statistics and Mechanics: every real Paper 3 from 2018 to 2025 is now held and broken down. Read `docs/paper3-guide.md` before
+  writing one, and `docs/mock-bank/paper3-fill.md` for what has been written.
 - Statistics questions that need the large data set: ask Leith for the data rather than inventing it.
 - Figures: send `"diagram":{"type":"svg","svg":"<svg ...>"}`, black on white, labelled "Figure 1", only where the
   real question has a figure.

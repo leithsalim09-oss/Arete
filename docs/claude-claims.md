@@ -45,8 +45,8 @@ Held means don't write there, even if no "Claim ·" note is recent, unless Leith
 | **All flashcards, in all three subjects** | Main project | New "cards you play" are being written now. Don't send, change or delete cards. |
 | Checking and merging pull requests | Main project | B and C never merge. |
 
-**Not held:** Maths Statistics (2.x) and Mechanics (3.x), which are mostly older generated questions. Leith said Paper 3
-can wait until he sends real Paper 3s, so this isn't a job to pick up by yourself.
+**Maths Statistics (2.x) and Mechanics (3.x):** being rebuilt by the main project since 26 Dec 2026, now that every real Paper 3 is held.
+Read `docs/paper3-guide.md` before adding any.
 
 **Claude C** is new and has no job on this board yet. Leith gives it its first job. Once he has, claim it as above.
 

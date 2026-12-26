@@ -13,7 +13,7 @@
 
   const FUNCS = new Set('sin cos tan sec cosec cot arcsin arccos arctan sinh cosh tanh ln log exp lim max min mod'.split(' '));
   // units: always upright. Single letters only count as a unit after a number or after a letter for a quantity.
-  const UNITS = new Set('cm km mm kg ml kV MW GW kW kPa Pa mph kmh ms kN cl litres lux'.split(' '));
+  const UNITS = new Set('cm km mm kg ml kV MW GW kW kPa hPa Pa mph kmh ms kN cl litres lux'.split(' '));
   const UNIT1 = new Set(['m', 's', 'g', 'N', 'J', 'W', 'h']);
   // short English words found in the bank. A run of letters of 4 or more is always a word.
   const WORDS = new Set(('the of is and to in are at for on by has be not an all you its use it as one why day car two can set was or run ' +
@@ -21,12 +21,12 @@
     'do wet red ice bob bus way rod job aid he him lie bit app gas buy mug pie oil cup tea vat sam we my me get got let say see had his her ' +
     'she our yes off own too via etc old man men boy try put cut lot low big far few let ago lid pen tin jar fan sun ' +
     'fit now pay paid map gym lap tap nth rth go ore fee lit pet mat net hut kit van jam ham egg pan pot pit age ages arm leg ear eye dog cat cow pig hen fox bee ant bat bid bin bow bun cab cap cup cue dam den dig dip dry due dye end era fat fly fog fun fur gap gel gum gun hat hay hen hip hub hug ink inn jet job jog joy jug key kid lab law lay lap led map mid mix mud nap nut oak oar oat odd owe own pad paw pen pin pip pub pup rag ram ran rat raw rib rim rip rob row rub rug rum sad sat saw sew sip sit six ski sky son soy spy tab tax ten tie tip top two war was wax web wet win won zoo ' +
-    'ii iii iv vi vii viii ix xi iqr th st nd rd sum').split(' '));
+    'vet aim ace tub die dye icy ice hub bus gate jug pea peg ii iii iv vi vii viii ix xi iqr th st nd rd sum').split(' '));
   // after "a" these words mean "a" is a letter ("where a is", "a and b"), otherwise "a" is the article ("a positive constant")
   const AFTER_VAR = new Set('respectively makes is and or are to be has have was were must will can cannot so as in at on by of if for such that where when then than should satisfies satisfy lies represents equals'.split(' '));
 
   const LETTERS = /^[A-Za-z]+$/;
-  const tokenise = (s) => s.match(/[A-Za-z]+|\d+(?:\.\d+)?|\s+|[\s\S]/g) || [];
+  const tokenise = (s) => s.match(/[A-Za-zé]*é[A-Za-zé]*|[A-Z]\u0304|[A-Za-z]+|\d+(?:\.\d+)?|\s+|[\s\S]/g) || [];
 
   // A line is display maths when it has maths in it and no words: "H = |A sin(bt + α)°|", "f(x) > x − 2k"
   const isWord = (w) => w.length >= 3 && !FUNCS.has(w.toLowerCase()) && !/^(?:sqrt|int|sum|pi|theta|alpha|beta|lambda|mu|sigma|phi|Phi|rho|delta|Delta|inf|infinity|choose|from|to|of)$/.test(w);
@@ -57,8 +57,11 @@
     const spaced = (a, b) => b - a > 1; // a space between tokens a and b
     for (let i = 0; i < toks.length; i++) {
       const t = toks[i], w = t.s;
+      if (/^[A-Z]\u0304$/.test(w)) { t.k = 'i'; continue; } // X̄, the sample mean
       if (!LETTERS.test(w)) continue;
       t.k = 'u';
+      if (w === 's' && i > 1 && /^['’]$/.test(toks[i - 1].s) && /^[A-Za-zé]{2,}$/.test(toks[i - 2].s)) continue; // Priya's
+      if (/^[A-Z][a-z]{2}$/.test(w) && !(toks[i + 1] && toks[i + 1].sup)) continue; // names: Ben, Mia
       const lw = w.toLowerCase(), p = prev(i), n = next(i);
       const ps = p >= 0 ? toks[p].s : '', ns = n >= 0 ? toks[n].s : '';
       if (t.sup) { t.k = UNITS.has(w) || FUNCS.has(w) ? 'u' : 'i'; continue; } // powers and subscripts: e^(2x), u_n
@@ -86,6 +89,7 @@
         // so does the letter in "part (a)"
         if (/^[a-h]$/.test(w) && ps === '(' && ns === ')' && prev(p) >= 0 && /^parts?$/i.test(toks[prev(p)].s)) continue;
         // a / A as words: "a positive constant", "A particle"
+        if (!display && w === 'a' && n >= 0 && spaced(i, n) && /^\d/.test(ns) && /^%$/.test((toks[next(n)] || {}).s || '')) continue; // a 5% level
         if (!display && /^[aA]$/.test(w) && n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()) && !FUNCS.has(ns) && !UNITS.has(ns)) continue;
         t.k = 'i'; continue;
       }
