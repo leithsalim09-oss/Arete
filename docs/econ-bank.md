@@ -412,14 +412,14 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 | Government intervention | 5, 5, 5 | 6, 3, 3 | 4, 6, 7 |
 | Aggregate demand and supply | 5, 5, 5 | 6, 4, 4 | 4, 5, 6 |
 | Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Financial markets and monetary policy | 2, 2, 2 | 6, 4, 3 | 2, 3, 4 |
+| Financial markets and monetary policy | 5, 5, 5 | 6, 6, 4 | 4, 5, 6 |
 | Fiscal policy | 5, 5, 5 | 5, 4, 5 | 4, 5, 6 |
-| Supply-side policies | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
-| The international economy | 2, 2, 2 | 7, 5, 2 | 2, 3, 6 |
+| Supply-side policies | 5, 5, 5 | 5, 4, 5 | 4, 5, 6 |
+| The international economy | 5, 5, 5 | 7, 7, 3 | 4, 5, 8 |
 | Elasticity | 5, 5, 5 | 9, 5, 6 | 4, 5, 5 |
 | Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
-| Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 5 |
-| Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 5 |
+| Macroeconomic objectives and policy | 5, 5, 5 | 5, 4, 4 | 4, 5, 7 |
+| Economic growth | 5, 5, 5 | 5, 4, 4 | 4, 5, 7 |
 | Economic methodology and the economic problem | 3, 2, 2 | 4, 2, 3 | 2, 3, 4 |
 | Individual economic decision making | 2, 2, 2 | 5, 2, 2 | 2, 3, 5 |
 | Market structures | 2, 2, 2 | 5, 3, 4 | 2, 2, 3 |
