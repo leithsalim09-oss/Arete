@@ -90,7 +90,7 @@
         t.k = 'i'; continue;
       }
       if (display) { t.k = 'i'; continue; }
-      if (/^(?:[A-D]{4}|O[A-D]{3}|PQRS)$/.test(w)) { t.k = 'i'; continue; } // the parallelogram ABCD
+      if (/^(?:[A-D]{4}|O[A-D]{3}|PQRS|XMBC)$/.test(w)) { t.k = 'i'; continue; } // the parallelogram ABCD
       if (w.length >= 4) continue;
       // AB, OAB, BE: points and lines, except a few abbreviations
       if (/^[A-Z]{2,3}$/.test(w)) { if (!/^(?:IQR|GDP|UK|USA|ID|TV|PIN|CO|OK|DNA)$/.test(w)) t.k = 'i'; continue; }

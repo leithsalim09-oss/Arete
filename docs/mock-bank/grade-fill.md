@@ -49,3 +49,12 @@ Vectors named a, b, c now print in bold in vector geometry, as on the real paper
 | 1.5.5, 1.5.7, 1.6.6, 1.7.0 | Exact values from a cubic; identities for the angles of a triangle; cooling with an unknown room temperature; convex for all x |
 
 "part (a)" now prints upright, as on the real paper (`exam-math.js`).
+
+## Batch 5: a fourth A* kind, and a third B kind
+
+92 questions, 19 kinds, in `t_fill7.py` (`fh_`).
+
+| Grade | Topics and kinds |
+|---|---|
+| A* | 1.3.1 circle touching both axes and a line; 1.3.2 sec and tan parameters with a range of k; 1.5.5 sum of cubes; 1.5.6 number of solutions as k changes; 1.5.7 one identity used three times; 1.5.8 rectangle in a sector; 1.6.6 dating a rock; 1.7.0 harder first principles; 1.7.2 triangle made by a tangent; 1.8.2 a line that splits an area; 1.8.5 unknown upper limit; 1.8.7 parts back to the first integral; 1.10.4 areas in a parallelogram |
+| B | 1.5.7 identity then an exact value; 1.7.4 point with a given gradient; 1.7.5 one connected rate; 1.8.5 divide, then integrate; 1.8.7 powers times ln x; 1.9.4 a model reaching a target |
