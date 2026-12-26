@@ -125,6 +125,34 @@ for (const [sid, ids, size] of [['maths', 58, 32], ['econ', 12, 103], ['cs', 7, 
     assert.deepEqual(o.swap, [false, 1]); assert.equal(o.more, 1); assert.equal(o.after, false);
     assert.ok(o.blank && o.gone && o.keep); assert.ok(o.test.some((x) => /sigma|straight/.test(x)));
     assert.equal(p.cs, o.csId, 'an unfinished topic carries on'); assert.equal(p.days, '2026-12-29'); assert.equal(p.auto, true); assert.equal(p.off, false); assert.equal(p.page, 3);
+    // what was not done comes first until it is, in every subject. One you added yourself does not, and new cards are not work you missed
+    const setDay = (d) => page.clock.setFixedTime(new Date(d + 'T10:00:00'));
+    await setDay('2027-01-04');
+    const miss = await page.evaluate(() => {
+      const R = A.revise, w = (window.__m = {}); A.state.revise = null; A.state.cardTopics = {};
+      const of = (s) => R.list().filter((p) => p.sid === s && !p.again).map((p) => p.id);
+      w.left = ['maths', 'econ', 'cs'].map((s) => of(s)[0]);                                  // left undone
+      R.more('econ'); w.added = R.list().find((p) => p.added).id; R.notToday(w.added); w.swap = R.list().find((p) => p.added).id;
+      return w;
+    });
+    await setDay('2027-01-05');
+    const put = await page.evaluate(() => {
+      const R = A.revise, l = R.list(), w = window.__m, first = (s) => l.find((p) => p.sid === s).id, o = { first: ['maths', 'econ', 'cs'].map(first), over: A.state.revise.over.slice(), says: l.find((p) => p.id === w.left[1]).why };
+      w.put = w.left.slice(); w.put.forEach((id) => R.notToday(id)); o.gone = !R.list().some((p) => w.put.includes(p.id)); return o;
+    });
+    assert.deepEqual(put.first, miss.left, 'left undone: first the next day'); assert.ok(!put.over.includes(miss.added) && !put.over.includes(miss.swap), 'one you added is not missed'); assert.ok(/Not done last time/.test(put.says)); assert.ok(put.gone);
+    for (const d of ['2027-01-06', '2027-01-07', '2027-01-12']) { await setDay(d); const l = await page.evaluate(() => { const l = A.revise.list(); return window.__m.put.map((id) => l.some((p) => p.id === id)); }); assert.deepEqual(l, [true, true, true], 'put off, then days missed: still there on ' + d); }
+    const parts = await page.evaluate(() => { const R = A.revise, id = window.__m.left[1]; R.part(id, A.parts.of(id)[0]); return id; });
+    await setDay('2027-01-13');
+    const half = await page.evaluate((id) => {
+      const R = A.revise, p = R.list().find((x) => x.sid === 'econ'), o = { id: p.id, n: A.parts.done(id).length, why: p.why }, b = () => R.behind().map((x) => [x.sid, x.m]);
+      // cards added by an update: the same amount behind as before, and word cards make nothing longer
+      const c = A.fc.topicCards('e-market-failure')[0] || A.fc.topicCards(id)[0], tid = c.topicId; o.size = R.size(tid); o.was = b(); const real = A.fc.topicCards;
+      A.fc.topicCards = (t) => (t === tid ? real(t).concat(Array.from({ length: 60 }, () => Object.assign({}, c, { pid: 'ec-word-x', queue: 'new', topicId: t }))) : real(t)); o.words = R.size(tid);
+      A.fc.topicCards = (t) => (t === tid ? real(t).concat(Array.from({ length: 60 }, () => Object.assign({}, c, { pid: 'ec-x', queue: 'new', topicId: t }))) : real(t)); o.more = R.size(tid); o.now = b(); A.fc.topicCards = real; return o;
+    }, parts);
+    assert.equal(half.id, parts, 'half done: the rest comes first'); assert.equal(half.n, 1); assert.ok(!/Not done/.test(half.why)); assert.equal(half.words, half.size); assert.equal(half.more, half.size + 180);
+    half.was.forEach(([sid, m], i) => assert.ok(half.now[i] && half.now[i][0] === sid && Math.abs(half.now[i][1] - m) <= 15, 'new cards are not work you missed: ' + JSON.stringify(half)));
     assert.deepEqual(errors, []); console.log('Revise checks passed');
   } finally { await br.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
