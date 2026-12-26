@@ -26,7 +26,13 @@
   const EXT = /\b(Extracts? )([A-H](?:(?:, | and | or )[A-H])*)\b/g;
   const FIGTAB = /\b(Figure|Table) (\d+)\b/g;
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const textOf = (q) => [q.q].concat((q.parts || []).map((p) => p.q)).concat(q.options || []).join('\n') + '\n' + ((q.diagram && q.diagram.svg) || '');
+  // a multiple choice question with "the table" in it names it as AQA does: "Table 1 shows ...", with "Table 1" in bold above the table
+  const asked = (q) => {
+    const s = String(q.q || '');
+    if (q.type !== 'mcq' || /\bTable \d/.test(s) || !/\bthe table\b/i.test(s) || !/^[^\n|]+\|/m.test(s)) return s;
+    return s.replace(/\bthe table\b/gi, 'Table 1').replace(/\n\s*\n(?=[^\n|]+\|)/, '\n\nTable 1:\n\n');
+  };
+  const textOf = (q) => [asked(q)].concat((q.parts || []).map((p) => p.q)).concat(q.options || []).join('\n') + '\n' + ((q.diagram && q.diagram.svg) || '');
   // one entry per question: its question numbers, the kind, its section, and how its own Extract, Figure and Table names map to the paper's
   AQ.plan = (qs) => {
     const kinds = qs.map(AQ.kind), mc = kinds.includes('mcq'), ctx = kinds.some((k) => k === 'context' || k === 'written'), ess = kinds.includes('essay');
@@ -88,7 +94,7 @@
   const extract = (rows) => `<div class="aq-x">${rows.map((l) => { const m = XLINE.exec(l); return `<div><span>${fmt(m[2])}</span><i>${m[1].trim()}</i></div>`; }).join('')}</div>`;
   // the stem: title, Study ... line, extract headings, tables, extract text, sources, and where the figure goes
   const stem = (q, info, fix, figHtml, part) => {
-    const blocks = String(q.q || '').split(/\n\s*\n/).map((b) => b.replace(/^\n+|\s+$/g, '')).filter((b) => b.trim());
+    const blocks = asked(q).split(/\n\s*\n/).map((b) => b.replace(/^\n+|\s+$/g, '')).filter((b) => b.trim());
     const out = []; let figAt = -1;
     blocks.forEach((b, i) => {
       const ls = b.split('\n'), one = ls.length === 1, t = fix(b.trim());
@@ -96,7 +102,7 @@
       if (ls.length >= 2 && ls.filter((l) => /\|/.test(l)).length === ls.length) { out.push(table(ls.map(fix))); return; }
       if (ls.every((l) => XLINE.test(l))) { out.push(extract(ls.map(fix))); return; }
       if (one && /^Extracts? [A-H]\b/.test(t) && t.length < 120) { out.push(`<h4 class="aq-xh">${fmt(t)}</h4>`); return; }
-      if (one && /^(Table|Figure) \d+:/.test(t)) { out.push(`<p class="aq-cap">${fmt(t)}</p>`); return; }
+      if (one && /^(Table|Figure) \d+:/.test(t)) { out.push(`<p class="aq-cap">${fmt(t.replace(/:$/, ''))}</p>`); return; }
       if (one && /^Source:/.test(t)) { out.push(`<p class="aq-src">${fmt(t)}</p>`); return; }
       if (i === 0 && one && (info.kind === 'context' || info.kind === 'written') && t.length < 80 && !(info.kind === 'context' ? /[.:]$/ : /[.?:]$/).test(t)) { out.push(`<p class="aq-title">${fmt(t)}</p>`); return; }
       const h = ls.map((l) => fmt(fix(l))).join('<br>');
