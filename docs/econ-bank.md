@@ -410,10 +410,10 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 | The labour market | 5, 5, 5 | 7, 3, 4 | 4, 6, 6 |
 | Market failure | 5, 5, 5 | 7, 4, 5 | 4, 6, 6 |
 | Government intervention | 5, 5, 5 | 6, 3, 3 | 4, 6, 7 |
-| Aggregate demand and supply | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
+| Aggregate demand and supply | 5, 5, 5 | 6, 4, 4 | 4, 5, 6 |
 | Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
 | Financial markets and monetary policy | 2, 2, 2 | 6, 4, 3 | 2, 3, 4 |
-| Fiscal policy | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
+| Fiscal policy | 5, 5, 5 | 5, 4, 5 | 4, 5, 6 |
 | Supply-side policies | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
 | The international economy | 2, 2, 2 | 7, 5, 2 | 2, 3, 6 |
 | Elasticity | 5, 5, 5 | 9, 5, 6 | 4, 5, 5 |
