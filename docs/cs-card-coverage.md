@@ -48,19 +48,19 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Spec line | Cards |
 |---|---|
 | Bit, byte and word | `cs-bit-byte-word` QK |
-| Binary and hexadecimal | `cs-why-hex` QK, `cs-hex-add` QK, `cs-bin-add` QK **(more to come)** |
-| How characters and numbers are stored | `cs-types-storage` JQ, `cs-unicode` QK **(more to come)** |
-| Character sets | `cs-unicode` QK **(more to come)** |
+| Binary and hexadecimal | `cs-why-hex` QK, `cs-hex-add` QK, `cs-bin-add` QK, `cs-convert` QK |
+| How characters and numbers are stored | `cs-types-storage` JQ, `cs-text-storage` QK, `cs-unicode` QK |
+| Character sets | `cs-unicode` QK, `cs-text-storage` QK |
 | Data types and choosing one | `cs-types-storage` JQ, `cs-type-choice` JK |
-| How much storage data needs | `cs-record-position` QK, `cs-types-storage` JQ **(more to come)** |
+| How much storage data needs | `cs-text-storage` QK, `cs-record-position` QK, `cs-types-storage` JQ |
 | Binary addition | `cs-bin-add` QK, `cs-twos-add` JQK |
-| Two’s complement, and sign and magnitude | `cs-twos-add` JQK, `cs-neg-16` QK, `cs-int-range` QK, `cs-sign-magnitude` QK **(more to come)** |
+| Two’s complement, and sign and magnitude | `cs-twos-add` JQK, `cs-twos-subtract` QK, `cs-neg-16` QK, `cs-int-range` QK, `cs-sign-magnitude` QK, `cs-sign-vs-twos` QK |
 | What floating point is and when it is used | `cs-fixed-point` QK, `cs-fixed-float` QK, `cs-why-normalise` QK, `cs-is-normalised` Q, `cs-mantissa-exponent` QK |
-| Integer against floating point | `cs-fixed-float` QK **(more to come)** |
+| Integer against floating point | `cs-int-float` QK, `cs-fixed-float` QK |
 | Converting between denary and floating point | `cs-fp-encode` JQK, `cs-fp-decode` JQK, `cs-fp-decode-neg` Q, `cs-fp-encode-neg` Q |
 | Truncation, rounding and accuracy | `cs-trunc-round` QK, `cs-trunc-vs-round` Q, `cs-nearest-stored` JQ, `cs-not-exact` QK |
 | Logical and arithmetic shifts | `cs-left-shift` QK, `cs-arith-right` QK, `cs-logical-arith` QK |
-| Shifts inside algorithms | `cs-bitmap-shift` JQK **(more to come)** |
+| Shifts inside algorithms | `cs-bitmap-shift` JQK, `cs-shift-code` QK |
 | Overflow and underflow | `cs-overflow` QK, `cs-underflow` QK |
 
 ### 4 Organisation and structure of data
