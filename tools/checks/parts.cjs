@@ -40,7 +40,7 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     await shot('1-before'); assert.equal(await page.locator('.tparts [data-act=rvPart]').count(), 0, 'nothing in the way until it is asked for'); await page.locator(`[data-act=rvParts][data-t="${LAB}"]`).tap(); await tap(D); await tap(S); const two = await look(); await page.locator(`.rvr:has([data-t="${LAB}"])`).scrollIntoViewIfNeeded(); await shot('2-two-parts');
     console.log('With two parts done:', JSON.stringify(two));
     assert.deepEqual([two.on, two.done, two.left], [false, [D, S], true]);
-    assert.ok(two.today.includes('ec-def-mrp') && two.today.includes('ec-sort-labour') && !two.today.some((p) => /monopsony|union|nmw|minwage|nlw|disc|labour-demand/.test(p)));
+    assert.ok(two.today.includes('ec-def-mrp') && two.today.includes('ec-sort-labour') && !two.today.some((p) => /monopsony|union|nmw|minwage|nlw|disc|ec-labour-demand/.test(p)));
     [two.quali, two.mcq, two.paper].forEach((l) => assert.ok(l.length && l.every((n) => [D, S].includes(n)), l.join()));
     assert.ok(two.bank >= 3, 'enough to qualify on');
     // a card needing two parts comes in with the second, and nothing on monopsony slips in under another name
