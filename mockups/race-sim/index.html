@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Race sim</title>
+<meta name="claude:search" content="Clickable mock-up of an exam practice page. Exam papers lie on a dark desk; you pick one or fill in a blank cover, turn it over, write on it against a running clock with a formula booklet, calculator and rough paper in windows you can move, then mark it and see how far ahead of or behind the pace you were. Practice paper simulator, past paper timer.">
+<link rel="stylesheet" href="sheet.css">
+<link rel="stylesheet" href="race.css">
+</head>
+<body data-view="desk">
+<div id="room" aria-hidden="true"><img src="img/desk.webp" alt=""></div>
+<header id="mast">
+  <button id="logo" aria-label="Back to the desk"><svg viewBox="0 0 40 40" aria-hidden="true"></svg><span>Areté</span></button>
+  <div id="bar"></div>
+</header>
+<main id="view"></main>
+<div id="wins"></div>
+<footer id="foot"></footer>
+<script>window.A = { esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) };</script>
+<script src="question-math.js"></script>
+<script src="papers.js"></script>
+<script src="formulae.js"></script>
+<script src="windows.js"></script>
+<script src="race.js"></script>
+</body>
+</html>
