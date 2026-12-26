@@ -135,4 +135,4 @@ class Fill:
 def poly_tight(terms):
     """'3n^2 + 5n', with no gap between a number and its letter"""
     import re
-    return re.sub(r'(?<=\d) (?=[a-zA-Z])', '', poly_txt(terms))
+    return re.sub(r'(?<=\d) (?=[a-zA-Zα-ω])', '', poly_txt(terms))

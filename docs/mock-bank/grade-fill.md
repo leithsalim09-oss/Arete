@@ -23,3 +23,14 @@ really reaches, February mock topics first.
 | 2 | 1.4.2, 1.4.3, 1.6.4, 1.6.5 (`t_fill3.py`, `fc_`) | Telescoping logs; alternating sums; S_n to u_n; two blocks of a geometric series; arithmetic terms in geometric sequence; a series of logs; savings that reach a limit; S_(kn) = k²S_n; two populations; number of solutions of a hidden quadratic; two bases collected; equal powers; stopping distance decision; growth from a log graph; choosing between two models; rate from a log graph |
 
 1.2.6 is no longer capped at A: it now has three A* kinds, and real papers have had A* parts there (2019 P1 Q12(c)).
+
+## Batch 3: more A kinds on the thin February topics
+
+197 questions, 40 kinds, two more ways to be asked an A question on each of 19 topics that had two or fewer.
+
+| Module | Topics | Kinds |
+|---|---|---|
+| `t_fill4.py`, `fd_` | 1.2.2, 1.2.3, 1.2.4, 1.2.8, 1.2.9, 1.4.0, 1.4.1, 1.6.3, 1.9.3 | Real roots for all k; greatest value of a reciprocal; range of k for a line and curve; a cubic pair; always positive; a pen; one curve two transformations; range and roots after a transformation; order of transformations; decreasing from partial fractions; repeated factor integral; missing x² term; ratio of coefficients; prove increasing; order 2 sequence; log equation with k; two bases; percentage error; deduced trapezium estimates |
+| `t_fill5.py`, `fe_` | 1.3.3, 1.5.1 to 1.5.4, 1.7.1, 1.8.1, 1.10.1 to 1.10.3 | Clearing a wall; two ships; big wheel; small-angle limits and equations; symmetry of trig graphs; exact values by quadrant; sec + tan; arccos and arcsin; two-fraction identities; sec², cosec² quadratics; tangent through the origin; a, b from stationary points; squared trig integrals; integrating twice; least magnitude; unknown direction; collinear ratio; vector proofs; rectangles in 3D; a point on a line |
+
+Vectors named a, b, c now print in bold in vector geometry, as on the real paper (`exam-math.js`).

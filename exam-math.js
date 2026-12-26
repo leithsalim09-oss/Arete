@@ -23,7 +23,7 @@
     'fit now pay paid map gym lap tap nth rth go ore fee lit pet mat net hut kit van jam ham egg pan pot pit age ages arm leg ear eye dog cat cow pig hen fox bee ant bat bid bin bow bun cab cap cup cue dam den dig dip dry due dye end era fat fly fog fun fur gap gel gum gun hat hay hen hip hub hug ink inn jet job jog joy jug key kid lab law lay lap led map mid mix mud nap nut oak oar oat odd owe own pad paw pen pin pip pub pup rag ram ran rat raw rib rim rip rob row rub rug rum sad sat saw sew sip sit six ski sky son soy spy tab tax ten tie tip top two war was wax web wet win won zoo ' +
     'ii iii iv vi vii viii ix xi iqr th st nd rd sum').split(' '));
   // after "a" these words mean "a" is a letter ("where a is", "a and b"), otherwise "a" is the article ("a positive constant")
-  const AFTER_VAR = new Set('is and or are to be has have was were must will can cannot so as in at on by of if for such that where when then than should satisfies satisfy lies represents equals'.split(' '));
+  const AFTER_VAR = new Set('respectively makes is and or are to be has have was were must will can cannot so as in at on by of if for such that where when then than should satisfies satisfy lies represents equals'.split(' '));
 
   const LETTERS = /^[A-Za-z]+$/;
   const tokenise = (s) => s.match(/[A-Za-z]+|\d+(?:\.\d+)?|\s+|[\s\S]/g) || [];
@@ -66,7 +66,8 @@
       if (w === 'mg' && /^\d/.test(ps) && spaced(p, i)) continue; // 200 mg is milligrams, but 2mg and mg are mass times g
       // nth, rth: the letter is italic, the ending upright
       if (/^[a-z](?:th)$/.test(w) && w !== 'th') { t.k = 'ord'; continue; }
-      if (names && names.has(w) && !(n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()))) { t.k = 'v'; continue; }
+      if (names && w.length === 2 && names.has(w[1]) && /^[k-z]$/.test(w[0]) && !WORDS.has(w)) { t.k = 'cv'; continue; } // kb: a number times the vector b
+      if (names && names.has(w) && !(ps === '(' && ns === ')') && !(n >= 0 && spaced(i, n) && LETTERS.test(ns) && ns.length >= 2 && !AFTER_VAR.has(ns.toLowerCase()))) { t.k = 'v'; continue; }
       // the vector AB is written with an arrow over it
       if (/^[A-Z]{2}$/.test(w) && /^vectors?$/i.test(ps)) { t.k = 'arrow'; continue; }
       if (vectors && /^(?:[a-hl-z])?[ijk]$/.test(w) && !(ps === '(' && ns === ')')) { t.k = w.length === 1 ? 'v' : 'cv'; continue; }
@@ -87,7 +88,7 @@
         t.k = 'i'; continue;
       }
       if (display) { t.k = 'i'; continue; }
-      if (/^[A-D]{4}$/.test(w)) { t.k = 'i'; continue; } // the parallelogram ABCD
+      if (/^(?:[A-D]{4}|O[A-D]{3}|PQRS)$/.test(w)) { t.k = 'i'; continue; } // the parallelogram ABCD
       if (w.length >= 4) continue;
       // AB, OAB, BE: points and lines, except a few abbreviations
       if (/^[A-Z]{2,3}$/.test(w)) { if (!/^(?:IQR|GDP|UK|USA|ID|TV|PIN|CO|OK|DNA)$/.test(w)) t.k = 'i'; continue; }
@@ -153,7 +154,11 @@
     const lines = src.split('\n');
     // a = i − 3j + 4k: a and b name vectors, which the paper prints in bold
     const names = new Set();
-    for (const src2 of [text, String(stem || '')]) if (isVectorText(src2)) for (const m of src2.matchAll(/(?:^|[\s,(])([a-hl-z]) = (?=[^=\n]*?(?:^|[\s(+−-])\d*(?:\.\d+)?[ijk]\b)/g)) names.add(m[1]);
+    for (const src2 of [text, String(stem || '')]) if (isVectorText(src2)) for (const m of src2.matchAll(/(?:^|[\s,(])([a-hl-z]) = (?=[^=\n]*?(?:^|[\s()+−-])(?:\d*(?:\.\d+)?|[a-hl-z])[ijk]\b)/g)) names.add(m[1]);
+    // geometry with vectors: vec(OA) = 2a, vec(AB) = b - a, so a, b and c are bold as well, and r in r = a + λb
+    for (const src2 of [text, String(stem || '')]) if (!isVectorText(src2)) for (const m of src2.matchAll(/vec\([A-Z]{2}\) = ([^,\n]*?)(?= and |[,.;\n]|$)/g)) for (const l of m[1].matchAll(/(?<![a-z])[k-zλμ]?([abc])(?![a-z])/g)) names.add(l[1]);
+    for (const src2 of [text, String(stem || '')]) { const m = /\bvectors ([abc]) and ([abc])\b/.exec(src2); if (m) { names.add(m[1]); names.add(m[2]); } }
+    if (names.has('a') && names.has('b')) for (const src2 of [text, String(stem || '')]) for (const m of src2.matchAll(/(?:^|[\s,])([d-hl-z]) = a [+−-] [λμ\d]*b\b/g)) names.add(m[1]);
     let html = '', list = [], rows = [];
     const flushRows = () => {
       if (!rows.length) return;

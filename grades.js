@@ -13,7 +13,7 @@
      Maths pure topics whose real Edexcel questions never go above A stop at A. The rest keep A* and S.
      Evidence: ten real 9MA0 papers and the examiner reports, see docs/difficulty-calibration.md section 4.
      Statistics, Mechanics and Economics are not capped yet (no evidence). */
-  const TO_A_STAR = ['1.1.0', '1.3.1', '1.3.2', '1.4.4', '1.5.5', '1.5.6', '1.5.7', '1.5.8', '1.6.6', '1.7.0', '1.7.2', '1.7.3',
+  const TO_A_STAR = ['1.1.0', '1.2.6', '1.3.1', '1.3.2', '1.4.4', '1.5.5', '1.5.6', '1.5.7', '1.5.8', '1.6.6', '1.7.0', '1.7.2', '1.7.3',
     '1.7.4', '1.7.5', '1.8.2', '1.8.4', '1.8.7', '1.8.5', '1.8.6', '1.9.1', '1.10.4'];
   A.TOPIC_CAP = {};
   ['1.2.2', '1.2.3', '1.2.4', '1.2.5', '1.2.7', '1.2.8', '1.2.9', '1.2.10', '1.3.3',
