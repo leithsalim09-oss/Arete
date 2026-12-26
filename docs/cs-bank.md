@@ -150,8 +150,36 @@ Leith asked for plenty of different questions at every grade a topic really reac
 - `t_feb_more2.py` (60): second February round, aimed at the items with the lowest facility (TCP handshake, multiplexing,
   scheduling, virtual memory, distributed data, precedence in SQL conditions, reading a log).
 - `t_c1_society2.py` (31): software development, legal and ethical issues, programming fundamentals, Boolean laws.
+- `t_c1_more2.py` (77): second round for the Component 1 topics that were still thin at A and A*.
+- `t_c1_first2.py` (37): exam-style questions at B for recursion, searching, sorting, objects, Big O, stacks and trees, whose
+  easy questions had been short drills (the grade pages use exam-style questions only), and legal scenarios at A.
 - `runs.py`: shared helpers. `out` runs a listing with `pseudo.py` and returns its output, so that every trace, model
   answer and "state the output" is asserted when the bank is built.
+
+Total after this: 2,161 questions (417 new). The tables above are from 25 December. The app prints its own line numbers
+beside `code`, so never put numbers in the listing.
+
+### How high the real exam goes
+
+Marks come from the examiner reports (`docs/cs-examiner-reports.md`): under 35% is A*, 35 to 60% is A, over 60% is B. A full
+algorithm (7 to 9 marks) and a banded essay are A* on any topic.
+
+| Topic | Hardest real evidence | Top grade |
+| --- | --- | --- |
+| Boolean logic | simplification 52 to 67%, truth tables 81 to 82% | **A** (`A.TOPIC_CAP_CS` in `grades.js`) |
+| Trees | build and delete 90%+, pointer arrays 44%, algorithms on the arrays | A*, only through algorithms and recursion |
+| Graph and path algorithms | route items 86%, no hard item yet | A*, only through written algorithms and essays. Our reading of the spec, not proved by a paper |
+| Data representation | 73 to 95%, floating point limits and errors lower | A*, only on floating point |
+| Networks | TCP/IP 27%, multiplexer 23 to 31% | A* |
+| Operating systems | virtual memory 24%, scheduling 27%, partitions 30% | A* |
+| Databases and files | double booking 17%, distributed 21%, random access 29% | A* |
+| Cyber security | symmetric against asymmetric 17%, Diffie-Hellman process 35% | A* |
+| Algorithms, searching, sorting, linked lists, stacks, data structures, testing | full algorithms 42 to 76% | A* for a full algorithm |
+| Procedures and recursion | scope and lifetime 33% | A* |
+| Objects, fundamentals, Big O | procedural against objects 37%, high-level in real time 37%, Big O 42 to 54% | A mostly, A* for essays and unseen kinds |
+| Software development, legal | version management 26%, documentation 35%, legislation 33%, essays 29 to 44% | A* |
+
+No Comp Sci paper sets an S. The S rung in the app is the hardest half of a topic's A* questions.
 
 ## Adding more
 
