@@ -406,17 +406,17 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
-| Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
-| The labour market | 2, 2, 2 | 7, 1, 3 | 2, 4, 4 |
-| Market failure | 2, 2, 2 | 7, 2, 4 | 2, 4, 4 |
-| Government intervention | 2, 2, 2 | 6, 1, 2 | 2, 4, 5 |
+| Price determination in a competitive market | 5, 5, 5 | 6, 4, 5 | 4, 5, 5 |
+| The labour market | 5, 5, 5 | 7, 3, 4 | 4, 6, 6 |
+| Market failure | 5, 5, 5 | 7, 4, 5 | 4, 6, 6 |
+| Government intervention | 5, 5, 5 | 6, 3, 3 | 4, 6, 7 |
 | Aggregate demand and supply | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
 | Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Financial markets and monetary policy | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
+| Financial markets and monetary policy | 2, 2, 2 | 6, 4, 3 | 2, 3, 4 |
 | Fiscal policy | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
 | Supply-side policies | 2, 2, 2 | 5, 2, 4 | 2, 3, 4 |
-| The international economy | 2, 2, 2 | 7, 2, 2 | 2, 3, 6 |
-| Elasticity | 2, 2, 2 | 9, 3, 5 | 2, 3, 3 |
+| The international economy | 2, 2, 2 | 7, 5, 2 | 2, 3, 6 |
+| Elasticity | 5, 5, 5 | 9, 5, 6 | 4, 5, 5 |
 | Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
 | Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 5 |
 | Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 5 |
@@ -431,6 +431,14 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
 
 ## Review log
 
+- **26 Dec 2026, essay bank (Leith: "plenty and i mean plenty"):** a second set of 9, 15 and 25-mark questions, 18 for each topic
+  (`x_more_<topic>.py`, written with `more.py`): five 9-markers (3 B, 2 A\*), seven 15-markers (3 B, 2 A, 2 A\*) and six 25-markers
+  (3 B, 1 A, 2 A\*). They bring in the command words that the bank hardly used: "Evaluate policies", "To what extent do you agree
+  ... Justify your answer" and "Discuss the view".
+  - *Different questions, not reworded ones:* each last line was compared by script with every other question of the bank, the
+    mock options and the unseen papers.
+  - *Facts:* each explanation starts with "Checked 26 Dec 2026" and the source, or says that a figure is general knowledge
+    and was not looked up.
 - **25 Dec 2026, twists (Leith asked for new questions, "like ones u think [the board] may ask or a twist"):** 107 new questions in the
   13 topics with most to gain, 7 to 9 each (`x_twist_micro.py`, `x_twist_macro.py`): 100 multiple choice (18 B, 67 A, 15 A\*), two
   9-markers and five 25-markers. Each starts from something AQA often asks and changes one thing. The bank is now 1,487
