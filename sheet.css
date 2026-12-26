@@ -256,6 +256,7 @@ table.trace input, input.ok, input.bad { min-height: 0; width: 90px; padding: 6p
 .aq-title { font-weight: 700; }
 .aq-xh { font: 700 1em var(--aq-sans); margin: .9em 0 .5em; color: #000; }
 .aq-cap { font-weight: 700; margin-top: .7em; }
+.aq-mcq .aq-tab + p { margin-top: .9em; }
 .aq-src { text-align: right; font-size: .74em; margin-top: .3em; }
 .aq-x { margin: .2em 0 .5em; }
 .aq-x > div { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em; }
