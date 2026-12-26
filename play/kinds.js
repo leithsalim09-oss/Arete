@@ -75,7 +75,7 @@ function findPhrase(toks, phrase, taken) {
   return null;
 }
 function markPoint(text, pt) {
-  if (pt.re) return {hit: pt.re.some(r => new RegExp(r, 'i').test(text.replace(/\s+/g, ' ').trim())), used: []};
+  if (pt.re) return {hit: (pt.line ? text.split(/\n|;/) : [text]).some(t => pt.re.some(r => new RegExp(r, 'i').test(t.replace(/\s+/g, ' ').trim()))), used: []};
   const toks = tokens(text);
   // `not` holds the phrases that turn a right answer into a wrong one, such as 'do not reject'
   if (pt.not && pt.not.some(x => findPhrase(toks, x))) return {hit: false, used: []};
@@ -132,7 +132,7 @@ KINDS.multi = {
 KINDS.type = {
   target: p => p.plan ? (p.need || p.points.length) * 14 : 35,
   draw(p, el, st) {
-    el.innerHTML = `<textarea class="${p.code ? 'code' : ''}${p.plan ? ' plan' : ''}" placeholder="${p.code ? 'Write your SQL here' : p.plan ? 'One point on each line' : 'Write or type your answer'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></textarea>`;
+    el.innerHTML = `<textarea class="${p.code ? 'code' : ''}${p.plan ? ' plan' : ''}" placeholder="${p.code ? (p.kind === 'type' ? 'One on each line' : 'Write your SQL here') : p.plan ? 'One point on each line' : 'Write or type your answer'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></textarea>`;
     const ta = $('textarea', el); ta.value = st.val || '';
     ta.oninput = () => { st.val = ta.value; st.changed(); };
     st.focus = () => ta.focus();
@@ -604,21 +604,22 @@ KINDS.compare = {
 };
 
 /* ---------- tables, SQL and assembly ---------- */
-const show = (v, ty) => /^DATE/i.test(ty || '') ? String(v).split('-').reverse().join('/') : /,\s*[12]\)/.test(ty || '') && typeof v === 'number' ? v.toFixed(+ty.match(/,\s*(\d)/)[1]) : v;
+const show = (v, ty) => v == null ? '' : /^DATE/i.test(ty || '') ? String(v).split('-').reverse().join('/') : /,\s*[12]\)/.test(ty || '') && typeof v === 'number' ? v.toFixed(+ty.match(/,\s*(\d)/)[1]) : v;
 const tableHTML = (name, cols, types, rows, note) => `<div class="tbl">${name ? `<b>${name}</b>` : ''}<div><table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((v, i) => `<td>${esc(show(v, types && types[i]))}</td>`).join('')}</tr>`).join('')}</table></div>${note || ''}</div>`;
 const dbHTML = id => { const d = TABLES[id]; return `<p class="ctx">${d.intro}</p>` + d.tables.map(t => tableHTML(t.name, t.fields.map(f => f[0]), t.fields.map(f => f[1]), t.rows)).join(''); };
 KINDS.sql = {
   target: () => 70,
-  draw(p, el, st) { KINDS.type.draw({code: true}, el, st); $('textarea', el).placeholder = 'SELECT …'; },
+  draw(p, el, st) { KINDS.type.draw({code: true}, el, st); },
   ready: st => (st.val || '').trim().length > 5,
   mark(p, st) {
-    const r = ENG.checkSql(st.val, p.model, TABLES[p.db].tables), flat = st.val.replace(/\s+/g, ' ').trim();
-    const pts = p.points.map(x => r.ok || new RegExp(x.re, 'i').test(flat)); let got = pts.filter(Boolean).length;
-    if (!r.ok && got === pts.length) { got--; pts[pts.length - 1] = false; }
-    const out = o => o.rows.length ? tableHTML('', o.cols, o.types, o.rows) : '<p class="why">No records.</p>';
+    const r = ENG.checkSql(st.val, p.model, p.db ? TABLES[p.db].tables : []), flat = st.val.replace(/\s+/g, ' ').trim(), made = r.what === 'create' && !r.err;
+    // CREATE TABLE is marked point by point. Anything else that gives the right result on every set of data has full marks
+    const pts = p.points.map(x => made && x.chk ? ENG.checkCreate(x.chk, r.def, r.want) : /^fields/.test(x.chk) ? false : r.ok || new RegExp(x.re, 'i').test(flat)); let got = pts.filter(Boolean).length;
+    if (!made && !r.ok && got === pts.length) { got--; pts[pts.length - 1] = false; }
+    const out = o => o.rows.length ? tableHTML(o.name || '', o.cols, o.types, o.rows) : '<p class="why">No records.</p>', w = r.what === 'write';
     return {got, total: pts.length, html: `<p class="lab">Your command</p><div class="yours code">${esc(st.val)}</div>
-      ${r.err ? `<p class="note"><b>It would not run.</b> ${esc(r.err)}</p>` : `<p class="lab">What it outputs</p>${out(r.out)}${r.ok ? '' : `<p class="lab">What was asked for</p>${out(r.want)}${KEYSAME(r) ? '<p class="note">Same output on this data, but it breaks when the data changes.</p>' : ''}`}`}
-      <ul class="marks">${p.points.map((x, i) => `<li class="${pts[i] ? 'y' : 'n'}"><span class="t">${pts[i] ? '✓' : '✗'}</span><span class="code">${esc(x.text)}</span><span></span></li>`).join('')}</ul>
+      ${r.err ? `<p class="note"><b>It would not run.</b> ${esc(r.err)}</p>` : made ? '' : `<p class="lab">${w ? 'The table afterwards' : 'What it outputs'}</p>${out(r.out)}${r.ok ? '' : KEYSAME(r) ? '<p class="note">Same result on this data, but it breaks when the data changes.</p>' : `<p class="lab">${w ? 'What it should be' : 'What was asked for'}</p>${out(r.want)}`}`}
+      <ul class="marks">${p.points.map((x, i) => `<li class="${pts[i] ? 'y' : 'n'}"><span class="t">${pts[i] ? '✓' : '✗'}</span><span${x.chk ? '' : ' class="code"'}>${esc(x.text)}</span><span></span></li>`).join('')}</ul>
       <p class="lab">Full marks answer</p><div class="model code">${esc(p.model)}</div>`};
   }
 };
@@ -638,13 +639,43 @@ KINDS.asm = {
   },
   ready: st => (st.val || '').trim().length > 8,
   mark(p, st) {
-    const r = ENG.checkAsm(st.val, p.tests, p.set, p.forever), pts = p.points.map(x => r.ok || new RegExp(x.re, 'im').test(st.val)); let got = pts.filter(Boolean).length;
+    const r = ENG.checkAsm(st.val, p.tests, p.set, p.forever, p), pts = p.points.map(x => r.ok || new RegExp(x.re, 'im').test(st.val)); let got = pts.filter(Boolean).length;
     if (!r.ok && got === pts.length) { got--; pts[pts.length - 1] = false; }
     const l = a => a.length ? a.join(', ') : 'nothing';
     return {got, total: pts.length, html: `<p class="lab">Your program</p><div class="yours code">${esc(st.val)}</div>
       ${r.err ? `<p class="note"><b>It would not run.</b> ${esc(r.err)}</p>` : `<p class="lab">Areté ran it</p><div class="tbl"><div><table><tr><th>Input</th><th>Should output</th><th>Yours</th></tr>${r.r.map(x => { const ok = x.ok; return `<tr><td>${l(x.t.in)}</td><td>${l(x.t.out)}</td><td class="${ok ? 'ok' : 'no'}">${ok ? '✓ ' : '✗ '}${l(x.r.out.slice(0, 6))}${x.r.out.length > 6 ? '…' : ''}${x.r.end !== 'stopped' && !x.ok ? `, ${x.r.end}` : ''}</td></tr>`; }).join('')}</table></div></div>`}
       <ul class="marks">${p.points.map((x, i) => `<li class="${pts[i] ? 'y' : 'n'}"><span class="t">${pts[i] ? '✓' : '✗'}</span><span>${esc(x.text)}</span><span></span></li>`).join('')}</ul>
       <p class="lab">One full marks answer</p><div class="model code">${esc(p.model)}</div>`};
+  }
+};
+
+/* ---------- algo: an algorithm in pseudocode, run on test data. bool: a simplification, checked line by line ---------- */
+KINDS.algo = {
+  target: p => 40 + p.points.length * 22,
+  draw(p, el, st) { KINDS.type.draw({code: true}, el, st); const t = $('textarea', el); t.placeholder = 'Write your algorithm here, one step on each line'; t.style.minHeight = '230px'; },
+  ready: st => (st.val || '').trim().length > 8,
+  mark(p, st) {
+    st.appeals = st.appeals || new Set(); const r = ENG.checkCode(st.val, p.tests), other = r.ok && p.must && !new RegExp(p.must, 'i').test(st.val); if (other) r.ok = false; const pts = p.points.map((x, i) => r.ok || st.appeals.has(i) || new RegExp(x.re, 'im').test(st.val)); let got = pts.filter(Boolean).length;
+    // it runs and does the wrong thing, so one mark at least has gone
+    if (!r.ok && !r.err && got === pts.length && !st.appeals.size) { got--; pts[pts.length - 1] = false; }
+    const l = v => Array.isArray(v) ? v.map(q => q && typeof q === 'object' ? (Array.isArray(q) ? '[' + l(q) + ']' : '(' + Object.values(q).join(', ') + ')') : q).join(', ') || 'empty' : String(v), had = t => Object.entries(t.vars || {}).map(([k, v]) => `${k} = ${typeof v === 'object' && !Array.isArray(v) ? '…' : l(v)}`).concat(t.in ? ['typed in: ' + l(t.in)] : []).join('<br>');
+    const did = x => x.err ? esc(x.err) : [...Object.keys(x.t.then || {}).map(k => `${k} = ${esc(l(x.left[k] ?? 'nothing'))}`), ...(x.out.length || !x.t.then ? [x.out.length ? esc(x.out.slice(0, 6).join(', ')) : 'No output'] : [])].join('<br>');
+    return {got, total: pts.length, appealed: st.appeals.size > 0, html: `<p class="lab">Your algorithm</p><div class="yours code">${esc(st.val)}</div>
+      ${r.err ? `<p class="note"><b>Areté could not run it, so it looked for each step.</b> ${esc(r.err)}</p>` : `${other ? '<p class="note">It gives the right answers, but not in the way the question asks for.</p>' : ''}<p class="lab">Areté ran it</p><div class="tbl"><div><table><tr><th>Given</th><th>Should give</th><th>Yours</th></tr>${r.r.map(x => `<tr><td>${had(x.t)}</td><td>${esc(x.t.show || Object.entries(x.t.then || {}).map(([k, v]) => k + ' = ' + l(v)).concat((x.t.nums || []).join(', ') || []).join(', ') || (x.t.says ? 'a message' : ''))}</td><td class="${x.ok ? 'ok' : 'no'}">${x.ok ? '✓ ' : '✗ '}${did(x)}</td></tr>`).join('')}</table></div></div>`}
+      <ul class="marks">${p.points.map((x, i) => `<li class="${pts[i] ? 'y' : 'n'}"><span class="t">${pts[i] ? '✓' : '✗'}</span><span>${esc(x.text)}</span>${st.appeals.has(i) ? '<span class="said">you said it</span>' : pts[i] ? '<span></span>' : `<button class="appeal" data-ap="${i}">I said this</button>`}</li>`).join('')}</ul>
+      <p class="lab">One full marks answer</p><div class="model code">${esc(p.model)}</div>`};
+  }
+};
+KINDS.bool = {
+  target: p => 25 + p.marks * 18,
+  draw(p, el, st) { KINDS.type.draw({code: true}, el, st); $('textarea', el).placeholder = 'One step on each line. For a bar type NOT, as in NOT(A + B) or NOT A'; },
+  ready: st => (st.val || '').trim().length > 0,
+  mark(p, st) {
+    const r = ENG.checkBool(st.val, p.from, p.answer, p.marks);
+    const note = r.done && !r.bad && r.steps < 2 && p.marks > 2 ? 'Right. In the exam, show each step as well: they are what earns marks if the answer is wrong.' : r.done ? '' : r.bad ? '' : r.steps ? 'Every line is right, but it can be made simpler.' : r.unread.length ? 'I could not read that. Use A.B for AND, A + B for OR and NOT A for a bar.' : 'It has not been simplified yet.';
+    return {got: r.got, total: p.marks, html: `<p class="lab">Your working</p><ul class="marks">${r.lines.map(l => `<li class="${!l.e ? '' : l.ok ? 'y' : 'n'}"><span class="t">${!l.e ? '·' : l.ok ? '✓' : '✗'}</span><span class="code">${esc(l.s)}</span><span></span></li>`).join('')}</ul>
+      ${r.bad ? '<p class="note">The line marked ✗ is not equal to the expression you were given.</p>' : ''}${note ? `<p class="note">${note}</p>` : ''}
+      <p class="lab">One full marks answer</p><div class="model">${p.model.map(l => tex(l)).join('<br>')}</div>`};
   }
 };
 
