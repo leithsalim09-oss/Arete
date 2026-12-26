@@ -24,9 +24,9 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Fragmentation and defragmentation | `cs-defrag` JQK |
 | Networks and how they exchange data | `cs-lan-wan` QK, `cs-router-switch` JQK, `cs-switching` QK, `cs-packet` QK |
 | Why networking standards matter | `cs-standards` Q, `cs-tcpip-use` Q, `cs-why-layers` Q |
-| Protocols: HTTP, FTP, SMTP, IMAP, DHCP, TCP/IP, UDP and wireless | `cs-http-https` QK, `cs-ftp` Q, `cs-smtp-imap` JQK, `cs-dhcp` JQK, `cs-tcp-ip-roles` JQK, `cs-tcp-udp` JQK, `cs-tcpip-layers` JQK **(more to come)** |
+| Protocols: HTTP, FTP, SMTP, IMAP, DHCP, TCP/IP, UDP and wireless | `cs-http-https` QK, `cs-ftp` Q, `cs-smtp-imap` JQK, `cs-dhcp` JQK, `cs-tcp-ip-roles` JQK, `cs-tcp-udp` JQK, `cs-tcpip-layers` JQK, `cs-wireless-protocol` JQK, `cs-name-protocol` JQ |
 | Handshaking | `cs-handshake` JQK, `cs-page-journey` JQK |
-| Uses that need portable devices to connect to a network | `cs-usb-bluetooth` Q, `cs-byod-risks` Q **(more to come)** |
+| Uses that need portable devices to connect to a network | `cs-portable-uses` QK, `cs-usb-bluetooth` Q, `cs-byod-risks` Q |
 | Wireless hardware and technologies | `cs-wireless-kit` QK, `cs-wireless-choice` K, `cs-wireless-secure` QK, `cs-usb-bluetooth` Q |
 
 ### 2 Data transmission
@@ -34,13 +34,13 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Spec line | Cards |
 |---|---|
 | Serial and parallel transmission | `cs-serial-parallel` QK |
-| Simplex, half duplex and full duplex | `cs-duplex` JQ **(more to come)** |
+| Simplex, half duplex and full duplex | `cs-duplex` JQ, `cs-duplex-choose` K |
 | Multiplexing and switching | `cs-multiplexer` QK, `cs-mux-drawback` Q, `cs-tdm-fdm` QK, `cs-switching` QK, `cs-router-switch` JQK |
 | What a packet holds | `cs-packet` QK |
-| Collisions, how they are found and dealt with | `cs-csma` JQK, `cs-ring` Q **(more to come)** |
-| Routing | `cs-ip-mac` QK, `cs-router-switch` JQK **(more to come)** |
+| Collisions, how they are found and dealt with | `cs-csma` JQK, `cs-ring` Q, `cs-wireless-protocol` JQK |
+| Routing | `cs-ip-mac` QK, `cs-router-switch` JQK, `cs-routing-table` QK |
 | Transfer rates | `cs-transfer` JQK, `cs-real-rate` Q, `cs-cloud-upload` JQK |
-| Lowest cost routes | `cs-cost-route` JQK **(more to come)** |
+| Lowest cost routes | `cs-cost-route` JQK, `cs-routing-table` QK |
 | The internet as a worldwide network | `cs-lan-wan` QK, `cs-dns` JQK, `cs-backbone` QK, `cs-page-journey` JQK |
 
 ### 3 Data representation and data types
