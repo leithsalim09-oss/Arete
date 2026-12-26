@@ -19,6 +19,26 @@ answer sits on a rounding boundary. The rating is fixed by the kind, and the sma
 | 2.5.1 Binomial tests | B: one-tailed; one-tailed critical region. A: two-tailed critical region; two-tailed test and p-value; probability of the right decision |
 | 2.5.0 Language | B: correlation test; reading a p-value, sample and population; finding errors |
 
+## Statistics 2: probability (`t_p3s2.py`, `ps_cond_`, `ps_event_`, `ps_disc_`)
+
+| Topic | What the kinds cover |
+|---|---|
+| 2.3.1 Conditional | trees worked forwards and backwards, a test for a disease, Venn diagrams with two or three events, two-way tables, greatest and least values, a spinner with P(S given x) = k/x |
+| 2.3.0 Events | independence, mutually exclusive events, an equation in x, three events, limits on P(A and B) |
+| 2.3.2 Modelling | uniform and linear models, k/x models, log probabilities, a series with n, first success, a fair game, two unknowns, refining an independence model |
+
+## Statistics 3: data and sampling (`t_p3s3.py`)
+
+| Topic | Kinds |
+|---|---|
+| 2.2.0 Diagrams | B: read a histogram; compare box plots; estimates from a table. A: bar sizes; a curve over a histogram; new values in a box plot; sd and a normal model |
+| 2.2.1 Regression | B: interpret a line; scatter diagram and a claim; coding with a log. A: log-log with a test; a curved relationship; a line from coded data |
+| 2.2.2 Mean and sd | B: from sums; from coded data; combining means. A: which group is more likely; two coded groups; adding two values; combining standard deviations |
+| 2.2.3 Outliers | B: by standard deviation; by quartiles; tr and missing data; a clear slip. A: complete a box plot; correct Σx and Σx²; rainfall with missing data |
+| 2.1.0 Sampling | B: systematic; stratified; census; opportunity and quota; large data set |
+
+Every set of figures here is invented and is described as a sample. It is never presented as the real large data set.
+
 ## The held questions
 
 75 questions written on 25 December, before any real Paper 3 was held, were checked against the real papers and brought in:

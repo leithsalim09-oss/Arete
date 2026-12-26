@@ -16,7 +16,7 @@
   const UNITS = new Set('cm km mm kg ml kV MW GW kW kPa hPa Pa mph kmh ms kN cl litres lux'.split(' '));
   const UNIT1 = new Set(['m', 's', 'g', 'N', 'J', 'W', 'h']);
   // short English words found in the bank. A run of letters of 4 or more is always a word.
-  const WORDS = new Set(('the of is and to in are at for on by has be not an all you its use it as one why day car two can set was or run ' +
+  const WORDS = new Set(('tr kwh the of is and to in are at for on by has be not an all you its use it as one why day car two can set was or run ' +
     'out so box toy any no how up act may per if bar arc non new due sea end air bag tow hit age top van who bed but ten am pm hot nor odd ' +
     'do wet red ice bob bus way rod job aid he him lie bit app gas buy mug pie oil cup tea vat sam we my me get got let say see had his her ' +
     'she our yes off own too via etc old man men boy try put cut lot low big far few let ago lid pen tin jar fan sun ' +
