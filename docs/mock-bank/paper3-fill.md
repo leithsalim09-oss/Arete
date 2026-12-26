@@ -51,6 +51,19 @@ Every set of figures here is invented and is described as a sample. It is never 
 
 Figures come from `p3kit.py`: `flight`, `ladder`, `rod_peg`, `wall_rod`, `beam`, `slope`, `floor_block`, `vt`.
 
+## Mechanics 2: the topics that stop at A or B (`t_p3m3.py`, `mx_`)
+
+| Topic | Kinds |
+|---|---|
+| 3.7.2 Constant acceleration | B: from rest then braking; past a signpost; thrown up from a height; force, velocity, bearing and position in i and j; time from one component. A: root of a quadratic with a condition; direction by ratio; a second acceleration until north east; three points; one vehicle catching another; falling past two points |
+| 3.7.1 Graphs | B: a sprint; displacement-time; three stages. A: two runners; overtaking; a velocity that changes sign |
+| 3.8.1 Second law | B: engine on, then off; person in a lift; vector forces; raising a load. A: direction with λ and μ; three-stage lift; a given magnitude; stopped by sand or water |
+| 3.8.4 Resultants | B: smooth slope; bearing of a resultant; two ropes. A: up a hill; two strings; an unknown angle; held by a horizontal force |
+| 3.8.0 First law | B: constant speed; vectors in equilibrium; load on the ground; constant velocity in vectors; an angled pull |
+| 3.8.2 Weight | B: another planet; parachute; up and down with resistance; two values of g |
+| 3.7.0 Language | B: there and back; velocity from two positions; the words in a model; average speed |
+| 3.6.0 Units | B: mixed units; units of a constant; checking an equation; converting a density |
+
 ## The held questions
 
 75 questions written on 25 December, before any real Paper 3 was held, were checked against the real papers and brought in:
