@@ -136,6 +136,15 @@ Component 1 (same day):
 - Before adding to either component, compare the draft with the `goodbye/` papers and the papers kept unseen, and never
   repeat them.
 
+## Filling every grade (26 Dec 2026)
+
+Leith asked for plenty of different questions at every grade a topic really reaches. New modules, each question with a
+`why` and compared with the unseen and `goodbye/` papers:
+
+- `t_feb_top2.py` (41): the February topics that were light on A* (databases, hashing, security, operating systems,
+  networks). Update and rehash algorithms, page swapping, priority timelines, partitions, double buffering, a man in the
+  middle of Diffie-Hellman, signing then encrypting, packets and acknowledgements.
+
 ## Adding more
 
 Write a `t_<area>.py` module with a `register(B)` function, add it to `MODULES` in `gen.py`, run it, bump `VERSION`
