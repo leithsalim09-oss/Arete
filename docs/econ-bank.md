@@ -550,6 +550,10 @@ which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018
 - **Families** (`tpl`): a paper takes at most two questions of a family. `topic.py` used to give all of a topic's
   multiple choice one family, so a set had 4 to 9 questions in place of 10. Each call line now has its own family, and
   `papers.js` no longer stops one mark short for multiple choice sets.
+- **Second check:** the 459 new questions that are not pure calculations were answered again without the key, then
+  compared: all 459 matched. Three were reworded because another option could be argued for (or the period was unclear):
+  the national debt "must be true" one, the "flat payment" one on inequality and the four-year CPI table. Claude wrote
+  and re-answered them, so this is not an outside check.
 - Known weakness, old and new alike: the right option is the longest of the four in about 45% of questions (25% would be
   chance).
 

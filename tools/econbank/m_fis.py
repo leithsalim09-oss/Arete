@@ -22,7 +22,7 @@ def fiscal(T):
     mc(DB, (1690, 'what allows higher spending and lower borrowing at once'), 'AQA Nov 2021 P3 MCQ 10', 'A government raises spending on hospitals and yet borrows less than the year before, without changing any tax rate. What is the best explanation?',
        'Real GDP grew strongly, so tax revenue rose by more than spending', ['Interest rates on government debt rose', 'The government sold more bonds', 'Unemployment rose, so spending on benefits fell', 'The national debt was larger than the year before'],
        'With fixed tax rates, revenue grows when incomes, spending and profits grow. If it rises by more than spending does, the deficit falls. Selling more bonds is a way to borrow more.')
-    mc(DB, (1560, 'link from deficit to debt'), 'AQA Nov 2020 P3 MCQ 21', 'The national debt of a country rises in a year. Which one of the following must be true?',
+    mc(DB, (1560, 'link from deficit to debt'), 'AQA Nov 2020 P3 MCQ 21', 'The national debt of a country rises in a year only because its government had to borrow to cover its budget. Which one of the following must be true?',
        'Its government spent more than it received', ['Its imports were greater than its exports', 'Its economy was in recession', 'Its government raised its spending', 'Its tax revenue fell'],
        'The gap between spending and revenue is covered by borrowing, and this adds to the debt. It can happen in a boom, and even when spending falls, as long as spending is above revenue. For the ratio of debt to GDP the answer would be different.')
     mc(PR, (1600, 'average and marginal rates of a proportional tax'), 'AQA Nov 2020 P3 MCQ 27', 'An income tax is proportional. This means that',
