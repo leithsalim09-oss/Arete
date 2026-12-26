@@ -194,7 +194,7 @@ def f_identity_product():
                    ['A1', quad],
                    ['dM1', 'solves the 3TQ and finds x in range'],
                    ['A1', 'x = %s only' % ans]])]
-        out.append(item(HENCE, 1880, q_, parts=parts, source='2018 P2 Q12', tpl='mk156_identity_product',
+        out.append(item(HENCE, 1940, q_, parts=parts, source='2018 P2 Q12', tpl='mk156_identity_product',
                         expl='Replace the bracket using (a), so both sides share %s x sin 2x. Do not divide by it: it gives %s. The rest becomes %s, so %s x = %d or %d. All solutions: %s. Twin of 2018 P2 Q12.' % (
                             fn, zero, quad, fn, r1, r2, ans)))
     return out
@@ -341,7 +341,7 @@ def f_tan_fraction():
                    ['A1', 'one correct value'],
                    ['A1', 'a second correct value'],
                    ['A1', 'x = %s only (sin %s = 0 must not be lost)' % (degs(ok), harg)]])]
-        out.append(item(HENCE, 1850, NC_D, parts=parts, source='2021 Nov P1 Q10', tpl='mk156_tan_fraction',
+        out.append(item(HENCE, 1935, NC_D, parts=parts, source='2021 Nov P1 Q10', tpl='mk156_tan_fraction',
                         expl='By (a), the left side is tan %s. So sin %s(1/cos %s - %s) = 0: sin %s = 0, or cos %s = %s. Dividing by sin %s loses roots. Answers: %s. Twin of 2021 Nov P1 Q10.' % (
                             harg, harg, harg, fr(k), harg, harg, fr(Q_(1, k)), harg, degs(ok))))
     return out
@@ -591,8 +591,8 @@ def f_cot_quadratic():
 
 FAMILIES = [f_cubic_tan, f_two_eqs, f_identity_product, f_sin2_tan, f_frac_double, f_shifted_hence, f_tan_fraction, f_compound_tan,
             f_geo_trig, f_sin2_factor, f_recip_proof, f_rform_hence, f_count, f_cot_quadratic]
-TPL_RATE = {'mk156_cubic_tan': 1760, 'mk156_two_eqs': 1700, 'mk156_identity_product': 1880, 'mk156_sin2_tan': 1760, 'mk156_frac_double': 1780,
-            'mk156_shifted_hence': 1800, 'mk156_tan_fraction': 1850, 'mk156_compound_tan': 1820, 'mk156_geo_trig': 1950, 'mk156_sin2_factor': 1780,
+TPL_RATE = {'mk156_cubic_tan': 1760, 'mk156_two_eqs': 1700, 'mk156_identity_product': 1940, 'mk156_sin2_tan': 1760, 'mk156_frac_double': 1780,
+            'mk156_shifted_hence': 1800, 'mk156_tan_fraction': 1935, 'mk156_compound_tan': 1820, 'mk156_geo_trig': 1950, 'mk156_sin2_factor': 1780,
             'mk156_recip_proof': 1760, 'mk156_rform_hence': 1720, 'mk156_count': 1760, 'mk156_cot_quadratic': 1820}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
 
