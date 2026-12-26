@@ -27,6 +27,7 @@ checked 23 December 2026. Original files are in project files `resources/maths/`
 | Eduqas CS Component 2 question papers and mark schemes: June 2017, 2019, 2022, 2023, 2024 | 14 Dec 2026 | `docs/papers/cs/c2-2017.md` to `c2-2024.md` |
 | Eduqas CS Component 2 June 2018 and Oct 2020 (question papers and mark schemes), Oct 2021 (question paper and mark scheme) | 22 Dec 2026 | `docs/papers/cs/c2-2018.md`, `c2-2020.md`, `c2-2021.md` |
 | Eduqas CS Component 1 mark schemes: June 2017, Oct 2021, June 2023, June 2024 (22 Dec); June 2018, June 2019, Oct 2020, June 2022 (24 Dec) | 22 and 24 Dec 2026 | "Real mark scheme" sections in `docs/papers/cs/2017.md` to `2024.md`; conventions in `docs/cs-replication.md` section 6 |
+| AQA Economics Paper 3: June 2017, 2018, 2019, Nov 2020, June 2024, specimen; AS Paper 1 2022, 2023; AS Paper 2 2018, 2022, 2023 (multiple choice, read from the web as summaries) | 26 Dec 2026 | twins in the bank, listed by `python3 tools/econbank/coverage.py`; not checked against mark schemes |
 | Eduqas CS specification and specimen papers (SAMs) with schemes, both components | 22 Dec 2026 | `docs/papers/cs/sam-c1.md`, `sam-c2.md`; spec lists in both CS guides |
 | Eduqas CS examiner reports: June 2017, 2018, 2019, Autumn 2020, June 2022, 2023, 2024, 2026 | 22 Dec 2026 | `docs/cs-examiner-reports.md` (teaching guide; also lists the June 2026 questions) |
 | School CS 2A Week 7 and Week 11 homework (Eduqas style, no scheme) | 22 Dec 2026 | `docs/papers/cs/school-2a-homework.md` |

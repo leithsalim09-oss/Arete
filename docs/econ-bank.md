@@ -548,6 +548,39 @@ Each one joins two ideas or changes the usual routine, stays inside the 7136 spe
 named slip. The answers were worked out a second time without looking at the keys, and each stem was compared with every
 multiple choice question already in the bank and in the mock pack.
 
+## Multiple choice batch, 26 Dec 2026
+
+Leith asked for every past multiple choice question on every topic "as well as loads more". `tools/econbank/m_*.py` adds
+566 multiple choice questions (1 072 before, 1 638 now); every topic has between 64 and 109. `python3 tools/econbank/coverage.py` lists
+which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018, 2019, Nov 2020, Nov 2021, June 2022,
+2023, 2024, 2025, specimen) and all 100 from five AS papers (P1 2022, 2023; P2 2018, 2022, 2023).
+
+- They are twins: same idea and shape, new context and numbers, the real question named in `source`. This repository is
+  public, so AQA's own wording is never copied into it.
+- 2017 to Nov 2020, 2024, the specimen and the AS papers were read from the web as machine-made summaries of the
+  question papers. Those twins were worked out from scratch and were not compared with AQA's mark schemes.
+- Not found: the other AS papers and June 2026 Paper 3. Papers before 2017 belong to the old specification.
+- `mcfig.py` holds the shared diagrams. A repeated equilibrium value shares one label ("P1, P2").
+- **Families** (`tpl`): a paper takes at most two questions of a family. `topic.py` used to give all of a topic's
+  multiple choice one family, so a set had 4 to 9 questions in place of 10. Each call line now has its own family, and
+  `papers.js` no longer stops one mark short for multiple choice sets.
+- **Second check:** the 459 new questions that are not pure calculations were answered again without the key, then
+  compared: all 459 matched. Three were reworded because another option could be argued for (or the period was unclear):
+  the national debt "must be true" one, the "flat payment" one on inequality and the four-year CPI table. Claude wrote
+  and re-answered them, so this is not an outside check.
+- **Before merging, all 566 were answered again** by another Claude without seeing the key: every one matched. After the
+  rewording below, all 566 were read a second time with their answers and explanations.
+- **Reworded to AQA's style.** The first draft tested the right things in plainer words than AQA uses. Set beside the real
+  Paper 3s (Nov 2021, June 2022, June 2023, June 2025), nearly every stem or option list was rewritten. Rules for new ones:
+  - "Which one of the following ...", or a sentence that the options finish. "All other things being equal," when it matters.
+  - A figure is introduced by what it shows: "Figure 1 shows the aggregate demand (AD) curve and two ... for an economy."
+  - AQA's words: increase, reduction, domestic, per week, in the short run. No chatty names or story detail.
+  - Four options built the same way and about as long as each other, each wrong one a real mistake (right cause and wrong
+    direction, right method and wrong base). Give four or more wrong options, so that the keys can be spread over A to D.
+  - The right option was the longest in 58% of the worded questions in the draft and clearly the longest in 26%. Now it is
+    42% and 4%. The older questions in the bank have not been changed.
+- `aqa-sheet.js` prints "the table" in a multiple choice question as "Table 1", with that name in bold above the table.
+
 ## Adding a topic
 
 From the third topic on, topics are written with `tools/econbank/topic.py`: one file `t_<topic>.py` holding everything
