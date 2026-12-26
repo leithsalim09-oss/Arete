@@ -50,3 +50,18 @@ def adas(alt, ad=(0,), sras=(), lras=(), eq=(), pts=()):
     ls += [([(x, 0), (x, 95)], 'LRAS' if len(lras) == 1 else 'LRAS%d' % (i + 1), -14, -5) for i, x in enumerate(lras)]
     g = _marks([(x, y, 'Y%d' % (k + 1), 'P%d' % (k + 1)) for k, (x, y) in enumerate(eq)])
     return sketch(ls, 'Real GDP', 'Price level', alt, guides=g, pts=pts)
+
+def smooth(pts, n=8):
+    """points along a smooth curve through pts (Catmull-Rom), so that a drawn curve has no corners"""
+    p = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for i in range(1, len(p) - 2):
+        a, b, c, d = p[i - 1:i + 3]
+        for k in range(n):
+            t = k / n
+            out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in (0, 1)))
+    return out + [tuple(pts[-1])]
+
+def cycle(trend, actual, pts, alt):
+    """actual and trend real GDP over time, in units 0 to 100"""
+    return sketch([(trend, 'Trend', -14, 20, True), (smooth(actual), 'Actual', -44, -2)], 'Time', 'Real GDP', alt, pts=pts, origin=False)
