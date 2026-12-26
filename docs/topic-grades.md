@@ -35,6 +35,16 @@ and decay, first principles and second derivative, applications, chain/product/q
 forming DEs, areas, integration by substitution, integration by parts (1.8.7, split from 1.8.4 on 22 Dec 2026), partial fractions in integration, DEs, iteration, vector problem solving).
 Statistics, Mechanics, Comp Sci and Economics are not capped. Evidence: `docs/difficulty-calibration.md` section 4.
 
+**26 Dec 2026 (grade fill, `docs/mock-bank/grade-fill.md`).** Three changes, each from the 17 real papers held:
+
+- **Top grade B:** indices, surds, straight lines, exponential functions, logarithms, limit of a sum and vectors 1.10.0. No
+  real question mainly on one of these has been above B. Their A marks come inside other topics.
+- **Top grade A:** parametric modelling (1.3.3). Its one real question (2024 P2 Q10) is A.
+- **Top grade S again:** circles (1.3.1). 2023 P1 Q10(b) and Nov 2021 P1 Q13 are real A* questions on circles.
+
+A question's grade also no longer depends on its small random nudge: the kind sets the grade (`ratings.py`), and a twin
+of a question whose main part is A* is rated A* (`docs/pure-guide.md` section 3).
+
 Pack ratings were recalibrated on the same day (`docs/difficulty-calibration.md` sections 2 and 5): 9 templates
 lowered (e.g. first principles trig 1950 to 1720, logistic DE 2050 to 1900) and 4 raised (transformations, first
 principles polynomial, Newton-Raphson).

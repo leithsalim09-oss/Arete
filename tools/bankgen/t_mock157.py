@@ -245,13 +245,15 @@ def f_hence():
                        ['dM1', 'finds a principal value and uses the period to find further values of %s' % ang],
                        ['A1', 'one correct value of θ'],
                        ['A1', 'θ = %s only%s' % (ans, '' if not lost else ' (any value making the original expression undefined is excluded)')]])]
-            out.append(item(PROVE, 1760, NC, parts=parts, source='Spec 5.8 (prove, then hence solve in a multiple angle; layout of 2020 Nov P1 Q12)', tpl='mks_trig_hence',
+            out.append(item(PROVE, 1760, NC, parts=parts, source='Spec 5.8 (prove, then hence solve in a multiple angle; layout of 2020 Nov P1 Q12)', tpl='mks_trig_hence_%d' % i,
                             expl='Part (a) turns the left side into %s, so the equation becomes %s = %s. Solve for the angle %s over the stretched interval, then divide back to θ: %s.' % (rhs, red, ctxt, ang, ans)))
     return out
 
 
 FAMILIES = [f_prove, f_hence]
 TPL_RATE = {'mks_trig_prove3': 1640, 'mks_trig_prove4': 1660, 'mks_trig_hence': 1760}
+# one family per identity, so a paper can use several of these (it takes at most 2 from a family)
+TPL_RATE.update({'mks_trig_hence_%d' % i: 1760 for i in range(len(IDS))})
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
 
 
