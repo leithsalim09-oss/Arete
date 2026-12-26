@@ -12,7 +12,7 @@
   /* Top grade per topic (Leith, 17 Dec 2026: "if a topic doesn't need A* or S, remove those levels").
      Maths pure topics whose real Edexcel questions never go above A stop at A. The rest keep A* and S.
      Evidence: ten real 9MA0 papers and the examiner reports, see docs/difficulty-calibration.md section 4.
-     Statistics, Mechanics, Comp Sci and Economics are not capped yet (no evidence). */
+     Statistics, Mechanics and Economics are not capped yet (no evidence). */
   const TO_A_STAR = ['1.1.0', '1.3.1', '1.3.2', '1.4.4', '1.5.5', '1.5.6', '1.5.7', '1.5.8', '1.6.6', '1.7.0', '1.7.2', '1.7.3',
     '1.7.4', '1.7.5', '1.8.2', '1.8.4', '1.8.7', '1.8.5', '1.8.6', '1.9.1', '1.10.4'];
   A.TOPIC_CAP = {};
@@ -24,9 +24,12 @@
   // their A marks inside other topics, which have those questions), so there is nothing honest to test at A.
   ['1.2.0', '1.2.1', '1.3.0', '1.6.0', '1.6.2', '1.8.3', '1.10.0'].forEach((c) => { A.TOPIC_CAP[c] = 'B'; });
   A.TOPIC_CAP_FULL = TO_A_STAR; // listed for the docs: these keep A* and S
+  // Comp Sci (docs/cs-bank.md, "How high the real exam goes"): Boolean logic has never been a hard item, 52 to 82% every year
+  A.TOPIC_CAP_CS = { 'Boolean logic': 'A' };
   // the top grade a topic can reach: 'A' or 'B' for the capped Maths topics, otherwise 'S'
   A.topicCap = (id) => {
     const t = A.state && A.state.subjects && A.topic(id);
+    if (t && t.subject.id === 'cs') return A.TOPIC_CAP_CS[t.topic.name] || 'S';
     if (!t || t.subject.id !== 'maths') return 'S';
     return A.TOPIC_CAP[String(t.topic.name).split(' ')[0]] || 'S';
   };

@@ -10,7 +10,7 @@ from more import S, Set
 def out(lines, env=None, inputs=None, call=None):
     return [t[0] if len(t) == 1 else t for t in pseudo.run(lines, env, inputs, call)['OUT']]
 
-def number(lines): return ['%-3d %s' % (i + 1, l) for i, l in enumerate(lines)]
+def number(lines): return list(lines)  # the app prints its own line numbers beside code
 def model(lines, more=''): return 'Model answer (run on test data):\n' + '\n'.join(lines) + '\nAlternative solutions are acceptable if correct.' + more
 
 class Cube:
