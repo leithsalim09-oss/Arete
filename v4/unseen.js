@@ -10,7 +10,7 @@
     const run = A.paperInProgress(), on = run && run.shape === 'unseen:' + x.id, z = U.sat(x.id), mins = U.limit(x);
     const o = { sid: x.sid, subject: s.name, name: x.name, mins: Math.ceil(mins), marks: x.marks, code: 'Unseen' };
     if (on) Object.assign(o, { act: 'v4carry', bin: true, data: '', tag: run.phase === 'mark' ? 'Waiting to be marked' : 'On the clock', why: '', go: run.phase === 'mark' ? 'Mark it' : 'Carry on' });
-    else if (z) Object.assign(o, { act: 'unResult', data: `data-id="${esc(z.id)}"`, tag: 'Done ' + V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' }), why: `${z.got} out of ${z.marks}${z.earned ? ', grade ' + z.earned : ''}.`, go: 'See the result' });
+    else if (z) Object.assign(o, { act: 'unResult', data: `data-id="${esc(z.id)}"`, tag: 'Done ' + V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' }), why: `${z.got} out of ${z.marks}${A.shownGrade(z.earned) ? ', grade ' + z.earned : ''}.`, go: 'See the result' });
     else Object.assign(o, { act: 'unStart', data: `data-id="${x.id}"`, tag: 'Not opened', why: `${x.marks} marks, ${long(mins)}.`, go: 'Start' });
     return V.offer(o).replace('Areté practice paper', 'Areté mock');
   };

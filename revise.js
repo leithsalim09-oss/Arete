@@ -297,11 +297,11 @@
   // the day before a test with weak topics, the cards of other subjects wait until tomorrow, unless they have an exam in the next 3 days too
   R.rests = (sid) => { const f = R.focus(); return !!f && f.whole.length > 0 && f.whole.reduce((n, s) => n + f.share[s], 0) > 0.9 && !f.whole.includes(sid) && !(A.state.exams || []).some((e) => e.subjectId === sid && !e.result && (e.topicIds || []).length && e.date > f.day && gap(f.day, e.date) <= CFG.NEXT); };
   const why = (t) => {
-    const g = A.topicGrade(t.id), w = A.v4.worth(t.say), s = [t.late >= 0 ? (t.n < visits(t.size) ? `Big topic, so it’s back: look ${t.n + 2} of ${visits(t.size) + 1}` : 'Not at A* yet, so it’s back') : g ? 'Grade ' + g.g : 'No grade yet', w >= 1 ? `about ${A.plural(Math.round(w), 'mark')} a paper` : ''].filter(Boolean).join(', ');
+    const g = A.topicGrade(t.id), w = A.v4.worth(t.say), s = [t.late >= 0 ? (t.n < visits(t.size) ? `Big topic, so it’s back: look ${t.n + 2} of ${visits(t.size) + 1}` : 'Not at A* yet, so it’s back') : g && g.g ? 'Grade ' + g.g : g ? 'Working towards ' + (g.next || 'B') : 'Not started', w >= 1 ? `about ${A.plural(Math.round(w), 'mark')} a paper` : ''].filter(Boolean).join(', ');
     return (t.missed ? 'Not done last time, so it comes first. ' : '') + s + '.';
   };
   const stamp = (p, x) => { const t = x.topics.find((z) => z.id === p.id); return Object.assign(p, { sid: x.sid, why: why(t), exam: t.e.id, rest: p.all ? 0 : round5(t.left - p.m) }); };
-  const weakWhy = (t) => { const g = A.topicGrade(t.id); return t.days >= 21 ? `Not looked at for ${t.days} days, so go over it again.` : (g ? 'Grade ' + g.g + ', one of your weakest' : 'No grade yet') + ', so go over it again.'; };
+  const weakWhy = (t) => { const g = A.topicGrade(t.id); return t.days >= 21 ? `Not looked at for ${t.days} days, so go over it again.` : (g ? (g.g ? 'Grade ' + g.g : 'Working towards ' + (g.next || 'B')) + ', one of your weakest' : 'Not started') + ', so go over it again.'; };
   // a topic that is back. extra: here only because it is weak, so it is not one of its looks. was: when it was last revised, in case the tick is taken back
   const bring = (t, extra) => Object.assign(extra ? { extra: 1 } : {}, { id: t.id, m: backMins(t.size), all: true, sid: t.sid, why: extra ? weakWhy(t) : why(t), exam: t.e.id, rest: 0, again: 1, was: PC.revisedAt(t.id) });
 

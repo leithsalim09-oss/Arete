@@ -31,7 +31,7 @@ A subject uses the same sum: `q` is the average question rating of its topics wi
 `w` is the average over its topics. So a subject known only from cards reads as how much of its deck you know.
 
 `A.topicNow(id)` gives `r` (with cards), `q` (questions only), `cards` (played) and `rated`. Topic grades, readiness, papers,
-Qualifying, the Season page and the Brain memory all read it. The grade letter of a topic with papers still comes from papers.
+Qualifying, the Season page and the Brain memory all read it. The grade letter comes only from claim laps (`docs/topic-grades.md`).
 
 ## Two places that use questions only
 

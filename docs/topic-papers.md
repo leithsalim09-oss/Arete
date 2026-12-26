@@ -37,8 +37,8 @@ and source filters only show when one topic is picked. The last pick (subject, t
 
 ## Grade (the paper's rank)
 
-Grades: Any, My level, D, C, B, A, A* and S. Each letter is a rating R on the `A.GRADES` scale (D 1250, C 1400,
-B 1550, A 1700, A* 1900) and the paper is built as a ladder from question ratings (`A.qRating`):
+Grades: Any, My level, B, A, A* and S (C and D went on 26 Dec 2026). Each letter is a rating R on the `A.GRADES` scale (B 1550,
+ A 1700, A* 1900) and the paper is built as a ladder from question ratings (`A.qRating`):
 
 | Part of the paper | Share of marks | Question ratings |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ from A\* questions (`sFill` in `A.paperPlan`):
 - Then the sub-topics take turns adding A\* questions up to the length asked. It never pads with easier questions: if the
   bank is short of A\* marks the paper is shorter and the page says so.
 - Topics capped at A (`A.topicCap`) have no S. In a mixed pick only the uncapped topics must be covered.
-- Pass mark 85%. Passing gives S as before (from below A\* it clears A\*, see topic-grades.md).
+- Pass mark 85%. A pass fills the topics' bars but does not give S: that takes a claim lap (topic-grades.md).
 
 Check: `node tools/checks/papers-s.cjs`.
 
@@ -81,12 +81,12 @@ papers at neighbouring grades on one topic still overlap. More templates per gra
 
 ## Pass and the grade you earn
 
-A paper also moves the topic grade (pass at a higher grade to move up, two fails in a row at your grade to drop):
-see docs/topic-grades.md. The "Next up" grade picks one above the lowest topic grade in the pick.
+A paper fills the bars of its topics. It never gives or takes a grade: that is what claim and defend laps are for, see
+docs/topic-grades.md. The "Next up" grade is the lowest grade being climbed in the pick.
 
-A paper at D to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
-grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on a B paper is a C,
-55% is a D), down to U. The result page and every row in "Your papers" show the paper's rank, the grade earned and
+A paper at B to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
+grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on an A paper is a
+B). Below B it shows no letter, only the score. The result page and every row in "Your papers" show the paper's rank, the grade earned and
 Passed or Not passed. Saved papers carry `topicIds`, `grade`, `rank`, `earned`, `passed`, `onGrade` and `matchIds`.
 
 ## When a topic has too few questions

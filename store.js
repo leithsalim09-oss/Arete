@@ -563,7 +563,7 @@
 
   // play some questions on a topic. games: [{opp, score}]
   A.play = (topicId, games, ts) => {
-    if (A.settleGrade) A.settleGrade(topicId, ts); // a grade that slipped while the topic was left alone stays slipped
+    if (A.settleGrade) A.settleGrade(topicId, ts); // a defend lap that was already owed stays owed
     const cur = A.tstate(topicId);
     const e = A.eff(cur, ts);
     const before = A.topicNow(topicId, ts).r;
@@ -573,7 +573,6 @@
     const after = A.topicNow(topicId, ts).r, key = A.dayKey(ts);
     const hist = (cur.hist || []).filter((h) => h[0] !== key).concat([[key, Math.round(after * 10) / 10]]);
     Object.assign(A.state.ratings[topicId], { hist: hist.slice(-150), mix: Math.round(after * 10) / 10 });
-    if (A.firstGrade) A.firstGrade(topicId, 'lap', ts); // an unrated topic gets its first grade from its first lap
     A.markActive(ts);
     // the questions' shares are of the move you see, which is a little smaller when the topic's cards count too
     const k = out.r !== e.r ? (after - before) / (out.r - e.r) : 1;

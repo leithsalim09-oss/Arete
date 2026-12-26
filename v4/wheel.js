@@ -1,7 +1,7 @@
 /* What Topics (topics.js) and Mocks share: what each topic is worth, its grade colour, and the buttons that start a paper on it. */
 (function () {
-  const A = window.A, V = A.v4, esc = A.esc, L = A.TOPIC_LADDER;
-  const HUE = V.HUE = { '': '#3a3d42', E: '#6c7178', D: '#8d7657', C: '#c6a14d', B: '#c2434f', A: '#3d93dc', 'A*': '#8a63e6', S: '#f3f5fb' };
+  const A = window.A, V = A.v4, esc = A.esc;
+  const HUE = V.HUE = { '': '#3a3d42', B: '#c2434f', A: '#3d93dc', 'A*': '#8a63e6', S: '#f3f5fb' };
 
   /* ---------- the exam a subject is working towards: the big mock if there is one, else the next test ---------- */
   V.examsOf = (sid) => A.focusExams().filter((e) => e.subjectId === sid);
@@ -13,13 +13,13 @@
     const s = A.subject(sid), e = V.examFor(sid), stats = (e && e.stats) || null, order = (e && (e.rank || e.order || e.topicIds)) || [], extra = (sid === 'maths' && A.APPLIED_WORTH) || {};
     return s.topics.map((t) => {
       const g = A.topicGrade(t.id), i = order.indexOf(t.id);
-      return { id: t.id, n: V.bare(t.name), group: t.group || '', g, at: g ? L.indexOf(g.g) + g.prog : 0, say: stats ? stats[t.id] || '' : '', w: extra[t.name.split(' ')[0]] || (stats ? worth(stats[t.id]) || 0.7 : i >= 0 ? 4 - i * 0.12 : 1.7) };
+      return { id: t.id, n: V.bare(t.name), group: t.group || '', g, at: A.topicLevel(g), say: stats ? stats[t.id] || '' : '', w: extra[t.name.split(' ')[0]] || (stats ? worth(stats[t.id]) || 0.7 : i >= 0 ? 4 - i * 0.12 : 1.7) };
     }).sort((a, b) => b.w - a.w);
   };
   V.topicsOf = topicsOf;
 
   /* ---------- how hard, and how long: shared with Mocks ---------- */
-  const GR = ['C', 'B', 'A', 'A*', 'S'];
+  const GR = A.TOPIC_LADDER;
   // Economics: a kind of question, like the AQA papers (Leith, 23 Dec 2026). Others: a paper of that many marks
   V.marksFor = (sid) => (sid === 'econ' ? ['mcq', 9, 15, 25] : [10, 20, 40]);
   V.MCQ_SET = 10;

@@ -34,7 +34,7 @@
     }
     if (e && past(e)) {
       const r = e.result;
-      return `<p class="mono">${V.date(e.date)}</p><h2 class="big">${esc(e.name)}</h2>${r ? `<p class="score">${r.got}<small> / ${r.outOf}</small> ${r.grade ? V.rk(r.grade) : ''}</p>` : '<p class="soft">No result yet.</p>'}${r && (r.parts || []).length ? `<div>${r.parts.map((x) => `<div class="meter" style="--c:${A.color(e.subjectId)}"><span>${esc(x.n)}</span><span>${x.got} / ${x.of}</span><i><b style="width:${100 * x.got / x.of}%"></b></i></div>`).join('')}</div>` : ''}${r && r.note ? `<p class="soft">${esc(r.note)}</p>` : ''}<div class="grow"></div><p class="acts">${r ? '' : `<a class="go" href="#/calendar">Add the result</a>`}${back}</p>`;
+      return `<p class="mono">${V.date(e.date)}</p><h2 class="big">${esc(e.name)}</h2>${r ? `<p class="score">${r.got}<small> / ${r.outOf}</small> ${r.grade ? V.rk(r.grade, true) : ''}</p>` : '<p class="soft">No result yet.</p>'}${r && (r.parts || []).length ? `<div>${r.parts.map((x) => `<div class="meter" style="--c:${A.color(e.subjectId)}"><span>${esc(x.n)}</span><span>${x.got} / ${x.of}</span><i><b style="width:${100 * x.got / x.of}%"></b></i></div>`).join('')}</div>` : ''}${r && r.note ? `<p class="soft">${esc(r.note)}</p>` : ''}<div class="grow"></div><p class="acts">${r ? '' : `<a class="go" href="#/calendar">Add the result</a>`}${back}</p>`;
     }
     if (e) {
       const has = (e.topicIds || []).length, sp = A.sprint.all().filter((x) => x.examId === e.id && x.status === 'booked').map((x) => dm(x.day));

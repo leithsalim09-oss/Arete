@@ -4,7 +4,7 @@
 (function () {
   const A = window.A, V = A.v4, esc = A.esc;
   const FIRST = '2026-12-23', SHARE = { c: 20, q: 40, p: 40 }, PARTS = ['c', 'q', 'p'];
-  const CUTS = V.CUTS = [['S', 95], ['A*', 85], ['A', 75], ['B', 65], ['C', 55], ['D', 45], ['E', 0]];
+  const CUTS = V.CUTS = [['S', 95], ['A*', 85], ['A', 75], ['B', 65], ['', 0]]; // under 65 there is no grade, only the score;
   const letter = V.letter = (p) => CUTS.find((c) => p >= c[1])[0];
   const keyOf = (ts) => A.dayKey(A.fc.dayStart(ts)); // a day runs from 4am, like the cards
   V.now = () => keyOf(Date.now());
@@ -23,7 +23,7 @@
     const D = A.state.days || {}; let fresh = false;
     const put = (k, f, v) => { if (k < FIRST || (D[k] && D[k][f] != null && !(f === 'c' && D[k].c < 0 && v >= 0))) return false; D[k] = Object.assign({}, D[k], { [f]: v }); fresh = true; return true; };
     (A.state.matches || []).forEach((m) => { if (m.source === 'ranked' && m.n > 0) put(keyOf(m.ts), 'q', pct(m.sessionScore != null ? m.sessionScore : m.correct / m.n, 1)); });
-    (A.state.papers || []).forEach((z) => { if (z.marks && put(keyOf(z.ts), 'p', pct(z.got, z.marks))) D[keyOf(z.ts)].n = V.paperName(z); });
+    (A.state.papers || []).forEach((z) => { if (z.marks && z.shape !== 'round' && put(keyOf(z.ts), 'p', pct(z.got, z.marks))) D[keyOf(z.ts)].n = V.paperName(z); });
     const k = V.now();
     if (!D[k] || D[k].c == null || D[k].c < 0) {
       const t0 = A.fc.dayStart(), first = {};
@@ -54,7 +54,7 @@
   // goes on a topic you are revising today when it can, then on the weakest one you have already revised
   const paperToday = (q) => {
     const today = A.revise.today(), only = A.revise.only(), rev = A.revise.list().map((x) => x.id), last = {};
-    (A.state.papers || []).forEach((z) => { last[z.subjectId] = Math.max(last[z.subjectId] || 0, z.ts); });
+    (A.state.papers || []).filter((z) => z.shape !== 'round').forEach((z) => { last[z.subjectId] = Math.max(last[z.subjectId] || 0, z.ts); });
     const l = V.subjects().filter((s) => !only || only.includes(s.id)).map((s) => {
       const e = V.examsOf(s.id).find((x) => !x.result && x.date > today); if (!e || V.examsOf(s.id).some((x) => x.date === today)) return null;
       const d = A.daysBetweenKeys(today, e.date), wait = last[s.id] ? A.clamp((Date.now() - last[s.id]) / A.DAY, 0, 14) : 14;
@@ -136,7 +136,7 @@
   V.bar = () => {
     collect();
     const L = legs(), left = L.filter((x) => x.score == null), nx = left[0], y = dayOf(A.dayKey(A.fromKey(V.now()) - A.DAY)), here = V.key() === 'days', min = left.reduce((a, x) => a + x.min, 0);
-    return `${here || !y.g ? '' : `<a class="yday" href="#/days" aria-label="Yesterday was grade ${y.g}. See every day">Yesterday${V.rk(y.g)}</a>`}
+    return `${here || y.p === null ? '' : `<a class="yday" href="#/days" aria-label="Yesterday was ${y.g ? 'grade ' + y.g : y.p + ' out of 100'}. See every day">Yesterday${V.rk(y.g)}</a>`}
       <div class="legs">${L.map((x) => `<button data-act="v4leg" data-k="${x.k}" class="${x.score != null ? 'done' : x === nx ? 'on' : ''}" style="flex:${A.clamp(x.min || 12, 12, 30)}"><span>${esc(x.name)}${x.tally ? ` <em>${x.tally}</em>` : ''}</span>${x.score != null ? V.rk(letter(x.score)) : `<small>${x.min} min</small>`}</button>`).join('')}</div>
       ${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">${left.length < L.length ? 'Next: ' + esc(nx.k === 'p' && nx.drill ? 'a paper' : nx.name) : 'Start today'}<small>${min} min</small></button>` : `<a class="go" href="#/days">Today's grade${V.rk(dayOf(V.now()).g)}</a>`}`;
   };
@@ -149,7 +149,7 @@
   const one = () => {
     const now = V.now(), d = dayOf(shown), low = d.out.map((x, i) => (d.v[i] == null ? 0 : x - x * Math.max(0, d.v[i]) / 100)).reduce((b, v, i, a) => (v > a[b] ? i : b), 0), up = d.p === null ? null : CUTS[CUTS.findIndex((c) => c[0] === d.g) - 1], nx = legs().find((x) => x.score == null);
     const r1 = (x) => Math.round(x * 10) / 10;
-    return `<p class="mono">${shown === now ? 'Today, ' : ''}${long(shown)}</p>${d.p === null ? `<p class="nog">${d.did} of ${d.need} done</p><p class="soft">${shown === now ? 'Finish them all to get your grade.' : 'No grade, because the day was not finished.'}</p>` : `<div class="dg"><b data-g="${d.g}">${d.g}</b><p>${d.p}<small>out of 100</small></p></div>`}
+    return `<p class="mono">${shown === now ? 'Today, ' : ''}${long(shown)}</p>${d.p === null ? `<p class="nog">${d.did} of ${d.need} done</p><p class="soft">${shown === now ? 'Finish them all to get your grade.' : 'No grade, because the day was not finished.'}</p>` : `<div class="dg"><b data-g="${d.g}">${d.g || '–'}</b><p>${d.p}<small>out of 100</small></p></div>`}
       <div>${d.names.map((x, i) => (d.v[i] === -1 ? '' : `<div class="meter" style="--c:#f7d6cf"><span>${esc(x)}</span><span>${d.v[i] == null ? 'Not done' : r1(d.v[i] * d.out[i] / 100) + ' / ' + r1(d.out[i])}</span><i><b style="width:${d.v[i] || 0}%"></b></i></div>`)).join('')}</div>
       ${d.p === null ? (shown === now && nx ? `<p class="acts"><button class="go" data-act="v4leg" data-k="${nx.k}">${d.did ? 'Next: ' + esc(nx.name) : 'Start today'}</button></p>` : '') : `<p class="soft">${up ? `${up[1] - d.p} more for ${V.an(up[0])}. ${esc(d.names[low])} cost you the most.` : 'The top grade.'}</p>`}`;
   };
@@ -161,13 +161,13 @@
       const avg = (f) => (G.length ? Math.round(G.reduce((a, d) => a + f(d), 0) / G.length) : null), part = [0, 1, 2].map((i) => { const l = all.map((d) => d.v[i]).filter((x) => x != null && x >= 0); return l.length ? Math.round(l.reduce((a, x) => a + x, 0) / l.length) : null; });
       const low = part.reduce((b, v, i) => (v != null && (b < 0 || v < part[b]) ? i : b), -1), best = G.length ? Math.max(...G.map((d) => d.p)) : null;
       let run = 0; for (let i = T.p === null ? n - 1 : n; i >= 0 && all[i].p !== null; i--) run++;
-      const from = Math.max(0, Math.floor(n / 7) * 7 - 28), len = Math.max(14, Math.ceil((n - from + 1) / 7) * 7), fresh = T.g && seenGrade !== now ? now : ''; if (T.g) seenGrade = now;
+      const from = Math.max(0, Math.floor(n / 7) * 7 - 28), len = Math.max(14, Math.ceil((n - from + 1) / 7) * 7), fresh = T.p !== null && seenGrade !== now ? now : ''; if (T.p !== null) seenGrade = now;
       const stat = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`, gr = (p) => (p === null ? '–' : V.rk(letter(p)) + p);
       return `<div class="dhead"><h1>Every <i>today.</i></h1><dl>${stat('Average', gr(avg((d) => d.p)))}${stat('Best', gr(best))}${stat('In a row', V.plural(run, 'day'))}</dl></div>
-      <div class="dtop"><section class="panel trace" aria-label="Your grade each day"><div class="plot">${CUTS.slice(0, 6).map(([g, c]) => `<div class="cutline" style="bottom:${YS(c)}%"><span>${g}</span></div>`).join('')}<div class="cols" style="--n:${len}">${Array.from({ length: len }, (_, j) => { const i = from + j, d = all[i], day = new Date(A.fromKey(keyAt(i))), lab = day.getDate() + (j % 7 && day.getDate() !== 1 ? '' : `<u>${day.toLocaleDateString('en-GB', { month: 'short' })}</u>`); if (!d) return `<div class="col soon"><small>${lab}</small></div>`; return `<button class="col${d.k === now ? ' now' : ''}${d.p === null ? ' open' : ''}${d.k === fresh ? ' fresh' : ''}" data-act="v4day" data-k="${d.k}" aria-pressed="${d.k === shown}" style="--h:${d.p === null ? 0 : YS(d.p)}%;--i:${j}" aria-label="${long(d.k)}, ${d.p === null ? `${d.did} of ${d.need} done` : `grade ${d.g}, ${d.p} out of 100`}"><i data-g="${d.g}"></i>${d.p === null ? `<b class="part">${d.did}/${d.need}</b>` : `<b class="lt" data-g="${d.g}">${d.g}</b>`}<small>${lab}</small></button>`; }).join('')}</div></div></section><aside class="panel dsel" id="dsel" aria-live="polite">${one()}</aside></div>
-      <div class="dlow"><section class="panel dlist"><div class="phead"><h2>Every grade</h2></div><div class="drow dh"><span>Day</span><span>Grade</span><span>Score</span><span>Cards</span><span>Qualifying</span><span>Paper</span></div>${all.slice().reverse().map((d) => `<button class="drow" data-act="v4day" data-k="${d.k}" aria-pressed="${d.k === shown}"><span>${d.k === now ? 'Today' : V.date(d.k, { weekday: 'short', day: 'numeric', month: 'short' })}</span><span>${V.rk(d.g)}</span><span class="sc">${d.p === null ? `${d.did} of ${d.need} done` : d.p}</span>${d.v.map((x, i) => `<span>${i === 2 ? `<em>${esc(short(d))}</em>` : ''}${x == null ? '–' : x < 0 ? 'None due' : letter(x)}</span>`).join('')}</button>`).join('')}</section>
-      <div class="dstat"><section class="panel"><h2>How often you get each</h2>${CUTS.slice(0, 5).map(([g]) => { const c = G.filter((d) => d.g === g).length; return `<div class="often"><span>${V.rk(g)}</span><i><b data-g="${g}" style="width:${G.length ? c / G.length * 100 : 0}%"></b></i><em>${c}</em></div>`; }).join('')}</section>
-      ${low < 0 ? '' : `<section class="panel"><h2>What holds your grade back</h2>${['Cards', 'Qualifying', 'Papers'].map((x, i) => (part[i] == null ? '' : `<div class="meter" style="--c:${i === low ? '#f7d6cf' : '#8a8780'}"><span>${x}</span><span>${letter(part[i])}, ${part[i]}%</span><i><b style="width:${part[i]}%"></b></i></div>`)).join('')}</section>`}</div></div>`;
+      <div class="dtop"><section class="panel trace" aria-label="Your grade each day"><div class="plot">${CUTS.slice(0, 4).map(([g, c]) => `<div class="cutline" style="bottom:${YS(c)}%"><span>${g}</span></div>`).join('')}<div class="cols" style="--n:${len}">${Array.from({ length: len }, (_, j) => { const i = from + j, d = all[i], day = new Date(A.fromKey(keyAt(i))), lab = day.getDate() + (j % 7 && day.getDate() !== 1 ? '' : `<u>${day.toLocaleDateString('en-GB', { month: 'short' })}</u>`); if (!d) return `<div class="col soon"><small>${lab}</small></div>`; return `<button class="col${d.k === now ? ' now' : ''}${d.p === null ? ' open' : ''}${d.k === fresh ? ' fresh' : ''}" data-act="v4day" data-k="${d.k}" aria-pressed="${d.k === shown}" style="--h:${d.p === null ? 0 : YS(d.p)}%;--i:${j}" aria-label="${long(d.k)}, ${d.p === null ? `${d.did} of ${d.need} done` : `${d.g ? 'grade ' + d.g + ', ' : ''}${d.p} out of 100`}"><i data-g="${d.g}"></i>${d.p === null ? `<b class="part">${d.did}/${d.need}</b>` : `<b class="lt" data-g="${d.g}">${d.g}</b>`}<small>${lab}</small></button>`; }).join('')}</div></div></section><aside class="panel dsel" id="dsel" aria-live="polite">${one()}</aside></div>
+      <div class="dlow"><section class="panel dlist"><div class="phead"><h2>Every grade</h2></div><div class="drow dh"><span>Day</span><span>Grade</span><span>Score</span><span>Cards</span><span>Qualifying</span><span>Paper</span></div>${all.slice().reverse().map((d) => `<button class="drow" data-act="v4day" data-k="${d.k}" aria-pressed="${d.k === shown}"><span>${d.k === now ? 'Today' : V.date(d.k, { weekday: 'short', day: 'numeric', month: 'short' })}</span><span>${V.rk(d.g)}</span><span class="sc">${d.p === null ? `${d.did} of ${d.need} done` : d.p}</span>${d.v.map((x, i) => `<span>${i === 2 ? `<em>${esc(short(d))}</em>` : ''}${x == null ? '–' : x < 0 ? 'None due' : letter(x) || x + '%'}</span>`).join('')}</button>`).join('')}</section>
+      <div class="dstat"><section class="panel"><h2>How often you get each</h2>${CUTS.map(([g]) => { const c = G.filter((d) => d.g === g).length; return `<div class="often"><span>${V.rk(g)}</span><i><b data-g="${g}" style="width:${G.length ? c / G.length * 100 : 0}%"></b></i><em>${c}</em></div>`; }).join('')}</section>
+      ${low < 0 ? '' : `<section class="panel"><h2>What holds your grade back</h2>${['Cards', 'Qualifying', 'Papers'].map((x, i) => (part[i] == null ? '' : `<div class="meter" style="--c:${i === low ? '#f7d6cf' : '#8a8780'}"><span>${x}</span><span>${letter(part[i]) ? letter(part[i]) + ', ' : ''}${part[i]}%</span><i><b style="width:${part[i]}%"></b></i></div>`)).join('')}</section>`}</div></div>`;
     },
     mount() { // on a phone the chart scrolls: start at today
       const c = V.$('.plot'), n = A.daysBetweenKeys(FIRST, V.now()), i = n - Math.max(0, Math.floor(n / 7) * 7 - 28);
