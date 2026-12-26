@@ -11,7 +11,7 @@
     const row = (s) => {
       const by = {}, put = (c) => { const n = V.tname(c.topicId) || V.bare(c.deck.split('::').pop()); by[n] = (by[n] || 0) + 1; };
       new Set(all.filter((c) => c.subjectId === s.id).map((c) => c.deck.split('::')[0])).forEach((top) => {
-        const n = F.readyCounts(top), l = all.filter((c) => c.subjectId === s.id && F.inDeck(c, top)), until = now + F.prefs().learnAhead * 60000;
+        const n = F.readyCounts(top); if (F.resting(top)) n.review = n.new = 0; const l = all.filter((c) => c.subjectId === s.id && F.inDeck(c, top)), until = now + F.prefs().learnAhead * 60000;
         l.filter((c) => /learn$/.test(c.queue) && c.due <= until).forEach(put);
         l.filter((c) => c.queue === 'review' && c.due <= now).sort((a, b) => a.due - b.due).slice(0, n.review).forEach(put);
         F.newOrder(l.filter((c) => c.queue === 'new'), now).slice(0, n.new).forEach(put);
@@ -19,7 +19,7 @@
       const decks = Object.entries(by).sort((a, b) => b[1] - a[1]);
       return { s, decks, n: decks.reduce((a, x) => a + x[1], 0) };
     };
-    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${s.topics.some((t) => A.playCards.topicOn(s.id, t.id) || A.parts.partly(t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
+    return F.subjects().map(row).sort((a, b) => b.n - a.n).map(({ s, n, decks }) => `<li class="${s.id}${n ? '' : ' none'}">${V.pip(s.id)}<b>${esc(s.name)}</b>${n ? `<strong>${n}</strong><small>${esc(decks.slice(0, 2).map((d) => d.join(' ')).join(', '))}${decks.length > 2 ? `, ${decks.length - 2} more` : ''}</small>` : `<em>${F.resting(s.name) ? 'Back tomorrow' : s.topics.some((t) => A.playCards.topicOn(s.id, t.id) || A.parts.partly(t.id)) ? 'None due' : 'None yet'}</em>`}</li>`).join('');
   };
 
   /* ---------- what each tile says ---------- */
