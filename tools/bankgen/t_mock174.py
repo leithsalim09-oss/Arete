@@ -111,7 +111,7 @@ def f_2018p1q9():
                    ['A1', '%s(%s, %s)' % (pname, ex(tgt[x]), ex(tgt[y]))]]),
                  ('Explain briefly how to find the coordinates of the point that is furthest north of the origin O.\n(You do not need to carry out this calculation).',
                   [['B1', 'solve %s = 0 (dy/dx = 0) simultaneously with the curve and take the point with the positive y coordinate' % ntxt]])]
-        out.append(item(IMP, 1870, q, parts=parts, source='2018 P1 Q9', diagram=ellipse_svg(a, b, c, N, float(W_[x]), float(W_[y]), float(E_[x]), float(E_[y])), tpl='mk174_track',
+        out.append(item(IMP, 1935, q, parts=parts, source='2018 P1 Q9', diagram=ellipse_svg(a, b, c, N, float(W_[x]), float(W_[y]), float(E_[x]), float(E_[y])), tpl='mk174_track',
                         expl='Furthest east or west is where the tangent is vertical: the denominator of dy/dx is zero. Substituting x = %s gives y^2 = %s; the %s point has x %s 0. Codes follow the real 2018 P1 scheme (M1 2.1, A1, M1 2.1, A1*; M1, dM1, A1, ddM1, A1; B1 3.1a).' % (
                             ex(xr), ex(y2[-1] ** 2), side, '>' if side == 'east' else '<')))
     return out
@@ -456,7 +456,7 @@ def f_2024p2q15():
 
 FAMILIES = [f_2018p1q9, f_2019p1q14, f_2019p2q11, f_2020p1q15, f_2021p2q8, f_2021p2q13, f_2022p2q16, f_2023p2q7, f_2023p2q9,
             f_2024p2q10, f_2024p2q15]
-TPL_RATE = {'mk174_track': 1870, 'mk174_x_of_y': 1780, 'mk174_x_to_x': 1850, 'mk174_tan_inflection': 1950, 'mk174_find_pq': 1780,
+TPL_RATE = {'mk174_track': 1935, 'mk174_x_of_y': 1780, 'mk174_x_to_x': 1850, 'mk174_tan_inflection': 1950, 'mk174_find_pq': 1780,
             'mk174_cosec_param': 1760, 'mk174_tan_sec_k': 1950, 'mk174_normal_int': 1700, 'mk174_param_ln': 1780,
             'mk174_slide': 1760, 'mk174_normal_once': 1950}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
