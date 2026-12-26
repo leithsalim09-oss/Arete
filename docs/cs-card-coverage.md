@@ -113,10 +113,10 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 
 | Spec line | Cards |
 |---|---|
-| Managing devices, processes, memory protection and backing store | `cs-kernel-device` QK, `cs-kernel-process` JQ, `cs-kernel-memory` QK **(more to come)** |
+| Managing devices, processes, memory protection and backing store | `cs-kernel-device` QK, `cs-kernel-process` JQ, `cs-kernel-memory` QK, `cs-kernel-store` QK |
 | The operating system as an interface | `cs-plan-os` Q, `cs-interfaces` Q |
 | Directories and file attributes | `cs-directories` QK |
-| Utility software | `cs-utilities` JK **(more to come)** |
+| Utility software | `cs-utilities` JK, `cs-utility-describe` Q |
 | Batch, real time control and real time transaction processing | `cs-modes` JQ, `cs-stock-control` JQ |
 | Which jobs suit each mode | `cs-modes-choose` K |
 | Batch, single user, multi-user, multitasking and multiprogramming systems | `cs-multitasking` Q, `cs-os-type` JK, `cs-embedded-os` QK |
@@ -126,7 +126,7 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 | Partitioning main memory | `cs-partitions` JQK, `cs-mem-fragmentation` QK, `cs-paging-seg` QK, `cs-virtual-memory` JQK, `cs-plan-partition` Q |
 | Data transfer and buffers | `cs-buffer` Q, `cs-spooling` JQ |
 | Buffering and double buffering | `cs-buffer` Q, `cs-double-buffer` JQ |
-| High-level scheduling, job priorities and allocating the processor and devices | `cs-cpu-scheduling` QK, `cs-round-robin` QK, `cs-sjf` QK, `cs-mlfq` QK, `cs-starve` QK **(more to come)** |
+| High-level scheduling, job priorities and allocating the processor and devices | `cs-high-level-sched` JQK, `cs-cpu-scheduling` QK, `cs-round-robin` QK, `cs-sjf` QK, `cs-mlfq` QK, `cs-starve` QK |
 | The three states of a process | `cs-process-states` JQ, `cs-name-state` JK |
 | Time slicing, polling and threading | `cs-time-slice-poll` Q, `cs-polling` Q, `cs-threading` QK, `cs-round-robin` QK |
 
@@ -136,14 +136,14 @@ J is recognise, Q is recall and K is use. When you add or remove a card, change 
 |---|---|
 | Open source, bespoke and off the shelf | `cs-open-source` QK, `cs-bespoke` QK |
 | Safety critical systems | `cs-safety-critical` Q, `cs-fail-safe` JQ |
-| Weather forecasting, CAD, robotics, graphics and animation | `cs-supercomputer` QK, `cs-cad` Q, `cs-robots` Q, `cs-animation-uses` JQ **(more to come)** |
+| Weather forecasting, CAD, robotics, graphics and animation | `cs-weather` JQK, `cs-supercomputer` QK, `cs-cad` Q, `cs-robots` Q, `cs-animation-uses` JQ |
 | Control systems and automation | `cs-control-loop` JQ |
 | Gains and costs of automation | `cs-automation` Q |
 | What expert systems are for | `cs-expert-parts` JQK, `cs-expert-use` Q |
-| Their effect on professions and the community | **No card yet** |
+| Their effect on professions and the community | `cs-expert-effects` QK |
 | Search engines | `cs-search-engine` JQK |
-| Common internet applications | `cs-email` Q, `cs-forum` Q, `cs-voip` QK, `cs-intranet` QK **(more to come)** |
-| Effects of the internet | `cs-plan-internet` Q, `cs-plan-policy` Q **(more to come)** |
+| Common internet applications | `cs-email` Q, `cs-forum` Q, `cs-voip` QK, `cs-intranet` QK, `cs-online-shop` QK |
+| Effects of the internet | `cs-plan-internet` Q, `cs-plan-policy` Q, `cs-online-shop` QK |
 
 ### 8 Data security and integrity
 
