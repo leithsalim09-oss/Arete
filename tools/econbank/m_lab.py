@@ -28,7 +28,7 @@ def register(B):
        'If machines can do the work, a rise in the wage makes firms replace many workers. Price inelastic demand for the product and a small share of wages in costs both make demand for labour less elastic. The elasticity of supply is a different matter: it describes workers and not employers.')
     MONO = dict(xl='Quantity of labour', yl='Wage rate')
     qm = (100 - 10) / (1 + 1.6); wm = 10 + .8 * qm; mr = 100 - qm; qc = 90 / 1.8; wc = 100 - qc
-    f = sketch([(dem(), 'MRP', -20, 16), ([(0, 10), (92, 10 + .8 * 92)], 'ACL = S', -30, -8), ([(0, 10), (52, 10 + 1.6 * 52)], 'MCL', 4, 4)], 'Quantity of labour', 'Wage rate', 'A monopsony labour market with MRP, ACL (supply) and MCL', guides=[(qm, wm, 'L1', 'W1'), (qm, mr, None, 'W3'), (qc, wc, 'L2', 'W2')])
+    f = sketch([(dem(), 'MRP', -4, -12), ([(0, 10), (92, 10 + .8 * 92)], 'ACL = S', -30, -8), ([(0, 10), (52, 10 + 1.6 * 52)], 'MCL', 4, 4)], 'Quantity of labour', 'Wage rate', 'A monopsony labour market with MRP, ACL (supply) and MCL', guides=[(qm, wm, 'L1', 'W1'), (qm, mr, None, 'W3'), (qc, wc, 'L2', 'W2')])
     mc(MO, (1700, 'two readings from the monopsony diagram; the wage comes from a different curve'), 'AQA Nov 2020 P3 MCQ 20', 'Figure 1 shows a labour market with one employer that maximises its profit.\n\nWhat are the wage rate and the level of employment?',
        'W1 and L1', ['W2 and L2', 'W3 and L1', 'W3 and L2', 'W1 and L2'],
        'Employment is where MCL = MRP: L1. The employer then pays only what is needed to attract L1 workers, read from the supply curve (ACL): W1. W3 is what the last worker adds to revenue, but the employer does not have to pay that. W2 and L2 would be the result in a competitive market.', f)

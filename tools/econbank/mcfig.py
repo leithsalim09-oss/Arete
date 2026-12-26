@@ -25,15 +25,22 @@ def sup(s=0):
     return [(a, a + s), (b, b + s)]
 def cross(d, s): x = (100 + d - s) / 2; return x, x + s
 
+def _marks(eq):
+    """guides for equilibria (x, y, x label, y label): points that share a coordinate share one label, such as 'Q1, Q2'"""
+    out = []
+    for i, (x, y, q, p) in enumerate(eq):
+        ql = None if any(e[0] == x for e in eq[:i]) else ', '.join(e[2] for e in eq if e[0] == x)
+        pl = None if any(e[1] == y for e in eq[:i]) else ', '.join(e[3] for e in eq if e[1] == y)
+        out.append((x, y, ql if ql else '', pl if pl else ''))
+    return out
+
 def ds(xl, yl, alt, d=(0,), s=(0,), dn=None, sn=None, eq=(), names=None, extra=(), areas=(), pts=(), guides=()):
     """d, s: shifts of the demand and supply curves drawn; eq: pairs (index of d, index of s) marked with guides P1 Q1, P2 Q2 ..."""
     dn = dn or (['D'] if len(d) == 1 else ['D%d' % (i + 1) for i in range(len(d))])
     sn = sn or (['S'] if len(s) == 1 else ['S%d' % (i + 1) for i in range(len(s))])
     ls = [(dem(v), n) for v, n in zip(d, dn)] + [(sup(v), n) for v, n in zip(s, sn)] + list(extra)
     g, w = list(guides), 'W' if 'age' in yl else 'P'
-    for k, (i, j) in enumerate(eq):
-        x, y = cross(d[i], s[j]); q, p = (names[k] if names else ('Q%d' % (k + 1), w + '%d' % (k + 1)))
-        g.append((x, y, q, p))
+    g += _marks([cross(d[i], s[j]) + (names[k] if names else ('Q%d' % (k + 1), w + '%d' % (k + 1))) for k, (i, j) in enumerate(eq)])
     return sketch(ls, xl, yl, alt, guides=g, areas=areas, pts=pts)
 
 def adas(alt, ad=(0,), sras=(), lras=(), eq=(), pts=()):
@@ -41,5 +48,5 @@ def adas(alt, ad=(0,), sras=(), lras=(), eq=(), pts=()):
     ls = [(dem(v), 'AD' if len(ad) == 1 else 'AD%d' % (i + 1)) for i, v in enumerate(ad)]
     ls += [(sup(v), 'SRAS' if len(sras) == 1 else 'SRAS%d' % (i + 1)) for i, v in enumerate(sras)]
     ls += [([(x, 0), (x, 95)], 'LRAS' if len(lras) == 1 else 'LRAS%d' % (i + 1), -14, -5) for i, x in enumerate(lras)]
-    g = [(x, y, 'Y%d' % (k + 1), 'P%d' % (k + 1)) for k, (x, y) in enumerate(eq)]
+    g = _marks([(x, y, 'Y%d' % (k + 1), 'P%d' % (k + 1)) for k, (x, y) in enumerate(eq)])
     return sketch(ls, 'Real GDP', 'Price level', alt, guides=g, pts=pts)
