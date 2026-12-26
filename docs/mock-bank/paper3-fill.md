@@ -39,7 +39,20 @@ answer sits on a rounding boundary. The rating is fixed by the kind, and the sma
 
 Every set of figures here is invented and is described as a sample. It is never presented as the real large data set.
 
+## Mechanics 1: the topics that reach A* (`t_p3m1.py` and `t_p3m2.py`, `mx_`)
+
+| Topic | Kinds |
+|---|---|
+| 3.7.4 Projectiles | B: thrown horizontally; from level ground; in i and j. A: height of a cliff; speed on landing with g = 10; U² from range and height; equation of the path; show U at 45°. A*: two angles through a point; two stones that collide; tan α from a height and a point; time below a speed. S: the range formula |
+| 3.9.0 Moments | B: two supports; tilting; ropes and a non-uniform beam. A: ladder; hinge and string; how far someone can walk. A*: particle moved up a ladder; rod and wall in letters; string at right angles; block at x. S: rod on a peg; ramp on a drum; range of a push |
+| 3.8.5 Friction | B: pulled along; limiting friction; dragged then released; down a slope. A: about to slide; pull or push; held then released. A*: slope then floor; least and greatest force. S: up and back in letters; best angle to pull |
+| 3.8.3 Connected | B: towing; hanging; table. A: braking; hits the floor; up a slope; force on the pulley. A*: string goes slack. S: two slopes; range of masses |
+| 3.7.3 Calculus | B: speed, acceleration, position; directions; on a line. A: total distance; two positions; bearing; at right angles to a line; two particles. A*: √t; least speed. S: two stages; an exponential |
+
+Figures come from `p3kit.py`: `flight`, `ladder`, `rod_peg`, `wall_rod`, `beam`, `slope`, `floor_block`, `vt`.
+
 ## The held questions
 
 75 questions written on 25 December, before any real Paper 3 was held, were checked against the real papers and brought in:
-35 Statistics ones (`t_twist_stats.py`, `tws_`) now, with their sources and sub-topics corrected.
+35 Statistics ones (`t_twist_stats.py`, `tws_`) and 40 Mechanics ones (`t_twist_mech.py`, `twm_`), with their sources and
+sub-topics corrected.
