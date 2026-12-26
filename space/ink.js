@@ -22,11 +22,18 @@
   // p is flat: x, y, pressure, x, y, pressure…
   const radius = (w, pr) => w * (0.28 + 0.62 * pr);
   function outline(p, w) {
-    const path = new Path2D(), n = p.length / 3, dot = (x, y, r) => { path.moveTo(x + r, y); path.arc(x, y, r, 0, 6.2832); };
-    if (n < 3) { dot(p[0], p[1], radius(w, Math.max(0.5, p[2]))); if (n === 1) return path; }
-    let ax = p[0], ay = p[1], ar = radius(w, p[2]), nx = 0, ny = 0;
+    const n = p.length / 3, out = []; let path = new Path2D(), at = nib(p, w), from = 1, len = 0;
+    if (n < 3) { const r = radius(w, Math.max(0.5, p[2])); path.moveTo(p[0] + r, p[1]); path.arc(p[0], p[1], r, 0, 6.2832); if (n === 1) return [path]; }
+    for (let i = 1; i < n; i++) { len += Math.hypot(p[i * 3] - p[i * 3 - 3], p[i * 3 + 1] - p[i * 3 - 2]); if (len > 300 || i === n - 1) { at = pieces(path, p, w, from, i + 1, at); out.push(path); path = new Path2D(); from = i + 1; len = 0; } }
+    return out; // in lengths: one long path (a patch of shading) can take seconds to fill
+  }
+  // the stroke from point `from` up to point `to`, carried on from where the nib was left (at). So a long stroke can be drawn a bit at a time
+  const nib = (p, w) => ({ x: p[0], y: p[1], r: radius(w, p[2]), nx: 0, ny: 0 });
+  function pieces(path, p, w, from, to, at) {
+    const n = p.length / 3, dot = (x, y, r) => { path.moveTo(x + r, y); path.arc(x, y, r, 0, 6.2832); };
+    let { x: ax, y: ay, r: ar, nx, ny } = at;
     dot(ax, ay, ar);
-    const to = (x, y, r) => {
+    const reach = (x, y, r) => {
       const dx = x - ax, dy = y - ay, l = Math.hypot(dx, dy); if (l < 0.05) return;
       const ux = -dy / l, uy = dx / l;
       if (ux * nx + uy * ny < 0.985) dot(ax, ay, ar); // a corner: fill it round
@@ -34,12 +41,12 @@
       path.moveTo(bx - ux * ar, by - uy * ar); path.lineTo(x - ux * r, y - uy * r); path.lineTo(x + ux * r, y + uy * r); path.lineTo(bx + ux * ar, by + uy * ar); path.closePath();
       ax = x; ay = y; ar = r; nx = ux; ny = uy;
     };
-    for (let i = 1; i < n; i++) {
+    for (let i = from; i < to; i++) {
       const a = (i - 1) * 3, b = i * 3, last = i === n - 1, ex = last ? p[b] : (p[b] + p[b + 3]) / 2, ey = last ? p[b + 1] : (p[b + 1] + p[b + 4]) / 2, er = radius(w, last ? p[b + 2] : (p[b + 2] + p[b + 5]) / 2);
       const sx = i === 1 ? p[a] : (p[a] + p[b]) / 2, sy = i === 1 ? p[a + 1] : (p[a + 1] + p[b + 1]) / 2, sr = ar, k = Math.min(16, Math.max(1, Math.ceil(Math.hypot(ex - sx, ey - sy) / 1.2)));
-      for (let j = 1; j <= k; j++) { const t = j / k, u = 1 - t; to(u * u * sx + 2 * u * t * p[b] + t * t * ex, u * u * sy + 2 * u * t * p[b + 1] + t * t * ey, sr + (er - sr) * t); }
+      for (let j = 1; j <= k; j++) { const t = j / k, u = 1 - t; reach(u * u * sx + 2 * u * t * p[b] + t * t * ex, u * u * sy + 2 * u * t * p[b + 1] + t * t * ey, sr + (er - sr) * t); }
     }
-    dot(ax, ay, ar); return path;
+    dot(ax, ay, ar); return { x: ax, y: ay, r: ar, nx, ny };
   }
   function ribbon(p) {
     const path = new Path2D(), n = p.length / 3; path.moveTo(p[0], p[1]);
@@ -57,7 +64,7 @@
   function paint(x, s, night, fresh) {
     if (s.k === 't') { strip(x, s, night); return; }
     const c = colour(s.c, night), path = fresh ? (s.k === 'h' ? ribbon(s.p) : outline(s.p, s.w)) : shape(s);
-    if (s.k === 'h') { x.strokeStyle = c; x.lineWidth = s.w; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(path); } else { x.fillStyle = c; x.fill(path); }
+    if (s.k === 'h') { x.strokeStyle = c; x.lineWidth = s.w; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(path); } else { x.fillStyle = c; path.forEach((v) => x.fill(v)); }
   }
   const box = (p, w) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 3) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); } return [a - w, b - w, c + w, d + w]; };
   const make = (o) => { o.p = o.p.map(r2); o.b = box(o.p, o.k === 'h' ? o.w / 2 : o.w); return o; };
@@ -116,7 +123,8 @@
   // on: { change, select, dress, turn, scroll, zoom, finger, tap2, tap3 }. dress(leaf) puts a page's question on its leaf; turn() says you have moved on to another page
   const LEAF = '<article class="sheet"><div class="rule"></div><div class="q"></div><button class="gpt" data-free aria-label="Paste from ChatGPT" title="Paste from ChatGPT"><svg><use href="#i-gpt"/></svg></button><button class="score" data-free hidden></button></article><div class="tiles"></div>';
   window.Ink = function (el, on) {
-    const { view, stack, live } = el, lx = live.getContext('2d');
+    const { view, stack, live } = el, lx = live.getContext('2d'), wet = live.cloneNode(), wx = wet.getContext('2d'); // wet: the part of the stroke being written that won't change any more
+    wet.id = 'wet'; live.before(wet);
     const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, tape: { c: 'sky' }, finger: false };
     let page = null, leaves = [], cur = null, z = 0.75, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
     let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
@@ -160,6 +168,20 @@
     /* ---- the live layer sits over the window, not the sheet ---- */
     let ox = 0, oy = 0;
     const where = () => { const a = cur.root.getBoundingClientRect(), b = view.getBoundingClientRect(); ox = a.left - b.left; oy = a.top - b.top; return [a.left, a.top]; };
+    let soaked = null; // the part of the wet layer that has ink on it
+    const dry = () => { if (soaked) { wx.setTransform(1, 0, 0, 1, 0, 0); wx.clearRect(...soaked); soaked = null; } if (act) act.set = null; };
+    // draws what is new of a stroke, not all of it again: a long one used to get slower with every point, until the page stuck
+    const flow = (s, tail) => {
+      const a = act, n = s.p.length / 3, d = ld, k = d * z; if (a.set && (a.set.ox !== ox || a.set.oy !== oy || a.set.k !== k)) dry(); // the page moved under it
+      if (!a.set) a.set = { i: 1, at: nib(s.p, s.w), ox, oy, k };
+      const g = a.set; wx.fillStyle = lx.fillStyle = colour(s.c, page.night);
+      if (n - 1 > g.i) {
+        const path = new Path2D(), b = box(s.p.slice((g.i - 1) * 3), s.w * 1.2), l = Math.floor(b[0] * k + ox * d) - 3, t = Math.floor(b[1] * k + oy * d) - 3, r = Math.ceil(b[2] * k + ox * d) + 3, e = Math.ceil(b[3] * k + oy * d) + 3; g.at = pieces(path, s.p, s.w, g.i, n - 1, g.at); g.i = n - 1;
+        const o = soaked ? [Math.min(l, soaked[0]), Math.min(t, soaked[1]), Math.max(r, soaked[0] + soaked[2]), Math.max(e, soaked[1] + soaked[3])] : [l, t, r, e]; soaked = [o[0], o[1], o[2] - o[0], o[3] - o[1]];
+        wx.setTransform(k, 0, 0, k, ox * d, oy * d); wx.fill(path);
+      }
+      const p = s.p.slice((g.i - 1) * 3).concat(tail), path = new Path2D(); begin(box(p, s.w * 1.2)); pieces(path, p, s.w, 1, p.length / 3, g.at); lx.fill(path);
+    };
     const wipe = () => { if (!dirty) return; lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(...dirty); dirty = null; };
     const begin = (b, pad = 0) => { // b: the part of the sheet about to be drawn
       wipe(); const d = ld, k = d * z, x = Math.floor((b[0] - pad) * k + ox * d) - 3, y = Math.floor((b[1] - pad) * k + oy * d) - 3;
@@ -169,7 +191,8 @@
     const drawLive = () => {
       if (!page) return; where();
       if (act && act.kind === 'draw') {
-        const s = act.s, p = act.snap ? s.p : s.p.concat(act.tail || []), v = { ...s, p };
+        if (act.s.k === 'p' && !act.snap && act.s.p.length > 6) { flow(act.s, act.tail || []); return; }
+        dry(); const s = act.s, p = act.snap ? s.p : s.p.concat(act.tail || []), v = { ...s, p };
         begin(box(p, s.k === 'h' ? s.w : s.w * 1.2)); lx.globalAlpha = s.k === 'h' ? HL : 1; paint(lx, v, page.night, true); lx.globalAlpha = 1;
       } else if (act && act.kind === 'tape') { begin(box(act.s.p, 2)); lx.globalAlpha = 0.75; paint(lx, act.s, page.night); lx.globalAlpha = 1; }
       else if (act && act.kind === 'lasso') {
@@ -199,7 +222,7 @@
     const measure = () => {
       dpr = devicePixelRatio || 1;
       const w = view.clientWidth, h = view.clientHeight; if (!w) return;
-      const d = ld = Math.min(3, dpr); live.width = Math.round(w * d); live.height = Math.round(h * d); live.style.width = live.width / d + 'px'; live.style.height = live.height / d + 'px'; dirty = null;
+      const d = ld = Math.min(3, dpr); live.width = Math.round(w * d); live.height = Math.round(h * d); live.style.width = live.width / d + 'px'; live.style.height = live.height / d + 'px'; dirty = null; wet.width = live.width; wet.height = live.height; wet.style.cssText = live.style.cssText; soaked = null; if (act) act.set = null;
       const was = fit; fit = whole(Math.min(1.55, (w - (w > 760 ? 20 : 0)) / W)); z = whole(Math.max(fit * 0.6, Math.min(4, z * (fit / was))));
     };
     const layout = () => { const y = cur ? (view.scrollTop - cur.top) / z : 0; measure(); sizes(); if (cur) { view.scrollTop = cur.top + y * z; fresh(); grow(); drawLive(); } on.zoom && on.zoom(z / fit); };
@@ -278,7 +301,7 @@
       else { act.tape = on1(cur, x, y); const h = name === 'hl', c = h ? tool.hl : tool.pen; act.kind = 'draw'; act.s = { k: h ? 'h' : 'p', c: c.c, w: c.w, t: Date.now(), d: 0, p: [x, y, e.pointerType === 'pen' ? e.pressure || 0.3 : 0.45] }; hold(e); drawLive(); }
     };
     const move = (e) => {
-      const a = act;
+      const a = act; a.seen = Date.now();
       if (a.kind === 'draw') {
         if (a.snap) { if (a.snap === 'line') { const [x, y] = at(e); a.s.p = line(a.s.p[0], a.s.p[1], x, y); drawLive(); } return; }
         const many = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (many.length ? many : [e]).forEach(add);
@@ -292,12 +315,12 @@
       else if (a.kind === 'scale') { const [x, y] = at(e), w = sel.b[2] - sel.b[0], h = sel.b[3] - sel.b[1], d = Math.hypot(w, h) || 1; sel.m = Math.max(0.25, Math.min(4, a.from[4] + ((x - a.from[0]) * w + (y - a.from[1]) * h) / d / d)); drawLive(); }
     };
     const end = (e, lost) => {
-      const a = act; act = null; clearTimeout(a.wait);
+      const a = act, stop = lost ? Math.max(a.t, a.seen || a.t) : Date.now(); dry(); act = null; clearTimeout(a.wait); // lost: nobody said when the pen was lifted, so it is when it last moved
       if (a.tape && !lost && !a.snap && Date.now() - a.t < 450 && (() => { const b = box(a.s.p, 0); return Math.hypot(b[2] - b[0], b[3] - b[1]) * z < 9; })()) { wipe(); lift(a.tape); return; } // a tap, not a mark
-      if (a.kind === 'tape') { wipe(); const s = make({ ...a.s, d: Date.now() - a.t }), [l, t, r, b] = s.b; if (lost || r - l < 12 || b - t < 10) return; commit({ s: page.s.concat(s) }); stamp(s); return; }
+      if (a.kind === 'tape') { wipe(); const s = make({ ...a.s, d: stop - a.t }), [l, t, r, b] = s.b; if (lost || r - l < 12 || b - t < 10) return; commit({ s: page.s.concat(s) }); stamp(s); return; }
       if (a.kind === 'draw') {
         if (!a.snap && a.tail) a.s.p.push(a.lx, a.ly, a.s.p[a.s.p.length - 1] * (a.type === 'pen' ? 0.8 : 0.75));
-        a.s.d = Date.now() - a.t; const s = make(a.s); wipe();
+        a.s.d = stop - a.t; const s = make(a.s); wipe();
         if (lost && s.p.length < 9) return;
         commit({ s: page.s.concat(s) }); stamp(s);
       } else if (a.kind === 'rub') { if (a.did) { page.at = Date.now(); on.change && on.change(page, { s: page.s }); } if (a.type !== 'mouse') hover = null; drawLive(); }
@@ -317,10 +340,11 @@
     const stopPan = () => { cancelAnimationFrame(glide); pan = null; };
     const mid = () => { const f = [...fingers.values()].slice(0, 2); return f.length < 2 ? null : { x: (f[0].x + f[1].x) / 2, y: (f[0].y + f[1].y) / 2, d: Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) }; };
     const touchDown = (e) => {
+      if (act && act.type === 'pen' && now() - penAt > 3000) end(null, true); // that pen has gone
       if ((act && act.type === 'pen') || now() - penAt < 500 || Math.max(e.width || 0, e.height || 0) > 90) return; // a resting hand
       cancelAnimationFrame(glide); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
       if (fingers.size === 1) { taps = { n: 1, t: now(), ok: true }; pan = { x: e.clientX, y: e.clientY, top: view.scrollTop, left: view.scrollLeft, t: now(), on: false, vy: 0, lt: now(), ly: e.clientY }; if (tool.finger) start(e); }
-      else { if (taps) taps.n = fingers.size; if (act && act.type === 'touch') { act.kind === 'rub' || wipe(); clearTimeout(act.wait); act = null; } const m = mid(); pan = { pinch: m, z, l: view.scrollLeft, top: view.scrollTop, k: 1, t: now() }; }
+      else { if (taps) taps.n = fingers.size; if (act && act.type === 'touch') { act.kind === 'rub' || wipe(); dry(); clearTimeout(act.wait); act = null; } const m = mid(); pan = { pinch: m, z, l: view.scrollLeft, top: view.scrollTop, k: 1, t: now() }; }
     };
     const touchMove = (e) => {
       const f = fingers.get(e.pointerId); if (!f) return; if (taps && Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 10) taps.ok = false;
@@ -350,11 +374,12 @@
         if (pan && !pan.pinch && now() - pan.t < 450) view.scrollTop = pan.top; // the hand landed first: put the page back
         if (pan && pan.pinch) sizes(); stopPan(); fingers.clear(); taps = null;
       }
-      if (act) { if (act.type === 'touch') { clearTimeout(act.wait); act = null; wipe(); } else return; }
+      if (act) { if (act.type === 'touch') { dry(); clearTimeout(act.wait); act = null; wipe(); } else end(null, true); } // the last lift never reached us. The page used to wait for it for good, and nothing could be written or scrolled
       start(e);
     });
     view.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'pen') penAt = now();
+      if (act && e.pointerId === act.id && e.pointerType === 'pen' && !e.buttons && !e.pressure) end(null, true); // only hovering, so it was lifted
       if (act && e.pointerId === act.id) { move(e); if (act && act.type !== 'touch') return; }
       if (e.pointerType === 'touch') { touchMove(e); return; }
       if (!act && page && tool.name === 'rub' && !free(e)) { const [l, t] = where(); hover = [(e.clientX - l) / z, (e.clientY - t) / z]; drawLive(); }
@@ -363,6 +388,12 @@
     view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
     view.addEventListener('pointerleave', () => { if (!act && hover) { hover = null; drawLive(); } });
     view.addEventListener('contextmenu', (e) => { if (!free(e)) e.preventDefault(); });
+    // the browser's own count of what is on the glass, in case a lift goes missing: once it says nothing is, let go of everything
+    let on0 = 0; ['touchstart', 'touchend', 'touchcancel'].forEach((n) => addEventListener(n, (e) => {
+      on0 = e.touches.length; if (on0) return; const a = act, f = [...fingers.keys()]; if (!a && !f.length) return;
+      setTimeout(() => { if (on0) return; if (a && a === act && a.type !== 'mouse') end(null, true); const left = f.filter((id) => fingers.delete(id)); if (left.length && !fingers.size) { const was = pan; stopPan(); taps = null; if (was && was.pinch) { sizes(); fresh(); } } }, 80); // after the ordinary lift, which comes first
+    }, { capture: true, passive: true }));
+    document.addEventListener('visibilitychange', () => { if (document.hidden && act) end(null, true); });
     // Safari scrolls, selects and magnifies with the Pencil unless the touch is stopped here
     ['touchstart', 'touchmove'].forEach((n) => view.addEventListener(n, (e) => { if (!free(e) && e.cancelable) e.preventDefault(); }, { passive: false }));
     ['gesturestart', 'gesturechange'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
@@ -381,11 +412,11 @@
           had.forEach((l) => { bare(l); l.root.remove(); }); leaves.forEach((l, i) => { if (stack.children[i] !== l.root) stack.insertBefore(l.root, stack.children[i] || null); if (!l.h) size(l); });
         }); if (cur) place();
       },
-      open(p) { lifted = new WeakSet(); if (sel) settle(); if (cur) clear(); act = null; limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; measure(); z = asOpened(); sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(z / fit); },
+      open(p) { lifted = new WeakSet(); if (act) end(null, true); if (sel) settle(); if (cur) clear(); limit = Infinity; stopPan(); turn(leaves.find((l) => l.page === p)); if (!view.clientWidth) return; measure(); z = asOpened(); sizes(); view.scrollTop = cur.top; fresh(); view.scrollTop = cur.top; on.zoom && on.zoom(z / fit); },
       stale(ids) { leaves.forEach((l) => { if (ids.includes(l.page.id) && l !== cur) { l.on = false; bare(l); } }); place(); }, // changed somewhere else, so drawn again
       get leaf() { return cur; }, get leaves() { return leaves; }, get y() { return (view.scrollTop - cur.top) / z; },
       get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; }, get opened() { return Math.abs(z / asOpened() - 1) < 0.03; },
-      get busy() { return !!(act || sel); }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo
+      get busy() { return !!(act || sel); }, get writing() { return !!act && Date.now() - (act.seen || act.t) < 10000 || now() - penAt < 2500; }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo. writing: the pen is down, or was a moment ago
       commit, refresh() { bare(cur); grow(); place(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
       can: () => { const h = page && hist(); return [!!h && h.undo.length > 0, !!h && h.redo.length > 0]; },
       deselect() { if (sel) { settle(); clear(); } }, setTool(n) { if (sel) { settle(); clear(); } tool.name = n; hover = null; wipe(); },
