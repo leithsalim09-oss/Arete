@@ -20,6 +20,24 @@ for (const s of subjects) if (s.id !== 'cs') for (const t of s.topics) if (!t.na
   assert(start.length > 0 && start.length < 8, t.name);
   assert(A.lessonLinks(t.id).split('data-lesson=').length - 1 === start.length, t.name);
 }
+// Videos for the whole exam have no topic, and are not also filed under one
+for (const l of A.lessonExtras) {
+  assert(!l.topic && l.part && !titles.has(l.title), l.title);
+  titles.add(l.title);
+  assert.match(l.video, /^[\w-]{11}$/, l.title);
+  assert(!A.lessons.some(x => x.video === l.video), l.title);
+}
+// Videos from other topics come after a topic's own, once each, and every id is a video we have
+const code = (s) => subjects.find(x => x.id === 'maths').topics.find(t => t.name.startsWith(s + ' ')).id;
+for (const s of subjects) if (s.id !== 'cs') for (const t of s.topics) {
+  const all = A.lessonsFor(t.id), own = A.lessons.filter(l => l.topic === t.id), guests = all.slice(own.length);
+  assert.deepEqual(all.slice(0, own.length), own, t.name);
+  assert.equal(new Set(all.map(l => l.video)).size, all.length, 'The same video twice on ' + t.name);
+  assert(guests.every(l => l.title && l.also && !l.start && l.subject === s.id && l.topic !== t.id), t.name);
+}
+// Leith was on modelling and trig modelling wasn't there
+const modelling = A.lessonsFor(code('1.2.10')).map(l => l.title);
+for (const x of ['Trig modelling', 'Linear modelling', 'Exponential modelling', 'Modelling with sequences', 'Parametric modelling']) assert(modelling.includes(x), x);
 for (const mock of A.MOCKS) {
   const subject = subjects.find(s => s.id === mock.subjectId);
   const topics = mock.topics(subject);
