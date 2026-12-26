@@ -21,7 +21,7 @@ const YT = `window.YT = { Player: function (el, o) {
   };
   const space = async (p, name, sid = 'maths') => {
     await p.goto(url); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000); await p.evaluate(([s, n]) => { location.hash = '#/space?t=' + encodeURIComponent(A.subject(s).topics.find((t) => t.name.includes(n)).id) + '&new=1'; }, [sid, name]);
-    await p.waitForSelector('#space.on'); const f = await (await p.$('#space')).contentFrame(); await f.waitForFunction(() => window.WINS && document.body.dataset.at === 'write'); await p.waitForTimeout(500); return f;
+    await p.waitForSelector('#space.on'); const f = await (await p.$('#space')).contentFrame(); await f.waitForFunction(() => window.WINS && document.body.dataset.at === 'write'); await p.waitForTimeout(1000); return f;
   };
   const line = async (p, pts) => { await p.mouse.move(...pts[0]); await p.mouse.down(); for (const q of pts.slice(1)) await p.mouse.move(...q, { steps: 4 }); await p.mouse.up(); };
   const shot = (p, n) => (shots ? p.screenshot({ path: path.join(shots, n + '.png') }) : null), middle = async (f, sel) => { const r = await (await f.$(sel)).boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2, r]; };
