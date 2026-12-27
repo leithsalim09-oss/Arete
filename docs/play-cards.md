@@ -46,7 +46,7 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
 - The last look at a card before an exam is spread over days 2 to 9 before it, not all on one day (`F.examCap`).
 - After days away, a pile of over 90 reviews in a subject is dealt over about three days, longest overdue first, unless its exam
   is within two weeks (`F.catchUp`).
-- Big question cards (`play/cards-maths-big.js`, ids `ma-big-`) take a few minutes each, so at most one of the new Maths cards
+- Big question cards (ids `ma-big-`, in the two `play/cards-maths-questions` files) take a few minutes each, so at most one of the new Maths cards
   a day is one of them (`PC.spread`).
 - Cards with `tier: 3` (after the mock) stay out of Today until the last February mock is over (`PC.mocksOver`). They are on the
   Cards tab behind "After the mock". Switching on a topic that has only such cards brings it in early.

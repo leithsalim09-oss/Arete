@@ -43,7 +43,7 @@ window.CHECKCARDS = cards => {
           if (q.kind === 'type' && !q.code) { const said = [L.ctx || '', ...L.parts.slice(0, pi + 1).map(x => x.prompt || '')].join(' ').replace(/<[^>]+>/g, ' '); q.points.forEach(x => { if (T.markPoint(said, x).hit) say(w, 'copying out the question earns “' + x.text + '”'); }); }
           if (q.kind === 'type') { st.val = q.model.replace(/\$/g, ''); no.val = 'I do not know this one'; }
           if (q.kind === 'gaps') { st.vals = q.gaps.map(g => g[0]); no.vals = q.gaps.map(() => 'zzzz'); const k = (q.prompt.match(/\[\[\d+\]\]/g) || []).length; if (k !== q.gaps.length) say(w, 'gaps in the text and answers differ'); }
-          if (q.kind === 'num') { st.val = String(q.answer); no.val = String(q.answer + 1.37); (q.near || []).forEach(x => { if (Math.abs(x.v - q.answer) <= q.tol) say(w, 'near answer is right'); }); }
+          if (q.kind === 'num') { st.val = String(q.answer); no.val = String(q.answer + 1.37 + (q.tol || 0)); (q.near || []).forEach(x => { if (Math.abs(x.v - q.answer) <= q.tol) say(w, 'near answer is right'); }); }
           if (q.kind === 'order') { st.order = q.steps.map((_, i) => i); st.seq = st.order.slice(); no.order = st.order; no.seq = st.order.slice().reverse(); same(q.steps, 'two steps the same'); }
           if (q.kind === 'tiles') { st.fill = q.answer.slice(); no.fill = q.answer.map((a, i) => q.answer[(i + 1) % q.answer.length]); }
           if (q.kind === 'sort') { if (q.items.length < q.show) say(w, 'too few items'); K.draw(q, el, st); st.put = st.pool.map(i => q.items[i].bin); no.pool = st.pool; no.put = st.put.map(x => (x + 1) % q.bins.length); q.bins.forEach((_, i) => { if (!q.items.some(t => t.bin === i)) say(w, 'nothing goes in ' + q.bins[i]); }); }
