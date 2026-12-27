@@ -32,9 +32,9 @@ export function make() {
   const canvas = document.createElement('canvas'); let R; canvas.className = 'live';
   try { R = new T.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' }); } catch (_) { return null; }
   R.outputColorSpace = T.LinearSRGBColorSpace; R.autoClear = false; R.setClearColor(0, 0);
-  const hdr = R.extensions.has('EXT_color_buffer_float') || R.extensions.has('EXT_color_buffer_half_float') ? T.HalfFloatType : T.UnsignedByteType, load = new T.TextureLoader(), tex = (n, rep = true) => { const t = load.load('img/' + n + '.webp', () => { dirty = true; }); if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(16, R.capabilities.getMaxAnisotropy()); return t; };
+  const hdr = R.extensions.has('EXT_color_buffer_float') || R.extensions.has('EXT_color_buffer_half_float') ? T.HalfFloatType : T.UnsignedByteType, all = new T.LoadingManager(), load = new T.TextureLoader(all), tex = (n, rep = true) => { const t = load.load('img/' + n + '.webp', () => { dirty = true; }); if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); return t; };
   let dirty = true;
-  const scene = new T.Scene(), eye = new T.PerspectiveCamera(56, 1.6, 0.3, 4200), ML = 16;
+  const scene = new T.Scene(), eye = new T.PerspectiveCamera(56, 1.6, 0.3, 4200), ML = 10;
   const U = { L: { value: Array.from({ length: ML }, () => new T.Vector3(0, -999, 0)) }, C: { value: Array.from({ length: ML }, () => new T.Vector3()) }, red: { value: 0 }, px: { value: 1 }, time: { value: 0 }, sp: { value: 0 } };
 
   // boards along the walls: the app's own name, nothing else
@@ -126,8 +126,8 @@ export function make() {
   const heads = lamps.map((l) => { const o = l.side * (Math.hypot(l.x - X(l.i), l.y - Y(l.i)) - 1); return place(l.s, o, 13, new T.Vector3()); });
 
   /* ---------- the sky: near black, a little lighter over the circuit, with a dark line of trees */
-  const sky = new T.Mesh(new T.CylinderGeometry(1500, 1500, 5200, 48, 1, true), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition*vec3(1.,0.,1.),1.);}',
-    fragmentShader: `precision highp float;varying vec3 v;${NOISE}void main(){float a=atan(v.z,v.x)*60.,h=v.y/1500.;float t=.030+.012*ns(vec2(a*.7,1.))+.010*ns(vec2(a*4.,2.))+.004*ns(vec2(a*19.,3.));vec3 c=mix(vec3(.013,.019,.029),vec3(.0016,.0022,.0036),smoothstep(0.,.42,h));c*=.85+.3*ns(vec2(a*.3,h*9.));c=mix(vec3(.0028,.0042,.0036),c,smoothstep(t-.0012,t+.0012,h));gl_FragColor=vec4(c,1.);}` })); sky.frustumCulled = false; sky.renderOrder = -1; scene.add(sky);
+  const sky = new T.Mesh(new T.CylinderGeometry(1500, 1500, 5200, 48, 1, true), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 v;void main(){v=position;gl_Position=(projectionMatrix*viewMatrix*vec4(position+cameraPosition*vec3(1.,0.,1.),1.)).xyww;gl_Position.z*=.99999;}',
+    fragmentShader: `precision highp float;varying vec3 v;${NOISE}void main(){float a=atan(v.z,v.x)*60.,h=v.y/1500.;float t=.030+.012*ns(vec2(a*.7,1.))+.010*ns(vec2(a*4.,2.))+.004*ns(vec2(a*19.,3.));vec3 c=mix(vec3(.013,.019,.029),vec3(.0016,.0022,.0036),smoothstep(0.,.42,h));c*=.85+.3*ns(vec2(a*.3,h*9.));c=mix(vec3(.0028,.0042,.0036),c,smoothstep(t-.0012,t+.0012,h));gl_FragColor=vec4(c,1.);}` })); sky.frustumCulled = false; sky.renderOrder = 1; /* drawn last, behind everything, so nothing under the road is worked out twice */ scene.add(sky);
 
   /* ---------- the other cars: one modelled car (car.js), each painted its own colour, with lamps and sky reflected in the paint */
   const raw = (t, K) => { const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new K(u.buffer); }, cg = new T.BufferGeometry(), cp = raw(CAR.p, Int16Array), PAINT = [[0.008, 0.03, 0.13], [0.20, 0.006, 0.010], [0.22, 0.23, 0.25], [0.24, 0.055, 0.006], [0.005, 0.06, 0.052], [0.22, 0.145, 0.012], [0.075, 0.010, 0.10], [0.012, 0.10, 0.18], [0.03, 0.033, 0.04]];
@@ -148,10 +148,10 @@ export function make() {
   cars.forEach((c) => { const s = new T.Mesh(new T.PlaneGeometry(2.9, 7.4), shadow); s.rotation.x = -Math.PI / 2; s.position.y = 0.03; c.add(s); });
 
   /* ---------- the wraparound screen: three views side by side, as three projectors would do it */
-  const PW = 1100, PH = 704, pano = new T.WebGLRenderTarget(PW * 3, PH, { samples: 4, type: hdr }), SL = 28 * Math.PI / 180, slice = new T.PerspectiveCamera(), lo = -0.235, hi = 0.44, TX = Math.tan(SL);
+  const PW = 760, PH = 486, pano = new T.WebGLRenderTarget(PW * 3, PH, { samples: 4, type: hdr }), SL = 28 * Math.PI / 180, slice = new T.PerspectiveCamera(), lo = -0.235, hi = 0.44, TX = Math.tan(SL);
   slice.near = 0.3; slice.far = 4200; const pj = new T.Matrix4().makePerspective(-0.3 * TX, 0.3 * TX, 0.3 * hi, 0.3 * lo, 0.3, 4200);
   const room = new T.Scene(), rcam = new T.PerspectiveCamera(2 * Math.atan(36 / 1.6 / 2 / 23) * 180 / Math.PI, 1.6, 0.1, 60); rcam.position.set(0, 2.02, 4.55); rcam.lookAt(0, 1.62, -1.5);
-  const aerial = new T.TextureLoader().load('img/wide.webp', () => { dirty = true; }); aerial.generateMipmaps = true; aerial.minFilter = T.LinearMipmapLinearFilter; aerial.anisotropy = 8;
+  const aerial = load.load('img/wide.webp', () => { dirty = true; }); aerial.generateMipmaps = true; aerial.minFilter = T.LinearMipmapLinearFilter; aerial.anisotropy = 8;
   const sg = new T.CylinderGeometry(5.2, 5.2, 2.96, 120, 1, true, Math.PI - 84 * Math.PI / 180, 168 * Math.PI / 180), MARK = 10; let big = 0;
   const sm = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { pano: { value: pano.texture }, glow: { value: null }, map: { value: aerial }, k: { value: 0 }, dots: { value: Array.from({ length: MARK }, () => new T.Vector3(-9, -9, 0)) } }, vertexShader: 'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `precision highp float;uniform sampler2D pano,map,glow;uniform float k;uniform vec3 dots[${MARK}];varying vec3 v;${NOISE}void main(){float a=atan(v.x,-v.z),S=${SL.toFixed(6)},n=clamp(floor((a+3.*S)/(2.*S)),0.,2.),f=a-(n-1.)*2.*S;float h=(v.y+1.82-1.3)/5.2;
@@ -175,14 +175,13 @@ export function make() {
   const glass = (q) => { mg.setAttribute('position', new T.Float32BufferAttribute(q.flatMap((m) => m.flatMap(([x, y]) => [x * 2 - 1, 1 - y * 2, 0])), 3)); mg.setAttribute('uv', new T.Float32BufferAttribute([0, 1].flatMap((i) => { const a = i ? 0.02 : 0.30, b = a + 0.68; return [b, 1, a, 1, a, 0, b, 0]; }), 2)); mg.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); mirrors = true; };
 
   /* ---------- a frame */
-  const S = { me: 0, off: 0, speed: 0, others: [], lit: 0, laps: 1 }, tmp = new T.Vector3(), look = new T.Vector3(); let mode = '', host = null, last = 0, shown = 0, wideLine = null, steer = 0, roll = 0;
+  const S = { me: 0, off: 0, speed: 0, others: [] }, tmp = new T.Vector3(), look = new T.Vector3(); let mode = '', host = null, last = 0, shown = 0, wideLine = null, steer = 0, roll = 0;
   const lane = (s) => at(W.line, s), carAt = (m, s, o) => { place(s, o, 0, m.position); place(s + 3, mix(o, lane(s + 3), 0.05), 0, look); m.rotation.y = Math.atan2(m.position.x - look.x, m.position.z - look.z); };
   const setLights = () => {
     const l = [], s = mod(S.me, LEN); lamps.forEach((z, i) => { let d = mod(z.s - s, LEN); if (d > LEN - 40) d -= LEN; if (d < 330) l.push([d, i]); }); l.sort((a, b) => a[0] - b[0]); let n = 0;
     S.others.slice().sort((a, b) => a.d - b.d).filter((c) => c.d > 1 && c.d < 150).slice(0, 4).forEach((c) => { place(S.me + c.d - 2.6, c.o, 0.5, U.L.value[n]); U.C.value[n++].set(0.7, 0.008, 0.007); });
-    if (S.lit && s > LEN - 300) for (let i = 0; i < S.lit; i++) { place(GS - 1, (2 - i) * 1.9, 6.75, U.L.value[n]); U.C.value[n++].set(2.6, 0.03, 0.02); }
     for (const [, i] of l) { if (n >= ML) break; U.L.value[n].copy(heads[i]); U.C.value[n++].set(2.0, 2.2, 2.5); } for (; n < ML; n++) { U.L.value[n].set(0, -999, 0); U.C.value[n].set(0, 0, 0); }
-    gn = 0; heads.forEach((h) => glow(h, 4.2, 4.5, 5, 4)); for (let i = 0; i < S.lit; i++) for (const y of [6.35, 7.15]) glow(place(GS - 0.9, (2 - i) * 1.9, y, tmp), 2.0, 0.07, 0.05, 2.2);
+    gn = 0; heads.forEach((h) => glow(h, 4.2, 4.5, 5, 4));
     const blink = Math.floor(U.time.value * 4) % 2; S.others.forEach((c) => { if (c.d > -10 && c.d < 900) { glow(place(S.me + c.d - 2.55, c.o, 0.33, tmp), blink || c.brake ? 1.1 : 0.4, 0.02, 0.015, 1.1); for (const e of [-0.48, 0.48]) glow(place(S.me + c.d - 2.1, c.o + e, 0.70, tmp), 0.3, 0.008, 0.007, 0.5); if (c.d < 260 && S.speed > 12) for (let i = 0; i < 12; i++) { const f = (i / 12 + U.time.value * 2.6) % 1, j = Math.sin(i * 91.7 + c.side * 40), b = 0.016 * (1 - f) * Math.min(1, f * 6) * Math.min(1, S.speed / 60) * (1 + (c.brake ? 0 : 0.3)); glow(place(S.me + c.d - 2.2 - f * 15, c.o + (i % 2 ? 0.8 : -0.8) * (1 + f * 0.5) + j * f * 1.1, 0.35 + f * (1.3 + j * 0.6), tmp), b, b * 1.06, b * 1.16, 5 + f * 13); } } });
     glowG.setDrawRange(0, gn); for (const a of ['position', 'col', 'size']) glowG.attributes[a].needsUpdate = true;
   };
@@ -191,12 +190,13 @@ export function make() {
     const buzz = v / 89, t = U.time.value; place(S.me, o, 1.02 + Math.sin(t * 31) * 0.006 * buzz + Math.sin(t * 7.3) * 0.008 * buzz, eye.position); place(a, mix(o, lane(a) + S.off, 0.9), 1.02, look); eye.up.set(0, 1, 0); eye.lookAt(look);
     S.others.forEach((c, i) => { const m = cars[i], on = c.d > -160 && c.d < 700; m.visible = on; if (!on) return; m.material.uniforms.brake.value = c.brake ? 0.6 : 0.12; m.material.uniforms.lift.value = Math.min(2.4, lightAt(Math.floor(mod(S.me + c.d, LEN) / ST), m.position.x, -m.position.z, 0.5)); const beside = Math.abs(c.d) < 8 && Math.abs(c.side - S.off) < 2.5 ? S.off + (c.side >= S.off ? 2.5 : -2.5) - c.side : 0; c.push = (c.push || 0) + (beside - (c.push || 0)) * Math.min(1, dt * 4); c.o = lane(S.me + c.d) + c.side + c.push; /* cars go round you, not through you */ carAt(m, S.me + c.d, c.o); c.brake = at(SPEED, S.me + c.d + 12) < at(SPEED, S.me + c.d) - 1.5; }); for (let i = S.others.length; i < cars.length; i++) cars[i].visible = false;
   };
-  let sharp = 1, slowFor = 0; // how much of the screen's own sharpness is used: full, until the machine can't keep up
-  const size = () => { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w) return; const dpr = Math.min(2, devicePixelRatio || 1) * Math.min(1, 2880 / (w * Math.min(2, devicePixelRatio || 1))) * (mode === 'room' ? 1 : sharp); R.setPixelRatio(dpr); R.setSize(w, h, false); if (mode !== 'room') film.setSize(canvas.width, canvas.height); else pano.setSize(Math.round(PW * sharp) * 3, Math.round(PH * sharp)); eye.aspect = w / h; dirty = true; };
-  const keepUp = (gap) => { slowFor = gap > 27 && gap < 900 ? slowFor + Math.min(6, gap / 27) : Math.max(0, slowFor - 0.34); if (slowFor > 24 && sharp > 0.4) { sharp = Math.max(0.4, sharp * (gap > 60 ? 0.65 : 0.82)); slowFor = 0; size(); } };
+  // how much of the full sharpness is used: all of it until the machine can't keep up, then what suited it last time
+  const KEEP = 'racesim-sharp', WIDEST = 1500; let sharp = 1, slowFor = 0; try { sharp = clamp((+localStorage.getItem(KEEP) || 1) * 1.1, 0.4, 1); } catch (_) { /* private window */ }
+  const size = () => { if (!host) return; const w = host.clientWidth, h = host.clientHeight; if (!w) return; const dpr = Math.min(2, devicePixelRatio || 1, (mode === 'room' ? 2000 : WIDEST) / w) * (mode === 'room' ? 1 : mode === 'small' ? Math.max(0.75, sharp) : sharp); R.setPixelRatio(dpr); R.setSize(w, h, false); if (mode !== 'room') film.setSize(canvas.width, canvas.height); else pano.setSize(Math.round(PW * sharp) * 3, Math.round(PH * sharp)); eye.aspect = w / h; dirty = true; };
+  const keepUp = (gap, due) => { slowFor = gap > due && gap < 3000 ? slowFor + Math.min(6, gap / due) : Math.max(0, slowFor - 0.34); if (slowFor > 16 && sharp > 0.4) { sharp = Math.max(0.4, sharp * (gap > due * 2 ? 0.65 : 0.82)); slowFor = 0; try { localStorage.setItem(KEEP, sharp); } catch (_) { /* private window */ } size(); } };
   const api = {
     canvas, S, glass, sharp: () => sharp, metres, laps, tick: null, steer: () => steer, roll: () => roll, speedAt: (m) => at(SPEED, m),
-    put(m, h) { mode = m; host = h; if (h) { h.append(canvas); size(); ro.disconnect(); ro.observe(h); } }, paint(i, hex) { const v = [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2), g = (v[0] + v[1] + v[2]) / 3; cars[i].material.uniforms.paint.value.set(...v.map((c) => Math.max(0.006, g + (c - g) * 1.7) * 0.34)); }, whole(on) { big = on ? 1 : 0; dirty = true; }, map(l) { wideLine = l; }, hold: false,
+    put(m, h) { mode = m; host = h; if (h) { h.append(canvas); size(); ro.disconnect(); ro.observe(h); } }, paint(i, hex) { const v = [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2), g = (v[0] + v[1] + v[2]) / 3; cars[i].material.uniforms.paint.value.set(...v.map((c) => Math.max(0.006, g + (c - g) * 1.7) * 0.34)); }, ready: false, whole(on) { big = on ? 1 : 0; dirty = true; }, map(l) { wideLine = l; }, hold: false,
     draw(dt) {
       U.time.value += dt; U.sp.value = S.speed; eye.fov = 2 * Math.atan(18 / 21 / eye.aspect) * 180 / Math.PI + 3 * (S.speed / 89) ** 2; eye.updateProjectionMatrix(); if (api.tick) api.tick(dt); pose(dt || 0.016); setLights(); R.setClearColor(0, 0);
       if (mode === 'room') {
@@ -212,6 +212,9 @@ export function make() {
     }
   };
   const ro = new ResizeObserver(size), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const loop = (n) => { requestAnimationFrame(loop); const gap = calm ? 1000 : mode === 'small' ? 32 : 15; if (!mode || document.hidden || !host || !host.isConnected || !host.clientWidth || api.stop) { last = n; return; } if (n - shown < gap || (api.hold && !dirty)) return; const dt = Math.min(0.25, (n - last) / 1000); if (mode !== 'small' && !calm) keepUp(n - last); last = shown = n; api.draw(dt); };
-  requestAnimationFrame(loop); return api;
+  const loop = (n) => { requestAnimationFrame(loop); const gap = calm ? 1000 : mode === 'full' ? 15 : 30; if (!api.ready || !mode || document.hidden || !host || !host.isConnected || !host.clientWidth || api.stop) { last = n; return; } if (n - shown < gap || (api.hold && !dirty)) return; const dt = Math.min(0.25, (n - last) / 1000); if (!calm && !api.hold) keepUp(n - last, mode === 'full' ? 27 : 45); last = shown = n; api.draw(dt); };
+  requestAnimationFrame(loop);
+  // the first frame waits for the pictures and the shaders, so the track is never half drawn
+  const start = () => R.compileAsync(scene, eye).catch(() => {}).then(() => { api.ready = true; last = shown = 0; canvas.classList.add('on'); });
+  all.onLoad = () => { all.onLoad = null; start(); }; return api;
 }

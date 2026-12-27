@@ -25,20 +25,20 @@ h1 { font:480 clamp(38px,4.3vw,66px)/1.02 Bricolage,sans-serif;letter-spacing:-.
 
 /* the simulator: the room, and the cockpit */
 #stage { position:fixed;inset:0;overflow:hidden;background:var(--bg) }
-.plate, #cab.whole { position:absolute;left:50%;top:50%;aspect-ratio:8/5;width:max(100vw,160vh);translate:-50% -50%;opacity:0;transition:opacity .25s,scale .3s ease-in;pointer-events:none } .plate > *, #cab > * { position:absolute;inset:0;width:100%;height:100% } .live { display:block;width:100%;height:100% }
+.plate, #cab.whole { position:absolute;left:50%;top:50%;aspect-ratio:8/5;width:max(100vw,160vh);translate:-50% -50%;opacity:0;transition:opacity .25s,scale .3s ease-in;pointer-events:none } .plate > *, #cab > * { position:absolute;inset:0;width:100%;height:100% } .live { display:block;width:100%;height:100%;opacity:0;transition:opacity .4s } .live.on { opacity:1 }
 #room { transform-origin:50% 58% } [data-view=before] #room { opacity:1 } .climb[data-view=before] #room { scale:1.9;opacity:0;transition:scale .28s ease-in,opacity .16s .12s } .climb #view > * { opacity:0!important;transition:opacity .12s }
-[data-view=grid] #cab.whole, .watch #cab.whole { opacity:1 }
+body.watch #cab.whole { opacity:1 }
 #cab { container-type:inline-size;overflow:hidden;background:#000 } #cab:not(.whole) { position:absolute;inset:0;opacity:1 }
 #cab .wheel { transform-origin:50% 82.5% } #cab .wheel img { position:absolute;inset:0;width:100%;height:100% }
 .leds i { position:absolute;left:calc(42.13% + var(--n,0)*1%);top:70.33%;width:.62cqw;height:.62cqw;border-radius:50%;translate:-50% -50%;opacity:0 } .leds i:nth-child(1) { --n:0.00 } .leds i:nth-child(2) { --n:1.12 } .leds i:nth-child(3) { --n:2.25 } .leds i:nth-child(4) { --n:3.37 } .leds i:nth-child(5) { --n:4.50 } .leds i:nth-child(6) { --n:5.62 } .leds i:nth-child(7) { --n:6.75 } .leds i:nth-child(8) { --n:7.87 } .leds i:nth-child(9) { --n:9.00 } .leds i:nth-child(10) { --n:10.12 } .leds i:nth-child(11) { --n:11.25 } .leds i:nth-child(12) { --n:12.37 } .leds i:nth-child(13) { --n:13.50 } .leds i:nth-child(14) { --n:14.62 } .leds i:nth-child(15) { --n:15.74 }
 .leds .a { opacity:1;background:#25e07a;box-shadow:0 0 .9cqw #25e07a } .leds .b { opacity:1;background:#ff3b30;box-shadow:0 0 .9cqw #ff3b30 } .leds .c { opacity:1;background:#7ea2ff;box-shadow:0 0 .9cqw #7ea2ff }
 .disp { position:absolute;left:44.1%;top:73.6%;width:11.8%;height:11.3%;display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-rows:1fr auto;color:#fff;font-family:Barlow,sans-serif;text-align:center;line-height:1;align-items:center;padding:.35cqw .4cqw } .disp small { display:block;font-size:.82cqw;color:#aeb4ba } .disp b { font-weight:600;font-size:1.75cqw;font-variant-numeric:tabular-nums } .disp .mid b { font-size:3.1cqw } .disp p { grid-column:1/-1;font-weight:600;font-size:1.8cqw;font-variant-numeric:tabular-nums;border-top:1px solid #ffffff33;padding-top:.3cqw } .wheel .disp { inset:auto;left:44.1%;top:73.6%;width:11.8%;height:11.3% }
-#shade { position:absolute;inset:0;opacity:0;transition:opacity .6s } [data-view=before] #shade { opacity:1;background:linear-gradient(#050607b0,#05060700 26%,#05060700 60%,#050607c0 92%) } [data-view=grid] #shade { opacity:1;background:linear-gradient(#050607cc,#05060700 14%) }
+#shade { position:absolute;inset:0;opacity:0;transition:opacity .6s } [data-view=before] #shade { opacity:1;background:linear-gradient(#050607b0,#05060700 26%,#05060700 60%,#050607c0 92%) }
 @keyframes fade { from { opacity:0 } }
 
 /* before and the grid */
 #view { position:relative;height:100%;z-index:1 }
-.mast { position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;gap:18px;padding:0 var(--pad);z-index:3 } .mast > b { font-weight:500;font-size:16px;color:var(--soft);padding-left:18px;border-left:1px solid var(--line2);line-height:24px }
+.mast { position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;gap:18px;padding:0 var(--pad);z-index:3 } .mast > b { font-weight:500;font-size:16px;color:var(--soft);padding-left:18px;border-left:1px solid var(--line2);line-height:24px } .mast .line { margin-left:auto }
 .logo { display:flex;align-items:center;gap:9px;font:530 26px/1 Bricolage,sans-serif;letter-spacing:-1.2px;min-height:44px } .logo svg { width:29px }
 #title { position:absolute;left:50%;top:calc(50% - 338px*var(--k));translate:-50% -50%;width:min(76vw,1000px);display:grid;gap:8px;justify-items:center;text-align:center } #title h1 { font-size:clamp(32px,3.3vw,52px) } #title p { font-size:16px;color:var(--soft) }
 #view:has(#build:not([hidden])) #title, #view:has(.times:not([hidden])) .finish { visibility:hidden }

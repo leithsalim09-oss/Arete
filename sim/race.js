@@ -1,5 +1,5 @@
-/* Race sim as a racing simulator. Pick the paper, qualify for your place on the grid, then race from there: five lights, sit the paper, mark it, see where you finish.
-   The paper is a real one: app.js picks it from the bank, keeps it as you go and hands it in to be rated. Qualifying only sets the grid.
+/* Race sim as a racing simulator. Pick the paper, qualify for your place on the grid, then race from there: the race is already running when the paper opens. Sit it, mark it, see where you finish.
+   The paper is a real one: app.js picks it from the bank, keeps it as you go and hands it in to be rated. Qualifying is today's quali, so it sets the grid and is rated too.
    One mark is one lap. The other 21 cars and all their times are made up by drivers.js from the app's driver ratings. */
 (function () {
   if (!window.APP) return; const APP = window.APP, esc = A.esc, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = window.WIN, C = window.CIRCUIT, F = window.GRIDS;
@@ -13,7 +13,7 @@
   const ALLOW = { maths: ['formulae', 'calculator', 'rough'], econ: ['calculator', 'rough'], cs: ['rough'] }, SAY = { formulae: 'the formula booklet', calculator: 'a calculator', rough: 'rough paper' }; // only what that exam allows
   const GRID = {}; // the grid each paper's qualifying gave: the cars in order, with -1 for you
   const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate(${i * 30} 20 20)"/>`).join('')}</svg>`;
-  const mast = () => `<header class="mast"><button class="logo" data-do="leave" aria-label="Back to Areté">${LOGO}<span>Areté</span></button><b>Race sim</b></header>`;
+  const mast = () => `<header class="mast"><button class="logo" data-do="leave" aria-label="Back to Areté">${LOGO}<span>Areté</span></button><b>Race sim</b><button class="line" data-do="list">Papers and results</button></header>`;
 
   /* ---------- putting a paper together ---------- */
   const gather = async (o) => {
@@ -23,7 +23,7 @@
     qs.forEach((q, i) => { const u = units[units.length - 1]; if (q.k === 'mcq' && u && u.mcq && u.is.length < (units.length > 1 ? 6 : 5)) u.is.push(i); else units.push({ mcq: q.k === 'mcq', is: [i] }); });
     let at = 0; units.forEach((u) => { u.m = sum(u.is, (i) => qs[i].m); u.a = at / marks; at += u.m; u.b = at / marks; u.name = u.is.length > 1 ? qs[u.is[0]].n + '–' + qs[u.is[u.is.length - 1]].last : qs[u.is[0]].last > qs[u.is[0]].n ? qs[u.is[0]].n + '–' + qs[u.is[0]].last : String(qs[u.is[0]].n); });
     const key = o.key || [o.sid, pl.rank, pl.ids.join()].join(), cars = F.field(key, o.sid, RATE[pl.rank] || 1550); cars.forEach((c) => { c.drop = F.drops(key, c, units, marks); });
-    if (pl.grid && !GRID[key]) GRID[key] = pl.grid;
+    if (!o.apart && !o.key) GRID[key] = APP.grid(o.sid, cars) || GRID[key];
     return { ...o, ...pl, key, cars, start: GRID[key] || null, pg: 0, qs, units, marks, u: 0, ticks: {}, picks: {}, flags: {}, ink: {}, tall: {}, spent: qs.map(() => 0), seen: {}, t0: 0, used: 0 };
   };
   const print = (q, live) => {
@@ -48,7 +48,7 @@
   const GLASS = [[[0, 0.5675], [0.1348, 0.5631], [0.1348, 0.6225], [0, 0.6294]], [[0.8652, 0.5631], [1, 0.5675], [1, 0.6294], [0.8652, 0.6225]]]; // the two mirrors in the cockpit picture, as shares of it: see art/mirrors.py
 
   /* ---------- the race: 21 other cars, and you. The nine nearest are drawn on the road ---------- */
-  const N = [...Array(9).keys()], GAP = 4, live = { lap: 0, gap: [], go: 0, v: 0, them: [], tv: [], slot: [] }, ord = (n) => 'P' + n; // GAP: seconds between two places on the grid
+  const N = [...Array(9).keys()], GAP = 4, live = { lap: 0, gap: [], slot: [] }, ord = (n) => 'P' + n; // GAP: seconds between two places on the grid
   const carOf = (k) => (k < 0 ? { name: 'You', c: '#F7D6CF' } : P.cars[k]), placeOn = (k) => P.start.indexOf(k), lost = () => each() * 3; // a dropped mark costs the time of three laps
   const done = (c, t) => Math.min(P.marks, t / (each() * c.pace) + (0.42 * Math.sin(t / 190 + c.wave) + 0.16 * Math.sin(t / 47 + c.wave * 3)) * Math.min(1, t / 120) + (placeOn(-1) - placeOn(c.k)) * GAP / each());
   const standing = () => { const t = elapsed(), l = P.cars.map((c) => ({ k: c.k, p: done(c, t) })); l.push({ k: -1, p: where() * P.marks }); return l.sort((a, b) => b.p - a.p || placeOn(a.k) - placeOn(b.k)); };
@@ -56,25 +56,20 @@
   const finishers = () => { const pen = (f) => sum(P.units.map((u, i) => (P.seen[i] ? f(u, i) : 0)), (x) => x) * lost(), l = P.cars.map((c) => ({ k: c.k, t: P.marks * each() * c.pace + placeOn(c.k) * GAP + pen((u, i) => c.drop[i]) })); l.push({ k: -1, t: Math.max(P.used, P.mins * 45) + placeOn(-1) * GAP + pen((u) => u.m - uGot(u)) }); return l.sort((a, b) => a.t - b.t || a.k - b.k); };
   /* the driver tower, as on the Qualify page: a row for each car, sliding when places change */
   const CARS = (l) => l.map((k) => `<div role="listitem" data-k="${k}"${k < 0 ? ' class="me"' : ''} style="--c:${carOf(k).c}"><em></em><i></i><span>${carOf(k).name}</span><b></b></div>`).join('');
-  const rows = (l, say, cut, dim) => { const box = $('.cars'); if (!box) return; if (box.children.length < l.length) box.innerHTML = CARS([-1, ...P.cars.map((c) => c.k)]) + '<u class="cutl" hidden></u>'; $$('[data-k]', box).forEach((d) => { d.hidden = !l.some((z) => z.k === +d.dataset.k); }); l.forEach((z, i) => { const d = $(`[data-k="${z.k}"]`, box); d.style.setProperty('--y', i); $('em', d).textContent = i + 1; $('b', d).textContent = say(z, i); d.classList.toggle('dim', !!(dim && dim(z, i))); }); const u = $('.cutl', box); u.hidden = !cut; u.style.setProperty('--y', cut || 0); };
+  const rows = (l, say, cut, dim) => { const box = $('.cars'), put = (d, v) => { if (d.textContent !== v) d.textContent = v; }; if (!box) return; if (box.children.length < l.length) box.innerHTML = CARS([-1, ...P.cars.map((c) => c.k)]) + '<u class="cutl" hidden></u>'; $$('[data-k]', box).forEach((d) => { d.hidden = !l.some((z) => z.k === +d.dataset.k); }); l.forEach((z, i) => { const d = $(`[data-k="${z.k}"]`, box); if (d.dataset.y !== String(i)) { d.dataset.y = i; d.style.setProperty('--y', i); } put($('em', d), String(i + 1)); put($('b', d), String(say(z, i))); d.classList.toggle('dim', !!(dim && dim(z, i))); }); const u = $('.cutl', box); u.hidden = !cut; u.style.setProperty('--y', cut || 0); };
   // which cars get one of the nine places on the road: the nearest, and a car keeps its place while it is near
   const onRoad = (d, side) => { const S = drive.S, near = d.map((x, k) => k).sort((a, b) => Math.abs(d[a]) - Math.abs(d[b])).slice(0, 9), free = []; N.forEach((s) => { if (!near.includes(live.slot[s])) free.push(s); }); near.filter((k) => !live.slot.includes(k)).forEach((k) => { const s = free.pop(); live.slot[s] = k; S.others[s] = {}; drive.paint(s, P.cars[k].c); }); S.others = N.map((s) => { const k = live.slot[s]; return Object.assign(S.others[s] || {}, side(k, d[k])); }); };
   const flow = (dt) => { // called for every frame of the drive
-    const v = document.body.dataset.view, D = drive, S = D.S; if (v === 'before') { const p = D.speedAt(S.me); S.speed += (p - S.speed) * Math.min(1, dt * 3); S.me += S.speed * dt; S.off = 0; S.lit = 0; const t = S.t = (S.t || 0) + dt; S.others = N.map((_, k) => Object.assign(S.others[k] || {}, { d: [17, 38, 74, 118, 190, 300, -26, -60, 460][k] + Math.sin(t / 9 + k * 1.7) * (k ? 9 : 5), side: k % 2 ? 1.5 : -1.3 })); }
-    else if (v === 'grid') {
-      const n = P.cars.length, all = [...Array(n).keys()], mine = placeOn(-1), at = all.map(placeOn), lane = all.map((k) => (at[k] % 2 ? 3.3 : -2.9)), my = mine % 2 ? 3.3 : -2.9;
-      if (live.go) { const t = (performance.now() - live.go) / 1000, pull = (z, a) => Math.min(80, z + a * dt * (1 - z / 105)); if (t > 0.16) { live.v = pull(live.v, 14.6); all.forEach((k) => { const d = live.them[k] - live.at; if (d > 0 && d < 8.5 && Math.abs(lane[k] - S.off) < 2.2) live.v = Math.min(live.v, live.tv[k]); }); live.at += live.v * dt; } all.forEach((k) => { if (t > 0.12 + (k % 4) * 0.07) { live.tv[k] = pull(live.tv[k], 14.2 + (k * 7 % 5) * 0.45); live.them[k] += live.tv[k] * dt; } }); } else { live.at = -9 - mine * 8 - 3.6; live.v = 0; all.forEach((k) => { live.them[k] = -9 - at[k] * 8 - 2.6; live.tv[k] = 0; }); }
-      S.me = live.at; S.speed = live.v; S.off = my * Math.max(0, 1 - Math.max(0, live.at + 40) / 170); onRoad(all.map((k) => live.them[k] - live.at), (k, d) => ({ d, side: lane[k] * Math.max(0.45, 1 - Math.max(0, live.them[k] + 40) / 300) }));
-    } else if (v === 'sit' && P) {
-      const e = each(), u = P.units[P.u], mine = where() * P.marks, slow = frac(u, P.u) >= 0.97 ? 0.6 : 1; live.pace = (live.pace || 1) + (slow - (live.pace || 1)) * Math.min(1, dt * 0.6); live.lap += dt / e * live.pace; const m = D.metres(live.lap), t = elapsed(); S.speed = D.speedAt(m) * D.LAP / e * live.pace; S.me = m; S.off = 0; S.lit = 0;
+    const v = document.body.dataset.view, D = drive, S = D.S; if (v === 'before') { const p = D.speedAt(S.me); S.speed += (p - S.speed) * Math.min(1, dt * 3); S.me += S.speed * dt; S.off = 0; const t = S.t = (S.t || 0) + dt; S.others = N.map((_, k) => Object.assign(S.others[k] || {}, { d: [17, 38, 74, 118, 190, 300, -26, -60, 460][k] + Math.sin(t / 9 + k * 1.7) * (k ? 9 : 5), side: k % 2 ? 1.5 : -1.3 })); }
+    else if (v === 'sit' && P) {
+      const e = each(), u = P.units[P.u], mine = where() * P.marks, slow = frac(u, P.u) >= 0.97 ? 0.6 : 1; live.pace = (live.pace || 1) + (slow - (live.pace || 1)) * Math.min(1, dt * 0.6); live.lap += dt / e * live.pace; const m = D.metres(live.lap), t = elapsed(); S.speed = D.speedAt(m) * D.LAP / e * live.pace; S.me = m; S.off = 0;
       live.real = P.cars.map((c, k) => { const w = done(c, t) - mine; live.gap[k] += (w - live.gap[k]) * Math.min(1, dt * 0.5); const d = D.metres(live.lap + live.gap[k]) - m; return ((d + D.LEN / 2) % D.LEN + D.LEN) % D.LEN - D.LEN / 2; });
       onRoad(live.real, (k, d) => ({ d: 13 * Math.asinh(d / 13), side: [-1.9, 0.3, 2.2][k % 3] })); // the road shows gaps closer than they are, in the same order; the map shows them as they are
     } else { S.speed *= 0.9; return; }
-    if (v !== 'before') { const f = S.speed / 89, on = v === 'grid' && !live.go ? 0 : Math.round((0.25 + 0.75 * ((f * 7.6) % 1)) * LED * (f > 0.02 ? 1 : 0)); leds.forEach((z, i) => { z.className = i < on ? (i < 5 ? 'a' : i < 10 ? 'b' : 'c') : ''; }); wheel.style.transform = `rotate(${(D.steer() * 62).toFixed(2)}deg)`; write('speed', Math.round(S.speed * 3.6)); if (v === 'grid') { write('lap', 1); write('place', placeOn(-1) + 1); write('time', mmss(P.mins * 60 - (live.go ? (performance.now() - live.go) / 1000 : 0))); } }
+    if (v !== 'before') { const f = S.speed / 89, on = Math.round((0.25 + 0.75 * ((f * 7.6) % 1)) * LED * (f > 0.02 ? 1 : 0)); leds.forEach((z, i) => { z.className = i < on ? (i < 5 ? 'a' : i < 10 ? 'b' : 'c') : ''; }); wheel.style.transform = `rotate(${(D.steer() * 62).toFixed(2)}deg)`; write('speed', Math.round(S.speed * 3.6)); }
   };
-  import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.glass(GLASS); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before') inRoom(); else if (v === 'grid') d.put('full', $('.host', cab)); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
-  const lit = (n) => { if (drive) drive.S.lit = n; };
-  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('watch', 'calmrace', 'wrote'); if (v === 'before') { seat(stage, 'full'); inRoom(); } else if (v === 'grid') seat(stage, 'full'); else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
+  import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.glass(GLASS); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before') inRoom(); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
+  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('watch', 'calmrace', 'wrote'); if (v === 'before') { seat(stage, 'full'); inRoom(); } else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
 
   /* ---------- before: pick the race ---------- */
   let ready = [];
@@ -83,7 +78,7 @@
   let pick = 0, tick = 0, race = null, turnNo = 0, building = false, builtFor = '';
   const OWN = () => ready.length, offer = () =>  (pick < OWN() ? ready[pick] : { sid: own.sid, name: ownName(), rank: own.rank, marks: own.marks, topics: own.topics.slice() });
   const before = () => {
-    P = null; whole = false; ready = APP.offers(); if (pick !== 'own') pick = Math.min(+pick || 0, OWN()); else pick = OWN(); state('before'); lit(0); building = false; if (drive) { live.slot = []; F && Object.values(F.TEAM).slice(0, 9).forEach((t, i) => drive.paint(i, t[1])); }
+    P = null; whole = false; ready = APP.offers(); if (pick !== 'own') pick = Math.min(+pick || 0, OWN()); else pick = OWN(); state('before'); building = false; if (drive) { live.slot = []; F && Object.values(F.TEAM).slice(0, 9).forEach((t, i) => drive.paint(i, t[1])); }
     view.innerHTML = `${mast()}<section id="title"></section><section id="wall" aria-label="Pick your paper"></section><div class="seg screen" role="group" aria-label="On the screen"><button data-screen="0" aria-pressed="${!whole}">From the seat</button><button data-screen="1" aria-pressed="${whole}">Whole track</button></div><section id="facts"></section><section id="build" hidden></section>`; choose(pick);
   };
   // the papers stand on the wraparound screen: each is a real button, bent to where its corners fall in the room picture (1440 by 900). Same screen and lens as art/simulator.py
@@ -99,7 +94,7 @@
     $('#title').innerHTML = `<h1>${esc(o.name)}</h1><p>${pick < OWN() ? esc(o.exam) : SUB[o.sid].name + ', your own race'}. You can use ${ALLOW[o.sid].map((k) => SAY[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>`;
     race = null; $('#facts').innerHTML = ''; const got = await gather(o); if (my !== turnNo || document.body.dataset.view !== 'before') return;
     if (!got) { $('#facts').innerHTML = '<p class="soft">The bank has no exam questions for that yet. Pick other topics or another grade.</p>'; return; } race = got; if (pick === OWN()) wall(race); const g = GRID[race.key], place = g ? g.indexOf(-1) + 1 : 0, stat = (t, big, small) => `<div><dt>${t}</dt><dd>${big}<small> ${small}</small></dd></div>`;
-    $('#facts').innerHTML = `<dl>${stat('Race distance', race.marks, 'laps, one for each mark')}${stat('Race time', race.mins, 'min')}${stat('Target', passAt(race), 'marks to pass')}${place ? stat('You start', ord(place), 'of 22') : stat('Your grid place', 'Not set', '')}</dl><div class="acts">${place ? '<button class="go" data-do="grid">Get in the car</button>' : '<button class="go" data-do="quali">Qualify first</button>'}</div>`;
+    $('#facts').innerHTML = `<dl>${stat('Race distance', race.marks, 'laps, one for each mark')}${stat('Race time', race.mins, 'min')}${stat('Target', passAt(race), 'marks to pass')}${place ? stat('You start', ord(place), 'from today’s quali') : stat('Your grid place', 'Not set', 'until you qualify')}</dl><div class="acts">${place ? '<button class="line" data-do="quali">Qualify again</button><button class="go" data-do="grid">Start the race</button>' : '<button class="go" data-do="quali">Do today’s quali</button>'}</div>`;
   };
   const build = () => {
     building = true; const s = SUB[own.sid], groups = [...new Set(s.topics.map((t) => t.group))], b = $('#build'), y = $('.tops') ? $('.tops').scrollTop : 0; if (!groups.includes(own.chap)) own.chap = (TOPIC[own.topics[0]] || {}).group || groups[0];
@@ -110,18 +105,9 @@
       <footer><p>${plural(own.marks, 'mark')}, about ${Math.ceil(own.marks * APP.pace(own.sid))} minutes</p><button class="go" data-do="use"${own.topics.length ? '' : ' disabled'}>Use this race</button></footer>`; if (y) $('.tops').scrollTop = y;
   };
 
-  /* ---------- the grid: five red lights, then the clock ---------- */
-  const toGrid = () => {
-    P = P && P.quali ? P.race : race; if (!P) return; P.start = GRID[P.key]; if (!P.start) { DO.quali(); return; } turnNo++; live.go = 0; live.slot = []; state('grid'); lit(0);
-    view.innerHTML = `${mast()}<p class="acts leave"><button class="line" data-do="home">Get out</button><button class="line" data-do="skip">Skip to the paper</button></p>`; lights();
-  };
-  // the lights go out: from here it is a real paper, kept as you go
+  /* ---------- the start: no grid and no lights. The paper opens with every car at racing speed, and from here it is a real paper, kept as you go ---------- */
+  const go = () => { P = P && P.quali ? P.race : race; if (!P) return; P.start = GRID[P.key]; if (!P.start) { DO.quali(); return; } turnNo++; sit(); };
   const begin = () => { if (P.p) return; APP.start(P); P.mark = Date.now(); };
-  const lights = async () => { // about four seconds from the seat to the paper
-    const my = ++turnNo, gone = () => my !== turnNo || document.body.dataset.view !== 'grid';
-    await wait(calm ? 100 : 380); for (let i = 1; i <= 5; i++) { if (gone()) return; lit(i); await wait(calm ? 120 : 300); }
-    await wait(calm ? 100 : 150 + Math.random() * 450); if (gone()) return; lit(0); begin(); live.go = performance.now(); await wait(calm || !drive ? 100 : 1900); if (gone()) return; sit();
-  };
 
   /* ---------- the timing column, shared by sitting and marking ---------- */
   const tower = () => `<div class="tower" role="group" aria-label="Sectors">${P.units.map((u, i) => `<button data-u="${i}" style="flex:${u.m} 1 0" aria-label="${uName(u)}, ${plural(u.m, 'mark')}"><i></i><b>${u.name}</b><span>${u.m}</span><em></em></button>`).join('')}</div>`;
@@ -193,19 +179,15 @@
     state('sit'); W.tool.last = []; W.tool.rub = false; document.body.classList.remove('rubbing'); begin(); P.mark = Date.now(); live.slot = [];
     view.innerHTML = track({ title: P.name, dock: `<div class="pager"><button data-do="prev" aria-label="Page back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pg"></b><button data-do="next">Turn over</button></div><button class="plain" data-do="flag" aria-pressed="false">Come back to this</button><span class="gapfill"></span><button class="go" data-do="finish">Finish</button>`,
       right: `<div class="racing"><button class="onboard" data-do="watch" aria-label="Watch the race full screen"></button><button class="mini" data-win="map" aria-label="Open the track map"></button></div><p id="now"></p>${tower()}<div class="say"><h2 id="place"></h2><p id="gap"></p><button class="plain" data-do="calmrace">Hide the race</button></div>` }) + '<button class="go paperup" data-do="watch">Back to the paper</button>';
-    small = C.map($('.mini'), [], { line: 20, live: P.cars.map((c) => c.c), box: '40 60 2520 1000' }); live.real = null; if (drive) live.lap = drive.laps(live.go && live.at > 0 ? live.at : 0); live.go = 0; live.gap = P.cars.map((c, k) => (placeOn(-1) - placeOn(k)) * GAP / each()); seat($('.onboard'), 'small');
+    small = C.map($('.mini'), [], { line: 20, live: P.cars.map((c) => c.c), box: '40 60 2520 1000' }); live.real = null; live.lap = 0; live.gap = P.cars.map((c, k) => (placeOn(-1) - placeOn(k)) * GAP / each()); seat($('.onboard'), 'small');
     P.pg = pg; P.u = Math.max(0, pg - 1); bookIn(P.units.length + 1, pg); turned(pg); let n = 0; tick = setInterval(() => { clock(); if (++n % 20 === 0) APP.keep(P); }, 250); $$('.tower button').forEach((b, i) => b.classList.toggle('flagged', !!P.flags[i]));
   };
   const turned = (n) => { if (P.quali) return; book(); P.pg = n; P.u = Math.max(0, n - 1); W.closeAll(); $('#pg').textContent = n ? `Pages ${2 * n}–${2 * n + 1} of ${2 * P.units.length + 1}` : 'Front cover'; $('[data-do=prev]').disabled = !n; const nx = $('[data-do=next]'); nx.textContent = n ? 'Turn over' : 'Open the paper'; nx.disabled = n === P.units.length; const f = $('[data-do=flag]'); f.hidden = !n; f.setAttribute('aria-pressed', !!P.flags[P.u]); f.textContent = P.flags[P.u] ? 'Marked to come back to' : 'Come back to this'; clock(); APP.keep(P); };
 
   /* ---------- qualifying: three sessions, one real question each. Where you end up is where you start the race ---------- */
-  const sessions = async (o, r) => { // a question for each session: on the paper's topics, near B, A and A*, and never one that is in the paper
-    const all = APP.pool(o.sid).filter((q) => TOPIC[q.t] && !r.qs.some((z) => z.id === q.id)), ts = new Set(r.qs.map((q) => q.t)), gs = new Set([...ts].map((t) => TOPIC[t].group)), ids = [];
-    const [lo, hi] = o.sid === 'econ' ? [4, 15] : [3, 8]; F.LEVEL.forEach((L) => { const cost = (q) => Math.abs(q.r - L) + (ts.has(q.t) ? 0 : gs.has(TOPIC[q.t].group) ? 120 : 400) + (q.rest ? 500 : 0) + (q.m < lo ? 200 : q.m > hi ? 60 * (q.m - hi) : 0); ids.push(all.filter((q) => !ids.includes(q)).sort((a, b) => cost(a) - cost(b))[0]); }); return ids.filter(Boolean).map((q) => q.id);
-  };
   const quali = async () => {
-    const o = offer(), my = ++turnNo, r = race || await gather(o); if (!r || !APP.clear()) return; const ids = await sessions(o, r); if (ids.length < 3) { DO.skipquali(r); return; } const p = await gather({ sid: o.sid, name: o.name, rank: r.rank, topics: o.topics, ids, mins: 30, apart: true }); if (my !== turnNo) return; APP.used(ids);
-    P = Object.assign(p, { quali: true, race: r, cars: r.cars, seg: 0, stage: 'lap', left: [-1, ...r.cars.map((c) => c.k)], gone: [] }); state('quali'); small = null; startLap();
+    const o = offer(), my = ++turnNo, r = race || await gather(o); if (!r || !APP.clear()) return; const t = APP.quali(o.sid, r.ids); if (!t) { DO.skipquali(r); return; } const p = await gather({ sid: o.sid, name: t.name, rank: r.rank, topics: [t.topic], ids: t.ids, mins: 30, apart: true }); if (my !== turnNo) return;
+    P = Object.assign(p, { quali: true, race: r, cars: r.cars, seg: 0, stage: 'lap', laps3: [], left: [-1, ...r.cars.map((c) => c.k)], gone: [] }); state('quali'); small = null; startLap();
   };
   const rivalLaps = (n) => { const q = P.qs[n], par = q.m * APP.pace(P.sid) * 60; return Object.fromEntries(P.cars.map((c) => [c.k, F.lap(P.race.key, c, q, n, par)])); };
   const startLap = () => {
@@ -228,11 +210,11 @@
   const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); const q = P.qs[P.seg]; if (isEssay(q)) send(q); B.redraw(); if (!split) { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, m.offsetTop - z.clientHeight * 0.42); } lapClock(); };
   // the cars below the cut keep the places they have; if you are one of them, the others run the rest without you
   const settle = () => {
-    const l = lapOrder().map((z) => z.k), n = P.seg, cut = F.CUT[n]; P.was = [...(P.was || []).slice(0, n), ord(l.indexOf(-1) + 1)]; if (!cut) { gridSet(l.concat(P.gone)); return; }
+    const l = lapOrder().map((z) => z.k), n = P.seg, cut = F.CUT[n]; P.was = [...(P.was || []).slice(0, n), ord(l.indexOf(-1) + 1)]; P.laps3.push({ id: P.qs[n].id, got: got(P.qs[n]) }); if (!cut) { gridSet(l.concat(P.gone)); return; }
     P.gone = l.slice(cut).concat(P.gone); P.left = l.slice(0, cut); if (P.left.includes(-1)) { P.seg++; startLap(); return; }
     for (let i = n + 1; i < 3; i++) { const t = rivalLaps(i), z = P.left.slice().sort((a, b) => t[a] - t[b]); if (F.CUT[i]) P.gone = z.slice(F.CUT[i]).concat(P.gone); P.left = F.CUT[i] ? z.slice(0, F.CUT[i]) : z; } gridSet(P.left.concat(P.gone));
   };
-  const gridSet = (l) => { GRID[P.race.key] = l; APP.keepGrid(P.race.race, l); P = P.race; P.start = l; toGrid(); };
+  const gridSet = (l) => { if (P.quali) APP.keepQuali(P, P.laps3, l); GRID[P.race.key] = l; go(); };
   const finish = () => { if (P.quali) { endLap(); return; } book(); P.used = elapsed(); P.qs.forEach((q) => { if (q.k === 'mcq') P.ticks[q.id] = P.picks[q.id] === q.a ? { 0: true } : {}; else if (isEssay(q)) send(q); }); APP.finish(P); mark(0); };
 
   /* ---------- marking it: each question's marks come in as a sector ---------- */
@@ -303,7 +285,7 @@
 
   /* ---------- buttons ---------- */
   const DO = {
-    home: () => { turnNo++; before(); }, leave: () => APP.go('#/papers'), grades: () => APP.go('#/papers/result?id=' + encodeURIComponent(P.done.id)), skipquali: (r) => { const l = r.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(10, 0, -1); P = { race: r }; gridSet(l); }, quali: () => quali(), settle: () => settle(), board: () => { const b = $('.board'); b.hidden = !b.hidden; }, grid: async () => { if (!race || !APP.clear()) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) toGrid(); }, skip: () => { turnNo++; lit(0); sit(); },
+    home: () => { turnNo++; before(); }, leave: () => APP.go(P && P.p && !P.done ? '#/papers/list' : '#/'), list: () => APP.go('#/papers/list'), grades: () => APP.go('#/papers/result?id=' + encodeURIComponent(P.done.id)), skipquali: (r) => { const l = r.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(10, 0, -1); GRID[r.key] = l; race = r; P = null; go(); }, quali: () => quali(), settle: () => settle(), board: () => { const b = $('.board'); b.hidden = !b.hidden; }, grid: async () => { if (!race || !APP.clear()) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) go(); },
     watch: () => { const on = document.body.classList.toggle('watch'); W.closeAll(true); seat(on ? stage : $('.onboard'), on ? 'full' : 'small'); $(on ? '.paperup' : '.onboard').focus({ preventScroll: true }); }, calmrace: (b) => { const on = document.body.classList.toggle('calmrace'); b.textContent = on ? 'Show the race' : 'Hide the race'; }, shut: () => { building = false; $('#build').hidden = true; }, use: () => { building = false; $('#build').hidden = true; choose(OWN()); },
     next: () => B.next(1), prev: () => B.next(-1), finish: () => finish(),
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); APP.keep(P); },
@@ -339,7 +321,9 @@
     if (document.body.classList.contains('watch')) return; if (v === 'sit') { if (B.at() + k >= 0 && B.at() + k <= P.units.length) B.next(k); } else if (v === 'mark' && P.units[P.u + k]) mark(P.u + k);
   });
   // the drive rests while the pen is down, so ink never lags
-  view.addEventListener('pointerdown', (e) => { if (drive && e.target.closest('.pad')) drive.hold = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drive) drive.hold = false; }, true);
+  // it stays at rest between strokes, and moves on once you have stopped writing for a second
+  let lifted = 0; const still = (on) => { if (drive) drive.hold = on; };
+  view.addEventListener('pointerdown', (e) => { if (e.target.closest('.pad')) { clearTimeout(lifted); still(true); } }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(lifted); lifted = setTimeout(() => still(false), 1000); }, true);
   window.RACE = { drive: () => drive, book: () => B, paper: () => P, leave: () => { if (P && document.body.dataset.view === 'sit') book(); APP.keep(P); } };
   // a race that was running when the page closed carries on where it was
   const run = APP.running(), carry = async () => {
