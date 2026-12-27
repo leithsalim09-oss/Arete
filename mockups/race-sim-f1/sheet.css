@@ -370,8 +370,10 @@ table.trace input, input.ok, input.bad { min-height: 0; width: 90px; padding: 6p
 @font-face { font-family: 'Aqa Sans'; src: url('vendor/fonts/open-sans-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 .xc { display: block; position: relative; container-type: inline-size; width: 100%; aspect-ratio: 210 / 297; background: #fff; color: #231f20; color-scheme: light; border-radius: 2px; overflow: hidden; text-align: left; letter-spacing: 0; font-kerning: normal; font-variant-numeric: lining-nums; -webkit-text-size-adjust: none; text-size-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; margin-bottom: 18px; }
 .xc > div { position: absolute; inset: 0; --u: 1cqw; }
+.xc > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .xc > div > div, .xc > div > i { position: absolute; display: block; }
 .xc > div > div { line-height: 1; white-space: nowrap; }
+.xc .ss.b { letter-spacing: -.004em; }
 .xc .ss { font-family: 'Edx Sans', 'Source Sans 3', 'Myriad Pro', Arial, sans-serif; }
 .xc .os { font-family: 'Aqa Sans', 'Open Sans', Arial, sans-serif; font-weight: 500; color: #000; }
 .xc .ar { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; color: #000; }

@@ -1,6 +1,6 @@
 /* Qualifies, races, sits, marks and finishes a paper in each subject and checks the marks add up. node check.cjs 1440x900 [maths|cs|econ] */
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), root = __dirname;
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.webp': 'image/webp','.svg':'image/svg+xml', '.woff2': 'font/woff2' };
 const s = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad = 0; const fail = (...m) => { bad++; console.log('FAIL', ...m); };
 (async () => {
@@ -19,7 +19,7 @@ const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad =
       place = (await tx('#place')).match(/^P\d+/)[0]; if (place !== 'P1') fail('a perfect quick lap is not first', sid, i, place); if (sid === 'econ' && i === 0) { await p.evaluate(() => { document.querySelectorAll('.ms3 [aria-pressed=true]').forEach((x) => x.click()); document.querySelectorAll('.ms3 [data-step="-1"]').forEach((x) => { for (let n = 0; n < 25; n++) x.click(); }); }); place = (await tx('#place')).match(/^P\d+/)[0]; if (+place.slice(1) < 17) fail('no marks still goes through', place); }
       await p.click('[data-do=settle]'); if (await p.evaluate(() => document.body.dataset.view) === 'grid') break;
     }
-    await p.waitForSelector('.bk .cov', { timeout: 15000 }); const from = await p.evaluate(() => 'P' + (RACE.paper().start.indexOf(-1) + 1)); if (from !== place) fail('grid place', sid, place, from);
+    await p.waitForSelector('.bk .cov', { timeout: 15000 }); if (!await p.evaluate(async () => { const m = document.querySelector('.bk .cov .xc img'); return !!m && m.decode().then(() => m.naturalWidth > 0, () => false); })) fail('no front cover', sid); const from = await p.evaluate(() => 'P' + (RACE.paper().start.indexOf(-1) + 1)); if (from !== place) fail('grid place', sid, place, from);
     // flick through: the button, the arrow keys, a drag, and back
     const at = () => p.evaluate(() => RACE.book().at()), N = await p.locator('.tower button').count(); await p.click('[data-do=next]'); await p.keyboard.press('ArrowRight'); if (await at() !== 2) fail('turning pages', sid, await at());
     { const z = await p.locator('.bk').boundingBox(), y = z.y + 14; await p.mouse.move(z.x + 60, y); await p.mouse.down(); await p.mouse.move(z.x + z.width * 0.8, y + 4, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(400); if (await at() !== 1) fail('dragging a page back', sid, await at()); }
