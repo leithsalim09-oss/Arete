@@ -30,7 +30,7 @@
     A.focusExams().map((e) => e.subjectId).filter((s, i, a) => a.indexOf(s) === i).forEach((sid) => {
       if (out.length > 2) return;
       const e = V.examFor(sid), m = (sid === 'econ' ? [40, 25, 15] : [40, 25, 20]).find((k) => V.weakest(e, k).length && (sid !== 'econ' || V.mkHas(sid, V.weakest(e, k)[0], k))), id = m && V.weakest(e, m)[0]; if (!id) return;
-      const g = A.topicGrade(id), next = A.nextPaperGrade([id]);
+      const g = A.topicGrade(id), up = A.nextPaperGrade([id]), next = up === 'S' && A.parts.partly(id) ? 'A*' : up; // half a topic gets no S paper (V.drill)
       out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), topicIds: [id], name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. ${g.next ? `It fills your bar to ${g.next}.` : 'Keep it warm.'}` : `Not started yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
     });
     return out;
@@ -52,7 +52,7 @@
   let chap = '';
   const seg = (k, l, cur) => `<div class="seg" role="group" aria-label="${k}">${l.map(([v, t]) => `<button data-act="pSel" data-k="${k}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${esc(String(t))}</button>`).join('')}</div>`;
   const build = () => {
-    const x = A.paperSel(), s = A.subject(x.subject), plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
+    const x = A.paperSel(), s = A.subject(x.subject), plan = A.paperShow(x);
     const groups = []; s.topics.forEach((t) => { const n = t.group || 'Topics', g = groups.find((z) => z[0] === n); if (g) g[1].push(t); else groups.push([n, [t]]); });
     const inG = (g) => g[1].filter((t) => x.topics.includes(t.id)).length;
     if (!groups.some((g) => g[0] === chap)) chap = (groups.find(inG) || groups[0])[0];
