@@ -30,7 +30,9 @@ const server = http.createServer((req, res) => {
   });
   const get = (n) => p.evaluate((x) => window.A.signedFile(x), n), has = (n, v) => p.waitForFunction(([x, y]) => window.A && A.signedFile && A.signedFile(x) === y, [n, v], { timeout: 60000 });
   const ready = () => p.waitForFunction(() => window.A && A.state && A.signedFile && document.querySelector('#app, main') && document.body.innerText.length > 50, null, { timeout: 60000 });
-  await p.goto(url); await ready(); await p.evaluate(() => A.getSignedFiles());
+  await p.goto(url); await ready();
+  // the first visit installs the service worker, and the app then loads itself again (app.js): wait until that is over
+  await p.waitForFunction(() => navigator.serviceWorker.controller && performance.getEntriesByType('navigation')[0].type === 'reload', null, { timeout: 60000 }); await ready(); await p.evaluate(() => A.getSignedFiles());
   assert.equal(await get('covers/a.svg'), null, 'nothing while signed out'); assert.equal(asked, 0);
   assert.equal(await p.evaluate(() => A.sync.signIn('me@example.com', 'x').then((r) => r.ok)), true);
   await has('covers/a.svg', SVG); await has('pages/b.json', '{"b":1}'); assert.equal(await get('covers/none.svg'), null); assert.equal(asked, 2);
