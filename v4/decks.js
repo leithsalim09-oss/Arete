@@ -1,0 +1,42 @@
+/* Every deck in spec order with its grade, and one topic's cards. Pressing a deck plays it (V.playTopic, v4/cards.js).
+   The decks, grades and redo are the app's own (cards-decks.js). */
+(function () {
+  const A = window.A, V = A.v4, F = A.fc, esc = A.esc, enc = encodeURIComponent;
+  const plain = (c) => { const d = document.createElement('div'); d.innerHTML = F.faces(c).front; return d.textContent.replace(/\$+/g, '').replace(/\s+/g, ' ').trim(); };
+  const dueOf = (deck) => { const n = F.counts(deck); return n.new + n.learn + n.review; };
+  const redo = (attrs, l) => { const n = F.wrongIds(l).length; return n ? `<button class="ghost" data-act="fcRedo" ${attrs} data-mode="wrong">Redo the ones you missed (${n})</button>` : ''; };
+  const when = (c) => { if (c.queue === 'suspended') return 'Suspended'; if (c.queue === 'new') return 'New'; if (/learn/.test(c.queue)) return 'Learning'; const d = Math.round((F.dayStart(c.due) - F.dayStart()) / A.DAY); return d <= 0 ? 'Due today' : d === 1 ? 'Back tomorrow' : `Back in ${d} days`; };
+  let sid = '';
+
+  A.acts.v4decks = (el) => { sid = el.dataset.s; A.render(); };
+  A.routes['cards/all'] = {
+    render() {
+      const all = F.all(), S = F.subjects().filter((s) => all.some((c) => c.subjectId === s.id)); if (!S.some((s) => s.id === sid)) sid = (S[0] || {}).id;
+      if (!S.length) return '<div class="felt"></div><div class="thist"><aside><h1>No cards <i>yet</i></h1><p class="acts"><a class="go" href="#/cards/manage">Add a card</a></p></aside></div>';
+      const s = A.subject(sid), mine = all.filter((c) => c.subjectId === sid), line = F.sLine(s, mine), due = dueOf(s.name), old = all.filter(F.isOld).length;
+      const decks = s.topics.map((t) => ({ t, l: mine.filter((c) => c.topicId === t.id) })).map((x) => ({ ...x, g: F.deckGrade(x.l) })).filter((x) => x.g), top = decks.filter((x) => x.g.g === 'S').length;
+      return `<div class="felt"></div><div class="thist"><aside><h1>Every <i>deck</i></h1>
+          ${S.length > 1 ? `<div class="seg" role="group" aria-label="Subject">${S.map((x) => `<button data-act="v4decks" data-s="${x.id}" aria-pressed="${x.id === sid}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+          <dl><div><dt>Decks at S</dt><dd>${top}<i>/${decks.length}</i></dd></div><div><dt>Cards</dt><dd>${mine.length}</dd></div></dl>
+          ${line ? `<p class="soft">To have every deck at S by ${line.by}, learn every card by ${line.learn}${line.unseen ? (line.pace ? `. That is ${line.pace} new a day` : ', which has passed') : ''}.</p>` : ''}
+          <p class="acts">${due ? `<button class="go" data-act="fcStudy" data-deck="${esc(s.name)}">Study ${esc(s.name)} (${due})</button>` : ''}${redo(`data-subject="${sid}"`, mine)}${old ? `<button class="ghost" data-act="fcDelOld">Delete ${V.plural(old, 'replaced card')}</button>` : ''}</p>
+          <p class="tl4"><a href="#/cards/manage">Add or edit cards</a></p></aside>
+        <section class="hlist decks8"><h2>${esc(s.name)}</h2><ol>${decks.map(({ t, g }) => { const n = dueOf(F.deckFor(sid, t.id)); return `<li><div><button class="dk8" data-act="v4play" data-topic="${esc(t.id)}">${V.rk(g.g)}<span class="hw"><b>${esc(V.bare(t.name))}</b><small>${esc(g.next)}</small></span><span class="dn8">${n ? `${n} today` : V.plural(g.total, 'card')}</span></button><a class="sc8" href="#/cards/topic?id=${enc(t.id)}" aria-label="See the cards in ${esc(V.bare(t.name))}">See cards</a></div></li>`; }).join('')}</ol></section></div>`;
+    }
+  };
+
+  A.routes['cards/topic'] = {
+    render(q) {
+      const at = A.topic(q.id); if (!at) return '<div class="felt"></div><div class="thist"><aside><h1>Topic not found</h1><p class="acts"><a class="go" href="#/cards">Back to the decks</a></p></aside></div>';
+      const s = at.subject, id = at.topic.id, l = F.topicCards(id), g = F.deckGrade(l), on = A.playCards.topicOn(s.id, id), partly = A.parts.partly(id), late = A.playCards.waiting(), due = dueOf(F.deckFor(s.id, id));
+      const ready = l.filter((c) => c.queue !== 'suspended' && !A.parts.short(c).length), aside = (A.state.cardsOld || []).filter((c) => c.topicId === id).length; sid = s.id;
+      const state = (c) => { const w = A.parts.short(c); return w.length ? 'Waits for ' + w.map((x) => V.bare(x.name)).join(' and ') : (late(c) ? 'After the mock. ' : '') + when(c); };
+      const row = (c) => { const inner = `<span class="hw"><b>${esc(c.type === 'play' ? c.front : plain(c))}</b><small>${esc(state(c))}</small></span><span class="dn8">${c.type === 'play' ? 'Play' : 'Edit'}</span>`; return `<li>${c.type === 'play' ? `<button class="dk8" data-act="fcPlayOne" data-id="${esc(c.id)}" data-name="${esc(c.front)}">${inner}</button>` : `<a class="dk8" href="#/cards/edit?id=${enc(c.id)}">${inner}</a>`}</li>`; };
+      return `<div class="felt"></div><div class="thist"><aside><p class="crumb">${esc(s.name)}<span>${esc(at.topic.group || '')}</span></p><h1>${esc(V.bare(at.topic.name))}</h1>
+          ${g ? `<dl><div><dt>Deck grade</dt><dd>${V.rk(g.g)}</dd></div><div><dt>Memorised</dt><dd>${g.mature}<i>/${g.total}</i></dd></div>${g.rec === null ? '' : `<div><dt>Recall</dt><dd>${g.rec}%</dd></div>`}</dl><p class="soft">${esc(g.next)}</p>` : ''}
+          <p class="acts">${due ? `<button class="go" data-act="v4play" data-topic="${esc(id)}">Play today’s ${due}</button>` : ''}${ready.length ? `<button class="${due ? 'ghost' : 'go'}" data-act="fcRedo" data-topic="${esc(id)}" data-mode="all">Play all ${ready.length}</button>` : ''}${redo(`data-topic="${esc(id)}"`, ready)}${l.length ? `<button class="ghost" data-act="fcLearnt" data-topic="${esc(id)}" aria-pressed="${on}">${on ? 'Take it out of Today' : partly ? 'I’ve done the rest' : 'I’ve revised this'}</button>` : ''}</p>
+          <p class="tl4"><a href="#/cards/manage">Add or edit cards</a>${aside ? `<a href="#/cards/old?t=${enc(id)}">${V.plural(aside, 'old card')} set aside</a>` : ''}</p></aside>
+        <section class="hlist decks8"><h2>${V.plural(l.length, 'card')}</h2>${l.length ? `<ol>${l.slice().sort((a, b) => a.pos - b.pos).map(row).join('')}</ol>` : '<p class="soft">No cards here yet.</p>'}</section></div>`;
+    }
+  };
+})();

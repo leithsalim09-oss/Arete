@@ -78,7 +78,7 @@
   /* ---------- how it went ---------- */
   const fixes = (id) => { // what to go over when a grade rests
     const e = enc(id), n = A.fc.topicCards(id).length, v = A.lessonsFor(id)[0], weak = A.subStats(id).filter((z) => z.pct != null).sort((a, b) => a.pct - b.pct)[0];
-    return `${weak && weak.pct < 0.7 ? `<p class="soft">${esc(weak.name)} is the part costing you most.</p>` : ''}<p class="acts">${n ? `<a class="ghost" href="#/cards/topic?id=${e}">Cards</a>` : ''}${v ? `<a class="ghost" href="${home(id)}&videos=1">Videos</a>` : ''}</p>`;
+    return `${weak && weak.pct < 0.7 ? `<p class="soft">${esc(weak.name)} is the part costing you most.</p>` : ''}<p class="acts">${n ? `<button class="ghost" data-act="v4play" data-topic="${esc(id)}">Cards</button>` : ''}${v ? `<a class="ghost" href="${home(id)}&videos=1">Videos</a>` : ''}</p>`;
   };
   const result = (id, o) => {
     const t = A.topicGrade(id), back = `<a class="ghost" href="${from || home(id)}">Stop here</a>`, rows = (A.state.papers.find((p) => p.id === o.paper) || { qres: [] }).qres;
