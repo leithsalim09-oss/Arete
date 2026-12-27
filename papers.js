@@ -188,18 +188,19 @@
       const single = f.kind && f.kind !== 'mcq';
       if (single) groups.sort((x, y) => (y.top.length ? 1 : 0) - (x.top.length ? 1 : 0) || Math.random() - 0.5);
       groups.forEach((gr) => { gr.list = gr.top.length ? gr.top : gr.rest; if (!gr.list.length) none.push(gr.label); });
-      const live = groups.filter((gr) => gr.list.length), least = (gr) => Math.min.apply(null, gr.list.map((q) => A.qMarks(q)));
-      // Can every sub-topic have a question inside the length asked? If so, each pick leaves room for the ones still to come.
+      const live = groups.filter((gr) => gr.list.length), unsat = (gr) => gr.list.filter((q) => !recent(q));
+      const least = (gr) => Math.min.apply(null, (unsat(gr).length ? unsat(gr) : gr.list).map((q) => A.qMarks(q)));
+      // Can every sub-topic have a question not sat in the last 14 days, inside the length asked? If so, each pick leaves room for the ones still to come.
       // If not (some Economics and Comp Sci topics have twenty), the paper keeps its length: the sub-topics sat longest ago
       // go first, and the rest wait for the next S paper.
-      const spare = { m: live.reduce((a, gr) => a + least(gr), 0) }, whole = !single && spare.m <= target + 2;
+      const spare = { m: live.reduce((a, gr) => a + least(gr), 0) }, whole = !single && spare.m <= target + 2 && live.every((gr) => unsat(gr).length);
       if (!whole && !single) {
         const at = new Map(live.map((gr) => [gr, [gr.top.length ? 0 : 1, Math.max.apply(null, gr.list.map((q) => q.paperAt || 0)), Math.random()]]));
         live.sort((x, y) => { const a = at.get(x), b = at.get(y); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
       }
       let later = 0;
-      // A sub-topic whose questions were all sat in the last 14 days comes back only when every sub-topic has to be in the
-      // paper. Otherwise it waits, and other sub-topics' fresh A* questions fill the space.
+      // A sub-topic whose questions were all sat in the last 14 days waits, and other sub-topics' fresh A* questions
+      // fill the space. It comes back only when nothing fresh is left.
       const cover = (again) => live.forEach((gr) => {
         if (single && chosen.length) return;
         if (whole) spare.m -= least(gr);
@@ -225,8 +226,9 @@
         }
       });
       if (!single) {
-        turns((z) => !recent(z)); swapUp((c, z) => isTop(c) && isTop(z) && c.topicId === z.topicId && (c.subtopic || '') === (z.subtopic || ''));
-        if (total < target - near) turns(() => true);
+        turns((z) => !recent(z)); swapUp((c, z) => isTop(c) && isTop(z) && (!whole || (c.topicId === z.topicId && (c.subtopic || '') === (z.subtopic || ''))));
+        // a slightly short S paper beats one padded with questions sat in the last 14 days
+        if (total < target * 0.85) turns(() => true);
       }
       return { subs: live.length - (single ? 0 : later), of: live.length, missing, none };
     }
