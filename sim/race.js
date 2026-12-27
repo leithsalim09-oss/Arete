@@ -2,7 +2,7 @@
    The paper is a real one: app.js picks it from the bank, keeps it as you go and hands it in to be rated. Qualifying is today's quali, so it sets the grid and is rated too.
    One mark is one lap. The other 21 cars and all their times are made up by drivers.js from the app's driver ratings. */
 (function () {
-  if (!window.APP) return; const APP = window.APP, esc = A.esc, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = window.WIN, C = window.CIRCUIT, F = window.GRIDS;
+  if (!window.APP) return; const APP = window.APP, esc = A.esc, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = window.WIN, R = window.RESULTS, C = window.CIRCUIT, F = window.GRIDS;
   const view = $('#view'), stage = $('#stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const D = { subjects: APP.subjects() }, SUB = Object.fromEntries(D.subjects.map((s) => [s.id, s])), TOPIC = {};
   D.subjects.forEach((s) => s.topics.forEach((t) => { TOPIC[t.id] = t; }));
@@ -13,7 +13,7 @@
   const ALLOW = { maths: ['formulae', 'calculator', 'rough'], econ: ['calculator', 'rough'], cs: ['rough'] }, SAY = { formulae: 'the formula booklet', calculator: 'a calculator', rough: 'rough paper' }; // only what that exam allows
   const GRID = {}; // the grid each paper's qualifying gave: the cars in order, with -1 for you
   const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate(${i * 30} 20 20)"/>`).join('')}</svg>`;
-  const mast = () => `<header class="mast"><button class="logo" data-do="leave" aria-label="Back to Areté">${LOGO}<span>Areté</span></button><b>Race sim</b><button class="line" data-do="list">Papers and results</button></header>`;
+  const mast = (back) => `<header class="mast"><button class="logo" data-do="leave" aria-label="Back to Areté">${LOGO}<span>Areté</span></button><b>Race sim</b>${back ? '<button class="line" data-do="races">Back to the races</button>' : '<button class="line" data-do="list">Papers and results</button>'}</header>`;
 
   /* ---------- putting a paper together ---------- */
   const gather = async (o) => {
@@ -139,7 +139,7 @@
   const laid = () => { const v = shown(); document.body.classList.toggle('split', v !== 'race'); document.body.classList.toggle('full', v === 'page'); B.view(v); };
   const TOOL = { formulae: ['Formulas', 'sigma'], calculator: ['Calculator', 'calc'], rough: ['Rough paper', 'rough'] };
   // the side bar (v4/side.js): what that exam allows, and ChatGPT. On the result there is only ChatGPT
-  const sideBar = (v) => { if (v === 'before') window.SIDE.hide(); else window.SIDE.show(v === 'result' ? [] : ALLOW[P.sid].map((k) => [`data-win="${k}" aria-pressed="false"`, ...TOOL[k]])); };
+  const sideBar = (v) => { if (v === 'before' || v === 'results') window.SIDE.hide(); else window.SIDE.show(v === 'result' ? [] : ALLOW[P.sid].map((k) => [`data-win="${k}" aria-pressed="false"`, ...TOOL[k]])); };
   const views = () => `<div class="seg" role="group" aria-label="How the page is laid out">${[['page', 'Full page'], ['split', 'Split view'], ['race', 'With the race']].map(([v, t]) => `<button data-layout="${v}" aria-pressed="${layout === v}">${t}</button>`).join('')}</div>`;
   const track = (o) => `<header class="qtop"><button class="line" data-do="${P.quali ? 'home' : 'leave'}">Leave</button>${views()}<h1>${esc(o.title)}</h1><p id="mini" aria-hidden="true"></p>${o.steps || ''}</header>
     <aside class="tw"><div class="twh"><button id="left" aria-label="The clock. Tap to hide"><strong></strong></button><span></span></div><div class="cars" role="list" aria-label="Running order"></div></aside>
@@ -269,7 +269,7 @@
   const result = () => {
     if (P.done) { showResult(); return; }
     const left = P.units.filter((u, i) => !P.seen[i]).length; if (left && !confirm(`${left === 1 ? 'One question isn’t' : left + ' questions aren’t'} marked yet and will count as no marks. Hand it in anyway?`)) return;
-    P.units.forEach((u, i) => { P.seen[i] = true; }); P.done = APP.submit(P, (q) => inkOf(P, q)); showResult();
+    P.units.forEach((u, i) => { P.seen[i] = true; }); P.done = APP.submit(P, (q) => inkOf(P, q)); APP.raced(P.done, { pos: finishers().findIndex((z) => z.k < 0) + 1, from: placeOn(-1) + 1 }); showResult();
   };
   const showResult = () => {
     state('result'); const t = total(), ok = t >= passAt(P), e = each(); let used = 0, due = 0;
@@ -290,7 +290,9 @@
 
   /* ---------- buttons ---------- */
   const DO = {
-    home: () => { turnNo++; before(); }, leave: () => APP.go(P && P.p && !P.done ? '#/papers/list' : '#/'), list: () => APP.go('#/papers/list'), grades: () => APP.go('#/papers/result?id=' + encodeURIComponent(P.done.id)), skipquali: (r) => { const l = r.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(10, 0, -1); GRID[r.key] = l; race = r; P = null; go(); }, quali: () => quali(), settle: () => settle(), board: () => { const b = $('.board'); b.hidden = !b.hidden; }, grid: async () => { if (!race || !APP.clear()) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) go(); },
+    home: () => { turnNo++; before(); }, leave: () => APP.go(P && P.p && !P.done ? '#/papers/results' : '#/'), list: () => APP.go('#/papers/results'), grades: () => APP.go('#/papers/results?id=' + encodeURIComponent(P.done.id)),
+    races: () => APP.go('#/papers'), plain: () => APP.go('#/papers/list'), carry: () => APP.go(A.v4.paperHash(APP.running())), dnf: () => { APP.drop(); R.draw(); }, space: (b) => APP.go('#/space?paper=p' + encodeURIComponent(b.dataset.id)), sprint: (b) => APP.go('#/papers/result?id=' + encodeURIComponent(b.dataset.id)),
+    practise: (b) => { const t = TOPIC[b.dataset.t], s = D.subjects.find((z) => z.topics.includes(t)); Object.assign(own, { sid: s.id, rank: 'next', marks: 25, topics: [t.id], chap: t.group }); pick = 'own'; APP.go('#/papers'); }, skipquali: (r) => { const l = r.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(10, 0, -1); GRID[r.key] = l; race = r; P = null; go(); }, quali: () => quali(), settle: () => settle(), board: () => { const b = $('.board'); b.hidden = !b.hidden; }, grid: async () => { if (!race || !APP.clear()) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) go(); },
     watch: () => { const on = document.body.classList.toggle('watch'); W.closeAll(true); seat(on ? stage : $('.onboard'), on ? 'full' : 'small'); $(on ? '.paperup' : '.onboard').focus({ preventScroll: true }); }, calmrace: (b) => { const on = document.body.classList.toggle('calmrace'); b.textContent = on ? 'Show the race' : 'Hide the race'; }, shut: () => { building = false; $('#build').hidden = true; }, use: () => { building = false; $('#build').hidden = true; choose(OWN()); },
     next: () => B.next(1), prev: () => B.next(-1), finish: () => finish(),
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); APP.keep(P); },
@@ -302,6 +304,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, v = document.body.dataset.view;
     if (b.id === 'left' && v !== 'mark') { const h = b.classList.toggle('hid'); $('strong', b).textContent = h ? 'Show' : ''; b.setAttribute('aria-label', h ? 'Show the time left' : 'Time left. Tap to hide'); clock(); }
+    else if (d.res) R.pick(d.res); else if (d.rsid != null) R.subject(d.rsid);
     else if (d.screen) { whole = d.screen === '1'; if (drive) drive.whole(whole); $$('[data-screen]').forEach((z) => z.setAttribute('aria-pressed', z === b)); }
     else if (d.pick != null) { if (+d.pick === OWN()) { choose(OWN()); build(); } else { DO.shut(); choose(+d.pick); } }
     else if (d.own) { own[d.own] = d.own === 'marks' ? +d.v : d.v; if (d.own === 'sid') { own.chap = ''; own.topics = [SUB[d.v].topics[0].id]; } build(); $(`[data-own="${d.own}"][data-v="${d.v}"]`).focus(); }
@@ -331,9 +334,17 @@
   view.addEventListener('pointerdown', (e) => { if (e.target.closest('.pad')) { clearTimeout(lifted); still(true); } }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(lifted); lifted = setTimeout(() => still(false), 1000); }, true);
   window.RACE = { drive: () => drive, book: () => B, paper: () => P, leave: () => { if (P && document.body.dataset.view === 'sit') book(); APP.keep(P); } };
   // a race that was running when the page closed carries on where it was
-  const run = APP.running(), carry = async () => {
-    const p = await gather({ sid: run.subjectId, name: A.v4.paperName(run), rank: run.rank, topics: run.topicIds, ids: run.ids, marks: run.marks, mins: Math.round(run.limit / 60000), key: run.sim.key }); if (!p) { before(); return; }
-    p.start = run.sim.grid; GRID[p.key] = p.start; await APP.resume(p, run); P = p; if (run.phase === 'mark') mark(Math.min(run.sim.u || 0, P.units.length - 1)); else sit(Math.min(run.sim.pg || 0, P.units.length));
+  const carry = async (run) => {
+    const my = ++turnNo;
+    const p = await gather({ sid: run.subjectId, name: A.v4.paperName(run), rank: run.rank, topics: run.topicIds, ids: run.ids, marks: run.marks, mins: Math.round(run.limit / 60000), key: run.sim.key }); if (my !== turnNo) return; if (!p) { before(); return; }
+    p.start = run.sim.grid; GRID[p.key] = p.start; await APP.resume(p, run); if (my !== turnNo) return; P = p; if (run.phase === 'mark') mark(Math.min(run.sim.u || 0, P.units.length - 1)); else sit(Math.min(run.sim.pg || 0, P.units.length));
   };
-  if (run && run.sim) carry(); else before();
+  // the address says which: #/papers is the simulator, #/papers/results is Papers and results. The app calls this whenever it draws the page
+  let open = '';
+  const show = () => {
+    const a = APP.at(), k = a.key + (a.key === 'papers/results' ? a.q.id || '' : ''); if (k === open) return; open = k;
+    if (a.key === 'papers/results') { window.RACE.leave(); turnNo++; P = null; building = false; state('results'); R.open(() => mast(true), a.q.id); return; }
+    const run = APP.running(); if (run && run.sim) carry(run); else before();
+  };
+  window.RACE.show = show; show();
 })();

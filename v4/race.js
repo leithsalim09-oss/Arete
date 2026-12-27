@@ -44,7 +44,7 @@
   A.acts.v4drop = () => {
     const p = P(); if (!p || !confirm(`DNF this paper on ${nameOf(p)}? The paper and your writing go for good, and it won't count towards anything.`)) return;
     A.ui.paper = null; A.paperKeep(); V.dropBook('paper:' + p.start); A.toast('DNF. Paper gone');
-    if (/^(papers\/list|unseen)$/.test(A.parseRoute().key)) A.render(); else location.replace(home(p));
+    if (/^(papers\/(list|results)|unseen)$/.test(A.parseRoute().key)) A.render(); else location.replace(home(p));
   };
   A.acts.pDrop = A.acts.v4drop; // the full picker's button does the same
 
@@ -79,7 +79,7 @@
     };
   });
   const history4 = () => {
-    const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return '';
+    const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return ''; if (V.canSim) return '<p class="acts" style="margin-top:16px"><a class="ghost" href="#/papers/results">Papers and results</a></p>';
     return `<section class="panel hist"><h2>Your race sims</h2>${l.slice(0, 10).map((z) => `<a class="stat" href="#/papers/result?id=${encodeURIComponent(z.id)}"><span>${esc(nameOf(z))}</span><span class="dt">${V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' })}</span><span>${z.got} / ${z.marks}</span>${V.rk(z.earned || (z.rank ? A.paperEarned(z.rank, pc(z)) : ''))}</a>`).join('')}</section>`;
   };
   A.routes['papers/list'] = {
@@ -189,6 +189,7 @@
 
   /* ---------- the result ---------- */
   const KIND = { up: 'Up to ', down: 'Down to ', first: 'First grade: ', held: 'Kept ', warn: 'Kept ' }, moved = (g) => (/^(bar|due|still|held)$/.test(g.kind) && g.why ? g.why : A.shownGrade(g.to) ? (KIND[g.kind] || 'Still ') + g.to : 'Working towards B'); // papers from before 26 Dec 2026 have the old kinds
+  V.moved = moved; // the results page in the simulator says it the same way (sim/app.js)
   A.routes['papers/result'] = {
     render(q) {
       const z = (A.state.papers || []).find((x) => x.id === q.id); if (!z) return none;
