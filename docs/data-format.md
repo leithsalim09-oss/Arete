@@ -45,6 +45,11 @@ page so they do not come back. Saves with no `packState` or `packDel` read them 
 
 ## Upgrades
 
+### 26 Dec 2026: four grades and climbs
+`state.climbs[topicId]` holds the bars, rests, claim and defend laps of a topic (the shape is at the top of `climb.js`), and `state.grade4` marks the
+one-time move from E to S grades to B, A, A* and S. `ratings[id].g` is now one of those four or empty. Rounds and laps are also saved in `state.papers`
+with shape `round`, `claim` or `defend`. When two devices meet, the newest `t` of each topic wins. Rules: `docs/topic-grades.md`.
+
 ### Dec 2026: topic grades and the December assessment
 `ratings[id]` gained `g` (topic grade, E to S), `gSrc` (paper, lap, rating or decay), `gAt`, `fails` (papers not
 passed in a row at or below the grade) and `gHist` ([time, grade, reason], last 30). `A.play` and `A.cardPlay` now keep

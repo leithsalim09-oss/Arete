@@ -164,7 +164,7 @@ def f_proportional():
                                 ('A new game app was launched by a company.\nThe company monitored the total number of downloads, n, at time t days after the app was launched.\nThe company observed that, during this time,', 'downloads', 'n', True)]:
         word = 'increase' if grow else 'decrease'
         q = '%s\nthe rate of %s of %s was proportional to %s\nUse this information to write down a suitable equation for %s in terms of t.\n(You do not need to evaluate any unknown constants in your equation.)' % (ctx, word, sym, sym, sym)
-        sch = [['M1', 'an exponential form %s = Ae^(kt) (or dN/dt = kN as a start)' % sym], ['A1', '%s = Ae^(%skt) with A, k positive constants' % (sym, '' if grow else '-')]]
+        sch = [['M1', 'an exponential form %s = Ae^(kt) (or d%s/dt = %sk%s as a start)' % (sym, sym, '' if grow else '-', sym)], ['A1', '%s = Ae^(%skt) with A, k positive constants' % (sym, '' if grow else '-')]]
         out.append(item(MOD, 1600, q, scheme=sch, source='2020 Nov P1 Q8', tpl='mk161_proportional',
                         expl='"The rate of %s of %s is proportional to %s" means d%s/dt = %sk%s, whose solution is %s = Ae^(%skt). Twin of 2020 Nov P1 Q8.' % (word, sym, sym, sym, '' if grow else '-', sym, sym, '' if grow else '-')))
     return out
@@ -242,7 +242,7 @@ def f_log_line():
         F.label(0, Y0, '(0, %s)' % g(Y0), False, dx=8, dy=-8, anchor='start'); F.label(t1, y1, '(%d, %s)' % (t1, g(y1)), False, dx=4, dy=-10, anchor='start')
         aval = round(a)
         q = ('The value, V pounds, of %s, t %s after it was bought, is modelled by\nV = ab^t\nwhere a and b are constants.\nFigure 1 shows the linear relationship between log₁₀ V and t.\nThe line passes through the points (0, %s) and (%d, %s) as shown.\nUsing these points,' % (what, unit, g(Y0), t1, g(y1)))
-        parts = [('find the initial value of %s,' % the_(what), [['M1', 'V = 10^%s' % g(Y0)], ['A1', '£%s' % ('{:,}'.format(aval).replace(',', ' ') if abs(a - aval) < 1e-6 else '%.2f' % a)]]),
+        parts = [('find the initial value of %s,' % the_(what), [['M1', 'V = 10^%s' % g(Y0)], ['A1', '£%s' % ('{:,}'.format(aval).replace(',', ' ') if abs(a - aval) < 1e-6 else '%.2f (or the same value to 3 significant figures)' % a)]]),
                  ('find a complete equation for V in terms of t, giving the exact value of a and giving the value of b to 3 significant figures.',
                   [['B1', 'a = 10^%s' % g(Y0)], ['M1', 'gradient = %s = log₁₀ b' % g(round(m, 6))], ['A1', 'V = 10^%s × %s^t' % (g(Y0), bs)]]),
                  ('Exactly %d %s after it was bought, the value of %s was £%d\nUse this information to evaluate the reliability of the model.' % (t2v, unit, the_(what), Vact),

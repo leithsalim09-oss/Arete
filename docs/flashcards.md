@@ -33,16 +33,14 @@ Economics decks (definitions, scheme cards for chains and essay plans, diagrams,
   Again comes back at the end of the redo and, if it is a review card, is due again tomorrow. Its answers are logged
   with `q: "cram"`, so they do not count toward daily limits or recall.
 
-### Deck grade, E to S (`F.deckGrade`)
+### Deck grade, B to S (`F.deckGrade`)
 
 Memorised = a review card with an interval of 21 days or more. Recall = share of review answers that were not Again,
 over the last 60 days (needs 5 reviews to count). Suspended cards are left out. Sub-decks count toward their topic.
 
 | Grade | What it takes |
 | --- | --- |
-| E | Has cards, fewer than a quarter seen |
-| D | A quarter seen |
-| C | Every card seen, half at 3 days or more |
+| none | Not at B yet. The page says how many more cards it takes |
 | B | 80% at 7 days or more |
 | A | 80% memorised, recall 85%+ |
 | A\* | 90% memorised, recall 90%+ |
@@ -52,8 +50,8 @@ It is worked out live, so it drops when cards are forgotten or new cards are add
 
 ### Decks and topic ratings
 
-Every card you play moves its topic's rating and its subject's rating: see `docs/card-ratings.md`. Papers still decide the grade ladder
-once a topic has one.
+Every card you play moves its topic's rating and its subject's rating: see `docs/card-ratings.md`. Rounds and claim laps decide the
+topic's grade (`docs/topic-grades.md`).
 
 ### Daily limits
 

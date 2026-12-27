@@ -157,7 +157,7 @@
   };
   // the question and the ink on white, cropped to what is there. area: only this part of the sheet.
   Q.snap = (page, qEl, z, area, width = 1500) => {
-    const W = Ink.W, list = page.s, low = list.length ? Ink.all(list)[3] : 0, b = area || [0, 0, W, Math.max(low, page.q ? page.qh : 0, 120) + 26];
+    const W = Ink.W, list = page.s.filter((k) => k.k !== 't'), low = list.length ? Ink.all(list)[3] : 0, b = area || [0, 0, W, Math.max(low, page.q ? page.qh : 0, 120) + 26];
     let k = Math.min(width / W * (area ? Math.min(2, W / (b[2] - b[0])) : 1), 14000 / (b[3] - b[1])); k = Math.min(k, Math.sqrt(15e6 / ((b[2] - b[0]) * (b[3] - b[1]))));
     const c = document.createElement('canvas'); c.width = Math.round((b[2] - b[0]) * k); c.height = Math.round((b[3] - b[1]) * k);
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.setTransform(k, 0, 0, k, -b[0] * k, -b[1] * k);

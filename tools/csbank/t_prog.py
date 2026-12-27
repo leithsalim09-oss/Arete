@@ -45,7 +45,7 @@ def func_items(B):
                  ('c', 'Describe the scope of variable %s.' % mv, [['1', '%s is local to MainProg: it can only be used inside MainProg' % mv], ['1', 'the function cannot see it; its value is passed in as the parameter %s' % params[0]]])]
         if i % 2 == 0:
             parts = [('a', 'Explain the purpose of procedures and functions in algorithms.', pts(['a named block of code that carries out one task', 'can be called many times, so code is reused, not repeated', 'makes the program modular: easier to read, test and maintain', 'parts can be written by different programmers', 'a function returns a value; data is passed in through parameters'], 4)),
-                     ('b', 'Explain what is meant by parameter passing by reference and by value.', [['1', 'by value: a copy of the data is passed'], ['1', 'changes inside the subroutine do not affect the original variable'], ['1', 'by reference: the address of the variable is passed'], ['1', 'changes inside the subroutine change the original variable']])] + [(chr(ord(p[0]) + 2),) + p[1:] for p in parts[1:]]
+                     ('b', 'Explain what is meant by parameter passing by reference and by value.', [['1', 'by value: a copy of the data is passed'], ['1', 'changes inside the subroutine do not affect the original variable'], ['1', 'by reference: the address of the variable is passed'], ['1', 'changes inside the subroutine change the original variable']])] + [(chr(ord(p[0]) + 1),) + p[1:] for p in parts[1:]]
             src, r = '2019 C1 Q5', 1640
         else:
             src, r = '2022 C1 Q4', 1620

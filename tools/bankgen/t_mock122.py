@@ -136,9 +136,9 @@ def f_proof():
         if kk <= 0: continue
         first = rows[0]
         q_ = 'Given that k is a real number,'
-        parts = [('(i) show that\n%s\nis positive for all real values of k.' % kq,
+        parts = [('show that\n%s\nis positive for all real values of k.' % kq,
                   [['M1', 'completes the square: (k %s %s)^2 %s' % ('-' if hh > 0 else '+', fr(abs(hh)), '+ ' + fr(kk))], ['A1', '(k %s %s)^2 >= 0 so (k %s %s)^2 + %s > 0 for all k' % ('-' if hh > 0 else '+', fr(abs(hh)), '-' if hh > 0 else '+', fr(abs(hh)), fr(kk))]]),
-                 (('(ii) A student is attempting to prove by contradiction that there are no positive integers x and y such that\n(%s)(%s) = %d\n'
+                 (('A student is attempting to prove by contradiction that there are no positive integers x and y such that\n(%s)(%s) = %d\n'
                    'The student starts the proof as follows:\nAssume there exist positive integers x and y such that (%s)(%s) = %d\n'
                    'As x and y are positive integers, %s >= %d and %s >= %d\nIf %s = %d and %s = %d then x = %s and y = %s, which are not both positive integers\n'
                    'Show the calculations and statements needed to complete the proof.') % (A1, A2, N, A1, A2, N, A1, lo1, A2, lo2, A1, first[0], A2, first[1], fr(first[2]), fr(first[3])),
@@ -146,7 +146,7 @@ def f_proof():
                    ['A1', 'solves each: %s' % '; '.join('x = %s, y = %s' % (fr(a_), fr(b_)) for _, _, a_, b_ in rows[1:])],
                    ['A1', 'states every case gives x or y not a positive integer'], ['A1', 'this contradicts the assumption, so there are no positive integers x and y such that (%s)(%s) = %d' % (A1, A2, N)]])]
         out.append(item(CTS, 1760, q_, parts=parts, source='2024 P1 Q15', tpl='mk122_proof',
-                        expl='(i) %s = (k %s %s)^2 + %s, a square plus a positive number. (ii) %s >= %d and %s >= %d leave the factor pairs %s. Each pair gives %s, never two positive integers, which contradicts the assumption.' % (
+                        expl='(a) %s = (k %s %s)^2 + %s, a square plus a positive number. (b) %s >= %d and %s >= %d leave the factor pairs %s. Each pair gives %s, never two positive integers, which contradicts the assumption.' % (
                             kq, '-' if hh > 0 else '+', fr(abs(hh)), fr(kk), A1, lo1, A2, lo2, ', '.join('%d × %d' % (d, e) for d, e, _, _ in rows),
                             '; '.join('(%s, %s)' % (fr(a_), fr(b_)) for _, _, a_, b_ in rows))))
     return out

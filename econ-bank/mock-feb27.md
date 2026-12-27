@@ -1559,7 +1559,7 @@ Evaluate the view that indirect taxes are the best way to reduce the consumption
 - Evaluation: depends on PED (higher for young people and low-income groups), the size of the externality, whether the aim is revenue or reduced consumption, and the time period (demand more elastic in the long run); a combination is often best
 - An overall assessment that answers the exact question, including any absolute words in it
 
-_Note:_ Answer both parts (15 then 25). Leith writes by hand; Claude or Codex marks with one exact mark per part from the level descriptors. The 0-mark rows are indicative content. Sugar levy rates and dates and the October 2026 vaping duty are real.
+_Note:_ Answer both parts (15 then 25). Leith writes by hand; Claude or Codex marks with one exact mark per part from the level descriptors. The 0-mark rows are indicative content. Sugar levy rates and dates and the October 2026 vaping duty are real. The stimulus was written before the duty started on 1 October 2026.
 
 ---
 

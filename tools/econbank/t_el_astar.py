@@ -24,10 +24,10 @@ def register(B):
          '(2020 = 100) fell from %d to %d. Nothing else that affects the demand for bus journeys changed.\n\n'
          'What was the price elasticity of demand for bus journeys over this period?' % (p0, p1, q0, q1))
     expl = ('An index change has to be turned into a percentage change of the index itself: fares rose (%d − %d) ÷ %d × 100 = %s%% and journeys fell '
-            '(%d − %d) ÷ %d × 100 = %s%%. PED = %s ÷ %s = %s. The tempting answer, %s, divides the changes in index points (%d ÷ %d), which treats '
+            '(%d − %d) ÷ %d × 100 = %s%%. PED = %s ÷ %s = %s. The tempting answer, %s, divides the changes in index points (−%d ÷ %d), which treats '
             'points as if they were per cent: that only works when the starting index is 100.'
             % (p1, p0, p0, fmt(F(p1 - p0, p0) * 100, 1), q1, q0, q0, fmt(F(q1 - q0, q0) * 100, 2, True), fmt(F(q1 - q0, q0) * 100, 2, True),
-               fmt(F(p1 - p0, p0) * 100, 1), fmt(v, 4, True), fmt(pts, 2, True), q1 - q0, p1 - p0))
+               fmt(F(p1 - p0, p0) * 100, 1), fmt(v, 4, True), fmt(pts, 2, True), q0 - q1, p1 - p0))
     B.mcqv(T, 'Price elasticity of demand', q, V, source='AQA 2022 P3 MCQ 10 (shape)', rating=1910, explanation=expl, tpl='el_astar_index')
 
     # ---------- PED from a change in total revenue (dividing growth factors, as in a real-terms calculation) ----------

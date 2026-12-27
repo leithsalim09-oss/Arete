@@ -158,7 +158,7 @@ def f_normal_area():
         rev = Q_(a, b)
         yt = '%dx/√(%dx^2 + %d)' % (a, b, c) if b != 1 else '%dx/√(x^2 + %d)' % (a, c)
         q = (NC + 'Figure 1 shows a sketch of part of the curve C with equation\ny = %s\nThe point P lies on C and has x coordinate %d\n'
-             'The line l, also shown in Figure 3, is the normal to C at P.') % (yt, x0)
+             'The line l, also shown in Figure 1, is the normal to C at P.') % (yt, x0)
         eq = '%s = 0' % poly_txt([(A_, 'x'), (B_, 'y'), (C_, '')])
         parts = [('Use calculus to find an equation for l. Give the answer in the form ax + by + c = 0, where a, b and c are integers.',
                   [['M1', 'quotient or product rule (or chain rule on (%dx^2 + %d)^(-1/2)) attempted' % (b, c)],
@@ -168,7 +168,7 @@ def f_normal_area():
                    ['A1', eq]]),
                  ('The line l intersects the y-axis at the point Q. Write down the exact y coordinate of Q.',
                   [['B1ft', fr(yq)]]),
-                 ('The region R, shown shaded in Figure 3, is bounded by C, l and the y-axis. Use algebraic integration to find the exact area of R.',
+                 ('The region R, shown shaded in Figure 1, is bounded by C, l and the y-axis. Use algebraic integration to find the exact area of R.',
                   [['M1', 'integrates %s to k(%dx^2 + %d)^(1/2)' % (yt, b, c)],
                    ['A1', '%s(%dx^2 + %d)^(1/2)' % (fr(rev), b, c)],
                    ['M1', 'area under l from 0 to %d (trapezium or integration): %s' % (x0, fr(integrate(yq + m * x, (x, 0, x0))))],

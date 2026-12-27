@@ -54,7 +54,7 @@ window.Books = function (host, A) {
   const spread = () => { // the two pages as they should look now
     if (at.v === 'topic') return topicPage(); if (at.v === 'set' && A.set(at.id)) return paperPage(); at = { v: 'list' };
     const P = deal(); if (narrow()) return [contents(), topicRows(P[0])]; const last = Math.max(0, Math.ceil((P.length - 1) / 2)); leaf = Math.min(leaf, last); const l = leaf ? topicRows(P[leaf * 2 - 1] || []) : contents(), r = topicRows(P[leaf * 2] || []);
-    return [l + (leaf ? '<button class="turn l" data-turn="-1">Back a page</button>' : ''), r + (leaf < last ? '<button class="turn r" data-turn="1">Turn the page</button>' : '')];
+    return [l + (leaf ? '<button class="turn l" data-turn="-1" aria-label="Back a page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>' : ''), r + (leaf < last ? '<button class="turn r" data-turn="1" aria-label="Turn the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>' : '')];
   };
   const nodes = (html) => { const d = document.createElement('div'); d.innerHTML = html; return [...d.childNodes]; };
   const fill = () => { const [l, r] = spread(); $('.pgl').replaceChildren(...nodes(l)); $('.pgr').replaceChildren(...nodes(r)); $$('.pg').forEach((p) => { p.scrollTop = 0; }); A.develop(host); A.changed(); };
@@ -113,6 +113,9 @@ window.Books = function (host, A) {
   host.addEventListener('click', (e) => {
     const b = e.target.closest('[data-book],[data-kind],[data-turn]'); if (!b || moving) return;
     if (b.dataset.book) { at = { v: 'list' }; lift(b.dataset.book); } else if (b.dataset.kind !== undefined) { kind = b.dataset.kind; const h = nodes(contents()); $('.pgl').replaceChildren(...h); const s = $(`[data-kind="${kind}"]`); if (s) s.focus({ preventScroll: true }); } else { const d = +b.dataset.turn; flip(d, () => { leaf += d; }); }
+  });
+  Swipe(() => on && open && !moving && document.body.dataset.at === 'sky' && !narrow(), (d) => { // from a topic or a paper, back is to the contents
+    if (at.v !== 'list') { if (d > 0) return false; flip(-1, () => { at = { v: 'list' }; }); return true; } if (!$(`.tome .turn.${d > 0 ? 'r' : 'l'}`)) return false; flip(d, () => { leaf += d; }); return true;
   });
   host.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || e.buttons || moving || open) return; const b = e.target.closest('.b4'); light(b ? b.dataset.book : ''); if (b && !calm) lean(b, e); });
   host.addEventListener('pointerleave', () => { if (!open && !moving && !touch) light(''); });

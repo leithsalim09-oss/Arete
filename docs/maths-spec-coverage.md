@@ -7,7 +7,7 @@ that has never been examined still gets questions, written in the shape of the n
 This map takes every bullet of the 9MA0 spec (issue 4, `docs/maths-spec.md`) for each Pure Paper 1 topic, in mock
 importance order (`mocks.js`), and lists what the mock bank (`packs-maths-mock.js`) has on it. Counts are mock questions
 (B 1550 to 1699, A 1700 to 1899, A* 1900+). "Spec fill" families are in `tools/bankgen/t_mockspec.py` (17 Dec) and
-`t_mockspec2.py` (22 Dec, `docs/mock-bank/spec-fill.md`). 1.1.0, 1.7.5, 1.8.0 and 1.8.6 are not on Leith's February mock but are in the real exam; they were rebuilt on 23 Dec 2026 (table at the end).
+`t_mockspec2.py` (22 Dec, `docs/mock-bank/spec-fill.md`). 1.1.0, 1.7.5, 1.8.0 and 1.8.6 were not on the first list for Leith's February mock (1.1.0 and 1.8.0 are now, 25 Dec 2026; see `mocks.js`); they were rebuilt on 23 Dec 2026 (table at the end).
 
 ## Live topics (rebuilt from real questions)
 
@@ -133,4 +133,4 @@ every spec bullet with no real question gets a spec-fill family, B, A and A* onl
 
 The never-examined ones (1.10.0, 1.10.2, 1.9.4) are now done too, so every Pure Paper topic in the mock order is rebuilt.
 On 23 Dec 2026 the four topics left off the February mock (1.1.0, 1.7.5, 1.8.0, 1.8.6) were rebuilt as well, so all of
-Pure is now 1:1 rebuilt. They stay off the February mock's topic list (`mocks.js` NOT_ON_MOCK).
+Pure is now 1:1 rebuilt. What is on the February mock is in `mocks.js`.

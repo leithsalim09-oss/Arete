@@ -19,6 +19,9 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
   goes in first, even one a bit off the grade. When the grade window is thin (for example 1.8.4 at B has only one or
   two questions rated near B), the rest of the paper comes from the nearest fresh questions, taken in 100-point bands
   of distance with a shuffled order inside each band, so drills rotate through the bank instead of repeating.
+  If the fresh questions left are all too long for the last few marks, one already in is swapped for a longer fresh one
+  of about the same difficulty (`swapUp`), and a paper within 3 marks of its length is left alone. A question just sat
+  only comes back when the paper would otherwise be shorter than that.
 - Question families: built-in pack questions carry `tpl`, the template they were made from (`tools/bankgen`). Two of
   one template are the same question with other numbers, so `A.paperFamily` groups them (pack + tpl; any other
   question is its own family). A paper takes one question per family first, at most 2 per family in all
@@ -37,8 +40,8 @@ and source filters only show when one topic is picked. The last pick (subject, t
 
 ## Grade (the paper's rank)
 
-Grades: Any, My level, D, C, B, A, A* and S. Each letter is a rating R on the `A.GRADES` scale (D 1250, C 1400,
-B 1550, A 1700, A* 1900) and the paper is built as a ladder from question ratings (`A.qRating`):
+Grades: Any, My level, B, A, A* and S (C and D went on 26 Dec 2026). Each letter is a rating R on the `A.GRADES` scale (B 1550,
+ A 1700, A* 1900) and the paper is built as a ladder from question ratings (`A.qRating`):
 
 | Part of the paper | Share of marks | Question ratings |
 | --- | --- | --- |
@@ -60,10 +63,13 @@ from A\* questions (`sFill` in `A.paperPlan`):
   14 days last.
 - A sub-topic with no A\* question gives its hardest question instead, once, and the page names it. A sub-topic with no
   exam questions at all is named too.
+- The paper keeps to the length asked. If there are more sub-topics than fit (some Economics topics have twenty), the ones
+  sat longest ago go first, the page says how many are in, and the rest lead the next S paper. A sub-topic
+  with nothing fresh waits, and other sub-topics' unsat A\* questions fill the space (27 Dec 2026).
 - Then the sub-topics take turns adding A\* questions up to the length asked. It never pads with easier questions: if the
   bank is short of A\* marks the paper is shorter and the page says so.
 - Topics capped at A (`A.topicCap`) have no S. In a mixed pick only the uncapped topics must be covered.
-- Pass mark 85%. Passing gives S as before (from below A\* it clears A\*, see topic-grades.md).
+- Pass mark 85%. A pass fills the topics' bars but does not give S: that takes a claim lap (topic-grades.md).
 
 Check: `node tools/checks/papers-s.cjs`.
 
@@ -81,13 +87,18 @@ papers at neighbouring grades on one topic still overlap. More templates per gra
 
 ## Pass and the grade you earn
 
-A paper also moves the topic grade (pass at a higher grade to move up, two fails in a row at your grade to drop):
-see docs/topic-grades.md. The "Next up" grade picks one above the lowest topic grade in the pick.
+A paper fills the bars of its topics. It never gives or takes a grade: that is what claim and defend laps are for, see
+docs/topic-grades.md. The "Next up" grade is the lowest grade being climbed in the pick.
 
-A paper at D to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
-grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on a B paper is a C,
-55% is a D), down to U. The result page and every row in "Your papers" show the paper's rank, the grade earned and
+A paper at B to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
+grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on an A paper is a
+B). Below B it shows no letter, only the score. The result page and every row in "Your papers" show the paper's rank, the grade earned and
 Passed or Not passed. Saved papers carry `topicIds`, `grade`, `rank`, `earned`, `passed`, `onGrade` and `matchIds`.
+
+The 40-mark Economics paper Race sim offers is one whole data context when there is a fresh one at the grade. No context is
+rated B, so at B (or when they have all been sat) it is a mixed paper instead, without multiple choice if the next exam has none (`V.drill`).
+
+The paper you start is the one the page was showing (`A.paperShow`), so the marks and the topic split match.
 
 ## When a topic has too few questions
 
@@ -109,7 +120,7 @@ Time allowed is the paper's marks at the real exam's pace, plus the extra time s
 The clock counts down and keeps going past zero (shown in red as time over). A paper in progress is saved in
 `localStorage` under `arete.paper`, so a reload or closing the tab does not lose it.
 
-**Throwing it away.** A paper that is not handed in can be thrown away from the bar at the top while you sit it or mark it
+**DNF.** (Leith's name for throwing a paper away.) A paper that is not handed in can be thrown away from the bar at the top while you sit it or mark it
 (on a phone, the end of the paper), and on its card on the Race sim page (`A.acts.v4drop`, `v4/race.js`). It asks first. The paper and its writing go for good,
 and nothing is marked or rated. Its questions still rest for 14 days, so the next paper is a different one. Mocks go back to Mocks. A sprint stays booked while it is open.
 Papers you have already marked cannot be thrown away, because their marks have moved your ratings. The check is
@@ -132,3 +143,9 @@ A real paper's questions are mostly multi-part and worth 4 to 10 marks. For Math
 `parts`, an Edexcel style scheme (M1, A1, B1, dM1, ft) and a broad `subtopic` from `docs/question-format.md`. Put where a
 question is modelled on, such as `"source":"2022 P1 Q4"`, in `source` (40 characters at most) so papers can be filtered
 by it.
+
+## Checking that the bank can keep up
+
+`node tools/checks/paper-supply.cjs [marks] [subject]` asks the real picker for 8 papers in a row on every topic at every
+grade and lists the topics that cannot give 3 clean ones (full length, nothing seen before, at least 65% of the marks at the
+grade). It fails if a paper runs long or repeats itself. Run it after changing `papers.js` or filling a bank.

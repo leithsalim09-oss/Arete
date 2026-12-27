@@ -1,0 +1,983 @@
+{
+ "format": 1,
+ "id": "feb-economics",
+ "title": "Economics February mock: micro and macro",
+ "subject": "econ",
+ "for": "February mock 2027",
+ "board": "AQA-style 7136, 80 marks",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in either Context 1 or Context 2 in Section A.",
+  "Answer one essay from Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Data response",
+   "choose": 1,
+   "of": [
+    "q01",
+    "q02"
+   ],
+   "marks": 40
+  },
+  {
+   "name": "Section B",
+   "title": "Essays",
+   "choose": 1,
+   "of": [
+    "q03",
+    "q04",
+    "q05"
+   ],
+   "marks": 40
+  }
+ ],
+ "questionCount": 5,
+ "printedMarks": 200,
+ "questions": [
+  {
+   "id": "goodbye-feb-economics-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Market failure",
+   "subtopic": "Externalities",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "Context 1: Paying for plastic bags\n\nStudy Extracts A, B and C and then answer all parts of Context 1 which follow.\n\nExtract B: Ten years of paying for bags\n\n 1  In 2014 the largest supermarkets in England gave away 7.6 billion thin plastic\n    bags, about 140 for each person. Since October 2015 large shops have had to charge\n    5p for a bag. In May 2021 the charge was doubled to 10p and extended to every\n    shop, however small.\n 5  Few policies have changed habits so quickly. The main supermarkets now sell about\n    two single-use bags a year for each person, and by 2022–23 some, including Tesco\n    and Waitrose, sold none at all. The charge is not a tax. Shops keep the money, but\n    the government expects them to give it to good causes, and more than £234 million\n    has been donated.\n10  Before 2015 the shopper who took a free bag did not pay for the harm it might\n    cause. Plastic bags are light and blow easily into hedges, rivers and the sea,\n    where they can injure animals and take many years to break down. Councils spend\n    public money on clearing up litter, and seaside towns fear that dirty beaches will\n    keep visitors away. A small charge makes the shopper stop and think, and 73% of\n15  adults in England told a survey published in 2021 that they supported it.\n\nSource: Areté, using data and announcements from Defra and WRAP, 2015 to 2026\n\nExtract C: Is a charge enough?\n\n 1  The official figures leave some bags out. Thicker ‘bags for life’, which are meant\n    to be used many times, do not have to be reported, and nor do paper bags.\n    Greenpeace and the Environmental Investigation Agency found that the leading\n    supermarkets issued 1.58 billion bags for life in 2019. A bag for life contains\n 5  more plastic than a thin bag, so it helps only if it really is used again and\n    again.\n    Bags are also a small part of the problem. The same study found that ten\n    supermarket chains put about 900 000 tonnes of plastic packaging on sale in 2019.\n    Since April 2022 the government has taxed packaging that contains less than 30%\n10  recycled plastic. This tax falls on producers and importers, who can avoid it by\n    changing their materials.\n    Campaigners want the government to go further and ban more single-use items, as it\n    did with plastic straws in 2020. Retailers warn that bans raise costs and that\n    some substitutes, such as paper, use more energy and water to make. Others point\n15  out that a charge of 10p means little to a rich shopper and more to a poor one.\n    Even so, supporters say that charging the consumer is the best way to reduce the\n    damage done by plastic.\n\nSource: Areté, using reports by Defra, Greenpeace and the Environmental Investigation Agency, 2020 to 2026",
+   "parts": [
+    {
+     "label": "01",
+     "q": "Using the data in Extract A (Figure 1), calculate the main retailers’ share of all the single-use bags sold in 2016–17 and in 2025–26, and hence the change in their share in percentage points. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place, with the direction clear: a fall of 31.1 percentage points. Working: 1327 / 2116 × 100 = 62.71%; 126 / 399 × 100 = 31.58%; 31.58 − 62.71 = −31.13"
+      ],
+      [
+       "",
+       "Award 1 mark only for: the right figure with no direction or without ‘percentage points’ (e.g. ‘31.1%’); OR the right answer to the wrong number of decimal places; OR both shares found correctly; OR a correct method with one arithmetic slip"
+      ]
+     ]
+    },
+    {
+     "label": "02",
+     "q": "Explain how the data in Extract A show that the effect of the carrier bag charge on the number of single-use bags sold has become weaker over time.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: a charge raises the price; the biggest change comes when consumers first react to it"
+      ],
+      [
+       "",
+       "Figure 1: bags sold by all reporting retailers fell from 2116 million in 2016–17 to 434 million in 2022–23, a fall of 1682 million (79%)"
+      ],
+      [
+       "",
+       "After that they fell only from 434 million to 399 million by 2025–26, a fall of 35 million (8%), and the line is almost flat"
+      ],
+      [
+       "",
+       "The doubling of the charge in 2021 was followed by only small falls; sales rose a little in 2024–25"
+      ],
+      [
+       "",
+       "Figure 2: donations also fell quickly at first, from £65.4 million to £9.6 million by 2019–20, and have since changed little, as fewer bags are sold"
+      ],
+      [
+       "",
+       "Why this is evidence: those who could easily change their habits have done so; demand from the buyers who are left is less responsive to price"
+      ],
+      [
+       "",
+       "Good answers may note limits: 2020–21 was not a normal year; more shops had to report after 2021, so later figures are not fully comparable"
+      ]
+     ]
+    },
+    {
+     "label": "03",
+     "q": "Extract B (lines 10–11) states that ‘the shopper who took a free bag did not pay for the harm it might cause’.\n\nWith the help of a diagram, explain why giving away plastic bags free of charge is likely to lead to market failure.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: negative externality. MSC above MPC (or MSB below MPB); price zero or close to zero; free market quantity Q1 above the social optimum Q2; welfare loss shaded"
+      ],
+      [
+       "",
+       "Negative externality: a cost to third parties which the buyer and the seller do not take into account"
+      ],
+      [
+       "",
+       "Third parties here: people who live with litter, fishing and tourism, animals and the councils that pay to clear it up (Extract B, lines 12–13)"
+      ],
+      [
+       "",
+       "At a price of zero shoppers take bags until the private benefit of one more is almost nothing: about 140 a year for each person (Extract B, line 2)"
+      ],
+      [
+       "",
+       "The shop includes its own small cost in the price of other goods, so the shopper sees no cost at all"
+      ],
+      [
+       "",
+       "Marginal social cost is therefore greater than marginal social benefit between Q2 and Q1: over-consumption, a misallocation of resources and a welfare loss"
+      ],
+      [
+       "",
+       "The price mechanism fails because price does not signal the full cost: partial market failure"
+      ],
+      [
+       "",
+       "Shoppers may also not know how much damage is done (information failure)"
+      ],
+      [
+       "",
+       "Good answers use the diagram to compare Q1 with Q2 and name the third parties"
+      ]
+     ]
+    },
+    {
+     "label": "04",
+     "q": "Extract C (lines 16–17) states that ‘charging the consumer is the best way to reduce the damage done by plastic’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that charging consumers is the best way for the government to reduce the environmental damage caused by plastic.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: negative externalities, social optimum, government intervention; a charge or indirect tax moves price closer to marginal social cost"
+      ],
+      [
+       "",
+       "Context: main retailers’ bags fell from 1327 million to 126 million (Figure 1); from about 140 to about two bags a person (Extract B, lines 5–6)"
+      ],
+      [
+       "",
+       "Case for charging: uses the price mechanism; keeps choice; cheap to run; a small price can change a habit because bags have a close substitute (bring your own), so demand is elastic; money for good causes (Figure 2)"
+      ],
+      [
+       "",
+       "A diagram may show a charge raising the price and cutting quantity from Q1 to Q2"
+      ],
+      [
+       "",
+       "Case against: shoppers may switch to other plastic, 1.58 billion bags for life in 2019 (Extract C, line 4), so the damage falls by less than the figures suggest"
+      ],
+      [
+       "",
+       "Bags are a small part of about 900 000 tonnes of plastic packaging (Extract C, line 8); much packaging has no close substitute, so demand is inelastic and a charge would mostly raise prices"
+      ],
+      [
+       "",
+       "Hard to set the charge at the level of the external cost: information problems, risk of government failure (too low has little effect, too high hurts buyers and encourages worse substitutes)"
+      ],
+      [
+       "",
+       "Equity: a flat charge takes a larger share of a low income (Extract C, line 15)"
+      ],
+      [
+       "",
+       "Alternatives: tax on producers, as with packaging that has too little recycled plastic (acts on how goods are designed); bans, as with straws (certain but no choice, enforcement cost); deposit schemes; information; voluntary agreements; spending on litter collection"
+      ],
+      [
+       "",
+       "Government failure: gaps in reporting mean that policy makers may not see the true effect; substitutes such as paper have costs of their own; donations are not compulsory"
+      ],
+      [
+       "",
+       "Examples: carrier bag charge from 2015, Plastic Packaging Tax from 2022, ban on plastic straws in 2020; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: a charge works best where there is a cheap substitute, so it may be the best policy for bags and not for food packaging; short run and long run; which goal is meant, less litter or less plastic in total"
+      ],
+      [
+       "",
+       "The word ‘best’ needs a comparison with at least one other policy; a mix of policies may do better than any one of them"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion that answers ‘the best way’ for plastic as a whole and not only for bags"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P1 Q01–Q04 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Bag sales and donations: Defra, Single-use plastic carrier bags charge, data for England 2025 to 2026. 73% support: Defra announcement, May 2021 (WRAP survey). Bags for life and packaging: Checking Out on Plastics III, 2021.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract A. Figure 1: Single-use plastic carrier bags sold, England, 2016–17 to 2025–26. All reporting retailers: 16–17 2116, 17–18 1754, 18–19 1127, 19–20 628, 20–21 489, 21–22 497, 22–23 434, 23–24 407, 24–25 437, 25–26 399; Main retailers (the largest supermarkets): 16–17 1327, 17–18 1039, 18–19 566, 19–20 271, 20–21 294, 21–22 197, 22–23 160, 23–24 155, 24–25 164, 25–26 126 Figure 2: Money from the carrier bag charge given to good causes, England, 2016–17 to 2025–26. Donations: 16–17 65.4, 17–18 51.6, 18–19 22.9, 19–20 9.6, 20–21 11.5, 21–22 10.0, 22–23 8.8, 23–24 8.9, 24–25 7.7, 25–26 8.7",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract A</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 1: Single-use plastic carrier bags sold, England, 2016–17 to 2025–26</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"246.8\" x2=\"542.0\" y2=\"246.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"250.8\" text-anchor=\"end\">500</text><line x1=\"64.0\" y1=\"199.6\" x2=\"542.0\" y2=\"199.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"203.6\" text-anchor=\"end\">1 000</text><line x1=\"64.0\" y1=\"152.4\" x2=\"542.0\" y2=\"152.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"156.4\" text-anchor=\"end\">1 500</text><line x1=\"64.0\" y1=\"105.2\" x2=\"542.0\" y2=\"105.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"109.2\" text-anchor=\"end\">2 000</text><line x1=\"64.0\" y1=\"58.0\" x2=\"542.0\" y2=\"58.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"62.0\" text-anchor=\"end\">2 500</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"58.0\" stroke=\"#000\"/><text x=\"87.9\" y=\"310.0\" text-anchor=\"middle\">16–17</text><text x=\"135.7\" y=\"310.0\" text-anchor=\"middle\">17–18</text><text x=\"183.5\" y=\"310.0\" text-anchor=\"middle\">18–19</text><text x=\"231.3\" y=\"310.0\" text-anchor=\"middle\">19–20</text><text x=\"279.1\" y=\"310.0\" text-anchor=\"middle\">20–21</text><text x=\"326.9\" y=\"310.0\" text-anchor=\"middle\">21–22</text><text x=\"374.7\" y=\"310.0\" text-anchor=\"middle\">22–23</text><text x=\"422.5\" y=\"310.0\" text-anchor=\"middle\">23–24</text><text x=\"470.3\" y=\"310.0\" text-anchor=\"middle\">24–25</text><text x=\"518.1\" y=\"310.0\" text-anchor=\"middle\">25–26</text><text x=\"12\" y=\"176.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 176.0)\">Bags sold (million)</text><path d=\"M87.9 94.2 L135.7 128.4 L183.5 187.6 L231.3 234.7 L279.1 247.8 L326.9 247.1 L374.7 253.0 L422.5 255.6 L470.3 252.7 L518.1 256.3\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"87.9\" cy=\"94.2\" r=\"3.2\" fill=\"#000\"/><text x=\"87.9\" y=\"86.2\" text-anchor=\"middle\" font-size=\"11\">2116</text><circle cx=\"135.7\" cy=\"128.4\" r=\"3.2\" fill=\"#000\"/><circle cx=\"183.5\" cy=\"187.6\" r=\"3.2\" fill=\"#000\"/><circle cx=\"231.3\" cy=\"234.7\" r=\"3.2\" fill=\"#000\"/><circle cx=\"279.1\" cy=\"247.8\" r=\"3.2\" fill=\"#000\"/><circle cx=\"326.9\" cy=\"247.1\" r=\"3.2\" fill=\"#000\"/><circle cx=\"374.7\" cy=\"253.0\" r=\"3.2\" fill=\"#000\"/><text x=\"374.7\" y=\"245.0\" text-anchor=\"middle\" font-size=\"11\">434</text><circle cx=\"422.5\" cy=\"255.6\" r=\"3.2\" fill=\"#000\"/><circle cx=\"470.3\" cy=\"252.7\" r=\"3.2\" fill=\"#000\"/><circle cx=\"518.1\" cy=\"256.3\" r=\"3.2\" fill=\"#000\"/><text x=\"518.1\" y=\"248.3\" text-anchor=\"middle\" font-size=\"11\">399</text><path d=\"M87.9 168.7 L135.7 195.9 L183.5 240.6 L231.3 268.4 L279.1 266.2 L326.9 275.4 L374.7 278.9 L422.5 279.4 L470.3 278.5 L518.1 282.1\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><rect x=\"87.9\" y=\"168.7\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><text x=\"87.9\" y=\"183.7\" text-anchor=\"middle\" font-size=\"11\">1327</text><rect x=\"135.7\" y=\"195.9\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"183.5\" y=\"240.6\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"231.3\" y=\"268.4\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"279.1\" y=\"266.2\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"326.9\" y=\"275.4\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"374.7\" y=\"278.9\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><text x=\"374.7\" y=\"270.9\" text-anchor=\"middle\" font-size=\"11\">160</text><rect x=\"422.5\" y=\"279.4\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"470.3\" y=\"278.5\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><rect x=\"518.1\" y=\"282.1\" width=\"6\" height=\"6\" fill=\"#fff\" stroke=\"#000\" transform=\"translate(-3 -3)\"/><text x=\"518.1\" y=\"274.1\" text-anchor=\"middle\" font-size=\"11\">126</text><line x1=\"12\" y1=\"32\" x2=\"38\" y2=\"32\" stroke=\"#000\" stroke-width=\"1.8\"/><text x=\"44\" y=\"36\">All reporting retailers</text><line x1=\"262\" y1=\"32\" x2=\"288\" y2=\"32\" stroke=\"#000\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><text x=\"294\" y=\"36\">Main retailers (the largest supermarkets)</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Defra, 2026. Years run from April to March. 2020–21 was affected by the Covid-19</text><text x=\"8\" y=\"347.0\" font-size=\"11\" font-style=\"italic\">pandemic.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 2: Money from the carrier bag charge given to good causes, England,</text><text x=\"8\" y=\"34\" font-weight=\"bold\">2016–17 to 2025–26</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"234.0\" x2=\"542.0\" y2=\"234.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"238.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"174.0\" x2=\"542.0\" y2=\"174.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"178.0\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"114.0\" x2=\"542.0\" y2=\"114.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"118.0\" text-anchor=\"end\">60</text><line x1=\"64.0\" y1=\"54.0\" x2=\"542.0\" y2=\"54.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"58.0\" text-anchor=\"end\">80</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"54.0\" stroke=\"#000\"/><text x=\"87.9\" y=\"310.0\" text-anchor=\"middle\">16–17</text><text x=\"135.7\" y=\"310.0\" text-anchor=\"middle\">17–18</text><text x=\"183.5\" y=\"310.0\" text-anchor=\"middle\">18–19</text><text x=\"231.3\" y=\"310.0\" text-anchor=\"middle\">19–20</text><text x=\"279.1\" y=\"310.0\" text-anchor=\"middle\">20–21</text><text x=\"326.9\" y=\"310.0\" text-anchor=\"middle\">21–22</text><text x=\"374.7\" y=\"310.0\" text-anchor=\"middle\">22–23</text><text x=\"422.5\" y=\"310.0\" text-anchor=\"middle\">23–24</text><text x=\"470.3\" y=\"310.0\" text-anchor=\"middle\">24–25</text><text x=\"518.1\" y=\"310.0\" text-anchor=\"middle\">25–26</text><text x=\"12\" y=\"174.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 174.0)\">£ million</text><rect x=\"73.6\" y=\"97.8\" width=\"28.7\" height=\"196.2\" fill=\"#555\" stroke=\"#000\"/><text x=\"87.9\" y=\"93.8\" text-anchor=\"middle\" font-size=\"11\">65.4</text><rect x=\"121.4\" y=\"139.2\" width=\"28.7\" height=\"154.8\" fill=\"#555\" stroke=\"#000\"/><rect x=\"169.2\" y=\"225.3\" width=\"28.7\" height=\"68.7\" fill=\"#555\" stroke=\"#000\"/><rect x=\"217.0\" y=\"265.2\" width=\"28.7\" height=\"28.8\" fill=\"#555\" stroke=\"#000\"/><text x=\"231.3\" y=\"261.2\" text-anchor=\"middle\" font-size=\"11\">9.6</text><rect x=\"264.8\" y=\"259.5\" width=\"28.7\" height=\"34.5\" fill=\"#555\" stroke=\"#000\"/><rect x=\"312.6\" y=\"264.0\" width=\"28.7\" height=\"30.0\" fill=\"#555\" stroke=\"#000\"/><rect x=\"360.4\" y=\"267.6\" width=\"28.7\" height=\"26.4\" fill=\"#555\" stroke=\"#000\"/><rect x=\"408.2\" y=\"267.3\" width=\"28.7\" height=\"26.7\" fill=\"#555\" stroke=\"#000\"/><rect x=\"456.0\" y=\"270.9\" width=\"28.7\" height=\"23.1\" fill=\"#555\" stroke=\"#000\"/><rect x=\"503.8\" y=\"267.9\" width=\"28.7\" height=\"26.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"518.1\" y=\"263.9\" text-anchor=\"middle\" font-size=\"11\">8.7</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Defra, 2026. Giving the money away is not compulsory.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 1"
+  },
+  {
+   "id": "goodbye-feb-economics-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Government intervention",
+   "subtopic": "Subsidies, price controls and state provision",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "Context 2: Who should pay for childcare?\n\nStudy Extracts D, E and F and then answer all parts of Context 2 which follow.\n\nExtract E: Thirty hours a week, paid for by the state\n\n 1  From September 2025 working parents in England can have 30 hours a week of\n    childcare during school terms for children from the age of nine months. The\n    parents pay nothing for these hours. The government pays the nursery or\n    childminder a fixed rate for each hour, about £11.17 for a child under two. The\n 5  Institute for Fiscal Studies puts the cost of free hours at £8.7 billion in\n    2025–26, about twice as much as two years earlier.\n    Ministers hope that cheaper childcare will let more parents, above all mothers,\n    return to work or work longer hours. Supporters add that good care helps children\n    to do well at school and to earn more as adults, which benefits the whole country.\n10  Nurseries are less happy. The state now pays for about 80% of all places, so it\n    decides most of the price. If the rate set by the government is below the cost of\n    providing a place, nurseries will offer fewer of them. Wages are the largest cost.\n    Half of the staff in private nurseries earn less than £13.02 an hour, close to the\n    national minimum wage of £12.71, so every rise in the minimum wage raises costs.\n15  Heating, food and rent have to be paid for as well.\n\nSource: Areté, using data from the Department for Education, the Institute for Fiscal Studies and the National Day Nurseries Association, 2025 and 2026\n\nExtract F: Who gains?\n\n 1  The gains are not shared equally. Parents qualify only if they work and earn\n    enough. Those who do not qualify paid an average of £372.06 a week in 2026 for a\n    full-time place for a child under two, two and a half times as much as families\n    who do. The Institute for Fiscal Studies found that the poorest families gain\n 5  least, although many studies suggest that good childcare does most for children\n    from poor homes.\n    Places are another worry. There were 53 600 childcare providers in 2025, down from\n    54 400 a year before, although the number of staff has grown. Three-quarters of\n    local councils say that they have enough places for at least 75% of the under-twos\n10  who qualify. The rest do not, or do not know. Parents in rural areas and those who\n    work at night find it hardest to get a place.\n    Critics ask whether taxpayers should help couples who both earn high salaries.\n    They would rather give money directly to parents with low incomes, or cut taxes\n    and let families choose. Others go further than the government and want childcare\n15  to be treated like schools. In their view, the state should provide free childcare\n    for every young child.\n\nSource: Areté, using data from Coram, the Department for Education and the Institute for Fiscal Studies, 2025 and 2026",
+   "parts": [
+    {
+     "label": "05",
+     "q": "Using the data in Extract D (Figure 3), calculate the percentage change in the average weekly price paid by eligible working families between 2024 and 2026. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place, with the direction clear: −51.2% (a fall of 51.2%). Working: (148.82 − 305.11) / 305.11 × 100 = −51.224..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: the right figure without the % sign or with no sign or word showing a fall; OR the right answer to the wrong number of decimal places (51%, 51.22%); OR a correct method with one arithmetic slip. The change in pounds on its own (£156.29) scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "06",
+     "q": "Explain how the data in Extract D show that cheaper childcare for parents has not stopped the fall in the number of childminders.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: a subsidy lowers the price that parents pay but does not by itself bring every kind of provider back"
+      ],
+      [
+       "",
+       "Figure 3: the price paid fell from £305.11 a week in 2024 to £148.82 in 2026, a fall of £156.29, or about half"
+      ],
+      [
+       "",
+       "Figure 4: registered childminders fell from 46 300 in 2015–16 to 25 000 in 2024–25, a fall of 21 300 (46%)"
+      ],
+      [
+       "",
+       "The number still fell after the price to parents began to drop: from 26 000 in 2023–24 to 25 000 in 2024–25"
+      ],
+      [
+       "",
+       "Why this is evidence: a lower price should raise the quantity demanded, yet supply from childminders has gone on shrinking"
+      ],
+      [
+       "",
+       "The fall is slower than before (3500 in the year to 2022–23, 1000 in the latest year), so the policy may have had some effect"
+      ],
+      [
+       "",
+       "Good answers may note limits: the figures end before the full 30 hours began; childminders are only one kind of provider; prices are not adjusted for inflation; the price is for one age group"
+      ]
+     ]
+    },
+    {
+     "label": "07",
+     "q": "Extract E (lines 11–12) states that ‘If the rate set by the government is below the cost of providing a place, nurseries will offer fewer of them’.\n\nWith the help of a diagram, explain how a price for childcare set by the government below the free market price may lead to a shortage of places.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: demand and supply for childcare places; equilibrium at P1 and Q1; a price fixed at P2 below P1; quantity supplied falls to Qs and quantity demanded rises to Qd; shortage Qd − Qs marked"
+      ],
+      [
+       "",
+       "The hourly rate works like a maximum price for the funded hours: nurseries may not charge parents more for them"
+      ],
+      [
+       "",
+       "At a lower price fewer places are profitable. Nurseries with high costs close or leave the scheme, and others offer fewer funded places: a contraction of supply"
+      ],
+      [
+       "",
+       "Parents pay nothing for these hours, so the quantity demanded is higher than at the market price: an extension of demand"
+      ],
+      [
+       "",
+       "Excess demand cannot be removed by a rise in price, so places are shared out in other ways: waiting lists, or first come first served"
+      ],
+      [
+       "",
+       "Rising costs make it worse: a higher minimum wage shifts supply to the left (Extract E, line 14)"
+      ],
+      [
+       "",
+       "Evidence: some councils do not have enough places (Extract F, lines 8–10); fewer childminders (Figure 4)"
+      ],
+      [
+       "",
+       "The size of the shortage depends on how far below P1 the rate is and on the elasticities of demand and supply; if the rate covers the cost, there need be no shortage"
+      ],
+      [
+       "",
+       "Good answers explain both sides of the gap and use the labels in the diagram"
+      ]
+     ]
+    },
+    {
+     "label": "08",
+     "q": "Extract F (lines 15–16) states that ‘the state should provide free childcare for every young child’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that the government should provide free childcare for all young children.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: merit good, positive externality, state provision and subsidy, equity, opportunity cost"
+      ],
+      [
+       "",
+       "Context: free hours cost £8.7 billion in 2025–26, about twice the level of two years before (Extract E, lines 5–6); price to eligible families halved (Figure 3)"
+      ],
+      [
+       "",
+       "Case for: positive externalities (better results at school, higher earnings and tax later), so childcare is under-consumed in a free market; diagram with MSB above MPB"
+      ],
+      [
+       "",
+       "Parents may undervalue the long-run benefit to the child (information failure), so childcare can be seen as a merit good"
+      ],
+      [
+       "",
+       "Labour supply: more parents work or work longer hours (Extract E, line 8); higher incomes, output and tax revenue; smaller gender pay gap"
+      ],
+      [
+       "",
+       "Equity: free for every child would end the gap between £148.82 and £372.06 a week and reach poor children who now miss out (Extract F, lines 4–5)"
+      ],
+      [
+       "",
+       "Case against: opportunity cost, since the money could pay for schools or health; higher taxes; much of the benefit goes to parents who would have paid anyway, some with high salaries (Extract F, line 12)"
+      ],
+      [
+       "",
+       "Supply may not keep up: a shortage of places and staff, longer waiting lists, lower quality if the rate is too low (Extract E, line 12)"
+      ],
+      [
+       "",
+       "Government failure: a rate set without good information on costs; providers close; administration costs; the state as almost the only buyer (80% of places) decides the price"
+      ],
+      [
+       "",
+       "Alternatives: vouchers or cash for low-income families; means testing; tax relief; training and pay for staff; looser rules on the number of children for each adult; leaving it to the market"
+      ],
+      [
+       "",
+       "Examples: schools and the National Health Service as services free to all; a student’s own examples from other countries earn credit"
+      ],
+      [
+       "",
+       "Evaluation: the size of the external benefit; whether the aim is to help children, to raise labour supply or to reduce inequality, since each suggests a different design; short-run cost against long-run gain; how elastic supply is"
+      ],
+      [
+       "",
+       "The words ‘all’ and ‘free’ need testing: free for some, or cheaper for all, may bring most of the benefit at less cost"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion on whether the state should provide free childcare for all young children"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P1 Q05–Q08 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Prices: Coram Childcare Survey 2018 to 2026 (50 hours a week; 2025 and 2026 are for eligible working families). Childminders: Ofsted. Rates, costs, staff and places: IFS, Department for Education provider survey 2025, NDNA.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract D. Figure 3: Average weekly price paid by eligible working families for a full-time nursery place, child under two, England, 2018 to 2026. Price: 2018 236.19, 2019 245.95, 2020 257.75, 2021 268.06, 2022 273.57, 2023 289.98, 2024 305.11, 2025 238.95, 2026 148.82 Figure 4: Registered childminders, England, 2015–16 to 2024–25. Childminders: 15–16 46.3, 16–17 43.5, 17–18 41.7, 18–19 39.0, 19–20 37.0, 20–21 34.8, 21–22 31.4, 22–23 27.9, 23–24 26.0, 24–25 25.0",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract D</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 3: Average weekly price paid by eligible working families for a</text><text x=\"8\" y=\"34\" font-weight=\"bold\">full-time nursery place, child under two, England, 2018 to 2026</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"234.0\" x2=\"542.0\" y2=\"234.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"238.0\" text-anchor=\"end\">100</text><line x1=\"64.0\" y1=\"174.0\" x2=\"542.0\" y2=\"174.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"178.0\" text-anchor=\"end\">200</text><line x1=\"64.0\" y1=\"114.0\" x2=\"542.0\" y2=\"114.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"118.0\" text-anchor=\"end\">300</text><line x1=\"64.0\" y1=\"54.0\" x2=\"542.0\" y2=\"54.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"58.0\" text-anchor=\"end\">400</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"54.0\" stroke=\"#000\"/><text x=\"90.6\" y=\"310.0\" text-anchor=\"middle\">2018</text><text x=\"143.7\" y=\"310.0\" text-anchor=\"middle\">2019</text><text x=\"196.8\" y=\"310.0\" text-anchor=\"middle\">2020</text><text x=\"249.9\" y=\"310.0\" text-anchor=\"middle\">2021</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">2022</text><text x=\"356.1\" y=\"310.0\" text-anchor=\"middle\">2023</text><text x=\"409.2\" y=\"310.0\" text-anchor=\"middle\">2024</text><text x=\"462.3\" y=\"310.0\" text-anchor=\"middle\">2025</text><text x=\"515.4\" y=\"310.0\" text-anchor=\"middle\">2026</text><text x=\"12\" y=\"174.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 174.0)\">£ per week</text><path d=\"M90.6 152.3 L143.7 146.4 L196.8 139.3 L249.9 133.2 L303.0 129.9 L356.1 120.0 L409.2 110.9 L462.3 150.6 L515.4 204.7\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.8\"/><circle cx=\"90.6\" cy=\"152.3\" r=\"3.2\" fill=\"#000\"/><text x=\"90.6\" y=\"144.3\" text-anchor=\"middle\" font-size=\"11\">236.19</text><circle cx=\"143.7\" cy=\"146.4\" r=\"3.2\" fill=\"#000\"/><circle cx=\"196.8\" cy=\"139.3\" r=\"3.2\" fill=\"#000\"/><circle cx=\"249.9\" cy=\"133.2\" r=\"3.2\" fill=\"#000\"/><circle cx=\"303.0\" cy=\"129.9\" r=\"3.2\" fill=\"#000\"/><circle cx=\"356.1\" cy=\"120.0\" r=\"3.2\" fill=\"#000\"/><circle cx=\"409.2\" cy=\"110.9\" r=\"3.2\" fill=\"#000\"/><text x=\"409.2\" y=\"102.9\" text-anchor=\"middle\" font-size=\"11\">305.11</text><circle cx=\"462.3\" cy=\"150.6\" r=\"3.2\" fill=\"#000\"/><circle cx=\"515.4\" cy=\"204.7\" r=\"3.2\" fill=\"#000\"/><text x=\"515.4\" y=\"196.7\" text-anchor=\"middle\" font-size=\"11\">148.82</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Coram Childcare Survey, 2018 to 2026. Not adjusted for inflation.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 4: Registered childminders, England, 2015–16 to 2024–25</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"208.7\" x2=\"542.0\" y2=\"208.7\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"212.7\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"123.3\" x2=\"542.0\" y2=\"123.3\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"127.3\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"38.0\" x2=\"542.0\" y2=\"38.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"42.0\" text-anchor=\"end\">60</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"38.0\" stroke=\"#000\"/><text x=\"87.9\" y=\"310.0\" text-anchor=\"middle\">15–16</text><text x=\"135.7\" y=\"310.0\" text-anchor=\"middle\">16–17</text><text x=\"183.5\" y=\"310.0\" text-anchor=\"middle\">17–18</text><text x=\"231.3\" y=\"310.0\" text-anchor=\"middle\">18–19</text><text x=\"279.1\" y=\"310.0\" text-anchor=\"middle\">19–20</text><text x=\"326.9\" y=\"310.0\" text-anchor=\"middle\">20–21</text><text x=\"374.7\" y=\"310.0\" text-anchor=\"middle\">21–22</text><text x=\"422.5\" y=\"310.0\" text-anchor=\"middle\">22–23</text><text x=\"470.3\" y=\"310.0\" text-anchor=\"middle\">23–24</text><text x=\"518.1\" y=\"310.0\" text-anchor=\"middle\">24–25</text><text x=\"12\" y=\"166.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 166.0)\">Thousands</text><rect x=\"73.6\" y=\"96.5\" width=\"28.7\" height=\"197.5\" fill=\"#555\" stroke=\"#000\"/><text x=\"87.9\" y=\"92.5\" text-anchor=\"middle\" font-size=\"11\">46.3</text><rect x=\"121.4\" y=\"108.4\" width=\"28.7\" height=\"185.6\" fill=\"#555\" stroke=\"#000\"/><rect x=\"169.2\" y=\"116.1\" width=\"28.7\" height=\"177.9\" fill=\"#555\" stroke=\"#000\"/><rect x=\"217.0\" y=\"127.6\" width=\"28.7\" height=\"166.4\" fill=\"#555\" stroke=\"#000\"/><rect x=\"264.8\" y=\"136.1\" width=\"28.7\" height=\"157.9\" fill=\"#555\" stroke=\"#000\"/><rect x=\"312.6\" y=\"145.5\" width=\"28.7\" height=\"148.5\" fill=\"#555\" stroke=\"#000\"/><rect x=\"360.4\" y=\"160.0\" width=\"28.7\" height=\"134.0\" fill=\"#555\" stroke=\"#000\"/><rect x=\"408.2\" y=\"175.0\" width=\"28.7\" height=\"119.0\" fill=\"#555\" stroke=\"#000\"/><rect x=\"456.0\" y=\"183.1\" width=\"28.7\" height=\"110.9\" fill=\"#555\" stroke=\"#000\"/><text x=\"470.3\" y=\"179.1\" text-anchor=\"middle\" font-size=\"11\">26.0</text><rect x=\"503.8\" y=\"187.3\" width=\"28.7\" height=\"106.7\" fill=\"#555\" stroke=\"#000\"/><text x=\"518.1\" y=\"183.3\" text-anchor=\"middle\" font-size=\"11\">25.0</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Ofsted, 2025. The two latest figures are rounded to the nearest thousand.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 2"
+  },
+  {
+   "id": "goodbye-feb-economics-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The international economy",
+   "subtopic": "Exchange rate systems",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "Essay 1\n\nIn January 2026 one pound could be exchanged for about $1.35. By 22 December 2026 it was worth about $1.28. In the same year the UK’s trade in goods and services remained in deficit. In 2025 the country imported goods worth £234.3 billion more than the goods it exported, but it had a surplus of £194.8 billion in services.",
+   "parts": [
+    {
+     "label": "09",
+     "q": "Explain the factors that may cause a currency to lose value in a floating exchange rate system.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Floating exchange rate: the price of a currency set by demand and supply in the foreign exchange market; depreciation is a fall in its value"
+      ],
+      [
+       "",
+       "Diagram: supply of pounds shifts right and/or demand for pounds shifts left; the rate falls, for example from $1.35 to $1.28"
+      ],
+      [
+       "",
+       "Trade: a fall in demand for exports or a rise in demand for imports; relative inflation makes UK goods less competitive"
+      ],
+      [
+       "",
+       "Interest rates: lower rates than abroad lead to an outflow of hot money"
+      ],
+      [
+       "",
+       "Speculation and confidence: if traders expect a fall they sell, which brings the fall about"
+      ],
+      [
+       "",
+       "Investment flows: less foreign direct investment, or residents buying more foreign assets"
+      ],
+      [
+       "",
+       "The other currency may be the cause: a rise in US interest rates or in demand for dollars as a safe asset"
+      ],
+      [
+       "",
+       "Actions by the central bank: selling its own currency, or an increase in the money supply"
+      ],
+      [
+       "",
+       "Level 3 answers develop a selection of factors, each traced to demand for or supply of the currency"
+      ]
+     ]
+    },
+    {
+     "label": "10",
+     "q": "Evaluate the view that a fall in the value of the pound is good for the UK economy.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Mechanism: exports cheaper in foreign currency and imports dearer in pounds; net exports rise if the Marshall–Lerner condition holds"
+      ],
+      [
+       "",
+       "Benefits: higher AD, output and employment (AD/AS diagram); smaller deficit on trade; help for exporters, tourism and firms that compete with imports; higher value in pounds of income earned abroad"
+      ],
+      [
+       "",
+       "Costs: dearer food, energy and components; cost-push inflation (SRAS shifts left); lower real wages; higher interest rates may follow, which reduce investment"
+      ],
+      [
+       "",
+       "J-curve: the trade balance may get worse at first because contracts are fixed and habits change slowly"
+      ],
+      [
+       "",
+       "Limits in the UK: many exports are services, sold on quality and skill and less sensitive to price; exports contain imported parts; little spare capacity would turn the gain into inflation"
+      ],
+      [
+       "",
+       "Who gains and who loses: exporters and owners of foreign assets gain; households with low incomes, who spend more of their income on food and fuel, lose"
+      ],
+      [
+       "",
+       "Long run: a weaker currency does not raise productivity and may reduce the pressure to become more efficient; supply-side causes of the deficit remain"
+      ],
+      [
+       "",
+       "Depends on: the size and speed of the fall; its cause (a loss of confidence is worse than a planned easing of policy); elasticities; spare capacity; the reaction of the Bank of England; what trading partners do"
+      ],
+      [
+       "",
+       "Examples: the falls of 2007–09 and after the referendum of June 2016"
+      ],
+      [
+       "",
+       "‘Good’ needs a standard: growth, inflation, the trade balance and living standards may point different ways"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P2 Q13–Q14 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Exchange rate: market rates in January and on 22 December 2026. Trade: ONS Pink Book 2026.",
+   "detail": "Section B · Essay 1"
+  },
+  {
+   "id": "goodbye-feb-economics-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Financial markets and monetary policy",
+   "subtopic": "Monetary policy",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "Essay 2\n\nIn November 2026 the Bank of England raised Bank Rate from 3.75% to 4%, its first increase since 2023. Inflation had risen from 2.6% in June to 3.5% in September, and the Bank expected it to reach about 5% in 2027. It said that dearer motor fuel and household energy were responsible for most of the rise. At the same time it judged that the economy was producing about 1% less than it could.",
+   "parts": [
+    {
+     "label": "11",
+     "q": "Explain why it may take a long time for a change in interest rates to have its full effect on the rate of inflation.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "The transmission mechanism: Bank Rate to market rates, asset prices, expectations and the exchange rate; then to spending; then to output, wages and prices"
+      ],
+      [
+       "",
+       "Fixed-rate mortgages: most borrowers do not pay more until their fixed period ends, so the effect on consumption is spread over years"
+      ],
+      [
+       "",
+       "Firms: investment projects already begun are finished; plans change slowly"
+      ],
+      [
+       "",
+       "Households take time to change their habits and may use savings or credit at first"
+      ],
+      [
+       "",
+       "From demand to prices: firms may first reduce output and overtime, then jobs; wages are often agreed once a year; contracts fix prices"
+      ],
+      [
+       "",
+       "Inflation is measured over twelve months, so past price rises stay in the figure for a year"
+      ],
+      [
+       "",
+       "Some channels are faster: the exchange rate and expectations can react on the same day"
+      ],
+      [
+       "",
+       "Rule of thumb: up to about two years for the full effect, so the Bank must act on its forecast"
+      ],
+      [
+       "",
+       "Diagram: AD shifts left (or grows more slowly) over time and the price level is lower than it would have been"
+      ],
+      [
+       "",
+       "Level 3 answers follow the chain from Bank Rate to prices and say where the delay arises"
+      ]
+     ]
+    },
+    {
+     "label": "12",
+     "q": "Evaluate the view that a central bank should not raise interest rates when inflation is caused by higher energy prices.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: cost-push inflation (SRAS shifts left; diagram) and demand-pull inflation; the 2% target"
+      ],
+      [
+       "",
+       "Case for the view: higher rates do not produce more oil or gas; they reduce AD, so output falls and unemployment rises on top of the fall in real incomes"
+      ],
+      [
+       "",
+       "The rise in energy prices is itself like a tax on households and already reduces spending on other goods"
+      ],
+      [
+       "",
+       "The rise in the price level may be a single event, so inflation falls again after a year without any action; because of time lags, higher rates would bite when inflation is already falling"
+      ],
+      [
+       "",
+       "Spare capacity of about 1% suggests little demand-pull pressure"
+      ],
+      [
+       "",
+       "Case against: second-round effects. Workers ask for higher pay, firms pass on their costs, and inflation lasts"
+      ],
+      [
+       "",
+       "Expectations: if people stop believing in the target, it costs more jobs to bring inflation down later; credibility"
+      ],
+      [
+       "",
+       "Higher rates support the exchange rate, which makes imported energy cheaper in pounds"
+      ],
+      [
+       "",
+       "The central bank cannot always tell at the time how much inflation comes from demand; energy often rises with demand in the world"
+      ],
+      [
+       "",
+       "Alternatives: fiscal help for the poorest households, price caps, supply-side policies for energy; but some of them raise AD or the budget deficit"
+      ],
+      [
+       "",
+       "Examples: 2021–23, when critics said that the Bank acted too late; 2011, when inflation passed 5% and Bank Rate stayed at 0.5% and inflation then fell"
+      ],
+      [
+       "",
+       "Depends on: how large and lasting the shock is, how wages react, how much spare capacity there is, and how far expectations stay near the target"
+      ],
+      [
+       "",
+       "‘Should not’ is absolute: a small or slow rise, or waiting for evidence on wages, lies between the two positions"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P2 Q11–Q12 (shape)",
+   "explanation": "Figures checked on 25 December 2026. Bank of England, Monetary Policy Report, November 2026.",
+   "detail": "Section B · Essay 2"
+  },
+  {
+   "id": "goodbye-feb-economics-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Fiscal policy",
+   "subtopic": "Budget deficits and public debt",
+   "difficulty": 1900,
+   "style": "exam",
+   "q": "Essay 3\n\nThe Office for Budget Responsibility expects the UK government to borrow £133 billion in 2026–27, equal to 4.2% of GDP. It expects public debt to peak at almost 97% of GDP in 2028–29. In 2025–26 the government paid £109 billion in interest on its debt. Both of the main ways to reduce borrowing are unpopular: the government can spend less, or it can raise more in taxes.",
+   "parts": [
+    {
+     "label": "13",
+     "q": "Explain why a rise in government spending may lead to a larger rise in national income, and why this effect may be small in practice.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Multiplier: the ratio of the final change in national income to the change in spending that began it"
+      ],
+      [
+       "",
+       "Process: spending becomes the income of workers and firms; part is spent again; each round is smaller"
+      ],
+      [
+       "",
+       "Formula: 1 / (1 − MPC) or 1 / (MPS + MPT + MPM); a worked example with sensible values"
+      ],
+      [
+       "",
+       "Diagram: AD shifts right by the first injection and then further"
+      ],
+      [
+       "",
+       "Small in practice: high leakages in the UK, an open economy with a high MPM, and taxes on extra income"
+      ],
+      [
+       "",
+       "Little spare capacity: SRAS is steep, so prices rise and real output rises little"
+      ],
+      [
+       "",
+       "Crowding out: more borrowing may raise interest rates and reduce private investment; the exchange rate may rise and reduce net exports"
+      ],
+      [
+       "",
+       "Households may save more because they expect higher taxes later; delays before projects begin"
+      ],
+      [
+       "",
+       "It depends on the kind of spending: benefits for people with low incomes have a high MPC; investment may also raise LRAS"
+      ],
+      [
+       "",
+       "Level 3 answers explain the rounds of spending and link each reason for a small effect to a leakage or to supply"
+      ]
+     ]
+    },
+    {
+     "label": "14",
+     "q": "Evaluate the view that the UK government should reduce its borrowing by cutting public spending and not by raising taxes.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: budget deficit, national debt, fiscal consolidation"
+      ],
+      [
+       "",
+       "Why reduce borrowing: interest of £109 billion has an opportunity cost; risk of higher bond yields; room to act in the next crisis. Whether it is needed at once is itself open to debate"
+      ],
+      [
+       "",
+       "Case for cuts: higher taxes may reduce incentives to work, save and invest (LRAS, Laffer curve); taxes are already high by UK standards; cuts may force public services to become more efficient; less crowding out"
+      ],
+      [
+       "",
+       "Case against cuts: worse health, schools and transport reduce LRAS in the long run; cuts to investment are the easiest to make and the most harmful; benefit cuts hit the poorest and have a high multiplier effect"
+      ],
+      [
+       "",
+       "Case for taxes: can be progressive; can correct market failure (carbon, tobacco, sugar); frozen income tax thresholds already raise money quietly"
+      ],
+      [
+       "",
+       "Case against taxes: effect on AD and on costs of firms (cost-push inflation); avoidance; loss of competitiveness; regressive if on spending"
+      ],
+      [
+       "",
+       "Both reduce AD (diagram): growth may slow and the deficit then falls by less than planned; the size of the multipliers matters"
+      ],
+      [
+       "",
+       "Third ways: faster growth, which raises revenue; slower change; borrowing only to invest"
+      ],
+      [
+       "",
+       "Examples: UK austerity after 2010, mostly cuts; the higher employer national insurance of April 2025"
+      ],
+      [
+       "",
+       "Depends on: which spending and which taxes; the state of the economy; what voters want from the state, a normative question; how bond markets react"
+      ],
+      [
+       "",
+       "The words ‘and not’ set up a choice that governments seldom face; most plans mix the two"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2024 P2 Q13–Q14 (shape)",
+   "explanation": "Figures checked on 25 December 2026. OBR, Economic and fiscal outlook, October 2026. Employer national insurance rose to 15% in April 2025.",
+   "detail": "Section B · Essay 3"
+  }
+ ]
+}

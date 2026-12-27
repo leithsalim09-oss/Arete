@@ -1,0 +1,1007 @@
+{
+ "format": 1,
+ "id": "summer-economics-paper-1",
+ "title": "Economics Paper 1: Markets and Market Failure",
+ "subject": "econ",
+ "for": "Summer 2027",
+ "board": "AQA-style 7136/1",
+ "timeMinutes": 120,
+ "calculator": true,
+ "instructions": [
+  "Answer all questions in either Context 1 or Context 2 in Section A.",
+  "Answer one essay from Section B.",
+  "You are advised to spend 1 hour on Section A and 1 hour on Section B."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 80,
+ "sections": [
+  {
+   "name": "Section A",
+   "title": "Data response",
+   "choose": 1,
+   "of": [
+    "q01",
+    "q02"
+   ],
+   "marks": 40
+  },
+  {
+   "name": "Section B",
+   "title": "Essays",
+   "choose": 1,
+   "of": [
+    "q03",
+    "q04",
+    "q05"
+   ],
+   "marks": 40
+  }
+ ],
+ "questionCount": 5,
+ "printedMarks": 200,
+ "questions": [
+  {
+   "id": "goodbye-summer-economics-paper-1-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Perfect competition and monopoly",
+   "subtopic": "Monopoly power and regulation",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "Context 1: Heathrow Airport\n\nStudy Extracts A, B and C and then answer all parts of Context 1 which follow.\n\nExtract B: A runway that is always full\n\n 1  Heathrow handled a record 84 million passengers in 2025 with only two runways. It\n    has worked at about 99% of its capacity for more than ten years, apart from the\n    pandemic. Airlines cannot simply add flights. They need a slot, which is the right\n    to land or take off at a stated time, and there are none to spare.\n 5  The airport is owned by a private company. Since many passengers and airlines\n    cannot easily use another airport for long flights, the company has market power.\n    The Civil Aviation Authority (CAA) therefore limits what it may charge airlines\n    for each passenger. In December 2026 the CAA proposed an average of £29.32 for the\n    years 2027 to 2031. Heathrow had asked for much more, in order to pay for new\n10  baggage systems and buildings. The airlines wanted a cut.\n    Virgin Atlantic said that the regulator had missed a chance to give passengers\n    fair value. Heathrow said that the plan would not let it invest as much as it\n    needs to. Without a limit, supporters of regulation argue, a company with so\n    little competition could raise its charges far above its costs, and passengers\n15  would pay in the end through higher fares.\n\nSource: Areté, using data and statements from the Civil Aviation Authority and news reports, 2026\n\nExtract C: Should Heathrow grow?\n\n 1  Heathrow wants to build a third runway. In June 2026 the government said that\n    expansion could bring benefits of more than £40 billion to the UK and support\n    60 000 local jobs. More flights would mean more choice and stronger competition\n    between airlines, and exporters would find it easier to reach distant markets. The\n 5  government hopes to make a final decision in 2029.\n    In November 2026 a committee of MPs disagreed. It said that the project should be\n    ‘grounded for now’, because the plans had not met the government’s own tests on\n    the economy, climate, air quality and noise. The Climate Change Committee has said\n    that expansion does not fit the UK’s climate targets under present policies.\n10  Hundreds of thousands of people already live under the flight paths.\n    Cost is another worry. Heathrow puts the whole project at £49 billion, of which\n    £21 billion is for the runway and airfield. The money would come from private\n    investors, but they would expect to recover it through higher charges. The owner\n    of British Airways says that the plan is too expensive. Supporters reply that a\n15  full airport is a barrier to growth, and that a third runway would make the UK\n    better off.\n\nSource: Areté, using a government announcement and news reports, June to December 2026",
+   "parts": [
+    {
+     "label": "01",
+     "q": "Using the data in Extract A (Figure 1), calculate Heathrow’s share of all the passengers who used the four London airports in 2025. Give your answer to one decimal place.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to one decimal place with the % sign: 48.3%. Working: 84.5 / (84.5 + 42.8 + 29.8 + 17.8) × 100 = 84.5 / 174.9 × 100 = 48.313..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: the right figure without the % sign; OR the right answer to the wrong number of decimal places (48%, 48.31%); OR a correct method with one arithmetic slip. Including Manchester (40.8%) scores 1 mark if the method is otherwise correct"
+      ]
+     ]
+    },
+    {
+     "label": "02",
+     "q": "Explain how the data in Extract A show that Heathrow may have market power.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: market power is the ability to set a price above the competitive level because customers have few close substitutes"
+      ],
+      [
+       "",
+       "Figure 1: Heathrow had 84.5 million passengers in 2025, about twice as many as Gatwick (42.8 million), the next largest"
+      ],
+      [
+       "",
+       "It had almost half of the passengers at the four London airports"
+      ],
+      [
+       "",
+       "Figure 2: Heathrow wished to charge £34.19 for each passenger, which is £9.70 (about 40%) more than the £24.49 that airlines proposed"
+      ],
+      [
+       "",
+       "Why this is evidence: a firm that faced strong competition could not plan to raise its price from £28.40 to £34.19 without losing its customers; the need for a regulator suggests the same"
+      ],
+      [
+       "",
+       "Good answers may note limits: size is not the same as power; Heathrow’s share fell between 2015 and 2025 because its rivals grew faster (Stansted by 32%, Heathrow by 13%); Heathrow is full, which may explain its slow growth; a proposal is not an actual price; part of the difference may reflect planned investment"
+      ]
+     ]
+    },
+    {
+     "label": "03",
+     "q": "Extract B (lines 13–14) states that ‘a company with so little competition could raise its charges far above its costs’.\n\nWith the help of a diagram, explain how a limit on the price that a monopoly may charge can increase economic welfare.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: monopoly with AR, MR, MC and AC; profit-maximising price P1 and output Q1 where MR = MC; a price cap at P2 below P1, with output rising to Q2; gain in welfare (smaller deadweight loss) shaded"
+      ],
+      [
+       "",
+       "Without a cap the firm produces where MR = MC and charges P1, above marginal cost: allocative inefficiency"
+      ],
+      [
+       "",
+       "Some passengers who value the service at more than its cost are priced out: a deadweight loss of welfare"
+      ],
+      [
+       "",
+       "With a cap the firm cannot charge more than P2, so up to that output marginal revenue equals the capped price, and it pays the firm to produce more, up to Q2"
+      ],
+      [
+       "",
+       "Consumer surplus rises, supernormal profit falls, and price is closer to marginal cost"
+      ],
+      [
+       "",
+       "Application: airlines have few substitutes (Extract B, lines 5–6); a cap on charges can feed into lower fares"
+      ],
+      [
+       "",
+       "A cap also gives the firm a reason to cut its costs, since it may keep the savings until the next review"
+      ],
+      [
+       "",
+       "The result depends on where the cap is set: below average cost the firm would make a loss and cut investment (Extract B, lines 12–13)"
+      ],
+      [
+       "",
+       "Heathrow is full, so in the short run a lower charge may change who gains and not the number of passengers: a good point, but not required"
+      ],
+      [
+       "",
+       "Good answers mark both prices and outputs and refer to the shaded area"
+      ]
+     ]
+    },
+    {
+     "label": "04",
+     "q": "Extract C (lines 15–16) states that ‘a third runway would make the UK better off’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that building a third runway at Heathrow would increase economic welfare in the UK.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: economic welfare, social costs and benefits, externalities, cost–benefit analysis, monopoly power"
+      ],
+      [
+       "",
+       "Context: 99% of capacity (Extract B, line 2); benefits put at more than £40 billion and 60 000 local jobs (Extract C, lines 2–3); cost £49 billion (Extract C, line 11)"
+      ],
+      [
+       "",
+       "Case for: supply of slots shifts right; more choice, more competition between airlines and lower fares; consumer surplus rises"
+      ],
+      [
+       "",
+       "Positive externalities: trade, tourism, foreign investment; economies of scale for the hub; new jobs near the airport"
+      ],
+      [
+       "",
+       "Case against: negative externalities, such as noise, air pollution and carbon emissions; diagram with MSC above MPC and output above the social optimum"
+      ],
+      [
+       "",
+       "Third parties: people under the flight paths (Extract C, line 10); the climate targets (Extract C, line 9)"
+      ],
+      [
+       "",
+       "Cost and monopoly power: investors recover the money through higher charges, so passengers may gain less; Heathrow becomes larger still against its rivals; airlines object to the cost"
+      ],
+      [
+       "",
+       "Opportunity cost: skilled labour and capital that could be used elsewhere; expansion at other airports, better railways, better use of present capacity"
+      ],
+      [
+       "",
+       "Government failure: forecasts of benefits are uncertain and come partly from those who gain; long delays; pressure from powerful groups"
+      ],
+      [
+       "",
+       "Making it work better: taxes on emissions, limits on night flights, payments to residents, strong price regulation"
+      ],
+      [
+       "",
+       "Examples: other hub airports with more runways, such as Paris, Amsterdam and Frankfurt; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Evaluation: the value placed on noise and carbon decides the result; distribution (passengers and shareholders gain, residents lose); short run and long run; whether demand would move to airports abroad if Heathrow did not grow"
+      ],
+      [
+       "",
+       "‘Would’ is certain, but the evidence is not: the government and the MPs looked at the same project and disagreed"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion about welfare as a whole, and not only about growth or jobs"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2025 P1 Q01–Q04 (shape)",
+   "explanation": "Figures Passengers: Civil Aviation Authority airport data, 2015 and 2025. Charges: CAA, H8 final proposals, December 2026. Runway: government announcement of June 2026 and Transport Committee report of November 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract A. Figure 1: Passengers using the five busiest UK airports, 2015 and 2025. 2015: Heathrow 75.0, Gatwick 40.3, Stansted 22.5, Luton 12.3, Manchester 23.1; 2025: Heathrow 84.5, Gatwick 42.8, Stansted 29.8, Luton 17.8, Manchester 32.1 Figure 2: Average charge to airlines for each passenger at Heathrow: 2022–26, and the charges proposed for 2027–31 by the airlines, the regulator and Heathrow. Charge: 2022–26 28.40, Airlines 24.49, Regulator 29.32, Heathrow 34.19",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract A</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 1: Passengers using the five busiest UK airports, 2015 and 2025</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"246.8\" x2=\"542.0\" y2=\"246.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"250.8\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"199.6\" x2=\"542.0\" y2=\"199.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"203.6\" text-anchor=\"end\">40</text><line x1=\"64.0\" y1=\"152.4\" x2=\"542.0\" y2=\"152.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"156.4\" text-anchor=\"end\">60</text><line x1=\"64.0\" y1=\"105.2\" x2=\"542.0\" y2=\"105.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"109.2\" text-anchor=\"end\">80</text><line x1=\"64.0\" y1=\"58.0\" x2=\"542.0\" y2=\"58.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"62.0\" text-anchor=\"end\">100</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"58.0\" stroke=\"#000\"/><text x=\"111.8\" y=\"310.0\" text-anchor=\"middle\">Heathrow</text><text x=\"207.4\" y=\"310.0\" text-anchor=\"middle\">Gatwick</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">Stansted</text><text x=\"398.6\" y=\"310.0\" text-anchor=\"middle\">Luton</text><text x=\"494.2\" y=\"310.0\" text-anchor=\"middle\">Manchester</text><text x=\"12\" y=\"176.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 176.0)\">Passengers (million)</text><rect x=\"77.4\" y=\"117.0\" width=\"34.4\" height=\"177.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"94.6\" y=\"113.0\" text-anchor=\"middle\" font-size=\"11\">75.0</text><rect x=\"173.0\" y=\"198.9\" width=\"34.4\" height=\"95.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"190.2\" y=\"194.9\" text-anchor=\"middle\" font-size=\"11\">40.3</text><rect x=\"268.6\" y=\"240.9\" width=\"34.4\" height=\"53.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"285.8\" y=\"236.9\" text-anchor=\"middle\" font-size=\"11\">22.5</text><rect x=\"364.2\" y=\"265.0\" width=\"34.4\" height=\"29.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"381.4\" y=\"261.0\" text-anchor=\"middle\" font-size=\"11\">12.3</text><rect x=\"459.8\" y=\"239.5\" width=\"34.4\" height=\"54.5\" fill=\"#555\" stroke=\"#000\"/><text x=\"477.0\" y=\"235.5\" text-anchor=\"middle\" font-size=\"11\">23.1</text><rect x=\"111.8\" y=\"94.6\" width=\"34.4\" height=\"199.4\" fill=\"#fff\" stroke=\"#000\"/><text x=\"129.0\" y=\"90.6\" text-anchor=\"middle\" font-size=\"11\">84.5</text><rect x=\"207.4\" y=\"193.0\" width=\"34.4\" height=\"101.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"224.6\" y=\"189.0\" text-anchor=\"middle\" font-size=\"11\">42.8</text><rect x=\"303.0\" y=\"223.7\" width=\"34.4\" height=\"70.3\" fill=\"#fff\" stroke=\"#000\"/><text x=\"320.2\" y=\"219.7\" text-anchor=\"middle\" font-size=\"11\">29.8</text><rect x=\"398.6\" y=\"252.0\" width=\"34.4\" height=\"42.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"415.8\" y=\"248.0\" text-anchor=\"middle\" font-size=\"11\">17.8</text><rect x=\"494.2\" y=\"218.2\" width=\"34.4\" height=\"75.8\" fill=\"#fff\" stroke=\"#000\"/><text x=\"511.4\" y=\"214.2\" text-anchor=\"middle\" font-size=\"11\">32.1</text><rect x=\"12\" y=\"27\" width=\"14\" height=\"10\" fill=\"#555\" stroke=\"#000\"/><text x=\"32\" y=\"36\">2015</text><rect x=\"262\" y=\"27\" width=\"14\" height=\"10\" fill=\"#fff\" stroke=\"#000\"/><text x=\"282\" y=\"36\">2025</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Civil Aviation Authority, 2026. The first four airports serve London.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 2: Average charge to airlines for each passenger at Heathrow: 2022–26,</text><text x=\"8\" y=\"34\" font-weight=\"bold\">and the charges proposed for 2027–31 by the airlines, the regulator and</text><text x=\"8\" y=\"50\" font-weight=\"bold\">Heathrow</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"238.0\" x2=\"542.0\" y2=\"238.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"242.0\" text-anchor=\"end\">10</text><line x1=\"64.0\" y1=\"182.0\" x2=\"542.0\" y2=\"182.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"186.0\" text-anchor=\"end\">20</text><line x1=\"64.0\" y1=\"126.0\" x2=\"542.0\" y2=\"126.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"130.0\" text-anchor=\"end\">30</text><line x1=\"64.0\" y1=\"70.0\" x2=\"542.0\" y2=\"70.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"74.0\" text-anchor=\"end\">40</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"70.0\" stroke=\"#000\"/><text x=\"123.8\" y=\"310.0\" text-anchor=\"middle\">2022–26</text><text x=\"243.2\" y=\"310.0\" text-anchor=\"middle\">Airlines</text><text x=\"362.8\" y=\"310.0\" text-anchor=\"middle\">Regulator</text><text x=\"482.2\" y=\"310.0\" text-anchor=\"middle\">Heathrow</text><text x=\"12\" y=\"182.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 182.0)\">£ per passenger, 2024 prices</text><rect x=\"87.9\" y=\"135.0\" width=\"71.7\" height=\"159.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"123.8\" y=\"131.0\" text-anchor=\"middle\" font-size=\"11\">28.40</text><rect x=\"207.4\" y=\"156.9\" width=\"71.7\" height=\"137.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"243.2\" y=\"152.9\" text-anchor=\"middle\" font-size=\"11\">24.49</text><rect x=\"326.9\" y=\"129.8\" width=\"71.7\" height=\"164.2\" fill=\"#555\" stroke=\"#000\"/><text x=\"362.8\" y=\"125.8\" text-anchor=\"middle\" font-size=\"11\">29.32</text><rect x=\"446.4\" y=\"102.5\" width=\"71.7\" height=\"191.5\" fill=\"#555\" stroke=\"#000\"/><text x=\"482.2\" y=\"98.5\" text-anchor=\"middle\" font-size=\"11\">34.19</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: Civil Aviation Authority, December 2026.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "The labour market",
+   "subtopic": "Wage determination and labour shortages",
+   "difficulty": 1880,
+   "style": "exam",
+   "q": "Context 2: The market for teachers\n\nStudy Extracts D, E and F and then answer all parts of Context 2 which follow.\n\nExtract E: One employer, nearly half a million teachers\n\n 1  Almost all the money for teachers’ pay in England comes from the government. It\n    also decides, with advice from a review body, how much the pay scales in state\n    schools rise each year. A teacher who does not like the offer can move to a\n    private school or leave the profession, but for many subjects there is no other\n 5  large employer who needs the same skills.\n    The government can hold down pay because teachers have few other employers to go\n    to. Between 2010–11 and 2022–23 the real pay of experienced teachers fell by\n    13.5%. In real terms new teachers are now paid about the same as they were in\n    2010–11, while average earnings have grown.\n10  The results can be seen in schools. For every 1000 teachers there were two vacant\n    posts in 2019–20 and six in 2023–24. The figure has since come down to five. In\n    England 46% of secondary schools had at least one post empty or filled for a time\n    in 2023–24, against 17% in 2010–11. Shortages have been worst in subjects such as\n    physics, where graduates can earn more in industry. Many schools have had to use\n15  teachers who trained in another subject.\n\nSource: Areté, using data from the National Audit Office and the National Foundation for Educational Research, 2025 and 2026\n\nExtract F: Pay, bursaries or fewer hours?\n\n 1  In July 2026 the government announced that teachers’ pay would rise by 3.5% in\n    2026 and by 3% in 2027. The rises will take £1.8 billion of extra money over two\n    years. Unions wanted more, and some teachers threatened to strike. Researchers\n    estimate that pay would have to rise by about 7% by 2028–29 simply to keep up with\n 5  average earnings.\n    A rise for every teacher is an expensive way to find a few hundred more in\n    physics. The government also pays bursaries, grants of up to £29 000 for people\n    who train to teach chemistry, computing, mathematics and physics. When the bursary\n    for biology was cut from £26 000 to £5000, the number of applicants accepted fell\n10  by about half. Bursaries bring people into training, but some do not stay.\n    Others say that money is not the main problem. Full-time teachers work about 44\n    hours a week in term time, four more than other graduates do, and 84% of those who\n    left in a survey of 2024 blamed their workload. The labour market also matters.\n    When graduate jobs are scarce, as in 2026, teaching looks safer. Even so, many\n15  head teachers believe that higher pay is the only lasting solution to the shortage\n    of teachers.\n\nSource: Areté, using data from the Department for Education, the National Audit Office and the National Foundation for Educational Research, 2025 and 2026",
+   "parts": [
+    {
+     "label": "05",
+     "q": "Using the data in Extract D (Table 1), calculate how many new trainee physics teachers were needed in 2026–27. Give your answer to the nearest whole number.",
+     "scheme": [
+      [
+       "2",
+       "Correct answer to the nearest whole number: 810 (trainees). Working: 1061 / 1.31 = 809.92..."
+      ],
+      [
+       "",
+       "Award 1 mark only for: the right answer not rounded as asked (809.9); OR a correct method with one arithmetic slip. 1061 × 1.31 = 1390 scores 0"
+      ]
+     ]
+    },
+    {
+     "label": "06",
+     "q": "Explain how the data in Extract D show that a rise in the percentage of the number needed does not always mean that more teachers are being trained.",
+     "scheme": [
+      [
+       "4",
+       "Award ONE exact mark from 0 to 4 using the descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "4 marks: evidence that shows the claim (endpoints, changes and comparisons quoted) AND a clear explanation of how the data is evidence of it"
+      ],
+      [
+       "",
+       "3 marks: evidence that shows the claim AND an explanation of how"
+      ],
+      [
+       "",
+       "2 marks: some relevant evidence AND a limited explanation"
+      ],
+      [
+       "",
+       "1 mark: evidence that does not clearly show the claim, OR evidence with no explanation"
+      ],
+      [
+       "",
+       "Relevant: the percentage depends on two things, the number of trainees and the number that the government says are needed"
+      ],
+      [
+       "",
+       "Table 1: for all secondary subjects the percentage rose from 87% to 99%, but the number of trainees fell from 16 773 to 15 131, a fall of 1642 (9.8%)"
+      ],
+      [
+       "",
+       "Physics: the percentage rose from 75% to 131% although the number of trainees was almost the same (1063 and 1061)"
+      ],
+      [
+       "",
+       "Why this is evidence: the percentage can only have risen because the number needed was cut, from about 1417 to about 810 in physics"
+      ],
+      [
+       "",
+       "Contrast: in mathematics both the number and the percentage rose, so the two sometimes move together"
+      ],
+      [
+       "",
+       "Good answers may note limits: 2026–27 figures are provisional; lower need may be right if there are fewer pupils or fewer teachers leave; trainees do not all become teachers"
+      ]
+     ]
+    },
+    {
+     "label": "07",
+     "q": "Extract E (lines 6–7) states that ‘The government can hold down pay because teachers have few other employers to go to’.\n\nWith the help of a diagram, explain how a monopsony employer may pay a lower wage and employ fewer workers than a competitive labour market would.",
+     "scheme": [
+      [
+       "9",
+       "Levels of response: award ONE exact mark from 0 to 9 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (7–9 marks): well organised; develops one or more key issues; sound knowledge with few errors; good application to the context; clear chain of reasoning; a relevant, accurate diagram that is used (needed for the top of the level)"
+      ],
+      [
+       "",
+       "Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"
+      ],
+      [
+       "",
+       "Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used"
+      ],
+      [
+       "",
+       "Suggested diagram: supply of labour (AC), marginal cost of labour above it (MCL), demand (MRP); monopsony employment Q1 where MCL = MRP and wage W1 read from the supply curve; competitive wage W2 and employment Q2 where supply = MRP"
+      ],
+      [
+       "",
+       "Monopsony: a single (or dominant) buyer of labour. Application: the government sets pay in state schools and pays for almost all of it (Extract E, line 1)"
+      ],
+      [
+       "",
+       "To attract one more worker a monopsonist must raise the wage for all its workers, so the marginal cost of labour is greater than the wage"
+      ],
+      [
+       "",
+       "It employs workers up to the point where MCL = MRP, and pays only the wage needed to attract that number"
+      ],
+      [
+       "",
+       "Compared with a competitive market both the wage and employment are lower, and workers are paid less than their marginal revenue product"
+      ],
+      [
+       "",
+       "The power is greatest where workers have few other uses for their skills: inelastic supply of labour (Extract E, lines 4–5)"
+      ],
+      [
+       "",
+       "It is weaker for physics teachers, who can work in industry (Extract E, line 14), so supply is more elastic"
+      ],
+      [
+       "",
+       "Other points that earn credit: teachers’ unions and the review body limit the power; low pay may lead to vacancies"
+      ],
+      [
+       "",
+       "Good answers show all four values (W1, W2, Q1, Q2) and explain why MCL lies above supply"
+      ]
+     ]
+    },
+    {
+     "label": "08",
+     "q": "Extract F (lines 15–16) states that ‘higher pay is the only lasting solution to the shortage of teachers’.\n\nUsing the data in the extracts and your knowledge of economics, evaluate the view that higher pay is the best way to reduce the shortage of teachers.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of the data in the extracts"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Definitions: labour shortage (excess demand at the present wage), supply of labour, elasticity of supply, monopsony"
+      ],
+      [
+       "",
+       "Context: vacancies up from two to six for every 1000 teachers, then five (Extract E, lines 10–11); experienced teachers’ real pay 8.5% lower than in 2010–11 while average earnings are 6% higher (Figure 3)"
+      ],
+      [
+       "",
+       "Case for higher pay: extension along the supply curve and fewer leavers; teaching becomes more attractive than other graduate jobs; diagram with the wage rising to the level that removes excess demand"
+      ],
+      [
+       "",
+       "Where the employer is a monopsony, a higher wage may raise both pay and employment"
+      ],
+      [
+       "",
+       "It may also raise morale and productivity, and the quality of those who apply; benefits to pupils are a positive externality"
+      ],
+      [
+       "",
+       "Case against: cost, since a rise goes to every teacher (Extract F, lines 6–7); opportunity cost in other public services"
+      ],
+      [
+       "",
+       "Supply is inelastic in the short run: training takes a year, and few people hold the right degree"
+      ],
+      [
+       "",
+       "The shortage is not the same everywhere: more trainees than needed in physics and mathematics in 2026–27, fewer in English, biology and business studies (Table 1), so one pay rise for all is badly aimed"
+      ],
+      [
+       "",
+       "Alternatives: bursaries (Extract F, line 7), higher pay in shortage subjects only, fewer hours and less paperwork (Extract F, line 12), recruitment from abroad, larger classes, use of technology"
+      ],
+      [
+       "",
+       "Problems with the alternatives: people take the bursary and leave; different pay for different subjects may be seen as unfair"
+      ],
+      [
+       "",
+       "Government failure: targets that change each year hide the real position; pay awards that schools must fund themselves lead to fewer teachers"
+      ],
+      [
+       "",
+       "Examples: the cut in the biology bursary and the fall in the number of applicants accepted; a student’s own examples from other public services earn credit"
+      ],
+      [
+       "",
+       "Evaluation: pay relative to other jobs matters more than pay alone; the state of the economy, since a weak graduate jobs market helps recruitment; the main cause of leaving, pay or workload"
+      ],
+      [
+       "",
+       "The quotation says ‘only’ and the question says ‘best’: pay may be necessary but not sufficient"
+      ],
+      [
+       "",
+       "Judgement: a final conclusion which compares pay with at least one other policy"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P1 Q05–Q08 (shape)",
+   "explanation": "Figures Trainees: Department for Education, Initial Teacher Training Census 2026–27. Pay, vacancies, hours and bursaries: NFER annual report 2026. Schools with vacancies and reasons for leaving: National Audit Office, April 2025. Pay award: Department for Education, July 2026.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Extract D. Table 1: New trainee secondary teachers and share of the number needed, England, 2025–26 and 2026–27 Figure 3: Real pay compared with 2010–11, UK average earnings and teachers in England, 2022–23 and 2025–26. 2022–23: Average earnings +2, New teachers −5.6, Experienced teachers −13.5; 2025–26: Average earnings +6, New teachers 0, Experienced teachers −8.5",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1134 390\" style=\"width:1134px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"20\" font-weight=\"bold\" font-size=\"16\">Extract D</text><svg x=\"0\" y=\"30\" width=\"560\" height=\"262\" viewBox=\"0 0 560 262\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">Table 1: New trainee secondary teachers and share of the number needed, England</text><rect x=\"6.0\" y=\"28.0\" width=\"444.0\" height=\"184.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"444.0\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"450.0\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"450.0\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"450.0\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"450.0\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"143.0\" x2=\"450.0\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"166.0\" x2=\"450.0\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"189.0\" x2=\"450.0\" y2=\"189.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">Subject</text><text x=\"14.0\" y=\"66.0\"></text><text x=\"14.0\" y=\"89.0\">Physics</text><text x=\"14.0\" y=\"112.0\">Mathematics</text><text x=\"14.0\" y=\"135.0\">Biology</text><text x=\"14.0\" y=\"158.0\">English</text><text x=\"14.0\" y=\"181.0\">Business studies</text><text x=\"14.0\" y=\"204.0\">All secondary</text><line x1=\"138.5\" y1=\"28.0\" x2=\"138.5\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"146.5\" y=\"43.0\" font-weight=\"bold\">Trainees</text><text x=\"146.5\" y=\"66.0\">2025–26</text><text x=\"146.5\" y=\"89.0\">1063</text><text x=\"146.5\" y=\"112.0\">2549</text><text x=\"146.5\" y=\"135.0\">1466</text><text x=\"146.5\" y=\"158.0\">2004</text><text x=\"146.5\" y=\"181.0\">260</text><text x=\"146.5\" y=\"204.0\">16 773</text><line x1=\"212.7\" y1=\"28.0\" x2=\"212.7\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"220.7\" y=\"43.0\" font-weight=\"bold\">% of need</text><text x=\"220.7\" y=\"66.0\">2025–26</text><text x=\"220.7\" y=\"89.0\">75</text><text x=\"220.7\" y=\"112.0\">111</text><text x=\"220.7\" y=\"135.0\">149</text><text x=\"220.7\" y=\"158.0\">103</text><text x=\"220.7\" y=\"181.0\">29</text><text x=\"220.7\" y=\"204.0\">87</text><line x1=\"294.2\" y1=\"28.0\" x2=\"294.2\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"302.2\" y=\"43.0\" font-weight=\"bold\">Trainees</text><text x=\"302.2\" y=\"66.0\">2026–27</text><text x=\"302.2\" y=\"89.0\">1061</text><text x=\"302.2\" y=\"112.0\">2703</text><text x=\"302.2\" y=\"135.0\">592</text><text x=\"302.2\" y=\"158.0\">1782</text><text x=\"302.2\" y=\"181.0\">277</text><text x=\"302.2\" y=\"204.0\">15 131</text><line x1=\"368.5\" y1=\"28.0\" x2=\"368.5\" y2=\"212.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"376.5\" y=\"43.0\" font-weight=\"bold\">% of need</text><text x=\"376.5\" y=\"66.0\">2026–27</text><text x=\"376.5\" y=\"89.0\">131</text><text x=\"376.5\" y=\"112.0\">135</text><text x=\"376.5\" y=\"135.0\">88</text><text x=\"376.5\" y=\"158.0\">90</text><text x=\"376.5\" y=\"181.0\">23</text><text x=\"376.5\" y=\"204.0\">99</text><text x=\"8\" y=\"236\" font-size=\"11\" font-style=\"italic\">Source: Department for Education, December 2026. The government sets the number needed</text><text x=\"8\" y=\"250\" font-size=\"11\" font-style=\"italic\">for each subject every year. 2026–27 figures are provisional.</text></svg><svg x=\"574\" y=\"30\" width=\"560\" height=\"360\" viewBox=\"0 0 560 360\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"8\" y=\"18\" font-weight=\"bold\">Figure 3: Real pay compared with 2010–11, UK average earnings and teachers in</text><text x=\"8\" y=\"34\" font-weight=\"bold\">England, 2022–23 and 2025–26</text><line x1=\"64.0\" y1=\"294.0\" x2=\"542.0\" y2=\"294.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"298.0\" text-anchor=\"end\">-20</text><line x1=\"64.0\" y1=\"220.7\" x2=\"542.0\" y2=\"220.7\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"224.7\" text-anchor=\"end\">-10</text><line x1=\"64.0\" y1=\"147.3\" x2=\"542.0\" y2=\"147.3\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"151.3\" text-anchor=\"end\">0</text><line x1=\"64.0\" y1=\"74.0\" x2=\"542.0\" y2=\"74.0\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"78.0\" text-anchor=\"end\">10</text><line x1=\"64\" y1=\"294.0\" x2=\"542\" y2=\"294.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"294.0\" x2=\"64\" y2=\"74.0\" stroke=\"#000\"/><line x1=\"64\" y1=\"147.3\" x2=\"542\" y2=\"147.3\" stroke=\"#000\"/><text x=\"143.7\" y=\"310.0\" text-anchor=\"middle\">Average earnings</text><text x=\"303.0\" y=\"310.0\" text-anchor=\"middle\">New teachers</text><text x=\"462.3\" y=\"310.0\" text-anchor=\"middle\">Experienced teachers</text><text x=\"12\" y=\"184.0\" text-anchor=\"middle\" transform=\"rotate(-90 12 184.0)\">% change since 2010–11</text><rect x=\"86.3\" y=\"132.7\" width=\"57.4\" height=\"14.7\" fill=\"#555\" stroke=\"#000\"/><text x=\"115.0\" y=\"128.7\" text-anchor=\"middle\" font-size=\"11\">+2</text><rect x=\"245.6\" y=\"147.3\" width=\"57.4\" height=\"41.1\" fill=\"#555\" stroke=\"#000\"/><text x=\"274.3\" y=\"201.4\" text-anchor=\"middle\" font-size=\"11\">−5.6</text><rect x=\"405.0\" y=\"147.3\" width=\"57.4\" height=\"99.0\" fill=\"#555\" stroke=\"#000\"/><text x=\"433.7\" y=\"259.3\" text-anchor=\"middle\" font-size=\"11\">−13.5</text><rect x=\"143.7\" y=\"103.3\" width=\"57.4\" height=\"44.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"172.3\" y=\"99.3\" text-anchor=\"middle\" font-size=\"11\">+6</text><rect x=\"303.0\" y=\"147.3\" width=\"57.4\" height=\"0.0\" fill=\"#fff\" stroke=\"#000\"/><text x=\"331.7\" y=\"143.3\" text-anchor=\"middle\" font-size=\"11\">0</text><rect x=\"462.3\" y=\"147.3\" width=\"57.4\" height=\"62.3\" fill=\"#fff\" stroke=\"#000\"/><text x=\"491.0\" y=\"222.7\" text-anchor=\"middle\" font-size=\"11\">−8.5</text><rect x=\"12\" y=\"43\" width=\"14\" height=\"10\" fill=\"#555\" stroke=\"#000\"/><text x=\"32\" y=\"52\">2022–23</text><rect x=\"262\" y=\"43\" width=\"14\" height=\"10\" fill=\"#fff\" stroke=\"#000\"/><text x=\"282\" y=\"52\">2025–26</text><text x=\"8\" y=\"334.0\" font-size=\"11\" font-style=\"italic\">Source: National Foundation for Educational Research, 2026.</text></svg></svg>"
+   },
+   "detail": "Section A · Context 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Market structures",
+   "subtopic": "Oligopoly",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "Essay 1\n\nIn the 12 weeks to 17 May 2026 the five largest supermarket chains made 74% of all grocery sales in Great Britain. Tesco alone had 28%. Aldi and Lidl, which reached 10% between them for the first time in 2015, now have more than 19%. In a survey published in 2026, 32% of suppliers said that a supermarket had broken the code that is meant to protect them from unfair treatment.",
+   "parts": [
+    {
+     "label": "09",
+     "q": "Explain how barriers to entry may allow firms in an oligopoly to earn supernormal profit in the long run.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Oligopoly: a few large firms with a high concentration ratio, interdependence, differentiated products, barriers to entry"
+      ],
+      [
+       "",
+       "Supernormal profit: average revenue above average cost, which includes normal profit"
+      ],
+      [
+       "",
+       "Without barriers new firms would enter, supply would rise and price would fall until only normal profit was left"
+      ],
+      [
+       "",
+       "Economies of scale: a small entrant has higher average cost and cannot match prices (buying in bulk, distribution networks)"
+      ],
+      [
+       "",
+       "Sunk costs such as advertising and brand names; loyalty schemes that keep customers"
+      ],
+      [
+       "",
+       "Control of key inputs or sites: land near towns, long contracts with suppliers"
+      ],
+      [
+       "",
+       "Behaviour of existing firms: limit pricing, predatory pricing, the threat of a price war"
+      ],
+      [
+       "",
+       "Legal barriers: planning rules, patents in other industries"
+      ],
+      [
+       "",
+       "Diagram: profit-maximising firm with AR above AC in the long run"
+      ],
+      [
+       "",
+       "Example of low barriers: the growth of Aldi and Lidl shows that barriers can be overcome by firms with a different model and large resources"
+      ],
+      [
+       "",
+       "Level 3 answers develop a selection of barriers and link each to price, cost and lasting profit"
+      ]
+     ]
+    },
+    {
+     "label": "10",
+     "q": "Evaluate the view that the market power of large supermarkets does more harm than good.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Meaning of market power on both sides: selling power over shoppers (oligopoly) and buying power over suppliers (oligopsony)"
+      ],
+      [
+       "",
+       "Harm to suppliers: low prices, late payment and sudden changes to orders; farmers may leave the market, less investment, less variety later"
+      ],
+      [
+       "",
+       "Harm to shoppers: tacit collusion, prices that rise quickly and fall slowly, confusing offers; less choice where small shops close"
+      ],
+      [
+       "",
+       "Wider harm: pressure for cheap production may add to environmental costs; high streets lose trade"
+      ],
+      [
+       "",
+       "Good: economies of scale and buying power lead to lower costs, passed on where competition is strong (diagram: LRAC falling)"
+      ],
+      [
+       "",
+       "Good: innovation such as online delivery, long opening hours, quality control; reliable supply; jobs"
+      ],
+      [
+       "",
+       "Countervailing power: supermarkets are strong enough to resist large food companies"
+      ],
+      [
+       "",
+       "Contestability: Aldi and Lidl grew to more than 19%, which suggests that power is limited; profit margins of a few per cent on sales are low"
+      ],
+      [
+       "",
+       "Regulation: the Groceries Code Adjudicator, the Competition and Markets Authority and the merger that it blocked in 2019 (Sainsbury’s and Asda); government failure is possible if rules raise costs"
+      ],
+      [
+       "",
+       "Depends on: how strong competition is in a local area; whether savings are passed on; the size and choices of suppliers"
+      ],
+      [
+       "",
+       "Different groups: poorer households spend more of their income on food and gain most from low prices, while small farmers lose"
+      ],
+      [
+       "",
+       "‘More harm than good’ asks for a balance to be weighed, and this may differ between shoppers and suppliers"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2023 P1 Q09–Q10 (shape)",
+   "explanation": "Figures Market shares: Worldpanel by Numerator, 12 weeks to 17 May 2026 (28.2 + 15.2 + 11.5 + 10.8 + 8.6 = 74.3; Aldi 10.8 + Lidl 8.6 = 19.4). Suppliers: Groceries Code Adjudicator survey, April 2026.",
+   "detail": "Section B · Essay 1"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Market failure",
+   "subtopic": "Externalities and road use",
+   "difficulty": 1810,
+   "style": "exam",
+   "q": "Essay 2\n\nIn 2025 the average driver in the UK lost 59 hours in traffic jams, and the cost to the country was about £11 billion. Drivers in London lost 91 hours. Fuel duty is expected to raise almost nothing by 2050 as electric cars replace petrol ones. From April 2028 owners of electric cars will pay 3p for each mile that they drive, whatever the road and the time of day.",
+   "parts": [
+    {
+     "label": "11",
+     "q": "Explain why a road may be a public good at some times and not at others.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Public good: non-excludable and non-rival; quasi-public good: has these features only in part or only at times; private good: excludable and rival"
+      ],
+      [
+       "",
+       "Non-rival when quiet: at three in the morning one more car does not slow down any other"
+      ],
+      [
+       "",
+       "Rival when busy: each extra car takes up space and lengthens the journeys of the others (congestion)"
+      ],
+      [
+       "",
+       "Non-excludable for most roads: it is hard to collect a payment at every junction, so there would be free riders"
+      ],
+      [
+       "",
+       "Excludable where there are few ways in and out: toll motorways, bridges and tunnels"
+      ],
+      [
+       "",
+       "Technology changes this: cameras and satellite systems can charge by place and time"
+      ],
+      [
+       "",
+       "So a road can move between public, quasi-public and private good; the time of day and the place matter"
+      ],
+      [
+       "",
+       "Consequence: the free market would not provide most local roads, and roads that are free when busy are overused"
+      ],
+      [
+       "",
+       "Diagram: demand at quiet and busy times against a fixed capacity, or MSC above MPC once traffic passes a certain flow"
+      ],
+      [
+       "",
+       "Level 3 answers apply both properties to quiet and to busy roads and use examples"
+      ]
+     ]
+    },
+    {
+     "label": "12",
+     "q": "Evaluate the view that all drivers in the UK should be charged for each mile that they drive.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Reason for a charge: external costs of driving (congestion, pollution, noise, accidents, wear of the road), so MSC is above MPC; diagram with a charge equal to the external cost at the social optimum"
+      ],
+      [
+       "",
+       "Uses the price mechanism: drivers who value a journey least travel at another time, share or change to public transport"
+      ],
+      [
+       "",
+       "Replaces fuel duty as cars become electric; electric cars still cause congestion; those who use roads pay for them"
+      ],
+      [
+       "",
+       "Gains: faster journeys and higher productivity for firms, better reliability of buses, money for transport"
+      ],
+      [
+       "",
+       "Problems: a flat charge per mile is badly aimed, since a mile on an empty country road costs society little and a mile in a busy city costs a lot"
+      ],
+      [
+       "",
+       "Equity: people in rural areas have few buses or trains; the charge is regressive for those who must drive to work; those on low incomes may be driven off the road"
+      ],
+      [
+       "",
+       "Demand for car travel is price inelastic in the short run, so traffic may fall little although revenue is high"
+      ],
+      [
+       "",
+       "Government failure: setting the right charge needs a lot of information; cost of collection; privacy; evasion; fear of losing votes"
+      ],
+      [
+       "",
+       "Effect on other aims: a charge on electric cars may slow their adoption and raise emissions"
+      ],
+      [
+       "",
+       "Alternatives: higher fuel duty, charges only in congested areas, better public transport, more roads, rules on access, support for working at home"
+      ],
+      [
+       "",
+       "Examples: the London congestion charge (2003), the Stockholm charge, motorway tolls in France; a student’s own examples earn credit"
+      ],
+      [
+       "",
+       "Depends on: whether the charge replaces other taxes or is added to them; whether it varies by place and time; how the money is used"
+      ],
+      [
+       "",
+       "The word ‘all’ needs testing: lorries, rural drivers, disabled drivers"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA 2022 P1 Q11–Q12 (shape)",
+   "explanation": "Figures Congestion: INRIX Global Traffic Scorecard, December 2025. Electric Vehicle Excise Duty: HM Treasury, consultation response, July 2026.",
+   "detail": "Section B · Essay 2"
+  },
+  {
+   "id": "goodbye-summer-economics-paper-1-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "econ",
+   "topic": "Income and wealth distribution",
+   "subtopic": "Inequality and policy",
+   "difficulty": 1900,
+   "style": "exam",
+   "q": "Essay 3\n\nIn the UK an estate worth less than £325 000 pays no inheritance tax, and more can be passed on free of tax when a home goes to children. Above that level the main rate is 40%. The tax was expected to raise £8.7 billion in 2025–26, which is 0.7% of all government receipts. Some economists want it to raise far more, because large gifts from parents help some young people to buy a home while others cannot. Others call it a ‘death tax’ and want it to be abolished.",
+   "parts": [
+    {
+     "label": "13",
+     "q": "Explain the possible consequences, for individuals and for the economy, of a very unequal distribution of income and wealth.",
+     "scheme": [
+      [
+       "15",
+       "Levels of response: award ONE exact mark from 0 to 15 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): relevant answer with some weaknesses; reasonable knowledge; analysis not fully developed or partly confused"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): one or more relevant issues identified; very limited knowledge and analysis; little or no application"
+      ],
+      [
+       "",
+       "Individuals: poorer health, shorter lives, worse housing and lower achievement at school for those at the bottom"
+      ],
+      [
+       "",
+       "Less equal opportunities: wealthy families can pay for education, housing and unpaid work experience, so talent is wasted (lower human capital and productivity)"
+      ],
+      [
+       "",
+       "Poverty has external costs: crime, spending on health care and benefits"
+      ],
+      [
+       "",
+       "Demand: those with low incomes have a higher marginal propensity to consume, so inequality may reduce total spending; those on low incomes may borrow too much"
+      ],
+      [
+       "",
+       "Market outcomes: resources go to the wants of those who can pay, for example second homes and not cheaper homes (allocation follows purchasing power)"
+      ],
+      [
+       "",
+       "Power: wealthy people and firms may influence politics"
+      ],
+      [
+       "",
+       "Possible benefits: incentives to work, train, take risks and start firms; savings that pay for investment; wealth that is later shared through jobs and taxes"
+      ],
+      [
+       "",
+       "Diminishing marginal utility of income: an extra pound is worth less to a rich person, so total utility may be lower when income is very unequal"
+      ],
+      [
+       "",
+       "Lorenz curve or Gini coefficient may be used to describe inequality"
+      ],
+      [
+       "",
+       "Level 3 answers develop consequences for both individuals and the economy, with a clear chain for each"
+      ]
+     ]
+    },
+    {
+     "label": "14",
+     "q": "Assess the view that inheritance tax should be increased in order to make the distribution of wealth in the UK more equal.",
+     "scheme": [
+      [
+       "25",
+       "Levels of response: award ONE exact mark from 0 to 25 using the level descriptors below (no adding up of rows)"
+      ],
+      [
+       "",
+       "Level 5 (21–25 marks): sound, focused analysis and well-supported evaluation throughout and in a final conclusion that answers the exact question; good use of relevant examples"
+      ],
+      [
+       "",
+       "Level 4 (16–20 marks): sound, focused analysis with some supported evaluation; good use of data or examples"
+      ],
+      [
+       "",
+       "Level 3 (11–15 marks): some reasonable analysis, but evaluation generally unsupported; judgements not well supported"
+      ],
+      [
+       "",
+       "Level 2 (6–10 marks): fairly weak; limited knowledge and analysis; evaluation weak and unsupported"
+      ],
+      [
+       "",
+       "Level 1 (1–5 marks): very weak; little relevant knowledge; no real analysis or evaluation"
+      ],
+      [
+       "",
+       "Context: threshold £325 000, rate 40%, only 0.7% of receipts; most estates pay nothing"
+      ],
+      [
+       "",
+       "Case for: inherited wealth has nothing to do with the effort of the person who receives it, so taxing it is fair (equality of opportunity)"
+      ],
+      [
+       "",
+       "It breaks the passing on of advantage between generations; it can pay for services or grants for young people"
+      ],
+      [
+       "",
+       "Efficiency: it has less effect on the incentive to work of those who inherit than income tax has; they may even work more"
+      ],
+      [
+       "",
+       "Case against: the wealth was often taxed already as income; parents may save less or spend more, which reduces saving and investment"
+      ],
+      [
+       "",
+       "Avoidance: gifts made more than seven years before death, trusts, moving abroad; the very rich plan ahead and the middle pays"
+      ],
+      [
+       "",
+       "Family firms and farms may have to be sold to pay the tax; administration and valuation costs"
+      ],
+      [
+       "",
+       "Small effect: even if the revenue doubled, it would be small compared with the wealth held by the richest tenth"
+      ],
+      [
+       "",
+       "Alternatives: a yearly tax on property, reform of council tax, higher taxes on capital gains, fewer exemptions at the present rate, building more homes, better schools"
+      ],
+      [
+       "",
+       "Whether wealth should be more equal at all is a value judgement; how the tax affects behaviour is a positive question that needs evidence"
+      ],
+      [
+       "",
+       "Government failure: exemptions are won by powerful groups; frequent changes make planning hard"
+      ],
+      [
+       "",
+       "Depends on: how the increase is made (lower threshold, higher rate or fewer exemptions); how the money is used; how easily people avoid it"
+      ],
+      [
+       "",
+       "Trade-off between equity and efficiency, and whether it is large in this case"
+      ],
+      [
+       "",
+       "An overall judgement that answers the exact question and follows from the argument"
+      ]
+     ]
+    }
+   ],
+   "marks": 40,
+   "source": "AQA Nov 2021 P1 Q13–Q14 (shape)",
+   "explanation": "Figures Inheritance tax: OBR, tax by tax, inheritance tax, 2026.",
+   "detail": "Section B · Essay 3"
+  }
+ ]
+}

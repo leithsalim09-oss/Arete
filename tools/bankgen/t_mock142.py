@@ -97,7 +97,7 @@ def f_gp():
         rate = 1620 if lo == 1 else 1640
         out.append(item(APGP, rate, q_, scheme=scheme, source='Spec 4.3 (sigma notation for a geometric sum; layout of 2019 P2 Q8(a))', tpl='mks_sig_gp' if lo == 1 else 'mks_sig_gp_lo',
                         expl='Write out the first terms: %s, %s, %s, ... This is geometric with ratio %s and %d terms (r = %d to %d), so the sum is %s(1 - %s^%d)/(1 - %s) = %s.' % (
-                            F_(f(lo)), F_(f(lo + 1)), F_(f(lo + 2)), F_(k), n, lo, hi, F_(a), F_(k), n, F_(k), ans)))
+                            F_(f(lo)), F_(f(lo + 1)), F_(f(lo + 2)), F_(k), n, lo, hi, F_(a), ks, n, F_(k), ans)))
     return out
 
 

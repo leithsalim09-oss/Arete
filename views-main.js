@@ -94,7 +94,7 @@
         </div>
         <div class="col" style="flex:1 1 280px;display:flex;flex-direction:column;gap:20px">
           <div class="panel" style="flex:1" aria-label="Projected grade"><div class="label">Projected grade. ${A.esc(withExam.name)}</div>
-            <div style="display:flex;align-items:baseline;gap:14px"><span class="ph">${proj ? proj.grade : '--'}</span><span class="soft" style="font-size:15px">${exDays != null ? 'by exam day' : 'in 90 days'}</span></div>
+            <div style="display:flex;align-items:baseline;gap:14px"><span class="ph">${proj ? A.shownGrade(proj.grade) || 'Under B' : '--'}</span><span class="soft" style="font-size:15px">${exDays != null ? 'by exam day' : 'in 90 days'}</span></div>
             <div class="note">${gradeNote}</div>
             ${exDays != null && exDays >= 0 ? `<div style="margin-top:auto;display:flex;justify-content:space-between"><span class="label">${A.esc(withExam.name)} exam</span><span class="num" style="font-size:13px">${exDays} ${exDays === 1 ? 'day' : 'days'}</span></div>` : ''}</div>
           <a class="btn" href="#/papers" style="min-height:60px;font-size:17px">Race Simulator</a>
@@ -132,7 +132,7 @@
       const html = Object.keys(groups).map((g) => {
         const rows = groups[g].map((t) => {
           const s = A.tstate(t.id), e = A.topicNow(t.id, now), studied = e.rated || !!s.g, tg = A.topicGrade(t.id, now);
-          const meta = studied ? (s.last ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' : '') + (s.n ? s.n + ' QUESTIONS. ' : '') + (e.cards ? e.cards + (e.cards === 1 ? ' CARD' : ' CARDS') + ' PLAYED. ' : '') + 'RATED ' + A.fmt(e.r) + (tg.slip ? '. <span style="color:var(--yellow)">SLIPPED FROM ' + tg.base + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. YOUR FIRST PAPER OR LAP SETS IT, OR 3 OF ITS CARDS';
+          const meta = studied ? (s.last ? 'LAST ' + A.ago(s.last).toUpperCase() + '. ' : '') + (s.n ? s.n + ' QUESTIONS. ' : '') + (e.cards ? e.cards + (e.cards === 1 ? ' CARD' : ' CARDS') + ' PLAYED. ' : '') + 'RATED ' + A.fmt(e.r) + (tg.due ? '. <span style="color:var(--yellow)">DEFEND ' + tg.g + '</span>' : e.rust >= 1 ? '. <span style="color:var(--yellow)">RUST &minus;' + Math.round(e.rust) + '</span>' : '') : 'NO GRADE YET. A ROUND ON IT STARTS THE BAR TO B';
           const head = `<div style="flex:1 1 min(240px, calc(100% - 64px));min-width:0"><div style="font-size:16px;font-weight:600">${A.esc(t.name)}</div><div class="mono muted" style="font-size:12px;margin-top:2px">${meta}</div></div>
             ${A.gradeRing(tg)}${studied ? A.gradeBar(tg) : ''}
             ${t.custom ? `<button class="btn ghost sm" data-act="delTopic" data-id="${t.id}" aria-label="Delete ${A.esc(t.name)}">Delete</button>` : ''}`;
@@ -142,15 +142,15 @@
           if (!studied) return `<details class="trow">${summary}<div class="tdet">${lessons}</div></details>`;
           // open the row for the sub-topic breakdown and what to do next
           const subs = A.subStats(t.id).map((z) => { const pc = z.pct == null ? null : Math.round(z.pct * 100); return `<div class="sbar"><span class="sn">${A.esc(z.name)}</span><span class="bar"><i class="${pc == null ? '' : pc >= 70 ? 'ok' : pc < 40 ? 'bad' : 'am'}" style="width:${pc == null ? 0 : Math.max(3, pc)}%"></i></span><span class="mono sp">${pc == null ? 'NOT TRIED' : pc + '%'}</span><span class="mono muted sc">${z.seen}/${z.total}</span></div>`; }).join('');
-          const ng = tg.next || tg.g;
+          const ng = tg.next || tg.g || 'B';
           return `<details class="trow">${summary}
             <div class="tdet">${lessons}<p class="note" style="margin:0;color:var(--text)">${A.esc(A.gradeTip(tg))} <span class="muted">${Math.round(tg.conf * 100)}% sure of the rating.</span></p>
               ${subs ? `<div class="label" style="margin-top:4px">Sub-topics. Last score on each question you have done</div>${subs}` : '<p class="note" style="margin:0">No questions in the bank for this topic yet.</p>'}
-              <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${ng}" data-m="25">Sit ${/^[AE]/.test(ng) ? 'an' : 'a'} ${A.esc(ng)} paper</button>${tg.slip || tg.below ? `<button class="btn ghost sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${tg.g}" data-m="25">Defend ${A.esc(tg.g)}</button>` : ''}</div></div></details>`;
+              <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${ng}" data-m="25">Sit ${/^[AE]/.test(ng) ? 'an' : 'a'} ${A.esc(ng)} paper</button>${tg.due ? `<button class="btn ghost sm" data-act="gPaper" data-s="${cur.id}" data-ids="${t.id}" data-g="${tg.g}" data-m="25">Defend ${A.esc(tg.g)}</button>` : ''}</div></div></details>`;
         }).join('');
         const gs = groups[g].map((t) => A.topicGrade(t.id, now)).filter(Boolean);
         const avgs = gs.map((x) => x.r);
-        const mid = gs.length ? A.TOPIC_LADDER[Math.round(gs.reduce((a, x) => a + A.gradeIdx(x.g), 0) / gs.length)] : '';
+        const mid = gs.length ? A.TOPIC_LADDER[Math.round(gs.reduce((a, x) => a + A.gradeIdx(x.g), 0) / gs.length)] || 'UNDER B' : '';
         const avg = mid ? 'AVERAGE ' + mid : '--';
         return `<details class="panel sm" ${avgs.length ? 'open' : ''}><summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;list-style:none"><span style="font-size:18px;font-weight:600">${A.esc(g)}</span><span class="mono muted" style="font-size:13px">${groups[g].length} topics. ${gs.length} graded. ${avg}</span></summary>${rows}</details>`;
       }).join('');

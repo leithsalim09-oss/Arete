@@ -1,6 +1,6 @@
 // Run with node tools/checks/space-sync.cjs (needs Playwright). Two devices signed in to one account, against a small stand-in for the
 // Supabase table (supabase/space.sql), so no real data is touched. REST=http://localhost:3999 KEY=<jwt> uses a real PostgREST instead.
-// Name one or more parts to run only those: pages, papers, lessons, older, others.
+// Name one or more parts to run only those: pages, docs, papers, lessons, older, others.
 const assert = require('node:assert/strict'), http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..', '..'), ME = '11111111-1111-1111-1111-111111111111';
@@ -78,10 +78,24 @@ const answer = (table, method, url, body) => {
     await a.p.mouse.move(500, 600); await a.p.mouse.down(); await a.p.mouse.move(600, 620, { steps: 8 }); await a.p.mouse.up(); const at = Date.now(); await b.f.waitForFunction((x) => NB.ink.page.s.length === x + 1, n, { timeout: 45000 }); console.log(`  a stroke was on the other device after ${Math.round((Date.now() - at) / 1000)} s`);
     // half way through a stroke, nothing changes under the pen
     await a.write('one', [16, 300]); await a.sync(); await b.p.mouse.move(500, 500); await b.p.mouse.down(); await b.p.mouse.move(540, 510, { steps: 4 }); const m = await b.f.evaluate(() => NB.ink.page.s.length), wait = b.sync(); await b.p.waitForTimeout(700); assert.equal(await b.f.evaluate(() => NB.ink.page.s.length), m); await b.p.mouse.move(560, 520, { steps: 4 }); await b.p.mouse.up(); await wait; assert.equal(await b.f.evaluate(() => NB.ink.page.s.length), m + 2); await both(a, b);
+    // a paper picked on one is on every page of the other, with the writing as it was
+    const ink = () => b.f.evaluate(() => JSON.stringify(['one', 'two'].map((i) => NB.pages.get(i).s.map((k) => k.p)))), drew = await ink(); await a.f.click('#paper'); await a.f.click('[data-p=dots]'); await a.sync(); await b.sync(); assert.deepEqual(await b.f.evaluate(() => ['one', 'two'].map((i) => NB.pages.get(i).paper)), ['dots', 'dots']); assert.equal(await ink(), drew);
     // a device that has lost its pages gets them back, and never empties the others
     await b.f.evaluate(() => { NB.pages.clear(); NB.sets.clear(); return new Promise((ok) => { const r = indexedDB.open('arete-notebook', 1); r.onsuccess = () => { const t = r.result.transaction('pages', 'readwrite'); t.objectStore('pages').clear(); t.oncomplete = ok; }; }); }); await b.again(); l = await both(a, b); assert.ok(l.one && l.two); await quiet(a, b);
     // one page the cloud refuses doesn't stop the rest
     if (!process.env.REST) { table.refuse = 'one'; await a.write('one', [17, 340]); await a.write('two', [23, 170]); assert.equal(await a.sync(), 'error'); await b.sync(); assert.match((await b.all()).two, /23:ink@170/); table.refuse = ''; await both(a, b); }
+  };
+
+  // pages that run on from one another are one thing on every device, in order, and pages from before that stay apart
+  const docs = async (a, b) => {
+    await a.go(); await b.go(); const say = (d) => d.f.evaluate(() => [...NB.pages.values()].filter((x) => x.s.length).sort((x, y) => x.made - y.made).map((x) => [x.id, x.doc || x.id, x.s.length, x.tid && 1].join()));
+    const T = Date.UTC(2026, 11, 25, 18, 55), P = (id, made, tid) => ({ id, sid: 'maths', tid, made, at: made, q: null, qh: 56, s: [{ k: 'p', c: 'ink', w: 2.6, t: made, d: 5, p: [50, 120, 0.5, 90, 124, 0.5] }], paper: 'lined', night: false, mark: null });
+    await a.f.evaluate((l) => { const t = Q.topics.find((x) => x.sid === 'maths').id; l.forEach((x) => NB.pages.set(x.id, { ...x, tid: x.tid && t, s: x.s.map((k) => Ink.make(k)) })); return new Promise((ok) => { const r = indexedDB.open('arete-notebook', 1); r.onsuccess = () => { const w = r.result.transaction('pages', 'readwrite'); l.forEach((x) => w.objectStore('pages').put(NB.pages.get(x.id))); w.oncomplete = ok; }; }); }, [P('pmy00000old1', 1000, 1), P('pmy00000old2', 2000, 1), P('pmy00000new1', T, 1), P('pmy00000new2', T + 9, 1), P('pmy00000new3', T + 20, 1), P('pmy00000else', T + 30, null)]);
+    await a.again(); const want = ['pmy00000old1,pmy00000old1,1,1', 'pmy00000old2,pmy00000old2,1,1', 'pmy00000new1,pmy00000new1,1,1', 'pmy00000new2,pmy00000new1,1,1', 'pmy00000new3,pmy00000new1,1,1', 'pmy00000else,pmy00000else,1,']; assert.deepEqual(await say(a), want, 'only the pages that were in one scroll are joined');
+    await a.sync(); await b.sync(); assert.deepEqual(await say(b), want);
+    // a page added on the other device joins the end of it, and a new topic goes to all of it, on both
+    await b.f.evaluate(() => { NB.open(NB.pages.get('pmy00000new3'), true); const l = NB.ink.leaves; NB.open(l[l.length - 1].page, true); NB.ink.commit({ s: [Ink.make({ k: 'p', c: 'ink', w: 2.6, t: 5, d: 5, p: [50, 120, 0.5, 90, 124, 0.5] })] }); });
+    await b.f.click('#topic'); await b.f.click('#other'); await b.f.locator('#tlist [data-t]').nth(6).click(); await b.f.evaluate(() => NB.flush()); await b.sync(); await a.sync(); const l = await a.f.evaluate(() => [...NB.pages.values()].filter((x) => x.doc === 'pmy00000new1' && x.s.length).map((x) => x.tid)); assert.equal(l.length, 4); assert.equal(new Set(l).size, 1); assert.deepEqual(await say(a), await say(b)); await quiet(a, b);
   };
 
   const papers = async (a, b) => {
@@ -127,7 +141,7 @@ const answer = (table, method, url, body) => {
     const n = table.writes; await a.p.evaluate(() => { A.sync.s.session.uid = '22222222-2222-2222-2222-222222222222'; }); await a.write('one', [99, 400]); assert.equal(await a.sync(), 'other'); assert.equal(table.writes, n);
   };
   try {
-    const run = async ([name, f]) => { const t = cloud(f !== pages), a = await device(t), b = await device(t); await f(a, b, t); console.log('ok', name); await a.c.close(); await b.c.close(); }, list = Object.entries({ pages, papers, lessons, older, others }).filter(([n]) => process.argv.length < 3 || process.argv.includes(n));
+    const run = async ([name, f]) => { const t = cloud(f !== pages), a = await device(t), b = await device(t); await f(a, b, t); console.log('ok', name); await a.c.close(); await b.c.close(); }, list = Object.entries({ pages, docs, papers, lessons, older, others }).filter(([n]) => process.argv.length < 3 || process.argv.includes(n));
     if (process.env.REST) for (const x of list) await run(x); else await Promise.all(list.map(run));
     assert.deepEqual(errors, []); console.log('Space sync checks passed');
   } finally { await browser.close(); server.close(); }

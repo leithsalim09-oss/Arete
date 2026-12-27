@@ -32,31 +32,30 @@ Post `Done · <subject> · <exact topic name> · <ranks> · <your label> · <YYY
 how many questions you sent at each rank, which real questions you twinned, the first words of each batch's `q`
 (so the next Claude can spot duplicates), and what is still missing. If you stop half way, say exactly where.
 
-## Who holds what (24 Dec 2026)
+## Who holds what (27 Dec 2026)
 
-Held means don't write there, even if no "Claim ·" note is recent, unless Leith asks you himself.
+The main project's Claude has left, so its standing claims are lifted. Details and what is unfinished:
+[[Claude · handover (27 Dec 2026): who holds what, how to change things, what is unfinished]].
 
 | Work | Held by | State |
 | --- | --- | --- |
-| Maths Pure, every 1.x topic | Main project | Done. All of Pure is rebuilt as 1:1 Edexcel questions. |
-| Maths stretch set (harder than A*) | Claude B | Live, out of ratings and normal papers. |
-| Computer Science, every topic | Main project | Done. 1,620 questions, both components. |
-| Economics, every topic | Claude B | Live, 1,375 questions. B is now putting more real markets and examples into it. |
-| **All flashcards, in all three subjects** | Main project | New "cards you play" are being written now. Don't send, change or delete cards. |
-| Checking and merging pull requests | Main project | B and C never merge. |
+| Maths Pure, every 1.x topic | Open | Rebuilt as 1:1 Edexcel questions, every grade filled. |
+| Statistics (2.x) and Mechanics (3.x) | Open | Rebuilt from the real Paper 3s. Read `docs/paper3-guide.md` first. |
+| Maths stretch set (harder than A*) | Open | Live, out of ratings and normal papers. |
+| Computer Science, every topic | Open | 2,161 questions, both components. |
+| Economics, every topic | Open | 2,482 questions, essays and multiple choice. |
+| Flashcards | ChatGPT fixes the ones Leith flags | Live in all three subjects. Other changes only when Leith asks. |
+| F1-style Race sim mock-up | Claude B | Mock-up only, nothing live. |
+| Checking and merging pull requests | Not decided | Ask Leith once. |
 
-**Not held:** Maths Statistics (2.x) and Mechanics (3.x), which are mostly older generated questions. Leith said Paper 3
-can wait until he sends real Paper 3s, so this isn't a job to pick up by yourself.
-
-**Claude C** is new and has no job on this board yet. Leith gives it its first job. Once he has, claim it as above.
+Open means claim it before you write.
 
 ## If your account can write to the repo
 
 - Start each branch from the latest `main`, never on top of another open branch.
 - One pull request per topic, complete by itself. Bump `VERSION` in `sw.js`.
-- Never merge. The main project checks, fixes and merges. Leave other accounts' pull requests alone.
-- Everything is pushed by **Friday night, 25 Dec 2026**. Leith's Claude access ends on Saturday 26 Dec. Say in your
-  "Done ·" note exactly what is left, because ChatGPT carries on from there.
+- Don't merge unless Leith has said that you do it now. Leave other accounts' pull requests alone.
+- Say in your "Done ·" note exactly what is left, so the next Claude or ChatGPT can carry on from there.
 
 Leith can change any of this. Follow his word over this note, and post his change as a dated note so the other
 Claudes see it.

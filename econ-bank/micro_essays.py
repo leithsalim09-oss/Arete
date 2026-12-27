@@ -26,7 +26,7 @@ ITEMS.append(essay("econ-mock-feb27-B-micro-01", "micro", "Elasticity", "Elastic
    "Government failure arguments: information to set the tax, unintended consequences (substitution to worse products, cross-border shopping), political pressure, administration costs",
    "Evaluation: depends on PED (higher for young people and low-income groups), the size of the externality, whether the aim is revenue or reduced consumption, and the time period (demand more elastic in the long run); a combination is often best",
    OVERALL]),
- "Sugar levy rates and dates and the October 2026 vaping duty are real."))
+ "Sugar levy rates and dates and the October 2026 vaping duty are real. The stimulus was written before the duty started on 1 October 2026."))
 
 ITEMS.append(essay("econ-mock-feb27-B-micro-02", "micro", "The labour market", "Wage differentials and discrimination",
  "11 style: AQA 2023 P1 Q11 ('Explain the determinants of ...') and AQA 2022 P1 Q13 (causes of pre-tax income inequality); 12 twins AQA 2022 P1 Q14 ('Evaluate whether the best way to ...'); context: Nov 2021 P1 Q08 (policies to reduce the ethnic pay gap)",

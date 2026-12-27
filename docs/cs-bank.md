@@ -100,7 +100,100 @@ A*; a longer run of routine arithmetic (routing tables, probing, Amdahl with a c
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
-Both components are covered (1,620 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+Both components are covered (1,744 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+
+## Second check and rewording (25 Dec 2026)
+
+- `python3 tools/csbank/check.py` reads the built pack the way the app does and works the answers out again from the
+  printed text and figures: SQL on SQLite, assembly, binary and floating point, hashing, lowest cost routes, transfer
+  times, ciphers and Amdahl. Run it after every `gen.py`; it must say 0 problems.
+- Rewording a question: edit the module, run `python3 tools/csbank/reword.py`, then `gen.py`. The first writes
+  `kept_ids.json`, so the reworded question keeps its old id and the progress made on it.
+- "Describe three ..." schemes use `named()` in `core.py`, which gives the name and the description a row each.
+
+Added the same day, for Component 2 (each has a `why`):
+
+- `t_datarep2.py` (46): negative numbers in floating point both ways, normalising a negative mantissa, adding in
+  hexadecimal, signed overflow, multiplying with shifts and adds, the three kinds of shift, comparing formats, and
+  programs that go wrong because of how numbers are stored.
+- `t_sql2.py` (13): the commands in the specification's Note 4 that no question used before (OR, <>, GROUP BY,
+  parentheses), three tables, NOT IN, queries to correct or read, second normal form and anomalies.
+- `t_files2.py` (6): file organisation and shared data as calculations (record position, reads for each kind of
+  search, recovery from a transaction log, the lost update).
+
+Component 1 (same day):
+
+- `check_c1.py`, called by `check.py`, works the Component 1 answers out again from the printed question: Boolean steps
+  and tables, BNF, trees, stacks and queues, linked lists, routes, sort and search traces, trace tables, recursion,
+  token streams, model algorithms, and Big O by counting the lines that run as n doubles. Prose points cannot be
+  checked by script: they were read.
+- `t_c1prog2.py` (32): arrays of up to three dimensions, records, choosing a structure, stacks at work, new algorithms to
+  write, faulty ones to dry run and mend, Boolean logic from a context, growth rates with numbers, compression measures.
+  Every listing and model answer is run by `pseudo.py` when the pack is built.
+- `t_c1theory2.py` (27): lines of the specification with little or nothing in the bank before (standardisation, visual
+  and mark-up languages, real-time systems, design review, spoken input, backups with sizes, symbol tables,
+  optimisation, errors by stage), each in a context, and the topics with the lowest marks in the June 2026 report.
+- Before adding to either component, compare the draft with the `goodbye/` papers and the papers kept unseen, and never
+  repeat them.
+
+## Filling every grade (26 Dec 2026)
+
+Leith asked for plenty of different questions at every grade a topic really reaches. New modules, each question with a
+`why` and compared with the unseen and `goodbye/` papers:
+
+- `t_feb_top2.py` (41): the February topics that were light on A* (databases, hashing, security, operating systems,
+  networks). Update and rehash algorithms, page swapping, priority timelines, partitions, double buffering, a man in the
+  middle of Diffie-Hellman, signing then encrypting, packets and acknowledgements.
+- `t_c1_structs2.py` (57): linked lists in arrays, arrays and records, procedures and parameters, graphs and shortest paths.
+- `t_c1_algos2.py` (66): algorithms, searching, sorting, stacks and queues, testing.
+- `t_c1_theory2.py` (48): trees, recursion, Big O and objects, in kinds the bank did not have.
+- `t_feb_more2.py` (60): second February round, aimed at the items with the lowest facility (TCP handshake, multiplexing,
+  scheduling, virtual memory, distributed data, precedence in SQL conditions, reading a log).
+- `t_c1_society2.py` (31): software development, legal and ethical issues, programming fundamentals, Boolean laws.
+- `t_c1_more2.py` (77): second round for the Component 1 topics that were still thin at A and A*.
+- `t_c1_first2.py` (37): exam-style questions at B for recursion, searching, sorting, objects, Big O, stacks and trees, whose
+  easy questions had been short drills (the grade pages use exam-style questions only), and legal scenarios at A.
+- `runs.py`: shared helpers. `out` runs a listing with `pseudo.py` and returns its output, so that every trace, model
+  answer and "state the output" is asserted when the bank is built.
+
+Total after this: 2,161 questions (417 new). The tables above are from 25 December. The app prints its own line numbers
+beside `code`, so never put numbers in the listing.
+
+### More questions for back-to-back papers (27 Dec 2026)
+
+The paper picker was asked for eight 40 mark papers in a row on every topic at every grade
+(`node tools/checks/paper-supply.cjs`). Most Component 1 topics ran out of questions at the grade after one or two papers,
+so 301 were added, all exam style and every one a new kind:
+
+- `t_race_b1_2.py`, `t_race_b2_2.py`, `t_race_b3_2.py`, `t_race_b4_2.py`: grade B, short questions in several parts.
+- `t_race_a1_2.py`, `t_race_a2_2.py`: grades A and A* for the thirteen thinnest topics, with full algorithms and essays.
+- `t_race_s1_2.py`, `t_race_s2_2.py`: grade A* only, so that several S papers in a row on one topic repeat nothing.
+
+`kit()` in `t_race_b1_2.py` is the shortest way to write one: marks and points in one string, split by `|`.
+Total now: 2,527 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
+beyond stock phrases).
+
+### How high the real exam goes
+
+Marks come from the examiner reports (`docs/cs-examiner-reports.md`): under 35% is A*, 35 to 60% is A, over 60% is B. A full
+algorithm (7 to 9 marks) and a banded essay are A* on any topic.
+
+| Topic | Hardest real evidence | Top grade |
+| --- | --- | --- |
+| Boolean logic | simplification 52 to 67%, truth tables 81 to 82% | **A** (`A.TOPIC_CAP_CS` in `grades.js`) |
+| Trees | build and delete 90%+, pointer arrays 44%, algorithms on the arrays | A*, only through algorithms and recursion |
+| Graph and path algorithms | route items 86%, no hard item yet | A*, only through written algorithms and essays. Our reading of the spec, not proved by a paper |
+| Data representation | 73 to 95%, floating point limits and errors lower | A*, only on floating point |
+| Networks | TCP/IP 27%, multiplexer 23 to 31% | A* |
+| Operating systems | virtual memory 24%, scheduling 27%, partitions 30% | A* |
+| Databases and files | double booking 17%, distributed 21%, random access 29% | A* |
+| Cyber security | symmetric against asymmetric 17%, Diffie-Hellman process 35% | A* |
+| Algorithms, searching, sorting, linked lists, stacks, data structures, testing | full algorithms 42 to 76% | A* for a full algorithm |
+| Procedures and recursion | scope and lifetime 33% | A* |
+| Objects, fundamentals, Big O | procedural against objects 37%, high-level in real time 37%, Big O 42 to 54% | A mostly, A* for essays and unseen kinds |
+| Software development, legal | version management 26%, documentation 35%, legislation 33%, essays 29 to 44% | A* |
+
+No Comp Sci paper sets an S. The S rung in the app is the hardest half of a topic's A* questions.
 
 ## Adding more
 

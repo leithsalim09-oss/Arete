@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   const saved = () => p.evaluate(() => ({ papers: A.state.papers || [], matches: A.state.matches, ratings: A.state.ratings, sprints: A.state.sprints, seen: A.state.questions.filter((q) => q.lastSeen || q.miss || q.n).map((q) => q.id) }));
   const ink = () => p.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-ink', 1); r.onupgradeneeded = () => r.result.createObjectStore('ink', { keyPath: 'id' }); r.onsuccess = () => { const g = r.result.transaction('ink').objectStore('ink').getAllKeys(); g.onsuccess = () => { r.result.close(); ok(g.result.filter((k) => k.startsWith('paper:')).length); }; }; }));
   const start = async () => { await p.evaluate(() => { location.hash = '#/papers'; }); await p.click('[data-act=v4start]'); await hash('#/papers/sit'); };
-  const write = async () => { const pad = await p.waitForSelector('.pad canvas'); await pad.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const r = await pad.boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); await p.mouse.move(r.x + 160, r.y + 60, { steps: 8 }); await p.mouse.up(); };
+  const write = async () => { const pad = await p.waitForSelector('.pad canvas'); await pad.evaluate((c) => window.scrollBy(0, c.getBoundingClientRect().top - 300)); await p.waitForTimeout(300); const r = await pad.boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); await p.mouse.move(r.x + 160, r.y + 60, { steps: 8 }); await p.mouse.up(); };
 
   await p.goto(url); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000);
   await start(); const before = await saved();
@@ -46,7 +46,7 @@ const server = http.createServer((req, res) => {
 
   // a topic drill goes back to Mocks
   await p.evaluate(() => { location.hash = '#/wheel?t=' + A.subject('maths').topics.find((t) => t.name.startsWith('1.8.7 ')).id; });
-  await p.click('.mks button:not([disabled])'); await hash('#/papers/sit'); const shape = await p.evaluate(() => A.paperInProgress().shape);
+  await p.waitForSelector('.tdo .go.big'); await p.evaluate(() => A.v4.drill('maths', A.parseRoute().q.t, 10, 'B')); await hash('#/papers/sit'); const shape = await p.evaluate(() => A.paperInProgress().shape);
   await p.click('.sit [data-act=v4drop]'); await hash(shape ? '#/test?subject=maths' : '#/papers');
   assert.deepEqual(await saved(), before, 'nothing was marked or rated');
 

@@ -72,7 +72,7 @@ def lin(p, q):
 def b184_sum_parts():
     """Real (B): banner; (a) write lim Σ x e^(2x) δx (x = 0 to 3) as an integral, 1 mark; (b) hence show it = Ae^6 + B, 4 marks."""
     out = []
-    for k_, b_ in [(3, 1), (2, 2), (1, 4), (3, 2), (1, 3), (2, 1), (4, 1), (1, 2), (Q_(1, 2), 4), (Q_(1, 2), 2)]:
+    for k_, b_ in [(3, 1), (2, 2), (1, 4), (3, 2), (1, 3), (2, 1), (4, 1), (1, 2), (Q_(1, 2), 4), (Q_(1, 2), 6)]:
         f = x * exp(k_ * x)
         val = simplify(integrate(f, (x, 0, b_)))
         m_ = k_ * b_

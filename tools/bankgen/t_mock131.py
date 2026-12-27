@@ -310,7 +310,7 @@ def f_circle_k_line():
         # check: radius real on the whole range
         lo, hi = float(h - math.sqrt(n)), float(h + math.sqrt(n)); rk = math.sqrt(F / (al * al + be * be))
         assert lo < -rk and hi > rk
-        out.append(item(MEET, 1880, q_, parts=parts, source='2023 P1 Q10', tpl='mk131_circle_k_line',
+        out.append(item(MEET, 1935, q_, parts=parts, source='2023 P1 Q10', tpl='mk131_circle_k_line',
                         expl='Completing the square gives centre (%s, %s) and r^2 = %s. Substituting the line gives a quadratic in x; two distinct points means b^2 - 4ac > 0, which simplifies to %s. The critical values are %s, so k < %s or k > %s. Twin of 2023 P1 Q10.' % (
                             co(-al, 'k'), co(be, 'k'), poly_txt([(al * al + be * be, 'k^2'), (-F, '')]), kq, crit, lo_t, hi_t)))
     return out
@@ -386,7 +386,7 @@ def f_line_range():
 
 FAMILIES = [f_tangent, f_ellipse_circle, f_lens, f_tangent_k, f_param_circle, f_far_point, f_circle_k_line, f_two_circles, f_origin_inside, f_line_range]
 TPL_RATE = {'mk131_tangent': 1680, 'mk131_ellipse_circle': 1800, 'mk131_lens': 1800, 'mk131_tangent_k': 1720, 'mk131_param_circle': 1920,
-            'mk131_far_point': 1600, 'mk131_circle_k_line': 1880, 'mk131_two_circles': 1780, 'mk131_origin_inside': 1600, 'mk131_line_range': 1760}
+            'mk131_far_point': 1600, 'mk131_circle_k_line': 1935, 'mk131_two_circles': 1780, 'mk131_origin_inside': 1600, 'mk131_line_range': 1760}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
 
 

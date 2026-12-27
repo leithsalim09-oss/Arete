@@ -33,8 +33,8 @@ def register(B):
              'Which one of the following is most likely to cause the demand curve for %s to shift to the right?' % good,
              'A fall in the price of %s' % comp,
              ['A fall in the cost of producing %s' % good, 'A fall in the price of %s' % good, 'A fall in the price of %s' % sub_, 'A rise in the price of %s' % comp],
-             '%s and %s are complements: they are used together, so when %s become%s cheaper, using %s costs less and more are demanded at every price. A change in the good\'s own price is a movement along the demand curve, '
-             'a lower cost of production shifts supply, and a cheaper substitute (%s) would shift demand to the left.' % (good.capitalize(), comp, comp, '' if comp.endswith('s') else 's', good, sub_))
+             '%s and %s are complements: they are used together, so when %s become%s cheaper, using %s costs less and more are demanded at every price. A fall in the good\'s own price is a movement along the demand curve, '
+             'cheaper production shifts supply, and dearer complements or cheaper substitutes shift demand to the left.' % (good.capitalize(), comp, comp, '' if comp.endswith('s') else 's', good))
     T.mc(DEM, (1620, 'inferior good in a recession: 2023 P3 mid-range items on income'), 'AQA 2023 P3 MCQ 01 (shape)',
          'During a recession, average real incomes fall. Other things being equal, what is the most likely effect on the market for a supermarket\'s cheapest value-range pasta, an inferior good?',
          'Demand shifts to the right and the price tends to rise',
@@ -134,7 +134,7 @@ def register(B):
          'Figure 1 shows the market for electric bikes, which move from equilibrium E to equilibrium F.\n\nWhich one of the following combinations could have caused this change?',
          'A fall in the price of batteries and a rise in petrol prices',
          ['A fall in the price of batteries and a fall in bus fares', 'A rise in the price of batteries and a rise in petrol prices', 'A new tax on electric bikes and a rise in consumers\' incomes', 'A subsidy to makers of electric bikes and a fall in the number of cycle lanes'],
-         'Both curves have shifted right. Cheaper batteries, an input, increase supply; dearer petrol, the fuel for a substitute, increases demand. Each of the other pairs has at least one shift in the wrong direction: cheaper bus fares or fewer cycle lanes would cut demand, while dearer batteries or a tax would cut supply.', fig)
+         'Both curves have shifted right. Cheaper batteries, an input, increase supply; dearer petrol, the fuel for a substitute, increases demand. Each of the other pairs has at least one shift in the wrong direction: anything that makes cycling less attractive or a rival cheaper would cut demand, while a tax or dearer parts would cut supply.', fig)
     combos = [('demand increases and supply increases', 'quantity rises, but price may rise or fall', 'oat milk', 1660), ('demand increases and supply decreases', 'price rises, but quantity may rise or fall', 'olive oil', 1670), ('demand decreases and supply increases', 'price falls, but quantity may rise or fall', 'printed newspapers', 1680)]
     allr = ['quantity rises, but price may rise or fall', 'price rises, but quantity may rise or fall', 'price falls, but quantity may rise or fall', 'quantity falls, but price may rise or fall', 'price and quantity both rise', 'price and quantity both fall']
     for sh, res, good, r_ in combos:
@@ -368,7 +368,7 @@ def register(B):
             'Evaluate the view that governments should not interfere in the market for one good because of the effects on other markets.',
             ['Meaning: intervention (taxes, subsidies, regulation, price controls) in one market has knock-on effects through related markets; some are unintended consequences, a form of government failure',
                   'For the view: ethanol blending raised food prices, which hurts the poor most, and led to forest being cleared (new externalities)',
-                  'Examples: about 40% of US maize now goes to ethanol; Berlin froze rents in 2020 and the number of homes advertised to let fell; the UK Soft Drinks Industry Levy of 2018 led firms to cut sugar and shifted demand to other drinks',
+                  'Examples: over a third of the US maize crop goes to ethanol; Berlin froze rents in 2020 and the number of homes advertised to let fell; the UK Soft Drinks Industry Levy of 2018 led firms to cut sugar and shifted demand to other drinks',
                   'Governments lack the information to predict every link; new distortions may be worse than the first problem; policies are hard to reverse once groups depend on them',
                   'Against the view: effects on other markets can be the aim or a benefit, for example a carbon tax that raises demand for renewables, or a sugar levy that shifts demand to water',
                   'If the first market fails (externalities, monopoly, information failure), leaving it alone also harms related markets: pollution from petrol affects health and farming',

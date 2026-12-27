@@ -15,13 +15,13 @@ x, a_ = symbols('x a')
 RATE = {}
 
 
-def item(sub, rate, q, parts=None, expl='', source='', diagram=None, tpl=''):
+def item(sub, rate, q, parts=None, expl='', source='', diagram=None, tpl='', scheme=None):
     def tidy(t):
         import re
         t = t.replace('**', '^').replace('*', ' ').replace('  ', ' ')
         return re.sub(r'(?<![\^\d])(\d) ([xa])\b', r'\1\2', t)
-    parts = [(tidy(p), [[c[0], tidy(c[1])] for c in b]) for p, b in parts]
-    it = Q(T, sub, 'exam', tidy(q), parts=parts, expl=expl, source=source)
+    rows = lambda b: [[c[0], tidy(c[1])] for c in b]
+    it = Q(T, sub, 'exam', tidy(q), parts=[(tidy(p), rows(b)) for p, b in parts or []], scheme=rows(scheme or []), expl=expl, source=source)
     if diagram: it['diagram'] = {'type': 'svg', 'svg': diagram}
     it['tpl'] = tpl; it['_r'] = rate
     return it
@@ -66,11 +66,10 @@ def f_ft_two_a():
         x2 = '(a %s %d)x^2' % ('+' if m > 0 else '-', abs(m)) if m else 'ax^2'
         ft = '%s + %s %s %s' % (co(c3, 'x^3'), x2, '+' if c1 > 0 else '-', co(abs(c1), 'x')) + ' ' + ('+ ' + co(k, 'a') if k > 0 else '- ' + co(-k, 'a'))
         q_ = 'f(x) = %s\nwhere a is a constant.\nGiven that %s is a factor of f(x), find the value of a.' % (ft, lin(r))
-        parts = [('Find the value of a.',
-                  [['M1', 'sets f(%d) = 0' % r],
-                   ['dM1', 'solves the linear equation in a'],
-                   ['A1', 'a = %d' % av]])]
-        out.append(item(FT, 1600, q_, parts=parts, source='2019 P1 Q1', tpl='mk125_ft_two_a',
+        scheme = [['M1', 'sets f(%d) = 0' % r],
+                  ['dM1', 'solves the linear equation in a'],
+                  ['A1', 'a = %d' % av]]
+        out.append(item(FT, 1600, q_, scheme=scheme, source='2019 P1 Q1', tpl='mk125_ft_two_a',
                         expl='By the factor theorem f(%d) = 0. Substituting x = %d gives a linear equation in a, so a = %d. Twin of 2019 P1 Q1.' % (r, r, av)))
     return out
 
@@ -85,11 +84,10 @@ def f_ft_cubic_x():
         inner = ('%s %s %d' % (co(cx, 'a'), '+' if d > 0 else '-', abs(d))) if cx > 0 else ('%d - %s' % (d, co(-cx, 'a')))
         ft = 'ax^3 %s %s + (%s)x %s %d' % ('+' if b > 0 else '-', co(abs(b), 'x^2'), inner, '+' if e > 0 else '-', abs(e))
         q_ = 'f(x) = %s\nwhere a is a constant.\nGiven that %s is a factor of f(x), find the value of a.\nYou must make your method clear.' % (ft, lin(r))
-        parts = [('Find the value of a.',
-                  [['M1', 'attempts f(%d) = 0' % r],
-                   ['M1', 'solves the resulting linear equation in a'],
-                   ['A1', 'a = %d' % av]])]
-        out.append(item(FT, 1600, q_, parts=parts, source='2021 Nov P1 Q1', tpl='mk125_ft_cubic_x',
+        scheme = [['M1', 'attempts f(%d) = 0' % r],
+                  ['M1', 'solves the resulting linear equation in a'],
+                  ['A1', 'a = %d' % av]]
+        out.append(item(FT, 1600, q_, scheme=scheme, source='2021 Nov P1 Q1', tpl='mk125_ft_cubic_x',
                         expl='Set f(%d) = 0 (factor theorem). Watch the powers: a(%d)^3 is %d a, not a^3. Collect the a terms: a = %d. Twin of 2021 Nov P1 Q1.' % (r, r, r ** 3, av)))
     return out
 
@@ -103,11 +101,10 @@ def f_ft_product():
         sol = solve(f.subs(x, r), k); kv = sol[0]
         assert kv.is_integer, (p, q, c, r, kv)
         q_ = 'f(x) = (x - %d)(%s + k) - %d\nwhere k is a constant.\nGiven that %s is a factor of f(x), find the value of k.' % (p, poly_txt([(1, 'x^2'), (q, 'x')]), c, lin(r))
-        parts = [('Find the value of k.',
-                  [['M1', 'attempts f(%d) = 0' % r],
-                   ['M1', 'solves the linear equation in k'],
-                   ['A1', 'k = %d' % kv]])]
-        out.append(item(FT, 1620, q_, parts=parts, source='2022 P1 Q2', tpl='mk125_ft_product',
+        scheme = [['M1', 'attempts f(%d) = 0' % r],
+                  ['M1', 'solves the linear equation in k'],
+                  ['A1', 'k = %d' % kv]]
+        out.append(item(FT, 1620, q_, scheme=scheme, source='2022 P1 Q2', tpl='mk125_ft_product',
                         expl='f(%d) = (%d)(%d + k) - %d = 0, which is linear in k: k = %d. No need to expand the product first. Twin of 2022 P1 Q2.' % (
                             r, r - p, r * r + q * r, c, kv)))
     return out
@@ -122,11 +119,10 @@ def f_ft_k_two():
         kv = solve(g.subs(x, r), k)[0]; assert kv.is_integer, (c3, c2, m, r, kv)
         gt = '%s %s %s + (k %s %d)x + k' % (co(c3, 'x^3'), '+' if c2 > 0 else '-', co(abs(c2), 'x^2'), '+' if m > 0 else '-', abs(m))
         q_ = 'g(x) = %s\nwhere k is a constant.\nGiven that (x - %d) is a factor of g(x), find the value of k.' % (gt, r)
-        parts = [('Find the value of k.',
-                  [['M1', 'attempts g(%d) = 0' % r],
-                   ['dM1', 'collects the k terms and solves: %dk = %d' % (r + 1, kv * (r + 1))],
-                   ['A1', 'k = %d' % kv]])]
-        out.append(item(FT, 1600, q_, parts=parts, source='2024 P1 Q1', tpl='mk125_ft_k_two',
+        scheme = [['M1', 'attempts g(%d) = 0' % r],
+                  ['dM1', 'collects the k terms and solves: %dk = %d' % (r + 1, kv * (r + 1))],
+                  ['A1', 'k = %d' % kv]]
+        out.append(item(FT, 1600, q_, scheme=scheme, source='2024 P1 Q1', tpl='mk125_ft_k_two',
                         expl='g(%d) = 0. The k terms give %dk + k = %dk, so k = %d. Twin of 2024 P1 Q1.' % (r, r, r + 1, kv)))
     return out
 
@@ -139,11 +135,10 @@ def f_factorise():
         cs = Poly(f, x).all_coeffs()
         ans = '%dx(x %s %d)(x %s %d)' % (k, '-' if p > 0 else '+', abs(p), '-' if q > 0 else '+', abs(q))
         q_ = 'Factorise completely %s\n(Solutions relying on calculator technology are not acceptable.)' % poly_txt([(cs[0], 'x^3'), (cs[1], 'x^2'), (cs[2], 'x')])
-        parts = [('Factorise completely.',
-                  [['B1', 'takes out the common factor %dx' % k],
-                   ['M1', 'attempts to factorise the quadratic %s' % poly_txt([(1, 'x^2'), (-(p + q), 'x'), (p * q, '')])],
-                   ['A1', ans]])]
-        out.append(item(CUB, 1600, q_, parts=parts, source='2025 P2 Q1', tpl='mk125_factorise',
+        scheme = [['B1', 'takes out the common factor %dx' % k],
+                  ['M1', 'attempts to factorise the quadratic %s' % poly_txt([(1, 'x^2'), (-(p + q), 'x'), (p * q, '')])],
+                  ['A1', ans]]
+        out.append(item(CUB, 1600, q_, scheme=scheme, source='2025 P2 Q1', tpl='mk125_factorise',
                         expl='Take out %dx first, then factorise the quadratic: %s. "Completely" means all three factors. Twin of 2025 P2 Q1.' % (k, ans)))
     return out
 
@@ -281,7 +276,7 @@ def f_rational_line():
         parts = [('Verify that C and l intersect where x = %d' % x1,
                   [['M1', 'substitutes x = %d into both equations' % x1],
                    ['A1', 'both give y = %d, so they intersect there' % yv]]),
-                 ('The curve and line also intersect at the point Q shown in Figure 3. Show that the x coordinate of Q is a solution of\n%s = 0' % cub(cs),
+                 ('The curve and line also intersect at the point Q shown in Figure 1. Show that the x coordinate of Q is a solution of\n%s = 0' % cub(cs),
                   [['M1', 'sets %sx/(%s) = %s and multiplies by the denominator' % (k, den, poly_txt([(m, 'x'), (-d, '')]))],
                    ['A1*', 'expands and collects to %s = 0, cso' % cub(cs)]]),
                  ('Using algebra and showing all stages of working, find the exact x coordinate of Q.',

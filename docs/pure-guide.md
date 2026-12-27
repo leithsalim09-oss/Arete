@@ -367,6 +367,7 @@ Per-question detail: `docs/maths-examiner-reports.md`.
   B rank twins for the six topics left short of B are in `docs/mock-bank/b-twins.md` (`t_mockB.py`, 21 Dec).
   Every Pure spec point is mapped to its Arete topic in `docs/maths-spec.md`; spec points never examined on the
   papers held get a few "Spec x.y" questions (`docs/mock-bank/spec-gaps.md`).
+  Familiar methods with a twist (31 new kinds, 25 Dec) are in `docs/mock-bank/twists.md` (`t_twist.py`).
   New June 2026 shapes on live topics are twinned in `docs/mock-bank/2026-twins.md`.
   Leith's rule (22 Dec 2026): the bank covers the WHOLE spec, not a copy of every past question. Every topic is
   checked bullet by bullet against the spec (`docs/maths-spec-coverage.md`) and unexamined bullets get spec-fill

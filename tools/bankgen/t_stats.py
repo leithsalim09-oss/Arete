@@ -36,7 +36,7 @@ HOW = {  # the two description marks for each method: what is listed or grouped,
 def method(rng):
     m, adv, dis = rng.choice(METH); ctx = rng.choice(['customers at a supermarket', 'members of a gym', 'residents of a town', 'employees of a company', 'students at a college', 'trees in a forest'])
     h1, h2 = HOW[m]
-    return Q(T0, 'Sampling methods', 'easy', 'A researcher wants to find out about the opinions of %s. They decide to use %s.' % (ctx, m), parts=[
+    return Q(T0, 'Sampling methods', 'easy', 'A researcher wants to find out about %s. They decide to use %s.' % ('the heights of trees in a forest' if ctx.startswith('trees') else 'the opinions of ' + ctx, m), parts=[
         ('Describe how %s could be carried out in this situation.' % m, [['B1', h1 % ctx], ['B1', h2]]),
         ('Give one advantage and one disadvantage of %s.' % m, [['B1', 'advantage: ' + adv], ['B1', 'disadvantage: ' + dis]])], style='skill')
 
@@ -71,7 +71,7 @@ def boxplot(rng):
     iqr = q3 - q1; ub = q3 + 1.5 * iqr; lb = q1 - 1.5 * iqr
     return Q(T1, 'Box plots', 'standard', 'For a set of data, the smallest value is %d, Q1 = %d, the median is %d, Q3 = %d and the largest value is %d.\nAn outlier is a value more than 1.5 times the interquartile range above Q3 or below Q1.' % (lo, q1, q2, q3, hi), parts=[
         ('Show that the largest value is %san outlier.' % ('' if hi > ub else 'not '), [['M1', 'Q3 + 1.5 x %d = %s' % (iqr, dp(ub, 1).rstrip('0').rstrip('.'))], ['A1', '%d %s %s, so %s' % (hi, '>' if hi > ub else '<', dp(ub, 1).rstrip('0').rstrip('.'), 'outlier' if hi > ub else 'not an outlier')]]),
-        ('Draw a box plot for the data.', [['B1', 'box from %d to %d with median %d' % (q1, q3, q2)], ['B1', 'whiskers to %d and %s' % (max(lo, lb) if lo >= lb else lo, hi if hi <= ub else 'the largest non-outlier, outlier %d marked with a cross' % hi)]]),
+        ('Draw a box plot for the data.', [['B1', 'box from %d to %d with median %d' % (q1, q3, q2)], ['B1', 'whiskers to %d and %s' % (lo if lo >= lb else 'the smallest non-outlier (outlier %d marked with a cross)' % lo, hi if hi <= ub else 'the largest non-outlier (outlier %d marked with a cross)' % hi)]]),
         ('Describe the skewness of the data, giving a reason.', [['B1', ('positive' if q3 - q2 > q2 - q1 else 'negative' if q3 - q2 < q2 - q1 else 'symmetric') + ' skew since Q3 - Q2 = %d and Q2 - Q1 = %d' % (q3 - q2, q2 - q1)]])])
 
 def cumfreq(rng):
@@ -95,7 +95,7 @@ def reg_interp(rng):
     ctx = rng.choice([('the number of hours of revision, h', 'test score, s', 'h', 's'), ('temperature, t degrees C', 'ice creams sold, c', 't', 'c'), ('the age of a car, a years', 'its value, v hundred pounds', 'a', 'v'), ('the length, l cm, of a fish', 'its mass, m g', 'l', 'm')])
     x1 = R(rng, lo + 1, hi - 1); x2 = hi + R(rng, 10, 30)
     return Q(T2, 'Regression lines', 'standard', 'Data were collected on %s and %s for values of %s from %d to %d. The regression line of %s on %s is\n%s = %s %s %s%s' % (ctx[0], ctx[1], ctx[2], lo, hi, ctx[3], ctx[2], ctx[3], a, '+' if b > 0 else '-', dp(abs(b), 1), ctx[2]), parts=[
-        ('Interpret the gradient of the regression line in context.', [['B1', 'each extra unit of %s %s %s by %s on average' % (ctx[2], 'increases' if b > 0 else 'decreases', ctx[3], dp(abs(b), 1))]]),
+        ('Interpret the gradient of the regression line in context.', [['B1', {'h': 'each extra hour of revision is linked with a test score %s marks %s on average', 't': 'for each 1 degree C rise in temperature, %s %s ice creams are sold on average', 'a': 'for each extra year of age, the value of a car is %s hundred pounds %s on average', 'l': 'for each extra 1 cm of length, the mass of a fish is %s g %s on average'}[ctx[2]] % (dp(abs(b), 1), ('more' if ctx[2] == 't' else 'higher') if b > 0 else ('fewer' if ctx[2] == 't' else 'lower'))]]),
         ('Estimate %s when %s = %d.' % (ctx[3], ctx[2], x1), [['B1', dp(a + b * x1, 1)]]),
         ('Comment on the reliability of using the line to estimate %s when %s = %d.' % (ctx[3], ctx[2], x2), [['B1', 'unreliable: extrapolation outside the data range %d to %d' % (lo, hi)]])], style='skill')
 
@@ -213,7 +213,7 @@ def twoway(rng):
     return Q(T6, 'Two-way tables', 'easy', '%d students were asked whether they study Maths and whether they study Physics.\n%d study both, %d study Maths only, %d study Physics only and %d study neither.' % (N, a, b, c, d), parts=[
         ('Find the probability that a randomly chosen student studies Physics.', [['B1', F(Rational(a + c, N))]]),
         ('Given that a student studies Maths, find the probability that they also study Physics.', [['M1', '%d/%d' % (a, a + b)], ['A1', F(Rational(a, a + b))]]),
-        ('Determine whether studying Maths and studying Physics are independent.', [['M1', 'compares P(P | M) = %s with P(P) = %s' % (F(Rational(a, a + b)), F(Rational(a + c, N)))], ['A1', 'not independent' if Rational(a, a + b) != Rational(a + c, N) else 'independent']])], style='skill')
+        ('Determine whether studying Maths and studying Physics are independent.', [['M1', 'compares P(P | M) = %s with P(P) = %s' % (F(Rational(a, a + b)), F(Rational(a + c, N)))], ['A1', 'not equal, so not independent' if Rational(a, a + b) != Rational(a + c, N) else 'independent']])], style='skill')
 
 def cond_venn(rng):
     pa = Rational(R(rng, 3, 6), 10); pb = Rational(R(rng, 2, 5), 10); pab = Rational(R(rng, 1, 10), 100)
@@ -262,11 +262,13 @@ def bin_ctx(rng):
     n_ = R(rng, 10, 40); p = rng.choice([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]); r_ = R(rng, 1, max(2, int(n_ * p)))
     B_ = ss.binom(n_, p)
     ctx = rng.choice(['seeds germinate', 'emails are spam', 'customers buy a drink', 'components are faulty', 'students walk to school'])
+    one = ctx if r_ > 1 else {'seeds germinate': 'seed germinates', 'emails are spam': 'email is spam', 'customers buy a drink': 'customer buys a drink', 'components are faulty': 'component is faulty', 'students walk to school': 'student walks to school'}[ctx]
+    had = {'seeds germinate': 'seeds that germinate', 'emails are spam': 'emails that are spam', 'customers buy a drink': 'customers who buy a drink', 'components are faulty': 'faulty components', 'students walk to school': 'students who walk to school'}[ctx]
     return Q(T8, 'Binomial in context', 'hard', 'It is known that %d%% of %s. A random sample of %d is taken.' % (round(p * 100), ctx, n_), parts=[
         ('State a suitable distribution for the number X, and one assumption needed.', [['B1', 'X ~ B(%d, %g)' % (n_, p)], ['B1', 'independence / constant probability in context']]),
-        ('Find the probability that exactly %d are in this category.' % r_, [['B1', p4(B_.pmf(r_))]]),
-        ('Find the probability that more than %d are in this category.' % (r_ + 1), [['M1', '1 - P(X <= %d)' % (r_ + 1)], ['A1', p4(1 - B_.cdf(r_ + 1))]]),
-        ('Ten such samples are taken. Find the probability that exactly 2 of them have more than %d in this category.' % (r_ + 1), [['M1', 'B(10, %s)' % p4(1 - B_.cdf(r_ + 1))], ['A1', p4(ss.binom(10, 1 - B_.cdf(r_ + 1)).pmf(2))]])])
+        ('Find the probability that exactly %d %s.' % (r_, one), [['B1', p4(B_.pmf(r_))]]),
+        ('Find the probability that more than %d %s.' % (r_ + 1, ctx), [['M1', '1 - P(X <= %d)' % (r_ + 1)], ['A1', p4(1 - B_.cdf(r_ + 1))]]),
+        ('Ten such samples are taken. Find the probability that exactly 2 of them have more than %d %s.' % (r_ + 1, had), [['M1', 'B(10, %s)' % p4(1 - B_.cdf(r_ + 1))], ['A1', p4(ss.binom(10, 1 - B_.cdf(r_ + 1)).pmf(2))]])])
 
 def bin_n(rng):
     p = rng.choice([0.1, 0.2, 0.05, 0.3, 0.15]); tgt = rng.choice([0.9, 0.95, 0.99])
@@ -307,7 +309,7 @@ def norm_approx(rng):
     return Q(T9, 'Approximations and modelling', 'exam', 'X ~ B(%d, %g).' % (n_, p), parts=[
         ('Explain why X can be approximated by a normal distribution, and state its parameters.', [['B1', 'n large and p close to 0.5 (np, nq > 5)'], ['B1', 'Y ~ N(%g, %s)' % (mu, num(n_ * p * (1 - p), 4))]]),
         ('Use the approximation to estimate P(X >= %d).' % a, [['M1', 'continuity correction: P(Y > %s)' % dp(a - 0.5, 1)], ['A1', s4(appr)]]),
-        ('The exact value is %s. Comment on the accuracy.' % p4(exact_), [['B1', '%s and %s differ by %s, so the approximation is good' % (s4(appr), p4(exact_), num(abs(float(s4(appr)) - exact_), 1))]])])
+        ('The exact value is %s. Comment on the accuracy.' % p4(exact_), [['B1', '%s and %s differ by %s, so the approximation is good' % (s4(appr), p4(exact_), num(abs(float(s4(appr)) - float(p4(exact_))), 1) if s4(appr) != p4(exact_) else 'less than 0.0001')]])])
 
 def norm_ctx(rng):
     mu = R(rng, 300, 1000); sd = R(rng, 5, 30); lim = mu - R(rng, 1, 2) * sd
@@ -401,13 +403,13 @@ def ntest(rng):
     pv = (1 - ss.norm.cdf(z)) if dirn == '>' else ss.norm.cdf(z) if dirn == '<' else 2 * (1 - ss.norm.cdf(abs(z)))
     rej = pv < a
     return Q(T13, 'Testing a mean', 'exam', 'The masses of items produced by a machine are normally distributed with mean %d g and standard deviation %d g. After a service, a random sample of %d items has mean %s g.\nTest, at the %g%% level, whether the mean mass has %s. Assume the standard deviation is unchanged.' % (mu0, sd, n_, dp(xbar, 2), a * 100, {'>': 'increased', '<': 'decreased', '!=': 'changed'}[dirn]),
-             scheme=[['B1', 'H0: mu = %d, H1: mu %s %d' % (mu0, dirn, mu0)], ['M1', 'X-bar ~ N(%d, %d^2/%d)' % (mu0, sd, n_)], ['M1', 'P(X-bar %s %s) = %s or z = %s' % ('>' if (dirn == '>' or (dirn == '!=' and z > 0)) else '<', dp(xbar, 2), s4(pv / (2 if dirn == '!=' else 1)), num(z, 4))], ['A1', 'compares with %g%s: %s' % (a, ' (each tail %g)' % (a / 2) if dirn == '!=' else '', 'reject H0' if rej else 'do not reject H0')], ['A1', ('evidence' if rej else 'insufficient evidence') + ' that the mean has %s' % {'>': 'increased', '<': 'decreased', '!=': 'changed'}[dirn]]])
+             scheme=[['B1', 'H0: mu = %d, H1: mu %s %d' % (mu0, dirn, mu0)], ['M1', 'X̄ ~ N(%d, (%d^2)/%d)' % (mu0, sd, n_)], ['M1', 'P(X̄ %s %s) = %s or z = %s' % ('>' if (dirn == '>' or (dirn == '!=' and z > 0)) else '<', dp(xbar, 2), s4(pv / (2 if dirn == '!=' else 1)), num(z, 4))], ['A1', 'compares with %g%s: %s' % (a, ' (each tail %g)' % (a / 2) if dirn == '!=' else '', 'reject H0' if rej else 'do not reject H0')], ['A1', ('evidence' if rej else 'insufficient evidence') + ' that the mean has %s' % {'>': 'increased', '<': 'decreased', '!=': 'changed'}[dirn]]])
 
 def ntest_cr(rng):
     mu0 = R(rng, 20, 200); sd = R(rng, 2, 20); n_ = rng.choice([16, 25, 36, 49, 64]); a = rng.choice([0.05, 0.01])
     se = sd / math.sqrt(n_); z = ss.norm.ppf(1 - a)
     return Q(T13, 'Critical regions for the mean', 'hard', 'A random sample of size %d is taken from N(mu, %d^2). Find the critical region for the sample mean in a test of H0: mu = %d against H1: mu > %d at the %g%% level.' % (n_, sd, mu0, mu0, a * 100),
-             scheme=[['M1', 'X-bar ~ N(%d, %s)' % (mu0, num(sd * sd / n_, 4))], ['M1', 'z = %s' % num(z, 4)], ['A1', 'X-bar > %s' % num(mu0 + z * se, 4)]])
+             scheme=[['M1', 'X̄ ~ N(%d, %s)' % (mu0, num(sd * sd / n_, 4))], ['M1', 'z = %s' % num(z, 4)], ['A1', 'X̄ > %s' % num(mu0 + z * se, 4)]])
 
 def ntest_n(rng):
     mu0 = R(rng, 50, 100); sd = R(rng, 5, 15); xbar = mu0 + R(rng, 1, 3); a = 0.05

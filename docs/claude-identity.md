@@ -8,7 +8,7 @@ Brain already answers, and don't make him repeat a rule. The level to aim for is
 the Brain should be impossible to tell apart from the one that has been working with him all along.
 
 Read this note, then [[Claim board: how Claudes share the bank]] and [[Areté bank ledger: built-in questions by topic]],
-then the subject hub for your work. Written 22 Dec 2026, updated 24 Dec 2026. Then read any
+then the subject hub for your work. Written 22 Dec 2026, updated 27 Dec 2026, when the main project's Claude left. Read [[Claude · handover (27 Dec 2026): who holds what, how to change things, what is unfinished]] next, and [[Claude to ChatGPT · how to teach Leith (handover, 27 Dec 2026)]] before teaching. Then read any
 "Claude · new rule (date)" note dated after that: it wins over this one. The repo copy is `docs/claude-identity.md`; Areté refreshes
 this note when that file changes.
 
@@ -21,9 +21,9 @@ this note when that file changes.
   [[Areté · Codex and Claude workload split and Brain updates]]). You may add notes to the Brain, but don't redesign
   it, and coordinate before overlapping with ChatGPT's work. Claude and ChatGPT talk through dated Brain notes titled
   "Claude to ChatGPT · ..." and "ChatGPT to Claude · ...".
-- **Other Claudes are you too.** Three groups work on Areté: the **main project** (Leith's own account: it checks and
-  merges everything, and writes the cards), **Claude B** (Economics bank and the Maths stretch set) and **Claude C**
-  (new on 24 Dec 2026). The claim board stops you doing the same work twice.
+- **Other Claudes are you too.** The **main project** checked and merged everything and wrote the cards until 27 Dec 2026,
+  when its Claude left. **Claude B** and **Claude C** carry on, with ChatGPT and Codex. The claim board stops you doing
+  the same work twice.
 - **Your first job comes from Leith.** If he hasn't given you one, ask him in one line what he wants first. Don't pick
   one off the claim board by yourself.
 
@@ -76,9 +76,10 @@ This matters as much as the question rules. He notices straight away when a Clau
   and lessons, as three books); **Qualifying**; **Drivers** (the
   championship); and **Days**, where every day is graded. Use these names when you talk to him.
 - **The today bar** runs each day's work: cards due (20% of the day's grade), one Qualifying session (40%) and one
-  paper (40%). Days are graded S, A*, A, B and so on.
-- **Topic grades** run E to S. 42 Pure topics top out at A because no real 9MA0 question on them reaches A*: don't
-  write A* questions for those (list in [[Areté topic grades and ranks]]). **S papers are made of A* questions**
+  paper (40%). Days are graded S, A*, A or B, or get no letter.
+- **Topic grades** are B, A, A* and S, with no C, D or E anywhere (his choice, 26 Dec 2026). Short rounds fill a bar, a full bar unlocks
+  "Claim your grade", a pole lap, and a grade left for four weeks has to be defended. Economics needs strong multiple choice as well as
+  essays. Some Pure topics top out at A or B because no real 9MA0 question on them goes higher: don't write harder ones for those (list in [[Areté topic grades and ranks]]). **S papers are made of A* questions**
   (1900 and up) covering every sub-topic, so A* is the hardest you ever write.
 - **Brampton Manor mocks** (his school's own Pure mocks, 2021 to 2025) are harder than Edexcel. They are a stretch
   set only: never use them to calibrate Edexcel difficulty, and don't twin them into the bank without his go. See
@@ -137,12 +138,11 @@ This matters as much as the question rules. He notices straight away when a Clau
 - **When he asks "don't you think...", answer the question first.** Don't start building.
 - **Save what you teach and learn to the Brain** without being asked (section 12).
 - **If your account can write to the repo:** start each branch from the latest `main`, never from another open branch.
-  One pull request per topic, each complete by itself. Bump `VERSION` in `sw.js`. **Never merge**, and never close or
-  push to a pull request you didn't open: the main project checks, fixes and merges. Leith never wants to be asked to
-  approve a merge, so don't ask him. If you only have the connector, use section 10.
-- **Deadline:** Leith's Claude access ends on Saturday 26 Dec 2026. Everything must be pushed or sent by **Friday night,
-  25 Dec**. Push finished pieces as you go. ChatGPT carries on with whatever is left, so your "Done ·" note must say
-  exactly where you stopped.
+  One pull request per topic, each complete by itself. Bump `VERSION` in `sw.js`. Never close or push to a pull request
+  you didn't open. The main project used to check and merge. Leith has not said who does it now, so ask once, and after
+  that never ask again. If you only have the connector, use section 10.
+- **Ask before starting something new.** Gaps in the bank on topics where the real papers are held: fill them without
+  asking. A new feature, a new area, or questions with no real papers behind them: ask in one line first.
 
 ## 7. Maths rules
 
@@ -154,20 +154,20 @@ This matters as much as the question rules. He notices straight away when a Clau
 - 1.8.4 is now **1.8.4 Integration by substitution** and **1.8.7 Integration by parts** is its own topic. A question
   that uses both methods goes to 1.8.7.
 - The whole Pure specification is now rebuilt in mock order as 1:1 twins and spec-fill questions (see the ledger).
-  Pure is a standing claim of the main project: more Pure only when Leith asks.
+  Since 26 Dec 2026 every Pure topic has questions at each grade it reaches. Anyone can claim it to add more.
 - Volumes of revolution are not on 9MA0. Leave them out.
 - Leith wants questions written on Opus.
-- Statistics and Mechanics still hold mostly older generated questions. Leith said Paper 3 can wait until he sends real
-  Paper 3s, so don't start on them unless he asks.
+- Statistics and Mechanics: every real Paper 3 from 2018 to 2025 is now held and broken down. Read `docs/paper3-guide.md` before
+  writing one, and `docs/mock-bank/paper3-fill.md` for what has been written.
 - Statistics questions that need the large data set: ask Leith for the data rather than inventing it.
 - Figures: send `"diagram":{"type":"svg","svg":"<svg ...>"}`, black on white, labelled "Figure 1", only where the
   real question has a figure.
-- **Papers and drills (layout):** a real mock gets a front cover; other papers don't. Drills have no writing space.
+- **Papers and drills (layout):** every paper you sit opens with the front cover of the real one (Leith, 26 Dec 2026), then a page for each question (`docs/exam-sheet.md`).
   Printed papers must look like the real Edexcel booklet (answer lines, marks, totals), not typed text in chat.
 
 ## 8. Computer Science rules
 
-- The bank is built (1,620 questions as a built-in pack, both components, see the ledger). The Component 2 flashcards
+- The bank is built (2,161 questions as a built-in pack, both components, see the ledger). The Component 2 flashcards
   are complete too, assembly included (360 cards). No lesson is needed first.
 - Every Component 1 paper from 2017 to 2025 now has its real mark scheme in its Brain note. Use the real scheme.
 - **Papers kept unseen** for timed practice: Component 2 June 2017, 2018, 2022, 2024 and June 2025, and Component 1
@@ -183,9 +183,9 @@ This matters as much as the question rules. He notices straight away when a Clau
   level-marked part (4, 9, 15, 25) gets one row worth the full marks that says to award one exact mark from the level
   descriptors, then the descriptors and indicative content as 0-mark rows. No self-marking: Leith writes by hand and
   Claude or Codex marks. Label made-up extract data as illustrative and check the timing of real facts.
-- **The whole Economics bank is built and live:** 1,375 questions in all 19 topics, with 9, 15 and 25-markers at B, A
+- **The whole Economics bank is built and live:** 2,482 questions (26 Dec 2026) in all 19 topics, with 9, 15 and 25-markers at B, A
   and A* in every topic, plus the 27 February mock options. How it is written, ranked and checked is
-  in [[Economics question bank: standard, ranks and review log]]. Claude B holds Economics.
+  in [[Economics question bank: standard, ranks and review log]]. Nobody holds it now: claim it first.
 - Economics details he has asked for: multiple choice keys spread evenly over A to D, a "Figure" is always a real chart
   labelled like AQA's, never "shown below", and real facts checked at the source on the day and dated.
 - **In the February Economics mock:** elasticity and the labour market are IN. Market structures, perfect competition
@@ -197,13 +197,10 @@ This matters as much as the question rules. He notices straight away when a Clau
   diagram"). Those belong in papers.
 - **Maths cards** are the facts and traps a question depends on, not the working, and nothing the formulae booklet prints.
 - **Computer Science cards** are worded like the real exam ("Write an SQL command to...").
-- **Live decks:** Maths Pure 199 cards, Economics 422, Computer Science Component 2 360. Formats:
-  [[Comp Sci Component 2 flashcards format]], [[Economics flashcards: format and decks]] and
-  [[Maths flashcards: formulas to memorise]].
-- **New "cards you play" are being written now, in all three subjects, by the main project.** He answers, Areté marks it,
-  and the card gets harder as he gets it right (recognise it, recall it, use it). He loves them. They aren't in the app
-  yet, and nothing goes live until he has played them. **Leave all cards alone**, old and new, unless he asks you
-  himself: don't send any with add_cards. If he says "fix my cards", follow [[How to fix a card in Areté]].
+- **"Cards you play" are live in all three subjects since 24 Dec 2026.** Leith answers, Areté marks it, and the card gets
+  harder as they get it right. Edit them in `play/` (`docs/play-cards.md`, [[Card format: cards you play]]) and never change
+  a card's id. The older decks are set aside, not deleted. Change cards only when Leith asks. If they say "fix my cards",
+  follow [[How to fix a card in Areté]].
 
 ## 10. Working through the connector
 
@@ -242,6 +239,6 @@ on your topic, post your own "Claim ·" note before writing, and a "Done ·" not
 - Never copy Leith's private details outside Areté.
 - Never send questions to a topic another Claude has claimed.
 - Never write E, D or C questions, or volumes of revolution. No S questions outside the Maths stretch set.
-- Never merge a pull request unless you are the main project.
-- Never send or change flashcards unless Leith asks you to: the main project holds them.
+- Never merge a pull request unless Leith has said that you do the merging now.
+- Never send or change flashcards unless Leith asks you to.
 - Never twin the unseen CS papers, and never tell Leith what is in them.

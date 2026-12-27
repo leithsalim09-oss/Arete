@@ -110,10 +110,10 @@ def trace_tables(B):
             vars_ = []
             for n, _ in tr:
                 if n not in vars_: vars_.append(n)
-            seq = {v: ([str(env[v])] if v in env and not isinstance(env[v], list) else []) + [str(x) for n, x in tr if n == v] for v in vars_}
-            rows = [['1', '%s takes the values %s' % (v, ', '.join(seq[v]))] for v in vars_[:4]]
+            seq = {v: ([str(env[v])] if v in env and not isinstance(env[v], list) else []) + [('"%s"' % x if isinstance(x, str) else str(x)) for n, x in tr if n == v] for v in vars_}
+            rows = [['1', ('%s takes the values %s' if len(seq[v]) > 1 else '%s stays at %s') % (v, ', '.join(seq[v]))] for v in vars_[:4]]
             rows.append(['1', 'output: %s' % out])
-            given = ', '.join('%s = %s' % (k, v) for k, v in env.items())
+            given = ', '.join('%s = %s' % (k, '"%s"' % v if isinstance(v, str) else v) for k, v in env.items())
             B.add(TD, 'Trace tables', 'Below is an algorithm.\nComplete a trace table to dry run the algorithm when %s, and state the output.' % given, scheme=rows, code=code,
                   source='2020 C1 Q11', style='skill' if t is tests[1] else 'exam', rating=1680, tpl='trace_table',
                   explanation='Values recorded by running the algorithm. One row per change; a strong answer also has a column for each condition.')
@@ -121,7 +121,7 @@ def trace_tables(B):
 RECX = [
  ('declare function sumList(n)', ['startfunction', 'if (n = 0) then', '    return 0', 'else', '    return myArray[n - 1] + sumList(n - 1)', 'end if', 'endfunction'], 'sumList(len(myArray))', {'myArray': [4, 9, 2, 7]}, 'the total of the first n items of myArray',
   ['declare function sumList(n)', 'declare total as integer', 'startfunction', 'set total = 0', 'for i = 0 to n - 1', '    set total = total + myArray[i]', 'next i', 'return total', 'endfunction']),
- ('declare function countdown(n)', ['startfunction', 'if (n > 0) then', '    output n', '    call countdown(n - 1)', 'end if', 'return 0', 'endfunction'], 'countdown(4)', {}, 'outputs n down to 1',
+ ('declare function countdown(n)', ['startfunction', 'if (n > 0) then', '    output n', '    call countdown(n - 1)', 'end if', 'return 0', 'endfunction'], 'countdown(4)', {}, 'outputs the numbers from n down to 1',
   ['declare function countdown(n)', 'startfunction', 'while (n > 0)', '    output n', '    set n = n - 1', 'end while', 'return 0', 'endfunction']),
  ('declare function triangle(n)', ['startfunction', 'if (n = 1) then', '    return 1', 'else', '    return n + triangle(n - 1)', 'end if', 'endfunction'], 'triangle(7)', {}, 'the nth triangle number',
   ['declare function triangle(n)', 'declare t as integer', 'startfunction', 'set t = 0', 'for i = 1 to n', '    set t = t + i', 'next i', 'return t', 'endfunction']),
@@ -138,7 +138,7 @@ def rec_more(B):
         B.add(REC, 'Recursion', 'Below is a recursive function.' + (' myArray holds %s.' % fmt(env['myArray']) if env else ''), parts=[
             ('a', 'State the result of %s.' % call.replace('len(myArray)', str(len(env.get('myArray', []))) if env else call), [['1', str(res)]]),
             ('b', 'Rewrite the function using iteration instead of recursion.', [['1', 'a loop replaces the recursive call'], ['1', 'a variable accumulates the result (or the loop counter changes n)'], ['1', 'the loop runs the right number of times and the function returns or outputs the same result']])],
-            code=[head] + body, source='2020 C1 Q1', rating=1760, tpl='rec_rewrite', explanation='It works out %s. Model iterative version (checked to give the same result):\n%s' % (what, '\n'.join(iterative)))
+            code=[head] + body, source='2020 C1 Q1', rating=1760, tpl='rec_rewrite', explanation='It %s. Model iterative version (checked to give the same result):\n%s' % (what if what.startswith('outputs') else 'works out ' + what, '\n'.join(iterative)))
     B.add(REC, 'Recursion', 'Explain what is meant by recursion, and describe how the stack is used when a recursive function runs.', scheme=pts(['a recursive function calls itself', 'with a smaller or simpler version of the problem each time', 'until it reaches a base case, which returns without calling itself', 'each call pushes a stack frame holding its parameters, local variables and return address', 'when the base case returns, the frames are popped in reverse order and each call finishes its work', 'too many calls cause a stack overflow'], 4), source='2020 C1 Q1', style='skill', rating=1660, tpl='rec_theory')
 
 OOPS = [
@@ -155,7 +155,7 @@ def oop_items(B):
             ('b', 'Explain how inheritance would be used for the classes %s and %s, giving an example of an attribute each would add.' % (s1, s2), [['1', '%s and %s inherit all the attributes and methods of %s' % (s1, s2, sup)], ['1', 'so they are written once and reused'], ['1', '%s adds its own attributes, for example %s' % (s1, ' or '.join(a1))], ['1', '%s adds, for example, %s' % (s2, ' or '.join(a2))]]),
             ('c', 'Explain how encapsulation would protect the attribute %s.' % attrs[-1], [['1', '%s is declared private, so other code cannot change it directly' % attrs[-1]], ['1', 'it can only be read or changed through public methods, which can validate the value']])],
             source='2020 C1 Q9', rating=1680, tpl='oop_design', explanation='Attributes are data the object holds (nouns); methods are what it can do (verbs).')
-    B.add(OOP, 'Object-oriented programming', 'Describe two advantages and one disadvantage of the object-oriented paradigm for a large software project.', scheme=pts(['classes can be reused in other projects, and through inheritance', 'encapsulation makes the code more secure and easier to maintain, as each class can be changed without affecting the rest', 'classes can be written and tested separately by different programmers', 'disadvantage: the design takes longer and needs skill, and programs can be larger and slower'], 3), source='2020 C1 Q9', style='skill', rating=1620, tpl='oop_adv')
+    B.add(OOP, 'Object-oriented programming', 'Describe two advantages and one disadvantage of the object-oriented paradigm for a large software project.', scheme=[['', 'Two marks for the advantages and one for the disadvantage.'], ['1', 'classes can be reused in other projects, and through inheritance'], ['1', 'encapsulation makes the code more secure and easier to maintain, as each class can be changed without affecting the rest'], ['ALT 1', 'classes can be written and tested separately by different programmers'], ['1', 'disadvantage: the design takes longer and needs skill, and programs can be larger and slower']], source='2020 C1 Q9', style='skill', rating=1620, tpl='oop_adv')
 
 def register(B):
     sort_traces(B)

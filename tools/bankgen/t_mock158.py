@@ -269,7 +269,7 @@ def f_two_pop():
                   'Find, according to the models, the number of %s at time T months.' % (pred, pred[0].upper(), pred[0].upper(), c2, d2, be, pred, prey),
                   [['M1', '30T + %d = 270' % be], ['A1', 'T = %s' % (g(T_) if abs(T_ * 3 - round(T_ * 3)) > 1e-9 or T_ == int(T_) else '%d/3' % round(T_ * 3))],
                    ['M1', 'substitutes T into their model for %s' % prey], ['A1', 'awrt %d' % round(RT)]])]
-        out.append(item(HAR, 1800, q, parts=parts, source='2024 P1 Q12', tpl='mk158_two_pop',
+        out.append(item(HAR, 1935, q, parts=parts, source='2024 P1 Q12', tpl='mk158_two_pop',
                         expl='K = √(%d² + %d²) = %d and tan α = %d/%d gives α = %s°. The maximum %d = A + %d gives A = %d, so the minimum is %d. The model minimum is at 30t + %s = 180, t = %s. %s is least when 30T + %d = 270, T = %s, and then %s = %d + %d cos(%s)° = %s. Twin of 2024 P1 Q12.' % (
                             a, b, K, b, a, dp(al, 2), M, K, A, A - K, dp(al, 2), dp(tmin, 2), pred[0].upper(), be, g(round(T_, 4)), Pn, A, K, dp(30 * T_ + al, 2), dp(RT, 1))))
     return out
@@ -315,7 +315,7 @@ def f_demand():
 
 FAMILIES = [f_harbour_window, f_harbour_fit, f_temp_max, f_tide_below, f_two_pop, f_demand]
 TPL_RATE = {'mk158_harbour_window': 1690, 'mk158_harbour_fit': 1620, 'mk158_temp_max': 1720, 'mk158_tide_below': 1780,
-            'mk158_two_pop': 1800, 'mk158_demand': 1800}
+            'mk158_two_pop': 1935, 'mk158_demand': 1800}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
 
 

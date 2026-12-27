@@ -37,7 +37,8 @@ def binstr(v):
 def dec(v):
     v = F(v)
     if v.denominator == 1: return str(v.numerator)
-    s = '%.6f' % float(v)
+    k = next((k for k in range(1, 13) if (v * 10 ** k).denominator == 1), 6)  # exact: 0.193359375, not 0.193359
+    s = '%.*f' % (k, float(v))
     return s.rstrip('0')
 
 def fp_encode(v, m, e):
@@ -118,7 +119,9 @@ def g_overflow(rng):
     n = rng.choice([x for x in range(65, 127) if (x << 2) & 0x100 or (x << 2) & 0x80])
     q = 'An arithmetic shift left of two places is applied to the 8-bit two\'s complement number %s. Explain what happens and what could be done about it.' % ub(n)
     res = ub((n << 2) & 0xFF)
-    rows = [['1', 'the result is %s: bits are lost off the left / the sign bit changes, so the answer is wrong (overflow)' % res], ['1', 'more bits are needed to store the result, or the overflow flag must be checked and an error reported']]
+    r = n * 4 & 0xFF
+    r -= 256 if r > 127 else 0
+    rows = [['1', 'the result is %s, which is %d instead of %d: the left-hand 1 has been shifted out of the 8 bits, so overflow has occurred' % (res, r, n * 4)], ['1', 'more bits are needed to store the result, or the overflow flag must be checked and an error reported']]
     return q, rows, '%s x 4 = %d, which is bigger than 127, the largest 8-bit two\'s complement value.' % (n, n * 4)
 
 def g_fpto(rng, m, e):
@@ -161,13 +164,17 @@ def g_inexact(rng):
         st = fp_value(mb, eb)
         if abs(st - v) > 0 and st != v: break
     ab = abs(v - st)
+    step = F(2) ** (E - m + 1)  # the gap between neighbouring stored values
+    lo = st if st < v else st - step
+    assert lo < v < lo + step and ab <= step / 2
     rel = ab / v * 100
     head = fp_stem(m, e, 'In a computer system, real numbers are stored in floating point form using %d bits.')
     a = ('i', 'It is not possible to store %s with complete accuracy. Find the most accurate representation possible using this format.' % base(dec(v), 10),
-         [['1', 'integer part %d = %s, with %d bit%s left for the fraction' % (ip, format(ip, 'b'), m - 1 - E, '' if m - 1 - E == 1 else 's')], ['1', 'mantissa %s' % mb], ['1', 'exponent %s (= %d)' % (eb, E)]])
+         [['1', 'integer part %d = %s, with %d bit%s left for the fraction' % (ip, format(ip, 'b'), m - 1 - E, '' if m - 1 - E == 1 else 's')], ['1', 'mantissa %s' % mb], ['1', 'exponent %s (= %d)' % (eb, E)],
+          ['', 'The two nearest values that can be stored are %s and %s; %s is closer to %s.' % (dec(lo), dec(lo + step), dec(st), dec(v))]])
     b = ('ii', 'Calculate the absolute and relative errors in denary.',
          [['1', 'stored value %s' % dec(st)], ['1', 'absolute error %s' % dec(ab)], ['1', 'relative error %s / %s x 100 = %.2f%%' % (dec(ab), dec(v), float(rel))]])
-    return head, [a, b], 'The mantissa has only %d bits after the point, so the stored value is %s, not %s. Absolute error = original - stored; relative error = absolute error / original, as a percentage to 2 decimal places.' % (m - 1, dec(st), dec(v))
+    return head, [a, b], 'The mantissa has only %d bits after the point, so the stored value is %s, not %s. Absolute error = the difference between the original and stored values; relative error = absolute error / original, as a percentage to 2 decimal places.' % (m - 1, dec(st), dec(v))
 
 def g_signmag(rng):
     n = rng.randint(3, 120) * rng.choice([-1, 1])

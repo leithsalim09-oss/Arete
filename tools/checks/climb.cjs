@@ -1,0 +1,71 @@
+// Climbs a topic from nothing to its grades in a copy of the app, through the real pages: rounds, two bad rounds, the claim lap, a miss,
+// a defend lap, losing a grade, Economics multiple choice, old grades carrying over and two devices meeting. node tools/checks/climb.cjs
+// (about half a minute; needs Playwright). Add shots=<folder> to keep pictures.
+const assert = require('node:assert/strict'), http = require('http'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '../..'), shots = (process.argv.find((x) => x.startsWith('shots=')) || '').slice(6);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+(async () => {
+  const { chromium } = require('playwright');
+  const srv = http.createServer((q, r) => fs.readFile(path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')), (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYPES[path.extname(q.url.split('?')[0])] || 'text/html' }); r.end(e ? '' : b); })).listen(0);
+  const br = await chromium.launch(), ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }), p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.stack)); p.on('dialog', (d) => d.accept());
+  await p.route((u) => u.hostname !== 'localhost', (r) => r.abort());
+  let day = 0; const T0 = new Date('2026-12-27T10:00:00').getTime(), on = async (d) => { day = d; await p.clock.setSystemTime(T0 + d * 864e5); };
+  await on(0); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction(() => window.A && A.v4 && A.v4.climbPanel && A.climb && A.state && A.state.questions.length > 3000);
+  const shot = async (n) => { if (shots) { await p.waitForTimeout(500); await p.screenshot({ path: path.join(shots, n + '.png') }); } };
+  const id = (n) => p.evaluate((x) => A.state.subjects.flatMap((s) => s.topics).find((t) => t.name.startsWith(x)).id, n), look = (t) => p.evaluate((x) => { const g = A.topicGrade(x); return g && { g: g.g, next: g.next, p: g.prog, ready: g.ready, due: g.due, rest: g.climb.rest, left: g.climb.left.length, days: g.climb.days, half: g.climb.half, cur: !!g.climb.cur }; }, t);
+  // sits whatever is open to the end. right(q, i): the share of the marks to give
+  const sit = async (t, right, name) => {
+    await p.evaluate((x) => { location.hash = '#/wheel?t=' + encodeURIComponent(x); }, t); await p.waitForSelector('.tdo .go.big'); await p.click('.tdo .go.big'); await p.waitForFunction(() => location.hash.startsWith('#/climb')); if (name) await shot(name + '-question');
+    for (let i = 0; i < 60; i++) {
+      const s = await p.evaluate((x) => { const c = (A.climb.rec(x) || {}).cur; return c && { ph: c.ph, i: c.i, q: c.qs[c.i], mc: (A.paperQById(c.qs[c.i]) || {}).type === 'mcq', seg: c.cuts }; }, t); if (!s) break;
+      if (s.ph === 'board') { if (name) await shot(name + '-board'); await p.click('[data-act=cbOn]'); continue; }
+      if (s.ph === 'q') { if (s.mc) { const a = await p.evaluate((x) => A.paperQById(x).answer, s.q), pick = right(s) >= 1 ? a : (a + 1) % 4; await p.click(`.aq-opt[data-i="${pick}"]`); } await p.click('.sit [data-act=cbDone]'); await p.waitForSelector('#cbms'); }
+      if (!s.mc && s.ph === 'q') {
+        await p.evaluate(([x, share]) => { const c = A.climb.rec(x).cur, q = A.paperQById(c.qs[c.i]), k = c.ticks[q.id] = {}; let left = Math.round(A.qMarks(q) * share); A.qRows(q).forEach((r, j) => { if (A.levelRow(r)) { k[j] = Math.min(left, +r[0]); left -= k[j]; } else if (left > 0 && A.qx.rowMarks(r) && !/^ALT/i.test(r[0])) { k[j] = true; left -= A.qx.rowMarks(r); } }); A.render(); }, [t, right(s)]);
+        if (name && !s.i) await shot(name + '-marking');
+      }
+      await p.click('.sit [data-act=cbNext]');
+    }
+    await p.waitForSelector('.posbig'); if (name) await shot(name + '-result'); return p.evaluate(() => document.querySelector('.head h1').innerText.replace(/\s+/g, ' '));
+  };
+  const rounds = async (t, share, until, most = 30) => { let n = 0; while (n < most && !(await until())) { await sit(t, () => share); n++; } return n; };
+
+  /* ---------- a Maths topic from nothing ---------- */
+  const m = await id('1.7.4'); assert.equal(await look(m), null); assert.match(await sit(m, () => 1, 'round'), /round/i);
+  let g = await look(m); assert.equal(g.g, ''); assert.equal(g.next, 'B'); assert.ok(g.p > 0 && !g.ready, 'a round fills the bar');
+  const n1 = 1 + await rounds(m, 0.9, async () => (await look(m)).p >= 1); g = await look(m); assert.ok(!g.ready, 'a full bar on one day is not enough'); assert.equal(g.days, 1);
+  await on(1); await sit(m, () => 1); g = await look(m); assert.equal(g.left, 0); assert.ok(g.ready, 'two good days, every part, full bar: claim it'); console.log(`B on 1.7.4: ${n1 + 1} rounds at about 90%`);
+  // left half way through, the lap is still there after a reload
+  await p.evaluate((x) => { location.hash = '#/wheel?t=' + encodeURIComponent(x); }, m); await shot('claim-topic'); await p.click('.tdo .go.big'); await p.click('.sit [data-act=cbDone]'); await p.click('[data-act=cbAll][data-v]'); await p.click('.sit [data-act=cbNext]'); await p.waitForTimeout(900); const was = await p.evaluate((x) => JSON.stringify([A.climb.rec(x).cur.i, A.climb.rec(x).cur.qs]), m);
+  await p.reload(); await p.waitForFunction(() => window.A && A.v4 && A.v4.climbPanel && A.climb && A.state && A.state.questions.length > 3000); assert.equal(await p.evaluate((x) => JSON.stringify([A.climb.rec(x).cur.i, A.climb.rec(x).cur.qs]), m), was, 'the lap is saved');
+  assert.match(await sit(m, () => 0.3, 'miss'), /Not this time/); g = await look(m); assert.equal(g.g, ''); assert.equal(g.p, 0.7, 'a missed claim keeps most of the bar'); assert.ok(!g.ready);
+  await rounds(m, 1, async () => (await look(m)).p >= 1); assert.ok(!(await look(m)).ready, 'not again on the same day'); await on(2); assert.ok((await look(m)).ready);
+  assert.match(await sit(m, () => 1, 'pole'), /Pole\. B is yours/); g = await look(m); assert.equal(g.g, 'B'); assert.equal(g.next, 'A'); assert.equal(g.p, 0);
+  // two hard rounds rest the grade, and an easier one brings it back sooner
+  await sit(m, () => 0); assert.equal((await look(m)).rest, ''); assert.match(await sit(m, () => 0.2, 'rest'), /rest/); const rest = (await look(m)).rest; assert.ok(rest); await sit(m, () => 1); assert.ok((await look(m)).rest < rest); assert.equal((await look(m)).g, 'B');
+  // left for four weeks: defend it. One miss is a warning, the second on another day loses it
+  await on(35); assert.ok((await look(m)).due); assert.match(await sit(m, () => 0), /One more chance/); assert.equal((await look(m)).g, 'B'); await sit(m, () => 0); assert.equal((await look(m)).g, 'B', 'two misses on one day count once'); await on(36); assert.match(await sit(m, () => 0, 'lost'), /B is gone/); g = await look(m); assert.equal(g.g, ''); assert.equal(g.p, 0.5, 'half the bar is left');
+  /* ---------- Economics: essays cannot cover for multiple choice ---------- */
+  const e = await id('Elasticity'); await rounds(e, 1, async () => { const x = await look(e); return x && x.half.w >= 100 && x.half.mc >= x.half.of; }); await on(37); await sit(e, () => 1); g = await look(e); assert.ok(g.ready || g.left, 'ready'); await rounds(e, 1, async () => (await look(e)).ready); await shot('econ-topic');
+  assert.match(await sit(e, (s) => (s.mc ? (s.i < 4 ? 1 : 0) : 1), 'econ-miss'), /Not this time/); assert.equal((await look(e)).g, ''); assert.match(await p.innerText('.rsay'), /Multiple choice was 4 of 10 and it needs 6/);
+  await on(38); await rounds(e, 1, async () => (await look(e)).ready); await on(39); assert.match(await sit(e, () => 1, 'econ-pole'), /Pole/); assert.equal((await look(e)).g, 'B');
+  await sit(e, () => 0); assert.ok((await look(e)).half.w === 0 && (await look(e)).half.mc === 0);
+  /* ---------- papers fill the bar, rounds are not today's paper ---------- */
+  const x = await p.evaluate(() => { const t = A.state.subjects.flatMap((s) => s.topics).find((z) => z.name.startsWith('1.8.4')).id, qs = A.climb.rungs(t)[0].pool.slice(0, 3), mv = A.climb.paper(t, qs.map((q) => ({ q, score: 1, marks: A.qMarks(q) })), Date.now()); return [mv, A.state.climbs[t]]; }); assert.equal(x[0], null, 'nothing before a topic has any work on it');
+  /* ---------- the old grades ---------- */
+  const old = await p.evaluate(() => {
+    const now = Date.now(), T = (n) => A.state.subjects.flatMap((s) => s.topics).find((z) => z.name.startsWith(n)).id, R = (g, r) => ({ g, r, rd: 80, n: 9, last: now - 5 * A.DAY, hist: [], gHist: [[1, g, 'x']] });
+    delete A.state.grade4; A.state.climbs = {}; A.state.ratings = { [T('1.7.4')]: R('A', 1800), [T('1.8.4')]: R('C', 1500), [T('1.7.3')]: R('S', 2060), [T('1.2.0')]: R('E', 1120), [T('Networks')]: { r: 1710, rd: 80, n: 5, last: now, hist: [] } };
+    const f = (n) => { const g = A.topicGrade(T(n)); return [g.g, g.next, Math.round(g.prog * 100)]; };
+    return { a: f('1.7.4'), c: f('1.8.4'), s: f('1.7.3'), e: f('1.2.0'), n: f('Networks'), none: A.topicGrade(T('1.8.2')), again: (A.climb.migrate(), f('1.7.4')), hist: A.state.ratings[T('1.7.4')].gHist.length };
+  });
+  assert.deepEqual(old.a, ['A', 'A*', 25]); assert.equal(old.c[0], ''); assert.equal(old.c[1], 'B'); assert.ok(old.c[2] > 40 && old.c[2] < 71); assert.deepEqual(old.s, ['S', null, 100]); assert.equal(old.e[0], ''); assert.ok(old.e[2] < 10); assert.equal(old.n[0], 'A'); assert.equal(old.none, null); assert.deepEqual(old.again, old.a); assert.equal(old.hist, 1);
+  /* ---------- two devices ---------- */
+  assert.deepEqual(await p.evaluate(() => { const o = {}; A.climb.merge({ climbs: { a: { t: 1, x: 'old' }, b: { t: 9 } } }, { grade4: 1, climbs: { a: { t: 5, x: 'new' }, c: { t: 2 } } }, o); return [o.climbs.a.x, Object.keys(o.climbs).sort().join(''), o.grade4]; }), ['new', 'abc', 1]);
+  /* ---------- no C, D or E on any page, and every page opens ---------- */
+  for (const h of ['#/', '#/wheel', '#/wheel?s=cs', '#/wheel?s=econ', '#/test?subject=maths', '#/test?subject=econ', '#/test/list', '#/papers', '#/papers/build', '#/days', '#/cards', '#/cards/all', '#/countdown', '#/topics', '#/revise', '#/unseen', '#/season', '#/wheel?t=' + encodeURIComponent(m), '#/history?t=' + encodeURIComponent(m)]) {
+    await p.evaluate((y) => { location.hash = y; }, h); await p.waitForTimeout(350); const bad = await p.evaluate(() => [...document.querySelectorAll('.rk,.gl,.mega,.gring,.gseg button,.pseg button,.rungs li,.cutline')].filter((z) => /^[CDE]$/.test(z.textContent.trim())).map((z) => z.outerHTML.slice(0, 120))); assert.deepEqual(bad, [], h);
+    const t = await p.evaluate(() => (/undefined|NaN|\bnull\b/.exec(document.querySelector('main') ? document.querySelector('main').innerText : '') || [''])[0]); assert.equal(t, '', h + ' says ' + t);
+  }
+  assert.deepEqual(errs, []); await br.close(); srv.close(); console.log('The climb works: rounds, claim, defend, Economics multiple choice, old grades, two devices, no C, D or E.');
+})().catch((e) => { console.error(e); process.exit(1); });

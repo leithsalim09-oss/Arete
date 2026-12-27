@@ -54,7 +54,7 @@ def register(B):
         B.add(TOPIC, CALC, 'A company stores up to %d product records in a direct access file with a separate overflow area. Each key is a %d digit product code followed by the two digits %s, for example %s. The address of a record is calculated as: key MOD %d.' % (size, digits, suf, key, size),
               parts=[('a', 'Calculate the address of the record with key %s.' % other, [['1', '%s MOD %d = %d' % (other, size, int(other) % size)]]),
                      ('b', 'Explain why this hashing algorithm is unsuitable.', pts(['every key ends in %s, so the address always ends in %s' % (suf, suf[-1] if False else suf), 'so only 10 of the %d addresses can ever be used' % size, 'there will be very many collisions', 'records go to the overflow area, which must be searched serially, so access is slow'], 3)),
-                     ('c', 'Suggest a better hashing algorithm for these keys.', pts(['remove the last two digits (%s) before taking MOD %d, or use key DIV 100 MOD %d' % (suf, size, size), 'a prime modulus such as MOD 997, which shares no factor with the fixed digits'], 2))],
+                     ('c', 'Suggest a better hashing algorithm for these keys.', [['1', 'a suitable change, for example (key DIV 100) MOD %d, which removes the %s before the remainder is taken' % (size, suf)], ['1', 'reason: the address now depends on digits that change from key to key, so the records are spread over the whole file'], ['', 'Also accept key MOD 997: 997 is prime, so it shares no factor with 100 and keys that all end in %s still give different remainders.' % suf]])],
               source='2020 C2 Q10', style='exam', rating=1780, tpl='hash_suffix',
               explanation='%s MOD %d keeps the last three digits, and two of them are always %s.' % (other, size, suf))
     for i in range(6):
@@ -65,7 +65,7 @@ def register(B):
             if b < 1000 and sa[2:4] != sb[2:4]: break
         B.add(TOPIC, CALC, 'Two hashing algorithms are being considered for three digit keys.\nAlgorithm 1: square the key, write the result as six digits (adding leading zeros if needed) and take the middle two digits.\nAlgorithm 2: square the key and take the right-hand two digits.',
               parts=[('i', 'Use algorithm 1 to calculate the hash values of the keys %d and %d.' % (a, b), [['1', '%d^2 = %s, hash %s' % (a, sa, sa[2:4])], ['1', '%d^2 = %s, hash %s' % (b, sb, sb[2:4])]]),
-                     ('ii', 'Use algorithm 2 to calculate the hash values of the same two keys.', [['1', '%s' % sa[4:]], ['1', '%s' % sb[4:]]]),
+                     ('ii', 'Use algorithm 2 to calculate the hash values of the same two keys.', [['1', '%d: hash %s' % (a, sa[4:])], ['1', '%d: hash %s' % (b, sb[4:])]]),
                      ('iii', 'Discuss which algorithm is better.', [['1', 'algorithm 2 is weaker: keys whose last two digits are the same, like %d and %d, always give the same hash (they collide)' % (a, b)], ['1', 'algorithm 1 uses the middle of the square, which depends on every digit of the key, so it spreads keys out more evenly']])],
               source='SAM C2 Q4', style='exam', rating=1740, tpl='hash_square')
     th = [

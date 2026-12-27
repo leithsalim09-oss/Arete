@@ -5,7 +5,7 @@ costs and revenue were approved with (docs/econ-bank.md); only the typing is sho
 Every call gives the question's rating AND the evidence for it (`rate = (number, why)`), so each question is still judged
 one by one; ranks.apply reads them from B.rated and gen.py refuses to build a question without one. Line references are
 computed: [[phrase]] becomes the phrase's line numbers in the extract (in a context, [[B:phrase]] and [[C:phrase]])."""
-import re
+import re, sys
 from core import F, pct, fmt, money, num, big, r, lib, _wrap, svg_plot, svg_chart, svg_extract, variants_num, variants_text, esc, cite
 import ctx as _ctx
 from t_el_data import safe
@@ -89,17 +89,25 @@ class Topic:
         return n
 
     # ---------- multiple choice ----------
+    def _fam(self, kind):
+        """the family a multiple choice question belongs to: the line of the topic file that wrote it, so only questions made
+        by one loop (the same question with other numbers) share one. A set takes at most two of a family (papers.js), so one
+        family for a whole topic left an MCQ set with as few as 4 questions out of 10 (found 26 Dec 2026)."""
+        import hashlib, os
+        f = sys._getframe(2)
+        return '%s_%s_%s' % (self.p, kind, hashlib.sha1(('%s:%d' % (os.path.basename(f.f_code.co_filename), f.f_lineno)).encode()).hexdigest()[:6])
+
     def mc(self, sub, rate, src, q, right, wrong, why, fig=None):
         """word options, alphabetical; three or more wrong ones, each a neighbouring idea or a documented mistake"""
         assert len(wrong) >= 3 and right not in wrong, q[:60]
         assert ('Figure' in q) == bool(fig), q[:60]
-        self.B.mcqv(self.name, sub, q, variants_text(right, wrong, why=why, q=q), source=src, rating=self._rate(q, rate), explanation=why, tpl=self.p + '_mc', diagram=fig)
+        self.B.mcqv(self.name, sub, q, variants_text(right, wrong, why=why, q=q), source=src, rating=self._rate(q, rate), explanation=why, tpl=self._fam('mc'), diagram=fig)
 
     def num(self, sub, rate, src, q, right, wrong, show, why, fig=None):
         """number options, ascending; wrong = the results of named wrong methods"""
         right = F(right); wrong = [F(x) for x in wrong if show(F(x)) != show(right)]
         assert ('Figure' in q) == bool(fig), q[:60]
-        self.B.mcqv(self.name, sub, q, variants_num(right, wrong, show), source=src, rating=self._rate(q, rate), explanation=why, tpl=self.p + '_num', diagram=fig)
+        self.B.mcqv(self.name, sub, q, variants_num(right, wrong, show), source=src, rating=self._rate(q, rate), explanation=why, tpl=self._fam('num'), diagram=fig)
 
     # ---------- written ----------
     def pair(self, sub, rate, src, title, tables, fig, q1, s1, q2, s2, real=''):

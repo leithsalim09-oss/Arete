@@ -3,7 +3,7 @@ legal and ethical issues and write-an-algorithm calculations. Recursive function
 pseudo.py on several inputs; recursion values, call counts and stack depths are taken from those runs."""
 import random
 import pseudo
-from core import pts
+from core import pts, art
 from t_os import banded
 
 OOP, REC, LE, ALG = 'Object-oriented programming', 'Recursion', 'Legal and ethical issues', 'Algorithms'
@@ -12,42 +12,42 @@ SYN = '\nYou should draw on your knowledge, skills and understanding from a numb
 # ---------------- OOP ----------------
 # (context, superclass, attributes, methods, sub1, extra attrs 1, sub2, extra attrs 2, method that subclasses override, what each does)
 CLS = [
- ('a school library system', 'Item', ['title', 'itemID', 'onLoan'], ['borrow', 'giveBack'], 'Book', ['author', 'pages'], 'DVD', ['runningTime', 'ageRating'], 'loanPeriod', ('3 weeks for a Book', '1 week for a DVD')),
- ('a vet\'s booking system', 'Animal', ['name', 'ownerID', 'weight'], ['book', 'updateWeight'], 'Dog', ['breed', 'microchip'], 'Bird', ['species', 'wingspan'], 'checkupCost', ('a set fee for a Dog', 'a lower fee for a Bird')),
- ('a platform game', 'Character', ['name', 'health', 'xPos', 'yPos'], ['move', 'takeDamage'], 'Player', ['score', 'lives'], 'Enemy', ['damage', 'speed'], 'draw', ('the player sprite', 'the enemy sprite')),
- ('a car hire system', 'Vehicle', ['registration', 'make', 'dailyRate'], ['hire', 'returnVehicle'], 'Car', ['seats', 'fuelType'], 'Van', ['loadSpace', 'maxWeight'], 'hireCost', ('the daily rate times the days for a Car', 'the daily rate plus a loading charge for a Van')),
- ('a bank', 'Account', ['accountNumber', 'balance', 'owner'], ['deposit', 'withdraw'], 'CurrentAccount', ['overdraftLimit'], 'SavingsAccount', ['interestRate'], 'monthEnd', ('charges overdraft fees', 'adds interest')),
- ('a school timetable system', 'Person', ['name', 'email', 'dateOfBirth'], ['updateEmail', 'getAge'], 'Student', ['yearGroup', 'tutorGroup'], 'Teacher', ['department', 'staffCode'], 'printTimetable', ('the lessons a student attends', 'the lessons a teacher teaches')),
- ('a drawing program', 'Shape', ['xPos', 'yPos', 'colour'], ['moveTo', 'setColour'], 'Circle', ['radius'], 'Rectangle', ['width', 'height'], 'area', ('pi times radius squared', 'width times height')),
- ('an online shop', 'Product', ['productID', 'name', 'price', 'stock'], ['sell', 'restock'], 'Clothing', ['size', 'material'], 'Electronic', ['warrantyYears', 'power'], 'deliveryCharge', ('a flat rate for Clothing', 'a charge by weight for an Electronic item')),
- ('a hotel booking system', 'Room', ['roomNumber', 'floor', 'pricePerNight'], ['book', 'checkOut'], 'Suite', ['lounge', 'butler'], 'SingleRoom', ['deskSpace'], 'cleaningTime', ('90 minutes for a Suite', '30 minutes for a SingleRoom')),
- ('a music streaming app', 'MediaItem', ['title', 'durationSecs', 'plays'], ['play', 'addToPlaylist'], 'Song', ['artist', 'album'], 'Podcast', ['host', 'episodeNumber'], 'describe', ('title and artist for a Song', 'title, host and episode for a Podcast')),
- ('a zoo management system', 'Enclosure', ['enclosureID', 'area', 'capacity'], ['addAnimal', 'clean'], 'Aquarium', ['waterTemp', 'volume'], 'Aviary', ['height', 'netting'], 'dailyCheck', ('tests the water for an Aquarium', 'inspects the netting for an Aviary')),
- ('a delivery company', 'Parcel', ['trackingID', 'weight', 'destination'], ['dispatch', 'deliver'], 'ExpressParcel', ['deadline'], 'FragileParcel', ['insuranceValue'], 'price', ('a premium for an ExpressParcel', 'insurance added for a FragileParcel')),
- ('a sports club', 'Member', ['memberID', 'name', 'joinDate'], ['renew', 'bookCourt'], 'JuniorMember', ['parentContact'], 'SeniorMember', ['handicap'], 'annualFee', ('a reduced fee for a JuniorMember', 'the full fee for a SeniorMember')),
- ('a cinema booking system', 'Seat', ['row', 'number', 'booked'], ['reserve', 'release'], 'VipSeat', ['reclines'], 'StandardSeat', ['nearAisle'], 'ticketPrice', ('a higher price for a VipSeat', 'the standard price')),
- ('a hospital system', 'Staff', ['staffID', 'name', 'ward'], ['clockIn', 'clockOut'], 'Doctor', ['speciality'], 'Nurse', ['band'], 'rota', ('on-call shifts for a Doctor', 'ward shifts for a Nurse')),
- ('an estate agent', 'Property', ['address', 'price', 'bedrooms'], ['listForSale', 'markSold'], 'House', ['gardenSize'], 'Flat', ['floorLevel', 'serviceCharge'], 'councilTaxBand', ('by value and land for a House', 'by value and floor for a Flat')),
- ('a smart home app', 'Device', ['deviceID', 'room', 'isOn'], ['switchOn', 'switchOff'], 'Thermostat', ['targetTemp'], 'Light', ['brightness', 'colour'], 'status', ('the temperature for a Thermostat', 'the brightness for a Light')),
- ('an airline booking system', 'Ticket', ['ticketNumber', 'passenger', 'flight'], ['issue', 'cancel'], 'BusinessTicket', ['loungeAccess'], 'EconomyTicket', ['bagAllowance'], 'refund', ('a full refund for a BusinessTicket', 'a part refund for an EconomyTicket')),
+ ('a school library system', 'Item', ['title', 'itemID', 'onLoan'], ['borrow', 'giveBack'], 'Book', ['author', 'pages'], 'DVD', ['runningTime', 'ageRating'], 'loanPeriod', ('returns 3 weeks', 'returns 1 week')),
+ ('a vet\'s booking system', 'Animal', ['name', 'ownerID', 'weight'], ['book', 'updateWeight'], 'Dog', ['breed', 'microchip'], 'Bird', ['species', 'wingspan'], 'checkupCost', ('returns a set fee', 'returns a lower fee')),
+ ('a platform game', 'Character', ['name', 'health', 'xPos', 'yPos'], ['move', 'takeDamage'], 'Player', ['score', 'lives'], 'Enemy', ['damage', 'speed'], 'draw', ('draws the player sprite', 'draws the enemy sprite')),
+ ('a car hire system', 'Vehicle', ['registration', 'make', 'dailyRate'], ['hire', 'returnVehicle'], 'Car', ['seats', 'fuelType'], 'Van', ['loadSpace', 'maxWeight'], 'hireCost', ('returns the daily rate times the number of days', 'returns the daily rate times the number of days, plus a loading charge')),
+ ('a bank', 'Account', ['accountNumber', 'balance', 'owner'], ['deposit', 'withdraw'], 'CurrentAccount', ['overdraftLimit'], 'SavingsAccount', ['interestRate'], 'monthEnd', ('takes off any overdraft fees', 'adds interest')),
+ ('a school timetable system', 'Person', ['name', 'email', 'dateOfBirth'], ['updateEmail', 'getAge'], 'Student', ['yearGroup', 'tutorGroup'], 'Teacher', ['department', 'staffCode'], 'printTimetable', ('prints the lessons that they attend', 'prints the lessons that they teach')),
+ ('a drawing program', 'Shape', ['xPos', 'yPos', 'colour'], ['moveTo', 'setColour'], 'Circle', ['radius'], 'Rectangle', ['width', 'height'], 'area', ('returns pi times the radius squared', 'returns the width times the height')),
+ ('an online shop', 'Product', ['productID', 'name', 'price', 'stock'], ['sell', 'restock'], 'Clothing', ['size', 'material'], 'Electronic', ['warrantyYears', 'power'], 'deliveryCharge', ('returns a flat rate', 'returns a charge worked out from the weight')),
+ ('a hotel booking system', 'Room', ['roomNumber', 'floor', 'pricePerNight'], ['book', 'checkOut'], 'Suite', ['lounge', 'butler'], 'SingleRoom', ['deskSpace'], 'cleaningTime', ('returns 90 minutes', 'returns 30 minutes')),
+ ('a music streaming app', 'MediaItem', ['title', 'durationSecs', 'plays'], ['play', 'addToPlaylist'], 'Song', ['artist', 'album'], 'Podcast', ['host', 'episodeNumber'], 'describe', ('outputs the title and artist', 'outputs the title, host and episode number')),
+ ('a zoo management system', 'Enclosure', ['enclosureID', 'area', 'capacity'], ['addAnimal', 'clean'], 'Aquarium', ['waterTemp', 'volume'], 'Aviary', ['height', 'netting'], 'dailyCheck', ('lists the water tests to do', 'lists the netting to inspect')),
+ ('a delivery company', 'Parcel', ['trackingID', 'weight', 'destination'], ['dispatch', 'deliver'], 'ExpressParcel', ['deadline'], 'FragileParcel', ['insuranceValue'], 'price', ('adds a charge for speed', 'adds the cost of insurance')),
+ ('a sports club', 'Member', ['memberID', 'name', 'joinDate'], ['renew', 'bookCourt'], 'JuniorMember', ['parentContact'], 'SeniorMember', ['handicap'], 'annualFee', ('returns a reduced fee', 'returns the full fee')),
+ ('a cinema booking system', 'Seat', ['row', 'number', 'booked'], ['reserve', 'release'], 'VipSeat', ['reclines'], 'StandardSeat', ['nearAisle'], 'ticketPrice', ('returns a higher price', 'returns the standard price')),
+ ('a hospital system', 'Staff', ['staffID', 'name', 'ward'], ['clockIn', 'clockOut'], 'Doctor', ['speciality'], 'Nurse', ['band'], 'rota', ('lists the on-call shifts', 'lists the ward shifts')),
+ ('an estate agent', 'Property', ['address', 'price', 'bedrooms'], ['listForSale', 'markSold'], 'House', ['gardenSize'], 'Flat', ['floorLevel', 'serviceCharge'], 'councilTaxBand', ('uses the value and the size of the land', 'uses the value and the floor')),
+ ('a smart home app', 'Device', ['deviceID', 'room', 'isOn'], ['switchOn', 'switchOff'], 'Thermostat', ['targetTemp'], 'Light', ['brightness', 'colour'], 'status', ('returns the temperature', 'returns the brightness')),
+ ('an airline booking system', 'Ticket', ['ticketNumber', 'passenger', 'flight'], ['issue', 'cancel'], 'BusinessTicket', ['loungeAccess'], 'EconomyTicket', ['bagAllowance'], 'refund', ('returns the full fare', 'returns part of the fare')),
 ]
 
 def oop_more(B):
     for i, (ctx, sup, at, me, s1, a1, s2, a2, poly, how) in enumerate(CLS):
-        cap = ctx[0].upper() + ctx[1:]
+        cap = {'a bank': 'A bank\'s system', 'a delivery company': 'A delivery company\'s system', 'a sports club': 'A sports club\'s system', 'an estate agent': 'An estate agent\'s system'}.get(ctx, ctx[0].upper() + ctx[1:])
         # class definition (model, not run: board pseudocode has no class syntax on the live papers)
         model = ['class %s' % sup] + ['    private %s' % a for a in at] + ['    public procedure new(%s)' % ', '.join(at)] + ['        %s = %s' % (a, a) for a in []] + \
                 ['        set this.%s = %s' % (a, a) for a in at] + ['    end procedure', '    public function get%s()' % (at[-1][0].upper() + at[-1][1:]), '        return %s' % at[-1], '    end function', 'end class']
         B.add(OOP, 'Classes and objects', '%s is being written using an object-oriented language. The class %s has the attributes %s.' % (cap, sup, ', '.join(at)), parts=[
             ('a', 'Write pseudo-code to define the class %s, with private attributes, a constructor and a method that returns the value of %s.' % (sup, at[-1]),
              [['1', 'class header and end'], ['1', 'all attributes declared private'], ['1', 'a constructor that takes a parameter for each attribute'], ['1', 'and assigns each parameter to its attribute'], ['1', 'a public get method that returns %s' % at[-1]]]),
-            ('b', 'Write a statement that creates an object of the class %s.' % sup, [['1', 'for example: myItem = new %s(...) with one value for each attribute, in order' % sup]]),
+            ('b', 'Write a statement that creates an object of the class %s.' % sup, [['1', 'for example: my%s = new %s(...) with one value for each attribute, in order' % (sup, sup)]]),
             ('c', 'Explain why the attributes are declared private.', [['1', 'encapsulation: other code cannot read or change them directly'], ['1', 'they are accessed through public methods, which can check (validate) any new value']])],
             source='2020 C1 Q9', rating=1740, tpl='oop_class', explanation='Model answer:\n' + '\n'.join(model))
-        B.add(OOP, 'Inheritance and polymorphism', 'In %s, the classes %s and %s inherit from the class %s. Both subclasses have a method %s(), which works out %s for a %s and %s.' % (ctx, s1, s2, sup, poly, how[0].split(' for ')[0], s1, how[1]), parts=[
+        B.add(OOP, 'Inheritance and polymorphism', 'In %s, the classes %s and %s inherit from the class %s. Both subclasses have a method %s(). For %s it %s, and for %s it %s.' % (ctx, s1, s2, sup, poly, art(s1), how[0], art(s2), how[1]), parts=[
             ('a', 'Draw a class diagram to show the relationship between the three classes, including one extra attribute for each subclass.', [['1', '%s at the top, with arrows from %s and %s pointing to it (inheritance)' % (sup, s1, s2)], ['1', '%s shown with an extra attribute such as %s' % (s1, a1[0])], ['1', '%s shown with an extra attribute such as %s' % (s2, a2[0])]]),
-            ('b', 'Explain how the method %s() shows polymorphism.' % poly, [['1', 'the same method name is used in both subclasses'], ['1', 'but each class has its own version (it is overridden): %s, and %s' % how], ['1', 'the right version is chosen when the program runs, from the class of the object']])],
-            source='2017 C1 Q2', rating=1720, tpl='oop_poly', explanation='Inheritance: is-a relationship (a %s is a %s). Polymorphism: same message, different behaviour.' % (s1, sup))
+            ('b', 'Explain how the method %s() shows polymorphism.' % poly, [['1', 'the same method name is used in both subclasses'], ['1', 'but each class has its own version (it is overridden): for %s it %s, and for %s it %s' % (art(s1), how[0], art(s2), how[1])], ['1', 'the right version is chosen when the program runs, from the class of the object']])],
+            source='2017 C1 Q2', rating=1720, tpl='oop_poly', explanation='Inheritance: is-a relationship (%s is %s). Polymorphism: same message, different behaviour.' % (art(s1), art(sup)))
         B.add(OOP, 'Object-oriented programming', 'In %s, the class %s has the attributes %s and the methods %s.\nIdentify %s, and state what is meant by each of: a class, an object, an attribute and a method.' % (ctx, sup, ', '.join(at), ', '.join(m + '()' for m in me), 'one attribute and one method'),
               scheme=[['1', 'attribute: any of %s; method: any of %s' % (', '.join(at), ', '.join(me))], ['1', 'class: a template (blueprint) for objects'], ['1', 'object: an instance of a class with its own data'], ['1', 'attribute: data held by an object; method: a procedure or function belonging to the class']],
               source='2020 C1 Q9', style='skill', rating=1560, tpl='oop_terms')
@@ -78,11 +78,12 @@ FUNS = [
  ('declare function multiply(a, b)', ['startfunction', 'if (b = 0) then', '    return 0', 'else', '    return a + multiply(a, b - 1)', 'end if', 'endfunction'], 'multiply', [(7, 4), (12, 3), (9, 5)], 'a × b by repeated addition'),
  ('declare function reverse(s)', ['startfunction', 'if (len(s) <= 1) then', '    return s', 'else', '    return reverse(s[1:]) + s[0]', 'end if', 'endfunction'], 'reverse', [('"stack"',), ('"loop"',), ('"code"',)], 'the string reversed'),
  ('declare function moves(n)', ['startfunction', 'if (n = 1) then', '    return 1', 'else', '    return 2 * moves(n - 1) + 1', 'end if', 'endfunction'], 'moves', [(3,), (5,), (4,)], 'the number of moves to solve the Towers of Hanoi with n discs (2ⁿ - 1)'),
- ('declare function countDown(n)', ['startfunction', 'if (n < 0) then', '    return 0', 'else', '    output n', '    return countDown(n - 2)', 'end if', 'endfunction'], 'countDown', [(7,), (6,), (3,)], 'outputs n, n - 2, n - 4 and so on while they are not negative'),
+ ('declare function countDown(n)', ['startfunction', 'if (n < 0) then', '    return 0', 'else', '    output n', '    return countDown(n - 2)', 'end if', 'endfunction'], 'countDown', [(7,), (6,), (3,)], 'outputs n, n - 2, n - 4 and so on, stopping before a negative number'),
  ('declare function toBinary(n)', ['startfunction', 'if (n < 2) then', '    return str(n)', 'else', '    return toBinary(n DIV 2) + str(n MOD 2)', 'end if', 'endfunction'], 'toBinary', [(13,), (20,), (6,)], 'n written in binary'),
  ('declare function countDivs(n, d)', ['startfunction', 'if (n MOD d <> 0) then', '    return 0', 'else', '    return 1 + countDivs(n DIV d, d)', 'end if', 'endfunction'], 'countDivs', [(48, 2), (54, 3), (40, 5)], 'how many times d divides exactly into n'),
  ('declare function search(low, high, key)', ['startfunction', 'if (low > high) then', '    return -1', 'end if', 'set mid = (low + high) DIV 2', 'if (myArray[mid] = key) then', '    return mid', 'elseif (myArray[mid] < key) then', '    return search(mid + 1, high, key)', 'else', '    return search(low, mid - 1, key)', 'end if', 'endfunction'], 'search', [(0, 7, 31), (0, 7, 4), (0, 7, 50)], 'the position of key in the sorted array, or -1 (a recursive binary search)'),
 ]
+def does(what): return what if what.startswith('outputs') else 'works out ' + what
 ARR = [4, 9, 15, 22, 31, 40, 52, 67]
 
 def calls_of(head, body, fn, args):
@@ -118,18 +119,24 @@ def rec_more(B):
             r, calls, out = calls_of(head, body, fn, args)
             dep = depth_of(head, body, fn, args)
             a_txt = ', '.join(str(x) for x in args)
-            res = ', '.join(str(o[0]) for o in out) if out else repr(r) if isinstance(r, str) else str(r)
-            call_txt = '; '.join('%s(%s)' % (fn, ', '.join(repr(x) if isinstance(x, str) else str(x) for x in c)) for c in calls[:8]) + (' ...' if len(calls) > 8 else '')
+            show = lambda x: '"%s"' % x if isinstance(x, str) else str(x)
+            res = ', '.join(str(o[0]) for o in out) if out else show(r)
+            call_txt = '; '.join('%s(%s)' % (fn, ', '.join(show(x) for x in c)) for c in calls)
+            if fn == 'fib':  # two calls each time: the expansion is what a learner writes down
+                F = lambda n: n if n < 2 else F(n - 1) + F(n - 2)
+                call_txt = '; '.join('fib(%d) = fib(%d) + fib(%d)' % (n, n - 1, n - 2) for n in range(args[0], 1, -1)) + '; fib(1) = 1 and fib(0) = 0'
+                worked = ' Values on the way back: ' + ', '.join('fib(%d) = %d' % (n, F(n)) for n in range(2, args[0] + 1)) + '.'
+            else: worked = ''
             if k == 0:
-                B.add(REC, 'Recursion', 'Below is a recursive function.' + (' myArray holds %s, in positions 0 to 7.' % ', '.join(map(str, ARR)) if 'myArray' in ' '.join(body) else ''), parts=[
+                B.add(REC, 'Recursion', 'Below is a recursive function.' + (' s[1:] means the string s without its first character.' if fn == 'reverse' else '') + (' myArray holds %s, in positions 0 to 7.' % ', '.join(map(str, ARR)) if 'myArray' in ' '.join(body) else ''), parts=[
                     ('a', 'State the %s when %s(%s) is called, showing each call that is made.' % ('output' if out else 'value returned', fn, a_txt), [['1', 'calls shown in order: %s' % call_txt], ['1', ('output: ' if out else 'returns ') + res]]),
                     ('b', 'State the maximum number of stack frames for %s in use at one time during this call, and explain why.' % fn, [['1', '%d' % dep], ['1', 'each call stays on the stack until the call it made returns, so the frames build up until the base case is reached']]),
-                    ('c', 'Describe what the function does.', [['1', 'it works out ' + what], ['1', 'by calling itself on a smaller problem until it reaches the base case']])],
-                    code=code, source='2020 C1 Q1', rating=1760, tpl='rec_block', explanation='Run with these arguments: %d calls in total, deepest stack %d.' % (len(calls), dep))
+                    ('c', 'Describe what the function does.', [['1', 'it ' + does(what)], ['1', 'by calling itself on a smaller problem until it reaches the base case']])],
+                    code=code, source='2020 C1 Q1', rating=1760, tpl='rec_block', explanation='Run with these arguments: %d calls in total, deepest stack %d.' % (len(calls), dep) + worked)
             else:
-                B.add(REC, 'Recursion traces', 'Below is a recursive function.' + (' myArray holds %s.' % ', '.join(map(str, ARR)) if 'myArray' in ' '.join(body) else '') + '\nState the %s of %s(%s), showing each call.' % ('output' if out else 'result', fn, a_txt),
+                B.add(REC, 'Recursion traces', 'Below is a recursive function.' + (' s[1:] means the string s without its first character.' if fn == 'reverse' else '') + (' myArray holds %s.' % ', '.join(map(str, ARR)) if 'myArray' in ' '.join(body) else '') + '\nState the %s of %s(%s), showing each call.' % ('output' if out else 'result', fn, a_txt),
                       scheme=[['1', 'calls: %s' % call_txt], ['1', res]], code=code, source='2020 C1 Q1', style='skill', rating=1660, tpl='rec_trace',
-                      explanation='The function works out %s. %d calls were made.' % (what, len(calls)))
+                      explanation='The function %s. %d %s made.' % (does(what), len(calls), 'call was' if len(calls) == 1 else 'calls were') + worked)
     TH = [
         ('Compare recursion and iteration as ways of repeating code.', pts(['recursion: a subroutine calls itself; iteration: a loop repeats code', 'recursion can give shorter, clearer code for problems that are naturally recursive, such as tree traversal and quicksort', 'recursion uses a stack frame for each call, so uses more memory and can overflow', 'iteration is usually faster and uses constant memory', 'any recursive algorithm can be rewritten iteratively, sometimes with an explicit stack'], 4)),
         ('Explain why a recursive function to calculate Fibonacci numbers is inefficient, and how it can be improved.', [['1', 'each call makes two more calls, so the number of calls grows exponentially'], ['1', 'the same values are worked out many times, for example fib(3) is calculated twice for fib(5)'], ['1', 'store results already found (memoisation) or use a loop, so each value is found once']]),
@@ -196,17 +203,17 @@ def le_more(B):
 # ---------------- write-an-algorithm calculations ----------------
 CALC = [
  ('A one-dimensional real array (myArray) holds the daily rainfall, in mm, for a month. Write an algorithm in pseudo-code that outputs the total rainfall, the number of dry days (0 mm) and the wettest day\'s rainfall.',
-  ['declare procedure rain', 'declare total as real', 'declare dry as integer', 'declare wettest as real', 'startproc', 'set total = 0', 'set dry = 0', 'set wettest = myArray[0]', 'for i = 0 to len(myArray) - 1', '    set total = total + myArray[i]', '    if (myArray[i] = 0) then', '        set dry = dry + 1', '    end if', '    if (myArray[i] > wettest) then', '        set wettest = myArray[i]', '    end if', 'next i', 'output total, dry, wettest', 'endproc'],
+  ['declare procedure rain', 'declare total as real', 'declare dry as integer', 'declare wettest as real', 'declare i as integer', 'startproc', 'set total = 0', 'set dry = 0', 'set wettest = myArray[0]', 'for i = 0 to len(myArray) - 1', '    set total = total + myArray[i]', '    if (myArray[i] = 0) then', '        set dry = dry + 1', '    end if', '    if (myArray[i] > wettest) then', '        set wettest = myArray[i]', '    end if', 'next i', 'output total, dry, wettest', 'endproc'],
   [([0, 4.5, 0, 12.0, 3.5], [(20.0, 2, 12.0)])], 'rain()', ['declare and initialise total and the dry count to 0', 'initialise the wettest to the first item', 'loop over the whole array', 'add each value to the total', 'test for 0 and increment the dry count', 'compare with the wettest and update it', 'output the three results after the loop']),
  ('Write an algorithm in pseudo-code that inputs a whole number and outputs whether or not it is a prime number.',
   ['Algorithm Prime', 'declare n as integer', 'declare d as integer', 'declare prime as Boolean', 'input n', 'set prime = TRUE', 'if (n < 2) then', '    set prime = FALSE', 'end if', 'set d = 2', 'while (d * d <= n AND prime = TRUE)', '    if (n MOD d = 0) then', '        set prime = FALSE', '    end if', '    set d = d + 1', 'end while', 'if (prime = TRUE) then', '    output n, " is prime"', 'else', '    output n, " is not prime"', 'end if'],
   [([], [(29, ' is prime')], [29]), ([], [(1, ' is not prime')], [1]), ([], [(91, ' is not prime')], [91]), ([], [(2, ' is prime')], [2])], None,
   ['declare the variables and input n', 'numbers below 2 are not prime', 'loop through possible divisors from 2', 'stop at the square root of n (d * d <= n), or at n - 1', 'test n MOD d = 0', 'set a flag (or exit) when a divisor is found', 'output the correct message']),
  ('A one-dimensional integer array (myArray) holds the scores of a class. Write an algorithm in pseudo-code that outputs how many scores are above the mean score.',
-  ['declare procedure aboveMean', 'declare total as integer', 'declare mean as real', 'declare count as integer', 'startproc', 'set total = 0', 'for i = 0 to len(myArray) - 1', '    set total = total + myArray[i]', 'next i', 'set mean = total / len(myArray)', 'set count = 0', 'for i = 0 to len(myArray) - 1', '    if (myArray[i] > mean) then', '        set count = count + 1', '    end if', 'next i', 'output count', 'endproc'],
+  ['declare procedure aboveMean', 'declare total as integer', 'declare mean as real', 'declare count as integer', 'declare i as integer', 'startproc', 'set total = 0', 'for i = 0 to len(myArray) - 1', '    set total = total + myArray[i]', 'next i', 'set mean = total / len(myArray)', 'set count = 0', 'for i = 0 to len(myArray) - 1', '    if (myArray[i] > mean) then', '        set count = count + 1', '    end if', 'next i', 'output count', 'endproc'],
   [([40, 60, 55, 70, 25], [(3,)])], 'aboveMean()', ['initialise the total to 0', 'first loop adds every score to the total', 'calculate the mean after the first loop', 'initialise the count to 0', 'second loop over the array', 'compare each score with the mean and increment the count', 'output the count']),
  ('Write an algorithm in pseudo-code that inputs a password and outputs "strong" if it is at least 8 characters long and contains at least one digit and at least one upper case letter, and "weak" otherwise.',
-  ['Algorithm Strength', 'declare pw as string', 'declare digits as integer', 'declare upper as integer', 'input pw', 'set digits = 0', 'set upper = 0', 'for i = 0 to len(pw) - 1', '    if (pw[i] >= "0" AND pw[i] <= "9") then', '        set digits = digits + 1', '    elseif (pw[i] >= "A" AND pw[i] <= "Z") then', '        set upper = upper + 1', '    end if', 'next i', 'if (len(pw) >= 8 AND digits > 0 AND upper > 0) then', '    output "strong"', 'else', '    output "weak"', 'end if'],
+  ['Algorithm Strength', 'declare pw as string', 'declare digits as integer', 'declare upper as integer', 'declare i as integer', 'input pw', 'set digits = 0', 'set upper = 0', 'for i = 0 to len(pw) - 1', '    if (pw[i] >= "0" AND pw[i] <= "9") then', '        set digits = digits + 1', '    elseif (pw[i] >= "A" AND pw[i] <= "Z") then', '        set upper = upper + 1', '    end if', 'next i', 'if (len(pw) >= 8 AND digits > 0 AND upper > 0) then', '    output "strong"', 'else', '    output "weak"', 'end if'],
   [([], [('strong',)], ['Kettle42x']), ([], [('weak',)], ['kettle42x']), ([], [('weak',)], ['Ke42'])], None,
   ['input the password and initialise the counters to 0', 'loop over every character', 'test for a digit', 'test for an upper case letter', 'increment the right counter', 'test the length is at least 8', 'combine all three conditions with AND', 'output strong or weak']),
  ('Two one-dimensional integer arrays, listA and listB, each hold n values sorted into ascending order. Write an algorithm in pseudo-code that merges them into a third array, merged, also in ascending order.',

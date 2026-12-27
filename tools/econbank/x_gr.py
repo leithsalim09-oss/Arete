@@ -142,7 +142,7 @@ def register(B):
            'Policy matters: taxes on pollution, sharing of the gains',
            'Judgement: more good than harm for poor countries; for rich ones it depends on how growth is achieved',
            'Government failure: rules on pollution may exist on paper but not be enforced where officials are judged by growth',
-           'Examples: China since 1990; the UK, where emissions have halved since 1990 while real GDP rose by about 80%; the Amazon rainforest in Brazil; Botswana, which spent its diamond income on schools and roads',
+           'Examples: China since 1990; the UK, where emissions have halved since 1990 while real GDP rose by almost 90%; the Amazon rainforest in Brazil; Botswana, which spent its diamond income on schools and roads',
            'An overall assessment of whether growth does more harm than good'],
           'Checked 24 Dec 2026: emissions of carbon dioxide by China and the UK, Our World in Data (UK: 602 million tonnes in 1990, 318 million in 2024). The other facts are from general knowledge.')
     T.one(CY, (1690, 'what to do in a recession: two known policies compared on one diagram'), 'AQA 2023 P2 Q13 (25-mark shape)', 25,
@@ -185,7 +185,7 @@ def register(B):
            'An overall assessment of whether low investment is the main reason'],
           'ONS: output per hour grew by about 2% a year from 1971 to 2007 and by roughly 0.5% a year or less since then.')
     T.one(CO, (1950, 'limits to growth: 2023 P2 Q14 was often one-sided, with narrow definitions and little on the environment'), 'AQA 2025 P2 Q12 (shape)', 25,
-          'Real GDP in the UK is about 80% higher than it was in 1990, but the country releases only about half as much greenhouse gas as it did then. In the world as a whole both output and emissions have risen. Some economists believe that new technology will allow growth to go on without using up the planet. Others argue that a finite world must sooner or later set a limit.',
+          'Real GDP in the UK is almost 90% higher than it was in 1990, but the country releases only about half as much greenhouse gas as it did then. In the world as a whole both output and emissions have risen. Some economists believe that new technology will allow growth to go on without using up the planet. Others argue that a finite world must sooner or later set a limit.',
           'Assess the view that economic growth cannot continue for ever on a planet with limited resources.',
           ['Growth is of the value of output and not of its weight: better medicine or software uses few materials',
            'For the view: energy, land and the atmosphere are finite; at 3% a year output is nineteen times larger after a century',
@@ -203,4 +203,4 @@ def register(B):
            'Government failure: subsidies for fossil fuels and fishing fleets in many countries work in the wrong direction',
            'Examples: the UK, which closed its last coal power station in 2024; the cod fishery off Newfoundland, which collapsed in 1992; the ozone layer, which is recovering after the Montreal Protocol of 1987; Nauru, whose phosphate ran out; the bet between Paul Ehrlich and Julian Simon on the prices of five metals from 1980 to 1990, which Simon won',
            'An overall assessment of whether growth cannot continue for ever'],
-          'UK territorial greenhouse gas emissions were about 54% below 1990 in 2024 (DESNZ); real GDP was about 80% higher (ONS).')
+          'UK territorial greenhouse gas emissions were about 54% below 1990 in 2024 (DESNZ); real GDP was almost 90% higher (ONS).')

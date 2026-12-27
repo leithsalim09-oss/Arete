@@ -69,7 +69,7 @@ def register(B):
          "sugar, charged per litre and higher for the most sugary drinks. Many firms cut the",
          "sugar in their recipes to avoid it, but some best-selling brands kept their recipes",
          "and passed most of the levy on to shoppers.",
-         "Health campaigners want the levy extended to milkshakes and sweetened coffees.",
+         "From January 2028 it will also cover bottled milkshakes and sweetened milk drinks.",
          "Retailers warn that, for brands with loyal customers, 'most of any tax ends up in",
          "the price, so people pay more and drink almost as much as before'."]
     nine(B, 'Elasticity and the incidence of a tax', 1760, 'AQA 2024 P1 Q03 (shape)', 'The soft drinks levy', L,

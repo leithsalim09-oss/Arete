@@ -6,7 +6,7 @@
    on another device, it can tell what each side did and keep both: stroke by stroke for writing. A row is only ever changed if it is still
    at the version this device last saw; if not, the newer one is fetched and merged first. Deleting is only passed on when you delete
    something: a page that is merely missing here comes back. If one device deletes a page and another writes on it, the page stays. */
-window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flush, touch, show, gone }
+window.Cloud = function (S) { // S: { pages, sets, pref, raw, clean, worth, busy, writing, flush, touch, show, gone }
   const { pages, sets, pref, clean } = S, TABLE = '/rest/v1/space_pages', recs = new Map(), todo = new Set();
   const app = () => { try { return parent !== window && parent.A && parent.A.sync || null; } catch (_) { return null; } };
   const uid = () => { const a = app(); return a && a.signedIn() ? a.s.session.uid : ''; };
@@ -14,8 +14,8 @@ window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flu
   let state = '', at = 0, cursor = 0, db = null, open = null, early = new Set();
 
   /* ---------- what a page looks like on its way ---------- */
-  const PAGE = ['id', 'sid', 'tid', 'made', 'at', 'q', 'qh', 'paper', 'night', 'mark', 'shift', 'quiet', 'own', 'sample', 'set', 'n', 'key', 'lab'], SET = ['id', 'kind', 'sid', 'name', 'at', 'tids', 'got', 'of', 'mins', 'limit', 'rank', 'grade', 'place', 'runs', 'lesson', 'done', 'parts'];
-  const wire = (o) => { const w = {}; (o.kind ? SET : PAGE).forEach((k) => { if (o[k] !== undefined && o[k] !== false) w[k] = o[k]; }); if (!o.kind) w.s = o.s.map((k) => ({ k: k.k, c: k.c, w: k.w, t: k.t, d: k.d, ...(k.dv ? { dv: k.dv } : {}), p: k.p })); return w; };
+  const PAGE = ['id', 'sid', 'tid', 'made', 'at', 'q', 'qh', 'paper', 'night', 'tint', 'mark', 'shift', 'quiet', 'own', 'sample', 'set', 'n', 'key', 'lab', 'doc'], SET = ['id', 'kind', 'sid', 'name', 'at', 'tids', 'got', 'of', 'mins', 'limit', 'rank', 'grade', 'place', 'runs', 'lesson', 'done', 'parts'];
+  const wire = (x) => { const o = x.kind ? x : S.raw(x), w = {}; (o.kind ? SET : PAGE).forEach((k) => { if (o[k] !== undefined && o[k] !== false) w[k] = o[k]; }); if (!o.kind) w.s = o.s.map((k) => ({ k: k.k, c: k.c, w: k.w, t: k.t, d: k.d, ...(k.dv ? { dv: k.dv } : {}), p: k.p })); return w; };
   const hash = (s) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
   const print = (o) => { const { at: t, qh, ...w } = wire(o); return hash(JSON.stringify(o.kind ? { ...w, at: t } : w)); }; // a page only opened, not changed, has the same one
   const through = async (data, C) => new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(C)).arrayBuffer());
@@ -50,7 +50,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flu
   const merge = (b, l, r) => {
     const mine = l.at > r.at, out = { id: l.id, at: Math.max(l.at, r.at) }, has = !!b, o = b || {};
     if (l.kind) { SET.forEach((k) => { const v = pick(o[k], l[k], r[k], mine, has); if (v !== undefined) out[k] = v; }); return out; }
-    ['sid', 'tid', 'made', 'paper', 'night', 'mark', 'set', 'n', 'key', 'lab', 'sample', 'quiet'].forEach((k) => { const v = pick(o[k], l[k], r[k], mine, has); if (v !== undefined) out[k] = v; });
+    ['sid', 'tid', 'made', 'paper', 'night', 'tint', 'mark', 'set', 'n', 'key', 'lab', 'sample', 'quiet', 'doc'].forEach((k) => { const v = pick(o[k], l[k], r[k], mine, has); if (v !== undefined) out[k] = v; });
     out.q = pick(o.q, l.q, r.q, mine, has);
     if (!same(l.q, r.q) && !(has && (same(l.q, o.q) || same(r.q, o.q)))) { const more = (((out.q === l.q ? r : l).q) || []).filter((x) => x.k !== 'h' && ![...(out.q || []), ...(o.q || [])].some((y) => same(x, y))); if (more.length) out.q = [...(out.q || []), ...more]; } // a question pasted on each: both stay
     // the writing hangs from the bottom of the question, so if that differs it is compared, and put back, from there
@@ -141,7 +141,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, clean, worth, busy, flu
     clearTimeout(timer); timer = first = 0; if (busy) return more || (more = busy.then(() => { more = null; return now(full); }));
     return (busy = go(full).catch((e) => console.warn('Space could not sync.', e)).then(() => { busy = null; }));
   };
-  const soon = () => { first = first || Date.now(); clearTimeout(timer); timer = setTimeout(() => now(), Math.max(0, Math.min(4000, first + 20000 - Date.now()))); }; // four seconds after you stop writing, or every twenty while you go on
+  const soon = () => { first = first || Date.now(); clearTimeout(timer); const due = () => { if (S.writing() && Date.now() - first < 90000) timer = setTimeout(due, 700); else now(); }; timer = setTimeout(due, Math.max(0, Math.min(4000, first + 20000 - Date.now()))); }; // four seconds after you stop writing, or in the first gap after twenty while you go on, as it is too much work to do under a moving pen
   return {
     begin() { const o = pref.get('owner', ''); ready = true; if (o && app()) start(o); return now(true); }, // once the pages are loaded; deletions are noted even while signed out
     now, changed(ids) { if (!app()) return; changed(ids); soon(); },

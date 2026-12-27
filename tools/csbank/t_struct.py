@@ -147,7 +147,7 @@ def tree_items(B):
         B.add(T, 'Binary trees', ctx + '\nThe key values are added in this order: ' + fmt(keys), parts=[
             ('a', 'Draw the binary tree.', [['1', 'root %s with the correct children' % root.k], ['1', 'left sub-tree correct'], ['1', 'right sub-tree correct']]),
             ('b', 'Show how the above binary tree can be represented using a two-dimensional array.', [['1', 'columns for left pointer, data and right pointer, one row per node'], ['1', 'every data item in the array'], ['1', 'pointers correct, with null where there is no child']]),
-            ('c', 'Redraw the tree with %s deleted.' % tgt, [['1', describe(rd)]])], source='2019 C1 Q13', rating=1700, tpl='tree_array',
+            ('c', 'Redraw the tree with %s deleted.' % tgt, [['1', describe(rd)]] + ([['', 'Also accept the tree with the largest key of the left sub-tree, %s, moved up to replace %s.' % (order(parent_of(root, tgt)[1].l, 'in')[-1], tgt)]] if tgt in two else []))], source='2019 C1 Q13', rating=1700, tpl='tree_array',
             explanation='Array (index, left, data, right):\n' + '\n'.join(' '.join(r) for r in rows) + '\nTree: ' + describe(root) + '.')
         # skill: traversals of a drawn tree
         for kind2 in ('pre', 'in', 'post'):
@@ -250,7 +250,7 @@ def ll_items(B):
             after = sorted(xs + [new])
             add_txt = '%s is inserted in order: %s' % (new, ll_text(after))
             idx = after.index(new)
-            add_rows = [['1', '%s placed between %s and %s (or at the correct end)' % (new, after[idx - 1] if idx else 'start', after[idx + 1] if idx + 1 < len(after) else 'null')], ['1', 'pointers correct: the node before now points to %s and %s points to the next node' % (new, new)]]
+            add_rows = [['1', ('%s placed between %s and %s' % (new, after[idx - 1], after[idx + 1]) if 0 < idx < len(after) - 1 else '%s placed at the %s of the list, where it belongs in order' % (new, 'end' if idx else 'start'))], ['1', 'pointers correct: the node before now points to %s and %s points to %s' % (new, new, 'the next node' if idx < len(after) - 1 else 'null')]]
         else:
             after = xs + [new]
             add_txt = ll_text(after) + ' (or added at the start, with the start pointer moved to it)'
@@ -265,7 +265,7 @@ def ll_items(B):
             diagram=ll_svg(xs), source='2021 C1 Q1', rating=1640, tpl='ll_block', explanation='After (b): %s\nAfter (c): %s' % (add_txt, ll_text(final)))
     TH = [
         ('Explain why inserting an item into a sorted linked list is more effective than inserting it into a sorted array.', pts(['in a linked list only two pointers change: the previous node points to the new node, and it points to the next', 'no items need to be moved', 'in an array every item after the insertion point must be shifted along one place', 'a linked list is dynamic, so it does not run out of space the way a fixed size array does'], 3), '2023 C1 Q7', 1640),
-        ('Describe one disadvantage of a linked list compared with an array.', pts(['items can only be accessed in order from the start (no direct access by index), so searching is slower', 'each node needs extra memory for its pointer'], 2), '2021 C1 Q1', 1580),
+        ('Describe one disadvantage of a linked list compared with an array.', pts(['items can only be reached by following the pointers from the start', 'so there is no direct access by index, and finding an item is slower'], 2, note='Also accept: each node needs extra memory, because a pointer is stored with every item.'), '2021 C1 Q1', 1580),
         ('Draw a representation of a linked list using suitable example values, and describe how an item is deleted from it.', [['1', 'nodes drawn with a data item and a pointer, a start pointer and null at the end'], ['1', 'find the node to delete, keeping track of the node before it'], ['1', 'change the previous node\'s pointer to the node after the deleted one'], ['1', 'the deleted node\'s memory is returned to the free list (heap)']], '2023 C1 Q7', 1660),
         ('Other than an array, select and justify an appropriate data structure to store each playlist in a music app, where songs are played in order and often added or removed.', pts(['a linked list', 'songs are played in sequence by following the pointers', 'songs can be inserted or removed anywhere by changing pointers, with nothing moved', 'it is dynamic, so playlists can be any length'], 4), '2020 C1 Q7', 1660),
     ]

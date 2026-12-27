@@ -406,31 +406,61 @@ The drill keeps to the rank: a 9, 15 or 25 comes from the grade picked (`A.paper
 
 | Topic | B: 9, 15, 25 | A: 9, 15, 25 | A\*: 9, 15, 25 |
 |---|---|---|---|
-| Price determination in a competitive market | 2, 2, 2 | 6, 2, 4 | 2, 3, 3 |
-| The labour market | 2, 2, 2 | 6, 1, 3 | 2, 4, 4 |
-| Market failure | 2, 2, 2 | 6, 2, 4 | 2, 4, 4 |
-| Government intervention | 2, 2, 2 | 6, 1, 2 | 2, 4, 5 |
-| Aggregate demand and supply | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
-| Measures of economic performance | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Financial markets and monetary policy | 2, 2, 2 | 6, 2, 3 | 2, 3, 4 |
-| Fiscal policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Supply-side policies | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| The international economy | 2, 2, 2 | 7, 2, 2 | 2, 3, 5 |
-| Elasticity | 2, 2, 2 | 9, 3, 5 | 2, 3, 3 |
-| Production, costs and revenue | 2, 2, 2 | 8, 3, 5 | 2, 3, 3 |
-| Macroeconomic objectives and policy | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Economic growth | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Economic methodology and the economic problem | 3, 2, 2 | 4, 2, 3 | 2, 3, 4 |
-| Individual economic decision making | 2, 2, 2 | 5, 2, 2 | 2, 3, 5 |
-| Market structures | 2, 2, 2 | 5, 3, 4 | 2, 2, 3 |
-| Perfect competition and monopoly | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
-| Income and wealth distribution | 2, 2, 2 | 5, 2, 3 | 2, 3, 4 |
+| Price determination in a competitive market | 5, 5, 5 | 7, 4, 6 | 4, 5, 5 |
+| The labour market | 5, 5, 5 | 8, 3, 5 | 4, 6, 6 |
+| Market failure | 5, 5, 5 | 8, 4, 6 | 4, 6, 6 |
+| Government intervention | 5, 5, 5 | 7, 3, 4 | 4, 6, 7 |
+| Aggregate demand and supply | 5, 5, 5 | 7, 4, 4 | 4, 5, 7 |
+| Measures of economic performance | 5, 5, 5 | 5, 4, 4 | 4, 5, 6 |
+| Financial markets and monetary policy | 5, 5, 5 | 7, 6, 4 | 4, 5, 7 |
+| Fiscal policy | 5, 5, 5 | 6, 4, 5 | 4, 5, 7 |
+| Supply-side policies | 5, 5, 5 | 6, 4, 5 | 4, 5, 7 |
+| The international economy | 5, 5, 5 | 8, 7, 3 | 4, 5, 9 |
+| Elasticity | 5, 5, 5 | 10, 5, 7 | 4, 5, 5 |
+| Production, costs and revenue | 5, 5, 5 | 8, 5, 6 | 4, 5, 5 |
+| Macroeconomic objectives and policy | 5, 5, 5 | 6, 4, 4 | 4, 5, 8 |
+| Economic growth | 5, 5, 5 | 6, 4, 4 | 4, 5, 8 |
+| Economic methodology and the economic problem | 6, 5, 5 | 5, 4, 4 | 3, 5, 6 |
+| Individual economic decision making | 5, 5, 5 | 5, 4, 3 | 4, 5, 7 |
+| Market structures | 5, 5, 5 | 5, 6, 5 | 4, 3, 5 |
+| Perfect competition and monopoly | 5, 5, 5 | 5, 4, 4 | 4, 5, 6 |
+| Income and wealth distribution | 5, 5, 5 | 5, 4, 4 | 4, 5, 6 |
 <!-- ranks -->
 
 Every spec point in docs/econ-spec.md has at least one question. The five that had multiple choice only until 24 Dec 2026 now have a written question or a written part each: the UK regulators by name (PRA, FPC, FCA; 4.2.4.4), narrow and broad money (4.2.4.1), expenditure-switching policies by name (4.2.6.3), the World Trade Organization (4.2.6.2) and microfinance (4.2.6.5).
 
 ## Review log
 
+- **26 Dec 2026, essay bank (Leith: "plenty and i mean plenty"):** a second set of 9, 15 and 25-mark questions, 18 for each topic
+  (`x_more_<topic>.py`, written with `more.py`): five 9-markers (3 B, 2 A\*), seven 15-markers (3 B, 2 A, 2 A\*) and six 25-markers
+  (3 B, 1 A, 2 A\*). They bring in the command words that the bank hardly used: "Evaluate policies", "To what extent do you agree
+  ... Justify your answer" and "Discuss the view".
+  - *Different questions, not reworded ones:* each last line was compared by script with every other question of the bank, the
+    mock options and the unseen papers.
+  - *Facts:* each explanation starts with "Checked 26 Dec 2026" and the source, or says that a figure is general knowledge
+    and was not looked up.
+- **25 Dec 2026, twists (Leith asked for new questions, "like ones u think [the board] may ask or a twist"):** 107 new questions in the
+  13 topics with most to gain, 7 to 9 each (`x_twist_micro.py`, `x_twist_macro.py`): 100 multiple choice (18 B, 67 A, 15 A\*), two
+  9-markers and five 25-markers. Each starts from something AQA often asks and changes one thing. The bank is now 1,487
+  questions and 9,981 marks; no old question or id changed. The counts under "What is in it" are those of 23 December.
+  - *Checked:* 63 of the numeric answers worked out again by a separate script, the other three by hand; every question,
+    option and explanation read once more; all 1,487 run through the app.
+  - *Ids:* `finalise()` now holds every question already in the pack to the options it has, so a topic can grow without
+    changing the ids of the old ones. While drafting, restore `packs-econ.js` from git before each new build.
+  - *Before writing essays,* compare the last line of each with the unseen papers (by script where possible); some drafts were left out
+    for this reason.
+  - *Recheck when new figures come out:* UK net migration (77,000, year to June 2026), long-term sick (2.70 million), OBR receipts
+    for 2026–27, the 65p minimum unit price in Scotland, the New York charge ($9), the higher-rate threshold and £100,000 rule.
+- **25 Dec 2026, ninth review, second part:** the other seven topics read in full as text. No faults found, so all 19 topics and the 27
+  mock options have been read.
+- **25 Dec 2026, ninth review (Leith asked for every question to be checked):** first part: the 12 topics in the February mock
+  and the 27 mock options read in full as text (question, options, key, scheme, extract, explanation; figures by their labels).
+  No wrong key and no wrong sum found.
+  - *Put right:* explanations that talked about an option the question does not print (the watch-for of 23 December, 15 more);
+    line references given twice ("line 3, line 3"); a wrong count in the Labour Force Survey explanation; growth of UK real GDP since
+    1990 (almost 90%, not about 80%); the share of US maize used for ethanol (over a third); the soft drinks levy, which covers
+    milk-based drinks from January 2028.
+  - *Watch for:* an edit to an explanation can change which wrong options are printed, and so the id. Compare ids after every build.
 - **24 Dec 2026, eighth review (real data in the last short questions and the contexts, and the fact checks; PRs 315, 316 and
   318 to 347):** every changed extract, table, scheme and source note read, the calculations redone and the newest figures looked up.
   - *Put right:* a one-mark answer that was the same as the full-mark one (Japan's price level: both came to -2.2%); the official
@@ -504,6 +534,53 @@ Every spec point in docs/econ-spec.md has at least one question. The five that h
   instead of an unsourced "record profits in 2024"). Watch for: explanations that name wrong options the question does
   not show, and stimulus facts that sound precise but have no source.
 
+### Third contexts (26 Dec 2026)
+
+`x_ctx_micro.py` and `x_ctx_macro.py` hold one more full 40-mark context for each of the 12 February mock topics, so those
+topics have three each. Every figure is real and dated in the explanation. Before adding another, check the titles in
+`packs-econ-mock.js` as well as the bank: social care, cocoa, vapes, Turkey and the UK's own budget are taken there.
+
+### Multiple choice at A* (26 Dec 2026)
+
+`x_mcq_astar.py` adds 75 questions over all 19 topics (4 or 5 for each February mock topic, 2 to 5 for the rest). The
+bank had 668 multiple choice questions at B and 123 at A*, and a topic's A* grade is claimed partly on multiple choice.
+Each one joins two ideas or changes the usual routine, stays inside the 7136 specification, and every wrong number is a
+named slip. The answers were worked out a second time without looking at the keys, and each stem was compared with every
+multiple choice question already in the bank and in the mock pack.
+
+## Multiple choice batch, 26 Dec 2026
+
+Leith asked for every past multiple choice question on every topic "as well as loads more". `tools/econbank/m_*.py` adds
+566 multiple choice questions (1 072 before, 1 638 now); every topic has between 64 and 109. `python3 tools/econbank/coverage.py` lists
+which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018, 2019, Nov 2020, Nov 2021, June 2022,
+2023, 2024, 2025, specimen) and all 100 from five AS papers (P1 2022, 2023; P2 2018, 2022, 2023).
+
+- They are twins: same idea and shape, new context and numbers, the real question named in `source`. This repository is
+  public, so AQA's own wording is never copied into it.
+- 2017 to Nov 2020, 2024, the specimen and the AS papers were read from the web as machine-made summaries of the
+  question papers. Those twins were worked out from scratch and were not compared with AQA's mark schemes.
+- Not found: the other AS papers and June 2026 Paper 3. Papers before 2017 belong to the old specification.
+- `mcfig.py` holds the shared diagrams. A repeated equilibrium value shares one label ("P1, P2").
+- **Families** (`tpl`): a paper takes at most two questions of a family. `topic.py` used to give all of a topic's
+  multiple choice one family, so a set had 4 to 9 questions in place of 10. Each call line now has its own family, and
+  `papers.js` no longer stops one mark short for multiple choice sets.
+- **Second check:** the 459 new questions that are not pure calculations were answered again without the key, then
+  compared: all 459 matched. Three were reworded because another option could be argued for (or the period was unclear):
+  the national debt "must be true" one, the "flat payment" one on inequality and the four-year CPI table. Claude wrote
+  and re-answered them, so this is not an outside check.
+- **Before merging, all 566 were answered again** by another Claude without seeing the key: every one matched. After the
+  rewording below, all 566 were read a second time with their answers and explanations.
+- **Reworded to AQA's style.** The first draft tested the right things in plainer words than AQA uses. Set beside the real
+  Paper 3s (Nov 2021, June 2022, June 2023, June 2025), nearly every stem or option list was rewritten. Rules for new ones:
+  - "Which one of the following ...", or a sentence that the options finish. "All other things being equal," when it matters.
+  - A figure is introduced by what it shows: "Figure 1 shows the aggregate demand (AD) curve and two ... for an economy."
+  - AQA's words: increase, reduction, domestic, per week, in the short run. No chatty names or story detail.
+  - Four options built the same way and about as long as each other, each wrong one a real mistake (right cause and wrong
+    direction, right method and wrong base). Give four or more wrong options, so that the keys can be spread over A to D.
+  - The right option was the longest in 58% of the worded questions in the draft and clearly the longest in 26%. Now it is
+    42% and 4%. The older questions have been given the same wording: see "Rewording" below.
+- `aqa-sheet.js` prints "the table" in a multiple choice question as "Table 1", with that name in bold above the table.
+
 ## Adding a topic
 
 From the third topic on, topics are written with `tools/econbank/topic.py`: one file `t_<topic>.py` holding everything
@@ -519,3 +596,19 @@ wrong options, so the keys can be balanced), add it to `MODULES` in `gen.py`, gi
 sub-topic has a question that really is A*), run it, bump
 `VERSION` in `sw.js`, and add the topic above with its spec coverage. Keep ids stable: `gen.py` keeps the id an older
 pack gave the same question text.
+
+## Rewording (26 Dec 2026)
+
+The multiple choice written before 26 Dec 2026 had the right economics in plainer words than AQA uses, and the right
+option was the longest one in more than half of them. `tools/econbank/reword.json` holds the new wording, one entry per
+question id: `was` (the old question and options, still what the topic files write), then the new `q`, `options`, `answer`
+and `explanation`. `gen.py` builds the bank from the old wording first, so ids, ratings, sub-topics and saved progress
+stay as they were, and puts the new wording in last. It stops if a topic file no longer matches `was`.
+
+- To change a question that has been reworded, edit its entry in `reword.json`, not the topic file.
+- The rules are the ones in "Multiple choice batch, 26 Dec 2026". Four options of similar length, every wrong one a real
+  mistake, and the explanation must not talk about an option that is no longer there.
+- Letters stay evenly spread in each topic (`gen.py` checks). If you add an entry, choose the order of its options so that
+  this still holds.
+- Row labels in a table are 14 characters at most, or the row is not drawn as a table. Put the long name in the text.
+- Done: all 19 topics (1,072 questions), the 12 February mock topics first.

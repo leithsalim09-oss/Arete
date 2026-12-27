@@ -26,8 +26,9 @@ https://github.com/leithsalim09-oss/Arete
 
 - **Topics and ratings.** Each subject has a fixed list of topics (section 6). Every topic has a Glicko rating
   (a chess-style rating that also tracks how sure it is). Subject rating is the average of the topics I have started,
-  and overall rating is the average of the subjects. Ratings map to a projected grade: A* 1900, A 1700, B 1550,
-  C 1400, D 1250, E 1100. Topics left alone for 14 days slowly lose rating.
+  and overall rating is the average of the subjects. Ratings map to a projected grade: A* 1900, A 1700, B 1550.
+  Topics left alone for 14 days slowly lose rating.
+- **Topic grades** are separate: B, A, A* and S only. Short rounds fill a bar, then a pole lap claims the grade (`docs/topic-grades.md`).
 - **Ranks.** Beginner, Club Player (1000), Candidate Master (1400), Master (1800), International Master (2100),
   Grandmaster (2400), Magnus (2700). Each rank has an F1 car, from Kart up to Formula 1.
 - **Question difficulty.** Every question has its own rating, set by its difficulty band:

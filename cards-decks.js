@@ -22,7 +22,7 @@
   const ORDER = ['cs', 'econ', 'maths'];
   F.subjects = () => A.state.subjects.slice().sort((a, b) => { const x = ORDER.indexOf(a.id), y = ORDER.indexOf(b.id); return (x < 0 ? 9 : x) - (y < 0 ? 9 : y); });
 
-  /* ---------- deck grade, E to S ----------
+  /* ---------- deck grade, B to S ----------
      memorised = a review card with an interval of 21 days or more. Recall = good answers on reviews in the last 60 days
      (needs 5 or more reviews to count). S = every card memorised, none learning, no leeches, recall 90%+. */
   F.deckGrade = (cards) => {
@@ -45,14 +45,15 @@
     else if (seen >= 0.25 * total) g = 'D';
     const need = (share, have) => Math.max(1, Math.ceil(share * total) - have), pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     let next = '';
-    if (g === 'E') next = 'Learn ' + pl(need(0.25, seen), 'more card') + ' for D';
-    else if (g === 'D') next = seen < total ? 'Learn the last ' + pl(total - seen, 'new card') + ' for C' : pl(need(0.5, d3), 'more card') + ' to 3 days for C';
+    if (g === 'E') next = 'Learn ' + pl(need(0.25, seen), 'more card') + ' before the next step';
+    else if (g === 'D') next = seen < total ? 'Learn the last ' + pl(total - seen, 'new card') : pl(need(0.5, d3), 'more card') + ' to 3 days';
     else if (g === 'C') next = pl(need(0.8, d7), 'more card') + ' to 7 days for B';
     else if (g === 'B') next = mature < 0.8 * total ? pl(need(0.8, mature), 'more card') + ' memorised (21 days) for A' : 'Recall ' + rec + '%, needs 85% for A';
     else if (g === 'A') next = mature < 0.9 * total ? pl(need(0.9, mature), 'more card') + ' memorised for A*' : 'Recall ' + rec + '%, needs 90% for A*';
     else if (g === 'A*') next = mature < total ? pl(total - mature, 'card') + ' still to memorise for S' : learning ? pl(learning, 'card') + ' in learning' : leech ? pl(leech, 'leech') + ' to fix' : 'Recall ' + rec + '%, needs 90% for S';
     else next = 'Fully memorised. Keep reviewing to hold S.';
-    return { g, total, seen, mature, learning, leech, rec, prog: mature / total, next };
+    return { g: A.shownGrade(g), low: g, total, // no C, D or E is ever shown (Leith, 26 Dec 2026). low is only for the sums
+      seen, mature, learning, leech, rec, prog: mature / total, next };
   };
   F.topicCards = (tid) => F.all().filter((c) => c.topicId === tid);
   // what a topic's flashcard deck says about it, on the rating scale: the deck grade's floor plus a little for progress.
@@ -61,7 +62,7 @@
     const held = A.playCards.waiting(), cards = F.topicCards(tid).filter((c) => !held(c) || c.queue !== 'new'); // a deck waiting for after the mocks says nothing yet
     if (cards.length < 5) return null;
     const d = F.deckGrade(cards);
-    return d ? { g: d.g, r: A.GRADE_FLOOR[d.g] + 60 * d.prog } : null;
+    return d ? { g: d.g, r: A.GRADE_FLOOR[d.low] + 60 * d.prog } : null;
   };
 
   /* ---------- the subject's S line ---------- */
@@ -106,7 +107,7 @@
       const week = perDay.map((n, i) => `<i class="${i === DAYS - 1 ? 'now' : ''}" style="height:${n ? Math.max(8, Math.round((n / peak) * 100)) : 3}%" title="${dayName(i)}: ${n} ${n === 1 ? 'card' : 'cards'}"></i>`).join('');
 
       /* every deck's grade, for the ladder */
-      const LADDER = ['E', 'D', 'C', 'B', 'A', 'A*', 'S'], ladder = {};
+      const LADDER = ['', 'B', 'A', 'A*', 'S'], ladder = {};
       LADDER.forEach((g) => { ladder[g] = 0; });
       const grades = {};
       A.state.subjects.forEach((s) => s.topics.forEach((t) => { const tc = cards.filter((c) => c.topicId === t.id); const gr = F.deckGrade(tc); if (gr) { grades[t.id] = gr; ladder[gr.g]++; } }));
@@ -148,7 +149,7 @@
         ${oldOnes ? `<div class="study-tip" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><span>${oldOnes} old ${oldOnes === 1 ? 'card was' : 'cards were'} replaced by corrected ones and ${oldOnes === 1 ? 'is' : 'are'} tagged delete-me.</span><button class="btn sm" data-act="fcDelOld">Delete ${oldOnes === 1 ? 'it' : 'them'}</button></div>` : ''}
         <section class="fcx-strip">
           <div class="fcx-box"><div class="fcx-box-h"><span class="label">Last 14 days</span><span class="mono muted">${perDay.reduce((a, b) => a + b, 0)} REVIEWS</span></div><div class="fcx-bars">${week}</div></div>
-          <div class="fcx-box"><div class="fcx-box-h"><span class="label">Deck grades</span><span class="mono muted">${decksAll} ${decksAll === 1 ? 'DECK' : 'DECKS'} · GOAL ALL S</span></div><div class="fcx-ladder">${LADDER.map((g) => `<div${ladder[g] ? '' : ' data-zero'}><b>${ladder[g]}</b>${`<span class="rk" data-g="${g}">${g}</span>`}</div>`).join('')}</div></div>
+          <div class="fcx-box"><div class="fcx-box-h"><span class="label">Deck grades</span><span class="mono muted">${decksAll} ${decksAll === 1 ? 'DECK' : 'DECKS'} · GOAL ALL S</span></div><div class="fcx-ladder">${LADDER.map((g) => `<div${ladder[g] ? '' : ' data-zero'}><b>${ladder[g]}</b>${`<span class="rk" data-g="${g}">${g || '–'}</span>`}</div>`).join('')}</div></div>
         </section>
         <nav class="fcx-tabs" aria-label="Subjects">${tabs}</nav>
         <section class="fcx-subject" style="--c:${sel.color}">
@@ -179,7 +180,7 @@
       const subs = Array.from(new Set(cards.map(F.subOf).filter(Boolean)));
       return `<section><a class="mono muted" href="#/cards?s=${s.id}" style="font-size:12px">${esc(s.name.toUpperCase())} CARDS</a><div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">${badge(gr && gr.g, true)}<div style="flex:1 1 220px;min-width:0"><h1 class="h1" style="font-size:clamp(26px,5vw,44px)">${esc(t.name)}</h1><div class="mono muted" style="font-size:12px;margin-top:4px">${gr ? gr.total + ' CARDS. ' + gr.mature + ' MEMORISED' + (gr.rec !== null ? '. RECALL ' + gr.rec + '%' : '') : 'NO CARDS YET'}</div></div></div></section>
         ${gr ? `<section class="panel" style="display:flex;flex-direction:column;gap:10px;flex:none">${bar(gr.prog, s.color)}<p class="note" style="margin:0">${esc(gr.next)}</p></section>` : `<section class="panel"></section>`}
-        ${cards.length ? `<section class="panel" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><p class="note" style="margin:0;flex:1 1 260px">${on ? 'This topic is in Today: a few new cards a day, then each one comes back at growing gaps.' : 'This topic is not in Today. Switch it on once you have revised it, and its cards will keep it in your head.'}</p><button class="btn${on ? ' ghost' : ''}" data-act="fcLearnt" data-topic="${t.id}" aria-pressed="${on}">${on ? 'Take it out of Today' : 'I’ve revised this'}</button></section>` : ''}
+        ${cards.length ? `<section class="panel" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between"><p class="note" style="margin:0;flex:1 1 260px">${on ? 'This topic is in Today: a few new cards a day, then each one comes back at growing gaps.' : A.parts.partly(t.id) ? `You’ve done ${A.parts.done(t.id).length} of its ${A.parts.of(t.id).length} parts, so only their cards are in Today.` : 'This topic is not in Today. Switch it on once you have revised it, and its cards will keep it in your head.'}</p><button class="btn${on ? ' ghost' : ''}" data-act="fcLearnt" data-topic="${t.id}" aria-pressed="${on}">${on ? 'Take it out of Today' : A.parts.partly(t.id) ? 'I’ve done the rest' : 'I’ve revised this'}</button></section>` : ''}
         <section style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" data-act="fcStudy" data-deck="${esc(deck)}" ${due ? '' : 'disabled'}>Study due (${due})</button><span class="fc-nums">${num(cn.new, 'new')}${num(cn.learn, 'learn')}${num(cn.review, 'review')}</span><button class="btn ghost" data-act="fcRedo" data-topic="${t.id}" data-mode="all" ${cards.length ? '' : 'disabled'}>${cards.some((c) => c.type === 'play') ? 'Play the whole topic' : 'Redo this topic'} (${cards.filter((c) => c.queue !== 'suspended').length})</button><button class="btn ghost" data-act="fcRedo" data-topic="${t.id}" data-mode="wrong" ${wrong.length ? '' : 'disabled'}>Redo the ones I got wrong (${wrong.length})</button></section>
         
         <section class="panel" id="fc-topic-cards"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end"><h2 class="label">Cards in this topic</h2><form data-form="fcTopicFind" class="fr" style="flex:1 1 300px;justify-content:flex-end"><input type="hidden" name="id" value="${t.id}"><label class="f">Search<input name="find" value="${esc(q.find || '')}" placeholder="Text or tag"></label><button class="btn ghost sm" type="submit" style="align-self:flex-end">Find</button></form></div>

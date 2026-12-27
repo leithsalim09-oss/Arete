@@ -6,7 +6,7 @@
    - extracts, figures and tables are lettered and numbered on through the paper (Extracts A, B, C, then D, E, F)
    - extract text keeps its lines, with the line numbers at the right
    - multiple choice is Section A, with A to D and a circle to fill; the written questions are Section B
-   - the cover (actual mocks only), "Do not write outside the box", answer lines after each part, END OF QUESTIONS
+   - the cover (exam-covers.js), "Do not write outside the box", answer lines after each part, END OF QUESTIONS
    papers.js and v4/race.js call this for subjectId 'econ'. Maths keeps its Edexcel sheet, Computer Science its own. */
 (function () {
   const A = window.A;
@@ -26,7 +26,13 @@
   const EXT = /\b(Extracts? )([A-H](?:(?:, | and | or )[A-H])*)\b/g;
   const FIGTAB = /\b(Figure|Table) (\d+)\b/g;
   const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const textOf = (q) => [q.q].concat((q.parts || []).map((p) => p.q)).concat(q.options || []).join('\n') + '\n' + ((q.diagram && q.diagram.svg) || '');
+  // a multiple choice question with "the table" in it names it as AQA does: "Table 1 shows ...", with "Table 1" in bold above the table
+  const asked = (q) => {
+    const s = String(q.q || '');
+    if (q.type !== 'mcq' || /\bTable \d/.test(s) || !/\bthe table\b/i.test(s) || !/^[^\n|]+\|/m.test(s)) return s;
+    return s.replace(/\bthe table\b/gi, 'Table 1').replace(/\n\s*\n(?=[^\n|]+\|)/, '\n\nTable 1:\n\n');
+  };
+  const textOf = (q) => [asked(q)].concat((q.parts || []).map((p) => p.q)).concat(q.options || []).join('\n') + '\n' + ((q.diagram && q.diagram.svg) || '');
   // one entry per question: its question numbers, the kind, its section, and how its own Extract, Figure and Table names map to the paper's
   AQ.plan = (qs) => {
     const kinds = qs.map(AQ.kind), mc = kinds.includes('mcq'), ctx = kinds.some((k) => k === 'context' || k === 'written'), ess = kinds.includes('essay');
@@ -88,7 +94,7 @@
   const extract = (rows) => `<div class="aq-x">${rows.map((l) => { const m = XLINE.exec(l); return `<div><span>${fmt(m[2])}</span><i>${m[1].trim()}</i></div>`; }).join('')}</div>`;
   // the stem: title, Study ... line, extract headings, tables, extract text, sources, and where the figure goes
   const stem = (q, info, fix, figHtml, part) => {
-    const blocks = String(q.q || '').split(/\n\s*\n/).map((b) => b.replace(/^\n+|\s+$/g, '')).filter((b) => b.trim());
+    const blocks = asked(q).split(/\n\s*\n/).map((b) => b.replace(/^\n+|\s+$/g, '')).filter((b) => b.trim());
     const out = []; let figAt = -1;
     blocks.forEach((b, i) => {
       const ls = b.split('\n'), one = ls.length === 1, t = fix(b.trim());
@@ -96,9 +102,9 @@
       if (ls.length >= 2 && ls.filter((l) => /\|/.test(l)).length === ls.length) { out.push(table(ls.map(fix))); return; }
       if (ls.every((l) => XLINE.test(l))) { out.push(extract(ls.map(fix))); return; }
       if (one && /^Extracts? [A-H]\b/.test(t) && t.length < 120) { out.push(`<h4 class="aq-xh">${fmt(t)}</h4>`); return; }
-      if (one && /^(Table|Figure) \d+:/.test(t)) { out.push(`<p class="aq-cap">${fmt(t)}</p>`); return; }
+      if (one && /^(Table|Figure) \d+:/.test(t)) { out.push(`<p class="aq-cap">${fmt(t.replace(/:$/, ''))}</p>`); return; }
       if (one && /^Source:/.test(t)) { out.push(`<p class="aq-src">${fmt(t)}</p>`); return; }
-      if (i === 0 && one && (info.kind === 'context' || info.kind === 'written') && t.length < 80 && !/[.?:]$/.test(t)) { out.push(`<p class="aq-title">${fmt(t)}</p>`); return; }
+      if (i === 0 && one && (info.kind === 'context' || info.kind === 'written') && t.length < 80 && !(info.kind === 'context' ? /[.:]$/ : /[.?:]$/).test(t)) { out.push(`<p class="aq-title">${fmt(t)}</p>`); return; }
       const h = ls.map((l) => fmt(fix(l))).join('<br>');
       out.push(`<p>${part ? bolden(h) : h}</p>`);
       // a figure named in a question goes straight after the sentence that names it (Paper 3 multiple choice)
@@ -123,7 +129,7 @@
   AQ.question = (q, info, o) => {
     info = info || AQ.solo(q); o = o || {};
     const fix = AQ.fix(info), fig = figure(q, info, fix), m = A.qMarks(q);
-    const head = info.paper && info.ctx ? `<div class="aq-ctx"><b>Context ${info.ctx}</b><span>Total for this context: ${plural(m, 'mark')}</span></div>`
+    const head = info.paper && info.ctx ? `<div class="aq-ctx"><b>${q.heading || 'Context ' + info.ctx}</b><span>Total for this ${q.heading ? q.heading.toLowerCase() : 'context'}: ${plural(m, 'mark')}</span></div>`
       : info.paper && info.essay ? `<div class="aq-ctx"><b>Essay ${info.essay}</b></div>` : '';
     if (q.type === 'mcq') {
       const opts = (q.options || []).map((t, i) => {
@@ -147,46 +153,31 @@
     A: (mc) => `<div class="aq-sec"><h2>Section A</h2><p>Answer <b>all</b> questions in this section.</p>${mc ? MCQ_NOTE : ''}</div>`,
     B: () => `<div class="aq-sec b"><h2>Section B</h2><p>Answer <b>all</b> questions in this section.</p></div>`
   };
-  const MCQ_NOTE = '<p class="aq-mcqi">Only one answer per question is allowed.<br>For each question completely fill in the circle alongside the appropriate answer.</p>';
-  const cover = (p, qs, plan) => {
-    const name = A.paperMockName ? A.paperMockName(p) : 'Mock', secs = plan.map((x) => x.sec).filter((s, i, a) => s && a.indexOf(s) === i);
-    const exam = /^mock:(.+)$/.exec(p.shape || ''), e = exam && (A.state.exams || []).find((x) => x.id === exam[1]);
-    const day = e && e.date ? new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Areté mock';
-    const mins = Math.round(p.limit / 60000), mc = plan.some((x) => x.kind === 'mcq');
-    return `<section class="aq-cover" aria-label="Front cover">
-      <div class="aqc-board">AQA-style</div>
-      <div class="aqc-cand"><p>Please write clearly in block capitals.</p>
-        <div class="aqc-nums"><span>Centre number</span><span class="aqc-boxes">${'<i></i>'.repeat(5)}</span><span>Candidate number</span><span class="aqc-boxes">${'<i></i>'.repeat(4)}</span></div>
-        <div class="aqc-line"><span>Surname</span><i></i></div><div class="aqc-line"><span>Forename(s)</span><i></i></div><div class="aqc-line"><span>Candidate signature</span><i></i></div><div class="aqc-decl">I declare this is my own work.</div></div>
-      <div class="aqc-level">A-level</div><div class="aqc-subj">ECONOMICS</div><div class="aqc-paper">${esc(name)}</div>
-      <div class="aqc-when"><span>${esc(day)}</span><span>Time allowed: ${mins >= 60 && mins % 60 === 0 ? plural(mins / 60, 'hour') : plural(mins, 'minute')}</span></div>
-      <div class="aqc-body"><div class="aqc-inst">
-        <h3>Materials</h3><p>For this paper you must have:</p><ul><li>a calculator.</li></ul>
-        <h3>Instructions</h3><ul><li>Answer <b>all</b> questions.</li><li>Use black ink or black ball-point pen. Pencil should only be used for drawing.</li><li>Fill in the boxes at the top of this page.</li><li>You must answer the questions in the spaces provided. Do not write outside the box around each page or on blank pages.</li><li>Do all rough work in this answer book. Cross through any work that you do not want to be marked.</li></ul>
-        <h3>Information</h3><ul><li>The maximum mark for this paper is ${p.marks}.</li><li>The marks for questions are shown in brackets.</li>${mc ? '<li>No deductions will be made for wrong answers.</li>' : ''}</ul>
-      </div><table class="aqc-exam"><tr><th colspan="2">For Examiner’s Use</th></tr><tr><td>${secs.length ? 'Section' : 'Question'}</td><td>Mark</td></tr>${(secs.length ? secs : plan.map((x) => AQ.numLabel(x))).map((s) => `<tr><td>${esc(s)}</td><td></td></tr>`).join('')}<tr><td><b>TOTAL</b></td><td></td></tr></table></div>
-      <div class="aqc-foot"><span class="aqc-small">Areté mock. Written in the style of AQA A-level Economics 7136. Not an AQA publication.</span><b>MOCK</b></div>
-    </section>`;
-  };
+  const oval = (h) => `<svg viewBox="0 0 24 18" aria-hidden="true"><rect x=".7" y=".7" width="22.6" height="16.6" fill="#fff" stroke="#000" stroke-width="1.2"/>${h}</svg>`, ring = '<ellipse cx="12" cy="9" rx="5.5" ry="3" fill="none" stroke="#000"/>';
+  const MCQ_NOTE = `<div class="aq-mcqi"><p>Only <b>one</b> answer per question is allowed.</p><p>For each question completely fill in the circle alongside the appropriate answer.</p>
+    <p class="how"><span>CORRECT METHOD</span>${oval('<ellipse cx="12" cy="9" rx="5.5" ry="3.4"/>')}<span class="wr">WRONG METHODS</span>${oval(ring + '<path d="M7 5l10 8M17 5L7 13" stroke="#000" stroke-width="1.3"/>')}${oval(ring + '<circle cx="12" cy="9" r="1.5"/>')}${oval(ring + '<path d="M6 11c4-5 8 1 12-4" stroke="#000" stroke-width="1.6" fill="none"/>')}${oval(ring + '<path d="M9 9l3 4 4-10" stroke="#000" stroke-width="1.3" fill="none"/>')}</p></div>`;
+  // a section where one context or one essay is chosen, in the words of the real Paper 1 and Paper 2
+  const choice = (sec, n, info) => `<div class="aq-sec${sec === 'B' ? ' b' : ''}"><h2>Section ${sec}</h2><p>${info.kind === 'essay' ? 'Answer <b>one</b> essay from this section.</p><p>Each essay carries 40 marks.' : 'Answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.'}</p></div><p class="aq-or">EITHER</p>`;
   AQ.sheet = (p, qs) => {
-    const plan = AQ.plan(qs), picks = p.picks || {}, live = p.phase === 'sit', mock = A.paperIsMock ? A.paperIsMock(p) : false;
-    const mc = plan.some((x) => x.kind === 'mcq');
-    let sec = '';
-    const body = qs.map((q, i) => {
-      const info = plan[i]; let h = '';
-      if (info.sec && info.sec !== sec) { sec = info.sec; h += SEC[sec](sec === 'A' && mc); }
+    const plan = A.paperPlanInfo(p, qs), choose = A.unseen && A.unseen.choose(p), picks = p.picks || {}, live = p.phase === 'sit', mock = A.paperIsMock ? A.paperIsMock(p) : false;
+    const mc = plan.some((x) => x.kind === 'mcq'), secs = plan.map((x) => x.sec).filter((s, i, a) => s && a.indexOf(s) === i);
+    const of = (s) => qs.reduce((a, q, i) => a + (plan[i].sec === s ? A.qMarks(q) : 0), 0);
+    let sec = ''; const pages = [];
+    qs.forEach((q, i) => {
+      const info = plan[i]; let h = '', fresh = !i;
+      if (info.sec && info.sec !== sec) { sec = info.sec; fresh = true; h += choose && choose[sec] ? choice(sec, choose[sec], info) : SEC[sec](sec === 'A' && mc); }
+      else if (choose && choose[sec]) h += '<p class="aq-or">OR</p>';
       else if (!info.sec && i === 0 && mc) h += `<div class="aq-sec">${MCQ_NOTE}</div>`;
-      return h + AQ.question(q, info, { pick: picks[q.id], live });
-    }).join('');
+      // multiple choice runs three to a page; every context, essay and written question starts a page
+      if (fresh || info.kind !== 'mcq' || pages[pages.length - 1].length > 2) pages.push([]);
+      pages[pages.length - 1].push(h + AQ.question(q, info, { pick: picks[q.id], live }));
+    });
     return `<div class="ed-wrap aq-wrap">
-      <div class="ed-tools"><span class="ed-what"><b>${esc(A.topicsLabel(p.subjectId, p.topicIds && p.topicIds.length ? p.topicIds : [p.topicId]))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${Math.round(p.limit / 60000)} minutes</span>
-        <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"${mock ? ' checked' : ''}> Answer space</label><button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
-      ${mock ? cover(p, qs, plan) : ''}
-      <section class="ppr ed-sheet aq-sheet${mock ? ' ed-mock' : ''}">
-        <aside aria-hidden="true"><span>Do not write outside the box</span></aside>
-        ${body}
-        <footer class="aq-end">END OF QUESTIONS</footer>
-      </section></div>`;
+      <div class="ed-tools"><span class="ed-what"><b>${esc(A.paperLabel(p))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${Math.round(p.limit / 60000)} minutes</span>
+        <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"${mock ? ' checked' : ''}> Answer space</label>
+        <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
+      ${A.paperCover(p, { n: qs.length, mcq: mc, secs, secMarks: choose ? [40, 40] : secs.length > 1 ? secs.map(of) : null })}
+      ${pages.map((l, i) => A.examPage(p, i + 2, i === pages.length - 1, 'aq', l.join('') + (i === pages.length - 1 ? '<footer class="aq-end">END OF QUESTIONS</footer>' : ''))).join('')}</div>`;
   };
 
   // filling in a circle while sitting the paper; tapping it again takes the answer back. Marked when the paper is finished (papers.js pFinish).

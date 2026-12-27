@@ -1,0 +1,921 @@
+{
+ "format": 1,
+ "id": "summer-cs-component-2-b",
+ "title": "Computer Science Component 2: Computer Architecture, Data, Communication and Applications, paper B",
+ "subject": "cs",
+ "for": "Summer 2027",
+ "board": "Eduqas-style A level, Component 2",
+ "timeMinutes": 165,
+ "calculator": false,
+ "instructions": [
+  "Answer all questions.",
+  "The number of marks is given in brackets at the end of each question or part-question; you are advised to divide your time accordingly.",
+  "Calculators may not be used."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "goodbye-summer-cs-component-2-b-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Interrupts",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "A computer is running a long calculation when the user presses a key on the keyboard.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Describe how the processor deals with the key press and then returns to the calculation.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 4 marks."
+      ],
+      [
+       "1",
+       "the keyboard sends an interrupt signal to the processor"
+      ],
+      [
+       "1",
+       "at the end of the current fetch-execute cycle the processor checks for interrupts"
+      ],
+      [
+       "1",
+       "the contents of the registers, including the program counter, are saved on a stack"
+      ],
+      [
+       "1",
+       "the address of the correct interrupt service routine is loaded and the routine is run to read the key"
+      ],
+      [
+       "ALT 1",
+       "the registers are restored from the stack, so the calculation carries on from where it stopped"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "While the key press is being dealt with, a power failure interrupt is received.\nDescribe what happens next, and why.",
+     "scheme": [
+      [
+       "1",
+       "the power failure has a higher priority, so the routine for the key press is itself interrupted and its registers are saved on the stack"
+      ],
+      [
+       "1",
+       "the computer has only a very short time in which to save data before the power is lost, while a key press can wait"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "The calculation must carry on later as if nothing had happened, so ask what has to be saved and where. In (b) think about which one cannot wait."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Data representation",
+   "subtopic": "Number representation blocks",
+   "difficulty": 1830,
+   "style": "exam",
+   "q": "This question is about the representation of data.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "An 8 bit register shows which of the eight doors of a building are open. A bit is 1 if the door is open. The bit on the right is for door 1 and the bit on the left is for door 8. The register holds 01101010₂.\nFor each task below, state the logical operation and the mask that should be used, and give the result.\n(i) Find out whether door 4 is open.\n(ii) Show that door 3 has been opened, without changing the other bits.\n(iii) Change the bits for doors 5 to 8 to their opposite values, without changing the other bits.",
+     "scheme": [
+      [
+       "1",
+       "(i) AND with 00001000"
+      ],
+      [
+       "1",
+       "(i) result 00001000, which is not zero, so door 4 is open"
+      ],
+      [
+       "1",
+       "(ii) OR with 00000100, giving 01101110"
+      ],
+      [
+       "1",
+       "(iii) XOR with 11110000, giving 10011010"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "In a certain computer system, real numbers are stored in floating point form using an 8 bit two’s complement mantissa, with the binary point immediately after the left bit, and a 4 bit two’s complement exponent.\nClearly showing your working, convert −0.34375₁₀ into this format. Your final answer should be normalised.",
+     "scheme": [
+      [
+       "1",
+       "0.34375 = 0.01011₂, which is 0.1011 × 2⁻¹"
+      ],
+      [
+       "1",
+       "mantissa for −0.34375: two’s complement of 01011000 = 10101000"
+      ],
+      [
+       "1",
+       "exponent −1 = 1111, so the answer is 1.0101000 1111"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The numbers 0.1101000 0011₂ and 0.1110000 0010₂ are stored in the system in part (b).\nClearly showing your working in binary, add the two numbers and give the answer in normalised form.",
+     "scheme": [
+      [
+       "1",
+       "changes the second number to the larger exponent: 0.0111000 0011"
+      ],
+      [
+       "1",
+       "adds the mantissas: 0.1101000 + 0.0111000 = 1.0100000 (as unsigned bits, which has overflowed into the sign bit)"
+      ],
+      [
+       "1",
+       "moves the point one place and adds 1 to the exponent: 0.1010000 with exponent 4"
+      ],
+      [
+       "1",
+       "0.1010000 0100 (which is 6.5 + 3.5 = 10)"
+      ],
+      [
+       "",
+       "Working in denary only scores a maximum of 1 mark."
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "For the system in part (b), give the bit pattern and the denary value of:\n(i) the largest positive number\n(ii) the smallest positive number that is normalised.",
+     "scheme": [
+      [
+       "1",
+       "(i) 0.1111111 0111"
+      ],
+      [
+       "1",
+       "(i) 127"
+      ],
+      [
+       "1",
+       "(ii) 0.1000000 1000"
+      ],
+      [
+       "1",
+       "(ii) 2⁻⁹ or 1/512 (accept 0.001953125)"
+      ]
+     ]
+    }
+   ],
+   "marks": 15,
+   "source": "New question, Eduqas style",
+   "explanation": "A mask picks out bits: AND clears or tests, OR sets and XOR changes. To add two floating point numbers, give both the larger exponent first, then add, then normalise."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "SQL blocks",
+   "difficulty": 1760,
+   "style": "exam",
+   "q": "A company hires out boats for holidays on canals. It uses a relational database that contains two tables, BOAT and HIRE:\n\nBOAT (BoatID, BoatName, Berths, WeekPrice, PetsAllowed)\nHIRE (HireID, BoatID, Surname, StartDate, Weeks)\n\nThe data in the two tables is shown in Figure 1.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Write an SQL command to output the BoatName and WeekPrice of all boats with at least six berths, with the most expensive boat first.",
+     "scheme": [
+      [
+       "1",
+       "SELECT BoatName, WeekPrice FROM BOAT WHERE Berths >= 6"
+      ],
+      [
+       "1",
+       "ORDER BY WeekPrice DESC"
+      ],
+      [
+       "",
+       "Output: Teal, 1620.00; Bittern, 1390.00; Kingfisher, 1250.00."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Write an SQL command to output the Surname and the BoatName for each hire that is for more than one week.",
+     "scheme": [
+      [
+       "1",
+       "SELECT HIRE.Surname, BOAT.BoatName FROM HIRE, BOAT"
+      ],
+      [
+       "1",
+       "WHERE HIRE.BoatID = BOAT.BoatID AND HIRE.Weeks > 1"
+      ],
+      [
+       "",
+       "Accept INNER JOIN ... ON. Output: Bright, Bittern; Reeve, Wagtail."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Lyon hires the boat Teal for one week from 14 August 2027. The HireID is 306.\nWrite an SQL command to add this hire to the database.",
+     "scheme": [
+      [
+       "1",
+       "INSERT INTO HIRE (HireID, BoatID, Surname, StartDate, Weeks) VALUES (306, ‘B05’, ‘Lyon’, ‘14/08/2027’, 1)"
+      ],
+      [
+       "",
+       "Accept any recognisable date format, and accept a command without the list of fields."
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Write an SQL command to increase by 10% the weekly price of every boat on which pets are allowed.",
+     "scheme": [
+      [
+       "1",
+       "UPDATE BOAT SET WeekPrice = WeekPrice * 1.1"
+      ],
+      [
+       "1",
+       "WHERE PetsAllowed = TRUE"
+      ]
+     ]
+    },
+    {
+     "label": "e",
+     "q": "The BoatID in HIRE is a foreign key. A member of staff tries to delete Bittern from the BOAT table and the database management system refuses.\nExplain why.",
+     "scheme": [
+      [
+       "1",
+       "two records in HIRE refer to B04, and a foreign key must match a primary key that exists"
+      ],
+      [
+       "1",
+       "deleting the boat would leave hires that refer to a boat that is not there (referential integrity would be lost)"
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "New question, Eduqas style",
+   "explanation": "When fields come from two tables, the WHERE clause must match the key that they share. Every command here was run in SQLite.",
+   "diagram": {
+    "type": "svg",
+    "alt": "BOAT; HIRE",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 397 358\" style=\"width:397px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><text x=\"6\" y=\"20.0\" font-weight=\"bold\">BOAT</text><rect x=\"6.0\" y=\"28.0\" width=\"385.8\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"385.8\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"391.8\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"391.8\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"97.0\" x2=\"391.8\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"120.0\" x2=\"391.8\" y2=\"120.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"143.0\" x2=\"391.8\" y2=\"143.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">BoatID</text><text x=\"14.0\" y=\"66.0\">B01</text><text x=\"14.0\" y=\"89.0\">B02</text><text x=\"14.0\" y=\"112.0\">B03</text><text x=\"14.0\" y=\"135.0\">B04</text><text x=\"14.0\" y=\"158.0\">B05</text><line x1=\"65.7\" y1=\"28.0\" x2=\"65.7\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"43.0\" font-weight=\"bold\">BoatName</text><text x=\"73.7\" y=\"66.0\">Moorhen</text><text x=\"73.7\" y=\"89.0\">Kingfisher</text><text x=\"73.7\" y=\"112.0\">Wagtail</text><text x=\"73.7\" y=\"135.0\">Bittern</text><text x=\"73.7\" y=\"158.0\">Teal</text><line x1=\"154.5\" y1=\"28.0\" x2=\"154.5\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"162.5\" y=\"43.0\" font-weight=\"bold\">Berths</text><text x=\"162.5\" y=\"66.0\">4</text><text x=\"162.5\" y=\"89.0\">6</text><text x=\"162.5\" y=\"112.0\">2</text><text x=\"162.5\" y=\"135.0\">6</text><text x=\"162.5\" y=\"158.0\">8</text><line x1=\"214.2\" y1=\"28.0\" x2=\"214.2\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"222.2\" y=\"43.0\" font-weight=\"bold\">WeekPrice</text><text x=\"222.2\" y=\"66.0\">980.00</text><text x=\"222.2\" y=\"89.0\">1250.00</text><text x=\"222.2\" y=\"112.0\">760.00</text><text x=\"222.2\" y=\"135.0\">1390.00</text><text x=\"222.2\" y=\"158.0\">1620.00</text><line x1=\"295.7\" y1=\"28.0\" x2=\"295.7\" y2=\"166.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"303.7\" y=\"43.0\" font-weight=\"bold\">PetsAllowed</text><text x=\"303.7\" y=\"66.0\">TRUE</text><text x=\"303.7\" y=\"89.0\">FALSE</text><text x=\"303.7\" y=\"112.0\">TRUE</text><text x=\"303.7\" y=\"135.0\">TRUE</text><text x=\"303.7\" y=\"158.0\">FALSE</text><text x=\"6\" y=\"196.0\" font-weight=\"bold\">HIRE</text><rect x=\"6.0\" y=\"204.0\" width=\"327.5\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"204.0\" width=\"327.5\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"227.0\" x2=\"333.5\" y2=\"227.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"250.0\" x2=\"333.5\" y2=\"250.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"273.0\" x2=\"333.5\" y2=\"273.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"296.0\" x2=\"333.5\" y2=\"296.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"319.0\" x2=\"333.5\" y2=\"319.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"219.0\" font-weight=\"bold\">HireID</text><text x=\"14.0\" y=\"242.0\">301</text><text x=\"14.0\" y=\"265.0\">302</text><text x=\"14.0\" y=\"288.0\">303</text><text x=\"14.0\" y=\"311.0\">304</text><text x=\"14.0\" y=\"334.0\">305</text><line x1=\"65.7\" y1=\"204.0\" x2=\"65.7\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"73.7\" y=\"219.0\" font-weight=\"bold\">BoatID</text><text x=\"73.7\" y=\"242.0\">B02</text><text x=\"73.7\" y=\"265.0\">B04</text><text x=\"73.7\" y=\"288.0\">B01</text><text x=\"73.7\" y=\"311.0\">B04</text><text x=\"73.7\" y=\"334.0\">B03</text><line x1=\"125.4\" y1=\"204.0\" x2=\"125.4\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"133.4\" y=\"219.0\" font-weight=\"bold\">Surname</text><text x=\"133.4\" y=\"242.0\">Osei</text><text x=\"133.4\" y=\"265.0\">Bright</text><text x=\"133.4\" y=\"288.0\">Khan</text><text x=\"133.4\" y=\"311.0\">Doyle</text><text x=\"133.4\" y=\"334.0\">Reeve</text><line x1=\"192.3\" y1=\"204.0\" x2=\"192.3\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"200.3\" y=\"219.0\" font-weight=\"bold\">StartDate</text><text x=\"200.3\" y=\"242.0\">03/04/2027</text><text x=\"200.3\" y=\"265.0\">10/04/2027</text><text x=\"200.3\" y=\"288.0\">01/05/2027</text><text x=\"200.3\" y=\"311.0\">24/07/2027</text><text x=\"200.3\" y=\"334.0\">07/08/2027</text><line x1=\"281.1\" y1=\"204.0\" x2=\"281.1\" y2=\"342.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"289.1\" y=\"219.0\" font-weight=\"bold\">Weeks</text><text x=\"289.1\" y=\"242.0\">1</text><text x=\"289.1\" y=\"265.0\">2</text><text x=\"289.1\" y=\"288.0\">1</text><text x=\"289.1\" y=\"311.0\">1</text><text x=\"289.1\" y=\"334.0\">3</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Internet and applications",
+   "difficulty": 1740,
+   "style": "exam",
+   "q": "Two offices of a company, one in Leeds and one in Singapore, hold video meetings over the internet.\n\nExplain how each of the following can affect a video meeting:\n- bandwidth\n- latency\n- packet loss.",
+   "scheme": [
+    [
+     "1",
+     "bandwidth is the amount of data that can be sent in a given time"
+    ],
+    [
+     "1",
+     "if it is too low, or is shared with other users, the picture must be sent with less detail or fewer frames, or it stops while data is waiting"
+    ],
+    [
+     "1",
+     "latency is the delay between sending data and receiving it, which is larger over a long distance and through many routers"
+    ],
+    [
+     "1",
+     "people hear each other late, so they talk at the same time, although the picture may be perfect"
+    ],
+    [
+     "1",
+     "packet loss is when packets do not arrive, for example because a router is too busy and discards them"
+    ],
+    [
+     "1",
+     "there is no time to send them again in a live meeting, so there are gaps in the sound and broken pictures"
+    ]
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "Say what the word means, then say what the people in the meeting would see or hear."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "ER diagrams and normalisation",
+   "difficulty": 1850,
+   "style": "exam",
+   "q": "A firm of tree surgeons needs a database to record its work. A customer may own several sites, but each site belongs to one customer. Many jobs may be carried out at a site over the years, and each job is at one site on one date. Several workers go to each job, and each worker goes to many jobs. The firm must record the number of hours that each worker spent on each job. Each worker is paid an hourly rate, which depends only on their grade. There are four grades.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Draw an entity relationship diagram to illustrate the scenario described above.",
+     "scheme": [
+      [
+       "1",
+       "CUSTOMER to SITE and SITE to JOB, both one-to-many"
+      ],
+      [
+       "1",
+       "JOB to WORKLOG and WORKER to WORKLOG, both one-to-many, which replace the many-to-many link"
+      ],
+      [
+       "1",
+       "GRADE to WORKER, one-to-many"
+      ],
+      [
+       "",
+       "Any sensible names are accepted for the entities. The diagram must show clearly which end of each link is many."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Design a database structure in third normal form, clearly indicating the primary key [P] and the foreign keys [F] in each table.",
+     "scheme": [
+      [
+       "1",
+       "six tables, one for each entity, with a suitable primary key in every table"
+      ],
+      [
+       "1",
+       "CustomerID [F] in SITE"
+      ],
+      [
+       "1",
+       "SiteID [F] in JOB, with the date of the job"
+      ],
+      [
+       "1",
+       "JobID [F] and WorkerID [F] in WORKLOG, with the hours stored there and in no other table"
+      ],
+      [
+       "1",
+       "GradeID [F] in WORKER"
+      ],
+      [
+       "1",
+       "the hourly rate stored once for each grade, in GRADE, because it does not depend on the key of WORKER"
+      ],
+      [
+       "",
+       "Model design: CUSTOMER (CustomerID [P], CustomerName, Telephone); SITE (SiteID [P], Address, CustomerID [F]); JOB (JobID [P], JobDate, Description, SiteID [F]); GRADE (GradeID [P], HourlyRate); WORKER (WorkerID [P], WorkerName, GradeID [F]); WORKLOG (JobID [P][F], WorkerID [P][F], Hours). Ignore additional fields."
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "New question, Eduqas style",
+   "explanation": "Hours belong to one worker on one job, so they need a table between the two. The rate depends on the grade and not on the worker, so it needs a table too."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Assembly language",
+   "difficulty": 1930,
+   "style": "exam",
+   "q": "A device sends characters that each have 7 bits. The bits of one character are input one after another, and each input is 0 or 1. The program must then output a parity bit for the character, using even parity: it outputs 1 if the number of 1s in the character is odd, and 0 if the number of 1s is even.\n\nThe assembly language commands available are shown in Figure 2. You may not need to use every command.\n\nUsing only the assembly language commands shown, write a program to carry out this task.",
+   "scheme": [
+    [
+     "1",
+     "sets a counter for the 7 bits and sets the number of 1s to zero"
+    ],
+    [
+     "1",
+     "IN inside a labelled loop"
+    ],
+    [
+     "1",
+     "adds the input to the number of 1s"
+    ],
+    [
+     "1",
+     "DEC and JNZ, so that exactly seven bits are input"
+    ],
+    [
+     "1",
+     "repeatedly subtracts 2 from the number of 1s in a second loop (or switches a value between 0 and 1 each time a 1 is input)"
+    ],
+    [
+     "1",
+     "CMP and JL (or an equivalent test), so that the second loop ends correctly for both odd and even counts"
+    ],
+    [
+     "1",
+     "outputs the parity bit once and stops"
+    ],
+    [
+     "",
+     "Any working solution is accepted. Model answer:"
+    ],
+    [
+     "",
+     "MOV R1, 7 / MOV R2, 0 / next: IN R3 / ADD R2, R3 / DEC R1 / JNZ next / test: CMP R2, 2 / JL done / SUB R2, 2 / JMP test / done: OUT R2 / HLT"
+    ]
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "Add the seven bits to count the 1s. Taking away 2 again and again leaves 1 for an odd count and 0 for an even count. The model program was run on all 128 possible characters.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 553 298\" style=\"width:553px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"541.6\" height=\"276.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"541.6\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"547.6\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"547.6\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"547.6\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"547.6\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"121.0\" x2=\"547.6\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"144.0\" x2=\"547.6\" y2=\"144.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"167.0\" x2=\"547.6\" y2=\"167.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"190.0\" x2=\"547.6\" y2=\"190.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"213.0\" x2=\"547.6\" y2=\"213.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"236.0\" x2=\"547.6\" y2=\"236.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"259.0\" x2=\"547.6\" y2=\"259.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">Command</text><text x=\"14.0\" y=\"44.0\">IN Rx</text><text x=\"14.0\" y=\"67.0\">OUT Rx</text><text x=\"14.0\" y=\"90.0\">MOV Rx, n</text><text x=\"14.0\" y=\"113.0\">ADD Rx, Ry</text><text x=\"14.0\" y=\"136.0\">SUB Rx, n</text><text x=\"14.0\" y=\"159.0\">CMP Rx, n</text><text x=\"14.0\" y=\"182.0\">DEC Rx</text><text x=\"14.0\" y=\"205.0\">JL label</text><text x=\"14.0\" y=\"228.0\">JNZ label</text><text x=\"14.0\" y=\"251.0\">JMP label</text><text x=\"14.0\" y=\"274.0\">HLT</text><line x1=\"94.8\" y1=\"6.0\" x2=\"94.8\" y2=\"282.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"102.8\" y=\"21.0\" font-weight=\"bold\">Description</text><text x=\"102.8\" y=\"44.0\">Input a value into register Rx</text><text x=\"102.8\" y=\"67.0\">Output the value in register Rx</text><text x=\"102.8\" y=\"90.0\">Put the value n into register Rx</text><text x=\"102.8\" y=\"113.0\">Add the value in register Ry to register Rx</text><text x=\"102.8\" y=\"136.0\">Subtract the value n from register Rx</text><text x=\"102.8\" y=\"159.0\">Compare the value in register Rx with the value n</text><text x=\"102.8\" y=\"182.0\">Subtract 1 from register Rx</text><text x=\"102.8\" y=\"205.0\">Jump to label if, in the last comparison, Rx was less than n</text><text x=\"102.8\" y=\"228.0\">Jump to label if the result of the last DEC was not zero</text><text x=\"102.8\" y=\"251.0\">Jump to label</text><text x=\"102.8\" y=\"274.0\">Stop the program</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Databases and SQL",
+   "subtopic": "Database concepts",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "A chain of opticians has kept its records in separate files: one for eye tests, one for orders and one for payments. Each file holds the name and the address of the patient, and each file has its own program. The chain plans to move to one relational database with a database management system (DBMS).\n\nExplain three benefits of this change for the opticians.",
+   "scheme": [
+    [
+     "",
+     "1 mark for each benefit and 1 mark for linking it to the opticians, up to 6 marks."
+    ],
+    [
+     "1",
+     "less data redundancy: data is stored once"
+    ],
+    [
+     "1",
+     "the name and address of a patient are held in one table and not in three files, which saves space and typing"
+    ],
+    [
+     "1",
+     "better data consistency"
+    ],
+    [
+     "1",
+     "when a patient moves house the address is changed once, so an order cannot be sent to an old address while the eye test file is correct"
+    ],
+    [
+     "1",
+     "data independence: programs are separate from the way in which the data is stored"
+    ],
+    [
+     "1",
+     "a new field, such as an e-mail address, can be added without rewriting all three programs"
+    ],
+    [
+     "ALT 1",
+     "security: the DBMS gives each user access rights and views"
+    ],
+    [
+     "ALT 1",
+     "so a cashier can see payments but not the results of eye tests"
+    ],
+    [
+     "ALT 1",
+     "data can be shared by many users at the same time, with records locked while they are changed"
+    ],
+    [
+     "ALT 1",
+     "so staff in every branch see the same up to date order"
+    ],
+    [
+     "ALT 1",
+     "queries can combine data from all of the tables"
+    ],
+    [
+     "ALT 1",
+     "so the chain can find every patient who has had a test but has not placed an order"
+    ]
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "Look for the faults that the question describes: the same address three times, and a separate program for each file."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Operating systems",
+   "subtopic": "Scheduling and processes",
+   "difficulty": 1780,
+   "style": "exam",
+   "q": "Figure 3 shows what happened to three processes on a computer with one processor.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "State the state of each of the three processes at 40 ms, giving a reason for each.",
+     "scheme": [
+      [
+       "1",
+       "C is running, because it has the processor"
+      ],
+      [
+       "1",
+       "A is ready, because it could run but its time slice has ended"
+      ],
+      [
+       "1",
+       "B is blocked (waiting), because it needs data from the disk before it can go on"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "State what happens to process B at 45 ms, and explain why it does not start to run at once.",
+     "scheme": [
+      [
+       "1",
+       "B moves from blocked to ready"
+      ],
+      [
+       "1",
+       "it joins the queue, since C still has the processor and the scheduler chooses A next"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Explain why the scheduler gave the processor to C at 30 ms, before the time slice of B had ended.",
+     "scheme": [
+      [
+       "1",
+       "B could do nothing until the slow disk had answered, so giving the processor to C keeps it busy"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "Only one process can run at a time. A process that waits for a device cannot use the processor even if it is free. A process that only waits for its turn is ready.",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 575 160\" style=\"width:575px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"6.0\" width=\"563.4\" height=\"138.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"6.0\" width=\"563.4\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"29.0\" x2=\"569.4\" y2=\"29.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"52.0\" x2=\"569.4\" y2=\"52.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"75.0\" x2=\"569.4\" y2=\"75.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"98.0\" x2=\"569.4\" y2=\"98.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"121.0\" x2=\"569.4\" y2=\"121.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"21.0\" font-weight=\"bold\">Time (ms)</text><text x=\"14.0\" y=\"44.0\">0</text><text x=\"14.0\" y=\"67.0\">20</text><text x=\"14.0\" y=\"90.0\">30</text><text x=\"14.0\" y=\"113.0\">45</text><text x=\"14.0\" y=\"136.0\">50</text><line x1=\"87.5\" y1=\"6.0\" x2=\"87.5\" y2=\"144.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"95.5\" y=\"21.0\" font-weight=\"bold\">Event</text><text x=\"95.5\" y=\"44.0\">Process A is given the processor. B and C can run but must wait.</text><text x=\"95.5\" y=\"67.0\">The time slice of A ends. B is given the processor.</text><text x=\"95.5\" y=\"90.0\">B asks for a record from the disk. C is given the processor.</text><text x=\"95.5\" y=\"113.0\">The record for B arrives from the disk.</text><text x=\"95.5\" y=\"136.0\">The time slice of C ends. A is given the processor.</text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Cyber security",
+   "subtopic": "Threats and malware",
+   "difficulty": 1760,
+   "style": "exam",
+   "q": "The staff of an estate agent receive e-mails all day from people that they do not know. One morning, a member of staff opens a file that was attached to an e-mail. Every document on the company’s server is encrypted, and a message on the screen asks for money.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Identify the two types of attack in this case, and explain why staff such as these are a good target.",
+     "scheme": [
+      [
+       "1",
+       "phishing: the e-mail tricked a person into opening a file"
+      ],
+      [
+       "1",
+       "ransomware: malicious software that encrypts data and demands a payment to unlock it"
+      ],
+      [
+       "1",
+       "they expect files from strangers as part of their normal work, so a false e-mail does not look unusual"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Describe two measures that would reduce the damage caused by an attack of this kind, or make it less likely.",
+     "scheme": [
+      [
+       "1",
+       "regular backups that are kept off line or away from the server"
+      ],
+      [
+       "1",
+       "so the documents can be restored without paying, and the backup is not encrypted as well"
+      ],
+      [
+       "1",
+       "access rights that let staff change only the files that they need"
+      ],
+      [
+       "1",
+       "so malicious software that runs with the rights of one user cannot reach every document"
+      ],
+      [
+       "ALT 1",
+       "training, with false test e-mails"
+      ],
+      [
+       "ALT 1",
+       "so staff check the sender and report a doubtful file and do not open it"
+      ],
+      [
+       "ALT 1",
+       "anti-malware software and updates to the operating system"
+      ],
+      [
+       "ALT 1",
+       "so known malicious files are blocked and weaknesses are closed"
+      ],
+      [
+       "",
+       "1 mark for each measure and 1 mark for its description, up to 4 marks."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "The company decides to encrypt the messages that it sends. In a simple method, each byte of the message is combined with an 8 bit key using XOR.\n(i) Encrypt the byte 01001011₂ with the key 10110110₂.\n(ii) Show that using the same key again gives back the original byte.",
+     "scheme": [
+      [
+       "1",
+       "(i) 11111101₂"
+      ],
+      [
+       "1",
+       "(ii) 11111101 XOR 10110110 = 01001011, the original byte"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Explain why this method of encryption would not be secure for long messages.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "an 8 bit key has only 256 values, so every key can be tried in less than a second (brute force attack)"
+      ],
+      [
+       "1",
+       "the same key is used for each byte, so a letter is always encrypted in the same way"
+      ],
+      [
+       "1",
+       "the most frequent byte in the cipher text can be matched to the most frequent character, such as a space (frequency analysis)"
+      ],
+      [
+       "ALT 1",
+       "the sender and the receiver must both have the key, so it must be sent safely first"
+      ]
+     ]
+    }
+   ],
+   "marks": 12,
+   "source": "New question, Eduqas style",
+   "explanation": "Name the attack, then think about what would stop it, what would limit it and what would let the company recover. For (c), XOR gives 1 when the two bits differ."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Applications",
+   "difficulty": 1680,
+   "style": "exam",
+   "q": "A student who cannot use their hands is starting an A level course. The student needs to write essays, move around web pages and take part in lessons.\n\nDescribe how suitable input and output devices, together with software, could help this student. You should give reasons for your choices.",
+   "scheme": [
+    [
+     "",
+     "Award one mark for each of the following, up to a maximum of 6 marks."
+    ],
+    [
+     "1",
+     "a microphone with speech recognition software, so that essays can be spoken and turned into text"
+    ],
+    [
+     "1",
+     "the software learns the voice of the student, but it makes mistakes in a noisy classroom, so the text must be checked"
+    ],
+    [
+     "1",
+     "an eye tracking camera follows where the student looks on the screen, so the student can point at a link and choose it by looking at it for a moment"
+    ],
+    [
+     "1",
+     "a switch that is worked by the head, foot or breath, with software that moves through the choices one at a time"
+    ],
+    [
+     "1",
+     "an on-screen keyboard with word prediction, so that fewer choices are needed for each word"
+    ],
+    [
+     "1",
+     "a large screen placed at the right height, so that targets are big enough for eye tracking"
+    ],
+    [
+     "ALT 1",
+     "a webcam and shared documents, so that the student can see the board and add to the work of a group"
+    ],
+    [
+     "ALT 1",
+     "commands and short cuts can be set up for tasks that are repeated, which saves effort"
+    ]
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "Take the three tasks in turn. A list of devices earns little: say what the student does with each one and what its limits are."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Computer architecture",
+   "subtopic": "Parallel processing",
+   "difficulty": 1800,
+   "style": "exam",
+   "q": "A film studio needs to produce the 150 000 frames of a cartoon film. Each frame is calculated from the same store of drawings and does not depend on any other frame. One processor takes 2 minutes to calculate one frame.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Calculate the time, in hours, that one processor would take to produce all of the frames, and the time that 500 processors would take if the work were shared perfectly.",
+     "scheme": [
+      [
+       "1",
+       "150 000 × 2 ÷ 60 = 5 000 hours"
+      ],
+      [
+       "1",
+       "5 000 ÷ 500 = 10 hours"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Explain why this task is well suited to parallel processing.",
+     "scheme": [
+      [
+       "1",
+       "each frame can be calculated without the results of any other frame, so the processors do not have to wait for each other"
+      ],
+      [
+       "1",
+       "the work divides into many equal parts, so all of the processors can be kept busy"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Give two reasons why 500 processors would take longer than this in practice.",
+     "scheme": [
+      [
+       "1",
+       "all of the processors read from the same store of drawings, so they may have to wait for the disk or the network"
+      ],
+      [
+       "1",
+       "some of the work cannot be shared, such as giving out the frames and joining the finished frames in the right order"
+      ],
+      [
+       "ALT 1",
+       "some frames take longer than others, so some processors finish early and have nothing to do"
+      ]
+     ]
+    }
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "Ask what can be done at the same time and what cannot. The last part is about the things that the processors share."
+  },
+  {
+   "id": "goodbye-summer-cs-component-2-b-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Networks",
+   "subtopic": "Internet and applications",
+   "difficulty": 1970,
+   "style": "exam",
+   "q": "A television company is going to stop broadcasting by aerial and satellite. In future, all of its programmes will be watched over the internet, live or at any time that the viewer chooses. It expects up to 5 million people to watch at the same time.\n\nDiscuss the computer hardware, the networks and the software that the company will need, and the advantages and disadvantages of the change for the company and for its viewers.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across your computer science course when answering this question.",
+   "scheme": [
+    [
+     "",
+     "Banded question. Decide the band first, then the mark within it."
+    ],
+    [
+     "",
+     "9 to 12 marks: a sustained line of reasoning that is coherent, relevant and logically structured, clear knowledge of the indicative content, a balanced answer justified with examples, and technical terms used confidently and accurately. The best answers explain how storage, processing and networks work together on this scale, compare the effects on the company and on viewers, and reach a supported conclusion."
+    ],
+    [
+     "",
+     "5 to 8 marks: an adequate line of reasoning with some structure, sound knowledge of the indicative content, some examples and mostly correct technical terms. Answers that cover only the technology or only the advantages and disadvantages cannot score more than 8."
+    ],
+    [
+     "",
+     "1 to 4 marks: a few relevant points, limited structure and few technical terms."
+    ],
+    [
+     "",
+     "Indicative content: tick one row for each valid point that is explained, up to 12."
+    ],
+    [
+     "1",
+     "large file servers with many disks hold every programme, with copies (RAID and other sites) so that a fault does not lose a programme"
+    ],
+    [
+     "1",
+     "lossy compression makes the video files much smaller, so that less storage and less bandwidth are needed"
+    ],
+    [
+     "1",
+     "each programme is stored at several qualities, and the player chooses the one that suits the speed of the viewer’s connection"
+    ],
+    [
+     "1",
+     "copies of popular programmes are kept on servers near the viewers, so that one site and the long distance links are not overloaded"
+    ],
+    [
+     "1",
+     "the bandwidth is very large: 5 million viewers at 5 Mbps need 25 million Mbps in total"
+    ],
+    [
+     "1",
+     "load balancing shares the requests between many servers, and more servers can be hired from a cloud provider for a big sports event"
+    ],
+    [
+     "1",
+     "data is held in a buffer on the viewer’s device, so that a short delay on the network does not stop the picture"
+    ],
+    [
+     "1",
+     "a database of accounts, programmes and viewing history, with transactions for payments"
+    ],
+    [
+     "1",
+     "data analytics on what people watch help the company to suggest programmes and to decide what to make"
+    ],
+    [
+     "1",
+     "security: accounts and payments must be encrypted, programmes protected from copying and the servers defended from denial of service attacks"
+    ],
+    [
+     "1",
+     "viewers can watch at any time and on any device, stop a programme and start again later"
+    ],
+    [
+     "1",
+     "viewers with a slow connection, no connection or little confidence with technology lose a service that they had before"
+    ],
+    [
+     "ALT 1",
+     "privacy: the company knows what each person watches, so data protection law applies"
+    ],
+    [
+     "ALT 1",
+     "a fault in the network or the data centre could stop the service for everyone at once, even in an emergency when news matters most"
+    ],
+    [
+     "ALT 1",
+     "the company saves the cost of transmitters but pays for servers, electricity and data for every viewer, so costs rise with the size of the audience"
+    ],
+    [
+     "ALT 1",
+     "live programmes reach viewers later than by aerial, because the video is compressed and held in buffers"
+    ],
+    [
+     "ALT 1",
+     "energy use of the data centres and the need for viewers to buy newer equipment"
+    ],
+    [
+     "ALT 1",
+     "a balanced conclusion, for example that the change should wait until nearly every home has a fast connection"
+    ]
+   ],
+   "marks": 12,
+   "source": "New question, Eduqas style",
+   "explanation": "Follow a programme from the studio to the screen: storage, sending, receiving. Then compare the two sides, the company and the viewers."
+  }
+ ]
+}

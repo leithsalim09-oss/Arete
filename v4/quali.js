@@ -20,7 +20,7 @@
   };
   const colours = (r) => {
     const g = X.G(r), S = sectors(r), T = splits(r);
-    const full = solo(r) ? [0, 1, 2].map((s) => { const q = g.qs[0], st = stageOf(q), all = A.earned(q, r.run.ticks[0] || {}) >= A.qMarks(q); return all || A.qRows(q).every((x, i) => st[i] !== s || !A.qx.rowMarks(x) || /^ALT\b/i.test(x[0] || '') || r.run.ticks[0][i]); }) : g.qs.map((q, i) => A.earned(q, r.run.ticks[i] || {}) >= A.qMarks(q));
+    const full = solo(r) ? [0, 1, 2].map((s) => { const q = g.qs[0], st = stageOf(q), all = A.earned(q, r.run.ticks[0] || {}) >= A.qMarks(q); return all || !A.qRows(q).some(A.levelRow) && A.qRows(q).every((x, i) => st[i] !== s || !A.qx.rowMarks(x) || /^ALT\b/i.test(x[0] || '') || r.run.ticks[0][i]); }) : g.qs.map((q, i) => A.earned(q, r.run.ticks[i] || {}) >= A.qMarks(q));
     return S.map((s, i) => (!full[i] ? 'p3' : (T[i] == null ? r.run.lap : T[i]) - (i ? T[i - 1] || 0 : 0) <= s.par * 0.8 ? 'p1' : 'p2'));
   };
 
@@ -64,13 +64,17 @@
     render() {
       if (R() && !R().done) { setTimeout(() => location.replace('#/quali/ranked'), 0); return ''; }
       if (!A.ui.qGate) { const q = V.plan().q; if (!q) return '<div class="head"><h1>Nothing to <i>qualify on.</i></h1></div><p class="acts"><a class="go" href="#/">Home</a></p>'; A.acts.qtStart({ dataset: { t: q.topicId, z: q.size } }); }
-      const x = A.ui.qsel, pool = A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }), plan = A.rankedPlan(pool, x.fmt, x.rsize, A.examShare(x.topic)), ok = plan.segs;
+      const x = A.ui.qsel, plan = A.rankedPlan(A.qualiPool(x), A.examShare(x.topic)), ok = plan.segs;
       const cars = A.season.standings().filter((c) => c.id !== 'you').map((c) => car({ id: c.id, name: c.id === 'ghost' ? 'You, last month' : c.name })), lessons = A.lessonLinks ? A.lessonLinks(x.topic, x.sub) : '';
       const how = ok ? ok.map((g, i) => `<li><b>Q${i + 1}</b><span>${g.cars} cars, ${g.cut ? `top ${g.cut} go through` : 'fastest takes pole'}</span><em>${V.plural(g.marks, 'mark')}</em></li>`).join('') : '';
-      return frame(null, cars.concat([{ you: true, name: 'You' }]), '0:00', 'Out lap', `<div class="mid"><h2>${x.rsize === 'quick' ? 'One question each session' : 'Three sessions'}</h2>${ok ? `<ol class="fmt">${how}</ol><p>Your time starts when you enter. Each mark you drop adds ${X.penSec()} seconds.${plan.retry.q1 || plan.retry.q3 ? ` You get a second lap in ${[plan.retry.q1 && 'Q1', plan.retry.q3 && 'Q3'].filter(Boolean).join(' and ')} if you need one.` : ''}</p><p class="acts"><button class="go" data-act="qGo">Enter Q1</button></p>` : `<p>${esc(plan.error)}</p><p class="acts"><a class="go" href="#/questions">Question bank</a></p>`}${lessons ? `<div class="less">${lessons}</div>` : ''}</div>`, '');
+      // one row for each subject. The subject you came in on keeps its topic, the others show the best one to do
+      const day = V.qualiDay(), picks = V.qualiPicks(), pick = V.subjects().map((s) => { const p = s.id === x.subject ? { topicId: x.topic } : picks.find((z) => z.subjectId === s.id); return p ? `<button data-act="v4qsub" data-t="${esc(p.topicId)}" aria-pressed="${s.id === x.subject}"><b>${esc(s.name)}</b><span>${esc(V.tname(p.topicId))}</span></button>` : ''; }).join('');
+      return frame(null, cars.concat([{ you: true, name: 'You' }]), '0:00', 'Out lap', `<div class="mid"><p>${day.left ? `Quali ${day.done + 1} of ${day.all} today` : 'An extra one. Today’s qualis are done'}${day.left && day.why ? `<br><small>${esc(day.why)}</small>` : ''}</p><h2>One question each session</h2><div class="qsubs" role="group" aria-label="Subject">${pick}</div>${ok ? `<ol class="fmt">${how}</ol><p>Your time starts when you enter. Each mark you drop adds ${X.penSec()} seconds.${plan.retry.q1 || plan.retry.q3 ? ` You get a second lap in ${[plan.retry.q1 && 'Q1', plan.retry.q3 && 'Q3'].filter(Boolean).join(' and ')} if you need one.` : ''}</p><p class="acts"><button class="go" data-act="qGo">Enter Q1</button></p>` : `<p>${esc(plan.error)}</p><p class="acts"><a class="go" href="#/questions">Question bank</a></p>`}${lessons ? `<div class="less">${lessons}</div>` : ''}</div>`, '');
     },
     mount() { if (!$('#tower')) return; drawMap(3); order($$('#tower .r').map((el) => (el.dataset.n === 'you' ? { you: true } : { id: el.dataset.n })), 0, () => ''); }
   };
+
+  A.acts.v4qsub = (el) => { A.acts.qtStart(el); A.render(); };
 
   /* ---------- the lap ---------- */
   const cars = (r) => X.rivalTimes(r).map(car);
@@ -109,7 +113,7 @@
 
   /* ---------- the stewards ---------- */
   const rows = (r, qi) => {
-    const g = X.G(r), q = g.qs[qi], html = A.qSchemeRows(q, r.run.ticks[qi], 'rkTick', ` data-qi="${qi}"`); if (!solo(r)) return html;
+    const g = X.G(r), q = g.qs[qi], html = A.qSchemeRows(q, r.run.ticks[qi], 'rkTick', ` data-qi="${qi}"`); if (!solo(r) || A.qRows(q).some(A.levelRow)) return html;
     // a single question: its marks are grouped under the sector they belong to
     const d = document.createElement('div'), st = stageOf(q); d.innerHTML = html; let was = -1;
     return [...d.children].map((el, i) => { const h = st[i] !== was ? `<h3>${PART[st[i]]}</h3>` : ''; was = st[i]; return h + el.outerHTML; }).join('');
@@ -118,7 +122,7 @@
   const mine = (r) => stat([['Clock', F(r.run.lap)], ['Marks', `${X.marksNow(r)} / ${X.G(r).marks}`], ['Penalty', '+' + V.mmss(penalty(r))]]);
   const steward = (r) => {
     const g = X.G(r);
-    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '', 'With penalties', `${g.qs.map((q, i) => `${V.question(q, i + 1)}<div class="pad seen" data-i="${i}" hidden></div><div class="ms3" data-ms="${i}">${rows(r, i)}</div>`).join('')}<div class="sheetact"><button class="plain" data-act="v4all">Tick them all</button><button class="go" data-act="rkSubmit">Submit to the stewards</button></div>`, `<div id="mine">${mine(r)}</div>`);
+    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '', 'With penalties', `${g.qs.map((q, i) => `${V.question(q, i + 1)}<div class="pad seen" data-i="${i}" hidden></div><div class="ms3" data-ms="${i}">${rows(r, i)}</div>`).join('')}<div class="sheetact"><button class="plain" data-act="v4all">Full marks</button><button class="go" data-act="rkSubmit">Submit to the stewards</button></div>`, `<div id="mine">${mine(r)}</div>`);
   };
   const settle = (r) => {
     const t = r.run.lap / A.qx.factor() + penalty(r), g = X.G(r); $('#mine').innerHTML = mine(r); $('#clock').textContent = V.mmss(t);
@@ -131,6 +135,8 @@
   };
   const again = (r, i, key) => { const b = $(`.ms3[data-ms="${i}"]`); b.innerHTML = rows(r, i); A.mountQuestionMath(b); settle(r); const f = key && $(key, b); if (f) f.focus({ preventScroll: true }); };
   A.acts.rkTick = (el) => { const r = R(), q = +el.dataset.qi, i = +el.dataset.i; if (!r || r.phase !== 'steward') return; r.run.ticks[q][i] = !r.run.ticks[q][i]; again(r, q, `[data-i="${i}"]`); };
+  // a mark typed in: only the numbers change, so the box keeps its focus
+  A.acts.rkMark = (el) => { const r = R(); if (!r || r.phase !== 'steward') return; const n = A.clamp(Math.round(+el.value) || 0, 0, +el.max); r.run.ticks[+el.dataset.qi][+el.dataset.i] = n; if (el.value !== '') el.value = n; el.closest('.point').classList.toggle('on', n > 0); settle(r); };
   A.acts.v4all = () => { const r = R(); if (!r || r.phase !== 'steward') return; X.G(r).qs.forEach((q, qi) => { const t = (r.run.ticks[qi] = {}); A.qRows(q).forEach((x, i) => { if (A.qx.rowMarks(x) && !/^ALT\b/i.test(x[0] || '')) t[i] = true; }); again(r, qi); }); };
   const submit = A.acts.rkSubmit;
   A.acts.rkSubmit = () => {
@@ -142,7 +148,7 @@
   /* ---------- waiting for the rest of the session ---------- */
   const feed = (st) => st.feed.slice(0, 4).map((z) => `<li>${esc(z.e.c.name)} ${z.e.kind === 'set' ? 'sets' : 'improves to'} ${F(z.e.t)}${z.after !== z.before ? `<b>You go P${z.before} to P${z.after}</b>` : ''}</li>`).join('');
   const word = (st) => (st.g.cut ? (st.safe ? (st.pos >= st.g.cut - 1 ? 'In the cut, only just' : 'Safe for now') : 'Out of the cut') : st.pos === 1 ? 'Provisional pole' : 'Chasing pole');
-  const liveActs = (r, st) => (!st.ended ? '<button class="plain" data-act="rkSkip">Skip to the end</button>' : X.canRetry(r, st) ? '<button class="go" data-act="rkAgain">Go again on fresh questions</button><button class="plain" data-act="rkKeep">Keep this time</button>' : '<button class="go" data-act="rkKeep">See the classification</button>');
+  const liveActs = (r, st) => (!st.ended ? '<button class="plain" data-act="rkSkip">Skip to the end</button>' : X.canRetry(r, st) ? '<button class="go" data-act="rkAgain">Go again on a fresh question</button><button class="plain" data-act="rkKeep">Keep this time</button>' : '<button class="go" data-act="rkKeep">See the classification</button>');
   const live = (r) => {
     const st = X.liveState(r);
     return frame(r, r.live.cars.map(car).concat([{ you: true, name: 'You' }]), V.mmss(st.you), 'Your time', `<div class="mid big3"><p id="lvw"></p><h2 id="lvp"></h2><p id="lvl"></p><ul class="feed" id="lvf"></ul><p class="acts" id="lva"></p></div>`, '<p class="soft">Purple is full marks and fast. Green is full marks. Yellow dropped a mark.</p>');
@@ -166,12 +172,12 @@
     if (!r.done) return frame(r, board(r), V.mmss(b.eff), 'Final time', `<div class="mid big3"><p>Through to Q${r.seg + 2}</p><h2>P${b.pos}</h2><p>${F(b.eff)}. ${lost ? `${V.plural(lost, 'mark')} dropped cost you ${V.mmss(lost * X.penSec())}.` : 'Full marks, no penalty.'}</p><p class="acts"><button class="go" data-act="rkNext">Go to Q${r.seg + 2}</button></p></div>`, '<p class="soft">Purple is full marks and fast. Green is full marks. Yellow dropped a mark.</p>');
     const runs = r.res.map((x, i) => ({ x, i, l: lapOf(r, i) })), got = runs.reduce((a, z) => a + (z.x.got || 0), 0), of = runs.reduce((a, z) => a + (z.x.tot || 0), 0), last = r.res[r.res.length - 1], place = last.dnf ? 'DNF' : 'P' + (b.last || b.adv ? b.pos : last.pos), nx = V.legs().find((l) => l.score == null && l.k !== 'q');
     const say = [of ? `${got} marks out of ${of}.` : '', last.dnf ? `You ran out of time in Q${r.res.length}.` : !last.adv ? `Out in Q${r.res.length}, ${(b.eff - b.cars[b.g.cut - 1].t).toFixed(1)} seconds off the cut.` : b.pos === 1 ? 'Fastest of everyone in Q3.' : `${(b.eff - b.cars[0].t).toFixed(1)} seconds off pole.`, r.pts ? `Plus ${V.plural(r.pts, 'championship point')}.` : ''].filter(Boolean).join(' ');
-    return `${top(r, r.topicId)}<div class="res"><section class="panel rs1"><p class="mono">${last.dnf ? 'Qualifying' : 'You start'}</p><p class="posbig">${place}</p><p class="rsay">${say}</p>${r.rating ? stat([[esc(V.tname(r.topicId)) + ' rating', `${A.fmt(r.rating.after)} <em class="${r.rating.delta >= 0 ? 'up' : 'dn'}">${A.signed(r.rating.delta)}</em>`]]) : ''}<p class="acts">${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">Next: ${esc(nx.long)}</button>` : `<a class="go" href="#/days">Today's grade</a>`}<a class="ghost" href="#/wheel?t=${encodeURIComponent(r.topicId)}">See it on Topics</a></p></section>
+    return `${top(r, r.topicId)}<div class="res"><section class="panel rs1"><p class="mono">${last.dnf ? 'Qualifying' : 'You start'}</p><p class="posbig">${place}</p><p class="rsay">${say}</p>${r.rating ? stat([[esc(V.tname(r.topicId)) + ' rating', `${A.fmt(r.rating.after)} <em class="${r.rating.delta >= 0 ? 'up' : 'dn'}">${A.signed(r.rating.delta)}</em>`]]) : ''}<p class="acts">${nx ? `<button class="go" data-act="v4leg" data-k="${nx.k}">Next: ${esc(nx.long)}</button>` : `<a class="go" href="#/days">Today's grade</a>`}<button class="ghost" data-act="v4leg" data-k="q">${V.qualiDay().left ? `Qualify again, ${V.qualiDay().left} left today` : 'Another quali'}</button><a class="ghost" href="#/wheel?t=${encodeURIComponent(r.topicId)}">See it on Topics</a></p></section>
       <section class="panel rs2"><h2>Where the marks and time went</h2>${runs.map(({ x, i, l }) => `<div><div class="stat"><span>Q${i + 1}${x.dnf ? ', no time' : `, ${x.got} of ${x.tot} marks`}</span><b>${x.dnf ? 'DNF' : F(x.eff)}</b></div>${l ? `<div class="sect" style="--n:${Math.min(3, l.S.length)}">${l.S.map((s, j) => `<div class="${l.cols[j]}">${esc(s.n)}</div>`).join('')}</div>` : ''}</div>`).join('')}<p class="soft">Purple is full marks and fast. Green is full marks. Yellow dropped a mark.</p></section></div>`;
   };
   const dnf = (r) => {
     if (r.done) return result(Object.assign({}, r, { board: r.board && r.board.g === r.segs[r.seg] ? r.board : { cars: [], pos: 0, adv: false, last: false, g: {}, eff: 0 } }));
-    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), V.mmss(X.G(r).limit), 'Out of time', `<div class="mid big3"><p>You ran out of time</p><h2>No time set</h2><p>You can go out once more in Q${r.seg + 1}, on fresh questions.</p><p class="acts"><button class="go" data-act="rkAgain">Go again</button><button class="plain" data-act="rkQuit">Give up</button></p></div>`, '');
+    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), V.mmss(X.G(r).limit), 'Out of time', `<div class="mid big3"><p>You ran out of time</p><h2>No time set</h2><p>You can go out once more in Q${r.seg + 1}, on a fresh question.</p><p class="acts"><button class="go" data-act="rkAgain">Go again</button><button class="plain" data-act="rkQuit">Give up</button></p></div>`, '');
   };
 
   A.routes['quali/ranked'] = {

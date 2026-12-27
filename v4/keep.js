@@ -34,6 +34,10 @@
     const d = document.createElement('div'); d.innerHTML = A.qRows(q).map((r, i) => `<p class="${A.qx.rowMarks(r) ? (ticks[i] ? 'yes' : 'no') : ''}">${q.type === 'self' ? '' : `<b>${esc(r[0])}</b> `}${r[2] ? `(${esc(r[2])}) ` : ''}${A.questionMath(r[1], q.subjectId)}</p>`).join('');
     away().append(d); try { if (A.typesetNow) await A.typesetNow(d); breaks(d); return d.innerHTML; } finally { d.remove(); }
   };
+  // the question bank for the Questions window in Space (space/windows.js): what a topic has, and one question set as exam paper with its answer.
+  // Unseen papers and the stretch set are kept in files of their own, so they are never in here
+  V.bankFor = (tid) => A.state.questions.filter((q) => q.topicId === tid && !q.partOf && (q.style === 'exam' || q.type === 'mcq')).sort((a, b) => A.qRating(a) - A.qRating(b)).map((q) => ({ id: q.id, marks: A.qMarks(q), kind: q.subjectId === 'econ' ? (q.type === 'mcq' ? 'Multiple choice' : A.qMarks(q) + ' marks') : A.rankOf(A.qRating(q)) }));
+  V.bankQuestion = async (id) => { const q = A.state.questions.find((x) => x.id === id); if (!q) return null; const b = await block(q); return { ...b, scheme: (await marking(q, [])).replace(/<p class="no">/g, '<p>'), marks: A.qMarks(q) }; };
   // the app's ink is on a page 1000 wide; a page in Space is 720, less its margins
   const ink = (S) => { let t = 0; return (S || []).filter((s) => s.length).map((s) => { const d = 60 + s.length * 9, k = { k: 'p', c: 'ink', w: 2.6, t, d, p: s.flatMap(([x, y, p]) => [x * 0.632 + 44, y * 0.632 + 14, p]) }; t += d + 160; return k; }); };
   const page = async (o) => ({ tid: o.q.topicId, q: [await block(o.q, o.picked)], s: ink(o.ink), mark: { t: '', h: await marking(o.q, o.ticks), got: A.earned(o.q, o.ticks), of: A.qMarks(o.q) }, ...(o.lab ? { lab: o.lab } : {}) });
@@ -49,6 +53,7 @@
     const put = Promise.resolve(get).then(async (o) => { const job = JSON.parse(JSON.stringify(o)); await box('readwrite', (s) => s.put(job)).catch((e) => console.warn('This paper could not wait for Space.', e)); return job; });
     holds.add(put); put.catch(() => {}).then(() => holds.delete(put)); return put.then((job) => send(job.z, job.list)).catch(fail);
   };
+  V.keepPaper = post; // claim and defend laps (climb.js) go over the same way
   V.arrived = (id) => { box('readwrite', (s) => s.delete(id)).catch(() => {}); };
   let sweep = null; // whatever was left waiting the last time the app was open
   V.unsent = () => sweep || (sweep = box('readonly', (s) => s.getAll()).then(async (l) => { for (const o of l) await send(o.z, o.list).catch(fail); }).catch(() => {}));
@@ -112,13 +117,12 @@
   };
 
   /* ---------- Race sim and Mocks: when the marks are submitted ---------- */
-  const drill = A.acts.v4sit; A.acts.v4sit = (el) => { const was = A.paperInProgress(); drill(el); const p = A.paperInProgress(); if (p && p !== was) { p.mocks = true; A.paperKeep(); } }; // picked out of a Mocks book
   const submit = A.acts.pSubmit;
   A.acts.pSubmit = (el) => {
     const p = A.paperInProgress(), had = (A.state.papers || []).length; if (!p) { submit(el); return; }
-    const l = p.ids.map((id) => A.state.questions.find((q) => q.id === id)).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
+    const l = p.ids.map(A.paperQById).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
     const z = (A.state.papers || [])[had]; if (!z || !l.length) return;
-    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^mock/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
+    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^(mock|unseen)/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
   };
 
   /* ---------- Qualifying: each lap is kept as it goes to the stewards, and the lot goes over when the weekend ends ---------- */

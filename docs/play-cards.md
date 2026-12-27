@@ -10,7 +10,7 @@ that still exist) is in `docs/flashcards.md`.
 - `play-index.js`: made by `node tools/play/build.js`, never edited by hand. The name, topic, tier and old cards of every
   card, so the app knows them without loading the files. `LIVE` in `build.js` says which subjects are switched on.
 - `play-cards.js`: puts the cards in the save, carries progress over, keeps the old cards, shows the card.
-- `play/index.html`, `card.js`, `card.css`, `kinds.js`, `engines.js`, `tables.js`: the page the card is on. It is laid over the
+- `play/index.html`, `card.js`, `card.css`, `kinds.js`, `engines.js`, `engines2.js`, `tables.js`: the page the card is on. It is laid over the
   study screen as a frame, because its styles and the app's share names. It saves nothing itself.
 - `play/test-card.js`: marks right and wrong answers to a card. `tools/play/check.js` runs it here, and the app runs it on a fix
   before using it.
@@ -41,7 +41,11 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
   alike. `state.cardTopics[topicId] = {on, t}` holds the switches (latest one wins in a sync); a topic nobody has switched is off,
   except the ones in `START` in `play-cards.js` (Graphs of functions). Switching never changes progress. Topics switched on by
   hand come first among the new cards and take turns.
-- Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3.
+- Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3. Those are the least: the number goes up by
+  itself (`F.newNeed`, at most 40) when it would not get through every card on a coming exam a week before it.
+- The last look at a card before an exam is spread over days 2 to 9 before it, not all on one day (`F.examCap`).
+- After days away, a pile of over 90 reviews in a subject is dealt over about three days, longest overdue first, unless its exam
+  is within two weeks (`F.catchUp`).
 - Big question cards (`play/cards-maths-big.js`, ids `ma-big-`) take a few minutes each, so at most one of the new Maths cards
   a day is one of them (`PC.spread`).
 - Cards with `tier: 3` (after the mock) stay out of Today until the last February mock is over (`PC.mocksOver`). They are on the
@@ -53,5 +57,7 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
 
 1. Edit or add a `play/cards-*.js` file. Keep a card's `id` for ever: its progress hangs on it.
 2. `node tools/play/check.js` (needs Playwright) marks a right and a wrong answer to every case of every card.
+   `node tools/play/check-sql.js` marks about 20 right and wrong answers to every SQL question.
 3. `node tools/play/build.js`. An old card with no new version is set aside, unless it is listed in `tools/play/waiting.json`.
-4. New file: add it to `FILES` in `sw.js`. Always bump `VERSION`.
+4. An Economics card also needs its part in `parts.js` (`docs/revise.md`, "Half a topic"). `node tools/checks/parts.cjs` lists any without one.
+5. New file: add it to `FILES` in `sw.js`. Always bump `VERSION`.

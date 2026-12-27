@@ -119,7 +119,7 @@ def f_arch():
                    ['M1', 'uses the line through the end point (%d, %d)' % (a + b, c - d)],
                    ['A1', 'k = %d' % ke],
                    ['A1', '{k : %d <= k < %s}' % (ke, fr(kt))]])]
-        out.append(item(CART, 1830, q, parts=parts, source='2018 P1 Q14', tpl='mk132_arch',
+        out.append(item(CART, 1935, q, parts=parts, source='2018 P1 Q14', tpl='mk132_arch',
                         expl='cos 2t = 1 - 2 sin^2 t turns y into %s, but only for %d <= x <= %d. The line x + y = k touches the arch when the gradient is -1, at x = %s, giving k = %s; as k falls the right-hand meeting point reaches the end (%d, %d) at k = %d, and below that there is only one. So {k : %d <= k < %s}. Checked by counting intersections over 0 <= t < 2π. Twin of 2018 P1 Q14.' % (
                             ctxt, a - b, a + b, fr(xt), fr(kt), a + b, c - d, ke, ke, fr(kt))))
     return out
@@ -332,7 +332,7 @@ def f_chord():
 
 
 FAMILIES = [f_lin_power, f_arch, f_loop, f_domain, f_sectan, f_ratparam, f_chord]
-TPL_RATE = {'mk132_lin_power': 1600, 'mk132_arch': 1830, 'mk132_loop': 1960, 'mks_param_domain': 1620,
+TPL_RATE = {'mk132_lin_power': 1600, 'mk132_arch': 1935, 'mk132_loop': 1960, 'mks_param_domain': 1620,
             'mks_param_sectan': 1650, 'mks_param_rat': 1640, 'mks_param_chord': 1730}
 for _k, _v in TPL_RATE.items(): RATE[_k + ':exam'] = _v
 

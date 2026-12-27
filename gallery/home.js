@@ -169,7 +169,7 @@ function palette(){
  const q=input.value.toLowerCase().trim()
  let choices=links().filter(([s])=>(s==='Brain'?'brain notes':s.toLowerCase()).includes(q))
  if(q.length>1){
-  const matches=A.lessons.filter(l=>(l.teacher+' '+l.title).toLowerCase().includes(q)&&A.topic(l.topic))
+  const matches=A.lessons.filter(l=>l.start&&(l.teacher+' '+l.title).toLowerCase().includes(q)&&A.topic(l.topic))
   matches.sort((a,b)=>Number(b.title.toLowerCase()===q)-Number(a.title.toLowerCase()===q))
   const lessonResult=l=>[l.title+' · '+l.teacher,'topics?s='+l.subject+'&lesson='+encodeURIComponent(l.title)]
   if(matches[0]?.title.toLowerCase()===q) choices.push(lessonResult(matches.shift()))

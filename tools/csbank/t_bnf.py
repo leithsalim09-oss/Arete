@@ -3,7 +3,7 @@ and the syntax diagram parts (2017 Q8, 2023 Q6(b)). Every model BNF is parsed by
 examples in the stem must be accepted and the listed invalid strings rejected, so a scheme can't contain a rule that
 doesn't describe the code. June 2025 C1 is kept unseen."""
 import re
-from core import pts
+from core import pts, art
 
 TOPIC = 'Programming fundamentals'
 SUB = 'BNF and syntax diagrams'
@@ -110,10 +110,12 @@ def rule_rows(rules, marks):
     return rows
 
 def syntax_rows(rules):
-    rec = any(re.search(r'(<[\w-]+>)\s*\|.*\1(?=<|$)', r) or re.search(r'<[\w-]+>(.*)<([\w-]+)>$', r) and r.split('::=')[0].strip() in r.split('::=')[1] for r in rules)
+    split = [[x.strip() for x in r.split('::=')] for r in rules]
+    rec = any(name in body for name, body in split)  # a rule that uses itself
+    opt = any(re.search(r'<[\w-]+> \| .*<[\w-]+>(<|\w)', body) for name, body in split)  # longer and shorter versions of the same part
     rows = [['1', 'each part of the code in order, as boxes on one path, with the literal characters in rounded boxes (terminals)'],
             ['1', 'the choices for each restricted part shown as parallel branches'],
-            ['1', 'a loop arrow back over the repeated part for "one or more"' if rec else 'the right number of repeats for a fixed length part, and optional parts as a branch that skips them'],
+            ['1', 'a loop arrow back over the repeated part for "one or more"' if rec else 'the right number of repeats for each part, with a branch that skips any item that may be left out' if opt else 'the right number of repeats for each fixed length part, drawn as separate boxes, not a loop'],
             ['1', 'entry and exit arrows, with arrows showing the direction (must have arrows for repetition)']]
     return rows
 
@@ -137,7 +139,7 @@ def register(B):
         # skill: which strings are valid? (computed by the recogniser)
         tests = ex[:1] + bad[:3]
         verdicts = ['%s is %s' % (t, 'valid' if accepts(rules, t) else 'invalid') for t in tests]
-        B.add(TOPIC, SUB, 'The following BNF defines a %s:\n%s\nState whether each of the following is valid or invalid:\n%s' % (what, '\n'.join(rules), '\n'.join(tests)),
+        B.add(TOPIC, SUB, 'The following BNF defines %s:\n%s\nState whether each of the following is valid or invalid:\n%s' % (art(what), '\n'.join(rules), '\n'.join(tests)),
               scheme=[['1', v] for v in verdicts], source=src, style='skill', rating=1640, tpl='bnf_check',
               explanation='Follow the rules from the first one, matching the string one character at a time.')
     TH = [

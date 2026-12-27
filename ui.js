@@ -8,12 +8,12 @@
   A.lessonLinks = (topicId, sub = '', cardTitle = '') => {
     const lessons = A.lessons.filter(l => l.topic === topicId);
     const exact = lessons.filter(l => (l.sub || l.title) === sub);
-    const visible = exact.length ? exact : lessons.filter(l => !sub || !l.sub);
+    // The ones to start with. The topic's own page (v4/topics.js) has them all.
+    const visible = exact.length ? exact : lessons.filter(l => l.start && (!sub || !l.sub));
     if (!visible.length) return '';
     return '<div class="lesson-links">' + visible.map(l => {
-      const path = l.video ? 'watch?v=' + l.video + (l.list ? '&amp;list=' + l.list : '') : 'playlist?list=' + l.list;
-      const label = l.title === cardTitle ? l.video ? 'Video lesson' : 'Playlist' : l.title;
-      return `<div data-lesson="${A.esc(l.title)}"><span>${A.esc(label)}</span><a class="btn ghost sm" href="https://www.youtube.com/${path}" target="_blank" rel="noopener noreferrer" aria-label="${A.esc(l.teacher)} · ${A.esc(l.title)} on YouTube (new tab)">${A.esc(l.teacher)} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>`;
+      const label = l.title === cardTitle ? 'Video lesson' : l.title;
+      return `<div data-lesson="${A.esc(l.title)}"><span>${A.esc(label)}</span><a class="btn ghost sm" href="https://www.youtube.com/watch?v=${l.video}" target="_blank" rel="noopener noreferrer" aria-label="${A.esc(l.teacher)} · ${A.esc(l.title)} on YouTube (new tab)">${A.esc(l.teacher)} <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>`;
     }).join('') + '</div>';
   };
 

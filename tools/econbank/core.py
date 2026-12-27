@@ -45,9 +45,14 @@ class Bank:
         self.pending.append(dict(topic=topic, subtopic=subtopic, q=q, variants=variants, source=source, rating=rating,
                                  explanation=explanation, tpl=tpl, diagram=diagram, order=len(self.pending)))
 
-    def finalise(self):
-        """greedy: most constrained question first, each to its least-used letter (ties: A, B, C, D in turn)"""
+    def finalise(self, printed=None):
+        """greedy: most constrained question first, each to its least-used letter (ties: A, B, C, D in turn).
+        `printed` ({(topic, q): options} of the pack as it stands) holds every question already in the bank to the options it
+        has, so that adding questions to a topic never changes the options, and with them the ids, of the old ones."""
         by_topic = collections.defaultdict(list)
+        for p in self.pending:
+            keep = {k: v for k, v in p['variants'].items() if v[0] == (printed or {}).get((p['topic'], p['q'].strip()))}
+            if keep: p['variants'] = keep
         for p in self.pending: by_topic[p['topic']].append(p)
         for topic, ps in by_topic.items():
             used = collections.Counter()
@@ -180,7 +185,10 @@ def cite(t, ref, pat=r'\[\[(.+?)\]\]'):
         p = m.groups()[-1].strip()
         if before.strip(): p = p[0].lower() + p[1:]   # the phrase now sits inside our sentence
         return '%s (%s)' % (p, where)
-    return re.sub(pat, f, t)
+    out = re.sub(pat, f, t)
+    # two phrases from one line, or from lines that follow each other, need one reference and not "(line 3, line 3)"
+    out = re.sub(r'(?<![\w–])line (\d+)([;,]) line \1(?![\d–])', r'line \1', out)
+    return re.sub(r'(?<![\w–])line (\d+)([;,]) line (\d+)(?![\d–])', lambda m: 'lines %s–%s' % (m[1], m[3]) if int(m[3]) == int(m[1]) + 1 else m[0], out)
 
 def said(option, why, shown):
     """how many of an option's own words (not in the question or the right answer) the explanation uses"""

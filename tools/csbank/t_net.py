@@ -4,7 +4,7 @@ Oct 2020 Q6 serial/parallel and collisions, SAM Q6 duplex, Oct 2021 Q9 internet 
 time is computed here; routes are only used when the cheapest route is unique."""
 import heapq, random, math
 from fractions import Fraction as F
-from core import svg_graph, svg_tables, pts
+from core import svg_graph, svg_tables, pts, named
 
 TOPIC = 'Networks'
 CALC, PROT, HW, TX, APPS = 'Routing and transfer times', 'Protocols', 'Network hardware', 'Data transmission', 'Internet and applications'
@@ -167,7 +167,7 @@ def register(B):
     d(APPS, 'Explain the difference between an IP address and a MAC address.', [['1', 'an IP address identifies a device on a network and can change, for example when it joins a new network'], ['1', 'a MAC address is fixed into the network card by the maker and identifies the hardware on the local network']], src='2021 C2 Q1', r=1580, style='skill')
     d(HW, 'A college wants staff and students to use their own laptops and phones on its network.\nDescribe the hardware needed for a wireless network and two problems the college should plan for.', parts=[
       ('a', 'Describe the hardware needed.', pts(['wireless access points around the site', 'wireless network interface cards in each device', 'a router or switch connecting the access points to the wired network and the internet'], 2)),
-      ('b', 'Describe two problems the college should plan for.', pts(['security: signals can be picked up outside, so use WPA3 encryption and log-ins', 'interference and signal strength vary through walls, so more access points are needed', 'many users share the bandwidth, so the network may slow down at busy times', 'portable devices may bring in malware'], 4,
+      ('b', 'Describe two problems the college should plan for.', named(['security: signals can be picked up outside the building, so WPA3 encryption and log-ins are needed', 'weak signals: walls block radio waves, so more access points are needed', 'shared bandwidth: many users connect at once, so the network slows down at busy times', 'malware: the college cannot control what is on a personal device, so infected ones must be kept off the main network'], 4,
         note='One mark for each problem and one for its expansion, up to a maximum of 4 marks.'))], src='2019 C2 Q4', r=1660)
     for i, (sub, q, rows, parts, src, r, style) in enumerate(D):
         B.add(TOPIC, sub, q, scheme=rows, parts=parts, source=src if style == 'exam' else '', style=style, rating=r, tpl='net_d%d' % i)

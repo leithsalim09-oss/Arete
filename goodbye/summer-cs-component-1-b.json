@@ -1,0 +1,915 @@
+{
+ "format": 1,
+ "id": "summer-cs-component-1-b",
+ "title": "Computer Science Component 1: Programming and System Development, paper B",
+ "subject": "cs",
+ "for": "Summer 2027",
+ "board": "Eduqas-style A level, Component 1",
+ "timeMinutes": 165,
+ "calculator": false,
+ "instructions": [
+  "Answer all questions.",
+  "The number of marks is given in brackets at the end of each question or part-question; you are advised to divide your time accordingly."
+ ],
+ "spoiler": "Unseen paper. Leith: close this file.",
+ "marks": 100,
+ "questionCount": 12,
+ "questions": [
+  {
+   "id": "goodbye-summer-cs-component-1-b-q01",
+   "n": 1,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Linked lists",
+   "subtopic": "Linked list in arrays",
+   "difficulty": 1680,
+   "style": "exam",
+   "q": "A garden centre stores the names of its herbs in alphabetical order in a linked list. The list is held in two one-dimensional arrays, name and next, as shown in Figure 1. For each herb, next holds the index of the herb that follows it. A value of −1 marks the end of the list.\nThe variable start holds the index of the first herb in the list. At this point start = 2.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Fennel is added to the list and is stored at index 6.\nState every value in the array next that must be set or changed.",
+     "scheme": [
+      [
+       "1",
+       "next[6] = 0, so that Fennel points to Mint"
+      ],
+      [
+       "1",
+       "next[1] = 6, so that Dill points to Fennel"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Basil is then removed from the list.\nState the one change that is needed.",
+     "scheme": [
+      [
+       "1",
+       "start = 5"
+      ],
+      [
+       "",
+       "Accept “start now points to Chive”. The name Basil does not have to be erased from the array."
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Write an algorithm, in pseudo-code, that will output all of the names in the list in alphabetical order.",
+     "scheme": [
+      [
+       "1",
+       "sets a pointer to start (and does not change start itself)"
+      ],
+      [
+       "1",
+       "a loop that ends when the pointer is −1, and that also works for an empty list"
+      ],
+      [
+       "1",
+       "outputs name[pointer] inside the loop"
+      ],
+      [
+       "1",
+       "moves the pointer to next[pointer] after the output"
+      ],
+      [
+       "",
+       "An indicative solution is in the explanation."
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "Follow the pointers, not the order of the array. An insertion changes two pointers: one in the new item and one in the item before it. The list was built and changed in a script.\nModel answer for (c):\nset current = start\nwhile (current <> -1)\n    output name[current]\n    set current = next[current]\nend while",
+   "diagram": {
+    "type": "svg",
+    "alt": "Table of the arrays name and next",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 403 113\" style=\"width:403px;max-width:100%;height:auto\" font-family=\"Times New Roman,serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"#fff\"/><rect x=\"6.0\" y=\"28.0\" width=\"391.5\" height=\"69.0\" fill=\"none\" stroke=\"#000\" stroke-width=\"1\"/><rect x=\"6.0\" y=\"28.0\" width=\"391.5\" height=\"23.0\" fill=\"#e8e8e8\" stroke=\"#000\" stroke-width=\"1\"/><line x1=\"6.0\" y1=\"51.0\" x2=\"397.5\" y2=\"51.0\" stroke=\"#000\" stroke-width=\"0.8\"/><line x1=\"6.0\" y1=\"74.0\" x2=\"397.5\" y2=\"74.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"14.0\" y=\"43.0\" font-weight=\"bold\">Index</text><text x=\"14.0\" y=\"66.0\">name</text><text x=\"14.0\" y=\"89.0\">next</text><line x1=\"58.4\" y1=\"28.0\" x2=\"58.4\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"66.4\" y=\"43.0\" font-weight=\"bold\">0</text><text x=\"66.4\" y=\"66.0\">Mint</text><text x=\"66.4\" y=\"89.0\">4</text><line x1=\"103.5\" y1=\"28.0\" x2=\"103.5\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"111.5\" y=\"43.0\" font-weight=\"bold\">1</text><text x=\"111.5\" y=\"66.0\">Dill</text><text x=\"111.5\" y=\"89.0\">0</text><line x1=\"148.6\" y1=\"28.0\" x2=\"148.6\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"156.6\" y=\"43.0\" font-weight=\"bold\">2</text><text x=\"156.6\" y=\"66.0\">Basil</text><text x=\"156.6\" y=\"89.0\">5</text><line x1=\"201.0\" y1=\"28.0\" x2=\"201.0\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"209.0\" y=\"43.0\" font-weight=\"bold\">3</text><text x=\"209.0\" y=\"66.0\">Thyme</text><text x=\"209.0\" y=\"89.0\">−1</text><line x1=\"253.4\" y1=\"28.0\" x2=\"253.4\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"261.4\" y=\"43.0\" font-weight=\"bold\">4</text><text x=\"261.4\" y=\"66.0\">Sage</text><text x=\"261.4\" y=\"89.0\">3</text><line x1=\"298.6\" y1=\"28.0\" x2=\"298.6\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"306.6\" y=\"43.0\" font-weight=\"bold\">5</text><text x=\"306.6\" y=\"66.0\">Chive</text><text x=\"306.6\" y=\"89.0\">1</text><line x1=\"351.0\" y1=\"28.0\" x2=\"351.0\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"359.0\" y=\"43.0\" font-weight=\"bold\">6</text><text x=\"359.0\" y=\"66.0\"></text><text x=\"359.0\" y=\"89.0\"></text><line x1=\"374.2\" y1=\"28.0\" x2=\"374.2\" y2=\"97.0\" stroke=\"#000\" stroke-width=\"0.8\"/><text x=\"382.2\" y=\"43.0\" font-weight=\"bold\">7</text><text x=\"382.2\" y=\"66.0\"></text><text x=\"382.2\" y=\"89.0\"></text></svg>"
+   }
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q02",
+   "n": 2,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Boolean logic",
+   "subtopic": "Simplification",
+   "difficulty": 1790,
+   "style": "exam",
+   "q": "Clearly showing each step, simplify the following Boolean expressions using Boolean algebra, identities and De Morgan’s Law.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "NOT(NOT(A).B).(A + B)",
+     "scheme": [
+      [
+       "1",
+       "(NOT(NOT(A)) + NOT(B)).(A + B) (De Morgan)"
+      ],
+      [
+       "1",
+       "(A + NOT(B)).(A + B) (double negation)"
+      ],
+      [
+       "1",
+       "A + NOT(B).B (distributive)"
+      ],
+      [
+       "1",
+       "A + 0 (complement)"
+      ],
+      [
+       "1",
+       "A (identity)"
+      ],
+      [
+       "",
+       "Any correct route that ends in A earns 5 marks. If the final answer is wrong, award 1 mark for each correct step up to 4."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "A.B.NOT(C) + A.B.C + NOT(A + NOT(B)) + NOT(NOT(B) + C)",
+     "scheme": [
+      [
+       "1",
+       "A.B.(NOT(C) + C) = A.B (distributive and complement)"
+      ],
+      [
+       "1",
+       "NOT(A + NOT(B)) = NOT(A).B and NOT(NOT(B) + C) = B.NOT(C) (De Morgan and double negation)"
+      ],
+      [
+       "1",
+       "A.B + NOT(A).B + B.NOT(C)"
+      ],
+      [
+       "1",
+       "B.(A + NOT(A)) + B.NOT(C) = B + B.NOT(C) (distributive and complement)"
+      ],
+      [
+       "1",
+       "B (absorption)"
+      ],
+      [
+       "",
+       "Any correct route that ends in B earns 5 marks. If the final answer is wrong, award 1 mark for each correct step up to 4."
+      ]
+     ]
+    }
+   ],
+   "marks": 10,
+   "source": "New question, Eduqas style",
+   "explanation": "Deal with each NOT over a bracket first. Then look for a pair such as C + NOT(C), which is 1. Both answers were checked against all eight rows of a truth table."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q03",
+   "n": 3,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Sorting algorithms",
+   "subtopic": "Merge sort",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "The following numbers are to be sorted into ascending order using a merge sort:\n\n38   12   45   7   29   50   3   18",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Show each stage of the merge sort.",
+     "scheme": [
+      [
+       "1",
+       "divides the list until each number is in a list of its own: 38 | 12 | 45 | 7 | 29 | 50 | 3 | 18"
+      ],
+      [
+       "1",
+       "12 38 | 7 45 | 29 50 | 3 18"
+      ],
+      [
+       "1",
+       "7 12 38 45 | 3 18 29 50"
+      ],
+      [
+       "1",
+       "3 7 12 18 29 38 45 50"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "A different program must sort 2 million records.\nCompare the use of a merge sort with the use of a bubble sort for this task.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "a merge sort halves the lists, so it needs only about 21 levels of merging for 2 million records and is far faster"
+      ],
+      [
+       "1",
+       "a bubble sort compares neighbours again and again and has a growth rate of O(n²), about 2 million million comparisons in the worst case"
+      ],
+      [
+       "1",
+       "a bubble sort sorts the records in place and needs almost no extra memory"
+      ],
+      [
+       "ALT 1",
+       "a merge sort needs extra memory for the lists that are being merged"
+      ],
+      [
+       "ALT 1",
+       "a merge sort takes a similar time whatever the order of the data, while a bubble sort that stops early is quick only if the data is nearly in order"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "Split until every list holds one number, then merge pairs of lists. Merging only ever compares the first number left in each list. The stages were produced by a script."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q04",
+   "n": 4,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Programming fundamentals",
+   "subtopic": "Backus-Naur Form",
+   "difficulty": 1840,
+   "style": "exam",
+   "q": "A knitting machine is controlled by instructions. Each instruction describes one row of knitting and comprises:\n- the letter R and the number of the row, which is from 1 to 99 with no leading zero\n- a colon (:)\n- one or more groups of stitches, separated by commas\n- a semicolon (;)\n\nEach group of stitches is the letter K or the letter P, followed by the number of stitches, which is from 1 to 99 with no leading zero.\n\nExample: R12:K3,P10,K4;\n\nProduce a Backus-Naur Form (BNF) definition for the instruction.",
+   "scheme": [
+    [
+     "1",
+     "<nonzero> ::= 1|2|3|4|5|6|7|8|9"
+    ],
+    [
+     "1",
+     "<digit> ::= 0|<nonzero> (or all ten digits listed)"
+    ],
+    [
+     "1",
+     "<number> ::= <nonzero>|<nonzero><digit>"
+    ],
+    [
+     "1",
+     "<stitch> ::= K|P"
+    ],
+    [
+     "1",
+     "<group> ::= <stitch><number>"
+    ],
+    [
+     "1",
+     "<grouplist> ::= <group>|<group>,<grouplist>"
+    ],
+    [
+     "1",
+     "<instruction> ::= R<number>:<grouplist>;"
+    ],
+    [
+     "",
+     "Accept <grouplist> ::= <group>|<grouplist>,<group>. The answer is not correct if it allows a comma after the last group, or if BNF notation is used incorrectly. Extended BNF, such as { } or [ ], is not accepted."
+    ]
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "A list of any length, with commas between the items and none after the last, needs a rule that is either one group or a group, a comma and the rule again."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q05",
+   "n": 5,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Boolean logic",
+   "subtopic": "Truth table proof",
+   "difficulty": 1690,
+   "style": "exam",
+   "q": "Draw a truth table to prove or disprove the following Boolean rule:\n\nNOT(A AND B) OR C = (NOT(A) OR C) AND (NOT(B) OR C)",
+   "scheme": [
+    [
+     "1",
+     "all eight combinations of A, B and C"
+    ],
+    [
+     "1",
+     "NOT(A AND B): 1 1 1 1 1 1 0 0"
+    ],
+    [
+     "1",
+     "NOT(A AND B) OR C: 1 1 1 1 1 1 0 1"
+    ],
+    [
+     "1",
+     "NOT(A) OR C: 1 1 1 1 0 1 0 1 and NOT(B) OR C: 1 1 0 1 1 1 0 1"
+    ],
+    [
+     "1",
+     "(NOT(A) OR C) AND (NOT(B) OR C): 1 1 0 1 0 1 0 1"
+    ],
+    [
+     "1",
+     "states that the rule is false, because the two sides differ when A = 0, B = 1, C = 0 (or when A = 1, B = 0, C = 0)"
+    ],
+    [
+     "",
+     "Columns are given for the rows in the order 000, 001, 010, 011, 100, 101, 110, 111. Award the marks for any order of rows."
+    ]
+   ],
+   "marks": 6,
+   "source": "New question, Eduqas style",
+   "explanation": "One row that differs is enough to disprove a rule, but the question asks for the whole table. Name the rows that differ in your conclusion. The table was produced by a script."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q06",
+   "n": 6,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Testing and debugging",
+   "subtopic": "Trace tables",
+   "difficulty": 1660,
+   "style": "exam",
+   "q": "Below is an algorithm.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Complete a trace table to show the values of d, total, sign and number each time the loop is carried out, when 5732 is input. State the final output.",
+     "scheme": [
+      [
+       "1",
+       "first pass: d = 2, total = 2, sign = −1, number = 573"
+      ],
+      [
+       "1",
+       "second pass: d = 3, total = −1, sign = 1, number = 57"
+      ],
+      [
+       "1",
+       "third pass: d = 7, total = 6, sign = −1, number = 5"
+      ],
+      [
+       "1",
+       "fourth pass: d = 5, total = 1, sign = 1, number = 0"
+      ],
+      [
+       "1",
+       "output 1"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "State what happens when the number −45 is input, and suggest one change that would make sure that only positive numbers are used.",
+     "scheme": [
+      [
+       "1",
+       "the condition is false at the start, so the loop is never carried out and 0 is output"
+      ],
+      [
+       "1",
+       "validate the input, for example repeat the input while number <= 0 and show an error message"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "Fill in one row for each pass of the loop, in the order in which the lines run. MOD 10 gives the last digit and DIV 10 removes it. The trace was run in Python.",
+   "code": [
+    "Algorithm Digits",
+    "declare number, d, total, sign as integer",
+    "input number",
+    "set total = 0",
+    "set sign = 1",
+    "while (number > 0)",
+    "    set d = number MOD 10",
+    "    set total = total + sign * d",
+    "    set sign = sign * -1",
+    "    set number = number DIV 10",
+    "end while",
+    "output total"
+   ]
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q07",
+   "n": 7,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Complexity and Big O",
+   "subtopic": "Big O of a given algorithm",
+   "difficulty": 1860,
+   "style": "exam",
+   "q": "There are n villages along a straight road. The one-dimensional array position holds the distance, in kilometres, of each village from the start of the road. The algorithm below fills a two-dimensional array, table, which has n rows and n columns, with the distance between each pair of villages.\nYou can assume that n is the number of villages and that the array position has already been populated with data. The array table is created by the algorithm. The function abs gives the size of a number without its sign.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Evaluate the efficiency of the algorithm and, using Big O notation, determine the growth rate for the time performance.",
+     "scheme": [
+      [
+       "1",
+       "the outer loop runs n times"
+      ],
+      [
+       "1",
+       "the inner loop runs 1 time, then 2 times and so on up to n times, a total of n(n + 1)/2"
+      ],
+      [
+       "1",
+       "with three instructions in the inner loop and two in the outer loop, the total is about 1.5n² + 3.5n + 1 (accept any total of the form an² + bn + c that matches the candidate’s count)"
+      ],
+      [
+       "1",
+       "the n² term dominates, so the other terms and the constants are ignored"
+      ],
+      [
+       "1",
+       "the growth rate is O(n²)"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Determine the growth rate of memory space during a single run of the algorithm.",
+     "scheme": [
+      [
+       "1",
+       "the algorithm creates the array table, which has n × n elements, while the other variables take a fixed amount of memory"
+      ],
+      [
+       "1",
+       "the growth rate is O(n²)"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "A student says: “The inner loop does only half of the work, so the algorithm must be better than O(n²).”\nExplain whether the student is correct.",
+     "scheme": [
+      [
+       "1",
+       "not correct: half of n² is still a constant multiplied by n²"
+      ],
+      [
+       "1",
+       "if n doubles, the time is still about four times as long, so the growth rate is unchanged, although the actual time is shorter"
+      ]
+     ]
+    },
+    {
+     "label": "d",
+     "q": "Draw a graph to illustrate the order of time performance. Graph paper is not required.",
+     "scheme": [
+      [
+       "1",
+       "axes labelled n (size of the data) and time (number of operations)"
+      ],
+      [
+       "1",
+       "a curve from near the origin that becomes steeper as n increases"
+      ]
+     ]
+    }
+   ],
+   "marks": 11,
+   "source": "New question, Eduqas style",
+   "explanation": "The inner loop is longer on each pass: 1, 2, 3 and so on up to n. Add these with n(n + 1)/2, then keep the largest term. For memory, ask what the algorithm creates. The count was checked by running the algorithm for three values of n.",
+   "code": [
+    "Algorithm Distances",
+    "declare i, j as integer",
+    "declare table[n, n] as real",
+    "set i = 0",
+    "while (i < n)",
+    "    set j = 0",
+    "    while (j <= i)",
+    "        set table[i, j] = abs(position[i] - position[j])",
+    "        set table[j, i] = table[i, j]",
+    "        set j = j + 1",
+    "    end while",
+    "    set i = i + 1",
+    "end while"
+   ]
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q08",
+   "n": 8,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Procedural programming",
+   "subtopic": "Parameters and scope",
+   "difficulty": 1720,
+   "style": "exam",
+   "q": "Below is a program that uses a procedure.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "State the three values that are output.",
+     "scheme": [
+      [
+       "1",
+       "4"
+      ],
+      [
+       "1",
+       "18"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Using examples from the program, explain the values that are output for x, y and total.",
+     "scheme": [
+      [
+       "1",
+       "x is passed by value, so a is a copy, and adding 5 to a does not change x"
+      ],
+      [
+       "1",
+       "y is passed by reference, so b refers to the same memory location, and the change to b changes y"
+      ],
+      [
+       "1",
+       "the total in the procedure is a local variable, which exists only while the procedure runs and is separate from the global variable total"
+      ]
+     ]
+    },
+    {
+     "label": "c",
+     "q": "Give two reasons why programmers prefer local variables and parameters to global variables.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 2 marks."
+      ],
+      [
+       "1",
+       "a procedure can be reused in other programs because it does not depend on variables outside it"
+      ],
+      [
+       "1",
+       "another part of the program cannot change the value by mistake, so errors are easier to find"
+      ],
+      [
+       "ALT 1",
+       "the memory used by a local variable is released when the procedure ends"
+      ],
+      [
+       "ALT 1",
+       "two programmers can use the same variable name in different procedures without a clash"
+      ]
+     ]
+    }
+   ],
+   "marks": 8,
+   "source": "New question, Eduqas style",
+   "explanation": "By value sends a copy. By reference sends the address of the variable itself. A local variable hides a global one with the same name. The program was run as a script.",
+   "code": [
+    "declare total, x, y as integer",
+    "",
+    "procedure change(a by value, b by reference)",
+    "    declare total as integer",
+    "    set total = a * 2",
+    "    set a = a + 5",
+    "    set b = b + total",
+    "end procedure",
+    "",
+    "set total = 1",
+    "set x = 4",
+    "set y = 10",
+    "call change(x, y)",
+    "output x",
+    "output y",
+    "output total"
+   ]
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q09",
+   "n": 9,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Algorithms",
+   "subtopic": "Writing an algorithm",
+   "difficulty": 1960,
+   "style": "exam",
+   "q": "An aircraft has 30 rows of seats, numbered from 1 to 30. Each row has six seats, labelled A to F.\nThe two-dimensional Boolean array seat has 30 rows and 6 columns. The value seat[0, 0] is for seat A in row 1, and an element is TRUE if the seat has been taken. The one-dimensional array letter holds the letters A to F in letter[0] to letter[5].\nA group of up to six people wants to sit together, in seats that are next to each other in the same row. You can ignore the aisle.\n\nWrite an algorithm, in pseudo-code, that will:\n- input the number of people in the group\n- find the first row, starting from row 1, that has enough free seats next to each other\n- mark these seats as taken\n- output the number of the row and the letters of the first and last seats, or output a suitable message if the group cannot sit together.\n\nYou can assume that both arrays have already been populated with data and that the number input is from 1 to 6.",
+   "scheme": [
+    [
+     "",
+     "Award one mark for each of the following up to a maximum of 9."
+    ],
+    [
+     "1",
+     "declares and initialises the variables, and inputs the size of the group"
+    ],
+    [
+     "1",
+     "outer loop through the 30 rows"
+    ],
+    [
+     "1",
+     "inner loop through the 6 seats of the row"
+    ],
+    [
+     "1",
+     "sets the count of free seats to zero at the start of each row"
+    ],
+    [
+     "1",
+     "adds 1 to the count for a free seat and sets it back to zero at a taken seat"
+    ],
+    [
+     "1",
+     "compares the count with the size of the group and works out the first seat of the block"
+    ],
+    [
+     "1",
+     "stops both loops when seats have been found, so that only the first block is used"
+    ],
+    [
+     "1",
+     "sets the correct elements to TRUE, and no others"
+    ],
+    [
+     "1",
+     "outputs the row number (index + 1) and both letters, or a suitable message if no seats were found"
+    ],
+    [
+     "",
+     "An indicative solution is in the explanation."
+    ],
+    [
+     "",
+     "Alternative solutions are acceptable if correct."
+    ]
+   ],
+   "marks": 9,
+   "source": "New question, Eduqas style",
+   "explanation": "Keep a count of free seats in a line. Set it back to zero at each taken seat and at the start of each row. The solution was run on 300 random seating plans in Python.\nModel answer:\nAlgorithm Seats\ndeclare row, col, run, first, group, k as integer\ndeclare found as Boolean\ninput group\nset found = FALSE\nset row = 0\nwhile (row < 30 AND found = FALSE)\n    set run = 0\n    set col = 0\n    while (col < 6 AND found = FALSE)\n        if (seat[row, col] = TRUE) then\n            set run = 0\n        else\n            set run = run + 1\n        end if\n        if (run = group) then\n            set found = TRUE\n            set first = col - group + 1\n        end if\n        set col = col + 1\n    end while\n    set row = row + 1\nend while\nif (found = TRUE) then\n    for k = first to first + group - 1\n        set seat[row - 1, k] = TRUE\n    next k\n    output \"Row \" , row , \" from seat \" , letter[first] , \" to seat \" , letter[first + group - 1]\nelse\n    output \"The group cannot sit together\"\nend if"
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q10",
+   "n": 10,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Recursion",
+   "subtopic": "Writing a recursive function",
+   "difficulty": 1850,
+   "style": "exam",
+   "q": "A ball is dropped from a height of h metres. After each bounce it rises to 75% of the height from which it last fell. The ball is taken to have stopped when this height is less than 0.1 metres, and a ball that starts below 0.1 metres does not bounce.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "Write a recursive function, in pseudo-code, that is given the height h and returns the number of times that the ball bounces.",
+     "scheme": [
+      [
+       "1",
+       "a function with h as a parameter, which returns a value"
+      ],
+      [
+       "1",
+       "base case: returns 0 when h is less than 0.1"
+      ],
+      [
+       "1",
+       "calls itself with h * 0.75"
+      ],
+      [
+       "1",
+       "adds 1 to the value that is returned by the call"
+      ],
+      [
+       "",
+       "No marks for a solution that uses a loop in place of recursion, except the first mark. An indicative solution is in the explanation."
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "The function could be written with a loop in place of recursion.\nCompare the two methods.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 3 marks."
+      ],
+      [
+       "1",
+       "the recursive version is short and follows the description of the problem closely"
+      ],
+      [
+       "1",
+       "each recursive call needs a new stack frame for h and the return address, so it uses more memory"
+      ],
+      [
+       "1",
+       "a loop uses the same few variables on every pass, so the memory does not grow"
+      ],
+      [
+       "ALT 1",
+       "the calls and returns take extra time, so the loop is usually faster"
+      ],
+      [
+       "ALT 1",
+       "a very large number of calls could cause a stack overflow, which cannot happen with the loop"
+      ]
+     ]
+    }
+   ],
+   "marks": 7,
+   "source": "New question, Eduqas style",
+   "explanation": "Start with the case that needs no further call. Every other call must use a smaller height, so that the first case is reached in the end. The model function was run in Python and compared with a loop.\nModel answer for (a):\ndeclare function bounces(h)\nstartfunction\n    if (h < 0.1) then\n        return 0\n    else\n        return 1 + bounces(h * 0.75)\n    end if\nendfunction"
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q11",
+   "n": 11,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Software development",
+   "subtopic": "Methodologies and maintenance",
+   "difficulty": 1700,
+   "style": "exam",
+   "q": "A company writes the software for a machine that gives patients the correct dose of a medicine in hospital. The same company also makes a mobile phone app that reminds people to take their tablets.",
+   "parts": [
+    {
+     "label": "a",
+     "q": "For each of these two products, recommend whether the company should use a waterfall approach or an agile approach. Justify your answers.",
+     "scheme": [
+      [
+       "",
+       "Award one mark for each of the following, up to a maximum of 5 marks."
+      ],
+      [
+       "1",
+       "hospital machine: waterfall"
+      ],
+      [
+       "1",
+       "the requirements are fixed and must be agreed in full before the code is written, because a mistake may harm a patient"
+      ],
+      [
+       "1",
+       "each stage is completed and documented, so that the company can show a regulator that it has been checked"
+      ],
+      [
+       "1",
+       "phone app: agile"
+      ],
+      [
+       "1",
+       "a first version can be released early, and short cycles (sprints) add features in response to what users say"
+      ],
+      [
+       "ALT 1",
+       "the needs of users and the versions of the phone’s operating system change often, and agile accepts change at a late stage"
+      ]
+     ]
+    },
+    {
+     "label": "b",
+     "q": "Both products need to be maintained after their release.\nUsing an example for each, describe corrective maintenance and adaptive maintenance.",
+     "scheme": [
+      [
+       "1",
+       "corrective: finding and putting right errors that are discovered while the program is in use"
+      ],
+      [
+       "1",
+       "for example, a reminder that is not shown when the clocks change"
+      ],
+      [
+       "1",
+       "adaptive: changing the program because its environment has changed"
+      ],
+      [
+       "1",
+       "for example, changing the app to run on a new version of the phone’s operating system, or the machine to meet a new law"
+      ],
+      [
+       "",
+       "Accept any suitable example that fits one of the products."
+      ]
+     ]
+    }
+   ],
+   "marks": 9,
+   "source": "New question, Eduqas style",
+   "explanation": "Do not describe the two methods in general. Say what each product needs, then choose."
+  },
+  {
+   "id": "goodbye-summer-cs-component-1-b-q12",
+   "n": 12,
+   "type": "exam",
+   "subject": "cs",
+   "topic": "Algorithms",
+   "subtopic": "Extended response",
+   "difficulty": 1970,
+   "style": "exam",
+   "q": "A company is writing a navigation app for drivers. The app stores a map of every road in the United Kingdom. It must find the best route between two places in a few seconds, find a place when the driver types its name, let the driver go back to earlier screens and warn the driver of traffic ahead.\n\nDiscuss the data structures and the algorithms that the programmers could use, and how the efficiency of these choices would affect the drivers.\n\nYou should draw on your knowledge, skills and understanding from a number of areas across your computer science course when answering this question.",
+   "scheme": [
+    [
+     "",
+     "Banded question. Decide the band first, then the mark within it."
+    ],
+    [
+     "",
+     "9 to 12 marks: a sustained line of reasoning that is coherent, relevant and logically structured, clear knowledge of the indicative content, a balanced answer justified with examples, and technical terms used confidently and accurately. The best answers match a structure and an algorithm to each task, use Big O correctly and explain what the choice means for a driver."
+    ],
+    [
+     "",
+     "5 to 8 marks: an adequate line of reasoning with some structure, sound knowledge of the indicative content, some examples and mostly correct technical terms. Answers that describe data structures with no link to the app cannot score more than 8."
+    ],
+    [
+     "",
+     "1 to 4 marks: a few relevant points, limited structure and few technical terms."
+    ],
+    [
+     "",
+     "Indicative content: tick one row for each valid point that is explained, up to 12."
+    ],
+    [
+     "1",
+     "the road map can be stored as a graph: junctions are nodes, roads are edges and each edge has a weight such as distance or time"
+    ],
+    [
+     "1",
+     "an adjacency list stores only the roads that exist, while an adjacency matrix would need n² elements, nearly all of them empty, for millions of junctions"
+    ],
+    [
+     "1",
+     "a shortest path algorithm such as Dijkstra’s finds the best route by always extending the shortest path found so far"
+    ],
+    [
+     "1",
+     "searching the whole country for each route would be too slow, so the program can look first in the direction of the destination or use main roads only for the long middle section"
+    ],
+    [
+     "1",
+     "trying every possible route is not practical, because the number of routes grows exponentially"
+    ],
+    [
+     "1",
+     "place names can be kept in a sorted array and found with a binary search, O(log n), so about 20 comparisons are enough for a million names"
+    ],
+    [
+     "1",
+     "a hash table finds an exact name in roughly constant time, O(1), but it cannot suggest names from the first few letters"
+    ],
+    [
+     "1",
+     "a binary search tree allows new places to be added easily, but it must be kept balanced or searching falls to O(n)"
+    ],
+    [
+     "1",
+     "a stack holds earlier screens: the last screen to be pushed is the first to be popped when the driver goes back"
+    ],
+    [
+     "1",
+     "a queue holds traffic messages so that they are dealt with in the order in which they arrive; a priority queue would put a closed road ahead first"
+    ],
+    [
+     "1",
+     "the weights change as traffic changes, so the route must be calculated again while the driver is moving, and a slow algorithm would give the instruction after the turning"
+    ],
+    [
+     "1",
+     "modular design and tested library routines for sorting and searching reduce errors and development time"
+    ],
+    [
+     "ALT 1",
+     "a linear search of all place names is O(n) and would be noticeably slow on a phone"
+    ],
+    [
+     "ALT 1",
+     "a phone has limited memory and battery, so an algorithm that uses less processing is better even if it needs a little more storage"
+    ],
+    [
+     "ALT 1",
+     "a trade-off between time and memory: storing routes that have been calculated before saves time but uses space"
+    ],
+    [
+     "ALT 1",
+     "the most distant or busiest cases must be tested, because the worst case decides whether the app feels slow"
+    ],
+    [
+     "ALT 1",
+     "static structures have a fixed size and quick access, while dynamic structures grow as roads are added"
+    ],
+    [
+     "ALT 1",
+     "a balanced conclusion, for example that the graph and the route algorithm matter most, because their cost grows fastest as the map grows"
+    ]
+   ],
+   "marks": 12,
+   "source": "New question, Eduqas style",
+   "explanation": "Take the four tasks in the question one at a time. For each, name the structure, name the algorithm and say what it means for speed or memory."
+  }
+ ]
+}

@@ -13,14 +13,14 @@ Maths papers, drills, mocks and single maths questions (Qualifying, Ranked, the 
 - Marks in bold brackets at the right of each part, then "(Total for Question n is x marks)" with a rule, and "TOTAL FOR PAPER IS x MARKS" after a double rule.
 - Figures are drawn black on white (all bank diagrams are) and never inverted. The caption is bold, under the figure. A diagram that writes its own "Figure n" gets no second caption.
 
-## Cover and answer space
+## Pages and answer space
 
-- The front cover is only for actual mocks: papers started from the Test area with shape `mock` or `mock:<exam id>`. Drills, Race Simulator papers and sprints start at question 1.
-- Working lines are off by default (drills don't need writing space). The "Working lines" switch adds ruled lines under each question.
+- A paper is a booklet: the front cover, then a page for each question, as printed (`A.examPage` in `papers.js`, `.xpg` in `sheet.css`). Left-hand pages have the "DO NOT WRITE IN THIS AREA" strip on the right, right-hand pages on the left, with the page number, a barcode and "Turn over". On the desk the writing lines run to the foot of the page and "(Total for Question n is x marks)" comes under them.
+- (i) and (ii) inside a part each start a line.
 
 ## Printing
 
-Print / Save PDF prints only the paper on A4: the cover on its own page, then the question pages with the rounded border, the hatched "DO NOT WRITE IN THIS AREA" strip and the page number. The type is plain HTML (no KaTeX), so it prints the same however far the page was scrolled.
+Print / Save PDF gives the same pages on A4 (the whole paper is scaled, so a page on the screen, 940 by at most 1320, is one sheet). A question too long for a page runs on to the next sheet.
 
 ## Checking a change
 
@@ -47,12 +47,27 @@ Economics papers, drills, mocks and single Economics questions (Ranked, the stew
 - Order, as AQA prints it: multiple choice first, then data contexts, then essays (`A.aqa.order`, applied in `A.startPaper`). With multiple choice and written questions, the multiple choice is **Section A** (with "Only one answer per question is allowed ...") and the rest **Section B**; with no multiple choice, contexts are Section A and essays Section B.
 - The pace strip and the mark scheme headings use the paper's numbers ("Question 05–06").
 
-## Cover and answer space
+## Pages and answer space
 
-- The cover is only for actual mocks (Test area shape `mock` or `mock:<exam id>`), like Maths. It follows the Paper 3 cover: "Please write clearly in block capitals", centre and candidate number boxes, surname, forename(s), signature, A-level ECONOMICS, the mock's name, the date of the exam if the Test area has one, time allowed, Materials, Instructions, Information, and the For Examiner's Use table (sections, or questions). It says "AQA-style" and "Not an AQA publication"; there is no AQA logo or real paper code.
+- Multiple choice runs three to a page; every context, essay and written question starts one. Page number at the top, the ruled box, "Do not write outside the box", a barcode of the page number, "Turn over" on right-hand pages. The multiple choice box shows the correct and wrong methods, without the crossing-out lines, because in the app you tap again to change an answer.
+
 - Answer lines follow each written part (4 lines for 2 marks up to 44 for 25), off by default and on for mocks ("Answer space"). On the desk (V4) each written question gets one writing pad instead; multiple choice gets none.
-- Print / Save PDF: the cover fills page 1; each question page has the ruled box and "Do not write outside the box" at the top right; Section B starts on a new page.
 
 ## Checking a change
 
 Render every Economics question through `A.aqa.question`, in one paper (`A.aqa.plan`) and on its own, in the browser: no errors, no "is shown below", no question totals, every extract a part names is headed in its stem, and the [n marks] add up to the question's marks (151 questions on 23 Dec 2026, no problems). Then sit a paper, fill in some circles, finish, and check the ticks; and print a mock to PDF.
+
+# The Computer Science exam sheet (Eduqas A500U)
+
+`eduqas-sheet.js`, used by every Computer Science paper in Race sim, the mocks and the unseen papers (since 26 Dec 2026). From the real 2019, 2021 and 2025 papers: Arial, bold question numbers with a full stop, part letters in brackets, marks as `[3]` at the end of the last line, "Answer **all** questions." on the first page, no border or margin strip, the black binding mark on right-hand pages, no question totals, "END OF PAPER". A bank label like `b) (ii` prints as (b), then (ii). Lines written `| a | b |` become a ruled table, with an empty row if only the headings are given. Small questions share a page, up to 10 marks. Single questions in Ranked and Qualifying keep the plain layout.
+
+# The front covers
+
+`exam-covers.js` (`A.examCover`, `A.paperCover`; `.xc` in `sheet.css`). Leith asked on 26 Dec 2026 for Race sim papers "identical to the real ones like on the cover of them", so every paper you sit now has its cover (before, only mocks), and the cards on the Race sim and Unseen papers pages are the same cover, small.
+
+- Every line and box is placed from the June 2025 PDFs, in hundredths of the page's width (`--u`), so it scales as one picture. To check a change, draw the cover with the real paper's date, time and marks and put it beside page 1 of the real PDF.
+- The paper is worked out from the topics (`A.realPaper`): Maths 9MA0/01, 31 or 32; Economics 7136/1 for micro, 7136/2 for macro, 7136/3 for both (Paper 3 has the candidate box and the examiner's table); Computer Science component 1 or 2. The topic, or the mock's name, goes on the paper's title line. An unseen paper never shows its topics.
+- The date and Morning, Afternoon or Evening are when you started it.
+- Not copied, because the app and its code are public: the boards' logos, serial numbers and barcodes. Areté's name, a number of the paper's own and a real Code 39 barcode of it stand in the same places, with "Not published by ..." in the smallest print.
+- Lines that would be untrue in the app are changed: no separate answer book or insert, because you write under each question.
+- Fonts: Source Sans 3 for Myriad, Open Sans for AQA's titles (what AQA uses since 2025), Arial.

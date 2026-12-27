@@ -73,7 +73,7 @@ function draw(card, lv, o) {
         ${L.ctx ? `<div class="ctx">${tex(L.ctx)}</div>` : ''}
         ${parts.map((p, i) => `<div class="part"${p.after ? ' data-after hidden' : ''}>${p.db ? dbHTML(p.db) : ''}${p.isa ? isaHTML(false, p.isa, p.only) : ''}${p.prompt && p.kind !== 'gaps' ? `<div class="q">${p.code && p.kind !== 'gaps' ? p.prompt : tex(p.prompt)}</div>` : ''}${p.plot ? plotHTML(p.plot) : ''}<div class="ans" data-p="${i}"></div></div>`).join('')}
         <div class="grow"></div>
-        <div class="foot"><span class="hint">${parts.some(p => p.kind === 'sql' || p.kind === 'asm' || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="ink" id="check" disabled>Check</button></div>
+        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="ink" id="check" disabled>Check</button></div>
       </section>
       <section class="face bk"></section>
     </div></div>

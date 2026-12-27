@@ -248,8 +248,8 @@ def f_2021p1q14():
                ['A1', 'a correct unsimplified derivative'],
                ['M1', 'combines into a single fraction and simplifies'],
                ['A1', 'A = %s' % fr(A_)],
-               ['', 'Alternative: %s = (%s)(%s), so y = (%s)/%d, then M1 A1 M1 A1 in the same way' % (numt, lin(m_, -a_).replace('x', 'sqrt(x)'), lin(m_, a_).replace('x', 'sqrt(x)'), lin(m_, -a_).replace('x', 'sqrt(x)'), s_) if s_ != 1 else
-                'Alternative: %s = (%s)(%s), so y = %s, then M1 A1 M1 A1 in the same way' % (numt, lin(m_, -a_).replace('x', 'sqrt(x)'), lin(m_, a_).replace('x', 'sqrt(x)'), lin(m_, -a_).replace('x', 'sqrt(x)'))]]
+               ['', 'Alternative: %s = (%s)(%s), so y = (%s)/%d, then M1 A1 M1 A1 in the same way' % (numt, lin(m_, -a_).replace('x', ' sqrt(x)').strip(), lin(m_, a_).replace('x', ' sqrt(x)').strip(), lin(m_, -a_).replace('x', ' sqrt(x)').strip(), s_) if s_ != 1 else
+                'Alternative: %s = (%s)(%s), so y = %s, then M1 A1 M1 A1 in the same way' % (numt, lin(m_, -a_).replace('x', ' sqrt(x)').strip(), lin(m_, a_).replace('x', ' sqrt(x)').strip(), lin(m_, -a_).replace('x', ' sqrt(x)').strip())]]
         out.append(item(QUOT, 1850, q, scheme=sch, source='2021 Nov P1 Q14', tpl='mk173_surd_quot',
                         expl='The numerator is a difference of two squares, so y simplifies before you differentiate. Codes follow the real Nov 2021 P1 scheme. Also uses 1.2.1.'))
     return out

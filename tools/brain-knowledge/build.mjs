@@ -31,8 +31,11 @@ const FILES = {
     ['docs/mock-bank/1.5.8.md', 'Maths mock bank: 1.5.8 trig in context', MATHS, 'Live: 30 exam twins of 6 real Edexcel trig modelling questions, B to A; old 1.5.8 questions retired.'],
     ['docs/mock-bank/1.5.6.md', 'Maths mock bank: 1.5.6 solving trig equations', MATHS, 'Live: 70 exam twins of all 14 real Edexcel trig equation questions, A to A*; old 1.5.6 questions retired.'],
     ['docs/mock-bank/2026-twins.md', 'Maths mock bank: June 2026 twins', MATHS, 'Live: 20 twins of four new June 2026 shapes on live mock topics (1.8.4, 1.2.6, 1.8.2, 1.7.4).'],
+    ['docs/mock-bank/twists.md', 'Maths mock bank: twists', MATHS, 'Live: 155 questions (25 Dec) in 31 new kinds on 21 February mock topics: familiar methods joined or with a constant to find.'],
     ['docs/mock-bank/b-twins.md', 'Maths mock bank: B rank twins', MATHS, 'Live: 141 B rank twins (21 Dec) for the six topics the rebuild left short of B: 1.8.4, 1.7.4, 1.5.6, 1.4.4, 1.5.8, 1.8.2.'],
     ['docs/mock-bank/spec-gaps.md', 'Maths mock bank: spec-gap questions', MATHS, 'Live: 20 Edexcel-style questions for 4 spec points never examined on the papers held (reciprocal graphs, connected rates, area between curves, inverse proportion).'],
+    ['docs/maths-forecast-2026.md', 'Edexcel Maths June 2026 forecast (locked 25 Dec 2026)', MATHS, 'Blind predictions for June 2026 Papers 1 and 2, with the back-test. Never edit it, and do not use it to drop topics.'],
+    ['docs/maths-forecast-2026-score.md', 'Edexcel Maths June 2026 forecast: the score', MATHS, 'Totals only, no spoilers: Paper 1 beat guessing, Paper 2 did not. Do not tell Leith what was on the papers.'],
     ['docs/maths-spec-coverage.md', 'Maths mock bank: spec coverage map', MATHS, 'Every 9MA0 spec bullet for each Pure Paper 1 topic against the mock bank (22 Dec 2026): what covers it, gaps found, what was added, topics still to rebuild. The bank covers the WHOLE spec, not just past questions.'],
     ['docs/mock-bank/1.10.4.md', 'Maths mock bank: 1.10.4 vector problem solving', MATHS, 'Live: 45 exam twins of 9 real Edexcel vector questions plus 16 spec 10.5 questions (parallelogram corner, forces), B to A*; old 1.10.4 questions retired.'],
     ['docs/mock-bank/1.7.0.md', 'Maths mock bank: 1.7.0 first principles, second derivative', MATHS, 'Live: 22 twins of the 5 real first principles questions plus 23 spec 7.1 questions (chord gradients, sketching f\'(x), f\'\'(x) = 0 cases), B to A; old 1.7.0 questions retired.'],
@@ -107,6 +110,11 @@ const FILES = {
     [P + '2025-p2.md', 'Edexcel 2025 Paper 2', MATHS, 'June 2025 Paper 2, with the real mark scheme.'],
     [P + '2026-p1.md', 'Edexcel 2026 Paper 1', MATHS, 'June 2026 Paper 1: every question described with answers (from the question paper, no mark scheme).'],
     [P + '2026-p2.md', 'Edexcel 2026 Paper 2', MATHS, 'June 2026 Paper 2 Q2 to Q15: every question described with answers (from the question paper, no mark scheme).'],
+    ['docs/paper3-guide.md', 'Edexcel Paper 3 guide: Statistics and Mechanics', MATHS, 'What Paper 3 looks like, how often each topic comes up, how high each goes, wording, mark scheme rules and where students lose marks. From every real Paper 3, 2018 to 2025. Read before any question on a 2.x or 3.x topic.'],
+    [P + 'paper3-statistics.md', 'Edexcel Paper 3 Statistics, 2018 to 2025', MATHS, 'Every real 9MA0/31 question: marks, topic, shape and rank.'],
+    [P + 'paper3-mechanics.md', 'Edexcel Paper 3 Mechanics, 2018 to 2025', MATHS, 'Every real 9MA0/32 question: marks, topic, shape and rank.'],
+    ['docs/mock-bank/grade-fill.md', 'Maths mock bank: grade fill', MATHS, 'Live: 694 Pure questions in 139 kinds (26 Dec 2026) so every topic has questions at each grade it reaches, and which topics stop at B or A.'],
+    ['docs/mock-bank/paper3-fill.md', 'Paper 3 questions written for the bank', MATHS, 'Every kind of Statistics and Mechanics question written from the real Paper 3s, by topic and grade.'],
     [P + 'madasmaths-mp1.md', 'MadasMaths MP1 practice papers', MATHS, 'IYGB MP1 papers A, B, E, H, J and R.'],
     [P + 'madas-topic-books.md', 'MadasMaths topic books: stars to ranks', MATHS, 'Six Madas topic books (integration, trig, exp and logs, transformations, binomial, differentiation): question shapes by star and what each star means on the B/A/A*/S scale.'],
     ['docs/maths-stretch.md', 'Maths stretch set: harder than A*', MATHS, 'The separate set of Pure questions above A*: where it lives, why it never touches ratings or papers, the level, how each answer is checked, how to add one.'],
@@ -120,6 +128,7 @@ const FILES = {
     ['docs/cs-replication.md', 'Eduqas CS Component 1 replication guide', CS, 'Master guide for Component 1 (programming and system development). Read first.'],
     ['docs/cs-c2-replication.md', 'Eduqas CS Component 2 replication guide', CS, 'Master guide for Component 2 (the February 2027 mock paper). Read first.'],
     ['docs/cs-bank.md', 'Comp Sci question bank: how it is made', CS, 'The built-in Eduqas-style CS pack (packs-cs.js): what twin means (whole spec covered, not every past question), the 5 papers kept unseen for timed practice, how SQL and binary answers are machine checked, and what each topic holds.'],
+    ['docs/cs-card-coverage.md', 'Comp Sci cards: which card covers each spec line', CS, 'Every line of the Eduqas spec and the cards that cover it. Keep it in step with the cards.'],
     ['docs/cs-c2-cards.md', 'Comp Sci Component 2 flashcards format', CS, 'How the Component 2 flashcards are written (exam cards, method cards, essay plans) and which decks exist.'],
     ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'].map((y) => [P + 'cs/' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 1', CS, 'Component 1 paper, question by question, with the real mark scheme.']),
     ...['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'].map((y) => [P + 'cs/c2-' + y + '.md', 'Eduqas CS ' + (y === '2020' || y === '2021' ? 'October ' : 'June ') + y + ' Component 2', CS, 'Component 2 paper with the real mark scheme.']),
@@ -135,6 +144,7 @@ const FILES = {
     ['docs/econ-spec.md', 'AQA Economics specification mapped to Areté topics', ECON, 'Every 7136 spec point paraphrased, mapped to the Areté topic and the real questions that tested it, what is never required, AO weightings, and the spec points no paper has tested yet. Read second, before writing any Economics question.'],
     ['docs/econ-cards.md', 'Economics flashcards: format and decks', ECON, 'The 19 Economics decks (354 cards, 23 Dec 2026): the card rule, card types, twin tags, essay plans, diagrams, pace (about 10 new a day, mock decks first) and how to change a card.'],
     ['docs/econ-mock-sample.md', 'Economics mock sample: the minimum standard', ECON, 'The approved revision 2 sample (micro context + macro essay pair): Leith set its level as the MINIMUM for every Economics question.'],
+    ['docs/econ-forecast-2026.md', 'AQA Economics June 2026 forecast (locked 25 Dec 2026)', ECON, 'Blind predictions for June 2026 Papers 1 and 2, the back-test, and how to score them when the real papers arrive. Never edit it, and do not use it to drop topics.'],
     ['docs/econ-examiner-reports.md', 'AQA Economics examiner reports: how to teach and mark', ECON, 'From 14 AQA examiner reports: habits that move answers up a level, Level 4 and 5 evaluation, misconceptions by topic, diagram rules, what each question type rewards. Read before teaching any topic.'],
     ...[['p1-2020-nov', 'November 2020 Paper 1'], ['p1-2022', 'June 2022 Paper 1'], ['p1-2023', 'June 2023 Paper 1'], ['p1-2024', 'June 2024 Paper 1'], ['p1-2025', 'June 2025 Paper 1'],
       ['p2-2020-nov', 'November 2020 Paper 2'], ['p2-2022', 'June 2022 Paper 2'], ['p2-2023', 'June 2023 Paper 2'], ['p2-2024', 'June 2024 Paper 2'], ['p2-2025', 'June 2025 Paper 2'],
@@ -154,10 +164,14 @@ const FILES = {
     ['docs/topic-papers.md', 'Areté topic papers and S papers', APP, 'How topic papers are built for each grade, including S papers made of A* questions.'],
     ['docs/card-fixes.md', 'How to fix a card in Areté', '#core ' + APP, 'Read this when Leith says "fix my cards": where the list is, how to fix a flashcard and how to send it back.'],
     ['docs/play-card-format.md', 'Card format: cards you play', APP, 'Every kind of question a flashcard can be, with its fields and how it is marked.'],
+    ['docs/play-cards.md', 'Cards you play: how they work and how to change them', APP, 'The live flashcards in all three subjects: levels, how progress is kept, where the cards are and how to build them.'],
+    ['docs/card-ratings.md', 'How cards count towards ratings', APP, 'How playing cards moves a topic and subject rating, and its limits.'],
+    ['docs/unseen-papers.md', 'Unseen papers: how they work (no spoilers)', APP, 'How whole unseen papers are kept, sat, marked and added. Never show or describe one to Leith.'],
     ['docs/question-format.md', 'Question format: writing maths in questions', APP, 'How to write maths as plain text in questions and mark schemes (powers, fractions, integrals, roots), so the app draws it.'],
+    ['docs/revise.md', 'Areté: how Revise and Today decide each day', APP, 'What is picked each day and why, up to the last exam on 16 June 2027, and the check to run after changing it (26 Dec 2026).'],
     ['docs/flashcards.md', 'Areté flashcards: decks, format and add_cards', APP, 'How the Cards page works, card types, and how to send cards through the connector.'],
     ['docs/sources.md', 'Sources: every resource and what is missing', APP, 'Every paper and resource Leith has sent, where its breakdown lives, and what is still missing.'],
-    ['docs/topic-grades.md', 'Areté topic grades and ranks', APP, 'How topic grades E to S, ranks and decay work.'],
+    ['docs/topic-grades.md', 'Areté topic grades and ranks', APP, 'How topic grades B, A, A* and S are won, kept and lost.'],
     ['docs/question-styles.md', 'Areté skill and exam style questions', APP, 'Skill drills versus exam style questions and the rating-based mix.'],
     ['docs/test-area.md', 'Areté Test area and mocks', APP, 'The Test area, the February 2027 mocks and their topics.'],
   ],
@@ -193,7 +207,7 @@ notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Cl
     const src = read(f), m = src.match(/A\.SEEDS\.packs\["([^"]+)"\] = (\[[\s\S]*\]);/);
     if (m) packs[m[1]] = JSON.parse(m[2]);
   }
-  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', econ: 'AQA topic bank', 'econ-mock': 'February mock options', 'maths-pure': 'old generated', 'maths-stats': 'old generated', 'maths-mech': 'old generated' };
+  const KIND = { 'maths-mock': '1:1 Edexcel rebuild', cs: '1:1 Eduqas', econ: 'AQA topic bank', 'econ-mock': 'February mock options', 'maths-pure': 'old generated', 'maths-stats': '1:1 Paper 3 and older drills', 'maths-mech': '1:1 Paper 3 and older drills' };
   const rank = (r) => (r < 1550 ? 'below B' : r < 1700 ? 'B' : r < 1900 ? 'A' : 'A*');
   const rows = {};
   for (const [name, list] of Object.entries(packs)) for (const q of list) {
@@ -210,7 +224,7 @@ notes.push({ title: APP_HUB, body: APP + '\n\n# ' + APP_HUB + '\n\nEverything Cl
   const stretch = { count: stretchQs.length, marks: stretchQs.reduce((a, q) => a + q.marks, 0) };
   const total = (k) => (packs[k] || []).length;
   notes.push({ title: LEDGER, body: '#core #claude #claim\n\n# ' + LEDGER + '\n\nBuilt from the packs in the Areté repo, so it is up to date with every release. **The connector can\'t see these questions:** arete_overview, bank_summary and read_questions count only questions saved through the connector, so a topic showing 0 there may already be full. Check this table before claiming a topic, and see [[Claim board: how Claudes share the bank]]. Back to [[Claude identity chip (read this first)]].\n\n' +
-    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', Economics ' + total('econ') + ' plus ' + total('econ-mock') + ' February mock options, older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel. All of Pure has been rebuilt; Statistics and Mechanics have not. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
+    'Totals: Maths Pure 1:1 rebuild ' + total('maths-mock') + ', Comp Sci ' + total('cs') + ', Economics ' + total('econ') + ' plus ' + total('econ-mock') + ' February mock options, older generated Maths packs ' + (total('maths-pure') + total('maths-stats') + total('maths-mech')) + ' (Pure ' + total('maths-pure') + ', Statistics ' + total('maths-stats') + ', Mechanics ' + total('maths-mech') + '). "Old generated" questions are template drills from early December 2026, mostly below B and not 1:1 Edexcel. All of Pure has been rebuilt. In Statistics and Mechanics, everything at B or above written since 26 Dec 2026 is 1:1 from the real Paper 3s; the older ones are drills, mostly below B. Ranks: B 1550 to 1699, A 1700 to 1899, A* 1900 and up.\n\n' +
     '## Maths\n' + table('maths') + '\n\n## Computer Science\n' + table('cs') + '\n\n## Economics\nThe February mock options are whole 40-mark contexts and essay pairs. See [[Economics question bank: standard, ranks and review log]].\n\n' + table('econ') + '\n\n## Maths stretch set (not in the totals)\n' + stretch.count + ' Pure questions, ' + stretch.marks + ' marks, all S (harder than A*), kept out of ratings and normal papers. See [[Maths stretch set: harder than A*]].\n' });
 }
 

@@ -165,7 +165,7 @@ def f_tan_compound():
                   [['M1', 'expands both sides with the compound angle formulae'], ['M1', 'uses exact values and collects sin θ and cos θ terms'],
                    ['M1', 'divides by cos θ to reach tan θ'], ['A1*', 'tan θ = %s cso' % txt]]),
                  ('Hence solve, for 0 <= θ < 360°,\n%s = %s%s' % (lhs, rhs, '' if all(abs(s_ - round(s_)) < 1e-9 for s_ in sols) else '\ngiving your answers to one decimal place.'),
-                  [['M1', 'θ = arctan(%s) = %s°' % (txt, fd(sols[0]))], ['A1', 'θ = %s°' % '°, '.join(fd(s_) for s_ in sols)]])]
+                  [['M1', 'finds one value from tan θ = %s: θ = %s°' % (txt, fd(sols[0]))], ['A1', 'θ = %s°' % '°, '.join(fd(s_) for s_ in sols)]])]
         out.append(item(ADD, 1660, q_, parts=parts, source='Spec 5.5 (compound angle equation; layout of 2020 Nov P1 Q12)', tpl='mks_tan_compound',
                         expl='Expanding gives (%s) sin θ + (%s) cos θ = 0, so tan θ = %s. tan has period 180°, so θ = %s.' % (
                             E(cs), E(cc), txt, '° and '.join(fd(s_) for s_ in sols) + '°')))
