@@ -31,7 +31,7 @@
     const list = [[got.lesson, 'lesson'], [got.questions, 'question'], [got.cards, 'card'], [got.note, 'note']].filter((x) => x[0]).map((x) => A.plural(x[0], x[1]));
     return { list };
   };
-  const inHand = () => (A.ui.ql && A.ui.ql.phase && A.ui.ql.phase !== 'done') || /^#\/(live|papers\/(sit|mark))/.test(location.hash);
+  const inHand = () => (A.ui.ql && A.ui.ql.phase && A.ui.ql.phase !== 'done') || /^#\/(live|papers\/(sit|mark|sim))/.test(location.hash);
 
   A.acts.getUpdates = async () => {
     if (on) return;

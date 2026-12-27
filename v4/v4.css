@@ -1720,3 +1720,7 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .legs em { font:13px var(--mono);opacity:.75 }
 body:not([data-v=home]) .legs em { display:none }
 @media(max-width:760px) { .qsubs button { grid-template-columns:1fr } }
+
+/* the way into the simulator, on the Race sim page */
+.simdoor { display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow:hidden;padding:0!important;margin-bottom:22px;color:inherit;text-decoration:none } .simdoor img { width:100%;height:100%;min-height:200px;max-height:260px;object-fit:cover } .simdoor > span { display:grid;gap:12px;align-content:center;justify-items:start;padding:26px }
+@media(max-width:760px) { .simdoor { grid-template-columns:1fr } .simdoor img { max-height:170px } }

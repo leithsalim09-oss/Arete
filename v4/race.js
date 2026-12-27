@@ -36,7 +36,7 @@
     return out;
   };
   const home = (p) => (A.unseen.is(p) ? '#/unseen' : p.shape ? '#/test?subject=' + p.subjectId : '#/papers'); // where a paper was picked
-  A.acts.v4carry = () => { const p = P(); if (p) location.hash = p.phase === 'mark' ? '#/papers/mark' : '#/papers/sit'; };
+  A.acts.v4carry = () => { const p = P(); if (p) location.hash = V.paperHash(p); };
   A.acts.v4offer = (el) => V.drill(el.dataset.s, el.dataset.t, +el.dataset.m, 'next');
   A.acts.v4start = () => { if (!P() || confirm('A paper is already running. Throw it away and start this one?')) A.acts.pStart(); };
   // a paper that is not handed in lives only on this device: throwing it away takes its writing too, and nothing is marked or
@@ -84,7 +84,7 @@
   };
   A.routes.papers = {
     render() {
-      return `${desk}<div class="head"><h1>Race sim. <i>Sit a real paper.</i></h1></div><div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;
+      return `${desk}<div class="head"><h1>Race sim. <i>Sit a real paper.</i></h1></div>${V.simDoor()}<div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;
     }
   };
 
@@ -100,22 +100,17 @@
     const on = !V.splitOn(); V.setSplit(on);
     $$('.pgrid').forEach((g) => g.classList.toggle('split', on));
     $$('.psplitb').forEach((b) => { b.textContent = on ? 'One column' : 'Split view'; });
-    fill();
   };
   A.acts.v4to = (el) => { const q = $$('[data-leaf]')[+el.dataset.i]; if (q) q.scrollIntoView({ behavior: V.calm ? 'auto' : 'smooth', block: 'start' }); };
   const lines = (q) => { const m = A.qMarks(q); return q.subjectId === 'maths' ? Math.min(26, m * 2 + 3) : m > 9 ? 26 : m * 2 + 2; };
-  const padHtml = (q) => `<div class="pad" data-q="${esc(q.id)}" style="height:${lines(q) * 34}px"></div><button class="more" data-act="v4taller">Add more lines</button>`;
+  // in a booklet the writing space also runs on to the foot of the page (.xp in sheet.css)
+  const padHtml = (q, page) => `<div class="pad" data-q="${esc(q.id)}" style="height:${(page ? Math.min(10, lines(q)) : lines(q)) * 34}px"></div><button class="more" data-act="v4taller">Add more lines</button>`;
   // a diagram drawn for the dark app is turned black on white, like the paper
   V.question = (q, n, info) => (q.diagram && q.diagram.type !== 'svg' && q.subjectId !== 'maths' && q.subjectId !== 'econ' && !(info && info.paper) ? A.paperQ(q, n).replace('<figure class="dia">', '<figure class="dia ed-dark">') : A.paperQ(q, n, info));
   const clock = (p) => {
     const el = $('#left'); if (!el) return; const used = (Date.now() - p.start) / 1000, all = p.limit / 1000, left = all - used;
     el.textContent = left >= 0 ? V.mmss(left) : '+' + V.mmss(-left); el.classList.toggle('late', left < 0);
     $('#should').style.left = Math.min(100, used / all * 100) + '%';
-  };
-  // the writing space runs to the foot of the page, as the printed lines do. A page with more on it than fits is simply longer
-  const fill = () => {
-    if (V.splitOn() || innerWidth < 760) return;
-    $$('.xpg').forEach((g) => { const l = $$('.pad', g), h = l[l.length - 1], gap = Math.floor((g.clientWidth * 1.404 - g.offsetHeight) / 34) * 34; if (h && gap > 0) h.style.height = h.offsetHeight + gap + 'px'; });
   };
   A.routes['papers/sit'] = {
     render() {
@@ -127,7 +122,7 @@
       const d = document.createElement('div'); d.innerHTML = old.sit.render({});
       const w = $('.ed-wrap', d); if (!w) return `${desk}${sitBar(p, qs)}<div class="sheets pgrid${V.splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`; // a subject he added himself
       $$('.ed-question', w).forEach((a, i) => {
-        a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i])}</div>`;
+        a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i], true)}</div>`;
         if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
         ls.forEach((l) => l.remove());
         const box = $(':scope > .padbox', a); if (!box) return;
@@ -141,7 +136,7 @@
     },
     mount() {
       const p = P(); if (!p || p.phase === 'mark') return;
-      fill(); clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
+      clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
       V.loadBook('paper:' + p.start).then((b) => { if (P() === p) $$('.pad[data-q]').forEach((h) => V.pad(h, b, h.dataset.q)); });
     }
   };

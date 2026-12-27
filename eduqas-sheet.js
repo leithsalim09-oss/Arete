@@ -41,14 +41,14 @@
       ${parts.map((pt, i) => { const [l, r] = split(pt.label), again = r && i && split(parts[i - 1].label)[0] === l; return `<div class="eq-part"><span>${again ? '' : `(${esc(l)})`}</span><div>${r ? `<div class="eq-i"><span>(${esc(r)})</span><div>${text(pt.q, marksOf(pt))}</div></div>` : text(pt.q, marksOf(pt))}</div></div>`; }).join('')}
       <div class="ed-lines" aria-hidden="true">${'<div></div>'.repeat(Math.min(36, A.qMarks(q) * 3))}</div></article>`;
   };
-  // one page after another: small questions share a page, as printed, up to about 10 marks with their writing space
+  // one page after another: small questions share a page, as printed, up to about 6 marks with their writing space
   E.sheet = (p, qs) => {
     const pages = []; let left = 0;
-    qs.forEach((q, i) => { const m = A.qMarks(q); if (m > left) { pages.push([]); left = 10; } left -= m; pages[pages.length - 1].push(E.question(q, i + 1)); });
+    qs.forEach((q, i) => { const m = A.qMarks(q); if (m > left) { pages.push([]); left = 6; } left -= m; pages[pages.length - 1].push(E.question(q, i + 1)); });
     return `<div class="ed-wrap eq-wrap">
       <div class="ed-tools"><span class="ed-what"><b>${esc(A.paperLabel(p))}</b> · ${p.marks} marks · ${Math.round(p.limit / 60000)} minutes</span>
         <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"> Answer space</label><button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
       ${A.paperCover(p, { n: qs.length })}
-      ${pages.map((l, i) => A.examPage(p, i + 2, i === pages.length - 1, 'eq', (i ? '' : '<p class="eq-all">Answer <b>all</b> questions.</p>') + l.join('') + (i === pages.length - 1 ? '<footer class="eq-end">END OF PAPER</footer>' : ''))).join('')}</div>`;
+      ${pages.map((l, i) => A.examPage(p, i + 2, i === pages.length - 1, 'eq', (i ? '' : '<p class="eq-all">Answer <b>all</b> questions.</p>') + l.join('') + (i === pages.length - 1 ? '<div class="xend">END OF PAPER</div>' : ''))).join('')}</div>`;
   };
 })();
