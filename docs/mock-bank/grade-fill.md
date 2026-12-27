@@ -81,4 +81,14 @@ Most Pure topics had three or four A* kinds, so S papers after the first asked t
 | `t_top1.py` (`tp_`) | 1.1.0 a chain of inequalities, divisibility, no integers, proof from a root; 1.2.6 modulus of a quadratic, a line and a reciprocal curve, a hidden square; 1.3.1 circles touching an axis, the range of y/x, chord lengths; 1.4.4 odd terms, zigzag, exponential ratio; 1.5.7 half angles, a triple identity; 1.7.0 tangent at an inflection, convex trig, xⁿ ln x; 1.9.1 the limit of an iteration, an equation from an area; 1.10.4 area of a triangle, angle bisector, midpoints |
 | `t_top2.py` (`tp_`) | 1.3.2 two tangents, least distance; 1.5.5 cos to the fourth, viewing angle; 1.5.6 divide by cos squared, tan 2x = k tan x; 1.5.8 clock hands; 1.6.6 two exponentials, heating then cooling; 1.7.2 tangent through the origin, increasing for every x; 1.7.3 a damped wave, arctan; 1.7.4 folium, astroid; 1.7.5 shrinking sphere, mixing tank, growing patch; 1.8.2 two trig curves, tangent and root; 1.8.5 repeated factor, sec and cosec, a root removed; 1.8.7 bounded area, substitution then parts, x times a squared trig |
 
+## Batch 8: more B kinds, once papers stopped going above the grade (27 Dec 2026)
+
+When papers stopped using questions above the grade being worked towards, 25 Maths topics could not fill three 40 mark B papers in a row.
+311 questions, 52 kinds, all at B, five or six questions each:
+
+| Module | Topics and kinds |
+|---|---|
+| `t_fill9.py` (`fj_`) | 1.1.0 contradiction with integers, odd and even, always positive; 1.2.4 discriminant, region, reciprocal; 1.2.9 improper, then a gradient, x² below; 1.3.1 ends of a diameter, a chord; 1.5.0 two angles, area from three sides, segment; 1.5.4 two proofs, sin θ + cos θ; 1.5.6 lost solution, shifted angle, R form; 1.5.8 daylight, R form in a model; 1.6.4 quadratic in eˣ, two curves; 1.7.0 two-term first principles, inflection; 1.7.3 product with eˣ, chain rule tangent; 1.7.4 algebraic tangent, implicit normal; 1.7.5 cube, tank; 1.8.0 curve from a gradient, product then integral; 1.8.5 indefinite; 1.8.6 y² with trig, growth; 1.9.0 stationary point, sketch; 1.9.1 which formula works; 1.9.3 rule then deduce; 1.9.4 one Newton-Raphson step |
+| `t_p3s6.py` (`ps_`) | 2.1.0 quota, random numbers; 2.2.1 power model, line used backwards, two values of r; 2.3.0 two-way table, exclusive or independent; 2.4.0 conditions; 2.5.1 two-tailed; 2.5.2 two-tailed, find the mistakes |
+
 `node tools/checks/paper-supply.cjs 40 maths` after any change.
