@@ -165,7 +165,7 @@
   const pad = (q) => `<div class="pad" data-q="${q.id}" style="--n:${P.tall[q.id] || LINES[P.sid](q.m)}"></div><button class="more" data-do="more">Add more lines</button>`;
   const page = (n) => { // page 0 is the front cover, then a page for each written question or set of multiple choice
     if (!P.quali && !n) return { cover: cover(P) }; const u = P.units[P.quali ? P.seg : n - 1]; if (u.mcq) { const h = Math.ceil(u.is.length / 2), side = (z) => z.map((k) => print(P.qs[k], true)).join(''); return { l: side(u.is.slice(0, h)), r: side(u.is.slice(h)) }; }
-    const q = P.qs[u.is[0]]; if (P.quali && P.stage === 'mark') return { l: `${print(q)}<div class="ans"><div class="wk">${working(q)}</div><div class="reds" aria-hidden="true">${reds(q)}</div></div>`, r: `<section class="ms3"><h2>Mark your lap</h2><p>Tick each mark you earned. A mark you drop adds ${F.DROP.quali} seconds.</p><div class="rows">${rowsHtml(q)}</div></section>` };
+    const q = P.qs[u.is[0]]; if (P.quali && P.stage === 'mark') return { l: `${print(q)}<div class="ans"><div class="wk">${working(q)}</div><div class="reds" aria-hidden="true">${reds(q)}</div></div>`, r: isEssay(q) ? `<section class="ms3"><h2>Marked by AI</h2><p>A mark you drop adds ${F.DROP.quali} seconds.</p><div data-essay="${q.id}">${essayHtml(q)}</div></section>` : `<section class="ms3"><h2>Mark your lap</h2><p>Tick each mark you earned. A mark you drop adds ${F.DROP.quali} seconds.</p><div class="rows">${rowsHtml(q)}</div></section>` };
     return { l: print(q, true), r: pad(q) };
   };
   const ready2 = (el, n, on) => { [...el.querySelectorAll('.pad')].forEach((h) => W.pad(h, P.ink, h.dataset.q, !on || P.stage === 'mark')); if (on) A.mountQuestionMath(el); };
@@ -197,17 +197,17 @@
     small = C.map($('.mini'), [], { line: 16, live: P.cars.map((c) => c.c), box: '40 60 2520 1000' }); P.was = P.was || []; bookIn(1); clearInterval(tick); tick = setInterval(clock, 250); clock();
   };
   // your time so far, with what the dropped marks cost once the lap is being marked. A blank answer also costs the time it was worth
-  const lapTime = () => { const q = P.qs[P.seg], t = P.stage === 'lap' ? elapsed() : P.used, g = got(q); return P.stage === 'lap' ? t : t + (q.m - g) * F.DROP.quali + (g ? 0 : q.m * PACE[P.sid] * 60); };
+  const lapTime = () => { const q = P.qs[P.seg], t = P.stage === 'lap' ? elapsed() : P.used, g = got(q); return P.stage === 'lap' || ai(q).at === 'run' ? t : t + (q.m - g) * F.DROP.quali + (g ? 0 : q.m * PACE[P.sid] * 60); };
   const lapOrder = () => { const t = lapTime(); return P.left.map((k) => ({ k, t: k < 0 ? t : P.laps[k] })).sort((a, b) => a.t - b.t || a.k - b.k); };
   const lapClock = () => {
-    const n = P.seg, q = P.qs[n], t = lapTime(), l = lapOrder(), on = P.stage === 'lap', me = l.findIndex((z) => z.k < 0), cut = F.CUT[n], el = $('#left'), over = (z) => !on || z.k < 0 || z.t <= t, safe = !cut || me < cut, name = ['Q1', 'Q2', 'Q3'][n];
+    const n = P.seg, q = P.qs[n], t = lapTime(), l = lapOrder(), on = P.stage === 'lap', me = l.findIndex((z) => z.k < 0), cut = F.CUT[n], el = $('#left'), over = (z) => !on || z.k < 0 || z.t <= t, safe = !cut || me < cut, wait = !on && ai(q).at === 'run', name = ['Q1', 'Q2', 'Q3'][n];
     if (!el.classList.contains('hid')) $('strong', el).textContent = mmss(t); $('.twh span').textContent = on ? 'Lap running' : 'With lost marks'; $('#mini').innerHTML = `<b>${mmss(t)}</b>${ord(me + 1)}`; $('#lapt').textContent = mmss(t);
-    rows(l, (z) => (over(z) ? mmss(z.t) : 'On a lap'), cut, (z, i) => z.k >= 0 && (!over(z) || (!on && cut && i >= cut))); $('#place').textContent = ord(me + 1) + (on ? ' with full marks' : !cut ? ' on the grid' : safe ? `, through to Q${n + 2}` : `, out in ${name}`);
-    $('#gap').textContent = on ? (cut ? `The fastest ${cut} go through. The rest start the race where they finish.` : 'The fastest car starts the race first.') : `${got(q)} out of ${q.m} marks. ${!cut ? 'That is where you start the race.' : safe ? `${mmss(P.cut - t)} inside the cut.` : `You start the race ${ord(me + 1)}.`}`;
-    $('#after').innerHTML = on ? '' : `<button class="go" data-do="settle">${cut && safe ? `Start Q${n + 2}` : `Race from ${ord(me + 1)}`}</button>`;
+    rows(l, (z) => (over(z) ? mmss(z.t) : 'On a lap'), cut, (z, i) => z.k >= 0 && (!over(z) || (!on && cut && i >= cut))); $('#place').textContent = wait ? 'Waiting for your mark' : ord(me + 1) + (on ? ' with full marks' : !cut ? ' on the grid' : safe ? `, through to Q${n + 2}` : `, out in ${name}`);
+    $('#gap').textContent = wait ? 'The clock has stopped.' : on ? (cut ? `The fastest ${cut} go through. The rest start the race where they finish.` : 'The fastest car starts the race first.') : `${got(q)} out of ${q.m} marks. ${!cut ? 'That is where you start the race.' : safe ? `${mmss(P.cut - t)} inside the cut.` : `You start the race ${ord(me + 1)}.`}`;
+    $('#after').innerHTML = on || wait ? '' : `<button class="go" data-do="settle">${cut && safe ? `Start Q${n + 2}` : `Race from ${ord(me + 1)}`}</button>`;
     if (small) small.move((t / P.cut) % 1, P.cars.map((c) => (P.left.includes(c.k) && (on ? t < P.laps[c.k] : false) ? t / P.laps[c.k] % 1 : -1)));
   };
-  const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); B.redraw(); if (!split) { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, Math.min($('.ans', z).offsetTop - 60, m.offsetTop + m.offsetHeight - z.clientHeight + 40)); } lapClock(); };
+  const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); const q = P.qs[P.seg]; if (isEssay(q)) send(q); B.redraw(); if (!split) { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, Math.min($('.ans', z).offsetTop - 60, m.offsetTop + m.offsetHeight - z.clientHeight + 40)); } lapClock(); };
   // the cars below the cut keep the places they have; if you are one of them, the others run the rest without you
   const settle = () => {
     const l = lapOrder().map((z) => z.k), n = P.seg, cut = F.CUT[n]; P.was = [...(P.was || []).slice(0, n), ord(l.indexOf(-1) + 1)]; if (!cut) { gridSet(l.concat(P.gone)); return; }
@@ -218,7 +218,7 @@
   // a made-up grid, for looking at the race in the mock-up without qualifying
   const pretendGrid = (p) => { if (!GRID[p.key]) { const l = p.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(6, 0, -1); GRID[p.key] = l; } p.start = GRID[p.key]; };
 
-  const finish = () => { if (P.quali) { endLap(); return; } book(); P.used = elapsed(); P.qs.forEach((q) => { if (q.k === 'mcq') P.ticks[q.id] = { 0: P.picks[q.id] === q.a }; }); mark(0); };
+  const finish = () => { if (P.quali) { endLap(); return; } book(); P.used = elapsed(); P.qs.forEach((q) => { if (q.k === 'mcq') P.ticks[q.id] = { 0: P.picks[q.id] === q.a }; else if (isEssay(q)) send(q); }); mark(0); };
 
   /* ---------- marking it: each question's marks come in as a sector ---------- */
   const worth = (r, t) => (!t ? 0 : t === true ? r.m : Math.min(r.m, t));
@@ -238,16 +238,31 @@
     if (fresh) { view.innerHTML = `<header class="tally"><p id="gap" role="status"></p>${tower()}</header><aside class="tw"><div class="twh"><div id="left"><strong></strong></div><span></span></div><div class="cars" role="list" aria-label="Finishing order"></div></aside><main class="desk"><div class="bookwrap"></div><div class="dock"><p class="legend"><span data-c="p">Full marks</span><span data-c="g">Most of them</span><span data-c="y">Marks dropped</span></p>${made()}<span class="gapfill"></span>${JUMP}<button class="line" data-do="mprev">Back</button><button class="go" data-do="mnext"></button></div></main>`; }
     const why = (q) => q.s[0].h.replace(/^\s*Answer:?\s*[A-D]\b\.?\s*/i, '').replace(/^[a-z]/, (z) => z.toUpperCase());
     $('.bookwrap').innerHTML = u.mcq ? `<div class="marking"><div class="pg qp"><div class="scr">${u.is.map((k) => print(P.qs[k])).join('')}</div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">Multiple choice, marked for you</p></div><b class="qgot"></b></header><div class="mcl">${u.is.map((k) => { const q = P.qs[k], p = P.picks[q.id], ok = got(q); return `<div class="${ok ? 'y' : 'n'}"><b>${q.n}</b><p class="abcd">${[0, 1, 2, 3].map((z) => `<i class="${z === q.a ? 'right' : z === p ? 'wrong' : ''}">${'ABCD'[z]}</i>`).join('')}</p><em>${ok ? 'Right' : p == null ? `No answer. It is ${'ABCD'[q.a]}` : `You put ${'ABCD'[p]}. It is ${'ABCD'[q.a]}`}</em><p class="why">${why(q)}</p></div>`; }).join('')}</div></section></div>`
-      : ((q) => `<div class="marking"><div class="pg qp"><div class="scr">${print(q)}<div class="ans"><div class="wk">${working(q)}</div><div class="reds" aria-hidden="true">${reds(q)}</div></div></div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">Tick each mark you earned</p></div><b class="qgot"></b></header><div class="rows">${rowsHtml(q)}</div><p class="acts"><button class="line" data-do="all">Full marks</button><button class="line" data-do="none">No marks</button></p></section></div>`)(P.qs[u.is[0]]);
+      : ((q) => `<div class="marking"><div class="pg qp"><div class="scr">${print(q)}<div class="ans"><div class="wk">${working(q)}</div><div class="reds" aria-hidden="true">${reds(q)}</div></div></div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">${isEssay(q) ? 'Marked by AI' : 'Tick each mark you earned'}</p></div><b class="qgot"></b></header>${isEssay(q) ? `<div class="rows" data-essay="${q.id}">${essayHtml(q)}</div>` : `<div class="rows">${rowsHtml(q)}</div><p class="acts"><button class="line" data-do="all">Full marks</button><button class="line" data-do="none">No marks</button></p>`}</section></div>`)(P.qs[u.is[0]]);
     $$('.marking .pad').forEach((h) => { W.pad(h, P.ink, h.dataset.q, true); });
     $('[data-do=mprev]').disabled = !i; $('[data-do=mnext]').textContent = last ? 'See the result' : 'Next question'; $$('.tower button').forEach((b, k) => b.setAttribute('aria-current', k === i)); A.mountQuestionMath(view); score();
   };
   const score = () => {
     const t = sum(P.units.filter((z, i) => P.seen[i]), uGot), need = passAt(P.marks) - t, u = P.units[P.u], g = uGot(u); const l = finishers(), me = l.findIndex((z) => z.k < 0); $('#left strong').innerHTML = `${t}<small>/${P.marks}</small>`; $('.twh span').textContent = 'Your marks';
     rows(l, (z) => (z.k < 0 ? ord(me + 1) : (z.t < l[me].t ? '−' : '+') + mmss(Math.abs(z.t - l[me].t)))); $('#gap').innerHTML = `<b>${ord(me + 1)}</b>${need > 0 ? `${need} more to pass at grade ${P.rank}` : `Passed at grade ${P.rank}`}`;
-    $('.qgot').innerHTML = `<span data-c="${P.seen[P.u] ? tone(u) : ''}">${g}</span><small>/ ${u.m}</small>`;
+    $('.qgot').innerHTML = `<span data-c="${P.seen[P.u] ? tone(u) : ''}">${ai(P.qs[u.is[0]]).at === 'run' ? '' : g}</span><small>/ ${u.m}</small>`; if (P.u === P.units.length - 1) { const b = $('[data-do=mnext]'); b.disabled = busy(); b.textContent = busy() ? 'Waiting for the AI' : 'See the result'; } else $('[data-do=mnext]').disabled = false;
     $$('.tower button').forEach((b, i) => { const z = P.units[i]; b.dataset.c = P.seen[i] ? tone(z) : ''; b.style.setProperty('--f', (P.seen[i] ? 100 : 0) + '%'); $('em', b).textContent = P.seen[i] ? uGot(z) + ' / ' + z.m : ''; b.title = P.seen[i] ? TONE[tone(z)] : 'Not marked yet'; }); drawMaps();
   };
+  /* Economics essays have no mark scheme to tick: the AI marks them. P.ai holds how far it has got with each one */
+  const isEssay = (q) => P.sid === 'econ' && q.k !== 'mcq', ai = (q) => (P.ai = P.ai || {})[q.id] || {}, busy = () => P.qs.some((q) => ai(q).at === 'run');
+  const send = (q, photos) => {
+    const p = P, z = (p.ai = p.ai || {}), ink = p.ink[q.id] || [], u = p.units.findIndex((x) => p.qs[x.is[0]] === q), job = (z[q.id] = { at: 'run' }), said = (f) => { if (z[q.id] !== job) return; Object.assign(job, f); if (P === p) aiShow(q); };
+    if (!ink.length && !(photos || []).length) { p.ticks[q.id] = {}; p.seen[u] = true; job.at = 'blank'; return; }
+    window.ESSAY.mark(q, { ink, photos }).then((a) => { if (z[q.id] !== job) return; let k = 0; p.ticks[q.id] = Object.fromEntries(q.s.map((r, i) => [i, r.m ? (isLvl(r) ? a.marks[k++] : a.marks[k++] > 0) : 0])); p.seen[u] = true; said({ at: 'done', good: a.good, next: a.next }); }, (e) => said({ at: 'fail', why: window.ESSAY.why(e) }));
+  };
+  const essayHtml = (q) => {
+    const z = ai(q), photo = `<label class="line">Add photos of it<input type="file" accept="image/*" multiple data-photos="${q.id}"></label>`;
+    if (z.at === 'run') return '<div class="ai" role="status"><p class="wait"><i></i>The AI is marking your essay. It can take up to a minute.</p></div>';
+    if (z.at === 'done') return `<div class="ai" role="status"><h3>What earned the marks</h3><p>${esc(z.good)}</p><h3>What to do next time</h3><p>${esc(z.next)}</p></div>`;
+    if (z.at === 'fail') return `<div class="ai" role="status"><p>${esc(z.why)}</p><p class="acts"><button class="line" data-do="airetry" data-q="${q.id}">Try again</button></p><h3>Or put the mark in yourself</h3>${q.s.map((r, i) => (r.m ? `<div class="step"><button data-step="-1" data-q="${q.id}" data-i="${i}" aria-label="One less">−</button><output>${+(P.ticks[q.id] || {})[i] || 0}</output><button data-step="1" data-q="${q.id}" data-i="${i}" aria-label="One more">+</button><small>out of ${r.m}</small></div>` : '')).join('')}</div>`;
+    return `<div class="ai"><p>You left this one blank, so it gets no marks.</p><h3>Wrote it on paper?</h3><p class="acts">${photo}</p></div>`;
+  };
+  const aiShow = (q) => { const box = $(`[data-essay="${q.id}"]`); if (box) { box.innerHTML = essayHtml(q); $('.reds').innerHTML = reds(q);  const z = box.closest('.bk .scr'); if (z && !split) z.scrollTo({ top: z.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); } if (P.quali) { if (P.stage === 'mark') lapClock(); } else if (document.body.dataset.view === 'mark') score(); };
   const remark = () => { if (P.quali) { $('.reds').innerHTML = reds(P.qs[P.seg]); lapClock(); return; } const q = P.qs[P.units[P.u].is[0]]; P.seen[P.u] = true; $('.reds').innerHTML = reds(q); score(); };
 
   /* ---------- the result ---------- */
@@ -275,6 +290,7 @@
     P.qs.forEach((q, i) => { const hard = i / P.qs.length; P.spent[i] = q.m * e * (0.66 + rnd() * 0.4 + (hard > 0.5 ? 0.42 : 0)); const t = (P.ticks[q.id] = {});
       if (q.k === 'mcq') { P.picks[q.id] = rnd() < 0.82 ? q.a : (q.a + 1) % 4; t[0] = P.picks[q.id] === q.a; return; }
       const bad = i === P.qs.length - 2, keep = bad ? 0.45 : 1.12 - hard * 0.6; q.s.forEach((r, k) => { if (r.m) t[k] = isLvl(r) ? Math.round(r.m * 0.8) : k < q.s.length * keep || (!bad && rnd() < 0.25); }); });
+    P.ai = Object.fromEntries(P.qs.filter(isEssay).map((q) => [q.id, { at: 'done', good: 'Here the AI says what earned your marks, naming a point you made.', next: 'Here it says the one change that would gain you the most marks.' }]));
     P.used = sum(P.spent, (x) => x); P.ticks0 = JSON.parse(JSON.stringify(P.ticks));
   };
   const jump = async (v) => {
@@ -291,7 +307,7 @@
     next: () => B.next(1), prev: () => B.next(-1), finish: () => finish(),
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); },
     more: () => { const h = $('.pad', view), q = P.qs[P.units[P.u].is[0]], n = (P.tall[q.id] = (P.tall[q.id] || LINES[P.sid](q.m)) + 12); h.style.setProperty('--n', n); },
-    mnext: () => { P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.lapline') : b).focus({ preventScroll: true }); },
+    airetry: (b) => { const q = P.qs.find((z) => z.id === b.dataset.q); send(q); aiShow(q); }, mnext: () => { const q = P.qs[P.units[P.u].is[0]]; if (ai(q).at !== 'run') P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.lapline') : b).focus({ preventScroll: true }); },
     all: () => { const q = P.qs[P.units[P.u].is[0]]; P.ticks[q.id] = Object.fromEntries(q.s.map((r, i) => [i, r.m ? (isLvl(r) ? r.m : true) : 0])); P.seen[P.u] = true; mark(P.u); }, none: () => { P.ticks[P.qs[P.units[P.u].is[0]].id] = {}; P.seen[P.u] = true; mark(P.u); },
     again: (b) => { const t = TOPIC[b.dataset.t]; Object.assign(own, { sid: P.sid, rank: P.rank, marks: 25, topics: [t.id], chap: t.group }); pick = 3; before(); }
   };
@@ -313,6 +329,7 @@
     else if (d.step) { const q = P.qs.find((z) => z.id === d.q), t = (P.ticks[q.id] = P.ticks[q.id] || {}); t[d.i] = Math.max(0, Math.min(q.s[d.i].m, (+t[d.i] || 0) + +d.step)); b.parentNode.querySelector('output').textContent = t[d.i]; remark(); }
     else if (d.do) DO[d.do](b);
   });
+  document.addEventListener('change', (e) => { const id = e.target.dataset.photos; if (!id || !e.target.files.length) return; const q = P.qs.find((z) => z.id === id); P.seen[P.units.findIndex((u) => P.qs[u.is[0]] === q)] = false; send(q, [...e.target.files]); aiShow(q); });
   W.changed = () => $$('[data-win]').forEach((b) => b.setAttribute('aria-pressed', W.isOpen(b.dataset.win)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (building) DO.shut(); else if ($('.board:not([hidden])')) DO.board(); else if ($('.times:not([hidden])')) DO.times(); else if (document.body.classList.contains('watch')) DO.watch(); } const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, v = document.body.dataset.view; if (!k || !P || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
