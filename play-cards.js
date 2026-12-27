@@ -9,6 +9,11 @@
   const PC = (A.playCards = {});
   const IDX = (PC.IDX = {}), byOld = {}, dropped = {};
   P.cards.forEach((r, i) => { IDX[r[0]] = { pid: r[0], subj: r[1], topicId: r[2], tier: r[3], file: P.files[r[4]], name: r[5], olds: r[6] || [], pos: i + 1 }; });
+  // Comp Sci cards come in the order they are taught (card-order.js), in the places their topic already has
+  Object.entries(A.cardOrder || {}).forEach(([topicId, ids]) => {
+    const l = Object.values(IDX).filter((d) => d.topicId === topicId), at = l.map((d) => d.pos), n = new Map(ids.split(' ').map((id, i) => ['cs-' + id, i])), k = (d) => (n.has(d.pid) ? n.get(d.pid) : n.size);
+    l.sort((a, b) => k(a) - k(b)).forEach((d, i) => { d.pos = at[i]; });
+  });
   P.live.forEach((s) => { byOld[s] = {}; dropped[s] = new Set(P.old[s]); });
   Object.values(IDX).forEach((d) => d.olds.forEach((k) => { (byOld[d.subj][k] = byOld[d.subj][k] || []).push(d.pid); }));
   const isPlay = (PC.is = (c) => !!c && c.type === 'play');

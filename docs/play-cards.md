@@ -43,6 +43,10 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
   hand come first among the new cards and take turns.
 - Today holds due cards and new ones: Comp Sci 15 new a day, Economics 10, Maths 3. Those are the least: the number goes up by
   itself (`F.newNeed`, at most 40) when it would not get through every card on a coming exam a week before it.
+- Comp Sci is learnt from its cards, so its new cards come in the order they are taught, basics first (`card-order.js`). Pressing a
+  Comp Sci topic on Cards starts the day's set, not the whole topic: the same cards as "Play N cards" in Revise, or what "Add one to
+  today" would give a topic that is not on today's list (`R.cardsFor` in `revise.js`). Once that is done, pressing it again gives the
+  next share. "Play all" on the topic's page still deals every card (Leith, 27 Dec 2026).
 - The last look at a card before an exam is spread over days 2 to 9 before it, not all on one day (`F.examCap`).
 - After days away, a pile of over 90 reviews in a subject is dealt over about three days, longest overdue first, unless its exam
   is within two weeks (`F.catchUp`).
