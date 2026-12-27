@@ -64,7 +64,8 @@ from A\* questions (`sFill` in `A.paperPlan`):
 - A sub-topic with no A\* question gives its hardest question instead, once, and the page names it. A sub-topic with no
   exam questions at all is named too.
 - The paper keeps to the length asked. If there are more sub-topics than fit (some Economics topics have twenty), the ones
-  sat longest ago go first, the page says how many are in, and the rest lead the next S paper.
+  sat longest ago go first, the page says how many are in, and the rest lead the next S paper. A sub-topic
+  with nothing fresh waits, and other sub-topics' unsat A\* questions fill the space (27 Dec 2026).
 - Then the sub-topics take turns adding A\* questions up to the length asked. It never pads with easier questions: if the
   bank is short of A\* marks the paper is shorter and the page says so.
 - Topics capped at A (`A.topicCap`) have no S. In a mixed pick only the uncapped topics must be covered.

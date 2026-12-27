@@ -198,15 +198,19 @@
         live.sort((x, y) => { const a = at.get(x), b = at.get(y); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
       }
       let later = 0;
-      live.forEach((gr) => {
+      // A sub-topic whose questions were all sat in the last 14 days comes back only when every sub-topic has to be in the
+      // paper. Otherwise it waits, and other sub-topics' fresh A* questions fill the space.
+      const cover = (again) => live.forEach((gr) => {
         if (single && chosen.length) return;
         if (whole) spare.m -= least(gr);
         const room = target + 2 - total - (whole ? spare.m : 0), fits = (z, rep) => free(z, rep) && A.qMarks(z) <= room;
-        const q = gr.list.find((z) => fits(z, false) && !recent(z)) || gr.list.find((z) => fits(z, true) && !recent(z)) || gr.list.find((z) => fits(z, true));
+        const q = gr.list.find((z) => fits(z, false) && !recent(z)) || gr.list.find((z) => fits(z, true) && !recent(z)) || (again && gr.list.find((z) => fits(z, true)));
         if (!q) { later++; return; }
         if (!gr.top.length) missing.push(gr.label);
         take(q);
       });
+      cover(whole || single);
+      if (!chosen.length) { later = 0; missing.length = 0; cover(true); }
       // every question here is longer than the length asked: the shortest one is the paper
       if (!chosen.length) { const q = live.flatMap((gr) => gr.list).sort((a, b) => A.qMarks(a) - A.qMarks(b))[0]; if (q) take(q); }
       // the sub-topics take turns: fresh questions first, then a swap to close a small gap, and ones sat recently only if it is still short
