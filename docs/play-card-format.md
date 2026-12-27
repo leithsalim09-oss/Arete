@@ -20,7 +20,10 @@ The cards are in `play/`. The first 30 are in `cards-first30.js`: use them as ex
 7. The way it plays is what the exam makes you do with the fact.
 8. Wrong options are real mistakes, about as long as the right one.
 9. Econ cards are quick recall and diagrams, never a 9, 15 or 25 marker.
-10. Maths cards are the facts and traps a question depends on, not the working.
+10. Maths cards are short real questions, worked out on paper, with the answer typed in (Leith, 27 Dec 2026: "they might aswell
+    just ask me to do the question instead"). Never "what would you do first?". Write new ones like `play/cards-maths-questions.js`,
+    and add each answer to `tools/checks/maths-questions.cjs`. A question uses only its own topic, or the card gets a line in
+    `NEEDS` in `parts.js`. The Maths cards in the other files are older and are being changed over.
 11. If a card would give away an unseen paper, change the question and keep the fact.
 
 ## Shape

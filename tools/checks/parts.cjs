@@ -71,6 +71,26 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     const quiet = await page.evaluate(({ id, D }) => { A.state.cardTopics[id] = { on: 0, t: Date.now(), parts: [] }; A.state.revise.worked[id] = 60; const b = () => A.qtodayInput().topics.find((z) => z.id === id).bank, a = b(); A.revise.part(id, D); return [a, b() > 0]; }, { id: LAB, D }); assert.deepEqual(quiet, [0, true]);
     // two devices: the latest choice wins
     const both = await page.evaluate(({ id, D }) => { const a = JSON.parse(JSON.stringify(A.state)), b = JSON.parse(JSON.stringify(A.state)); b.cardTopics[id] = { on: 0, t: Date.now() + 5, parts: [D, 'Wage discrimination'] }; const out = { cards: [], cardDel: {} }; A.playCards.mergeOld(a, b, out); return out.cardTopics[id].parts.length; }, { id: LAB, D }); assert.equal(both, 2);
+    // a Maths card that also uses another topic waits for that one too, new or already studied, and its progress is kept
+    const need = await page.evaluate(() => {
+      const P = A.parts, PC = A.playCards, F = A.fc, S = A.subject('maths'), at = (n) => S.topics.find((t) => t.name.split(' ')[0] === n), bad = [];
+      Object.entries(P.NEEDS).forEach(([p, l]) => { const d = PC.IDX[p]; if (!d) { bad.push('no card ' + p); return; } l.split(' ').forEach((n) => { const t = at(n); if (!t || t.id === d.topicId) bad.push(p + ' / ' + n); }); });
+      const card = (p) => F.all().find((c) => c.pid === p), out = (p) => PC.held(card(p)), area = at('1.8.2').id, par = at('1.3.2').id, sub = at('1.8.4').id, twice = at('1.5.5').id, r = { bad, home: card('ma-paramarea').topicId === par };
+      S.topics.forEach((t) => PC.setTopic(t.id, false)); PC.setTopic(area, true);
+      r.areas = F.all().filter((c) => c.subjectId === 'maths' && c.type === 'play' && !PC.held(c)).map((c) => c.pid).sort();
+      PC.setTopic(sub, true); const c = card('ma-big-substitution'); Object.assign(c, { queue: 'review', ivl: 5, reps: 2, due: Date.now() - 1000 }); r.due = A.dueCards().some((x) => x.id === c.id);
+      A.acts.fcRedo({ dataset: { topic: sub, mode: 'all' } }); r.whole = A.ui.review.list.map((id) => F.all().find((x) => x.id === id).pid).sort(); r.kept = [c.queue, c.ivl, c.reps];
+      PC.setTopic(twice, true); r.back = A.dueCards().some((x) => x.id === c.id);
+      PC.setTopic(area, false); PC.setTopic(par, true); r.alone = out('ma-paramarea'); PC.setTopic(area, true); r.both = out('ma-paramarea'); r.big = out('ma-big-parametric');
+      const word = (q) => /parametric equations/i.test(q.q), pool = () => A.qualiPool({ subject: 'maths', topic: area, fmt: 'exam' }), many = pool().filter(word).length; PC.setTopic(par, false); r.quali = [many > 0, pool().some(word), pool().length > 20];
+      PC.setTopic(twice, false); A.save(); return r;
+    });
+    console.log('Maths cards that need another topic:', JSON.stringify(need));
+    assert.deepEqual(need, { bad: [], home: true, areas: ['ma-below', 'ma-big-area'], due: false, whole: ['ma-fof', 'ma-revchain', 'ma-subback', 'ma-substitution'], kept: ['review', 5, 2], back: true, alone: true, both: false, big: true, quali: [true, false, true] });
+    await page.evaluate(() => { location.hash = '#/cards/topic?id=m-1-8-4-substitution-and-parts'; }); await page.waitForSelector('#fc-topic-cards'); assert.match(await page.locator('#fc-topic-cards').innerText(), /WAITS FOR 1\.5\.5 ADDITION/i); await page.waitForTimeout(300); await shot('5-waits-for');
+    // a Maths card is a real question: every box has to be filled, and it is marked on all of them
+    await page.locator('[data-act=fcPlayOne][data-id=play-ma-substitution]').tap(); const f = page.frameLocator('#playbox iframe'); await f.locator('input.num').first().waitFor(); await page.waitForTimeout(900); await shot('6-question');
+    await f.locator('input.num').first().fill('1'); await f.locator('#check').tap(); await f.locator('.verdict').waitFor(); await page.waitForTimeout(900); await shot('7-marked');
     await page.setViewportSize({ width: 820, height: 1180 }); await page.evaluate(() => { location.hash = '#/revise'; }); await page.waitForSelector('.tparts'); await page.waitForTimeout(300); await shot('4-portrait');
     const small = await page.evaluate(() => [...document.querySelectorAll('.tparts button')].filter((b) => b.getBoundingClientRect().height < 44 || b.getBoundingClientRect().right > innerWidth).length); assert.equal(small, 0);
     assert.deepEqual(errors, []); console.log('Parts checks passed');

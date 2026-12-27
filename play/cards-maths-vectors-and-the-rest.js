@@ -196,15 +196,6 @@ CARDS.push(
       {q: '\\dfrac{12x^2 + 5}{(3x + 1)(2x - 1)}', a: 2, n: [{v: 12, note: 'The bottom starts with $6x^2$, so divide by 6.'}], m: 'The bottom starts with $6x^2$, and $12x^2 \\div 6x^2 = 2$.'}],
     parts: [{kind: 'num', prompt: '${q}$ is written as a constant plus two partial fractions. State the constant.', label: '', answer: '{a}', tol: 0, near: '{n}', model: '{m}'}]}
 },
-{id: 'ma-limitation', name: 'Giving a limitation of a model', subj: 'maths', topic: 'Functions in modelling', spec: '1.2.10', tier: 2, start: 'Q',
-  why: 'One mark, and “it is not accurate” never gets it. Say something the model predicts that cannot be true, or something it leaves out.',
-  Q: {cases: [
-      {q: 'The height of a tree is modelled by $h = 2 + 0.5t$, where $t$ is in years.', o: ['The model says the tree keeps growing at the same rate for ever', 'The model is not exact, so the real heights will be different', 'The height of a tree is very hard to measure accurately', 'The model says the tree has height 2 metres at the start'], y: 'It names something the model predicts that a real tree does not do.'},
-      {q: 'The value of a car is modelled by $V = 20\\,000 - 2500t$, where $t$ is in years.', o: ['The model gives a negative value after 8 years', 'The model gives a value of £20 000 at the start', 'The model may not be right for every type of car', 'The model does not give a value to the nearest penny'], y: 'A value below 0 is impossible, so the model must stop working by then.'},
-      {q: 'The number of rabbits on an island is modelled by $N = 80e^{0.1t}$, where $t$ is in months.', o: ['The model has no upper limit, but food and space would run out', 'The model uses $e$, which is not suitable for counting animals', 'The model may be wrong, because rabbits are hard to count', 'The model starts at 80, but there could be more than that'], y: 'Unlimited growth is the usual fault of an exponential model.'},
-      {q: 'The path of a ball is modelled by $y = 1.5 + x - 0.02x^2$.', o: ['The model does not allow for air resistance on the ball', 'The model has the ball landing, but it might bounce', 'The model starts at 1.5, but the ball started on the ground', 'The model is a curve, and balls travel in straight lines'], y: 'It names something real that the model leaves out.'}],
-    parts: [{kind: 'pick', prompt: '{q} Which limitation earns the mark?', options: '{o}', answer: 0, why: '{y}'}]}
-},
 {id: 'ma-paramdomain', name: 'The domain of a parametric curve', subj: 'maths', topic: 'Parametric equations', spec: '1.3.2', tier: 2, start: 'Q',
   why: 'After you find the Cartesian equation there is a mark for the domain. It is the range of $x$ as $t$ moves.',
   Q: {cases: [

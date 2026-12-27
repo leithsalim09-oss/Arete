@@ -54,7 +54,7 @@
     A.toast(on ? name + ' is in Today now' : name + ' is out of Today. Its progress is kept');
   };
   // everything Today must not offer
-  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !(isOn(T, c.subjectId, c.topicId) || A.parts.card(c)) || wait(c); }; // half a topic: only the cards on the parts that are done (parts.js)
+  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !(isOn(T, c.subjectId, c.topicId) || A.parts.card(c)) || wait(c) || A.parts.short(c).length > 0; }; // half a topic: only the cards on the parts that are done, and no card that also needs a topic not revised yet (parts.js)
   PC.held = (c, now) => PC.holder(now)(c);
 
   /* ---------- the new cards join the save, the old ones are set aside ---------- */

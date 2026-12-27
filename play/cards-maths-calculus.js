@@ -51,59 +51,6 @@ CARDS.push(
       {q: 'y = 3 \\times 0.5^x$ at $x = 1', a: -1.04, n: [{v: 1.04, note: '$\\ln 0.5$ is negative, and the curve is decreasing.'}, {v: 3, note: 'That is the power rule. Here $x$ is the power.'}], m: '$3 \\times 0.5\\ln 0.5 = -1.04$'}],
     parts: [{kind: 'num', prompt: 'Find the gradient of ${q}$, to 3 significant figures.', label: 'Gradient', answer: '{a}', tol: 0.006, near: '{n}', model: '{m}'}]}
 },
-{id: 'ma-increasing', name: 'Increasing and decreasing', subj: 'maths', topic: 'Tangents and stationary points', spec: '1.7.2', tier: 1, start: 'Q', replaces: ['f is increasing when', 'f is decreasing when'],
-  why: 'It is an inequality, not $f\'(x) = 0$. In 2024 people picked the inside region when the $x^2$ term was negative.',
-  Q: {cases: [
-      {q: 'f\'(x) = (x - 1)(x - 5)', w: 'decreasing', o: ['$1 \\le x \\le 5$', '$x \\le 1$ or $x \\ge 5$', '$x \\le 3$', '$x \\ge 3$'], y: '$f\'(x) \\le 0$ between the roots. $x = 3$ is where $f\'\'(x) = 0$.'},
-      {q: 'f\'(x) = 3(x + 2)(4 - x)', w: 'decreasing', o: ['$x \\le -2$ or $x \\ge 4$', '$-2 \\le x \\le 4$', '$x \\ge 1$', '$x \\ge 4$'], y: 'The $x^2$ term is negative, so $f\'(x)$ is below the axis outside the roots.'},
-      {q: 'f\'(x) = 6 - 2x', w: 'increasing', o: ['$x \\le 3$', '$x \\ge 3$', '$x = 3$', '$x \\le 0$'], y: '$6 - 2x \\ge 0$. Dividing by $-2$ turns the sign round.'}],
-    parts: [{kind: 'pick', prompt: '${q}$. For which values of $x$ is $f$ {w}?', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: 'f\'(x) = 3x^2 + 5', o: ['Increasing for all $x$, because $3x^2 + 5 > 0$', 'Increasing for all $x$, because $f\'(x) = 0$ has roots', 'Increasing only for $x > 0$, because $x^2$ is positive', 'Decreasing for all $x$, because $f\'(x) = 0$ has no roots'], y: '$3x^2 \\ge 0$, so $f\'(x)$ is at least 5.'},
-      {q: 'f\'(x) = \\dfrac{-7}{(x - 2)^2}', o: ['Decreasing wherever it is defined, because $(x - 2)^2 > 0$', 'Increasing wherever it is defined, because $(x - 2)^2 > 0$', 'Decreasing only for $x < 2$, because $x - 2$ is negative', 'Increasing only for $x > 2$, because $x - 2$ is positive'], y: 'A negative number over a positive one is always negative.'},
-      {q: 'f\'(x) = x^2 - 4x + 7', o: ['Increasing for all $x$, because it equals $(x - 2)^2 + 3$', 'Increasing for all $x$, because all the terms are positive', 'Increasing only for $x > 2$, because it equals $(x - 2)^2 + 3$', 'Decreasing for $x < 2$, because $-4x$ is negative'], y: 'Complete the square: $f\'(x)$ is never less than 3.'}],
-    parts: [{kind: 'pick', prompt: '${q}$. What can you say about $f$, and why?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{id: 'ma-normal', name: 'Tangent or normal', subj: 'maths', topic: 'Tangents and stationary points', spec: '1.7.2', tier: 1, start: 'Q', replaces: ['Gradient of the normal when the tangent has gradient m'],
-  why: 'Using the tangent when it asked for the normal was in the 2023 reports for both papers. Flip it and change the sign.',
-  Q: {cases: [
-      {q: '4', a: -0.25, t: '−1/4', n: [{v: 4, note: 'That is the tangent.'}, {v: 0.25, note: 'Change the sign as well.'}, {v: -4, note: 'Flip it as well.'}]},
-      {q: '-\\frac23', a: 1.5, t: '3/2', n: [{v: -1.5, note: 'Change the sign as well.'}, {v: 0.667, note: 'Flip it as well.'}]},
-      {q: '\\frac15', a: -5, t: '−5', n: [{v: 5, note: 'Change the sign as well.'}, {v: -0.2, note: 'Flip it as well.'}]}],
-    parts: [{kind: 'num', prompt: 'At $P$, $\\dfrac{dy}{dx} = {q}$. State the gradient of the normal at $P$.', label: '', answer: '{a}', answerText: '{t}', tol: 0.001, near: '{n}'}]},
-  K: {cases: [
-      {q: 'y = x^2 + 1$ at $x = 3', a: -0.16667, t: '−1/6', n: [{v: 6, note: 'That is the tangent.'}, {v: 0.16667, note: 'Change the sign as well.'}, {v: -0.1, note: 'Use the gradient, not the $y$ value.'}], m: '$\\frac{dy}{dx} = 2x = 6$'},
-      {q: 'y = \\ln x$ at $x = 2', a: -2, t: '−2', n: [{v: 0.5, note: 'That is the tangent.'}, {v: 2, note: 'Change the sign as well.'}], m: '$\\frac{dy}{dx} = \\frac1x = \\frac12$'},
-      {q: 'y = e^{2x}$ at $x = 0', a: -0.5, t: '−1/2', n: [{v: 2, note: 'That is the tangent.'}, {v: -1, note: '$\\frac{dy}{dx} = 2e^{2x}$, not $e^{2x}$.'}], m: '$\\frac{dy}{dx} = 2e^{2x} = 2$'}],
-    parts: [{kind: 'num', prompt: 'Find the gradient of the normal to ${q}$.', label: '', answer: '{a}', answerText: '{t}', tol: 0.0011, near: '{n}', model: '{m}'}]}
-},
-{id: 'ma-flipdx', name: 'When x is given in terms of y', subj: 'maths', topic: 'Chain, product and quotient rules', spec: '1.7.3', tier: 1, start: 'Q', replaces: ['dy/dx from dx/dy'],
-  why: '$x = \\sin y$ looks strange, but you just differentiate it the way it is and flip. The 2019 version averaged a third of the marks.',
-  J: [{kind: 'pick', prompt: '$x = y^2 + 5y$ and you need $\\dfrac{dy}{dx}$. What is the quickest first step?', options: ['Find $\\dfrac{dx}{dy}$, then flip it', 'Make $y$ the subject, then differentiate', 'Swap $x$ and $y$, then differentiate', 'Find $\\dfrac{dx}{dy}$, then change its sign'], answer: 0, why: '$\\dfrac{dy}{dx} = 1 \\div \\dfrac{dx}{dy}$.'}],
-  Q: {cases: [
-      {q: 'x = y^2 + y', y: '2', a: 0.2, t: '1/5', n: [{v: 5, note: 'That is $\\frac{dx}{dy}$. Flip it.'}], m: '$\\frac{dx}{dy} = 2y + 1 = 5$'},
-      {q: 'x = 3e^{2y}', y: '0', a: 0.16667, t: '1/6', n: [{v: 6, note: 'That is $\\frac{dx}{dy}$. Flip it.'}], m: '$\\frac{dx}{dy} = 6e^{2y} = 6$'},
-      {q: 'x = \\tan 4y', y: '0', a: 0.25, t: '1/4', n: [{v: 4, note: 'That is $\\frac{dx}{dy}$. Flip it.'}], m: '$\\frac{dx}{dy} = 4\\sec^2 4y = 4$'}],
-    parts: [{kind: 'num', prompt: '${q}$. Find $\\dfrac{dy}{dx}$ when $y = {y}$.', label: '', answer: '{a}', answerText: '{t}', tol: 0.0011, near: '{n}', model: '{m}'}]},
-  K: {cases: [
-      {q: 'x = \\sin y', o: ['$\\dfrac{1}{\\sqrt{1 - x^2}}$', '$\\sqrt{1 - x^2}$', '$\\dfrac{1}{1 - x^2}$', '$\\dfrac{1}{\\cos x}$'], y: '$\\frac{dy}{dx} = \\frac{1}{\\cos y}$, and $\\cos y = \\sqrt{1 - \\sin^2 y} = \\sqrt{1 - x^2}$.'},
-      {q: 'x = \\tan y', o: ['$\\dfrac{1}{1 + x^2}$', '$1 + x^2$', '$\\dfrac{1}{1 - x^2}$', '$\\dfrac{1}{\\sec^2 x}$'], y: '$\\frac{dy}{dx} = \\frac{1}{\\sec^2 y}$, and $\\sec^2 y = 1 + \\tan^2 y = 1 + x^2$.'},
-      {q: 'x = e^{3y}', o: ['$\\dfrac{1}{3x}$', '$3x$', '$\\dfrac{1}{3e^x}$', '$\\dfrac{3}{x}$'], y: '$\\frac{dy}{dx} = \\frac{1}{3e^{3y}}$, and $e^{3y} = x$.'}],
-    parts: [{kind: 'pick', prompt: '${q}$, with $y$ acute if it is an angle. Find $\\dfrac{dy}{dx}$ in terms of $x$.', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{id: 'ma-rates', name: 'Linking two rates', subj: 'maths', topic: 'Connected rates of change', spec: '1.7.3', tier: 1, start: 'Q', replaces: ['Connected rates: dV/dt from dV/dr and dr/dt'],
-  why: 'Many left this blank in 2023. Write what you have and what you want, and the missing link is the third rate.',
-  Q: {cases: [
-      {q: 'You know $\\dfrac{dV}{dt}$ and want $\\dfrac{dr}{dt}$.', o: ['$\\dfrac{dr}{dt} = \\dfrac{dV}{dt} \\div \\dfrac{dV}{dr}$', '$\\dfrac{dr}{dt} = \\dfrac{dV}{dt} \\times \\dfrac{dV}{dr}$', '$\\dfrac{dr}{dt} = \\dfrac{dV}{dr} \\div \\dfrac{dV}{dt}$', '$\\dfrac{dr}{dt} = 1 \\div \\dfrac{dV}{dt}$'], y: '$\\dfrac{dV}{dt} = \\dfrac{dV}{dr} \\times \\dfrac{dr}{dt}$, then divide.'},
-      {q: 'You know $\\dfrac{dx}{dt}$ and want $\\dfrac{dA}{dt}$.', o: ['$\\dfrac{dA}{dt} = \\dfrac{dA}{dx} \\times \\dfrac{dx}{dt}$', '$\\dfrac{dA}{dt} = \\dfrac{dA}{dx} \\div \\dfrac{dx}{dt}$', '$\\dfrac{dA}{dt} = \\dfrac{dx}{dA} \\times \\dfrac{dx}{dt}$', '$\\dfrac{dA}{dt} = \\dfrac{dx}{dt} \\div \\dfrac{dA}{dx}$'], y: 'The two $dx$ parts sit diagonally, which is how you know it is the right way round.'},
-      {q: 'You know $\\dfrac{dV}{dt}$, and want $\\dfrac{dS}{dt}$. Both $V$ and $S$ are in terms of $r$.', o: ['$\\dfrac{dS}{dt} = \\dfrac{dS}{dr} \\times \\dfrac{dr}{dV} \\times \\dfrac{dV}{dt}$', '$\\dfrac{dS}{dt} = \\dfrac{dS}{dr} \\times \\dfrac{dV}{dr} \\times \\dfrac{dV}{dt}$', '$\\dfrac{dS}{dt} = \\dfrac{dr}{dS} \\times \\dfrac{dr}{dV} \\times \\dfrac{dV}{dt}$', '$\\dfrac{dS}{dt} = \\dfrac{dS}{dr} \\times \\dfrac{dr}{dV} \\div \\dfrac{dV}{dt}$'], y: 'Each bottom matches the next top. $\\dfrac{dr}{dV}$ is $\\dfrac{dV}{dr}$ flipped.'}],
-    parts: [{kind: 'pick', prompt: '{q} What do you write?', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: 'A cube of side $x$ cm grows so that $\\frac{dx}{dt} = 0.2$. Find $\\frac{dV}{dt}$ when $x = 4$.', a: 9.6, n: [{v: 12.8, note: 'That uses $V$. You need $\\frac{dV}{dx} = 3x^2$.'}, {v: 240, note: 'Multiply by $\\frac{dx}{dt}$, do not divide.'}], m: '$\\frac{dV}{dt} = 3x^2 \\times 0.2 = 48 \\times 0.2$'},
-      {q: 'The area of a circle grows at 12 cm² a second. Find $\\frac{dr}{dt}$ when $r = 3$, to 3 significant figures.', a: 0.637, n: [{v: 0.424, note: 'That uses $A$. You need $\\frac{dA}{dr} = 2\\pi r$.'}, {v: 226, note: 'Divide by $\\frac{dA}{dr}$, do not multiply.'}], m: '$\\frac{dr}{dt} = 12 \\div 2\\pi r = 12 \\div 6\\pi$'},
-      {q: 'A sphere is filled at 50 cm³ a second. Find $\\frac{dr}{dt}$ when $r = 5$, to 3 significant figures.', a: 0.159, n: [{v: 0.0955, note: 'That uses $V$. You need $\\frac{dV}{dr} = 4\\pi r^2$.'}], m: '$\\frac{dr}{dt} = 50 \\div 4\\pi r^2 = 50 \\div 100\\pi$'}],
-    parts: [{kind: 'num', prompt: '{q}', label: '', answer: '{a}', tol: 0.0006, near: '{n}', model: '{m}'}]}
-},
 {id: 'ma-dyn', name: 'Differentiating y terms', subj: 'maths', topic: 'Implicit differentiation', spec: '1.7.4', tier: 1, start: 'Q', replaces: ['d/dx y^n'],
   why: 'Every $y$ term picks up a $\\frac{dy}{dx}$. In 2024 most people expanded $(x + y)^3$ when the chain rule does it in one line.',
   Q: {cases: [
@@ -211,20 +158,7 @@ CARDS.push(
       {q: '\\int_1^2 \\dfrac{3}{3 - x}\\,dx', w: '\\ln 2', a: 3, t: '3', n: [{v: -3, note: 'Divide by $-1$. The curve is above the axis, so the answer is positive.'}], m: '$\\left[-3\\ln|3 - x|\\right] = 0 + 3\\ln 2$'}],
     parts: [{kind: 'num', prompt: '$\\displaystyle {q} = k{w}$. Find $k$.', label: '$k =$', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
 },
-{id: 'ma-below', name: 'Areas below the axis', subj: 'maths', topic: 'Definite integrals and areas', spec: '1.8.2', tier: 1, start: 'Q', replaces: ['A region below the x-axis gives an integral that is'],
-  why: 'Integrating straight across lets the parts cancel. Find where the curve crosses first, then add the sizes.',
-  J: [{kind: 'pick', prompt: 'The shaded region is partly above and partly below the $x$-axis. How do you find its total area?', plot: {x: [-0.5, 5.5], y: [-3, 5], curves: ['(x-1)*(x-4)'], shade: {f: '(x-1)*(x-4)', from: 0, to: 4}}, options: ['Split it where the curve crosses, and make the negative part positive', 'Integrate from 0 to 4 in one go and make the answer positive', 'Integrate from 0 to 4 in one go and double the answer', 'Split it where the curve crosses, and add the two signed answers'], answer: 0, why: 'Below the axis the integral comes out negative, so in one go it takes away from the rest.'}],
-  Q: {cases: [
-      {q: '$\\displaystyle\\int_0^2 f(x)\\,dx = -3$ and $\\displaystyle\\int_2^5 f(x)\\,dx = 7$, and the curve crosses the axis at $x = 2$.', a: 10, n: [{v: 4, note: 'That is the integral from 0 to 5. The areas add: $3 + 7$.'}], m: '$3 + 7$'},
-      {q: '$\\displaystyle\\int_{-1}^1 f(x)\\,dx = 6$ and $\\displaystyle\\int_1^3 f(x)\\,dx = -6$, and the curve crosses the axis at $x = 1$.', a: 12, n: [{v: 0, note: 'The integral from $-1$ to 3 is 0, but the area is not. The areas add: $6 + 6$.'}], m: '$6 + 6$'}],
-    parts: [{kind: 'num', prompt: '{q} Find the total area between the curve and the $x$-axis.', label: 'Area', answer: '{a}', tol: 0, near: '{n}', model: '{m}'}]},
-  K: {cases: [
-      {q: '$y = \\cos x$ from $x = 0$ to $x = \\pi$', a: 2, t: '2', n: [{v: 0, note: 'The two halves cancelled. Split it at $x = \\frac{\\pi}{2}$.'}], m: 'From 0 to $\\frac{\\pi}{2}$ it is 1. From $\\frac{\\pi}{2}$ to $\\pi$ it is $-1$.'},
-      {q: '$y = x^3$ from $x = -1$ to $x = 1$', a: 0.5, t: '1/2', n: [{v: 0, note: 'The two halves cancelled. Split it at $x = 0$.'}, {v: 0.25, note: 'That is one side only.'}], m: 'Each side has area $\\frac14$.'},
-      {q: '$y = 2x - 4$ from $x = 0$ to $x = 5$', a: 13, t: '13', n: [{v: 5, note: 'The parts cancelled. Split it at $x = 2$.'}], m: 'Below the axis there is a triangle of area 4, and above it one of area 9.'}],
-    parts: [{kind: 'num', prompt: 'Find the total area between {q} and the $x$-axis.', label: 'Area', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
-},
-{id: 'ma-paramarea', name: 'Area under a parametric curve', subj: 'maths', topic: 'Definite integrals and areas', spec: '1.8.2', tier: 1, start: 'Q', replaces: ['Area under a parametric curve'],
+{id: 'ma-paramarea', name: 'Area under a parametric curve', subj: 'maths', topic: 'Parametric integration', spec: '1.3.2', tier: 1, start: 'Q', replaces: ['Area under a parametric curve'],
   why: 'The hardest question of 2022 averaged 1.9 out of 9. The formula and the $t$ limits are the first marks.',
   J: [{kind: 'pick', prompt: 'A curve is given by $x$ and $y$ in terms of $t$. Which integral gives the area under it?', options: ['$\\displaystyle\\int y\\,\\frac{dx}{dt}\\,dt$', '$\\displaystyle\\int y\\,\\frac{dy}{dt}\\,dt$', '$\\displaystyle\\int x\\,\\frac{dy}{dt}\\,dt$', '$\\displaystyle\\int y\\,dt$'], answer: 0, why: 'It is $\\int y\\,dx$ with $dx$ replaced by $\\frac{dx}{dt}\\,dt$. The limits have to become $t$ values as well.'}],
   Q: {cases: [
@@ -249,70 +183,6 @@ CARDS.push(
       {q: '\\lim_{\\delta x \\to 0} \\sum_{x=1}^{3} 4x\\,\\delta x', a: 16, t: '16', n: [{v: 18, note: 'The lower limit gives 2, not 0.'}], m: '$\\int_1^3 4x\\,dx = \\left[2x^2\\right] = 18 - 2$'}],
     parts: [{kind: 'num', prompt: 'Find the exact value of $\\displaystyle {q}$.', label: '', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
 },
-{id: 'ma-fof', name: 'When the top is the derivative of the bottom', subj: 'maths', topic: 'Reverse chain rule', spec: '1.8.4', tier: 1, start: 'Q', replaces: ['∫ (f\'(x))/(f(x)) dx'],
-  why: 'Spotting this saves a whole substitution. Check the number in front.',
-  Q: {cases: [
-      {q: '\\dfrac{2x}{x^2 + 1}', o: ['$\\ln(x^2 + 1) + c$', '$2\\ln(x^2 + 1) + c$', '$2x\\ln(x^2 + 1) + c$', '$\\frac12\\ln(x^2 + 1) + c$'], y: 'The top is exactly the derivative of the bottom.'},
-      {q: '\\dfrac{x}{x^2 + 3}', o: ['$\\frac12\\ln(x^2 + 3) + c$', '$\\ln(x^2 + 3) + c$', '$2\\ln(x^2 + 3) + c$', '$x\\ln(x^2 + 3) + c$'], y: 'The bottom differentiates to $2x$, so the top is half of it.'},
-      {q: '\\dfrac{e^{2x}}{e^{2x} + 5}', o: ['$\\frac12\\ln(e^{2x} + 5) + c$', '$\\ln(e^{2x} + 5) + c$', '$2\\ln(e^{2x} + 5) + c$', '$\\frac{x}{5} + c$'], y: 'The bottom differentiates to $2e^{2x}$, so the top is half of it.'}],
-    parts: [{kind: 'pick', prompt: 'Find $\\displaystyle\\int {q}\\,dx$.', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: '\\dfrac{\\cos x}{3 + 2\\sin x}', o: ['$\\frac12\\ln|3 + 2\\sin x| + c$', '$\\ln|3 + 2\\sin x| + c$', '$-\\frac12\\ln|3 + 2\\sin x| + c$', '$\\frac12\\ln|2\\cos x| + c$'], y: 'The bottom differentiates to $2\\cos x$.'},
-      {q: '\\dfrac{x + 1}{x^2 + 2x + 7}', o: ['$\\frac12\\ln(x^2 + 2x + 7) + c$', '$\\ln(x^2 + 2x + 7) + c$', '$2\\ln(x^2 + 2x + 7) + c$', '$\\frac12\\ln(2x + 2) + c$'], y: 'The bottom differentiates to $2x + 2 = 2(x + 1)$.'},
-      {q: '\\dfrac{\\sin x}{1 + \\cos x}', o: ['$-\\ln|1 + \\cos x| + c$', '$\\ln|1 + \\cos x| + c$', '$\\ln|1 + \\sin x| + c$', '$-\\ln|\\sin x| + c$'], y: 'The bottom differentiates to $-\\sin x$, so there is a minus sign.'},
-      {q: '\\dfrac{1}{x\\ln x}', o: ['$\\ln|\\ln x| + c$', '$\\frac12(\\ln x)^2 + c$', '$\\ln|x\\ln x| + c$', '$\\dfrac{1}{\\ln x} + c$'], y: 'Write it as $\\dfrac{1/x}{\\ln x}$. The top is the derivative of $\\ln x$.'}],
-    parts: [{kind: 'pick', prompt: 'Find $\\displaystyle\\int {q}\\,dx$.', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{id: 'ma-revchain', name: 'A function and its derivative multiplied', subj: 'maths', topic: 'Reverse chain rule', spec: '1.8.4', tier: 1, start: 'Q', replaces: ['∫ f\'(x)(f(x))^n dx'],
-  why: 'In 2022 people used parts on $\\sin^2 t\\cos t$. One piece is the derivative of the other, so it is one line.',
-  Q: {cases: [
-      {q: '\\cos x\\sin^3 x', o: ['$\\frac14\\sin^4 x + c$', '$-\\frac14\\sin^4 x + c$', '$\\frac14\\cos^4 x + c$', '$\\frac13\\sin^4 x + c$'], y: '$\\cos x$ is the derivative of $\\sin x$. Raise the power by one and divide by it.'},
-      {q: 'x(x^2 + 1)^5', o: ['$\\frac{1}{12}(x^2 + 1)^6 + c$', '$\\frac16(x^2 + 1)^6 + c$', '$\\frac13(x^2 + 1)^6 + c$', '$\\frac{x^2}{12}(x^2 + 1)^6 + c$'], y: 'Differentiating $(x^2 + 1)^6$ gives $12x(x^2 + 1)^5$.'},
-      {q: '\\sec^2 x\\tan^2 x', o: ['$\\frac13\\tan^3 x + c$', '$\\frac13\\sec^3 x + c$', '$\\frac12\\tan^3 x + c$', '$2\\tan x\\sec x + c$'], y: '$\\sec^2 x$ is the derivative of $\\tan x$.'}],
-    parts: [{kind: 'pick', prompt: 'Find $\\displaystyle\\int {q}\\,dx$.', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: '\\sin x\\cos^4 x', o: ['$-\\frac15\\cos^5 x + c$', '$\\frac15\\cos^5 x + c$', '$-\\frac15\\sin^5 x + c$', '$-\\frac13\\cos^5 x + c$'], y: '$\\cos x$ differentiates to $-\\sin x$, so there is a minus sign.'},
-      {q: 'xe^{x^2}', o: ['$\\frac12e^{x^2} + c$', '$e^{x^2} + c$', '$2e^{x^2} + c$', '$xe^{x^2} - e^{x^2} + c$'], y: '$e^{x^2}$ differentiates to $2xe^{x^2}$, so halve it. Parts does not work here.'},
-      {q: '\\dfrac{(\\ln x)^2}{x}', o: ['$\\frac13(\\ln x)^3 + c$', '$\\frac12(\\ln x)^3 + c$', '$2\\ln x + c$', '$(\\ln x)^3 + c$'], y: '$\\frac1x$ is the derivative of $\\ln x$.'},
-      {q: '\\dfrac{x}{\\sqrt{x^2 + 9}}', o: ['$\\sqrt{x^2 + 9} + c$', '$\\frac12\\sqrt{x^2 + 9} + c$', '$2\\sqrt{x^2 + 9} + c$', '$\\frac12\\ln(x^2 + 9) + c$'], y: '$\\sqrt{x^2 + 9}$ differentiates to $\\dfrac{x}{\\sqrt{x^2 + 9}}$. It is a power, so not a log.'}],
-    parts: [{kind: 'pick', prompt: 'Find $\\displaystyle\\int {q}\\,dx$.', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{id: 'ma-subback', name: 'Finishing a substitution', subj: 'maths', topic: 'Integration by substitution', spec: '1.8.4', tier: 1, start: 'Q',
-  why: 'Your substitution questions lost 4 of the 5 marks dropped in December. No limits means go back to $x$. New limits means you do not.',
-  Q: {cases: [
-      {q: 'You used $u = 2x + 1$ on an integral with no limits, and have $\\frac13u^{\\frac32}$.', o: ['$\\frac13(2x + 1)^{\\frac32} + c$', '$\\frac13u^{\\frac32} + c$', '$\\frac13(2x + 1)^{\\frac32}$', '$\\frac13x^{\\frac32} + c$'], y: 'Put $x$ back, and add $c$ because there were no limits.'},
-      {q: 'You used $u = x^2 + 1$ on an integral from $x = 0$ to $x = 2$. You changed the limits and have $\\left[\\frac12\\ln u\\right]$.', o: ['Put in $u = 5$ and $u = 1$', 'Put in $x = 2$ and $x = 0$ for $u$', 'Put $x^2 + 1$ back and use 5 and 1', 'Put $x^2 + 1$ back and add $c$'], y: 'The limits already match $u$, so there is no need to go back to $x$.'},
-      {q: 'You used $u = \\sqrt x$ on an integral with no limits, and have $u^2 - 2\\ln(u + 1)$.', o: ['$x - 2\\ln(\\sqrt x + 1) + c$', '$u^2 - 2\\ln(u + 1) + c$', '$x^2 - 2\\ln(x + 1) + c$', '$x - 2\\ln(\\sqrt x + 1)$'], y: '$u^2 = x$. Then add $c$ because there were no limits.'}],
-    parts: [{kind: 'pick', prompt: '{q} What do you do last?', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: 'u = x^2 + 1', w: '\\int_0^2 xe^{x^2+1}\\,dx', o: ['$\\displaystyle\\frac12\\int_1^5 e^u\\,du$', '$\\displaystyle\\frac12\\int_0^2 e^u\\,du$', '$\\displaystyle 2\\int_1^5 e^u\\,du$', '$\\displaystyle\\int_1^5 xe^u\\,du$'], y: '$x\\,dx = \\frac12du$, and the limits become 1 and 5. No $x$ is left.'},
-      {q: 'u = \\sin x', w: '\\int_0^{\\frac{\\pi}{2}} \\cos x\\sin^2 x\\,dx', o: ['$\\displaystyle\\int_0^1 u^2\\,du$', '$\\displaystyle\\int_0^{\\frac{\\pi}{2}} u^2\\,du$', '$\\displaystyle\\int_0^1 u^2\\cos x\\,du$', '$\\displaystyle -\\int_0^1 u^2\\,du$'], y: '$\\cos x\\,dx = du$, and the limits become $\\sin 0 = 0$ and $\\sin\\frac{\\pi}{2} = 1$.'},
-      {q: 'x = 2\\sin\\theta', w: '\\int_0^1 \\frac{1}{\\sqrt{4 - x^2}}\\,dx', o: ['$\\displaystyle\\int_0^{\\frac{\\pi}{6}} 1\\,d\\theta$', '$\\displaystyle\\int_0^1 1\\,d\\theta$', '$\\displaystyle\\int_0^{\\frac{\\pi}{6}} \\frac{1}{2\\cos\\theta}\\,d\\theta$', '$\\displaystyle\\int_0^{30} 1\\,d\\theta$'], y: '$dx = 2\\cos\\theta\\,d\\theta$ and $\\sqrt{4 - x^2} = 2\\cos\\theta$, so they cancel. When $x = 1$, $\\theta = \\frac{\\pi}{6}$, in radians.'}],
-    parts: [{kind: 'pick', prompt: 'You use ${q}$ on $\\displaystyle {w}$. What does it become?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{id: 'ma-lnparts', name: 'Integrating ln x', subj: 'maths', topic: 'Integration by parts', spec: '1.8.7', tier: 1, start: 'Q', replaces: ['∫ ln x dx'],
-  why: 'There is only one function, so you have to put in the 1 yourself.',
-  Q: [{kind: 'pick', prompt: 'You need $\\displaystyle\\int \\ln x\\,dx$. How do you start?', options: ['Parts, with $u = \\ln x$ and $\\frac{dv}{dx} = 1$', 'Parts, with $u = 1$ and $\\frac{dv}{dx} = \\ln x$', 'Write down $\\frac1x + c$ straight away', 'Substitution, with $u = \\frac1x$'], answer: 0, why: '$\\frac1x$ is what you get by differentiating. With $\\frac{dv}{dx} = \\ln x$ you would need the answer already.'}],
-  K: {cases: [
-      {q: '\\int \\ln x\\,dx', o: ['$x\\ln x - x + c$', '$x\\ln x + x + c$', '$\\dfrac1x + c$', '$x\\ln x - 1 + c$'], y: '$x\\ln x - \\int x \\times \\frac1x\\,dx = x\\ln x - \\int 1\\,dx$.'},
-      {q: '\\int_1^e \\ln x\\,dx', o: ['$1$', '$e$', '$e - 1$', '$2e - 1$'], y: '$\\left[x\\ln x - x\\right] = (e - e) - (0 - 1) = 1$.'},
-      {q: '\\int \\ln 3x\\,dx', o: ['$x\\ln 3x - x + c$', '$x\\ln 3x - \\frac x3 + c$', '$3x\\ln 3x - 3x + c$', '$\\dfrac{1}{3x} + c$'], y: '$\\ln 3x$ still differentiates to $\\frac1x$, so the second part is the same as for $\\ln x$.'}],
-    parts: [{kind: 'pick', prompt: 'Find $\\displaystyle {q}$.', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{id: 'ma-whichu', name: 'Choosing u for parts', subj: 'maths', topic: 'Integration by parts', spec: '1.8.7', tier: 1, start: 'Q', replaces: ['∫ x^n e^(kx) dx by parts: u =', '∫ x^n ln x dx by parts: u ='],
-  why: 'Pick the wrong one and the integral gets worse. The $\\ln$ always goes first, then the power of $x$.',
-  Q: {cases: [
-      {q: 'xe^{2x}', o: ['$u = x$', '$u = e^{2x}$', '$u = xe^{2x}$', '$u = 2x$'], y: '$x$ differentiates to 1, and the integral gets easier.'},
-      {q: 'x^2\\ln x', o: ['$u = \\ln x$', '$u = x^2$', '$u = x^2\\ln x$', '$u = x$'], y: 'You cannot easily integrate $\\ln x$, so it has to be $u$, even though $x^2$ is there.'},
-      {q: 'x\\cos 3x', o: ['$u = x$', '$u = \\cos 3x$', '$u = 3x$', '$u = \\sin 3x$'], y: '$x$ differentiates to 1, and the integral gets easier.'},
-      {q: '\\dfrac{\\ln x}{x^2}', o: ['$u = \\ln x$', '$u = x^{-2}$', '$u = x^2$', '$u = \\dfrac1x$'], y: 'You cannot easily integrate $\\ln x$, so it has to be $u$. The other part is $x^{-2}$.'}],
-    parts: [{kind: 'pick', prompt: 'You use parts on $\\displaystyle\\int {q}\\,dx$. What do you choose for $u$?', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: 'x^2e^{3x}', o: ['Parts twice, starting with $u = x^2$', 'Parts once, with $u = x^2$', 'Reverse chain rule, giving a multiple of $e^{3x}$', 'Parts twice, starting with $u = e^{3x}$'], y: 'After one go you still have $x$ in it, so you need parts again.'},
-      {q: 'xe^{x^2}', o: ['Reverse chain rule, giving $\\frac12e^{x^2} + c$', 'Parts once, with $u = x$', 'Parts once, with $u = e^{x^2}$', 'Reverse chain rule, giving $e^{x^2} + c$'], y: '$x$ is half the derivative of $x^2$. Also, $e^{x^2}$ cannot be integrated on its own.'},
-      {q: '\\dfrac{\\ln x}{x}', o: ['Reverse chain rule, giving $\\frac12(\\ln x)^2 + c$', 'Parts once, with $u = \\frac1x$', 'Reverse chain rule, giving $\\ln(\\ln x) + c$', 'Partial fractions, then two logs'], y: '$\\frac1x$ is the derivative of $\\ln x$.'}],
-    parts: [{kind: 'pick', prompt: 'What is the best way to find $\\displaystyle\\int {q}\\,dx$?', options: '{o}', answer: 0, why: '{y}'}]}
-}
 );
 
 }

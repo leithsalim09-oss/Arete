@@ -13,48 +13,6 @@ const spotParts = [{kind: 'spot', prompt: SPOT, lines: '{l}', wrong: '{w}', fix:
 const subParts = [{kind: 'spot', prompt: SPOT, lines: '{l}', wrong: '{w}', fix: '{f}'}, {kind: 'num', after: true, prompt: FIX + ' The answer should be {form}.', label: '$a =$', answer: '{A}', tol: 0}, {kind: 'num', after: true, label: '$b =$', answer: '{B}', tol: 0.001, model: '{m}'}];
 
 CARDS.push(
-{id: 'ma-big-substitution', name: 'Find the slip: a full substitution question', subj: 'maths', topic: 'Integration by substitution', spec: '1.8.4', tier: 1, start: 'K', steps: true,
-  why: 'Substitution took 4 of the 5 marks you lost in December. Change three things every time: the function, the $dx$ and the limits.',
-  K: {cases: named([
-      {q: q('Use the substitution $x = 2\\sin u$ to find the exact value of $\\displaystyle\\int_0^1 \\sqrt{4 - x^2}\\,dx$. <b>[7]</b>'),
-        l: ['$\\frac{dx}{du} = 2\\cos u$', '$x = 0$ gives $u = 0$, and $x = 1$ gives $u = \\frac\\pi6$', '$\\sqrt{4 - 4\\sin^2 u} = 2\\cos u$', '$\\displaystyle\\int_0^{\\pi/6} 4\\cos^2 u\\,du$', '$= \\displaystyle\\int_0^{\\pi/6} (2 + 2\\cos 2u)\\,du$', '$= \\Big[2u + 2\\sin 2u\\Big]_0^{\\pi/6}$', '$= \\frac\\pi3 + \\sqrt3$'], w: 5,
-        f: '$\\int 2\\cos 2u\\,du = \\sin 2u$. You divide by the 2 in $2u$.', form: '$\\dfrac\\pi a + \\dfrac{\\sqrt b}{2}$', A: 3, B: 3, m: '$\\Big[2u + \\sin 2u\\Big]_0^{\\pi/6} = \\frac\\pi3 + \\frac{\\sqrt3}{2}$'},
-      {q: q('Use the substitution $x = 3\\sin u$ to find the exact value of $\\displaystyle\\int_0^{3/2} \\frac{x^2}{\\sqrt{9 - x^2}}\\,dx$. <b>[7]</b>'),
-        l: ['$\\frac{dx}{du} = 3\\cos u$', '$x = 0$ gives $u = 0$, and $x = \\frac32$ gives $u = \\frac\\pi6$', '$\\displaystyle\\int_0^{\\pi/6} \\frac{9\\sin^2 u}{3\\cos u} \\times 3\\cos u\\,du$', '$= \\displaystyle\\int_0^{\\pi/6} 9\\sin^2 u\\,du$', '$= \\displaystyle\\int_0^{\\pi/6} 9(1 - \\cos 2u)\\,du$', '$= \\Big[9u - \\frac92\\sin 2u\\Big]_0^{\\pi/6}$', '$= \\frac{3\\pi}{2} - \\frac{9\\sqrt3}{4}$'], w: 4,
-        f: '$\\sin^2 u = \\frac12(1 - \\cos 2u)$. The half has gone, so everything after it is twice too big.', form: '$\\dfrac{3\\pi}{a} - \\dfrac{9\\sqrt3}{b}$', A: 4, B: 8, m: '$\\frac92\\Big[u - \\frac12\\sin 2u\\Big]_0^{\\pi/6} = \\frac{3\\pi}{4} - \\frac{9\\sqrt3}{8}$'},
-      {q: q('Use the substitution $u = 1 + \\sqrt x$ to find the exact value of $\\displaystyle\\int_1^4 \\frac{1}{1 + \\sqrt x}\\,dx$. <b>[6]</b>'),
-        l: ['$x = (u - 1)^2$', '$\\frac{dx}{du} = 2(u - 1)$', '$\\displaystyle\\int_1^4 \\frac{2(u - 1)}{u}\\,du$', '$= \\displaystyle\\int_1^4 \\Big(2 - \\frac2u\\Big)du$', '$= \\Big[2u - 2\\ln u\\Big]_1^4$', '$= 6 - 2\\ln 4$'], w: 2,
-        f: '1 and 4 are values of $x$. In $u$ they are $1 + \\sqrt1 = 2$ and $1 + \\sqrt4 = 3$.', form: '$a - 2\\ln b$', A: 2, B: 1.5, m: '$\\Big[2u - 2\\ln u\\Big]_2^3 = 2 - 2\\ln\\frac32$'}]),
-    ctx: '{q}', parts: subParts}
-},
-{id: 'ma-big-modulus', name: 'Find the slip: a full modulus question', subj: 'maths', topic: 'The modulus function', spec: '1.2.6', tier: 1, start: 'K', steps: true,
-  why: 'Each branch only counts on its own side of the vertex. On 22 December you found the extra root but were not sure why it failed. The 2024 report has people keeping it too.',
-  K: {cases: named([
-      {q: q('$f(x) = 2|x - 3| + 1$', '(a) Find the vertex of $y = f(x)$. <b>[2]</b>', '(b) Solve $f(x) = 19 - 4x$. <b>[3]</b>', '(c) The line $y = kx + 4$ meets $y = f(x)$ at two points. Find the range of $k$. <b>[3]</b>'), ask: 'Write the right answer to the part it spoils.',
-        l: ['(a) The vertex is $(3, 1)$', '(b) $x \\ge 3$: $2(x - 3) + 1 = 19 - 4x$ gives $x = 4$', '$x < 3$: $-2(x - 3) + 1 = 19 - 4x$ gives $x = 6$', 'So $x = 4$ or $x = 6$', '(c) Through the vertex: $3k + 4 = 1$, so $k = -1$', 'Parallel to the right branch: $k = 2$', 'So $-1 < k < 2$'], w: 3,
-        f: '$x = 6$ came from the branch for $x < 3$, and 6 is not less than 3. Check it: $f(6) = 7$, but $19 - 24 = -5$.', p: [{text: 'x = 4 only', re: ['^(?!.*\\b6\\b).*(x ?= ?4\\b|^4$|only 4|just 4|4 only)']}], m: '$x = 4$ only'},
-      {q: q('$f(x) = 4 - |3x - 6|$', '(a) Find the greatest value of $f(x)$. <b>[1]</b>', '(b) Solve $f(x) = x$. <b>[3]</b>', '(c) Hence solve $f(x) > x$. <b>[2]</b>'), ask: 'Write the right answer to the part it spoils.',
-        l: ['(a) The greatest value is 4, when $x = 2$', '(b) $x \\ge 2$: $4 - (3x - 6) = x$ gives $x = \\frac52$', '$x < 2$: $4 + (3x - 6) = x$ gives $x = 1$', 'Both fit their branch, so $x = 1$ or $x = \\frac52$', '(c) The modulus graph is above the line outside the roots', 'So $x < 1$ or $x > \\frac52$'], w: 4,
-        f: 'The minus sign turns the V upside down, so it is above the line between the roots. Check $x = 2$: $f(2) = 4$, which is more than 2.', p: [{text: 'x is between 1 and 2.5', re: ['1 ?< ?x ?< ?(2\\.5|5/2)', '(2\\.5|5/2) ?> ?x ?> ?1', 'x ?> ?1\\b.*x ?< ?(2\\.5|5/2)', 'x ?< ?(2\\.5|5/2).*x ?> ?1\\b', 'between 1 and (2\\.5|5/2)']}], m: '1 < x < 2.5'},
-      {q: q('$f(x) = 3|x - 2| - 4$', '(a) Find the vertex of $y = f(x)$. <b>[2]</b>', '(b) Solve $f(x) = 8 - x$. <b>[3]</b>', '(c) The line $y = kx - 1$ meets $y = f(x)$ at two points. Find the range of $k$. <b>[3]</b>'), ask: 'Write the right answer to the part it spoils.',
-        l: ['(a) The vertex is $(2, -4)$', '(b) $x \\ge 2$: $3(x - 2) - 4 = 8 - x$ gives $x = \\frac92$', '$x < 2$: $-3(x - 2) - 4 = 8 - x$ gives $x = -3$', 'Both fit their branch, so $x = -3$ or $x = \\frac92$', '(c) Through the vertex: $2k - 1 = -4$, so $k = -\\frac32$', 'Any steeper line meets it twice, so $k > -\\frac32$'], w: 5,
-        f: 'The right branch has gradient 3. A line with $k \\ge 3$ never catches it up, so it only meets the left branch. The 2024 report says few people found this upper limit.', p: [{text: 'k is between −1.5 and 3', re: ['[-−–] ?(1\\.5|3/2) ?< ?k ?< ?3', '3 ?> ?k ?> ?[-−–] ?(1\\.5|3/2)', 'k ?> ?[-−–] ?(1\\.5|3/2).*k ?< ?3', 'k ?< ?3.*k ?> ?[-−–] ?(1\\.5|3/2)', 'between [-−–] ?(1\\.5|3/2) and 3']}], m: '−1.5 < k < 3'}]),
-    ctx: '{q}', parts: spotParts}
-},
-{id: 'ma-big-stationary', name: 'Find the slip: stationary points and what follows', subj: 'maths', topic: 'Tangents and stationary points', spec: '1.7.2', tier: 1, start: 'K', steps: true,
-  why: 'The product rule with $e^x$ cost you a mark in December. In a long question the differentiating is usually fine, and the mark goes on what you do with it.',
-  K: {cases: named([
-      {q: q('$f(x) = x^2e^{-2x}$', '(a) Find the exact coordinates of the stationary points of $y = f(x)$. <b>[5]</b>', '(b) Show that the one furthest to the right is a maximum. <b>[3]</b>'), ask: 'Write the right answer to part (a).',
-        l: ['(a) $f\'(x) = 2xe^{-2x} - 2x^2e^{-2x}$', '$f\'(x) = 0$ gives $2xe^{-2x} = 2x^2e^{-2x}$', 'Divide by $2xe^{-2x}$, so $x = 1$', 'The only stationary point is $(1, e^{-2})$', '(b) $f\'\'(x) = (2 - 8x + 4x^2)e^{-2x}$', '$f\'\'(1) = -2e^{-2} < 0$, so it is a maximum'], w: 2,
-        f: 'You can divide by $e^{-2x}$, because it is never 0. $x$ can be 0, so factorise: $2xe^{-2x}(1 - x) = 0$ gives $x = 0$ as well.', p: [{text: 'The point at the origin', re: ['\\(? ?0 ?, ?0 ?\\)?', 'origin']}, {text: 'The point where x = 1, y = e⁻²', re: ['1 ?, ?(e|1 ?/ ?e|0?\\.135)']}], m: '$(0, 0)$ and $(1, e^{-2})$'},
-      {q: q('$f(x) = (x^2 - 3)e^x$', '(a) Find the exact coordinates of the stationary points of $y = f(x)$. <b>[6]</b>', '(b) The equation $f(x) = k$ has three different solutions. Find the range of $k$. <b>[2]</b>'), ask: 'Write the right answer to part (b).',
-        l: ['(a) $f\'(x) = 2xe^x + (x^2 - 3)e^x$', '$= e^x(x^2 + 2x - 3)$, and $e^x$ is never 0', '$(x + 3)(x - 1) = 0$, so $x = -3$ or $x = 1$', 'Maximum $(-3, 6e^{-3})$ and minimum $(1, -2e)$', '(b) The line $y = k$ must be between the two stationary points', 'So $-2e < k < 6e^{-3}$'], w: 4,
-        f: 'On the far left the curve comes down towards $y = 0$ and never crosses it. So a line below 0 misses that end and only meets the curve twice.', p: [{text: '0 < k < 6e⁻³', re: ['0 ?< ?k ?< ?(6|0?\\.29|0?\\.3)', '(6.*|0?\\.29\\d*|0?\\.3) ?> ?k ?> ?0', 'k ?> ?0\\b.*k ?< ?(6|0?\\.29|0?\\.3)', 'k ?< ?(6|0?\\.29|0?\\.3).*k ?> ?0\\b', 'between 0 and (6|0?\\.29|0?\\.3)']}], m: '$0 < k < 6e^{-3}$'},
-      {q: q('$f(x) = \\dfrac{\\ln x}{x^2}$, for $x > 0$', 'Find the exact set of values of $x$ for which $f$ is increasing. <b>[6]</b>'), ask: 'Write the right set of values.',
-        l: ['Let $u = \\ln x$ and $v = x^2$, so $u\' = \\frac1x$ and $v\' = 2x$', '$f\'(x) = \\dfrac{2x\\ln x - x}{x^4}$', '$= \\dfrac{2\\ln x - 1}{x^3}$', '$x^3 > 0$, so $f$ increases when $2\\ln x - 1 > 0$', '$\\ln x > \\frac12$, so $x > \\sqrt e$'], w: 1,
-        f: 'The quotient rule starts with $vu\'$: $\\dfrac{x^2 \\times \\frac1x - 2x\\ln x}{x^4}$. The other way round, every sign flips, and so does the answer.', p: [{text: 'x is between 0 and √e', re: ['x ?< ?(√ ?\\(?e|sqrt ?\\(?e|root e|e ?\\^|e½|1\\.6)', '(√ ?\\(?e\\)?|sqrt ?\\(?e\\)?|root e|e ?\\^.*|1\\.6\\d*) ?> ?x']}], m: '0 < x < √e'}]),
-    ctx: '{q}', parts: spotParts}
-},
 {id: 'ma-big-trig', name: 'Plan it: an identity, then hence solve', subj: 'maths', topic: 'Solving trig equations', spec: '1.5.6', tier: 1, start: 'K', steps: true,
   why: 'Part (b) is part (a) with a different angle in it. The marks go on not seeing that, on the range for the new angle, and on dividing solutions away.',
   K: {cases: [
@@ -74,7 +32,7 @@ CARDS.push(
           pick('How many solutions are there in the end?', ['3', '2', '1', '5'], '$\\sin 2x = 0$ gives $2x = \\pi$, and 0 and $2\\pi$ are not in the range. $\\cos 2x = \\frac13$ gives two more.'))}],
     ctx: '{q}', parts: STEPS}
 },
-{id: 'ma-big-parametric', name: 'Plan it: area under a parametric curve', subj: 'maths', topic: 'Parametric integration', spec: '1.8.2', tier: 1, start: 'K', steps: true,
+{id: 'ma-big-parametric', name: 'Plan it: area under a parametric curve', subj: 'maths', topic: 'Parametric integration', spec: '1.3.2', tier: 1, start: 'K', steps: true,
   why: 'In 2022 this kind of question had a mean of 1.9 out of 9. People changed it into $x$ and $y$, or left $x$ values as the limits.',
   K: {cases: [
       {q: q('A curve has equations $x = 4\\cos t$, $y = 3\\sin 2t$, for $0 \\le t \\le \\frac\\pi2$. $R$ is the region between the curve and the $x$-axis.', '(a) Show that the area of $R$ is $\\displaystyle\\int_0^{\\pi/2} 24\\sin^2 t\\cos t\\,dt$. <b>[5]</b>', '(b) Hence find the area of $R$. <b>[3]</b>', '(c) Find the gradient of the curve when $t = \\frac\\pi6$. <b>[3]</b>'),
@@ -192,17 +150,6 @@ CARDS.push(
         f: 'Dividing by $-4$ turns the inequality round: $k^2 + 10k - 75 < 0$. Check with $k = 100$: that line is nowhere near the circle.', p: [{text: 'k is between −15 and 5', re: ['[-−–] ?15 ?< ?k ?< ?5', '5 ?> ?k ?> ?[-−–] ?15', 'k ?> ?[-−–] ?15.*k ?< ?5', 'k ?< ?5.*k ?> ?[-−–] ?15', 'between [-−–] ?15 and 5']}], m: '−15 < k < 5'}]),
     ctx: '{q}', parts: spotParts}
 },
-{id: 'ma-big-parts', name: 'Find the slip: a definite integral by parts', subj: 'maths', topic: 'Integration by parts', spec: '1.8.7', tier: 1, start: 'K', steps: true,
-  why: 'There are two minus signs to look after: the one in the formula, and the one from the bottom limit. Put brackets round the second part.',
-  K: {cases: named([
-      {q: q('Find the exact value of $\\displaystyle\\int_1^e x^2\\ln x\\,dx$. <b>[5]</b>'),
-        l: ['$u = \\ln x$ and $\\frac{dv}{dx} = x^2$, so $\\frac{du}{dx} = \\frac1x$ and $v = \\frac{x^3}{3}$', '$\\Big[\\frac{x^3}{3}\\ln x\\Big]_1^e - \\displaystyle\\int_1^e \\frac{x^2}{3}\\,dx$', '$= \\frac{e^3}{3} - \\Big[\\frac{x^3}{9}\\Big]_1^e$', '$= \\frac{e^3}{3} - \\frac{e^3}{9} - \\frac19$', '$= \\frac{2e^3 - 1}{9}$'], w: 3,
-        f: '$-\\left(\\frac{e^3}{9} - \\frac19\\right)$ is $-\\frac{e^3}{9} + \\frac19$. The bracket was left out.', form: '$\\dfrac{ae^3 + b}{9}$', A: 2, B: 1, m: '$\\frac{e^3}{3} - \\frac{e^3}{9} + \\frac19 = \\frac{2e^3 + 1}{9}$'},
-      {q: q('Find the exact value of $\\displaystyle\\int_0^{\\pi/4} x\\cos 2x\\,dx$. <b>[5]</b>'),
-        l: ['$u = x$ and $\\frac{dv}{dx} = \\cos 2x$', '$\\frac{du}{dx} = 1$ and $v = \\frac12\\sin 2x$', '$\\Big[\\frac12x\\sin 2x\\Big]_0^{\\pi/4} - \\displaystyle\\int_0^{\\pi/4} \\frac12\\sin 2x\\,dx$', '$= \\Big[\\frac12x\\sin 2x - \\frac14\\cos 2x\\Big]_0^{\\pi/4}$', '$= \\frac\\pi8 + \\frac14$'], w: 3,
-        f: '$\\int\\frac12\\sin 2x\\,dx = -\\frac14\\cos 2x$, and there is already a minus in front. The two make a plus.', form: '$\\dfrac\\pi a + b$', A: 8, B: -0.25, m: '$\\Big[\\frac12x\\sin 2x + \\frac14\\cos 2x\\Big]_0^{\\pi/4} = \\frac\\pi8 - \\frac14$'}]),
-    ctx: '{q}', parts: subParts}
-},
 {id: 'ma-big-vectors', name: 'Find the slip: finding a point with vectors', subj: 'maths', topic: 'Vector problem solving', spec: '1.10.4', tier: 1, start: 'K', steps: true,
   why: 'Draw it, even badly. The order of the letters and the ratio are both much easier to see on a sketch.',
   K: {cases: named([
@@ -236,44 +183,6 @@ CARDS.push(
           pick('(c) Which range do you need for $2x + 1.08$?', ['$1.08$ up to $2\\pi + 1.08$', '$0$ up to $2\\pi$', '$1.08$ up to $\\pi + 1.08$', '$0$ up to $\\pi$'], 'Double both ends, then add 1.08. $\\sin^{-1}\\frac{10}{17} = 0.63$ is below the range, so use $\\pi - 0.63$ and $2\\pi + 0.63$.'))}],
     ctx: '{q}', parts: STEPS}
 },
-{id: 'ma-big-optimise', name: 'Plan it: the least possible value', subj: 'maths', topic: 'Tangents and stationary points', spec: '1.7.2', tier: 1, start: 'K', steps: true,
-  why: 'The first part gets rid of a letter so that you can differentiate. If you cannot do it, use the printed answer and carry on.',
-  K: {cases: [
-      {q: q('A sector of a circle has radius $r$ cm, angle $\\theta$ radians and area 100 cm².', '(a) Show that its perimeter, $P$ cm, is $P = 2r + \\dfrac{200}{r}$. <b>[4]</b>', '(b) Find the value of $r$ that makes $P$ least. <b>[3]</b>', '(c) Prove that it is a minimum. <b>[2]</b>', '(d) Find the least perimeter. <b>[1]</b>'),
-        ...plan(
-          pick('(a) Which letter do you get rid of?', ['$\\theta$, using $\\frac12r^2\\theta = 100$', '$r$, using $\\frac12r^2\\theta = 100$', '$\\theta$, using $r\\theta = 100$', '$\\theta$, using $\\pi r^2 = 100$'], 'The answer only has $r$ in it. The area gives $\\theta = \\frac{200}{r^2}$.'),
-          pick('(a) What is the perimeter before you substitute?', ['$2r + r\\theta$', '$r\\theta$', '$r + r\\theta$', '$2r + \\frac12r^2\\theta$'], 'Two straight edges and the arc. Leaving out the straight edges is the usual slip.'),
-          pick('(b) What is $\\frac{dP}{dr}$?', ['$2 - \\frac{200}{r^2}$', '$2 + \\frac{200}{r^2}$', '$2 + 200\\ln r$', '$2 - \\frac{200}{r}$'], 'Write it as $200r^{-1}$ first. In 2022 people turned $\\frac1r$ into $\\ln r$, which is integrating. It gives $r = 10$.'),
-          pick('(c) How do you prove it is a minimum?', ['Show that $\\frac{d^2P}{dr^2} = \\frac{400}{r^3}$ is positive at $r = 10$', 'Show that $\\frac{d^2P}{dr^2} = \\frac{400}{r^3}$ is equal to 0 at $r = 10$', 'Show that $\\frac{dP}{dr} = 2 - \\frac{200}{r^2}$ is 0 at $r = 10$', 'Show that $P$ is positive when you put in $r = 10$'], 'Put the number in and say that it is more than 0, so it is a minimum.'),
-          pick('(d) What do you write?', ['40 cm', '10 cm', '2 radians', '20 cm'], 'Put $r = 10$ back into $P$. Stopping at $r$ answers (b) twice.'))},
-      {q: q('A closed cylinder has radius $r$ cm, height $h$ cm and volume $250\\pi$ cm³.', '(a) Show that its surface area, $S$ cm², is $S = 2\\pi r^2 + \\dfrac{500\\pi}{r}$. <b>[4]</b>', '(b) Find the value of $r$ that makes $S$ least. <b>[4]</b>', '(c) Find the exact least surface area. <b>[2]</b>', '(d) The metal is bought as a rectangle. Give a reason why more than this will be needed. <b>[1]</b>'),
-        ...plan(
-          pick('(a) What is the surface area before you substitute?', ['$2\\pi r^2 + 2\\pi rh$', '$\\pi r^2 + 2\\pi rh$', '$2\\pi r^2 + \\pi r^2h$', '$4\\pi r^2$'], 'Closed means a top and a bottom.'),
-          pick('(a) What do you put in for $h$?', ['$\\frac{250}{r^2}$', '$\\frac{250\\pi}{r^2}$', '$\\frac{250}{\\pi r^2}$', '$\\frac{250}{r}$'], '$\\pi r^2h = 250\\pi$, and the $\\pi$ cancels.'),
-          pick('(b) $4\\pi r - \\frac{500\\pi}{r^2} = 0$. What next?', ['$r^3 = 125$', '$r^2 = 125$', '$r = 125$', '$r^3 = 500$'], 'Multiply by $r^2$ and divide by $4\\pi$. So $r = 5$.'),
-          pick('(c) What do you write?', ['$150\\pi$ cm²', '$471$ cm²', '$50\\pi$ cm²', '$5$ cm'], '$50\\pi + 100\\pi$. Exact means leave the $\\pi$ in.'),
-          pick('(d) Which reason scores?', ['Metal is wasted when the circles are cut out', 'The metal has a mass that was not included', 'The volume might not be exactly $250\\pi$ cm³', 'The value of $\\pi$ was rounded in the working'], 'It has to be about this model and this question. Joining the edges with an overlap would score as well.'))}],
-    ctx: '{q}', parts: STEPS}
-},
-{id: 'ma-big-rates', name: 'Plan it: connected rates of change', subj: 'maths', topic: 'Connected rates of change', spec: '1.7.3', tier: 1, start: 'K', steps: true,
-  why: 'Many people left this blank in 2023. Write down the rate you are given and the rate you want, and the chain rule tells you what is missing.',
-  K: {cases: [
-      {q: q('A spherical balloon has radius $r$ cm. Air goes in at 20 cm³ per second.', '(a) Find the rate at which the radius is increasing when $r = 5$. <b>[4]</b>', '(b) Find the rate at which the surface area is increasing at that moment. <b>[3]</b>'),
-        ...plan(
-          pick('What does “20 cm³ per second” tell you?', ['$\\frac{dV}{dt} = 20$', '$V = 20$', '$\\frac{dV}{dr} = 20$', '$\\frac{dr}{dt} = 20$'], 'The units give it away: volume over time.'),
-          pick('(a) You want $\\frac{dr}{dt}$. Which chain is right?', ['$\\frac{dr}{dt} = \\frac{dV}{dt} \\div \\frac{dV}{dr}$', '$\\frac{dr}{dt} = \\frac{dV}{dt} \\times \\frac{dV}{dr}$', '$\\frac{dr}{dt} = \\frac{dV}{dr} \\div \\frac{dV}{dt}$', '$\\frac{dr}{dt} = \\frac{dV}{dt} \\div V$'], '$\\frac{dr}{dt} = \\frac{dr}{dV} \\times \\frac{dV}{dt}$, and $\\frac{dr}{dV}$ is 1 over $\\frac{dV}{dr}$.'),
-          pick('(a) What is $\\frac{dV}{dr}$ when $r = 5$?', ['$100\\pi$', '$\\frac{500}{3}\\pi$', '$40\\pi$', '$25\\pi$'], '$V = \\frac43\\pi r^3$, so $\\frac{dV}{dr} = 4\\pi r^2$. That gives $\\frac{dr}{dt} = \\frac{1}{5\\pi}$.'),
-          pick('(b) What is (a) for?', ['$\\frac{dS}{dt} = \\frac{dS}{dr} \\times \\frac{dr}{dt}$', '$\\frac{dS}{dt} = \\frac{dS}{dr} \\div \\frac{dr}{dt}$', '$\\frac{dS}{dt} = \\frac{dV}{dt} \\times \\frac{dr}{dt}$', 'Nothing, because (b) starts again'], 'You already have $\\frac{dr}{dt}$, so you only need $\\frac{dS}{dr}$.'),
-          pick('(b) $S = 4\\pi r^2$. What is the answer?', ['8 cm² per second', '20 cm² per second', '$40\\pi$ cm² per second', '$\\frac{4}{\\pi}$ cm² per second'], '$8\\pi r \\times \\frac{1}{5\\pi} = 40\\pi \\times \\frac{1}{5\\pi} = 8$.'))},
-      {q: q('An upside-down cone is 20 cm high, and its open top has radius 10 cm. Water is poured in at 6 cm³ per second. After $t$ seconds the depth is $h$ cm.', '(a) Show that the volume of water is $V = \\frac{1}{12}\\pi h^3$. <b>[3]</b>', '(b) Find the rate at which the depth is increasing when $h = 4$. <b>[4]</b>', '(c) Explain what happens to this rate as the cone fills up. <b>[1]</b>'),
-        ...plan(
-          pick('(a) $V = \\frac13\\pi r^2h$. How do you get rid of $r$?', ['Similar triangles give $r = \\frac h2$', 'Similar triangles give $r = 2h$', 'Put in $r = 10$, the radius of the top', 'Pythagoras gives $r^2 = 20^2 - h^2$'], 'The water makes a smaller cone of the same shape, and $\\frac rh = \\frac{10}{20}$.'),
-          pick('(b) When do you put in $h = 4$?', ['After you differentiate', 'Before you differentiate', 'Before you find $V$', 'It makes no difference'], 'If you put it in first, $V$ is just a number and differentiates to 0.'),
-          pick('(b) What is $\\frac{dV}{dh}$?', ['$\\frac14\\pi h^2$', '$\\frac{1}{12}\\pi h^2$', '$\\frac{1}{48}\\pi h^4$', '$\\frac13\\pi h^2$'], '$3 \\times \\frac{1}{12} = \\frac14$. At $h = 4$ it is $4\\pi$.'),
-          pick('(b) What is $\\frac{dh}{dt}$?', ['$\\frac{6}{4\\pi}$', '$24\\pi$', '$\\frac{4\\pi}{6}$', '$\\frac{4}{6\\pi}$'], '$\\frac{dV}{dt} \\div \\frac{dV}{dh}$, which is 0.477 cm per second.'),
-          pick('(c) What happens to the rate?', ['It gets smaller, because the cone gets wider', 'It gets bigger, because there is more water', 'It stays the same, because 6 is constant', 'It gets smaller, because less water goes in'], 'The same 6 cm³ is spread over a wider surface.'))}],
-    ctx: '{q}', parts: STEPS}
-},
 {id: 'ma-big-fractions', name: 'Plan it: partial fractions, then hence', subj: 'maths', topic: 'Partial fractions', spec: '1.2.9', tier: 1, start: 'K', steps: true,
   why: 'The partial fractions are only worth 3 or 4 marks. The rest is for using them, so never go back to the original fraction.',
   K: {cases: [
@@ -291,25 +200,6 @@ CARDS.push(
           pick('(b) What is $g\'(x)$?', ['$\\frac{1}{(x + 1)^2} - \\frac{3}{(x - 2)^2}$', '$-\\ln|x + 1| + 3\\ln|x - 2|$', '$\\frac{-1}{(x + 1)^2} + \\frac{3}{(x - 2)^2}$', '$2 + \\frac{1}{(x + 1)^2} - \\frac{3}{(x - 2)^2}$'], 'Each one is a power of $-1$, so the sign flips. No quotient rule is needed.'),
           pick('(c) Why is $g\'(x)$ negative for $x > 2$?', ['$x + 1 > x - 2 > 0$, so the second fraction is bigger', '$x + 1$ and $x - 2$ are both positive when $x > 2$', '$g\'(3) = \\frac{1}{16} - 3$, and that is less than 0', 'Both of the fractions are negative when $x > 2$'], 'One value is not a proof. You have to compare them for every $x$.'),
           pick('(d) What is the range?', ['$g(x) > 2$', '$g(x) > 0$', '$g(x) < 2$', '$g(x) \\ge 2$'], 'It comes down from very large values towards the 2 in (a), and never reaches it.'))}],
-    ctx: '{q}', parts: STEPS}
-},
-{id: 'ma-big-area', name: 'Plan it: an area with a line and a curve', subj: 'maths', topic: 'Definite integrals and areas', spec: '1.8.2', tier: 1, start: 'K', steps: true,
-  why: 'Sketch it and shade it before you integrate. Most lost marks are for the wrong region and not for the integrating.',
-  K: {cases: [
-      {q: q('The curve $C$ has equation $y = 6x - x^2$. The line $l$ is the tangent to $C$ at $P(4, 8)$.', '(a) Show that $l$ has equation $y = 16 - 2x$. <b>[3]</b>', '(b) $R$ is the region between $C$, $l$ and the $x$-axis, to the right of $P$. Find the exact area of $R$. <b>[6]</b>'),
-        ...plan(
-          pick('(a) Where does the gradient come from?', ['$\\frac{dy}{dx} = 6 - 2x$ at $x = 4$', '$\\frac{dy}{dx} = 0$ at $P$', '$\\frac84$, from $O$ to $P$', '$-1 \\div (6 - 2x)$ at $x = 4$'], 'It is $-2$. The last one would be the normal.'),
-          pick('(b) Where do $C$ and $l$ cross the $x$-axis, to the right of $P$?', ['$C$ at 6 and $l$ at 8', '$C$ at 8 and $l$ at 6', 'Both at 6', '$C$ at 0 and $l$ at 8'], 'They cross in different places, so one integral will not do it.'),
-          pick('(b) What is the plan?', ['Triangle under $l$, minus the area under $C$', 'Triangle under $l$, plus the area under $C$', '$\\int_4^8 (l - C)\\,dx$ in one go', '$\\int_4^6 (l - C)\\,dx$ in one go'], 'After $x = 6$ the curve is below the axis, so line minus curve would count too much. Stopping at 6 misses a piece.'),
-          pick('(b) How big is the triangle?', ['16', '32', '8', '64'], 'From 4 to 8 along the bottom, and 8 high.'),
-          pick('(b) What are the limits for the area under $C$?', ['4 to 6', '0 to 6', '4 to 8', '6 to 8'], 'It gives $\\frac{28}{3}$, so $R = 16 - \\frac{28}{3} = \\frac{20}{3}$.'))},
-      {q: q('The curve $C$ has equation $y = x^2 - 2x - 3$ and the line $l$ has equation $y = x + 1$.', '(a) Find the area of the region between $C$ and $l$. <b>[6]</b>', '(b) Find the total area between $C$ and the $x$-axis from $x = 0$ to $x = 5$. <b>[5]</b>'),
-        ...plan(
-          pick('(a) What gives you the limits?', ['$x^2 - 2x - 3 = x + 1$', '$x^2 - 2x - 3 = 0$', '$x + 1 = 0$', '$2x - 2 = 1$'], 'They meet at $x = -1$ and $x = 4$.'),
-          pick('(a) What do you integrate?', ['$(x + 1) - (x^2 - 2x - 3)$', '$(x^2 - 2x - 3) - (x + 1)$', '$(x + 1) + (x^2 - 2x - 3)$', '$(x + 1)(x^2 - 2x - 3)$'], 'Top minus bottom. It does not matter that some of it is below the axis. The area is $\\frac{125}{6}$.'),
-          pick('(b) What do you need before you integrate?', ['Where $C$ crosses the $x$-axis', 'Where $C$ meets $l$', 'The turning point of $C$', 'The gradient of $C$ at $x = 5$'], 'It crosses at $x = 3$, which is between 0 and 5.'),
-          pick('(b) How do you split it?', ['0 to 3, and 3 to 5', '0 to 1, and 1 to 5', '0 to 4, and 4 to 5', 'You do not need to split it'], 'It is below the axis up to 3 and above it afterwards.'),
-          pick('(b) The two integrals are $-9$ and $\\frac{32}{3}$. What is the total area?', ['$\\frac{59}{3}$', '$\\frac53$', '$-\\frac{59}{3}$', '$96$'], 'Add the sizes: $9 + \\frac{32}{3}$. One integral from 0 to 5 would give $\\frac53$.'))}],
     ctx: '{q}', parts: STEPS}
 },
 {id: 'ma-big-circles', name: 'Plan it: circles you should draw first', subj: 'maths', topic: 'Circles', spec: '1.3.1', tier: 1, start: 'K', steps: true,
