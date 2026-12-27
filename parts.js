@@ -158,8 +158,8 @@
     'ma-big-series': '1.4.1 1.4.2', 'ma-roundup': '1.6.4', 'ma-big-geometric': '1.6.4',
     'ma-nosol': '1.5.3', 'ma-angledouble': '1.8.1', 'ma-divide': '1.5.5', 'ma-radmode': '1.8.1', 'ma-big-trig': '1.5.5',
     'ma-propmodel': '1.7.1', 'ma-ratesign': '1.7.1', 'ma-big-model': '1.6.4 1.7.1',
-    'ma-dcos': '1.7.3', 'ma-normal': '1.7.1', 'ma-big-stationary': '1.7.1 1.7.3', 'ma-big-optimise': '1.5.0', 'ma-flipdx': '1.5.4',
-    'ma-intln': '1.8.4', 'ma-rewrite': '1.5.4 1.5.5', 'ma-big-area': '1.7.2', 'ma-limitsum': '1.8.2', 'ma-big-substitution': '1.5.5', 'ma-whichu': '1.8.4',
+    'ma-dcos': '1.7.3', 'ma-big-stationary': '1.7.3',
+    'ma-intln': '1.8.4', 'ma-rewrite': '1.5.4 1.5.5', 'ma-limitsum': '1.8.2', 'ma-big-substitution': '1.5.5',
     'ma-big-numerical': '1.7.1 1.7.3 1.9.0 1.9.2', 'ma-nrfail': '1.7.1 1.7.3', 'ma-trapezium': '1.7.0', 'ma-big-trapezium': '1.6.3 1.7.0',
     'ma-normapprox': '2.4.0', 'ma-continuity': '2.4.0', 'ma-hypotheses': '2.5.2', 'ma-conclusion': '2.5.2', 'ma-testfault': '2.5.2', 'ma-samplemean': '2.4.1 2.5.2',
     'ma-displacement': '3.7.3', 'ma-suvatorcalc': '3.7.3', 'ma-speedvector': '3.7.3', 'ma-missingforce': '3.8.5', 'ma-slack': '3.8.5', 'ma-ladder': '3.8.5'

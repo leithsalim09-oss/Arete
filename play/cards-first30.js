@@ -381,36 +381,6 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'Given that {q}, find the exact value of $\\cos 2A$. A fraction or a decimal is fine.', label: '$\\cos 2A =$', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
 },
 {
-  id: 'ma-modulus', replaces: ["solve |f(x)| = g(x)"], name: 'Checking modulus solutions', subj: 'maths', topic: 'The modulus function', start: 'Q',
-  why: 'Modulus equations give one false solution on purpose, and keeping it loses the last mark.',
-  J: [{kind: 'pick', prompt: 'You solve $|2x - 3| = 5x - 10$ using both branches and get two values of $x$. What must you do next?', options: ['Put each value back in the original equation and reject any that fail', 'Give both values as the answer', 'Keep only the positive value', 'Keep only the value from the positive branch'], answer: 0, why: 'Each branch is only true for some $x$. A value from the wrong side does not satisfy the original equation.'}],
-  Q: {cases: [
-      {q: '$30 - 6x = 5|x - 2| + 4$', o: ['$x = \\frac{36}{11}$', '$x = 16$'], a: [0], n: 1, y: 'At $x = 16$ the left side is $-66$, but the right side can never be less than 4.'},
-      {q: '$|2x - 3| = 5x - 10$', o: ['$x = \\frac73$', '$x = \\frac{13}{7}$'], a: [0], n: 1, y: 'At $x = \\frac{13}{7}$ the right side is $-\\frac57$, and a modulus is never negative.'},
-      {q: '$|x - 4| = 2x + 1$', o: ['$x = 1$', '$x = -5$'], a: [0], n: 1, y: 'At $x = -5$ the right side is $-9$, and a modulus is never negative.'},
-      {q: '$|2x - 5| = x + 1$', o: ['$x = 6$', '$x = \\frac43$'], a: [0, 1], n: 2, y: 'Both work this time: $7 = 7$ and $\\frac73 = \\frac73$. You still have to check.'}],
-    parts: [{kind: 'multi', prompt: 'Solving {q} gives the two values below. Tap every value that is a solution.', options: '{o}', answers: '{a}', need: '{n}', why: '{y}'}]},
-  K: {cases: [
-      {q: '$|2x - 6| + 5 = k$', o: ['$k < 5$', '$k < 0$', '$k < 3$', '$k > 5$'], y: 'The least value of the left side is 5, at the vertex. Below that there is nothing to meet.'},
-      {q: '$12 - 3|x + 1| = k$', o: ['$k > 12$', '$k < 12$', '$k > 0$', '$k < -1$'], y: 'The graph is upside down with its vertex at $(-1, 12)$, so it never goes above 12.'},
-      {q: '$4|x - 7| - 2 = k$', o: ['$k < -2$', '$k < 0$', '$k > -2$', '$k < 7$'], y: 'The vertex is at $(7, -2)$, so the left side is never below $-2$.'}],
-    parts: [{kind: 'pick', prompt: 'For which values of $k$ does {q} have no solutions?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-substitution', replaces: ["definite integral by substitution: what changes with u"], name: 'What changes in a substitution', subj: 'maths', topic: 'Integration by substitution', start: 'Q',
-  why: 'Forgetting the limits or the $dx$ loses marks even when the integration is right.',
-  Q: [{kind: 'type', prompt: 'You use a substitution $u = g(x)$ on a definite integral. State the three things you must change.', points: [
-      {text: 'The limits, from x values to u values', ways: [[['limit*', 'bound*']]]},
-      {text: 'dx, replaced using du/dx', ways: [[['dx', 'du', 'du dx']]]},
-      {text: 'Every x in the integrand, written in terms of u', ways: [[["x's", 'xs', 'every x', 'all x', 'all the x', 'x terms', 'terms of u', 'into u', 'inside']], [['integrand', 'function', 'expression'], ['every', 'all', 'rest', 'whole', 'replace*', 'rewrit*', 'convert*']]]}],
-      model: 'The limits, $dx$, and every $x$ in the integrand.'}],
-  K: {cases: [
-      {q: '$\\displaystyle\\int_0^4 \\dfrac{x}{\\sqrt{2x+1}}\\,dx$ with $u = 2x + 1$', lo: 1, hi: 9, d: ['$\\frac12\\,du$', '$2\\,du$', '$du$', '$\\frac{1}{x}\\,du$'], y: '$\\frac{du}{dx} = 2$, so $dx = \\frac12\\,du$. At $x = 0$, $u = 1$ and at $x = 4$, $u = 9$.'},
-      {q: '$\\displaystyle\\int_1^3 x(x^2 + 1)^4\\,dx$ with $u = x^2 + 1$', lo: 2, hi: 10, d: ['$\\frac{1}{2x}\\,du$', '$2x\\,du$', '$\\frac12\\,du$', '$du$'], y: '$\\frac{du}{dx} = 2x$, so $dx = \\frac{1}{2x}\\,du$ and the $x$ cancels. At $x = 1$, $u = 2$ and at $x = 3$, $u = 10$.'},
-      {q: '$\\displaystyle\\int_4^{25} \\dfrac{1}{x + \\sqrt x}\\,dx$ with $u = \\sqrt x$', lo: 2, hi: 5, d: ['$2u\\,du$', '$\\frac{1}{2u}\\,du$', '$u^2\\,du$', '$2\\,du$'], y: '$x = u^2$, so $dx = 2u\\,du$. At $x = 4$, $u = 2$ and at $x = 25$, $u = 5$.'}],
-    parts: [{kind: 'num', prompt: 'You find {q}.', label: 'New lower limit', answer: '{lo}', tol: 0}, {kind: 'num', label: 'New upper limit', answer: '{hi}', tol: 0}, {kind: 'pick', prompt: 'What replaces $dx$?', options: '{d}', answer: 0, why: '{y}'}]}
-},
-{
   id: 'ma-trapezium', replaces: ["trapezium rule on a convex curve"], name: 'Trapezium rule: strips and over or under', subj: 'maths', topic: 'The trapezium rule', start: 'Q',
   why: 'The formula is in the booklet. The width and the over or underestimate explanation are not.',
   Q: {cases: [
