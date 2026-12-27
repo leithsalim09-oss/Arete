@@ -8,6 +8,9 @@ The circuit is an invented 16-turn track, 4.9 km, built in Blender (the `bpy` pa
 - `post.py ../img`: adds the glow and writes the `.webp` files.
 - `wide.py`: the circuit for the simulator's screen, the picture for the Season page, and the circuit in numbers (`../world.js`), which the live drive is built from.
 - `simulator.py`: the room, the rig, the cockpit and the steering wheel, as layers. Run `cockpit_fix.py` on the cockpit afterwards. The cockpit has the same lens as the camera in `../drive.js`, so change both together.
+- `mirrors.py`: cuts the glass out of the cockpit's mirrors, last. The live drive draws the road behind there.
+- `car.py`: the race car as numbers (`../car.js`). `tex.py`: the tarmac, grass, gravel and crowd. `garage.py`: one pit garage. Save its picture as `../img/garage.webp`.
+- `finish.py` and `finish_post.py`: the car on the wet straight, for the result page.
 - `export.py`: writes the centre line as it falls on each picture (`../track.js`).
 
 `../drive.js` is the live drive. It uses three.js 0.184, kept in `../vendor`.

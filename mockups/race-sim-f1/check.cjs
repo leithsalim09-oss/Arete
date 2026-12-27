@@ -6,12 +6,12 @@ const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad =
 (async () => {
   await new Promise((k) => s.listen(0, k)); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await (await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })).newPage(); p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => fail(e.message)); p.on('console', (m) => m.type() === 'error' && fail(m.text(), m.location().url));
-  const tx = (q) => p.locator(q).first().innerText(), tools = { maths: 3, econ: 2, cs: 1 }; await p.goto(`http://localhost:${s.address().port}/`);
+  const tx = (q) => p.locator(q).first().innerText(), tools = { maths: 3, econ: 2, cs: 1 }; await p.goto(`http://localhost:${s.address().port}/`); await p.waitForFunction(() => window.RACE && RACE.drive() && (RACE.drive().stop = true), null, { timeout: 20000 }); // the drive is drawn only where it is looked at: there is no graphics card here
   for (const [sid, m, g] of [['maths', 100, 'A*'], ['cs', 25, 'B'], ['econ', 75, 'A']]) {
-    await p.waitForSelector('#facts .go'); await p.click('[data-pick="3"]'); await p.click(`[data-own=sid][data-v=${sid}]`); await p.click(`[data-own=marks][data-v="${m}"]`); await p.click(`[data-own=rank][data-v="${g}"]`);
+    await p.waitForSelector('#facts .go'); if (await p.locator('#wall button').count() !== 4) fail('papers on the screen'); await p.click('[data-pick="3"]'); await p.click(`[data-own=sid][data-v=${sid}]`); await p.click(`[data-own=marks][data-v="${m}"]`); await p.click(`[data-own=rank][data-v="${g}"]`);
     await p.locator('.tops [aria-pressed=false]').first().click(); await p.click('[data-do=use]'); await p.waitForTimeout(300);
-    await p.click('[data-do=grid]'); await p.click('[data-do=lights]'); await p.waitForSelector('.book', { timeout: 15000 });
-    if (await p.locator('.order [role=listitem]:not(.off)').count() !== 5) fail('running order', sid); if (!await p.evaluate(() => { const c = document.querySelector('.onboard canvas'), d = window.RACE.drive(); if (!c || !d) return false; const a = d.S.me; d.draw(0.2); return c.width > 100 && d.S.me > a; })) fail('no live drive', sid);
+    await p.click('[data-do=grid]'); await p.waitForSelector('.book', { timeout: 15000 });
+    if (await p.locator('.order [role=listitem]:not(.off)').count() !== 5) fail('running order', sid); if (!await p.evaluate(() => { const c = document.querySelector('.onboard canvas'), d = window.RACE.drive(); if (!c || !d) return false; d.draw(0.05); const a = d.S.me; d.draw(0.2); return c.width > 100 && d.S.me > a; })) fail('no live drive', sid);
     await p.click('.onboard'); if (!await p.locator('#stage canvas').count()) fail('watching the race', sid); await p.click('.paperup'); if (!await p.locator('.onboard canvas').count()) fail('back to the paper', sid);
     const n = await p.locator('.tower button').count(); if (await p.locator('.dock [data-win]').count() !== tools[sid]) fail('wrong windows', sid);
     for (let i = 0; i < n; i++) {
@@ -29,12 +29,12 @@ const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad =
       const st = p.locator('[data-step="1"]').first(); if (await st.count()) { await st.click(); await st.click(); } else if (await p.locator('.pt').count()) await p.locator('.pt').first().click();
       if (i < n - 1) await p.click('[data-do=mnext]');
     }
-    const sum = (await p.locator('.tower em').allInnerTexts()).reduce((a, x) => a + (parseInt(x) || 0), 0), top = parseInt(await tx('#left b')); await p.click('[data-do=mnext]');
+    const sum = (await p.locator('.tower em').allInnerTexts()).reduce((a, x) => a + (parseInt(x) || 0), 0), top = parseInt(await tx('#left b')); if (await p.evaluate(() => { const a = document.querySelector('.tally .tower').getBoundingClientRect(), b = document.querySelector('.bookwrap').getBoundingClientRect(), d = document.querySelector('.dock'); return a.bottom > b.top || d.scrollWidth > d.clientWidth; })) fail('marking does not fit', sid); await p.click('[data-do=mnext]');
     const big = await tx('.big'); if (top !== sum || parseInt(big) !== sum) fail('marks do not add up', sid, sum, top, big);
     if (parseInt(big) >= Math.ceil(m * 0.75) && !/^[123](st|nd|rd)/.test(await tx('.place'))) fail('a pass is not on the podium', sid);
     if (await p.evaluate(() => document.querySelector('#view').scrollHeight > innerHeight + 1)) fail('result scrolls', sid);
-    if (await p.locator('#lap .chip').count() !== n) fail('lap on the screen', sid); if (await p.evaluate(() => { const r = [...document.querySelectorAll('.card,.finish')].map((z) => z.getBoundingClientRect()); return r.some((z) => z.left < 0 || z.right > innerWidth || z.bottom > innerHeight); })) fail('result does not fit', sid);
-    await p.click('.stand [data-do=times]'); if (await p.locator('.rows2 > div').count() !== n) fail('times', sid); await p.click('.times [data-do=times]');
+    if (await p.locator('.lapline .tower button').count() !== n) fail('lap', sid); if (await p.evaluate(() => { const r = ['.finish', '.nextup', '.lapline'].map((q) => document.querySelector(q).getBoundingClientRect()); return r.some((z, i) => z.left < 0 || z.right > innerWidth || z.bottom > innerHeight || (i && z.top < r[i - 1].bottom)); })) fail('result does not fit', sid);
+    await p.click('.lapline [data-do=times]'); if (await p.locator('.rows2 > div').count() !== n) fail('times', sid); await p.click('.times [data-do=times]');
     console.log(sid, n + ' sectors', big.replace(/\s+/g, ' ')); await p.click('.nextup [data-do=home]');
   }
   await b.close(); s.close(); console.log(bad ? bad + ' problems' : 'no problems'); process.exit(bad ? 1 : 0);

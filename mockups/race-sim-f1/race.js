@@ -1,4 +1,4 @@
-/* Race sim as a racing simulator, as a mock-up. Pick the race, get in, wait for the lights, sit the paper against nine cars, mark it, see the lap on the big screen.
+/* Race sim as a racing simulator, as a mock-up. Pick the race, get in, five lights, sit the paper against nine cars, mark it, see the result.
    Questions, mark schemes and the three papers came from the real app. Nothing here is saved.
    A sector is one written question, or a page of multiple choice. One mark is one lap.
    The nine other cars are made up: each has its own steady pace and its own final mark. */
@@ -44,13 +44,14 @@
 
   let P = null;
   /* ---------- the simulator: the room, and the cockpit, which moves between the whole page and the timing column ---------- */
-  stage.innerHTML = `<div id="room" class="plate"><img src="img/room.webp" alt=""><div class="host"></div><svg id="lap" viewBox="0 0 1440 900"></svg><img src="img/rig.webp" alt=""></div><div id="shade"></div>`;
+  stage.innerHTML = `<div id="room" class="plate"><img src="img/room.webp" alt=""><div class="host"></div><img src="img/rig.webp" alt=""></div><img id="hero" src="img/finish.webp" alt=""><div id="shade"></div>`;
   const cab = document.createElement('div'); cab.id = 'cab'; const LED = 15;
   cab.innerHTML = `<div class="host"></div><img class="tub" src="img/cockpit.webp" alt=""><div class="wheel"><img src="img/wheel.webp" alt=""><div class="leds">${'<i></i>'.repeat(LED)}</div><div class="disp"><div><small>Lap</small><b data-r="lap"></b></div><div class="mid"><b data-r="speed"></b><small>km/h</small></div><div><small>Place</small><b data-r="place"></b></div><p data-r="time"></p></div></div>`; stage.prepend(cab);
   const out = Object.fromEntries($$('[data-r]', cab).map((b) => [b.dataset.r, b])), leds = $$('.leds i', cab), wheel = $('.wheel', cab), write = (k, v) => { if (out[k].textContent !== String(v)) out[k].textContent = v; };
   let drive = null, whole = false; // the live 3D drive, once it has loaded; without it the still pictures stay
   const seat = (parent, mode) => { if (cab.parentNode !== parent) parent.prepend(cab); cab.classList.toggle('whole', mode === 'full'); if (drive) drive.put(mode, $('.host', cab)); };
-  const inRoom = () => { if (drive) { drive.put('room', $('#room .host')); drive.whole(whole); } };
+  const inRoom = () => { if (drive) { drive.put('room', $('#room .host')); drive.whole(whole); } }, rest = () => { if (drive) drive.put('', null); };
+  const GLASS = [[[0, 0.5675], [0.1348, 0.5631], [0.1348, 0.6225], [0, 0.6294]], [[0.8652, 0.5631], [1, 0.5675], [1, 0.6294], [0.8652, 0.6225]]]; // the two mirrors in the cockpit picture, as shares of it: see art/mirrors.py
 
   /* ---------- the race: nine made-up rivals, and you ---------- */
   const N = [28, 34, 39, 52, 61, 68, 73, 85, 96], TIME = [1.03, 0.9, 1.1, 0.985, 1.15, 0.935, 1.06, 0.965, 1.01], SCORE = [0.65, 0.83, 0.55, 0.92, 0.48, 0.69, 0.41, 0.73, 0.6], GRID = [6, 0, 7, 3, 8, 1, 9, 2, 4], MINE = 5; // time against yours for every mark, share of the marks, place on the grid
@@ -68,13 +69,13 @@
       S.me = live.at; S.speed = live.v; S.off = 3.3 * Math.max(0, 1 - Math.max(0, live.at + 40) / 170); S.others = N.map((_, k) => Object.assign(S.others[k] || {}, { d: live.them[k] - live.at, side: (GRID[k] % 2 ? 3.3 : -2.9) * Math.max(0.45, 1 - Math.max(0, live.them[k] + 40) / 300) }));
     } else if (v === 'sit' && P) {
       const e = each(), u = P.units[P.u], mine = where() * P.marks, slow = frac(u, P.u) >= 0.97 ? 0.6 : 1; live.pace = (live.pace || 1) + (slow - (live.pace || 1)) * Math.min(1, dt * 0.6); live.lap += dt / e * live.pace; const m = D.metres(live.lap), t = elapsed(); S.speed = D.speedAt(m) * D.LAP / e * live.pace; S.me = m; S.off = 0; S.lit = 0;
-      S.others = N.map((_, k) => { const w = done(k, t) - mine; live.gap[k] += (w - live.gap[k]) * Math.min(1, dt * 0.5); let d = D.metres(live.lap + live.gap[k]) - m; d = ((d + D.LEN / 2) % D.LEN + D.LEN) % D.LEN - D.LEN / 2; return Object.assign(S.others[k] || {}, { d, side: [-1.9, 0.3, 2.2][k % 3] }); });
-    } else if (v === 'result') { S.speed = 60; S.me += D.speedAt(S.me) * dt * 1.6; S.off = 0; S.lit = 0; return; } else { S.speed *= 0.9; return; }
+      S.others = N.map((_, k) => { const w = done(k, t) - mine; live.gap[k] += (w - live.gap[k]) * Math.min(1, dt * 0.5); let d = D.metres(live.lap + live.gap[k]) - m; d = ((d + D.LEN / 2) % D.LEN + D.LEN) % D.LEN - D.LEN / 2; return Object.assign(S.others[k] || {}, { real: d, d: 13 * Math.asinh(d / 13), side: [-1.9, 0.3, 2.2][k % 3] }); }); // the road shows gaps closer than they are, in the same order; the map shows them as they are
+    } else { S.speed *= 0.9; return; }
     if (v !== 'before') { const f = S.speed / 89, on = v === 'grid' && !live.go ? 0 : Math.round((0.25 + 0.75 * ((f * 7.6) % 1)) * LED * (f > 0.02 ? 1 : 0)); leds.forEach((z, i) => { z.className = i < on ? (i < 5 ? 'a' : i < 10 ? 'b' : 'c') : ''; }); wheel.style.transform = `rotate(${(D.steer() * 62).toFixed(2)}deg)`; write('speed', Math.round(S.speed * 3.6)); if (v === 'grid') { write('lap', 1); write('place', MINE + 1); write('time', mmss(P.mins * 60 - (live.go ? (performance.now() - live.go) / 1000 : 0))); } }
   };
-  import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before' || v === 'result') inRoom(); else if (v === 'grid') d.put('full', $('.host', cab)); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
-  const lit = (n) => { if (drive) drive.S.lit = n; $$('.five i').forEach((z, i) => z.classList.toggle('on', i < n)); };
-  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('bare', 'watch', 'calmrace'); if (cab.parentNode !== stage) seat(stage, 'full'); if (v === 'before' || v === 'result') inRoom(); else if (v === 'grid') seat(stage, 'full'); scrollTo(0, 0); };
+  import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.glass(GLASS); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before') inRoom(); else if (v === 'grid') d.put('full', $('.host', cab)); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
+  const lit = (n) => { if (drive) drive.S.lit = n; };
+  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('bare', 'watch', 'calmrace'); if (v === 'before') { seat(stage, 'full'); inRoom(); } else if (v === 'grid') seat(stage, 'full'); else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
 
   /* ---------- before: pick the race ---------- */
   const EXAM = { econ: 'Economics mock, 9 February', maths: 'Maths mock, 10 February', cs: 'Computer Science mock, 11 February' };
@@ -85,14 +86,22 @@
   const offer = () => (pick < 3 ? ready[pick] : { sid: own.sid, name: ownName(), rank: own.rank, marks: own.marks, topics: own.topics.slice() });
   const before = () => {
     P = null; whole = false; state('before'); lit(0); building = false;
-    view.innerHTML = `${mast()}<section id="title"></section><section id="races" aria-label="Races"></section><div class="seg screen" role="group" aria-label="On the screen"><button data-screen="0" aria-pressed="${!whole}">From the seat</button><button data-screen="1" aria-pressed="${whole}">Whole track</button></div><section id="facts"></section><section id="build" hidden></section>`; choose(pick);
+    view.innerHTML = `${mast()}<section id="title"></section><section id="wall" aria-label="Pick your paper"></section><div class="seg screen" role="group" aria-label="On the screen"><button data-screen="0" aria-pressed="${!whole}">From the seat</button><button data-screen="1" aria-pressed="${whole}">Whole track</button></div><section id="facts"></section><section id="build" hidden></section>`; choose(pick);
   };
+  // the papers stand on the wraparound screen: each is a real button, bent to where its corners fall in the room picture (1440 by 900). Same screen and lens as art/simulator.py
+  const onScreen = (a, h) => { const X = 5.2 * Math.sin(a), Y = 5.2 * Math.cos(a) + 4.55, Z = h - 2.02, t = Math.atan2(-0.4, 6.05), far = Y * Math.cos(t) + Z * Math.sin(t), up = Z * Math.cos(t) - Y * Math.sin(t), z = 23 / 36 * 1440; return [720 + X / far * z, 450 - up / far * z]; };
+  const CW = 460, CH = 270, bend = (mid) => {
+    const a = (mid - 14.6) * Math.PI / 180, b = (mid + 14.6) * Math.PI / 180, [p, q, u, v] = [[a, 3.1], [b, 3.1], [b, 1.55], [a, 1.55]].map((z) => onScreen(...z)), x1 = q[0] - u[0], y1 = q[1] - u[1], x2 = v[0] - u[0], y2 = v[1] - u[1], sx = p[0] - q[0] + u[0] - v[0], sy = p[1] - q[1] + u[1] - v[1], n = x1 * y2 - x2 * y1, g = (sx * y2 - x2 * sy) / n, h = (x1 * sy - sx * y1) / n;
+    return `matrix3d(${[(q[0] - p[0] + g * q[0]) / CW, (q[1] - p[1] + g * q[1]) / CW, 0, g / CW, (v[0] - p[0] + h * v[0]) / CH, (v[1] - p[1] + h * v[1]) / CH, 0, h / CH, 0, 0, 1, 0, p[0], p[1], 0, 1].map((z) => +z.toFixed(8)).join()})`;
+  }, BEND = [-46.5, -15.5, 15.5, 46.5].map(bend), fit = () => document.body.style.setProperty('--k', Math.max(innerWidth / 1440, innerHeight / 900)); addEventListener('resize', fit); fit();
   const choose = async (i) => {
     pick = i; const o = offer(), my = ++turnNo;
-    $('#races').innerHTML = `<h2>Pick your race</h2>${ready.map((r, k) => `<button data-pick="${k}" aria-pressed="${k === pick}"><span>${esc(r.name)}<small>${EXAM[r.sid]}</small></span>${rk(r.rank)}<em>${r.marks} marks</em></button>`).join('')}<button data-pick="3" aria-pressed="${pick === 3}"><span>Build your own<small>Choose topics, grade and marks</small></span></button>`;
-    $('#title').innerHTML = `<h1>${esc(o.name)}</h1><p>${SUB[o.sid].name} at grade ${rk(o.rank)}</p>`;
+    const card = (k, top, name, foot) => `<button data-pick="${k}" aria-pressed="${k === pick}" style="transform:${BEND[k]}"><small>${top}</small><b>${esc(name)}</b><span>${foot}</span></button>`;
+    $('#wall').innerHTML = ready.map((r, k) => card(k, SUB[r.sid].name, r.name, `${rk(r.rank)} ${r.marks} marks, ${r.mins} min`)).join('') + card(3, 'Build your own', pick === 3 ? o.name : 'Choose the topics', pick === 3 ? `${rk(o.rank)} ${plural(o.marks, 'mark')}, ${SUB[o.sid].name}` : 'And the grade and length');
+    $('#title').innerHTML = `<h1>${esc(o.name)}</h1><p>${pick < 3 ? EXAM[o.sid] : SUB[o.sid].name + ', your own race'}. You can use ${ALLOW[o.sid].map((k) => SAY[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>`;
     race = await gather(o); if (my !== turnNo || document.body.dataset.view !== 'before' || !race) return;
-    $('#facts').innerHTML = `<dl><div><dt>Race distance</dt><dd>${race.marks}<small> laps, one for each mark</small></dd></div><div><dt>Race time</dt><dd>${race.mins}<small> min</small></dd></div><div><dt>Target</dt><dd>${passAt(race.marks)}<small> marks to pass</small></dd></div></dl><button class="go" data-do="grid">Get in the car</button>`;
+    if (pick === 3) $('#wall [data-pick="3"] span').innerHTML = `${rk(o.rank)} ${plural(race.marks, 'mark')}, ${SUB[o.sid].name}`; // a topic can run out of questions before the marks asked for
+    $('#facts').innerHTML = `<dl><div><dt>Race distance</dt><dd>${race.marks}<small> laps, one for each mark</small></dd></div><div><dt>Race time</dt><dd>${race.mins}<small> min</small></dd></div><div><dt>Target</dt><dd>${passAt(race.marks)}<small> marks to pass</small></dd></div><div><dt>You start</dt><dd>${ord(MINE + 1)}<small> of 10</small></dd></div></dl><button class="go" data-do="grid">Get in the car</button>`;
   };
   const build = () => {
     building = true; const s = SUB[own.sid], groups = [...new Set(s.topics.map((t) => t.group))], b = $('#build'), y = $('.tops') ? $('.tops').scrollTop : 0; if (!groups.includes(own.chap)) own.chap = (TOPIC[own.topics[0]] || {}).group || groups[0];
@@ -105,20 +114,20 @@
 
   /* ---------- the grid: five red lights, then the clock ---------- */
   const toGrid = () => {
-    P = race; if (!P) return; turnNo++; live.go = 0; state('grid'); lit(0); document.body.classList.remove('off');
-    view.innerHTML = `${mast()}<section id="brief"><h1>${esc(P.name)}</h1><p>${P.marks} marks in ${P.mins} minutes, starting ${ord(MINE + 1)} of 10. You can use ${ALLOW[P.sid].map((k) => SAY[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p><p class="acts"><button class="go" data-do="lights">Start the lights</button><button class="line" data-do="home">Get out</button></p><p class="soft">The clock starts when all five go out.</p></section><div class="five" aria-hidden="true">${'<i></i>'.repeat(5)}</div>`;
+    P = race; if (!P) return; turnNo++; live.go = 0; state('grid'); lit(0); 
+    view.innerHTML = `${mast()}<p class="acts leave"><button class="line" data-do="home">Get out</button><button class="line" data-do="skip">Skip to the paper</button></p>`; lights();
   };
-  const lights = async () => {
-    const my = ++turnNo, gone = () => my !== turnNo || document.body.dataset.view !== 'grid'; $('#brief').classList.add('quiet');
-    await wait(calm ? 100 : 700); for (let i = 1; i <= 5; i++) { if (gone()) return; lit(i); await wait(calm ? 250 : 950); }
-    await wait(calm ? 300 : 500 + Math.random() * 1500); if (gone()) return; lit(0); P.t0 = P.mark = Date.now(); live.go = performance.now(); await wait(calm || !drive ? 100 : 4200); if (gone()) return; sit(0);
+  const lights = async () => { // about four seconds from the seat to the paper
+    const my = ++turnNo, gone = () => my !== turnNo || document.body.dataset.view !== 'grid';
+    await wait(calm ? 100 : 380); for (let i = 1; i <= 5; i++) { if (gone()) return; lit(i); await wait(calm ? 120 : 300); }
+    await wait(calm ? 100 : 150 + Math.random() * 450); if (gone()) return; lit(0); P.t0 = P.mark = Date.now(); live.go = performance.now(); await wait(calm || !drive ? 100 : 1900); if (gone()) return; sit(0);
   };
 
   /* ---------- the timing column, shared by sitting and marking ---------- */
   const tower = () => `<div class="tower" role="group" aria-label="Sectors">${P.units.map((u, i) => `<button data-u="${i}" style="flex:${u.m} 1 0" aria-label="${uName(u)}, ${plural(u.m, 'mark')}"><i></i><b>${u.name}</b><span>${u.m}</span><em></em></button>`).join('')}</div>`;
   let small = null, big = null;
   W.fillMap = (b) => { const live = document.body.dataset.view === 'sit'; b.innerHTML = `<div></div>${live ? '<p class="key"><span class="k1">You</span><span class="k2">The other nine</span></p>' : ''}`; big = C.map(b.firstChild, live ? [] : P.units, { turns: true, live, line: live ? 7 : 12, big: true, box: '20 0 2560 1100' }); drawMaps(); };
-  const drawMaps = () => { const l = [small, W.isOpen('map') || $('.win .map') ? big : null].filter((m) => m && m.host.isConnected), v = document.body.dataset.view, S = drive && drive.S; if (v === 'sit' && P) { const at = (m) => ((m / (S ? drive.LEN : 1)) % 1 + 1) % 1, me = S ? at(S.me) : where(), them = N.map((_, k) => (S && S.others[k] ? at(S.me + S.others[k].d) : done(k, elapsed()) % 1)); l.forEach((m) => m.move(me, them)); } if (v === 'mark') l.forEach((m) => m.paint(P.units.map((u, i) => (P.seen[i] ? tone(u) : '')))); };
+  const drawMaps = () => { const l = [small, W.isOpen('map') || $('.win .map') ? big : null].filter((m) => m && m.host.isConnected), v = document.body.dataset.view, S = drive && drive.S; if (v === 'sit' && P) { const at = (m) => ((m / (S ? drive.LEN : 1)) % 1 + 1) % 1, me = S ? at(S.me) : where(), them = N.map((_, k) => (S && S.others[k] ? at(S.me + (S.others[k].real || S.others[k].d)) : done(k, elapsed()) % 1)); l.forEach((m) => m.move(me, them)); } if (v === 'mark') l.forEach((m) => m.paint(P.units.map((u, i) => (P.seen[i] ? tone(u) : '')))); };
 
   /* ---------- sitting it ---------- */
   const elapsed = () => (P && P.t0 ? (Date.now() - P.t0) / 1000 : 0), spentOn = (u) => sum(u.is, (i) => P.spent[i]);
@@ -168,47 +177,35 @@
   const made = () => (P.sample ? '<p class="made">Made-up answers and times, for the mock-up</p>' : '');
   const mark = (i) => {
     const fresh = document.body.dataset.view !== 'mark'; if (fresh) { state('mark'); small = null; } P.u = i; const u = P.units[i], last = i === P.units.length - 1; if (u.mcq) P.seen[i] = true;
-    if (fresh) { view.innerHTML = `<aside class="side"><div id="left"><small>Marks so far</small><b></b></div><div class="field"><p id="gap" role="status"></p>${RUNNERS}</div>${tower()}<button class="mini" data-win="map" aria-label="Open the track map"></button></aside><main class="desk"><div class="bookwrap"></div><div class="dock"><p class="legend"><span data-c="p">Full marks</span><span data-c="g">Most of them</span><span data-c="y">Marks dropped</span></p><span class="gapfill"></span>${JUMP}<button class="line" data-do="mprev">Back</button><button class="go" data-do="mnext"></button></div></main>`; small = C.map($('.mini'), P.units, { line: 20, box: '40 60 2520 1000' }); }
-    $('.bookwrap').innerHTML = u.mcq ? `<div class="marking"><div class="pg qp"><div class="scr">${u.is.map((k) => print(P.qs[k])).join('')}</div></div><section class="ms">${made()}<header><h2>Multiple choice</h2><b class="qgot"></b></header><p class="soft">Marked for you. The right answers are green on the page.</p><div class="mcl">${u.is.map((k) => { const q = P.qs[k], p = P.picks[q.id]; return `<div class="${got(q) ? 'y' : 'n'}"><b>${q.n}</b><span>${p == null ? 'No answer' : 'You put ' + 'ABCD'[p]}</span><em>${got(q) ? 'Right' : 'It is ' + 'ABCD'[q.a]}</em></div>`; }).join('')}</div></section></div>`
-      : ((q) => `<div class="marking"><div class="pg qp"><div class="scr">${print(q)}<div class="ans"><div class="wk">${working(q)}</div><div class="reds" aria-hidden="true">${reds(q)}</div></div></div></div><section class="ms">${made()}<header><h2>${uName(u)}</h2><b class="qgot"></b></header><p class="soft">Tick each mark you earned.</p><div class="rows">${rowsHtml(q)}</div><p class="acts"><button class="line" data-do="all">Full marks</button><button class="line" data-do="none">No marks</button></p></section></div>`)(P.qs[u.is[0]]);
+    if (fresh) { view.innerHTML = `<header class="tally"><div id="left"><small>Marks so far</small><b></b></div><p id="gap" role="status"></p>${tower()}<button class="mini" data-win="map" aria-label="Open the track map"></button></header><div class="bookwrap"></div><div class="dock"><p class="legend"><span data-c="p">Full marks</span><span data-c="g">Most of them</span><span data-c="y">Marks dropped</span></p>${made()}<span class="gapfill"></span>${JUMP}<button class="line" data-do="mprev">Back</button><button class="go" data-do="mnext"></button></div>`; small = C.map($('.mini'), P.units, { line: 24, box: '40 60 2520 1000' }); }
+    const why = (q) => q.s[0].h.replace(/^\s*Answer:?\s*[A-D]\b\.?\s*/i, '').replace(/^[a-z]/, (z) => z.toUpperCase());
+    $('.bookwrap').innerHTML = u.mcq ? `<div class="marking"><div class="pg qp"><div class="scr">${u.is.map((k) => print(P.qs[k])).join('')}</div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">Multiple choice, marked for you</p></div><b class="qgot"></b></header><div class="mcl">${u.is.map((k) => { const q = P.qs[k], p = P.picks[q.id], ok = got(q); return `<div class="${ok ? 'y' : 'n'}"><b>${q.n}</b><p class="abcd">${[0, 1, 2, 3].map((z) => `<i class="${z === q.a ? 'right' : z === p ? 'wrong' : ''}">${'ABCD'[z]}</i>`).join('')}</p><em>${ok ? 'Right' : p == null ? `No answer. It is ${'ABCD'[q.a]}` : `You put ${'ABCD'[p]}. It is ${'ABCD'[q.a]}`}</em><p class="why">${why(q)}</p></div>`; }).join('')}</div></section></div>`
+      : ((q) => `<div class="marking"><div class="pg qp"><div class="scr">${print(q)}<div class="ans"><div class="wk">${working(q)}</div><div class="reds" aria-hidden="true">${reds(q)}</div></div></div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">Tick each mark you earned</p></div><b class="qgot"></b></header><div class="rows">${rowsHtml(q)}</div><p class="acts"><button class="line" data-do="all">Full marks</button><button class="line" data-do="none">No marks</button></p></section></div>`)(P.qs[u.is[0]]);
     $$('.marking .pad').forEach((h) => { const S = P.ink[h.dataset.q], low = Math.max(...S.map((s) => Math.max(...s.map((z) => z[1])))); h.style.height = Math.max(136, low * h.clientWidth / 1000 + 24) + 'px'; W.pad(h, P.ink, h.dataset.q, true); });
     $('[data-do=mprev]').disabled = !i; $('[data-do=mnext]').textContent = last ? 'See the result' : 'Next question'; $$('.tower button').forEach((b, k) => b.setAttribute('aria-current', k === i)); A.mountQuestionMath(view); score();
   };
   const score = () => {
     const t = sum(P.units.filter((z, i) => P.seen[i]), uGot), need = passAt(P.marks) - t, u = P.units[P.u], g = uGot(u); $('#left b').innerHTML = `${t}<small> / ${P.marks}</small>`; $('#gap').innerHTML = need > 0 ? `<b>${need}</b> more to pass at grade ${P.rank}` : `<b class="up">Passed</b> at grade ${P.rank}`;
-    const so = sum(P.units.filter((z, i) => P.seen[i]), (z) => z.m); runners(placed(t, so), (z) => z.p + (z.k < 0 ? '' : ' marks'));
-    $('.qgot').innerHTML = `<span data-c="${P.seen[P.u] ? tone(u) : ''}">${g} / ${u.m}</span>`;
+    $('.qgot').innerHTML = `<span data-c="${P.seen[P.u] ? tone(u) : ''}">${g}</span><small>/ ${u.m}</small>`;
     $$('.tower button').forEach((b, i) => { const z = P.units[i]; b.dataset.c = P.seen[i] ? tone(z) : ''; b.style.setProperty('--f', (P.seen[i] ? 100 : 0) + '%'); $('em', b).textContent = P.seen[i] ? uGot(z) + ' / ' + z.m : ''; b.title = P.seen[i] ? TONE[tone(z)] : 'Not marked yet'; }); drawMaps();
   };
   const remark = () => { const q = P.qs[P.units[P.u].is[0]]; P.seen[P.u] = true; $('.reds').innerHTML = reds(q); score(); };
 
   /* ---------- the result ---------- */
-  const result = () => { P.units.forEach((u, i) => { P.seen[i] = true; }); FLAG(showResult); };
-  // where a point of the lap falls on the wraparound screen, as the room picture shows it (1440 by 900). Same screen and lens as art/simulator.py
-  const onScreen = (f) => {
-    const L = window.TRACK.wide, x = (((f % 1) + 1) % 1) * L.length, i = Math.floor(x), k = x - i, p = L[i], q = L[(i + 1) % L.length], a = (p[0] + (q[0] - p[0]) * k - 0.5) * 168 * Math.PI / 180, h = 3.3 - (p[1] + (q[1] - p[1]) * k) * 2.96;
-    const X = 5.2 * Math.sin(a), Y = 5.2 * Math.cos(a) + 4.55, Z = h - 2.02, t = Math.atan2(-0.4, 6.05), far = Y * Math.cos(t) + Z * Math.sin(t), up = Z * Math.cos(t) - Y * Math.sin(t), z = 23 / 36 * 1440; return [720 + X / far * z, 450 - up / far * z];
-  };
-  const lapPath = (a, b) => { const n = Math.max(2, Math.ceil((b - a) * 500)); return 'M' + Array.from({ length: n + 1 }, (_, i) => onScreen(a + (b - a) * i / n).map((v) => v.toFixed(1)).join(' ')).join('L'); };
-  const lapDraw = (list) => {
-    const many = list.length > 9, w = many ? 34 : 74, road = Array.from({ length: 240 }, (_, i) => onScreen(i / 240)), set = [];
-    const room = (x, y) => Math.min(...road.map((z) => Math.hypot(Math.max(0, Math.abs(z[0] - x) - w / 2), Math.max(0, Math.abs(z[1] - y) - 14))), ...set.map((z) => Math.max(Math.abs(z[0] - x) - w, Math.abs(z[1] - y) - 28))); // clear of the track and of the other labels
-    $('#lap').innerHTML = list.map((p, i) => { const { a, b } = p.u, m = (a + b) / 2, d = lapPath(a + 0.002, b - 0.002); return `<g data-c="${p.c}" style="--i:${i / list.length}"><path class="halo" pathLength="1" d="${d}"/><path class="core" pathLength="1" d="${d}"/></g>`; }).join('') + list.map((p, i) => {
-      const m = (p.u.a + p.u.b) / 2, q = onScreen(m), r = onScreen(m - 0.006), s = onScreen(m + 0.006), l = Math.hypot(s[0] - r[0], s[1] - r[1]) || 1, nx = -(s[1] - r[1]) / l, ny = (s[0] - r[0]) / l, out = nx * (q[0] - 715) + ny * (q[1] - 390) < 0 ? -1 : 1; // outside the lap if there is room
-      const [x, y] = [1, 1.35, 1.7].flatMap((far) => [1, -1].map((k) => [q[0] + k * out * nx * (24 + w * 0.5) * far, q[1] + k * out * ny * 34 * far])).filter((z) => z[1] < 450 || q[1] < 435).sort((a, b) => Math.min(6, room(...b)) - Math.min(6, room(...a)))[0]; set.push([x, y]); return `<g class="chip" data-c="${p.c}" style="--i:${i / list.length}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${-w / 2}" y="-14" width="${w}" height="28" rx="6"/><text y="6">${p.u.name}${many ? '' : `<tspan dx="8" class="m">${p.g}/${p.u.m}</tspan>`}</text></g>`; }).join('');
-  };
+  const result = () => { P.units.forEach((u, i) => { P.seen[i] = true; }); showResult(); };
   const showResult = () => {
-    whole = true; state('result'); if (drive) { drive.S.me = 0; drive.S.others = []; } const t = total(), ok = t >= passAt(P.marks), e = each(); let used = 0, due = 0;
+    state('result'); const t = total(), ok = t >= passAt(P.marks), e = each(); let used = 0, due = 0;
     const real = P.units.map((u) => { const s = spentOn(u), a = u.m * e, g = uGot(u), blank = !P.sample && !frac(u, -1); used += s; due += blank ? s : a; return { u, blank, s, a, g, lost: u.m - g, c: tone(u) }; }); // a blank page gains no time
     const end = due - used, worst = real.slice().sort((a, b) => b.lost - a.lost || (b.s - b.a) - (a.s - a.a))[0];
     // one thing next: the skill in the question that cost most
-    const wq = worst.u.is.map((i) => P.qs[i]).sort((a, b) => (b.m - got(b)) - (a.m - got(a)))[0], skill = wq.sub && !/^mixed/i.test(wq.sub) ? wq.sub : bare(TOPIC[wq.t].name), wl = wq.m - got(wq), field = placed(t, P.marks), pos = field.findIndex((z) => z.k < 0), from = Math.max(0, Math.min(7, pos - 1));
-    const lateSay = Math.abs(end) < 30 ? 'On time' : `${mmss(Math.abs(end))} ${end > 0 ? 'to spare' : 'over time'}`;
-    view.innerHTML = `${mast()}<section class="finish"><h1 class="big">${t}<small>/ ${P.marks}</small></h1><p class="verdict">${ok ? `Passed at grade ${rk(P.rank)}` : `${passAt(P.marks) - t} short of grade ${rk(P.rank)}`}</p>${made()}</section>
-      <section class="card stand"><header><h2><b class="place">${ord(pos + 1)}</b> of 10</h2><span class="${end > -30 ? '' : 'late'}">${lateSay}</span></header><ol>${field.slice(from, from + 3).map((z, i) => `<li${z.k < 0 ? ' class="me"' : ''}><i>${from + i + 1}</i><b>${z.k < 0 ? 'You' : 'Car ' + z.n}</b><em>${plural(z.p, 'mark')}</em></li>`).join('')}</ol><p class="soft">The other cars are made up.</p><p class="acts"><button class="line" data-do="times">See your times</button><button class="line" data-do="remark">Look at the marking</button></p></section>
-      <section class="card nextup"><h2>Practise this next</h2><p class="skill">${esc(skill)}</p><p class="soft">${wl ? `It cost you ${plural(wl, 'mark')} in question ${wq.n}.` : 'You dropped nothing here, but it took the longest.'}</p><p class="acts"><button class="go" data-do="again" data-t="${wq.t}">Set up a 25-mark race</button><button class="line" data-do="home">Back to the races</button></p></section>
+    const wq = worst.u.is.map((i) => P.qs[i]).sort((a, b) => (b.m - got(b)) - (a.m - got(a)))[0], skill = wq.sub && !/^mixed/i.test(wq.sub) ? wq.sub : bare(TOPIC[wq.t].name), wl = wq.m - got(wq), pos = placed(t, P.marks).findIndex((z) => z.k < 0), over = t - passAt(P.marks);
+    const stat = (big, small, c = '') => `<div class="${c}"><dd>${big}</dd><dt>${small}</dt></div>`;
+    view.innerHTML = `${mast()}<section class="finish"><p class="verdict">${ok ? `Passed at grade ${rk(P.rank)}` : `${plural(-over, 'mark')} short of grade ${rk(P.rank)}`}</p><h1 class="big">${t}<small>/ ${P.marks}</small></h1><p class="what">${esc(P.name)}</p>
+      <dl>${stat(`<span class="place">${ord(pos + 1)}</span>`, 'of 10 cars')}${stat(Math.abs(end) < 30 ? 'On time' : mmss(Math.abs(end)), Math.abs(end) < 30 ? 'at the finish' : end > 0 ? 'to spare' : 'over time', end > -30 ? '' : 'late')}${ok ? stat('+' + over, 'over the pass mark') : stat(passAt(P.marks), 'marks to pass')}</dl></section>
+      <section class="nextup"><h2>Practise this next</h2><p class="skill">${esc(skill)}</p><p class="soft">${wl ? `It cost you ${plural(wl, 'mark')} in question ${wq.n}.` : 'You dropped nothing here, but it took the longest.'}</p><p class="acts"><button class="go" data-do="again" data-t="${wq.t}">Set up a 25-mark race</button><button class="line" data-do="home">Back to the races</button></p></section>
+      <section class="lapline"><header><h2>Your lap</h2><p class="soft">Tap a question to see its marking.</p><button class="line" data-do="times">See your times</button></header>${tower()}<p class="fine">The other nine cars are made up.${P.sample ? ' So are these answers and times, for the mock-up.' : ''}</p></section>
       <section class="times" hidden aria-label="Your times"><header><h2>Your times</h2><p class="key2"><span>Time you used</span><span>Time allowed</span></p><button class="line" data-do="times">Close</button></header><div class="rows2"></div></section>`;
-    lapDraw(real); const mx = Math.max(...real.map((p) => Math.max(p.s, p.a))) * 1.04;
+    $$('.tower button').forEach((b, i) => { const p = real[i]; b.dataset.c = p.c; b.style.setProperty('--i', i / real.length); $('em', b).textContent = p.g + ' / ' + p.u.m; b.title = TONE[p.c]; }); const mx = Math.max(...real.map((p) => Math.max(p.s, p.a))) * 1.04;
     $('.rows2').innerHTML = real.map((p) => { const d = p.s - p.a; return `<div><b>${uName(p.u)}</b><span class="bar"><i style="width:${Math.min(p.s, p.a) / mx * 100}%"></i>${d > 0 ? `<i class="ov" style="left:${p.a / mx * 100}%;width:${d / mx * 100}%"></i>` : ''}<u style="left:${p.a / mx * 100}%"></u></span><span class="tm">${mmss(p.s)}</span><span class="df${d >= 5 ? ' late' : ''}">${p.blank ? 'Left blank' : Math.abs(d) < 5 ? 'On time' : mmss(Math.abs(d)) + (d > 0 ? ' over' : ' to spare')}</span><span class="mk" data-c="${p.c}">${p.g} / ${p.u.m}</span></div>`; }).join('');
   };
 
@@ -229,12 +226,12 @@
 
   /* ---------- buttons ---------- */
   const DO = {
-    home: () => { turnNo++; before(); }, grid: async () => { if (!race) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(750); } document.body.classList.remove('climb'); if (my === turnNo) toGrid(); }, lights,
+    home: () => { turnNo++; before(); }, grid: async () => { if (!race) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) toGrid(); }, skip: () => { turnNo++; lit(0); sit(0); },
     watch: () => { const on = document.body.classList.toggle('watch'); W.closeAll(true); seat(on ? stage : $('.onboard'), on ? 'full' : 'small'); $(on ? '.paperup' : '.onboard').focus({ preventScroll: true }); }, calmrace: (b) => { const on = document.body.classList.toggle('calmrace'); b.textContent = on ? 'Show race' : 'Hide race'; }, shut: () => { building = false; $('#build').hidden = true; }, use: () => { building = false; $('#build').hidden = true; choose(3); },
     next: () => turn(P.u + 1), prev: () => turn(P.u - 1), finish, bare: (b) => { b.textContent = document.body.classList.toggle('bare') ? 'Show timing' : 'Hide timing'; if (document.body.classList.contains('bare')) W.close('map'); },
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); },
     more: () => { const h = $('.pad', view), q = P.qs[P.units[P.u].is[0]], n = (P.tall[q.id] = (P.tall[q.id] || LINES[P.sid](q.m)) + 12); h.style.height = n * 34 + 'px'; },
-    mnext: () => { P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.stand') : b).focus({ preventScroll: true }); }, remark: () => mark(0),
+    mnext: () => { P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.lapline') : b).focus({ preventScroll: true }); },
     all: () => { const q = P.qs[P.units[P.u].is[0]]; P.ticks[q.id] = Object.fromEntries(q.s.map((r, i) => [i, r.m ? (isLvl(r) ? r.m : true) : 0])); P.seen[P.u] = true; mark(P.u); }, none: () => { P.ticks[P.qs[P.units[P.u].is[0]].id] = {}; P.seen[P.u] = true; mark(P.u); },
     again: (b) => { const t = TOPIC[b.dataset.t]; Object.assign(own, { sid: P.sid, rank: P.rank, marks: 25, topics: [t.id], chap: t.group }); pick = 3; before(); }
   };
@@ -247,7 +244,7 @@
     else if (d.own) { own[d.own] = d.own === 'marks' ? +d.v : d.v; if (d.own === 'sid') { own.chap = ''; own.topics = [SUB[d.v].topics[d.v === 'maths' ? 40 : 7].id]; } build(); $(`[data-own="${d.own}"][data-v="${d.v}"]`).focus(); }
     else if (d.chap) { own.chap = d.chap; build(); }
     else if (d.top) { const i = own.topics.indexOf(d.top); if (i < 0) own.topics.push(d.top); else own.topics.splice(i, 1); build(); $(`[data-top="${d.top}"]`).focus({ preventScroll: true }); }
-    else if (d.u != null) { if (v === 'mark') mark(+d.u); else turn(+d.u); }
+    else if (d.u != null) { if (v !== 'sit') mark(+d.u); else turn(+d.u); }
     else if (d.win) W.toggle(d.win);
     else if (d.ink) { if (d.ink === 'undo') { const f = W.tool.last.pop(); if (f) f(); } else { W.tool.rub = d.ink === 'rub'; $$('[data-ink]').forEach((z) => { if (z.dataset.ink !== 'undo') z.setAttribute('aria-pressed', (z.dataset.ink === 'rub') === W.tool.rub); }); document.body.classList.toggle('rubbing', W.tool.rub); } }
     else if (d.opt) { P.picks[d.opt] = P.picks[d.opt] === +d.i ? undefined : +d.i; $$(`[data-opt="${d.opt}"]`).forEach((z) => { const on = P.picks[d.opt] === +z.dataset.i; z.classList.toggle('on', on); z.setAttribute('aria-pressed', on); }); clock(); }
