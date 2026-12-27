@@ -28,21 +28,21 @@
   V.listen = (el, map) => { if (el) Object.keys(map).forEach((k) => el.addEventListener(k, map[k])); };
 
   /* ---------- which pages wear the V4 look ---------- */
-  const PAGES = { home: 'home', season: 'season', cards: 'cards', 'cards/study': 'study', 'cards/review': 'study', test: 'mocks', papers: 'papers', 'papers/list': 'papers', 'papers/results': 'papers', unseen: 'papers', 'papers/sit': 'papers', 'papers/mark': 'papers', 'papers/result': 'papers', climb: 'papers', wheel: 'topics', quali: 'quali', 'quali/ranked': 'quali', drivers: 'drivers', days: 'days' };
+  const PAGES = { home: 'home', season: 'season', cards: 'cards', 'cards/all': 'decks', 'cards/topic': 'decks', 'cards/study': 'study', 'cards/review': 'study', test: 'mocks', papers: 'papers', 'papers/list': 'papers', 'papers/results': 'papers', unseen: 'papers', 'papers/sit': 'papers', 'papers/mark': 'papers', 'papers/result': 'papers', climb: 'papers', wheel: 'topics', quali: 'quali', 'quali/ranked': 'quali', drivers: 'drivers', days: 'days' };
   V.key = () => PAGES[A.parseRoute().key] || '';
   V.pages = PAGES;
   // the old look and this one never load together: one set of stylesheets is off while the other is on
   V.sheets = (on) => V.$$('link[data-look]').forEach((l) => { const m = (l.dataset.look === 'v4') === on ? 'all' : 'not all'; if (l.media !== m) l.media = m; });
 
   const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate(${i * 30} 20 20)"/>`).join('')}</svg>`;
-  const BACK = { unseen: '#/test', 'cards/study': '#/cards', 'cards/review': '#/cards', 'papers/result': '#/papers', 'papers/list': '#/papers', 'papers/sit': '#/papers/list', 'papers/mark': '#/papers/list', lesson: '#/lessons', 'lesson/done': '#/lessons' }, BACKNAME = { '#/test': 'Mocks', '#/cards': 'Cards', '#/lessons': 'Lessons' };
+  const BACK = { unseen: '#/test', 'cards/all': '#/cards', 'cards/topic': '#/cards/all', 'cards/study': '#/cards', 'cards/review': '#/cards', 'papers/result': '#/papers', 'papers/list': '#/papers', 'papers/sit': '#/papers/list', 'papers/mark': '#/papers/list', lesson: '#/lessons', 'lesson/done': '#/lessons' }, BACKNAME = { '#/test': 'Mocks', '#/cards': 'Cards', '#/cards/all': 'Every deck', '#/lessons': 'Lessons' };
   const mast = (key) => `<header class="mast"><a class="logo" href="#/" aria-label="Areté, home">${MARK}<span>Areté</span></a>
     <a class="back" href="${BACK[key] || '#/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>${BACK[key] ? BACKNAME[BACK[key]] || 'Race sim' : 'Home'}</a>
     <div class="dock">${key === 'lesson' ? V.rail() : busy(key) ? '' : `<div class="line" id="line">${V.bar()}</div>`}</div>
     <div class="util">${key === 'lesson' && V.formulaButton ? V.formulaButton() : ''}${/^lesson/.test(key) ? V.lookButton : ''}${A.sync ? A.sync.dotHtml() : ''}${A.updateButton()}${A.calculatorButton ? A.calculatorButton() : ''}<a class="gear" href="#/settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a><button class="find" data-act="findPage" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>/</kbd></button></div></header>`;
   // pages where you are in the middle of something hide the bar and the way out
   const busy = (key) => /^(cards\/(study|review)|papers(\/(sit|mark|results))?|climb|quali(\/ranked)?)$/.test(key);
-  const FULL = { season: 1, cards: 1, topics: 1, drivers: 1, lessons: 1, lesson: 1, done: 1 };
+  const FULL = { season: 1, cards: 1, decks: 1, topics: 1, drivers: 1, lessons: 1, lesson: 1, done: 1 };
 
   // the top bar is clear over a page's own top, and solid once anything has scrolled up behind it
   const under = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 8);

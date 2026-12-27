@@ -87,7 +87,7 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     });
     console.log('Maths cards that need another topic:', JSON.stringify(need));
     assert.deepEqual(need, { bad: [], home: true, areas: ['ma-below', 'ma-big-area'], due: false, whole: ['ma-fof', 'ma-revchain', 'ma-subback', 'ma-substitution'], kept: ['review', 5, 2], back: true, alone: true, both: false, big: true, quali: [true, false, true] });
-    await page.evaluate(() => { location.hash = '#/cards/topic?id=m-1-8-4-substitution-and-parts'; }); await page.waitForSelector('#fc-topic-cards'); assert.match(await page.locator('#fc-topic-cards').innerText(), /WAITS FOR 1\.5\.5 ADDITION/i); await page.waitForTimeout(300); await shot('5-waits-for');
+    await page.evaluate(() => { location.hash = '#/cards/topic?id=m-1-8-4-substitution-and-parts'; }); await page.waitForSelector('.decks8'); assert.match(await page.locator('.decks8').innerText(), /Waits for Addition/i); await page.waitForTimeout(300); await shot('5-waits-for');
     // a Maths card is a real question: every box has to be filled, and it is marked on all of them
     await page.locator('[data-act=fcPlayOne][data-id=play-ma-substitution]').tap(); const f = page.frameLocator('#playbox iframe'); await f.locator('input.num').first().waitFor(); await page.waitForTimeout(900); await shot('6-question');
     await f.locator('input.num').first().fill('1'); await f.locator('#check').tap(); await f.locator('.verdict').waitFor(); await page.waitForTimeout(900); await shot('7-marked');
