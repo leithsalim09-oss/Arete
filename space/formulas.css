@@ -11,3 +11,6 @@
 .fk-sec table { border-collapse:collapse;width:100%;margin:2px 0 8px } .fk-sec th { text-align:left;padding:4px 14px 8px 0;color:var(--dim);font-size:14.500px;font-weight:450 } .fk-sec td { padding:11px 14px 11px 0;border-top:1px solid var(--ln);line-height:2.3 } .fk-sec tr>:first-child { width:30%;white-space:nowrap } .fk-sec.mine { --ln:#1c23331c } .dark .fk-sec.mine { --ln:#ffffff1f }
 .fk-none { padding:20px 24px;font-size:15.500px }
 .fk [hidden] { display:none }
+/* the real pages */
+.fk-real { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative;background:#6b6f76;padding:8px;outline-offset:-2px } .fk-real[hidden],.fk[hidden] { display:none }
+.fk-real img { display:block;width:100%;height:auto;background:#fff } .fk-real img+img { margin-top:8px } .fk-real.dark { background:#000 } .fk-real.dark img { filter:invert(.93) hue-rotate(180deg) }

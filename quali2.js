@@ -154,7 +154,8 @@
   A.qBody = (q, n) => `<div class="qhead"><span class="mono">${qLabel(q)}</span></div><div class="ppr ppr-solo">${A.paperQ(q, n || 1)}</div>`;
   // fix (optional, Economics papers: aqa-sheet.js schemeFix) shows part labels and extract names as the paper numbers them
   const MARK = { pTick: 'pMark', rkTick: 'rkMark', cbTick: 'cbMark' }; // papers, Qualifying, rounds (v4/climb.js)
-  A.qSchemeRows = (q, ticks, live, attrs, fix) => A.qRows(q).map((r, i) => {
+  // n (optional): the question's number, for the mark scheme's first column
+  A.qSchemeRows = (q, ticks, live, attrs, fix, n) => A.schemeSheet(q, ticks, { live, mark: MARK[live], attrs, fix, n }) || A.qRows(q).map((r, i) => {
     if (fix) r = [r[0], fix.text(r[1]), r[2] ? fix.label(r[2]) : ''];
     const m = rowMarks(r), on = !!ticks[i];
     if (MARK[live] && A.levelRow(r)) return `<label class="point lvl ${on ? 'on' : ''}"><input type="number" inputmode="numeric" min="0" max="${m}" step="1" data-act="${MARK[live]}" data-i="${i}"${attrs || ''} value="${ticks[i] == null || ticks[i] === false ? '' : ticks[i] === true ? m : ticks[i]}" placeholder="–" aria-label="Your mark out of ${m}"><span class="math" style="flex:1"><b class="mono" style="color:var(--accent)">out of ${m}</b> ${r[2] ? '(' + esc(r[2]) + ') ' : ''}${A.questionMath(r[1], q.subjectId)}</span></label>`;

@@ -18,9 +18,27 @@ window.FORMULAS = [
   ['Mechanics', 'Kinematics', '3.2', ['For motion in a straight line with constant acceleration', '$v=u+at$', '$s=ut+\\tfrac12at^2$', '$s=vt-\\tfrac12at^2$', '$v^2=u^2+2as$', '$s=\\tfrac12(u+v)t$']]
 ];
 
+/* The booklet's real pages are Pearson's, so they are private files (docs/private-files.md) that come down after signing in. Without them the
+   booklet is the typeset list above. Numbers are the PDF's pages: the front, A level Maths, then the tables it uses. */
+(function () {
+  const PAGES = [['01', 'Front cover'], ['03', 'Contents'], ['09', 'Pure Mathematics'], ['10', 'Trigonometry and differentiation'], ['11', 'Integration, numerical methods and probability'], ['12', 'Statistics and Mechanics'],
+    ['33', 'Binomial cumulative distribution function'], ['34', 'Binomial, continued'], ['35', 'Binomial, continued'], ['36', 'Binomial, continued'], ['37', 'Binomial, continued'], ['38', 'Percentage points of the normal distribution'], ['41', 'Critical values for correlation coefficients'], ['42', 'Random numbers']];
+  let kept = null;
+  window.FORMULA_PAGES = () => {
+    let A = window.A; try { if (!(A && A.signedFile) && window.parent !== window) A = window.parent.A; } catch (_) { /* opened by itself */ }
+    const text = A && A.signedFile ? PAGES.map(([no]) => A.signedFile(`formulae/${no}.svg`)) : [];
+    if (!text.length || text.some((t) => !t)) return null; // signed out, or not all here yet
+    return (kept = kept || PAGES.map(([no, alt], i) => ({ no, alt, src: URL.createObjectURL(new Blob([text[i]], { type: 'image/svg+xml' })) })));
+  };
+})();
+
 /* Draws the booklet into el: Pure, Statistics and Mechanics buttons, a search box, and the paper. Used by the window in Space (windows.js) and
    the one in Lessons (v4/formulas.js). codes: topic codes like 1.8.4, whose sections are tinted and opened at. note: the words on those. */
 window.FormulaBook = function (el, { codes = [], note = 'For this page', dark = false } = {}) {
+  // where things are on the real pages: [page, how far down it]
+  const START = { Pure: ['09', 0.02], Statistics: ['11', 0.57], Mechanics: ['12', 0.69], Tables: ['33', 0] };
+  const WHERE = { Mensuration: ['09', 0.13], 'Arithmetic series': ['09', 0.23], 'Binomial series': ['09', 0.32], 'Logarithms and exponentials': ['09', 0.51], 'Geometric series': ['09', 0.63], 'Trigonometric identities': ['10', 0.05], 'Small angle approximations': ['10', 0.36], Differentiation: ['10', 0.53],
+    'Integration (+ constant)': ['11', 0.07], 'Numerical methods': ['11', 0.44], Probability: ['11', 0.6], 'Standard deviation': ['12', 0.05], 'Discrete distributions': ['12', 0.27], 'Sampling distributions': ['12', 0.42], Kinematics: ['12', 0.73] };
   const $ = (s, r = el) => r.querySelector(s), $$ = (s, r = el) => [...r.querySelectorAll(s)], esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const tex = (m) => { try { return window.katex.renderToString(m, { throwOnError: false, output: 'html', strict: false }); } catch (_) { return esc(m); } }, inline = (t) => t.split('$').map((x, i) => (i % 2 ? tex(x) : esc(x))).join('');
   const fits = (s) => s[2].split(' ').some((c) => c && codes.some((x) => x === c || x.startsWith(c + '.'))), PARTS = ['Pure', 'Statistics', 'Mechanics'];
@@ -36,6 +54,20 @@ window.FormulaBook = function (el, { codes = [], note = 'For this page', dark = 
   let part = ''; const head = (s) => (s[0] === part ? '' : `<div class="fk-part" data-part="${s[0]}">${(part = s[0])}</div>`);
   el.innerHTML = `<div class="fk-bar">${PARTS.map((p) => `<button type="button" data-p="${p}">${p}</button>`).join('')}<input type="search" placeholder="Find" aria-label="Find a formula" autocomplete="off"></div>
     <div class="fk${dark ? ' dark' : ''}" tabindex="0" role="region" aria-label="Formula booklet">${window.FORMULAS.map((s) => `${head(s)}<section class="fk-sec${fits(s) ? ' mine' : ''}"><h3>${esc(s[1])}${fits(s) ? `<em>${esc(note)}</em>` : ''}</h3>${lines(s[3])}</section>`).join('')}<p class="fk-none" hidden>Nothing in the booklet matches that.</p></div>`;
+  const real = window.FORMULA_PAGES();
+  if (real) { // the booklet's own pages. The typeset list stays for searching
+    const own = document.createElement('div'); own.className = 'fk-real' + (dark ? ' dark' : ''); own.tabIndex = 0; own.setAttribute('role', 'region'); own.setAttribute('aria-label', 'Formula booklet');
+    own.innerHTML = real.map((p) => `<img src="${p.src}" data-page="${p.no}" alt="${esc(p.alt)}" width="595" height="842">`).join(''); $('.fk').before(own);
+    $('.fk-bar input').insertAdjacentHTML('beforebegin', '<button type="button" data-p="Tables">Tables</button>');
+    const list = $('.fk'), search = $('input'), rows = $$('.fk-sec'), text = window.FORMULAS.map((s) => [s[0], s[1], ...s[3].flat()].join(' ').toLowerCase());
+    const top = ([no, down]) => { const i = $(`[data-page="${no}"]`, own); return i.offsetTop + i.offsetHeight * down; };
+    const here = () => { const l = Object.keys(START).filter((k) => top(START[k]) <= own.scrollTop + 80); $$('[data-p]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.p === l[l.length - 1])); };
+    const seek = () => { const q = search.value.trim().toLowerCase(); let n = 0; rows.forEach((x, i) => { x.hidden = !text[i].includes(q); n += !x.hidden; }); $$('.fk-part').forEach((x) => { x.hidden = true; }); $('.fk-none').hidden = !!n; list.hidden = !q; own.hidden = !!q; list.scrollTop = 0; };
+    list.hidden = true; search.oninput = seek; own.onscroll = here;
+    $('.fk-bar').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; if (search.value) { search.value = ''; seek(); } own.scrollTop = top(START[b.dataset.p]); };
+    const first = window.FORMULAS.find(fits); requestAnimationFrame(() => { if (first) own.scrollTop = top(WHERE[first[1]]) - 12; here(); });
+    return { dark: () => { list.classList.toggle('dark'); return own.classList.toggle('dark'); } };
+  }
   const book = $('.fk'), find = $('input'), secs = $$('.fk-sec'), heads = $$('.fk-part'), words = window.FORMULAS.map((s) => [s[0], s[1], ...s[3].flat()].join(' ').toLowerCase());
   const spy = () => { const p = heads.filter((x) => !x.hidden && x.offsetTop <= book.scrollTop + 60).pop(); $$('[data-p]').forEach((b) => b.setAttribute('aria-pressed', !!p && b.dataset.p === p.dataset.part)); };
   const look = () => { const q = find.value.trim().toLowerCase(); let n = 0; secs.forEach((x, i) => { x.hidden = !!q && !words[i].includes(q); n += !x.hidden; }); heads.forEach((x) => { x.hidden = !!q; }); $('.fk-none').hidden = !!n; book.scrollTop = 0; spy(); };
