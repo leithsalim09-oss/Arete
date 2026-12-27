@@ -159,6 +159,19 @@ Leith asked for plenty of different questions at every grade a topic really reac
 Total after this: 2,161 questions (417 new). The tables above are from 25 December. The app prints its own line numbers
 beside `code`, so never put numbers in the listing.
 
+### More questions for back-to-back papers (27 Dec 2026)
+
+The paper picker was asked for eight 40 mark papers in a row on every topic at every grade
+(`node tools/checks/paper-supply.cjs`). Most Component 1 topics ran out of questions at the grade after one or two papers,
+so 301 were added, all exam style and every one a new kind:
+
+- `t_race_b1_2.py`, `t_race_b2_2.py`, `t_race_b3_2.py`, `t_race_b4_2.py`: grade B, short questions in several parts.
+- `t_race_a1_2.py`, `t_race_a2_2.py`: grades A and A* for the thirteen thinnest topics, with full algorithms and essays.
+
+`kit()` in `t_race_b1_2.py` is the shortest way to write one: marks and points in one string, split by `|`.
+Total now: 2,462 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
+beyond stock phrases).
+
 ### How high the real exam goes
 
 Marks come from the examiner reports (`docs/cs-examiner-reports.md`): under 35% is A*, 35 to 60% is A, over 60% is B. A full

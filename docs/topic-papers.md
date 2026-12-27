@@ -142,3 +142,9 @@ A real paper's questions are mostly multi-part and worth 4 to 10 marks. For Math
 `parts`, an Edexcel style scheme (M1, A1, B1, dM1, ft) and a broad `subtopic` from `docs/question-format.md`. Put where a
 question is modelled on, such as `"source":"2022 P1 Q4"`, in `source` (40 characters at most) so papers can be filtered
 by it.
+
+## Checking that the bank can keep up
+
+`node tools/checks/paper-supply.cjs [marks] [subject]` asks the real picker for 8 papers in a row on every topic at every
+grade and lists the topics that cannot give 3 clean ones (full length, nothing seen before, at least 65% of the marks at the
+grade). It fails if a paper runs long or repeats itself. Run it after changing `papers.js` or filling a bank.
