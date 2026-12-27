@@ -352,9 +352,17 @@
   R.covered = (sid) => { const x = input(sid, R.today()); return x.soon.length && !x.topics.length ? x.soon[x.soon[0].test ? x.soon.length - 1 : 0] : null; };
   R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; if (!p.again && !p.added) (r.skip = r.skip || {})[id] = 1; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0], k = p.again && !b && !t && weakest(x.rest)[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : k ? [bring(k, 1)] : t && !p.again ? [Object.assign(stamp(part(t, p.m), x), p.added ? { added: 1 } : {})] : [])); };
   // today's cards of a topic you learn from cards: the ones due again, then today's share of new ones
-  R.cards = (p) => {
+  R.cards = (p, again, from) => {
     const l = F.topicCards(p.id), end = F.dayAdd(Date.now(), 1), t0 = F.dayStart(), mine = new Set(l.map((c) => c.id));
-    const met = (A.state.revlog || []).filter((g) => g.t >= t0 && g.q === 'new' && mine.has(g.c)).length, nw = F.newOrder(fresh(p.id)), n = p.all ? nw.length : Math.max(0, Math.round(p.m / CARD) - met);
+    const met = again ? 0 : (A.state.revlog || []).filter((g) => g.t >= t0 && g.q === 'new' && mine.has(g.c)).length, nw = F.newOrder(from || fresh(p.id)), n = p.all ? nw.length : Math.max(0, Math.round(p.m / CARD) - met);
     return l.filter((c) => c.queue !== 'new' && c.queue !== 'suspended' && c.due < end).sort((a, b) => a.due - b.due).concat(nw.slice(0, n)).map((c) => c.id);
+  };
+  // the same set for any topic you press on Cards: today's share if it is on the list, otherwise what "Add one to today" would give it.
+  // Once that is done, pressing it again gives the next share. Cards that wait for the end of the mocks come when nothing else is left
+  R.cardsFor = (id) => {
+    const t0 = F.dayStart(), l = F.topicCards(id), mine = new Set(l.map((c) => c.id)), met = (A.state.revlog || []).filter((g) => g.t >= t0 && g.q === 'new' && mine.has(g.c)).length;
+    const p = find(id), now = fresh(id), nw = now.length ? now : l.filter((c) => c.queue === 'new'), share = (n) => part({ id, left: CARD * n }, 60);
+    const set = R.cards(p && !R.done(p) ? p : share(nw.length + met), false, nw);
+    return set.length ? set : R.cards(share(nw.length), true, nw);
   };
 })(typeof window !== 'undefined' ? window : this);

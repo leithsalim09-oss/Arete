@@ -60,9 +60,12 @@
     const pw = p.offsetWidth, ph = p.offsetHeight, right = r.right - host.left + 48;
     p.style.left = (right + pw < host.width - 10 ? right : r.left - host.left - pw - 16) + 'px'; p.style.top = A.clamp(r.top - host.top + f * st - ph * 0.3, 76, Math.max(76, host.height - ph - 100)) + 'px';
   };
-  // pressing a topic always plays it: today's cards if it has any, otherwise all of them
+  // a Comp Sci topic is learnt from its cards, so pressing it starts the day's set that Revise gives it
+  V.topicSet = (id) => { const at = A.topic(id); return at && A.revise.learntByCards(at.subject.id) && !A.playCards.topicOn(at.subject.id, id) ? A.revise.cardsFor(id) : []; };
+  // pressing a topic always plays it: the day's set, or today's cards if it is revised, otherwise all of them
   V.playTopic = (id) => {
-    const at = A.topic(id); if (!at) return; const deck = F.deckFor(at.subject.id, id), n = F.readyCounts(deck);
+    const at = A.topic(id); if (!at) return; const deck = F.deckFor(at.subject.id, id), n = F.readyCounts(deck), set = V.topicSet(id);
+    if (set.length) { F.start('', false, { ids: set, label: V.tname(id), empty: 'Those cards are done for today' }); return; }
     if (n.new + n.learn + n.review) { F.start(deck, false); return; }
     const l = F.topicCards(id).filter((c) => c.queue !== 'suspended'), wait = l.map((c) => A.parts.short(c));
     if (l.length && wait.every((w) => w.length)) { A.toast(`These cards also need ${[...new Set(wait.flat().map((t) => V.bare(t.name)))].join(' and ')}. Revise that first`); return; }
