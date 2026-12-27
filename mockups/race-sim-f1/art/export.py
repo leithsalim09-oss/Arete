@@ -1,11 +1,9 @@
-import os,sys;HERE=os.path.dirname(os.path.abspath(__file__));os.makedirs(HERE+'/out',exist_ok=True)
-import json
-R=lambda l:[[round(a),round(b)] if False else [round(a,1),round(b,1)] for a,b in l]
-o={}
-for k in('air','top'):
-    d=json.load(open(f'{HERE}/out/{k}.json'));o[k]={'size':d['size'],'line':R(d['line']),'turns':R(d['turns'])}
-l=sorted(json.load(open(HERE+'/out/lamps.json')));xs=[l[2*i][0] for i in range(5)];g=(xs[1]-xs[0])/2
-o['lampEdge']=[round((x+g)/2560*100,2) for x in xs]
-s=o['air']['line'][0]
-open(HERE+'/../track.js','w').write('// Written by art/export.py from the 3D circuit: the centre line of the track and the turn numbers, as they fall on img/air.webp and img/top.webp.\nwindow.TRACK='+json.dumps(o,separators=(',',':'))+';\n')
-print(o['lampEdge'],s[0]/2700*100,s[1]/1800*100)
+"""Writes ../track.js and ../world.js from what render.py top and wide.py wide left in out/."""
+import os,json
+HERE=os.path.dirname(os.path.abspath(__file__));L=lambda k:json.load(open(f'{HERE}/out/{k}.json'));R=lambda l:[[round(a,1),round(b,1)] for a,b in l]
+t,w,m=L('top'),L('wide'),L('world');W,H=w['size']
+o={'top':{'size':t['size'],'line':R(t['line']),'turns':R(t['turns'])},'wide':[[round(x/W,4),round(y/H,4)] for x,y in w['line']]}
+open(HERE+'/../track.js','w').write('/* Written by art/export.py. top: the centre line and turn numbers on img/top.webp, in pixels. wide: the centre line on img/wide.webp, as shares of its size. */\nwindow.TRACK='+json.dumps(o,separators=(',',':'))+';\n')
+f=lambda l,d=1:[round(x,d) for p in l for x in p]
+o={'q':f(m['q']),'line':[round(x,1) for x in m['line']],'turns':m['turns'],'lamps':[x for l in m['lamps'] for x in l],'grav':[x for g in m['grav'] for x in g],'W':m['W']}
+open(HERE+'/../world.js','w').write('/* Written by art/export.py. The circuit in metres. q: centre line x,y; line: racing line; lamps: x,y,index,side; grav: width beside the track, right then left. */\nexport default '+json.dumps(o,separators=(',',':'))+';\n')

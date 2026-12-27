@@ -1,16 +1,18 @@
-/* Sits, marks and finishes a paper in each subject and checks the marks add up. node check.cjs 1440x900 */
+/* Races, sits, marks and finishes a paper in each subject and checks the marks add up. node check.cjs 1440x900 */
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), root = __dirname;
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.webp': 'image/webp' };
 const s = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad = 0; const fail = (...m) => { bad++; console.log('FAIL', ...m); };
 (async () => {
-  await new Promise((k) => s.listen(0, k)); const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })).newPage(); p.setDefaultTimeout(6000);
+  await new Promise((k) => s.listen(0, k)); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await (await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' })).newPage(); p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => fail(e.message)); p.on('console', (m) => m.type() === 'error' && fail(m.text(), m.location().url));
   const tx = (q) => p.locator(q).first().innerText(), tools = { maths: 3, econ: 2, cs: 1 }; await p.goto(`http://localhost:${s.address().port}/`);
   for (const [sid, m, g] of [['maths', 100, 'A*'], ['cs', 25, 'B'], ['econ', 75, 'A']]) {
     await p.waitForSelector('#facts .go'); await p.click('[data-pick="3"]'); await p.click(`[data-own=sid][data-v=${sid}]`); await p.click(`[data-own=marks][data-v="${m}"]`); await p.click(`[data-own=rank][data-v="${g}"]`);
     await p.locator('.tops [aria-pressed=false]').first().click(); await p.click('[data-do=use]'); await p.waitForTimeout(300);
-    await p.click('[data-do=grid]'); await p.click('[data-do=lights]'); await p.waitForSelector('.book', { timeout: 9000 });
+    await p.click('[data-do=grid]'); await p.click('[data-do=lights]'); await p.waitForSelector('.book', { timeout: 15000 });
+    if (await p.locator('.order [role=listitem]:not(.off)').count() !== 5) fail('running order', sid); if (!await p.evaluate(() => { const c = document.querySelector('.onboard canvas'), d = window.RACE.drive(); if (!c || !d) return false; const a = d.S.me; d.draw(0.2); return c.width > 100 && d.S.me > a; })) fail('no live drive', sid);
+    await p.click('.onboard'); if (!await p.locator('#stage canvas').count()) fail('watching the race', sid); await p.click('.paperup'); if (!await p.locator('.onboard canvas').count()) fail('back to the paper', sid);
     const n = await p.locator('.tower button').count(); if (await p.locator('.dock [data-win]').count() !== tools[sid]) fail('wrong windows', sid);
     for (let i = 0; i < n; i++) {
       await p.locator('.tower button').nth(i).click(); const ids = await p.$$eval('.aq-opt[data-opt]', (x) => [...new Set(x.map((z) => z.dataset.opt))]);
@@ -29,6 +31,7 @@ const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad =
     }
     const sum = (await p.locator('.tower em').allInnerTexts()).reduce((a, x) => a + (parseInt(x) || 0), 0), top = parseInt(await tx('#left b')); await p.click('[data-do=mnext]');
     const big = await tx('.big'); if (top !== sum || parseInt(big) !== sum) fail('marks do not add up', sid, sum, top, big);
+    if (parseInt(big) >= Math.ceil(m * 0.75) && !/^[123](st|nd|rd)/.test(await tx('.podium b'))) fail('a pass is not on the podium', sid);
     if (await p.evaluate(() => document.querySelector('#view').scrollHeight > innerHeight + 1)) fail('result scrolls', sid);
     console.log(sid, n + ' sectors', big.replace(/\s+/g, ' ')); await p.click('.data [data-do=home]');
   }
