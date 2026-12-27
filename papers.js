@@ -450,9 +450,9 @@
     const now = Date.now(); plan.qs.forEach((q) => { q.paperAt = now; }); A.save();
     // an Economics paper runs like AQA's: multiple choice (Section A), then data contexts, then essays (aqa-sheet.js)
     if (f.subjectId === 'econ' && A.aqa) plan = Object.assign({}, plan, { qs: A.aqa.order(plan.qs) });
-    A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', shape: f.shape || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '',
+    A.ui.paper = { subjectId: f.subjectId, topicId: f.topicIds[0], topicIds: f.topicIds, sub: f.sub || '', source: f.source || '', shape: f.shape || '', grade: f.grade, rank: plan.rank, onGrade: plan.R ? plan.on : null, sprintId: f.sprintId || '', sim: f.sim || null,
       ids: plan.qs.map((q) => q.id), marks: plan.marks, limit: plan.minutes * 60000, start: now, end: 0, phase: 'sit', ticks: {} };
-    keep(); location.hash = '#/papers/sit';
+    keep(); if (!f.sim) location.hash = '#/papers/sit'; // the simulator (sim/app.js) opens the paper itself
   };
   A.paperInProgress = () => { const p = P(); return p && p.phase ? p : null; };
   A.acts.pDrop = () => { A.ui.paper = null; keep(); A.render(); };
@@ -611,7 +611,7 @@
     A.state.papers = (A.state.papers || []).concat(paper);
     if (p.sprintId && A.sprint) A.sprint.finish(p.sprintId, paper);
     A.snapshot(now); A.save(); A.ui.paper = null; keep();
-    location.hash = '#/papers/result?id=' + paper.id;
+    if (!p.stay) location.hash = '#/papers/result?id=' + paper.id; // the simulator shows its own result first
   };
 
   /* ---------- the result ---------- */

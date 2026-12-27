@@ -23,5 +23,5 @@
   const lap = (key, c, q, seg, par) => { const rnd = rng(hash(key + c.name + seg + q.id)), e = E(c.r + c.seg[seg] + bell(rnd) * (11 - c.cons) * 6, q.r), t = par * (0.45 + 0.9 * Math.pow(1 - e, 1.2)) * Math.exp(bell(rnd) * (0.03 + (10 - c.cons) * 0.012)), miss = q.m * 0.8 * Math.pow(1 - e, 1.6), lost = Math.min(q.m, Math.floor(miss) + (rnd() < miss % 1 ? 1 : 0)); return t + lost * DROP.quali + (lost >= q.m ? par : 0); };
   /* the marks each car drops on each question: more on the later, harder ones, and adding up to its share */
   const drops = (key, c, units, marks) => { const rnd = rng(hash(key + c.name)), w = units.map((u, i) => u.m * (0.5 + i / units.length) * (0.4 + 1.2 * rnd())), all = w.reduce((a, x) => a + x, 0), lost = marks * (1 - c.share); let owed = 0; return units.map((u, i) => { owed += w[i] / all * lost; const d = Math.max(0, Math.min(u.m, Math.round(owed))); owed -= d; return d; }); };
-  window.GRIDS = { TEAM, field, lap, drops, DROP, CUT: [16, 10, 0], CARS: [22, 16, 10], LEVEL: [1450, 1650, 1850] };
+  window.GRIDS = { TEAM, field, lap, drops, DROP, CUT: [16, 10, 0], CARS: [22, 16, 10], POINTS: [50, 36, 30, 24, 20, 16, 12, 8, 4, 2] };
 })();

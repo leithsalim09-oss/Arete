@@ -240,9 +240,15 @@
       const fractional = games.reduce((a, g) => a + g.score, 0), correct = Math.round(fractional);
       A.state.matches.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, n: games.length, correct, band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before: res.before, after: res.after, delta: res.after - res.before, minutes: 1, tyre: '', source: 'ranked', size: r.size, sessionScore: fractional / games.length, laps: '' });
     }
-    (A.state.ranked = A.state.ranked || []).push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, sub: r.sub, fmt: r.fmt, finalPos, pole: !!pole, out: outSeg, pts: r.pts });
+    const L = (A.state.ranked = A.state.ranked || []); L.forEach((z) => { if (z.grid && now - z.ts > A.DAY) delete z.grid; }); // the whole grid is only needed for the day's races
+    L.push({ id: A.uid(), ts: now, subjectId: r.subjectId, topicId: r.topicId, sub: r.sub, fmt: r.fmt, finalPos, pole: !!pole, out: outSeg, pts: r.pts, grid: r.order || orderOf(r) });
     A.snapshot(now); A.save();
   }
+  // every car's name from pole to last, with You in it. After a DNF you are last of the cars still in
+  const orderOf = (r) => (r.phase === 'dnf' ? rivalTimes(r).map((c) => c.name).concat('You') : r.board.cars.map((c) => c.name)).concat(r.elim.map((c) => c.name));
+  A.qualiKeep = endWeekend; // the Race sim keeps its qualifying the same way (sim/app.js)
+  // the quali that sets the grid for a race in this subject: today's latest in it, or else today's latest in any subject
+  A.qualiToday = (sid) => { const t0 = A.fc.dayStart(), l = (A.state.ranked || []).filter((z) => z.ts >= t0).sort((a, b) => b.ts - a.ts); return l.find((z) => z.subjectId === sid) || l[0] || null; };
 
   /* ---------- the board ---------- */
   function resultView(r) {

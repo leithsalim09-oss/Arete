@@ -63,7 +63,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   /* ---------- two devices ---------- */
   assert.deepEqual(await p.evaluate(() => { const o = {}; A.climb.merge({ climbs: { a: { t: 1, x: 'old' }, b: { t: 9 } } }, { grade4: 1, climbs: { a: { t: 5, x: 'new' }, c: { t: 2 } } }, o); return [o.climbs.a.x, Object.keys(o.climbs).sort().join(''), o.grade4]; }), ['new', 'abc', 1]);
   /* ---------- no C, D or E on any page, and every page opens ---------- */
-  for (const h of ['#/', '#/wheel', '#/wheel?s=cs', '#/wheel?s=econ', '#/test?subject=maths', '#/test?subject=econ', '#/test/list', '#/papers', '#/papers/build', '#/days', '#/cards', '#/cards/all', '#/countdown', '#/topics', '#/revise', '#/unseen', '#/season', '#/wheel?t=' + encodeURIComponent(m), '#/history?t=' + encodeURIComponent(m)]) {
+  for (const h of ['#/', '#/wheel', '#/wheel?s=cs', '#/wheel?s=econ', '#/test?subject=maths', '#/test?subject=econ', '#/test/list', '#/papers/list', '#/papers/build', '#/days', '#/cards', '#/cards/all', '#/countdown', '#/topics', '#/revise', '#/unseen', '#/season', '#/wheel?t=' + encodeURIComponent(m), '#/history?t=' + encodeURIComponent(m)]) {
     await p.evaluate((y) => { location.hash = y; }, h); await p.waitForTimeout(350); const bad = await p.evaluate(() => [...document.querySelectorAll('.rk,.gl,.mega,.gring,.gseg button,.pseg button,.rungs li,.cutline')].filter((z) => /^[CDE]$/.test(z.textContent.trim())).map((z) => z.outerHTML.slice(0, 120))); assert.deepEqual(bad, [], h);
     const t = await p.evaluate(() => (/undefined|NaN|\bnull\b/.exec(document.querySelector('main') ? document.querySelector('main').innerText : '') || [''])[0]); assert.equal(t, '', h + ' says ' + t);
   }

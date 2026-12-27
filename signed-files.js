@@ -28,7 +28,7 @@
   // never draws over something being answered or typed; the files show the next time the page is drawn
   const redraw = () => {
     const el = document.activeElement, typing = el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
-    if (typing || (A.penDown && A.penDown()) || (A.ui.ql && A.ui.ql.phase && A.ui.ql.phase !== 'done') || (A.ui.review && !A.ui.review.done) || /^#\/(live|space|papers\/(sit|mark))/.test(location.hash)) return;
+    if (typing || (A.penDown && A.penDown()) || (A.ui.ql && A.ui.ql.phase && A.ui.ql.phase !== 'done') || (A.ui.review && !A.ui.review.done) || /^#\/(live|space|papers\/(sit|mark|sim))/.test(location.hash)) return;
     A.render();
   };
 

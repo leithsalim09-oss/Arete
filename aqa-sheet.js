@@ -156,7 +156,7 @@
   const oval = (h) => `<svg viewBox="0 0 24 18" aria-hidden="true"><rect x=".7" y=".7" width="22.6" height="16.6" fill="#fff" stroke="#000" stroke-width="1.2"/>${h}</svg>`, ring = '<ellipse cx="12" cy="9" rx="5.5" ry="3" fill="none" stroke="#000"/>';
   const MCQ_NOTE = `<div class="aq-mcqi"><p>Only <b>one</b> answer per question is allowed.</p><p>For each question completely fill in the circle alongside the appropriate answer.</p>
     <p class="how"><span>CORRECT METHOD</span>${oval('<ellipse cx="12" cy="9" rx="5.5" ry="3.4"/>')}<span class="wr">WRONG METHODS</span>${oval(ring + '<path d="M7 5l10 8M17 5L7 13" stroke="#000" stroke-width="1.3"/>')}${oval(ring + '<circle cx="12" cy="9" r="1.5"/>')}${oval(ring + '<path d="M6 11c4-5 8 1 12-4" stroke="#000" stroke-width="1.6" fill="none"/>')}${oval(ring + '<path d="M9 9l3 4 4-10" stroke="#000" stroke-width="1.3" fill="none"/>')}</p></div>`;
-  const note = AQ.note = () => A.sheetChoice() || MCQ_NOTE;
+  const note = () => A.sheetChoice() || MCQ_NOTE;
   // a section where one context or one essay is chosen, in the words of the real Paper 1 and Paper 2
   const choice = (sec, n, info) => `<div class="xsec"><b>Section ${sec}</b><p>${info.kind === 'essay' ? 'Answer <b>one</b> essay from this section.</p><p>Each essay carries 40 marks.' : 'Answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.'}</p></div><p class="aq-or">EITHER</p>`;
   AQ.sheet = (p, qs) => {

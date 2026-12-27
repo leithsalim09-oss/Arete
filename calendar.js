@@ -171,7 +171,7 @@
       const live = A.paperInProgress ? A.paperInProgress() : null;
       return `<section style="display:flex;flex-direction:column;gap:14px"><span class="label">Pit wall. Season 1, round ${A.clamp(roundOf(now), 1, ROUNDS)} of ${ROUNDS}</span>
           <h1 class="h1">Pit wall. <em>Every test a race.</em></h1>
-          ${live ? `<div class="pw-acts"><a class="pw-act on" href="#/papers/${live.phase === 'mark' ? 'mark' : 'sit'}"><span class="label">${live.sprintId ? 'Sprint' : 'Race Simulator'} running</span><b>Carry on</b></a></div>` : ''}
+          ${live ? `<div class="pw-acts"><a class="pw-act on" href="${A.v4.paperHash(live)}"><span class="label">${live.sprintId ? 'Sprint' : 'Race Simulator'} running</span><b>Carry on</b></a></div>` : ''}
           <div class="cal-bar">${seg}<a class="btn sm ghost" href="#/telos">Add a school test</a><span class="soft cal-champ">${champ}</span></div></section>
         <section class="row" style="align-items:flex-start">
           <div class="panel cal-month" style="flex:999 1 620px"><div class="cal-mh"><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="h3" style="font-size:34px">${MN[m]} ${y}</span><span class="label" style="font-size:11px">${mr}</span></div>
