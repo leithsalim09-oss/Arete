@@ -36,7 +36,7 @@
     return out;
   };
   const home = (p) => (A.unseen.is(p) ? '#/unseen' : p.shape ? '#/test?subject=' + p.subjectId : '#/papers'); // where a paper was picked
-  A.acts.v4carry = () => { const p = P(); if (p) location.hash = p.phase === 'mark' ? '#/papers/mark' : '#/papers/sit'; };
+  A.acts.v4carry = () => { const p = P(); if (p) location.hash = V.paperHash(p); };
   A.acts.v4offer = (el) => V.drill(el.dataset.s, el.dataset.t, +el.dataset.m, 'next');
   A.acts.v4start = () => { if (!P() || confirm('A paper is already running. Throw it away and start this one?')) A.acts.pStart(); };
   // a paper that is not handed in lives only on this device: throwing it away takes its writing too, and nothing is marked or
@@ -84,7 +84,7 @@
   };
   A.routes.papers = {
     render() {
-      return `${desk}<div class="head"><h1>Race sim. <i>Sit a real paper.</i></h1></div><div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;
+      return `${desk}<div class="head"><h1>Race sim. <i>Sit a real paper.</i></h1></div>${V.simDoor()}<div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;
     }
   };
 

@@ -36,7 +36,7 @@
     <div class="dock">${key === 'lesson' ? V.rail() : busy(key) ? '' : `<div class="line" id="line">${V.bar()}</div>`}</div>
     <div class="util">${key === 'lesson' && V.formulaButton ? V.formulaButton() : ''}${/^lesson/.test(key) ? V.lookButton : ''}${A.sync ? A.sync.dotHtml() : ''}${A.updateButton()}${A.calculatorButton ? A.calculatorButton() : ''}<a class="gear" href="#/settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a><button class="find" data-act="findPage" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span><kbd>/</kbd></button></div></header>`;
   // pages where you are in the middle of something hide the bar and the way out
-  const busy = (key) => /^(cards\/(study|review)|papers\/(sit|mark)|climb|quali(\/ranked)?)$/.test(key);
+  const busy = (key) => /^(cards\/(study|review)|papers\/(sit|mark|sim)|climb|quali(\/ranked)?)$/.test(key);
   const FULL = { season: 1, cards: 1, topics: 1, drivers: 1, lessons: 1, lesson: 1, done: 1 };
 
   // the top bar is clear over a page's own top, and solid once anything has scrolled up behind it

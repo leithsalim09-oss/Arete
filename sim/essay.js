@@ -1,5 +1,5 @@
 /* The AI that marks Economics essays. It gets the question, the mark scheme and a picture of the writing, and gives back a mark for each part and two short comments.
-   It works where the page can ask Claude (its artifact link). Anywhere else mark() fails, and the page lets you put the mark in yourself. */
+   It works where the page can ask Claude (its artifact link). In the app there is no Claude to ask (here is false), so essays show their mark scheme and you mark them yourself. */
 (function () {
   const text = (h) => { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('p,li,tr,h1,h2,h3,h4,div,br').forEach((z) => z.append('\n')); return d.textContent.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(); };
   let ask = null; const claude = () => (ask = ask || (window.claude ? window.claude.use('sample') : Promise.resolve(null)));
@@ -25,5 +25,5 @@ Reply with only a JSON object: {"marks": [${parts.map((r) => `whole number from 
     if (!a || !Array.isArray(a.marks) || a.marks.length !== parts.length || a.marks.some((m) => !Number.isFinite(+m))) throw { code: 'invalid_json' };
     return { marks: a.marks.map((m, i) => Math.max(0, Math.min(parts[i].m, Math.round(+m)))), good: String(a.good || ''), next: String(a.next || '') };
   };
-  window.ESSAY = { mark, why: (e) => ({ not_here: 'The AI can only mark inside Claude, so it isn’t available on this page.', not_granted: 'You haven’t let this page use Claude, so the AI can’t mark it.', rate_limited: 'Claude is busy or you have hit your limit. Try again in a while.', session_expired: 'You need to sign in to Claude again.', image_rejected: 'Those pictures couldn’t be read. Try different ones.' }[e && e.code] || 'The AI couldn’t finish marking this one.') };
+  window.ESSAY = { here: !!window.claude, mark, why: (e) => ({ not_here: 'The AI can only mark inside Claude, so it isn’t available on this page.', not_granted: 'You haven’t let this page use Claude, so the AI can’t mark it.', rate_limited: 'Claude is busy or you have hit your limit. Try again in a while.', session_expired: 'You need to sign in to Claude again.', image_rejected: 'Those pictures couldn’t be read. Try different ones.' }[e && e.code] || 'The AI couldn’t finish marking this one.') };
 })();

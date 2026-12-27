@@ -10,11 +10,11 @@
       A.loadKatex().then(() => show(0));
       b.firstChild.onclick = (e) => { const t = e.target.closest('button'); if (!t) return; b.querySelectorAll('.ftabs button').forEach((z) => z.setAttribute('aria-pressed', z === t)); show(+t.dataset.i); };
     } },
-    calculator: { name: 'fx-CG100', w: 400, h: 690, x: 0.7, y: 0.08, fill(b) { b.innerHTML = '<iframe src="calc/index.html" title="fx-CG100 calculator"></iframe>'; } },
+    calculator: { name: 'fx-CG100', w: 400, h: 690, x: 0.7, y: 0.08, fill(b) { b.innerHTML = '<iframe src="../cg100-new/index.html#paper" title="fx-CG100 calculator"></iframe>'; } },
     rough: { name: 'Rough paper', w: 460, h: 420, x: 0.04, y: 0.3, paper: true, fill(b, W) { b.innerHTML = '<div class="rough"></div>'; W.pad(b.firstChild, W.roughInk, 'rough'); } },
     map: { name: 'Track map', w: 760, h: 374, x: 0.44, y: 0.42, keep: true, fill(b, W) { W.fillMap(b); } }
   };
-  const W = (window.WIN = { KINDS, roughInk: {}, changed() {}, fillMap() {} });
+  const W = (window.WIN = { KINDS, roughInk: {}, writing: false, changed() {}, fillMap() {}, inked() {} });
   const clamp = (v, a, b) => Math.max(a, Math.min(Math.max(a, b), v));
   W.isOpen = (k) => !!open[k];
   W.close = (k) => { if (open[k]) { open[k].remove(); delete open[k]; W.changed(); } };
@@ -53,9 +53,9 @@
     fit(); new ResizeObserver(fit).observe(host); if (read) return;
     const at = (e) => { const r = c.getBoundingClientRect(), q = 1000 / r.width; return [(e.clientX - r.left) * q, (e.clientY - r.top) * q, e.pointerType === 'pen' ? e.pressure || 0.2 : 0.42]; };
     const rub = ([a, b]) => { const n = S.length, r2 = (13 / z()) ** 2; for (let i = n - 1; i >= 0; i--) if (S[i].some((q) => (q[0] - a) ** 2 + (q[1] - b) ** 2 < r2)) S.splice(i, 1); if (S.length !== n) draw(); };
-    c.onpointerdown = (e) => { pen = e.pointerType === 'pen'; if (e.pointerType === 'touch' || (e.button > 0 && e.button !== 5)) return; try { c.setPointerCapture(e.pointerId); } catch (_) { /* lifted */ } id = e.pointerId; cur = [at(e)]; if (tool.rub || e.buttons === 32) { cur.rub = true; rub(cur[0]); } else { S.push(cur); tool.last.push(() => { S.pop(); draw(); }); } };
+    c.onpointerdown = (e) => { pen = e.pointerType === 'pen'; if (e.pointerType === 'touch' || (e.button > 0 && e.button !== 5)) return; try { c.setPointerCapture(e.pointerId); } catch (_) { /* lifted */ } id = e.pointerId; cur = [at(e)]; W.writing = true; if (tool.rub || e.buttons === 32) { cur.rub = true; rub(cur[0]); } else { S.push(cur); tool.last.push(() => { S.pop(); draw(); W.inked(); }); } };
     c.onpointermove = (e) => { if (!cur || e.pointerId !== id) return; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach((v) => { const q = at(v); if (cur.rub) { rub(q); return; } const l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) * z() < 0.8) return; q[2] = l[2] * 0.6 + q[2] * 0.4; cur.push(q); seg(cur, cur.length - 1); }); };
-    c.onpointerup = c.onpointercancel = () => { if (cur && !cur.rub && cur.length < 3) draw(); cur = null; };
+    c.onpointerup = c.onpointercancel = () => { if (!cur) return; if (!cur.rub && cur.length < 3) draw(); cur = null; W.writing = false; W.inked(); };
     const stop = (e) => { if (pen || cur || [...e.changedTouches].some((q) => q.touchType === 'stylus')) e.preventDefault(); }; // Safari pans with the Pencil unless it is stopped here
     c.addEventListener('touchstart', stop, { passive: false }); c.addEventListener('touchmove', stop, { passive: false });
   };
