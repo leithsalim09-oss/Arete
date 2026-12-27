@@ -170,7 +170,7 @@ so 301 were added, all exam style and every one a new kind:
 - `t_race_s1_2.py`, `t_race_s2_2.py`: grade A* only, so that several S papers in a row on one topic repeat nothing.
 
 `kit()` in `t_race_b1_2.py` is the shortest way to write one: marks and points in one string, split by `|`.
-Total now: 2,493 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
+Total now: 2,527 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
 beyond stock phrases).
 
 ### How high the real exam goes
