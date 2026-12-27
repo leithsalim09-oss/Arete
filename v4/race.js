@@ -23,18 +23,19 @@
   V.offer = offer; // the unseen papers' page (unseen.js) uses the same cards
   const offers = () => {
     const out = [], run = P(), S = (id) => (A.subject(id) || {}).name || '';
-    if (run) { const left = mins(run.start + run.limit - Date.now()); out.push({ pic: A.paperCover(run, { card: true, n: run.ids.length }), act: 'v4carry', bin: true, data: '', sid: run.subjectId, subject: S(run.subjectId), name: nameOf(run), mins: mins(run.limit), marks: run.marks, tag: S(run.subjectId) + (run.rank ? ', grade ' + run.rank : ''), why: run.phase === 'mark' ? 'You have finished this one. It is waiting to be marked.' : left > 0 ? `${V.plural(left, 'minute')} left on the clock.` : 'The time has run out, but you can still finish it.', go: run.phase === 'mark' ? 'Mark it' : 'Carry on' }); }
+    if (run) { const left = mins(run.start + run.limit - Date.now()); out.push({ kind: 'run', pic: A.paperCover(run, { card: true, n: run.ids.length }), act: 'v4carry', bin: true, data: '', sid: run.subjectId, subject: S(run.subjectId), name: nameOf(run), mins: mins(run.limit), marks: run.marks, tag: S(run.subjectId) + (run.rank ? ', grade ' + run.rank : ''), why: run.phase === 'mark' ? 'You have finished this one. It is waiting to be marked.' : left > 0 ? `${V.plural(left, 'minute')} left on the clock.` : 'The time has run out, but you can still finish it.', go: run.phase === 'mark' ? 'Mark it' : 'Carry on' }); }
     const sp = A.sprint.all().find((s) => A.sprint.isOpen(s));
-    if (sp && !(run && run.sprintId === sp.id)) { const t = A.sprint.title(sp).split('. '); out.push({ act: 'spSit', data: `data-id="${esc(sp.id)}"`, sid: sp.subjectId, subject: S(sp.subjectId), name: t[0], topicIds: ((A.state.exams || []).find((e) => e.id === sp.examId) || {}).topicIds, mins: Math.round(sp.marks * pace(sp.subjectId)), marks: sp.marks, tag: S(sp.subjectId) + ' sprint, open now', why: 'Scores championship points against the grid.', go: 'Start the sprint' }); }
+    if (sp && !(run && run.sprintId === sp.id)) { const t = A.sprint.title(sp).split('. '); out.push({ kind: 'sprint', id: sp.id, act: 'spSit', data: `data-id="${esc(sp.id)}"`, sid: sp.subjectId, subject: S(sp.subjectId), name: t[0], topicIds: ((A.state.exams || []).find((e) => e.id === sp.examId) || {}).topicIds, mins: Math.round(sp.marks * pace(sp.subjectId)), marks: sp.marks, tag: S(sp.subjectId) + ' sprint, open now', why: 'Scores championship points against the grid.', go: 'Start the sprint' }); }
     // the topic holding each subject back the most, next exam first
     A.focusExams().map((e) => e.subjectId).filter((s, i, a) => a.indexOf(s) === i).forEach((sid) => {
       if (out.length > 2) return;
       const e = V.examFor(sid), m = (sid === 'econ' ? [40, 25, 15] : [40, 25, 20]).find((k) => V.weakest(e, k).length && (sid !== 'econ' || V.mkHas(sid, V.weakest(e, k)[0], k))), id = m && V.weakest(e, m)[0]; if (!id) return;
       const g = A.topicGrade(id), up = A.nextPaperGrade([id]), next = up === 'S' && A.parts.partly(id) ? 'A*' : up; // half a topic gets no S paper (V.drill)
-      out.push({ act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), topicIds: [id], name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. ${g.next ? `It fills your bar to ${g.next}.` : 'Keep it warm.'}` : `Not started yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
+      out.push({ kind: 'topic', rank: next, act: 'v4offer', data: `data-s="${sid}" data-t="${esc(id)}" data-m="${m}"`, sid, subject: S(sid), topicIds: [id], name: V.tname(id), mins: Math.ceil(m * pace(sid)), marks: m, tag: `${S(sid)}, grade ${next}`, why: g ? `Your weakest topic for the ${e.name}. ${g.next ? `It fills your bar to ${g.next}.` : 'Keep it warm.'}` : `Not started yet, and the ${e.name} needs it.`, go: `Sit it, ${Math.ceil(m * pace(sid))} min` });
     });
     return out;
   };
+  V.offers = offers; // the simulator puts the same papers on its screen (sim/live.js)
   const home = (p) => (A.unseen.is(p) ? '#/unseen' : p.shape ? '#/test?subject=' + p.subjectId : '#/papers'); // where a paper was picked
   A.acts.v4carry = () => { const p = P(); if (p) location.hash = p.phase === 'mark' ? '#/papers/mark' : '#/papers/sit'; };
   A.acts.v4offer = (el) => V.drill(el.dataset.s, el.dataset.t, +el.dataset.m, 'next');
@@ -82,6 +83,7 @@
     const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return '';
     return `<section class="panel hist"><h2>Your race sims</h2>${l.slice(0, 10).map((z) => `<a class="stat" href="#/papers/result?id=${encodeURIComponent(z.id)}"><span>${esc(nameOf(z))}</span><span class="dt">${V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' })}</span><span>${z.got} / ${z.marks}</span>${V.rk(z.earned || (z.rank ? A.paperEarned(z.rank, pc(z)) : ''))}</a>`).join('')}</section>`;
   };
+  V.pastPapers = () => `${desk}<div class="head"><h1>Past <i>races.</i></h1></div>${history4() || '<p class="soft">No papers handed in yet.</p>'}`;
   A.routes.papers = {
     render() {
       return `${desk}<div class="head"><h1>Race sim. <i>Sit a real paper.</i></h1></div><div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;

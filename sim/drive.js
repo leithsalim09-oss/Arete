@@ -32,7 +32,7 @@ export function make() {
   const canvas = document.createElement('canvas'); let R; canvas.className = 'live';
   try { R = new T.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' }); } catch (_) { return null; }
   R.outputColorSpace = T.LinearSRGBColorSpace; R.autoClear = false; R.setClearColor(0, 0);
-  const hdr = R.extensions.has('EXT_color_buffer_float') || R.extensions.has('EXT_color_buffer_half_float') ? T.HalfFloatType : T.UnsignedByteType, load = new T.TextureLoader(), tex = (n, rep = true) => { const t = load.load('img/' + n + '.webp', () => { dirty = true; }); if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(16, R.capabilities.getMaxAnisotropy()); return t; };
+  const hdr = R.extensions.has('EXT_color_buffer_float') || R.extensions.has('EXT_color_buffer_half_float') ? T.HalfFloatType : T.UnsignedByteType, load = new T.TextureLoader(), tex = (n, rep = true) => { const t = load.load('sim/img/' + n + '.webp', () => { dirty = true; }); if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(16, R.capabilities.getMaxAnisotropy()); return t; };
   let dirty = true;
   const scene = new T.Scene(), eye = new T.PerspectiveCamera(56, 1.6, 0.3, 4200), ML = 16;
   const U = { L: { value: Array.from({ length: ML }, () => new T.Vector3(0, -999, 0)) }, C: { value: Array.from({ length: ML }, () => new T.Vector3()) }, red: { value: 0 }, px: { value: 1 }, time: { value: 0 }, sp: { value: 0 } };
@@ -151,7 +151,7 @@ export function make() {
   const PW = 1100, PH = 704, pano = new T.WebGLRenderTarget(PW * 3, PH, { samples: 4, type: hdr }), SL = 28 * Math.PI / 180, slice = new T.PerspectiveCamera(), lo = -0.235, hi = 0.44, TX = Math.tan(SL);
   slice.near = 0.3; slice.far = 4200; const pj = new T.Matrix4().makePerspective(-0.3 * TX, 0.3 * TX, 0.3 * hi, 0.3 * lo, 0.3, 4200);
   const room = new T.Scene(), rcam = new T.PerspectiveCamera(2 * Math.atan(36 / 1.6 / 2 / 23) * 180 / Math.PI, 1.6, 0.1, 60); rcam.position.set(0, 2.02, 4.55); rcam.lookAt(0, 1.62, -1.5);
-  const aerial = new T.TextureLoader().load('img/wide.webp', () => { dirty = true; }); aerial.generateMipmaps = true; aerial.minFilter = T.LinearMipmapLinearFilter; aerial.anisotropy = 8;
+  const aerial = new T.TextureLoader().load('sim/img/wide.webp', () => { dirty = true; }); aerial.generateMipmaps = true; aerial.minFilter = T.LinearMipmapLinearFilter; aerial.anisotropy = 8;
   const sg = new T.CylinderGeometry(5.2, 5.2, 2.96, 120, 1, true, Math.PI - 84 * Math.PI / 180, 168 * Math.PI / 180), MARK = 10; let big = 0;
   const sm = new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { pano: { value: pano.texture }, glow: { value: null }, map: { value: aerial }, k: { value: 0 }, dots: { value: Array.from({ length: MARK }, () => new T.Vector3(-9, -9, 0)) } }, vertexShader: 'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `precision highp float;uniform sampler2D pano,map,glow;uniform float k;uniform vec3 dots[${MARK}];varying vec3 v;${NOISE}void main(){float a=atan(v.x,-v.z),S=${SL.toFixed(6)},n=clamp(floor((a+3.*S)/(2.*S)),0.,2.),f=a-(n-1.)*2.*S;float h=(v.y+1.82-1.3)/5.2;

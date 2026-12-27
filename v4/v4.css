@@ -1720,3 +1720,6 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .legs em { font:13px var(--mono);opacity:.75 }
 body:not([data-v=home]) .legs em { display:none }
 @media(max-width:760px) { .qsubs button { grid-template-columns:1fr } }
+
+/* the simulator over the app (v4/sim.js) */
+#simhost { position:fixed;inset:0;z-index:900;background:#101011 } #simhost iframe { display:block;width:100%;height:100%;border:0 } .simon { overflow:hidden }

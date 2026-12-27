@@ -23,14 +23,14 @@
   V.listen = (el, map) => { if (el) Object.keys(map).forEach((k) => el.addEventListener(k, map[k])); };
 
   /* ---------- which pages wear the V4 look ---------- */
-  const PAGES = { home: 'home', season: 'season', cards: 'cards', 'cards/study': 'study', 'cards/review': 'study', test: 'mocks', papers: 'papers', unseen: 'papers', 'papers/sit': 'papers', 'papers/mark': 'papers', 'papers/result': 'papers', climb: 'papers', wheel: 'topics', quali: 'quali', 'quali/ranked': 'quali', drivers: 'drivers', days: 'days' };
+  const PAGES = { home: 'home', season: 'season', cards: 'cards', 'cards/study': 'study', 'cards/review': 'study', test: 'mocks', papers: 'papers', unseen: 'papers', 'papers/sit': 'papers', 'papers/mark': 'papers', 'papers/result': 'papers', 'papers/past': 'papers', climb: 'papers', wheel: 'topics', quali: 'quali', 'quali/ranked': 'quali', drivers: 'drivers', days: 'days' };
   V.key = () => PAGES[A.parseRoute().key] || '';
   V.pages = PAGES;
   // the old look and this one never load together: one set of stylesheets is off while the other is on
   V.sheets = (on) => V.$$('link[data-look]').forEach((l) => { const m = (l.dataset.look === 'v4') === on ? 'all' : 'not all'; if (l.media !== m) l.media = m; });
 
   const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate(${i * 30} 20 20)"/>`).join('')}</svg>`;
-  const BACK = { unseen: '#/test', 'cards/study': '#/cards', 'cards/review': '#/cards', 'papers/result': '#/papers', 'papers/sit': '#/papers', 'papers/mark': '#/papers', lesson: '#/lessons', 'lesson/done': '#/lessons' }, BACKNAME = { '#/test': 'Mocks', '#/cards': 'Cards', '#/lessons': 'Lessons' };
+  const BACK = { unseen: '#/test', 'cards/study': '#/cards', 'cards/review': '#/cards', 'papers/result': '#/papers', 'papers/past': '#/papers', 'papers/sit': '#/papers', 'papers/mark': '#/papers', lesson: '#/lessons', 'lesson/done': '#/lessons' }, BACKNAME = { '#/test': 'Mocks', '#/cards': 'Cards', '#/lessons': 'Lessons' };
   const mast = (key) => `<header class="mast"><a class="logo" href="#/" aria-label="Areté, home">${MARK}<span>Areté</span></a>
     <a class="back" href="${BACK[key] || '#/'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>${BACK[key] ? BACKNAME[BACK[key]] || 'Race sim' : 'Home'}</a>
     <div class="dock">${key === 'lesson' ? V.rail() : busy(key) ? '' : `<div class="line" id="line">${V.bar()}</div>`}</div>

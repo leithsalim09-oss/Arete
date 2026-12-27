@@ -116,13 +116,20 @@
     return { all: all.map((l) => 'l' + l.id), sets };
   };
 
+  // all the writing on one question: the simulator's booklet keeps its second page and any you add under the question's id with ~2, ~3 and on
+  V.inkOf = (pads, id) => {
+    let y = 0;
+    return Object.keys(pads).filter((k) => k.split('~')[0] === id && pads[k].length).sort((a, b) => (+a.split('~')[1] || 1) - (+b.split('~')[1] || 1))
+      .flatMap((k) => { const l = pads[k].map((s) => s.map((p) => [p[0], p[1] + y, p[2]])); y = Math.max(...l.map((s) => Math.max(...s.map((p) => p[1])))) + 60; return l; });
+  };
+
   /* ---------- Race sim and Mocks: when the marks are submitted ---------- */
   const submit = A.acts.pSubmit;
   A.acts.pSubmit = (el) => {
     const p = A.paperInProgress(), had = (A.state.papers || []).length; if (!p) { submit(el); return; }
     const l = p.ids.map(A.paperQById).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
     const z = (A.state.papers || [])[had]; if (!z || !l.length) return;
-    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^(mock|unseen)/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
+    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^(mock|unseen)/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: V.inkOf(b.pads, o.q.id) })) })));
   };
 
   /* ---------- Qualifying: each lap is kept as it goes to the stewards, and the lot goes over when the weekend ends ---------- */

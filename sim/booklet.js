@@ -42,7 +42,7 @@
 
     /* dragging: a finger anywhere, or the mouse anywhere that isn't for writing */
     let d = null, penAt = 0;
-    root.addEventListener('pointerdown', (e) => { if (e.pointerType === 'pen') { penAt = Date.now(); d = null; return; } if (busy || e.button || e.target.closest('button,a,input') || (e.pointerType === 'mouse' && e.target.closest('.pad')) || Date.now() - penAt < 900 || e.width > 60) return; d = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), v: 0, lx: e.clientX }; });
+    root.addEventListener('pointerdown', (e) => { if (e.pointerType === 'pen') { penAt = Date.now(); d = null; return; } if (busy || e.button || e.target.closest('button,a,input') || ((e.pointerType === 'mouse' || window.WIN.tool.finger) && e.target.closest('.pad')) || Date.now() - penAt < 900 || e.width > 60) return; d = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), v: 0, lx: e.clientX }; });
     addEventListener('pointermove', (e) => {
       if (e.pointerType === 'pen' && e.buttons) penAt = Date.now(); if (!d || e.pointerId !== d.id || !root.isConnected) return; const x = e.clientX - d.x, y = e.clientY - d.y;
       if (!d.turn) { if (Math.abs(y) > 12 && Math.abs(y) > Math.abs(x)) { d = null; return; } if (Math.abs(x) < 9) return; const b = at + (x < 0 ? 1 : -1); if (b < 0 || b >= o.count) { d = null; return; } getSelection().removeAllRanges(); d.turn = busy = turning(at, b); busy.drag = true; }

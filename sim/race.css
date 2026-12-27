@@ -131,3 +131,4 @@ h1 { font:480 clamp(38px,4.3vw,66px)/1.02 Bricolage,sans-serif;letter-spacing:-.
 @media(max-width:1000px) { body { overflow:auto } #facts dl { flex-wrap:wrap } }
 @media(prefers-reduced-motion:reduce) { *, :before, :after { animation:none!important;transition:none!important } }
 .pager b { padding:0 10px;white-space:nowrap }
+.mast .past { margin-left:auto } .tools .fing { display:none } @media(pointer:coarse) { .tools .fing { display:inline-grid;place-items:center } } .ms details { margin-top:14px } .ms summary { cursor:pointer } .step>b { min-width:28px } .moves { margin-bottom:18px }

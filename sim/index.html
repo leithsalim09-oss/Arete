@@ -3,27 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Race sim, the simulator</title>
-<meta name="claude:search" content="Clickable mock-up of an exam practice page built as a racing simulator. You pick a paper in a dark simulator room with a wraparound screen, qualify for your place on the grid, climb into the cockpit, wait for five red lights to go out, flick through a white exam paper and write on it while a live 3D race against 21 other cars runs beside it, mark each question in purple, green or yellow, then see your lap in those colours on the big screen. Practice paper simulator, past paper timer.">
+<title>Race sim</title>
+<base href="../">
 <link rel="stylesheet" href="sheet.css">
-<link rel="stylesheet" href="race.css">
+<link rel="stylesheet" href="sim/race.css">
 </head>
 <body data-view="before">
 <div id="stage" aria-hidden="true"></div>
 <div id="view"></div>
 <div id="wins"></div>
-<script>window.A = { esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) };</script>
+<script src="sim/live.js"></script>
 <script src="question-math.js"></script>
-<script src="papers.js"></script>
-<script src="formulae.js"></script>
-<script src="track.js"></script>
-<script src="circuit.js"></script>
-<script src="windows.js"></script>
-<script src="covers.js"></script>
-<script src="pages.js"></script>
-<script src="drivers.js"></script>
-<script src="booklet.js"></script>
-<script src="essay.js"></script>
-<script src="race.js"></script>
+<script src="sim/formulae.js"></script>
+<script src="sim/track.js"></script>
+<script src="sim/circuit.js"></script>
+<script src="sim/windows.js"></script>
+<script src="sim/drivers.js"></script>
+<script src="sim/booklet.js"></script>
+<script src="sim/essay.js"></script>
+<script src="sim/race.js"></script>
 </body>
 </html>

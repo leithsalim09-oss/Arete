@@ -11,7 +11,7 @@
   /* a map from straight above. sectors: [{a, b, name}] as parts of the lap */
   const map = (host, sectors, o = {}) => {
     const V = T.top, w = o.line || 9; host.classList.add('map'); if (o.big) host.classList.add('big');
-    host.innerHTML = `<svg viewBox="${o.box || '0 0 2600 1100'}" role="img" aria-label="Track map"><image href="img/top.webp" width="2600" height="1100"/>
+    host.innerHTML = `<svg viewBox="${o.box || '0 0 2600 1100'}" role="img" aria-label="Track map"><image href="sim/img/top.webp" width="2600" height="1100"/>
       <path class="edge" d="${path(V.line, 0, 1)}" stroke-width="${w * 2.1}"/>
       ${o.live ? `<path class="sec" d="${path(V.line, 0, 1)}" stroke-width="${w * 0.55}"/>` : ''}${sectors.map((s, i) => `<path class="sec" data-s="${i}" d="${path(V.line, s.a, s.b)}" stroke-width="${w}"/>`).join('')}
       ${o.live ? `<path class="mine" pathLength="1" stroke-dasharray="0 2" d="${path(V.line, 0, 1)}" stroke-width="${w}"/>` : ''}

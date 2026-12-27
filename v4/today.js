@@ -121,8 +121,7 @@
   };
   // a short paper on one topic, opened straight away
   // Economics is practised by kind of question (V.marksFor): 'mcq' is a set of multiple choice, 9, 15 or 25 one question of that size
-  V.drill = (sid, id, marks, grade, sub) => {
-    if (A.paperInProgress() && !confirm('A paper is already running. Throw it away and start this one?')) return;
+  V.drillPlan = (sid, id, marks, grade, sub) => {
     let kind = sid === 'econ' ? marks : '', noMcq = false; const n = kind === 'mcq' ? V.MCQ_SET : +marks;
     // half revised: only the parts that are done. An S paper is the whole topic, so it is only given when it is asked for
     const half = !sub && A.parts.partly(id), done = half && grade !== 'S';
@@ -134,8 +133,13 @@
       if (!A.paperPool({ subjectId: sid, topicIds: [id], kind, done }).some((q) => A.gradeFor(A.qRating(q)) === at && !(Date.now() - (q.paperAt || 0) < 14 * A.DAY))) { kind = ''; noMcq = !!(V.examFor(sid) || {}).noMcq; }
     }
     const pl = A.paperPlan({ subjectId: sid, topicIds: [id], sub: sub || '', marks: n, grade, kind, noMcq, done });
-    if (!pl.qs.length) { A.toast(done ? 'No questions like that on the parts you’ve done yet' : 'No questions for this topic yet'); return; }
     pl.qs.sort((a, b) => A.qRating(a) - A.qRating(b));
+    return { pl, grade, done };
+  };
+  V.drill = (sid, id, marks, asked, sub) => {
+    if (A.paperInProgress() && !confirm('A paper is already running. Throw it away and start this one?')) return;
+    const { pl, grade, done } = V.drillPlan(sid, id, marks, asked, sub);
+    if (!pl.qs.length) { A.toast(done ? 'No questions like that on the parts you’ve done yet' : 'No questions for this topic yet'); return; }
     A.startPaper(pl, { subjectId: sid, topicIds: [id], sub: sub || '', shape: 'drill', grade });
   };
   A.acts.v4leg = (el) => START[el.dataset.k]();
