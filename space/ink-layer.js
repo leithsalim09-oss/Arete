@@ -19,7 +19,7 @@ window.InkLayer = function (host, { get, set, ready = () => true, tap = () => {}
   const finish = (lost) => {
     const s = live, type = kind; down = null; live = null; if (!s) return; if (type === 'pen') penAt = performance.now(); flow();
     if (s.p.length < 6) { if (type === 'mouse' && !lost) tap(); if (type !== 'pen') return; }
-    const m = Ink.make(s), gone = new Set(lost ? [] : Ink.scribble(m, get())); set(gone.size ? get().filter((o) => !gone.has(o)) : [...get(), m]); draw(); // scribbling over writing rubs it out
+    set([...get(), Ink.make(s)]); draw();
   };
   wet.addEventListener('pointerdown', (e) => {
     if (e.button) return;
