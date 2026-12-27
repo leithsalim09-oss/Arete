@@ -219,12 +219,12 @@ CARDS.push(
       {q: '$\\displaystyle\\int_{-1}^1 f(x)\\,dx = 6$ and $\\displaystyle\\int_1^3 f(x)\\,dx = -6$, and the curve crosses the axis at $x = 1$.', a: 12, n: [{v: 0, note: 'The integral from $-1$ to 3 is 0, but the area is not. The areas add: $6 + 6$.'}], m: '$6 + 6$'}],
     parts: [{kind: 'num', prompt: '{q} Find the total area between the curve and the $x$-axis.', label: 'Area', answer: '{a}', tol: 0, near: '{n}', model: '{m}'}]},
   K: {cases: [
-      {q: '$y = \\cos x$ from $x = 0$ to $x = \\pi$', a: 2, t: '2', n: [{v: 0, note: 'The two halves cancelled. Split it at $x = \\frac{\\pi}{2}$.'}], m: 'From 0 to $\\frac{\\pi}{2}$ it is 1. From $\\frac{\\pi}{2}$ to $\\pi$ it is $-1$.'},
+      {q: '$y = x^2 - 4x$ from $x = 0$ to $x = 6$', a: 64 / 3, t: '64/3', n: [{v: 0, note: 'The two parts cancelled. Split it at $x = 4$.'}], m: 'From 0 to 4 it is $-\\frac{32}{3}$. From 4 to 6 it is $\\frac{32}{3}$.'},
       {q: '$y = x^3$ from $x = -1$ to $x = 1$', a: 0.5, t: '1/2', n: [{v: 0, note: 'The two halves cancelled. Split it at $x = 0$.'}, {v: 0.25, note: 'That is one side only.'}], m: 'Each side has area $\\frac14$.'},
       {q: '$y = 2x - 4$ from $x = 0$ to $x = 5$', a: 13, t: '13', n: [{v: 5, note: 'The parts cancelled. Split it at $x = 2$.'}], m: 'Below the axis there is a triangle of area 4, and above it one of area 9.'}],
     parts: [{kind: 'num', prompt: 'Find the total area between {q} and the $x$-axis.', label: 'Area', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
 },
-{id: 'ma-paramarea', name: 'Area under a parametric curve', subj: 'maths', topic: 'Definite integrals and areas', spec: '1.8.2', tier: 1, start: 'Q', replaces: ['Area under a parametric curve'],
+{id: 'ma-paramarea', name: 'Area under a parametric curve', subj: 'maths', topic: 'Parametric integration', spec: '1.3.2', tier: 1, start: 'Q', replaces: ['Area under a parametric curve'],
   why: 'The hardest question of 2022 averaged 1.9 out of 9. The formula and the $t$ limits are the first marks.',
   J: [{kind: 'pick', prompt: 'A curve is given by $x$ and $y$ in terms of $t$. Which integral gives the area under it?', options: ['$\\displaystyle\\int y\\,\\frac{dx}{dt}\\,dt$', '$\\displaystyle\\int y\\,\\frac{dy}{dt}\\,dt$', '$\\displaystyle\\int x\\,\\frac{dy}{dt}\\,dt$', '$\\displaystyle\\int y\\,dt$'], answer: 0, why: 'It is $\\int y\\,dx$ with $dx$ replaced by $\\frac{dx}{dt}\\,dt$. The limits have to become $t$ values as well.'}],
   Q: {cases: [

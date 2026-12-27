@@ -74,7 +74,7 @@ CARDS.push(
           pick('How many solutions are there in the end?', ['3', '2', '1', '5'], '$\\sin 2x = 0$ gives $2x = \\pi$, and 0 and $2\\pi$ are not in the range. $\\cos 2x = \\frac13$ gives two more.'))}],
     ctx: '{q}', parts: STEPS}
 },
-{id: 'ma-big-parametric', name: 'Plan it: area under a parametric curve', subj: 'maths', topic: 'Parametric integration', spec: '1.8.2', tier: 1, start: 'K', steps: true,
+{id: 'ma-big-parametric', name: 'Plan it: area under a parametric curve', subj: 'maths', topic: 'Parametric integration', spec: '1.3.2', tier: 1, start: 'K', steps: true,
   why: 'In 2022 this kind of question had a mean of 1.9 out of 9. People changed it into $x$ and $y$, or left $x$ values as the limits.',
   K: {cases: [
       {q: q('A curve has equations $x = 4\\cos t$, $y = 3\\sin 2t$, for $0 \\le t \\le \\frac\\pi2$. $R$ is the region between the curve and the $x$-axis.', '(a) Show that the area of $R$ is $\\displaystyle\\int_0^{\\pi/2} 24\\sin^2 t\\cos t\\,dt$. <b>[5]</b>', '(b) Hence find the area of $R$. <b>[3]</b>', '(c) Find the gradient of the curve when $t = \\frac\\pi6$. <b>[3]</b>'),

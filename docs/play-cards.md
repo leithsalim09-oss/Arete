@@ -55,6 +55,8 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
 
 ## Adding or changing cards
 
+A Maths card that cannot be answered without another topic's method needs a line in `NEEDS` in `parts.js`, so it waits for that topic too (`docs/revise.md`, "Half a topic").
+
 1. Edit or add a `play/cards-*.js` file. Keep a card's `id` for ever: its progress hangs on it.
 2. `node tools/play/check.js` (needs Playwright) marks a right and a wrong answer to every case of every card.
    `node tools/play/check-sql.js` marks about 20 right and wrong answers to every SQL question.
