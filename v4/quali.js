@@ -112,12 +112,7 @@
   A.acts.v4split = () => { const r = R(); if (!r || r.phase !== 'lap') return; const c = (r.run.cuts = r.run.cuts || []); if (c.length < 2) c.push(X.elapsed(r)); };
 
   /* ---------- the stewards ---------- */
-  const rows = (r, qi) => {
-    const g = X.G(r), q = g.qs[qi], html = A.qSchemeRows(q, r.run.ticks[qi], 'rkTick', ` data-qi="${qi}"`); if (!solo(r) || A.qRows(q).some(A.levelRow)) return html;
-    // a single question: its marks are grouped under the sector they belong to
-    const d = document.createElement('div'), st = stageOf(q); d.innerHTML = html; let was = -1;
-    return [...d.children].map((el, i) => { const h = st[i] !== was ? `<h3>${PART[st[i]]}</h3>` : ''; was = st[i]; return h + el.outerHTML; }).join('');
-  };
+  const rows = (r, qi) => A.qSchemeRows(X.G(r).qs[qi], r.run.ticks[qi], 'rkTick', ` data-qi="${qi}"`, null, qi + 1);
   const penalty = (r) => { const g = X.G(r); return (g.marks - X.marksNow(r)) * X.penSec() + g.qs.reduce((a, q, i) => a + A.qx.blankPen(q, A.earned(q, r.run.ticks[i] || {})), 0); };
   const mine = (r) => stat([['Clock', F(r.run.lap)], ['Marks', `${X.marksNow(r)} / ${X.G(r).marks}`], ['Penalty', '+' + V.mmss(penalty(r))]]);
   const steward = (r) => {

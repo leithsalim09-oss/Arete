@@ -60,3 +60,15 @@ Integration by parts, 4 marks:
   history (`A.inbox.mergeQuestions` in `inbox.js`). The connector change needs a redeploy of
   `supabase/functions/arete-mcp` before it works.
 - **Questions you paste** from the Bank page prompt: the prompt asks for the same style.
+
+## How it looks
+
+`mark-schemes.js` (`A.schemeSheet`, called by `A.qSchemeRows` in `quali2.js`; `.mst` in `sheet.css`) lays the rows out as the
+subject's own board prints them, wherever you mark yourself. Taken from the June 2023 9MA0/01 and 7136/1 schemes and the June 2019
+Eduqas Component 2 scheme.
+
+- **Maths:** Question, Scheme and Marks, the part's total in brackets, "(n marks)", then rows worth nothing under Notes.
+- **Economics:** the number boxes, the level table built from the `Level 3 (7–9 marks): ...` and `4 marks: ...` rows, "Relevant issues include", "MAXIMUM FOR QUESTION".
+- **Computer Science:** Q, Answer, Mark and Total, with no lines between the points of a part.
+- The real tables also have assessment objective columns. The questions do not say which objective a mark is for, so they are left out.
+- Tick boxes and the typed mark are the only additions. A row's `data-i` is its place in `A.qRows`, so scoring is unchanged.

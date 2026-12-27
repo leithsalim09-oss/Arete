@@ -506,7 +506,7 @@
     const total = A.qMarks(q);
     if (q.subjectId === "maths") return mathsQuestion(q, n, total);
     if (q.subjectId === 'econ' && A.aqa) return A.aqa.question(q, info, { pick: info && info.paper ? ((A.ui.paper || {}).picks || {})[q.id] : undefined });
-    if (A.eduqas && (q.sheet === 'eduqas' || (q.subjectId === 'cs' && info && info.paper))) return A.eduqas.question(q, n);
+    if (A.eduqas && (q.sheet === 'eduqas' || q.subjectId === 'cs')) return A.eduqas.question(q, n);
     const parts = q.parts ? q.parts.map((pt) => `<div class="ppr-part"><b>(${esc(pt.label)})</b><span class="math" style="flex:1">${A.questionMath(A.stripMarks(pt.q), q.subjectId)}</span><span class="ppr-m">(${partMarks(pt)})</span></div>`).join('') : '';
     return `<article class="ppr-q"><div class="ppr-qn">${n}.</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
       <div class="ppr-qt">${A.questionMath(A.stripMarks(q.q), q.subjectId)}${q.parts ? '' : `<span class="ppr-m">(${total})</span>`}</div>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${parts}
