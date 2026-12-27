@@ -1,5 +1,5 @@
 // Run with node tools/checks/race-sim.cjs [1440x900] [maths|cs|econ] (needs Playwright). In the real app, for each subject: opens the
-// simulator from the Race sim page, qualifies, races, writes, reloads half way, marks and hands in, then checks that the paper, its
+// simulator, does today's quali there (rated, and it sets the grid), races, writes, reloads half way, marks and hands in, then checks that the paper, its
 // marks, ratings and writing are saved once, that throwing one away leaves nothing, and that nothing is wider than the page.
 // SHOTS=<folder> also saves pictures. DRIVE=1 leaves the 3D drive on. Subjects can run side by side, one to a process.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), { chromium } = require('playwright'), root = path.join(__dirname, '..', '..');
@@ -14,7 +14,7 @@ const [w, h] = (/^\d+x/.test(process.argv[2] || '') ? process.argv[2] : '1440x90
   const open = async () => { await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000); };
   const sim = async () => { const f = await (await p.waitForSelector('#sim')).contentFrame(); await f.waitForFunction(() => window.RACE); return f; };
   const shot = async (n) => { if (process.env.SHOTS) { await p.waitForTimeout(1200); await p.screenshot({ path: path.join(process.env.SHOTS, `${n}-${w}.png`) }); } };
-  const door = async () => { await p.evaluate(() => { location.hash = '#/papers'; }); await p.click('.simdoor'); return sim(); };
+  const door = async () => { await p.evaluate(() => { location.hash = '#/papers'; }); return sim(); };
   const scribble = async (f, i = 0) => { const pad = f.locator('.bk .pad[data-q]').nth(i); await pad.evaluate((z) => z.scrollIntoView({ block: 'start' })); const r = await pad.boundingBox(), y = Math.max(r.y + 30, 130); await p.mouse.move(r.x + 40, y); await p.mouse.down(); await p.mouse.move(r.x + 160, y + 20, { steps: 6 }); await p.mouse.up(); };
   const wide = async (f, at) => { const l = await f.evaluate(() => [...document.querySelectorAll('.scr')].filter((z) => z.scrollWidth > z.clientWidth + 2).length); if (l) fail('wider than the page', at); };
   await p.goto(url); await open();
@@ -22,13 +22,16 @@ const [w, h] = (/^\d+x/.test(process.argv[2] || '') ? process.argv[2] : '1440x90
     let f = await door(); await f.waitForSelector('#facts .go'); if (sid === 'maths') await shot('1-room');
     const n0 = await f.locator('#wall button').count(); if (n0 !== 4) fail('papers on the wall', n0);
     await f.locator('#wall button').last().click(); await f.click(`[data-own=sid][data-v=${sid}]`); await f.click('[data-own=marks][data-v="50"]'); await f.click('[data-do=use]');
-    await f.waitForFunction((s) => document.querySelector('#facts .go') && document.querySelector('#build').hidden && document.querySelector('#title p').textContent.includes(s), { maths: 'Maths', cs: 'Comp', econ: 'Economics' }[sid]); await f.click('[data-do=quali]');
+    await f.waitForFunction((s) => document.querySelector('#facts .go') && document.querySelector('#build').hidden && document.querySelector('#title p').textContent.includes(s), { maths: 'Maths', cs: 'Comp', econ: 'Economics' }[sid]); const q0 = await p.evaluate(() => ({ r: (A.state.ranked || []).length, n: A.qualisToday() })); await f.click('[data-do=quali]');
     for (let i = 0; i < 3; i++) {
       await f.waitForSelector('.dock [data-do=finish]'); await scribble(f); if (!i) await shot('2-quali-' + sid); await wide(f, sid + ' quali'); await f.click('.dock [data-do=finish]'); await f.waitForSelector('.ms3');
-      for (const x of await f.$$('.ms3 .pt')) await x.click(); for (const x of await f.$$('.ms3 [data-range]')) await x.evaluate((z) => { z.value = z.max; z.dispatchEvent(new Event('input', { bubbles: true })); }); await f.click('[data-do=settle]'); if (await f.evaluate(() => document.body.dataset.view) === 'grid') break;
+      for (const x of await f.$$('.ms3 .pt')) await x.click(); for (const x of await f.$$('.ms3 [data-range]')) await x.evaluate((z) => { z.value = z.max; z.dispatchEvent(new Event('input', { bubbles: true })); }); if (await p.evaluate(() => !!A.paperInProgress())) fail('a paper started before the race', sid); await f.click('[data-do=settle]'); if (await f.evaluate(() => document.body.dataset.view) === 'sit') break;
     }
-    if (await p.evaluate(() => !!A.paperInProgress())) fail('a paper started before the lights', sid);
-    await shot('3-grid-' + sid); await f.waitForSelector('.bk .cov'); const run = await p.evaluate(() => ({ ids: A.paperInProgress().ids.length, sim: !!A.paperInProgress().sim })); if (!run.sim) fail('not a sim paper'); await shot('4-cover-' + sid);
+    // it is today's quali: kept and rated once, and the race starts from it with every car already on the move
+    const q1 = await p.evaluate(() => { const z = A.state.ranked[A.state.ranked.length - 1]; A.v4.legs(); return { r: A.state.ranked.length, n: A.qualisToday(), sid: z.subjectId, at: z.grid.indexOf('You'), cars: new Set(z.grid).size, day: A.v4.dayOf(A.v4.now()).v[1] != null }; });
+    if (q1.r !== q0.r + 1 || q1.n !== q0.n + 1 || q1.sid !== sid || q1.cars !== 22 || !q1.day) fail('quali not kept', sid, JSON.stringify(q0), JSON.stringify(q1));
+    if (await f.evaluate(() => RACE.paper().start.indexOf(-1)) !== q1.at) fail('the grid is not the quali', sid);
+    await f.waitForSelector('.bk .cov'); const run = await p.evaluate(() => ({ ids: A.paperInProgress().ids.length, sim: !!A.paperInProgress().sim })); if (!run.sim) fail('not a sim paper'); await shot('4-cover-' + sid);
     const N = await f.locator('.tower button').count(); let ink = 0;
     for (let i = 0; i < N; i++) {
       await f.locator('.tower button').nth(i).click(); await f.waitForFunction((k) => RACE.book().at() === k && RACE.book().still(), i + 1);
@@ -52,9 +55,9 @@ const [w, h] = (/^\d+x/.test(process.argv[2] || '') ? process.argv[2] : '1440x90
     await f.click('[data-do=grades]'); await p.waitForSelector('.res'); if (await p.locator('#sim').count()) fail('the simulator stayed open'); console.log(sid, N, 'sectors', big, '/', z.marks);
   }
   // leaving keeps the clock running, the Race sim page carries it on, and DNF takes it all away
-  let f = await door(); await f.waitForSelector('#facts .go'); await f.evaluate(() => { document.querySelector('#facts .go').click(); }); await f.waitForSelector('.dock [data-do=finish], .leave');
-  if (await f.locator('.leave').count() === 0) { for (let i = 0; i < 3 && await f.evaluate(() => document.body.dataset.view) !== 'grid'; i++) { await f.click('.dock [data-do=finish]'); await f.click('[data-do=settle]'); } }
-  await f.click('[data-do=skip]'); await f.waitForSelector('.bk .cov'); await f.click('.qtop [data-do=leave]'); await p.waitForSelector('.shelf [data-act=v4carry]'); if (await p.locator('#sim').count()) fail('left, but still open');
-  await p.click('.shelf button[data-act=v4carry]'); f = await sim(); await f.waitForSelector('.tower button'); await p.evaluate(() => { location.hash = '#/papers'; }); const n = await p.evaluate(() => A.state.papers.length); asked = 0; await p.click('[data-act=v4drop]'); if (!asked || await p.evaluate(() => !!A.paperInProgress()) || await p.evaluate(() => A.state.papers.length) !== n) fail('DNF');
+  // a quali done on the Qualify page sets the grid here too
+  await p.evaluate((sid) => { const t = A.subject(sid).topics[0], q = A.state.questions.find((z) => z.topicId === t.id), cars = A.rollWeekend(sid, 1500, 'check').cars.map((c) => c.name); cars.splice(4, 0, 'You'); A.qualiKeep({ subjectId: sid, topicId: t.id, sub: '', fmt: 'exam', size: 'quick', seg: 2, res: [{ pos: 5, adv: true }], answers: [[{ q, score: 1, got: 1 }]], order: cars }, 0); location.hash = '#/'; }, only || 'econ'); await p.waitForSelector('#sim', { state: 'detached' });
+  let f = await door(); await f.click(`#wall button:nth-child(${{ econ: 1, maths: 2, cs: 3 }[only || 'econ']})`); await f.waitForFunction(() => /You start\s*P5/.test(document.querySelector('#facts').innerText)).catch(() => fail('the Qualify page did not set the grid')); await f.click('[data-do=grid]'); await f.waitForSelector('.bk .cov'); await f.click('.qtop [data-do=leave]'); await p.waitForSelector('.shelf [data-act=v4carry]'); if (await p.locator('#sim').count()) fail('left, but still open');
+  await p.click('.shelf button[data-act=v4carry]'); f = await sim(); await f.waitForSelector('.tower button'); await p.evaluate(() => { location.hash = '#/papers/list'; }); const n = await p.evaluate(() => A.state.papers.length); asked = 0; await p.click('[data-act=v4drop]'); if (!asked || await p.evaluate(() => !!A.paperInProgress()) || await p.evaluate(() => A.state.papers.length) !== n) fail('DNF');
   if (lost.length) fail('missing files', [...new Set(lost)].join()); await b.close(); server.close(); console.log(bad ? bad + ' problems' : 'no problems'); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log(e); process.exit(1); });

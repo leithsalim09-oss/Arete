@@ -3,7 +3,7 @@
    simulator needs, so a reload carries on, and the ordinary paper page can open it too. */
 (function () {
   let app = null; try { app = window.parent !== window && window.parent.A; } catch (e) { /* not ours */ }
-  if (!app || !app.state) { location.replace('../index.html#/papers/sim'); return; }
+  if (!app || !app.state) { location.replace('../index.html#/papers'); return; }
   const V = app.v4, DAY = 86400000, REST = 14 * DAY;
   const A = (window.A = Object.create(app));
   A.loadKatex = () => app.loadKatex().then((ok) => { window.katex = window.parent.katex; return ok; });
@@ -20,21 +20,34 @@
     return { sid, name: V.tname(id), topics: [id], marks: m, rank: g, done: half && g !== 'S', noMcq: !!e.noMcq, exam: e.name + (e.date ? ', ' + V.date(e.date, { day: 'numeric', month: 'long' }) : '') };
   }).filter(Boolean);
 
-  // a race keeps its questions for a day, so the grid you qualified for is still there when you come back
+  // a race keeps its questions for a day, so it is the same race when you come back from qualifying
   const RACES = 'arete.simRaces', keyOf = (o) => [o.sid, o.rank, o.marks, o.done ? 'half' : '', ...o.topics].join();
   APP.plan = (o) => {
     const all = store(RACES, {}), k = keyOf(o), old = all[k], q = (id) => A.paperQById(id);
-    if (old && Date.now() - old.at < DAY && old.ids.every((id) => q(id) && !((q(id).paperAt || 0) > old.at))) return { ...old, race: k };
+    if (old && Date.now() - old.at < DAY && old.ids.every((id) => q(id) && !((q(id).paperAt || 0) > old.at))) return old;
     const pl = A.paperPlan({ subjectId: o.sid, topicIds: o.topics, sub: '', source: '', marks: o.marks, grade: o.rank, done: o.done, noMcq: o.noMcq }); if (!pl.qs.length) return null;
     const qs = o.sid === 'econ' ? A.aqa.order(pl.qs) : pl.qs, r = { ids: qs.map((z) => z.id), marks: pl.marks, mins: pl.minutes, rank: pl.rank, on: pl.R ? pl.on : null, at: Date.now() };
-    Object.keys(all).forEach((z) => { if (Date.now() - all[z].at > DAY) delete all[z]; }); all[k] = r; put(RACES, all); return { ...r, race: k };
+    Object.keys(all).forEach((z) => { if (Date.now() - all[z].at > DAY) delete all[z]; }); all[k] = r; put(RACES, all); return r;
   };
-  APP.keepGrid = (k, grid) => { const all = store(RACES, {}); if (all[k]) { all[k].grid = grid; put(RACES, all); } };
 
-  // questions for qualifying: written ones, with those used for a grid or a paper in the last fortnight held back
-  const SEEN = 'arete.simSeen';
-  APP.pool = (sid) => { const s = store(SEEN, {}), t = Date.now() - REST; return A.paperPool({ subjectId: sid, noMcq: true }).filter((q) => q.type !== 'mcq').map((q) => ({ id: q.id, t: q.topicId, m: A.qMarks(q), r: A.qRating(q), rest: Math.max(s[q.id] || 0, q.paperAt || 0) > t })); };
-  APP.used = (ids) => { const s = store(SEEN, {}); Object.keys(s).forEach((k) => { if (s[k] < Date.now() - REST) delete s[k]; }); ids.forEach((id) => { s[id] = Date.now(); }); put(SEEN, s); };
+  /* ---------- qualifying: it is today's quali. One done here is rated and counts for the day, and one done on the Qualify page sets the grid here ---------- */
+  // the cars in order for a race in this subject, with -1 for you, from today's quali. null until there is one
+  APP.grid = (sid, cars) => {
+    const z = A.qualiToday(sid); if (!z) return null; const k = (n) => (n === 'You' ? -1 : cars.findIndex((c) => c.name === n)), best = cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k);
+    if (!z.grid) { best.splice((z.finalPos || A.CARS) - 1, 0, -1); return best; } // from before the whole grid was kept
+    const l = z.grid.filter((n) => n === 'You' || k(n) >= 0).map(k); return l.concat(best.filter((x) => !l.includes(x)));
+  };
+  // the topic today's plan has for this subject, and a question for each of Q1, Q2 and Q3, never one that is in the paper
+  APP.quali = (sid, skip) => {
+    const t = V.plan().q, x = t && t.subjectId === sid ? t : V.qualiPicks().find((q) => q.subjectId === sid); if (!x) return null;
+    const p = A.rankedPlan(A.qualiPool({ subject: sid, topic: x.topicId, sub: '', fmt: 'exam' }).filter((q) => !skip.includes(q.id)), A.examShare(x.topicId));
+    return p.error ? null : { topic: x.topicId, name: V.tname(x.topicId), ids: p.segs.map((s) => s.qs[0].id) };
+  };
+  // laps: { id, got } for each session you drove. order: every car from pole to last
+  APP.keepQuali = (P, laps, order) => {
+    const n = laps.length - 1, pos = order.indexOf(-1) + 1, out = n < 2 || pos > A.SEG_CARS[2];
+    app.qualiKeep({ subjectId: P.sid, topicId: P.topics[0], sub: '', fmt: 'exam', size: 'quick', seg: n, res: [{ pos, adv: !out }], answers: laps.map((l) => { const q = A.paperQById(l.id); return [{ q, score: l.got / A.qMarks(q), got: l.got }]; }), order: order.map((k) => (k < 0 ? 'You' : P.cars[k].name)) }, out ? n + 1 : 0);
+  };
 
   /* ---------- the questions, set as the real page has them. apart: each stands on its own, for qualifying ---------- */
   APP.pack = async (sid, ids, apart) => {
