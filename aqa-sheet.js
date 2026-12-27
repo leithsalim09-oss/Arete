@@ -150,14 +150,15 @@
 
   /* ---------- the paper ---------- */
   const SEC = {
-    A: (mc) => `<div class="aq-sec"><h2>Section A</h2><p>Answer <b>all</b> questions in this section.</p>${mc ? MCQ_NOTE : ''}</div>`,
-    B: () => `<div class="aq-sec b"><h2>Section B</h2><p>Answer <b>all</b> questions in this section.</p></div>`
+    A: (mc) => `<div class="xsec"><b>Section A</b><p>Answer <b>all</b> questions in this section.</p></div>${mc ? note() : ''}`,
+    B: () => '<div class="xsec"><b>Section B</b><p>Answer <b>all</b> questions in this section.</p></div>'
   };
   const oval = (h) => `<svg viewBox="0 0 24 18" aria-hidden="true"><rect x=".7" y=".7" width="22.6" height="16.6" fill="#fff" stroke="#000" stroke-width="1.2"/>${h}</svg>`, ring = '<ellipse cx="12" cy="9" rx="5.5" ry="3" fill="none" stroke="#000"/>';
   const MCQ_NOTE = `<div class="aq-mcqi"><p>Only <b>one</b> answer per question is allowed.</p><p>For each question completely fill in the circle alongside the appropriate answer.</p>
     <p class="how"><span>CORRECT METHOD</span>${oval('<ellipse cx="12" cy="9" rx="5.5" ry="3.4"/>')}<span class="wr">WRONG METHODS</span>${oval(ring + '<path d="M7 5l10 8M17 5L7 13" stroke="#000" stroke-width="1.3"/>')}${oval(ring + '<circle cx="12" cy="9" r="1.5"/>')}${oval(ring + '<path d="M6 11c4-5 8 1 12-4" stroke="#000" stroke-width="1.6" fill="none"/>')}${oval(ring + '<path d="M9 9l3 4 4-10" stroke="#000" stroke-width="1.3" fill="none"/>')}</p></div>`;
+  const note = () => A.sheetChoice() || MCQ_NOTE;
   // a section where one context or one essay is chosen, in the words of the real Paper 1 and Paper 2
-  const choice = (sec, n, info) => `<div class="aq-sec${sec === 'B' ? ' b' : ''}"><h2>Section ${sec}</h2><p>${info.kind === 'essay' ? 'Answer <b>one</b> essay from this section.</p><p>Each essay carries 40 marks.' : 'Answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.'}</p></div><p class="aq-or">EITHER</p>`;
+  const choice = (sec, n, info) => `<div class="xsec"><b>Section ${sec}</b><p>${info.kind === 'essay' ? 'Answer <b>one</b> essay from this section.</p><p>Each essay carries 40 marks.' : 'Answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.'}</p></div><p class="aq-or">EITHER</p>`;
   AQ.sheet = (p, qs) => {
     const plan = A.paperPlanInfo(p, qs), choose = A.unseen && A.unseen.choose(p), picks = p.picks || {}, live = p.phase === 'sit', mock = A.paperIsMock ? A.paperIsMock(p) : false;
     const mc = plan.some((x) => x.kind === 'mcq'), secs = plan.map((x) => x.sec).filter((s, i, a) => s && a.indexOf(s) === i);
@@ -167,9 +168,9 @@
       const info = plan[i]; let h = '', fresh = !i;
       if (info.sec && info.sec !== sec) { sec = info.sec; fresh = true; h += choose && choose[sec] ? choice(sec, choose[sec], info) : SEC[sec](sec === 'A' && mc); }
       else if (choose && choose[sec]) h += '<p class="aq-or">OR</p>';
-      else if (!info.sec && i === 0 && mc) h += `<div class="aq-sec">${MCQ_NOTE}</div>`;
-      // multiple choice runs three to a page; every context, essay and written question starts a page
-      if (fresh || info.kind !== 'mcq' || pages[pages.length - 1].length > 2) pages.push([]);
+      else if (!info.sec && i === 0 && mc) h += note();
+      // multiple choice runs three to a page, two on the first, which also shows how to answer; every context, essay and written question starts a page
+      if (fresh || info.kind !== 'mcq' || pages[pages.length - 1].length > (pages.length === 1 ? 1 : 2)) pages.push([]);
       pages[pages.length - 1].push(h + AQ.question(q, info, { pick: picks[q.id], live }));
     });
     return `<div class="ed-wrap aq-wrap">
@@ -177,7 +178,7 @@
         <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"${mock ? ' checked' : ''}> Answer space</label>
         <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
       ${A.paperCover(p, { n: qs.length, mcq: mc, secs, secMarks: choose ? [40, 40] : secs.length > 1 ? secs.map(of) : null })}
-      ${pages.map((l, i) => A.examPage(p, i + 2, i === pages.length - 1, 'aq', l.join('') + (i === pages.length - 1 ? '<footer class="aq-end">END OF QUESTIONS</footer>' : ''))).join('')}</div>`;
+      ${pages.map((l, i) => A.examPage(p, i + 2, i === pages.length - 1, 'aq', l.join('') + (i === pages.length - 1 ? '<div class="xend">END OF QUESTIONS</div>' : ''))).join('')}</div>`;
   };
 
   // filling in a circle while sitting the paper; tapping it again takes the answer back. Marked when the paper is finished (papers.js pFinish).

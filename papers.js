@@ -493,20 +493,14 @@
   const isMock = (p) => p.shape === 'mock' || /^(mock|unseen):/.test(p.shape || '');
   const mockName = (p) => { if (p.title) return p.title; const id = /^mock:(.+)$/.exec(p.shape || ''); const e = id && (A.state.exams || []).find((x) => x.id === id[1]); return e ? e.name : 'Mock'; };
   A.paperIsMock = isMock; A.paperMockName = mockName; // the front cover (exam-covers.js)
-  /* A paper is a booklet: the front cover (exam-covers.js), then its pages. A.examPage puts one page round what is on it: the page number,
-     this paper's own barcode and, on a right-hand page, "Turn over". The first page after the cover is page 2, as printed. */
-  A.examPage = (p, n, last, cls, html) => {
-    const odd = n % 2 === 1, code = A.coverCode(p), side = cls === 'ed' ? `<aside aria-hidden="true">${'<span>DO NOT WRITE IN THIS AREA</span>'.repeat(3)}</aside>` : cls === 'aq' ? '<aside aria-hidden="true"><span>Do not write outside the box</span></aside>' : '';
-    return `<section class="ppr ed-sheet xpg ${cls}-xpg${odd ? ' odd' : ''}${A.paperIsMock(p) ? ' ed-mock' : ''}">${side}${html}
-      <div class="xpf" aria-hidden="true"><b class="xpn">${n}</b><span class="xpb">${A.barcode(cls === 'aq' ? String(n).padStart(2, '0') : code + String(n).padStart(2, '0'))}<i>${cls === 'aq' ? String(n).padStart(2, '0') : [...(code + String(n).padStart(2, '0'))].join(' ')}</i></span>${cls === 'eq' ? '<span class="xpc">Areté practice paper. Not published by WJEC.</span>' : ''}<em class="xpt">${odd && !last ? (cls === 'eq' ? 'Turn over.' : 'Turn over <u></u>') : ''}</em></div></section>`;
-  };
+  // a paper is a booklet: the front cover (exam-covers.js), then its pages (exam-pages.js, A.examPage)
   // one question starts each page, as in the real booklet
   const mathsSheet = (p, qs) => `<div class="ed-wrap">
     <div class="ed-tools"><span class="ed-what"><b>${esc(A.paperLabel(p))}${p.sub ? ' · ' + esc(p.sub) : ''}</b> · ${plural(p.marks, 'mark')} · ${mins(p.limit)} minutes</span>
       <span class="ed-btns"><label><input type="checkbox" class="ed-toggle"> Working lines</label>
       <button class="btn ghost sm" data-act="pPrint">Print / Save PDF</button></span></div>
     ${A.paperCover(p, { n: qs.length })}
-    ${qs.map((q, i) => A.examPage(p, i + 2, i === qs.length - 1, 'ed', mathsQuestion(q, i + 1, A.qMarks(q)) + (i === qs.length - 1 ? `<footer>TOTAL FOR PAPER IS ${p.marks} MARK${p.marks === 1 ? '' : 'S'}</footer>` : ''))).join('')}</div>`;
+    ${qs.map((q, i) => A.examPage(p, i + 2, i === qs.length - 1, 'ed', mathsQuestion(q, i + 1, A.qMarks(q)) + (i === qs.length - 1 ? `<div class="xtot">TOTAL FOR PAPER IS ${p.marks} MARK${p.marks === 1 ? '' : 'S'}</div>` : ''))).join('')}</div>`;
   // info: the question's place in an Economics paper (A.aqa.plan); without it an Economics question stands on its own
   const qBlock = (q, n, info) => {
     const total = A.qMarks(q);

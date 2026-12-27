@@ -1,15 +1,16 @@
 /* Front covers for Race sim papers and mocks: A.examCover(o) draws the front page of the real paper for its subject.
    Every position and type size is measured from the real June 2025 papers (Edexcel 9MA0/01, AQA 7136/2 and 7136/3, Eduqas
    A500U20-1), in hundredths of the page's width, so one cover is right as a small card, a full page and on A4 (docs/exam-sheet.md).
-   The board's logo, serial number and barcode are the only things not copied: Areté's own stand in the same places. */
+   Signed in, the cover is the board's own page (REAL below). Signed out, Areté's own logo, serial number and barcode stand in the same places. */
 (function () {
   const A = window.A, esc = A.esc;
   // where the baseline falls in a line of its own height, for each typeface
-  const BASE = { ss: 0.812, os: 0.888, ar: 0.8465 };
+  const BASE = { ss: 0.812, os: 0.888, ar: 0.8465, dg: 0.85 };
   const n2 = (v) => +v.toFixed(3);
   const at = (x, y, w, h) => `left:calc(var(--u)*${n2(x)});top:calc(var(--u)*${n2(y)});${w ? `width:calc(var(--u)*${n2(w)});` : ''}${h ? `height:calc(var(--u)*${n2(h)});` : ''}`;
   // a line of type: x and baseline, size, typeface, words. o: extra class, w: width it must keep to, r: right edge instead of x
   const t = (f, x, y, size, html, cls, w) => `<div class="${f} ${cls || ''}" style="${at(x, y - BASE[f] * size, w)}font-size:calc(var(--u)*${size})">${html}</div>`;
+  A.xt = t; A.xat = at; // the pages (exam-pages.js) are drawn the same way
   const box = (x, y, x1, y1, cls) => `<i class="${cls || 'bx'}" style="${at(x, y, x1 - x, y1 - y)}"></i>`;
   const words = (m, sep) => { const h = Math.floor(m / 60), r = m % 60; return [h ? h + (h === 1 ? ' hour' : ' hours') : '', r ? r + (r === 1 ? ' minute' : ' minutes') : ''].filter(Boolean).join(sep || ' ') || '0 minutes'; };
   const date = (ts, o) => new Date(ts).toLocaleDateString('en-GB', o || { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
@@ -120,13 +121,44 @@
       ${T(30, 136.55, 1.01, 'Areté practice paper. Not published by WJEC.', 'ctr', 40)}${T(77.98, 136.55, 1.01, `(${esc(o.code)})`)}</div>`;
   };
 
-  const DRAW = { maths, econ, cs };
+  /* ---------- the real front page ----------
+     Page 1 of the board's own paper, logo, serial number and barcode included, without the lines that change: date, time, marks and
+     number of questions. Those are written over it here. The pages are private files (docs/private-files.md), so they only come after
+     you sign in; until then the covers above stand in for them. k: a small shift where one paper's page sits lower than its sister's */
+  const small = (x, y, board, cls, w) => t('ar', x, y, 0.9, `Areté practice paper. Not published by ${board}.`, cls, w);
+  const mathsReal = (o) => {
+    const T = (x, y, s, h, c) => t('ss', x, y, s, h, c), q = o.n === 1 ? 'is 1 question' : `are ${o.n} questions`;
+    const count = o.paper.no === 1 ? `${o.n ? `There ${q} in this question paper. ` : ''}The total mark for this paper is ${o.marks}.` : `The total mark for this part of the examination is ${o.marks}.${o.n ? ` There ${q}.` : ''}`;
+    return `${T(19.58, 30.97, 3.7, esc(date(o.ts)), 'b')}${T(18.89, 36.33, 2.02, o.paper.no === 1 ? `${part(o.ts)} (Time: ${words(o.mins)})` : part(o.ts))}${T(18.71, o.paper.no === 32 ? 110.9 : o.paper.no === 1 ? 110.5 : 110.78, 2.02, count)}${small(6.08, 136.9, 'Pearson')}`;
+  };
+  const econReal = (o) => {
+    const three = o.paper.no === 3, k = o.paper.no === 1 ? 0.44 : 0, T = (x, y, h, c) => t('ar', x, y, 1.848, h, c), L = (y, h) => t('ar', 7.06, y + 0.12, 2.5, '•') + T(9.07, y, h);
+    const row = (x, y, s, r) => `<div class="os when" style="${at(x, y - BASE.os * s, r - x)}font-size:calc(var(--u)*${s})"><span>${esc(date(o.ts))}</span><span>${part(o.ts)}</span><span>Time allowed: ${words(o.mins)}</span></div>`;
+    if (three) return row(6.67, 72.22, 2.52, 91.69) + T(8.58, 113.8, `The maximum mark for this paper is ${o.marks}.`) + small(53.56, 140, 'AQA');
+    // a full paper has the real choice of context and essay; a shorter one says to answer everything
+    const rules = o.choose ? L(68.33 + k, 'In <b>Section A</b>, answer <b>EITHER</b> Context 1 <b>OR</b> Context 2.') + L(70.57 + k, 'In <b>Section B</b>, answer <b>ONE</b> essay.') : L(68.33 + k, 'Answer <b>all</b> questions.');
+    const y = o.choose ? 75.04 + k : 72.8 + k;
+    return row(7.16, 43.57 + k, 2.2, 91.2) + rules + t('ar', 7.16, y, 2.02, 'Information', 'b') + L(y + 2.17, 'The marks for questions are shown in brackets.') + L(y + 4.35, `The maximum mark for this paper is ${o.marks}.`)
+      + (o.choose ? L(y + 6.52, 'There are 40 marks for <b>Section A</b> and 40 marks for <b>Section B</b>.') + t('ar', 7.16, y + 11.03, 2.02, 'Advice', 'b') + L(y + 13.21, 'You are advised to spend 1 hour on <b>Section A</b> and 1 hour on <b>Section B</b>.') : '') + small(o.paper.no === 1 ? 9.56 : 8.61, 140, 'AQA');
+  };
+  const csReal = (o) => {
+    const two = o.paper.no === 2, day = `${date(o.ts)} – ${part(o.ts)}`.replace(/^(\w+)/, '$1,').toUpperCase();
+    return `<div class="ar b day" style="${at(23.26, two ? 38.77 : 36.8, 0, 3.55)}font-size:calc(var(--u)*2.35)">${esc(day)}</div>${t('ar', 24.26, two ? 56.45 : 51.46, 2.35, words(o.mins))}
+      ${t('ar', 9.58, two ? 129.27 : 128.93, 1.848, `The total number of marks available is ${o.marks}.`)}${small(30, 138, 'WJEC', 'ctr', 40)}`;
+  };
+
+  const DRAW = { maths, econ, cs }, REAL = { maths: mathsReal, econ: econReal, cs: csReal };
+  const FILE = { maths: (n) => `edexcel-9ma0-${n === 1 ? '01' : n === 32 ? '32' : '31'}`, econ: (n) => `aqa-7136-${n}`, cs: (n) => `eduqas-a500u${n}0-1` };
+  // a private picture as an address an <img> can use, or '' while it isn't here
+  const urls = {};
+  A.signedPicture = (name) => { const s = A.signedFile && A.signedFile(name); if (!s) return ''; const u = urls[name]; if (u && u.s === s) return u.u; return (urls[name] = { s, u: URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })) }).u; };
   /* o: sid, topicIds, topic (the line that says what this paper is on), paper (ref, no, name; worked out from the topics if missing),
      mins, marks, ts, n (questions), secs, secMarks, choose, mcq, advice, code, extra, card (a picture of the paper, hidden from screen readers) */
   A.examCover = (o) => {
     const f = DRAW[o.sid]; if (!f) return '';
     o = Object.assign({ ts: Date.now() }, o); o.paper = Object.assign(A.realPaper(o.sid, o.topicIds), o.paper); o.code = o.code || serial(o);
-    return `<section class="xc xc-${o.sid}"${o.card ? ' aria-hidden="true"' : ' aria-label="Front cover"'}>${f(o)}</section>`;
+    const pic = A.signedPicture(`covers/${FILE[o.sid](o.paper.no)}.svg`), say = o.card ? ' aria-hidden="true"' : ' aria-label="Front cover"';
+    return pic ? `<section class="xc xr xc-${o.sid}"${say}><img src="${pic}" alt="" draggable="false"><div>${REAL[o.sid](o)}</div></section>` : `<section class="xc xc-${o.sid}"${say}>${f(o)}</section>`;
   };
   // the cover of a paper from the bank, a mock or an unseen paper
   A.paperCover = (p, more) => {
@@ -136,5 +168,7 @@
     else o.topic = p.sub && ids.length === 1 ? p.sub : ids.length === 1 ? A.bareTopic(ids[0]) : p.subjectId === 'maths' ? ids.length <= 3 ? ids.map(A.bareTopic).join(', ') : ids.length + ' topics' : '';
     return A.examCover(Object.assign(o, more));
   };
+  // the real paper a paper in progress stands for
+  A.paperOf = (p) => { const own = A.unseen && A.unseen.cover(p) ? A.unseen.front(p) : null, ids = p.topicIds && p.topicIds.length ? p.topicIds : [p.topicId]; return Object.assign(A.realPaper(p.subjectId, own && own.topicIds || ids), own && own.paper); };
   A.bareTopic = (id) => (((A.topic(id) || {}).topic || {}).name || '').replace(/^[\d.]+\s+/, '');
 })();
