@@ -19,6 +19,9 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
   goes in first, even one a bit off the grade. When the grade window is thin (for example 1.8.4 at B has only one or
   two questions rated near B), the rest of the paper comes from the nearest fresh questions, taken in 100-point bands
   of distance with a shuffled order inside each band, so drills rotate through the bank instead of repeating.
+  If the fresh questions left are all too long for the last few marks, one already in is swapped for a longer fresh one
+  of about the same difficulty (`swapUp`), and a paper within 3 marks of its length is left alone. A question just sat
+  only comes back when the paper would otherwise be shorter than that.
 - Question families: built-in pack questions carry `tpl`, the template they were made from (`tools/bankgen`). Two of
   one template are the same question with other numbers, so `A.paperFamily` groups them (pack + tpl; any other
   question is its own family). A paper takes one question per family first, at most 2 per family in all
@@ -60,6 +63,8 @@ from A\* questions (`sFill` in `A.paperPlan`):
   14 days last.
 - A sub-topic with no A\* question gives its hardest question instead, once, and the page names it. A sub-topic with no
   exam questions at all is named too.
+- The paper keeps to the length asked. If there are more sub-topics than fit (some Economics topics have twenty), the ones
+  sat longest ago go first, the page says how many are in, and the rest lead the next S paper.
 - Then the sub-topics take turns adding A\* questions up to the length asked. It never pads with easier questions: if the
   bank is short of A\* marks the paper is shorter and the page says so.
 - Topics capped at A (`A.topicCap`) have no S. In a mixed pick only the uncapped topics must be covered.
@@ -88,6 +93,11 @@ A paper at B to A* is passed at 75% of the marks, S at 85%. A mixed paper is pas
 grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on an A paper is a
 B). Below B it shows no letter, only the score. The result page and every row in "Your papers" show the paper's rank, the grade earned and
 Passed or Not passed. Saved papers carry `topicIds`, `grade`, `rank`, `earned`, `passed`, `onGrade` and `matchIds`.
+
+The 40-mark Economics paper Race sim offers is one whole data context when there is a fresh one at the grade. No context is
+rated B, so at B (or when they have all been sat) it is a mixed paper instead, without multiple choice if the next exam has none (`V.drill`).
+
+The paper you start is the one the page was showing (`A.paperShow`), so the marks and the topic split match.
 
 ## When a topic has too few questions
 
