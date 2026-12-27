@@ -363,3 +363,38 @@ table.trace input, input.ok, input.bad { min-height: 0; width: 90px; padding: 6p
   .eq-cover { min-height: 0; break-after: page; margin: 0; }
   .eq-part, .eq-i { break-inside: avoid; }
 }
+@font-face { font-family: 'Edx Sans'; src: url('vendor/fonts/SourceSans3-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+/* front covers, as in the live app */
+@font-face { font-family: 'Aqa Sans'; src: url('vendor/fonts/open-sans-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Aqa Sans'; src: url('vendor/fonts/open-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Aqa Sans'; src: url('vendor/fonts/open-sans-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+.xc { display: block; position: relative; container-type: inline-size; width: 100%; aspect-ratio: 210 / 297; background: #fff; color: #231f20; color-scheme: light; border-radius: 2px; overflow: hidden; text-align: left; letter-spacing: 0; font-kerning: normal; font-variant-numeric: lining-nums; -webkit-text-size-adjust: none; text-size-adjust: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; margin-bottom: 18px; }
+.xc > div { position: absolute; inset: 0; --u: 1cqw; }
+.xc > div > div, .xc > div > i { position: absolute; display: block; }
+.xc > div > div { line-height: 1; white-space: nowrap; }
+.xc .ss { font-family: 'Edx Sans', 'Source Sans 3', 'Myriad Pro', Arial, sans-serif; }
+.xc .os { font-family: 'Aqa Sans', 'Open Sans', Arial, sans-serif; font-weight: 500; color: #000; }
+.xc .ar { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; color: #000; }
+.xc .se { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; }
+.xc .b, .xc b { font-weight: 700; } .xc .sb { font-weight: 600; } .xc .xb { font-weight: 800; letter-spacing: -.055em; }
+.xc .it, .xc em { font-style: italic; } .xc .w { color: #fff; } .xc .ctr { text-align: center; }
+.xc .cut { overflow: hidden; text-overflow: ellipsis; padding-bottom: .3em; } .xc .b > span { font-size: .9em; }
+.xc .bx { border: calc(var(--u) * .34) solid #58595b; border-radius: calc(var(--u) * 1.2); margin: calc(var(--u) * -.17); box-sizing: content-box; }
+.xc .bx.out { border-radius: calc(var(--u) * 1.5); }
+.xc .bx.sq { border-radius: 0 0 calc(var(--u) * 1.2) calc(var(--u) * 1.2); } .xc .bx.ref { border-radius: 0 calc(var(--u) * 1.2) 0 0; border-bottom: 0; }
+.xc .bx.thin { border: max(.5px, calc(var(--u) * .08)) solid #000; border-radius: 0; margin: 0; box-sizing: border-box; }
+.xc .ln { background: #58595b; } .xc .blk { background: #231f20; } .xc .lg { background: #a7a9ac; } .xc .gr { background: #58595b; }
+.xc .gd { background: #58595b; border-radius: 50%; } .xc .wd { background: #fff; border-radius: 50%; } .xc .dot { background: #231f20; border-radius: 50%; }
+.xc .bx.ref + .gr { border-top-right-radius: calc(var(--u) * 1); }
+.xc .tri { background: #a7a9ac; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.xc .dgt { display: flex; justify-content: space-around; }
+.xc .dgt > span { font-family: Arial, 'Liberation Sans', sans-serif; font-weight: 400; }
+.bar39 { display: block; width: 100%; height: 100%; } .bar39 path { fill: #231f20; }
+.xc .roundel { border-radius: 50%; background: #231f20; color: #fff; display: grid; place-items: center; font-family: 'Times New Roman', Times, serif; font-weight: 700; }
+.xc .when { display: flex; justify-content: space-between; }
+.xc .exam { border-collapse: collapse; position: absolute; table-layout: fixed; font-family: Arial, 'Liberation Sans', sans-serif; color: #000; line-height: 1.1; }
+.xc .exam th, .xc .exam td { border: max(.5px, calc(var(--u) * .08)) solid #000; background: #d9d9d9; text-align: center; font-weight: 400; padding: 0; height: 1.92em; }
+.xc .exam th { border-bottom: 0; height: 2.6em; } .xc .exam .wh { background: #fff; }
+.xc .day { display: grid; align-items: center; padding: 0 calc(var(--u) * 1); background: #d1d3d4; border: max(.5px, calc(var(--u) * .08)) solid #231f20; width: auto; }
+.xc .name { white-space: normal !important; line-height: 1.287 !important; } .xc .name p { margin: calc(var(--u) * 1) 0 0; font: inherit; color: inherit; }
+.xc .lg1 svg { width: 100%; height: 100%; fill: #231f20; display: block; }

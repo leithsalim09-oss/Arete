@@ -15,3 +15,8 @@ The circuit is an invented 16-turn track, 4.9 km, built in Blender (the `bpy` pa
 
 `../drive.js` is the live drive. It uses three.js 0.184, kept in `../vendor`.
 
+# The page
+
+- `../race.js`: the page itself: picking, qualifying, the grid, the race, marking, the result.
+- `../drivers.js`: the live app's drivers and ratings, their qualifying laps, race pace and dropped marks. A dropped mark costs 90 seconds in qualifying and three laps in the race. The road time counts as three quarters of the time allowed at the least, so rushing never pays.
+- `../booklet.js`: the paper you flick through. `../covers.js` is the live app's `exam-covers.js`, unchanged, and its styles are at the end of `../sheet.css`.

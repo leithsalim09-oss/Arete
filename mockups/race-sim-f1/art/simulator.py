@@ -132,53 +132,15 @@ if which in('room','rig'):
     if which=='rig':
         A,B=arc(Z0),arc(Z1) # the screen still lights the rig, unseen
         light('AREA',(0,4.6,2.0),(0,0,1.1),150,(.62,.8,1),7,2.4);light('AREA',(-4.4,1.4,2.0),(0,0,1.1),70,(.62,.8,1),3,2.4);light('AREA',(4.4,1.4,2.0),(0,0,1.1),70,(.62,.8,1),3,2.4);light('AREA',(0,.4,4.8),(0,0,1),34,(.8,.9,1),2.6,.25)
-    OLD=set(S.collection.objects)
-    # motion platform
-    cyl((0,0,.03),1.0,.06,MATT,n=80,b=.01);cyl((0,0,.72+ez-.62),.62,.05,STEEL if 0 else MATT,n=6,b=.01);tube([(1.02*math.cos(a),1.02*math.sin(a),.066) for a in np.linspace(0,2*math.pi,33)[:-1]],.005,CY,True)
-    for i in range(6):
-        a=math.pi/6+i*math.pi/3;s=1 if i%2 else -1;p0=V((.86*math.cos(a),.86*math.sin(a),.08));p1=V((.5*math.cos(a+s*.42),.5*math.sin(a+s*.42),.70));md=p0.lerp(p1,.55);tube([p0,p0.lerp(p1,.2),p0.lerp(p1,.4),md],.058,MATT);tube([p0.lerp(p1,.4),md,p0.lerp(p1,.8),p1],.026,STEEL)
-    # the car: nose forward, a driver in the seat, wide side bodies and the rear tyres
-    bz=.98;HEL=mat('helmet',(.80,.82,.84),.16,coat=1);HEL2=mat('helmet2',(.62,.02,.025),.16,coat=1);VIS=mat('visor',(.01,.01,.012),.06,coat=1);SUIT=mat('suit',(.045,.047,.053),.8);GLOVE=mat('glove',(.5,.5,.52),.7);TYRE=mat('tyre',(.018,.018,.019),.62);RIM=mat('rim',(.10,.105,.115),.3,metal=1);REDL=mat('redl',(1,1,1),e=(1,.05,.03),p=14);SCR=mat('scr',(0,0,0),e=(.55,.85,1),p=5)
-    loft([(1.95,.075,bz-.04,.045),(1.7,.11,bz-.02,.07),(1.2,.17,bz+.02,.12),(.8,.235,bz+.05,.17),(.55,.29,bz+.06,.20),(.2,.345,bz+.05,.225),(-.25,.365,bz+.03,.225),(-.60,.34,bz+.01,.20),(-.95,.25,bz-.02,.16),(-1.35,.13,bz-.05,.11)],CARBR,p=3)
-    for s in(-1,1):
-        # side body, sloping down to the back
-        loft([(.55,.10,bz-.02,.12),(.40,.20,bz-.01,.16),(.0,.24,bz-.02,.17),(-.45,.21,bz-.06,.13),(-.9,.13,bz-.12,.08),(-1.25,.05,bz-.15,.04)],CARBR,p=3.2).location=(s*.52,0,0)
-        tube([(s*.52,.62,bz+.10),(s*.60,.40,bz+.155),(s*.62,0,bz+.16),(s*.58,-.45,bz+.08),(s*.46,-.9,bz-.03)],.0045,CY)
-        tube([(s*.21,.56,bz+.24),(s*.285,.35,bz+.27),(s*.315,.05,bz+.285),(s*.31,-.3,bz+.29),(s*.24,-.50,bz+.27)],.035,CARBR)
-        # tyre, rim, a thin ring of light and the arm that holds it
-        W0=(s*.86,-1.02,bz-.10);cyl(W0,.345,.34,TYRE,(0,math.pi/2,0),n=96,b=.045);cyl((W0[0]+s*.150,W0[1],W0[2]),.215,.06,RIM,(0,math.pi/2,0),n=64,b=.01)
-        for dx in(-.10,0,.10): tube([(W0[0]+dx,W0[1]+.3455*math.cos(t),W0[2]+.3455*math.sin(t)) for t in np.linspace(0,2*math.pi,49)[:-1]],.0025,mat('groove',(.004,.004,.004),.9),True)
-        for z in(-.12,.02): tube([(s*.18,-.95,bz+z),(s*.72,-1.0,bz+z-.03)],.014,CARBR)
-        tube([(s*.16,-.72,bz+.02),(s*.72,-.98,bz-.04)],.012,CARBR)
-        # shoulders, arms, gloves on the wheel
-        tube([(s*.05,-.36,bz+.24),(s*.17,-.34,bz+.235),(s*.255,-.22,bz+.17),(s*.265,-.02,bz+.10),(s*.225,.18,bz+.16),(s*.15,.36,bz+.26)],.066,SUIT)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1,location=(s*.150,.385,bz+.275));o=bpy.context.object;o.scale=(.04,.052,.055);link(o,GLOVE)
-        box((s*.52,.55,bz+.33),(.17,.05,.07),CARBR,(0,0,s*-.2),.02);box((s*.515,.52,bz+.33),(.145,.004,.05),mat('mirr',(.2,.25,.3),.03,metal=1),(0,0,s*-.2),.004);tube([(s*.3,.52,bz+.22),(s*.4,.55,bz+.28),(s*.46,.56,bz+.31)],.009,CARBR)
-    mesh([(-.21,.5,bz+.262),(.21,.5,bz+.262),(.27,.05,bz+.268),(.22,-.45,bz+.268),(-.22,-.45,bz+.268),(-.27,.05,bz+.268)],[(0,1,2,3,4,5)],mat('hole',(.002,.002,.002),1,0),False)
-    # low padded headrest round the helmet, open enough to see the driver
-    tube([(-.20,-.16,bz+.27),(-.235,-.36,bz+.27),(-.15,-.50,bz+.27),(0,-.54,bz+.27),(.15,-.50,bz+.27),(.235,-.36,bz+.27),(.20,-.16,bz+.27)],.052,PAD)
-    # the helmet: shell, a red band over the top, visor to the front, rear wing lip
-    H=(0,-.27,bz+.45)
-    def ball(r,m,sc=(1,1,1),loc=H,cut=None):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=64,radius=r,location=loc);o=bpy.context.object;o.scale=sc;link(o,m)
-        if cut:
-            me=o.data;me.materials.append(cut[1])
-            for p in me.polygons:
-                if cut[0](p.center): p.material_index=1
-        return o
-    ball(.142,HEL,(.93,1.1,1.0),cut=(lambda c:abs(c.x)<.036 and c.z>-.09,HEL2));ball(.1425,HEL2,(.935,1.105,.10),(0,-.27,bz+.385))
-    ball(.05,PAD,(1.6,1.2,1),(0,-.27,bz+.31))
-    halo((0,-.05,bz+.42),CARBR,1);M=wheel((0,.42,bz+.27),math.radians(-20))
-    o=box((0,-.0195,.018),(.108,.001,.060),SCR);o.matrix_world=M@o.matrix_basis
-    # the back of the car: light, floor and wing
-    box((0,-1.42,bz-.03),(.07,.03,.12),REDL,b=.006);box((0,-.35,bz-.21),(1.35,2.1,.03),CARBR,b=.01)
-    for s in(-1,1): box((s*.47,-1.46,bz+.26),(.018,.42,.44),CARBR,b=.006);tube([(s*.482,-1.655,bz+.07),(s*.482,-1.655,bz+.45)],.0055,REDL)
-    for y,z,t,w0 in((-1.46,.40,-.16,.26),(-1.60,.46,-.55,.13)): box((0,y,bz+z),(.93,w0,.016),CARBR,(t,0,0),.005)
-    tube([(0,-1.30,bz+.02),(0,-1.42,bz+.22),(0,-1.47,bz+.39)],.014,CARBR)
+    # the car from car.py, standing on the floor with its nose at the screen
+    OLD=set(S.collection.objects);t=open(HERE+'/car.py').read();a=t.index('# the car: nose forward');b=t.index('dg=bpy.context.evaluated_depsgraph_get()',a)
+    exec(t[a:b].replace(',n=40,b=.045)',',n=96,b=.045)').replace('segments=28,ring_count=18','segments=96,ring_count=64'))
+    PAINT=mat('paint',(.30,.325,.36),.32,metal=.8,coat=1)
     for o in set(S.collection.objects)-OLD:
-        if o.parent is None: o.location.y+=.95
+        if o.type=='MESH' and o.active_material==CARBR and len(o.data.vertices)>=200 and len(o.data.vertices)%48==0: o.data.materials[0]=PAINT
+        if o.parent is None: o.location.y+=1.62;o.location.z-=bz-.445
     if which=='rig':
-        light('AREA',(-3.2,-1.6,3.4),(0,.3,1.2),60,(.72,.85,1),.5,2.6);light('AREA',(3.2,-1.6,3.4),(0,.3,1.2),60,(.72,.85,1),.5,2.6);light('AREA',(0,-2.4,4.6),(0,.2,1.2),36,(.9,.95,1),2.4,.5)
+        light('AREA',(-3.2,-1.6,3.0),(0,.3,.5),130,(.72,.85,1),.5,2.6);light('AREA',(3.2,-1.6,3.0),(0,.3,.5),130,(.72,.85,1),.5,2.6);light('AREA',(0,-3.0,4.2),(0,.2,.5),90,(.9,.95,1),2.4,.5)
     camera((0,-4.55,2.02),(0,1.5,1.62),23)
-    json.dump({'loc':[0,-4.55,2.02],'tgt':[0,1.5,1.62],'lens':23,'R':R,'arc':ARC,'z0':Z0,'z1':Z1,'wheel':proj([(0,.4,1.25)],2560,1600)[0]},open(OUT+'room.json','w'))
+    json.dump({'loc':[0,-4.55,2.02],'tgt':[0,1.5,1.62],'lens':23,'R':R,'arc':ARC,'z0':Z0,'z1':Z1,'wheel':proj([(0,2.0,.72)],2560,1600)[0]},open(OUT+'room.json','w'))
     render(which+'.png',2560,1600,which=='rig',.35)

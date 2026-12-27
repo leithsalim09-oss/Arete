@@ -196,7 +196,7 @@ export function make() {
   const keepUp = (gap) => { slowFor = gap > 27 && gap < 900 ? slowFor + Math.min(6, gap / 27) : Math.max(0, slowFor - 0.34); if (slowFor > 24 && sharp > 0.4) { sharp = Math.max(0.4, sharp * (gap > 60 ? 0.65 : 0.82)); slowFor = 0; size(); } };
   const api = {
     canvas, S, glass, sharp: () => sharp, metres, laps, tick: null, steer: () => steer, roll: () => roll, speedAt: (m) => at(SPEED, m),
-    put(m, h) { mode = m; host = h; if (h) { h.append(canvas); size(); ro.disconnect(); ro.observe(h); } }, whole(on) { big = on ? 1 : 0; dirty = true; }, map(l) { wideLine = l; }, hold: false,
+    put(m, h) { mode = m; host = h; if (h) { h.append(canvas); size(); ro.disconnect(); ro.observe(h); } }, paint(i, hex) { const v = [1, 3, 5].map((k) => (parseInt(hex.slice(k, k + 2), 16) / 255) ** 2.2), g = (v[0] + v[1] + v[2]) / 3; cars[i].material.uniforms.paint.value.set(...v.map((c) => Math.max(0.006, g + (c - g) * 1.7) * 0.34)); }, whole(on) { big = on ? 1 : 0; dirty = true; }, map(l) { wideLine = l; }, hold: false,
     draw(dt) {
       U.time.value += dt; U.sp.value = S.speed; eye.fov = 2 * Math.atan(18 / 21 / eye.aspect) * 180 / Math.PI + 3 * (S.speed / 89) ** 2; eye.updateProjectionMatrix(); if (api.tick) api.tick(dt); pose(dt || 0.016); setLights(); R.setClearColor(0, 0);
       if (mode === 'room') {
