@@ -94,7 +94,7 @@
   const numOf = (p, qs) => { const pl = A.paperPlanInfo(p, qs); return (i) => (pl ? A.aqa.numLabel(pl[i]).split('–')[0] : String(i + 1)); };
   const strip = (p, qs) => { const n = numOf(p, qs); return qs.map((q, i) => (p.phase === 'sit' && !A.unseen.answering(p, q) ? '' : `<button data-act="v4to" data-i="${i}" style="flex:${A.qMarks(q)}" aria-label="Question ${n(i)}, ${V.plural(A.qMarks(q), 'mark')}">${p.subjectId === 'econ' && A.qMarks(q) < 2 ? '' : n(i)}</button>`)).join(''); };
   const BIN = '<button class="plain binb" data-act="v4drop">DNF</button>';
-  const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr">${V.views([['page', 'Full page'], ['split', 'Split view']])}${V.paperFormulas()}${A.calculatorButton ? A.calculatorButton('paper') : ''}${BIN}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
+  const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr">${V.views([['page', 'Full page'], ['split', 'Split view']])}${BIN}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
   // split view: each question beside its writing space, the question kept in view while you write down the page. Otherwise the whole paper is
   // one big page to zoom and move (v4/big.js). The buttons are in v4/quali.js (v4view)
   const splitOn = () => V.view() === 'split';

@@ -9,9 +9,16 @@
   const beside = () => {
     const l = lesson(), { key, q } = A.parseRoute(); if (l) return l.subject === 'maths' ? { id: l.id, codes: T.topicsOf(l).map((t) => (/^[\d.]+(?= )/.exec(t.name) || [''])[0]).filter(Boolean), note: 'For this lesson' } : null;
     const sid = (id) => (A.topic(id) || { subject: {} }).subject.id, r = A.ui.rk, p = A.ui.paper;
-    return key === 'quali/ranked' && r && !r.done ? sat(sid(r.topicId), [r.topicId], 'quali') : key === 'papers/sit' && p ? sat(p.subjectId, p.topicIds || (p.topicId ? [p.topicId] : []), 'paper') : key === 'climb' && q.t ? sat(sid(q.t), [q.t], 'climb') : null;
+    return key === 'quali/ranked' && r && !r.done ? sat(sid(r.topicId), [r.topicId], 'quali') : /^papers\/(sit|mark)$/.test(key) && p ? sat(p.subjectId, p.topicIds || (p.topicId ? [p.topicId] : []), 'paper') : key === 'climb' && q.t ? sat(sid(q.t), [q.t], 'climb') : null;
   };
-  V.paperFormulas = () => (beside() ? `<button class="formb round" data-act="v8forms" aria-label="Formula booklet" title="Formula booklet" aria-expanded="${!!el}">${icon(SIGMA)}</button>` : '');
+  // the side bar on qualis, papers and rounds (v4/side.js): from the first question to the result, because that is when you want something explained
+  const shell = A.shell;
+  A.shell = (name, inner) => {
+    const { key } = A.parseRoute(), html = shell(name, inner), on = /^(quali\/ranked|papers\/(sit|mark|result)|climb)$/.test(key) && (key !== 'climb' || inner.includes('panel sit')) && inner;
+    if (!on) window.SIDE.hide();
+    else window.SIDE.show([beside() && [`class="formb" data-act="v8forms" aria-expanded="${!!el}"`, 'Formulas', 'sigma'], key !== 'papers/result' && A.calculatorButton && ['data-act="toggleCalculator" data-place="paper" aria-expanded="false"', 'Calculator', 'calc']].filter(Boolean));
+    return html;
+  };
   V.formulaButton = () => { const l = lesson(); return l && l.subject === 'maths' ? `<button class="lookb formb" data-act="v8forms" aria-label="Formula booklet" aria-expanded="${!!el}">${icon(SIGMA)}<span>Formulas</span></button>` : ''; };
   const shown = () => V.$$('.formb').forEach((b) => b.setAttribute('aria-expanded', !!el));
   const close = () => { if (!el) return; el.remove(); el = null; of = null; shown(); };

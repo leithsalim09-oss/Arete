@@ -43,7 +43,7 @@ const [w, h] = (/^\d+x/.test(process.argv[2] || '') ? process.argv[2] : '1440x90
         const is = await f.evaluate(() => ({ at: RACE.book().at(), ink: Object.values(RACE.paper().ink).filter((z) => z.length).length, picks: Object.keys(RACE.paper().picks).length, place: RACE.paper().start.indexOf(-1) })); if (JSON.stringify(was) !== JSON.stringify(is)) fail('after a reload', sid, JSON.stringify(was), JSON.stringify(is));
       }
     }
-    for (const x of await f.$$('.qtop [data-win]')) await x.click(); if (sid === 'maths') await shot('6-windows'); 
+    for (const x of await f.$$('.sd [data-win]')) await x.click(); if (sid === 'maths') await shot('6-windows'); 
     const before = await p.evaluate(() => ({ papers: (A.state.papers || []).length, matches: A.state.matches.length })); await f.locator('.dock [data-do=finish]').dispatchEvent('click'); await f.waitForSelector('.tally');
     for (let i = 0; i < N; i++) {
       await f.waitForSelector('.marking'); if (await f.locator('.pt').count()) await f.locator('.pt').first().click(); const st = f.locator('[data-step="1"]'); if (await st.count()) await st.first().click(); if (i === N - 1) await shot('7-mark-' + sid); await wide(f, sid + ' marking ' + (i + 1)); await f.click('[data-do=mnext]');

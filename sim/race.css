@@ -136,5 +136,9 @@ body.watch #cab.whole { opacity:1 }
 .pager b { padding:0 10px;white-space:nowrap }
 .lvl input[type=range] { width:100%;height:44px;accent-color:var(--pink) }
 .handed .rows :is(button,input) { pointer-events:none } .handed .ms > .acts { display:none }
-/* an upright iPad: what you may use in the exam goes on a line of its own */
-@media(max-width:1000px) { :is([data-view=sit],[data-view=quali]) #view { grid-template-rows:auto minmax(0,1fr)!important } .qtop { flex-wrap:wrap;gap:6px 8px;padding-top:8px!important;padding-bottom:8px!important } .qtop:after { content:"";flex-basis:100%;order:1 } .qtop [data-win] { order:2 } .qtop h1 { display:none } .qtop #mini, .qtop .steps { margin-left:auto } .qtop #mini + .steps { margin-left:0 } }
+/* an upright iPad */
+@media(max-width:1000px) { :is([data-view=sit],[data-view=quali]) #view { grid-template-rows:auto minmax(0,1fr)!important } .qtop { flex-wrap:wrap;gap:6px 8px;padding-top:8px!important;padding-bottom:8px!important } .qtop h1 { display:none } .qtop #mini, .qtop .steps { margin-left:auto } .qtop #mini + .steps { margin-left:0 } }
+/* room for the side bar (v4/side.js) */
+@media(min-width:1001px) { .sided:not(.sidehid).split:is([data-view=sit],[data-view=quali]) .bookwrap { margin-left:96px } .sided:not(.sidehid):not(.split):is([data-view=sit],[data-view=quali]) #view, .sided:not(.sidehid)[data-view=mark] #view { padding-left:96px } .sided:not(.sidehid)[data-view=result] #view { margin-left:70px } }
+@media(max-width:1000px) { .sided:not(.sidehid) #view { height:calc(100% - 74px) } }
+.watch :is(.sd,.sd-tab) { display:none }

@@ -60,7 +60,7 @@
     panel.classList.remove('cg-full');
     if (place === 'paper') panel.querySelector('.cg-expand').textContent = 'Expand';
     if (place === 'paper') resizePaper(false);
-    const trigger = document.querySelector(`.cg-launch[data-place="${place}"]`);
+    const trigger = document.querySelector(`[data-act=toggleCalculator][data-place="${place}"]`);
     trigger?.setAttribute('aria-expanded', 'false');
     trigger?.focus({ preventScroll: true });
   }
