@@ -1,0 +1,18 @@
+/* The full page view of a paper (v4/big.js), for Qualifying, the Race sim and Mocks. Always loaded; the simulator's own page uses it too. */
+.zm-box.on { position:relative;min-width:0;min-height:0 }
+.zm-view { position:absolute;inset:0;display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none }
+.zm-view, .zm-view * { touch-action:none }
+.zm-wrap { position:relative;transform-origin:0 0 }
+.zm-page { position:absolute;left:0;top:0;transform-origin:0 0 }
+.zm-ink { position:absolute;inset:0;pointer-events:none }
+.zm-ink canvas { position:absolute;pointer-events:none }
+/* the lines to write on stay whole when the page is made smaller */
+.zm-page .xp .pad { background-image:linear-gradient(#0000 calc(100% - 1.25px),var(--ln,#a9abae) 0) }
+.zm-pill { position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:14px;z-index:4;display:grid;overflow:hidden;border:1px solid #ffffff38;border-radius:14px;background:#141517e6;color:#f6f4ef }
+.zm-pill button { width:46px;min-height:44px;display:grid;place-items:center;padding:0;font:500 22px/1 'DM Sans',sans-serif;color:inherit;border-radius:0 }
+.zm-pill button:hover { background:#ffffff1c }
+.zm-pill .zm-pc { font-size:13px;font-variant-numeric:tabular-nums;border:solid #ffffff24;border-width:1px 0 }
+@media print {
+  .zm-box, .zm-view, .zm-wrap, .zm-page { position:static!important;width:auto!important;height:auto!important;transform:none!important;overflow:visible!important }
+  .zm-pill, .zm-ink { display:none!important }
+}

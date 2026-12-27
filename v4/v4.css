@@ -1603,21 +1603,58 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 .leaf .paper.aq-paper:after { content: "Do not write outside the box"; writing-mode: horizontal-tb; background: #fff; border-left: 1px solid #000; font: italic 10px/1.2 Arial, sans-serif; color: #000; padding: 10px 3px 0; letter-spacing: 0; }
 
 /* qualifying split view: question on the left, writing on the right, the live race hidden */
-.qsplit, .qq, .qw { display:contents }
+.qsplit, .zm-box:not(.on), .qz, .qq, .qw { display:contents }
 .sheetact .secb { display:none }
 .lap3.split { display:block }
 .lap3.split>.tw, .lap3.split>.lm { display:none }
 .lap3.split .sheetact .secb:not([hidden]) { display:inline-flex }
 .lap3.split .sheet3 { padding-top:24px }
-.lap3.split .qsplit { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 30px;align-items:start }
+.lap3.split .qz { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 30px;align-items:start }
 .lap3.split .qq { display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:14px;border-right:1px solid #e3e3e3 }
 .lap3.split .qw { display:flex;flex-direction:column;min-width:0 }
 .lap3.split .qw .pad { margin-top:0 }
 @media(max-width:760px) {
-  .lap3.split .qsplit { display:block }
+  .lap3.split .qz { display:block }
   .lap3.split .qq { position:static;max-height:none;overflow:visible;border:0;padding:0 }
   .lap3.split .qw .pad { margin-top:18px }
 }
+/* how the page is laid out, and the time while the race is hidden */
+.views { display:flex;flex:none;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:99px }
+.views button { min-height:40px;padding:0 13px;border-radius:99px;font-size:14.5px;color:var(--soft);white-space:nowrap }
+.views button:hover { color:var(--hi);background:#ffffff12 }
+.views [aria-pressed=true] { background:var(--pink)!important;color:#17120f!important;font-weight:600 }
+.formb.round { flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:50% }
+.sit .formb.round { width:44px;height:44px;border:0;background:#ffffff10 }
+.formb.round svg { width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round }
+.formb[aria-expanded=true] { background:#fff!important;color:#111 }
+#mini { display:none;font:500 17px var(--mono);color:var(--soft);white-space:nowrap }
+#mini b { font-weight:500;font-size:26px;letter-spacing:-.05em;color:var(--pink);margin-right:12px }
+#mini.late { color:#ff9a94 }
+.page:has(.lap3.split) .qtop #mini { display:block }
+.qtop:has(.views) h1 { min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
+@media (max-width:1000px) { .qtop:has(.views) { gap:8px } .qtop:has(.views) h1 { display:none } .qtop:has(.views) .steps { margin-left:auto;gap:4px } .qtop:has(.views) .steps div { padding:9px 7px;gap:6px } .qtop:has(.views) .steps b { display:none } #v-quali .qtop:has(.views) { padding-left:52px } body:has(.qtop .views) .mast .logo span { display:none } .busy #v-quali .qtop:has(.views) { padding-right:0!important } }
+@media (max-width:760px) { .views button { padding:0 9px;font-size:13.5px } .sitfull .views { display:none } }
+/* the full page view (v4/big.js): the paper has the whole screen, a bar above it and in Qualifying one below */
+body:has(.lap3.full, .sitfull) .mast { display:none }
+body.busy .page:is(#v-quali, #v-papers):has(.lap3.full, .sitfull) { display:flex;flex-direction:column;box-sizing:border-box;width:auto;max-width:none;height:calc(100dvh - var(--st));min-height:0!important;padding:0!important;overflow:hidden }
+.busy #v-quali:has(.lap3.full) .qtop { flex:none;padding:8px 14px!important;min-height:0;gap:10px }
+.lap3.full { flex:1;min-height:0;display:flex;align-items:stretch }
+.lap3.full .sheet3, .lap3.full .qsplit { flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding:0;background:none;box-shadow:none;animation:none }
+.lap3.full .zm-box, .sitfull .zm-box { flex:1;background:#101113 }
+.lap3.full .qz { display:block }
+.lap3.full .zm-page { background:#fff;padding:40px 48px 60px;min-height:1273px;box-sizing:border-box }
+.lap3.full .qq { position:static;max-height:none;overflow:visible;padding:0;border:0 }
+.lap3.full .qw .pad { margin-top:18px;min-height:1190px;background:linear-gradient(#0000 calc(100% - 1.3px),#b9bcc2 0) 0 0/100% 34px }
+.lap3.full .sheetact { flex:none;position:static;margin:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border:0;--soft:#bdbab4;color:var(--hi) }
+.sheetact .plain { align-items:center }
+.lap3.full .sheetact .plain { color:var(--soft) }
+.lap3.full .sheetact .go { background:var(--pink);color:#17120f }
+.lap3.full .sheetact .tools { background:#ffffff10 }
+.lap3.full .sheetact .tools [aria-pressed=true] { background:#fff;color:#111 }
+.sitfull { flex:1;min-height:0;display:flex;flex-direction:column }
+.sitfull .sit { position:static;flex:none;margin:0;padding:8px 14px;border:0;border-radius:0;gap:8px 14px }
+.sitfull .zm-page { padding:14px 0 30px }
+.sitfull :is(.ed-question, .leaf, .leaf .paper) { scroll-margin-top:14px }
 /* Race sim and Mocks split view: each question (with its extracts) on the left, its writing space on the right */
 .psq, .psw { display:contents }
 .ed-wrap.pgrid.split { max-width:min(1480px,100%) }

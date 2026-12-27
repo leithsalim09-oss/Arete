@@ -52,8 +52,16 @@ If there are not enough ready questions to fill the lap, resting ones fill the g
 
 On each question: `lastSeen` (time answered), `lastScore`, `miss` (true when under 70%), `missN` (misses in a row) and `lap` (the topic's lap count when it was last answered). The lap count per topic is `state.lapN`. Questions saved before these fields existed rest by days only. The rules live in `bank.js` (`A.missDue`, `A.MISS_LAPS`, `A.MISS_DAYS`) and `quali2.js` (`fresh`, `notReady`, used by `A.rankedPlan`).
 
-## Split view
+## Full page, split view and the race
 
-On a lap, **Split view** (in the top bar beside Leave, and beside Add more lines) puts the question on the left and the writing space on the right, and hides the live race (timing tower, track map, projected position). The clock still runs. The question stays in place while you scroll down the writing. On a one-question session the End sector button moves into the bar under the writing. **Show the race** turns it off. The choice is remembered on the device (`localStorage` key `arete-qsplit`). Code: `v4/quali.js` (`A.acts.v4qsplit`), styles at the end of `v4/v4.css`.
+The buttons in the top bar pick how a lap is laid out: **Full page** (the usual one), **Split view** or **With the race**. The choice is kept on the device (`localStorage` key `arete-view`, `V.view` and `V.setView` in `v4/core.js`) and shared with Papers, Mocks and rounds, which have the first two.
 
-Papers and Mocks (`#/papers/sit`, `v4/race.js`) have the same switch in the timer bar: **Split view** puts each question (with its extracts, tables and figures for an Economics context) on the left and its writing space on the right; the question column stays in view and scrolls on its own while you write. **One column** turns it off. Qualifying, Race sim and Mocks share the one setting (`V.splitOn` / `V.setSplit` in `v4/core.js`). The marking page is unchanged.
+- **Full page** (`v4/big.js`, Leith, 27 Dec 2026: qualis and papers felt cramped next to Space). The paper has the whole screen between two slim bars. A finger or the trackpad moves it, two fingers zoom (Ctrl and scroll, or the + and − buttons, on a laptop), and the pen only writes. The zoom is kept (`arete-bigzoom`). The page is laid out once at 900 wide and scaled, so nothing reflows. The writing is drawn beside the paper on a canvas that covers only what is in sight.
+- **Split view** puts the question on the left and the writing space on the right. The question stays in place while you scroll down the writing.
+- **With the race** has the timing tower, the track and your projected place either side.
+
+In the first two the clock and your place are in the top bar, and on a one-question session the End sector button is in the bar under the writing. The marking page is the same in all three.
+
+Maths laps, papers and rounds have the exam formula booklet in the bar (`v4/formulas.js`), because it is allowed in the exam. Space's side bar (videos, questions, ChatGPT) is not on them: they are timed and rated.
+
+Check: `node tools/checks/big-page.cjs 1180x820` and `820x1180`.

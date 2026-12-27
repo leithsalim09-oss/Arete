@@ -45,18 +45,16 @@
   /* ---------- the pen: strokes are points on a page 1000 wide ---------- */
   const tool = (W.tool = { rub: false, last: [] });
   W.pad = (host, ink, key, read) => {
-    const c = document.createElement('canvas'), x = c.getContext('2d'), k = Math.min(2, devicePixelRatio || 1), S = (ink[key] = ink[key] || []); let cur = null, id = 0, pen = false;
-    host.append(c); const z = () => host.clientWidth / 1000;
+    const S = (ink[key] = ink[key] || []), I = window.INK(host, () => strokes()), { x, on } = I, z = I.line; let cur = null, id = 0, pen = false;
     const seg = (s, i) => { const a = s[i - 1], b = s[i], p = s[i - 2] || a; x.lineWidth = (0.9 + b[2] * 2.6) / z(); x.beginPath(); x.moveTo((p[0] + a[0]) / 2, (p[1] + a[1]) / 2); x.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); x.stroke(); };
-    const draw = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(k * z(), 0, 0, k * z(), 0, 0); x.strokeStyle = x.fillStyle = '#14307c'; x.lineCap = x.lineJoin = 'round'; S.forEach((s) => { if (s.length < 3) { x.beginPath(); x.arc(s[0][0], s[0][1], 1.4 / z(), 0, 7); x.fill(); } for (let i = 1; i < s.length; i++) seg(s, i); }); };
-    const fit = () => { const w = Math.round(host.clientWidth * k), h = Math.round(host.clientHeight * k); if (!w || (c.width === w && c.height === h)) return; c.width = w; c.height = h; draw(); };
-    fit(); new ResizeObserver(fit).observe(host); if (read) return;
-    const at = (e) => { const r = c.getBoundingClientRect(), q = 1000 / r.width; return [(e.clientX - r.left) * q, (e.clientY - r.top) * q, e.pointerType === 'pen' ? e.pressure || 0.2 : 0.42]; };
-    const rub = ([a, b]) => { const n = S.length, r2 = (13 / z()) ** 2; for (let i = n - 1; i >= 0; i--) if (S[i].some((q) => (q[0] - a) ** 2 + (q[1] - b) ** 2 < r2)) S.splice(i, 1); if (S.length !== n) draw(); };
-    c.onpointerdown = (e) => { pen = e.pointerType === 'pen'; if (e.pointerType === 'touch' || (e.button > 0 && e.button !== 5)) return; try { c.setPointerCapture(e.pointerId); } catch (_) { /* lifted */ } id = e.pointerId; cur = [at(e)]; W.writing = true; if (tool.rub || e.buttons === 32) { cur.rub = true; rub(cur[0]); } else { S.push(cur); tool.last.push(() => { S.pop(); draw(); W.inked(); }); } };
-    c.onpointermove = (e) => { if (!cur || e.pointerId !== id) return; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach((v) => { const q = at(v); if (cur.rub) { rub(q); return; } const l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) * z() < 0.8) return; q[2] = l[2] * 0.6 + q[2] * 0.4; cur.push(q); seg(cur, cur.length - 1); }); };
-    c.onpointerup = c.onpointercancel = () => { if (!cur) return; if (!cur.rub && cur.length < 3) draw(); cur = null; W.writing = false; W.inked(); };
+    const draw = () => I.paint(), strokes = () => { x.strokeStyle = x.fillStyle = '#14307c'; x.lineCap = x.lineJoin = 'round'; S.forEach((s) => { if (s.length < 3) { x.beginPath(); x.arc(s[0][0], s[0][1], 1.4 / z(), 0, 7); x.fill(); } for (let i = 1; i < s.length; i++) seg(s, i); }); };
+    I.fit(true); if (read) return;
+    const at = (e) => [...I.at(e), e.pointerType === 'pen' ? e.pressure || 0.2 : 0.42];
+    const rub = ([a, b]) => { const n = S.length, r2 = (13 * I.px()) ** 2; for (let i = n - 1; i >= 0; i--) if (S[i].some((q) => (q[0] - a) ** 2 + (q[1] - b) ** 2 < r2)) S.splice(i, 1); if (S.length !== n) draw(); };
+    on.onpointerdown = (e) => { pen = e.pointerType === 'pen'; if (e.pointerType === 'touch' || (e.button > 0 && e.button !== 5)) return; try { on.setPointerCapture(e.pointerId); } catch (_) { /* lifted */ } id = e.pointerId; cur = [at(e)]; W.writing = true; if (tool.rub || e.buttons === 32) { cur.rub = true; rub(cur[0]); } else { S.push(cur); tool.last.push(() => { S.pop(); draw(); W.inked(); }); } };
+    on.onpointermove = (e) => { if (!cur || e.pointerId !== id) return; const all = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (all.length ? all : [e]).forEach((v) => { const q = at(v); if (cur.rub) { rub(q); return; } const l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) < 0.8 * I.px()) return; q[2] = l[2] * 0.6 + q[2] * 0.4; cur.push(q); seg(cur, cur.length - 1); }); };
+    on.onpointerup = on.onpointercancel = () => { if (!cur) return; if (!cur.rub && cur.length < 3) draw(); cur = null; W.writing = false; W.inked(); };
     const stop = (e) => { if (pen || cur || [...e.changedTouches].some((q) => q.touchType === 'stylus')) e.preventDefault(); }; // Safari pans with the Pencil unless it is stopped here
-    c.addEventListener('touchstart', stop, { passive: false }); c.addEventListener('touchmove', stop, { passive: false });
+    on.addEventListener('touchstart', stop, { passive: false }); on.addEventListener('touchmove', stop, { passive: false });
   };
 })();

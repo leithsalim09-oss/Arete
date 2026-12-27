@@ -133,9 +133,12 @@
     drawMaps();
   };
   /* the page both Qualify and the race use: drivers on the left, the paper in the middle, the track on the right */
-  let split = false, B = null; try { split = localStorage.getItem('racesim-split') === '1'; } catch (_) { /* private window */ }
+  let layout = 'page', B = null; try { layout = localStorage.getItem('racesim-view') || 'page'; } catch (_) { /* private window */ }
+  // page: one big page to zoom and move. split: question beside writing. race: the drivers and the track either side. A lap being marked needs its mark scheme beside it
+  const shown = () => (layout === 'page' && P && P.quali && P.stage === 'mark' ? (innerWidth > 1000 ? 'split' : 'race') : layout);
+  const laid = () => { const v = shown(); document.body.classList.toggle('split', v !== 'race'); document.body.classList.toggle('full', v === 'page'); B.view(v); };
   const TOOL = { formulae: 'Formula booklet', calculator: 'Calculator', rough: 'Rough paper' };
-  const views = () => `<div class="seg" role="group" aria-label="How the page is laid out"><button data-split="0" aria-pressed="${!split}">Normal view</button><button data-split="1" aria-pressed="${split}">Split view</button></div>`;
+  const views = () => `<div class="seg" role="group" aria-label="How the page is laid out">${[['page', 'Full page'], ['split', 'Split view'], ['race', 'With the race']].map(([v, t]) => `<button data-layout="${v}" aria-pressed="${layout === v}">${t}</button>`).join('')}</div>`;
   const track = (o) => `<header class="qtop"><button class="line" data-do="${P.quali ? 'home' : 'leave'}">Leave</button>${views()}${ALLOW[P.sid].map((k) => `<button class="line" data-win="${k}" aria-pressed="false">${TOOL[k]}</button>`).join('')}<h1>${esc(o.title)}</h1><p id="mini" aria-hidden="true"></p>${o.steps || ''}</header>
     <aside class="tw"><div class="twh"><button id="left" aria-label="The clock. Tap to hide"><strong></strong></button><span></span></div><div class="cars" role="list" aria-label="Running order"></div></aside>
     <main class="desk"><div class="bookwrap"></div><div class="dock"><div class="tools" role="group" aria-label="Pen"><button data-ink="pen" aria-pressed="true">Pen</button><button data-ink="rub" aria-pressed="false">Rubber</button><button data-ink="undo">Undo</button></div>${o.dock}</div></main>
@@ -174,7 +177,7 @@
     return { l: marked(i), r: isEssay(q) ? `<section class="ms3"><h2>Marked by AI</h2><p>A mark you drop adds ${F.DROP.quali} seconds.</p><div data-essay="${q.id}">${essayHtml(q)}</div></section>` : `<section class="ms3"><h2>Mark your lap</h2><p>Tick each mark you earned. A mark you drop adds ${F.DROP.quali} seconds.</p><div class="rows">${rowsHtml(q)}</div></section>` };
   };
   const ready2 = (el, n, on) => { [...el.querySelectorAll('.pad[data-q]')].forEach((h) => W.pad(h, P.ink, h.dataset.q, !on || P.stage === 'mark')); };
-  const bookIn = (count, at) => { B = window.BOOKLET($('.bookwrap'), { count, page, ready: ready2, turned: (n) => turned(n), end: () => finish() }); B.open(split); if (at) B.go(at, true); document.body.classList.toggle('split', split); };
+  const bookIn = (count, at) => { B = window.BOOKLET($('.bookwrap'), { count, page, ready: ready2, turned: (n) => turned(n), end: () => finish() }); laid(); if (at) B.go(at, true); };
   const sit = (pg = 0) => {
     state('sit'); W.tool.last = []; W.tool.rub = false; document.body.classList.remove('rubbing'); begin(); P.mark = Date.now(); live.slot = [];
     view.innerHTML = track({ title: P.name, dock: `<div class="pager"><button data-do="prev" aria-label="Page back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pg"></b><button data-do="next">Turn over</button></div><button class="plain" data-do="flag" aria-pressed="false">Come back to this</button><span class="gapfill"></span><button class="go" data-do="finish">Finish</button>`,
@@ -207,7 +210,7 @@
     $('#after').innerHTML = on || wait ? '' : `<button class="go" data-do="settle">${cut && safe ? `Start Q${n + 2}` : `Race from ${ord(me + 1)}`}</button>`;
     if (small) small.move((t / P.cut) % 1, P.cars.map((c) => (P.left.includes(c.k) && (on ? t < P.laps[c.k] : false) ? t / P.laps[c.k] % 1 : -1)));
   };
-  const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); const q = P.qs[P.seg]; if (isEssay(q)) send(q); B.redraw(); if (!split) { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, m.offsetTop - z.clientHeight * 0.42); } lapClock(); };
+  const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); const q = P.qs[P.seg]; if (isEssay(q)) send(q); laid(); if (shown() === 'race') { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, m.offsetTop - z.clientHeight * 0.42); } lapClock(); };
   // the cars below the cut keep the places they have; if you are one of them, the others run the rest without you
   const settle = () => {
     const l = lapOrder().map((z) => z.k), n = P.seg, cut = F.CUT[n]; P.was = [...(P.was || []).slice(0, n), ord(l.indexOf(-1) + 1)]; P.laps3.push({ id: P.qs[n].id, got: got(P.qs[n]) }); if (!cut) { gridSet(l.concat(P.gone)); return; }
@@ -257,7 +260,7 @@
     if (z.at === 'fail') return `<div class="ai" role="status"><p>${esc(z.why)}</p><p class="acts"><button class="line" data-do="airetry" data-q="${q.id}">Try again</button></p><h3>Or put the mark in yourself</h3>${q.s.map((r, i) => (r.m ? `<div class="step"><button data-step="-1" data-q="${q.id}" data-i="${i}" aria-label="One less">−</button><output>${+(P.ticks[q.id] || {})[i] || 0}</output><button data-step="1" data-q="${q.id}" data-i="${i}" aria-label="One more">+</button><small>out of ${r.m}</small></div>` : '')).join('')}</div>`;
     return `<div class="ai"><p>You left this one blank, so it gets no marks.</p><h3>Wrote it on paper?</h3><p class="acts">${photo}</p></div>`;
   };
-  const aiShow = (q) => { const box = $(`[data-essay="${q.id}"]`); if (box) { box.innerHTML = essayHtml(q); $('.reds').innerHTML = reds(q);  const z = box.closest('.bk .scr'); if (z && !split) z.scrollTo({ top: z.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); } if (P.quali) { if (P.stage === 'mark') lapClock(); } else if (document.body.dataset.view === 'mark') score(); };
+  const aiShow = (q) => { const box = $(`[data-essay="${q.id}"]`); if (box) { box.innerHTML = essayHtml(q); $('.reds').innerHTML = reds(q);  const z = box.closest('.bk .scr'); if (z && shown() === 'race') z.scrollTo({ top: z.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); } if (P.quali) { if (P.stage === 'mark') lapClock(); } else if (document.body.dataset.view === 'mark') score(); };
   const remark = () => { if (P.quali) { $('.reds').innerHTML = reds(P.qs[P.seg]); lapClock(); return; } const q = P.qs[P.units[P.u].is[0]]; P.seen[P.u] = true; $('.reds').innerHTML = reds(q); score(); APP.keep(P); };
 
   /* ---------- the result ---------- */
@@ -303,7 +306,7 @@
     else if (d.chap) { own.chap = d.chap; build(); }
     else if (d.top) { const i = own.topics.indexOf(d.top); if (i < 0) own.topics.push(d.top); else own.topics.splice(i, 1); build(); $(`[data-top="${d.top}"]`).focus({ preventScroll: true }); }
     else if (d.u != null) { if (v !== 'sit') mark(+d.u); else B.go(+d.u + 1); }
-    else if (d.split) { split = d.split === '1'; try { localStorage.setItem('racesim-split', +split); } catch (_) { /* private window */ } $$('[data-split]').forEach((z) => z.setAttribute('aria-pressed', z === b)); document.body.classList.toggle('split', split); if (split && document.body.classList.contains('watch')) DO.watch(); B.split(split); }
+    else if (d.layout) { layout = d.layout; try { localStorage.setItem('racesim-view', layout); } catch (_) { /* private window */ } $$('[data-layout]').forEach((z) => z.setAttribute('aria-pressed', z === b)); if (layout !== 'race' && document.body.classList.contains('watch')) DO.watch(); laid(); }
     else if (d.win) W.toggle(d.win);
     else if (d.ink) { if (d.ink === 'undo') { const f = W.tool.last.pop(); if (f) f(); } else { W.tool.rub = d.ink === 'rub'; $$('[data-ink]').forEach((z) => { if (z.dataset.ink !== 'undo') z.setAttribute('aria-pressed', (z.dataset.ink === 'rub') === W.tool.rub); }); document.body.classList.toggle('rubbing', W.tool.rub); } }
     else if (d.opt) { P.picks[d.opt] = P.picks[d.opt] === +d.i ? undefined : +d.i; $$(`[data-opt="${d.opt}"]`).forEach((z) => { const on = P.picks[d.opt] === +z.dataset.i; z.classList.toggle('on', on); z.setAttribute('aria-pressed', on); }); clock(); APP.keep(P); }
