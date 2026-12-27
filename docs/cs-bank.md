@@ -167,9 +167,10 @@ so 301 were added, all exam style and every one a new kind:
 
 - `t_race_b1_2.py`, `t_race_b2_2.py`, `t_race_b3_2.py`, `t_race_b4_2.py`: grade B, short questions in several parts.
 - `t_race_a1_2.py`, `t_race_a2_2.py`: grades A and A* for the thirteen thinnest topics, with full algorithms and essays.
+- `t_race_s1_2.py`, `t_race_s2_2.py`: grade A* only, so that several S papers in a row on one topic repeat nothing.
 
 `kit()` in `t_race_b1_2.py` is the shortest way to write one: marks and points in one string, split by `|`.
-Total now: 2,462 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
+Total now: 2,493 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
 beyond stock phrases).
 
 ### How high the real exam goes
