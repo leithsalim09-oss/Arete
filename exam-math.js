@@ -84,6 +84,15 @@
             if (!(n >= 0 && !toks[n].sup && /^[=<>≤≥+−×(]$/.test(ns))) { t.k = 'unit'; continue; }
           }
         }
+        // units with no number before them: "in m²", "to m s⁻¹", "in kg m⁻³", "in N m", "kg, m and s"
+        if (/^[msN]$/.test(w) && p >= 0) {
+          const pp = prev(p), ppt = toks[pp] || {}, sup = (k) => k >= 0 && toks[k] && toks[k].sup, end = (k) => k >= 0 && toks[k].s === 's' && spaced(k - 1, k) && sup(next(k));
+          if (spaced(p, i) && ps === 'kg' && w !== 'N') { t.k = 'unit'; continue; }
+          if (spaced(p, i) && /^(?:in|to)$/.test(ps) && w === 'm' && (sup(n) || end(n))) { t.k = 'unit'; continue; }
+          if (w === 'N' && ns === 'm' && spaced(i, n)) { t.k = 'unit'; continue; }
+          if (w === 'm' && ps === ',' && ppt.s === 'kg') { t.k = 'unit'; continue; }
+          if (w === 's' && ps === 'and' && ppt.k === 'unit') { t.k = 'unit'; continue; }
+        }
         // (i) as a label stays upright
         if (w === 'i' && ps === '(' && ns === ')') continue;
         // so does the letter in "part (a)"
