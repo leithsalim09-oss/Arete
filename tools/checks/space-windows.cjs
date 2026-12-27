@@ -1,5 +1,5 @@
 // Run with node tools/checks/space-windows.cjs (needs Playwright). The floating windows in Space (docs/v4.md): videos, writing on them,
-// questions, scribble to rub out, pinning, and what each page remembers. YouTube is played by a stand-in, so this does not prove that a real
+// questions, scribbles staying as ink, pinning, and what each page remembers. YouTube is played by a stand-in, so this does not prove that a real
 // video plays. Also the formula booklet in Lessons. Set SHOTS=<folder> to save pictures.
 const assert = require('node:assert/strict'), http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
@@ -49,8 +49,8 @@ const YT = `window.YT = { Player: function (el, o) {
     // the pen on a playing video pauses it, and the writing stays with that moment
     await line(p, [[x - 60, y], [x, y - 40], [x + 60, y]]); await p.waitForTimeout(150); const state = () => f.evaluate(async () => { const w = WINS.all.find((v) => v.type === 'video'), k = 'v-' + w.d.v, n = await WINS.box.get(k); return n.map((q) => [Math.round(q.t), q.s.length]); });
     const first = await state(); assert.equal(first.length, 1); assert.equal(first[0][1], 1); assert.equal(await f.getAttribute('.w-video .pp', 'aria-label'), 'Play', 'it paused'); assert.equal(await f.$$eval('.line i', (l) => l.length), 1); assert.equal(await f.evaluate(() => NB.ink.page.s.length), 0, 'the page under it was not written on');
-    // scribbling over it rubs it out, and Undo brings it back
-    const zig = []; for (let i = 0; i < 16; i++) zig.push([x - 66 + i * 9, y + (i % 2 ? 12 : -48)]); await line(p, zig); await p.waitForTimeout(100); assert.deepEqual(await state(), [], 'scribbled out'); await f.click('.w-video .undo'); assert.equal((await state())[0][1], 1, 'and back');
+    // scribbling over it is only more ink, and Undo takes the scribble off
+    const zig = []; for (let i = 0; i < 16; i++) zig.push([x - 66 + i * 9, y + (i % 2 ? 12 : -48)]); await line(p, zig); await p.waitForTimeout(100); assert.equal((await state())[0][1], 2, 'a scribble is ink'); await f.click('.w-video .undo'); assert.equal((await state())[0][1], 1, 'Undo takes it off');
     // a jump along the bar leaves it, the dot goes back to it
     await f.evaluate(() => { const i = document.querySelector('.line input'); i.value = 300; i.dispatchEvent(new Event('input')); i.dispatchEvent(new Event('change')); }); assert.equal(await f.textContent('.w-video time').then((t) => t.trim().slice(0, 4)), '5:00'); await f.click('.line i'); assert.match(await f.textContent('.wrote span'), /Your writing at/); await shot(p, 'video');
     // a second page has its own windows; a pinned one comes along, and its video is not loaded again
@@ -85,11 +85,11 @@ const YT = `window.YT = { Player: function (el, o) {
     const cs = await open({ width: 820, height: 1180 }, { hasTouch: true }), h = await space(cs.p, 'Networks', 'cs').catch(() => space(cs.p, '', 'cs')); assert.equal(await h.isVisible('[data-w=list]'), false, 'there are no Comp Sci videos'); await h.tap('[data-w=quest]'); await h.waitForSelector('.askq .qq'); await cs.p.waitForTimeout(400); await shot(cs.p, 'cs-portrait'); await cs.c.close();
   };
 
-  // scribble on the page itself
+  // a scribble on the page itself rubs nothing out
   const page = async () => {
     const { c, p } = await open({ width: 1180, height: 820 }), f = await space(p, '1.2.2'); const n = () => f.evaluate(() => NB.ink.page.s.length), [x] = await middle(f, '.sheaf.now .sheet'); const y = 420;
     await line(p, [[x - 60, y], [x - 20, y - 20], [x + 20, y]]); await line(p, [[x + 120, y], [x + 200, y]]); assert.equal(await n(), 2); const zig = (ox) => Array.from({ length: 18 }, (_, i) => [ox - 70 + i * 6, y + (i % 2 ? 10 : -32)]);
-    await line(p, zig(x)); assert.equal(await n(), 1, 'what was under the scribble has gone, and so has the scribble'); await f.click('#undo'); assert.equal(await n(), 2, 'one Undo brings it back'); await line(p, zig(x).map(([a, b]) => [a, b + 160])); assert.equal(await n(), 3, 'over nothing it is only ink'); await c.close();
+    await line(p, zig(x)); assert.equal(await n(), 3, 'the writing stays and the scribble is ink'); await f.click('#undo'); assert.equal(await n(), 2, 'Undo takes the scribble off'); await c.close();
   };
 
   const lesson = async () => {
