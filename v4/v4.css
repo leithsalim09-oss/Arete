@@ -812,7 +812,7 @@ body:not([data-v=home]):not([data-v=quali]):not(.busy) .back { display:flex }
 .pg .go { background:#231810;color:#f6ead6 }
 .pg .go:hover { background:#000 }
 .gseg { display:inline-flex;border:1.5px solid currentColor;border-radius:12px;overflow:hidden }
-.gseg button { min-width:46px;height:44px;font:600 16px 'DM Sans' }
+.gseg button { min-width:46px;height:44px;padding:0 10px;white-space:nowrap;font:600 16px 'DM Sans' }
 .gseg button+button { border-left:1px solid #8886 }
 .gseg [aria-pressed=true] { background:#231810;color:#f6ead6 }
 .pg ol { list-style:none;margin:0;padding:0 }

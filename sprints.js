@@ -111,9 +111,9 @@
     if (!SP.isOpen(s)) { A.toast(s.status === 'booked' ? 'Opens ' + fmt(SP.opens(s)) : 'Sprint closed'); return; }
     if (!(e.topicIds || []).length) { A.toast('Pick the test topics first'); location.hash = '#/countdown?id=' + e.id; return; }
     if (A.ui.paper && A.ui.paper.phase && !confirm('A paper is already running. Throw it away and start the sprint?')) return;
-    const plan = A.paperPlan({ subjectId: s.subjectId, topicIds: e.topicIds, sub: '', source: '', marks: s.marks, grade: 'any' });
+    const plan = A.paperPlan({ subjectId: s.subjectId, topicIds: e.topicIds, sub: '', source: '', marks: s.marks, grade: 'next' });
     if (!plan.qs.length) { A.toast('No questions on these topics yet'); return; }
-    A.startPaper(plan, { subjectId: s.subjectId, topicIds: e.topicIds.slice(), grade: 'any', sprintId: s.id });
+    A.startPaper(plan, { subjectId: s.subjectId, topicIds: e.topicIds.slice(), grade: 'next', sprintId: s.id });
   };
 
   /* ---------- html ---------- */

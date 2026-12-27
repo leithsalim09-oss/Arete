@@ -45,11 +45,11 @@
   const shapeTopics = (sh) => { const t = A.state.subjects.find((s) => s.id === 'maths').topics.find((x) => x.name.indexOf(sh.topic + ' ') === 0); return t ? [t.id] : []; };
   const doneShape = (id) => (A.state.papers || []).filter((p) => p.shape === id).sort((a, b) => b.ts - a.ts);
 
-  // the rank you pick sets the paper's grade, so questions are chosen by rating around it (the same windows as Race sim papers)
-  const RANKS = [['any', 'Any'], ['B', 'B'], ['A', 'A'], ['A*', 'A*'], ['S', 'S']];
+  // the rank you pick sets the paper's grade. Next up, the usual one, asks each topic at the grade it is climbing to (papers.js)
+  const RANKS = [['next', 'Next up'], ['any', 'Any'], ['B', 'B'], ['A', 'A'], ['A*', 'A*'], ['S', 'S']];
   const RATE = { B: 1550, A: 1700, 'A*': 1900, S: 2050 };
-  const rank = () => { const g = localStorage.getItem('arete.testRank') || 'A'; return RANKS.some((r) => r[0] === g) ? g : 'A'; };
-  A.acts.tRank = (el) => { try { localStorage.setItem('arete.testRank', el.dataset.v); } catch (e) { /* blocked */ } A.render(); };
+  const rank = () => { const g = localStorage.getItem('arete.paperRank'); return RANKS.some((r) => r[0] === g) ? g : 'next'; };
+  A.acts.tRank = (el) => { try { localStorage.setItem('arete.paperRank', el.dataset.v); } catch (e) { /* blocked */ } A.render(); };
   const near = (q, g) => RATE[g] ? A.qRating(q) >= RATE[g] - 125 && A.qRating(q) <= RATE[g] + 175 : true;
   const startShape = (id, marks) => {
     const sh = A.testShapes.get(id), ids = shapeTopics(sh);
@@ -67,7 +67,7 @@
     });
     if (!qs.length) { A.toast('No questions yet'); return; }
     const ids = []; qs.forEach((q) => { if (ids.indexOf(q.topicId) < 0) ids.push(q.topicId); });
-    A.startPaper({ qs, marks, minutes: Math.ceil(marks * 1.2 * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: RATE[rank()] ? rank() : '', R: 0, on: marks }, { subjectId: 'maths', topicIds: ids, shape: 'mock', grade: rank() });
+    A.startPaper({ qs, marks, minutes: Math.ceil(marks * 1.2 * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: RATE[rank()] ? rank() : rank() === 'next' ? A.nextRank(qs) : '', R: 0, on: marks }, { subjectId: 'maths', topicIds: ids, shape: 'mock', grade: rank() });
   };
   A.acts.tDrill = (el) => startShape(el.dataset.s, +el.dataset.m || 20);
   A.acts.tMock = startDecMock;
@@ -138,7 +138,7 @@
       // priority topics get 60% of the marks, the rest of the paper's topics 40%
       const a = A.paperPlan({ subjectId: e.subjectId, topicIds: pri, marks: Math.round(marks * 0.6), grade: rank(), noMcq: e.noMcq }), b = A.paperPlan({ subjectId: e.subjectId, topicIds: rest, marks: Math.round(marks * 0.4), grade: rank(), noMcq: e.noMcq });
       const qs = a.qs.concat(b.qs.filter((q) => a.qs.indexOf(q) < 0)).sort((x, y) => A.qRating(x) - A.qRating(y)), tot = marksOf(qs);
-      plan = { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: a.rank || b.rank, R: a.R, on: a.on + b.on };
+      plan = { qs, marks: tot, minutes: Math.ceil(tot * (A.PAPER_PACE[e.subjectId] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100)), rank: rank() === 'next' ? A.nextRank(qs) : a.rank || b.rank, R: a.R, on: a.on + b.on };
     } else plan = A.paperPlan({ subjectId: e.subjectId, topicIds: e.topicIds, marks, grade: rank(), noMcq: e.noMcq });
     if (!plan.qs.length) { A.toast('No questions for these topics yet'); return; }
     const ids = []; plan.qs.forEach((q) => { if (ids.indexOf(q.topicId) < 0) ids.push(q.topicId); });

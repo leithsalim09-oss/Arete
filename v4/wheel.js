@@ -19,19 +19,21 @@
   V.topicsOf = topicsOf;
 
   /* ---------- how hard, and how long: shared with Mocks ---------- */
-  const GR = A.TOPIC_LADDER;
+  const GR = ['next'].concat(A.TOPIC_LADDER);
   // Economics: a kind of question, like the AQA papers (Leith, 23 Dec 2026). Others: a paper of that many marks
   V.marksFor = (sid) => (sid === 'econ' ? ['mcq', 9, 15, 25] : [10, 20, 40]);
   V.MCQ_SET = 10;
   V.mkLabel = (m) => (m === 'mcq' ? 'MCQ' : String(m));
   V.mkUnit = (sid) => (sid === 'econ' ? 'MCQ or marks' : 'marks');
-  // a kind with nothing in the bank for this topic is shown but cannot be pressed
-  V.mkHas = (sid, id, m, done) => sid !== 'econ' || A.paperPool({ subjectId: sid, topicIds: [id], kind: m, done }).length > 0;
+  // a kind with nothing in the bank at or under the grade being climbed is shown but cannot be pressed. No 40-mark context is a B,
+  // so V.drill sets a mixed paper there instead
+  V.mkHas = (sid, id, m, done) => sid !== 'econ' || A.paperPool({ subjectId: sid, topicIds: [id], kind: m, done }).some((q) => m === 40 || A.inReach(q));
   const mval = (v) => (v === 'mcq' ? v : +v);
-  V.rank = () => { let g = 'A'; try { g = localStorage.getItem('arete.testRank') || 'A'; if (!GR.includes(g)) { g = 'A'; localStorage.setItem('arete.testRank', g); } } catch (e) { /* blocked */ } return g; };
-  V.gseg = () => { const g = V.rank(); return `<div class="gseg" role="group" aria-label="Difficulty">${GR.map((x) => `<button data-act="v4rank" data-g4="${x}" aria-pressed="${x === g}">${x}</button>`).join('')}</div>`; };
-  A.acts.v4rank = (el) => { try { localStorage.setItem('arete.testRank', el.dataset.g4); } catch (e) { /* blocked */ } V.$$('[data-g4]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g4 === el.dataset.g4)); };
-  A.acts.v4drill = (el) => V.drill(A.topic(el.dataset.t).subject.id, el.dataset.t, mval(el.dataset.m), V.rank());
+  // the grade of a whole mock. Next up, the usual one, asks each topic at the grade it is climbing to (papers.js)
+  V.rank = () => { let g = 'next'; try { g = localStorage.getItem('arete.paperRank') || 'next'; if (!GR.includes(g)) { g = 'next'; localStorage.setItem('arete.paperRank', g); } } catch (e) { /* blocked */ } return g; };
+  V.gseg = () => { const g = V.rank(); return `<div class="gseg" role="group" aria-label="Difficulty">${GR.map((x) => `<button data-act="v4rank" data-g4="${x}" aria-pressed="${x === g}">${x === 'next' ? 'Next up' : x}</button>`).join('')}</div>`; };
+  A.acts.v4rank = (el) => { try { localStorage.setItem('arete.paperRank', el.dataset.g4); } catch (e) { /* blocked */ } V.$$('[data-g4]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g4 === el.dataset.g4)); };
+  A.acts.v4drill = (el) => V.drill(A.topic(el.dataset.t).subject.id, el.dataset.t, mval(el.dataset.m), 'next');
 
   // harder than A*, on a page of its own that saves nothing (docs/maths-stretch.md)
   const stretchLink = (id) => {

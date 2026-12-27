@@ -124,7 +124,7 @@ and dropping marks on an easy question costs more than on a hard one. Each quest
 - **Home:** the next exam or test with topics (within 60 days) with a readiness ring and its least ready topics, and
   the weakest 3 topics per subject (lowest grade, then lowest rating, only topics with paper questions), each with
   "Fix these", which opens Papers on those topics at "Next up".
-- **Papers:** a "Next up" grade (one above the lowest grade in the pick, C for a topic with no grade) is the default,
+- **Papers:** a "Next up" grade (each topic at the grade it is climbing to, B for a topic with no grade) is the default,
   and "This paper" shows your grade on each topic.
 - **Ranked result:** the topic grade after the weekend.
 
@@ -132,7 +132,7 @@ and dropping marks on an easy question costs more than on a hard one. Each quest
 
 - **Mocks:** each topic in a book has its grade, its bar and one button that says what to do next.
 - **Topics:** the tile's colour is the grade; a topic's page has the ladder, the bar and what is still needed.
-- **Papers:** "Next up" is the lowest grade being climbed among the topics picked.
+- **Papers:** "Next up" asks each topic at the grade it is climbing to, never above it (topic-papers.md).
 
 ## Exam countdown (`#/countdown?id=`)
 

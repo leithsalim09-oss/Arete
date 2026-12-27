@@ -52,11 +52,17 @@
   const LADDER = ['S', 'A*', 'A', 'B', '']; // under B is no grade
   A.rankOf = (r) => A.shownGrade(A.gradeFor(r)) || 'B'; // the grade a paper of this rating is set at. The easiest is B
   A.passMark = (g) => (g === 'S' ? 85 : 75);
-  // the ladder of a paper at rating R: openers, the core of the paper, then the differentiators at the end
-  // Grades are 150 to 200 points apart, so the windows are kept tight: neighbouring grades share only their edges.
-  const slotsFor = (g, R) => g === 'S'
-    ? [{ lo: 1900, hi: 2250, share: 1 }] // A* questions only, up to the beyond-spec cut
-    : [{ lo: R - 125, hi: R - 40, share: 0.2 }, { lo: R - 40, hi: R + 90, share: 0.55 }, { lo: R + 90, hi: R + 175, share: 0.25 }];
+  // A paper never asks a question above the grade it is for (Leith, 27 Dec 2026). TOP is the rating where the next grade starts.
+  const TOP = { B: 1700, A: 1900, 'A*': 2250 }, OPEN = 125;
+  // the ladder of a paper for grade g: openers from just under the grade, then the core and the differentiators, both at the grade
+  const SHARES = [0.2, 0.55, 0.25];
+  const stepOf = (g, r) => (r < GRADE_R[g] - OPEN || r >= TOP[g] ? -1 : r < GRADE_R[g] ? 0 : r < GRADE_R[g] + 90 ? 1 : 2);
+  // "Next up": the grade each topic is climbing to. S has a paper of its own (sFill), so beside other topics it counts as A*
+  const nextGoal = (id) => { const g = A.nextPaperGrade([id]); return g === 'S' ? 'A*' : g; };
+  // the grade of a paper whose topics are at different ones: the average of theirs, by marks
+  A.nextRank = (qs) => { const up = ['B', 'A', 'A*']; let n = 0, w = 0; qs.forEach((q) => { const m = A.qMarks(q); n += up.indexOf(nextGoal(q.topicId)) * m; w += m; }); return w ? up[Math.round(n / w)] : ''; };
+  // is this question at or under the grade its topic is climbing to?
+  A.inReach = (q) => A.qRating(q) < TOP[nextGoal(q.topicId)];
   // Built-in pack questions come in families: one template with different numbers (q.tpl, tools/bankgen). Two of a
   // family read as the same question, so a paper takes at most one from each family when the bank allows, and a family
   // seen in a recent paper waits, like the question itself.
@@ -86,14 +92,19 @@
 
   // Build a paper of about `marks` marks. Questions that are ready (not resting after Qualifying), and ones that have
   // not been in a paper for longest, go first. With a grade, each part of the ladder is filled from questions rated
-  // in its window; if the bank is short there, the nearest questions fill the gap and the plan says how many marks
-  // are really at the grade. Finished papers run easiest to hardest.
+  // in its window; if the bank is short there, easier questions fill the gap, never harder ones, and the plan says how
+  // many marks are really at the grade. Finished papers run easiest to hardest.
   A.paperPlan = (f) => {
-    // "next": one grade above the lowest topic grade in the pick (see grades.js), the paper that moves a topic up
-    const ids = tidsOf(f), g = f.grade === 'next' ? A.nextPaperGrade(ids) : f.grade || 'any';
+    // "next": every topic at the grade it is climbing to (see grades.js), the paper that moves a topic up. Topics at different
+    // grades each keep their own, so a topic working towards B never gets an A question because another one is at A.
+    const ids = tidsOf(f), split = f.grade === 'next' && ids.some((id) => A.nextPaperGrade([id]) !== A.nextPaperGrade([ids[0]]));
+    const g = f.grade === 'next' && !split ? A.nextPaperGrade(ids) : f.grade || 'any';
+    const goals = {}, goalOf = (q) => goals[q.topicId] || (goals[q.topicId] = g === 'next' ? nextGoal(q.topicId) : g === 'mine' ? A.rankOf(A.topicNow(q.topicId).r) : g);
+    const graded = g === 'next' || g === 'mine' || !!TOP[g];
     let pool = A.paperPool(f);
     if (g === 'S') pool = pool.filter((q) => A.qRating(q) < 2250); // beyond-spec stretch questions never go in an S paper
-    const have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks, slack = f.kind === 'mcq' ? 0 : 1; // one mark each, so a set of 10 can be exactly 10
+    const count = pool.length, have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks, slack = f.kind === 'mcq' ? 0 : 1; // one mark each, so a set of 10 can be exactly 10
+    if (graded) pool = pool.filter((q) => A.qRating(q) < TOP[goalOf(q)]);
     // a question, or another of its family, set in a paper in the last 30 days goes to the back of the queue, the most recent last
     const famAt = {}; pool.forEach((q) => { const f = famOf(q); if ((q.paperAt || 0) > (famAt[f] || 0)) famAt[f] = q.paperAt; });
     const seenK = (q) => { const t = Math.max(q.paperAt || 0, famAt[famOf(q)] || 0); return t ? 3000 - Math.min(30, (Date.now() - t) / 86400000) * 100 + (q.paperAt ? 500 : 0) : 0; };
@@ -102,9 +113,9 @@
     // even if it sits right at the grade: a thin grade window must not hand back the same paper every time
     const recent = (q) => q.paperAt && Date.now() - q.paperAt < RECENT_DAYS * 86400000;
     const mixed = mixOrder(order);
-    const R = g === 'mine' ? Math.round(myR(ids)) : GRADE_R[g];
-    const slots = R ? slotsFor(g, R) : [{ lo: -1e9, hi: 1e9, share: 1 }];
-    const lo = slots[0].lo, hi = slots[slots.length - 1].hi, inGrade = (q) => { const r = A.qRating(q); return r >= lo && r <= hi; };
+    const step = (q) => stepOf(goalOf(q), A.qRating(q)), inGrade = (q) => (graded ? step(q) >= 0 : g !== 'S' || A.qRating(q) >= GRADE_R['A*']);
+    // how far under its grade a question is, in bands of 100. 0 is at the grade
+    const under = (q) => (graded ? Math.max(0, Math.ceil((GRADE_R[goalOf(q)] - A.qRating(q)) / 100)) : 0);
     const chosen = [], used = new Set(), fams = {}; let total = 0, upTo = 0, mcqM = 0;
     const take = (q) => { chosen.push(q); used.add(q); fams[famOf(q)] = (fams[famOf(q)] || 0) + 1; total += A.qMarks(q); if (q.type === 'mcq') mcqM += A.qMarks(q); };
     // an Economics paper keeps multiple choice to its Paper 3 share until the written questions run out (capOn false)
@@ -133,23 +144,22 @@
     let sCover = null;
     // a drill of one Economics kind (9, 15, 25) is a single question, so it comes from the grade picked, not from the
     // ladder around it. Once every one at the grade was sat recently, the usual filling below takes over.
-    if (f.kind && f.kind !== 'mcq' && g !== 'S' && GRADE_R[g]) mixed.forEach((q) => { if (total < target - slack && fresh(q, true) && A.gradeFor(A.qRating(q)) === g && total + A.qMarks(q) <= target + 2) take(q); });
+    if (f.kind && f.kind !== 'mcq' && graded) mixed.forEach((q) => { if (total < target - slack && fresh(q, true) && A.gradeFor(A.qRating(q)) === goalOf(q) && total + A.qMarks(q) <= target + 2) take(q); });
     if (g === 'S') sCover = sFill();
     // each part of the ladder first takes one question per family; only if the window runs dry does a second of a family go in
     else [false, true].forEach((rep) => {
       upTo = 0;
-      slots.forEach((s) => {
-        upTo += target * s.share;
-        mixed.forEach((q) => { if (!fresh(q, rep)) return; const r = A.qRating(q), m = A.qMarks(q); if (r >= s.lo && r <= s.hi && total < upTo - slack && total + m <= upTo + 2) take(q); });
+      (graded ? SHARES : [1]).forEach((share, i) => {
+        upTo += target * share;
+        mixed.forEach((q) => { if (!fresh(q, rep)) return; const m = A.qMarks(q); if ((!graded || step(q) === i) && total < upTo - slack && total + m <= upTo + 2) take(q); });
       });
     });
-    // short at this grade: the nearest questions by rating fill the rest, new families first. Questions not sat
-    // recently all come before recent ones, and inside 100-point bands of distance the order rotates (mixed is
+    // still short: the rest of the questions at the grade, then the nearest easier ones, new families first. Questions not
+    // sat recently all come before recent ones, and inside 100-point bands of distance the order rotates (mixed is
     // shuffled and puts the longest unseen first), so the same few nearest questions are not picked every time.
     const nearest = () => {
-      const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
-      const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: Math.floor(dist(q) / 100) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
-      const fill = (t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - slack && total + m <= target + 2) take(z.q); }));
+      const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: under(q) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
+      const fill = (t) => [true, false].forEach((at) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && !z.b === at && free(z.q, rep) && total < target - slack && total + m <= target + 2) take(z.q); })));
       fill(0); swapUp(() => true);
       if (total < target - near) fill(1);
     };
@@ -234,16 +244,15 @@
     }
     chosen.sort((a, b) => A.qRating(a) - A.qRating(b) || A.qMarks(a) - A.qMarks(b));
     const on = chosen.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
-    const below = chosen.filter((q) => A.qRating(q) < lo).reduce((a, q) => a + A.qMarks(q), 0);
     const atGrade = pool.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
     const avg = chosen.length ? chosen.reduce((a, q) => a + A.qRating(q), 0) / chosen.length : 0;
     // the paper's rank: the grade picked, or for "Any" and "My level" the grade of its average question
-    const rank = GRADE_R[g] ? g : chosen.length ? A.rankOf(avg) : '';
+    const rank = GRADE_R[g] ? g : !chosen.length ? '' : g === 'next' ? A.nextRank(chosen) : A.rankOf(avg), R = g === 'mine' ? Math.round(myR(ids)) : GRADE_R[g] || (g === 'next' ? GRADE_R[rank] : 0);
     const kinds = new Set(pool.filter(inGrade).map(famOf)).size; // different kinds of question at the grade, not number swaps
     const types = Object.keys(fams).length, thin = total < target - 3 && pool.length > chosen.length;
     const topicsIn = {}; chosen.forEach((q) => { topicsIn[q.topicId] = (topicsIn[q.topicId] || 0) + A.qMarks(q); });
-    return { qs: chosen, marks: total, have, count: pool.length, short: have < target, minutes: Math.ceil(total * pace(f.subjectId) * factor()),
-      grade: g, rank, R, sCover, on, below, above: total - on - below, atGrade, papersLeft: R ? Math.floor(atGrade / Math.max(10, target)) : null, topicsIn, types, thin, kinds };
+    return { qs: chosen, marks: total, have, count, short: have < target, minutes: Math.ceil(total * pace(f.subjectId) * factor()),
+      grade: g, rank, R, sCover, on, below: total - on, atGrade, papersLeft: R ? Math.floor(atGrade / Math.max(10, target)) : null, topicsIn, types, thin, kinds };
   };
 
   /* ---------- names ---------- */
@@ -350,8 +359,7 @@
     }
     const g = x.grade === 'mine' ? 'your level (' + A.fmt(plan.R) + ', about ' + plan.rank + ')' : plan.rank + ' rank';
     if (plan.on >= plan.marks - 2) return `All ${plan.on} marks are at ${g}. The bank has ${plural(plan.kinds, 'kind')} of question at this level on this pick (${plural(plan.atGrade, 'mark')} with the number swaps).` + thin;
-    const off = [plan.below ? plan.below + ' easier' : '', plan.above ? plan.above + ' harder' : ''].filter(Boolean).join(' and ');
-    return `<b style="color:var(--amber);font-weight:500">The bank is short at ${g} here.</b> Only ${plural(plan.on, 'mark')} of this paper ${plan.on === 1 ? 'is' : 'are'} at that level, so the nearest questions fill the rest (${off} marks). This is the best paper the bank can build right now. Add questions at this grade to get a true ${esc(plan.rank)} paper.` + thin;
+    return `<b style="color:var(--amber);font-weight:500">The bank is short at ${g} here.</b> Only ${plural(plan.on, 'mark')} of this paper ${plan.on === 1 ? 'is' : 'are'} at that level, so easier ones fill the rest (${plan.below} marks). A paper never goes above its grade. This is the best paper the bank can build right now. Add questions at this grade to get a true ${esc(plan.rank)} paper.` + thin;
   };
 
   /* ---------- the picker ---------- */

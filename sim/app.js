@@ -21,7 +21,7 @@
   }).filter(Boolean);
 
   // a race keeps its questions for a day, so it is the same race when you come back from qualifying
-  const RACES = 'arete.simRaces', keyOf = (o) => [o.sid, o.rank, o.marks, o.done ? 'half' : '', ...o.topics].join();
+  const RACES = 'arete.simRaces2', keyOf = (o) => [o.sid, o.rank, o.marks, o.done ? 'half' : '', ...o.topics].join();
   APP.plan = (o) => {
     const all = store(RACES, {}), k = keyOf(o), old = all[k], q = (id) => A.paperQById(id);
     if (old && Date.now() - old.at < DAY && old.ids.every((id) => q(id) && !((q(id).paperAt || 0) > old.at))) return old;

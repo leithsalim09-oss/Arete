@@ -73,7 +73,7 @@
 
   /* ---------- before: pick the race ---------- */
   let ready = [];
-  const own = { sid: D.subjects[0].id, rank: 'A', marks: 50, topics: [D.subjects[0].topics[0].id], chap: '' };
+  const own = { sid: D.subjects[0].id, rank: 'next', marks: 50, topics: [D.subjects[0].topics[0].id], chap: '' };
   const ownName = () => { const l = own.topics.map((id) => bare(TOPIC[id].name)); return l.length > 2 ? l[0] + ` and ${l.length - 1} more` : l.join(' and '); };
   let pick = 0, tick = 0, race = null, turnNo = 0, building = false, builtFor = '';
   const OWN = () => ready.length, offer = () =>  (pick < OWN() ? ready[pick] : { sid: own.sid, name: ownName(), rank: own.rank, marks: own.marks, topics: own.topics.slice() });
@@ -90,7 +90,7 @@
   const choose = async (i) => {
     pick = i; const o = offer(), my = ++turnNo;
     const card = (k, top, name, foot, front) => `<button data-pick="${k}" aria-pressed="${k === pick}" style="transform:${BEND[k + slot]}"${front ? '' : ' class="nocover"'}>${front ? `<i>${front}</i>` : ''}<small>${top}</small><b>${esc(name)}</b><span>${foot}</span></button>`, slot = 3 - OWN(); // with no paper for a subject the others move up
-    const wall = (r) => { $('#wall').innerHTML = ready.map((z, k) => card(k, SUB[z.sid].name, z.name, `${rk(z.rank)} ${z.marks} marks`, cover(z, true))).join('') + card(OWN(), r ? SUB[o.sid].name : 'Your own', r ? o.name : 'Build your own race', r ? `${rk(o.rank)} ${plural(r.marks, 'mark')}` : 'Choose the topics', r ? cover(r, true) : ''); }; wall(null);
+    const wall = (r) => { $('#wall').innerHTML = ready.map((z, k) => card(k, SUB[z.sid].name, z.name, `${rk(z.rank)} ${z.marks} marks`, cover(z, true))).join('') + card(OWN(), r ? SUB[o.sid].name : 'Your own', r ? o.name : 'Build your own race', r ? `${rk(r.rank)} ${plural(r.marks, 'mark')}` : 'Choose the topics', r ? cover(r, true) : ''); }; wall(null);
     $('#title').innerHTML = `<h1>${esc(o.name)}</h1><p>${pick < OWN() ? esc(o.exam) : SUB[o.sid].name + ', your own race'}. You can use ${ALLOW[o.sid].map((k) => SAY[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>`;
     race = null; $('#facts').innerHTML = ''; const got = await gather(o); if (my !== turnNo || document.body.dataset.view !== 'before') return;
     if (!got) { $('#facts').innerHTML = '<p class="soft">The bank has no exam questions for that yet. Pick other topics or another grade.</p>'; return; } race = got; if (pick === OWN()) wall(race); const g = GRID[race.key], place = g ? g.indexOf(-1) + 1 : 0, stat = (t, big, small) => `<div><dt>${t}</dt><dd>${big}<small> ${small}</small></dd></div>`;
@@ -99,7 +99,7 @@
   const build = () => {
     building = true; const s = SUB[own.sid], groups = [...new Set(s.topics.map((t) => t.group))], b = $('#build'), y = $('.tops') ? $('.tops').scrollTop : 0; if (!groups.includes(own.chap)) own.chap = (TOPIC[own.topics[0]] || {}).group || groups[0];
     const seg = (k, l) => `<div class="seg" role="group" aria-label="${k}">${l.map(([v, t]) => `<button data-own="${k}" data-v="${v}" aria-pressed="${String(own[k]) === String(v)}">${t}</button>`).join('')}</div>`;
-    b.hidden = false; b.innerHTML = `<header><h2>Build your own race</h2><button class="line" data-do="shut">Close</button></header><div class="three">${seg('sid', D.subjects.map((z) => [z.id, z.name]))}${seg('rank', ['B', 'A', 'A*', 'S'].map((g) => [g, g]))}${seg('marks', [25, 50, 75, 100].map((m) => [m, m]))}</div>
+    b.hidden = false; b.innerHTML = `<header><h2>Build your own race</h2><button class="line" data-do="shut">Close</button></header><div class="three">${seg('sid', D.subjects.map((z) => [z.id, z.name]))}${seg('rank', [['next', 'Next up'], ...['B', 'A', 'A*', 'S'].map((g) => [g, g])])}${seg('marks', [25, 50, 75, 100].map((m) => [m, m]))}</div>
       <div class="picker"><div class="chaps" role="group" aria-label="Chapters">${groups.map((g) => { const n = s.topics.filter((t) => t.group === g && own.topics.includes(t.id)).length; return `<button data-chap="${esc(g)}" aria-pressed="${g === own.chap}">${esc(g)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</div>
       <div class="tops" role="group" aria-label="Topics">${s.topics.filter((t) => t.group === own.chap).map((t) => `<button data-top="${t.id}" aria-pressed="${own.topics.includes(t.id)}"><i></i>${esc(bare(t.name))}</button>`).join('')}</div></div>
       <footer><p>${plural(own.marks, 'mark')}, about ${Math.ceil(own.marks * APP.pace(own.sid))} minutes</p><button class="go" data-do="use"${own.topics.length ? '' : ' disabled'}>Use this race</button></footer>`; if (y) $('.tops').scrollTop = y;
