@@ -51,63 +51,64 @@
   V.hasPen = () => { try { return !!localStorage.getItem('arete-pen'); } catch (_) { return false; } };
   // opt.jot: pen only, so a tap still turns the card. opt.read: shows the ink, no writing.
   V.pad = (host, book, key, opt = {}) => {
-    if (!host || host.querySelector(':scope > canvas')) return;
-    const c = document.createElement('canvas'), x = c.getContext('2d'), k = Math.min(2, devicePixelRatio || 1), S = (book.pads[key] = book.pads[key] || []);
+    if (!host || host.dataset.inked) return; host.dataset.inked = 1;
+    const S = (book.pads[key] = book.pads[key] || []);
     let cur = null, pen = false, id = 0; // id: the pointer that is writing, so a resting hand never joins the line or ends it
     if (V.hasPen()) document.body.classList.add('haspen');
-    host.append(c); if (book.tall[key]) host.style.height = book.tall[key] + 'px';
+    if (book.tall[key]) host.style.height = book.tall[key] + 'px';
+    // written on a narrower page, the last lines can be lower than this one goes
+    const low = S.reduce((m, s) => s.reduce((n, q) => Math.max(n, q[1]), m), 0) * host.clientWidth / 1000; if (!opt.read && !opt.jot && low > host.clientHeight) host.style.height = Math.ceil(low + 40) + 'px';
     const hint = $('p', host); if (hint && S.length) hint.hidden = true;
-    const scale = () => host.clientWidth / 1000;
+    const I = window.INK(host, () => strokes()), { x, on } = I, scale = I.line;
     const seg = (s, i) => {
       const a = s[i - 1], b = s[i], z = s[i - 2] || a;
       x.lineWidth = (0.9 + b[2] * 2.6) / scale(); x.beginPath(); x.moveTo((z[0] + a[0]) / 2, (z[1] + a[1]) / 2);
       x.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); x.stroke();
     };
-    const draw = () => {
-      const z = k * scale();
-      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(z, 0, 0, z, 0, 0);
+    const draw = () => I.paint(), strokes = () => {
       x.strokeStyle = x.fillStyle = '#14307c'; x.lineCap = x.lineJoin = 'round';
       S.forEach((s) => {
         if (s.length < 3) { x.beginPath(); x.arc(s[0][0], s[0][1], 1.4 / scale(), 0, 7); x.fill(); }
         for (let i = 1; i < s.length; i++) seg(s, i);
       });
     };
-    const fit = () => { const w = Math.round(host.clientWidth * k), h = Math.round(host.clientHeight * k); if (!w || (c.width === w && c.height === h)) return; c.width = w; c.height = h; draw(); };
     const r1 = (n, d) => Math.round(n * d) / d;
-    const at = (e) => { const r = c.getBoundingClientRect(), z = 1000 / r.width; return [r1((e.clientX - r.left) * z, 10), r1((e.clientY - r.top) * z, 10), r1(e.pointerType === 'pen' ? e.pressure || 0.2 : 0.42, 100)]; };
-    const rub = ([a, b]) => { const n = S.length, r2 = (13 / scale()) ** 2; for (let i = n - 1; i >= 0; i--) if (S[i].some((q) => (q[0] - a) ** 2 + (q[1] - b) ** 2 < r2)) S.splice(i, 1); if (S.length !== n) draw(); };
+    const at = (e) => { const q = I.at(e); return [r1(q[0], 10), r1(q[1], 10), r1(e.pointerType === 'pen' ? e.pressure || 0.2 : 0.42, 100)]; };
+    const rub = ([a, b]) => { const n = S.length, r2 = (13 * I.px()) ** 2; for (let i = n - 1; i >= 0; i--) if (S[i].some((q) => (q[0] - a) ** 2 + (q[1] - b) ** 2 < r2)) S.splice(i, 1); if (S.length !== n) draw(); };
     if (!opt.read) {
-      const ok = (e) => e.pointerType === 'pen' || (!opt.jot && (e.pointerType === 'mouse' || tool.finger));
-      c.onpointerdown = (e) => {
+      const ok = (e) => e.pointerType === 'pen' || (!opt.jot && !(I.Z && I.Z.pinching) && (e.pointerType === 'mouse' || tool.finger));
+      if (I.Z) I.Z.stops.add(() => { if (!cur || pen) return; if (!cur.rub) { S.splice(S.indexOf(cur), 1); tool.last.pop(); draw(); } cur = null; }); // a second finger means zoom, not writing
+      on.onpointerdown = (e) => {
         if (cur && e.pointerId !== id) { if (e.pointerType !== 'pen' || pen) { e.stopPropagation(); return; } if (!cur.rub) { S.splice(S.indexOf(cur), 1); draw(); } } // the pencil takes over from a hand that landed first
         pen = e.pointerType === 'pen'; if (!ok(e) || (e.button > 0 && e.button !== 5)) return;
         if (pen) { document.body.classList.add('haspen'); try { localStorage.setItem('arete-pen', '1'); } catch (_) { /* storage full */ } }
-        e.stopPropagation(); fit();
-        try { c.setPointerCapture(e.pointerId); } catch (_) { /* already lifted */ }
+        e.stopPropagation(); I.fit();
+        try { on.setPointerCapture(e.pointerId); } catch (_) { /* already lifted */ }
         if (hint) hint.hidden = true;
         id = e.pointerId; cur = [at(e)];
         if (tool.rub || e.buttons === 32) { cur.rub = true; rub(cur[0]); } else { S.push(cur); tool.last.push(host); }
       };
-      c.onpointermove = (e) => {
+      on.onpointermove = (e) => {
         if (!cur || e.pointerId !== id) return;
         e.stopPropagation(); const all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
         (all.length ? all : [e]).forEach((v) => {
           const q = at(v); if (cur.rub) { rub(q); return; }
-          const l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) * scale() < 0.8) return;
+          const l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) < 0.8 * I.px()) return;
           q[2] = r1(l[2] * 0.6 + q[2] * 0.4, 100); cur.push(q); seg(cur, cur.length - 1);
         });
       };
-      c.onpointerup = c.onpointercancel = (e) => { if (!cur || e.pointerId !== id) return; e.stopPropagation(); if (!cur.rub && cur.length < 3) draw(); cur = null; save(book); };
+      on.onpointerup = on.onpointercancel = (e) => { if (!cur || e.pointerId !== id) return; e.stopPropagation(); if (!cur.rub && cur.length < 3) draw(); cur = null; save(book); };
       // Safari pans with the Pencil unless the touch is stopped here
       const stop = (e) => { if (pen || cur || [...e.changedTouches].some((q) => q.touchType === 'stylus') || (tool.finger && !opt.jot)) e.preventDefault(); };
-      c.addEventListener('touchstart', stop, { passive: false }); c.addEventListener('touchmove', stop, { passive: false });
+      on.addEventListener('touchstart', stop, { passive: false }); on.addEventListener('touchmove', stop, { passive: false });
       host.undo = () => { S.pop(); draw(); save(book); };
       host.taller = (px) => { book.tall[key] = host.offsetHeight + px; host.style.height = book.tall[key] + 'px'; save(book); };
     }
-    fit(); new ResizeObserver(fit).observe(host);
+    I.fit(true);
   };
 
   V.TOOLS = '<div class="tools" role="group" aria-label="Pen"><button data-act="v4ink" data-ink="pen">Pen</button><button data-act="v4ink" data-ink="rub">Rubber</button><button data-act="v4ink" data-ink="undo">Undo</button><button data-act="v4ink" data-ink="finger" class="fing">Finger</button></div>';
+  V.fingerOn = () => tool.finger;
   V.tools = () => {
     $$('[data-ink]').forEach((b) => { const k = b.dataset.ink; if (k !== 'undo') b.setAttribute('aria-pressed', k === 'pen' ? !tool.rub : k === 'rub' ? tool.rub : tool.finger); });
     document.body.classList.toggle('rubbing', tool.rub);

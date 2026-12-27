@@ -6,9 +6,14 @@
   V.$ = (s, r = document) => r.querySelector(s);
   V.$$ = (s, r = document) => [...r.querySelectorAll(s)];
   V.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // split view (question beside the writing) in Qualifying, Race sim and Mocks: one choice, kept on this device
-  V.splitOn = () => { try { return !!localStorage.getItem('arete-qsplit'); } catch (_) { return false; } };
-  V.setSplit = (on) => { try { localStorage.setItem('arete-qsplit', on ? '1' : ''); } catch (_) {} };
+  // how a paper is laid out in Qualifying and Mocks, kept on this device: 'page' (one big page to zoom and move, v4/big.js), 'split' (the question
+  // beside the writing) or 'race' (Qualifying only: the drivers and the track either side)
+  V.view = () => { try { return localStorage.getItem('arete-view') || 'page'; } catch (_) { return 'page'; } };
+  V.setView = (v) => { try { localStorage.setItem('arete-view', v); } catch (_) {} };
+  V.views = (l) => { const now = l.some(([v]) => v === V.view()) ? V.view() : 'page'; return `<div class="views" role="group" aria-label="How the page is laid out">${l.map(([v, t]) => `<button data-act="v4view" data-v="${v}" aria-pressed="${now === v}">${t}</button>`).join('')}</div>`; };
+  // a paper under its bar: split view scrolls with the window, otherwise it is one big page. V.bigIn, once it is in the document, makes it one
+  V.laid = (desk, bar, inner) => (V.view() === 'split' ? `${desk}${bar}${inner}` : `${desk}<div class="sitfull">${bar}<div class="zm-box on"><div class="bigv">${inner}</div></div></div>`);
+  V.bigIn = () => { if (V.$('.bigv')) window.BIGPAGE(V.$('.bigv'), { finger: V.fingerOn }); };
   V.img = (name) => `v4/img/${name}.webp?v=${{ desk: 4, 'flashcards-tile': 3, circuit: 3, 'circuit-tile': 3 }[name] || 2}`;
   V.mmss = (t) => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600); return (h ? h + ':' + String(Math.floor(t % 3600 / 60)).padStart(2, '0') : Math.floor(t / 60)) + ':' + String(t % 60).padStart(2, '0'); };
   V.rk = (g, real) => { if (!real) g = A.shownGrade(g); return `<span class="rk" data-g="${g || ''}">${g || '–'}</span>`; }; // real: a grade from school, shown whatever it is
