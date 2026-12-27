@@ -59,7 +59,7 @@ Render every Economics question through `A.aqa.question`, in one paper (`A.aqa.p
 
 # The Computer Science exam sheet (Eduqas A500U)
 
-`eduqas-sheet.js`, used by every Computer Science paper in Race sim, the mocks and the unseen papers (since 26 Dec 2026). From the real 2019, 2021 and 2025 papers: Arial, bold question numbers with a full stop, part letters in brackets, marks as `[3]` at the end of the last line, "Answer **all** questions." on the first page, no border or margin strip, the black binding mark on right-hand pages, no question totals, "END OF PAPER". A bank label like `b) (ii` prints as (b), then (ii). Lines written `| a | b |` become a ruled table, with an empty row if only the headings are given. Small questions share a page, up to 10 marks. Single questions in Ranked and Qualifying keep the plain layout.
+`eduqas-sheet.js`, used by every Computer Science paper in Race sim, the mocks and the unseen papers (since 26 Dec 2026). From the real 2019, 2021 and 2025 papers: Arial, bold question numbers with a full stop, part letters in brackets, marks as `[3]` at the end of the last line, "Answer **all** questions." on the first page, no border or margin strip, the black binding mark on right-hand pages, no question totals, "END OF PAPER". A bank label like `b) (ii` prints as (b), then (ii). Lines written `| a | b |` become a ruled table, with an empty row if only the headings are given. Small questions share a page, up to 10 marks. Single questions in Qualifying, Ranked and topic rounds are drawn the same way (since 27 Dec 2026).
 
 # The front covers
 
