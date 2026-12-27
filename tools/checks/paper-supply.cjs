@@ -1,6 +1,6 @@
 // Run with: node tools/checks/paper-supply.cjs [marks] [subject]
 // Asks the real picker for 8 papers in a row on every topic at every grade, as if they were all sat within the 14 days, and prints
-// how many come out clean (full length, no question seen before, at least 65% of the marks at the grade). Lists every topic
+// how many come out clean (full length, or 80% of it at S, where few questions are short, no question seen before, at least 65% of the marks at the grade). Lists every topic
 // under 3. Fails if a paper runs long, repeats a question inside itself, or uses one kind of question more than twice.
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../..'), size = +process.argv[2] || 40, only = process.argv[3] || '';
@@ -27,7 +27,7 @@ const type = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css
           if (Math.max(0, ...Object.values(fam)) > 2) bad.push(where + ': one kind more than twice');
           if (p.marks > size + 2) bad.push(`${where}: ${p.marks} marks`);
           papers.push(`${p.marks}/${on}${rep ? 'R' + rep : ''}`);
-          if (rep || p.marks < size - 3) b = false; if (b) fresh++;
+          if (rep || p.marks < (g === 'S' ? size * 0.8 : size - 3)) b = false; if (b) fresh++;
           if (!b || on < p.marks * 0.65) a = false; if (a) clean++;
           p.qs.forEach((q) => { seen.add(q.id); q.paperAt = Date.now() - (8 - i) * 60000; });
         }
@@ -40,6 +40,7 @@ const type = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css
   await browser.close(); server.close();
   console.log('marks / marks at the grade, R = questions seen before'); let low = 0;
   out.rows.filter((r) => r.g !== 'S' && r.clean < 3).forEach((r) => { low++; console.log(`${r.s} ${r.t} ${r.g}: ${r.clean} clean, ${r.fresh} with nothing repeated | ${r.papers}`); });
+  out.rows.filter((r) => r.g === 'S' && r.fresh < 3).forEach((r) => { low++; console.log(`${r.s} ${r.t} S: ${r.fresh} with nothing repeated | ${r.papers}`); });
   ['B', 'A', 'A*', 'S'].forEach((g) => { const r = out.rows.filter((x) => x.g === g); if (r.length) console.log(`${g}: ${r.length} topics, ${r.filter((x) => x.clean >= 3).length} give 3 or more clean papers, ${r.filter((x) => x.fresh >= 3).length} give 3 or more with nothing repeated`); });
   out.bad.forEach((x) => console.log('BAD ' + x)); console.log(low + ' under 3'); process.exit(out.bad.length ? 1 : 0);
 })();

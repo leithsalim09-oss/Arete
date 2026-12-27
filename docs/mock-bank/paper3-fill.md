@@ -69,3 +69,12 @@ Figures come from `p3kit.py`: `flight`, `ladder`, `rod_peg`, `wall_rod`, `beam`,
 75 questions written on 25 December, before any real Paper 3 was held, were checked against the real papers and brought in:
 35 Statistics ones (`t_twist_stats.py`, `tws_`) and 40 Mechanics ones (`t_twist_mech.py`, `twm_`), with their sources and
 sub-topics corrected.
+
+## More A* kinds (27 Dec 2026)
+
+65 questions, 13 kinds, for the Paper 3 topics that reach S and had only three or four A* kinds:
+
+| Module | Topics and kinds |
+|---|---|
+| `t_p3s5.py` (`pu_`) | 2.3.1 a counter moved between bags, independence proved then used; 2.3.2 the largest of several scores, a position after four moves, first to win two games; 2.4.1 two machines, a standard deviation that is a fraction of the mean |
+| `t_p3m5.py` (`mz_`) | 3.7.3 velocity with a sine, two particles that meet; 3.8.3 a tow bar that breaks on a hill, three particles; 3.8.5 least and greatest force, rough and smooth slopes compared |
