@@ -1,4 +1,4 @@
-/* Race sim as a racing simulator, as a mock-up. Pick the race, get in, wait for the lights, sit the paper against nine cars, mark it, read the trace.
+/* Race sim as a racing simulator, as a mock-up. Pick the race, get in, wait for the lights, sit the paper against nine cars, mark it, see the lap on the big screen.
    Questions, mark schemes and the three papers came from the real app. Nothing here is saved.
    A sector is one written question, or a page of multiple choice. One mark is one lap.
    The nine other cars are made up: each has its own steady pace and its own final mark. */
@@ -44,7 +44,7 @@
 
   let P = null;
   /* ---------- the simulator: the room, and the cockpit, which moves between the whole page and the timing column ---------- */
-  stage.innerHTML = `<div id="room" class="plate"><img src="img/room.webp" alt=""><div class="host"></div><img src="img/rig.webp" alt=""></div><div id="shade"></div>`;
+  stage.innerHTML = `<div id="room" class="plate"><img src="img/room.webp" alt=""><div class="host"></div><svg id="lap" viewBox="0 0 1440 900"></svg><img src="img/rig.webp" alt=""></div><div id="shade"></div>`;
   const cab = document.createElement('div'); cab.id = 'cab'; const LED = 15;
   cab.innerHTML = `<div class="host"></div><img class="tub" src="img/cockpit.webp" alt=""><div class="wheel"><img src="img/wheel.webp" alt=""><div class="leds">${'<i></i>'.repeat(LED)}</div><div class="disp"><div><small>Lap</small><b data-r="lap"></b></div><div class="mid"><b data-r="speed"></b><small>km/h</small></div><div><small>Place</small><b data-r="place"></b></div><p data-r="time"></p></div></div>`; stage.prepend(cab);
   const out = Object.fromEntries($$('[data-r]', cab).map((b) => [b.dataset.r, b])), leds = $$('.leds i', cab), wheel = $('.wheel', cab), write = (k, v) => { if (out[k].textContent !== String(v)) out[k].textContent = v; };
@@ -69,12 +69,12 @@
     } else if (v === 'sit' && P) {
       const e = each(), u = P.units[P.u], mine = where() * P.marks, slow = frac(u, P.u) >= 0.97 ? 0.6 : 1; live.pace = (live.pace || 1) + (slow - (live.pace || 1)) * Math.min(1, dt * 0.6); live.lap += dt / e * live.pace; const m = D.metres(live.lap), t = elapsed(); S.speed = D.speedAt(m) * D.LAP / e * live.pace; S.me = m; S.off = 0; S.lit = 0;
       S.others = N.map((_, k) => { const w = done(k, t) - mine; live.gap[k] += (w - live.gap[k]) * Math.min(1, dt * 0.5); let d = D.metres(live.lap + live.gap[k]) - m; d = ((d + D.LEN / 2) % D.LEN + D.LEN) % D.LEN - D.LEN / 2; return Object.assign(S.others[k] || {}, { d, side: [-1.9, 0.3, 2.2][k % 3] }); });
-    } else { S.speed *= 0.9; return; }
+    } else if (v === 'result') { S.speed = 60; S.me += D.speedAt(S.me) * dt * 1.6; S.off = 0; S.lit = 0; return; } else { S.speed *= 0.9; return; }
     if (v !== 'before') { const f = S.speed / 89, on = v === 'grid' && !live.go ? 0 : Math.round((0.25 + 0.75 * ((f * 7.6) % 1)) * LED * (f > 0.02 ? 1 : 0)); leds.forEach((z, i) => { z.className = i < on ? (i < 5 ? 'a' : i < 10 ? 'b' : 'c') : ''; }); wheel.style.transform = `rotate(${(D.steer() * 62).toFixed(2)}deg)`; write('speed', Math.round(S.speed * 3.6)); if (v === 'grid') { write('lap', 1); write('place', MINE + 1); write('time', mmss(P.mins * 60 - (live.go ? (performance.now() - live.go) / 1000 : 0))); } }
   };
-  import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before') inRoom(); else if (v === 'grid') d.put('full', $('.host', cab)); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
+  import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before' || v === 'result') inRoom(); else if (v === 'grid') d.put('full', $('.host', cab)); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
   const lit = (n) => { if (drive) drive.S.lit = n; $$('.five i').forEach((z, i) => z.classList.toggle('on', i < n)); };
-  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('bare', 'watch', 'calmrace'); if (cab.parentNode !== stage) seat(stage, 'full'); if (v === 'before') inRoom(); else if (v === 'grid') seat(stage, 'full'); scrollTo(0, 0); };
+  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('bare', 'watch', 'calmrace'); if (cab.parentNode !== stage) seat(stage, 'full'); if (v === 'before' || v === 'result') inRoom(); else if (v === 'grid') seat(stage, 'full'); scrollTo(0, 0); };
 
   /* ---------- before: pick the race ---------- */
   const EXAM = { econ: 'Economics mock, 9 February', maths: 'Maths mock, 10 February', cs: 'Computer Science mock, 11 February' };
@@ -84,7 +84,7 @@
   let pick = 1, tick = 0, race = null, turnNo = 0, building = false, builtFor = '';
   const offer = () => (pick < 3 ? ready[pick] : { sid: own.sid, name: ownName(), rank: own.rank, marks: own.marks, topics: own.topics.slice() });
   const before = () => {
-    P = null; state('before'); lit(0); building = false;
+    P = null; whole = false; state('before'); lit(0); building = false;
     view.innerHTML = `${mast()}<section id="title"></section><section id="races" aria-label="Races"></section><div class="seg screen" role="group" aria-label="On the screen"><button data-screen="0" aria-pressed="${!whole}">From the seat</button><button data-screen="1" aria-pressed="${whole}">Whole track</button></div><section id="facts"></section><section id="build" hidden></section>`; choose(pick);
   };
   const choose = async (i) => {
@@ -184,41 +184,32 @@
 
   /* ---------- the result ---------- */
   const result = () => { P.units.forEach((u, i) => { P.seen[i] = true; }); FLAG(showResult); };
+  // where a point of the lap falls on the wraparound screen, as the room picture shows it (1440 by 900). Same screen and lens as art/simulator.py
+  const onScreen = (f) => {
+    const L = window.TRACK.wide, x = (((f % 1) + 1) % 1) * L.length, i = Math.floor(x), k = x - i, p = L[i], q = L[(i + 1) % L.length], a = (p[0] + (q[0] - p[0]) * k - 0.5) * 168 * Math.PI / 180, h = 3.3 - (p[1] + (q[1] - p[1]) * k) * 2.96;
+    const X = 5.2 * Math.sin(a), Y = 5.2 * Math.cos(a) + 4.55, Z = h - 2.02, t = Math.atan2(-0.4, 6.05), far = Y * Math.cos(t) + Z * Math.sin(t), up = Z * Math.cos(t) - Y * Math.sin(t), z = 23 / 36 * 1440; return [720 + X / far * z, 450 - up / far * z];
+  };
+  const lapPath = (a, b) => { const n = Math.max(2, Math.ceil((b - a) * 500)); return 'M' + Array.from({ length: n + 1 }, (_, i) => onScreen(a + (b - a) * i / n).map((v) => v.toFixed(1)).join(' ')).join('L'); };
+  const lapDraw = (list) => {
+    const many = list.length > 9, w = many ? 34 : 74, road = Array.from({ length: 240 }, (_, i) => onScreen(i / 240)), set = [];
+    const room = (x, y) => Math.min(...road.map((z) => Math.hypot(Math.max(0, Math.abs(z[0] - x) - w / 2), Math.max(0, Math.abs(z[1] - y) - 14))), ...set.map((z) => Math.max(Math.abs(z[0] - x) - w, Math.abs(z[1] - y) - 28))); // clear of the track and of the other labels
+    $('#lap').innerHTML = list.map((p, i) => { const { a, b } = p.u, m = (a + b) / 2, d = lapPath(a + 0.002, b - 0.002); return `<g data-c="${p.c}" style="--i:${i / list.length}"><path class="halo" pathLength="1" d="${d}"/><path class="core" pathLength="1" d="${d}"/></g>`; }).join('') + list.map((p, i) => {
+      const m = (p.u.a + p.u.b) / 2, q = onScreen(m), r = onScreen(m - 0.006), s = onScreen(m + 0.006), l = Math.hypot(s[0] - r[0], s[1] - r[1]) || 1, nx = -(s[1] - r[1]) / l, ny = (s[0] - r[0]) / l, out = nx * (q[0] - 715) + ny * (q[1] - 390) < 0 ? -1 : 1; // outside the lap if there is room
+      const [x, y] = [1, 1.35, 1.7].flatMap((far) => [1, -1].map((k) => [q[0] + k * out * nx * (24 + w * 0.5) * far, q[1] + k * out * ny * 34 * far])).filter((z) => z[1] < 450 || q[1] < 435).sort((a, b) => Math.min(6, room(...b)) - Math.min(6, room(...a)))[0]; set.push([x, y]); return `<g class="chip" data-c="${p.c}" style="--i:${i / list.length}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${-w / 2}" y="-14" width="${w}" height="28" rx="6"/><text y="6">${p.u.name}${many ? '' : `<tspan dx="8" class="m">${p.g}/${p.u.m}</tspan>`}</text></g>`; }).join('');
+  };
   const showResult = () => {
-    state('result'); const t = total(), ok = t >= passAt(P.marks), e = each(), pts = [{ x: 0, y: 0 }]; let used = 0, due = 0, m = 0;
-    const real = P.units.map((u) => { const s = spentOn(u), a = u.m * e, g = uGot(u), blank = !P.sample && !frac(u, -1); used += s; due += blank ? s : a; // a blank page gains no time
-      m += u.m; const p = { u, blank, s, a, g, x0: m - u.m, x: m, y: due - used, lost: u.m - g, c: tone(u) }; pts.push(p); return p; });
-    const end = pts[pts.length - 1].y, worst = real.slice().sort((a, b) => b.lost - a.lost || (b.s - b.a) - (a.s - a.a))[0], slow = real.slice().sort((a, b) => (b.s - b.a) - (a.s - a.a))[0];
+    whole = true; state('result'); if (drive) { drive.S.me = 0; drive.S.others = []; } const t = total(), ok = t >= passAt(P.marks), e = each(); let used = 0, due = 0;
+    const real = P.units.map((u) => { const s = spentOn(u), a = u.m * e, g = uGot(u), blank = !P.sample && !frac(u, -1); used += s; due += blank ? s : a; return { u, blank, s, a, g, lost: u.m - g, c: tone(u) }; }); // a blank page gains no time
+    const end = due - used, worst = real.slice().sort((a, b) => b.lost - a.lost || (b.s - b.a) - (a.s - a.a))[0];
     // one thing next: the skill in the question that cost most
-    const wq = worst.u.is.map((i) => P.qs[i]).sort((a, b) => (b.m - got(b)) - (a.m - got(a)))[0], skill = wq.sub || bare(TOPIC[wq.t].name), wl = wq.m - got(wq);
-    const wk = P.ticks[wq.id] || {}, step = wq.k === 'mcq' ? null : wq.s.find((r, i) => r.m && !isLvl(r) && !/^ALT/i.test(r.c) && !worth(r, wk[i]) && r.h.replace(/<[^>]+>/g, '').replace(/[^a-z ]/gi, '').trim().length > 16);
-    const gapSay = Math.abs(end) < 30 ? 'on time' : `${mmss(Math.abs(end))} ${end > 0 ? 'inside' : 'over'} the time`, field = placed(t, P.marks), pos = field.findIndex((z) => z.k < 0) + 1, next = field[pos - 2];
-    view.innerHTML = `${mast()}<div class="photo ${ok ? 'won' : ''}" aria-hidden="true"><img src="img/${ok ? 'fist' : 'grid'}.webp" alt=""></div>
-      <section class="finish"><p class="big">${t}<small>/ ${P.marks}</small></p><h1>${ok ? `Passed at grade ${rk(P.rank)}` : `${passAt(P.marks) - t} short of grade ${rk(P.rank)}`}</h1><p>${esc(P.name)}. You finished ${gapSay}.</p><p class="podium"><b>${ord(pos)}</b><span>of 10 cars${next ? `<small>Car ${next.n} was next ahead, with ${plural(next.p, 'mark')}</small>` : '<small>Nobody scored more</small>'}</span></p><p class="soft tiny">The other nine cars are made up. A pass always lands you on the podium.</p>${made()}</section>
-      <section class="data"><div class="toprow"><div class="lapmap"></div><div class="nextup"><h2>Practise this next</h2><p class="skill">${esc(skill)}</p><p>${wl ? `It cost you ${plural(wl, 'mark')} in question ${wq.n}, ${real.some((p) => p !== worst && p.lost >= wl) ? 'as much as any other' : 'more than any other'}.` : `You dropped nothing here, but it took the longest against its time.`}</p>${step ? `<p class="step1">Start with: ${step.h}</p>` : ''}<button class="go" data-do="again" data-t="${wq.t}">Set up a 25-mark race on it</button></div></div>
-      <figure class="trace"><svg role="img" aria-label="Time gained and lost, time used and marks for each question"></svg><div class="read" role="status"></div></figure>
-      <p class="acts"><button class="line" data-do="home">Back to the races</button><button class="line" data-do="remark">Look at the marking</button></p></section>`;
-    A.mountQuestionMath(view); const lm = C.map($('.lapmap'), P.units, { turns: true, line: 13, box: '20 10 2560 1060' }); lm.paint(real.map((p) => p.c));
-    const svg = $('.trace svg'), read = $('.read'); let sel = real.indexOf(worst.lost ? worst : slow);
-    const say = () => {
-      const p = real[sel], d = p.s - p.a, miss = p.u.mcq ? p.u.is.filter((i) => !got(P.qs[i])).map((i) => P.qs[i].n) : [], q = P.qs[p.u.is[0]], k = P.ticks[q.id] || {};
-      const rows = p.u.mcq || !p.lost ? [] : q.s.map((r, i) => [r, worth(r, k[i])]).filter(([r, w]) => r.m && w < r.m && !/^ALT/i.test(r.c)).slice(0, 2);
-      read.innerHTML = `<div><b>${uName(p.u)}</b><span>${p.g} of ${plural(p.u.m, 'mark')}</span><span>${mmss(p.s)} used, ${mmss(p.a)} allowed</span><span>${p.blank ? 'Left blank' : Math.abs(d) < 5 ? 'On time' : d > 0 ? mmss(d) + ' lost' : mmss(-d) + ' gained'}</span></div><div class="missed">${!p.lost ? 'Nothing dropped.' : p.u.mcq ? `Wrong: ${miss.join(', ')}.` : rows.map(([r]) => `<p>${isLvl(r) ? 'Level mark: ' : 'Missed: '}${isLvl(r) ? `${worth(r, k[q.s.indexOf(r)])} of ${r.m}` : r.h}</p>`).join('')}</div>`;
-      A.mountQuestionMath(read); $$('g.col', svg).forEach((g, i) => g.classList.toggle('on', i === sel)); $$('.sec', lm.host).forEach((s, i) => s.classList.toggle('on', i === sel));
-    };
-    const draw = () => {
-      if (!P || !svg.isConnected) return; const w = svg.clientWidth, h = svg.clientHeight, L = 96, R = 8, M = P.marks, X = (v) => L + v / M * (w - L - R);
-      const hm = 34, ht = Math.max(44, h * 0.2), hg = h - hm - ht - 26 - 24, y1 = hg + 24, y2 = y1 + ht + 26, hi = Math.max(60, ...pts.map((p) => p.y)) * 1.12, lo = Math.min(-60, ...pts.map((p) => p.y)) * 1.12, Y = (v) => 6 + (hi - v) / (hi - lo) * (hg - 12), z = Y(0), mx = Math.max(...real.map((p) => Math.max(p.s, p.a)));
-      const line = pts.map((p, i) => (i ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1)).join('');
-      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      svg.innerHTML = `<defs><clipPath id="cu"><rect width="${w}" height="${z}"/></clipPath><clipPath id="cd"><rect y="${z}" width="${w}" height="${h}"/></clipPath></defs>
-        <text x="0" y="${z + 5}">On time</text>${z > 40 ? `<text x="0" y="18">${signed(hi / 1.12)}</text><text x="0" y="34" class="dim">gained</text>` : ''}${hg - z > 46 ? `<text x="0" y="${hg - 18}">${signed(lo / 1.12)}</text><text x="0" y="${hg - 2}" class="dim">lost</text>` : ''}
-        <text x="0" y="${y1 + ht / 2 + 5}">Time used</text><text x="0" y="${y2 + hm / 2 + 5}">Marks</text>
-        ${real.map((p, i) => { const a = X(p.x0), b = X(p.x), cw = b - a, bw = Math.min(26, cw * 0.5), c = (a + b) / 2, H = (v) => v / mx * (ht - 4), lab = `${p.g}/${p.u.m}`; return `<g class="col" data-k="${i}"><rect class="hit" x="${a}" y="0" width="${cw}" height="${h}"/><line class="gr" x1="${b}" x2="${b}" y1="0" y2="${y1 + ht}"/><rect class="tm" x="${c - bw / 2}" y="${y1 + ht - H(p.s)}" width="${bw}" height="${H(p.s)}" rx="2"/><line class="al" x1="${c - bw / 2 - 5}" x2="${c + bw / 2 + 5}" y1="${y1 + ht - H(p.a)}" y2="${y1 + ht - H(p.a)}"/><rect class="mk" data-c="${p.c}" x="${a + 1}" y="${y2}" width="${Math.max(2, cw - 2)}" height="${hm}" rx="3"/>${cw > lab.length * 8 + 4 ? `<text class="on-mk" x="${c}" y="${y2 + hm / 2 + 6}">${lab}</text>` : ''}${cw > 20 ? `<text class="qn" x="${c}" y="${y2 - 8}">${cw > 80 ? uName(p.u) : p.u.name}</text>` : ''}</g>`; }).join('')}
-        <g class="over"><path d="${line}L${X(M)} ${z}L${L} ${z}Z" class="fu" clip-path="url(#cu)"/><path d="${line}L${X(M)} ${z}L${L} ${z}Z" class="fd" clip-path="url(#cd)"/><line x1="${L}" x2="${w - R}" y1="${z}" y2="${z}" class="base"/><path d="${line}" class="ln" pathLength="1"/>${pts.slice(1).map((p) => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4"/>`).join('')}</g>`;
-      $$('g.col', svg).forEach((g) => { g.onpointerenter = g.onclick = () => { if (sel !== +g.dataset.k) { sel = +g.dataset.k; say(); } }; });
-    };
-    draw(); say(); new ResizeObserver(() => { draw(); $$('g.col', svg).forEach((g, i) => g.classList.toggle('on', i === sel)); }).observe(svg);
+    const wq = worst.u.is.map((i) => P.qs[i]).sort((a, b) => (b.m - got(b)) - (a.m - got(a)))[0], skill = wq.sub && !/^mixed/i.test(wq.sub) ? wq.sub : bare(TOPIC[wq.t].name), wl = wq.m - got(wq), field = placed(t, P.marks), pos = field.findIndex((z) => z.k < 0), from = Math.max(0, Math.min(7, pos - 1));
+    const lateSay = Math.abs(end) < 30 ? 'On time' : `${mmss(Math.abs(end))} ${end > 0 ? 'to spare' : 'over time'}`;
+    view.innerHTML = `${mast()}<section class="finish"><h1 class="big">${t}<small>/ ${P.marks}</small></h1><p class="verdict">${ok ? `Passed at grade ${rk(P.rank)}` : `${passAt(P.marks) - t} short of grade ${rk(P.rank)}`}</p>${made()}</section>
+      <section class="card stand"><header><h2><b class="place">${ord(pos + 1)}</b> of 10</h2><span class="${end > -30 ? '' : 'late'}">${lateSay}</span></header><ol>${field.slice(from, from + 3).map((z, i) => `<li${z.k < 0 ? ' class="me"' : ''}><i>${from + i + 1}</i><b>${z.k < 0 ? 'You' : 'Car ' + z.n}</b><em>${plural(z.p, 'mark')}</em></li>`).join('')}</ol><p class="soft">The other cars are made up.</p><p class="acts"><button class="line" data-do="times">See your times</button><button class="line" data-do="remark">Look at the marking</button></p></section>
+      <section class="card nextup"><h2>Practise this next</h2><p class="skill">${esc(skill)}</p><p class="soft">${wl ? `It cost you ${plural(wl, 'mark')} in question ${wq.n}.` : 'You dropped nothing here, but it took the longest.'}</p><p class="acts"><button class="go" data-do="again" data-t="${wq.t}">Set up a 25-mark race</button><button class="line" data-do="home">Back to the races</button></p></section>
+      <section class="times" hidden aria-label="Your times"><header><h2>Your times</h2><p class="key2"><span>Time you used</span><span>Time allowed</span></p><button class="line" data-do="times">Close</button></header><div class="rows2"></div></section>`;
+    lapDraw(real); const mx = Math.max(...real.map((p) => Math.max(p.s, p.a))) * 1.04;
+    $('.rows2').innerHTML = real.map((p) => { const d = p.s - p.a; return `<div><b>${uName(p.u)}</b><span class="bar"><i style="width:${Math.min(p.s, p.a) / mx * 100}%"></i>${d > 0 ? `<i class="ov" style="left:${p.a / mx * 100}%;width:${d / mx * 100}%"></i>` : ''}<u style="left:${p.a / mx * 100}%"></u></span><span class="tm">${mmss(p.s)}</span><span class="df${d >= 5 ? ' late' : ''}">${p.blank ? 'Left blank' : Math.abs(d) < 5 ? 'On time' : mmss(Math.abs(d)) + (d > 0 ? ' over' : ' to spare')}</span><span class="mk" data-c="${p.c}">${p.g} / ${p.u.m}</span></div>`; }).join('');
   };
 
   /* ---------- a paper already written, to look at marking and the result without sitting one ---------- */
@@ -243,7 +234,7 @@
     next: () => turn(P.u + 1), prev: () => turn(P.u - 1), finish, bare: (b) => { b.textContent = document.body.classList.toggle('bare') ? 'Show timing' : 'Hide timing'; if (document.body.classList.contains('bare')) W.close('map'); },
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); },
     more: () => { const h = $('.pad', view), q = P.qs[P.units[P.u].is[0]], n = (P.tall[q.id] = (P.tall[q.id] || LINES[P.sid](q.m)) + 12); h.style.height = n * 34 + 'px'; },
-    mnext: () => { P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), remark: () => mark(0),
+    mnext: () => { P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.stand') : b).focus({ preventScroll: true }); }, remark: () => mark(0),
     all: () => { const q = P.qs[P.units[P.u].is[0]]; P.ticks[q.id] = Object.fromEntries(q.s.map((r, i) => [i, r.m ? (isLvl(r) ? r.m : true) : 0])); P.seen[P.u] = true; mark(P.u); }, none: () => { P.ticks[P.qs[P.units[P.u].is[0]].id] = {}; P.seen[P.u] = true; mark(P.u); },
     again: (b) => { const t = TOPIC[b.dataset.t]; Object.assign(own, { sid: P.sid, rank: P.rank, marks: 25, topics: [t.id], chap: t.group }); pick = 3; before(); }
   };
@@ -266,7 +257,7 @@
   });
   W.changed = () => $$('[data-win]').forEach((b) => b.setAttribute('aria-pressed', W.isOpen(b.dataset.win)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (building) DO.shut(); else if (document.body.classList.contains('watch')) DO.watch(); } const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, v = document.body.dataset.view; if (!k || !P || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') { if (building) DO.shut(); else if ($('.times:not([hidden])')) DO.times(); else if (document.body.classList.contains('watch')) DO.watch(); } const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, v = document.body.dataset.view; if (!k || !P || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (document.body.classList.contains('watch')) return; if (v === 'sit' && P.units[P.u + k]) turn(P.u + k); else if (v === 'mark' && P.units[P.u + k]) mark(P.u + k);
   });
   // the drive rests while the pen is down, so ink never lags

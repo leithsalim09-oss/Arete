@@ -31,9 +31,11 @@ const [w, h] = (process.argv[2] || '1440x900').split('x').map(Number); let bad =
     }
     const sum = (await p.locator('.tower em').allInnerTexts()).reduce((a, x) => a + (parseInt(x) || 0), 0), top = parseInt(await tx('#left b')); await p.click('[data-do=mnext]');
     const big = await tx('.big'); if (top !== sum || parseInt(big) !== sum) fail('marks do not add up', sid, sum, top, big);
-    if (parseInt(big) >= Math.ceil(m * 0.75) && !/^[123](st|nd|rd)/.test(await tx('.podium b'))) fail('a pass is not on the podium', sid);
+    if (parseInt(big) >= Math.ceil(m * 0.75) && !/^[123](st|nd|rd)/.test(await tx('.place'))) fail('a pass is not on the podium', sid);
     if (await p.evaluate(() => document.querySelector('#view').scrollHeight > innerHeight + 1)) fail('result scrolls', sid);
-    console.log(sid, n + ' sectors', big.replace(/\s+/g, ' ')); await p.click('.data [data-do=home]');
+    if (await p.locator('#lap .chip').count() !== n) fail('lap on the screen', sid); if (await p.evaluate(() => { const r = [...document.querySelectorAll('.card,.finish')].map((z) => z.getBoundingClientRect()); return r.some((z) => z.left < 0 || z.right > innerWidth || z.bottom > innerHeight); })) fail('result does not fit', sid);
+    await p.click('.stand [data-do=times]'); if (await p.locator('.rows2 > div').count() !== n) fail('times', sid); await p.click('.times [data-do=times]');
+    console.log(sid, n + ' sectors', big.replace(/\s+/g, ' ')); await p.click('.nextup [data-do=home]');
   }
   await b.close(); s.close(); console.log(bad ? bad + ' problems' : 'no problems'); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log(e); process.exit(1); });

@@ -12,4 +12,3 @@ The circuit is an invented 16-turn track, 4.9 km, built in Blender (the `bpy` pa
 
 `../drive.js` is the live drive. It uses three.js 0.184, kept in `../vendor`.
 
-`img/fist.webp` is a crop of `gallery/driver-night.webp`, with no sponsor or helmet in it.
