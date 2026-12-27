@@ -314,51 +314,64 @@ table.trace input, input.ok, input.bad { min-height: 0; width: 90px; padding: 6p
 .xc .name { white-space: normal !important; line-height: 1.287 !important; } .xc .name p { margin: calc(var(--u) * 1) 0 0; font: inherit; color: inherit; }
 .xc .lg1 svg { width: 100%; height: 100%; fill: #231f20; display: block; }
 
-/* ---------- the pages of the booklet (papers.js A.examPage) ---------- */
-.xpg { --foot: 78px; margin-bottom: 18px; }
-@media screen and (min-width: 761px) { .xpg:not(:has(.pad)) { aspect-ratio: 210 / 297; } }
-.ed-sheet.xpg { padding: 30px 74px calc(var(--foot) + 16px) 34px; min-height: 0; }
-.ed-sheet.xpg::before { inset: 16px 52px var(--foot) 18px; border: 2px solid #8a8c8e; border-radius: 12px; }
-.ed-sheet.xpg > aside { inset: 16px 14px var(--foot) auto; width: 28px; border: 0; background: radial-gradient(circle at 1px 1px, #c4c6c8 .7px, transparent .9px) 0 0 / 3px 3px #fff; color: #6d6e71; font: 700 13px var(--edx-sans); }
-.ed-sheet.xpg > aside span { background: none; }
-.ed-sheet.ed-xpg.odd { padding: 30px 34px calc(var(--foot) + 16px) 74px; }
-.ed-sheet.ed-xpg.odd::before { inset: 16px 18px var(--foot) 52px; } .ed-sheet.ed-xpg.odd > aside { inset: 16px auto var(--foot) 14px; }
-.ed-sheet.xpg > footer { border: 0; margin-top: .9em; padding: 0; }
-.ed-xpg .ed-total { border: 0; padding-bottom: 0; }
-.xpf { position: absolute; left: 0; right: 0; bottom: 0; height: var(--foot); color: #231f20; font-family: 'Edx Sans', Arial, sans-serif; }
-.xpf .xpn { position: absolute; top: 9px; left: 40px; font-size: 14px; font-weight: 700; } .odd > .xpf .xpn { left: auto; right: 40px; }
-.xpf .xpb { position: absolute; left: 50%; top: 14px; width: 33%; transform: translateX(-50%); } .xpf .bar39 { height: 30px; }
-.xpf .xpb i { display: block; font: 400 11px/1.3 Arial, 'Liberation Sans', sans-serif; text-align: center; letter-spacing: .28em; white-space: nowrap; }
-.xpf .xpt { position: absolute; right: 38px; top: 38px; font-size: 15px; font-weight: 600; } .xpf .xpt u { display: inline-block; width: 8px; height: 10px; margin-left: 5px; background: #a7a9ac; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-/* AQA: the number at the top, a square box, "Do not write outside the box" */
-.aq-wrap .ed-sheet.xpg { padding: 62px 88px calc(var(--foot) + 18px) 44px; }
-.aq-wrap .ed-sheet.xpg::before { inset: 44px 64px var(--foot) 20px; border: 1px solid #58595b; border-radius: 0; }
-.aq-wrap .ed-sheet.xpg > aside { inset: 44px 4px auto auto; width: 56px; background: none; color: #000; font: italic 10px/1.15 var(--aq-sans); }
-.aq-xpg .xpf, .eq-xpg .xpf { font-family: Arial, 'Liberation Sans', sans-serif; position: static; height: 0; }
-.aq-xpg .xpn, .aq-xpg.odd > .xpf .xpn, .eq-xpg .xpn, .eq-xpg.odd > .xpf .xpn { position: absolute; top: 16px; left: 0; right: 0; bottom: auto; text-align: center; font-weight: 400; font-size: 15px; }
-.aq-xpg .xpb { left: 44px; top: auto; bottom: 14px; width: 84px; transform: none; } .aq-xpg .xpb i { letter-spacing: 1em; }
-.aq-xpg .xpt { right: 66px; top: auto; bottom: 34px; font-style: normal; font-weight: 700; } .aq-xpg .xpt u { background: #000; }
-.aq-xpg .aq-sec { margin: -8px -24px 0; padding: 0 24px 6px; border-bottom: 1px solid #58595b; }
-.aq-xpg .aq-sec:has(.aq-mcqi) { border-bottom: 0; } .aq-sec .aq-mcqi { margin: 14px -14px 0; padding: 16px 12px 8px; border: 1px solid #000; border-radius: 26px; position: relative; }
-.aq-sec:has(h2) .aq-mcqi::before { content: ""; position: absolute; left: -10px; right: -10px; top: -14px; border-top: 1px solid #58595b; }
-.aq-mcqi .how { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: .74em; } .aq-mcqi .how .wr { margin-left: 34px; } .aq-mcqi .how svg { width: 28px; height: 21px; }
-.aq-or { margin-top: .9em; }
-/* Eduqas: no box, the binding mark on right-hand pages */
-.eq-wrap .ed-sheet.xpg { padding: 60px 9% calc(var(--foot) + 10px); }
-.eq-wrap .ed-sheet.xpg::before { display: none; }
-.eq-wrap .ed-sheet.xpg.odd::before { display: block; inset: 26px 2.2% auto auto; width: 18px; height: 82px; background: #231f20; border: 0; border-radius: 0; }
-.eq-xpg .xpb { display: none; } .eq-xpg .xpc { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; font-size: 10px; }
-.eq-xpg .xpt { top: auto; bottom: 24px; right: 9%; font-style: normal; font-weight: 700; }
-.eq-all { font-style: normal; }
-.eq-part > span { font-style: normal; }
-@media screen and (max-width: 760px) {
-  .ed-sheet.xpg, .ed-sheet.ed-xpg.odd, .eq-wrap .ed-sheet.xpg { padding: 16px 10px calc(var(--foot) + 8px); }
-  .aq-wrap .ed-sheet.xpg { padding: 44px 10px calc(var(--foot) + 8px); } .aq-wrap .ed-sheet.xpg > aside, .eq-wrap .ed-sheet.xpg.odd::before { display: none; }
-  .aq-xpg .aq-sec { margin: 0; padding: 0 0 6px; } .aq-sec .aq-mcqi { margin: 12px 0 0; border-radius: 16px; } .aq-sec:has(h2) .aq-mcqi::before { display: none; }
-  .eq-wrap .ed-sheet.xpg { padding-top: 44px; } .xpf .xpn { left: 12px; } .odd > .xpf .xpn { right: 12px; } .xpf .xpt { right: 12px; } .xpf .xpb { width: 46%; } .aq-xpg .xpb { left: 12px; }
-}
+/* the board's own front page, with this paper's date, time and marks over it */
+.xr > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.xr .ss.b { letter-spacing: -.004em; }
 
+/* the pages inside a paper (exam-pages.js). One hundredth of the page's width is --u; the numbers are the real papers' */
+.xp { container-type: inline-size; width: 100%; background: #fff; color: #231f20; color-scheme: light; font-kerning: normal; font-variant-numeric: lining-nums; -webkit-text-size-adjust: none; text-size-adjust: none; }
+.xpi { --u: 1cqw; position: relative; min-height: calc(var(--u) * 141.43); display: flex; flex-direction: column; box-sizing: border-box; }
+.xpe { position: absolute; inset: 0; pointer-events: none; } .xpe div, .xpe i { position: absolute; display: block; } .xpe div { line-height: 1; white-space: nowrap; }
+.xpe .low { left: 0; right: 0; height: 0; bottom: calc(var(--u) * 5.62); } .xp-econ .xpe .low { bottom: calc(var(--u) * 12.85); } .xp-cs .xpe .low { bottom: calc(var(--u) * 6.76); }
+.xpe .ss { font-family: 'Edx Sans', 'Source Sans 3', 'Myriad Pro', Arial, sans-serif; } .xpe .ar { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; color: #000; } .xpe .dg { font-family: 'Sheet Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+.xpe .b { font-weight: 700; } .xpe .sb { font-weight: 600; } .xpe .it { font-style: italic; } .xpe .ctr { text-align: center; } .xpe .rt { text-align: right; }
+.xpe .blk, .xpe .sq2 { background: #231f20; } .xpe .sq0, .xpe .sq1, .xpe .sq2, .xpe .sq3 { box-sizing: border-box; border: max(.6px, calc(var(--u) * .16)) solid #231f20; } .xpe .sq1 { background: #a7a9ac; } .xpe .tri { background: #a7a9ac; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.xpe .frame { left: calc(var(--u) * 5.7); right: calc(var(--u) * 5.83); top: calc(var(--u) * 6.02); bottom: calc(var(--u) * 7.95); box-sizing: border-box; border: calc(var(--u) * .34) solid #a7a9ac; border-radius: calc(var(--u) * 1.7); }
+.xp-econ .xpe .frame { left: calc(var(--u) * 6.58); right: calc(var(--u) * 9.55); top: calc(var(--u) * 9.03); bottom: calc(var(--u) * 12.85); border: max(.6px, calc(var(--u) * .08)) solid #888; border-radius: 0; }
+.xpe .hatch { bottom: calc(var(--u) * 8); --h: #0000 calc(50% - .35px), #8d8f92 calc(50% - .35px) calc(50% + .35px), #0000 calc(50% + .35px); background: linear-gradient(45deg, var(--h)) 0 0 / calc(var(--u) * .764) calc(var(--u) * .764), linear-gradient(-45deg, var(--h)) 0 0 / calc(var(--u) * .764) calc(var(--u) * .764); }
+.xpe .hatch b { position: absolute; left: 0; width: 100%; height: calc(var(--u) * 26.2); text-align: center; writing-mode: vertical-rl; font: 700 calc(var(--u) * 2.22) / calc(var(--u) * 3.82) 'Edx Sans', 'Source Sans 3', Arial, sans-serif; line-height: calc(var(--u) * 3.82); color: #6d6e71; } .xpe .hatch.up b { transform: rotate(180deg); }
+.xpe .hatch b:nth-child(1) { top: 7.4%; } .xpe .hatch b:nth-child(2) { top: 39.7%; } .xpe .hatch b:nth-child(3) { top: 72%; }
+.xpe .side { writing-mode: vertical-rl; transform: rotate(180deg); font-size: calc(var(--u) * .85); letter-spacing: .09em; } .xpe .side span { display: block; line-height: 1.2; }
+.xpe .bar39 { position: static; }
+/* what is on the page */
+.xpb { position: relative; flex: 1; display: flex; flex-direction: column; padding: calc(var(--u) * 10.05) calc(var(--u) * 7.18) calc(var(--u) * 8.6) calc(var(--u) * 7.14); } .xp-econ .xpb { padding: calc(var(--u) * 11.25) calc(var(--u) * 10.2) calc(var(--u) * 13.1) calc(var(--u) * 7.87); } .xp-cs .xpb { padding: calc(var(--u) * 16) calc(var(--u) * 9.79) calc(var(--u) * 9) calc(var(--u) * 9.58); }
+.xpb > * { flex: none; } .xp .ed-lines, .xp .aq-lines { display: none; }
+.xp .ed-question.ppr-q { font-size: calc(var(--u) * 1.848); line-height: 1.27; padding: 0; border: 0; border-radius: 0; background: none; } .xp .ed-question .ed-number { top: 0; }
+.xp-maths .ed-question.ppr-q { padding: 0 calc(var(--u) * 7.1) 0 calc(var(--u) * 3.1); } .xp-maths .ed-text > .ed-p { margin-bottom: .82em; } .xp-maths .ed-question .ppr-part { margin-top: 1.02em; } .xp-maths .ed-marks { margin-top: 0; }
+.xp .xtot { font: 700 calc(var(--u) * 1.848) / 1.27 'Times New Roman', Times, 'Liberation Serif', serif; text-align: right; padding: calc(var(--u) * 1.2) calc(var(--u) * 7.1) calc(var(--u) * .7) 0; border-bottom: calc(var(--u) * .17) solid #d3d3d3; } .xp .xtot + .xtot { padding-top: calc(var(--u) * .9); }
+.xp .xhead { font: 700 calc(var(--u) * 1.848) / 1.27 'Times New Roman', Times, 'Liberation Serif', serif; }
+.xp-econ .ed-question.ppr-q, .xp-cs .ed-question.ppr-q { line-height: 1.185; } .xp-cs .ed-question.ppr-q { line-height: 1.09; }
+.xp-econ .aq-question p { margin-bottom: 1.185em; } .xp-econ .aq-part { grid-template-columns: calc(var(--u) * 7.69) minmax(0, 1fr); margin-top: 1.9em; } .xp-econ .aq-question > .aq-part:first-child { margin-top: 0; }
+.xp-econ .aq-num { margin-top: 0; } .xp-econ .aq-num b { width: calc(var(--u) * 2.84); height: calc(var(--u) * 2.56); border-width: max(.7px, calc(var(--u) * .08)); font-size: calc(var(--u) * 1.848); box-sizing: border-box; } .xp-econ .aq-num b + b { margin-left: 0; border-left: 0; }
+.xp-econ .aq-part > div { padding-top: calc(var(--u) * .28); } .xp-econ .aq-marks { margin-top: -1.185em; } .xp-econ .aq-mcq .aq-marks { margin: -1.05em 0 0; }
+.xp-econ .aq-question .aq-opts { gap: 0; margin: calc(var(--u) * 2.3) 0 0; } .xp-econ .aq-question .aq-opt { grid-template-columns: calc(var(--u) * 1.9) minmax(0, 1fr) calc(var(--u) * 4); gap: calc(var(--u) * .4); min-height: calc(var(--u) * 4.5); max-width: calc(var(--u) * 65.4); padding: calc(var(--u) * .3) 0; font-size: inherit; line-height: inherit; }
+.xp-econ .ppr-q + .ppr-q, .xp-cs .ppr-q + .ppr-q { margin-top: calc(var(--u) * 3.6); }
+.xp-econ .aq-circ { width: calc(var(--u) * 3.88); height: calc(var(--u) * 2.6); border-width: max(.7px, calc(var(--u) * .1)); } .xp-econ .aq-circ::after { left: 29%; right: 29%; top: 36%; bottom: 36%; }
+.xp .aq-src { font-size: .727em; } .xp .aq-x { font-size: 1em; } .xp .ed-fig svg, .xp .aq-fig svg { max-height: calc(var(--u) * 46); }
+.xp-econ .xsec { font: calc(var(--u) * 1.848) / 1.2 Arial, 'Liberation Sans', sans-serif; color: #000; text-align: center; margin: 0 calc(var(--u) * -.65) calc(var(--u) * 2.6) calc(var(--u) * -1.29); border-bottom: max(.6px, calc(var(--u) * .08)) solid #888; padding-bottom: calc(var(--u) * 1.85); } .xp-econ .xsec b { display: block; margin-bottom: calc(var(--u) * 2.2); } .xp-econ .xsec p { margin: 0; } .xp-econ .xsec p b { display: inline; }
+.xp-econ .xhow { display: block; width: calc(var(--u) * 100); margin: calc(var(--u) * -2.6) 0 calc(var(--u) * 1.2) calc(var(--u) * -7.87); }
+.xp-econ .xend, .xp-cs .xend { text-align: center; font: 700 calc(var(--u) * 1.848) / 1.2 Arial, 'Liberation Sans', sans-serif; color: #000; margin-top: calc(var(--u) * 3); }
+.xblank { margin: auto 0; text-align: center; font: calc(var(--u) * 1.848) / 1.3 Arial, 'Liberation Sans', sans-serif; color: #000; } .xblank p { margin: 0 0 calc(var(--u) * 5); font-weight: 700; }
+.xp-cs .eq-all { font: calc(var(--u) * 1.848) / 1.2 Arial, 'Liberation Sans', sans-serif; color: #000; text-align: center; font-style: normal; margin: 0 0 calc(var(--u) * 3.6); }
+.xp-cs .eq-question p { margin-bottom: 1.09em; } .xp-cs .eq-question.ppr-q { padding-left: calc(var(--u) * 3.69); } .xp-cs .eq-question .ed-number { left: 0; } .xp-cs .eq-part { grid-template-columns: calc(var(--u) * 4.5) minmax(0, 1fr); margin: calc(var(--u) * 3.6) 0 0 calc(var(--u) * .72); } .xp-cs .eq-part > span { font-style: normal; }
+/* the writing lines fill what is left of the page */
+.xp .pad { flex: 1 0 auto; aspect-ratio: auto; margin: calc(var(--u) * 1.2) 0 0; min-height: calc(var(--n) * var(--r)); --r: calc(var(--u) * 3.3565); background: linear-gradient(#0000 calc(100% - max(.7px, var(--u) * .085)), var(--ln, #a9abae) 0) 0 0 / 100% var(--r); }
+.xp-econ .pad { --r: calc(var(--u) * 4.27); --ln: #000; margin-left: calc(var(--u) * 7.69); margin-top: calc(var(--u) * 1.4); } .xp-cs .pad { --r: calc(var(--u) * 4); margin-left: calc(var(--u) * 3.69); margin-top: calc(var(--u) * 2); }
+@media print { .xp + .xp { break-before: page; } }
+.eq-part > span { font-style: normal; }
 .eq-tab { border-collapse: collapse; margin: .3em 0 .8em; } .eq-tab th, .eq-tab td { border: 1px solid #000; padding: 6px 14px; text-align: left; font-weight: 400; min-width: 6em; height: 2.2em; } .eq-tab th { font-weight: 700; text-align: center; }
+/* a paper laid out as one long run of pages: mocks, sprints, unseen papers and the printed copy */
+.ed-wrap > .xp { margin-bottom: 18px; border-radius: 2px; }
+.xp .ed-total { margin: 0; border: 0; padding: calc(var(--u) * 1.2) 0 0; }
+.xp .aq-or { font: 700 calc(var(--u) * 1.848) / 1.2 Arial, 'Liberation Sans', sans-serif; color: #000; margin: 0 0 calc(var(--u) * 2.4); }
+.xp .aq-mcqi { font: calc(var(--u) * 1.848) / 1.2 Arial, 'Liberation Sans', sans-serif; color: #000; margin: calc(var(--u) * -.6) 0 calc(var(--u) * 2.6); padding: calc(var(--u) * 2.4) calc(var(--u) * 1.2) calc(var(--u) * 1.2); border: max(.6px, calc(var(--u) * .1)) solid #000; border-radius: calc(var(--u) * 4.4); }
+.xp .aq-mcqi p { margin: 0 0 calc(var(--u) * 1.9); } .aq-mcqi .how { display: flex; align-items: center; flex-wrap: wrap; gap: .5em; font-size: .68em; } .aq-mcqi .how .wr { margin-left: 5em; } .aq-mcqi .how svg { width: 2.7em; height: 2em; }
+.xp .psh { flex: 1 0 auto; display: flex; flex-direction: column; } .xp .aq-mcq.psh { flex: none; }
+.xp .psh > .psw > .padbox { flex: 1 0 auto; display: flex; flex-direction: column; margin: 0; } .xp .padbox .pad { min-height: 0; }
+.xp-maths .padbox .pad { margin: calc(var(--u) * 1.2) calc(var(--u) * -7.1) 0 calc(var(--u) * -3.1); } .xp-econ .padbox .pad { margin-left: calc(var(--u) * 7.69); } .xp-cs .padbox .pad { margin-left: 0; }
+.pgrid.split .xp { container-type: normal; } .pgrid.split .xpi { --u: 9.4px; min-height: 0; } .pgrid.split .xpe { display: none; } .pgrid.split .xpb { padding: 28px 32px; } .pgrid.split .xp .psh { display: grid; } .pgrid.split .xp .padbox { display: block; } .pgrid.split .xp .xhow { margin-left: -74px; }
+@media (max-width: 760px) { .ed-wrap .xpi { --u: 8.4px; min-height: 0; } .ed-wrap .xpe { display: none; } .ed-wrap .xpb { padding: 16px 12px; } .ed-wrap .xp .ed-question.ppr-q { padding-right: 0; } .ed-wrap .xp .xhow { width: 100%; margin: 0 0 12px; } .ed-wrap .xsec { margin-left: 0; margin-right: 0; } }
+@media print { .ed-wrap > .xp { margin: 0; } .xp { break-inside: avoid; } .ed-wrap:has(.ed-toggle:checked) .xp .ed-lines { display: none; } .xp .pad { background: none; } }
 
 /* ---------- mark schemes as the boards print them (mark-schemes.js) ---------- */
 /* Pearson: ruled table, grey heading, Times. AQA: Arial, level tables. Eduqas: Calibri, columns with no lines between the points */

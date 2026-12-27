@@ -53,7 +53,7 @@
     render() {
       const n = due(''), e = A.focusExams().find((x) => x.ctg) || A.focusExams().find((x) => (x.marks || 0) >= 80), run = A.paperInProgress(), d = driverTile(), notes = (A.state.notes || []).length, sid = (V.nextExam() || {}).subjectId || 'maths';
       return `<div class="wall" id="wall">
-        ${tile('wR', 'papers', run ? 'papers/' + (run.phase === 'mark' ? 'mark' : 'sit') : 'papers', photo(V.img('desk')), '<h2>Race sim</h2>', raceTile())}
+        ${tile('wR', 'papers', run ? V.paperHash(run).slice(2) : 'papers', photo(V.img('desk')), '<h2>Race sim</h2>', raceTile())}
         ${V.reviseTile()}
         ${tile('wC', 'cards', 'cards', photo(V.img('flashcards-tile')), `<div class="chd"><h2>Cards</h2><span>${n ? n + ' today' : 'Done for today'}</span></div><ul class="wdue">${dueList()}</ul>`, '')}
         ${tile('wM', 'mocks', 'test', photo(V.img('books-tile')), '<h2>Mocks</h2>', e ? inDays(V.daysTo(e.date)) : 'Practise by topic')}

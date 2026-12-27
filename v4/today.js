@@ -112,7 +112,7 @@
     q: () => { const q = plan().q; if (A.ui.rk && !A.ui.rk.done) location.hash = '#/quali/ranked'; else if (q) A.acts.qtStart({ dataset: { t: q.topicId, z: q.size } }); else location.hash = '#/quali'; },
     p: () => {
       const l = legs().find((x) => x.k === 'p');
-      if (l.run) location.hash = l.run.phase === 'mark' ? '#/papers/mark' : '#/papers/sit';
+      if (l.run) location.hash = V.paperHash(l.run);
       else if (l.unseen) A.acts.unStart({ dataset: { id: l.unseen.id } });
       else if (l.sp) A.acts.spSit({ dataset: { id: l.sp.id } });
       else if (l.drill && l.score == null) V.drill(l.drill.sid, l.drill.id, l.drill.marks, 'next');

@@ -108,7 +108,7 @@
     const pick = { subject: el.dataset.s, topics: ids, sub: '', source: '', marks: Number(el.dataset.m) || 50, grade: el.dataset.g || 'next' };
     A.ui.psel = pick;
     try { localStorage.setItem('arete.paperPick', JSON.stringify(pick)); } catch (e) { /* blocked */ }
-    location.hash = '#/papers';
+    location.hash = '#/papers/list';
   };
 
   /* ---------- sub-topic strength, from the last score on every question you have done ---------- */

@@ -35,8 +35,8 @@
     });
     return out;
   };
-  const home = (p) => (A.unseen.is(p) ? '#/unseen' : p.shape ? '#/test?subject=' + p.subjectId : '#/papers'); // where a paper was picked
-  A.acts.v4carry = () => { const p = P(); if (p) location.hash = p.phase === 'mark' ? '#/papers/mark' : '#/papers/sit'; };
+  const home = (p) => (A.unseen.is(p) ? '#/unseen' : p.shape ? '#/test?subject=' + p.subjectId : '#/papers/list'); // where a paper was picked
+  A.acts.v4carry = () => { const p = P(); if (p) location.hash = V.paperHash(p); };
   A.acts.v4offer = (el) => V.drill(el.dataset.s, el.dataset.t, +el.dataset.m, 'next');
   A.acts.v4start = () => { if (!P() || confirm('A paper is already running. Throw it away and start this one?')) A.acts.pStart(); };
   // a paper that is not handed in lives only on this device: throwing it away takes its writing too, and nothing is marked or
@@ -44,7 +44,7 @@
   A.acts.v4drop = () => {
     const p = P(); if (!p || !confirm(`DNF this paper on ${nameOf(p)}? The paper and your writing go for good, and it won't count towards anything.`)) return;
     A.ui.paper = null; A.paperKeep(); V.dropBook('paper:' + p.start); A.toast('DNF. Paper gone');
-    if (/^(papers|unseen)$/.test(A.parseRoute().key)) A.render(); else location.replace(home(p));
+    if (/^(papers\/list|unseen)$/.test(A.parseRoute().key)) A.render(); else location.replace(home(p));
   };
   A.acts.pDrop = A.acts.v4drop; // the full picker's button does the same
 
@@ -70,7 +70,7 @@
   ['pSel', 'pTopic', 'pChapter'].forEach((k) => {
     const f = A.acts[k];
     A.acts[k] = (el, e) => {
-      if (A.parseRoute().key !== 'papers') { f(el, e); return; }
+      if (A.parseRoute().key !== 'papers/list') { f(el, e); return; }
       const draw = A.render, d = Object.assign({}, el.dataset);
       if (d.k === 'subject') chap = '';
       A.render = () => {}; try { f(el, e); } finally { A.render = draw; }
@@ -82,14 +82,14 @@
     const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return '';
     return `<section class="panel hist"><h2>Your race sims</h2>${l.slice(0, 10).map((z) => `<a class="stat" href="#/papers/result?id=${encodeURIComponent(z.id)}"><span>${esc(nameOf(z))}</span><span class="dt">${V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' })}</span><span>${z.got} / ${z.marks}</span>${V.rk(z.earned || (z.rank ? A.paperEarned(z.rank, pc(z)) : ''))}</a>`).join('')}</section>`;
   };
-  A.routes.papers = {
+  A.routes['papers/list'] = {
     render() {
-      return `${desk}<div class="head"><h1>Race sim. <i>Sit a real paper.</i></h1></div><div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;
+      return `${desk}<div class="head"><h1>Papers. <i>Sit one without the race.</i></h1></div><div class="shelf">${offers().map(offer).join('')}</div><section class="panel own" id="own">${build()}</section>${history4()}`;
     }
   };
 
   /* ---------- sitting it ---------- */
-  const none = `${desk}<div class="head"><h1>No paper <i>running.</i></h1></div><p class="acts"><a class="go" href="#/papers">Back to Race sim</a></p>`;
+  const none = `${desk}<div class="head"><h1>No paper <i>running.</i></h1></div><p class="acts"><a class="go" href="#/papers">Open the Race sim</a></p>`;
   // an Economics paper is numbered like AQA's, one number a part (aqa-sheet.js), so the strip shows its first number
   const numOf = (p, qs) => { const pl = A.paperPlanInfo(p, qs); return (i) => (pl ? A.aqa.numLabel(pl[i]).split('–')[0] : String(i + 1)); };
   const strip = (p, qs) => { const n = numOf(p, qs); return qs.map((q, i) => (p.phase === 'sit' && !A.unseen.answering(p, q) ? '' : `<button data-act="v4to" data-i="${i}" style="flex:${A.qMarks(q)}" aria-label="Question ${n(i)}, ${V.plural(A.qMarks(q), 'mark')}">${p.subjectId === 'econ' && A.qMarks(q) < 2 ? '' : n(i)}</button>`)).join(''); };
@@ -100,11 +100,11 @@
     const on = !V.splitOn(); V.setSplit(on);
     $$('.pgrid').forEach((g) => g.classList.toggle('split', on));
     $$('.psplitb').forEach((b) => { b.textContent = on ? 'One column' : 'Split view'; });
-    fill();
   };
   A.acts.v4to = (el) => { const q = $$('[data-leaf]')[+el.dataset.i]; if (q) q.scrollIntoView({ behavior: V.calm ? 'auto' : 'smooth', block: 'start' }); };
   const lines = (q) => { const m = A.qMarks(q); return q.subjectId === 'maths' ? Math.min(26, m * 2 + 3) : m > 9 ? 26 : m * 2 + 2; };
-  const padHtml = (q) => `<div class="pad" data-q="${esc(q.id)}" style="height:${lines(q) * 34}px"></div><button class="more" data-act="v4taller">Add more lines</button>`;
+  // in a booklet the writing space also runs on to the foot of the page (.xp in sheet.css)
+  const padHtml = (q, page) => `<div class="pad" data-q="${esc(q.id)}" style="height:${(page ? Math.min(10, lines(q)) : lines(q)) * 34}px"></div><button class="more" data-act="v4taller">Add more lines</button>`;
   // a diagram drawn for the dark app is turned black on white, like the paper
   V.question = (q, n, info) => (q.diagram && q.diagram.type !== 'svg' && q.subjectId !== 'maths' && q.subjectId !== 'econ' && !(info && info.paper) ? A.paperQ(q, n).replace('<figure class="dia">', '<figure class="dia ed-dark">') : A.paperQ(q, n, info));
   const clock = (p) => {
@@ -112,22 +112,17 @@
     el.textContent = left >= 0 ? V.mmss(left) : '+' + V.mmss(-left); el.classList.toggle('late', left < 0);
     $('#should').style.left = Math.min(100, used / all * 100) + '%';
   };
-  // the writing space runs to the foot of the page, as the printed lines do. A page with more on it than fits is simply longer
-  const fill = () => {
-    if (V.splitOn() || innerWidth < 760) return;
-    $$('.xpg').forEach((g) => { const l = $$('.pad', g), h = l[l.length - 1], gap = Math.floor((g.clientWidth * 1.404 - g.offsetHeight) / 34) * 34; if (h && gap > 0) h.style.height = h.offsetHeight + gap + 'px'; });
-  };
   A.routes['papers/sit'] = {
     render() {
       const p = P(); if (!p) return none;
       if (p.phase === 'mark') { location.replace('#/papers/mark'); return ''; }
-      const qs = qsOf(p), end = '<div class="endbar"><button class="go" data-act="pFinish">Finish and mark it</button><a class="ghost" href="#/papers">Leave, the clock keeps running</a><button class="ghost bine" data-act="v4drop">DNF</button></div>';
+      const qs = qsOf(p), end = '<div class="endbar"><button class="go" data-act="pFinish">Finish and mark it</button><a class="ghost" href="#/papers/list">Leave, the clock keeps running</a><button class="ghost bine" data-act="v4drop">DNF</button></div>';
       // the real booklet (Edexcel for Maths, AQA for Economics, Eduqas for Computer Science), exactly as papers.js sets it, with the
       // writing space where its printed lines go: one pad at the end of each question, none for multiple choice
       const d = document.createElement('div'); d.innerHTML = old.sit.render({});
       const w = $('.ed-wrap', d); if (!w) return `${desk}${sitBar(p, qs)}<div class="sheets pgrid${V.splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`; // a subject he added himself
       $$('.ed-question', w).forEach((a, i) => {
-        a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i])}</div>`;
+        a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i], true)}</div>`;
         if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
         ls.forEach((l) => l.remove());
         const box = $(':scope > .padbox', a); if (!box) return;
@@ -141,7 +136,7 @@
     },
     mount() {
       const p = P(); if (!p || p.phase === 'mark') return;
-      fill(); clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
+      clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
       V.loadBook('paper:' + p.start).then((b) => { if (P() === p) $$('.pad[data-q]').forEach((h) => V.pad(h, b, h.dataset.q)); });
     }
   };
@@ -207,7 +202,7 @@
       return `${desk}<div class="head"><h1>${h1}</h1><p class="soft">${esc(nameOf(z))}</p></div>
         <div class="res"><section class="panel rs1"><p class="posbig">${z.got}<small>out of ${z.marks}</small></p>${A.shownGrade(z.earned) ? `<p class="earn">${V.rk(z.earned)} on a grade ${esc(z.rank)} paper</p>` : ''}<p class="rsay">${esc(say)}</p>
           ${moves.length || ms.length ? `<div>${ms.map((m) => { const g = moves.find((v) => v.topicId === m.topicId), d = Math.round(m.delta); return `<div class="stat"><span>${esc(V.tname(m.topicId))}${g ? `<small>${esc(moved(g))}</small>` : ''}</span><b>${A.fmt(m.after)} <em class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(d)}</em></b></div>`; }).join('')}</div>` : ''}
-          <p class="acts">${lost && A.state.questions.some((x) => x.topicId === worst) ? `<button class="go" data-act="qtStart" data-t="${esc(worst)}" data-z="standard">Practise ${esc(V.tname(worst))}</button>` : ''}<a class="${lost ? 'ghost' : 'go'}" href="${home(z)}">Back to ${A.unseen.is(z) ? 'Unseen papers' : z.shape ? 'Mocks' : 'Race sim'}</a></p></section>
+          <p class="acts">${lost && A.state.questions.some((x) => x.topicId === worst) ? `<button class="go" data-act="qtStart" data-t="${esc(worst)}" data-z="standard">Practise ${esc(V.tname(worst))}</button>` : ''}<a class="${lost ? 'ghost' : 'go'}" href="${z.shape ? home(z) : '#/papers'}">Back to ${A.unseen.is(z) ? 'Unseen papers' : z.shape ? 'Mocks' : 'Race sim'}</a></p></section>
         <section class="panel rs2"><h2>Mark by mark</h2>${z.qres.map((x, i) => `<div class="meter" style="--c:${s.color}"><span>${i + 1}. ${esc(x.subtopic || V.tname(x.topicId))}</span><span>${x.got} / ${x.marks}</span><i><b style="width:${x.marks ? x.got / x.marks * 100 : 0}%"></b></i></div>`).join('')}</section></div>${z.sprintId ? `<div class="oldies">${A.sprint.resultHtml(z)}</div>` : ''}`;
     }
   };
