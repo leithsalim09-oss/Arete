@@ -57,6 +57,14 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
 - "Play the whole topic" on a topic page goes through every card in it. Cards that are new or due count; the others keep
   their dates, and one you miss comes back once at the end and again tomorrow.
 
+## Sending a card to Claude
+
+Once a card is marked, "Turn it over" goes back to the question with your answer still on it, and "See the marks" (or Enter) turns it again. It is
+marked once and nothing on the question side can be changed. "Send to Claude" is on both sides. It sends words: a request to be taught the card,
+the question, your answer, the marking and the full marks answer (`lesson` in `play/card.js`). Diagrams go as the data they are drawn from. On an iPad
+or phone it opens the share sheet. On a laptop it copies the words and opens a new chat at claude.ai with them filled in; a card too long for a link is
+pasted instead. `node tools/checks/teach-card.cjs` checks it on every kind of card.
+
 ## Adding or changing cards
 
 A Maths card that cannot be answered without another topic's method needs a line in `NEEDS` in `parts.js`, so it waits for that topic too (`docs/revise.md`, "Half a topic").
