@@ -71,3 +71,14 @@ Vectors named a, b, c now print in bold in vector geometry, as on the real paper
 | `t_p3m4.py` (`mt_`, B) | 3.6.0 a tank of liquid, speeds compared, the newton in base units, find the mistakes |
 
 Every topic now gives at least three such papers at B and at A. `exam-math.js` now prints "in m²", "kg, m and s" and "N m" upright.
+
+## Batch 7: more A* kinds, so a second S paper is not the first one again (27 Dec 2026)
+
+Most Pure topics had three or four A* kinds, so S papers after the first asked the same things with new numbers. 242 questions, 49 kinds, at least two more kinds for each of these topics except 1.5.8 (one more):
+
+| Module | Topics and kinds |
+|---|---|
+| `t_top1.py` (`tp_`) | 1.1.0 a chain of inequalities, divisibility, no integers, proof from a root; 1.2.6 modulus of a quadratic, a line and a reciprocal curve, a hidden square; 1.3.1 circles touching an axis, the range of y/x, chord lengths; 1.4.4 odd terms, zigzag, exponential ratio; 1.5.7 half angles, a triple identity; 1.7.0 tangent at an inflection, convex trig, xⁿ ln x; 1.9.1 the limit of an iteration, an equation from an area; 1.10.4 area of a triangle, angle bisector, midpoints |
+| `t_top2.py` (`tp_`) | 1.3.2 two tangents, least distance; 1.5.5 cos to the fourth, viewing angle; 1.5.6 divide by cos squared, tan 2x = k tan x; 1.5.8 clock hands; 1.6.6 two exponentials, heating then cooling; 1.7.2 tangent through the origin, increasing for every x; 1.7.3 a damped wave, arctan; 1.7.4 folium, astroid; 1.7.5 shrinking sphere, mixing tank, growing patch; 1.8.2 two trig curves, tangent and root; 1.8.5 repeated factor, sec and cosec, a root removed; 1.8.7 bounded area, substitution then parts, x times a squared trig |
+
+`node tools/checks/paper-supply.cjs 40 maths` after any change.
