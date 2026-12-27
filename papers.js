@@ -94,7 +94,7 @@
     let pool = A.paperPool(f);
     if (g === 'S') pool = pool.filter((q) => A.qRating(q) < 2250); // beyond-spec stretch questions never go in an S paper
     const have = pool.reduce((a, q) => a + A.qMarks(q), 0), target = f.marks, slack = f.kind === 'mcq' ? 0 : 1; // one mark each, so a set of 10 can be exactly 10
-    // a question, or another of its family, set in a paper in the last 30 days goes to the back, the most recent last
+    // a question, or another of its family, set in a paper in the last 30 days goes to the back of the queue, the most recent last
     const famAt = {}; pool.forEach((q) => { const f = famOf(q); if ((q.paperAt || 0) > (famAt[f] || 0)) famAt[f] = q.paperAt; });
     const seenK = (q) => { const t = Math.max(q.paperAt || 0, famAt[famOf(q)] || 0); return t ? 3000 - Math.min(30, (Date.now() - t) / 86400000) * 100 + (q.paperAt ? 500 : 0) : 0; };
     const order = pool.map((q) => ({ q, k: A.qx.notReady(q) + seenK(q) + Math.random() * 400 })).sort((a, b) => a.k - b.k).map((z) => z.q);
@@ -113,6 +113,23 @@
     // never more than FAM_MAX of one family: past that the paper is shorter, and the page says the bank is thin
     const free = (q, rep) => !used.has(q) && (fams[famOf(q)] || 0) < (rep ? FAM_MAX : 1) && (!capOn || q.type !== 'mcq' || mcqM + A.qMarks(q) <= mcqCap);
     const fresh = (q, rep) => free(q, rep) && !recent(q);
+    // Every fresh question left is too long for the last few marks: change one already in for a longer fresh one of about the
+    // same difficulty, rather than bring back a question you have just sat. ok(out, in) can rule a swap out.
+    const swapUp = (ok) => {
+      const gap = target - total; if (gap <= slack) return;
+      let best = null;
+      chosen.forEach((c) => mixed.forEach((z) => {
+        if (used.has(z) || recent(z) || recent(c) || (z.type === 'mcq') !== (c.type === 'mcq')) return;
+        const add = A.qMarks(z) - A.qMarks(c), off = Math.abs(gap - add), dr = Math.abs(A.qRating(z) - A.qRating(c));
+        if (add <= 0 || add > gap + 2 || off >= gap || dr > 100 || (fams[famOf(z)] || 0) - (famOf(z) === famOf(c) ? 1 : 0) > 0 || !ok(c, z)) return;
+        const cost = off * 100 + dr; if (!best || cost < best.cost) best = { c, z, cost };
+      }));
+      if (!best) return;
+      chosen.splice(chosen.indexOf(best.c), 1); used.delete(best.c); fams[famOf(best.c)] -= 1; total -= A.qMarks(best.c); if (best.c.type === 'mcq') mcqM -= A.qMarks(best.c);
+      take(best.z);
+    };
+    // a paper this close to its length is left alone rather than topped up with a question sat in the last RECENT_DAYS
+    const near = slack ? Math.max(1, Math.min(3, Math.floor(target * 0.1))) : 0;
     let sCover = null;
     // a drill of one Economics kind (9, 15, 25) is a single question, so it comes from the grade picked, not from the
     // ladder around it. Once every one at the grade was sat recently, the usual filling below takes over.
@@ -132,15 +149,17 @@
     const nearest = () => {
       const dist = (q) => { const r = A.qRating(q); return r < lo ? lo - r : r > hi ? r - hi : 0; };
       const cand = mixed.map((q, i) => ({ q, i, t: recent(q) ? 1 : 0, b: Math.floor(dist(q) / 100) })).sort((a, b) => a.t - b.t || a.b - b.b || a.i - b.i);
-      [0, 1].forEach((t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - slack && total + m <= target + 2) take(z.q); })));
+      const fill = (t) => [false, true].forEach((rep) => cand.forEach((z) => { const m = A.qMarks(z.q); if (z.t === t && free(z.q, rep) && total < target - slack && total + m <= target + 2) take(z.q); }));
+      fill(0); swapUp(() => true);
+      if (total < target - near) fill(1);
     };
     if (!sCover && total < target - slack) nearest();
     // the written questions ran out: multiple choice fills the rest rather than leave the paper short
     if (!sCover && total < target - slack && capOn) { capOn = false; nearest(); }
     // still well short, because the questions left are long: add the shortest one that is left
     if (!sCover && total < target * 0.85) {
-      const left = mixed.filter((q) => free(q, true)).sort((a, b) => A.qMarks(a) - A.qMarks(b));
-      if (left.length) take(left[0]);
+      const left = mixed.filter((q) => free(q, true)).sort((a, b) => (recent(a) ? 1 : 0) - (recent(b) ? 1 : 0) || A.qMarks(a) - A.qMarks(b))[0];
+      if (left && (!total || total + A.qMarks(left) - target <= target - total)) take(left); // never further over than it was under
     }
     // The S paper. Every sub-topic of every topic in the pick gets a question first: its hardest A* question (the top
     // rating band, rotating inside it, ones sat in the last RECENT_DAYS last). A sub-topic with no A* question gives its
@@ -168,25 +187,50 @@
       // one Economics question of a kind (9, 15, 25) is one question, not one per sub-topic: the hardest group first
       const single = f.kind && f.kind !== 'mcq';
       if (single) groups.sort((x, y) => (y.top.length ? 1 : 0) - (x.top.length ? 1 : 0) || Math.random() - 0.5);
-      groups.forEach((gr) => {
+      groups.forEach((gr) => { gr.list = gr.top.length ? gr.top : gr.rest; if (!gr.list.length) none.push(gr.label); });
+      const live = groups.filter((gr) => gr.list.length), unsat = (gr) => gr.list.filter((q) => !recent(q));
+      const least = (gr) => Math.min.apply(null, (unsat(gr).length ? unsat(gr) : gr.list).map((q) => A.qMarks(q)));
+      // Can every sub-topic have a question not sat in the last 14 days, inside the length asked? If so, each pick leaves room for the ones still to come.
+      // If not (some Economics and Comp Sci topics have twenty), the paper keeps its length: the sub-topics sat longest ago
+      // go first, and the rest wait for the next S paper.
+      const spare = { m: live.reduce((a, gr) => a + least(gr), 0) }, whole = !single && spare.m <= target + 2 && live.every((gr) => unsat(gr).length);
+      if (!whole && !single) {
+        const at = new Map(live.map((gr) => [gr, [gr.top.length ? 0 : 1, Math.max.apply(null, gr.list.map((q) => q.paperAt || 0)), Math.random()]]));
+        live.sort((x, y) => { const a = at.get(x), b = at.get(y); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+      }
+      let later = 0;
+      // A sub-topic whose questions were all sat in the last 14 days waits, and other sub-topics' fresh A* questions
+      // fill the space. It comes back only when nothing fresh is left.
+      const cover = (again) => live.forEach((gr) => {
         if (single && chosen.length) return;
-        const list = gr.top.length ? gr.top : gr.rest;
-        if (!list.length) { none.push(gr.label); return; }
+        if (whole) spare.m -= least(gr);
+        const room = target + 2 - total - (whole ? spare.m : 0), fits = (z, rep) => free(z, rep) && A.qMarks(z) <= room;
+        const q = gr.list.find((z) => fits(z, false) && !recent(z)) || gr.list.find((z) => fits(z, true) && !recent(z)) || (again && gr.list.find((z) => fits(z, true)));
+        if (!q) { later++; return; }
         if (!gr.top.length) missing.push(gr.label);
-        const q = list.find((z) => free(z, false) && total + A.qMarks(z) <= target + 2) || list.filter((z) => free(z, true)).sort((a, b) => A.qMarks(a) - A.qMarks(b))[0];
-        if (q) take(q);
+        take(q);
       });
-      [false, true].forEach((rep) => {
+      cover(whole || single);
+      if (!chosen.length) { later = 0; missing.length = 0; cover(true); }
+      // every question here is longer than the length asked: the shortest one is the paper
+      if (!chosen.length) { const q = live.flatMap((gr) => gr.list).sort((a, b) => A.qMarks(a) - A.qMarks(b))[0]; if (q) take(q); }
+      // the sub-topics take turns: fresh questions first, then a swap to close a small gap, and ones sat recently only if it is still short
+      const turns = (ok) => [false, true].forEach((rep) => {
         for (let more = true; more && total < target - slack;) {
           more = false;
-          groups.forEach((gr) => {
+          live.forEach((gr) => {
             if (total >= target - slack) return;
-            const q = gr.top.find((z) => free(z, rep) && total + A.qMarks(z) <= target + 2);
+            const q = gr.top.find((z) => ok(z) && free(z, rep) && total + A.qMarks(z) <= target + 2);
             if (q) { take(q); more = true; }
           });
         }
       });
-      return { subs: groups.length - none.length, missing, none };
+      if (!single) {
+        turns((z) => !recent(z)); swapUp((c, z) => isTop(c) && isTop(z) && (!whole || (c.topicId === z.topicId && (c.subtopic || '') === (z.subtopic || ''))));
+        // a slightly short S paper beats one padded with questions sat in the last 14 days
+        if (total < target * 0.85) turns(() => true);
+      }
+      return { subs: live.length - (single ? 0 : later), of: live.length, missing, none };
     }
     chosen.sort((a, b) => A.qRating(a) - A.qRating(b) || A.qMarks(a) - A.qMarks(b));
     const on = chosen.filter(inGrade).reduce((a, q) => a + A.qMarks(q), 0);
@@ -298,7 +342,7 @@
     if (!plan.R) return thin.trim();
     if (plan.sCover) {
       const c = plan.sCover, amb = (t) => `<b style="color:var(--amber);font-weight:500">${t}</b>`;
-      let t = `S paper: the hardest A* questions in the bank on this pick, with all ${plural(c.subs, 'sub-topic')} in it. `;
+      let t = `S paper: the hardest A* questions in the bank on this pick, with ${c.subs < c.of ? `${c.subs} of the ${c.of} sub-topics in it, the ones sat longest ago first. A longer paper covers more` : `all ${plural(c.subs, 'sub-topic')} in it`}. `;
       if (c.missing.length) t += ' ' + amb('No A* question yet on ' + c.missing.map(esc).join(', ') + ',') + ' so the hardest question there stands in.';
       if (c.none.length) t += ' ' + amb('No exam questions at all on ' + c.none.map(esc).join(', ') + ',') + ' so the paper cannot cover ' + (c.none.length === 1 ? 'it' : 'them') + ' yet.';
       if (plan.marks < x.marks - 3) t += ` It is ${plan.marks} of ${x.marks} marks: the bank has ${plural(plan.atGrade, 'mark')} of A* questions here, and an S paper never pads with easier ones.`;
@@ -314,7 +358,7 @@
   A.routes.papers = {
     render() {
       const x = sel(), s = A.subject(x.subject), live = P(), one = x.topics.length === 1;
-      const plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
+      const plan = A.paperShow(x);
       const subs = one ? A.subtopicsOf(x.subject, x.topics[0]).map((z) => [z[0], A.paperPool({ subjectId: x.subject, topicId: x.topics[0], sub: z[0] }).length]).filter((z) => z[1]) : [];
       const sources = one ? A.paperSources(x.subject, x.topics[0]) : [];
       const tm = marksByTopic(x.subject), open = A.ui.pOpen || {};
@@ -331,7 +375,7 @@
       let status;
       if (!plan.count) status = `<b style="color:var(--amber);font-weight:500">No Exam style questions for this pick yet.</b> A paper uses only Exam style questions with a mark scheme, not Skill drills.${(() => { const k = x.topics.reduce((a, id) => a + A.qPool({ subjectId: x.subject, topicId: id, sub: one ? x.sub : '', fmt: 'exam', style: 'skill' }).length, 0); return k ? ' This pick has ' + k + ' Skill ' + (k === 1 ? 'question' : 'questions') + ', which Qualifying serves.' : ''; })()} Make a prompt below, ask Claude, and paste the reply into the <a href="#/questions">question bank</a>.`;
       else if (plan.short) status = `This pick only has ${plural(plan.count, 'Exam style question')}, worth ${plural(plan.have, 'mark')}, so the paper is all of them: <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b> instead of ${x.marks}. Add more questions to get a full-length paper.`;
-      else status = `${plural(plan.count, 'written question')} here, worth ${plural(plan.have, 'mark')}. This paper uses ${plural(plan.qs.length, 'question')} for <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b>. A new set is picked each time you start.`;
+      else status = `${plural(plan.count, 'written question')} here, worth ${plural(plan.have, 'mark')}. This paper uses ${plural(plan.qs.length, 'question')} for <b style="color:var(--text);font-weight:500">${plural(plan.marks, 'mark')}</b>. A new set is picked for every paper.`;
       const gn = gradeNote(plan, x);
       const ex = Number((A.state.prefs || {}).extra) || 0;
       const custom = A.PAPER_SIZES.indexOf(x.marks) < 0;
@@ -383,8 +427,19 @@
     const fb = () => { el.select(); try { document.execCommand('copy'); done(); } catch (e) { A.toast('Select the text and copy it'); } };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(done, fb); else fb();
   };
+  // the paper you start is the one the page was showing, looked up again by id in case a sync has swapped the bank since
+  const pickKey = (x) => JSON.stringify([x.subject, x.topics, x.sub, x.source, x.marks, x.grade]);
+  A.paperShow = (x) => {
+    const plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
+    A.ui.pshown = { key: pickKey(x), plan }; return plan;
+  };
+  const shownPlan = (x) => {
+    const s = A.ui.pshown; A.ui.pshown = null; if (!s || s.key !== pickKey(x)) return null;
+    const qs = s.plan.qs.map((q) => A.state.questions.find((z) => z.id === q.id));
+    return qs.every(Boolean) ? Object.assign({}, s.plan, { qs }) : null;
+  };
   A.acts.pStart = () => {
-    const x = sel(), plan = A.paperPlan({ subjectId: x.subject, topicIds: x.topics, sub: x.sub, source: x.source, marks: x.marks, grade: x.grade });
+    const x = sel(), plan = shownPlan(x) || A.paperShow(x); A.ui.pshown = null;
     if (!plan.qs.length) { A.toast('No questions for this pick yet'); return; }
     const one = x.topics.length === 1;
     // questions count as seen now, even if the paper is thrown away, so the next paper picks others

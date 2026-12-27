@@ -58,3 +58,27 @@ Vectors named a, b, c now print in bold in vector geometry, as on the real paper
 |---|---|
 | A* | 1.3.1 circle touching both axes and a line; 1.3.2 sec and tan parameters with a range of k; 1.5.5 sum of cubes; 1.5.6 number of solutions as k changes; 1.5.7 one identity used three times; 1.5.8 rectangle in a sector; 1.6.6 dating a rock; 1.7.0 harder first principles; 1.7.2 triangle made by a tangent; 1.8.2 a line that splits an area; 1.8.5 unknown upper limit; 1.8.7 parts back to the first integral; 1.10.4 areas in a parallelogram |
 | B | 1.5.7 identity then an exact value; 1.7.4 point with a given gradient; 1.7.5 one connected rate; 1.8.5 divide, then integrate; 1.8.7 powers times ln x; 1.9.4 a model reaching a target |
+
+## Batch 6: more kinds for back-to-back papers (27 Dec 2026)
+
+`node tools/checks/paper-supply.cjs 40 maths` found the topics that could not fill three 40 mark papers in a row at a grade.
+124 questions, 25 kinds:
+
+| Module | Topics and kinds |
+|---|---|
+| `t_fill8.py` (`fi_`, B) | 1.2.2 height model, range of k with no real roots, hidden quadratics; 1.4.4 bouncing ball, two given terms; 1.4.6 negative powers, unknown constant, times a linear bracket; 1.5.7 addition formulae then solve, double angles then solve, find the mistake; 1.8.7 linear times exponential, ln x alone |
+| `t_p3s4.py` (`pt_`) | B: 2.4.2 normal then binomial, name each model, is a normal model suitable; 2.5.0 write the hypotheses, critical region, two-tailed correlation, the words of a test. A*: 2.3.1 a screening test used more than once |
+| `t_p3m4.py` (`mt_`, B) | 3.6.0 a tank of liquid, speeds compared, the newton in base units, find the mistakes |
+
+Every topic now gives at least three such papers at B and at A. `exam-math.js` now prints "in m²", "kg, m and s" and "N m" upright.
+
+## Batch 7: more A* kinds, so a second S paper is not the first one again (27 Dec 2026)
+
+Most Pure topics had three or four A* kinds, so S papers after the first asked the same things with new numbers. 242 questions, 49 kinds, at least two more kinds for each of these topics except 1.5.8 (one more):
+
+| Module | Topics and kinds |
+|---|---|
+| `t_top1.py` (`tp_`) | 1.1.0 a chain of inequalities, divisibility, no integers, proof from a root; 1.2.6 modulus of a quadratic, a line and a reciprocal curve, a hidden square; 1.3.1 circles touching an axis, the range of y/x, chord lengths; 1.4.4 odd terms, zigzag, exponential ratio; 1.5.7 half angles, a triple identity; 1.7.0 tangent at an inflection, convex trig, xⁿ ln x; 1.9.1 the limit of an iteration, an equation from an area; 1.10.4 area of a triangle, angle bisector, midpoints |
+| `t_top2.py` (`tp_`) | 1.3.2 two tangents, least distance; 1.5.5 cos to the fourth, viewing angle; 1.5.6 divide by cos squared, tan 2x = k tan x; 1.5.8 clock hands; 1.6.6 two exponentials, heating then cooling; 1.7.2 tangent through the origin, increasing for every x; 1.7.3 a damped wave, arctan; 1.7.4 folium, astroid; 1.7.5 shrinking sphere, mixing tank, growing patch; 1.8.2 two trig curves, tangent and root; 1.8.5 repeated factor, sec and cosec, a root removed; 1.8.7 bounded area, substitution then parts, x times a squared trig |
+
+`node tools/checks/paper-supply.cjs 40 maths` after any change.
