@@ -12,6 +12,7 @@ that still exist) is in `docs/flashcards.md`.
 - `play-cards.js`: puts the cards in the save, carries progress over, keeps the old cards, shows the card.
 - `play/index.html`, `card.js`, `card.css`, `kinds.js`, `engines.js`, `engines2.js`, `tables.js`: the page the card is on. It is laid over the
   study screen as a frame, because its styles and the app's share names. It saves nothing itself.
+- `play/rough.js`: the rough notes beside the card (below). It uses the app's own pen, `v4/pen.js` and `v4/big.js`.
 - `play/test-card.js`: marks right and wrong answers to a card. `tools/play/check.js` runs it here, and the app runs it on a fix
   before using it.
 - `card-fixes.js`: the comments on cards, the fixes ChatGPT sends back and the old versions. How it works: `docs/card-fixes.md`.
@@ -70,6 +71,13 @@ marked once and nothing on the question side can be changed. "Send to Claude" is
 the question, your answer, the marking and the full marks answer (`lesson` in `play/card.js`). Diagrams go as the data they are drawn from. On an iPad
 or phone it opens the share sheet. On a laptop it copies the words and opens a new chat at claude.ai with them filled in; a card too long for a link is
 pasted instead. `node tools/checks/teach-card.cjs` checks it on every kind of card.
+
+## Rough notes
+
+"Rough notes" in the top bar opens a sheet beside the card (under it on a narrow screen) to type or write on (Leith, 28 Dec 2026: "build a rough notes
+button i can use during cards"). It starts on Type on a laptop and on Pen on an iPad. Nothing on it is marked, sent or saved. It stays open from card to
+card, and each card gets a clean sheet, so a card that comes back a few cards later does not show its old working. Undo brings the last card's sheet
+back, "Clear" can be put back, and closing the cards throws every sheet away. Check: `node tools/checks/rough-notes.cjs`.
 
 ## Adding or changing cards
 

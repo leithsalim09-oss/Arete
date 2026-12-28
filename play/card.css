@@ -340,3 +340,43 @@ textarea.plan{min-height:250px}
 /* "I don't know this" beside Check: neither may shrink into the other, and on a phone the keyboard hint gives way */
 .foot .line2,.foot .ink{flex:none}
 @media(max-width:620px){.fr .foot .hint{display:none}.fr .foot{gap:8px}.fr .foot .line2{padding:0 14px}.fr .foot .ink{margin-left:auto;padding:0 18px}}
+
+/* rough notes: a sheet beside the card, or under it on a narrow screen. The card moves over, so neither covers the other */
+#rough span+span{display:none}
+#rough[aria-expanded=true]{background:var(--hi);color:#101011;border-color:var(--hi)}
+.rough{--rw:clamp(400px,42vw,620px);position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));bottom:max(14px,env(safe-area-inset-bottom));right:14px;width:var(--rw);display:flex;flex-direction:column;background:#fdfbf5;color:var(--ink);color-scheme:light;border:1px solid #a49c8b;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0006;animation:roughin .28s var(--ease)}
+@keyframes roughin{from{opacity:0;transform:translateX(40px)}}
+.rough header{flex:none;display:flex;align-items:center;gap:4px;padding:8px;border-bottom:1px solid #0000001f;background:#f3eee2}
+.rough header>button{min-height:44px;padding:0 13px;border-radius:999px;font-size:15px;color:var(--ink2)}
+.rough header>button:hover:not([disabled]){background:#0000000d;color:var(--ink)}
+.rough header>button[disabled]{opacity:.38;cursor:default}
+.rough header>button[aria-pressed=true]{background:#00000014;color:var(--ink)}
+.rough .seg{margin-right:auto;background:#fffdf8}
+.rough .seg button{padding:0 14px}
+.rough [data-k=close]{width:44px;padding:0!important;display:grid;place-items:center}
+.rough [data-k=close] svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sheetbox{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.rough .pad{position:relative;height:1700px;background:repeating-linear-gradient(transparent 0 33px,#d5d0c4 33px 34px);cursor:crosshair;touch-action:pan-y}
+.rough[data-tool=rub] .pad{cursor:cell}
+.rough .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rough[data-tool=type] .pad canvas{pointer-events:none}
+.rough .pad p{position:absolute;left:20px;top:0;font-size:16px;line-height:34px;color:#7b7467;pointer-events:none}
+.rough textarea{position:absolute;inset:0;height:100%;padding:0 20px;border:0;border-radius:0;background:none;box-shadow:none;resize:none;overflow:hidden;font-size:17px;line-height:34px}
+.rough:not([data-tool=type]) textarea{pointer-events:none}
+.jotting .heap{display:none}
+@media(min-width:1000px){
+  .jotting{--rw:clamp(400px,42vw,620px)}
+  .jotting .top{padding-left:24px;padding-right:calc(var(--rw) + 34px)}
+  .jotting .stage{padding-right:calc(var(--rw) + 34px);padding-left:20px}
+  .jotting .card{width:min(600px,100%)}
+}
+@media(max-width:999px){
+  .rough{top:auto;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;height:44vh}
+  .jotting .stage{padding-bottom:calc(44vh + 30px)}
+  @keyframes roughin{from{opacity:0;transform:translateY(40px)}}
+}
+@media(max-width:620px){
+  #rough span:first-child{display:none}#rough span+span{display:inline}
+  .top .pill{padding:0 14px}
+  .rough header{gap:0;padding:6px}.rough .seg button{padding:0 9px;min-width:0}.rough header>button{padding:0 8px;font-size:14px}.rough [data-k=close]{width:38px}
+}
