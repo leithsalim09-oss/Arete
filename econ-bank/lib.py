@@ -54,6 +54,13 @@ def L9():
             note("Level 2 (4–6 marks): reasonable but may be confused in places; some relevant knowledge and application; analysis not fully developed; may include a relevant diagram"),
             note("Level 1 (1–3 marks): brief or superficial; very limited knowledge and application; little or no chain of reasoning; diagram missing, inaccurate or not used")]
 
+def L10():
+    """The first question of the Paper 3 investigation: a judgement on data"""
+    return [exact(10),
+            note("Level 3 (8–10 marks): well organised; develops at least three well-chosen issues; sound knowledge with few errors; effective use of the data in the named extract; recognises some of the limits of the data; ends with a supported judgement on the question"),
+            note("Level 2 (4–7 marks): some issues developed, but the answer may be one-sided or confused in places; some relevant use of the data; the judgement is weak or only partly supported"),
+            note("Level 1 (1–3 marks): brief or superficial; data copied without explaining what it shows; no real judgement")]
+
 def L15():
     return [exact(15),
             note("Level 3 (11–15 marks): well organised; develops a selection of key issues; sound knowledge with few errors; good application; well-focused analysis with clear chains of reasoning; diagrams, where used, accurate and referred to"),
