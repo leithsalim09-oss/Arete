@@ -9,7 +9,8 @@
 (function () {
   const A = window.A, C = (A.climb = {}), L = ['B', 'A', 'A*', 'S'], gi = (g) => L.indexOf(g);
   const S = C.SET = {
-    FULL: { maths: 24, cs: 24, econ: 14 },   // marks of perfect answers that fill a bar (in Economics, the written one)
+    FULL: { maths: 20, cs: 20, econ: 14 },   // marks of perfect answers that fill a bar (in Economics, the written one)
+    LINE: 25,                                // how far under pole an answer stops filling the bar and starts to drain it
     MC: { B: 6, A: 7, 'A*': 8, S: 9 },       // Economics: multiple choice right out of ten, on the bar and in Q1 of the claim lap
     MISS: 0.5,                               // a mark lost below the line costs this much of a mark gained
     BAD: 0.5, REST: 3,                       // a round under half marks is a bad one. Two in a row rest the grade for 3 days
@@ -21,6 +22,8 @@
   const today = () => A.dayKey(A.fc.dayStart()), plus = (k, n) => A.dayKey(A.fromKey(k) + n * A.DAY), sidOf = (id) => { const t = A.topic(id); return t ? t.subject.id : ''; };
   // the share of the marks that is pole. An Economics essay with 70% of its marks is already an A* answer, so its lines are lower
   C.pole = (sid, g) => (g === 'S' ? 85 : sid === 'econ' ? { B: 65, A: 70, 'A*': 75 }[g] || 70 : 75);
+  // the share of a question's marks that leaves the bar where it is. Above it fills, below it drains
+  C.line = (sid, g) => C.pole(sid, g) - S.LINE;
   C.mcNeed = (g, n) => Math.ceil(n * S.MC[g] / 10 - 1e-9);
 
   /* ---------- the questions behind each grade, worked out from whatever is in the bank ---------- */
@@ -151,9 +154,9 @@
   C.drop = (id) => { const r = C.rec(id); if (r) { r.cur = null; touch(r); A.save(); } };
 
   /* ---------- the bar ---------- */
-  // what one answer does to the bar, in percent. Nothing changes a little under pole; above it fills, below it drains slowly
+  // what one answer does to the bar, in percent. Above the line (C.line) it fills, below it drains slowly
   C.move = (id, g, q, share) => {
-    const sid = sidOf(id), z = C.pole(sid, g) / 100 - 0.15, R = rung(id, g), full = Math.max(10, Math.min(S.FULL[sid] || 24, R ? marks(R.pool.filter((x) => !long(x) && x.type !== 'mcq')) * 0.8 : 24)), m = Math.min(12, A.qMarks(q));
+    const sid = sidOf(id), z = C.line(sid, g) / 100, most = S.FULL[sid] || S.FULL.maths, R = rung(id, g), full = Math.max(10, Math.min(most, R ? marks(R.pool.filter((x) => !long(x) && x.type !== 'mcq')) * 0.8 : most)), m = Math.min(12, A.qMarks(q));
     const again = q.lastSeen && Date.now() - q.lastSeen < S.SAME * A.DAY ? 0.5 : 1;
     return 100 * m / full * (share >= z ? (share - z) / (1 - z) * again : -(z - share) / z * S.MISS);
   };

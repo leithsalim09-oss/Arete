@@ -30,6 +30,13 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   };
   const rounds = async (t, share, until, most = 30) => { let n = 0; while (n < most && !(await until())) { await sit(t, () => share); n++; } return n; };
 
+  /* ---------- what a round is worth: the line is 25 under pole, and 20 marks of perfect answers fill a bar ---------- */
+  const worth = await p.evaluate(() => {
+    const C = A.climb, T = (n) => A.state.subjects.flatMap((s) => s.topics).find((t) => t.name.startsWith(n)).id, m = T('1.7.4'), pool = C.rungs(m)[0].pool.filter((q) => !q.lastSeen);
+    let pair; for (const a of pool) { const b = pool.find((q) => q !== a && A.qMarks(q) + A.qMarks(a) === 13); if (b) { pair = [a, b]; break; } }
+    const at = (s) => pair.reduce((n, q) => n + C.move(m, 'B', q, s), 0); return { nine: at(9 / 13), all: at(1), half: at(0.5), low: at(0.3), lines: [C.line('maths', 'B'), C.line('cs', 'A*'), C.line('maths', 'S'), C.line('econ', 'B'), C.line('econ', 'A')], poles: [C.pole('maths', 'B'), C.pole('cs', 'S'), C.pole('econ', 'B')] };
+  });
+  assert.ok(Math.abs(worth.nine - 25) < 1, '9/13 gives about 25%'); assert.ok(Math.abs(worth.all - 65) < 1, 'full marks on 13 give about 65%'); assert.equal(worth.half, 0); assert.ok(worth.low < 0); assert.deepEqual(worth.lines, [50, 50, 60, 40, 45]); assert.deepEqual(worth.poles, [75, 85, 65], 'pole has not moved');
   /* ---------- a Maths topic from nothing ---------- */
   const m = await id('1.7.4'); assert.equal(await look(m), null); assert.match(await sit(m, () => 1, 'round'), /round/i);
   let g = await look(m); assert.equal(g.g, ''); assert.equal(g.next, 'B'); assert.ok(g.p > 0 && !g.ready, 'a round fills the bar');

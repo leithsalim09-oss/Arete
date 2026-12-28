@@ -5,15 +5,22 @@ under B shows no letter, only how far it is towards B. Real school results keep 
 
 Code: `climb.js` (the rules, `A.climb`), `v4/climb.js` and `v4/climb.css` (the pages, `#/climb?t=<topic id>`), `grades.js`
 (what grade a topic holds), `countdown.js` (exam countdown), `elo.js` (rating maths). Check: `node tools/checks/climb.cjs`.
-All the numbers below sit together in `C.SET` and `C.pole` at the top of `climb.js`.
+All the numbers below sit together in `C.SET`, `C.pole` and `C.line` at the top of `climb.js`.
 
 It replaced the 10, 20 and 40 mark buttons in the Mocks books. Those gave no way to finish a grade, and saved nothing between sittings.
 
 ## Rounds fill a bar
 
 - Each grade has a bar. A **round** is about two questions at the grade being climbed, marked straight away and saved. Stop after any round.
-- A mark gained fills the bar a little and a mark lost drains half as much. 24 marks of perfect answers fill it (14 written marks in
-  Economics). A question seen in the last 14 days counts for less.
+- **The line is 25 points under pole:** 50% of a question's marks for B, A and A\* in Maths and Comp Sci, and 60% for S. In Economics
+  (written answers) it is 40, 45, 50 and 60%. Each question is taken by itself. Marks above the line fill the bar, and marks under it drain
+  it at half the speed. Exactly on the line, the bar stays where it is.
+- 20 marks of perfect answers fill the bar (14 written marks in Economics, fewer in a topic with very few questions, never under 10).
+  So a round of 13 marks moves it about 25% for 9/13 and 65% for full marks. No single question counts for more than 12 marks.
+- A question seen in the last 14 days fills half as much. It drains the same.
+- The line only moves the bar. Whether a round is good is still judged at pole (75% in Maths and Comp Sci), and so is the claim lap.
+- **Changed 28 Dec 2026** (Leith: progress was too slow, 9/13 moved it 13%). The line was 15 points under pole and 24 marks filled the bar.
+  Bars already part full stayed where they were.
 - Questions go to sub-topics not tried yet first, then to the weakest.
 - **A round under half marks is a bad one. Two in a row rest the grade for 3 days**, and Areté offers cards, videos and easier rounds.
   A good easier round brings it back a day sooner. Nothing is lost by resting.
