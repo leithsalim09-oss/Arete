@@ -3,7 +3,7 @@
 Leith, 28 Dec 2026: every Pure question was exam style and none was rated under 1560, so there was nothing easy to start
 a topic on. A drill is one method and nothing else.
 
-- **Questions:** 2,425 in 302 kinds, on all 63 Pure topics, in their own pack, `packs-maths-drills.js` (pack `maths-drills`).
+- **Questions:** 2,498 in 309 kinds, on all 63 Pure topics, in their own pack, `packs-maths-drills.js` (pack `maths-drills`).
 - **Where they are written:** `tools/bankgen/t_drill1.py` (the first four topics), then `t_drill2.py` (algebra, functions, coordinate
   geometry), `t_drill3.py` (sequences, trig, exponentials and logs) and `t_drill4.py` (calculus, numerical methods, vectors). The last
   three are tables of numbers on `drillkit.py`.
@@ -15,15 +15,15 @@ a topic on. A drill is one method and nothing else.
 - **Checks:** `node tools/checks/maths-drills.cjs` reads each printed question alone and works it out by numbers: roots by searching,
   areas by adding strips, derivatives by small steps, integrals by differentiating the answer, differential equations by following the
   slope, sectors and triangles by drawing them. It shares no code with the generator. Its reader of printed maths is
-  `tools/checks/maths-drills/read.cjs`, and a kind with no check fails. Two kinds are words, not sums, so only their wording is
+  `tools/checks/maths-drills/read.cjs`, and a kind with no check fails. A few kinds are words, not sums, so only their wording is
   checked: the start of a proof by contradiction, and the sentence part of "show that" answers.
 - **Status:** every Pure topic has drills. Leith was shown the first four topics and said yes to the rest on 28 Dec 2026.
 
 | Topic | Kinds | Questions |
 |---|---|---|
-| 1.3.0 Straight lines | 11: gradient, crossing the axes, triangle with the axes, midpoint, other end from the midpoint, length, perpendicular gradient, equation, parallel line, perpendicular line, reading a model | 91 |
+| 1.3.0 Straight lines | 14: where two lines meet, the midpoint and gradient of a perpendicular bisector, its equation, gradient, crossing the axes, triangle with the axes, midpoint, other end from the midpoint, length, perpendicular gradient, equation, parallel line, perpendicular line, reading a model | 125 |
 | 1.2.2 Quadratics | 9: factorising, formula, completing the square (two kinds), turning point, discriminant, equal roots, a hidden quadratic, a time from a height | 78 |
-| 1.2.10 Functions in modelling | 9: when it reaches 0, a and b from two points, inverse proportion, starting value, greatest value, finding k, an arch, percentage error, an area formula | 72 |
+| 1.2.10 Functions in modelling | 11: a limitation (linear and quadratic), when it reaches 0, a and b from two points, inverse proportion, starting value, greatest value, finding k, an arch, percentage error, an area formula | 89 |
 | 1.7.2 Applications | 10: gradient, tangent, normal, turning point, stationary points of a cubic, maximum or minimum, increasing at a point, increasing over a range, greatest value, least value | 80 |
 | 1.1.0 Methods of proof | 5 | 40 |
 | 1.2.0 Indices | 4 | 32 |
@@ -68,7 +68,7 @@ a topic on. A drill is one method and nothing else.
 | 1.7.5 Constructing differential equations | 4 | 32 |
 | 1.8.0 Fundamental theorem | 4 | 32 |
 | 1.8.1 Standard integrals | 4 | 32 |
-| 1.8.2 Definite integrals and areas | 5 | 40 |
+| 1.8.2 Definite integrals and areas | 7 | 62 |
 | 1.8.3 Limit of a sum | 4 | 32 |
 | 1.8.4 Integration by substitution | 5 | 40 |
 | 1.8.5 Partial fractions in integration | 4 | 32 |
@@ -86,6 +86,9 @@ a topic on. A drill is one method and nothing else.
 | 1.10.4 Vector problem solving | 7 | 56 |
 
 The kinds on each topic are the second name in each `K(...)` line of its module.
+
+`t_drill5.py` holds the steps Leith missed on the evening of 28 December 2026: the perpendicular bisector, where two lines meet, total area
+when the crossing point is not given, and naming a limitation. A skill question of 5 marks or more is not dealt as a drill (`SHORT` in `climb.js`).
 
 New drills go in a new module at the end of the `maths-drills` list in `gen.py`, so these keep their ids. Give every kind a new `tpl`
 name, and add its check to `tools/checks/maths-drills/`.

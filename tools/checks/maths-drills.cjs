@@ -31,6 +31,13 @@ const model = (q) => { const m = q.match(/(?:modelled|given) by\s+([A-Z]|[a-z])%
 
 const twoPoints = (q) => { const [a, b] = points(q); return [a, b]; };
 const isLine = (s, m, p) => { const f = fn(s.split('y = ').pop()); near(f(1) - f(0), m); near(f(p[0]), p[1]); };
+// words, not a sum: it has to be about the situation, and "negative when t > 8" has to be true
+const limitation = (q, it) => {
+  const said = last(it).split('for example: ')[1], m = said.match(/^([A-Za-z]) is negative when (\w) > ([\d.]+)/); assert.ok(said.length > 30 && !/accurate|human error/.test(said)); assert.match(q, /State one limitation/);
+  const [, y, v, s] = q.match(/modelled by\n(\w) = (.*?([a-zA-Z]).*)\n/) ? [0, q.match(/modelled by\n(\w)/)[1], q.match(/modelled by\n\w = .*?([a-zA-Z])/)[1], q.match(/modelled by\n\w = (.+)\n/)[1]] : assert.fail(q), f = fn(s, v);
+  assert.ok(new RegExp(', (£?)' + y + '[ ,%]').test(q) && new RegExp('\\b' + v + '\\b|£' + v).test(q.split(' is modelled')[0]), 'letters not explained');
+  if (m) { assert.deepEqual([m[1], m[2]], [y, v]); near(f(+m[3]), 0); assert.ok(f(+m[3] + 0.01) < 0 && f(+m[3] + 50) < 0 && f(+m[3] - 0.01) > 0); }
+};
 const DRILLS = {
   dr_line_gradient: (q, it) => { const [a, b] = twoPoints(q), m = num(last(it)); near(a[1] + m * (b[0] - a[0]), b[1]); },
   dr_line_axes: (q, it) => { const f = line(q.match(/equation ([^\n]+)/)[1]); near(points(row(it, 1))[0][1], f(0)); near(points(row(it, 0))[0][0], roots(f)[0]); },
@@ -42,6 +49,10 @@ const DRILLS = {
   dr_line_equation: (q, it) => isLine(last(it), num(q.match(/gradient (\S+)/)[1]), points(q)[0]),
   dr_line_parallel: (q, it) => { const f = line(q.match(/equation ([^\n]+)/)[1]); isLine(last(it), f(1) - f(0), points(q)[0]); },
   dr_line_perp: (q, it) => { const f = fn(eqn(q)); isLine(last(it), turn(f(1) - f(0)), points(q)[0]); },
+  dr_line_bis_start: (q, it) => { const [a, b] = twoPoints(q), m = points(row(it, 0))[0], g = num(last(it)), on = [m[0] + 1, m[1] + g]; [m, on].forEach((p) => near(Math.hypot(p[0] - a[0], p[1] - a[1]), Math.hypot(p[0] - b[0], p[1] - b[1]))); near((m[0] - a[0]) * (b[1] - a[1]), (m[1] - a[1]) * (b[0] - a[0])); near(num(row(it, 1)), (b[1] - a[1]) / (b[0] - a[0])); },
+  dr_line_bisector: (q, it) => { const [a, b] = twoPoints(q), s = last(it).split(',')[0], f = line(s); [-4, 0, 7].forEach((x) => near(Math.hypot(x - a[0], f(x) - a[1]), Math.hypot(x - b[0], f(x) - b[1]))); assert.match(s, /^\d*x [+-] \d*y( [+-] \d+)? = 0$/); const m = points(row(it, 0))[0]; near(f(m[0]), m[1]); near(num(row(it, 1)) * num(row(it, 1).split('bisector is ')[1]), -1); }, // every point on it is as far from A as from B
+  dr_line_meet: (q, it) => { const [f, g] = [...q.matchAll(/has equation ([^\n]+)/g)].map((m) => line(m[1])), p = points(last(it))[0]; near(f(p[0]), p[1]); near(g(p[0]), p[1]); near(num(row(it, 1)), p[0]); const [k, n] = row(it, 0).split(': ')[1].split('x = '); near(num(n) / (k ? +k : 1), p[0]); assert.ok(Math.abs(f(1) - f(0) - g(1) + g(0)) > 1e-9); },
+  dr_model_limit: (q, it) => limitation(q, it), dr_model_limit_quad: (q, it) => limitation(q, it),
   dr_line_model: (q, it) => { const m = model(q), step = m.f(1) - m.f(0), [a, b] = nums(q.match(/values (.+) in this/)[1].replace(' and ', ' ; ')); near(Math.abs(step), a); near(m.f(0), b); assert.ok(nums(row(it, 0)).some((x) => x === a) && nums(row(it, 1)).some((x) => x === b)); assert.equal(/falls/.test(row(it, 0)), step < 0); },
   dr_quad_factor: (q, it) => same(last(it).split(' or ').map((s) => num(s.split('= ')[1])), roots(fn(q.match(/\n(.+) = 0/)[1]))),
   dr_quad_formula: (q, it) => { const [a, b] = last(it).slice(4).split(' ± '), s = new Function('return ' + js(b))(); same([+a + s, +a - s], roots(fn(q.match(/\n(.+) = 0/)[1]))); },
