@@ -58,8 +58,8 @@
     return (m.rungs[id] = out);
   };
   // drills: short skill questions, marked straight away. They are never in a grade's pool, so they cannot fill or drain a bar
-  const DRILLS = 5;
-  C.drills = (id) => A.qPool({ topicId: id, style: 'skill', noTrace: true }).filter((q) => (A.fmtOf(q) === 'exam' || q.type === 'mcq') && A.parts.ok(q));
+  const DRILLS = 5, SHORT = 4; // a 6 or 7 mark question tagged as a skill is not a drill
+  C.drills = (id) => A.qPool({ topicId: id, style: 'skill', noTrace: true }).filter((q) => (A.fmtOf(q) === 'exam' || q.type === 'mcq') && A.qMarks(q) <= SHORT && A.parts.ok(q));
   const rung = (id, g) => C.rungs(id).find((r) => r.g === g);
   const open = (l) => l.filter((q) => A.parts.ok(q)); // half a topic revised: only the parts that are done (parts.js)
   const partOf = (q) => q.subtopic || 'The rest';
