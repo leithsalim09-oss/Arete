@@ -72,9 +72,9 @@
     const p = APP.running(); p.picks = {}; attach(P, p, V.book('paper:' + p.start)); APP.keep(P);
   };
   const attach = (P, p, book) => { p.picks = p.picks || {}; Object.assign(P, { p, book, t0: p.start, picks: p.picks, ticks: p.ticks, ink: book.pads }); };
-  APP.resume = async (P, p) => { attach(P, p, await V.loadBook('paper:' + p.start)); const s = p.sim; Object.assign(P, { spent: s.spent && s.spent.length === P.qs.length ? s.spent : P.spent, seen: s.seen || {}, flags: s.flags || {}, tall: s.tall || {}, used: p.end ? (p.end - p.start) / 1000 : 0 }); };
+  APP.resume = async (P, p) => { attach(P, p, await V.loadBook('paper:' + p.start)); const s = p.sim; Object.assign(P, { spent: s.spent && s.spent.length === P.qs.length ? s.spent : P.spent, seen: s.seen || {}, flags: s.flags || {}, tall: s.tall || {}, ai: s.ai || {}, used: p.end ? (p.end - p.start) / 1000 : 0 }); };
   const mine = (P) => !!P && !!P.p && !P.quali && app.ui.paper === P.p;
-  APP.keep = (P) => { if (!mine(P)) return; Object.assign(P.p.sim, { spent: P.spent.map((x) => Math.round(x * 10) / 10), seen: P.seen, flags: P.flags, tall: P.tall, pg: P.pg, u: P.u }); A.paperKeep(); };
+  APP.keep = (P) => { if (!mine(P)) return; Object.assign(P.p.sim, { spent: P.spent.map((x) => Math.round(x * 10) / 10), seen: P.seen, flags: P.flags, tall: P.tall, ai: P.ai || {}, pg: P.pg, u: P.u }); A.paperKeep(); };
   APP.inked = (P) => { if (mine(P)) V.saveBook(P.book); };
   APP.finish = (P) => { if (!mine(P)) return; P.p.end = Date.now(); P.p.phase = 'mark'; APP.keep(P); };
   // hands it in: ratings, grades and history. all: the writing of one question as one page, the way Space and the marking page keep it
