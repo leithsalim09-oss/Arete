@@ -24,13 +24,13 @@
     let at = 0; units.forEach((u) => { u.m = sum(u.is, (i) => qs[i].m); u.a = at / marks; at += u.m; u.b = at / marks; u.name = u.is.length > 1 ? qs[u.is[0]].n + '–' + qs[u.is[u.is.length - 1]].last : qs[u.is[0]].last > qs[u.is[0]].n ? qs[u.is[0]].n + '–' + qs[u.is[0]].last : String(qs[u.is[0]].n); });
     const key = o.key || [o.sid, pl.rank, pl.ids.join()].join(), cars = F.field(key, o.sid, RATE[pl.rank] || 1550); cars.forEach((c) => { c.drop = F.drops(key, c, units, marks); });
     if (!o.apart && !o.key) GRID[key] = APP.grid(o.sid, cars) || GRID[key];
-    return { ...o, ...pl, key, cars, start: GRID[key] || null, pg: 0, qs, units, marks, u: 0, ticks: {}, picks: {}, flags: {}, ink: {}, tall: {}, spent: qs.map(() => 0), seen: {}, t0: 0, used: 0 };
+    return { ...o, ...pl, key, cars, start: GRID[key] || null, pg: 0, qs, units, marks, u: 0, ticks: {}, picks: {}, flags: {}, ink: {}, over: {}, tall: {}, spent: qs.map(() => 0), seen: {}, t0: 0, used: 0 };
   };
   const print = (q, live) => {
     let h = q.h;
     if (P.sid === 'econ') { let n = q.n; h = h.replace(/<span class="aq-num" aria-label="Question \d+"><b>\d<\/b><b>\d<\/b><\/span>/g, () => { const s = two(n); return `<span class="aq-num" aria-label="Question ${n++}"><b>${s[0]}</b><b>${s[1]}</b></span>`; }); }
     if (q.k === 'mcq') { const d = document.createElement('div'); d.innerHTML = h; $$('.aq-opt', d).forEach((b, i) => { if (live) { b.disabled = false; b.removeAttribute('disabled'); b.removeAttribute('data-act'); b.dataset.opt = q.id; b.dataset.i = i; } const on = P.picks[q.id] === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (!live && i === q.a) b.classList.add('right'); if (!live && on && i !== q.a) b.classList.add('wrong'); }); h = d.innerHTML; }
-    return h;
+    return `<div class="qink" data-on="${q.id}">${h}</div>`; // you can write on it (W.over)
   };
   const uName = (u) => (u.name.includes('–') ? 'Questions ' + u.name.replace('–', ' to ') : 'Question ' + u.name), each = () => P.mins * 60 / P.marks;
 
@@ -178,7 +178,7 @@
     if (!P.quali && !n) return { cover: cover(P) }; const i = P.quali ? P.seg : n - 1, q = P.qs[P.units[i].is[0]]; if (!P.quali || P.stage !== 'mark') return leaves(i, true);
     return { l: marked(i), r: isEssay(q) ? `<section class="ms3"><h2>Marked by Claude</h2><p>A mark you drop adds ${F.DROP.quali} seconds.</p><div data-essay="${q.id}">${essayHtml(q)}</div></section>` : `<section class="ms3"><h2>Mark your lap</h2><p>Tick each mark you earned. A mark you drop adds ${F.DROP.quali} seconds.</p><div class="rows">${rowsHtml(q)}</div><p class="acts"><button class="line" data-do="copy">Copy page</button></p></section>` };
   };
-  const ready2 = (el, n, on) => { [...el.querySelectorAll('.pad[data-q]')].forEach((h) => W.pad(h, P.ink, h.dataset.q, !on || P.stage === 'mark')); };
+  const ready2 = (el, n, on) => { [...el.querySelectorAll('.pad[data-q]')].forEach((h) => W.pad(h, P.ink, h.dataset.q, !on || P.stage === 'mark')); [...el.querySelectorAll('.qink')].forEach((h) => W.over(h, P.over, h.dataset.on, !on || P.stage === 'mark')); };
   const bookIn = (count, at) => { B = window.BOOKLET($('.bookwrap'), { count, page, ready: ready2, turned: (n) => turned(n), end: () => finish() }); laid(); if (at) B.go(at, true); };
   const sit = (pg = 0) => {
     state('sit'); W.tool.last = []; W.tool.rub = false; document.body.classList.remove('rubbing'); begin(); P.mark = Date.now(); live.slot = [];
@@ -239,7 +239,7 @@
     const why = (q) => q.s[0].h.replace(/^\s*Answer:?\s*[A-D]\b\.?\s*/i, '').replace(/^[a-z]/, (z) => z.toUpperCase());
     $('.bookwrap').innerHTML = u.mcq ? `<div class="marking"><div class="pg qp"><div class="scr">${marked(i)}</div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">Multiple choice, marked for you</p></div><b class="qgot"></b></header><div class="mcl">${u.is.map((k) => { const q = P.qs[k], p = P.picks[q.id], ok = got(q); return `<div class="${ok ? 'y' : 'n'}"><b>${q.n}</b><p class="abcd">${[0, 1, 2, 3].map((z) => `<i class="${z === q.a ? 'right' : z === p ? 'wrong' : ''}">${'ABCD'[z]}</i>`).join('')}</p><em>${ok ? 'Right' : p == null ? `No answer. It is ${'ABCD'[q.a]}` : `You put ${'ABCD'[p]}. It is ${'ABCD'[q.a]}`}</em><p class="why">${why(q)}</p></div>`; }).join('')}</div></section></div>`
       : ((q) => `<div class="marking"><div class="pg qp"><div class="scr">${marked(i)}</div></div><section class="ms"><header><div><h2>${uName(u)}</h2><p class="soft">${isEssay(q) ? 'Marked by Claude' : P.done ? 'Handed in, so the marks are final' : 'Tick each mark you earned'}</p></div><b class="qgot"></b></header>${isEssay(q) ? `<div class="rows" data-essay="${q.id}">${essayHtml(q)}</div>` : `<div class="rows">${rowsHtml(q)}</div><p class="acts"><button class="line" data-do="all">Full marks</button><button class="line" data-do="none">No marks</button><button class="line" data-do="copy">Copy page</button></p>`}</section></div>`)(P.qs[u.is[0]]);
-    $$('.marking .pad[data-q]').forEach((h) => { W.pad(h, P.ink, h.dataset.q, true); });
+    $$('.marking .pad[data-q]').forEach((h) => { W.pad(h, P.ink, h.dataset.q, true); }); $$('.marking .qink').forEach((h) => W.over(h, P.over, h.dataset.on, true));
     $('[data-do=mprev]').disabled = !i; $('[data-do=mnext]').textContent = last ? 'See the result' : 'Next question'; APP.keep(P); $$('.tower button').forEach((b, k) => b.setAttribute('aria-current', k === i)); score();
   };
   const score = () => {
@@ -298,7 +298,7 @@
     next: () => B.next(1), prev: () => B.next(-1), finish: () => finish(),
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); APP.keep(P); },
     more: () => { const q = P.qs[P.units[P.u].is[0]]; P.tall[q.id] = (P.tall[q.id] || 0) + 1; B.redraw(); APP.keep(P); const l = $$('.bk .scr'), z = l[l.length - 1]; z.scrollTop = z.scrollHeight; },
-    share: (b) => { const q = P.qs.find((z) => z.id === b.dataset.q); window.ESSAY.copy(q, b); }, copy: (b) => { const l = b.dataset.q ? [P.qs.find((z) => z.id === b.dataset.q)] : P.quali ? [P.qs[P.seg]] : P.units[P.u].is.map((i) => P.qs[i]); window.COPY.go(b, APP.copy(l.map((q) => ({ id: q.id, picked: P.picks[q.id], pad: inkOf(P, q) })))); }, mnext: () => { const q = P.qs[P.units[P.u].is[0]]; if (ai(q).at !== 'run') P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.lapline') : b).focus({ preventScroll: true }); },
+    share: (b) => { const q = P.qs.find((z) => z.id === b.dataset.q); window.ESSAY.copy(q, b); }, copy: (b) => { const l = b.dataset.q ? [P.qs.find((z) => z.id === b.dataset.q)] : P.quali ? [P.qs[P.seg]] : P.units[P.u].is.map((i) => P.qs[i]); window.COPY.go(b, APP.copy(l.map((q) => ({ id: q.id, picked: P.picks[q.id], pad: inkOf(P, q), over: P.over[q.id] })))); }, mnext: () => { const q = P.qs[P.units[P.u].is[0]]; if (ai(q).at !== 'run') P.seen[P.u] = true; if (P.u === P.units.length - 1) result(); else mark(P.u + 1); }, mprev: () => mark(P.u - 1), times: () => { const b = $('.times'); b.hidden = !b.hidden; $('[data-do=times]', b.hidden ? $('.lapline') : b).focus({ preventScroll: true }); },
     all: () => { const q = P.qs[P.units[P.u].is[0]]; P.ticks[q.id] = Object.fromEntries(q.s.map((r, i) => [i, r.m && !r.alt ? (isLvl(r) ? r.m : true) : 0])); P.seen[P.u] = true; mark(P.u); }, none: () => { P.ticks[P.qs[P.units[P.u].is[0]].id] = {}; P.seen[P.u] = true; mark(P.u); },
     again: (b) => { const t = TOPIC[b.dataset.t]; Object.assign(own, { sid: P.sid, rank: P.rank, marks: 25, topics: [t.id], chap: t.group }); pick = 'own'; before(); }
   };
@@ -332,7 +332,7 @@
   // the drive rests while the pen is down, so ink never lags
   // it stays at rest between strokes, and moves on once you have stopped writing for a second
   let lifted = 0; const still = (on) => { if (drive) drive.hold = on; };
-  view.addEventListener('pointerdown', (e) => { if (e.target.closest('.pad')) { clearTimeout(lifted); still(true); } }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(lifted); lifted = setTimeout(() => still(false), 1000); }, true);
+  view.addEventListener('pointerdown', (e) => { if (e.target.closest('.pad, .inkable')) { clearTimeout(lifted); still(true); } }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(lifted); lifted = setTimeout(() => still(false), 1000); }, true);
   window.RACE = { drive: () => drive, book: () => B, paper: () => P, leave: () => { if (P && document.body.dataset.view === 'sit') book(); APP.keep(P); } };
   // a race that was running when the page closed carries on where it was
   const carry = async (run) => {

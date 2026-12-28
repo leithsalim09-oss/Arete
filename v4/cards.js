@@ -119,13 +119,13 @@
     const { s, c } = now(), t = Date.now(); let hint = -1;
     if (s.flipped && c.type === 'scheme') { const k = s.got.filter(Boolean).length; hint = k === c.points.length ? 2 : k ? 1 : 0; }
     $('#rate').innerHTML = s.flipped ? ['Again', 'Hard', 'Good', 'Easy'].map((n, i) => `<button data-act="grade" data-g="${i}"${i === hint && s.got.some(Boolean) ? ' class="hint"' : ''}>${n}<small>${F.label(c, i, t)}</small></button>`).join('') : '<button class="go" data-act="flip">Show answer</button>';
-    const top = $('#show'), up = $('#flip').classList.contains('turned'); if (top) { top.textContent = up ? ((V.book('cards').pads[c.id] || []).length ? 'See my writing' : 'See the question') : 'Show answer'; top.className = up ? 'ghost' : 'go'; }
+    const top = $('#show'), up = $('#flip').classList.contains('turned'); if (top) { top.textContent = up ? (['pads', 'over'].some((k) => (V.book('cards')[k][c.id] || []).length) ? 'See my writing' : 'See the question') : 'Show answer'; top.className = up ? 'ghost' : 'go'; }
     const b = s.flipped ? $('#rate button:nth-child(3)') : [top, $('#rate button')].find((x) => x && x.offsetParent); if (b) b.focus({ preventScroll: true });
   };
   const onStudy = () => V.key() === 'study' && $('#flip');
   const turn = () => { const { s } = now(); if (flying) return; const up = $('#flip').classList.toggle('turned'); if (up && !s.flipped) { s.flipped = true; F.keep(); } if (s.flipped) rates(); };
   const oldFlip = A.acts.flip, oldTick = A.acts.tick, grade = F.answer;
-  const answer = (g) => { const s = A.ui.review; if (s && s.cur && s.flipped && !s.done) { const b = V.book('cards'); delete b.pads[s.cur]; delete b.tall[s.cur]; } grade(g); }; // done with the card, so its writing goes
+  const answer = (g) => { const s = A.ui.review; if (s && s.cur && s.flipped && !s.done) { const b = V.book('cards'); delete b.pads[s.cur]; delete b.over[s.cur]; delete b.tall[s.cur]; } grade(g); }; // done with the card, so its writing goes
   A.acts.flip = (el) => { if (onStudy()) turn(); else oldFlip(el); };
   A.acts.tick = (el) => {
     if (!onStudy()) { oldTick(el); return; }
@@ -178,7 +178,7 @@
       if ($('#playhost')) { const { s, c } = now(); A.playCards.show(s, c); return; }
       const f = $('#flip'); flying = false; if (!f) { const b = $('.fin .go'); if (b) b.focus(); return; }
       const { s, c } = now();
-      rates(); grab(f); V.pad($('.jot'), V.book('cards'), c.id, { jot: true });
+      rates(); grab(f); V.pad($('.jot'), V.book('cards'), c.id, { jot: true }); V.over($('#flip .ask'), V.book('cards'), c.id, { jot: true });
       if (!V.calm && !s.flipped) f.animate([{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
       if (s.sprint) { const el = $('#rv-time'), t = () => { el.textContent = A.clock(Date.now() - s.start); }; t(); A.ui.intervals.push(setInterval(t, 500)); }
     }

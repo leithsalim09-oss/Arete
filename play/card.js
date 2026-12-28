@@ -50,7 +50,19 @@ async function show(o) {
   if (!c.fixed) return go(c.card);
   try { go(c.card); } catch (e) { console.error(e); go(c.own); } // a fix can never stop a card from being played
 }
-function clear() { clearInterval(tick); stage.innerHTML = ''; top.innerHTML = ''; ROUGH.forget(); }
+function clear() { clearInterval(tick); inkbar.hidden = true; stage.innerHTML = ''; top.innerHTML = ''; ROUGH.forget(); }
+
+/* ---------- writing on the card itself, with a pencil or a mouse. It goes when the next card is dealt ---------- */
+const inkbar = document.createElement('div'); inkbar.className = 'inkbar'; inkbar.hidden = true; inkbar.setAttribute('role', 'group'); inkbar.setAttribute('aria-label', 'Your writing on the card');
+inkbar.innerHTML = '<button data-w="rub" aria-pressed="false">Rubber</button><button data-w="undo">Undo line</button><button data-w="clear">Clear writing</button>'; document.body.append(inkbar);
+function writeOn(face) {
+  const S = []; let rub = false;
+  const look = () => { if (!S.length) rub = false; inkbar.hidden = !S.length || !!face.closest('.turned'); inkbar.firstChild.setAttribute('aria-pressed', rub); face.classList.toggle('rubs', rub); };
+  // what you drag, draw on or type in keeps the pen to itself
+  const I = INKOVER(face, S, {not: '.ans svg, .foot, .cnr', rub: () => rub, changed: look});
+  inkbar.onclick = e => { const w = e.target.dataset.w; if (w === 'rub') rub = !rub; else if (w === 'undo') I.undo(); else if (w === 'clear') I.clear(); look(); };
+  look(); return {S, look};
+}
 
 function bar(o) {
   clearInterval(tick);
@@ -113,6 +125,7 @@ function draw(card, lv, o) {
       <section class="face bk"></section>
     </div></div>
     <div class="heap r" aria-hidden="true">${'<i></i>'.repeat(doneN)}${doneN ? `<small>${o.done} done</small>` : ''}</div>`;
+  const wrote = writeOn($('.face.fr')); ROUGH.over = () => wrote.S;
   parts.forEach((p, i) => KINDS[p.kind].draw(p, stage.querySelector(`.ans[data-p="${i}"]`), states[i]));
   const btn = $('#check');
   const els = [...stage.querySelectorAll('.fr .part')];
@@ -166,7 +179,7 @@ function draw(card, lv, o) {
     // what you were asked, wrote and got, kept with a comment so whoever fixes the card can see it
     const seenNow = (got, total) => { const d = document.createElement('div'); d.innerHTML = (L.ctx ? `<p>${L.ctx}</p>` : '') + parts.map(p => p.prompt ? `<p>${p.prompt}</p>` : '').join(''); return {asked: plain(d).slice(0, 1500), result: [...back.querySelectorAll(':scope > .part')].map(plain).join('\n').slice(0, 2500), got, total}; };
     // the marked card turns back to the question, with your answer still on it
-    const turn = q => { $('.flip').classList.toggle('turned', !q); window.scrollTo({top: 0}); setTimeout(() => { const b = q ? btn : $('#nx'); if (b) b.focus({preventScroll: true}); }, 450); };
+    const turn = q => { $('.flip').classList.toggle('turned', !q); wrote.look(); window.scrollTo({top: 0}); setTimeout(() => { const b = q ? btn : $('#nx'); if (b) b.focus({preventScroll: true}); }, 450); };
     toMarks = () => turn(false);
     const paint = () => {
       const ms = parts.map((p, i) => { const m = markOf(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);

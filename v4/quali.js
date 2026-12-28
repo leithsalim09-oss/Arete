@@ -82,7 +82,7 @@
   const lap = (r) => {
     const g = X.G(r), i = r.run.cur, q = g.qs[i], last = i === g.qs.length - 1, one = solo(r), cut = X.cutTime(r) * A.qx.factor();
     return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '0:00', r.attempt ? 'Second lap running' : 'Lap running',
-      `<div class="qsplit"><div class="zm-box"><div class="qz"><div class="qq">${V.question(q, i + 1)}</div><div class="qw"><div class="pad"><p>Write here with a pen or mouse, or use paper</p></div></div></div></div><div class="sheetact">${V.TOOLS}<button class="plain" data-act="v4taller">Add more lines</button>${one ? '<button class="plain secb" data-act="v4split"></button>' : ''}<button class="go" data-act="rkDone">${last ? 'Finish the lap' : 'Next question'}</button></div></div>`,
+      `<div class="qsplit"><div class="zm-box"><div class="qz"><div class="qq"><div class="qi">${V.question(q, i + 1)}</div></div><div class="qw"><div class="pad"><p>Write here with a pen or mouse, or use paper</p></div></div></div></div><div class="sheetact">${V.TOOLS}<button class="plain" data-act="v4taller">Add more lines</button>${one ? '<button class="plain secb" data-act="v4split"></button>' : ''}<button class="go" data-act="rkDone">${last ? 'Finish the lap' : 'Next question'}</button></div></div>`,
       `${one ? '<button class="go secb" data-act="v4split"></button>' : ''}<h2 id="proj"></h2><p class="soft">The grey car is on ${g.cut ? 'the cut' : 'pole pace'}, ${short(cut)}. Time limit ${short(g.limit)}.</p>`);
   };
   const progress = (r, S, T, e) => { const n = S.length, len = N / n, k = T.length, from = k ? T[k - 1] : 0; return k >= n ? N - 1 : k * len + (len - 8) * (1 - Math.exp(-1.6 * (e - from) / S[k].par)); };
@@ -90,7 +90,7 @@
     const S = sectors(r), g = X.G(r), f = A.qx.factor(), rivals = X.rivalTimes(r), cut = X.cutTime(r) * f; let seen = -1;
     const v = V.view(); $('.lap3').classList.toggle('split', v !== 'race'); $('.lap3').classList.toggle('full', v === 'page');
     if (v === 'page') { $('.zm-box').classList.add('on'); window.BIGPAGE($('.qz'), { finger: V.fingerOn }); }
-    drawMap(S.length); V.pad($('#sheet .pad'), book(r), padKey(r, r.run.cur)); V.tools();
+    drawMap(S.length); V.pad($('#sheet .pad'), book(r), padKey(r, r.run.cur)); V.over($('#sheet .qi'), book(r), padKey(r, r.run.cur)); V.tools();
     $('#cars').innerHTML = rivals.slice(0, 5).map((c) => `<circle r="4.5" fill="${car(c).c}" stroke="#101011" stroke-width="1.5"/>`).join('');
     const beat = () => {
       if (R() !== r || r.phase !== 'lap' || !$('#clock')) return;
@@ -118,7 +118,7 @@
   const mine = (r) => stat([['Clock', F(r.run.lap)], ['Marks', `${X.marksNow(r)} / ${X.G(r).marks}`], ['Penalty', '+' + V.mmss(penalty(r))]]);
   const steward = (r) => {
     const g = X.G(r);
-    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '', 'With penalties', `${g.qs.map((q, i) => `${V.question(q, i + 1)}<div class="pad seen" data-i="${i}" hidden></div><div class="ms3" data-ms="${i}">${rows(r, i)}</div>`).join('')}<div class="sheetact"><button class="plain" data-act="v4copy">Copy page</button><button class="plain" data-act="v4all">Full marks</button><button class="go" data-act="rkSubmit">Submit to the stewards</button></div>`, `<div id="mine">${mine(r)}</div>`);
+    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '', 'With penalties', `${g.qs.map((q, i) => `<div class="qi" data-i="${i}">${V.question(q, i + 1)}</div><div class="pad seen" data-i="${i}" hidden></div><div class="ms3" data-ms="${i}">${rows(r, i)}</div>`).join('')}<div class="sheetact"><button class="plain" data-act="v4copy">Copy page</button><button class="plain" data-act="v4all">Full marks</button><button class="go" data-act="rkSubmit">Submit to the stewards</button></div>`, `<div id="mine">${mine(r)}</div>`);
   };
   const settle = (r) => {
     const t = r.run.lap / A.qx.factor() + penalty(r), g = X.G(r); $('#mine').innerHTML = mine(r); $('#clock').textContent = V.mmss(t);
@@ -126,6 +126,7 @@
   };
   const runSteward = (r) => {
     drawMap(sectors(r).length); sect(sectors(r), splits(r)); settle(r);
+    $$('#sheet .qi').forEach((h) => V.over(h, book(r), padKey(r, +h.dataset.i), { read: true }));
     // your own working, only as tall as what you wrote
     $$('.pad.seen').forEach((h) => { const S = book(r).pads[padKey(r, +h.dataset.i)]; if (!S || !S.length) return; h.hidden = false; const z = h.clientWidth / 1000; h.style.height = Math.max(102, Math.ceil((Math.max(...S.map((s) => Math.max(...s.map((q) => q[1])))) * z + 24) / 34) * 34) + 'px'; V.pad(h, book(r), padKey(r, +h.dataset.i), { read: true }); });
   };

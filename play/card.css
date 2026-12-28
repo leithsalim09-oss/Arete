@@ -382,3 +382,10 @@ textarea.plan{min-height:250px}
   .top .pill{padding:0 14px}
   .rough header{gap:0;padding:6px}.rough .seg button{padding:0 9px;min-width:0}.rough header>button{padding:0 8px;font-size:14px}.rough [data-k=close]{width:38px}
 }
+
+/* the pencil's own buttons, once there is writing on the card (card.js) */
+.inkbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));translate:-50%;z-index:20;display:flex;gap:4px;padding:4px;border-radius:99px;background:#141517f2;border:1px solid #ffffff2e;box-shadow:0 10px 34px #0009}
+.inkbar[hidden]{display:none}
+.inkbar button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#f6f4ef;font:600 15px 'DM Sans',system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.inkbar [aria-pressed=true]{background:#fff;color:#111}
+.rubs{cursor:cell}

@@ -16,8 +16,8 @@
     t.oncomplete = () => { d.close(); ok(r && r.result); };
     t.onerror = () => { d.close(); no(t.error); };
   }));
-  const kept = (b) => /^(paper|lesson|climb):/.test(b.id);
-  const blank = (id) => { const b = { id, pads: {}, tall: {} }; books.set(id, b); return b; };
+  const kept = (b) => /^(paper|lesson|climb|stretch):/.test(b.id);
+  const blank = (id) => { const b = { id, pads: {}, tall: {}, over: {} }; books.set(id, b); return b; };
   // a book is one paper (kept) or one lap or card session (forgotten when the app closes)
   V.book = (id) => books.get(id) || blank(id);
   V.loadBook = async (id) => {
@@ -25,14 +25,14 @@
     const b = await work('readonly', (s) => s.get(id)).catch(() => null);
     if (books.has(id)) return books.get(id);
     if (!b) return blank(id);
-    books.set(id, b); return b;
+    b.over = b.over || {}; books.set(id, b); return b;
   };
   const write = (b) => {
     if (books.get(b.id) !== b) return; // thrown away while its last stroke was waiting to be saved
     b.t = Date.now(); b.dirty = false;
-    const { id, t, pads, tall, area } = b;
+    const { id, t, pads, tall, area, over } = b;
     work('readwrite', (s) => {
-      s.put({ id, t, pads, tall, area });
+      s.put({ id, t, pads, tall, area, over });
       const r = s.getAll();
       r.onsuccess = () => r.result.filter((x) => /^paper:/.test(x.id)).sort((x, y) => y.t - x.t).slice(KEEP).forEach((x) => s['delete'](x.id)); // the oldest papers' ink
     }).catch(() => {});
@@ -105,6 +105,13 @@
       host.taller = (px) => { book.tall[key] = host.offsetHeight + px; host.style.height = book.tall[key] + 'px'; save(book); };
     }
     I.fit(true);
+  };
+
+  // writing on the question itself (over.js), kept with the page under book.over and worked by the same Pen, Rubber, Undo and Finger
+  V.over = (host, book, key, opt = {}) => {
+    if (!host) return; const S = (book.over[key] = book.over[key] || []);
+    const o = window.INKOVER(host, S, { read: opt.read, not: opt.not, jot: opt.jot, rub: () => tool.rub, finger: () => tool.finger && !opt.jot, started: () => tool.last.push(host), changed: () => save(book), pen: () => { document.body.classList.add('haspen'); try { localStorage.setItem('arete-pen', '1'); } catch (_) { /* storage full */ } } });
+    if (o && o.undo) host.undo = o.undo;
   };
 
   V.TOOLS = '<div class="tools" role="group" aria-label="Pen"><button data-act="v4ink" data-ink="pen">Pen</button><button data-act="v4ink" data-ink="rub">Rubber</button><button data-act="v4ink" data-ink="undo">Undo</button><button data-act="v4ink" data-ink="finger" class="fing">Finger</button><button data-act="v4copy">Copy page</button></div>';
