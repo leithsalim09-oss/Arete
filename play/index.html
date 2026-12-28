@@ -16,6 +16,13 @@
 <script src="tables.js"></script>
 <script>window.CARDS = [];</script>
 <script src="kinds.js"></script>
+<script>
+// the app's pen (v4/pen.js) finds the page through these
+window.A = { v4: { $: (q, el) => (el || document).querySelector(q), $$: (q, el) => Array.from((el || document).querySelectorAll(q)) }, acts: {} };
+</script>
+<script src="../v4/big.js"></script>
+<script src="../v4/pen.js"></script>
+<script src="rough.js"></script>
 <script src="card.js"></script>
 </body>
 </html>

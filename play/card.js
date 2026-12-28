@@ -50,11 +50,11 @@ async function show(o) {
   if (!c.fixed) return go(c.card);
   try { go(c.card); } catch (e) { console.error(e); go(c.own); } // a fix can never stop a card from being played
 }
-function clear() { clearInterval(tick); stage.innerHTML = ''; top.innerHTML = ''; }
+function clear() { clearInterval(tick); stage.innerHTML = ''; top.innerHTML = ''; ROUGH.forget(); }
 
 function bar(o) {
   clearInterval(tick);
-  top.innerHTML = `<button class="pill" id="x">Close</button><div class="bar"><b style="width:${o.done + o.left ? o.done / (o.done + o.left) * 100 : 0}%"></b></div>${o.clock ? '<span class="clock"></span>' : ''}<span class="left">${o.left} left</span><button class="pill" id="undo"${o.canUndo ? '' : ' disabled'}>Undo</button>`;
+  top.innerHTML = `<button class="pill" id="x">Close</button><div class="bar"><b style="width:${o.done + o.left ? o.done / (o.done + o.left) * 100 : 0}%"></b></div>${o.clock ? '<span class="clock"></span>' : ''}<span class="left">${o.left} left</span>${ROUGH.button}<button class="pill" id="undo"${o.canUndo ? '' : ' disabled'}>Undo</button>`;
   $('#x').onclick = o.close; $('#undo').onclick = o.undo;
   if (o.clock) { const t = () => { $('.clock', top).textContent = fmt((Date.now() - o.clock) / 1000); }; t(); tick = setInterval(t, 500); }
 }
@@ -105,7 +105,7 @@ async function send(words, say) {
 }
 
 function draw(card, lv, o) {
-  bar(o);
+  bar(o); ROUGH.page(card.id + ':' + o.done);
   const L = level(card, lv, o.force, o.seen), parts = L.parts, states = parts.map(() => ({changed: () => upd()})), t0 = performance.now();
   window.scrollTo(0, 0);
   const leftN = Math.min(4, Math.max(0, o.left - 1)), doneN = Math.min(4, o.done);
