@@ -17,6 +17,7 @@ shows each question's style and has a button to switch it.
 | --- | --- |
 | Qualifying (Ranked weekends only) | Picked by difficulty, but leaning towards the style the topic rating calls for (below). |
 | Topic papers | Exam style only. Skill drills never go in a paper. |
+| Easy Pure drills (`docs/mock-bank/drills.md`) | Easier rounds only. They stay out of Qualifying as well. |
 
 ## The mix
 
