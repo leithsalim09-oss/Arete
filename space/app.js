@@ -9,7 +9,8 @@
   // iPadOS can drop the link to the device's storage while Areté is in the background, so a save that fails opens it again and has another go
   const openDb = () => new Promise((ok) => { let late = false; const t = setTimeout(() => { late = true; ok(null); }, 5000); try { const r = indexedDB.open('arete-notebook', 1); r.onupgradeneeded = () => r.result.createObjectStore('pages', { keyPath: 'id' }); r.onsuccess = () => { const d = r.result; if (late) { d.close(); return; } clearTimeout(t); d.onclose = () => { if (db === d) db = null; }; ok(d); }; r.onerror = () => { clearTimeout(t); ok(null); }; } catch (_) { clearTimeout(t); ok(null); } });
   const kept = () => new Promise((ok) => { const t = setTimeout(() => ok(null), 8000), end = (v) => { clearTimeout(t); ok(v); }; try { const r = db.transaction('pages').objectStore('pages').getAll(); r.onsuccess = () => end(r.result); r.onerror = () => end(null); } catch (_) { end(null); } }); // everything on the device; null if it couldn't be read
-  const write = (ids) => new Promise((ok) => { const w = setTimeout(() => ok(false), 5000), end = (v) => { clearTimeout(w); ok(v); }; try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); ids.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); if (t.commit) t.commit(); t.oncomplete = () => end(true); t.onabort = t.onerror = () => end(false); } catch (_) { end(false); } });
+  let cost = 0; // how long the last save held everything up, in ms: copying a full page of writing takes a while
+  const write = (ids) => new Promise((ok) => { const w = setTimeout(() => ok(false), 5000), end = (v) => { clearTimeout(w); ok(v); }; try { const t = db.transaction('pages', 'readwrite'), s = t.objectStore('pages'); const t0 = performance.now(); ids.forEach((id) => { const p = pages.get(id) || sets.get(id); if (p) s.put(p); else s.delete(id); }); cost = performance.now() - t0; if (t.commit) t.commit(); t.oncomplete = () => end(true); t.onabort = t.onerror = () => end(false); } catch (_) { end(false); } });
   let loaded = false, mending = null; // loaded: what was on the device has been read. Nothing is written over it before that
   const adopt = (had) => { had.forEach((p) => { const now = (p.kind ? sets : pages).get(p.id); if (!now) (p.kind ? sets : pages).set(p.id, p); else if (!p.kind && p.s.length) { const mine = new Set(now.s.map((k) => k.t + '|' + k.p.length)), more = p.s.filter((k) => !mine.has(k.t + '|' + k.p.length)); if (more.length) { now.s = [...more, ...now.s]; if (p.own) now.own = true; dirty.add(p.id); } } }); loaded = true; };
   const mend = () => mending || (mending = (async () => { db = await openDb(); if (db && !loaded) { const had = await kept(); if (had) { adopt(had); if (body.dataset.at === 'sky') { side(); books.refresh(); } else if (ink.page) { ink.forget(); dress(); ink.refresh(); } } else db = null; } mending = null; return !!db; })());
@@ -21,7 +22,8 @@
     });
   };
   const unsaved = () => { saveOk = false; toast('Not saved yet. Trying again, so keep this open.', [], 6000); };
-  const save = (p) => { dirty.add(p.id); clearTimeout(wait); since = since || Date.now(); wait = setTimeout(flush, Math.max(0, Math.min(180, since + 1500 - Date.now()))); }; // soon after each stroke, and at least every second and a half of steady writing
+  // soon after each stroke, but never while the pen is down. A page that is slow to save waits for a longer gap, or the pen stops at every stroke
+  const save = (p) => { dirty.add(p.id); clearTimeout(wait); since = since || Date.now(); const gap = Math.max(180, Math.min(1500, cost * 20)), due = () => { if (ink.down && !document.hidden) wait = setTimeout(due, 60); else flush(); }; wait = setTimeout(due, Math.max(0, Math.min(gap, since + (gap > 180 ? 10000 : 1500) - Date.now()))); };
   const settle = () => { flush(); if (cloud) cloud.now(); };
   addEventListener('pagehide', settle); document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); else if (cloud) cloud.now(true); });
   const text = (p) => (p.q || []).map((b) => (b.k === 't' ? b.v : b.k === 'h' ? b.t : '')).join('\n'), subj = (p) => SUBJECTS.find((s) => s.id === p.sid) || SUBJECTS[0], tname = (p) => { const t = Q.topic(p.tid); return t ? t.name : 'Not filed yet'; };
@@ -99,7 +101,7 @@
   const step = (d) => { const z = setOf(ink.page); if (!z) return; const l = inSet(z.id), n = l[l.indexOf(ink.page) + d]; if (n) open(n, true); };
   $('#steps').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.step) step(+b.dataset.step); else if ('whole' in b.dataset) toSet(ink.page.set); else if ('lesson' in b.dataset) toLesson(ink.page); else { const p = ink.page; open(add({ sid: p.sid, tid: p.tid, q: p.q })); toast(`A clean copy, kept with your ${tname(p)} pages.`); } };
   const open = (p, still) => {
-    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); } if (!ink.page || !ink.leaves.some((l) => l.page === p)) { spare.forEach((x) => { if (x !== p && blank(x)) pages.delete(x.id); }); spare.clear(); if (blank(p) && docOf(p) === p.id) p.made = Date.now(); }
+    endReplay(); closePop(); $('#lens').hidden = true; if (body.dataset.at !== 'write') { body.dataset.at = 'write'; sky.run(false); books.hide(); } if (!ink.page || !ink.leaves.some((l) => l.page === p)) { spare.forEach((x) => { if (x !== p && blank(x)) pages.delete(x.id); }); spare.clear(); if (blank(p) && docOf(p) === p.id) p.made = Date.now(); }
     ink.run(line(p)); ink.open(p); dress(false); ink.refresh(); buttons(); pref.set('last', p.id); if (!still && !blank(p)) save(p);
   };
   const setQuestion = (q) => { // the writing underneath moves with the question's height
@@ -235,6 +237,9 @@
   $('#paper').onclick = () => { const shut = pop.kind === 'paper'; closePop(); if (!shut) paperPop(); };
   $('#new').onclick = () => { fresh(null); toast('Something new, kept on its own. To add a page, just scroll down.'); };
   $('#zoom').onclick = () => ink.resetZoom();
+  // clear the HUD: only the paper is left, with one small button to bring the rest back. Nothing is closed or rubbed out
+  const clear = (on) => { if (on === body.classList.contains('cleared')) return; if (on) { endReplay(); ink.deselect(); closePop(); $('#lens').hidden = $('#clip').hidden = true; WINS.pause(); } body.classList.toggle('cleared', on); $('#back').hidden = !on; };
+  $('#clear').onclick = () => { clear(true); $('#back').focus({ preventScroll: true }); }; $('#back').onclick = () => { clear(false); $('#clear').focus({ preventScroll: true }); };
   const readMark = (at) => { const m = ink.page.mark; showPop(`<h2>${m.say || (m.got === null ? 'Marking' : `${m.got} out of ${m.of}`)}</h2><div class="reply">${m.h || Q.html(m.t)}</div>${ink.page.set ? '' : '<hr><button class="item" id="remark">Change the marks</button><button class="item" id="unmark">Remove the marking</button>'}`, at, 'mark'); if ($('#unmark')) { $('#unmark').onclick = unmark; $('#remark').onclick = () => markPop(at); } };
   const unmark = () => { closePop(); ink.commit({ mark: null }); dress(false); report(); };
   // the marks you got, put in by hand
@@ -355,7 +360,7 @@
   };
   const row = (t) => { const n = byTopic(t.id).length; return `<button class="item" data-t="${t.id}"><span>${esc(t.name)}</span><small>${n ? plural(n, 'page') : ''}</small></button>`; };
   const goSky = (id) => { // out of the page, to the books. With a topic, to its place in its book
-    endReplay(); $('#clip').hidden = $('#toast').hidden = true; ink.deselect(); closePop(); flush(); $('#lens').hidden = true; body.dataset.at = 'sky'; $('#find').value = '';
+    clear(false); endReplay(); $('#clip').hidden = $('#toast').hidden = true; ink.deselect(); closePop(); flush(); $('#lens').hidden = true; body.dataset.at = 'sky'; $('#find').value = '';
     sky.run(true); report(); if (!books.open || id) sid = null; side(); books.show(); if (id) enter(id); else where();
   };
   // back at the books: says the last thing you wrote is saved, and takes you back to it
@@ -407,7 +412,7 @@
   /* ---------- the same on every device (cloud.js) ---------- */
   const writing = () => body.dataset.at === 'write' && ink.page;
   cloud = Cloud({ raw,
-    pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp), writing: () => writing() && ink.writing,
+    pages, sets, pref, clean: copies, flush, worth: (o) => !!(o.kind || o.q || o.s.length || o.mark || o.set), busy: (id) => writing() && ink.page.id === id && (ink.busy || !!rp), writing: (gap) => writing() && ink.quiet < gap,
     touch: (ids) => ids.forEach((id) => { dirty.add(id); shots.delete(id); }),
     show(ids, gone) { // these pages came in, and those were deleted on another device
       report(); copies.nudge(); const p = ink.page, all = [...pages.values()].filter(real), same = all[0];
@@ -421,7 +426,7 @@
       const y = list.scrollTop; side(); list.scrollTop = y;
     }
   });
-  let tried = 0; setInterval(() => { if (document.hidden || writing() && ink.writing || inside && !parent.document.querySelector('#space.on') || /^(setup|other)$/.test(cloud.state) && Date.now() - tried < 300000) return; tried = Date.now(); cloud.now(); }, 30000);
+  let tried = 0; setInterval(() => { if (document.hidden || writing() && ink.quiet < 8000 || inside && !parent.document.querySelector('#space.on') || /^(setup|other)$/.test(cloud.state) && Date.now() - tried < 300000) return; tried = Date.now(); cloud.now(); }, 30000);
   addEventListener('online', () => cloud.now(true));
 
   /* ---------- keys ---------- */
@@ -432,7 +437,7 @@
     else if (cmd && k === 'y') { e.preventDefault(); ink.redo(); buttons(); }
     else if (cmd && k === 'c' && !String(getSelection())) { e.preventDefault(); $('#copy').click(); }
     else if (cmd || e.altKey) return;
-    else if (k === 'escape') { if (rp) endReplay(); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else goSky(); }
+    else if (k === 'escape') { if (rp) endReplay(); else if (!pop.hidden || ink.selection) { ink.deselect(); closePop(); } else if (body.classList.contains('cleared')) clear(false); else goSky(); }
     else if ((k === 'backspace' || k === 'delete') && ink.selection) { ink.remove(); buttons(); }
     else if ({ p: 1, h: 1, e: 1, l: 1, t: 1 }[k]) setTool({ p: 'pen', h: 'hl', e: 'rub', l: 'lasso', t: 'tape' }[k]);
     else if (k === 'n') $('#new').click(); else if (k === 'arrowleft') step(-1); else if (k === 'arrowright') step(1);

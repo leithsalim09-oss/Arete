@@ -186,12 +186,12 @@
   });
   let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (body.classList.contains('beside')) tidy(); else wins.forEach(put); }, 120); });
   window.addEventListener('keydown', (e) => {
-    if (body.dataset.at !== 'write') return; const w = wins.find((v) => v.el.classList.contains('top')), inside = layer.contains(document.activeElement);
+    if (body.dataset.at !== 'write' || body.classList.contains('cleared')) return; const w = wins.find((v) => v.el.classList.contains('top')), inside = layer.contains(document.activeElement);
     if (e.key === 'Escape' && w && (inside || w.type === 'calc')) { e.stopImmediatePropagation(); shut(w); }
     else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && w && w.undo && lastIn && !/^INPUT$/.test(document.activeElement.tagName)) { e.preventDefault(); e.stopImmediatePropagation(); w.undo(); } // the last thing touched was that window, not the page
   }, true);
   let lastIn = false; document.addEventListener('pointerdown', (e) => { lastIn = layer.contains(e.target); if (!lastIn && layer.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur(); }, true); // so the page's own keys work again
   layer.addEventListener('keydown', (e) => { if (e.target.tagName === 'SELECT' || e.target.closest('.vidlist,.fk') && /^Arrow/.test(e.key)) e.stopPropagation(); }); // not a shortcut for the page
-  window.WINS = { open, tidy, tuck, get all() { return wins; }, get writing() { return wins.some((w) => w.writing && w.writing()); }, pref, box };
+  window.WINS = { open, tidy, tuck, pause() { wins.forEach((w) => w.pause && w.pause()); }, get all() { return wins; }, get writing() { return wins.some((w) => w.writing && w.writing()); }, pref, box };
   sync();
 })();

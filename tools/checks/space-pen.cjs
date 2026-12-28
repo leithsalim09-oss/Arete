@@ -45,8 +45,18 @@ const server = http.createServer((req, res) => {
   assert.ok(long.ms < 3000, `1,500 points took ${Math.round(long.ms)} ms`); assert.ok(long.up < 3000, `putting it down took ${Math.round(long.up)} ms`); assert.ok(long.ink > 5000 && long.off < long.ink * 0.01, `${long.off} of ${long.ink} pixels moved when the pen was lifted`);
   assert.equal(await f.evaluate(() => { const w = document.querySelector('#wet'), d = w.getContext('2d').getImageData(0, 0, w.width, w.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }), 0, 'nothing is left on the wet layer');
 
+  // a full page is slow to save, so it is not saved at every stroke, never with the pen down, and still once you pause
+  const saves = await f.evaluate(async () => {
+    const o = IDBObjectStore.prototype.put, was = NB.ink.page.s, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); let n = 0, down = 0;
+    IDBObjectStore.prototype.put = function (...a) { if (this.name === 'pages') { n++; if (NB.ink.busy) down++; const t = performance.now(); while (performance.now() - t < 100); } return o.apply(this, a); };
+    stroke(620, 40); await wait(400); const first = n; // now it knows that saving is slow
+    for (let i = 0; i < 12; i++) { ev('pointerdown', 400, 600, { pointerId: 41 + i }); for (let k = 1; k < 8; k++) { ev('pointermove', 400 + k * 5, 600 + k, { pointerId: 41 + i }); await wait(16); } ev('pointerup', 440, 610, { pointerId: 41 + i }); await wait(200); }
+    const during = n - first; await wait(2000); const after = n - first - during; IDBObjectStore.prototype.put = o; NB.ink.commit({ s: was }); return { first, during, down, after };
+  });
+  assert.equal(saves.first, 1); assert.equal(saves.down, 0, 'saved with the pen down'); assert.ok(saves.during <= 1, `${saves.during} slow saves in 12 strokes`); assert.ok(saves.after >= 1, 'saved once you pause');
+
   // Areté's own sync asks whether the pen is down
-  await f.evaluate(() => stroke(600, 30, false)); assert.equal(await p.evaluate(() => A.penDown()), true); await f.evaluate(() => ev('pointerup', 480, 600, { pointerId: 30 })); await p.waitForTimeout(2800); assert.equal(await p.evaluate(() => A.penDown()), false);
+  await f.evaluate(() => stroke(600, 30, false)); assert.equal(await p.evaluate(() => A.penDown()), true); await f.evaluate(() => ev('pointerup', 480, 600, { pointerId: 30 })); await p.waitForTimeout(2800); assert.equal(await p.evaluate(() => A.penDown()), true, 'still thinking, so not yet'); await p.waitForTimeout(7800); assert.equal(await p.evaluate(() => A.penDown()), false);
   // back and the tools start from the top left
   const box = (s) => f.evaluate((q) => { const b = document.querySelector(q).getBoundingClientRect(); return [b.left, b.right, b.top]; }, s), back = await box('#toSky'), tools = await box('.tools'), topic = await box('#topic'); assert.ok(back[0] < 30 && tools[0] < 90 && tools[0] >= back[1] && topic[0] >= tools[1] && tools[2] < 20);
   await f.click('#toSky'); await f.waitForFunction(() => document.body.dataset.at === 'sky');

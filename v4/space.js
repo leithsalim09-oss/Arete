@@ -18,8 +18,8 @@
   // Space reads the topics once, as it loads, so it starts again if they have changed since
   let had = ''; const names = () => A.state.subjects.map((s) => s.topics.map((t) => t.id + t.name).join()).join(';');
   const on = () => !!frame && frame.classList.contains('on');
-  // the pen is moving in Space. Areté's own sync waits for a gap: reading everything back in the middle of a stroke makes the pen stick
-  A.penDown = () => { try { const f = frame.contentWindow; return on() && (f.NB.ink.writing || f.WINS.writing); } catch (e) { return false; } };
+  // something was written in Space in the last ten seconds. Areté's own sync waits for a longer gap: reading everything back in the middle of a stroke makes the pen stick
+  A.penDown = () => { try { const f = frame.contentWindow; return on() && (f.NB.ink.quiet < 10000 || f.WINS.writing); } catch (e) { return false; } };
   const lessons = () => V.lessonsForSpace(told).then((m) => say({ is: 'lessons', ...m })).catch((e) => console.warn('The lessons did not reach Space.', e));
   const open = async () => {
     const w = want, isLesson = /^l/.test(w.paper || ''); want = {};
