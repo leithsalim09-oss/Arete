@@ -84,8 +84,10 @@ The truth table for a given expression (`bool_complete`) was a drill; the real p
 - **Economics**, `relabel` in `tools/econbank/gen.py`: 375 multiple choice questions named a written question from Paper 1 or 2.
   They now say "AQA style, Paper 3 Section A". Seven written ones that named another topic are corrected too.
 
-## Still to do
+## Parts and shapes
 
-- Comp Sci: 285 types have three or more parts with at least half worth 1 mark. In the real papers read, 6% of parts are worth 1 mark.
-- Pure: `mk151_detailed` part (a) is the real part (a) in five of its eight versions, and about 20 types have a different shape from the
-  question they follow.
+- **Comp Sci**, `tools/csbank/merge.py`: neighbouring 1-mark parts are joined into parts that ask for two or three things, or into one
+  numbered list. 284 questions changed. Every mark and every id stays. In exam style questions, parts worth 1 mark fall from 26% to 12%
+  and the mean part goes from 2.6 to 2.9 marks. The real papers have 6% and 3.9, so new questions should have bigger parts.
+- **Pure**, `tools/bankgen/fixes.py`: five more types with no real counterpart are Skill drills, and four fair types that named a
+  question of a different shape now name the spec point. `mk151_detailed` no longer uses the real part (a).

@@ -13,7 +13,20 @@ OFF_SPEC = {
     'fc_exp_equal_powers': 'a 6-mark proof hung on a 2-mark question',
 }
 # fair practice, but no paper sets it: Skill drills, so they stay out of papers
-DRILLS = {'fd_sim_cubes'}
+DRILLS = {
+    'fd_sim_cubes',
+    'mks_rt_eq',       # sec x = 3 on its own, with 4 marks
+    'mks_lg_eval',     # values of logs (mks_lg_combo stays: B papers on logs need it)
+    'mks_sd_x',        # a surd with no setting (mks_sd_square stays, for the same reason)
+    'mks_ix_base', 'mks_e_eq',       # one-line equations
+}
+# fair questions with a different shape from the real one they named: the spec point is the source
+SPEC = {
+    'fa_tangent_kite': 'Spec 3.2 with 5.1 (two tangents to a circle and an arc)',
+    'fb_gp_trig': 'Spec 4.4 with 5.6 (a geometric series with a trig ratio)',
+    'mkB144_infinity_n': 'Spec 4.4 with 6.5 (sum to infinity, then the number of terms)',
+    'mkB184_root_two_step': 'Spec 8.5 (a given substitution, plain numerator)',
+}
 # the one version in each family that has the real paper's own numbers: it would spoil the paper
 SAME_NUMBERS = {
     'mk155_rform_seq': ('cos x,   cos x + sin x,   cos x + 2 sin x', 'S₉'),
@@ -38,6 +51,7 @@ def fix(items):
             copies[tpl] += 1
             continue
         if tpl in DRILLS: it['style'] = 'skill'
+        if tpl in SPEC: it['source'] = SPEC[tpl]
         # "layout of 2023 P1 Q12" often named a question on another topic: the spec point is the true source
         it['source'] = re.sub(r'; (?:"[^"]*" )?layout of .*\)$', ')', it.get('source') or '') or it.get('source')
         out.append(it)

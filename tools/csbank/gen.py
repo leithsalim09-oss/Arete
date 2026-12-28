@@ -4,7 +4,7 @@ How the questions are made and checked: docs/cs-bank.md."""
 import glob, importlib, json, os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import Bank, text_key, marks
-import labels
+import labels, merge
 import t_sql, t_er, t_db_theory, t_datarep, t_hash, t_net, t_os, t_sec, t_arch, t_bool, t_bigo, t_bnf, t_algo, t_struct, t_prog, t_sdev, t_trace, t_thin
 
 MODULES = [t_sql, t_er, t_db_theory, t_datarep, t_hash, t_net, t_os, t_sec, t_arch, t_bool, t_bigo, t_bnf, t_algo, t_struct, t_prog, t_sdev, t_trace, t_thin]
@@ -32,6 +32,7 @@ def main():
     assert len({it['id'] for it in B.items}) == len(B.items), 'an id is used twice'
     B.items = [it for it in B.items if it['tpl'] not in labels.PUZZLES]
     print('labels changed', labels.fix(B.items))
+    print('parts joined in', sum(merge.merge(it) for it in B.items))
     total, styles, mk = collections.Counter(), collections.Counter(), collections.Counter()
     for it in B.items:
         total[it['topic']] += 1; styles[(it['topic'], it['style'])] += 1
