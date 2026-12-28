@@ -16,7 +16,7 @@ Pure questions **harder than a normal Edexcel A\***, using only what is on the 9
 
 Papers, Qualifying, the bank and topic grades only see questions in `A.SEEDS.packs` or saved in the app's state
 (`store.js`). `maths-stretch.js` sets `window.ARETE_STRETCH` instead, `index.html` does not load it, and `stretch.html` loads
-no state, so it has nothing to save. Keep it that way: never add `maths-stretch.js` to `index.html` or `A.SEEDS` (`sw.js` only keeps a copy for offline), and never
+no state. All it saves is your writing, on this device (`docs/write-on-questions.md`). Keep it that way: never add `maths-stretch.js` to `index.html` or `A.SEEDS` (`sw.js` only keeps a copy for offline), and never
 use these questions to calibrate difficulty.
 
 ## The level

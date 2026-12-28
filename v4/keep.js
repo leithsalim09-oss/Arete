@@ -30,6 +30,19 @@
       return { k: 'h', v: d.innerHTML, t: [q.q, ...parts.map((p) => `(${p.label}) ${p.q}`)].join('\n') };
     } finally { d.remove(); }
   };
+  // the question set just as it is on the screen, for when you have written on it: the writing is kept beside the words it was put on (over.js)
+  const face = async (html) => {
+    const d = document.createElement('div'); d.innerHTML = html; away().append(d);
+    try {
+      if (A.typesetNow) await A.typesetNow(d); d.querySelectorAll('.katex-mathml').forEach((x) => x.remove());
+      d.querySelectorAll('button').forEach((b) => { const n = document.createElement('div'); n.className = b.className; n.append(...b.childNodes); const say = b.matches('.aq-opt.on') && n.querySelector('span'); if (say) say.insertAdjacentHTML('beforeend', ' <b>(your answer)</b>'); b.replaceWith(n); }); // a copy leaves buttons out, and the answers to pick from are buttons
+      for (const s of [...d.querySelectorAll('svg')]) if (!s.closest('.katex') && s.getBoundingClientRect().width >= 90) { const f = s.closest('.dia') || s; f.outerHTML = await picture(s).catch(() => '<p>[The diagram could not be copied]</p>'); }
+      return `<div class="paper face">${d.innerHTML}</div>`;
+    } finally { d.remove(); }
+  };
+  V.face = (q, picked) => (q.type === 'mcq' && A.aqa ? A.aqa.question(q, null, { pick: picked }) : V.question(q, 1));
+  // as a picture for a page in Space, which sets its own type and would move the words from under the writing
+  const written1 = async (html, over, t) => { const c = await window.COPY.picture([{ html, over }], true), k = c.width / 720, o = document.createElement('canvas'); o.width = Math.round(632 * k); o.height = Math.round(c.height - 14 * k); o.getContext('2d').drawImage(c, -44 * k, -14 * k); return { k: 'i', v: o.toDataURL('image/png'), w: 632, h: Math.round(o.height / k), t }; };
   // its mark scheme, with what you got
   const marking = async (q, ticks) => {
     const d = document.createElement('div'); d.innerHTML = A.qRows(q).map((r, i) => `<p class="${A.qx.rowMarks(r) ? (ticks[i] ? 'yes' : 'no') : ''}">${q.type === 'self' ? '' : `<b>${esc(r[0])}</b> `}${r[2] ? `(${esc(r[2])}) ` : ''}${A.questionMath(r[1], q.subjectId)}</p>`).join('');
@@ -41,7 +54,7 @@
   V.bankQuestion = async (id) => { const q = A.state.questions.find((x) => x.id === id); if (!q) return null; const b = await block(q); return { ...b, scheme: (await marking(q, [])).replace(/<p class="no">/g, '<p>'), marks: A.qMarks(q) }; };
   // the app's ink is on a page 1000 wide; a page in Space is 720, less its margins
   const ink = (S) => { let t = 0; return (S || []).filter((s) => s.length).map((s) => { const d = 60 + s.length * 9, k = { k: 'p', c: 'ink', w: 2.6, t, d, p: s.flatMap(([x, y, p]) => [x * 0.632 + 44, y * 0.632 + 14, p]) }; t += d + 160; return k; }); };
-  const page = async (o) => ({ tid: o.q.topicId, q: [await block(o.q, o.picked)], s: ink(o.ink), mark: { t: '', h: await marking(o.q, o.ticks), got: A.earned(o.q, o.ticks), of: A.qMarks(o.q) }, ...(o.lab ? { lab: o.lab } : {}) });
+  const page = async (o) => ({ tid: o.q.topicId, q: [o.over && o.over.length ? await written1(await face(V.face(o.q, o.picked)), o.over, [o.q.q, ...(o.q.parts || []).map((p) => `(${p.label}) ${p.q}`)].join('\n')) : await block(o.q, o.picked)], s: ink(o.ink), mark: { t: '', h: await marking(o.q, o.ticks), got: A.earned(o.q, o.ticks), of: A.qMarks(o.q) }, ...(o.lab ? { lab: o.lab } : {}) });
   /* A paper waits in a small store of its own (IndexedDB, 'arete-outbox') from the moment it is marked until Space says it has it. So it still
      gets there if the app is closed, or loads a new version, half way through the copying. */
   const box = (mode, f) => new Promise((ok, no) => {
@@ -100,7 +113,7 @@
       if (p.teach.length || !p.ask.length) pages.push({ key: i + '', lab: p.name, tid: tid(p.ask[0]), q: [{ k: 'h', v: await flat(`<h3>${esc(p.title || p.name)}</h3>${p.teach.map(slide).join('')}`), t: [p.title || p.name, ...p.teach.map(words)].join('\n') }], s: written(b, i, 'n'), mark: null });
       for (const [j, a] of p.ask.entries()) {
         const k = i + '.' + j, say = (MARKS.find((x) => x[0] === m.marks[k]) || [])[1];
-        pages.push({ key: k, lab: p.name + (p.ask.length > 1 ? ', question ' + (j + 1) : ', question'), tid: tid(a), q: [{ k: 'h', v: await flat(ask(l, i, j) + after(l, i, j)), t: words(a) || p.name }], s: written(b, i, j), mark: say || m.open[k] ? { t: '', h: await flat(work(l, i, j)), got: null, of: null, say: say || 'Working', how: m.marks[k] || '' } : null });
+        pages.push({ key: k, lab: p.name + (p.ask.length > 1 ? ', question ' + (j + 1) : ', question'), tid: tid(a), q: [((b.over || {})[k] || []).length ? await written1(await flat(ask(l, i, j) + after(l, i, j)), b.over[k], words(a) || p.name) : { k: 'h', v: await flat(ask(l, i, j) + after(l, i, j)), t: words(a) || p.name }], s: written(b, i, j), mark: say || m.open[k] ? { t: '', h: await flat(work(l, i, j)), got: null, of: null, say: say || 'Working', how: m.marks[k] || '' } : null });
       }
     } return pages;
   };
@@ -109,7 +122,7 @@
   V.lessonsForSpace = async (had) => {
     const all = A.taught.all().filter((l) => V.inSpaceKind(l.subject)), sets = [];
     for (const l of all) {
-      const b = await V.loadBook('lesson:' + l.id), m = A.taught.me(l), sig = stamp(JSON.stringify([1, l.title, l.subject, l.topics, l.date, l.parts, m.marks, m.open, m.seen, Object.entries(b.pads).map(([k, s]) => [k, s.length, s.reduce((n, x) => n + (x.p || x).length, 0)])])); if (had['l' + l.id] === sig) continue;
+      const b = await V.loadBook('lesson:' + l.id), m = A.taught.me(l), sig = stamp(JSON.stringify([1, l.title, l.subject, l.topics, l.date, l.parts, m.marks, m.open, m.seen, Object.entries(b.pads).map(([k, s]) => [k, s.length, s.reduce((n, x) => n + (x.p || x).length, 0)]), ...Object.entries(b.over || {}).filter(([, s]) => s.length).map(([k, s]) => ['on', k, s.length, s.reduce((n, x) => n + x.p.length, 0)])])); if (had['l' + l.id] === sig) continue;
       if (!window.katex && !(await A.loadKatex())) break; // no maths yet, so not now
       const marks = Object.values(m.marks);
       sets.push({ id: 'l' + l.id, kind: 'lesson', lesson: l.id, sid: l.subject, name: l.title, at: new Date(l.date + 'T12:00').getTime(), got: marks.filter((x) => x === 'got').length, of: marks.length ? A.taught.asks(l) : 0, done: A.taught.doneParts(l), parts: l.parts.length, sig, pages: await asPages(l, b) });
@@ -117,7 +130,7 @@
     return { all: all.map((l) => 'l' + l.id), sets };
   };
 
-  V.pieces = { block, flat, drawn }; // Copy page is made of the same pieces (copy-page.js)
+  V.pieces = { block, flat, drawn, face }; // Copy page is made of the same pieces (copy-page.js)
 
   /* ---------- Race sim and Mocks: when the marks are submitted ---------- */
   const submit = A.acts.pSubmit;
@@ -125,7 +138,7 @@
     const p = A.paperInProgress(), had = (A.state.papers || []).length; if (!p) { submit(el); return; }
     const l = p.ids.map(A.paperQById).filter(Boolean).map((q) => ({ q, ticks: { ...(p.ticks[q.id] || {}) }, picked: (p.picks || {})[q.id] })), id = 'paper:' + p.start; submit(el);
     const z = (A.state.papers || [])[had]; if (!z || !l.length) return;
-    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^(mock|unseen)/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id] })) })));
+    post(V.loadBook(id).then((b) => ({ id: 'p' + z.id, z: { id: 'p' + z.id, kind: p.mocks || /^(mock|unseen)/.test(z.shape || '') ? 'mock' : 'race', sid: z.subjectId, name: V.paperName(z), at: z.ts, mins: mins(z.time), limit: mins(z.limit), rank: z.rank || '', grade: z.earned || '' }, list: l.map((o) => ({ ...o, ink: b.pads[o.q.id], over: (b.over || {})[o.q.id] })) })));
   };
 
   /* ---------- Qualifying: each lap is kept as it goes to the stewards, and the lot goes over when the weekend ends ---------- */
@@ -135,7 +148,7 @@
   };
   const steward = A.acts.rkSubmit;
   A.acts.rkSubmit = (el) => {
-    const r = R(); if (r && r.phase === 'steward' && r.fmt === 'exam') { const g = X.G(r), two = r.attempt ? ' again' : ''; r.tag = r.tag || 'q' + Date.now().toString(36); (r.kept = r.kept || []).push({ lap: r.run.lap, list: g.qs.map((q, i) => ({ q, ticks: { ...(r.run.ticks[i] || {}) }, ink: (V.book('quali').pads[[r.weekend.seed, r.seg, r.attempt, i].join()] || []).slice(), lab: `Q${r.seg + 1}${two}` })) }); }
+    const r = R(); if (r && r.phase === 'steward' && r.fmt === 'exam') { const g = X.G(r), two = r.attempt ? ' again' : ''; r.tag = r.tag || 'q' + Date.now().toString(36); (r.kept = r.kept || []).push({ lap: r.run.lap, list: g.qs.map((q, i) => ({ q, ticks: { ...(r.run.ticks[i] || {}) }, ink: (V.book('quali').pads[[r.weekend.seed, r.seg, r.attempt, i].join()] || []).slice(), over: (V.book('quali').over[[r.weekend.seed, r.seg, r.attempt, i].join()] || []).slice(), lab: `Q${r.seg + 1}${two}` })) }); }
     steward(el); over(R());
   };
   // a weekend can also end while you wait, or by running out of time

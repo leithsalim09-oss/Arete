@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maths stretch set · Areté</title>
 <!-- A page of its own (docs/maths-stretch.md). It shows maths-stretch.js with the app's exam sheet type, loads none of the
-     app's data and saves nothing, so working through it cannot change a rating, a paper or a day's grade. -->
+     app's data and saves only your writing (on this device, v4/pen.js), so working through it cannot change a rating, a paper or a day's grade. -->
 <link rel="stylesheet" href="sheet.css">
+<link rel="stylesheet" href="v4/big.css">
+<link rel="stylesheet" href="v4/copy.css">
 <style>
   :root { --text: #e8edef; --soft: #a9b8be; --line: #33434a; --mathf: 'Times New Roman', Times, serif; --mono: ui-monospace, monospace; }
   * { box-sizing: border-box; }
@@ -30,8 +32,14 @@
   .ms .why p { margin: .3em 0; }
   .ed-question .ppr-part b.ed-vec { font-family: inherit; font-weight: 700; color: inherit; }
   .ppr-qt:empty { display: none; } .ppr-qt:empty + .ppr-part { margin-top: 0; }
+  .tools { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 4px; border-radius: 12px; background: #1b262b; box-shadow: 0 8px 24px #0008; }
+  .tools button { min-height: 44px; border: 0; } .tools [aria-pressed=true] { background: #fff; color: #111; } .haspen .fing { display: none; }
+  .pad { position: relative; min-height: 340px; margin: 1em 0 0; cursor: crosshair; touch-action: pan-y pinch-zoom; background: linear-gradient(#0000 33px, #b9bcc2 0) 0 0 / 100% 34px; }
+  .pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .rubbing :is(.pad, .inkable) { cursor: cell; }
+  .own { display: flex; flex-wrap: wrap; gap: 8px; margin: .6em 0; } .own button { color: #111; border-color: #bbb; min-height: 44px; font: 600 14px system-ui, sans-serif; }
   @media (max-width: 600px) { .ms { margin-left: -1.9em; } }
-  @media print { .back, h1, .lead, nav { display: none; } main { max-width: none; padding: 0; } .ms:not([open]) { display: none; } }
+  @media print { .tools, .own, .pad, .back, h1, .lead, nav { display: none; } main { max-width: none; padding: 0; } .ms:not([open]) { display: none; } }
 </style>
 </head>
 <body>
@@ -40,12 +48,22 @@
   <h1>Maths stretch set</h1>
   <p class="lead">Pure questions harder than a normal A*, on the 9MA0 specification. Nothing here counts towards ratings or papers.</p>
   <nav id="topics" aria-label="Topics"></nav>
+  <div class="tools" role="group" aria-label="Pen"><button data-ink="pen">Pen</button><button data-ink="rub">Rubber</button><button data-ink="undo">Undo</button><button data-ink="finger" class="fing">Finger</button></div>
   <div id="sheet"></div>
 </main>
 <script src="util.js"></script>
 <script src="diagrams.js"></script>
 <script src="exam-math.js"></script>
 <script src="maths-stretch.js"></script>
+<script>
+// the app's pen finds the page through these, as it does on a card (play/index.html)
+Object.assign(window.A, { v4: { $: (q, el) => (el || document).querySelector(q), $$: (q, el) => Array.from((el || document).querySelectorAll(q)) }, acts: {} });
+</script>
+<script src="v4/big.js"></script>
+<script src="v4/over.js"></script>
+<script src="v4/pen.js"></script>
+<script src="space/draw.js"></script>
+<script src="v4/copy.js"></script>
 <script>
 (function () {
   const A = window.A, esc = A.esc, T = window.ARETE_STRETCH.topics;
@@ -60,10 +78,17 @@
       <div class="ppr-qt ed-text">${row(q.q, q.bold)}</div>
       ${q.parts.map((pt) => `<div class="ppr-part"><span class="ed-pl">${q.parts.length > 1 ? '(' + esc(pt.label) + ')' : ''}</span><div class="math ed-text">${row(pt.q, q.bold)}</div><div class="ed-marks">(${marksOf(pt)})</div></div>`).join('')}
       <div class="ed-total">(Total for Question ${n} is ${q.marks} marks)</div>
-      <details class="ms"><summary>Mark scheme</summary>${scheme(q)}
+      <div class="pad" data-q="${q.id}"></div><div class="own noink"><button data-more>Add more lines</button><button data-copy="${q.id}">Copy page</button></div>
+      <details class="ms noink"><summary>Mark scheme</summary>${scheme(q)}
         <div class="why ed-text"><p><b>Closest real question:</b> ${esc(q.source.replace(' Nov', ' November').replace(' P', ' Paper ').replace(' Q', ' Question '))}</p><p><b>What makes it harder:</b> ${row(q.why, q.bold)}</p><p><b>Where marks go:</b> ${row(q.trap, q.bold)}</p></div></details>
     </article>`;
   const query = new URLSearchParams(location.search), from = query.get('from');
+  const V = A.v4; let book = null;
+  document.querySelector('.tools').onclick = (e) => { const b = e.target.closest('[data-ink]'); if (b) A.acts.v4ink(b); };
+  document.getElementById('sheet').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-more], [data-copy]'); if (!b || !book) return; const a = b.closest('article');
+    if (b.dataset.copy) { const c = a.cloneNode(true); c.querySelectorAll('.pad, .own, .ms, .overink').forEach((x) => x.remove()); c.removeAttribute('id'); window.COPY.go(b, window.COPY.picture([{ html: c.outerHTML, pad: book.pads[a.id], over: book.over[a.id] }])); } else V.$('.pad', a).taller(340);
+  });
   function draw() {
     // #1.8.4 is one Areté topic: the questions that use it, those mainly about it first. #integration is a whole section.
     const code = (/^#(\d[\d.]*)$/.exec(location.hash) || [])[1], uses = code ? T.flatMap((x) => x.questions).filter((q) => q.topics.includes(code)) : [];
@@ -74,6 +99,7 @@
     document.getElementById('sheet').innerHTML = `<div class="ed-wrap"><div class="ed-tools"><span><b>${esc(t.name)}</b> · ${t.questions.length} question${t.questions.length === 1 ? '' : 's'} · ${total} marks${t.onMock ? '' : ' · not on the February mock'}</span>
       <span class="ed-btns"><button id="all">Open all mark schemes</button><button id="print">Print</button></span></div>
       <section class="ppr ed-sheet">${t.questions.map((q, i) => question(q, i + 1)).join('')}</section></div>`;
+    V.loadBook('stretch:all').then((b) => { book = b; document.querySelectorAll('#sheet article').forEach((a) => { if (!a.isConnected) return; V.pad(V.$('.pad', a), b, a.id); V.over(a, b, a.id); }); V.tools(); });
     document.getElementById('print').onclick = () => window.print();
     document.getElementById('all').onclick = (e) => {
       const ds = [...document.querySelectorAll('.ms')], open = !ds.every((d) => d.open);

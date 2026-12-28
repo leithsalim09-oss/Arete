@@ -98,6 +98,8 @@
   // split view: each question beside its writing space, the question kept in view while you write down the page. Otherwise the whole paper is
   // one big page to zoom and move (v4/big.js). The buttons are in v4/quali.js (v4view)
   const splitOn = () => V.view() === 'split';
+  // where you can write on a question: its whole sheet, or its own column when the writing space is beside it
+  V.overOn = (leaf) => { const a = leaf && (leaf.matches('article') ? leaf : $('article', leaf)); return a && (splitOn() && $('.psi', a) || a); };
   A.acts.v4to = (el) => { const q = $$('[data-leaf]')[+el.dataset.i]; if (q) q.scrollIntoView({ behavior: V.calm ? 'auto' : 'smooth', block: 'start' }); };
   const lines = (q) => { const m = A.qMarks(q); return q.subjectId === 'maths' ? Math.min(26, m * 2 + 3) : m > 9 ? 26 : m * 2 + 2; };
   // in a booklet the writing space also runs on to the foot of the page (.xp in sheet.css)
@@ -117,7 +119,7 @@
       // the real booklet (Edexcel for Maths, AQA for Economics, Eduqas for Computer Science), exactly as papers.js sets it, with the
       // writing space where its printed lines go: one pad at the end of each question, none for multiple choice
       const d = document.createElement('div'); d.innerHTML = old.sit.render({});
-      const w = $('.ed-wrap', d); if (!w) return V.laid(desk, sitBar(p, qs), `<div class="sheets pgrid${splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`); // a subject he added himself
+      const w = $('.ed-wrap', d); if (!w) return V.laid(desk, sitBar(p, qs), `<div class="sheets pgrid${splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq"><div class="psi">${V.question(q, i + 1)}</div></div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`); // a subject he added himself
       $$('.ed-question', w).forEach((a, i) => {
         a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i], true)}</div>`;
         if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
@@ -125,7 +127,7 @@
         const box = $(':scope > .padbox', a); if (!box) return;
         // split view: everything but the writing (stem, extracts, parts) goes in the left column
         const L = document.createElement('div'), Rt = document.createElement('div'); L.className = 'psq'; Rt.className = 'psw';
-        [...a.childNodes].forEach((n) => { if (n !== box) L.append(n); }); Rt.append(box); const sum = $(':scope > .ed-total', L); if (sum) Rt.append(sum); a.append(L, Rt); a.classList.add('psh'); // "(Total for Question 1 is 4 marks)" is printed under the lines
+        [...a.childNodes].forEach((n) => { if (n !== box) L.append(n); }); Rt.append(box); const sum = $(':scope > .ed-total', L); if (sum) Rt.append(sum); const I = document.createElement('div'); I.className = 'psi'; I.append(...L.childNodes); L.append(I); a.append(L, Rt); a.classList.add('psh'); // "(Total for Question 1 is 4 marks)" is printed under the lines
       });
       w.classList.add('pgrid'); if (splitOn()) w.classList.add('split');
       const t = $('.ed-toggle', w); if (t) t.closest('label').remove();
@@ -135,7 +137,7 @@
       const p = P(); if (!p || p.phase === 'mark') return;
       V.bigIn();
       clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
-      V.loadBook('paper:' + p.start).then((b) => { if (P() === p) $$('.pad[data-q]').forEach((h) => V.pad(h, b, h.dataset.q)); });
+      V.loadBook('paper:' + p.start).then((b) => { if (P() === p) { $$('.pad[data-q]').forEach((h) => V.pad(h, b, h.dataset.q)); qsOf(p).forEach((q, i) => V.over(V.overOn($(`[data-leaf="${i}"]`)), b, q.id)); } });
     }
   };
 
@@ -154,7 +156,7 @@
     mount() {
       const p = P(); if (!p || p.phase !== 'mark') return; pips(p);
       V.loadBook('paper:' + p.start).then((b) => {
-        if (P() !== p) return;
+        if (P() !== p) return; $$('.leaf > .paper').forEach((h) => V.over(h, b, $('.pad', h).dataset.q, { read: true }));
         $$('.pad[data-q]').forEach((h) => {
           const S = b.pads[h.dataset.q]; if (!S || !S.length) return;
           // only as tall as what you wrote

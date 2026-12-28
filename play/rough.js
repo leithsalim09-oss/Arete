@@ -44,7 +44,7 @@ box.addEventListener('click', e => {
     else { cleared = {ink: book.pads[key] || [], text: book.text[key] || ''}; book.pads[key] = []; book.text[key] = ''; }
     return lay();
   }
-  if (k === 'copy') { const typed = book.text[key] || ''; COPY.go(b, COPY.picture([{html: ask() + (typed ? '<hr><pre class="typed"></pre>' : ''), typed, pad: book.pads[key]}])); return; }
+  if (k === 'copy') { const typed = book.text[key] || ''; COPY.go(b, COPY.picture([{html: ask() + (typed ? '<hr><pre class="typed"></pre>' : ''), typed, pad: book.pads[key], over: window.ROUGH.over && window.ROUGH.over()}])); return; }
   if (k === 'undo') $('.pad').undo(); else ink(k);
   look();
 });
