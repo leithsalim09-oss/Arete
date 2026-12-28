@@ -29,7 +29,7 @@ CARDS.push(
   start: "Q",
   why: "Its reward is profit, because it takes the risk.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Taking the risk of organising land, labour and capital to produce goods and services.",options: ["Enterprise","Labour","Capital","Land"],answer: 0,why: "Its reward is profit, because it takes the risk."}],
-  Q: [{kind: "type",prompt: "Define enterprise as a factor of production. [2]",points: [{text: "Taking risk",ways: [[["risk*"]]]},{text: "Organising the other factors",ways: [[["organis*","organiz*","combin*","bring*","together","manag*","coordinat*","other factors","land"]]]}],model: "Taking the risk of organising land, labour and capital to produce goods and services."}]
+  Q: [{kind: "type",prompt: "Define enterprise as a factor of production. [2]",points: [{text: "Taking risk",ways: [[["risk*"]]]},{text: "Organising the other factors",ways: [[["organis*","organiz*","combin*","bring*","together","manag*","coordinat*"],["factor*","land","labour","capital","resource*","production","business*","worker*"]]]}],model: "Taking the risk of organising land, labour and capital to produce goods and services."}]
 },
 {
   id: "ec-word-capital-factor",
@@ -39,7 +39,7 @@ CARDS.push(
   start: "Q",
   why: "Money is not capital in economics.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Man-made goods used to produce other goods and services.",options: ["Capital","Land","Enterprise","Labour"],answer: 0,why: "Money is not capital in economics."}],
-  Q: [{kind: "type",prompt: "Define capital. [2]",points: [{text: "Man-made goods",ways: [[["manmade","man made","made","machin*","tool*","equipment","physical"]]]},{text: "Used to produce other goods",ways: [[["produc*","make","making","used"]]]}],model: "Man-made goods used to produce other goods and services."}]
+  Q: [{kind: "type",prompt: "Define capital. [2]",points: [{text: "Man-made goods",ways: [[["manmade","man made","made","machin*","tool*","equipment","physical"]]]},{text: "Used to produce other goods",ways: [[["to produc*","used produc*","that produc*","help* produc*","for producing","in production","produc* goods","produc* other","produc* more","to make","used mak*","that make","help* make","for making","make goods","make other"]]]}],model: "Man-made goods used to produce other goods and services."}]
 },
 {
   id: "ec-word-trade-off",
@@ -109,7 +109,7 @@ CARDS.push(
   start: "Q",
   why: "Nudges use it by telling you what most people do.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A pattern of behaviour that a group sees as normal, so people tend to copy it.",options: ["Social norm","Rule of thumb","Default choice","Altruism"],answer: 0,why: "Nudges use it by telling you what most people do."}],
-  Q: [{kind: "type",prompt: "Define a social norm. [2]",points: [{text: "Behaviour seen as normal in a group",ways: [[["normal","accept*","expected","usual","typical","majority","common","other people","others","everyone"]]]},{text: "People tend to copy it",ways: [[["copy*","follow*","conform*","influenc*","fit in","group*","peer*","behav*"]]]}],model: "A pattern of behaviour that a group sees as normal, so people tend to copy it."}]
+  Q: [{kind: "type",prompt: "Define a social norm. [2]",points: [{text: "Behaviour seen as normal in a group",ways: [[["normal","accept*","expected","usual","typical","majority","common","other people","others","everyone"]]]},{text: "People tend to copy it",ways: [[["copy*","follow*","conform*","influenc*","fit in","peer pressure","pressure","go along","expected to"]]]}],model: "A pattern of behaviour that a group sees as normal, so people tend to copy it."}]
 },
 {
   id: "ec-word-altruism",
@@ -279,7 +279,7 @@ CARDS.push(
   start: "Q",
   why: "It is a yardstick, so do not claim that many real markets fit it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A market with many small firms selling identical products, with no barriers to entry.",options: ["Perfect competition","Monopolistic competition","Oligopoly","Contestable market"],answer: 0,why: "It is a yardstick, so do not claim that many real markets fit it."}],
-  Q: [{kind: "type",prompt: "Define perfect competition. [2]",points: [{text: "Many firms selling identical products",ways: [[["identical","homogen*","same product*","same good*","same"]]],not: ["differentiat*","slightly different"]},{text: "No barriers to entry",ways: [[["no","free*","low*","zero","without","easy","easily"],["barrier*","entry","enter"]],[["many","lots","large number","price taker*","perfect information","perfect knowledge"]]]}],model: "A market with many small firms selling identical products, with no barriers to entry."}]
+  Q: [{kind: "type",prompt: "Define perfect competition. [2]",points: [{text: "Many firms selling identical products",ways: [[["identical","homogen*","same product*","same good*","same"]]],not: ["differentiat*","slightly different"]},{text: "No barriers to entry",ways: [[["no","free*","low*","zero","without","easy","easily"],["barrier*","entry","enter"]],[["price taker*","perfect information","perfect knowledge"]]]}],model: "A market with many small firms selling identical products, with no barriers to entry."}]
 },
 {
   id: "ec-word-price-maker",
@@ -299,7 +299,7 @@ CARDS.push(
   start: "Q",
   why: "Interdependence is the feature that explains the rest.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A market dominated by a few large firms, whose decisions depend on each other.",options: ["Oligopoly","Monopoly","Monopolistic competition","Perfect competition"],answer: 0,why: "Interdependence is the feature that explains the rest."}],
-  Q: [{kind: "type",prompt: "Define an oligopoly. [2]",points: [{text: "A few large firms",ways: [[["few","small number","handful","several","three","four","five"]]]},{text: "They dominate and are interdependent",ways: [[["dominat*","interdepend*","depend*","large*","big*","most","concentrat*","affect*","react*"]]]}],model: "A market dominated by a few large firms, whose decisions depend on each other."}]
+  Q: [{kind: "type",prompt: "Define an oligopoly. [2]",points: [{text: "A few large firms",ways: [[["few","small number","handful","several","three","four","five"]]]},{text: "They dominate and are interdependent",ways: [[["dominat*","interdepend*","depend*","concentrat*","affect*","react*","market share","large share","big share","high share","most market","control* market"]]]}],model: "A market dominated by a few large firms, whose decisions depend on each other."}]
 },
 {
   id: "ec-word-monopolistic-competition",
@@ -309,7 +309,7 @@ CARDS.push(
   start: "Q",
   why: "The name sounds like monopoly, but think hairdressers.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A market with many firms selling slightly different products, with low barriers to entry.",options: ["Monopolistic competition","Oligopoly","Perfect competition","Natural monopoly"],answer: 0,why: "The name sounds like monopoly, but think hairdressers."}],
-  Q: [{kind: "type",prompt: "Define monopolistic competition. [2]",points: [{text: "Many firms selling differentiated products",ways: [[["different*","differentiat*","similar","varied","not identical"]]],not: ["one firm","one seller"]},{text: "Low barriers to entry",ways: [[["no","free*","low*","few","weak","easy","easily"],["barrier*","entry","enter"]],[["many","lots","large number"]]]}],model: "A market with many firms selling slightly different products, with low barriers to entry."}]
+  Q: [{kind: "type",prompt: "Define monopolistic competition. [2]",points: [{text: "Many firms selling differentiated products",ways: [[["different*","differentiat*","similar","varied","not identical"]]],not: ["one firm","one seller"]},{text: "Low barriers to entry",ways: [[["no","free*","low*","few","weak","easy","easily"],["barrier*","entry","enter"]]]}],model: "A market with many firms selling slightly different products, with low barriers to entry."}]
 },
 {
   id: "ec-word-differentiation",
@@ -339,7 +339,7 @@ CARDS.push(
   start: "Q",
   why: "Name one: patents, high start-up costs and brand loyalty are all good.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Anything that makes it hard for new firms to join a market.",options: ["Barrier to entry","Sunk cost","Economies of scale","Tariff"],answer: 0,why: "Name one: patents, high start-up costs and brand loyalty are all good."}],
-  Q: [{kind: "type",prompt: "Define a barrier to entry. [2]",points: [{text: "Makes it hard for new firms",ways: [[["hard*","difficult*","stop*","prevent*","discourag*","deter*","obstacle*","block*"]]],not: ["leav*","exit*","makes easy","make easy","easier"]},{text: "To join the market",ways: [[["new","join*","start*","market","industry"]]]}],model: "Anything that makes it hard for new firms to join a market."}]
+  Q: [{kind: "type",prompt: "Define a barrier to entry. [2]",points: [{text: "Makes it hard for new firms",ways: [[["hard*","difficult*","stop*","prevent*","discourag*","deter*","obstacle*","block*"]]],not: ["leav*","exit*","makes easy","make easy","easier"]},{text: "To join the market",ways: [[["new","join*","start*","enter*","entry","get into","come into","set up"],["market","industry","firm*","business*","compan*","competitor*","entrant*"]]]}],model: "Anything that makes it hard for new firms to join a market."}]
 },
 {
   id: "ec-word-price-war",
