@@ -38,7 +38,7 @@ have had, and "I said this" adds one, before the answer is saved. Both change th
 
 **Learning a card you don't know** (Leith, 28 Dec 2026: "its gonna show me the answer then imma do a lot of cards afterwards so imma forget that").
 "I don't know this" shows the answer straight away and scores 0, the same as missing it. The card then comes back after about 3 other cards until it gets
-full marks, once more after about 10, and only then waits for tomorrow. One card is asked at most 4 times in a day, and a big
+full marks, once more after about 10, and only then waits for tomorrow. "Claude helped me" on a marked card keeps the marks on show but schedules it like a miss, at the same level, so it has to be done alone before it counts. One card is asked at most 4 times in a day, and a big
 Maths question twice. The gaps are counted in cards (`PC.LEARN` in `play-cards.js`, `s.gap` in `flashcards.js`), so they are shorter only when the session is
 nearly over. They are not zero on purpose: straight after reading the answer you would only be copying it. Check: `node tools/checks/learn-cards.cjs`.
 
