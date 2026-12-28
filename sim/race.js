@@ -2,7 +2,7 @@
    The paper is a real one: app.js picks it from the bank, keeps it as you go and hands it in to be rated. Qualifying is today's quali, so it sets the grid and is rated too.
    One mark is one lap. The other 21 cars and all their times are made up by drivers.js from the app's driver ratings. */
 (function () {
-  if (!window.APP) return; const APP = window.APP, esc = A.esc, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = window.WIN, C = window.CIRCUIT, F = window.GRIDS;
+  if (!window.APP) return; const APP = window.APP, esc = A.esc, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = window.WIN, R = window.RESULTS, C = window.CIRCUIT, F = window.GRIDS;
   const view = $('#view'), stage = $('#stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const D = { subjects: APP.subjects() }, SUB = Object.fromEntries(D.subjects.map((s) => [s.id, s])), TOPIC = {};
   D.subjects.forEach((s) => s.topics.forEach((t) => { TOPIC[t.id] = t; }));
@@ -13,7 +13,7 @@
   const ALLOW = { maths: ['formulae', 'calculator', 'rough'], econ: ['calculator', 'rough'], cs: ['rough'] }, SAY = { formulae: 'the formula booklet', calculator: 'a calculator', rough: 'rough paper' }; // only what that exam allows
   const GRID = {}; // the grid each paper's qualifying gave: the cars in order, with -1 for you
   const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<path d="M18 1h4l-1 14h-2z" fill="currentColor" transform="rotate(${i * 30} 20 20)"/>`).join('')}</svg>`;
-  const mast = () => `<header class="mast"><button class="logo" data-do="leave" aria-label="Back to Areté">${LOGO}<span>Areté</span></button><b>Race sim</b><button class="line" data-do="list">Papers and results</button></header>`;
+  const mast = (back) => `<header class="mast"><button class="logo" data-do="leave" aria-label="Back to Areté">${LOGO}<span>Areté</span></button><b>Race sim</b>${back ? '<button class="line" data-do="races">Back to the races</button>' : '<button class="line" data-do="list">Papers and results</button>'}</header>`;
 
   /* ---------- putting a paper together ---------- */
   const gather = async (o) => {
@@ -69,11 +69,11 @@
     if (v !== 'before') { const f = S.speed / 89, on = Math.round((0.25 + 0.75 * ((f * 7.6) % 1)) * LED * (f > 0.02 ? 1 : 0)); leds.forEach((z, i) => { z.className = i < on ? (i < 5 ? 'a' : i < 10 ? 'b' : 'c') : ''; }); wheel.style.transform = `rotate(${(D.steer() * 62).toFixed(2)}deg)`; write('speed', Math.round(S.speed * 3.6)); }
   };
   import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.glass(GLASS); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before') inRoom(); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
-  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('watch', 'calmrace', 'wrote'); if (v === 'before') { seat(stage, 'full'); inRoom(); } else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
+  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('watch', 'calmrace', 'wrote'); sideBar(v); if (v === 'before') { seat(stage, 'full'); inRoom(); } else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
 
   /* ---------- before: pick the race ---------- */
   let ready = [];
-  const own = { sid: D.subjects[0].id, rank: 'A', marks: 50, topics: [D.subjects[0].topics[0].id], chap: '' };
+  const own = { sid: D.subjects[0].id, rank: 'next', marks: 50, topics: [D.subjects[0].topics[0].id], chap: '' };
   const ownName = () => { const l = own.topics.map((id) => bare(TOPIC[id].name)); return l.length > 2 ? l[0] + ` and ${l.length - 1} more` : l.join(' and '); };
   let pick = 0, tick = 0, race = null, turnNo = 0, building = false, builtFor = '';
   const OWN = () => ready.length, offer = () =>  (pick < OWN() ? ready[pick] : { sid: own.sid, name: ownName(), rank: own.rank, marks: own.marks, topics: own.topics.slice() });
@@ -90,7 +90,7 @@
   const choose = async (i) => {
     pick = i; const o = offer(), my = ++turnNo;
     const card = (k, top, name, foot, front) => `<button data-pick="${k}" aria-pressed="${k === pick}" style="transform:${BEND[k + slot]}"${front ? '' : ' class="nocover"'}>${front ? `<i>${front}</i>` : ''}<small>${top}</small><b>${esc(name)}</b><span>${foot}</span></button>`, slot = 3 - OWN(); // with no paper for a subject the others move up
-    const wall = (r) => { $('#wall').innerHTML = ready.map((z, k) => card(k, SUB[z.sid].name, z.name, `${rk(z.rank)} ${z.marks} marks`, cover(z, true))).join('') + card(OWN(), r ? SUB[o.sid].name : 'Your own', r ? o.name : 'Build your own race', r ? `${rk(o.rank)} ${plural(r.marks, 'mark')}` : 'Choose the topics', r ? cover(r, true) : ''); }; wall(null);
+    const wall = (r) => { $('#wall').innerHTML = ready.map((z, k) => card(k, SUB[z.sid].name, z.name, `${rk(z.rank)} ${z.marks} marks`, cover(z, true))).join('') + card(OWN(), r ? SUB[o.sid].name : 'Your own', r ? o.name : 'Build your own race', r ? `${rk(r.rank)} ${plural(r.marks, 'mark')}` : 'Choose the topics', r ? cover(r, true) : ''); }; wall(null);
     $('#title').innerHTML = `<h1>${esc(o.name)}</h1><p>${pick < OWN() ? esc(o.exam) : SUB[o.sid].name + ', your own race'}. You can use ${ALLOW[o.sid].map((k) => SAY[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>`;
     race = null; $('#facts').innerHTML = ''; const got = await gather(o); if (my !== turnNo || document.body.dataset.view !== 'before') return;
     if (!got) { $('#facts').innerHTML = '<p class="soft">The bank has no exam questions for that yet. Pick other topics or another grade.</p>'; return; } race = got; if (pick === OWN()) wall(race); const g = GRID[race.key], place = g ? g.indexOf(-1) + 1 : 0, stat = (t, big, small) => `<div><dt>${t}</dt><dd>${big}<small> ${small}</small></dd></div>`;
@@ -99,7 +99,7 @@
   const build = () => {
     building = true; const s = SUB[own.sid], groups = [...new Set(s.topics.map((t) => t.group))], b = $('#build'), y = $('.tops') ? $('.tops').scrollTop : 0; if (!groups.includes(own.chap)) own.chap = (TOPIC[own.topics[0]] || {}).group || groups[0];
     const seg = (k, l) => `<div class="seg" role="group" aria-label="${k}">${l.map(([v, t]) => `<button data-own="${k}" data-v="${v}" aria-pressed="${String(own[k]) === String(v)}">${t}</button>`).join('')}</div>`;
-    b.hidden = false; b.innerHTML = `<header><h2>Build your own race</h2><button class="line" data-do="shut">Close</button></header><div class="three">${seg('sid', D.subjects.map((z) => [z.id, z.name]))}${seg('rank', ['B', 'A', 'A*', 'S'].map((g) => [g, g]))}${seg('marks', [25, 50, 75, 100].map((m) => [m, m]))}</div>
+    b.hidden = false; b.innerHTML = `<header><h2>Build your own race</h2><button class="line" data-do="shut">Close</button></header><div class="three">${seg('sid', D.subjects.map((z) => [z.id, z.name]))}${seg('rank', [['next', 'Next up'], ...['B', 'A', 'A*', 'S'].map((g) => [g, g])])}${seg('marks', [25, 50, 75, 100].map((m) => [m, m]))}</div>
       <div class="picker"><div class="chaps" role="group" aria-label="Chapters">${groups.map((g) => { const n = s.topics.filter((t) => t.group === g && own.topics.includes(t.id)).length; return `<button data-chap="${esc(g)}" aria-pressed="${g === own.chap}">${esc(g)}${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</div>
       <div class="tops" role="group" aria-label="Topics">${s.topics.filter((t) => t.group === own.chap).map((t) => `<button data-top="${t.id}" aria-pressed="${own.topics.includes(t.id)}"><i></i>${esc(bare(t.name))}</button>`).join('')}</div></div>
       <footer><p>${plural(own.marks, 'mark')}, about ${Math.ceil(own.marks * APP.pace(own.sid))} minutes</p><button class="go" data-do="use"${own.topics.length ? '' : ' disabled'}>Use this race</button></footer>`; if (y) $('.tops').scrollTop = y;
@@ -133,10 +133,15 @@
     drawMaps();
   };
   /* the page both Qualify and the race use: drivers on the left, the paper in the middle, the track on the right */
-  let split = false, B = null; try { split = localStorage.getItem('racesim-split') === '1'; } catch (_) { /* private window */ }
-  const TOOL = { formulae: 'Formula booklet', calculator: 'Calculator', rough: 'Rough paper' };
-  const views = () => `<div class="seg" role="group" aria-label="How the page is laid out"><button data-split="0" aria-pressed="${!split}">Normal view</button><button data-split="1" aria-pressed="${split}">Split view</button></div>`;
-  const track = (o) => `<header class="qtop"><button class="line" data-do="${P.quali ? 'home' : 'leave'}">Leave</button>${views()}${ALLOW[P.sid].map((k) => `<button class="line" data-win="${k}" aria-pressed="false">${TOOL[k]}</button>`).join('')}<h1>${esc(o.title)}</h1><p id="mini" aria-hidden="true"></p>${o.steps || ''}</header>
+  let layout = 'page', B = null; try { layout = localStorage.getItem('racesim-view') || 'page'; } catch (_) { /* private window */ }
+  // page: one big page to zoom and move. split: question beside writing. race: the drivers and the track either side. A lap being marked needs its mark scheme beside it
+  const shown = () => (layout === 'page' && P && P.quali && P.stage === 'mark' ? (innerWidth > 1000 ? 'split' : 'race') : layout);
+  const laid = () => { const v = shown(); document.body.classList.toggle('split', v !== 'race'); document.body.classList.toggle('full', v === 'page'); B.view(v); };
+  const TOOL = { formulae: ['Formulas', 'sigma'], calculator: ['Calculator', 'calc'], rough: ['Rough paper', 'rough'] };
+  // the side bar (v4/side.js): what that exam allows, and ChatGPT. On the result there is only ChatGPT
+  const sideBar = (v) => { if (v === 'before' || v === 'results') window.SIDE.hide(); else window.SIDE.show(v === 'result' ? [] : ALLOW[P.sid].map((k) => [`data-win="${k}" aria-pressed="false"`, ...TOOL[k]])); };
+  const views = () => `<div class="seg" role="group" aria-label="How the page is laid out">${[['page', 'Full page'], ['split', 'Split view'], ['race', 'With the race']].map(([v, t]) => `<button data-layout="${v}" aria-pressed="${layout === v}">${t}</button>`).join('')}</div>`;
+  const track = (o) => `<header class="qtop"><button class="line" data-do="${P.quali ? 'home' : 'leave'}">Leave</button>${views()}<h1>${esc(o.title)}</h1><p id="mini" aria-hidden="true"></p>${o.steps || ''}</header>
     <aside class="tw"><div class="twh"><button id="left" aria-label="The clock. Tap to hide"><strong></strong></button><span></span></div><div class="cars" role="list" aria-label="Running order"></div></aside>
     <main class="desk"><div class="bookwrap"></div><div class="dock"><div class="tools" role="group" aria-label="Pen"><button data-ink="pen" aria-pressed="true">Pen</button><button data-ink="rub" aria-pressed="false">Rubber</button><button data-ink="undo">Undo</button></div>${o.dock}</div></main>
     <aside class="lm">${o.right}</aside>`;
@@ -174,7 +179,7 @@
     return { l: marked(i), r: isEssay(q) ? `<section class="ms3"><h2>Marked by AI</h2><p>A mark you drop adds ${F.DROP.quali} seconds.</p><div data-essay="${q.id}">${essayHtml(q)}</div></section>` : `<section class="ms3"><h2>Mark your lap</h2><p>Tick each mark you earned. A mark you drop adds ${F.DROP.quali} seconds.</p><div class="rows">${rowsHtml(q)}</div></section>` };
   };
   const ready2 = (el, n, on) => { [...el.querySelectorAll('.pad[data-q]')].forEach((h) => W.pad(h, P.ink, h.dataset.q, !on || P.stage === 'mark')); };
-  const bookIn = (count, at) => { B = window.BOOKLET($('.bookwrap'), { count, page, ready: ready2, turned: (n) => turned(n), end: () => finish() }); B.open(split); if (at) B.go(at, true); document.body.classList.toggle('split', split); };
+  const bookIn = (count, at) => { B = window.BOOKLET($('.bookwrap'), { count, page, ready: ready2, turned: (n) => turned(n), end: () => finish() }); laid(); if (at) B.go(at, true); };
   const sit = (pg = 0) => {
     state('sit'); W.tool.last = []; W.tool.rub = false; document.body.classList.remove('rubbing'); begin(); P.mark = Date.now(); live.slot = [];
     view.innerHTML = track({ title: P.name, dock: `<div class="pager"><button data-do="prev" aria-label="Page back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pg"></b><button data-do="next">Turn over</button></div><button class="plain" data-do="flag" aria-pressed="false">Come back to this</button><span class="gapfill"></span><button class="go" data-do="finish">Finish</button>`,
@@ -207,7 +212,7 @@
     $('#after').innerHTML = on || wait ? '' : `<button class="go" data-do="settle">${cut && safe ? `Start Q${n + 2}` : `Race from ${ord(me + 1)}`}</button>`;
     if (small) small.move((t / P.cut) % 1, P.cars.map((c) => (P.left.includes(c.k) && (on ? t < P.laps[c.k] : false) ? t / P.laps[c.k] % 1 : -1)));
   };
-  const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); const q = P.qs[P.seg]; if (isEssay(q)) send(q); B.redraw(); if (!split) { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, m.offsetTop - z.clientHeight * 0.42); } lapClock(); };
+  const endLap = () => { if (P.stage !== 'lap') return; P.used = elapsed(); P.stage = 'mark'; clearInterval(tick); W.closeAll(true); document.body.classList.add('wrote'); const q = P.qs[P.seg]; if (isEssay(q)) send(q); laid(); if (shown() === 'race') { const z = $('.bk .scr'), m = $('.ms3', z); z.scrollTop = Math.max(0, m.offsetTop - z.clientHeight * 0.42); } lapClock(); };
   // the cars below the cut keep the places they have; if you are one of them, the others run the rest without you
   const settle = () => {
     const l = lapOrder().map((z) => z.k), n = P.seg, cut = F.CUT[n]; P.was = [...(P.was || []).slice(0, n), ord(l.indexOf(-1) + 1)]; P.laps3.push({ id: P.qs[n].id, got: got(P.qs[n]) }); if (!cut) { gridSet(l.concat(P.gone)); return; }
@@ -257,14 +262,14 @@
     if (z.at === 'fail') return `<div class="ai" role="status"><p>${esc(z.why)}</p><p class="acts"><button class="line" data-do="airetry" data-q="${q.id}">Try again</button></p><h3>Or put the mark in yourself</h3>${q.s.map((r, i) => (r.m ? `<div class="step"><button data-step="-1" data-q="${q.id}" data-i="${i}" aria-label="One less">−</button><output>${+(P.ticks[q.id] || {})[i] || 0}</output><button data-step="1" data-q="${q.id}" data-i="${i}" aria-label="One more">+</button><small>out of ${r.m}</small></div>` : '')).join('')}</div>`;
     return `<div class="ai"><p>You left this one blank, so it gets no marks.</p><h3>Wrote it on paper?</h3><p class="acts">${photo}</p></div>`;
   };
-  const aiShow = (q) => { const box = $(`[data-essay="${q.id}"]`); if (box) { box.innerHTML = essayHtml(q); $('.reds').innerHTML = reds(q);  const z = box.closest('.bk .scr'); if (z && !split) z.scrollTo({ top: z.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); } if (P.quali) { if (P.stage === 'mark') lapClock(); } else if (document.body.dataset.view === 'mark') score(); };
+  const aiShow = (q) => { const box = $(`[data-essay="${q.id}"]`); if (box) { box.innerHTML = essayHtml(q); $('.reds').innerHTML = reds(q);  const z = box.closest('.bk .scr'); if (z && shown() === 'race') z.scrollTo({ top: z.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); } if (P.quali) { if (P.stage === 'mark') lapClock(); } else if (document.body.dataset.view === 'mark') score(); };
   const remark = () => { if (P.quali) { $('.reds').innerHTML = reds(P.qs[P.seg]); lapClock(); return; } const q = P.qs[P.units[P.u].is[0]]; P.seen[P.u] = true; $('.reds').innerHTML = reds(q); score(); APP.keep(P); };
 
   /* ---------- the result ---------- */
   const result = () => {
     if (P.done) { showResult(); return; }
     const left = P.units.filter((u, i) => !P.seen[i]).length; if (left && !confirm(`${left === 1 ? 'One question isn’t' : left + ' questions aren’t'} marked yet and will count as no marks. Hand it in anyway?`)) return;
-    P.units.forEach((u, i) => { P.seen[i] = true; }); P.done = APP.submit(P, (q) => inkOf(P, q)); showResult();
+    P.units.forEach((u, i) => { P.seen[i] = true; }); P.done = APP.submit(P, (q) => inkOf(P, q)); APP.raced(P.done, { pos: finishers().findIndex((z) => z.k < 0) + 1, from: placeOn(-1) + 1 }); showResult();
   };
   const showResult = () => {
     state('result'); const t = total(), ok = t >= passAt(P), e = each(); let used = 0, due = 0;
@@ -285,7 +290,9 @@
 
   /* ---------- buttons ---------- */
   const DO = {
-    home: () => { turnNo++; before(); }, leave: () => APP.go(P && P.p && !P.done ? '#/papers/list' : '#/'), list: () => APP.go('#/papers/list'), grades: () => APP.go('#/papers/result?id=' + encodeURIComponent(P.done.id)), skipquali: (r) => { const l = r.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(10, 0, -1); GRID[r.key] = l; race = r; P = null; go(); }, quali: () => quali(), settle: () => settle(), board: () => { const b = $('.board'); b.hidden = !b.hidden; }, grid: async () => { if (!race || !APP.clear()) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) go(); },
+    home: () => { turnNo++; before(); }, leave: () => APP.go(P && P.p && !P.done ? '#/papers/results' : '#/'), list: () => APP.go('#/papers/results'), grades: () => APP.go('#/papers/results?id=' + encodeURIComponent(P.done.id)),
+    races: () => APP.go('#/papers'), plain: () => APP.go('#/papers/list'), carry: () => APP.go(A.v4.paperHash(APP.running())), dnf: () => { APP.drop(); R.draw(); }, space: (b) => APP.go('#/space?paper=p' + encodeURIComponent(b.dataset.id)), sprint: (b) => APP.go('#/papers/result?id=' + encodeURIComponent(b.dataset.id)),
+    practise: (b) => { const t = TOPIC[b.dataset.t], s = D.subjects.find((z) => z.topics.includes(t)); Object.assign(own, { sid: s.id, rank: 'next', marks: 25, topics: [t.id], chap: t.group }); pick = 'own'; APP.go('#/papers'); }, skipquali: (r) => { const l = r.cars.slice().sort((a, b) => b.r - a.r).map((c) => c.k); l.splice(10, 0, -1); GRID[r.key] = l; race = r; P = null; go(); }, quali: () => quali(), settle: () => settle(), board: () => { const b = $('.board'); b.hidden = !b.hidden; }, grid: async () => { if (!race || !APP.clear()) return; const my = ++turnNo; if (!calm) { document.body.classList.add('climb'); await wait(260); } document.body.classList.remove('climb'); if (my === turnNo) go(); },
     watch: () => { const on = document.body.classList.toggle('watch'); W.closeAll(true); seat(on ? stage : $('.onboard'), on ? 'full' : 'small'); $(on ? '.paperup' : '.onboard').focus({ preventScroll: true }); }, calmrace: (b) => { const on = document.body.classList.toggle('calmrace'); b.textContent = on ? 'Show the race' : 'Hide the race'; }, shut: () => { building = false; $('#build').hidden = true; }, use: () => { building = false; $('#build').hidden = true; choose(OWN()); },
     next: () => B.next(1), prev: () => B.next(-1), finish: () => finish(),
     flag: (b) => { const on = (P.flags[P.u] = !P.flags[P.u]); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Marked to come back to' : 'Come back to this'; $$('.tower button')[P.u].classList.toggle('flagged', on); APP.keep(P); },
@@ -297,13 +304,14 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, v = document.body.dataset.view;
     if (b.id === 'left' && v !== 'mark') { const h = b.classList.toggle('hid'); $('strong', b).textContent = h ? 'Show' : ''; b.setAttribute('aria-label', h ? 'Show the time left' : 'Time left. Tap to hide'); clock(); }
+    else if (d.res) R.pick(d.res); else if (d.rsid != null) R.subject(d.rsid);
     else if (d.screen) { whole = d.screen === '1'; if (drive) drive.whole(whole); $$('[data-screen]').forEach((z) => z.setAttribute('aria-pressed', z === b)); }
     else if (d.pick != null) { if (+d.pick === OWN()) { choose(OWN()); build(); } else { DO.shut(); choose(+d.pick); } }
     else if (d.own) { own[d.own] = d.own === 'marks' ? +d.v : d.v; if (d.own === 'sid') { own.chap = ''; own.topics = [SUB[d.v].topics[0].id]; } build(); $(`[data-own="${d.own}"][data-v="${d.v}"]`).focus(); }
     else if (d.chap) { own.chap = d.chap; build(); }
     else if (d.top) { const i = own.topics.indexOf(d.top); if (i < 0) own.topics.push(d.top); else own.topics.splice(i, 1); build(); $(`[data-top="${d.top}"]`).focus({ preventScroll: true }); }
     else if (d.u != null) { if (v !== 'sit') mark(+d.u); else B.go(+d.u + 1); }
-    else if (d.split) { split = d.split === '1'; try { localStorage.setItem('racesim-split', +split); } catch (_) { /* private window */ } $$('[data-split]').forEach((z) => z.setAttribute('aria-pressed', z === b)); document.body.classList.toggle('split', split); if (split && document.body.classList.contains('watch')) DO.watch(); B.split(split); }
+    else if (d.layout) { layout = d.layout; try { localStorage.setItem('racesim-view', layout); } catch (_) { /* private window */ } $$('[data-layout]').forEach((z) => z.setAttribute('aria-pressed', z === b)); if (layout !== 'race' && document.body.classList.contains('watch')) DO.watch(); laid(); }
     else if (d.win) W.toggle(d.win);
     else if (d.ink) { if (d.ink === 'undo') { const f = W.tool.last.pop(); if (f) f(); } else { W.tool.rub = d.ink === 'rub'; $$('[data-ink]').forEach((z) => { if (z.dataset.ink !== 'undo') z.setAttribute('aria-pressed', (z.dataset.ink === 'rub') === W.tool.rub); }); document.body.classList.toggle('rubbing', W.tool.rub); } }
     else if (d.opt) { P.picks[d.opt] = P.picks[d.opt] === +d.i ? undefined : +d.i; $$(`[data-opt="${d.opt}"]`).forEach((z) => { const on = P.picks[d.opt] === +z.dataset.i; z.classList.toggle('on', on); z.setAttribute('aria-pressed', on); }); clock(); APP.keep(P); }
@@ -326,9 +334,17 @@
   view.addEventListener('pointerdown', (e) => { if (e.target.closest('.pad')) { clearTimeout(lifted); still(true); } }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { clearTimeout(lifted); lifted = setTimeout(() => still(false), 1000); }, true);
   window.RACE = { drive: () => drive, book: () => B, paper: () => P, leave: () => { if (P && document.body.dataset.view === 'sit') book(); APP.keep(P); } };
   // a race that was running when the page closed carries on where it was
-  const run = APP.running(), carry = async () => {
-    const p = await gather({ sid: run.subjectId, name: A.v4.paperName(run), rank: run.rank, topics: run.topicIds, ids: run.ids, marks: run.marks, mins: Math.round(run.limit / 60000), key: run.sim.key }); if (!p) { before(); return; }
-    p.start = run.sim.grid; GRID[p.key] = p.start; await APP.resume(p, run); P = p; if (run.phase === 'mark') mark(Math.min(run.sim.u || 0, P.units.length - 1)); else sit(Math.min(run.sim.pg || 0, P.units.length));
+  const carry = async (run) => {
+    const my = ++turnNo;
+    const p = await gather({ sid: run.subjectId, name: A.v4.paperName(run), rank: run.rank, topics: run.topicIds, ids: run.ids, marks: run.marks, mins: Math.round(run.limit / 60000), key: run.sim.key }); if (my !== turnNo) return; if (!p) { before(); return; }
+    p.start = run.sim.grid; GRID[p.key] = p.start; await APP.resume(p, run); if (my !== turnNo) return; P = p; if (run.phase === 'mark') mark(Math.min(run.sim.u || 0, P.units.length - 1)); else sit(Math.min(run.sim.pg || 0, P.units.length));
   };
-  if (run && run.sim) carry(); else before();
+  // the address says which: #/papers is the simulator, #/papers/results is Papers and results. The app calls this whenever it draws the page
+  let open = '';
+  const show = () => {
+    const a = APP.at(), k = a.key + (a.key === 'papers/results' ? a.q.id || '' : ''); if (k === open) return; open = k;
+    if (a.key === 'papers/results') { window.RACE.leave(); turnNo++; P = null; building = false; state('results'); R.open(() => mast(true), a.q.id); return; }
+    const run = APP.running(); if (run && run.sim) carry(run); else before();
+  };
+  window.RACE.show = show; show();
 })();

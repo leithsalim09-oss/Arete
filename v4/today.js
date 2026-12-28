@@ -44,11 +44,11 @@
   const pace = (sid) => (A.PAPER_PACE[sid] || 1.2) * (1 + (Number((A.state.prefs || {}).extra) || 0) / 100);
   const cardMins = (n) => { const l = (A.state.revlog || []).slice(-300).map((r) => A.clamp((r.ms || 20000) / 1000, 5, 60)), avg = l.length > 20 ? l.reduce((a, x) => a + x, 0) / l.length : 25; return Math.max(1, Math.round(n * avg / 60)); };
   V.cardMins = cardMins;
-  // the weakest topics of an exam with enough questions for a drill, priority topics first
+  // the weakest topics of an exam with enough questions for a drill at the grade they are climbing to, priority topics first
   V.weakest = (e, marks) => {
     const tgt = e.target || (A.subject(e.subjectId) || {}).target || 'A', pri = e.priorityIds || [];
     return (e.topicIds || []).map((id) => ({ id, s: A.readiness(id, tgt) + (pri.length && pri.indexOf(id) < 0 ? 0.35 : 0) })).sort((a, b) => a.s - b.s)
-      .filter((z) => !A.parts.unsaid(z.id) && A.paperPool({ subjectId: e.subjectId, topicIds: [z.id], done: true }).reduce((a, q) => a + A.qMarks(q), 0) >= marks).map((z) => z.id);
+      .filter((z) => !A.parts.unsaid(z.id) && A.paperPool({ subjectId: e.subjectId, topicIds: [z.id], done: true }).reduce((a, q) => a + (A.inReach(q) ? A.qMarks(q) : 0), 0) >= marks).map((z) => z.id);
   };
   // Today's short paper. The subjects take turns: the one that has waited longest for a paper, sooner when its exam is close. It
   // goes on a topic you are revising today when it can, then on the weakest one you have already revised

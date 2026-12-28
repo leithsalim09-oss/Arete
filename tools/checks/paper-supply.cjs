@@ -1,7 +1,7 @@
 // Run with: node tools/checks/paper-supply.cjs [marks] [subject]
 // Asks the real picker for 8 papers in a row on every topic at every grade, as if they were all sat within the 14 days, and prints
 // how many come out clean (full length, or 80% of it at S, where few questions are short, no question seen before, at least 65% of the marks at the grade). Lists every topic
-// under 3. Fails if a paper runs long, repeats a question inside itself, or uses one kind of question more than twice.
+// under 3. Fails if a paper runs long, asks a question above its grade, repeats a question inside itself, or uses one kind of question more than twice.
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '../..'), size = +process.argv[2] || 40, only = process.argv[3] || '';
 const type = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
@@ -22,9 +22,10 @@ const type = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css
         for (let i = 0; i < 8; i++) {
           const p = A.paperPlan({ subjectId: s.id, topicIds: [t.id], marks: size, grade: g }), ids = p.qs.map((q) => q.id), fam = {};
           p.qs.forEach((q) => { const f = A.paperFamily(q); fam[f] = (fam[f] || 0) + 1; });
-          const rep = ids.filter((id) => seen.has(id)).length, on = p.on + (g === 'A*' ? p.above : 0), where = `${t.name} ${g} paper ${i + 1}`;
+          const rep = ids.filter((id) => seen.has(id)).length, on = p.on, where = `${t.name} ${g} paper ${i + 1}`;
           if (new Set(ids).size < ids.length) bad.push(where + ': the same question twice');
           if (Math.max(0, ...Object.values(fam)) > 2) bad.push(where + ': one kind more than twice');
+          if (p.qs.some((q) => A.qRating(q) >= { B: 1700, A: 1900 }[g])) bad.push(where + ': a question above its grade');
           if (p.marks > size + 2) bad.push(`${where}: ${p.marks} marks`);
           papers.push(`${p.marks}/${on}${rep ? 'R' + rep : ''}`);
           if (rep || p.marks < (g === 'S' ? size * 0.8 : size - 3)) b = false; if (b) fresh++;

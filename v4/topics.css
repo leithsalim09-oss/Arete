@@ -3,7 +3,7 @@
 .gl, .mega { font:italic 400 1em/1 Instrument,serif;letter-spacing:-.03em }
 #v-topics { height:auto;min-height:100dvh;overflow:visible }
 #v-topics .bg { position:absolute;inset:0;z-index:-1;background:var(--bg) }
-.tw { display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:clamp(20px,2.4vw,40px);min-height:max(100dvh,640px);max-width:1760px;margin:auto;padding:90px clamp(20px,2vw,36px) 20px }
+#v-topics .tw { display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:clamp(20px,2.4vw,40px);min-height:max(100dvh,640px);max-width:1760px;margin:auto;padding:90px clamp(20px,2vw,36px) 20px }
 .tside { position:sticky;top:90px;align-self:start;height:calc(max(100dvh,640px) - 110px);display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0;overflow:auto;scrollbar-width:none }
 .tside h1 { font-size:clamp(42px,3.9vw,68px) }
 .tside .seg button { padding:0 clamp(10px,1vw,16px) }
@@ -55,12 +55,12 @@
   .tone { grid-template-columns:minmax(0,1fr) minmax(310px,360px);gap:28px } .mega { font-size:clamp(150px,24vh,260px) }
 }
 @media (max-width:900px) {
-  .tw { min-height:0;grid-template-columns:minmax(0,1fr);gap:18px } .tside { position:static;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px } .tside h1 { align-self:center } .tside .seg { justify-self:end;align-self:center } .tsum { display:none } .tnext { align-content:center }
+  #v-topics .tw { min-height:0;grid-template-columns:minmax(0,1fr);gap:18px } .tside { position:static;height:auto;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px } .tside h1 { align-self:center } .tside .seg { justify-self:end;align-self:center } .tsum { display:none } .tnext { align-content:center }
   #quilt:not(.rows) { height:auto }
   .tone { grid-template-columns:minmax(0,1fr);min-height:0 } .tdo { align-self:auto } .crumb { margin-bottom:10px }
 }
 @media (max-width:760px) {
-  .tw, .tone { padding:0 6px 30px;min-height:0 } .tside { margin-top:0 }
+  #v-topics .tw, .tone { padding:0 6px 30px;min-height:0 } .tside { margin-top:0 }
   #quilt { height:auto } .rows h3 { font:450 15px/1.2 "DM Sans",sans-serif;color:var(--soft);padding:20px 0 4px } .trow { position:relative;display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;min-height:56px;border-bottom:1px solid var(--line) } .trow b { font-weight:450;font-size:16.5px;line-height:1.25 } .trow u { position:absolute;left:0;bottom:-1px;height:2px;background:color-mix(in srgb,var(--g) 80%,#fff) }
   .tctl .seg { width:100% } .tctl .seg button { flex:1;padding:0 6px }
 }
@@ -82,3 +82,8 @@
 @media (min-width:901px) { .tbig { position:sticky;top:104px;align-self:start;min-height:calc(100dvh - 144px) } }
 .tvids { scroll-margin-top:96px } .tvids ul { list-style:none;margin:0;padding:0 } .tvids p { margin:0 0 6px } .tvids h3 { margin:0;padding:22px 4px 4px;font:460 18px/1.2 var(--head);letter-spacing:-.025em } .tvids .vpart:first-child h3 { padding-top:8px }
 .tvids a { display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:54px;padding:6px 4px;border-bottom:1px solid var(--line) } .tvids li:last-child a { border:0 } .tvids svg { width:22px;height:22px;fill:var(--pink) } .tvids b { font-weight:450;font-size:16px;line-height:1.25 } .tvids small { color:var(--soft);font-size:14px;white-space:nowrap } .tvids i { display:block;margin-top:3px;color:var(--soft);font-style:normal;font-size:14px } .tvids em { display:block;margin-top:3px;color:var(--pink);font-style:normal;font-size:14px } .tvids a:hover b { color:#fff;text-decoration:underline;text-underline-offset:3px }
+/* every deck, and one topic's cards (v4/decks.js) */
+.hlist .dk8 { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:66px;padding:9px 6px;border-radius:10px;text-align:left } .hlist .dk8:hover { background:#ffffff0d }
+.decks8 li>div { grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 } .decks8 li>div .dk8 { grid-template-columns:44px minmax(0,1fr) auto }
+.decks8 .hw small { white-space:normal } .dn8 { font-size:15px;color:var(--pink);white-space:nowrap } .sc8 { padding:14px 10px;font-size:14px;color:var(--soft);white-space:nowrap } .sc8:hover { color:#fff;text-decoration:underline;text-underline-offset:4px }
+#v-decks .felt { position:fixed;z-index:-1 } #v-decks aside .seg { width:max-content;margin-top:22px } #v-decks aside .seg button { padding:0 14px } #v-decks aside .acts { margin:22px 0 14px }

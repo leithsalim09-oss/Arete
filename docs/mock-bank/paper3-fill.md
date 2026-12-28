@@ -78,3 +78,5 @@ sub-topics corrected.
 |---|---|
 | `t_p3s5.py` (`pu_`) | 2.3.1 a counter moved between bags, independence proved then used; 2.3.2 the largest of several scores, a position after four moves, first to win two games; 2.4.1 two machines, a standard deviation that is a fraction of the mean |
 | `t_p3m5.py` (`mz_`) | 3.7.3 velocity with a sine, two particles that meet; 3.8.3 a tow bar that breaks on a hill, three particles; 3.8.5 least and greatest force, rough and smooth slopes compared |
+
+`t_p3s6.py` (`ps_`, 27 Dec 2026) adds B kinds to 2.1.0, 2.2.1, 2.3.0, 2.4.0, 2.5.1 and 2.5.2: see batch 8 in `grade-fill.md`.

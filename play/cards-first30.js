@@ -349,15 +349,8 @@ CARDS.push(
 // Ten Maths cards: the facts and traps a question depends on, not the working.
 CARDS.push(
 {
-  id: 'ma-greatest', name: 'Greatest and least of a trig model', subj: 'maths', topic: 'Harmonic form and trig models', start: 'Q',
+  id: 'ma-greatest', name: 'Greatest and least of a trig model', subj: 'maths', topic: 'Harmonic form and trig models', start: 'K',
   why: 'The last part of most harmonic form questions. It is one mark and one fact: sine and cosine only go from −1 to 1.',
-  J: [{kind: 'pick', prompt: '$H = 8 - 3\\sin(0.5t)$. What makes $H$ as large as possible?', options: ['$\\sin(0.5t) = -1$', '$\\sin(0.5t) = 1$', '$\\sin(0.5t) = 0$', '$t = 0$'], answer: 0, why: 'You are taking 3 lots of sine away, so you want sine at its lowest, which is $-1$.'}],
-  Q: {cases: [
-      {q: 'greatest value of $8 - 3\\sin(0.5t)$', a: 11, n: [{v: 5, note: 'That is the least value. Sine is $-1$ for the greatest.'}, {v: 8, note: 'Sine can be $-1$, not just 0.'}]},
-      {q: 'least value of $6 - 4\\cos 2t$', a: 2, n: [{v: 10, note: 'That is the greatest value.'}]},
-      {q: 'greatest value of $12 - 5\\cos(3t + 0.4)$', a: 17, n: [{v: 7, note: 'That is the least value. Cosine is $-1$ for the greatest.'}]},
-      {q: 'least value of $9 + 2\\sin(t - 1.2)$', a: 7, n: [{v: 11, note: 'That is the greatest value.'}, {v: 9, note: 'Sine can be $-1$, not just 0.'}]}],
-    parts: [{kind: 'num', prompt: 'State the {q}.', label: '', answer: '{a}', tol: 0.001, near: '{n}'}]},
   K: {cases: [
       {q: 'greatest value of $\\dfrac{20}{7 - 3\\sin\\theta}$', a: 5, n: [{v: 2, note: 'That is the least value. For the greatest you want the smallest denominator.'}], m: 'The fraction is greatest when the denominator is smallest: $7 - 3 = 4$, and $20 \\div 4 = 5$.'},
       {q: 'least value of $\\dfrac{18}{4 + 2\\cos\\theta}$', a: 3, n: [{v: 9, note: 'That is the greatest value. For the least you want the largest denominator.'}], m: 'The fraction is least when the denominator is largest: $4 + 2 = 6$, and $18 \\div 6 = 3$.'},
@@ -366,14 +359,8 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'State the {q}.', label: '', answer: '{a}', tol: 0.001, near: '{n}', model: '{m}'}]}
 },
 {
-  id: 'ma-cos2a', replaces: ["cos 2a in cos only"], name: 'The three forms of cos 2A', subj: 'maths', topic: 'Double angle formulae', start: 'J',
+  id: 'ma-cos2a', replaces: ["cos 2a in cos only"], name: 'The three forms of cos 2A', subj: 'maths', topic: 'Double angle formulae', start: 'K',
   why: 'Not in the booklet as three forms. Choosing the form that leaves one trig function is usually the first mark.',
-  J: [{kind: 'multi', prompt: 'Tap the three expressions equal to $\\cos 2A$.', need: 3, options: ['$\\cos^2 A - \\sin^2 A$', '$2\\cos^2 A - 1$', '$1 - 2\\sin^2 A$', '$2\\cos A$', '$2\\sin^2 A - 1$', '$1 - 2\\cos^2 A$'], answers: [0, 1, 2]}],
-  Q: {cases: [
-      {q: '$\\cos 2x + 3\\sin x = 2$', o: ['$1 - 2\\sin^2 x$', '$2\\cos^2 x - 1$', '$\\cos^2 x - \\sin^2 x$', '$2\\cos x$'], y: 'The other term is $\\sin x$, so use the form with only sine and get a quadratic in $\\sin x$.'},
-      {q: '$\\cos 2x = 5\\cos x + 2$', o: ['$2\\cos^2 x - 1$', '$1 - 2\\sin^2 x$', '$\\cos^2 x - \\sin^2 x$', '$2\\cos x$'], y: 'The other term is $\\cos x$, so use the form with only cosine and get a quadratic in $\\cos x$.'},
-      {q: '$\\dfrac{\\cos 2x}{\\cos x + \\sin x} = \\dfrac12$', o: ['$\\cos^2 x - \\sin^2 x$', '$2\\cos^2 x - 1$', '$1 - 2\\sin^2 x$', '$2\\cos x$'], y: 'This form factorises as a difference of two squares, and $\\cos x + \\sin x$ cancels.'}],
-    parts: [{kind: 'pick', prompt: 'You need to solve {q}. What do you replace $\\cos 2x$ with?', options: '{o}', answer: 0, why: '{y}'}]},
   K: {cases: [
       {q: '$\\cos A = \\frac35$', a: -0.28, t: '−7/25', n: [{v: 1.2, note: 'That is $2\\cos A$. Cosine can never be more than 1.'}, {v: 0.28, note: 'Check the sign: $2 \\times \\frac{9}{25} - 1$ is negative.'}], m: '$2\\left(\\frac35\\right)^2 - 1 = \\frac{18}{25} - 1 = -\\frac{7}{25}$'},
       {q: '$\\sin A = \\frac14$', a: 0.875, t: '7/8', n: [{v: 0.5, note: 'That is $2\\sin A$. Use $1 - 2\\sin^2 A$.'}, {v: -0.875, note: 'With sine it is $1 - 2\\sin^2 A$, the other way round.'}], m: '$1 - 2\\left(\\frac14\\right)^2 = 1 - \\frac18 = \\frac78$'},
@@ -381,59 +368,8 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'Given that {q}, find the exact value of $\\cos 2A$. A fraction or a decimal is fine.', label: '$\\cos 2A =$', answer: '{a}', answerText: '{t}', tol: 0.0005, near: '{n}', model: '{m}'}]}
 },
 {
-  id: 'ma-modulus', replaces: ["solve |f(x)| = g(x)"], name: 'Checking modulus solutions', subj: 'maths', topic: 'The modulus function', start: 'Q',
-  why: 'Modulus equations give one false solution on purpose, and keeping it loses the last mark.',
-  J: [{kind: 'pick', prompt: 'You solve $|2x - 3| = 5x - 10$ using both branches and get two values of $x$. What must you do next?', options: ['Put each value back in the original equation and reject any that fail', 'Give both values as the answer', 'Keep only the positive value', 'Keep only the value from the positive branch'], answer: 0, why: 'Each branch is only true for some $x$. A value from the wrong side does not satisfy the original equation.'}],
-  Q: {cases: [
-      {q: '$30 - 6x = 5|x - 2| + 4$', o: ['$x = \\frac{36}{11}$', '$x = 16$'], a: [0], n: 1, y: 'At $x = 16$ the left side is $-66$, but the right side can never be less than 4.'},
-      {q: '$|2x - 3| = 5x - 10$', o: ['$x = \\frac73$', '$x = \\frac{13}{7}$'], a: [0], n: 1, y: 'At $x = \\frac{13}{7}$ the right side is $-\\frac57$, and a modulus is never negative.'},
-      {q: '$|x - 4| = 2x + 1$', o: ['$x = 1$', '$x = -5$'], a: [0], n: 1, y: 'At $x = -5$ the right side is $-9$, and a modulus is never negative.'},
-      {q: '$|2x - 5| = x + 1$', o: ['$x = 6$', '$x = \\frac43$'], a: [0, 1], n: 2, y: 'Both work this time: $7 = 7$ and $\\frac73 = \\frac73$. You still have to check.'}],
-    parts: [{kind: 'multi', prompt: 'Solving {q} gives the two values below. Tap every value that is a solution.', options: '{o}', answers: '{a}', need: '{n}', why: '{y}'}]},
-  K: {cases: [
-      {q: '$|2x - 6| + 5 = k$', o: ['$k < 5$', '$k < 0$', '$k < 3$', '$k > 5$'], y: 'The least value of the left side is 5, at the vertex. Below that there is nothing to meet.'},
-      {q: '$12 - 3|x + 1| = k$', o: ['$k > 12$', '$k < 12$', '$k > 0$', '$k < -1$'], y: 'The graph is upside down with its vertex at $(-1, 12)$, so it never goes above 12.'},
-      {q: '$4|x - 7| - 2 = k$', o: ['$k < -2$', '$k < 0$', '$k > -2$', '$k < 7$'], y: 'The vertex is at $(7, -2)$, so the left side is never below $-2$.'}],
-    parts: [{kind: 'pick', prompt: 'For which values of $k$ does {q} have no solutions?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-substitution', replaces: ["definite integral by substitution: what changes with u"], name: 'What changes in a substitution', subj: 'maths', topic: 'Integration by substitution', start: 'Q',
-  why: 'Forgetting the limits or the $dx$ loses marks even when the integration is right.',
-  Q: [{kind: 'type', prompt: 'You use a substitution $u = g(x)$ on a definite integral. State the three things you must change.', points: [
-      {text: 'The limits, from x values to u values', ways: [[['limit*', 'bound*']]]},
-      {text: 'dx, replaced using du/dx', ways: [[['dx', 'du', 'du dx']]]},
-      {text: 'Every x in the integrand, written in terms of u', ways: [[["x's", 'xs', 'every x', 'all x', 'all the x', 'x terms', 'terms of u', 'into u', 'inside']], [['integrand', 'function', 'expression'], ['every', 'all', 'rest', 'whole', 'replace*', 'rewrit*', 'convert*']]]}],
-      model: 'The limits, $dx$, and every $x$ in the integrand.'}],
-  K: {cases: [
-      {q: '$\\displaystyle\\int_0^4 \\dfrac{x}{\\sqrt{2x+1}}\\,dx$ with $u = 2x + 1$', lo: 1, hi: 9, d: ['$\\frac12\\,du$', '$2\\,du$', '$du$', '$\\frac{1}{x}\\,du$'], y: '$\\frac{du}{dx} = 2$, so $dx = \\frac12\\,du$. At $x = 0$, $u = 1$ and at $x = 4$, $u = 9$.'},
-      {q: '$\\displaystyle\\int_1^3 x(x^2 + 1)^4\\,dx$ with $u = x^2 + 1$', lo: 2, hi: 10, d: ['$\\frac{1}{2x}\\,du$', '$2x\\,du$', '$\\frac12\\,du$', '$du$'], y: '$\\frac{du}{dx} = 2x$, so $dx = \\frac{1}{2x}\\,du$ and the $x$ cancels. At $x = 1$, $u = 2$ and at $x = 3$, $u = 10$.'},
-      {q: '$\\displaystyle\\int_4^{25} \\dfrac{1}{x + \\sqrt x}\\,dx$ with $u = \\sqrt x$', lo: 2, hi: 5, d: ['$2u\\,du$', '$\\frac{1}{2u}\\,du$', '$u^2\\,du$', '$2\\,du$'], y: '$x = u^2$, so $dx = 2u\\,du$. At $x = 4$, $u = 2$ and at $x = 25$, $u = 5$.'}],
-    parts: [{kind: 'num', prompt: 'You find {q}.', label: 'New lower limit', answer: '{lo}', tol: 0}, {kind: 'num', label: 'New upper limit', answer: '{hi}', tol: 0}, {kind: 'pick', prompt: 'What replaces $dx$?', options: '{d}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-trapezium', replaces: ["trapezium rule on a convex curve"], name: 'Trapezium rule: strips and over or under', subj: 'maths', topic: 'The trapezium rule', start: 'Q',
-  why: 'The formula is in the booklet. The width and the over or underestimate explanation are not.',
-  Q: {cases: [
-      {q: '7 ordinates from $x = 1$ to $x = 4$', a: 0.5, n: [{v: 0.4286, note: '7 ordinates make 6 strips, not 7.'}, {v: 0.43, note: '7 ordinates make 6 strips, not 7.'}], m: '7 ordinates make 6 strips, and $(4 - 1) \\div 6 = 0.5$.'},
-      {q: '5 ordinates from $x = 2$ to $x = 4$', a: 0.5, n: [{v: 0.4, note: '5 ordinates make 4 strips, not 5.'}], m: '5 ordinates make 4 strips, and $(4 - 2) \\div 4 = 0.5$.'},
-      {q: '6 strips from $x = 0$ to $x = 1.5$', a: 0.25, n: [{v: 0.3, note: 'It says 6 strips, so divide by 6.'}], m: 'It says strips this time, so $1.5 \\div 6 = 0.25$.'},
-      {q: '4 values of $y$ in a table from $x = 1$ to $x = 2.2$', a: 0.4, n: [{v: 0.3, note: '4 values of $y$ make 3 strips, not 4.'}], m: '4 values of $y$ make 3 strips, and $1.2 \\div 3 = 0.4$.'}],
-    parts: [{kind: 'num', prompt: 'The trapezium rule is used with {q}. State the strip width $h$.', label: '$h =$', answer: '{a}', tol: 0.001, near: '{n}', model: '{m}'}]},
-  K: {cases: [
-      {q: '$\\dfrac{d^2y}{dx^2} > 0$ for $1 \\le x \\le 4$', o: ['Overestimate, because the curve is convex so the trapezia lie above it', 'Underestimate, because the curve is convex so the trapezia lie below it', 'Overestimate, because the curve is increasing', 'Underestimate, because the curve is increasing'], y: 'Convex bends upwards, so each straight top sits above the curve. Increasing or decreasing makes no difference.'},
-      {q: '$\\dfrac{d^2y}{dx^2} < 0$ for $0 \\le x \\le 2$', o: ['Underestimate, because the curve is concave so the trapezia lie below it', 'Overestimate, because the curve is concave so the trapezia lie above it', 'Underestimate, because the curve is decreasing', 'Overestimate, because the curve is increasing'], y: 'Concave bends downwards, so each straight top sits below the curve.'},
-      {q: '$y = \\ln x$ for $1 \\le x \\le 5$', o: ['Underestimate, because the curve is concave so the trapezia lie below it', 'Overestimate, because the curve is convex so the trapezia lie above it', 'Overestimate, because the curve is increasing', 'Underestimate, because $\\ln x$ is positive'], y: '$\\frac{d^2y}{dx^2} = -\\frac{1}{x^2}$, which is negative, so the curve is concave.'}],
-    parts: [{kind: 'pick', prompt: 'A curve has {q}. Is the trapezium rule estimate too big or too small, and why?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-second', replaces: ["sin x = k with principal value α: the second solution in 0 <= x < 2π", "cos x = k with principal value α: the second solution in 0 <= x < 2π"], name: 'The second trig solution', subj: 'maths', topic: 'Solving trig equations', start: 'Q',
+  id: 'ma-second', replaces: ["sin x = k with principal value α: the second solution in 0 <= x < 2π", "cos x = k with principal value α: the second solution in 0 <= x < 2π"], name: 'The second trig solution', subj: 'maths', topic: 'Solving trig equations', start: 'K',
   why: 'Your calculator gives one answer. Finding the other one is a separate mark every time.',
-  J: [{kind: 'tiles', prompt: 'Your calculator gives $\\theta$. Where is the other solution between $0$ and $360^\\circ$, if $\\theta$ is acute?', slots: ['$\\sin$', '$\\cos$', '$\\tan$'], tiles: ['$180^\\circ - \\theta$', '$360^\\circ - \\theta$', '$180^\\circ + \\theta$', '$90^\\circ - \\theta$'], answer: [0, 1, 2]}],
-  Q: {cases: [
-      {q: '$\\sin x = 0.3$', p: '17.5', a: 162.5, n: [{v: 342.5, note: 'That is the cosine rule. For sine use $180 - x$.'}, {v: 197.5, note: 'That is the tangent rule. For sine use $180 - x$.'}], m: '$180 - 17.5 = 162.5$'},
-      {q: '$\\cos x = -0.4$', p: '113.6', a: 246.4, n: [{v: 66.4, note: 'That is the sine rule. For cosine use $360 - x$.'}, {v: 293.6, note: 'That is the tangent rule. For cosine use $360 - x$.'}], m: '$360 - 113.6 = 246.4$'},
-      {q: '$\\tan x = 2.5$', p: '68.2', a: 248.2, n: [{v: 111.8, note: 'That is the sine rule. Tangent repeats every $180^\\circ$, so add 180.'}, {v: 291.8, note: 'That is the cosine rule. Tangent repeats every $180^\\circ$, so add 180.'}], m: '$180 + 68.2 = 248.2$'}],
-    parts: [{kind: 'num', prompt: 'A calculator gives $x = {p}^\\circ$ for {q}. Find the other solution for $0 \\le x \\lt 360^\\circ$.', label: '$x =$', unit: '°', answer: '{a}', tol: 0.05, near: '{n}', model: '{m}'}]},
   K: {cases: [
       {q: '$\\sin x = -0.6$', p: '-36.9', a: 216.9, b: 323.1, m: '$180 - (-36.9) = 216.9$ and $360 + (-36.9) = 323.1$'},
       {q: '$\\tan x = -2$', p: '-63.4', a: 116.6, b: 296.6, m: '$-63.4 + 180 = 116.6$, then add 180 again to get $296.6$'},
@@ -441,55 +377,8 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'A calculator gives $x = {p}^\\circ$ for {q}, which is out of range. Find both solutions for $0 \\le x \\lt 360^\\circ$.', label: 'Smaller', unit: '°', answer: '{a}', tol: 0.05}, {kind: 'num', label: 'Larger', unit: '°', answer: '{b}', tol: 0.05, model: '{m}'}]}
 },
 {
-  id: 'ma-inverse', replaces: ["domain of f^-1"], name: 'An inverse needs its domain', subj: 'maths', topic: 'Composite and inverse functions', start: 'J',
-  why: 'When a question says find $f^{-1}$ and there is a mark left over, it is for the domain.',
-  J: [{kind: 'pick', prompt: 'You have found $f^{-1}(x)$ and the question says “state its domain”. Where does the domain of $f^{-1}$ come from?', options: ['The range of $f$', 'The domain of $f$', 'All real numbers', 'The range of $f^{-1}$'], answer: 0, why: 'The inverse takes the outputs of $f$ as its inputs.'}],
-  K: {cases: [
-      {q: '$f(x) = (x - 3)^2 + 2,\\ x \\ge 3$', o: ['$x \\ge 2$', '$x \\ge 3$', '$x \\in \\mathbb{R}$', '$x \\ge 0$'], y: 'The least value of $f$ is 2, at $x = 3$, so the range is $f(x) \\ge 2$.'},
-      {q: '$f(x) = e^{2x} - 5,\\ x \\in \\mathbb{R}$', o: ['$x > -5$', '$x > 0$', '$x \\in \\mathbb{R}$', '$x \\ge -5$'], y: '$e^{2x}$ is always more than 0 and never equals it, so $f(x) > -5$.'},
-      {q: '$f(x) = 4 - \\sqrt{x},\\ x \\ge 0$', o: ['$x \\le 4$', '$x \\ge 0$', '$x \\ge 4$', '$x \\in \\mathbb{R}$'], y: '$\\sqrt x$ is at least 0 and is taken away, so $f(x) \\le 4$.'},
-      {q: '$f(x) = \\dfrac{3x + 1}{x - 2},\\ x > 2$', o: ['$x > 3$', '$x > 2$', '$x \\ne 3$', '$x > 0$'], y: '$f(x) = 3 + \\frac{7}{x - 2}$, and the fraction is always positive when $x > 2$, so $f(x) > 3$.'}],
-    parts: [{kind: 'pick', prompt: '{q}. State the domain of $f^{-1}$.', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-root', replaces: ["f is continuous on [a, b] and f(a), f(b) have opposite signs"], name: 'Showing a root lies in an interval', subj: 'maths', topic: 'Locating roots', start: 'Q',
-  why: 'A 2 mark question on most papers. Leaving out the word continuous loses the second mark.',
-  Q: {cases: [{a: '1.4', b: '1.5', u: '−0.23', v: '0.11'}, {a: '2.1', b: '2.2', u: '0.37', v: '−0.08'}, {a: '0.6', b: '0.7', u: '−0.052', v: '0.194'}],
-    parts: [{kind: 'type', prompt: '$f({a}) = {u}$ and $f({b}) = {v}$. Complete the argument that $f(x) = 0$ has a root between ${a}$ and ${b}$.', points: [
-      {text: 'There is a change of sign', ways: [[['change of sign', 'sign change', 'changes sign', 'change in sign', 'signs change', 'opposite signs', 'different signs']], [['negative'], ['positive']], [['positive'], ['negative']]]},
-      {text: 'f(x) is continuous on the interval', ways: [[['continuous', 'continuity']]]},
-      {text: 'So there is a root in the interval', ways: [[['so', 'therefore', 'hence', 'thus', 'must', 'there is', 'lies', 'exists', 'at least one'], ['root', 'solution']]]}],
-      model: 'There is a change of sign and $f(x)$ is continuous on the interval, so there is a root between ${a}$ and ${b}$.'}]},
-  K: {cases: [
-      {q: '$f(x) = \\dfrac{1}{x - 2}$, with $f(1.5) = -2$ and $f(2.5) = 2$', o: ['$f$ is not continuous at $x = 2$', 'There is no change of sign in the interval', 'The interval is too wide to use', 'There are two roots in the interval'], y: 'There is an asymptote at $x = 2$, so the curve jumps from negative to positive without crossing the axis.'},
-      {q: '$f(x) = \\tan x$ in radians, with $f(1.5) = 14.1$ and $f(1.6) = -34.2$', o: ['$f$ is not continuous at $x = \\frac{\\pi}{2}$', 'There is no change of sign in the interval', '$\\tan x$ has no roots for any value of $x$', 'The two values are too far apart'], y: '$\\frac{\\pi}{2} \\approx 1.571$ is an asymptote inside the interval.'},
-      {q: '$f(x) = (x - 1)(x - 2)$, with $f(0) = 2$ and $f(3) = 2$. A student says there is no root between 0 and 3', o: ['Two roots in the interval leave the sign the same at both ends', '$f$ is not continuous between 0 and 3, so it cannot be used', 'The student is right, because the signs are the same', 'The interval has to start at a root for the method to work'], y: 'The curve crosses the axis twice, at 1 and 2. No change of sign does not prove there is no root.'}],
-    parts: [{kind: 'pick', prompt: '{q}. Why does the change of sign method fail here?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-rewrite', replaces: ["∫ tan^2 x dx"], name: 'Rewrite it before you integrate', subj: 'maths', topic: 'Integrating trig functions', start: 'Q',
-  why: 'The first mark is for the identity. These cannot be integrated until you change them.',
-  Q: {cases: [
-      {q: '\\cos^3 x', o: ['$\\cos x\\,(1 - \\sin^2 x)$', '$\\frac12(1 + \\cos 2x)$', '$\\frac{\\cos^4 x}{4}$', '$1 - \\sin^3 x$'], y: 'Odd power: split one off and turn the rest into sine. The $\\cos x$ is then the derivative of $\\sin x$.'},
-      {q: '\\sin^2 x', o: ['$\\frac12(1 - \\cos 2x)$', '$\\frac12(1 + \\cos 2x)$', '$1 - \\cos^2 x$', '$\\frac{\\sin^3 x}{3}$'], y: 'Even power: use $\\cos 2x$. $1 - \\cos^2 x$ is true, but you still have a square to integrate.'},
-      {q: '\\tan^2 x', o: ['$\\sec^2 x - 1$', '$\\sec^2 x + 1$', '$\\frac{\\tan^3 x}{3}$', '$1 - \\sec^2 x$'], y: '$\\sec^2 x$ integrates straight to $\\tan x$.'},
-      {q: '\\sin^3 x', o: ['$\\sin x\\,(1 - \\cos^2 x)$', '$\\frac12(1 - \\cos 2x)$', '$1 - \\cos^3 x$', '$\\frac{\\sin^4 x}{4}$'], y: 'Odd power: split one off and turn the rest into cosine.'}],
-    parts: [{kind: 'pick', prompt: 'You need $\\displaystyle\\int {q}\\,dx$. What do you write first?', options: '{o}', answer: 0, why: '{y}'}]},
-  K: {cases: [
-      {q: '\\cos^2 3x', o: ['$\\frac12(1 + \\cos 6x)$', '$\\frac12(1 + \\cos 3x)$', '$\\frac12(1 - \\cos 6x)$', '$\\frac12(1 + \\cos 2x)$'], y: 'The angle doubles, so $3x$ becomes $6x$.'},
-      {q: '\\sin 2x \\cos 2x', o: ['$\\frac12 \\sin 4x$', '$\\sin 4x$', '$2\\sin 4x$', '$\\frac12\\cos 4x$'], y: '$\\sin 2A = 2\\sin A\\cos A$ with $A = 2x$.'},
-      {q: '(1 + \\cos x)^2', o: ['$\\frac32 + 2\\cos x + \\frac12\\cos 2x$', '$1 + \\cos^2 x$', '$\\frac{(1 + \\cos x)^3}{3}$', '$1 + 2\\cos x + \\frac12\\cos 2x$'], y: 'Expand, then use $\\cos^2 x = \\frac12(1 + \\cos 2x)$. The extra $\\frac12$ joins the 1.'}],
-    parts: [{kind: 'pick', prompt: 'You need $\\displaystyle\\int {q}\\,dx$. Which form can you integrate directly?', options: '{o}', answer: 0, why: '{y}'}]}
-},
-{
-  id: 'ma-range', replaces: ["to solve sin 2x = k for 0 <= x < 2π, first solve for 2x in"], name: 'Changing the range for 2x', subj: 'maths', topic: 'Solving trig equations', start: 'Q',
+  id: 'ma-range', replaces: ["to solve sin 2x = k for 0 <= x < 2π, first solve for 2x in"], name: 'Changing the range for 2x', subj: 'maths', topic: 'Solving trig equations', start: 'K',
   why: 'Change the range before you list the solutions, or you will miss half of them.',
-  Q: {cases: [
-      {q: '$\\sin 2x = 0.4$ for $0 \\le x \\le 360^\\circ$', t: '2x', a: ['0'], b: ['720']},
-      {q: '$\\cos 3x = 0.7$ for $0 \\le x \\le 180^\\circ$', t: '3x', a: ['0'], b: ['540']},
-      {q: '$\\tan(2x - 40^\\circ) = 1.5$ for $0 \\le x \\le 180^\\circ$', t: '2x - 40^\\circ', a: ['-40'], b: ['320']},
-      {q: '$\\sin(x + 30^\\circ) = 0.2$ for $0 \\le x \\le 360^\\circ$', t: 'x + 30^\\circ', a: ['30'], b: ['390']}],
-    parts: [{kind: 'gaps', exact: true, prompt: 'You are solving {q}. Write the range you need for ${t}$.<br><br>[[0]] $\\;\\le\\; {t} \\;\\le\\;$ [[1]]', gaps: ['{a}', '{b}']}]},
   K: {cases: [
       {q: '$\\sin 2x = 0.4$ for $0 \\le x \\lt 360^\\circ$', a: 4, y: '$2x$ covers two full turns, with two solutions in each.', n: [{v: 2, note: 'Those are for one turn. $2x$ goes up to $720^\\circ$.'}]},
       {q: '$\\cos 3x = 0.7$ for $0 \\le x \\lt 360^\\circ$', a: 6, y: '$3x$ covers three full turns, with two solutions in each.', n: [{v: 2, note: 'Those are for one turn. $3x$ goes up to $1080^\\circ$.'}]},

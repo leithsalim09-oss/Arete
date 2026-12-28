@@ -20,7 +20,10 @@ The cards are in `play/`. The first 30 are in `cards-first30.js`: use them as ex
 7. The way it plays is what the exam makes you do with the fact.
 8. Wrong options are real mistakes, about as long as the right one.
 9. Econ cards are quick recall and diagrams, never a 9, 15 or 25 marker.
-10. Maths cards are the facts and traps a question depends on, not the working.
+10. Maths cards are short real questions, worked out on paper, with the answer typed in (Leith, 27 Dec 2026: "they might aswell
+    just ask me to do the question instead"). Never "what would you do first?". Write new ones like `play/cards-maths-questions-2.js`,
+    and add each answer to `tools/checks/maths-questions.cjs`. A question uses only its own topic, or the card gets a line in
+    `NEEDS` in `parts.js`. Every card for the February mock is like this. The Statistics, Mechanics and other `tier: 3` ones are still the older kind.
 11. If a card would give away an unseen paper, change the question and keep the fact.
 
 ## Shape
@@ -154,6 +157,6 @@ Tiles are shuffled each time and marked by their text. In a `spot`, a line shows
 
 ## Big question cards
 
-`play/cards-maths-big.js` holds long exam questions, in two shapes. **Find the slip**: a full solution with one wrong line (`spot`), and the next part asks for the right answer. The lines after the slip must follow from it. **Plan it**: five `pick` parts, one decision each, and no long working.
+Long Maths questions have ids starting `ma-big-`. They were find the slip and plan it cards until Leith asked for real questions, and now each part has a box to type in.
 
 `steps: true` on the card, with `after: true` on every part but the first, shows one part at a time. The button says "Next part", each `pick` is marked before the next part opens, and earlier parts can't be changed. So a later prompt may give away an earlier answer, but a `why` must not give away a later one.

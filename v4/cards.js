@@ -2,7 +2,6 @@
    The scheduler, the session and the decks are the app's own (flashcards.js, cards-decks.js). */
 (function () {
   const A = window.A, V = A.v4, F = A.fc, esc = A.esc, $ = V.$, $$ = V.$$;
-  A.routes['cards/all'] = A.routes.cards; // every deck in spec order, with grades and redo
 
   // small suits for the corners: clubs for Comp Sci, spades for Maths, diamonds for Economics
   const SUIT = {
@@ -24,17 +23,17 @@
     (() => { const b = F.buried(now); return F.newOrder(all.filter((c) => c.queue === 'new' && !b.has(c.id)), now); })().slice(0, F.counts(s.name, now).new).forEach((c) => due.add(c.id));
     all.forEach((c) => { if (held(c)) return; if (c.queue === 'review' ? c.due <= now : c.queue !== 'new' && c.due < F.dayAdd(now, 1)) due.add(c.id); });
     const known = (c) => c.queue === 'review';
-    const pile = (id, name, href, deck, l) => {
+    const pile = (id, name, deck, l) => {
       const n = l.length, k = l.filter(known).length, step = n > MOST ? n / MOST : 1, pick = l.slice().sort((a, b) => known(a) - known(b) || a.pos - b.pos), show = Array.from({ length: Math.min(n, MOST) }, (_, i) => pick[Math.floor(i * step)]);
       const top = pick.filter((c) => known(c) && due.has(c.id))[0]; // a card you know and owe today goes on top, where you can read it
       if (top) { const i = show.indexOf(top); if (i >= 0) show.splice(i, 1); else show.pop(); show.push(top); }
-      return { id, name, href, deck, n, k, on: !id || A.playCards.topicOn(s.id, id), some: !!id && A.parts.partly(id), sw: !!id && (!after || !F.all().some((c) => c.topicId === id && !wait(c))), due: l.filter((c) => due.has(c.id)).length, show: show.map((c) => ({ c, up: known(c), due: due.has(c.id) })) };
+      return { id, name, deck, n, k, on: !id || A.playCards.topicOn(s.id, id), some: !!id && A.parts.partly(id), sw: !!id && (!after || !F.all().some((c) => c.topicId === id && !wait(c))), due: l.filter((c) => due.has(c.id)).length, show: show.map((c) => ({ c, up: known(c), due: due.has(c.id) })) };
     };
-    const out = s.topics.map((t) => [t, all.filter((c) => c.topicId === t.id)]).filter((x) => x[1].length).map(([t, l]) => pile(t.id, V.bare(t.name), '#/cards/topic?id=' + encodeURIComponent(t.id), F.deckFor(s.id, t.id), l));
+    const out = s.topics.map((t) => [t, all.filter((c) => c.topicId === t.id)]).filter((x) => x[1].length).map(([t, l]) => pile(t.id, V.bare(t.name), F.deckFor(s.id, t.id), l));
     const rest = all.filter((c) => !s.topics.some((t) => t.id === c.topicId));
-    return rest.length ? out.concat(pile('', 'Other cards', '#/cards/manage', '', rest)) : out;
+    return rest.length ? out.concat(pile('', 'Other cards', '', rest)) : out;
   };
-  const tableHtml = () => cols.map((k, i) => `<div class="cl7${k.on || k.some || after ? '' : ' off'}" data-i="${i}"><a class="rl7" href="${k.href}"><strong>${esc(k.name)}</strong><span>${k.k ? `${k.k} of ${k.n} known` : `${k.n} to learn`}</span></a>${k.sw ? `<button class="lrn7" data-act="fcLearnt" data-topic="${esc(k.id)}" aria-pressed="${k.on}" aria-label="${esc(k.name)}: ${k.on ? 'in Today' : k.some ? 'part of it is in Today. I’ve done the rest' : 'I’ve revised this'}">${k.on ? '✓ In Today' : k.some ? 'I’ve done the rest' : 'I’ve revised this'}</button>` : '<i></i>'}<div class="fan7" role="button" tabindex="0" aria-label="${esc(k.name)}, ${k.due} due today">${k.show.map((x, j) => `<i class="pk${x.up ? '' : ' down'}${x.due ? ' due' : ''}">${j === k.show.length - 1 && x.up ? `${corners(x.c)}<p>${esc(plain(x.c))}</p>` : ''}</i>`).join('')}</div></div>`).join('');
+  const tableHtml = () => cols.map((k, i) => `<div class="cl7${k.on || k.some || after ? '' : ' off'}" data-i="${i}">${k.id ? `<button class="rl7" data-act="v4play" data-topic="${esc(k.id)}">` : '<a class="rl7" href="#/cards/manage">'}<strong>${esc(k.name)}</strong><span>${k.k ? `${k.k} of ${k.n} known` : `${k.n} to learn`}</span>${k.id ? '</button>' : '</a>'}${k.sw ? `<button class="lrn7" data-act="fcLearnt" data-topic="${esc(k.id)}" aria-pressed="${k.on}" aria-label="${esc(k.name)}: ${k.on ? 'in Today' : k.some ? 'part of it is in Today. I’ve done the rest' : 'I’ve revised this'}">${k.on ? '✓ In Today' : k.some ? 'I’ve done the rest' : 'I’ve revised this'}</button>` : '<i></i>'}<div class="fan7" role="button" tabindex="0" aria-label="${esc(k.name)}, ${k.due} due today">${k.show.map((x, j) => `<i class="pk${x.up ? '' : ' down'}${x.due ? ' due' : ''}">${j === k.show.length - 1 && x.up ? `${corners(x.c)}<p>${esc(plain(x.c))}</p>` : ''}</i>`).join('')}</div></div>`).join('');
   const spread = (first) => {
     const box = $('#spreads'); if (!box || !box.clientWidth) return;
     const most = Math.max(...cols.map((k) => k.show.length), 2);
@@ -61,8 +60,19 @@
     const pw = p.offsetWidth, ph = p.offsetHeight, right = r.right - host.left + 48;
     p.style.left = (right + pw < host.width - 10 ? right : r.left - host.left - pw - 16) + 'px'; p.style.top = A.clamp(r.top - host.top + f * st - ph * 0.3, 76, Math.max(76, host.height - ph - 100)) + 'px';
   };
-  // a deck with cards due starts; otherwise its own page opens, where you can redo it
-  const openDeck = (el) => { const k = cols[el.closest('.cl7').dataset.i]; if (k.due && k.deck) F.start(k.deck, false); else location.hash = k.href; };
+  // a Comp Sci topic is learnt from its cards, so pressing it starts the day's set that Revise gives it
+  V.topicSet = (id) => { const at = A.topic(id); return at && A.revise.learntByCards(at.subject.id) && !A.playCards.topicOn(at.subject.id, id) ? A.revise.cardsFor(id) : []; };
+  // pressing a topic always plays it: the day's set, or today's cards if it is revised, otherwise all of them
+  V.playTopic = (id) => {
+    const at = A.topic(id); if (!at) return; const deck = F.deckFor(at.subject.id, id), n = F.readyCounts(deck), set = V.topicSet(id);
+    if (set.length) { F.start('', false, { ids: set, label: V.tname(id), empty: 'Those cards are done for today' }); return; }
+    if (n.new + n.learn + n.review) { F.start(deck, false); return; }
+    const l = F.topicCards(id).filter((c) => c.queue !== 'suspended'), wait = l.map((c) => A.parts.short(c));
+    if (l.length && wait.every((w) => w.length)) { A.toast(`These cards also need ${[...new Set(wait.flat().map((t) => V.bare(t.name)))].join(' and ')}. Revise that first`); return; }
+    A.acts.fcRedo({ dataset: { topic: id, mode: 'all' } });
+  };
+  A.acts.v4play = (el) => V.playTopic(el.dataset.topic);
+  const openDeck = (el) => { const k = cols[el.closest('.cl7').dataset.i]; if (k.id) V.playTopic(k.id); else location.hash = '#/cards/manage'; };
   // today's cards leave the table and stack up, then you start
   V.deal = () => {
     const box = $('#spreads'), D = $$('.pk.due', box); rest();
@@ -86,7 +96,7 @@
         <div class="dside7"><button class="stock" data-act="v4deal" aria-label="Deal today's cards"${n ? '' : ' disabled'}>${'<i class="pk down"></i>'.repeat(n ? 6 : 1)}</button><h1>${n ? `${V.plural(n, 'card')} <i>today</i>` : 'Done for <i>today</i>'}</h1><p class="soft">${n ? `${parts}, ${V.plural(V.cardMins(n), 'minute')}.` : 'Nothing is due.'}</p>
           <p class="acts">${n ? `<button class="go" data-act="v4deal">${open && open.n && !open.cram ? 'Start again' : 'Deal today’s cards'}</button>` : `<button class="ghost" data-act="fcRedo" data-subject="${s.id}" data-mode="wrong">Redo the ones you missed</button>`}${open && open.n ? '<a class="ghost" href="#/cards/study">Carry on</a>' : ''}${wait ? `<button class="ghost" data-act="v4after" aria-pressed="${after}">${after ? 'Mock cards' : 'After the mock'}</button>` : ''}</p>
           ${S.length > 1 ? `<div class="seg" role="group" aria-label="Subject">${S.map((x) => `<button data-act="v4deckSub" data-s="${x.id}" aria-pressed="${x.id === sid}">${esc(x.name)}</button>`).join('')}</div>` : ''}
-          <ul class="ckey7">${after ? '<li class="say7">These join Today once the February mocks are over.</li><li>Tap a topic’s name to play it now.</li>' : `<li><i class="pk"></i>Face up, you know it</li><li><i class="pk down"></i>Face down, still to learn</li><li><i class="pk out"></i>Slid out, due today</li><li class="tip7">Tap a topic’s name to play it all</li>`}</ul>
+          <ul class="ckey7">${after ? '<li class="say7">These join Today once the February mocks are over.</li><li>Tap a topic to play it now.</li>' : `<li><i class="pk"></i>Face up, you know it</li><li><i class="pk down"></i>Face down, still to learn</li><li><i class="pk out"></i>Slid out, due today</li><li class="tip7">Tap a topic to play its cards</li>`}</ul>
           <p class="tl4"><a href="#/cards/all">Every deck</a><a href="#/cards/manage">Add or edit cards</a></p></div>
         <div class="spreads7" id="spreads" style="--n:${Math.max(7, cols.length)}">${tableHtml()}</div><div class="peek7" id="peek" aria-hidden="true"></div>`;
     },

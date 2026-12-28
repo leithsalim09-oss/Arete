@@ -16,7 +16,7 @@ the Claude connector's `add_questions`, or by hand) can appear in a paper.
   started (and again when it is marked), so a paper that is started and thrown away still counts as seen.
   Sub-topics take turns so the paper covers the whole topic.
 - A question sat in a paper in the last 14 days (`RECENT_DAYS`) is a last resort: every question not sat recently
-  goes in first, even one a bit off the grade. When the grade window is thin (for example 1.8.4 at B has only one or
+  goes in first, even one a bit under the grade. When the grade window is thin (for example 1.8.4 at B has only one or
   two questions rated near B), the rest of the paper comes from the nearest fresh questions, taken in 100-point bands
   of distance with a shuffled order inside each band, so drills rotate through the bank instead of repeating.
   If the fresh questions left are all too long for the last few marks, one already in is swapped for a longer fresh one
@@ -45,12 +45,21 @@ Grades: Any, My level, B, A, A* and S (C and D went on 26 Dec 2026). Each letter
 
 | Part of the paper | Share of marks | Question ratings |
 | --- | --- | --- |
-| Openers | 20% | R - 125 to R - 40 |
-| Core | 55% | R - 40 to R + 90 |
-| Differentiators | 25% | R + 90 to R + 175 |
+| Openers | 20% | R - 125 up to R |
+| Core | 55% | R up to R + 90 |
+| Differentiators | 25% | R + 90 up to where the next grade starts (1700, 1900, 2250) |
 
-The windows are tight (grades are only 150 to 200 points apart) so neighbouring grades share only their edges.
-(Before 8 Dec 2026 they ran R - 250 to R + 300, which made B and A papers mostly the same questions.)
+**No paper asks a question above its grade** (Leith, 27 Dec 2026, after an A question on a topic he was not yet a B in). Before that
+the core started at R - 40 and the last quarter ran to R + 175, so a quarter of a B paper was meant to come from the edge of A, and a thin
+topic was filled with whatever was nearest, often A. Now easier questions fill a gap, and if there are none the paper is shorter.
+
+**"Next up" gives every topic its own grade**: the one it is climbing to. With several topics in a paper, one working towards B
+gets B questions while one at B gets A questions. The paper's rank is the average of those grades by marks (`A.nextRank`). It is
+the usual setting everywhere: Race sim (its own offers and "Build your own race"), Papers and results, the whole mock, the
+Economics practice buttons on a topic, today's paper and sprints. A letter picked by hand sets the whole paper at that letter. The Economics
+mock is the exception: its 40-mark contexts are whole real-style ones and none is a B. Qualifying is not a paper: it still asks one question each at B, A and A\*.
+
+Check: `node tools/checks/paper-grades.cjs`.
 
 S is the "topic completed" paper (Leith, 8 Dec 2026): top-end real exam questions on every sub-topic, never harder than
 the exam. Since 17 Dec the bank has no S questions (A\* is the top question rank), so since 22 Dec an S paper is built
@@ -73,11 +82,11 @@ from A\* questions (`sFill` in `A.paperPlan`):
 
 Check: `node tools/checks/papers-s.cjs`.
 
-"My level" uses the average current rating of the picked topics as R. "Any" ignores ratings (the old behaviour) and
+"My level" sets each topic at the grade its current rating reads as. "Any" ignores ratings (the old behaviour) and
 the paper's rank is the grade of its average question.
 
-If the bank is short at a grade, the nearest questions by rating fill the rest, and the page says how many marks are
-really at that grade and how many are easier or harder. The page also says how many kinds of question (families, not
+If the bank is short at a grade, the nearest easier questions fill the rest, and the page says how many marks are
+really at that grade and how many are easier. The page also says how many kinds of question (families, not
 number swaps) the bank has at that grade on the pick.
 
 How well papers at different grades differ depends on the bank having different kinds of question at each grade. A
@@ -88,7 +97,7 @@ papers at neighbouring grades on one topic still overlap. More templates per gra
 ## Pass and the grade you earn
 
 A paper fills the bars of its topics. It never gives or takes a grade: that is what claim and defend laps are for, see
-docs/topic-grades.md. The "Next up" grade is the lowest grade being climbed in the pick.
+docs/topic-grades.md. "Next up" is the grade each topic is climbing to.
 
 A paper at B to A* is passed at 75% of the marks, S at 85%. A mixed paper is passed or not on the whole paper. The
 grade earned is the paper's rank at the pass mark, one grade lower for each 15% below it (so 62% on an A paper is a

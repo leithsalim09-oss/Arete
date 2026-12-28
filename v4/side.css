@@ -1,0 +1,36 @@
+/* The side bar beside a paper (v4/side.js). Down the left, and along the bottom on an upright iPad. The paper makes room, so it never covers it. */
+.sd { position:fixed;z-index:19;left:8px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:2px;padding:5px;border:1px solid var(--line2);border-radius:20px;background:#121415f2 }
+.sd :is(button, a) { position:relative;width:70px;height:62px;display:grid;place-items:center;align-content:center;gap:5px;padding:0;border:0;border-radius:14px;background:none;color:var(--soft);font:400 13px/1 'DM Sans',sans-serif;text-align:center;text-decoration:none }
+.sd :is(button, a):hover { background:#ffffff0d;color:var(--hi) }
+.sd :is([aria-pressed=true], [aria-expanded=true]) { background:#ffffff14;color:var(--hi) }
+.sd :is([aria-pressed=true], [aria-expanded=true]):before { content:"";position:absolute;left:-1px;top:20px;bottom:20px;width:3px;border-radius:3px;background:var(--pink) }
+.sd svg, .sd-tab svg { width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round }
+.sd .sd-hide { height:46px } .sd .sd-hide svg { width:18px;height:18px }
+.sd-tab { position:fixed;z-index:19;left:0;top:50%;translate:-100% -50%;width:44px;height:76px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-left:0;border-radius:0 16px 16px 0;background:#121415f2;color:var(--soft);visibility:hidden }
+.sd-tab:hover { color:var(--hi) }
+.sidehid .sd { translate:calc(-100% - 20px) -50%;visibility:hidden }
+.sidehid .sd-tab { translate:0 -50%;visibility:visible }
+.sd-note { position:fixed;z-index:60;left:50%;bottom:90px;translate:-50% 0;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 32px);padding:8px 10px 8px 20px;border:1px solid var(--line2);border-radius:16px;background:#232428;color:var(--hi);font-size:15px }
+.sd-note a { display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--pink);color:#17120f;font-weight:600;text-decoration:none;white-space:nowrap }
+@media (prefers-reduced-motion:no-preference) { .sd, .sd-tab { transition:translate .25s var(--ease),visibility .25s } }
+@media print { .sd, .sd-tab, .sd-note { display:none!important } }
+
+/* room for it */
+@media (min-width:1001px) {
+  .sided:not(.sidehid) :is(.lap3.full, .sitfull) .zm-box { margin-left:96px }
+  .sided:not(.sidehid) #v-quali :is(.lap3:not(.full), .res) { margin-left:86px }
+  .sided:not(.sidehid) #v-papers:not(:has(.sitfull)) { margin-left:86px }
+}
+@media (max-width:1000px) {
+  .sd { left:8px;right:8px;top:auto;bottom:calc(6px + env(safe-area-inset-bottom,0px));translate:0 0;flex-direction:row;justify-content:space-between;padding:4px }
+  .sd :is(button, a), .sd .sd-hide { width:auto;flex:1;height:52px }
+  .sd :is([aria-pressed=true], [aria-expanded=true]):before { left:30%;right:30%;top:auto;bottom:0;width:auto;height:3px }
+  .sidehid .sd { translate:0 calc(100% + 20px) }
+  .sd-tab { left:8px;top:auto;bottom:76px;width:54px;height:44px;border-left:1px solid var(--line2);border-radius:16px;translate:-80px 0 } .sd-tab svg { rotate:-90deg }
+  .sidehid .sd-tab { translate:0 0 } .sd-note { bottom:144px }
+  .sided:not(.sidehid) .page:is(#v-quali, #v-papers):has(.lap3.full, .sitfull) { height:calc(100dvh - var(--st) - 74px - env(safe-area-inset-bottom,0px))!important }
+  .sided:not(.sidehid) .page:not(:has(.lap3.full, .sitfull)) { padding-bottom:90px!important }
+  .sided:not(.sidehid) .lap3:not(.full) .sheetact { bottom:74px }
+}
+@media (min-width:801px) and (max-width:1000px) { .cg-split .sd { right:calc(var(--cg-width) + 8px) } }
+@media (max-width:500px) { .sd span { display:none } }

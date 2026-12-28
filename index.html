@@ -23,13 +23,15 @@
 <link rel="stylesheet" href="v4/topics.css" data-look="v4">
 <link rel="stylesheet" href="v4/climb.css" data-look="v4">
 <link rel="stylesheet" href="v4/space.css">
+<link rel="stylesheet" href="v4/big.css">
+<link rel="stylesheet" href="v4/side.css">
 <link rel="stylesheet" href="space/formulas.css">
 <link rel="stylesheet" href="v4/lessons.css" data-lessons media="not all">
 <script>
 // the two looks never apply together (v4/core.js switches them). This picks the right one before anything is drawn.
 (function () {
   var p = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
-  var v4 = /^(|home|season|cards|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|climb|lessons|lesson|lesson\/done|space)$/.test(p);
+  var v4 = /^(|home|season|cards|cards\/all|cards\/topic|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|climb|lessons|lesson|lesson\/done|space)$/.test(p);
   document.querySelectorAll('link[data-look]').forEach(function (l) { l.media = (l.dataset.look === 'v4') === v4 ? 'all' : 'not all'; });
   if (/^lesson/.test(p)) document.querySelector('link[data-lessons]').media = 'all';
 })();
@@ -82,6 +84,7 @@
 <script src="cards-decks.js"></script>
 <script src="play-index.js"></script>
 <script src="card-fixes.js"></script>
+<script src="card-order.js"></script>
 <script src="play-cards.js"></script>
 <script src="parts.js"></script>
 <script src="card-ratings.js"></script>
@@ -114,12 +117,15 @@
 <script src="v4/revise.js"></script>
 <script src="v4/home.js"></script>
 <script src="v4/season.js"></script>
+<script src="v4/big.js"></script>
+<script src="v4/side.js"></script>
 <script src="v4/pen.js"></script>
 <script src="v4/lessons.js"></script>
 <script src="space/formulas.js"></script>
 <script src="v4/formulas.js"></script>
 <script src="v4/board.js"></script>
 <script src="v4/cards.js"></script>
+<script src="v4/decks.js"></script>
 <script src="v4/swipe.js"></script>
 <script src="v4/mocks.js"></script>
 <script src="v4/race.js"></script>

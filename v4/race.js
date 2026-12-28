@@ -44,7 +44,7 @@
   A.acts.v4drop = () => {
     const p = P(); if (!p || !confirm(`DNF this paper on ${nameOf(p)}? The paper and your writing go for good, and it won't count towards anything.`)) return;
     A.ui.paper = null; A.paperKeep(); V.dropBook('paper:' + p.start); A.toast('DNF. Paper gone');
-    if (/^(papers\/list|unseen)$/.test(A.parseRoute().key)) A.render(); else location.replace(home(p));
+    if (/^(papers\/(list|results)|unseen)$/.test(A.parseRoute().key)) A.render(); else location.replace(home(p));
   };
   A.acts.pDrop = A.acts.v4drop; // the full picker's button does the same
 
@@ -79,7 +79,7 @@
     };
   });
   const history4 = () => {
-    const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return '';
+    const l = (A.state.papers || []).filter((z) => z.shape !== 'round').sort((a, b) => b.ts - a.ts); if (!l.length) return ''; if (V.canSim) return '<p class="acts" style="margin-top:16px"><a class="ghost" href="#/papers/results">Papers and results</a></p>';
     return `<section class="panel hist"><h2>Your race sims</h2>${l.slice(0, 10).map((z) => `<a class="stat" href="#/papers/result?id=${encodeURIComponent(z.id)}"><span>${esc(nameOf(z))}</span><span class="dt">${V.date(A.dayKey(z.ts), { day: 'numeric', month: 'long' })}</span><span>${z.got} / ${z.marks}</span>${V.rk(z.earned || (z.rank ? A.paperEarned(z.rank, pc(z)) : ''))}</a>`).join('')}</section>`;
   };
   A.routes['papers/list'] = {
@@ -94,13 +94,10 @@
   const numOf = (p, qs) => { const pl = A.paperPlanInfo(p, qs); return (i) => (pl ? A.aqa.numLabel(pl[i]).split('–')[0] : String(i + 1)); };
   const strip = (p, qs) => { const n = numOf(p, qs); return qs.map((q, i) => (p.phase === 'sit' && !A.unseen.answering(p, q) ? '' : `<button data-act="v4to" data-i="${i}" style="flex:${A.qMarks(q)}" aria-label="Question ${n(i)}, ${V.plural(A.qMarks(q), 'mark')}">${p.subjectId === 'econ' && A.qMarks(q) < 2 ? '' : n(i)}</button>`)).join(''); };
   const BIN = '<button class="plain binb" data-act="v4drop">DNF</button>';
-  const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr"><button class="plain psplitb" data-act="v4psplit">${V.splitOn() ? 'One column' : 'Split view'}</button>${A.calculatorButton ? A.calculatorButton('paper') : ''}${BIN}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
-  // split view: each question beside its writing space, the question kept in view while you write down the page
-  A.acts.v4psplit = () => {
-    const on = !V.splitOn(); V.setSplit(on);
-    $$('.pgrid').forEach((g) => g.classList.toggle('split', on));
-    $$('.psplitb').forEach((b) => { b.textContent = on ? 'One column' : 'Split view'; });
-  };
+  const sitBar = (p, qs) => `<div class="panel sit"><span class="t" id="left" role="timer"></span><div class="pace">${strip(p, qs)}<u id="should" title="Where you should be by now"></u></div>${V.TOOLS}<span class="sitr">${V.views([['page', 'Full page'], ['split', 'Split view']])}${BIN}<button class="go" data-act="pFinish">Mark it</button></span></div>`;
+  // split view: each question beside its writing space, the question kept in view while you write down the page. Otherwise the whole paper is
+  // one big page to zoom and move (v4/big.js). The buttons are in v4/quali.js (v4view)
+  const splitOn = () => V.view() === 'split';
   A.acts.v4to = (el) => { const q = $$('[data-leaf]')[+el.dataset.i]; if (q) q.scrollIntoView({ behavior: V.calm ? 'auto' : 'smooth', block: 'start' }); };
   const lines = (q) => { const m = A.qMarks(q); return q.subjectId === 'maths' ? Math.min(26, m * 2 + 3) : m > 9 ? 26 : m * 2 + 2; };
   // in a booklet the writing space also runs on to the foot of the page (.xp in sheet.css)
@@ -120,7 +117,7 @@
       // the real booklet (Edexcel for Maths, AQA for Economics, Eduqas for Computer Science), exactly as papers.js sets it, with the
       // writing space where its printed lines go: one pad at the end of each question, none for multiple choice
       const d = document.createElement('div'); d.innerHTML = old.sit.render({});
-      const w = $('.ed-wrap', d); if (!w) return `${desk}${sitBar(p, qs)}<div class="sheets pgrid${V.splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`; // a subject he added himself
+      const w = $('.ed-wrap', d); if (!w) return V.laid(desk, sitBar(p, qs), `<div class="sheets pgrid${splitOn() ? ' split' : ''}">${qs.map((q, i) => `<div class="leaf" data-leaf="${i}"><article class="paper psh"><div class="psq">${V.question(q, i + 1)}</div><div class="psw">${padHtml(q)}</div></article></div>`).join('')}</div>${end}`); // a subject he added himself
       $$('.ed-question', w).forEach((a, i) => {
         a.dataset.leaf = i; const ls = $$('.ed-lines', a), pad = `<div class="padbox">${A.unseen.pick(p, qs[i]) || padHtml(qs[i], true)}</div>`;
         if (ls.length) ls[ls.length - 1].insertAdjacentHTML('afterend', pad); else if (qs[i].type !== 'mcq') a.insertAdjacentHTML('beforeend', pad);
@@ -130,12 +127,13 @@
         const L = document.createElement('div'), Rt = document.createElement('div'); L.className = 'psq'; Rt.className = 'psw';
         [...a.childNodes].forEach((n) => { if (n !== box) L.append(n); }); Rt.append(box); const sum = $(':scope > .ed-total', L); if (sum) Rt.append(sum); a.append(L, Rt); a.classList.add('psh'); // "(Total for Question 1 is 4 marks)" is printed under the lines
       });
-      w.classList.add('pgrid'); if (V.splitOn()) w.classList.add('split');
+      w.classList.add('pgrid'); if (splitOn()) w.classList.add('split');
       const t = $('.ed-toggle', w); if (t) t.closest('label').remove();
-      return `${desk}${sitBar(p, qs)}${w.outerHTML}${end}`;
+      return V.laid(desk, sitBar(p, qs), w.outerHTML + end);
     },
     mount() {
       const p = P(); if (!p || p.phase === 'mark') return;
+      V.bigIn();
       clock(p); A.ui.intervals.push(setInterval(() => clock(p), 500)); V.tools();
       V.loadBook('paper:' + p.start).then((b) => { if (P() === p) $$('.pad[data-q]').forEach((h) => V.pad(h, b, h.dataset.q)); });
     }
@@ -191,6 +189,7 @@
 
   /* ---------- the result ---------- */
   const KIND = { up: 'Up to ', down: 'Down to ', first: 'First grade: ', held: 'Kept ', warn: 'Kept ' }, moved = (g) => (/^(bar|due|still|held)$/.test(g.kind) && g.why ? g.why : A.shownGrade(g.to) ? (KIND[g.kind] || 'Still ') + g.to : 'Working towards B'); // papers from before 26 Dec 2026 have the old kinds
+  V.moved = moved; // the results page in the simulator says it the same way (sim/app.js)
   A.routes['papers/result'] = {
     render(q) {
       const z = (A.state.papers || []).find((x) => x.id === q.id); if (!z) return none;
