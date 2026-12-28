@@ -17,7 +17,7 @@
   // the numbers the board prints on its pages are private files too (docs/private-files.md); signed out, a page has the paper's own code
   const serials = () => { const s = A.signedFile && A.signedFile('pages/serials.json'); try { return s ? JSON.parse(s) : null; } catch (e) { return null; } };
   const maths = (o) => {
-    const odd = o.n % 2, S = serials(), [code, of] = S ? S.maths[o.paper.no] || S.maths[31] : [o.code || 'ARETE', ''], sx = odd ? 1.03 : 95.17, qx = odd ? 7.13 : 86.79, NO = '<b>DO NOT WRITE IN THIS AREA</b>'.repeat(3);
+    const odd = o.n % 2, S = serials(), [code, of] = o.serial || (S ? S.maths[o.paper.no] || S.maths[31] : [o.code || 'ARETE', '']), sx = odd ? 1.03 : 95.17, qx = odd ? 7.13 : 86.79, NO = '<b>DO NOT WRITE IN THIS AREA</b>'.repeat(3);
     return `<div class="hatch ${odd ? 'up' : ''}" style="${at(sx, 5.8, 3.82)}">${NO}</div><div class="frame"></div>`
       + (odd ? box(95.43, 5.01, 100, 5.6, 'blk') : box(0, 5.01, 4.45, 5.6, 'blk'))
       + `<div class="low">${odd ? box(95.43, 0, 100, 0.59, 'blk') : box(0, 0, 4.45, 0.59, 'blk')}
@@ -28,7 +28,7 @@
   const econ = (o) => {
     const odd = o.n % 2, T = (x, y, s, h, c, w) => t('ar', x, y, s, h, c, w);
     return `<div class="frame"></div>${o.n ? T(40, 6.6, 1.848, o.n, 'ctr', 20) : ''}${['Do not write', 'outside the', 'box'].map((l, i) => T(91.4, 9.9 + i * 1.35, 1.176, l, 'it ctr', 7)).join('')}
-      <div class="low">${o.n ? bars(two(o.n), 12.34, 4.04, 21.32, 8.3, 9.74, 1.75, 3) : ''}${T(70, 9.68, 1.176, (serials() || { econ: '' }).econ + o.paper.ref, 'rt', 20.45)}${odd && !o.last ? T(70, 3, 1.848, 'Turn over ►', 'b rt', 20.7) : ''}</div>`;
+      <div class="low">${o.n ? bars(two(o.n), 12.34, 4.04, 21.32, 8.3, 9.74, 1.75, 3) : ''}${T(70, 9.68, 1.176, (o.serial || (serials() || { econ: '' }).econ) + o.paper.ref, 'rt', 20.45)}${odd && !o.last ? T(70, 3, 1.848, 'Turn over ►', 'b rt', 20.7) : ''}</div>`;
   };
   const cs = (o) => {
     const odd = o.n % 2, c = o.paper.no, T = (x, y, s, h, k, w) => t('ar', x, y, s, h, k, w);
@@ -36,7 +36,8 @@
       <div class="low">${T(29.3, 1.8, 1.01, serials() ? '© WJEC CBAC Ltd.' : 'Areté practice paper.')}${T(46.93, 1.8, 1.01, `(${o.paper.ref})`)}${odd && !o.last ? T(70, 1.8, 1.848, 'Turn over.', 'b rt', 20.4) : ''}</div>`;
   };
   const EDGE = { maths, econ, cs };
-  /* o: sid, paper (from A.realPaper), code (the paper's own, for when the real one isn't here), n (page number, 0 for an extra page), last, html */
+  /* o: sid, paper (from A.realPaper), code (the paper's own, for when the real one isn't here), n (page number, 0 for an extra page), last, html,
+     serial (a past paper's own: [number, pages] in Maths, the words before its reference in Economics) */
   A.sheet = (o) => `<section class="xp xp-${o.sid}"><div class="xpi"><div class="xpe" aria-hidden="true">${EDGE[o.sid](o)}</div><div class="xpb">${o.html}</div></div></section>`;
   // how far apart the writing lines are, when the lines are 1000 wide: ink is kept in those units
   A.sheetRow = { maths: 39.17, econ: 57.6, cs: 52 };
