@@ -141,7 +141,7 @@ window.Cloud = function (S) { // S: { pages, sets, pref, raw, clean, worth, busy
     clearTimeout(timer); timer = first = 0; if (busy) return more || (more = busy.then(() => { more = null; return now(full); }));
     return (busy = go(full).catch((e) => console.warn('Space could not sync.', e)).then(() => { busy = null; }));
   };
-  const soon = () => { first = first || Date.now(); clearTimeout(timer); const due = () => { if (S.writing() && Date.now() - first < 90000) timer = setTimeout(due, 700); else now(); }; timer = setTimeout(due, Math.max(0, Math.min(4000, first + 20000 - Date.now()))); }; // four seconds after you stop writing, or in the first gap after twenty while you go on, as it is too much work to do under a moving pen
+  const soon = () => { first = first || Date.now(); clearTimeout(timer); const due = () => { if (S.writing(Date.now() - first < 90000 ? 8000 : 1500)) timer = setTimeout(due, 700); else now(); }; timer = setTimeout(due, Math.max(0, Math.min(4000, first + 20000 - Date.now()))); }; // once you have written nothing for eight seconds, or after a minute and a half in any short gap, as it is too much work to do under a moving pen
   return {
     begin() { const o = pref.get('owner', ''); ready = true; if (o && app()) start(o); return now(true); }, // once the pages are loaded; deletions are noted even while signed out
     now, changed(ids) { if (!app()) return; changed(ids); soon(); },

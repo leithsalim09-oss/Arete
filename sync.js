@@ -118,6 +118,10 @@
     if (S.s.dirty) return 'again';
   }
 
+  // reading everything in, or getting it ready to send, holds the page up for a moment. So it waits for a gap in the writing
+  const writing = () => !document.hidden && !!(A.penDown && A.penDown());
+  const gap = async () => { while (writing()) await new Promise((ok) => setTimeout(ok, 500)); };
+
   S.sync = async (force) => {
     if (!S.signedIn() || S.busy) return;
     if (!navigator.onLine) { setStatus('offline'); return; }
@@ -128,6 +132,7 @@
       const g = await req('/rest/v1/ascent_data?select=data,updated_at&user_id=eq.' + uid);
       if (!g.ok) throw new Error(errText(g));
       const row = g.body[0];
+      if (row && (S.s.dirty || force || S.s.remoteTs !== row.updated_at)) await gap();
       // Keep generated connector views out of conflict checks and local notes.
       if (Array.isArray(row?.data?.notes)) {
         row.data.notes = row.data.notes.filter(n => !(n.areteBriefView === 1 &&
@@ -177,7 +182,8 @@
     localRevision++;
     S.s.dirty = true; persist();
     clearTimeout(S.timer);
-    S.timer = setTimeout(() => S.sync(), 2000);
+    const due = () => { if (writing()) S.timer = setTimeout(due, 1000); else S.sync(); };
+    S.timer = setTimeout(due, 2000);
     setStatus('pending');
     return saved;
   };
@@ -192,7 +198,7 @@
     window.addEventListener('pagehide', leave);
     window.addEventListener('online', () => S.sync());
     window.addEventListener('offline', () => setStatus('offline'));
-    setInterval(() => { if (!document.hidden && !(A.penDown && A.penDown())) S.sync(); }, 60000);
+    setInterval(() => { if (!document.hidden && !writing()) S.sync(); }, 60000);
   };
 
   /* ---------- the Settings panel ---------- */
