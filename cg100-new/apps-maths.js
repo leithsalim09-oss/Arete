@@ -231,6 +231,7 @@
       this.work(h);
       if (h.err) return U.msg(h.err, 'ERROR'); // the entry stays put so it can be mended
       this.hist.push(h);
+      this.noAns = false;
       if (this.hist.length > 30) this.hist.shift();
       this.e = new Entry();
     },
@@ -272,13 +273,20 @@
         this.at = null;
         if (k === 'AC' || k === 'Back') return true;
       }
+      const had = JSON.stringify(this.e.root).includes('"Ans"');
       if (k === 'AC') {
         if (this.e.empty) this.wipe();
+        if (had) this.noAns = true;
         this.e = new Entry();
         return true;
       }
-      if (this.e.empty && this.hist.length && ['+', '−', '×', '÷', 'x²', '^', '!', 'frac', '▶Simp'].includes(k) && !(k === '−' && U.negative)) this.e.put('Ans');
-      if (this.e.key(k)) return true;
+      // a line that starts with one of these carries on from the last answer. The fraction key starts a new fraction,
+      // and once Ans has been deleted it stays away until the next calculation
+      if (this.e.empty && this.hist.length && !this.noAns && ['+', '−', '×', '÷', 'x²', '^', '!', '▶Simp'].includes(k) && !(k === '−' && U.negative)) this.e.put('Ans');
+      if (this.e.key(k)) {
+        if (k === 'DEL' && had && this.e.empty) this.noAns = true;
+        return true;
+      }
       if (k === '↑' && this.hist.length) return (this.at = this.hist.length * 2 - 1), true;
       return ['↓', '←', '→k'].includes(k);
     },
