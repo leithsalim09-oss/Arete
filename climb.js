@@ -96,6 +96,18 @@
     if (c.half && (c.n || c.p)) return !c.half.done ? `No multiple choice yet, and ${t.next} needs ${c.half.of} of your last ten right. Written answers are ${c.half.w}% there.` : c.half.mc < c.half.of ? `Multiple choice: ${c.half.mc} right of your last ten, and ${t.next} needs ${c.half.of}. ${c.half.w >= 100 ? 'Written answers are there.' : `Written answers are ${c.half.w}% there.`}` : `Multiple choice is there. Written answers are ${c.half.w}% there.`;
     return c.n || c.p ? `${Math.round(c.p)}% of the way to ${t.next}.` : `Short rounds fill the bar. Then you claim ${t.next}.`;
   };
+  // the line at the end of a round: what each question did to the bar, then how many more rounds like it would fill the bar.
+  // o: what C.finish gave. Multiple choice keeps its own line, right out of the last ten
+  C.told = (t, o) => {
+    const l = o.did || []; if (!l.length || l.some((x) => x.mc || x.d == null)) return C.say(t);
+    const n = (x) => Math.round(Math.abs(x.d)), d = l.reduce((a, x) => a + x.d, 0), c = t.climb, h = c.half;
+    const did = l.some(n) ? l.map((x, i) => `Q${i + 1} ${!n(x) ? 'changed nothing' : x.d > 0 ? `added ${n(x)}%` : `took off ${n(x)}%`}`).join(', ') + '.' : 'That left the bar where it was.';
+    // an Economics bar is the average of two halves, so written answers move their own half twice as far
+    const left = h ? 100 - h.w : 100 - c.p, by = h ? d * 2 : d;
+    if (left <= 0 || c.rest || c.due || t.next !== o.g) return `${did} ${C.say(t)}`;
+    if (by < 0.5) return did;
+    const more = Math.ceil(left / by - 0.05); return `${did} ${more > 10 ? 'More than 10' : 'About ' + more} more ${h ? 'written ' : ''}round${more === 1 ? '' : 's'} like this.`;
+  };
   // what the button says
   C.word = (t) => { const c = t ? t.climb : null; return !c ? 'Go for B' : c.cur ? 'Carry on' : c.due ? `Defend your ${t.g}` : t.ready ? 'Claim your ' + t.next : c.rest ? 'Easier round' : t.next ? 'Go for ' + t.next : 'Keep it warm'; };
   C.kind = (t) => { const c = t.climb; return c.due ? 'defend' : t.ready ? 'claim' : c.rest ? 'easy' : t.next ? 'round' : 'warm'; };
@@ -171,7 +183,7 @@
     const r = C.rec(id), c = r && r.cur; if (!c) return null; const q = A.paperQById(c.qs[c.i]); if (!q) return null;
     const got = A.earned(q, c.ticks[q.id] || {}), of = A.qMarks(q), share = of ? got / of : 0; let d = 0;
     if (c.kind === 'round') d = fill(r, id, c.g, q, share);
-    c.got[q.id] = { got, of, w: A.retryW(q) }; A.markQuestion(q, A.topicNow(id).r, share); q.paperAt = Date.now();
+    c.got[q.id] = { got, of, w: A.retryW(q), d }; A.markQuestion(q, A.topicNow(id).r, share); q.paperAt = Date.now();
     c.i++; c.ph = 'q'; touch(r); return { got, of, d };
   };
   C.score = (c) => Object.values(c.got).reduce((a, x) => [a[0] + x.got, a[1] + x.of], [0, 0]);
@@ -191,7 +203,7 @@
       const games = list.map((x) => ({ opp: A.qRating(x.q), score: x.got / x.of, w: x.w * A.markW(x.of) })), p = A.play(id, games, now); A.lapDone(id); before = p.before; after = p.after;
       mid = A.uid(); A.state.matches.push({ id: mid, ts: now, subjectId: sid, topicId: id, n: games.length, correct: Math.round(games.reduce((a, g) => a + g.score, 0)), band: 'mixed', opp: games.reduce((a, g) => a + g.opp, 0) / games.length, before, after, delta: after - before, minutes: Math.max(1, Math.round(c.ms / 60000)), tyre: '', source: 'paper', laps: '' });
     }
-    const out = { kind: c.kind, g: c.g, got, of, need: C.need(id, c), share, good: list.length && list.every((x) => x.q.type === 'mcq') ? got >= C.mcNeed(c.g, of) : share >= pole, from: c.from, before, after, at: now, held, ms: c.ms, limit: c.limit };
+    const out = { kind: c.kind, g: c.g, got, of, need: C.need(id, c), share, good: list.length && list.every((x) => x.q.type === 'mcq') ? got >= C.mcNeed(c.g, of) : share >= pole, from: c.from, before, after, at: now, held, ms: c.ms, limit: c.limit, did: list.map((x) => ({ d: x.d, mc: x.q.type === 'mcq' })) };
     const mq = lap ? C.mcq(c) : null, hit = lap && got >= out.need && (!mq || mq.got >= mq.need); out.mcq = mq;
     if (c.kind === 'round') {
       const b = bar(r, c.g); b.n = (b.n || 0) + 1; b.was = ''; b.last = list[0].q.type === 'mcq' ? 'mcq' : 'long'; if (out.good && !b.days.includes(k)) b.days = b.days.concat(k).slice(-6);
