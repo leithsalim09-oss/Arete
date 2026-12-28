@@ -100,7 +100,7 @@ A*; a longer run of routine arithmetic (routing tables, probing, Amdahl with a c
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
-Both components are covered (1,744 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+Both components are covered (1,744 questions). The thin topics were topped up in `t_thin.py`. The connector's `bank_summary` and `arete_overview` count pack questions too (`packCounts`, `docs/data-format.md`).
 
 ## Second check and rewording (25 Dec 2026)
 

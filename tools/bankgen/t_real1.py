@@ -7,6 +7,7 @@ from fillkit import Fill, NC, quad, near, dp, sf, wk, fr, pfr, roots_of, same, s
 from t_fill9 import py, sg
 
 F = Fill(); RATE = F.RATE; register = F.register
+SEED_AT = 78  # keeps its numbers: t_sl2 took this place in the pack when both were added
 x, t = symbols('x t', real=True)
 
 

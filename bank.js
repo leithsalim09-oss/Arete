@@ -24,6 +24,17 @@
     return q.type === 'exam' && q.parts && q.parts.length >= 2 && A.qMarks(q) >= 5 && !/\?\s*$/.test(String(q.q || '')) ? 'exam' : 'skill';
   };
   A.styleOf = (q) => (q.style === 'exam' || q.style === 'skill' ? q.style : A.guessStyle(q));
+  // How many built-in questions each topic has, by "band|type|style", for Claude's connector: packs never go to the cloud, so it
+  // can't count them itself. The unseen Economics options (econ-mock) are left out, and so are parts counted with their whole question.
+  A.packCounts = () => {
+    const band = (r) => (r < 1350 ? 'easy' : r < 1650 ? 'standard' : r < 1900 ? 'hard' : r < 2150 ? 'exam' : 'stretch'), out = {}; // the connector's bandOf
+    A.state.questions.forEach((q) => {
+      if (!q.pack || q.partOf || q.pack === 'econ-mock') return;
+      const t = out[q.topicId] = out[q.topicId] || {}, k = [band(q.r || 1500), q.type === 'exam' || q.type === 'mcq' ? q.type : '', A.styleOf(q)].join('|');
+      t[k] = (t[k] || 0) + 1;
+    });
+    return out;
+  };
   // How much of a lap is Exam style, from the topic rating: 10% at grade D (1250) or below, rising in a straight line
   // to 80% at A* (1900). A new topic starts at 1200, so it is mostly Skill drills until the rating climbs.
   A.EXAM_MIX = { low: 1250, high: 1900, min: 0.1, max: 0.8 };
