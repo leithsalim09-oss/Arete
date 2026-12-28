@@ -114,11 +114,11 @@ function draw(card, lv, o) {
     <div class="card deal"><div class="flip">
       <section class="face fr">
         <div class="cnr">${lv}${suit(card.subj)}</div><div class="cnr br">${lv}${suit(card.subj)}</div>
-        <p class="dn">${esc(card.topic)}<b>${lv} · ${LNAME[lv].toUpperCase()}${o.again ? ' · SECOND GO' : ''}</b></p>
+        <p class="dn">${esc(card.topic)}<b>${lv} · ${LNAME[lv].toUpperCase()}${o.again ? ' · ANOTHER GO' : ''}</b></p>
         ${L.ctx ? `<div class="ctx">${tex(L.ctx)}</div>` : ''}
         ${parts.map((p, i) => `<div class="part"${p.after ? ' data-after hidden' : ''}>${p.db ? dbHTML(p.db) : ''}${p.isa ? isaHTML(false, p.isa, p.only) : ''}${p.prompt && p.kind !== 'gaps' ? `<div class="q">${p.code && p.kind !== 'gaps' ? p.prompt : tex(p.prompt)}</div>` : ''}${p.plot ? plotHTML(p.plot) : ''}<div class="ans" data-p="${i}"></div></div>`).join('')}
         <div class="grow"></div>
-        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="line2" data-send hidden>Send to Claude</button><button class="ink" id="check" disabled>Check</button></div>
+        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="line2" data-idk>I don’t know this</button><button class="line2" data-send hidden>Send to Claude</button><button class="ink" id="check" disabled>Check</button></div>
         <p class="sent" role="status"></p>
       </section>
       <section class="face bk"></section>
@@ -156,6 +156,21 @@ function draw(card, lv, o) {
   let toMarks = null;
   btn.onclick = () => { if (toMarks) toMarks(); else if (!btn.disabled && !marked && !nextPart()) { marked = true; reveal(); } };
 
+  // no clue yet: the answer straight away, so it can be learnt. It scores 0 and comes back after a few cards
+  let blank = false;
+  $('[data-idk]').onclick = () => { if (marked) return; blank = true; marked = true; els.forEach(e => { e.hidden = false; }); reveal(); };
+  const markOf = (p, s) => {
+    if (!blank) return KINDS[p.kind].mark(p, s);
+    // nothing was answered, so show what is right and leave out "yours", the crosses and "I said this"
+    if (p.kind === 'pick') s.val = p.answer; else if (p.kind === 'spot') s.val = p.wrong; else if (['sql', 'asm', 'algo', 'bool'].includes(p.kind)) s.val = '';
+    const m = KINDS[p.kind].mark(p, s), d = document.createElement('div'); d.innerHTML = m.html;
+    d.querySelectorAll('[data-ap], s').forEach(x => x.remove());
+    const model = d.querySelector('.model'), marks = d.querySelector('.marks');
+    if (model) [...d.children].forEach(x => { if (x !== marks && x.compareDocumentPosition(model) & 4 && x !== model.previousElementSibling) x.remove(); });
+    d.querySelectorAll('.marks li').forEach(li => { if (p.kind === 'bool') return li.remove(); li.className = ''; const t = li.querySelector('.t'); if (t) t.textContent = '•'; });
+    return {...m, got: 0, pts: null, html: d.innerHTML};
+  };
+
   function reveal() {
     const secs = (performance.now() - t0) / 1000, target = parts.reduce((s, p) => s + (KINDS[p.kind].target ? KINDS[p.kind].target(p) : TARGET[p.kind]), 0), back = $('.face.bk');
     let note = o.note || {};
@@ -165,10 +180,10 @@ function draw(card, lv, o) {
     const turn = q => { $('.flip').classList.toggle('turned', !q); window.scrollTo({top: 0}); setTimeout(() => { const b = q ? btn : $('#nx'); if (b) b.focus({preventScroll: true}); }, 450); };
     toMarks = () => turn(false);
     const paint = () => {
-      const ms = parts.map((p, i) => { const m = KINDS[p.kind].mark(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
+      const ms = parts.map((p, i) => { const m = markOf(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
       const g = grade(got, total, secs, target, ms.some(m => m.appealed)), gi = GRADES.indexOf(g);
       const nl = g === 'Again' ? lvDown(lv, card) : gi > 1 ? lvUp(lv, card) : lv;
-      const head = got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
+      const head = blank ? 'Learn <i>this</i>' : got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
       const step = nl === lv ? (lv === 'K' && got === total && has(card).length > 1 ? ` Top of the ladder, so it stays a <span class="lvl">K</span> with new cases.` : '') : gi ? ` Next time it is a <span class="lvl">${nl}</span>: ${LNAME[nl].toLowerCase()}.` : ` It will be one step easier, as a <span class="lvl">${nl}</span>.`;
       // the marks you can take off: each typed point on its own, any other part as a whole
       const can = ms.flatMap((m, i) => m.pts ? m.pts.map(x => ({i, id: x.id, text: x.text})) : m.got ? [{i, text: parts[i].prompt ? short(parts[i].prompt) : `Part ${i + 1}`}] : []);
@@ -207,7 +222,7 @@ function draw(card, lv, o) {
     paint();
     turn(false);
     const front = $('.fr'); front.querySelectorAll('.ans').forEach(e => { e.inert = true; }); // it can be read now but not changed
-    setTimeout(() => { btn.textContent = 'See the marks'; $('.hint', front).hidden = true; $('[data-send]', front).hidden = false; }, 300); // once it is out of sight
+    setTimeout(() => { btn.textContent = 'See the marks'; $('.hint', front).hidden = true; $('[data-idk]', front).hidden = true; btn.disabled = false; $('[data-send]', front).hidden = false; }, 300); // once it is out of sight
   }
 }
 
