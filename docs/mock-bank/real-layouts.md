@@ -73,3 +73,19 @@ The truth table for a given expression (`bool_complete`) was a drill; the real p
 - **Two Paper 3 Section B investigations** (10, 15 and 25 marks): the UK steel industry, and housing in England. Every Paper 3
   held has one and the bank had none. `investigation()` in the same file builds one: Extracts A, C and D as numbered lines, Extract B
   as drawn figures. The 10-mark grid is `L10()` in `econ-bank/lib.py`. Figures are real and the source is on each question.
+
+## Taken out or relabelled (same day)
+
+- **Pure**, `tools/bankgen/fixes.py`: six types that could not come up are left out (31 questions), nine questions that had a real
+  paper's own numbers are left out (the rest of each family stays), `fd_sim_cubes` is a Skill drill, and "layout of ..." is gone from
+  spec labels because it often named a question on another topic.
+- **Comp Sci**, `tools/csbank/labels.py`: seven puzzles are left out. A label is kept only if the real question exists, is not in a
+  paper kept unseen and is on the same topic, judged from the headings in `docs/papers/cs/`. The other 539 say "Eduqas style".
+- **Economics**, `relabel` in `tools/econbank/gen.py`: 375 multiple choice questions named a written question from Paper 1 or 2.
+  They now say "AQA style, Paper 3 Section A". Seven written ones that named another topic are corrected too.
+
+## Still to do
+
+- Comp Sci: 285 types have three or more parts with at least half worth 1 mark. In the real papers read, 6% of parts are worth 1 mark.
+- Pure: `mk151_detailed` part (a) is the real part (a) in five of its eight versions, and about 20 types have a different shape from the
+  question they follow.

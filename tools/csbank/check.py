@@ -27,7 +27,7 @@ def ok(kind, it, cond, why=''):
 # ---------- structure ----------
 def structure(it):
     ok('structure', it, it['subject'] == 'cs' and it['type'] == 'exam' and 1450 <= it['difficulty'] <= 2150, 'fields')
-    if it['style'] == 'exam': ok('structure', it, bool(re.match(r'(20\d\d|SAM) C[12] ', it.get('source', ''))), 'source ' + str(it.get('source')))
+    if it['style'] == 'exam': ok('structure', it, bool(re.match(r'(20\d\d|SAM) C[12] |Eduqas style$', it.get('source', ''))), 'source ' + str(it.get('source')))
     for q, s, rows in asks(it):
         n = sum(int(r[0]) for r in rows if r[0].isdigit())
         ok('structure', it, n > 0 and q.strip(), 'no marks')
