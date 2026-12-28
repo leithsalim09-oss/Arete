@@ -202,7 +202,7 @@
       let added = 0, refreshed = 0;
       pack.notes.forEach((k) => {
         const n = byTitle(k.title), head = (k.body.match(/^# .+$/m) || [''])[0];
-        if (!n) { create(k.title, k.body); added++; }
+        if (!n) { create(k.title, k.body, true); added++; } // 200 saves in a row would freeze the page
         else if (n.body !== k.body && (sums[k.title] === sum(n.body) || (!sums[k.title] && head && n.body.indexOf(head) >= 0))) { n.body = k.body; n.updated = now; refreshed++; }
         else if (n.body !== k.body) return; // edited by hand: leave it alone
         sums[k.title] = sum(k.body);
@@ -312,7 +312,7 @@
     ta.focus(); onBody(ta);
   };
 
-  const create = (title, body) => { const n = { id: A.uid(), title: uniqueTitle(title || 'Untitled'), body: body || '', created: Date.now(), updated: Date.now() }; notes().push(n); A.save(); return n; };
+  const create = (title, body, wait) => { const n = { id: A.uid(), title: uniqueTitle(title || 'Untitled'), body: body || '', created: Date.now(), updated: Date.now() }; notes().push(n); if (!wait) A.save(); return n; }; // wait: whoever adds many notes saves once at the end
   const download = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); };
 
   A.acts.bnNew = () => { const n = create('Untitled', ''); location.hash = '#/brain/' + n.id + '?focus=title'; };
