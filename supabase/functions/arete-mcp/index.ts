@@ -17,6 +17,17 @@ const styleOf = (q) => {
 const examShare = (r) => Math.max(0.1, Math.min(0.8, 0.1 + ((r - 1250) / (1900 - 1250)) * 0.7));
 const bandOf = (r) => (r < 1350 ? 'easy' : r < 1650 ? 'standard' : r < 1900 ? 'hard' : r < 2150 ? 'exam' : 'stretch');
 
+// Every question a topic has: the saved ones, and the built-in ones the app counted (A.packCounts in bank.js), by "band|type|style"
+const countsOf = (d, topicId) => {
+  const c = {}, built = (d.packCounts || {})[topicId] || {}, sum = (o) => Object.values(o).reduce((a, n) => a + n, 0);
+  (d.questions || []).forEach((q) => { if (q.topicId !== topicId) return; const k = [bandOf(q.r || 1500), q.type === 'exam' || q.type === 'mcq' ? q.type : '', styleOf(q)].join('|'); c[k] = (c[k] || 0) + 1; });
+  Object.keys(built).forEach((k) => { c[k] = (c[k] || 0) + built[k]; });
+  return { c, n: sum(c), built: sum(built), exam: Object.keys(c).reduce((a, k) => a + (/\|exam$/.test(k) ? c[k] : 0), 0) };
+};
+const PACK_NOTE = (d) => (d.packCounts
+  ? 'The counts include Areté\'s built-in questions, but not the unseen papers. read_questions shows only the saved ones.'
+  : 'WARNING: these counts leave out Areté\'s built-in questions, thousands of them, so a topic showing 0 or none may already have plenty. They are counted once Areté has been opened and synced on its latest version.');
+
 const findSubject = (subjects, h) => {
   const x = norm(h);
   return subjects.find((s) => norm(s.id) === x || norm(s.name) === x) || subjects.find((s) => x && (norm(s.name).indexOf(x) >= 0 || x.indexOf(norm(s.name)) >= 0));
@@ -28,8 +39,8 @@ const findTopic = (sub, h) => {
 };
 
 const TOOLS = [
-  { name: 'arete_overview', description: 'Read the student\'s Areté state: subjects, exam dates, targets, every topic with its rating and when it was last practised, and how many questions each topic has. Call this first so questions are aimed at the weakest topics and use topic names exactly.', inputSchema: { type: 'object', properties: { subject: { type: 'string', description: 'Optional: maths, cs or econ. Leave out for all subjects.' } } } },
-  { name: 'bank_summary', description: 'Count the questions in the bank by topic and difficulty band (easy, standard, hard, exam, stretch), to see where the gaps are.', inputSchema: { type: 'object', properties: { subject: { type: 'string' } } } },
+  { name: 'arete_overview', description: 'Read the student\'s Areté state: subjects, exam dates, targets, every topic with its rating and when it was last practised, and how many questions each topic has, built-in ones included. Call this first so questions are aimed at the weakest topics and use topic names exactly.', inputSchema: { type: 'object', properties: { subject: { type: 'string', description: 'Optional: maths, cs or econ. Leave out for all subjects.' } } } },
+  { name: 'bank_summary', description: 'Count the questions in the bank by topic and difficulty band (easy, standard, hard, exam, stretch), built-in questions included, to see where the gaps are.', inputSchema: { type: 'object', properties: { subject: { type: 'string' } } } },
   { name: 'read_notes', description: 'Read the student\'s Brain notes. With no title it lists every note title. With a title it returns that note in full, for example the Paper-writing guide or the Mistakes log.', inputSchema: { type: 'object', properties: { title: { type: 'string' } } } },
   { name: 'add_questions', description: 'Add practice questions to the student\'s question bank. Send a JSON array, each item shaped exactly like the Areté import format: {"type":"mcq"|"exam"|"num"|"short"|"self"|"trace","subject":"maths","topic":"<topic name from arete_overview>","subtopic":"...","q":"...","difficulty":"easy|standard|hard|exam|stretch","style":"skill"|"exam","explanation":"..."} plus options and answer (mcq), marks and scheme (exam), answer and tolerance (num), and so on. Write maths as plain text, not LaTeX: x^2 or x^(n+1) for powers, sqrt(x), C(7,3) for binomial coefficients, a spaced x or * for times. Leave "(n marks)" out of the question text, the app shows marks. Full rules: docs/question-format.md in the repo. Maths exam style questions must read like a real Edexcel 9MA0 paper (docs/exam-style.md): set the scene in "q" with plain statements ("A curve C has equation ...", "f(x) = ... where k is a constant", "Given that" with bullet facts, domains like x > 0), then 2 to 4 parts worth 1 to 5 marks each, 4 to 10 marks in total. Use Show that (with the answer given) for a result a later part needs, then Hence. Say the answer form (exact, in the form ..., where A is a constant to be found, to 3 significant figures, in set notation, for 0 <= theta < 360°). Start a question that needs algebra with "In this question you must show all stages of your working. Solutions relying entirely on calculator technology are not acceptable." Put about a third of questions in a context (a model to complete, use, interpret and criticise) and combine two topics where real papers do. No "Consider ...", no question marks, no batches of one-line drills. Every question must say "style": "skill" for a drill on one method like a class test (short, 1 to 4 marks, one or two parts, straight to the method, no long scene setting) or "exam" for a question written like a real paper as above. arete_overview shows how much of each topic should be exam style: lower rated topics need more skill drills, and topic papers use only exam style. Before writing Maths questions, read the Brain note "Edexcel replication guide" (read_notes) and the Brain #reference note for each real paper you are twinning (for example "Edexcel 2022 Paper 1"); in the repo they are docs/edexcel-replication.md and docs/papers/. Every exam style question must be a twin of a real Edexcel question: same structure, wording, part marks, kind of numbers and difficulty, with a different function or context, and must name that question in "source", for example "2022 P1 Q8". Do not reuse a real question\'s exact expression and numbers. Mark schemes must read like an Edexcel mark scheme (docs/mark-schemes.md): one row per mark, ["M1","..."], ["dM1","..."], ["A1","..."], ["B1","..."], each row stating the actual expression or value it needs with the question\'s numbers, never just a description. M rows name the method and show it applied (["M1","u = x, dv/dx = cos 4x, so v = (1/4) sin 4x"], ["M1","dy/dx = 3(2x + 1)^2 x 2"]); A rows give the exact result (["A1","(x/4) sin 4x - ∫(1/4) sin 4x dx"], ["A1","x = 3/2, y = -5"]); the last A1 gives the final answer with its form and cao, oe, awrt or cso (for a show-that, cso). Use ["dM1",...] for a method that needs the previous M mark, and ["", "..."] (0 marks) for an accepted alternative or a note. Stats and mechanics reasons give the actual statement in context (["A1","0.0571 > 0.05 so insufficient evidence to reject H0: no evidence the mean time has increased"]). Work out every answer yourself before sending. To replace a mark scheme on a question already saved (see read_questions), send it again with exactly the same "q" text: it updates that question and keeps its progress. Questions are checked here, then imported the next time the app syncs.', inputSchema: { type: 'object', properties: { questions: { type: 'array', items: { type: 'object' } } }, required: ['questions'] } },
   { name: 'read_questions', description: 'Read the questions already saved in one topic of the student\'s bank (the ones Claude or the student added; the built-in generated packs are not included), as JSON in the add_questions format with their mark schemes. Use it to check or improve questions written earlier: to replace a question\'s mark scheme, send it again with add_questions with exactly the same "q" text and the new scheme or parts. It keeps the question\'s progress. Returns at most 40 at a time; use "offset" for the next page. "since" (YYYY-MM-DD) keeps only questions added on or after that day.', inputSchema: { type: 'object', properties: { topic: { type: 'string' }, subject: { type: 'string' }, since: { type: 'string' }, offset: { type: 'number' } }, required: ['topic'] } },
@@ -53,13 +64,12 @@ export function makeHandler(env, doFetch) {
 
   const tools = {
     async arete_overview(a) {
-      const d = await loadData(), qs = d.questions || [], out = [];
+      const d = await loadData(), out = [PACK_NOTE(d), ''];
       (d.subjects || []).filter((s) => !a.subject || findSubject([s], a.subject)).forEach((s) => {
         out.push('## ' + s.name + ' (id ' + s.id + ', ' + (s.board || '') + ')  target ' + (s.target || '?') + (s.examDate ? ', exam ' + s.examDate : ''));
         (s.topics || []).forEach((t) => {
-          const st = (d.ratings || {})[t.id], n = qs.filter((q) => q.topicId === t.id).length;
-          const mine = qs.filter((q) => q.topicId === t.id), nEx = mine.filter((q) => styleOf(q) === 'exam').length;
-          out.push('- ' + t.name + ' | rating ' + (st && st.mix != null ? Math.round(st.mix) + (st.n ? '' : ' (from ' + st.cardN + ' flashcards only, no questions done yet)') : st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + n + ' questions (' + (n - nEx) + ' skill, ' + nEx + ' exam style) | laps are ' + Math.round(examShare(st && st.mix != null ? st.mix : st && st.n ? st.r : 1200) * 100) + '% exam style');
+          const st = (d.ratings || {})[t.id], q = countsOf(d, t.id);
+          out.push('- ' + t.name + ' | rating ' + (st && st.mix != null ? Math.round(st.mix) + (st.n ? '' : ' (from ' + st.cardN + ' flashcards only, no questions done yet)') : st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + q.n + ' questions (' + (q.n - q.exam) + ' skill, ' + q.exam + ' exam style' + (q.built ? ', ' + q.built + ' of them built in' : '') + ') | laps are ' + Math.round(examShare(st && st.mix != null ? st.mix : st && st.n ? st.r : 1200) * 100) + '% exam style');
         });
       });
       const ex = (d.exams || []).map((e) => '- ' + (e.name || e.title || JSON.stringify(e)) + (e.date ? ' on ' + e.date : '')).join('\n');
@@ -69,13 +79,13 @@ export function makeHandler(env, doFetch) {
       return out.join('\n') + (rev ? '\n\n## Topics to revise on ' + rv.day + '\n' + rev : '') + (ex ? '\n\n## Exams and tests\n' + ex : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions. Every question is "style":"skill" (a short drill on one method, like a class test) or "style":"exam" (written like a real exam paper). Qualifying mixes them by the topic rating as shown, and topic papers use only exam style, so match the style to what the topic needs.';
     },
     async bank_summary(a) {
-      const d = await loadData(), qs = d.questions || [], out = [];
+      const d = await loadData(), out = [PACK_NOTE(d), ''];
       (d.subjects || []).filter((s) => !a.subject || findSubject([s], a.subject)).forEach((s) => {
         out.push('## ' + s.name);
         (s.topics || []).forEach((t) => {
-          const mine = qs.filter((q) => q.topicId === t.id); if (!mine.length) { out.push('- ' + t.name + ': none'); return; }
-          const c = {}; mine.forEach((q) => { const b = bandOf(q.r || 1500) + (q.type === 'exam' ? ' exam' : q.type === 'mcq' ? ' mcq' : '') + (styleOf(q) === 'exam' ? ' (exam style)' : ' (skill)'); c[b] = (c[b] || 0) + 1; });
-          out.push('- ' + t.name + ': ' + mine.length + ' (' + Object.keys(c).map((k) => k + ' ' + c[k]).join(', ') + ')');
+          const { c, n, built } = countsOf(d, t.id); if (!n) { out.push('- ' + t.name + ': none'); return; }
+          const label = (k) => { const [band, type, style] = k.split('|'); return band + (type ? ' ' + type : '') + (style === 'exam' ? ' (exam style)' : ' (skill)'); };
+          out.push('- ' + t.name + ': ' + n + (built ? ', ' + built + ' of them built in' : '') + ' (' + Object.keys(c).map((k) => label(k) + ' ' + c[k]).join(', ') + ')');
         });
       });
       return out.join('\n');
