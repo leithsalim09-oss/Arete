@@ -243,7 +243,7 @@ def register(B):
         rows = [[str(a), str(b)] + [str(evaluate(c, {'A': a, 'B': b})) for c in cols] for a, b in itertools.product([0, 1], repeat=2)]
         blank = [['A', 'B'] + cols] and [[r[0], r[1]] + [''] * len(cols) for r in rows]
         B.add(TOPIC, TT, 'Complete the following truth table.', scheme=[['1', '%s: %s' % (c, ', '.join(r[2 + j] for r in rows))] for j, c in enumerate(cols)],
-              source='2018 C1 Q1', style='skill', rating=1580, tpl='bool_complete', diagram=svg_tables([('', head, blank)]),
+              source='2018 C1 Q1', style='exam', rating=1580, tpl='bool_complete', diagram=svg_tables([('', head, blank)]),
               explanation='Rows in the order AB = 00, 01, 10, 11. Look for an identity: a column that copies an earlier one, or is all 0 or all 1.')
     # masking and XOR (Data representation questions on C1)
     for i in range(18):
