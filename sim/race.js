@@ -69,7 +69,7 @@
     if (v !== 'before') { const f = S.speed / 89, on = Math.round((0.25 + 0.75 * ((f * 7.6) % 1)) * LED * (f > 0.02 ? 1 : 0)); leds.forEach((z, i) => { z.className = i < on ? (i < 5 ? 'a' : i < 10 ? 'b' : 'c') : ''; }); wheel.style.transform = `rotate(${(D.steer() * 62).toFixed(2)}deg)`; write('speed', Math.round(S.speed * 3.6)); }
   };
   import('./drive.js').then((m) => { const d = m.make(); if (!d) return; drive = Object.assign(d, { metres: m.metres, LAP: m.lapTime, LEN: m.lapLength, tick: flow }); d.map(window.TRACK.wide); d.glass(GLASS); d.S.me = 1500; document.body.classList.add('live3d'); const v = document.body.dataset.view; if (v === 'before') inRoom(); else if (v === 'sit') d.put('small', $('.host', cab)); }).catch((e) => console.warn('No live drive:', e.message));
-  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('watch', 'calmrace', 'wrote'); sideBar(v); if (v === 'before') { seat(stage, 'full'); inRoom(); } else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
+  const state = (v) => { W.closeAll(true); clearInterval(tick); document.body.dataset.view = v; document.body.classList.remove('watch', 'calmrace', 'wrote', 'handed'); sideBar(v); if (v === 'before') { seat(stage, 'full'); inRoom(); } else { if (cab.parentNode !== stage) stage.prepend(cab); cab.classList.add('whole'); rest(); } scrollTo(0, 0); };
 
   /* ---------- before: pick the race ---------- */
   let ready = [];
