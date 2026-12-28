@@ -1,10 +1,11 @@
 /* How a topic moves up (Leith, 26 Dec 2026). See docs/topic-grades.md.
    Four grades: B, A, A*, S. Each one has a bar, filled by short rounds that are marked straight away. A full bar unlocks a claim lap,
    and pole on it is the grade. A grade left alone for four weeks has to be defended.
-   state.climbs[topicId] = { t, b: { A: { p, parts, days, bad, rest, miss, n, was } }, cur, due, df, last }
+   state.climbs[topicId] = { t, b: { A: { p, parts, days, bad, rest, miss, n, was } }, cur, drill, due, df, last }
      p: the bar, 0 to 100. In Economics it is the average of two, and both have to be full: w for written answers, and mc, the last ten
      multiple choice answers at this level (1 right, 0 wrong). parts: the sub-topics tried. days: days with a good round. bad: bad rounds in a row. rest: the day the grade
      opens again. miss: the day a claim lap was missed. cur: the round or lap being sat. due: when a defend lap was first owed.
+     drill: the drills being done, kept apart from cur so a round left half way stays saved.
      df: { n, day } defend laps failed. The newest t wins when two devices meet. */
 (function () {
   const A = window.A, C = (A.climb = {}), L = ['B', 'A', 'A*', 'S'], gi = (g) => L.indexOf(g);
@@ -56,6 +57,9 @@
     }
     return (m.rungs[id] = out);
   };
+  // drills: short skill questions, marked straight away. They are never in a grade's pool, so they cannot fill or drain a bar
+  const DRILLS = 5;
+  C.drills = (id) => A.qPool({ topicId: id, style: 'skill', noTrace: true }).filter((q) => (A.fmtOf(q) === 'exam' || q.type === 'mcq') && A.parts.ok(q));
   const rung = (id, g) => C.rungs(id).find((r) => r.g === g);
   const open = (l) => l.filter((q) => A.parts.ok(q)); // half a topic revised: only the parts that are done (parts.js)
   const partOf = (q) => q.subtopic || 'The rest';
@@ -130,6 +134,12 @@
     const R = C.rungs(id), i = R.findIndex((r) => r.g === g); if (i > 0) return R[i - 1].pool;
     const l = A.qPool({ topicId: id, fmt: sidOf(id) === 'econ' ? '' : 'exam', noTrace: true }).filter((q) => A.qMarks(q) <= 9).sort((a, b) => A.qRating(a) - A.qRating(b)); return l.slice(0, Math.max(6, Math.ceil(l.length / 3)));
   };
+  // an easier round: up to DRILLS drills no harder than the grade itself, until there are 6 marks. Too few, and the usual easier questions fill it up
+  const drillsFirst = (id, R, l, sub, o) => {
+    const d = C.drills(id).filter((q) => A.qRating(q) < Math.max(...R.pool.map(A.qRating)) + 1 && (!sub || q.subtopic === sub)), qs = []; if (!d.length) return null;
+    [d, l].forEach((from) => { while (qs.length < DRILLS && marks(qs) < 6) { const q = take(from, 1, Object.assign({}, o, { used: qs }))[0]; if (!q) break; qs.push(q); } });
+    return qs;
+  };
   // three sessions, easiest first. Economics: ten multiple choice, a 9-marker, then a 15 or 25. Short of multiple choice at the grade, the level under fills in
   const lapOf = (id, g, pool, size) => {
     const o = { parts: new Set(), back: new Set(), used: [], lap: true }, econ = sidOf(id) === 'econ';
@@ -145,23 +155,25 @@
   };
   // builds a round or a lap: { kind, g, qs: [ids], cuts: how many questions in each session, limit }
   C.build = (id, kind, sub) => {
-    const t = A.topicGrade(id), held = t ? t.g : '', sid = sidOf(id), g = kind === 'defend' || kind === 'warm' ? held : t ? t.next : (C.rungs(id)[0] || {}).g; if (!g) return null;
+    const t = A.topicGrade(id), held = t ? t.g : '', sid = sidOf(id);
+    if (kind === 'drill') { const qs = take(C.drills(id), DRILLS, { parts: new Set(), back: new Set(), used: [] }).sort((a, b) => A.qRating(a) - A.qRating(b)); return qs.length ? { kind, g: '', qs: qs.map((q) => q.id), cuts: [qs.length], limit: 0 } : null; }
+    const g = kind === 'defend' || kind === 'warm' ? held : t ? t.next : (C.rungs(id)[0] || {}).g; if (!g) return null;
     const R = rung(id, g) || C.rungs(id).filter((x) => gi(x.g) <= gi(g)).pop() || C.rungs(id)[0]; if (!R) return null;
     if (kind === 'claim' || kind === 'defend') {
       const segs = lapOf(id, g, R.pool, kind === 'defend' ? 12 : 0), qs = segs.flat(); if (!qs.length) return null;
       return { kind, g, qs: qs.map((q) => q.id), cuts: segs.map((x) => x.length), limit: Math.ceil(marks(qs) * (A.PAPER_PACE[sid] || 1.2) * A.qx.factor()) * 60000 };
     }
-    const b = (C.rec(id) || { b: {} }).b[g] || { parts: [], mc: [], w: 0 }, src = kind === 'easy' ? easier(id, g) : R.pool, l = open(src).filter((q) => !long(q) && (!sub || q.subtopic === sub)); if (!l.length) return null;
+    const b = (C.rec(id) || { b: {} }).b[g] || { parts: [], mc: [], w: 0 }, src = kind === 'easy' ? easier(id, g) : R.pool, l = open(src).filter((q) => !long(q) && (!sub || q.subtopic === sub)); if (!l.length && (kind !== 'easy' || !C.drills(id).length)) return null;
     const o = { parts: new Set(b.parts), back: kind === 'round' ? kept(R.pool.filter((q) => !long(q))) : new Set(), used: [] };
-    let qs;
-    if (sid === 'econ') { const mc = l.filter((q) => q.type === 'mcq'), wr = l.filter((q) => q.type !== 'mcq'); qs = wr.length && (!mc.length || (kind === 'round' ? mcP(g, b) > (b.w || 0) || (b.last === 'mcq' && mcP(g, b) === (b.w || 0)) : Math.random() < 0.4)) ? take(wr, 1, o) : take(mc, 5, o); } // whichever half is behind
+    let qs = kind === 'easy' ? drillsFirst(id, R, l, sub, o) : null;
+    if (qs) { /* drills first */ } else if (sid === 'econ') { const mc = l.filter((q) => q.type === 'mcq'), wr = l.filter((q) => q.type !== 'mcq'); qs = wr.length && (!mc.length || (kind === 'round' ? mcP(g, b) > (b.w || 0) || (b.last === 'mcq' && mcP(g, b) === (b.w || 0)) : Math.random() < 0.4)) ? take(wr, 1, o) : take(mc, 5, o); } // whichever half is behind
     else { qs = take(l, 2, o); if (marks(qs) < 6) qs = qs.concat(take(l, 1, Object.assign({}, o, { used: qs }))); if (qs.length > 1 && marks(qs) > 20) qs.pop(); }
     return { kind, g, qs: qs.map((q) => q.id), cuts: [qs.length], limit: 0 };
   };
   C.start = (id, kind, sub) => {
-    const r = C.rec(id); if (r && r.cur) return r.cur;
+    const r = C.rec(id), at = kind === 'drill' ? 'drill' : 'cur'; if (r && r[at]) return r[at];
     const x = C.build(id, kind, sub); if (!x || !x.qs.length) return null;
-    const m = make(id); m.cur = Object.assign(x, { at: Date.now(), i: 0, ph: 'q', ticks: {}, picks: {}, got: {}, ms: 0, from: (m.b[x.g] || {}).p || 0, sub: sub || '' }); touch(m); A.save(); return m.cur;
+    const m = make(id); m[at] = Object.assign(x, { at: Date.now(), i: 0, ph: 'q', ticks: {}, picks: {}, got: {}, ms: 0, from: (m.b[x.g] || {}).p || 0, sub: sub || '' }); touch(m); A.save(); return m[at];
   };
   C.drop = (id) => { const r = C.rec(id); if (r) { r.cur = null; touch(r); A.save(); } };
 
@@ -179,8 +191,8 @@
   // sets a bar to about p, both halves of it
   const setBar = (id, g, b, p) => { b.w = p; const n = Math.round(S.MC[g] * p / 100); b.mc = halves(id, g).mc ? Array(n).fill(1) : []; total(id, g, b); };
   // one question marked. The bar moves now, so nothing is lost if you stop here
-  C.mark = (id) => {
-    const r = C.rec(id), c = r && r.cur; if (!c) return null; const q = A.paperQById(c.qs[c.i]); if (!q) return null;
+  C.mark = (id, at = 'cur') => {
+    const r = C.rec(id), c = r && r[at]; if (!c) return null; const q = A.paperQById(c.qs[c.i]); if (!q) return null;
     const got = A.earned(q, c.ticks[q.id] || {}), of = A.qMarks(q), share = of ? got / of : 0; let d = 0;
     if (c.kind === 'round') d = fill(r, id, c.g, q, share);
     c.got[q.id] = { got, of, w: A.retryW(q), d }; A.markQuestion(q, A.topicNow(id).r, share); q.paperAt = Date.now();
@@ -193,10 +205,10 @@
   C.mcq = (c) => { const l = c.qs.map(A.paperQById).filter((q) => q && q.type === 'mcq'), d = l.filter((q) => c.got[q.id]); return l.length && l.length < c.qs.length ? { got: d.reduce((a, q) => a + c.got[q.id].got, 0), of: l.length, need: C.mcNeed(c.g, l.length), done: d.length === l.length } : null; };
 
   /* ---------- the end of a round or a lap ---------- */
-  C.finish = (id) => {
-    const r = C.rec(id), c = r && r.cur; if (!c) return null;
+  C.finish = (id, at = 'cur') => {
+    const r = C.rec(id), c = r && r[at]; if (!c) return null;
     const now = Date.now(), sid = sidOf(id), lap = c.kind === 'claim' || c.kind === 'defend', list = c.qs.filter((x) => c.got[x]).map((x) => ({ q: A.paperQById(x), id: x, ...c.got[x] })).filter((x) => x.q);
-    r.cur = null; touch(r); if (!list.length) { if (lap) { c.dnf = true; } else { A.save(); return null; } }
+    r[at] = null; touch(r); if (!list.length) { if (lap) { c.dnf = true; } else { A.save(); return null; } }
     const got = list.reduce((a, x) => a + x.got, 0), of = lap ? C.whole(c) : list.reduce((a, x) => a + x.of, 0), share = of ? got / of : 0, pole = C.pole(sid, c.g) / 100, held = (A.topicGrade(id, now) || { g: '' }).g, k = today();
     let before = 0, after = 0, mid = null;
     if (list.length) {
@@ -222,7 +234,7 @@
         if (f.n >= 2) { out.lost = true; out.to = C.lose(id, held, now, 'Two defend laps missed'); }
       }
     }
-    const spent = Math.max(1000, c.ms), rec = { id: A.uid(), ts: now, subjectId: sid, topicId: id, topicIds: [id], sub: c.sub || '', source: '', shape: lap ? c.kind : 'round', grade: c.g, rank: c.g, title: `${A.topic(id).topic.name.replace(/^[\d.]+ /, '')}, ${{ claim: c.g + ' claim lap', defend: c.g + ' defend lap' }[c.kind] || 'round'}`, onGrade: null, earned: '', passed: lap ? !!hit : out.good, marks: of, got, time: spent, limit: c.limit || Math.ceil(of * (A.PAPER_PACE[sid] || 1.2) * A.qx.factor()) * 60000, matchId: mid, matchIds: mid ? [mid] : [], gradeMoves: [], qres: list.map((x) => ({ id: x.id, q: String(x.q.q).slice(0, 220), topicId: id, subtopic: x.q.subtopic || '', got: x.got, marks: x.of, r: Math.round(A.qRating(x.q)) })) };
+    const spent = Math.max(1000, c.ms), rec = { id: A.uid(), ts: now, subjectId: sid, topicId: id, topicIds: [id], sub: c.sub || '', source: '', shape: lap ? c.kind : 'round', ...(c.kind === 'drill' ? { drill: true } : {}), grade: c.g, rank: c.g, title: `${A.topic(id).topic.name.replace(/^[\d.]+ /, '')}, ${{ claim: c.g + ' claim lap', defend: c.g + ' defend lap' }[c.kind] || (c.kind === 'drill' ? 'drills' : 'round')}`, onGrade: null, earned: '', passed: lap ? !!hit : out.good, marks: of, got, time: spent, limit: c.limit || Math.ceil(of * (A.PAPER_PACE[sid] || 1.2) * A.qx.factor()) * 60000, matchId: mid, matchIds: mid ? [mid] : [], gradeMoves: [], qres: list.map((x) => ({ id: x.id, q: String(x.q.q).slice(0, 220), topicId: id, subtopic: x.q.subtopic || '', got: x.got, marks: x.of, r: Math.round(A.qRating(x.q)) })) };
     if (list.length) { A.state.papers = (A.state.papers || []).concat(rec); out.paper = rec.id; }
     r.last = out; A.snapshot(now); A.save(); return out;
   };

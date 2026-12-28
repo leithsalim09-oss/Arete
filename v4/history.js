@@ -11,7 +11,7 @@
     (S.papers || []).forEach((z) => {
       const q = (z.qres || []).filter((x) => (x.topicId || z.topicId) === id), ids = z.matchIds || [z.matchId]; ids.forEach((x) => used.add(x)); if (!q.length) return;
       const m = (S.matches || []).find((x) => ids.includes(x.id) && x.topicId === id), many = new Set(z.qres.map((x) => x.topicId || z.topicId)).size > 1;
-      out.push({ at: z.ts, kind: /^(mock|unseen)/.test(z.shape || '') ? 'Mock' : z.sprintId ? 'Sprint' : 'Race sim', name: many ? V.paperName(z) + `, ${V.plural(q.length, 'question')} on this` : z.sub || '', got: q.reduce((a, x) => a + x.got, 0), of: q.reduce((a, x) => a + x.marks, 0), unit: 'marks', move: m && m.delta, link: '#/papers/result?id=' + encodeURIComponent(z.id) });
+      out.push({ at: z.ts, kind: /^(mock|unseen)/.test(z.shape || '') ? 'Mock' : z.sprintId ? 'Sprint' : z.drill ? 'Drills' : 'Race sim', name: many ? V.paperName(z) + `, ${V.plural(q.length, 'question')} on this` : z.sub || '', got: q.reduce((a, x) => a + x.got, 0), of: q.reduce((a, x) => a + x.marks, 0), unit: 'marks', move: m && m.delta, link: '#/papers/result?id=' + encodeURIComponent(z.id) });
     });
     (S.qualis || []).forEach((z) => { if (z.topicId !== id || z.mode === 'cards') return; used.add(z.matchId); const m = (S.matches || []).find((x) => x.id === z.matchId), ex = z.marks > 0; out.push({ at: z.ts, kind: 'Qualifying lap', name: z.sub || '', got: ex ? z.got == null ? z.scored : z.got : z.n ? z.n - z.wrong : null, of: ex ? z.marks : z.n || null, unit: ex ? 'marks' : 'questions', move: m && m.delta, link: '#/quali/result?id=' + encodeURIComponent(z.id) }); });
     (S.matches || []).forEach((m) => {
