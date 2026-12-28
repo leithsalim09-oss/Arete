@@ -862,14 +862,15 @@ function fill(v, c) {
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x, c)]));
   return v;
 }
+// a case can have its own tip in `why`, shown instead of the card's
 const casesOf = l => Array.isArray(l) ? null : typeof l.cases === 'string' ? SQLCASES[l.cases] : l.cases;
 // seen: the cases of this level you have had, so a fresh one comes each time (kept with the card's progress)
 function level(card, lv, force, seen = {}) {
-  const l = card[lv]; if (Array.isArray(l)) return {ctx: card.ctx, parts: l};
+  const l = card[lv]; if (Array.isArray(l)) return {ctx: card.ctx, parts: l, why: card.why};
   const cs = casesOf(l); let used = (seen[lv] || []).filter(i => i < cs.length);
   let left = cs.map((_, i) => i).filter(i => !used.includes(i)); if (!left.length) { left = cs.map((_, i) => i).filter(i => cs.length < 2 || i !== used[used.length - 1]); used = used.slice(-1); }
   const i = force ?? left[Math.floor(Math.random() * left.length)]; seen[lv] = [...used, i];
-  return {ctx: fill(l.ctx || card.ctx || '', cs[i]), parts: fill(l.parts, cs[i])};
+  return {ctx: fill(l.ctx || card.ctx || '', cs[i]), parts: fill(l.parts, cs[i]), why: cs[i].why || card.why};
 }
 const has = c => LEVELS.filter(l => c[l]);
 const lvUp = (l, c) => LEVELS.slice(LEVELS.indexOf(l) + 1).find(x => c[x]) || l, lvDown = (l, c) => LEVELS.slice(0, LEVELS.indexOf(l)).reverse().find(x => c[x]) || l;

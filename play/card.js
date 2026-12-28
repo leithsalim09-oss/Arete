@@ -91,7 +91,7 @@ THE QUESTION
 ${asked(L, parts)}
 
 MY ANSWER AND HOW IT WAS MARKED
-${marking}${card.why ? '\n\nWHY IT MATTERS\n' + bare(card.why) : ''}`;
+${marking}${L.why ? '\n\nWHY IT MATTERS\n' + bare(L.why) : ''}`;
 // iPad and phone: the share sheet, where you pick Claude. Laptop: a new Claude chat with the words in it. They are always copied too
 async function send(words, say) {
   const touch = navigator.maxTouchPoints > 1 && /iPad|iPhone|Android|Macintosh/.test(navigator.userAgent);
@@ -177,7 +177,7 @@ function draw(card, lv, o) {
         <p class="dn">${esc(card.topic)}<b>MARKED BY ARETÉ</b></p>
         <div class="verdict"><h2>${head}</h2><div class="chips"><span class="chip">${secs < 100 ? secs.toFixed(1) + ' s' : fmt(secs)}</span><span class="chip g" data-g="${g}">${g}</span></div></div>
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
-        ${card.why ? `<p class="why ex">${tex(card.why)}</p>` : ''}
+        ${L.why ? `<p class="why ex">${tex(L.why)}</p>` : ''}
         <div class="next">${o.backIn(gi)}${step}</div>
         <div class="teach"><button data-turn>Turn it over</button><button data-send>Send to Claude</button></div><p class="sent" role="status"></p>
         <div class="say">${got ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
