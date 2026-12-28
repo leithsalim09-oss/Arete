@@ -17,6 +17,8 @@ shows each question's style and has a button to switch it.
 | --- | --- |
 | Qualifying (Ranked weekends only) | Picked by difficulty, but leaning towards the style the topic rating calls for (below). |
 | Topic papers | Exam style only. Skill drills never go in a paper. |
+| Drills, on a topic's page | Skill only, five at a time. They never move the grade bar (`docs/topic-grades.md`). |
+| Easier rounds, while a grade rests | Skill first, then the easier Exam style questions. |
 
 ## The mix
 

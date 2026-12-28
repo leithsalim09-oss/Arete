@@ -27,6 +27,16 @@ It replaced the 10, 20 and 40 mark buttons in the Mocks books. Those gave no way
 - The grade can be claimed once the bar is full, every sub-topic has been tried and there were good rounds on two different days.
 - Papers from Race sim and Mocks fill the bars too (`C.paper`). They never give a grade by themselves.
 
+## Drills and easier rounds
+
+- **Drills** on a topic's page (28 December 2026) is up to five short skill questions, of different kinds where it can, each marked straight away.
+  It never moves the bar, rests a grade or counts as a good day. The button is hidden when a topic has no drills it can ask. It uses questions with
+  `style: skill` (`C.drills`), which are never in a grade's pool.
+- Drills are saved apart from a round (`state.climbs[id].drill`), so a round or claim lap left half way is still there. Like every answer, they
+  count towards the rating underneath and as practice on the topic.
+- An **easier round** takes drills first, none harder than the grade it is for, up to five or 6 marks. If there are too few, the questions of the
+  grade below (or the easiest ones) fill it up.
+
 ## Claiming the grade: a pole lap
 
 - "Claim your grade" opens a lap of about 22 marks in Q1, Q2 and Q3, on the clock, against a tower with a fixed pole. Pole is 75% of the marks
