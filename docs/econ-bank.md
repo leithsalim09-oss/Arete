@@ -581,6 +581,10 @@ which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018
     42% and 4%. The older questions have been given the same wording: see "Rewording" below.
 - `aqa-sheet.js` prints "the table" in a multiple choice question as "Table 1", with that name in bold above the table.
 
+## Types taken from real papers (28 Dec 2026)
+
+Listed with the real question each follows in `docs/mock-bank/real-layouts.md`.
+
 ## Adding a topic
 
 From the third topic on, topics are written with `tools/econbank/topic.py`: one file `t_<topic>.py` holding everything
