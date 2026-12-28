@@ -2,8 +2,8 @@
 
 Built-in pack `packs-econ.js`, made by `python3 tools/econbank/gen.py` (standard library only, a second or two). Started
 23 Dec 2026 when Leith asked for AQA Economics as a built-in pack, built the same way as the CS bank (`docs/cs-bank.md`).
-One topic per pull request. Like every pack, these questions are invisible to the connector's `bank_summary` and
-`arete_overview`.
+One topic per pull request. The connector's `bank_summary` and `arete_overview` count these questions, but `read_questions`
+can't show them.
 
 In papers (Race sim, Test area drills and mocks) these questions are set on the AQA sheet (`aqa-sheet.js`, rules in
 `docs/exam-sheet.md`): AQA numbering, [n marks], extracts lettered through the paper, and the multiple choice as Section A.

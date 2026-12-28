@@ -214,9 +214,9 @@ This matters as much as the question rules. He notices straight away when a Clau
 - **add_cards:** up to 100 per call, `deck` like "Computer Science::Networks", `subject` and exact `topic`. Change a
   front with `"replaces":"<old front>"`, remove one with `"delete":true`. Never send "delete me" copies.
 - **add_note:** notes can't be edited and the same title again makes a duplicate. Write a new dated note instead.
-- **What the connector can't see:** arete_overview, bank_summary and read_questions count only questions saved
-  through the connector. The built-in packs (thousands of questions) are invisible to them, so a topic showing
-  "0 questions" may already be full. Always check [[Areté bank ledger: built-in questions by topic]].
+- **What the connector can't see:** read_questions shows only questions saved through the connector, never the built-in packs.
+  arete_overview and bank_summary count both, and say so at the top. If the top line warns that built-in questions are left out, a topic
+  showing "0 questions" may already be full. For what the built-in questions are, check [[Areté bank ledger: built-in questions by topic]].
 - New items appear in Areté the next time Leith opens and syncs the app.
 
 ## 11. Not overlapping with other Claudes

@@ -97,7 +97,7 @@
   async function cloudData() {
     const enabled = Object.values(A.state.tutorBriefs || {}).some(opt => opt?.enabled);
     const mod = enabled ? await import('./vault/src/memory.js') : null;
-    const data = A.persistable(A.state);
+    const data = Object.assign({}, A.persistable(A.state), { packCounts: A.packCounts() });
     return mod ? mod.connectorCopy(A, data) : data;
   }
   async function insertRow(uid) {
