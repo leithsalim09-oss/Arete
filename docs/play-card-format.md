@@ -48,6 +48,8 @@ Any part can have `prompt`, `after: true` (stays hidden until the parts before i
 
 A whole part can be a case: with `cases: [{a: part}]` and `parts: ['{a}']`, each case can be a different question.
 
+A case can have its own tip: `why` next to its other values, as in `{a: part, why: '…'}`. It is shown instead of the card's `why`, so use it when the card's tip does not fit that case.
+
 ## Ways to play
 
 | kind | Use it when the exam asks you to | Needs |
