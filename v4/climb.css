@@ -15,6 +15,7 @@
 .fillb span { display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--hi) } .fillb em { font-style:normal;color:var(--soft) }
 .fillb u { display:block;height:12px;border-radius:9px;background:#ffffff1c;overflow:hidden } .fillb s { display:block;height:100%;border-radius:9px;background:color-mix(in srgb,var(--g) 78%,#fff);transition:width 1.1s cubic-bezier(.3,.8,.2,1) }
 .fillb.wide { padding:16px 0 4px } .fillb.wide u { height:16px } .fillb.wide span { font-size:18px }
+.rsay.one { max-width:none }
 .two2 { display:grid;gap:13px }
 /* on a topic's page */
 .tdo .go.big { width:100%;min-height:66px;border-radius:14px;font-size:21px;display:grid;place-content:center;justify-items:center;gap:3px;margin-top:4px } .tdo .go.big small { font:14px 'DM Sans';opacity:.75;margin:0 }

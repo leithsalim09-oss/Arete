@@ -30,9 +30,22 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   };
   const rounds = async (t, share, until, most = 30) => { let n = 0; while (n < most && !(await until())) { await sit(t, () => share); n++; } return n; };
 
+  /* ---------- what a round is worth: the line is 25 under pole, and 20 marks of perfect answers fill a bar ---------- */
+  const worth = await p.evaluate(() => {
+    const C = A.climb, T = (n) => A.state.subjects.flatMap((s) => s.topics).find((t) => t.name.startsWith(n)).id, m = T('1.7.4'), pool = C.rungs(m)[0].pool.filter((q) => !q.lastSeen);
+    let pair; for (const a of pool) { const b = pool.find((q) => q !== a && A.qMarks(q) + A.qMarks(a) === 13); if (b) { pair = [a, b]; break; } }
+    const at = (s) => pair.reduce((n, q) => n + C.move(m, 'B', q, s), 0); return { nine: at(9 / 13), all: at(1), half: at(0.5), low: at(0.3), lines: [C.line('maths', 'B'), C.line('cs', 'A*'), C.line('maths', 'S'), C.line('econ', 'B'), C.line('econ', 'A')], poles: [C.pole('maths', 'B'), C.pole('cs', 'S'), C.pole('econ', 'B')] };
+  });
+  assert.ok(Math.abs(worth.nine - 25) < 1, '9/13 gives about 25%'); assert.ok(Math.abs(worth.all - 65) < 1, 'full marks on 13 give about 65%'); assert.equal(worth.half, 0); assert.ok(worth.low < 0); assert.deepEqual(worth.lines, [50, 50, 60, 40, 45]); assert.deepEqual(worth.poles, [75, 85, 65], 'pole has not moved');
+  // the line after a round: what each question did, then the rounds left
+  const told = await p.evaluate(() => {
+    const at = (p, half) => ({ g: '', next: 'B', climb: { p, n: 1, full: p >= 100, left: [], days: 1, half } }), o = (...d) => ({ g: 'B', did: d.map((x) => ({ d: x, mc: false })) }), C = A.climb, h = { mc: 3, done: 10, of: 6, w: 40 };
+    return [C.told(at(27.5), o(30, -2.5)), C.told(at(65), o(30, 35)), C.told(at(10), o(5, -12)), C.told(at(0), o(0, 0)), C.told(at(40, h), o(10)), C.told(at(100), o(30, 5)), C.told(at(5), o(1, 1)), C.told(at(5), { g: 'B' })];
+  });
+  assert.deepEqual(told, ['Q1 added 30%, Q2 took off 3%. About 3 more rounds like this.', 'Q1 added 30%, Q2 added 35%. About 1 more round like this.', 'Q1 added 5%, Q2 took off 12%.', 'That left the bar where it was.', 'Q1 added 10%. About 3 more written rounds like this.', 'Q1 added 30%, Q2 added 5%. The bar is full. One good round on another day unlocks the claim.', 'Q1 added 1%, Q2 added 1%. More than 10 more rounds like this.', '5% of the way to B.']);
   /* ---------- a Maths topic from nothing ---------- */
   const m = await id('1.7.4'); assert.equal(await look(m), null); assert.match(await sit(m, () => 1, 'round'), /round/i);
-  let g = await look(m); assert.equal(g.g, ''); assert.equal(g.next, 'B'); assert.ok(g.p > 0 && !g.ready, 'a round fills the bar');
+  assert.match(await p.innerText('.rsay'), /^Q1 added \d+%, Q2 added \d+%/); let g = await look(m); assert.equal(g.g, ''); assert.equal(g.next, 'B'); assert.ok(g.p > 0 && !g.ready, 'a round fills the bar');
   const n1 = 1 + await rounds(m, 0.9, async () => (await look(m)).p >= 1); g = await look(m); assert.ok(!g.ready, 'a full bar on one day is not enough'); assert.equal(g.days, 1);
   await on(1); await sit(m, () => 1); g = await look(m); assert.equal(g.left, 0); assert.ok(g.ready, 'two good days, every part, full bar: claim it'); console.log(`B on 1.7.4: ${n1 + 1} rounds at about 90%`);
   // left half way through, the lap is still there after a reload
