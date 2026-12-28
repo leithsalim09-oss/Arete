@@ -2,8 +2,8 @@
 
 Built-in pack `packs-econ.js`, made by `python3 tools/econbank/gen.py` (standard library only, a second or two). Started
 23 Dec 2026 when Leith asked for AQA Economics as a built-in pack, built the same way as the CS bank (`docs/cs-bank.md`).
-One topic per pull request. Like every pack, these questions are invisible to the connector's `bank_summary` and
-`arete_overview`.
+One topic per pull request. The connector's `bank_summary` and `arete_overview` count these questions, but `read_questions`
+can't show them.
 
 In papers (Race sim, Test area drills and mocks) these questions are set on the AQA sheet (`aqa-sheet.js`, rules in
 `docs/exam-sheet.md`): AQA numbering, [n marks], extracts lettered through the paper, and the multiple choice as Section A.
@@ -580,6 +580,10 @@ which real questions have a twin: all 300 from the ten Paper 3s (June 2017, 2018
   - The right option was the longest in 58% of the worded questions in the draft and clearly the longest in 26%. Now it is
     42% and 4%. The older questions have been given the same wording: see "Rewording" below.
 - `aqa-sheet.js` prints "the table" in a multiple choice question as "Table 1", with that name in bold above the table.
+
+## Types taken from real papers (28 Dec 2026)
+
+Listed with the real question each follows in `docs/mock-bank/real-layouts.md`.
 
 ## Adding a topic
 

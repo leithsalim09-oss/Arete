@@ -13,16 +13,14 @@
   const persist = () => { try { localStorage.setItem(SK, JSON.stringify(S.s)); } catch (e) { /* ignore */ } };
   S.signedIn = () => !!(S.s.session && S.s.session.refresh);
 
-  /* ---------- status light ---------- */
-  const COLORS = { off: 'var(--line2)', synced: '#3BE08A', pending: '#FFD60A', syncing: '#FFD60A', error: '#FF9A7A', offline: '#8A93A6' };
+  /* ---------- how it stands: the sync button (update.js) and Settings show it ---------- */
   const LABELS = { off: 'Not signed in', synced: 'Synced', pending: 'Changes waiting to upload', syncing: 'Syncing', error: 'Sync problem', offline: 'Offline' };
-  S.dotHtml = () => (!S.signedIn() ? '<a class="signin" href="#/settings?sync=1">Sign in to sync</a>' : `<span id="syncdot" class="syncdot" role="img" aria-label="${LABELS[S.status]}" title="${LABELS[S.status]}${S.msg ? ': ' + A.esc(S.msg) : ''}" style="background:${COLORS[S.status]}"></span>`);
+  const statusLine = () => LABELS[S.status] + (S.msg ? '. ' + S.msg : '') + (S.s.last ? '. Last sync ' + new Date(S.s.last).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '');
   function setStatus(st, msg) {
     S.status = st; S.msg = msg || '';
-    const d = document.getElementById('syncdot');
-    if (d) { d.style.background = COLORS[st]; d.title = LABELS[st] + (msg ? ': ' + msg : ''); d.setAttribute('aria-label', LABELS[st]); }
+    if (A.updateLook) A.updateLook(); // the sync button (update.js)
     const m = document.getElementById('syncmsg');
-    if (m) m.textContent = LABELS[st] + (msg ? '. ' + msg : '') + (S.s.last ? '. Last sync ' + new Date(S.s.last).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '');
+    if (m) m.textContent = statusLine();
   }
 
   /* ---------- talking to Supabase ---------- */
@@ -97,7 +95,7 @@
   async function cloudData() {
     const enabled = Object.values(A.state.tutorBriefs || {}).some(opt => opt?.enabled);
     const mod = enabled ? await import('./vault/src/memory.js') : null;
-    const data = A.persistable(A.state);
+    const data = Object.assign({}, A.persistable(A.state), { packCounts: A.packCounts() });
     return mod ? mod.connectorCopy(A, data) : data;
   }
   async function insertRow(uid) {
@@ -118,6 +116,10 @@
     if (S.s.dirty) return 'again';
   }
 
+  // reading everything in, or getting it ready to send, holds the page up for a moment. So it waits for a gap in the writing
+  const writing = () => !document.hidden && !!(A.penDown && A.penDown());
+  const gap = async () => { while (writing()) await new Promise((ok) => setTimeout(ok, 500)); };
+
   S.sync = async (force) => {
     if (!S.signedIn() || S.busy) return;
     if (!navigator.onLine) { setStatus('offline'); return; }
@@ -128,6 +130,7 @@
       const g = await req('/rest/v1/ascent_data?select=data,updated_at&user_id=eq.' + uid);
       if (!g.ok) throw new Error(errText(g));
       const row = g.body[0];
+      if (row && (S.s.dirty || force || S.s.remoteTs !== row.updated_at)) await gap();
       // Keep generated connector views out of conflict checks and local notes.
       if (Array.isArray(row?.data?.notes)) {
         row.data.notes = row.data.notes.filter(n => !(n.areteBriefView === 1 &&
@@ -177,7 +180,8 @@
     localRevision++;
     S.s.dirty = true; persist();
     clearTimeout(S.timer);
-    S.timer = setTimeout(() => S.sync(), 2000);
+    const due = () => { if (writing()) S.timer = setTimeout(due, 1000); else S.sync(); };
+    S.timer = setTimeout(due, 2000);
     setStatus('pending');
     return saved;
   };
@@ -192,7 +196,7 @@
     window.addEventListener('pagehide', leave);
     window.addEventListener('online', () => S.sync());
     window.addEventListener('offline', () => setStatus('offline'));
-    setInterval(() => { if (!document.hidden && !(A.penDown && A.penDown())) S.sync(); }, 60000);
+    setInterval(() => { if (!document.hidden && !writing()) S.sync(); }, 60000);
   };
 
   /* ---------- the Settings panel ---------- */
@@ -206,7 +210,7 @@
       return `<section class="panel"><h2 class="label">Cloud sync</h2><p class="note">Sign in to keep your laptop, phone and school computer in step.</p>
         <form data-form="syncIn" class="fr" style="align-items:flex-end"><label class="f">Email<input name="email" type="email" required autocomplete="username"></label><label class="f">Password<input name="password" type="password" required autocomplete="current-password"></label><div><button class="btn sm" type="submit">Sign in</button></div></form>${help}</section>`;
     }
-    return `<section class="panel"><h2 class="label">Cloud sync</h2><p class="note">Signed in as <b>${A.esc(S.s.session.email || '')}</b>. <span id="syncmsg">${LABELS[S.status]}</span></p>
+    return `<section class="panel"><h2 class="label">Cloud sync</h2><p class="note">Signed in as <b>${A.esc(S.s.session.email || '')}</b>. <span id="syncmsg">${A.esc(statusLine())}</span></p>
       <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn ghost sm" data-act="syncNow">Sync now</button><button class="btn ghost sm" data-act="syncOut">Sign out</button></div>${help}</section>`;
   };
   A.forms.syncIn = async (f) => {

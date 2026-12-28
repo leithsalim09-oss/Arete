@@ -100,7 +100,7 @@ A*; a longer run of routine arithmetic (routing tables, probing, Amdahl with a c
 
 ## Still to do (order agreed in "Make CS Paper 2 flashcards")
 
-Both components are covered (1,744 questions). The thin topics were topped up in `t_thin.py`. Pack questions are not counted by the connector's `bank_summary` or `arete_overview`.
+Both components are covered (1,744 questions). The thin topics were topped up in `t_thin.py`. The connector's `bank_summary` and `arete_overview` count pack questions too (`packCounts`, `docs/data-format.md`).
 
 ## Second check and rewording (25 Dec 2026)
 
@@ -169,6 +169,9 @@ so 301 were added, all exam style and every one a new kind:
 - `t_race_a1_2.py`, `t_race_a2_2.py`: grades A and A* for the thirteen thinnest topics, with full algorithms and essays.
 - `t_race_s1_2.py`, `t_race_s2_2.py`: grade A* only, so that several S papers in a row on one topic repeat nothing.
 
+- `t_race_b5_2.py`: grade B again, 79 questions for 13 topics that ran short once papers stopped going above the grade being
+  worked towards (now 2,606 questions in total).
+
 `kit()` in `t_race_b1_2.py` is the shortest way to write one: marks and points in one string, split by `|`.
 Total now: 2,527 questions. No wording was found in common with the unseen papers or with real papers (six words in a row,
 beyond stock phrases).
@@ -194,6 +197,10 @@ algorithm (7 to 9 marks) and a banded essay are A* on any topic.
 | Software development, legal | version management 26%, documentation 35%, legislation 33%, essays 29 to 44% | A* |
 
 No Comp Sci paper sets an S. The S rung in the app is the hardest half of a topic's A* questions.
+
+## Types taken from real papers (28 Dec 2026)
+
+Listed with the real question each follows in `docs/mock-bank/real-layouts.md`.
 
 ## Adding more
 

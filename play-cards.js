@@ -9,6 +9,11 @@
   const PC = (A.playCards = {});
   const IDX = (PC.IDX = {}), byOld = {}, dropped = {};
   P.cards.forEach((r, i) => { IDX[r[0]] = { pid: r[0], subj: r[1], topicId: r[2], tier: r[3], file: P.files[r[4]], name: r[5], olds: r[6] || [], pos: i + 1 }; });
+  // Comp Sci cards come in the order they are taught (card-order.js), in the places their topic already has
+  Object.entries(A.cardOrder || {}).forEach(([topicId, ids]) => {
+    const l = Object.values(IDX).filter((d) => d.topicId === topicId), at = l.map((d) => d.pos), n = new Map(ids.split(' ').map((id, i) => ['cs-' + id, i])), k = (d) => (n.has(d.pid) ? n.get(d.pid) : n.size);
+    l.sort((a, b) => k(a) - k(b)).forEach((d, i) => { d.pos = at[i]; });
+  });
   P.live.forEach((s) => { byOld[s] = {}; dropped[s] = new Set(P.old[s]); });
   Object.values(IDX).forEach((d) => d.olds.forEach((k) => { (byOld[d.subj][k] = byOld[d.subj][k] || []).push(d.pid); }));
   const isPlay = (PC.is = (c) => !!c && c.type === 'play');
@@ -54,7 +59,7 @@
     A.toast(on ? name + ' is in Today now' : name + ' is out of Today. Its progress is kept');
   };
   // everything Today must not offer
-  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !(isOn(T, c.subjectId, c.topicId) || A.parts.card(c)) || wait(c); }; // half a topic: only the cards on the parts that are done (parts.js)
+  PC.holder = (now) => { const wait = PC.waiting(now), T = A.state.cardTopics || {}; return (c) => (isPlay(c) && !IDX[c.pid]) || !(isOn(T, c.subjectId, c.topicId) || A.parts.card(c)) || wait(c) || A.parts.short(c).length > 0; }; // half a topic: only the cards on the parts that are done, and no card that also needs a topic not revised yet (parts.js)
   PC.held = (c, now) => PC.holder(now)(c);
 
   /* ---------- the new cards join the save, the old ones are set aside ---------- */
@@ -130,12 +135,24 @@
   };
 
   /* ---------- scheduling: Areté grades it, from the marks and the time ---------- */
-  // New: back in 4 days for full marks, 9 if it was quick too, tomorrow for half. Less than half comes back later in this
-  // session, and then tomorrow. After that the usual intervals, except that half marks halves the wait.
+  // New: back in 4 days for full marks, 9 if it was quick too, tomorrow for half. Less than half is learnt in this session
+  // (PC.LEARN). After that the usual intervals, except that half marks halves the wait.
+  /* Leith, 28 Dec 2026: "i have no clue what this is. its gonna show me the answer then imma do a lot of cards afterwards so
+     imma forget". A missed card came back once, ten minutes later, and then waited for tomorrow even if it was missed again.
+     Now it comes back after about 3 other cards until it gets full marks, then once more after about 10, and only then waits for
+     tomorrow. GOES is the most times one card is asked in a day, so a hard one cannot take over. The gaps are counted in cards,
+     not minutes, in s.gap (F.grade). A big Maths question takes minutes, so it is asked once more at most. */
+  PC.LEARN = { GAPS: [3, 10], GOES: 4, LONG: 2 };
+  PC.gap = (c) => PC.LEARN.GAPS[Math.min(c.step || 0, PC.LEARN.GAPS.length - 1)];
   PC.next = (c, g, now, h) => {
     const q = c.queue || 'new', ease = c.ease || h.p.startEase;
-    if (g === 0 && !/learn/.test(q)) return Object.assign({ queue: q === 'new' ? 'learn' : 'relearn', step: 0, due: now + 10 * 60000, ease: q === 'new' ? ease : Math.max(1.3, ease - 0.2), ivl: 0 }, q === 'new' ? {} : { lapses: (c.lapses || 0) + 1 });
-    if (/learn/.test(q)) return h.toReview(1, { ease }, 1, 1);
+    const day = F.dayStart(now), n = (c.goes && c.goes.d === day ? c.goes.n : 0) + 1, goes = { d: day, n }; // times asked today
+    if (g === 0 && !/learn/.test(q)) return Object.assign({ queue: q === 'new' ? 'learn' : 'relearn', step: 0, goes, due: now + 3 * 60000, ease: q === 'new' ? ease : Math.max(1.3, ease - 0.2), ivl: 0 }, q === 'new' ? {} : { lapses: (c.lapses || 0) + 1 });
+    if (/learn/.test(q)) {
+      const step = g < 2 ? 0 : (c.step || 0) + 1;
+      if (step >= PC.LEARN.GAPS.length || n >= (PC.long(c) ? PC.LEARN.LONG : PC.LEARN.GOES)) return h.toReview(1, { ease, goes }, 1, 1);
+      return { queue: q, step, goes, due: now + (step ? 10 : 3) * 60000, ease, ivl: 0 };
+    }
     if (q === 'new') return g === 1 ? h.toReview(1, { ease }, 1, 1) : g === 2 ? h.toReview(4, { ease }, 3, 5) : h.toReview(9, { ease }, 8, 10);
     if (g === 1) { const n = Math.max(1, Math.round((c.ivl || 1) / 2)); return h.toReview(n, { ease: Math.max(1.3, ease - 0.15) }, n, n); }
     return null; // Good and Easy on a review: as every other card
@@ -160,10 +177,11 @@
   PC.warm = () => { frame().catch(() => {}); }; // the page is there before the first card is dealt
   PC.hide = () => { shown = ''; if (box && !box.hidden) { box.hidden = true; try { box.firstChild.contentWindow.PLAY.clear(); } catch (e) { /* not loaded */ } } };
   const words = (n) => (n === 1 ? 'tomorrow' : 'in ' + (n < 30 ? n + ' days' : n < 365 ? Math.round(n / 30) + (Math.round(n / 30) === 1 ? ' month' : ' months') : 'over a year'));
-  const backIn = (s, c, g) => {
+  const backIn = (s, c, g, left) => {
     if (s.cram && !PC.counts(c)) return g === 0 ? ((s.re || {})[c.id] ? 'It is <b>back tomorrow</b>.' : 'It comes back <b>at the end of this run</b>.') : 'You played this one early, so its next date stays the same.';
     const n = F.next(c, g, Date.now(), false);
-    return /learn/.test(n.queue) ? 'It comes back <b>later in this session</b>.' : `It is <b>back ${words(n.ivl)}</b>.`;
+    if (/learn/.test(n.queue)) { const k = PC.gap(n); return left > k + 1 ? `It comes back <b>after about ${k} more cards</b>.` : 'It comes back <b>later in this session</b>.'; }
+    return `It is <b>back ${words(n.ivl)}</b>.`;
   };
   // in a whole-topic run, a card you have not met or that is due counts; one that is not due yet keeps its date
   PC.counts = (c) => c.queue === 'new' || /learn/.test(c.queue) || (c.queue === 'review' && c.due <= Date.now());
@@ -179,7 +197,7 @@
       return page.show({
         pid: c.pid, file: d.file, lv: c.lv, seen, left, done: s.n, deck: s.cram || '', again: /learn/.test(c.queue) || !!(s.re || {})[c.id], fix: A.cardFix.of(c.pid),
         canUndo: s.undo.length > 0, clock: s.sprint ? s.start : 0, note: (A.state.cardNotes || {})[c.pid] || null,
-        backIn: (g) => backIn(s, c, g),
+        backIn: (g) => backIn(s, c, g, left),
         close: () => { PC.settle(); A.acts.fcClose(); },
         undo: () => F.undo(),
         // marked: kept at once, so closing the app now does not lose the answer

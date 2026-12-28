@@ -5,20 +5,40 @@ under B shows no letter, only how far it is towards B. Real school results keep 
 
 Code: `climb.js` (the rules, `A.climb`), `v4/climb.js` and `v4/climb.css` (the pages, `#/climb?t=<topic id>`), `grades.js`
 (what grade a topic holds), `countdown.js` (exam countdown), `elo.js` (rating maths). Check: `node tools/checks/climb.cjs`.
-All the numbers below sit together in `C.SET` and `C.pole` at the top of `climb.js`.
+All the numbers below sit together in `C.SET`, `C.pole` and `C.line` at the top of `climb.js`.
 
 It replaced the 10, 20 and 40 mark buttons in the Mocks books. Those gave no way to finish a grade, and saved nothing between sittings.
 
 ## Rounds fill a bar
 
 - Each grade has a bar. A **round** is about two questions at the grade being climbed, marked straight away and saved. Stop after any round.
-- A mark gained fills the bar a little and a mark lost drains half as much. 24 marks of perfect answers fill it (14 written marks in
-  Economics). A question seen in the last 14 days counts for less.
+- **The line is 25 points under pole:** 50% of a question's marks for B, A and A\* in Maths and Comp Sci, and 60% for S. In Economics
+  (written answers) it is 40, 45, 50 and 60%. Each question is taken by itself. Marks above the line fill the bar, and marks under it drain
+  it at half the speed. Exactly on the line, the bar stays where it is.
+- 20 marks of perfect answers fill the bar (14 written marks in Economics, fewer in a topic with very few questions, never under 10).
+  So a round of 13 marks moves it about 25% for 9/13 and 65% for full marks. No single question counts for more than 12 marks.
+- A question seen in the last 14 days fills half as much. It drains the same.
+- The line only moves the bar. Whether a round is good is still judged at pole (75% in Maths and Comp Sci), and so is the claim lap.
+- **Changed 28 Dec 2026** (Leith: progress was too slow, 9/13 moved it 13%). The line was 15 points under pole and 24 marks filled the bar.
+  Bars already part full stayed where they were.
+- The result page says what each question did to the bar and about how many more rounds like it would fill it (`C.told`), for example
+  "Q1 added 30%, Q2 took off 3%. About 3 more rounds like this." It gives no number after a round that didn't fill anything. Multiple
+  choice says how many of your last ten were right instead.
 - Questions go to sub-topics not tried yet first, then to the weakest.
 - **A round under half marks is a bad one. Two in a row rest the grade for 3 days**, and Areté offers cards, videos and easier rounds.
   A good easier round brings it back a day sooner. Nothing is lost by resting.
 - The grade can be claimed once the bar is full, every sub-topic has been tried and there were good rounds on two different days.
 - Papers from Race sim and Mocks fill the bars too (`C.paper`). They never give a grade by themselves.
+
+## Drills and easier rounds
+
+- **Drills** on a topic's page (28 December 2026) is up to five short skill questions, of different kinds where it can, each marked straight away.
+  It never moves the bar, rests a grade or counts as a good day. The button is hidden when a topic has no drills it can ask. It uses questions with
+  `style: skill` (`C.drills`), which are never in a grade's pool.
+- Drills are saved apart from a round (`state.climbs[id].drill`), so a round or claim lap left half way is still there. Like every answer, they
+  count towards the rating underneath and as practice on the topic.
+- An **easier round** takes drills first, none harder than the grade it is for, up to five or 6 marks. If there are too few, the questions of the
+  grade below (or the easiest ones) fill it up.
 
 ## Claiming the grade: a pole lap
 
@@ -124,7 +144,7 @@ and dropping marks on an easy question costs more than on a hard one. Each quest
 - **Home:** the next exam or test with topics (within 60 days) with a readiness ring and its least ready topics, and
   the weakest 3 topics per subject (lowest grade, then lowest rating, only topics with paper questions), each with
   "Fix these", which opens Papers on those topics at "Next up".
-- **Papers:** a "Next up" grade (one above the lowest grade in the pick, C for a topic with no grade) is the default,
+- **Papers:** a "Next up" grade (each topic at the grade it is climbing to, B for a topic with no grade) is the default,
   and "This paper" shows your grade on each topic.
 - **Ranked result:** the topic grade after the weekend.
 
@@ -132,7 +152,7 @@ and dropping marks on an easy question costs more than on a hard one. Each quest
 
 - **Mocks:** each topic in a book has its grade, its bar and one button that says what to do next.
 - **Topics:** the tile's colour is the grade; a topic's page has the ladder, the bar and what is still needed.
-- **Papers:** "Next up" is the lowest grade being climbed among the topics picked.
+- **Papers:** "Next up" asks each topic at the grade it is climbing to, never above it (topic-papers.md).
 
 ## Exam countdown (`#/countdown?id=`)
 

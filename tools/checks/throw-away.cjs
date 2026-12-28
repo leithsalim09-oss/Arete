@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   const saved = () => p.evaluate(() => ({ papers: A.state.papers || [], matches: A.state.matches, ratings: A.state.ratings, sprints: A.state.sprints, seen: A.state.questions.filter((q) => q.lastSeen || q.miss || q.n).map((q) => q.id) }));
   const ink = () => p.evaluate(() => new Promise((ok) => { const r = indexedDB.open('arete-ink', 1); r.onupgradeneeded = () => r.result.createObjectStore('ink', { keyPath: 'id' }); r.onsuccess = () => { const g = r.result.transaction('ink').objectStore('ink').getAllKeys(); g.onsuccess = () => { r.result.close(); ok(g.result.filter((k) => k.startsWith('paper:')).length); }; }; }));
   const start = async () => { await p.evaluate(() => { location.hash = '#/papers/list'; }); await p.click('[data-act=v4start]'); await hash('#/papers/sit'); };
-  const write = async () => { const pad = await p.waitForSelector('.pad canvas'); await pad.evaluate((c) => window.scrollBy(0, c.getBoundingClientRect().top - 300)); await p.waitForTimeout(300); const r = await pad.boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.down(); await p.mouse.move(r.x + 160, r.y + 60, { steps: 8 }); await p.mouse.up(); };
+  const write = async () => { const pad = await p.waitForSelector('.pad[data-inked]'); await pad.evaluate((c) => c.scrollIntoView({ block: 'start' })); await p.waitForTimeout(300); const r = await pad.boundingBox(), y = Math.max(r.y + 40, 200); await p.mouse.move(r.x + 60, y); await p.mouse.down(); await p.mouse.move(r.x + 160, y + 20, { steps: 8 }); await p.mouse.up(); };
 
   await p.goto(url); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000);
   await start(); const before = await saved();

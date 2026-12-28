@@ -14,6 +14,7 @@ Leith's rules, 25 December 2026:
 - **Areté decides how many a day** (`V.qualiDay` in `v4/today.js`): the ones done plus the ones the scheduler still wants, 3 on a school day and 5 on a weekend day or in the holidays when he is on course, up to 5 and 7 when he is behind A* (`pace` in `qscheduler.js`), fewer after two rough ones or the day before an exam. It thinks again after each one. Nothing stops an extra one. The day starts at 4am, like the cards, and one where no lap was finished does not count.
 - **Always one question in Q1, one in Q2 and one in Q3**, about B, A and A* level. A second lap in Q1 or Q3 is one fresh question. There is no longer a longer Standard size.
 - **Economics uses its 6 and 9-mark questions** (`A.qualiFits` in `quali2.js`), so a lap stays about as long as in the other subjects. Its 15 and 25-markers and 40-mark contexts are for papers. A part marked by level has a box to type the mark in, as papers do.
+- **The easy Maths drills (pack `maths-drills`) are never used**, so a qualifying stays as long as it was.
 - **The first quali of the day counts for the day's grade.** The others move topic ratings and can score championship points, where the best one of the round counts, as before.
 
 A Ranked weekend picks from the question bank for the chosen topic, sub-topic and format (Exam questions or Multiple
@@ -52,8 +53,16 @@ If there are not enough ready questions to fill the lap, resting ones fill the g
 
 On each question: `lastSeen` (time answered), `lastScore`, `miss` (true when under 70%), `missN` (misses in a row) and `lap` (the topic's lap count when it was last answered). The lap count per topic is `state.lapN`. Questions saved before these fields existed rest by days only. The rules live in `bank.js` (`A.missDue`, `A.MISS_LAPS`, `A.MISS_DAYS`) and `quali2.js` (`fresh`, `notReady`, used by `A.rankedPlan`).
 
-## Split view
+## Full page, split view and the race
 
-On a lap, **Split view** (in the top bar beside Leave, and beside Add more lines) puts the question on the left and the writing space on the right, and hides the live race (timing tower, track map, projected position). The clock still runs. The question stays in place while you scroll down the writing. On a one-question session the End sector button moves into the bar under the writing. **Show the race** turns it off. The choice is remembered on the device (`localStorage` key `arete-qsplit`). Code: `v4/quali.js` (`A.acts.v4qsplit`), styles at the end of `v4/v4.css`.
+The buttons in the top bar pick how a lap is laid out: **Full page** (the usual one), **Split view** or **With the race**. The choice is kept on the device (`localStorage` key `arete-view`, `V.view` and `V.setView` in `v4/core.js`) and shared with Papers, Mocks and rounds, which have the first two.
 
-Papers and Mocks (`#/papers/sit`, `v4/race.js`) have the same switch in the timer bar: **Split view** puts each question (with its extracts, tables and figures for an Economics context) on the left and its writing space on the right; the question column stays in view and scrolls on its own while you write. **One column** turns it off. Qualifying, Race sim and Mocks share the one setting (`V.splitOn` / `V.setSplit` in `v4/core.js`). The marking page is unchanged.
+- **Full page** (`v4/big.js`, Leith, 27 Dec 2026: qualis and papers felt cramped next to Space). The paper has the whole screen between two slim bars. A finger or the trackpad moves it, two fingers zoom (Ctrl and scroll, or the + and − buttons, on a laptop), and the pen only writes. The zoom is kept (`arete-bigzoom`). The page is laid out once at 900 wide and scaled, so nothing reflows. The writing is drawn beside the paper on a canvas that covers only what is in sight.
+- **Split view** puts the question on the left and the writing space on the right. The question stays in place while you scroll down the writing.
+- **With the race** has the timing tower, the track and your projected place either side.
+
+In the first two the clock and your place are in the top bar, and on a one-question session the End sector button is in the bar under the writing. The marking page is the same in all three.
+
+**Side bar** (`v4/side.js`, `side.css`; Leith, 27 Dec 2026: "add the side tab to quali and papers then and put chatgpt there i use it for when i need qualis explained"). On a quali, papers, mocks, rounds and the Race sim, from the first question to the result: Formulas (Maths only, `v4/formulas.js`), Calculator, Rough paper (Race sim only), ChatGPT and Hide. Down the left, or along the bottom on an upright iPad, and the paper makes room for it. Hide lasts until you leave the page. ChatGPT tries the app first, then offers the website, as in Space. Space's Videos, Questions and My pages are not on it.
+
+Check: `node tools/checks/big-page.cjs 1180x820` and `820x1180`.

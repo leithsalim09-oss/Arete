@@ -37,6 +37,14 @@ def rank(r): return 'B' if r < 1700 else 'A' if r < 1900 else 'A*'
 
 def total_topics(items): return {it['topic'] for it in items if it['type'] == 'mcq'}
 
+# essays and a nine-marker that named a real question on another topic (28 Dec 2026)
+WRONG_TOPIC = {'xfm_25_10', 'xms2_25_13', 'xfi2_25_18', 'xpd2_15_11', 'xin2_15_6', 'xms_15_8', 'xme2_9_3'}
+
+def relabel(it):
+    """Papers 1 and 2 have no multiple choice, so a multiple choice question can't follow one of their questions."""
+    if it['type'] == 'mcq' and re.search(r'P[12] Q', it['source']): it['source'] = 'AQA style, Paper 3 Section A'
+    elif it['tpl'] in WRONG_TOPIC: it['source'] = 'AQA style, %s' % ('9-mark' if '_9_' in it['tpl'] else '15-mark' if '_15_' in it['tpl'] else '25-mark')
+
 def main():
     B, new = Bank(), reword.load()
     for m in MODULES: m.register(B)
@@ -49,6 +57,7 @@ def main():
     for it in B.items: it['id'] = old.get(text_key(it)) or (it['type'] != 'mcq' and same.get((it['topic'], it['parts'][-1]['q']))) or it['id']
     assert len({it['id'] for it in B.items}) == len(B.items)
     reword.apply(B.items, new)
+    for it in B.items: relabel(it)
     for it in B.items:   # never point at the figure (Leith, 23 Dec 2026): AQA does not
         assert 'shown below' not in it['q'] + ''.join(p['q'] for p in it.get('parts', [])), it['q'][:80]
     for it in B.items:   # a question that says Figure always has a real chart

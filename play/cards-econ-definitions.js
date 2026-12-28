@@ -289,7 +289,7 @@ CARDS.push(
   start: "Q",
   why: "Always say who the third party is.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A cost to a third party who is not involved in the transaction.",options: ["External cost","Private cost","External benefit","Sunk cost"],answer: 0,why: "Always say who the third party is."}],
-  Q: [{kind: "type",prompt: "Define an external cost. [2]",points: [{text: "A cost to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover","people not involved","people outside","someone not involved","anyone not involved","not involved","aren't involved","arent involved"]]],not: ["benefit*","gain*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","compensat*"]]]}],model: "A cost to a third party who is not involved in the transaction."}]
+  Q: [{kind: "type",prompt: "Define an external cost. [2]",points: [{text: "A cost to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover","people not involved","people outside","someone not involved","anyone not involved","not involved","aren't involved","arent involved"],["cost*","harm*","damage*","negative*","bad","hurt*","suffer*","pay*","pollut*","effect*","affect*","impact*"]]],not: ["benefit*","gain*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","compensat*"]]]}],model: "A cost to a third party who is not involved in the transaction."}]
 },
 {
   id: "ec-word-social-cost",
@@ -309,7 +309,7 @@ CARDS.push(
   start: "Q",
   why: "It is why education and vaccines are underconsumed.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A benefit to a third party who is not involved in the transaction.",options: ["External benefit","Private benefit","External cost","Consumer surplus"],answer: 0,why: "It is why education and vaccines are underconsumed."}],
-  Q: [{kind: "type",prompt: "Define an external benefit. [2]",points: [{text: "A benefit to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover","people not involved","people outside","someone not involved","anyone not involved","not involved","aren't involved","arent involved"]]],not: ["cost*","harm*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","pay*"]]]}],model: "A benefit to a third party who is not involved in the transaction."}]
+  Q: [{kind: "type",prompt: "Define an external benefit. [2]",points: [{text: "A benefit to a third party",ways: [[["third party","third parties","3rd party","others","bystander*","society","other people","spillover","people not involved","people outside","someone not involved","anyone not involved","not involved","aren't involved","arent involved"],["benefit*","gain*","positive*","good","help*","effect*","affect*","impact*","advantage*"]]],not: ["cost*","harm*"]},{text: "Not involved in the transaction",ways: [[["not","outside","uninvolved","without","nothing*","isn't","aren't"],["involved","transaction","part","market","buy*","do with","consum*","produc*","pay*"]]]}],model: "A benefit to a third party who is not involved in the transaction."}]
 },
 {
   id: "ec-word-social-benefit",
@@ -409,7 +409,7 @@ CARDS.push(
   start: "Q",
   why: "Say how it is enforced, because that is where it fails.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties.",options: ["Regulation","Deregulation","Privatisation","Nudge"],answer: 0,why: "Say how it is enforced, because that is where it fails."}],
-  Q: [{kind: "type",prompt: "Define regulation. [2]",points: [{text: "Rules set by the government",ways: [[["rule*","law*","legal*","legislat*","ban*","restrict*","standard*"]]],not: ["remov*","deregulat*","reduc* rule*","fewer rule*","abolish*","scrap*"]},{text: "To control behaviour, backed by penalties",ways: [[["control*","behav*","fine*","penalt*","enforc*","stop*","prevent*","limit*","punish*","protect*","firm*","consumer*"]]]}],model: "Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties."}]
+  Q: [{kind: "type",prompt: "Define regulation. [2]",points: [{text: "Rules set by the government",ways: [[["rule*","law*","legal*","legislat*","ban*","restrict*","standard*"]]],not: ["remov*","deregulat*","reduc* rule*","fewer rule*","abolish*","scrap*"]},{text: "To control behaviour, backed by penalties",ways: [[["control*","behav*","fine*","penalt*","enforc*","stop*","prevent*","limit*","punish*","protect*","must","have to","obey*","comply*","follow*"]]]}],model: "Rules set by the government or its agencies to control how firms and consumers behave, backed by penalties."}]
 },
 {
   id: "ec-word-state-provision",
@@ -469,7 +469,7 @@ CARDS.push(
   start: "Q",
   why: "Total output inside the country, whoever owns the firm.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The total value of all goods and services produced in a country in a year.",options: ["GDP","Current account","Price level","National debt"],answer: 0,why: "Total output inside the country, whoever owns the firm."}],
-  Q: [{kind: "type",prompt: "Define gross domestic product. [2]",points: [{text: "The value of all goods and services produced",ways: [[["value","total","all","amount"],["good*","service*","output","everything"]]],not: ["other countries","imported"]},{text: "In a country in a year",ways: [[["year","period","time","annual*","quarter","12 months","country","economy"]]]}],model: "The total value of all goods and services produced in a country in a year."}]
+  Q: [{kind: "type",prompt: "Define gross domestic product. [2]",points: [{text: "The value of all goods and services produced",ways: [[["value","total","all","amount"],["good*","service*","output","everything"]]],not: ["other countries","imported"]},{text: "In a country in a year",ways: [[["year","period","time","annual*","quarter","12 months"],["country","economy","nation*","uk","domestically"]]]}],model: "The total value of all goods and services produced in a country in a year."}]
 },
 {
   id: "ec-word-nominal-gdp",
@@ -649,7 +649,7 @@ CARDS.push(
   start: "Q",
   why: "It decides whether higher AD raises output, prices, or both.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When an economy has unused resources so it could produce more.",options: ["Spare capacity","Full employment output","Positive output gap","Diseconomies of scale"],answer: 0,why: "It decides whether higher AD raises output, prices, or both."}],
-  Q: [{kind: "type",prompt: "Define spare capacity. [2]",points: [{text: "Resources are unused",ways: [[["unused","unemploy*","idle","not used","not being used","underus*","underutili*","not fully","spare resources","available"]]]},{text: "The economy could produce more",ways: [[["more","increas*","below","under","potential","expand*","less than","rise*","higher","grow*"]]]}],model: "When an economy has unused resources so it could produce more."}]
+  Q: [{kind: "type",prompt: "Define spare capacity. [2]",points: [{text: "Resources are unused",ways: [[["unused","unemploy*","idle","not used","not being used","underus*","underutili*","not fully","spare resources","available"]]]},{text: "The economy could produce more",ways: [[["more","increas*","below","under","expand*","less than","rise*","higher","grow*"],["produc*","output","potential","gdp","make","growth"]],[["below capacity","under capacity","below full","under full","less than capacity","less than full","could grow","can grow","could expand","can expand"]]]}],model: "When an economy has unused resources so it could produce more."}]
 },
 {
   id: "ec-word-wealth-effect",
@@ -769,7 +769,7 @@ CARDS.push(
   start: "Q",
   why: "It turns a small rise in price into a bubble.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When people copy the decisions of others instead of making their own judgement.",options: ["Herding","Animal spirits","Speculation","Anchoring"],answer: 0,why: "It turns a small rise in price into a bubble."}],
-  Q: [{kind: "type",prompt: "Define herding. [2]",points: [{text: "People copy others",ways: [[["copy*","follow*","same as","imitat*","crowd","mimic*"],["other*","people","everyone","crowd","group","majority","each"]]],not: ["instead cop*","rather cop*","without cop*","not cop*","instead follow*","not follow*"]},{text: "Instead of using their own judgement",ways: [[["instead","own","without","rather","share*","invest*","asset*","independent*"]]]}],model: "When people copy the decisions of others instead of making their own judgement."}]
+  Q: [{kind: "type",prompt: "Define herding. [2]",points: [{text: "People copy others",ways: [[["copy*","follow*","same as","imitat*","crowd","mimic*"],["other*","people","everyone","crowd","group","majority","each"]]],not: ["instead cop*","rather cop*","without cop*","not cop*","instead follow*","not follow*"]},{text: "Instead of using their own judgement",ways: [[["instead","own","without","rather","independent*"]]]}],model: "When people copy the decisions of others instead of making their own judgement."}]
 },
 {
   id: "ec-word-speculation",
@@ -819,7 +819,7 @@ CARDS.push(
   start: "Q",
   why: "Higher interest rates work on this kind.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A rise in the general price level caused by aggregate demand growing faster than aggregate supply.",options: ["Demand-pull inflation","Cost-push inflation","Disinflation","Hyperinflation"],answer: 0,why: "Higher interest rates work on this kind."}],
-  Q: [{kind: "type",prompt: "Define demand-pull inflation. [2]",points: [{text: "Aggregate demand grows",ways: [[["ad","aggregate demand","total demand","spending","excess demand"],["rise*","rising","increas*","grow*","faster","shift*","excess","exceed*","high*","more","too much","outstrip*"]],[["too much demand","high* demand","more demand","excess* demand","demand exceed*","demand outstrip*","demand rise*","demand increas*","demand grow*"]]]},{text: "Faster than the economy can supply",ways: [[["supply","faster","capacity","exceed*","excess","produc*","output","right","outstrip*","as"]]]}],model: "A rise in the general price level caused by aggregate demand growing faster than aggregate supply."}]
+  Q: [{kind: "type",prompt: "Define demand-pull inflation. [2]",points: [{text: "Aggregate demand grows",ways: [[["ad","aggregate demand","total demand","spending","excess demand"],["rise*","rising","increas*","grow*","faster","shift*","excess","exceed*","high*","more","too much","outstrip*"]],[["too much demand","high* demand","more demand","excess* demand","demand exceed*","demand outstrip*","demand rise*","demand increas*","demand grow*"]]]},{text: "Faster than the economy can supply",ways: [[["supply","capacity","output","produc*","sras","lras"],["faster","exceed*","excess","more","outstrip*","than","greater","beyond","cannot","can't","not","full","keep up"]],[["than as","exceed* as","outstrip* as","excess demand","few* goods"]]]}],model: "A rise in the general price level caused by aggregate demand growing faster than aggregate supply."}]
 },
 {
   id: "ec-word-cost-push",
@@ -829,7 +829,7 @@ CARDS.push(
   start: "Q",
   why: "Higher interest rates do not cure the cause, which is a good evaluation point.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A rise in the general price level caused by higher costs of production.",options: ["Cost-push inflation","Demand-pull inflation","Deflation","Asset price inflation"],answer: 0,why: "Higher interest rates do not cure the cause, which is a good evaluation point."}],
-  Q: [{kind: "type",prompt: "Define cost-push inflation. [2]",points: [{text: "Costs rise",ways: [[["ris*","increas*","higher","up","grow*","more","expensive","dearer"]]],not: ["cost* fall*","cost* decreas*","lower cost*","falling cost*","wage* fall*"]},{text: "These are costs of production",ways: [[["production","wage*","raw material*","energy","oil","firm*","import*","sras","input*","factor*"]]]}],model: "A rise in the general price level caused by higher costs of production."}]
+  Q: [{kind: "type",prompt: "Define cost-push inflation. [2]",points: [{text: "Costs rise",ways: [[["ris*","increas*","higher","up","grow*","more","expensive","dearer"],["cost*","wage*","material*","energy","oil","input*","import*","production"]]],not: ["cost* fall*","cost* decreas*","lower cost*","falling cost*","wage* fall*"]},{text: "These are costs of production",ways: [[["production","wage*","raw material*","energy","oil","import*","sras","input*","factor*","cost* firm*","firm* cost*","cost* business*","business* cost*"]]]}],model: "A rise in the general price level caused by higher costs of production."}]
 },
 {
   id: "ec-word-stagflation",
@@ -929,7 +929,7 @@ CARDS.push(
   start: "Q",
   why: "If people expect inflation, they help to cause it.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>What people and firms think inflation will be in the future, which affects the wages they ask for and the prices they set.",options: ["Inflation expectations","Inflation target","Inflation rate","Consumer confidence"],answer: 0,why: "If people expect inflation, they help to cause it."}],
-  Q: [{kind: "type",prompt: "Define inflation expectations, and say what they affect. [2]",points: [{text: "What people think inflation will be in future",ways: [[["think*","believ*","predict*","future","forecast*","will be","anticipat*","going to"]]]},{text: "It affects wage claims and prices",ways: [[["wage*","pay","price*","spend*"]]]}],model: "What people and firms think inflation will be in the future, which affects the wages they ask for and the prices they set."}]
+  Q: [{kind: "type",prompt: "Define inflation expectations, and say what they affect. [2]",points: [{text: "What people think inflation will be in future",ways: [[["think*","believ*","predict*","future","forecast*","will be","anticipat*","going to"]]]},{text: "It affects wage claims and prices",ways: [[["wage*","pay claim*","pay rise*","higher pay","more pay","spend*","set* price*","rais* price*","affect* price*","influenc* price*","push* price*"]]]}],model: "What people and firms think inflation will be in the future, which affects the wages they ask for and the prices they set."}]
 },
 {
   id: "ec-word-wage-price-spiral",
@@ -939,7 +939,7 @@ CARDS.push(
   start: "Q",
   why: "It shows how one shock can keep inflation going.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again.",options: ["Wage-price spiral","Wage discrimination","Accelerator effect","J-curve effect"],answer: 0,why: "It shows how one shock can keep inflation going."}],
-  Q: [{kind: "type",prompt: "Define a wage-price spiral. [2]",points: [{text: "Higher prices lead to higher wages",ways: [[["worker*","demand*","ask*","claim*","union*","higher wages","wage rises","wage increases","pay rise*"]]],not: ["paid less","wages fall*","lower wages"]},{text: "Higher wages raise costs and prices again",ways: [[["cost*","again","repeat*","cycle","further","turn","back","loop","pass*"]]]}],model: "When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again."}]
+  Q: [{kind: "type",prompt: "Define a wage-price spiral. [2]",points: [{text: "Higher prices lead to higher wages",ways: [[["higher","rise*","rising","increas*","more","demand*","ask*","claim*","want*"],["wage*","pay","paid","salar*"]]],not: ["paid less","wages fall*","lower wages","higher than prices"]},{text: "Higher wages raise costs and prices again",ways: [[["cost*","price*"],["again","rise*","rising","rais*","increas*","higher","up","push*","pass*","further","back"]],[["again","repeat*","cycle","loop"]]]}],model: "When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again."}]
 },
 {
   id: "ec-word-velocity",
@@ -1089,7 +1089,7 @@ CARDS.push(
   start: "Q",
   why: "Other interest rates usually follow it, but they do not have to.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates.",options: ["Bank Rate","Exchange rate","Bond yield","Inflation rate"],answer: 0,why: "Other interest rates usually follow it, but they do not have to."}],
-  Q: [{kind: "type",prompt: "Define Bank Rate, and say what it affects. [2]",points: [{text: "An interest rate set by the Bank of England",ways: [[["bank of england","mpc","central bank","monetary policy committee","boe"]]]},{text: "It influences other interest rates",ways: [[["other","commercial","reserve*","mortgage*","borrow*","lend*","loan*","saving*","spending"]]]}],model: "The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates."}]
+  Q: [{kind: "type",prompt: "Define Bank Rate, and say what it affects. [2]",points: [{text: "An interest rate set by the Bank of England",ways: [[["interest*","base rate","rate set","rate at","rate that","rate paid","rate charged","rate banks","sets it"],["bank of england","mpc","central bank","monetary policy committee","boe"]]]},{text: "It influences other interest rates",ways: [[["other","commercial","reserve*","mortgage*","borrow*","lend*","loan*","saving*","spending"]]]}],model: "The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates."}]
 },
 {
   id: "ec-word-money-supply",
@@ -1109,7 +1109,7 @@ CARDS.push(
   start: "Q",
   why: "Cash is the most liquid asset. A house is not.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>How quickly an asset can be turned into cash without losing value.",options: ["Liquidity","Profitability","Solvency","Security"],answer: 0,why: "Cash is the most liquid asset. A house is not."}],
-  Q: [{kind: "type",prompt: "Define liquidity. [2]",points: [{text: "How easily an asset turns into cash",ways: [[["turn*","convert*","chang*","sold","sell","into","exchang*","access*","become*","spent"],["cash","money"]]]},{text: "Quickly, without losing value",ways: [[["quick*","eas*","fast","speed","without","soon","value"]]]}],model: "How quickly an asset can be turned into cash without losing value."}]
+  Q: [{kind: "type",prompt: "Define liquidity. [2]",points: [{text: "How easily an asset turns into cash",ways: [[["turn*","convert*","chang*","sold","sell","into","exchang*","access*","become*","spent"],["cash","money"]]]},{text: "Quickly, without losing value",ways: [[["quick*","eas*","fast","speed","soon","without losing","without loss","without lowering","not lose","not losing","no loss"]]]}],model: "How quickly an asset can be turned into cash without losing value."}]
 },
 {
   id: "ec-word-capital-ratio",
@@ -1139,7 +1139,7 @@ CARDS.push(
   start: "Q",
   why: "It stops one bank’s cash problem becoming a crisis.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When the central bank lends to banks that are short of cash and cannot borrow from anyone else.",options: ["Lender of last resort","Forward guidance","Commercial lending","Capital market"],answer: 0,why: "It stops one bank’s cash problem becoming a crisis."}],
-  Q: [{kind: "type",prompt: "Define a lender of last resort. [2]",points: [{text: "The central bank lends to banks",ways: [[["central bank","bank of england","boe"]]]},{text: "When they cannot borrow elsewhere",ways: [[["cannot","can't","cant","short*","no one","nobody","run out","emergenc*","crisis","unable","liquidity","else*","fail*"]]]}],model: "When the central bank lends to banks that are short of cash and cannot borrow from anyone else."}]
+  Q: [{kind: "type",prompt: "Define a lender of last resort. [2]",points: [{text: "The central bank lends to banks",ways: [[["central bank","bank of england","boe"],["lend*","lent","loan*","giv*","provid*","fund*","help*","support*","bail*","borrow*"]]]},{text: "When they cannot borrow elsewhere",ways: [[["cannot","can't","cant","short*","no one","nobody","run out","emergenc*","crisis","unable","liquidity","else*","fail*"]]]}],model: "When the central bank lends to banks that are short of cash and cannot borrow from anyone else."}]
 },
 {
   id: "ec-word-transmission",
@@ -1159,7 +1159,7 @@ CARDS.push(
   start: "Q",
   why: "Average rate, not amount. Richer people pay more under every type.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A tax where the average rate paid rises as income rises.",options: ["Progressive tax","Regressive tax","Proportional tax","Ad valorem tax"],answer: 0,why: "Average rate, not amount. Richer people pay more under every type."}],
-  Q: [{kind: "type",prompt: "Define a progressive tax. [2]",points: [{text: "A rising share of income",ways: [[["rate","percent*","proportion*","share","higher","larger","bigger","more"]]],not: ["falls","smaller","same","falls income","falls percent*","smaller income","smaller percent*","same income","same percent*","poor* higher","poor* larger","poor* bigger","poor* more","poor* greater","low* income* higher","low* income* larger","low* income* bigger","low* income* more","low* income* greater","low* earner* higher","low* earner* larger","low* earner* bigger","low* earner* more","low* earner* greater","higher for poor*","higher from poor*","larger for poor*","larger from poor*","bigger for poor*","bigger from poor*","more for poor*","more from poor*","greater for poor*","greater from poor*"]},{text: "As income rises",ways: [[["income*","earn*","richer"],["rise*","rising","increas*","higher","more","grow*","up","richer"]],[["rich*","wealthy","high* income*","high* earner*"]]]}],model: "A tax where the average rate paid rises as income rises."}]
+  Q: [{kind: "type",prompt: "Define a progressive tax. [2]",points: [{text: "A rising share of income",ways: [[["rate","percent*","proportion*","share","pay* more","pay* higher","pay* larger","pay* bigger","tax* more","taxed higher","higher tax*","more tax*","larger tax*","bigger tax*","tax increas*","tax rise*"]]],not: ["falls","smaller","same","falls income","falls percent*","smaller income","smaller percent*","same income","same percent*","poor* higher","poor* larger","poor* bigger","poor* more","poor* greater","low* income* higher","low* income* larger","low* income* bigger","low* income* more","low* income* greater","low* earner* higher","low* earner* larger","low* earner* bigger","low* earner* more","low* earner* greater","higher for poor*","higher from poor*","larger for poor*","larger from poor*","bigger for poor*","bigger from poor*","more for poor*","more from poor*","greater for poor*","greater from poor*"]},{text: "As income rises",ways: [[["income*","earn*","richer"],["rise*","rising","increas*","higher","more","grow*","up","richer"]],[["rich*","wealthy","high* income*","high* earner*"]]]}],model: "A tax where the average rate paid rises as income rises."}]
 },
 {
   id: "ec-word-regressive",
@@ -1549,7 +1549,7 @@ CARDS.push(
   start: "Q",
   why: "Four parts: goods, services, primary income and secondary income.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The part of the balance of payments that records trade in goods and services, primary income and secondary income.",options: ["Current account","Financial account","Capital account","Government budget"],answer: 0,why: "Four parts: goods, services, primary income and secondary income."}],
-  Q: [{kind: "type",prompt: "Define the current account. [2]",points: [{text: "Trade in goods and services",ways: [[["trade","export*","import*"]]]},{text: "Primary and secondary income",ways: [[["primary","secondary","income*","transfer*"]]]}],model: "The part of the balance of payments that records trade in goods and services, primary income and secondary income."}]
+  Q: [{kind: "type",prompt: "Define the current account. [2]",points: [{text: "Trade in goods and services",ways: [[["trade","export*","import*"]]]},{text: "Primary and secondary income",ways: [[["primary","secondary","transfer*","investment income","income flow*","net income","and income","plus income","services income"]]]}],model: "The part of the balance of payments that records trade in goods and services, primary income and secondary income."}]
 },
 {
   id: "ec-word-ca-deficit",

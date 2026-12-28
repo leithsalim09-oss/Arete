@@ -330,3 +330,13 @@ textarea.plan{min-height:250px}
 .say .which button{text-align:left;padding:8px 15px;border-radius:12px;background:#fffdf8}
 .say .told{flex:1 1 100%;margin:0;font-size:13.5px}
 .say .told[hidden]{display:none}
+
+/* a marked card: turn it back to the question, or send it to Claude */
+.teach{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.teach button,.line2{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);font-weight:560;font-size:15px;white-space:nowrap}
+.teach button:hover,.line2:hover{background:#0000000d}
+.line2[hidden],.hint[hidden],.sent:empty{display:none}
+.sent{margin-top:10px;font-size:14px;color:var(--ink2)}
+/* "I don't know this" beside Check: neither may shrink into the other, and on a phone the keyboard hint gives way */
+.foot .line2,.foot .ink{flex:none}
+@media(max-width:620px){.fr .foot .hint{display:none}.fr .foot{gap:8px}.fr .foot .line2{padding:0 14px}.fr .foot .ink{margin-left:auto;padding:0 18px}}

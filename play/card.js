@@ -59,6 +59,51 @@ function bar(o) {
   if (o.clock) { const t = () => { $('.clock', top).textContent = fmt((Date.now() - o.clock) / 1000); }; t(); tick = setInterval(t, 500); }
 }
 
+/* ---------- a marked card can be sent to Claude to be taught ---------- */
+const COURSE = {cs: 'Eduqas A level Computer Science', econ: 'AQA A level Economics', maths: 'Edexcel A level Maths'};
+// what is on screen as plain text. full: keeps the spaces in code, the labels in pictures, and what was crossed out or wrong
+const plain = (el, full) => {
+  const c = el.cloneNode(true);
+  if (full) { c.querySelectorAll('svg .sl.n text, .gapsq b[style*="--bad"], td.no').forEach(x => { if (!x.textContent.startsWith('✗')) x.prepend('✗ '); }); c.querySelectorAll('svg').forEach(x => { const t = [...x.querySelectorAll('text')].map(y => y.textContent.trim()).filter(Boolean); if (t.length) x.after(`\n[picture with the labels: ${t.join(', ')}]\n`); }); c.querySelectorAll('pre').forEach(x => x.before('\n')); }
+  c.querySelectorAll('svg, button').forEach(x => x.remove());
+  c.querySelectorAll('.katex').forEach(k => { const t = k.querySelector('annotation'); k.textContent = t ? '$' + t.textContent + '$' : k.textContent; });
+  if (full) { c.querySelectorAll('pre, .code').forEach(x => { x.textContent = x.textContent.replace(/ /g, '\u0001'); }); c.querySelectorAll('s').forEach(x => { x.textContent = `[crossed out: ${x.textContent}]`; }); c.querySelectorAll('.said').forEach(x => x.before(' ')); }
+  c.querySelectorAll(full ? 'p, li, div, br, tr, pre, small' : 'p, li, div, br, tr').forEach(x => x.after('\n')); c.querySelectorAll('td, th').forEach(x => x.after(full ? ' | ' : ' ')); c.querySelectorAll('.t').forEach(x => x.after(' '));
+  return c.textContent.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim().replace(/\u0001/g, ' ');
+};
+const bare = h => { const d = document.createElement('div'); d.innerHTML = h; return plain(d, true); };
+// the question as words. Claude can't see the drawings, so they go as the numbers they are drawn from
+const asked = (L, parts) => [L.ctx && bare(L.ctx)].concat(parts.map((p, i) => {
+  const list = p.options || (p.kind === 'spot' && p.lines), out = [parts.length > 1 && p.prompt ? `Part ${i + 1}` : ''];
+  if (p.db) out.push(bare(dbHTML(p.db)));
+  if (p.isa) out.push(bare(isaHTML(false, p.isa, p.only)));
+  if (p.prompt) out.push(bare(p.prompt.replace(/\[\[\d+\]\]/g, '____')));
+  if (list) out.push(list.map((x, k) => `${k + 1}. ${p.kind === 'spot' ? x : bare(x)}`).join('\n'));
+  const pic = p.plot || p.plots || (p.kind === 'draw' && {curves: p.curves, places: p.places, steps: p.steps}) || (p.kind === 'label' && {boxes: p.boxes, links: p.links}) || (p.kind === 'tree' && {start: p.start, add: p.add});
+  if (pic) out.push('The picture on the card, as data: ' + JSON.stringify(pic));
+  return out.filter(Boolean).join('\n');
+})).filter(Boolean).join('\n\n');
+const lesson = (card, L, parts, marking, got, total) => `Teach me this flashcard. I do ${COURSE[card.subj]} and the topic is ${card.topic}. I got ${got} out of ${total}.
+
+Explain the idea from the start in plain words${got < total ? ', then show me where my answer lost marks' : ''}. Then ask me one new question like it, wait for my answer and mark it. Keep to what the exam needs.
+
+THE QUESTION
+${asked(L, parts)}
+
+MY ANSWER AND HOW IT WAS MARKED
+${marking}${L.why ? '\n\nWHY IT MATTERS\n' + bare(L.why) : ''}`;
+// iPad and phone: the share sheet, where you pick Claude. Laptop: a new Claude chat with the words in it. They are always copied too
+async function send(words, say) {
+  const touch = navigator.maxTouchPoints > 1 && /iPad|iPhone|Android|Macintosh/.test(navigator.userAgent);
+  if (touch && navigator.share) {
+    try { await navigator.share({text: words}); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const copied = navigator.clipboard ? navigator.clipboard.writeText(words).then(() => true, () => false) : Promise.resolve(false);
+  const q = encodeURIComponent(words), fits = q.length < 7000; // a longer link can be refused, so a long card is pasted
+  window.open('https://claude.ai/new' + (fits ? '?q=' + q : ''), '_blank', 'noopener');
+  say(await copied ? (fits ? 'Claude is opening. If the box is empty, paste: the card is copied.' : 'Claude is opening. Paste the card in: it is copied.') : fits ? 'Claude is opening. If the box is empty, turn the card over and send a screenshot.' : 'This card could not be copied. Turn it over and send a screenshot.');
+}
+
 function draw(card, lv, o) {
   bar(o);
   const L = level(card, lv, o.force, o.seen), parts = L.parts, states = parts.map(() => ({changed: () => upd()})), t0 = performance.now();
@@ -69,11 +114,12 @@ function draw(card, lv, o) {
     <div class="card deal"><div class="flip">
       <section class="face fr">
         <div class="cnr">${lv}${suit(card.subj)}</div><div class="cnr br">${lv}${suit(card.subj)}</div>
-        <p class="dn">${esc(card.topic)}<b>${lv} · ${LNAME[lv].toUpperCase()}${o.again ? ' · SECOND GO' : ''}</b></p>
+        <p class="dn">${esc(card.topic)}<b>${lv} · ${LNAME[lv].toUpperCase()}${o.again ? ' · ANOTHER GO' : ''}</b></p>
         ${L.ctx ? `<div class="ctx">${tex(L.ctx)}</div>` : ''}
         ${parts.map((p, i) => `<div class="part"${p.after ? ' data-after hidden' : ''}>${p.db ? dbHTML(p.db) : ''}${p.isa ? isaHTML(false, p.isa, p.only) : ''}${p.prompt && p.kind !== 'gaps' ? `<div class="q">${p.code && p.kind !== 'gaps' ? p.prompt : tex(p.prompt)}</div>` : ''}${p.plot ? plotHTML(p.plot) : ''}<div class="ans" data-p="${i}"></div></div>`).join('')}
         <div class="grow"></div>
-        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="ink" id="check" disabled>Check</button></div>
+        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="line2" data-idk>I don’t know this</button><button class="line2" data-send hidden>Send to Claude</button><button class="ink" id="check" disabled>Check</button></div>
+        <p class="sent" role="status"></p>
       </section>
       <section class="face bk"></section>
     </div></div>
@@ -107,19 +153,37 @@ function draw(card, lv, o) {
     if (states[n].focus && matchMedia('(hover:hover)').matches) states[n].focus({preventScroll: true});
     return true;
   }
-  btn.onclick = () => { if (!btn.disabled && !marked && !nextPart()) { marked = true; reveal(); } };
+  let toMarks = null;
+  btn.onclick = () => { if (toMarks) toMarks(); else if (!btn.disabled && !marked && !nextPart()) { marked = true; reveal(); } };
+
+  // no clue yet: the answer straight away, so it can be learnt. It scores 0 and comes back after a few cards
+  let blank = false;
+  $('[data-idk]').onclick = () => { if (marked) return; blank = true; marked = true; els.forEach(e => { e.hidden = false; }); reveal(); };
+  const markOf = (p, s) => {
+    if (!blank) return KINDS[p.kind].mark(p, s);
+    // nothing was answered, so show what is right and leave out "yours", the crosses and "I said this"
+    if (p.kind === 'pick') s.val = p.answer; else if (p.kind === 'spot') s.val = p.wrong; else if (['sql', 'asm', 'algo', 'bool'].includes(p.kind)) s.val = '';
+    const m = KINDS[p.kind].mark(p, s), d = document.createElement('div'); d.innerHTML = m.html;
+    d.querySelectorAll('[data-ap], s').forEach(x => x.remove());
+    const model = d.querySelector('.model'), marks = d.querySelector('.marks');
+    if (model) [...d.children].forEach(x => { if (x !== marks && x.compareDocumentPosition(model) & 4 && x !== model.previousElementSibling) x.remove(); });
+    d.querySelectorAll('.marks li').forEach(li => { if (p.kind === 'bool') return li.remove(); li.className = ''; const t = li.querySelector('.t'); if (t) t.textContent = '•'; });
+    return {...m, got: 0, pts: null, html: d.innerHTML};
+  };
 
   function reveal() {
     const secs = (performance.now() - t0) / 1000, target = parts.reduce((s, p) => s + (KINDS[p.kind].target ? KINDS[p.kind].target(p) : TARGET[p.kind]), 0), back = $('.face.bk');
     let note = o.note || {};
     // what you were asked, wrote and got, kept with a comment so whoever fixes the card can see it
-    const plain = el => { const c = el.cloneNode(true); c.querySelectorAll('svg, button').forEach(x => x.remove()); c.querySelectorAll('.katex').forEach(k => { const t = k.querySelector('annotation'); k.textContent = t ? '$' + t.textContent + '$' : k.textContent; }); c.querySelectorAll('p, li, div, br, tr').forEach(x => x.after('\n')); c.querySelectorAll('td, th, .t').forEach(x => x.after(' ')); return c.textContent.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim(); };
     const seenNow = (got, total) => { const d = document.createElement('div'); d.innerHTML = (L.ctx ? `<p>${L.ctx}</p>` : '') + parts.map(p => p.prompt ? `<p>${p.prompt}</p>` : '').join(''); return {asked: plain(d).slice(0, 1500), result: [...back.querySelectorAll(':scope > .part')].map(plain).join('\n').slice(0, 2500), got, total}; };
+    // the marked card turns back to the question, with your answer still on it
+    const turn = q => { $('.flip').classList.toggle('turned', !q); window.scrollTo({top: 0}); setTimeout(() => { const b = q ? btn : $('#nx'); if (b) b.focus({preventScroll: true}); }, 450); };
+    toMarks = () => turn(false);
     const paint = () => {
-      const ms = parts.map((p, i) => { const m = KINDS[p.kind].mark(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
+      const ms = parts.map((p, i) => { const m = markOf(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
       const g = grade(got, total, secs, target, ms.some(m => m.appealed)), gi = GRADES.indexOf(g);
       const nl = g === 'Again' ? lvDown(lv, card) : gi > 1 ? lvUp(lv, card) : lv;
-      const head = got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
+      const head = blank ? 'Learn <i>this</i>' : got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
       const step = nl === lv ? (lv === 'K' && got === total && has(card).length > 1 ? ` Top of the ladder, so it stays a <span class="lvl">K</span> with new cases.` : '') : gi ? ` Next time it is a <span class="lvl">${nl}</span>: ${LNAME[nl].toLowerCase()}.` : ` It will be one step easier, as a <span class="lvl">${nl}</span>.`;
       // the marks you can take off: each typed point on its own, any other part as a whole
       const can = ms.flatMap((m, i) => m.pts ? m.pts.map(x => ({i, id: x.id, text: x.text})) : m.got ? [{i, text: parts[i].prompt ? short(parts[i].prompt) : `Part ${i + 1}`}] : []);
@@ -128,14 +192,18 @@ function draw(card, lv, o) {
         <p class="dn">${esc(card.topic)}<b>MARKED BY ARETÉ</b></p>
         <div class="verdict"><h2>${head}</h2><div class="chips"><span class="chip">${secs < 100 ? secs.toFixed(1) + ' s' : fmt(secs)}</span><span class="chip g" data-g="${g}">${g}</span></div></div>
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
-        ${card.why ? `<p class="why ex">${tex(card.why)}</p>` : ''}
+        ${L.why ? `<p class="why ex">${tex(L.why)}</p>` : ''}
         <div class="next">${o.backIn(gi)}${step}</div>
+        <div class="teach"><button data-turn>Turn it over</button><button data-send>Send to Claude</button></div><p class="sent" role="status"></p>
         <div class="say">${got ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
           ${choosing ? `<div class="which"><p>Which mark should you not have?</p>${can.map((c, i) => `<button data-w="${i}">${tex(c.text)}</button>`).join('')}<button data-w="all">All of them</button></div>` : ''}
           <button data-v="bad" aria-pressed="${note.v === 'bad'}">Something wrong with this card?</button><input placeholder="What would you change?" aria-label="What would you change?" value="${esc(note.txt || '')}"${note.v ? '' : ' hidden'}><p class="told"${note.v ? '' : ' hidden'}>It is on the list for Chat. Tell Chat “fix my cards” when you are done.</p></div>
         <div class="grow"></div>
         <div class="foot"><span class="hint">${ms.some(m => /appeal/.test(m.html)) ? 'Missed one you did say? Tap I said this.' : 'Enter for the next card'}</span><button class="ink" id="nx">Next card</button></div>`;
       back.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { states[[...back.querySelectorAll('.part')].indexOf(b.closest('.part'))].appeals.add(+b.dataset.ap); paint(); });
+      $('[data-turn]', back).onclick = () => turn(true);
+      const words = () => lesson(card, L, parts, [...back.querySelectorAll(':scope > .part')].map(x => plain(x, true)).join('\n\n'), got, total);
+      stage.querySelectorAll('[data-send]').forEach(b => { b.onclick = () => send(words(), t => b.closest('.face').querySelectorAll('.sent').forEach(x => { x.textContent = t; })); });
       const drop = c => { const s = states[c.i]; if (c.id == null) s.none = true; else { (s.off = s.off || new Set()).add(c.id); s.appeals.delete(c.id); } };
       const on = (q, f) => back.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
       on('[data-off]', () => { if (can.length === 1) drop(can[0]); else choosing = !choosing; paint(); });
@@ -152,15 +220,15 @@ function draw(card, lv, o) {
       $('#undo').disabled = false; // undo now asks this card again
     };
     paint();
-    $('.flip').classList.add('turned');
-    window.scrollTo({top: 0});
-    setTimeout(() => $('#nx') && $('#nx').focus({preventScroll: true}), 450);
+    turn(false);
+    const front = $('.fr'); front.querySelectorAll('.ans').forEach(e => { e.inert = true; }); // it can be read now but not changed
+    setTimeout(() => { btn.textContent = 'See the marks'; $('.hint', front).hidden = true; $('[data-idk]', front).hidden = true; btn.disabled = false; $('[data-send]', front).hidden = false; }, 300); // once it is out of sight
   }
 }
 
 /* keyboard: Enter checks and moves on, number keys pick */
 document.addEventListener('keydown', e => {
-  if (!$('.card') || (e.target.closest && e.target.closest('.say, .top'))) return;
+  if (!$('.card') || (e.target.closest && e.target.closest('.say, .top, .teach, [data-send]'))) return;
   const inText = /TEXTAREA|INPUT/.test(e.target.tagName);
   if (e.key === 'Enter') {
     // in a written answer Enter checks it and Shift+Enter starts a new line; SQL needs Ctrl or Cmd+Enter
@@ -171,7 +239,7 @@ document.addEventListener('keydown', e => {
     else if (ck && !ck.disabled) { e.preventDefault(); ck.click(); }
     return;
   }
-  if (!inText && /^[1-9]$/.test(e.key) && !$('.flip.turned')) {
+  if (!inText && /^[1-9]$/.test(e.key) && !$('.flip.turned') && !$('.fr .ans[inert]')) {
     for (const el of stage.querySelectorAll('.ans')) {
       if (el.closest('[hidden]')) continue;
       const bs = el.querySelectorAll('.opt,.line,.bin:not([disabled])');

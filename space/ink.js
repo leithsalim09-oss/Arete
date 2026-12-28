@@ -72,20 +72,6 @@
   const hits = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
   const segDist = (x, y, a, b, c, d) => { const dx = c - a, dy = d - b, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / l)) : 0; return Math.hypot(x - a - t * dx, y - b - t * dy); };
 
-  /* ---------- scribble over writing and it is rubbed out ---------- */
-  // a scribble goes back and forth at least five times, close together. It rubs out what it mostly covers; over nothing, it is just ink
-  const scribble = (s, list) => {
-    const p = s.p, n = p.length / 3; if (s.k !== 'p' || n < 12) return []; let mx = 0, my = 0, xx = 0, yy = 0, xy = 0; for (let i = 0; i < p.length; i += 3) { mx += p[i] / n; my += p[i + 1] / n; }
-    for (let i = 0; i < p.length; i += 3) { const a = p[i] - mx, b = p[i + 1] - my; xx += a * a; yy += b * b; xy += a * b; }
-    const t = Math.atan2(2 * xy, xx - yy) / 2, turns = (c, d) => { // how many times it doubles back along one direction, and how wide it is the other way
-      let lo = 1e9, hi = -1e9, l2 = 1e9, h2 = -1e9; const v = []; for (let i = 0; i < p.length; i += 3) { const a = p[i] * c + p[i + 1] * d, b = p[i + 1] * c - p[i] * d; v.push(a); lo = Math.min(lo, a); hi = Math.max(hi, a); l2 = Math.min(l2, b); h2 = Math.max(h2, b); }
-      const step = (hi - lo) * 0.3; let dir = 0, top = v[0], k = 0; v.forEach((a) => { if (dir >= 0 && a > top || dir <= 0 && a < top) { if (!dir && Math.abs(a - top) > step) dir = Math.sign(a - top); if (dir) top = a; } else if (dir && Math.abs(a - top) > step) { dir = -dir; top = a; k++; } }); return { k, long: hi - lo, wide: h2 - l2 };
-    };
-    if (![t, t + Math.PI / 2].some((a) => { const r = turns(Math.cos(a), Math.sin(a)); return r.k >= 4 && r.long > 10 && r.wide / (r.k + 1) < 16; })) return [];
-    const on = (x, y) => { for (let i = 3; i < p.length; i += 3) if (segDist(x, y, p[i - 3], p[i - 2], p[i], p[i + 1]) < 9) return true; return false; };
-    return list.filter((o) => { if (o.k === 't' || !hits(o.b, s.b)) return false; let all = 0, got = 0; for (let i = 0; i < o.p.length; i += 3) { const j = Math.min(i + 3, o.p.length - 3), l = Math.hypot(o.p[j] - o.p[i], o.p[j + 1] - o.p[i + 1]), m = Math.max(1, Math.ceil(l / 5)); for (let q = 0; q < m; q++) { all++; if (on(o.p[i] + (o.p[j] - o.p[i]) * q / m, o.p[i + 1] + (o.p[j + 1] - o.p[i + 1]) * q / m)) got++; } } return got / all >= 0.45; });
-  };
-
   /* ---------- hold still at the end of a stroke and it straightens ---------- */
   function tidy(p) {
     const n = p.length / 3, x0 = p[0], y0 = p[1], x1 = p[p.length - 3], y1 = p[p.length - 2], b = box(p, 0), w = b[2] - b[0], h = b[3] - b[1], chord = Math.hypot(x1 - x0, y1 - y0);
@@ -141,7 +127,7 @@
     wet.id = 'wet'; live.before(wet);
     const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, tape: { c: 'sky' }, finger: false };
     let page = null, leaves = [], cur = null, z = 0.75, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
-    let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
+    let act = null, sel = null, penAt = -1e9, inkAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
     const hist = () => { let h = past.get(page); if (!h) past.set(page, h = { undo: [], redo: [] }); return h; };
     const snap = () => ({ s: page.s, q: page.q, qh: page.qh, mark: page.mark });
@@ -329,14 +315,13 @@
       else if (a.kind === 'scale') { const [x, y] = at(e), w = sel.b[2] - sel.b[0], h = sel.b[3] - sel.b[1], d = Math.hypot(w, h) || 1; sel.m = Math.max(0.25, Math.min(4, a.from[4] + ((x - a.from[0]) * w + (y - a.from[1]) * h) / d / d)); drawLive(); }
     };
     const end = (e, lost) => {
-      const a = act, stop = lost ? Math.max(a.t, a.seen || a.t) : Date.now(); dry(); act = null; clearTimeout(a.wait); // lost: nobody said when the pen was lifted, so it is when it last moved
+      inkAt = now(); const a = act, stop = lost ? Math.max(a.t, a.seen || a.t) : Date.now(); dry(); act = null; clearTimeout(a.wait); // lost: nobody said when the pen was lifted, so it is when it last moved
       if (a.tape && !lost && !a.snap && Date.now() - a.t < 450 && (() => { const b = box(a.s.p, 0); return Math.hypot(b[2] - b[0], b[3] - b[1]) * z < 9; })()) { wipe(); lift(a.tape); return; } // a tap, not a mark
       if (a.kind === 'tape') { wipe(); const s = make({ ...a.s, d: stop - a.t }), [l, t, r, b] = s.b; if (lost || r - l < 12 || b - t < 10) return; commit({ s: page.s.concat(s) }); stamp(s); return; }
       if (a.kind === 'draw') {
         if (!a.snap && a.tail) a.s.p.push(a.lx, a.ly, a.s.p[a.s.p.length - 1] * (a.type === 'pen' ? 0.8 : 0.75));
         a.s.d = stop - a.t; const s = make(a.s); wipe();
         if (lost && s.p.length < 9) return;
-        const gone = a.snap || lost ? [] : scribble(s, page.s); if (gone.length) { const g = new Set(gone); commit({ s: page.s.filter((o) => !g.has(o)) }); patch(all(gone)); return; }
         commit({ s: page.s.concat(s) }); stamp(s);
       } else if (a.kind === 'rub') { if (a.did) { page.at = Date.now(); on.change && on.change(page, { s: page.s }); } if (a.type !== 'mouse') hover = null; drawLive(); }
       else if (a.kind === 'lasso') { const list = page.s.filter((s) => { let n = 0; for (let i = 0; i < s.p.length; i += 3) if (inside(a.p, s.p[i], s.p[i + 1])) n++; return n > s.p.length / 3 * 0.55; }); wipe(); if (list.length) choose(list); }
@@ -431,7 +416,9 @@
       stale(ids) { leaves.forEach((l) => { if (ids.includes(l.page.id) && l !== cur) { l.on = false; bare(l); } }); place(); }, // changed somewhere else, so drawn again
       get leaf() { return cur; }, get leaves() { return leaves; }, get y() { return (view.scrollTop - cur.top) / z; },
       get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; }, get opened() { return Math.abs(z / asOpened() - 1) < 0.03; },
-      get busy() { return !!(act || sel); }, get writing() { return !!act && Date.now() - (act.seen || act.t) < 10000 || now() - penAt < 2500; }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo. writing: the pen is down, or was a moment ago
+      get busy() { return !!(act || sel); }, get writing() { return !!act && Date.now() - (act.seen || act.t) < 10000 || now() - penAt < 2500; },
+      // down: the pen is on the page right now (one that has said nothing for 3 seconds has gone). quiet: how long since anything was written, in ms
+      get down() { return !!act && Date.now() - (act.seen || act.t) < 3000; }, get quiet() { return this.down ? 0 : now() - Math.max(penAt, inkAt); }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo. writing: the pen is down, or was a moment ago
       commit, refresh() { bare(cur); grow(); place(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
       can: () => { const h = page && hist(); return [!!h && h.undo.length > 0, !!h && h.redo.length > 0]; },
       deselect() { if (sel) { settle(); clear(); } }, setTool(n) { if (sel) { settle(); clear(); } tool.name = n; hover = null; wipe(); },
@@ -446,5 +433,5 @@
     };
   };
   const shift = (page, from, by) => page.s.map((s) => (s.b[1] >= from - 6 ? make({ ...s, p: s.p.map((v, i) => (i % 3 === 1 ? v + by : v)) }) : s)); // the writing below a point, moved down
-  Object.assign(window.Ink, { scribble, shift, paint, make, all, colour, W, HL, INKS });
+  Object.assign(window.Ink, { shift, paint, make, all, colour, W, HL, INKS });
 })();

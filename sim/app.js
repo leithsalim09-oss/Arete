@@ -21,7 +21,7 @@
   }).filter(Boolean);
 
   // a race keeps its questions for a day, so it is the same race when you come back from qualifying
-  const RACES = 'arete.simRaces', keyOf = (o) => [o.sid, o.rank, o.marks, o.done ? 'half' : '', ...o.topics].join();
+  const RACES = 'arete.simRaces2', keyOf = (o) => [o.sid, o.rank, o.marks, o.done ? 'half' : '', ...o.topics].join();
   APP.plan = (o) => {
     const all = store(RACES, {}), k = keyOf(o), old = all[k], q = (id) => A.paperQById(id);
     if (old && Date.now() - old.at < DAY && old.ids.every((id) => q(id) && !((q(id).paperAt || 0) > old.at))) return old;
@@ -82,5 +82,16 @@
     if (!mine(P)) return null; const pads = {}; P.qs.forEach((q) => { const l = all(q); if (l.length) pads[q.id] = l; }); P.book.pads = pads; P.book.tall = {}; V.saveBook(P.book);
     P.p.stay = true; const n = (A.state.papers || []).length; app.acts.pSubmit(); return (A.state.papers || [])[n] || null;
   };
+  /* ---------- papers already handed in (results.js) ---------- */
+  APP.results = () => (A.state.papers || []).filter((z) => z.shape !== 'round' && z.marks).sort((a, b) => b.ts - a.ts);
+  APP.earned = (z) => z.earned || (z.rank ? A.paperEarned(z.rank, Math.round(z.got / z.marks * 100)) : '');
+  // the number each question had on its page: an Economics paper counts one for each part
+  APP.numbers = (z) => { const qs = z.qres.map((x) => A.paperQById(x.id)), pl = qs.every(Boolean) && A.paperPlanInfo(z, qs); return z.qres.map((x, i) => (pl && pl[i] ? A.aqa.numLabel(pl[i]).replace(/\b0/g, '') : String(i + 1))); };
+  APP.moves = (z) => (z.matchIds || [z.matchId]).map((id) => A.state.matches.find((m) => m.id === id)).filter(Boolean).map((m) => { const g = (z.gradeMoves || []).find((v) => v.topicId === m.topicId); return { name: V.tname(m.topicId), after: A.fmt(m.after), d: Math.round(m.delta), say: g ? V.moved(g) : '' }; });
+  APP.canRace = (id) => APP.subjects().some((s) => s.topics.some((t) => t.id === id));
+  // where the race finished, kept with the paper so the results page can say it
+  APP.raced = (z, race) => { if (!z) return; z.race = race; app.save(); };
+  APP.drop = () => app.acts.v4drop();
+  APP.at = () => app.parseRoute();
   APP.go = (hash) => { window.parent.location.hash = hash; };
 })();

@@ -50,7 +50,7 @@ body[data-board=black] .foot p { color:#dedad3 }
 .rail [aria-current] { color:var(--hi);font-weight:560 }
 .rail [aria-current] i { background:var(--pink) }
 .rail button:hover { color:var(--hi) }
-body[data-v=lesson] .util .cg-launch~a:not(.gear), body[data-v=lesson] .util>button[data-act]:not(.cg-launch,.lookb), body[data-v=lesson] .find span, body[data-v=lesson] .find kbd, body[data-v=lesson] .util .syncdot, body[data-v=lesson] .util>a:not(.gear) { display:none }
+body[data-v=lesson] .util .cg-launch~a:not(.gear), body[data-v=lesson] .util>button[data-act]:not(.cg-launch,.lookb), body[data-v=lesson] .find span, body[data-v=lesson] .find kbd, body[data-v=lesson] .util>a:not(.gear) { display:none }
 #v-lesson { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:80px 26px 22px }
 .slate { border-radius:18px;padding:clamp(22px,2.4vw,40px) clamp(24px,3vw,54px) 40px;overflow:auto;font-size:clamp(17px,1.25vw,21px);line-height:1.55;color:var(--bink) }
 .slate>header { display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px }
@@ -122,11 +122,6 @@ body[data-board=plain][data-room=dark] .slate .seg button[aria-pressed=true] { c
 .lookb { display:flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;border-radius:40px;border:1px solid var(--line2);font-size:15px }
 .lookb:hover { border-color:var(--lo) }
 /* the formula booklet beside a lesson (v4/formulas.js) */
-#formulas { position:fixed;z-index:40;display:flex;flex-direction:column;background:#141618;color:#f6f4ef;border:1px solid #ffffff52;border-radius:16px;overflow:hidden;box-shadow:0 28px 80px #000a;color-scheme:dark;--hi:#f6f4ef;--soft:#bdbab4;--lo:#a19f9c;--line:#ffffff1c;--line2:#ffffff2e }
-#formulas header { flex:none;display:flex;align-items:center;gap:2px;height:48px;padding:0 4px 0 16px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none } #formulas header b { flex:1;font:460 16.500px/1.2 var(--head,Bricolage);letter-spacing:-.02em }
-#formulas header button { width:44px;height:44px;display:grid;place-items:center;color:var(--lo);border-radius:12px } #formulas header button:hover { color:var(--hi);background:#ffffff0d } #formulas header svg { width:19px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round }
-#formulas .in { flex:1;min-height:0;display:flex;flex-direction:column } #formulas .grip { position:absolute;right:0;bottom:0;width:32px;height:32px;cursor:nwse-resize;touch-action:none } #formulas .grip:after { content:"";position:absolute;right:6px;bottom:6px;width:10px;height:10px;border:solid #8b8d91;border-width:0 2px 2px 0;border-bottom-right-radius:5px }
-.formb[aria-expanded=true] { background:var(--hi);color:#101014 }
 .lookb svg { width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round }
 .slate>h2 { margin-top:26px;color:var(--bsoft) }
 .slate>h2+p { margin-top:4px;font-size:1.12em }

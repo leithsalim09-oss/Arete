@@ -75,7 +75,8 @@
   // called before any work on a topic is saved: a defend lap that was already owed stays owed
   A.settleGrade = (id, ts) => { A.climb.migrate(); A.climb.settle(id, ts); };
 
-  // the grade of paper to sit next on these topics: the lowest one being climbed among them
+  // the grade of paper to sit next on these topics: the lowest one being climbed among them. A paper on topics at different
+  // grades sets each topic at its own (A.paperPlan)
   A.nextPaperGrade = (ids) => {
     let best = null;
     (ids || []).forEach((id) => { const t = A.topicGrade(id), n = t ? t.next || t.g || 'B' : 'B'; if (best == null || gi(n) < gi(best)) best = n; });

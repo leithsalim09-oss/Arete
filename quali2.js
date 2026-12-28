@@ -48,7 +48,8 @@
   A.qualisToday = () => { const t0 = A.fc.dayStart(); return (A.state.matches || []).filter((m) => m.source === 'ranked' && m.n > 0 && m.ts >= t0).length; }; // from 4am, like the cards. One where no lap was finished does not count
   // A lap is short, so Economics uses its 6 and 9-mark questions. Its 15 and 25-markers and whole contexts are for papers.
   const ECON_MOST = 9;
-  A.qualiFits = (q) => q.subjectId !== 'econ' || A.fmtOf(q) !== 'exam' || A.qMarks(q) <= ECON_MOST;
+  // The easy Maths drills stay out: a 1 to 3-mark drill in Q1 or Q2 would make a qualifying lighter.
+  A.qualiFits = (q) => q.pack !== 'maths-drills' && (q.subjectId !== 'econ' || A.fmtOf(q) !== 'exam' || A.qMarks(q) <= ECON_MOST);
   A.qualiPool = (x) => A.qPool({ subjectId: x.subject, topicId: x.topic, sub: x.sub, fmt: x.fmt, noTrace: true }).filter((q) => A.qualiFits(q) && A.parts.ok(q)); // half a topic: only the parts that are done
   A.qx = { PREF, factor, fmtT, rowMarks, parOf, PEN_MCQ, PAR_MCQ, PEN_DEFAULT, penExam, fresh, notReady, blankPen };
   /* ---------- picking ---------- */
