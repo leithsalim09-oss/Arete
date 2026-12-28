@@ -32,9 +32,15 @@ time. A new card takes the progress of the old cards named in its `replaces` (th
 ## Marking and dates
 
 Full marks and quick is Easy, full marks is Good, half or more is Hard, less is Again. A new card is back in 9 days, 4 days
-or 1 day; Again brings it back later in the session and then tomorrow. After that the usual intervals apply, except that Hard
+or 1 day; Again means it is learnt first (below). After that the usual intervals apply, except that Hard
 halves the wait. Good or Easy moves a card up the ladder, Again moves it down. "I got this wrong" takes off a mark you should not
 have had, and "I said this" adds one, before the answer is saved. Both change the date it comes back.
+
+**Learning a card you don't know** (Leith, 28 Dec 2026: "its gonna show me the answer then imma do a lot of cards afterwards so imma forget that").
+"I don't know this" shows the answer straight away and scores 0, the same as missing it. The card then comes back after about 3 other cards until it gets
+full marks, once more after about 10, and only then waits for tomorrow. One card is asked at most 4 times in a day, and a big
+Maths question twice. The gaps are counted in cards (`PC.LEARN` in `play-cards.js`, `s.gap` in `flashcards.js`), so they are shorter only when the session is
+nearly over. They are not zero on purpose: straight after reading the answer you would only be copying it. Check: `node tools/checks/learn-cards.cjs`.
 
 - Today only goes over topics that are already revised, in every subject (Leith, 25 Dec 2026). A topic is off until it is ticked
   in Revise (`docs/revise.md`) or switched on with "I've revised this" on the Cards tab or the topic's page, new cards and reviews
