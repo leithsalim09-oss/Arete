@@ -939,7 +939,7 @@ CARDS.push(
   start: "Q",
   why: "It shows how one shock can keep inflation going.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again.",options: ["Wage-price spiral","Wage discrimination","Accelerator effect","J-curve effect"],answer: 0,why: "It shows how one shock can keep inflation going."}],
-  Q: [{kind: "type",prompt: "Define a wage-price spiral. [2]",points: [{text: "Higher prices lead to higher wages",ways: [[["higher","rise*","rising","increas*","more","demand*","ask*","claim*","want*"],["wage*","pay","paid","salar*"]]],not: ["paid less","wages fall*","lower wages"]},{text: "Higher wages raise costs and prices again",ways: [[["cost*","price*"],["again","rise*","rising","rais*","increas*","higher","up","push*","pass*","further","back"]],[["again","repeat*","cycle","loop"]]]}],model: "When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again."}]
+  Q: [{kind: "type",prompt: "Define a wage-price spiral. [2]",points: [{text: "Higher prices lead to higher wages",ways: [[["higher","rise*","rising","increas*","more","demand*","ask*","claim*","want*"],["wage*","pay","paid","salar*"]]],not: ["paid less","wages fall*","lower wages","higher than prices"]},{text: "Higher wages raise costs and prices again",ways: [[["cost*","price*"],["again","rise*","rising","rais*","increas*","higher","up","push*","pass*","further","back"]],[["again","repeat*","cycle","loop"]]]}],model: "When higher prices make workers demand higher wages, which raise firms’ costs and push prices up again."}]
 },
 {
   id: "ec-word-velocity",
@@ -1089,7 +1089,7 @@ CARDS.push(
   start: "Q",
   why: "Other interest rates usually follow it, but they do not have to.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates.",options: ["Bank Rate","Exchange rate","Bond yield","Inflation rate"],answer: 0,why: "Other interest rates usually follow it, but they do not have to."}],
-  Q: [{kind: "type",prompt: "Define Bank Rate, and say what it affects. [2]",points: [{text: "An interest rate set by the Bank of England",ways: [[["interest*","base rate","rate set","rate at","rate that","rate paid","rate charged","rate banks"],["bank of england","mpc","central bank","monetary policy committee","boe"]]]},{text: "It influences other interest rates",ways: [[["other","commercial","reserve*","mortgage*","borrow*","lend*","loan*","saving*","spending"]]]}],model: "The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates."}]
+  Q: [{kind: "type",prompt: "Define Bank Rate, and say what it affects. [2]",points: [{text: "An interest rate set by the Bank of England",ways: [[["interest*","base rate","rate set","rate at","rate that","rate paid","rate charged","rate banks","sets it"],["bank of england","mpc","central bank","monetary policy committee","boe"]]]},{text: "It influences other interest rates",ways: [[["other","commercial","reserve*","mortgage*","borrow*","lend*","loan*","saving*","spending"]]]}],model: "The interest rate the Bank of England pays on the reserves commercial banks hold with it. It influences all other interest rates."}]
 },
 {
   id: "ec-word-money-supply",
