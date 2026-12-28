@@ -43,7 +43,7 @@
       if (!g.ok || !Array.isArray(g.body) || !g.body.length) return;
       const log = A.state.inboxLog = A.state.inboxLog || [], seen = A.state.inboxSeen = A.state.inboxSeen || [], now = Date.now();
       const fresh = g.body.some(row => !seen.includes(row.id));
-      let q = 0, n = 0, c = 0, l = 0;
+      let q = 0, n = 0, c = 0, l = 0, x = 0;
       g.body.forEach((row) => {
         if (seen.indexOf(row.id) >= 0) return; // already imported, only the cleanup failed last time
         if (row.kind === 'questions') {
@@ -63,6 +63,9 @@
         } else if (row.kind === 'note' && row.payload && A.cardFix && A.cardFix.isFix(row.payload.title)) {
           A.cardFix.take(row.payload.title, row.payload.body); // a fixed card travels as a note too (card-fixes.js), and is checked before it is used
           log.unshift({ ts: now, kind: 'card fix', added: 1, title: String(row.payload.title).slice(0, 80), skipped: [] });
+        } else if (row.kind === 'note' && row.payload && A.claudeActs && A.claudeActs.is(row.payload.title)) {
+          const r = A.claudeActs.take(row.payload.body); x += r.error ? 0 : 1; // something Leith asked Claude to do (claude-actions.js)
+          log.unshift({ ts: now, kind: 'action', added: r.error ? 0 : 1, title: r.title, skipped: r.error ? [r.error] : [] });
         } else if (row.kind === 'note' && row.payload && row.payload.title) {
           // A note already in the Brain with the same title is not copied again when the body is the same, or when it is a
           // repo knowledge note also sent live (the repo copy wins and brain-knowledge.json keeps it fresh)
@@ -77,8 +80,9 @@
       // Never remove a note while it exists only on this device.
       const done = g.body.filter(row => row.kind !== 'note' || confirmed.has(row.id));
       if (done.length) await S.req('/rest/v1/ascent_inbox?id=in.(' + done.map((r) => r.id).join(',') + ')', { method: 'DELETE' });
-      if (q || n || c || l) A.toast((l && !(q || n || c) ? 'New: ' : 'From Claude: ') + [l ? A.plural(l, 'lesson') : '', q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
-      if (/^#\/(questions|brain|claude|cards|lessons)/.test(location.hash)) A.render();
+      if (x) A.toast('Claude changed something: ' + log.find((z) => z.kind === 'action' && z.added).title);
+      else if (q || n || c || l) A.toast((l && !(q || n || c) ? 'New: ' : 'From Claude: ') + [l ? A.plural(l, 'lesson') : '', q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
+      if (/^#\/(questions|brain|claude|cards|lessons|revise|countdown|telos)/.test(location.hash)) A.render();
     } catch (e) { /* try again on the next sync */ }
     finally { I.busy = false; if (A.cardFix) A.cardFix.soon(); }
   };
