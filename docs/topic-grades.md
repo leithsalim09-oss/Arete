@@ -21,6 +21,9 @@ It replaced the 10, 20 and 40 mark buttons in the Mocks books. Those gave no way
 - The line only moves the bar. Whether a round is good is still judged at pole (75% in Maths and Comp Sci), and so is the claim lap.
 - **Changed 28 Dec 2026** (Leith: progress was too slow, 9/13 moved it 13%). The line was 15 points under pole and 24 marks filled the bar.
   Bars already part full stayed where they were.
+- The result page says what each question did to the bar and about how many more rounds like it would fill it (`C.told`), for example
+  "Q1 added 30%, Q2 took off 3%. About 3 more rounds like this." It gives no number after a round that didn't fill anything. Multiple
+  choice says how many of your last ten were right instead.
 - Questions go to sub-topics not tried yet first, then to the weakest.
 - **A round under half marks is a bad one. Two in a row rest the grade for 3 days**, and Areté offers cards, videos and easier rounds.
   A good easier round brings it back a day sooner. Nothing is lost by resting.

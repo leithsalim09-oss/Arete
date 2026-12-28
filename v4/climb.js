@@ -96,9 +96,9 @@
     }
     const d = Math.round((o.to || 0) - o.from), moved = o.kind === 'round';
     const h = o.rest ? `${esc(o.g)} needs a rest. <i>Not you.</i>` : t.ready ? `The bar is full. <i>Claim your ${esc(t.next)}.</i>` : o.good ? 'Good round. <i>That’s how.</i>' : o.share < C.SET.BAD ? 'Tough one. <i>It happens.</i>' : 'Not bad. <i>Keep going.</i>';
-    const say = o.rest ? `Two hard rounds in a row, so ${o.g} rests until ${V.date(o.rest, { weekday: 'long' })}. Nothing is lost. Go over it, and take easier rounds until then: a good one brings it back a day sooner.` : o.kind === 'easy' ? (o.sooner ? `That brings ${o.g} back a day sooner.` : 'Easier rounds do not move the bar. They get you ready for it.') : o.kind === 'warm' ? `${o.g} is fresh again.` : C.say(t);
+    const say = o.rest ? `Two hard rounds in a row, so ${o.g} rests until ${V.date(o.rest, { weekday: 'long' })}. Nothing is lost. Go over it, and take easier rounds until then: a good one brings it back a day sooner.` : o.kind === 'easy' ? (o.sooner ? `That brings ${o.g} back a day sooner.` : 'Easier rounds do not move the bar. They get you ready for it.') : o.kind === 'warm' ? `${o.g} is fresh again.` : C.told(t, o);
     return `${desk}<div class="head cbhd"><h1>${h}</h1><p class="soft">${esc(name(id))}</p></div><div class="res cbr"><section class="panel rs1"><p class="posbig">${o.got}<small>out of ${o.of}</small></p>
-      ${moved ? `<div class="fillb wide" data-g="${esc(o.g)}"><span>${esc(o.g)}<em>${d ? (d > 0 ? '+' : '−') + Math.abs(d) + '%' : 'no change'}</em></span><u><s id="cbfill" data-to="${o.to}" style="width:${o.from}%"></s></u></div>` : ''}<p class="rsay">${esc(say)}</p>${o.rest ? fixes(id) : ''}<p class="acts">${again(id)}${back}</p></section>${meters}</div>`;
+      ${moved ? `<div class="fillb wide" data-g="${esc(o.g)}"><span>${esc(o.g)}<em>${d ? (d > 0 ? '+' : '−') + Math.abs(d) + '%' : 'no change'}</em></span><u><s id="cbfill" data-to="${o.to}" style="width:${o.from}%"></s></u></div>` : ''}<p class="rsay${moved && !o.rest ? ' one' : ''}">${esc(say)}</p>${o.rest ? fixes(id) : ''}<p class="acts">${again(id)}${back}</p></section>${meters}</div>`;
   };
 
   /* ---------- the page ---------- */
