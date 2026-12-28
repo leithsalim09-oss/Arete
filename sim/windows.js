@@ -23,9 +23,10 @@
     if (open[k]) { W.close(k); return; }
     const K = KINDS[k], d = document.createElement('section'), H = innerHeight, w = Math.min(K.w, innerWidth - 20), h = Math.min(K.h, H - 100);
     d.className = 'win' + (K.paper ? ' white' : ''); d.setAttribute('aria-label', K.name);
-    // beside a window that is already there, not on top of it
-    let left = clamp(innerWidth * K.x, 10, innerWidth - w - 10);
-    Object.values(open).forEach((o) => { const r = o.getBoundingClientRect(); if (left < r.right && left + w > r.left && r.left - w - 12 > 0) left = r.left - w - 12; });
+    // beside the side bar and a window that is already there, not on top of them (the bar is along the bottom on a narrow screen)
+    const bar = innerWidth > 1000 && document.querySelector('.sided:not(.sidehid) .sd'), edge = bar ? bar.getBoundingClientRect().right + 8 : 10;
+    let left = clamp(innerWidth * K.x, edge, innerWidth - w - 10);
+    Object.values(open).forEach((o) => { const r = o.getBoundingClientRect(); if (left < r.right && left + w > r.left && r.left - w - 12 >= edge) left = r.left - w - 12; });
     d.style.cssText = `width:${w}px;height:${h}px;left:${left}px;top:${clamp(H * K.y, 12, H - h - 72)}px;z-index:${++top}`;
     d.innerHTML = `<header><b>${K.name}</b><button class="pin" aria-label="Keep it open when you turn the page" title="Keep it open when you turn the page" aria-pressed="false">${PIN}</button><button class="x" aria-label="Close ${K.name}">${X}</button></header><div class="wb"></div><i class="rz" aria-hidden="true"></i>`;
     wins.append(d); open[k] = d; K.fill(d.querySelector('.wb'), W);
