@@ -20,6 +20,8 @@ Saves from before December 2026 have no `papers` key, and the code reads it as e
 
 ## Built-in question packs
 
+The easy Pure drills are a pack of their own, `packs-maths-drills.js` (`docs/mock-bank/drills.md`).
+
 The Maths bank also has about 4,300 built-in questions in `packs-maths-pure.js`, `packs-maths-stats.js` and
 `packs-maths-mech.js`, made by `tools/bankgen/gen.py` (Python with sympy and scipy: each template picks random
 numbers and the answers and mark schemes are computed, never typed). Every pack item is a normal question item
