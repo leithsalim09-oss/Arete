@@ -72,13 +72,19 @@ const DRILLS = {
   dr_diff_best: (q, it) => near(num(last(it).split('x = ').pop()), best(model(q).f, 0, 1000), 1e-4),
   dr_diff_least: (q, it) => { const f = model(q).f; near(num(last(it)), best((x) => -f(x), 0.01, 1000), 1e-4); }
 };
+// the other Pure topics, in three files that share a proper reader of printed maths (maths-drills/read.cjs)
+['algebra', 'trig', 'calculus'].forEach((f) => Object.assign(DRILLS, require('./maths-drills/' + f + '.cjs')));
+
+// the app keeps one copy of a question, so a drill already in another Maths pack would vanish
+const others = new Set();
+fs.readdirSync(root).filter((f) => /^packs-maths-.*\.js$/.test(f) && f !== 'packs-maths-drills.js').forEach((f) => { const w = { A: {} }; new Function('window', fs.readFileSync(path.join(root, f), 'utf8'))(w); Object.values((w.A.SEEDS || {}).packs || {}).forEach((l) => l.forEach((q) => others.add(q.q))); });
 
 const seen = {}, bad = [], text = new Set();
 pack.forEach((it) => {
   const n = it.scheme.length; seen[it.topic] = seen[it.topic] || {}; seen[it.topic][it.tpl] = (seen[it.topic][it.tpl] || 0) + 1;
   try {
     assert.equal(it.style, 'skill'); assert.equal(it.type, 'exam'); assert.ok(!it.parts && n >= 1 && n <= 3, 'marks'); assert.ok(it.difficulty >= 1100 && it.difficulty < 1500, 'rated ' + it.difficulty);
-    assert.ok(!text.has(it.q), 'asked twice'); text.add(it.q); assert.ok(DRILLS[it.tpl], 'no check for ' + it.tpl); DRILLS[it.tpl](it.q, it);
+    assert.ok(!text.has(it.q) && !others.has(it.q), 'asked twice'); text.add(it.q); assert.ok(DRILLS[it.tpl], 'no check for ' + it.tpl); DRILLS[it.tpl](it.q, it);
   } catch (e) { bad.push(it.tpl + ': ' + it.q.replace(/\n/g, ' / ') + '\n   ' + it.scheme.map((r) => r[1]).join(' ; ') + '\n   ' + e.message.split('\n')[0]); }
 });
 Object.entries(seen).forEach(([t, k]) => { if (Object.keys(k).length < 4) bad.push(t + ' has only ' + Object.keys(k).length + ' kinds'); });
