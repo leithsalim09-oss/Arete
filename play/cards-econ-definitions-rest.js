@@ -109,7 +109,7 @@ CARDS.push(
   start: "Q",
   why: "Nudges use it by telling you what most people do.",
   J: [{kind: "pick",prompt: "Which term does this define?<br>A pattern of behaviour that a group sees as normal, so people tend to copy it.",options: ["Social norm","Rule of thumb","Default choice","Altruism"],answer: 0,why: "Nudges use it by telling you what most people do."}],
-  Q: [{kind: "type",prompt: "Define a social norm. [2]",points: [{text: "Behaviour seen as normal in a group",ways: [[["normal","accept*","expected","usual","typical","majority","common","other people","others","everyone"]]]},{text: "People tend to copy it",ways: [[["copy*","follow*","conform*","influenc*","fit in","peer pressure","pressure","go along","expected to"]]]}],model: "A pattern of behaviour that a group sees as normal, so people tend to copy it."}]
+  Q: [{kind: "type",prompt: "Define a social norm. [2]",points: [{text: "Behaviour seen as normal in a group",ways: [[["normal","accept*","expected","usual","typical","majority","common","other people","others","everyone"]]]},{text: "People tend to copy it",ways: [[["copy*","follow*","conform*","influenc*","fit in","peer pressure","pressure","go along","expected to"]],[["accepted way","normal way","usual way","expected way"],["behav*","act"]]]}],model: "A pattern of behaviour that a group sees as normal, so people tend to copy it."}]
 },
 {
   id: "ec-word-altruism",
