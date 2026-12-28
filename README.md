@@ -66,7 +66,7 @@ Your data is always saved on the device first, so the app works offline. If you 
 3. Open **Authentication, then Sign In / Providers** and switch off **Allow new users to sign up**, so nobody else can make an account.
 4. In the app go to **Settings, Cloud sync** and sign in. Do the same on each device.
 
-A small light next to the streak shows the state: green is synced, yellow is waiting to upload, grey is offline.
+The sync button in the top bar shows the state: Synced, Saving, Offline or Not synced. Press it to sync now. The panel under it says what happened.
 
 **Good to know**
 

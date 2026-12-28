@@ -1,0 +1,42 @@
+/* The sync button and the panel under it (update.js). Loaded with both looks, so it is written to win over either's own buttons. */
+/* display is left weak, so the pages that hide it mid-question still can */
+.upd { display:flex }
+button.upd.upd.upd { align-items:center;justify-content:center;gap:9px;flex:none;height:44px;min-width:112px;padding:0 15px 0 12px;border:1px solid #ffffff1f;border-radius:44px;background:none;color:#e9ebec;font:500 14px/1 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer;--dot:#8a93a6 }
+button.upd.upd.upd:hover { background:#ffffff0f;border-color:#ffffff3d;color:#fff }
+.upd i { position:relative;display:block;width:20px;height:20px;flex:none }
+.upd svg { display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round }
+.upd i:after { content:"";position:absolute;right:-3px;bottom:-2px;width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 2.5px #101112 }
+button.upd.upd.upd[data-s=synced] { --dot:#3be08a }
+button.upd.upd.upd:is([data-s=pending], [data-s=wait], [data-s=syncing]) { --dot:#e8c170 }
+button.upd.upd.upd[data-s=error] { --dot:#ff8a66;border-color:#ff8a6680 }
+.upd.on i:after { opacity:0 }
+
+.updp { position:fixed;z-index:70;width:330px;max-width:calc(100vw - 24px);padding:8px 18px;border:1px solid #ffffff24;border-radius:18px;background:#1a1b1e;color:#f1f2f2;font:400 14px/1.4 'DM Sans',sans-serif;box-shadow:0 18px 50px #000b }
+.updp ul { margin:0;padding:0;list-style:none }
+.updp li { display:grid;grid-template-columns:22px 1fr;column-gap:12px;padding:12px 0 }
+.updp li + li { border-top:1px solid #ffffff14 }
+.updp li b { font-weight:600;font-size:15px }
+.updp li p { grid-column:2;margin:2px 0 0;color:#b3b7bb;overflow-wrap:anywhere }
+.updp li svg { box-sizing:border-box;width:22px;height:22px;border:1.5px solid #ffffff2e;border-radius:50%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round }
+.updp [data-how=ok] svg { color:#3be08a;border-color:#3be08a66 }
+.updp [data-how=bad] svg { color:#ff8a66;border-color:#ff8a6680 }
+.updp [data-how=busy] svg { border-top-color:#e8c170 }
+.updp > :is(a, button) { display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:4px 0 10px;border:0;border-radius:44px;background:#f7d6cf;color:#17120f;font:600 14px/1 'DM Sans',sans-serif;text-decoration:none;cursor:pointer }
+
+@media (prefers-reduced-motion:no-preference) {
+  .upd.on svg, .updp [data-how=busy] svg { animation:upd 1s linear infinite }
+  .updp { animation:updp .18s ease-out }
+}
+@keyframes upd { to { transform:rotate(1turn) } }
+@keyframes updp { from { opacity:0;transform:translateY(-6px) } }
+/* less room: the word only when something is wrong, and on a phone never */
+@media (max-width:1300px) {
+  button.upd.upd.upd { min-width:44px;padding:0 13px }
+  button.upd.upd.upd:not([data-s=error], [data-s=offline], [data-s=off]) { width:44px;padding:0;border-color:#0000 }
+  button.upd.upd.upd:not([data-s=error], [data-s=offline], [data-s=off]) span { display:none }
+}
+@media (max-width:760px) {
+  button.upd.upd.upd[data-s] { width:44px;padding:0;border-color:#0000 }
+  button.upd.upd.upd[data-s] span { display:none }
+}
+@media print { .updp { display:none } }

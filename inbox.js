@@ -81,7 +81,7 @@
       const done = g.body.filter(row => row.kind !== 'note' || confirmed.has(row.id));
       if (done.length) await S.req('/rest/v1/ascent_inbox?id=in.(' + done.map((r) => r.id).join(',') + ')', { method: 'DELETE' });
       if (x) A.toast('Claude changed something: ' + log.find((z) => z.kind === 'action' && z.added).title);
-      else if (q || n || c || l) A.toast((l && !(q || n || c) ? 'New: ' : 'From Claude: ') + [l ? A.plural(l, 'lesson') : '', q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
+      else if ((q || n || c || l) && !A.updating) A.toast((l && !(q || n || c) ? 'New: ' : 'From Claude: ') + [l ? A.plural(l, 'lesson') : '', q ? q + ' questions' : '', c ? c + ' cards' : '', n ? n + (n === 1 ? ' note' : ' notes') : ''].filter(Boolean).join(' and '));
       if (/^#\/(questions|brain|claude|cards|lessons|revise|countdown|telos)/.test(location.hash)) A.render();
     } catch (e) { /* try again on the next sync */ }
     finally { I.busy = false; if (A.cardFix) A.cardFix.soon(); }
