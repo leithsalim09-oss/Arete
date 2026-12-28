@@ -72,6 +72,11 @@
     if (o.y) view.scrollTop = o.y * k; return Z;
   };
 
+  // Two fingers off the paper (the top bar, the dark edge) zoomed the whole app, and the paper then would not let you zoom back out. While a paper
+  // is open that zoom never starts. An app that is already zoomed is left alone, so it can still be pinched back.
+  const whole = (e) => { if ((!e.touches || e.touches.length > 1) && e.cancelable && document.querySelector('.zm-view') && (!window.visualViewport || visualViewport.scale < 1.02)) e.preventDefault(); };
+  ['gesturestart', 'gesturechange', 'touchmove'].forEach((n) => document.addEventListener(n, whole, { passive: false }));
+
   /* draw(x) paints every stroke; x is already set so that the area is 1000 wide. on: what the pen touches. px: a screen pixel in those units, at the zoom you are at */
   window.INK = (host, draw) => {
     const c = document.createElement('canvas'), x = c.getContext('2d'), v = host.closest('.zm-view'), Z = v && v.big, pen = Math.min(2, devicePixelRatio || 1); let win = null;

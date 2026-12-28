@@ -2,6 +2,7 @@
 .zm-box.on { position:relative;min-width:0;min-height:0 }
 .zm-view { position:absolute;inset:0;display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none }
 .zm-view, .zm-view * { touch-action:none }
+body:has(.zm-view) { touch-action:manipulation } /* no zoom from a double tap */
 .zm-wrap { position:relative;transform-origin:0 0 }
 .zm-page { position:absolute;left:0;top:0;transform-origin:0 0 }
 .zm-ink { position:absolute;inset:0;pointer-events:none }
