@@ -42,8 +42,9 @@ Pack questions are never saved in full. On load (`A.load`, `A.upgrade`) `A.merge
 text matches a saved question is skipped. Before saving, syncing or exporting, `A.persistable` takes pack questions
 out again and keeps only what changed: `packState[id]` holds the fields that differ from the built question
 (attempts, rating, style switch, `paperAt` and so on), and `packDel[id]` marks pack questions deleted in the Bank
-page so they do not come back. Saves with no `packState` or `packDel` read them as empty. The connector's
-`bank_summary` counts only saved questions, so it does not include pack questions.
+page so they do not come back. Saves with no `packState` or `packDel` read them as empty. The connector can't
+see pack questions, so each upload also carries `packCounts` (`A.packCounts` in bank.js): how many each topic has, by band, type and style.
+`arete_overview` and `bank_summary` add them to the saved ones, and say so when a save has no counts yet. The unseen `econ-mock` pack is not counted.
 
 ## Upgrades
 
