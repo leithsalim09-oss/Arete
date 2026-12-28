@@ -206,7 +206,7 @@ def _():
         b, c = -2 * h, h * h - n; s = surd(n)
         f = lambda v: v * v + b * v + c
         assert abs(f(h + math.sqrt(n))) < 1e-9 and abs(f(h - math.sqrt(n))) < 1e-9
-        yield ('Solve\n%s = 0\ngiving your answers as simplified surds.' % quad(1, b, c), [('M1', 'x = (%d ± √(%s - 4 x 1 x %s))/2' % (-b, pfr(b) + '^2', pfr(c))), ('A1', 'x = %d ± %s' % (h, s))],
+        yield ('Solve\n%s = 0\ngiving your answers as simplified surds.' % quad(1, b, c), [('M1', 'x = (%d ± √(%s - 4 x 1 x %s))/2' % (-b, '%d^2' % b if b > 0 else b * b, pfr(c))), ('A1', 'x = %d ± %s' % (h, s))],
                'The quadratic formula, or completing the square: (x %s)^2 = %d.' % (less(h), n))
 
 
