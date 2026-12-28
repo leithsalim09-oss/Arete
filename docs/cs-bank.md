@@ -198,6 +198,10 @@ algorithm (7 to 9 marks) and a banded essay are A* on any topic.
 
 No Comp Sci paper sets an S. The S rung in the app is the hardest half of a topic's A* questions.
 
+## Types taken from real papers (28 Dec 2026)
+
+Listed with the real question each follows in `docs/mock-bank/real-layouts.md`.
+
 ## Adding more
 
 Write a `t_<area>.py` module with a `register(B)` function, add it to `MODULES` in `gen.py`, run it, bump `VERSION`
