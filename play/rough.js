@@ -5,13 +5,13 @@
 'use strict';
 const V = A.v4, ink = k => A.acts.v4ink({dataset: {ink: k}}), book = V.book('rough'), coarse = matchMedia('(pointer:coarse)').matches;
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-let key = '', tool = coarse || V.hasPen() ? 'pen' : 'type', cleared = null; // a laptop starts on typing, an iPad on the pen
+let ask = () => '', key = '', tool = coarse || V.hasPen() ? 'pen' : 'type', cleared = null; // a laptop starts on typing, an iPad on the pen
 book.text = {};
 
 const box = document.createElement('aside');
 box.className = 'rough'; box.hidden = true; box.setAttribute('aria-label', 'Rough notes');
 box.innerHTML = `<header><div class="seg" role="group" aria-label="Write with"><button data-t="type">Type</button><button data-t="pen">Pen</button><button data-t="rub">Rubber</button></div>
-  <button data-k="finger">Finger</button><button data-k="undo" aria-label="Undo the last line">Undo</button><button data-k="clear">Clear</button><button data-k="close" aria-label="Close rough notes">${X}</button></header><div class="sheetbox"></div>`;
+  <button data-k="finger">Finger</button><button data-k="undo" aria-label="Undo the last line">Undo</button><button data-k="clear">Clear</button><button data-k="copy" aria-label="Copy page">Copy<span> page</span></button><button data-k="close" aria-label="Close rough notes">${X}</button></header><div class="sheetbox"></div>`;
 document.body.append(box);
 const $ = q => box.querySelector(q), text = () => $('textarea'), button = () => document.getElementById('rough');
 
@@ -44,6 +44,7 @@ box.addEventListener('click', e => {
     else { cleared = {ink: book.pads[key] || [], text: book.text[key] || ''}; book.pads[key] = []; book.text[key] = ''; }
     return lay();
   }
+  if (k === 'copy') { const typed = book.text[key] || ''; COPY.go(b, COPY.picture([{html: ask() + (typed ? '<hr><pre class="typed"></pre>' : ''), typed, pad: book.pads[key]}])); return; }
   if (k === 'undo') $('.pad').undo(); else ink(k);
   look();
 });
@@ -56,8 +57,9 @@ box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escap
 
 window.ROUGH = {
   button: '<button class="pill" id="rough" aria-expanded="false"><span>Rough notes</span><span>Notes</span></button>',
-  // a card is dealt: k is the card and its place in the session
-  page(k) { button().onclick = () => toggle(box.hidden); if (k !== key) { key = k; cleared = null; if (!box.hidden) lay(); } look(); },
+  // a card is dealt: k is the card and its place in the session, q gives its question for Copy page
+  page(k, q) { ask = q; button().onclick = () => toggle(box.hidden); if (k !== key) { key = k; cleared = null; if (!box.hidden) lay(); } look(); },
+  text: () => (book.text[key] || '').trim(),
   forget() { toggle(false); key = ''; cleared = null; book.pads = {}; book.text = {}; }
 };
 })();

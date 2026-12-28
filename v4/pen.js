@@ -107,7 +107,7 @@
     I.fit(true);
   };
 
-  V.TOOLS = '<div class="tools" role="group" aria-label="Pen"><button data-act="v4ink" data-ink="pen">Pen</button><button data-act="v4ink" data-ink="rub">Rubber</button><button data-act="v4ink" data-ink="undo">Undo</button><button data-act="v4ink" data-ink="finger" class="fing">Finger</button></div>';
+  V.TOOLS = '<div class="tools" role="group" aria-label="Pen"><button data-act="v4ink" data-ink="pen">Pen</button><button data-act="v4ink" data-ink="rub">Rubber</button><button data-act="v4ink" data-ink="undo">Undo</button><button data-act="v4ink" data-ink="finger" class="fing">Finger</button><button data-act="v4copy">Copy page</button></div>';
   V.fingerOn = () => tool.finger;
   V.tools = () => {
     $$('[data-ink]').forEach((b) => { const k = b.dataset.ink; if (k !== 'undo') b.setAttribute('aria-pressed', k === 'pen' ? !tool.rub : k === 'rub' ? tool.rub : tool.finger); });

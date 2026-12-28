@@ -123,7 +123,7 @@
       const table = /^cs-201[78]-2$/.test(x.id) && own(x), old = x.id === 'cs-2017-2', pos = x.sid === 'maths' ? `left:82.7%;top:${own(x) ? P.boxAt(x) : 43.1}%` : table ? `left:86.5%;top:${old ? 76.6 : 74.2}%` : x.sid === 'cs' ? 'left:80%;top:44%' : 'left:79%;top:9%', ring = x.sid !== 'maths' && !table;
       const score = `<div class="pl-score${ring ? '' : table ? ' cell' : ' box'}" style="${pos}">${P.total(x, z)}${ring ? '<svg viewBox="0 0 84 60" aria-hidden="true"><path d="M70 12C52-2 12 0 4 24-3 46 24 60 50 56 78 52 88 30 72 14 66 8 58 5 50 4"/></svg>' : ''}</div>`;
       return desk(`<div><h1>${head}</h1><p>${title()}, done ${V.date(z.day, { day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
-        <div class="acts">${err()}<button class="ghost" data-act="ppOpen" data-to="#/past">Choose another paper</button><button class="ghost" data-act="ppOpen" data-to="${link(x.id, 1)}">Change my marks</button>${e || h ? '<button class="go" data-act="ppSend">Send to Claude to fix</button>' : ''}</div>`,
+        <div class="acts">${err()}<button class="ghost" data-act="ppOpen" data-to="#/past">Choose another paper</button><button class="ghost" data-act="ppOpen" data-to="${link(x.id, 1)}">Change my marks</button>${e || h ? '<button class="go" data-act="ppCopy">Copy what to fix</button>' : ''}</div>`,
       cover(x, score), sheet(x, 3, `<div class="pl-rs"><p>Your marks on the real paper, next to your exam style marks in Areté on the same topic in the ${P.DAYS / 7} weeks before.</p>
         <table style="--rh:calc(var(--u)*${Math.min(10, 80 / rows.length).toFixed(2)})"><colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:14%"><col style="width:22%"></colgroup><thead><tr><th>Question</th><th>Topic</th><th>Real paper</th><th>Areté</th><th>Areté is</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.qs.join(', ')}</td><td>${esc(r.name)}</td><td>${r.real}%</td><td>${r.ours == null ? 'None' : r.ours + '%'}</td>${cell(r)}</tr>`).join('')}</tbody></table>
         <p>A gap of ${P.GAP} points or more counts. One paper is a hint, and a second paper on the same topic makes it firm. Under ${P.REAL} marks here or ${P.OURS} in Areté is too few.</p></div>`, true), 'end');
@@ -140,5 +140,5 @@
     const [i, j] = g, m = x.sid === 'econ' && x.no === 3 && i < 30; say = m ? 'Tap the Section A questions you got right.' : wrong[i + '-' + j] ? `Question ${i + 1}${x.qs[i].length > 1 ? L[j] : ''} is out of ${x.qs[i][j].of}.` : `Question ${i + 1}${x.qs[i].length > 1 ? L[j] : ''} needs a mark.`;
     jump = m ? '' : `#pm${i}-${j}`; const to = link(x.id, spreadOf(i)); if (location.hash === to) A.render(); else location.hash = to;
   };
-  A.acts.ppSend = () => { P.note(); $('.pl-err').textContent = 'Saved in Brain. Now tell Claude: “fix what my past papers show”.'; };
+  A.acts.ppCopy = async () => { const words = P.note(), ok = await window.COPY.words(words); $('.pl-err').textContent = ok ? 'Copied, and saved in Brain. Paste it into Claude.' : 'It could not be copied. It is saved in Brain as “' + P.NOTE + '”.'; };
 })();

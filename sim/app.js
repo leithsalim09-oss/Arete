@@ -91,6 +91,8 @@
   APP.canRace = (id) => APP.subjects().some((s) => s.topics.some((t) => t.id === id));
   // where the race finished, kept with the paper so the results page can say it
   APP.raced = (z, race) => { if (!z) return; z.race = race; app.save(); };
+  // one picture of these questions with their writing. l: [{ id, picked, pad }]
+  APP.copy = (l) => V.copyOf(l.map((z) => ({ q: A.paperQById(z.id), picked: z.picked, pad: z.pad })));
   APP.drop = () => app.acts.v4drop();
   APP.at = () => app.parseRoute();
   APP.go = (hash) => { window.parent.location.hash = hash; };

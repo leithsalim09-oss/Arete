@@ -28,10 +28,11 @@
     let left = clamp(innerWidth * K.x, edge, innerWidth - w - 10);
     Object.values(open).forEach((o) => { const r = o.getBoundingClientRect(); if (left < r.right && left + w > r.left && r.left - w - 12 >= edge) left = r.left - w - 12; });
     d.style.cssText = `width:${w}px;height:${h}px;left:${left}px;top:${clamp(H * K.y, 12, H - h - 72)}px;z-index:${++top}`;
-    d.innerHTML = `<header><b>${K.name}</b><button class="pin" aria-label="Keep it open when you turn the page" title="Keep it open when you turn the page" aria-pressed="false">${PIN}</button><button class="x" aria-label="Close ${K.name}">${X}</button></header><div class="wb"></div><i class="rz" aria-hidden="true"></i>`;
+    d.innerHTML = `<header><b>${K.name}</b>${k === 'rough' ? '<button class="cp">Copy page</button>' : ''}<button class="pin" aria-label="Keep it open when you turn the page" title="Keep it open when you turn the page" aria-pressed="false">${PIN}</button><button class="x" aria-label="Close ${K.name}">${X}</button></header><div class="wb"></div><i class="rz" aria-hidden="true"></i>`;
     wins.append(d); open[k] = d; K.fill(d.querySelector('.wb'), W);
     d.addEventListener('pointerdown', () => { d.style.zIndex = ++top; }, true);
     d.querySelector('.x').onclick = () => W.close(k);
+    const cp = d.querySelector('.cp'); if (cp) cp.onclick = () => window.COPY.go(cp, window.COPY.picture([{ pad: W.roughInk.rough }]));
     d.querySelector('.pin').onclick = (e) => { const on = d.classList.toggle('pinned'); e.currentTarget.setAttribute('aria-pressed', on); };
     const drag = (grip, move) => { grip.onpointerdown = (e) => {
       if (e.target.closest('button')) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); document.body.classList.add('dragging');

@@ -331,7 +331,7 @@ textarea.plan{min-height:250px}
 .say .told{flex:1 1 100%;margin:0;font-size:13.5px}
 .say .told[hidden]{display:none}
 
-/* a marked card: turn it back to the question, or send it to Claude */
+/* a marked card: turn it back to the question, or copy it */
 .teach{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .teach button,.line2{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);font-weight:560;font-size:15px;white-space:nowrap}
 .teach button:hover,.line2:hover{background:#0000000d}
@@ -348,6 +348,8 @@ textarea.plan{min-height:250px}
 @keyframes roughin{from{opacity:0;transform:translateX(40px)}}
 .rough header{flex:none;display:flex;align-items:center;gap:4px;padding:8px;border-bottom:1px solid #0000001f;background:#f3eee2}
 .rough header>button{min-height:44px;padding:0 13px;border-radius:999px;font-size:15px;color:var(--ink2)}
+.rough header>button{white-space:nowrap}
+@media(max-width:1250px){[data-k=copy] span{display:none}}
 .rough header>button:hover:not([disabled]){background:#0000000d;color:var(--ink)}
 .rough header>button[disabled]{opacity:.38;cursor:default}
 .rough header>button[aria-pressed=true]{background:#00000014;color:var(--ink)}

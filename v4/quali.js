@@ -118,7 +118,7 @@
   const mine = (r) => stat([['Clock', F(r.run.lap)], ['Marks', `${X.marksNow(r)} / ${X.G(r).marks}`], ['Penalty', '+' + V.mmss(penalty(r))]]);
   const steward = (r) => {
     const g = X.G(r);
-    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '', 'With penalties', `${g.qs.map((q, i) => `${V.question(q, i + 1)}<div class="pad seen" data-i="${i}" hidden></div><div class="ms3" data-ms="${i}">${rows(r, i)}</div>`).join('')}<div class="sheetact"><button class="plain" data-act="v4all">Full marks</button><button class="go" data-act="rkSubmit">Submit to the stewards</button></div>`, `<div id="mine">${mine(r)}</div>`);
+    return frame(r, cars(r).concat([{ you: true, name: 'You' }]), '', 'With penalties', `${g.qs.map((q, i) => `${V.question(q, i + 1)}<div class="pad seen" data-i="${i}" hidden></div><div class="ms3" data-ms="${i}">${rows(r, i)}</div>`).join('')}<div class="sheetact"><button class="plain" data-act="v4copy">Copy page</button><button class="plain" data-act="v4all">Full marks</button><button class="go" data-act="rkSubmit">Submit to the stewards</button></div>`, `<div id="mine">${mine(r)}</div>`);
   };
   const settle = (r) => {
     const t = r.run.lap / A.qx.factor() + penalty(r), g = X.G(r); $('#mine').innerHTML = mine(r); $('#clock').textContent = V.mmss(t);

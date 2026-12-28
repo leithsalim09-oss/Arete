@@ -11,13 +11,14 @@
     l.forEach((n) => { const block = (z) => z && z.nodeType === 1 && z.matches('.q-equation,.qtab'); let t = n.data; if (block(n.previousSibling)) t = t.replace(/^\n+/, ''); if (block(n.nextSibling)) t = t.replace(/\n+$/, ''); const f = document.createDocumentFragment(); t.split('\n').forEach((s, i) => { if (i) f.append(document.createElement('br')); f.append(s); }); n.replaceWith(f); });
   };
   const LOOK = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-anchor', 'dominant-baseline'];
-  const picture = async (svg, onDark) => { // a diagram, drawn once as a black on white picture
+  const drawn = async (svg, onDark) => { // a diagram, drawn once as a black on white picture
     const c = svg.cloneNode(true), a = [svg, ...svg.querySelectorAll('*')], b = [c, ...c.querySelectorAll('*')], box = svg.viewBox.baseVal, dark = onDark || getComputedStyle(svg).filter !== 'none', W = box && box.width ? box.width : svg.clientWidth || 360, H = box && box.height ? box.height : svg.clientHeight || 240, k = Math.min(3, 1200 / W);
     a.forEach((n, i) => { const s = getComputedStyle(n); LOOK.forEach((p) => { const v = s.getPropertyValue(p); if (v) b[i].style.setProperty(p, v); }); }); c.removeAttribute('class'); c.style.filter = 'none'; c.style.width = c.style.height = c.style.maxWidth = c.style.maxHeight = ''; c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', W * k); c.setAttribute('height', H * k);
     const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c)); await im.decode(); const v = document.createElement('canvas'); v.width = W * k; v.height = H * k; const x = v.getContext('2d'); x.fillStyle = dark ? '#000' : '#fff'; x.fillRect(0, 0, v.width, v.height); x.drawImage(im, 0, 0, v.width, v.height);
     if (dark) { const d = x.getImageData(0, 0, v.width, v.height), p = d.data; for (let i = 0; i < p.length; i += 4) { const g = 255 - (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11); p[i] = p[i + 1] = p[i + 2] = g; } x.putImageData(d, 0, 0); }
-    const w = Math.round(Math.min(600, Math.max(W, 340))); return `<div class="figs"><img src="${v.toDataURL('image/png')}" width="${w}" height="${Math.round(w * H / W)}" alt="Diagram"></div>`;
+    return v;
   };
+  const picture = async (svg, onDark) => { const v = await drawn(svg, onDark), box = svg.viewBox.baseVal, w = Math.round(Math.min(600, Math.max(box && box.width ? box.width : svg.clientWidth || 360, 340))); return `<div class="figs"><img src="${v.toDataURL('image/png')}" width="${w}" height="${Math.round(w * v.height / v.width)}" alt="Diagram"></div>`; };
   const block = async (q, picked) => {
     const m = (s) => A.questionMath(q.subjectId === 'maths' ? A.stripMarks(s).replace(/ {3,}/g, ' \u2001 ') : A.stripMarks(s), q.subjectId), mk = (n) => `<b class="mk">(${n})</b>`, parts = q.parts || [], worth = (p) => (p.scheme || []).reduce((a, r) => a + (/^ALT\b/i.test(r[0] || '') ? 0 : A.qx.rowMarks(r)), 0), d = document.createElement('div');
     d.innerHTML = `<p${q.subjectId === 'econ' && /.{76}/.test(q.q) ? ' class="ext"' : ''}>${m(q.q)}${parts.length ? '' : mk(A.qMarks(q))}</p>${q.diagram ? A.diagramHtml(q.diagram) : ''}${A.codeHtml ? A.codeHtml(q.code) : ''}${(q.options || []).map((o, i) => `<div class="part"><b>${'ABCDEFGH'[i]}</b><div>${m(o)}${picked === i ? ' <b>(your answer)</b>' : ''}</div></div>`).join('')}${parts.map((p) => `<div class="part"><b>(${esc(p.label)})</b><div>${m(p.q)}${mk(worth(p))}</div></div>`).join('')}`;
@@ -115,6 +116,8 @@
     }
     return { all: all.map((l) => 'l' + l.id), sets };
   };
+
+  V.pieces = { block, flat, drawn }; // Copy page is made of the same pieces (copy-page.js)
 
   /* ---------- Race sim and Mocks: when the marks are submitted ---------- */
   const submit = A.acts.pSubmit;

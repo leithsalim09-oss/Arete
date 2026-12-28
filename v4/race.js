@@ -142,7 +142,7 @@
   /* ---------- marking it: your page on the left, its mark scheme on the right ---------- */
   const got = (p, q) => A.earned(q, p.ticks[q.id] || {});
   const total = (p, qs) => qs.reduce((a, q) => a + got(p, q), 0);
-  const scheme = (p, q, i, info) => `<div class="phead"><h2>Question ${info ? A.aqa.numLabel(info) : i + 1}</h2><b class="mono">${got(p, q)} / ${A.qMarks(q)}</b></div><div class="pts">${A.qSchemeRows(q, p.ticks[q.id] || {}, 'pTick', ` data-q="${esc(q.id)}"`, info && A.aqa.schemeFix(info))}</div>${q.explanation ? `<details><summary>What to include</summary><div>${A.questionMath(q.explanation, q.subjectId)}</div></details>` : ''}<p class="acts"><button class="ghost" data-act="pAll" data-q="${esc(q.id)}">Full marks</button><button class="ghost" data-act="pNone" data-q="${esc(q.id)}">No marks</button></p>`;
+  const scheme = (p, q, i, info) => `<div class="phead"><h2>Question ${info ? A.aqa.numLabel(info) : i + 1}</h2><b class="mono">${got(p, q)} / ${A.qMarks(q)}</b></div><div class="pts">${A.qSchemeRows(q, p.ticks[q.id] || {}, 'pTick', ` data-q="${esc(q.id)}"`, info && A.aqa.schemeFix(info))}</div>${q.explanation ? `<details><summary>What to include</summary><div>${A.questionMath(q.explanation, q.subjectId)}</div></details>` : ''}<p class="acts"><button class="ghost" data-act="pAll" data-q="${esc(q.id)}">Full marks</button><button class="ghost" data-act="pNone" data-q="${esc(q.id)}">No marks</button><button class="ghost" data-act="v4copy" data-q="${esc(q.id)}">Copy page</button></p>`;
   A.routes['papers/mark'] = {
     render() {
       const p = P(); if (!p) return none;

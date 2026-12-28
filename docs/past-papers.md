@@ -14,7 +14,7 @@ then see where Areté is too easy or too hard. `past-papers.js` holds the papers
 - **The rule.** Your share of the marks on a topic, against your share on exam style questions on it in Areté in the 8 weeks up to the day you sat
   the paper (drills left out). A gap of 15 points or more counts. Under 5 marks on the paper or 10 in Areté is too few to say. One paper is a hint,
   two that agree make it firm. A part on no Areté topic of its own is not compared.
-- **Send to Claude to fix** writes the Brain note "Past papers against Areté", the same one each time, which Claude reads through the connector.
+- **Copy what to fix** copies the list, to paste into Claude, and writes it to the Brain note "Past papers against Areté", the same one each time, which Claude reads through the connector.
 - **Real covers.** Each paper's own cover and serial numbers are private files, `past/…` (`docs/private-files.md`). A cover is an SVG where `"@12"`
   stands for shape 12 in its subject's `past/<subject>.json`. Until they are in Supabase, Areté's drawing of the cover shows.
 - **Check.** `node tools/checks/past-papers.cjs`
