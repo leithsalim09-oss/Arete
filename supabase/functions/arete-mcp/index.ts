@@ -28,6 +28,13 @@ const PACK_NOTE = (d) => (d.packCounts
   ? 'The counts include Areté\'s built-in questions, but not the unseen papers. read_questions shows only the saved ones.'
   : 'WARNING: these counts leave out Areté\'s built-in questions, thousands of them, so a topic showing 0 or none may already have plenty. They are counted once Areté has been opened and synced on its latest version.');
 
+// the start of the card day, 4am in London, the same as F.dayStart in flashcards.js (this server's clock is UTC)
+const cardDay = (ts) => {
+  const wall = (t) => { const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(t).forEach((x) => { p[x.type] = +x.value; }); return p; };
+  const w = wall(ts), day = Date.UTC(w.year, w.month - 1, w.day - (w.hour < 4 ? 1 : 0), 4);
+  return wall(day).hour === 4 ? day : day - 3600000; // an hour earlier in summer time
+};
+
 const findSubject = (subjects, h) => {
   const x = norm(h);
   return subjects.find((s) => norm(s.id) === x || norm(s.name) === x) || subjects.find((s) => x && (norm(s.name).indexOf(x) >= 0 || x.indexOf(norm(s.name)) >= 0));
@@ -47,6 +54,9 @@ const TOOLS = [
   { name: 'add_cards', description: 'Add Anki-style flashcards to the student\'s Areté decks. Send "cards", a JSON array of up to 100 items: {"deck":"Economics::Supply side","subject":"econ","topic":"<topic name from arete_overview, optional>","type":"basic"|"reversed"|"cloze"|"scheme","front":"...","back":"...","tags":["econ"],"points":["mark point", "..."] (scheme only),"diagram":{...} (optional, the same diagram format as add_questions),"diagramSide":"back"|"front"}. Cloze fronts use {{c1::answer}} or {{c1::answer::hint}}, one card per number. Simple HTML is allowed (b, i, br, ul, li, sub, sup, img with an https src). A card whose front already exists in that deck is updated and keeps its progress. To change a front without losing progress add "replaces":"<old front>"; to delete a card send it with "delete":true. Full format: docs/flashcards.md in the repo.', inputSchema: { type: 'object', properties: { cards: { type: 'array', items: { type: 'object' } } }, required: ['cards'] } },
   { name: 'add_lesson', description: 'Add a lesson from the student\'s teacher (a PDF or OneNote page) to the Lessons page. First read the Brain note "How to send a lesson to Areté" (read_notes) for the rules and every field. Use only what is on the slides, in the teacher\'s order and words, with no explanations of your own, and look at every page as an image. Send "lesson": {"title","subject","date","slides","topics":["..."],"board":["LaTeX"],"parts":[{"name","slide","teach":[{"heading","text","formula","steps"}],"ask":[{"q":["..."],"parts":[{"q","marks","working":["..."]}],"working":["..."],"marks","workingSlide","onlyAnswer","correction"}]}]}. Leave out "workingSlide" when the working is not on the slides, give "onlyAnswer" when they only show the answer, and use "correction" when an answer on them is wrong. The same title again replaces the lesson; "more": true adds parts to it.', inputSchema: { type: 'object', properties: { lesson: { type: 'object' } }, required: ['lesson'] } },
   { name: 'cards_to_fix', description: 'The flashcards the student said were wrong while playing them ("fix my cards"): their comment, what they answered, the mark Areté gave, and each card as JSON. Read the Brain note "How to fix a card in Areté" (read_notes) before fixing one, then send each fix with fix_card.', inputSchema: { type: 'object', properties: {} } },
+  { name: 'card_progress', description: 'Read how the student is doing on their flashcards: the cards answered today and how each went, the started cards due again today, the cards missed most in the last 30 days, and the last 7 days by subject. Read only. Use it to choose what to teach next, or when they ask about their cards.', inputSchema: { type: 'object', properties: { subject: { type: 'string', description: 'Optional: maths, cs or econ. Leave out for all subjects.' }, topic: { type: 'string', description: 'Optional: a topic name from arete_overview.' } } } },
+  { name: 'mark_revised', description: 'Mark a topic, or only some of its parts, as revised, when the student asks you to or has just finished it with you. Its cards then join Today and Qualifying asks about it. "parts" is the full list of the parts that are done, spelt as in Areté (arete_overview shows the parts done so far, and a wrong name comes back there with the right ones). Leave "parts" out only when the whole topic is done. "undo": true takes it back. It cannot change ratings, grades or card progress.', inputSchema: { type: 'object', properties: { subject: { type: 'string' }, topic: { type: 'string', description: 'The exact topic name from arete_overview.' }, parts: { type: 'array', items: { type: 'string' } }, undo: { type: 'boolean' } }, required: ['subject', 'topic'] } },
+  { name: 'set_test_topics', description: 'Pick the topics of a coming school test, when the student has told you what is on it. It replaces the topics already picked. It works only on school tests, never on the real exams.', inputSchema: { type: 'object', properties: { subject: { type: 'string' }, date: { type: 'string', description: 'The date of the test, YYYY-MM-DD, from arete_overview.' }, topics: { type: 'array', items: { type: 'string' }, description: 'Every topic on the test, with exact names from arete_overview.' } }, required: ['subject', 'date', 'topics'] } },
   { name: 'fix_card', description: 'Send a fixed flashcard from cards_to_fix. "card" holds the card\'s "id" and only the fields that change ("why", "start", "ctx", "J", "Q", "K"), each one complete. "changed" is one short line for the student saying what you changed. "tests" is a list of {"level":"Q","answer":"a typed answer","marks":1}: always include the student\'s own answer with the mark it should have had, and a full marks answer. Areté checks the card before using it, keeps the student\'s progress on it and keeps the old version. If a check fails the card does not change, and cards_to_fix says why.', inputSchema: { type: 'object', properties: { card: { type: 'object' }, changed: { type: 'string' }, tests: { type: 'array', items: { type: 'object' } } }, required: ['card', 'changed'] } },
   { name: 'add_note', description: 'Save a note into the student\'s Brain (Markdown, with #tags and [[links]]). Use it for summaries, plans and corrected explanations.', inputSchema: { type: 'object', properties: { title: { type: 'string' }, body: { type: 'string' } }, required: ['title', 'body'] } }
 ];
@@ -62,21 +72,30 @@ export function makeHandler(env, doFetch) {
   };
   const days = (ts) => (ts ? Math.max(0, Math.round((Date.now() - ts) / 86400000)) : null);
 
+  const exactTopic = (s, name) => s.topics.find((t) => norm(t.name) === norm(name)); // no guessing here: a near miss would change the wrong topic
+  const act = async (what, body) => {
+    const r = await rest('ascent_inbox', { method: 'POST', body: JSON.stringify({ user_id: env.ARETE_USER_ID, kind: 'note', payload: { title: ('Action for Areté: ' + what).slice(0, 120), body: JSON.stringify(body) } }) });
+    if (!r.ok) throw new Error('Could not save to the inbox (' + r.status + ')');
+    return 'Sent. Areté does it the next time it is open and synced. "Changes Claude sent" in arete_overview then says whether it worked.';
+  };
+
   const tools = {
     async arete_overview(a) {
-      const d = await loadData(), out = [PACK_NOTE(d), ''];
+      const d = await loadData(), out = [PACK_NOTE(d), ''], topicName = (id) => { for (const s of d.subjects || []) { const t = (s.topics || []).find((x) => x.id === id); if (t) return t.name; } return id; };
+      const revisedText = (e) => (e && e.on ? ' | revised' : e && (e.parts || []).length ? ' | parts done: ' + e.parts.join('; ') : '');
       (d.subjects || []).filter((s) => !a.subject || findSubject([s], a.subject)).forEach((s) => {
         out.push('## ' + s.name + ' (id ' + s.id + ', ' + (s.board || '') + ')  target ' + (s.target || '?') + (s.examDate ? ', exam ' + s.examDate : ''));
         (s.topics || []).forEach((t) => {
           const st = (d.ratings || {})[t.id], q = countsOf(d, t.id);
-          out.push('- ' + t.name + ' | rating ' + (st && st.mix != null ? Math.round(st.mix) + (st.n ? '' : ' (from ' + st.cardN + ' flashcards only, no questions done yet)') : st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + q.n + ' questions (' + (q.n - q.exam) + ' skill, ' + q.exam + ' exam style' + (q.built ? ', ' + q.built + ' of them built in' : '') + ') | laps are ' + Math.round(examShare(st && st.mix != null ? st.mix : st && st.n ? st.r : 1200) * 100) + '% exam style');
+          out.push('- ' + t.name + ' | rating ' + (st && st.mix != null ? Math.round(st.mix) + (st.n ? '' : ' (from ' + st.cardN + ' flashcards only, no questions done yet)') : st && st.n ? Math.round(st.r) : 'unrated') + (st && st.last ? ', last practised ' + days(st.last) + ' days ago' : '') + ' | ' + q.n + ' questions (' + (q.n - q.exam) + ' skill, ' + q.exam + ' exam style' + (q.built ? ', ' + q.built + ' of them built in' : '') + ') | laps are ' + Math.round(examShare(st && st.mix != null ? st.mix : st && st.n ? st.r : 1200) * 100) + '% exam style' + revisedText((d.cardTopics || {})[t.id]));
         });
       });
-      const ex = (d.exams || []).map((e) => '- ' + (e.name || e.title || JSON.stringify(e)) + (e.date ? ' on ' + e.date : '')).join('\n');
+      const ex = (d.exams || []).map((e) => '- ' + (e.name || e.title || JSON.stringify(e)) + (e.date ? ' on ' + e.date : '') + (!e.test || e.result || e.date < new Date().toISOString().slice(0, 10) ? '' : (e.topicIds || []).length ? ' | topics: ' + e.topicIds.map(topicName).join('; ') : ' | NO TOPICS PICKED, so Revise cannot plan for it')).join('\n');
+      const did = (d.inboxLog || []).filter((z) => z.kind === 'action').slice(0, 8).map((z) => '- ' + new Date(z.ts).toISOString().slice(0, 16).replace('T', ' ') + ' UTC: ' + z.title + ((z.skipped || []).length ? '. NOT DONE: ' + z.skipped.join(' ') : '')).join('\n');
       // what Areté has put on today's Revise list (revise.js)
       const rv = d.revise || {}, nameOf = (id) => { for (const s of d.subjects || []) { const t = (s.topics || []).find((x) => x.id === id); if (t) return s.name + ': ' + t.name; } return id; };
       const rev = (rv.picks || []).map((p) => '- ' + nameOf(p.id) + ', about ' + p.m + ' min' + ((rv.ticked || {})[p.id] ? ' (done)' : '')).join('\n');
-      return out.join('\n') + (rev ? '\n\n## Topics to revise on ' + rv.day + '\n' + rev : '') + (ex ? '\n\n## Exams and tests\n' + ex : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions. Every question is "style":"skill" (a short drill on one method, like a class test) or "style":"exam" (written like a real exam paper). Qualifying mixes them by the topic rating as shown, and topic papers use only exam style, so match the style to what the topic needs.';
+      return out.join('\n') + (rev ? '\n\n## Topics to revise on ' + rv.day + '\n' + rev : '') + (ex ? '\n\n## Exams and tests\n' + ex : '') + (did ? '\n\n## Changes Claude sent\n' + did : '') + '\n\nUse the topic names above exactly in "topic". Weaker (lower rated) and unrated topics need the most questions. Every question is "style":"skill" (a short drill on one method, like a class test) or "style":"exam" (written like a real exam paper). Qualifying mixes them by the topic rating as shown, and topic papers use only exam style, so match the style to what the topic needs.';
     },
     async bank_summary(a) {
       const d = await loadData(), out = [PACK_NOTE(d), ''];
@@ -204,6 +223,49 @@ export function makeHandler(env, doFetch) {
       const r = await rest('ascent_inbox', { method: 'POST', body: JSON.stringify({ user_id: env.ARETE_USER_ID, kind: 'note', payload: { title: ('Lesson for Areté: ' + title).slice(0, 120), body: JSON.stringify(l) } }) });
       if (!r.ok) throw new Error('Could not save to the inbox (' + r.status + ')');
       return 'Lesson "' + title + '" sent: ' + parts.length + ' parts, ' + parts.reduce((n, p) => n + ((Array.isArray(p.ask) && p.ask.length) || 0), 0) + ' questions. It appears on the Lessons page the next time Areté syncs.';
+    },
+    // flashcards.js keeps every answer in revlog: c card, t time, g 0 again, 1 hard, 2 good, 3 easy, q the queue it was in ('cram' is a redo)
+    async card_progress(a) {
+      const d = await loadData(), now = Date.now(), DAY = 86400000, t0 = cardDay(now), end = cardDay(t0 + 30 * 3600000);
+      const sub = a.subject ? findSubject(d.subjects || [], a.subject) : null;
+      if (a.subject && !sub) throw new Error('Subject "' + a.subject + '" not found. Use maths, cs or econ.');
+      let topic = null;
+      if (a.topic) { for (const s of sub ? [sub] : d.subjects || []) { topic = findTopic(s, a.topic); if (topic) break; } if (!topic) throw new Error('Topic "' + a.topic + '" not found. Call arete_overview for the exact names.'); }
+      const names = {}; (d.subjects || []).forEach((s) => (s.topics || []).forEach((t) => { names[t.id] = s.name + ': ' + t.name; }));
+      const cards = (d.cards || []).filter((c) => (!sub || c.subjectId === sub.id) && (!topic || c.topicId === topic.id)), byId = new Map(cards.map((c) => [c.id, c]));
+      const text = (c) => '"' + String(c.front || c.id).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140) + '" (' + (names[c.topicId] || c.deck || 'no topic') + ')';
+      const G = ['missed', 'hard', 'good', 'easy'], log = (d.revlog || []).filter((r) => byId.has(r.c) && r.t <= now).sort((x, y) => x.t - y.t);
+      const out = ['Flashcards' + (topic ? ', ' + names[topic.id] : sub ? ', ' + sub.name : '') + '. This is the last synced save, so answers from the last few seconds may be missing.'];
+      const list = (head, rows, none, max) => { out.push('', '## ' + head); out.push(rows.length ? rows.slice(0, max).join('\n') + (rows.length > max ? '\n- and ' + (rows.length - max) + ' more' : '') : none); };
+
+      const today = new Map(); log.filter((r) => r.t >= t0).forEach((r) => { if (!today.has(r.c)) today.set(r.c, []); today.get(r.c).push(G[r.g] || '?'); });
+      list('Answered today: ' + today.size + ' cards', [...today].map(([id, g]) => '- ' + text(byId.get(id)) + ': ' + g.join(', then ')), 'None yet.', 60);
+
+      const due = cards.filter((c) => /^(learn|relearn|review)$/.test(c.queue) && (c.due || 0) < end).sort((x, y) => x.due - y.due);
+      list('Started and due again today: ' + due.length + ' cards', due.map((c) => '- ' + text(c) + (c.queue === 'review' ? '' : ', still learning') + (c.due < t0 && c.queue === 'review' ? ', overdue' : '')), 'None.', 60);
+      out.push('Today can also deal new cards. The app picks those, so they are not listed here. It holds back cards on topics that are not marked as revised, even when they are due.');
+
+      const miss = {}; log.filter((r) => r.t >= now - 30 * DAY).forEach((r) => { const m = (miss[r.c] = miss[r.c] || { n: 0, bad: 0 }); m.n++; if (r.g === 0) m.bad++; });
+      const worst = Object.keys(miss).filter((id) => miss[id].bad).sort((x, y) => miss[y].bad - miss[x].bad || miss[y].bad / miss[y].n - miss[x].bad / miss[x].n);
+      list('Missed most in the last 30 days', worst.map((id) => '- ' + text(byId.get(id)) + ': missed ' + miss[id].bad + ' of ' + miss[id].n), 'No card has been missed.', 25);
+
+      const week = log.filter((r) => r.t >= now - 7 * DAY);
+      list('Last 7 days', (d.subjects || []).map((s) => { const r = week.filter((x) => byId.get(x.c).subjectId === s.id), ok = r.filter((x) => x.g > 0).length; return r.length ? '- ' + s.name + ': ' + r.length + ' answers, ' + Math.round((100 * ok) / r.length) + '% not missed' : ''; }).filter(Boolean), 'No cards answered.', 10);
+      return out.join('\n');
+    },
+    // both of these travel as a note, like a lesson, and claude-actions.js in the app checks and does them
+    async mark_revised(a) {
+      const s = findSubject((await loadData()).subjects || [], a.subject), t = s && exactTopic(s, a.topic);
+      if (!t) throw new Error('Topic "' + a.topic + '" not found. Use the exact name from arete_overview.');
+      if (a.parts !== undefined && (!Array.isArray(a.parts) || !a.parts.length)) throw new Error('"parts" must be a list with at least one part. Leave it out when the whole topic is done');
+      return act('revised ' + t.name, { do: 'revised', topic: t.id, parts: a.undo ? undefined : a.parts, undo: a.undo ? true : undefined });
+    },
+    async set_test_topics(a) {
+      const d = await loadData(), s = findSubject(d.subjects || [], a.subject); if (!s) throw new Error('Subject "' + a.subject + '" not found. Use maths, cs or econ.');
+      const e = (d.exams || []).filter((x) => x.subjectId === s.id && x.date === a.date && x.test); if (e.length !== 1) throw new Error((e.length ? 'More than one ' : 'No ') + s.name + ' school test on ' + a.date + '. See the dates in arete_overview.');
+      if (!Array.isArray(a.topics) || !a.topics.length) throw new Error('Send at least one topic');
+      const bad = a.topics.filter((n) => !exactTopic(s, n)); if (bad.length) throw new Error('Not found: ' + bad.join(', ') + '. Use the exact names from arete_overview. Nothing was changed.');
+      return act('test topics', { do: 'testTopics', exam: e[0].id, topics: a.topics.map((n) => exactTopic(s, n).id) });
     },
     async cards_to_fix() { return await tools.read_notes({ title: 'Cards to fix' }); },
     async fix_card(a) {
