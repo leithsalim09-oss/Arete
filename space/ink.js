@@ -127,7 +127,7 @@
     wet.id = 'wet'; live.before(wet);
     const tool = { name: 'pen', pen: { c: 'ink', w: 2.6 }, hl: { c: 'sun', w: 18 }, rub: { whole: true, r: 11 }, tape: { c: 'sky' }, finger: false };
     let page = null, leaves = [], cur = null, z = 0.75, fit = 1, dpr = 1, ld = 1, hide = null, limit = Infinity;
-    let act = null, sel = null, penAt = -1e9, penSeen = false, hover = null, dirty = null;
+    let act = null, sel = null, penAt = -1e9, inkAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
     const hist = () => { let h = past.get(page); if (!h) past.set(page, h = { undo: [], redo: [] }); return h; };
     const snap = () => ({ s: page.s, q: page.q, qh: page.qh, mark: page.mark });
@@ -315,7 +315,7 @@
       else if (a.kind === 'scale') { const [x, y] = at(e), w = sel.b[2] - sel.b[0], h = sel.b[3] - sel.b[1], d = Math.hypot(w, h) || 1; sel.m = Math.max(0.25, Math.min(4, a.from[4] + ((x - a.from[0]) * w + (y - a.from[1]) * h) / d / d)); drawLive(); }
     };
     const end = (e, lost) => {
-      const a = act, stop = lost ? Math.max(a.t, a.seen || a.t) : Date.now(); dry(); act = null; clearTimeout(a.wait); // lost: nobody said when the pen was lifted, so it is when it last moved
+      inkAt = now(); const a = act, stop = lost ? Math.max(a.t, a.seen || a.t) : Date.now(); dry(); act = null; clearTimeout(a.wait); // lost: nobody said when the pen was lifted, so it is when it last moved
       if (a.tape && !lost && !a.snap && Date.now() - a.t < 450 && (() => { const b = box(a.s.p, 0); return Math.hypot(b[2] - b[0], b[3] - b[1]) * z < 9; })()) { wipe(); lift(a.tape); return; } // a tap, not a mark
       if (a.kind === 'tape') { wipe(); const s = make({ ...a.s, d: stop - a.t }), [l, t, r, b] = s.b; if (lost || r - l < 12 || b - t < 10) return; commit({ s: page.s.concat(s) }); stamp(s); return; }
       if (a.kind === 'draw') {
@@ -416,7 +416,9 @@
       stale(ids) { leaves.forEach((l) => { if (ids.includes(l.page.id) && l !== cur) { l.on = false; bare(l); } }); place(); }, // changed somewhere else, so drawn again
       get leaf() { return cur; }, get leaves() { return leaves; }, get y() { return (view.scrollTop - cur.top) / z; },
       get page() { return page; }, get selection() { return sel && sel.list; }, get zoom() { return z; }, get opened() { return Math.abs(z / asOpened() - 1) < 0.03; },
-      get busy() { return !!(act || sel); }, get writing() { return !!act && Date.now() - (act.seen || act.t) < 10000 || now() - penAt < 2500; }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo. writing: the pen is down, or was a moment ago
+      get busy() { return !!(act || sel); }, get writing() { return !!act && Date.now() - (act.seen || act.t) < 10000 || now() - penAt < 2500; },
+      // down: the pen is on the page right now (one that has said nothing for 3 seconds has gone). quiet: how long since anything was written, in ms
+      get down() { return !!act && Date.now() - (act.seen || act.t) < 3000; }, get quiet() { return this.down ? 0 : now() - Math.max(penAt, inkAt); }, forget() { past.delete(page); }, // forget: the page came from another device, so there is nothing here to undo. writing: the pen is down, or was a moment ago
       commit, refresh() { bare(cur); grow(); place(); }, undo: () => jump('undo', 'redo'), redo: () => jump('redo', 'undo'),
       can: () => { const h = page && hist(); return [!!h && h.undo.length > 0, !!h && h.redo.length > 0]; },
       deselect() { if (sel) { settle(); clear(); } }, setTool(n) { if (sel) { settle(); clear(); } tool.name = n; hover = null; wipe(); },

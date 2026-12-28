@@ -157,7 +157,7 @@ function draw(card, lv, o) {
   btn.onclick = () => { if (toMarks) toMarks(); else if (!btn.disabled && !marked && !nextPart()) { marked = true; reveal(); } };
 
   // no clue yet: the answer straight away, so it can be learnt. It scores 0 and comes back after a few cards
-  let blank = false;
+  let blank = false, helped = false; // helped: Claude or somebody else helped, so the marks show but the card is not known yet
   $('[data-idk]').onclick = () => { if (marked) return; blank = true; marked = true; els.forEach(e => { e.hidden = false; }); reveal(); };
   const markOf = (p, s) => {
     if (!blank) return KINDS[p.kind].mark(p, s);
@@ -181,21 +181,21 @@ function draw(card, lv, o) {
     toMarks = () => turn(false);
     const paint = () => {
       const ms = parts.map((p, i) => { const m = markOf(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
-      const g = grade(got, total, secs, target, ms.some(m => m.appealed)), gi = GRADES.indexOf(g);
-      const nl = g === 'Again' ? lvDown(lv, card) : gi > 1 ? lvUp(lv, card) : lv;
+      const g = helped ? 'Again' : grade(got, total, secs, target, ms.some(m => m.appealed)), gi = GRADES.indexOf(g);
+      const nl = helped ? lv : g === 'Again' ? lvDown(lv, card) : gi > 1 ? lvUp(lv, card) : lv;
       const head = blank ? 'Learn <i>this</i>' : got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
-      const step = nl === lv ? (lv === 'K' && got === total && has(card).length > 1 ? ` Top of the ladder, so it stays a <span class="lvl">K</span> with new cases.` : '') : gi ? ` Next time it is a <span class="lvl">${nl}</span>: ${LNAME[nl].toLowerCase()}.` : ` It will be one step easier, as a <span class="lvl">${nl}</span>.`;
+      const step = helped ? ' Do it on your own then, and it counts.' : nl === lv ? (lv === 'K' && got === total && has(card).length > 1 ? ` Top of the ladder, so it stays a <span class="lvl">K</span> with new cases.` : '') : gi ? ` Next time it is a <span class="lvl">${nl}</span>: ${LNAME[nl].toLowerCase()}.` : ` It will be one step easier, as a <span class="lvl">${nl}</span>.`;
       // the marks you can take off: each typed point on its own, any other part as a whole
       const can = ms.flatMap((m, i) => m.pts ? m.pts.map(x => ({i, id: x.id, text: x.text})) : m.got ? [{i, text: parts[i].prompt ? short(parts[i].prompt) : `Part ${i + 1}`}] : []);
       back.innerHTML = `
         <div class="cnr">${lv}${suit(card.subj)}</div><div class="cnr br">${lv}${suit(card.subj)}</div>
         <p class="dn">${esc(card.topic)}<b>MARKED BY ARETÉ</b></p>
-        <div class="verdict"><h2>${head}</h2><div class="chips"><span class="chip">${secs < 100 ? secs.toFixed(1) + ' s' : fmt(secs)}</span><span class="chip g" data-g="${g}">${g}</span></div></div>
+        <div class="verdict"><h2>${head}</h2><div class="chips"><span class="chip">${secs < 100 ? secs.toFixed(1) + ' s' : fmt(secs)}</span><span class="chip g" data-g="${g}">${helped ? 'With help' : g}</span></div></div>
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
         ${L.why ? `<p class="why ex">${tex(L.why)}</p>` : ''}
         <div class="next">${o.backIn(gi)}${step}</div>
         <div class="teach"><button data-turn>Turn it over</button><button data-send>Send to Claude</button></div><p class="sent" role="status"></p>
-        <div class="say">${got ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
+        <div class="say">${got ? `<button data-help aria-pressed="${helped}">Claude helped me</button>` : ''}${got && !helped ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
           ${choosing ? `<div class="which"><p>Which mark should you not have?</p>${can.map((c, i) => `<button data-w="${i}">${tex(c.text)}</button>`).join('')}<button data-w="all">All of them</button></div>` : ''}
           <button data-v="bad" aria-pressed="${note.v === 'bad'}">Something wrong with this card?</button><input placeholder="What would you change?" aria-label="What would you change?" value="${esc(note.txt || '')}"${note.v ? '' : ' hidden'}><p class="told"${note.v ? '' : ' hidden'}>It is on the list for Chat. Tell Chat “fix my cards” when you are done.</p></div>
         <div class="grow"></div>
@@ -206,6 +206,7 @@ function draw(card, lv, o) {
       stage.querySelectorAll('[data-send]').forEach(b => { b.onclick = () => send(words(), t => b.closest('.face').querySelectorAll('.sent').forEach(x => { x.textContent = t; })); });
       const drop = c => { const s = states[c.i]; if (c.id == null) s.none = true; else { (s.off = s.off || new Set()).add(c.id); s.appeals.delete(c.id); } };
       const on = (q, f) => back.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
+      on('[data-help]', () => { helped = !helped; choosing = false; paint(); $('[data-help]', back).focus({preventScroll: true}); });
       on('[data-off]', () => { if (can.length === 1) drop(can[0]); else choosing = !choosing; paint(); });
       on('[data-w]', b => { (b.dataset.w === 'all' ? can : [can[+b.dataset.w]]).forEach(drop); choosing = false; paint(); });
       on('[data-on]', () => { states.forEach(s => { s.none = false; s.off = null; }); paint(); });

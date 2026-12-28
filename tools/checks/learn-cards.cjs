@@ -66,6 +66,15 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     const room = () => card.evaluate(() => { const f = document.querySelector('.fr .foot'), k = [...f.querySelectorAll('button:not([hidden])')].map((x) => x.getBoundingClientRect()), c = document.querySelector('.card').getBoundingClientRect(); return [...f.querySelectorAll('button:not([hidden])')].every((x) => x.scrollWidth <= x.clientWidth + 1) && k.every((x) => x.left >= c.left && x.right <= c.right - 34) && k[0].right <= k[1].left; });
     if (process.env.SHOTS) await card.screenshot({ path: path.join(process.env.SHOTS, 'phone.png') }); assert.ok(await room(), 'both buttons fit on a phone');
     await card.click('[data-idk]'); await card.waitForTimeout(900); await card.click('[data-turn]'); await card.waitForTimeout(900); if (process.env.SHOTS) await card.screenshot({ path: path.join(process.env.SHOTS, 'phone2.png') }); assert.ok(await room(), 'and after it is turned over');
+    // "Claude helped me": the marks stay on show, but it counts as not known yet. Pressing it again takes that back
+    const help = await card.evaluate(() => {
+      const out = [], c = CARDS.find((x) => x.id === 'cs-relational-vs-other'); let r = null;
+      PLAY.draw(c, 'Q', { left: 9, done: 2, force: 0, backIn: (g) => 'grade ' + g, marked: (x) => { r = x; }, next() {}, say() {} });
+      document.querySelectorAll('.fr textarea, .fr input').forEach((e, i) => { e.value = ['fixed tables', 'no fixed structure, flexible', 'data is consistent', 'large varied data'][i]; e.dispatchEvent(new Event('input', { bubbles: true })); });
+      document.querySelector('#check').click(); const b = document.querySelector('.bk'), look = () => out.push([r.g > 0, r.got, r.lv, b.querySelector('.chip.g').textContent, b.querySelector('h2').textContent]);
+      look(); b.querySelector('[data-help]').click(); look(); b.querySelector('[data-help]').click(); look(); return out;
+    });
+    assert.equal(help[0][1], 4); assert.equal(help[0][0], true); assert.deepEqual(help[1], [false, 4, 'Q', 'With help', 'Full marks']); assert.deepEqual(help[2], help[0]);
     console.log('Learn cards checks passed:', seen.n, 'card levels');
   } finally { await br.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

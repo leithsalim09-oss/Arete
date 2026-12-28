@@ -3,3 +3,8 @@
 #safe { position:relative } #safe.due:after { content:"";position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--pink);border:2px solid #0a0c0d }
 .finding #safe { background:#0b0d10b0;color:var(--hi) }
 #pop.keepcopy .none { padding:0;font-size:15px;color:var(--soft) } #pop.keepcopy .acts { display:flex;gap:8px;margin:14px 0 } #pop.keepcopy .go { flex:1 } #pop.keepcopy .go:disabled { opacity:.4 }
+/* the HUD cleared: only the paper, and the button that brings the rest back */
+.cleared[data-at=write] :is(#write>.bar,#dock,#untuck,#steps,#peek,#zoom) { display:none } .cleared[data-at=write] :is(#wins,#wins *) { visibility:hidden } .cleared.cleared #write>.desk { margin:0 }
+#back { position:absolute;z-index:4;right:12px;top:12px;width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#17181bd9;border:1px solid var(--line2);color:var(--soft) } #back:hover { color:var(--hi) } #back svg { width:20px;height:20px }
+/* the books and their glow are really gone while you write, not only out of sight */
+body[data-at=write] #sky { display:none }
