@@ -199,6 +199,27 @@ WANT['ma-inflect'] = [flips((x) => (x - 1) ** 2 * (x - 3)), flips((x) => x * (x 
 const where = (ok) => { const r = []; for (let i = -2000; i < 2000; i++) if (ok((i + 0.5) / 100) !== ok((i + 1.5) / 100)) r.push((i + 1) / 100); return r; };
 WANT['ma-set'] = [where((x) => 3 * x - 7 > 2 && x * x - 9 * x + 14 <= 0), where((x) => 10 - 2 * x >= 0 && x * x - x - 12 > 0).slice(0, 2), where((x) => x * x < 16 && 2 * x + 3 > 1)];
 
+// straight lines: areas by adding strips, bisectors by equal distances, the nearest point by searching along the line
+const strip = (f, a, b) => abs(int(f, Math.min(a, b), Math.max(a, b), 200)), zero = (f) => -f(0) / (f(1) - f(0));
+const onAxes = (f) => [zero(f), f(0), strip(f, 0, zero(f))];
+const through = (p, q) => all((m, c) => abs(m * p[0] + c - p[1]) < 1e-9 && abs(m * q[0] + c - q[1]) < 1e-9);
+// (1, slope) of each line at right angles, by Pythagoras on the triangle they make
+const square = (f, p) => all((m, c) => abs(hyp(1, f(1) - f(0)) ** 2 + hyp(1, m) ** 2 - (f(1) - f(0) - m) ** 2) < 1e-9 && abs(m * p[0] + c - p[1]) < 1e-9);
+const halfway = (a, b) => all((m, c) => [-7, 0, 4].every((x) => abs(hyp(x - a[0], m * x + c - a[1]) - hyp(x - b[0], m * x + c - b[1])) < 1e-9));
+const nearest = (f, p, how) => { const x = least((z) => (z - p[0]) ** 2 + (f(z) - p[1]) ** 2, -50, 50), r = hyp(x - p[0], f(x) - p[1]); return [x, f(x), how(r)]; };
+const cross = (f, g) => zero((x) => f(x) - g(x));
+const onX = (f, g) => { const x = cross(f, g); return [x, f(x), abs(strip(f, x, zero(f)) - (zero(f) - x) * (zero(g) - x) / abs((zero(f) - x) * (zero(g) - x)) * strip(g, x, zero(g)))]; };
+const onY = (f, g) => { const x = cross(f, g); return [x, f(x), strip((z) => f(z) - g(z), 0, x)]; };
+WANT['ma-line-axes'] = [onAxes((x) => (12 - 2 * x) / 3), onAxes((x) => (3 * x - 24) / 4), onAxes((x) => (-20 - 5 * x) / 2)];
+WANT['ma-line-two'] = [through([2, 7], [6, -1]), through([-3, 1], [5, 5]), through([-2, 5], [4, -4])];
+WANT['ma-line-perp'] = [square((x) => (8 - 3 * x) / 4, [3, 5]), square((x) => 2 * x - 5, [4, 1]), square((x) => (5 * x + 6) / 2, [5, -1])];
+WANT['ma-line-bisector'] = [halfway([1, 2], [7, 6]), halfway([-3, 5], [5, 1]), halfway([-2, -1], [4, -3])];
+WANT['ma-line-distance'] = [[hyp(6, 4) / sqrt(13)], [one((p) => hyp(4, p - 2) - 5, 0, 50)], [one((k) => hyp(k - 3, 5) - sqrt(41), -50, 0)]];
+WANT['ma-line-nearest'] = [nearest((x) => 2 * x + 1, [6, 3], (r) => r * r), nearest((x) => 10 - 3 * x, [7, 9], (r) => r * r), nearest((x) => (25 - 3 * x) / 4, [6, 8], (r) => r)];
+WANT['ma-line-meet'] = [onX((x) => (13 - 2 * x) / 3, (x) => 3 * x - 3), onY((x) => (3 * x - 4) / 2, (x) => (20 - x) / 4), onX((x) => (12 - x) / 2, (x) => 2 * x - 4)];
+const reads = (p, q, last) => all((a, b, x) => abs(a * p[0] + b - p[1]) < 1e-9 && abs(a * q[0] + b - q[1]) < 1e-9 && abs(last((t) => a * t + b, x)) < 1e-9);
+WANT['ma-line-model'] = [reads([3, 14], [6, 23], (f, x) => f(10) - x), reads([4, 170], [13, 125], (f, x) => f(x)), reads([20, 62], [50, 98], (f, x) => f(x) - 110)];
+
 // a card written as a template: put the case into the parts
 const partsOf = (c, k) => (Array.isArray(k.p) ? k.p : c.K.parts.map((p) => (typeof p.answer === 'string' ? { ...p, answer: k[p.answer.slice(1, -1)] } : p)));
 let n = 0; const on2 = box.CARDS.filter((c) => c.subj === 'maths' && !(c.tier > 2));
