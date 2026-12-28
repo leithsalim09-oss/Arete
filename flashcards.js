@@ -231,7 +231,8 @@
     if (s.sprint || s.cram) { while (s.list.length) { const c = F.all().find((x) => x.id === s.list[0]); if (c) return c; s.list.shift(); } return null; }
     const bur = F.buried(now), skip = s.skip || [], cards = F.all().filter((c) => F.inDeck(c, s.deck) && c.queue !== 'suspended' && !bur.has(c.id) && skip.indexOf(c.id) < 0);
     const learning = cards.filter((c) => (c.queue === 'learn' || c.queue === 'relearn')).sort((a, b) => a.due - b.due);
-    if (learning.length && learning[0].due <= now) return learning[0];
+    const gap = s.gap || {}, turn = (c) => (gap[c.id] === undefined ? c.due <= now : gap[c.id] <= (s.n || 0)), ready = learning.find(turn);
+    if (ready) return ready;
     const cn = F.counts(s.deck, now);
     const room = {}, ok = (c, k) => { const t = c.deck.split('::')[0]; if (!room[t]) room[t] = !s.deck && F.resting(t) ? { new: 0, review: 0 } : F.counts(s.deck && s.deck.split('::')[0] === t ? s.deck : t, now); return room[t][k] > 0; };
     const reviews = cn.review ? cards.filter((c) => c.queue === 'review' && c.due <= now && ok(c, 'review')).sort((a, b) => a.due - b.due || (a.id < b.id ? -1 : 1)) : [];
@@ -244,7 +245,9 @@
     }
     if (reviews.length) return reviews[0];
     if (news.length) return news[0];
-    if (learning.length && learning[0].due <= now + p.learnAhead * MIN) return learning[0];
+    // nothing else is left: the one that has waited longest
+    const last = learning.filter((c) => gap[c.id] !== undefined || c.due <= now + p.learnAhead * MIN).sort((a, b) => (gap[a.id] || 0) - (gap[b.id] || 0) || a.due - b.due)[0];
+    if (last) return last;
     return null;
   };
 
@@ -507,7 +510,7 @@
     if (!c) return;
     const now = Date.now(), before = JSON.parse(JSON.stringify(c)), q = c.queue, play = c.type === 'play', re = (s.re = s.re || {});
     const p = F.prefs(), cram = s.cram && !(play && A.playCards.counts(c)), undoRe = Object.assign({}, re), before0 = s.list.slice();
-    if (s.cram && play) { if (g === 0 && !re[c.id]) { re[c.id] = 1; s.list.push(c.id); } } // once more at the end, then it rests
+    if (s.cram && play && cram) { if (g === 0 && !re[c.id]) { re[c.id] = 1; s.list.push(c.id); } } // once more at the end, then it rests
     if (cram) {
       // Redo: the schedule is left alone, but a card you miss comes back later in this redo and is due tomorrow
       if (g === 0) { if (!play) s.list.push(c.id); if (c.queue === 'review' && c.due > F.dayAdd(now, 1)) { c.due = F.dayAdd(now, 1); c.sched = now; } }
@@ -516,6 +519,8 @@
       const ch = F.next(c, g, now, true);
       Object.assign(c, ch);
       c.reps = (c.reps || 0) + 1; c.mod = now; c.sched = now;
+      // a card being learnt waits for a number of other cards, not for minutes (PC.LEARN in play-cards.js)
+      if (play && /learn/.test(c.queue) && !s.sprint) { const k = A.playCards.gap(c); if (s.cram) s.list.splice(Math.min(s.list.length, 1 + k), 0, c.id); else (s.gap = s.gap || {})[c.id] = s.n + 1 + k; }
       if (!play && q === 'review' && g === 0 && c.lapses >= p.leech && (c.lapses - p.leech) % Math.max(1, Math.ceil(p.leech / 2)) === 0 && c.tags.indexOf('leech') < 0) { c.tags.push('leech'); A.toast('Leech: you keep missing this card. It is tagged "leech" so you can rewrite it.'); }
     }
     if (play && s.played) { c.lv = s.played.lv; c.seen = s.played.seen; }
@@ -667,7 +672,7 @@
    one device never undoes a review made on another. */
 (function () {
   const A = window.A;
-  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched', 'lv', 'seen'];
+  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched', 'lv', 'seen', 'goes'];
   A.mergeCards = (a, b) => {
     a = a || {}; b = b || {};
     const del = Object.assign({}, a.cardDel || {}), bd = b.cardDel || {};
