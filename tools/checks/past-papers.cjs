@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
     });
     assert.deepEqual(rule, ['easy', 'hard', 'ok', 'few', 'few']);
     await go('#/past/result?id=maths-2019-1'); assert.match(await text('.pl-bar h1'), /too easy on 1 topic, too hard on 1/);
-    for (let i = 0; i < 2; i++) await p.click('text=Send to Claude to fix');
+    for (let i = 0; i < 2; i++) await p.click('text=Copy what to fix'); await p.waitForFunction(() => /saved in Brain/.test(document.querySelector('.pl-err').textContent));
     assert.equal(await p.evaluate(() => A.state.notes.filter((n) => n.title === A.past.NOTE && /too easy\n- /.test(n.body)).length), 1);
 
     // Economics: the other context and essay, and Section A of Paper 3

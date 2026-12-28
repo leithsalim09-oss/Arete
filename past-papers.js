@@ -124,7 +124,7 @@
   // how many of your compared papers say the same about a topic: { 'topic id|easy': 2 }
   P.times = () => { const n = {}; P.done().forEach((z) => P.compare(z.id).forEach((r) => { const k = r.tid + '|' + r.k; n[k] = (n[k] || 0) + 1; })); return n; };
 
-  /* ---------- sending it to Claude: a Brain note, which Claude reads through the connector ---------- */
+  /* ---------- what to fix: a Brain note, which Claude can also read through the connector. Gives back its words to copy ---------- */
   P.NOTE = 'Past papers against Areté';
   P.note = () => {
     const seen = {}; P.done().forEach((z) => { const x = P.get(z.id); P.compare(z.id).forEach((r) => { if (r.k !== 'easy' && r.k !== 'hard') return; const k = r.tid + r.k, s = seen[k] = seen[k] || { r, x, l: [] }; s.l.push(`${x.title}: real ${r.got}/${r.of} (${r.real}%), Areté ${r.ourGot}/${r.ourOf} (${r.ours}%)`); }); });
@@ -132,5 +132,6 @@
     const list = (k) => Object.values(seen).filter((s) => s.r.k === k).sort((a, b) => b.l.length - a.l.length).map(line).join('\n') || 'None.';
     const body = `#claude #bank\n\nMarks on real past papers against exam style marks in Areté on the same topic, from the ${P.DAYS / 7} weeks before each paper. A gap of ${P.GAP} points or more counts. One paper is a hint, two make it firm.\n\n## Areté is too easy\n${list('easy')}\n\n## Areté is too hard\n${list('hard')}\n\n## What to do\nFor the firm ones, compare the topic's exam style questions with the real ones and change those that don't match. Leave the hints until a second paper agrees.`;
     const n = A.brain.byTitle(P.NOTE); if (n) { n.body = body; n.updated = Date.now(); A.save(); } else A.brain.create(P.NOTE, body);
+    return body.replace(/^#claude #bank\n\n/, '');
   };
 })();

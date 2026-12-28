@@ -64,18 +64,17 @@ nearly over. They are not zero on purpose: straight after reading the answer you
 - "Play the whole topic" on a topic page goes through every card in it. Cards that are new or due count; the others keep
   their dates, and one you miss comes back once at the end and again tomorrow.
 
-## Sending a card to Claude
+## Copying a card
 
 Once a card is marked, "Turn it over" goes back to the question with your answer still on it, and "See the marks" (or Enter) turns it again. It is
-marked once and nothing on the question side can be changed. "Send to Claude" is on both sides. It sends words: a request to be taught the card,
-the question, your answer, the marking and the full marks answer (`lesson` in `play/card.js`). Diagrams go as the data they are drawn from. On an iPad
-or phone it opens the share sheet. On a laptop it copies the words and opens a new chat at claude.ai with them filled in; a card too long for a link is
-pasted instead. `node tools/checks/teach-card.cjs` checks it on every kind of card.
+marked once and nothing on the question side can be changed. "Copy card" is on both sides. It copies words to paste into Claude: a request to be taught
+the card, the question, your answer, the marking, the full marks answer and anything typed in Rough notes (`lesson` in `play/card.js`). Diagrams go as
+the data they are drawn from. `node tools/checks/teach-card.cjs` checks it on every kind of card.
 
 ## Rough notes
 
 "Rough notes" in the top bar opens a sheet beside the card (under it on a narrow screen) to type or write on (Leith, 28 Dec 2026: "build a rough notes
-button i can use during cards"). It starts on Type on a laptop and on Pen on an iPad. Nothing on it is marked, sent or saved. It stays open from card to
+button i can use during cards"). It starts on Type on a laptop and on Pen on an iPad. Nothing on it is marked or saved. "Copy page" copies the sheet with its question as a picture (`docs/copy-page.md`). It stays open from card to
 card, and each card gets a clean sheet, so a card that comes back a few cards later does not show its old working. Undo brings the last card's sheet
 back, "Clear" can be put back, and closing the cards throws every sheet away. Check: `node tools/checks/rough-notes.cjs`.
 

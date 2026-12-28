@@ -59,7 +59,7 @@ function bar(o) {
   if (o.clock) { const t = () => { $('.clock', top).textContent = fmt((Date.now() - o.clock) / 1000); }; t(); tick = setInterval(t, 500); }
 }
 
-/* ---------- a marked card can be sent to Claude to be taught ---------- */
+/* ---------- a marked card can be copied, to paste into Claude and be taught ---------- */
 const COURSE = {cs: 'Eduqas A level Computer Science', econ: 'AQA A level Economics', maths: 'Edexcel A level Maths'};
 // what is on screen as plain text. full: keeps the spaces in code, the labels in pictures, and what was crossed out or wrong
 const plain = (el, full) => {
@@ -91,22 +91,11 @@ THE QUESTION
 ${asked(L, parts)}
 
 MY ANSWER AND HOW IT WAS MARKED
-${marking}${L.why ? '\n\nWHY IT MATTERS\n' + bare(L.why) : ''}`;
-// iPad and phone: the share sheet, where you pick Claude. Laptop: a new Claude chat with the words in it. They are always copied too
-async function send(words, say) {
-  const touch = navigator.maxTouchPoints > 1 && /iPad|iPhone|Android|Macintosh/.test(navigator.userAgent);
-  if (touch && navigator.share) {
-    try { await navigator.share({text: words}); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
-  const copied = navigator.clipboard ? navigator.clipboard.writeText(words).then(() => true, () => false) : Promise.resolve(false);
-  const q = encodeURIComponent(words), fits = q.length < 7000; // a longer link can be refused, so a long card is pasted
-  window.open('https://claude.ai/new' + (fits ? '?q=' + q : ''), '_blank', 'noopener');
-  say(await copied ? (fits ? 'Claude is opening. If the box is empty, paste: the card is copied.' : 'Claude is opening. Paste the card in: it is copied.') : fits ? 'Claude is opening. If the box is empty, turn the card over and send a screenshot.' : 'This card could not be copied. Turn it over and send a screenshot.');
-}
-
+${marking}${ROUGH.text() ? '\n\nMY ROUGH NOTES\n' + ROUGH.text() : ''}${L.why ? '\n\nWHY IT MATTERS\n' + bare(L.why) : ''}`;
 function draw(card, lv, o) {
-  bar(o); ROUGH.page(card.id + ':' + o.done);
+  bar(o);
   const L = level(card, lv, o.force, o.seen), parts = L.parts, states = parts.map(() => ({changed: () => upd()})), t0 = performance.now();
+  ROUGH.page(card.id + ':' + o.done, () => (L.ctx ? `<div>${tex(L.ctx)}</div>` : '') + parts.map((p, i) => (p.after && els[i].hidden ? '' : (p.db ? dbHTML(p.db) : '') + (p.prompt ? `<p>${tex(p.prompt.replace(/\[\[\d+\]\]/g, '____'))}</p>` : ''))).join(''));
   window.scrollTo(0, 0);
   const leftN = Math.min(4, Math.max(0, o.left - 1)), doneN = Math.min(4, o.done);
   stage.innerHTML = `
@@ -118,7 +107,7 @@ function draw(card, lv, o) {
         ${L.ctx ? `<div class="ctx">${tex(L.ctx)}</div>` : ''}
         ${parts.map((p, i) => `<div class="part"${p.after ? ' data-after hidden' : ''}>${p.db ? dbHTML(p.db) : ''}${p.isa ? isaHTML(false, p.isa, p.only) : ''}${p.prompt && p.kind !== 'gaps' ? `<div class="q">${p.code && p.kind !== 'gaps' ? p.prompt : tex(p.prompt)}</div>` : ''}${p.plot ? plotHTML(p.plot) : ''}<div class="ans" data-p="${i}"></div></div>`).join('')}
         <div class="grow"></div>
-        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="line2" data-idk>I don’t know this</button><button class="line2" data-send hidden>Send to Claude</button><button class="ink" id="check" disabled>Check</button></div>
+        <div class="foot"><span class="hint">${parts.some(p => ['sql', 'asm', 'algo', 'bool'].includes(p.kind) || (p.kind === 'type' && p.code)) ? 'Ctrl or Cmd + Enter to check' : 'Enter to check'}</span><button class="line2" data-idk>I don’t know this</button><button class="line2" data-copy hidden>Copy card</button><button class="ink" id="check" disabled>Check</button></div>
         <p class="sent" role="status"></p>
       </section>
       <section class="face bk"></section>
@@ -194,7 +183,7 @@ function draw(card, lv, o) {
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
         ${L.why ? `<p class="why ex">${tex(L.why)}</p>` : ''}
         <div class="next">${o.backIn(gi)}${step}</div>
-        <div class="teach"><button data-turn>Turn it over</button><button data-send>Send to Claude</button></div><p class="sent" role="status"></p>
+        <div class="teach"><button data-turn>Turn it over</button><button data-copy>Copy card</button></div><p class="sent" role="status"></p>
         <div class="say">${got ? `<button data-help aria-pressed="${helped}">Claude helped me</button>` : ''}${got && !helped ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
           ${choosing ? `<div class="which"><p>Which mark should you not have?</p>${can.map((c, i) => `<button data-w="${i}">${tex(c.text)}</button>`).join('')}<button data-w="all">All of them</button></div>` : ''}
           <button data-v="bad" aria-pressed="${note.v === 'bad'}">Something wrong with this card?</button><input placeholder="What would you change?" aria-label="What would you change?" value="${esc(note.txt || '')}"${note.v ? '' : ' hidden'}><p class="told"${note.v ? '' : ' hidden'}>It is on the list for Chat. Tell Chat “fix my cards” when you are done.</p></div>
@@ -203,7 +192,7 @@ function draw(card, lv, o) {
       back.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { states[[...back.querySelectorAll('.part')].indexOf(b.closest('.part'))].appeals.add(+b.dataset.ap); paint(); });
       $('[data-turn]', back).onclick = () => turn(true);
       const words = () => lesson(card, L, parts, [...back.querySelectorAll(':scope > .part')].map(x => plain(x, true)).join('\n\n'), got, total);
-      stage.querySelectorAll('[data-send]').forEach(b => { b.onclick = () => send(words(), t => b.closest('.face').querySelectorAll('.sent').forEach(x => { x.textContent = t; })); });
+      stage.querySelectorAll('[data-copy]').forEach(b => { b.onclick = async () => { const ok = await COPY.words(words()); COPY.say(b, ok ? 'Copied' : 'Not copied'); b.closest('.face').querySelector('.sent').textContent = ok ? 'Paste it into Claude to be taught this card.' : 'This card could not be copied. Turn it over and take a screenshot.'; }; });
       const drop = c => { const s = states[c.i]; if (c.id == null) s.none = true; else { (s.off = s.off || new Set()).add(c.id); s.appeals.delete(c.id); } };
       const on = (q, f) => back.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
       on('[data-help]', () => { helped = !helped; choosing = false; paint(); $('[data-help]', back).focus({preventScroll: true}); });
@@ -223,13 +212,13 @@ function draw(card, lv, o) {
     paint();
     turn(false);
     const front = $('.fr'); front.querySelectorAll('.ans').forEach(e => { e.inert = true; }); // it can be read now but not changed
-    setTimeout(() => { btn.textContent = 'See the marks'; $('.hint', front).hidden = true; $('[data-idk]', front).hidden = true; btn.disabled = false; $('[data-send]', front).hidden = false; }, 300); // once it is out of sight
+    setTimeout(() => { btn.textContent = 'See the marks'; $('.hint', front).hidden = true; $('[data-idk]', front).hidden = true; btn.disabled = false; $('[data-copy]', front).hidden = false; }, 300); // once it is out of sight
   }
 }
 
 /* keyboard: Enter checks and moves on, number keys pick */
 document.addEventListener('keydown', e => {
-  if (!$('.card') || (e.target.closest && e.target.closest('.say, .top, .teach, [data-send]'))) return;
+  if (!$('.card') || (e.target.closest && e.target.closest('.say, .top, .teach, [data-copy]'))) return;
   const inText = /TEXTAREA|INPUT/.test(e.target.tagName);
   if (e.key === 'Enter') {
     // in a written answer Enter checks it and Shift+Enter starts a new line; SQL needs Ctrl or Cmd+Enter
