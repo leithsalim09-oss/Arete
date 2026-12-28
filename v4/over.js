@@ -25,9 +25,10 @@
   const find = (l, a) => { let best = null, top = -1; l.forEach((u, i) => { if (u.t !== a[0]) return; const n = name(l, i), s = (n[1] === a[1] ? 2 : 0) + (n[2] === a[2] ? 2 : 0) + 1 - Math.abs(n[3] - a[3]); if (s > top) { top = s; best = u; } }); return best; };
   // the strokes as points on this page
   const place = (host, S, l) => { if (!S || !S.length) return []; l = l || words(host); const k = host.clientWidth / 1000, seen = new Map(); return S.map((s) => { const id = s.a ? s.a.join('\n') : ''; if (id && !seen.has(id)) seen.set(id, find(l, s.a)); const u = seen.get(id) || { x: s.o[0] * k, y: s.o[1] * k, em: s.o[2] * k }; return s.p.map(([x, y, z]) => [u.x + x * u.em, u.y + y * u.em, z]); }); };
-  // the word a stroke belongs to: a picture it is drawn on, or the nearest word, looking along the line before the lines above and below
+  // the word a stroke belongs to: a picture it is drawn on, or the nearest word, looking along the line before the lines above and below. A flat line is an underline,
+  // so it goes with the words over it when it falls between two lines
   const owner = (l, b) => {
-    const x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2, off = (v, a, w) => Math.max(a - v, 0, v - a - w); let best = -1, least = 1e9;
+    const flat = b[3] - b[1] < 8 && b[2] - b[0] > 12, x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2 - (flat ? 4 : 0), off = (v, a, w) => Math.max(a - v, 0, v - a - w); let best = -1, least = 1e9;
     l.forEach((u, i) => { const d = off(x, u.x, u.w) + off(y, u.y, u.h) * 3; if (u.t === PIC ? !d : d < least) { best = i; least = u.t === PIC ? -1 : d; } }); return best;
   };
 
@@ -54,7 +55,8 @@
     const keep = (p) => {
       const k = I.line(), px = p.map((q) => [q[0] * k, q[1] * k, q[2]]), b = [Math.min(...px.map((q) => q[0])), Math.min(...px.map((q) => q[1])), Math.max(...px.map((q) => q[0])), Math.max(...px.map((q) => q[1]))], l = (list = list || words(host)), t = performance.now();
       // letters written one after the other stay together, on the word the first one was put beside
-      const same = last && last.l === l && t - last.t < 1800 && Math.max(b[0] - last.b[2], last.b[0] - b[2], b[1] - last.b[3], last.b[1] - b[3]) < 34, i = same ? last.i : owner(l, b), u = l[i] || { x: 0, y: 0, em: 16 };
+      const own = owner(l, b), w = l[own], marks = w && b[2] - b[0] > w.w * 0.6 && b[1] < w.y + w.h + 8 && b[3] > w.y - 8; // an underline, a ring or a crossing out is about its own word
+      const same = !marks && last && last.l === l && t - last.t < 1800 && Math.max(b[0] - last.b[2], last.b[0] - b[2], b[1] - last.b[3], last.b[1] - b[3]) < 34, i = same ? last.i : own, u = l[i] || { x: 0, y: 0, em: 16 };
       last = { l, t, b, i }; S.push({ a: l[i] ? name(l, i) : null, o: [near(u.x / k, 10), near(u.y / k, 10), near(u.em / k, 10)], p: px.map((q) => [near((q[0] - u.x) / u.em, 1000), near((q[1] - u.y) / u.em, 1000), near(q[2], 100)]) });
     };
     const busy = (v) => { if (o.busy) o.busy(v); };
