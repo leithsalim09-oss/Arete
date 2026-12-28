@@ -22,16 +22,18 @@
 <link rel="stylesheet" href="v4/v4.css" data-look="v4">
 <link rel="stylesheet" href="v4/topics.css" data-look="v4">
 <link rel="stylesheet" href="v4/climb.css" data-look="v4">
+<link rel="stylesheet" href="v4/past.css" data-look="v4">
 <link rel="stylesheet" href="v4/space.css">
 <link rel="stylesheet" href="v4/big.css">
 <link rel="stylesheet" href="v4/side.css">
+<link rel="stylesheet" href="update.css">
 <link rel="stylesheet" href="space/formulas.css">
 <link rel="stylesheet" href="v4/lessons.css" data-lessons media="not all">
 <script>
 // the two looks never apply together (v4/core.js switches them). This picks the right one before anything is drawn.
 (function () {
   var p = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '');
-  var v4 = /^(|home|season|cards|cards\/all|cards\/topic|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|climb|lessons|lesson|lesson\/done|space)$/.test(p);
+  var v4 = /^(|home|season|cards|cards\/all|cards\/topic|cards\/study|cards\/review|test|papers|papers\/(sit|mark|result)|wheel|quali|quali\/ranked|drivers|days|climb|lessons|lesson|lesson\/done|space|past|past\/(mark|result))$/.test(p);
   document.querySelectorAll('link[data-look]').forEach(function (l) { l.media = (l.dataset.look === 'v4') === v4 ? 'all' : 'not all'; });
   if (/^lesson/.test(p)) document.querySelector('link[data-lessons]').media = 'all';
 })();
@@ -69,6 +71,7 @@
 <script src="aqa-sheet.js"></script>
 <script src="eduqas-sheet.js"></script>
 <script src="unseen.js"></script>
+<script src="past-papers.js"></script>
 <script src="test.js"></script>
 <script src="grades.js"></script>
 <script src="climb.js"></script>
@@ -87,6 +90,7 @@
 <script src="card-order.js"></script>
 <script src="play-cards.js"></script>
 <script src="parts.js"></script>
+<script src="claude-actions.js"></script>
 <script src="card-ratings.js"></script>
 <script src="qtoday.js"></script>
 <script src="sync.js"></script>
@@ -104,7 +108,7 @@
 <script src="packs-econ.js"></script>
 <script src="packs-econ-mock.js"></script>
 <script src="vault/load.js"></script>
-<script src="gallery/home.js?v=119"></script>
+<script src="gallery/home.js?v=120"></script>
 <script src="bounty.js"></script>
 <script src="calculator.js"></script>
 <script src="v4/circuit.js"></script>
@@ -137,6 +141,7 @@
 <script src="v4/sim.js"></script>
 <script src="v4/keep.js"></script>
 <script src="v4/unseen.js"></script>
+<script src="v4/past.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -337,3 +337,6 @@ textarea.plan{min-height:250px}
 .teach button:hover,.line2:hover{background:#0000000d}
 .line2[hidden],.hint[hidden],.sent:empty{display:none}
 .sent{margin-top:10px;font-size:14px;color:var(--ink2)}
+/* "I don't know this" beside Check: neither may shrink into the other, and on a phone the keyboard hint gives way */
+.foot .line2,.foot .ink{flex:none}
+@media(max-width:620px){.fr .foot .hint{display:none}.fr .foot{gap:8px}.fr .foot .line2{padding:0 14px}.fr .foot .ink{margin-left:auto;padding:0 18px}}

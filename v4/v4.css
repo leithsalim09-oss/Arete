@@ -1281,15 +1281,8 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* the corner: sync, calculator, settings, search */
 .util { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.syncdot { width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
-.signin { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 40px; border: 1px solid var(--line2); font-size: 14px; }
 .gear { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--soft); }
 .gear svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.upd, .atelier .mast .upd { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); cursor: pointer; }
-.upd svg, .atelier .mast .upd svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.upd:hover { color: #fff; }
-.upd.on svg { animation: upd 1s linear infinite; }
-@keyframes upd { to { transform: rotate(1turn); } }
 .gear:hover, .find:hover { color: #fff; }
 .util button.cg-launch { width: 44px; height: 44px; padding: 0 !important; border: 0 !important; background: none !important; color: var(--soft) !important; justify-content: center; display: inline-flex; align-items: center; }
 .util .cg-launch span { display: none; }
@@ -1479,7 +1472,6 @@ a.stat:hover { color: #fff; background: #ffffff08; }
 }
 
 /* the top row on tablets and phones */
-.signin { white-space: nowrap; }
 @media (max-width: 1300px) {
   .legs small, .find span, .find kbd { display: none; }
   body:not([data-v=home]) .line { flex-basis: 640px; }
