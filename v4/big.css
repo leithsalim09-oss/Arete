@@ -13,6 +13,14 @@ body:has(.zm-view) { touch-action:manipulation } /* no zoom from a double tap */
 .zm-pill button { width:46px;min-height:44px;display:grid;place-items:center;padding:0;font:500 22px/1 'DM Sans',sans-serif;color:inherit;border-radius:0 }
 .zm-pill button:hover { background:#ffffff1c }
 .zm-pill .zm-pc { font-size:13px;font-variant-numeric:tabular-nums;border:solid #ffffff24;border-width:1px 0 }
+/* writing on the question itself (over.js), wherever a question is shown */
+.inkover { position:relative }
+.inkable { touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none }
+.inkable :is(input,textarea) { -webkit-user-select:text;user-select:text }
+.overink { position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3 }
+.psi { display:contents }
+.pgrid.split .psi { display:block;min-height:100% }
+.zm-view .inkable { touch-action:none }
 @media print {
   .zm-box, .zm-view, .zm-wrap, .zm-page { position:static!important;width:auto!important;height:auto!important;transform:none!important;overflow:visible!important }
   .zm-pill, .zm-ink { display:none!important }

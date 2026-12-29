@@ -44,6 +44,9 @@
     W.changed();
   };
 
+  // writing on the question itself (../v4/over.js), with the same Pen, Rubber and Undo
+  W.over = (host, ink, key, read) => { const o = window.INKOVER(host, (ink[key] = ink[key] || []), { read, rub: () => tool.rub, busy: (v) => { W.writing = v; }, started: () => tool.last.push(() => o.undo()), changed: () => W.inked() }); };
+
   /* ---------- the pen: strokes are points on a page 1000 wide ---------- */
   const tool = (W.tool = { rub: false, last: [] });
   W.pad = (host, ink, key, read) => {

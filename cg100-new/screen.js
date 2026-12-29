@@ -180,12 +180,13 @@
       if (this.i === 0) {
         if (!this.path.length) return;
         // backspace at the start of a template opens it up, keeping what was typed
-        const [n] = this.path.at(-1);
+        const [n, s] = this.path.at(-1);
         const parent = this.rowAt(this.path.slice(0, -1));
-        const kept = slots(parent[n]).flat();
+        const all = slots(parent[n]),
+          kept = all.flat();
         parent.splice(n, 1, ...kept);
         this.path.pop();
-        this.i = n;
+        this.i = n + all.slice(0, s).flat().length; // the cursor stays where it was, after what came before it
         return;
       }
       const t = row[this.i - 1];

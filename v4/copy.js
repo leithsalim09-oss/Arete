@@ -18,19 +18,19 @@
   /* ---------- the picture ---------- */
   const ready = async (d) => { void d.offsetHeight; await Promise.all([...d.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))); if (document.fonts) await document.fonts.ready; };
   const paper = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); return [c, x]; };
-  // list: [{ html: the question, typed: words for its .typed box, pad: a pad's strokes }]
-  const picture = async (list) => {
+  // list: [{ html: the question, typed: words for its .typed box, pad: a pad's strokes, over: what you wrote on the question itself (over.js) }]. whole: keep a long one as one strip
+  const picture = async (list, whole) => {
     const bench = document.createElement('div'); bench.className = 'cpsheet'; bench.inert = true; bench.setAttribute('aria-hidden', 'true');
-    const parts = list.map((o) => { const d = el(o.html), t = d.querySelector('.typed'); if (t) t.textContent = o.typed; bench.append(d); return { d, s: fromPad(o.pad) }; });
+    const parts = list.map((o) => { const d = el(o.html), t = d.querySelector('.typed'); if (t) t.textContent = o.typed; bench.append(d); return { d, s: fromPad(o.pad), over: o.over }; });
     document.body.append(bench);
     try {
-      await ready(bench); let y = 24; parts.forEach((o) => { o.y = y; o.h = o.d.offsetHeight; o.ink = y + o.h + (o.h ? 8 : 0); y = o.ink + (o.s.length ? low(o.s) + 30 : 16); });
+      await ready(bench); let y = 24; parts.forEach((o) => { o.on = o.over && o.over.length ? window.INKOVER.place(o.d, o.over).map((s) => s.flat()) : []; o.y = y; o.h = Math.max(o.d.offsetHeight, Math.ceil(low(o.on))); o.ink = y + o.h + (o.h ? 8 : 0); y = o.ink + (o.s.length ? low(o.s) + 30 : 16); });
       const k = Math.min(SCALE, Math.sqrt(13e6 / (W * y)), 14000 / y), [c, x] = paper(W * k, y * k);
       parts.forEach((o, i) => {
         if (i) { x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = '#c9ccd2'; x.fillRect(LEFT, o.y - 10, WIDE, 1); }
-        x.setTransform(k, 0, 0, k, LEFT * k, o.y * k); window.DRAWSET(x, o.d); x.setTransform(k, 0, 0, k, 0, o.ink * k); o.s.forEach((s) => stroke(x, s));
+        x.setTransform(k, 0, 0, k, LEFT * k, o.y * k); window.DRAWSET(x, o.d); o.on.forEach((s) => stroke(x, s)); x.setTransform(k, 0, 0, k, 0, o.ink * k); o.s.forEach((s) => stroke(x, s));
       });
-      return fold(c);
+      return whole ? c : fold(c);
     } finally { bench.remove(); }
   };
   /* A long answer goes in columns side by side. Whoever reads the picture shrinks it to fit, so one tall strip would come out too small to read.

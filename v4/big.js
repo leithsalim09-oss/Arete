@@ -41,7 +41,7 @@
       if (e.pointerType === 'pen') { penAt = now(); if (pan && !pan.pinch && now() - pan.t < 450) { view.scrollTop = pan.top; view.scrollLeft = pan.left; } halt(); fingers.clear(); return; } // the hand landed first: put the page back
       if (e.pointerType !== 'touch' || now() - penAt < 500 || Math.max(e.width || 0, e.height || 0) > 90) return;
       cancelAnimationFrame(glide); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (fingers.size === 1) { dragged = 0; pan = o.finger && o.finger() && e.target.closest('.pad') ? null : hold(e); }
+      if (fingers.size === 1) { dragged = 0; pan = o.finger && o.finger() && e.target.closest('.pad, .inkable') ? null : hold(e); }
       else { stops.forEach((f) => f()); halt(); const a = wrap.getBoundingClientRect(); dragged = now(); pan = { pinch: mid(), r, at: [a.left, a.top], k: 1 }; }
     }, true);
     view.addEventListener('pointermove', (e) => {
@@ -78,14 +78,14 @@
   ['gesturestart', 'gesturechange', 'touchmove'].forEach((n) => document.addEventListener(n, whole, { passive: false }));
 
   /* draw(x) paints every stroke; x is already set so that the area is 1000 wide. on: what the pen touches. px: a screen pixel in those units, at the zoom you are at */
-  window.INK = (host, draw) => {
+  window.INK = (host, draw, idle = () => false) => { // idle() says there is nothing to show, so no memory is taken
     const c = document.createElement('canvas'), x = c.getContext('2d'), v = host.closest('.zm-view'), Z = v && v.big, pen = Math.min(2, devicePixelRatio || 1); let win = null;
     const line = () => host.clientWidth / 1000, k = () => (Z ? Z.k : 1);
-    const plain = (force) => { const w = Math.round(host.clientWidth * pen), h = Math.round(host.clientHeight * pen); if (!w || (!force && c.width === w && c.height === h)) return; c.width = w; c.height = h; paint(); };
+    const plain = (force) => { const w = Math.round(host.clientWidth * pen), h = Math.round(host.clientHeight * pen); if (idle()) { c.width = c.height = 0; return; } if (!w || (!force && c.width === w && c.height === h)) return; c.width = w; c.height = h; paint(); };
     const paint = () => { const z = line() * (win ? k() * win.d : pen); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(z, 0, 0, z, win ? -win.x * win.d : 0, win ? -win.y * win.d : 0); draw(x); };
     const fit = (force, flat) => {
       if (!Z) { plain(force); return; } if (!host.isConnected) { Z.surfaces.delete(fit); return; }
-      if (flat) { win = null; host.append(c); c.style.cssText = ''; plain(true); return; } if (c.parentNode !== Z.ink) { Z.ink.append(c); force = true; }
+      if (flat) { win = null; host.append(c); c.style.cssText = ''; plain(true); return; } if (c.parentNode !== Z.ink) { Z.ink.append(c); force = true; } if (idle()) { win = null; c.width = c.height = 0; return; }
       const h = host.getBoundingClientRect(), s = Z.view.getBoundingClientRect(), a = [Math.max(0, s.left - h.left), Math.max(0, s.top - h.top), Math.min(h.width, s.right - h.left), Math.min(h.height, s.bottom - h.top)];
       if (a[2] <= a[0] || a[3] <= a[1]) { if (win || force) { win = null; c.width = c.height = 0; } return; }
       if (!force && win && a[0] >= win.x - 1 && a[1] >= win.y - 1 && a[2] <= win.x + win.w + 1 && a[3] <= win.y + win.h + 1) return;

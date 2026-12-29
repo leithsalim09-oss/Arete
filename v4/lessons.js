@@ -80,7 +80,7 @@
   const slateHtml = (l, i) => { const p = l.parts[i]; return `<section class="slate">${top(l, p, p.slide)}${p.teach.map(block).join('')}</section>`; };
   const ask = (l, i, j) => {
     const a = l.parts[i].ask[j], m = (n) => (n ? `<b class="mk">(${n})</b>` : ''), tot = a.parts ? a.parts.reduce((t, x) => t + (x.marks || 0), 0) : a.marks;
-    return `<div class="q">${(a.q || []).map((t) => `<p>${text(t)}</p>`).join('')}${a.eq ? tex(a.eq, true) : ''}${drawn(a)}${a.parts ? a.parts.map((x, n) => `${x.before ? `<p>${text(x.before)}</p>` : ''}${x.eq ? tex(x.eq, true) : ''}<div class="pt"><span>(${'abcdefgh'[n]})</span><p>${text(x.q)}</p>${m(x.marks)}</div>`).join('') : ''}${tot ? `<p class="tot">(Total: ${V.plural(tot, 'mark')})</p>` : ''}</div>`;
+    return `<div class="q" data-q="${i}.${j}">${(a.q || []).map((t) => `<p>${text(t)}</p>`).join('')}${a.eq ? tex(a.eq, true) : ''}${drawn(a)}${a.parts ? a.parts.map((x, n) => `${x.before ? `<p>${text(x.before)}</p>` : ''}${x.eq ? tex(x.eq, true) : ''}<div class="pt"><span>(${'abcdefgh'[n]})</span><p>${text(x.q)}</p>${m(x.marks)}</div>`).join('') : ''}${tot ? `<p class="tot">(Total: ${V.plural(tot, 'mark')})</p>` : ''}</div>`;
   };
   const after = (l, i, j) => { const p = l.parts[i]; return p.after && j === p.ask.length - 1 ? `<p class="after">${text(p.after)}</p>` : ''; };
   // side by side with nothing to teach: the question goes on the board, as it did in class, and the page is all writing space
@@ -130,7 +130,7 @@
       const r = $('.rail [aria-current]'); if (r) { const w = r.parentNode; w.scrollLeft += r.getBoundingClientRect().left - w.getBoundingClientRect().left - Math.max(0, Math.min(60, (w.clientWidth - r.offsetWidth) / 2)); }
       V.loadBook('lesson:' + l.id).then((book) => {
         if (cur() !== l) return;
-        if (LOOK.board === 'white') V.boards(book); else $$('.pad').forEach((h) => { if (h.isConnected) V.pad(h, book, h.dataset.inkKey); });
+        if (LOOK.board === 'white') V.boards(book); else { $$('.pad').forEach((h) => { if (h.isConnected) V.pad(h, book, h.dataset.inkKey); }); $$('.q[data-q]').forEach((h) => V.over(h, book, h.dataset.q)); }
       });
     }
   };

@@ -71,7 +71,7 @@
     app.startPaper({ qs: P.qs.map((q) => A.paperQById(q.id)).filter(Boolean), marks: P.marks, minutes: P.mins, rank: P.rank, R: P.on != null, on: P.on }, { subjectId: P.sid, topicIds: P.topics.slice(), grade: P.rank, sim: { key: P.key, grid: P.start } });
     const p = APP.running(); p.picks = {}; attach(P, p, V.book('paper:' + p.start)); APP.keep(P);
   };
-  const attach = (P, p, book) => { p.picks = p.picks || {}; Object.assign(P, { p, book, t0: p.start, picks: p.picks, ticks: p.ticks, ink: book.pads }); };
+  const attach = (P, p, book) => { p.picks = p.picks || {}; Object.assign(P, { p, book, t0: p.start, picks: p.picks, ticks: p.ticks, ink: book.pads, over: book.over }); };
   APP.resume = async (P, p) => { attach(P, p, await V.loadBook('paper:' + p.start)); const s = p.sim; Object.assign(P, { spent: s.spent && s.spent.length === P.qs.length ? s.spent : P.spent, seen: s.seen || {}, flags: s.flags || {}, tall: s.tall || {}, ai: s.ai || {}, used: p.end ? (p.end - p.start) / 1000 : 0 }); };
   const mine = (P) => !!P && !!P.p && !P.quali && app.ui.paper === P.p;
   APP.keep = (P) => { if (!mine(P)) return; Object.assign(P.p.sim, { spent: P.spent.map((x) => Math.round(x * 10) / 10), seen: P.seen, flags: P.flags, tall: P.tall, ai: P.ai || {}, pg: P.pg, u: P.u }); A.paperKeep(); };
@@ -92,7 +92,7 @@
   // where the race finished, kept with the paper so the results page can say it
   APP.raced = (z, race) => { if (!z) return; z.race = race; app.save(); };
   // one picture of these questions with their writing. l: [{ id, picked, pad }]
-  APP.copy = (l) => V.copyOf(l.map((z) => ({ q: A.paperQById(z.id), picked: z.picked, pad: z.pad })));
+  APP.copy = (l) => V.copyOf(l.map((z) => ({ q: A.paperQById(z.id), picked: z.picked, pad: z.pad, over: z.over })));
   APP.drop = () => app.acts.v4drop();
   APP.at = () => app.parseRoute();
   APP.go = (hash) => { window.parent.location.hash = hash; };
