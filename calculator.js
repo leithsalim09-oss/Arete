@@ -95,6 +95,7 @@
   window.addEventListener('hashchange', () => {
     close();
     // A new paper gets a clean calculator. Minimise/reopen within one paper keeps the entry.
+    // Graphs outlive both: cg100-new/remember.js saves them.
     const side = panels.get('paper');
     if (side) {
       side.remove();

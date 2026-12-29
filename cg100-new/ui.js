@@ -624,6 +624,7 @@
     lcd.querySelectorAll('.line.now, .line.sel').forEach((n) => n.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
     lcd.scrollTop = 0;
     $('say').textContent = a ? '' : HOME[ui.home];
+    ui.after?.();
   }
 
   // ---------- keys ----------
