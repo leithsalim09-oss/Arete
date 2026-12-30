@@ -6,6 +6,7 @@
 .inkgo { pointer-events:auto;height:38px;padding:0 2px;background:none;font:18px/1 Fell,serif;color:#6e2412;white-space:nowrap;min-width:96px;text-align:right;text-decoration:underline;text-decoration-color:#6e241255;text-decoration-thickness:1.3px;text-underline-offset:4px }
 .inkgo:hover, .ct.on .inkgo { color:#a3231a;text-decoration-color:currentColor }
 .inkgo.hot { color:#a3231a;text-decoration-color:#a3231a;text-decoration-style:wavy }
+.ct .ink:has(.inkk) { width:auto } .inkk { display:flex;pointer-events:auto } .inkk button { height:38px;min-width:34px;padding:0 6px;background:none;font:500 15px/1 'DM Sans';font-variant-numeric:lining-nums;color:#6e2412;text-decoration:underline;text-decoration-color:#6e241280;text-decoration-thickness:1.3px;text-underline-offset:4px } .inkk button:hover { color:#a3231a;text-decoration-color:currentColor } .inkk button:disabled { opacity:.4;text-decoration:none }
 .inkbar[data-g=S] s { background:#7f98de }
 .pg .sgr { display:flex;align-items:center;gap:10px;margin:-4px 0 14px }
 .tside .sgr { display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--soft) }
@@ -20,7 +21,7 @@
 /* on a topic's page */
 .tdo .go.big { width:100%;min-height:66px;border-radius:14px;font-size:21px;display:grid;place-content:center;justify-items:center;gap:3px;margin-top:4px } .tdo .go.big small { font:14px 'DM Sans';opacity:.75;margin:0 }
 .cparts { list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft) } .cparts li:before { content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #ffffff66;margin-right:7px } .cparts .on { color:var(--hi) } .cparts .on:before { background:var(--pink);border-color:var(--pink) }
-.kinds { font-size:15px;color:var(--soft);margin:2px 0 0 } .kinds button { background:none;color:var(--pink);min-height:40px;padding:0 5px;text-decoration:underline;text-underline-offset:3px } .kinds button:disabled { color:var(--soft);opacity:.5;text-decoration:none }
+.kindt { margin:2px 0 -4px;font-size:15px } .kindb { display:grid;grid-template-columns:repeat(4,1fr);gap:8px } .kindb button { min-height:48px;border-radius:13px;background:#ffffff0c;border:1px solid var(--line);font:460 18px/1 var(--head);color:var(--hi);transition:.2s } .kindb button:hover { background:#ffffff1c } .kindb button:disabled { opacity:.4 }
 /* sitting one */
 .cbh { max-width:860px;margin:0 auto 14px } .marking .cbh { max-width:1240px } .cbh h1 { font-size:26px;letter-spacing:-.03em } .cbh p { color:var(--soft);font-size:15px;margin-top:3px }
 .cbp i { background:#ffffff12;border-radius:5px;display:grid;place-items:center;font:normal 14px var(--mono);color:var(--soft);min-width:0;overflow:hidden } .cbp .cur { box-shadow:inset 0 0 0 1.5px var(--pink);color:var(--pink) } .cbp .done { background:#3fb88140;color:var(--hi) } .cbp .part { background:#e8bd2e33;color:var(--hi) } .cbp .miss { background:#e5716b33;color:var(--hi) } .cbp .gap { margin-left:10px }
@@ -32,3 +33,5 @@
 @media(max-width:1000px) { .cbr { grid-template-columns:minmax(0,1fr) } }
 @media(max-width:1300px) { .ct .ink { width:160px } .inkbar { flex-basis:44px } .inkgo { font-size:17px } }
 @media(max-width:760px) { #v-papers .sit:has(.cbp) .views { display:none } .sit:has(.cbp) :is(.t, .go) { white-space:nowrap } #v-papers .sit:has(.cbp) .t { font-size:20px } #v-papers .sit:has(.cbp) .go { padding-inline:16px } .ct .ink { width:auto } .ct .inkbar { display:none } .ct>em { display:none } .ct>i { display:none } .ct { justify-content:space-between } .mega2 { font-size:110px } }
+@media(max-width:1300px) { .ct .ink:has(.inkk) { width:auto } .inkk button { min-width:30px;padding:0 5px } }
+@media(max-width:760px) { .ct:has(.inkk) { height:auto;min-height:46px } .ct:has(.inkk) .nm { height:auto;min-height:46px;padding-block:5px } }

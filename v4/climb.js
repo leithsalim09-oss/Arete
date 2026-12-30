@@ -16,9 +16,13 @@
     return `<ol class="rungs" aria-label="Grades">${A.TOPIC_LADDER.slice(0, Math.max(top, i) + 1).map((g, k) => `<li data-g="${g}" class="${k <= i ? 'done' : k === n ? 'now' : ''}"${k === i ? ' aria-current="true"' : ''}><u><s style="width:${k <= i ? 100 : k === n ? Math.max(t && t.prog ? 4 : 0, Math.round(t.prog * 100)) : 0}%"></s></u>${g}</li>`).join('')}</ol>`;
   };
   const press = (id, sub) => `data-act="cbGo" data-t="${esc(id)}"${sub ? ` data-sub="${esc(sub)}"` : ''}`;
+  // Economics: ten multiple choice, or one question of 9, 15 or 25 marks. One with nothing in reach is shown but cannot be pressed
+  V.kindBtns = (id, cls) => `<span class="${cls}" role="group" aria-label="Practise ${esc(name(id))}">${V.marksFor('econ').map((m) => `<button data-act="v4drill" data-t="${esc(id)}" data-m="${m}" aria-label="${m === 'mcq' ? 'Multiple choice' : m + '-marker'}"${V.mkHas('econ', id, m, A.parts.partly(id)) ? '' : ' disabled'}>${V.mkLabel(m)}</button>`).join('')}</span>`;
   // the end of a row in a Mocks book: written on the page, not a button stuck on it
   V.climbInk = (t, id, sub) => {
     const c = t && t.climb, hot = c && (c.cur || c.due || t.ready), none = !t || (!t.next && !t.g), next = t ? t.next : (C.rungs(id)[0] || {}).g, p = t ? t.prog : 0;
+    // Economics: pick the kind of question from the row (Leith, 30 Dec 2026). A round, lap or defence that is waiting keeps its button beside them
+    if (sidOf(id) === 'econ') return `${hot ? `<button class="inkgo hot" ${press(id, sub)}>${esc(C.word(t))}</button>` : ''}${V.kindBtns(id, 'inkk')}`;
     return `${next ? `<span class="inkbar" data-g="${next}" title="${pct(p * 100)} of the way to ${next}"><s style="width:${Math.round(p * 100)}%"></s></span>` : ''}<button class="inkgo${hot ? ' hot' : ''}" ${press(id, sub)}>${esc(none ? 'Go for ' + ((C.rungs(id)[0] || {}).g || 'B') : C.word(t))}</button>`;
   };
   // the panel on a topic's own page
@@ -30,8 +34,8 @@
     return `<h2>${esc(h)}</h2><p class="soft">${esc(t ? C.say(t) : `Short rounds fill the bar. Then you claim ${next}.`)}${half ? ' Rounds stay on the parts you’ve done.' : ''}</p>
       ${next && !c.due ? (mc ? `<div class="two2">${[['Multiple choice', Math.min(100, mc.mc / mc.of * 100), `${mc.mc} of your last ten, needs ${mc.of}`], ['Written', mc.w, pct(mc.w)]].map(([a, p, b]) => `<div class="fillb" data-g="${next}"><span>${a}<em>${b}</em></span><u><s style="width:${p}%"></s></u></div>`).join('')}</div>` : `<div class="fillb" data-g="${next}"><u><s style="width:${c.p}%"></s></u></div>`) : ''}
       <button class="go big" ${press(id)}>${esc(word)}<small>${esc(sub)}</small></button>
-      ${next && parts.length > 1 ? `<ul class="cparts" aria-label="Parts of this topic">${parts.map((p) => `<li class="${c.left.includes(p) ? '' : 'on'}">${esc(p)}</li>`).join('')}</ul>` : ''}
-      ${sid === 'econ' ? `<p class="kinds">Or just practise: ${V.marksFor(sid).map((m) => `<button data-act="v4drill" data-t="${esc(id)}" data-m="${m}"${V.mkHas(sid, id, m, half) ? '' : ' disabled'}>${m === 'mcq' ? 'multiple choice' : 'a ' + m + '-marker'}</button>`).join('')}</p>` : ''}`;
+      ${sid === 'econ' ? `<p class="soft kindt">Or pick the question</p>${V.kindBtns(id, 'kindb')}` : ''}
+      ${next && parts.length > 1 ? `<ul class="cparts" aria-label="Parts of this topic">${parts.map((p) => `<li class="${c.left.includes(p) ? '' : 'on'}">${esc(p)}</li>`).join('')}</ul>` : ''}`;
   };
 
   /* ---------- starting ---------- */
