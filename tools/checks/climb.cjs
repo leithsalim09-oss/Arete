@@ -76,6 +76,14 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
   assert.match(await sit(e, (s) => (s.mc ? (s.i < 4 ? 1 : 0) : 1), 'econ-miss'), /Not this time/); assert.equal((await look(e)).g, ''); assert.match(await p.innerText('.rsay'), /Multiple choice was 4 of 10 and it needs 6/);
   await on(38); await rounds(e, 1, async () => (await look(e)).ready); await on(39); assert.match(await sit(e, () => 1, 'econ-pole'), /Pole/); assert.equal((await look(e)).g, 'B');
   await sit(e, () => 0); assert.ok((await look(e)).half.w === 0 && (await look(e)).half.mc === 0);
+  /* ---------- Economics: pick the kind of question, on the topic page and in the Mocks book ---------- */
+  const gv = await id('Government intervention'), kinds = ['mcq', '9', '15', '25'];
+  for (const [h, sel] of [['#/wheel?t=' + encodeURIComponent(gv), '.kindb'], ['#/test?subject=econ', `.inkk:has([data-t="${gv}"])`]]) for (const k of kinds) {
+    await p.evaluate((y) => { A.ui.paper = null; location.hash = y; }, h); await p.waitForSelector(`${sel} [data-m="${k}"]`); assert.deepEqual(await p.$$eval(`${sel} button`, (l) => l.map((b) => b.dataset.m)), kinds);
+    await p.click(`${sel} [data-m="${k}"]`); await p.waitForFunction(() => A.ui.paper && A.ui.paper.ids && A.ui.paper.ids.length); const got = await p.evaluate(() => A.ui.paper.ids.map(A.paperQById).map((q) => [q.topicId, q.type === 'mcq' ? 'mcq' : String(A.qMarks(q))]));
+    assert.equal(got.length, k === 'mcq' ? 10 : 1, k); assert.ok(got.every((x) => x[0] === gv && x[1] === k), k + ' from ' + h);
+  }
+  await p.evaluate(() => { A.ui.paper = null; });
   /* ---------- papers fill the bar, rounds are not today's paper ---------- */
   const x = await p.evaluate(() => { const t = A.state.subjects.flatMap((s) => s.topics).find((z) => z.name.startsWith('1.8.4')).id, qs = A.climb.rungs(t)[0].pool.slice(0, 3), mv = A.climb.paper(t, qs.map((q) => ({ q, score: 1, marks: A.qMarks(q) })), Date.now()); return [mv, A.state.climbs[t]]; }); assert.equal(x[0], null, 'nothing before a topic has any work on it');
   /* ---------- the old grades ---------- */

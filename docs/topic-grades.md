@@ -40,6 +40,13 @@ It replaced the 10, 20 and 40 mark buttons in the Mocks books. Those gave no way
 - An **easier round** takes drills first, none harder than the grade it is for, up to five or 6 marks. If there are too few, the questions of the
   grade below (or the easiest ones) fill it up.
 
+## Economics: pick the question
+
+MCQ, 9, 15 and 25 (`V.kindBtns`) sit under the main button on an Economics topic's page and at the end of its row in the Mocks book, where
+"Go for B" was (Leith, 30 December 2026: after a lesson they want to go straight to a 9-marker). Each opens a paper of just that kind on the topic,
+ten multiple choice or one question, at the grade being climbed. It fills the bar like any other paper. A round, claim or defence that is waiting
+still shows in the row, before the four.
+
 ## Claiming the grade: a pole lap
 
 - "Claim your grade" opens a lap of about 22 marks in Q1, Q2 and Q3, on the clock, against a tower with a fixed pole. Pole is 75% of the marks
