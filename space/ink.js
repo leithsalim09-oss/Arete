@@ -130,7 +130,8 @@
     let act = null, sel = null, penAt = -1e9, inkAt = -1e9, penSeen = false, hover = null, dirty = null;
     const past = new WeakMap(); // page -> { undo, redo }
     const hist = () => { let h = past.get(page); if (!h) past.set(page, h = { undo: [], redo: [] }); return h; };
-    const snap = () => ({ s: page.s, q: page.q, qh: page.qh, mark: page.mark });
+    // History entries own their stroke list and mark data, so later edits cannot alter an older snapshot.
+    const snap = () => ({ s: page.s.slice(), q: page.q, qh: page.qh, mark: page.mark ? { ...page.mark } : page.mark });
 
     /* ---- drawing ---- */
     const back = () => Math.min(dpr * z, SHARP); // pixels per unit: one canvas pixel is one screen pixel, so the writing is never stretched
@@ -236,8 +237,18 @@
     };
 
     /* ---- changing the page ---- */
-    const commit = (change, keep) => { const h = hist(); h.undo.push(snap()); if (h.undo.length > 300) h.undo.shift(); h.redo = []; Object.assign(page, change); page.at = Date.now(); if (!keep) grow(); on.change && on.change(page, change); };
-    const jump = (from, to) => { const h = hist(); if (!h[from].length) return false; h[to].push(snap()); const s = h[from].pop(), q = page.q !== s.q || page.mark !== s.mark; Object.assign(page, s); page.at = Date.now(); clear(); bare(cur); grow(); place(); on.change && on.change(page, s, q); return true; };
+    const keepHistory = (list, value) => { list.push(value); if (list.length > 300) list.shift(); };
+    const commit = (change, keep) => { const h = hist(); keepHistory(h.undo, snap()); h.redo = []; Object.assign(page, change); page.at = Date.now(); if (!keep) grow(); on.change && on.change(page, change); };
+    const jump = (from, to) => {
+      // Finish the gesture first. Otherwise a stroke still in progress can be committed
+      // after the undo, making it look as though undo randomly failed.
+      if (act) end(null, false);
+      if (sel) { settle(); clear(); }
+      const h = hist(); if (!h[from].length) return false;
+      keepHistory(h[to], snap());
+      const s = h[from].pop(), q = page.q !== s.q || page.mark !== s.mark;
+      Object.assign(page, s); page.at = Date.now(); clear(); bare(cur); grow(); place(); on.change && on.change(page, s, q); return true;
+    };
     const clear = () => { if (hide) { const b = sel ? sel.b : null; hide = null; if (b) patch(b); } sel = null; wipe(); on.select && on.select(null); };
 
     /* ---- writing ---- */
@@ -277,7 +288,7 @@
         }
         end();
       });
-      if (changed) { if (!act.did) { const h = hist(); h.undo.push(snap()); h.redo = []; act.did = true; } page.s = out; patch(changed); }
+      if (changed) { if (!act.did) { const h = hist(); keepHistory(h.undo, snap()); h.redo = []; act.did = true; } page.s = out; patch(changed); }
     };
     const inside = (poly, x, y) => { let c = false; for (let i = 0, j = poly.length - 3; i < poly.length; j = i, i += 3) if ((poly[i + 1] > y) !== (poly[j + 1] > y) && x < (poly[j] - poly[i]) * (y - poly[i + 1]) / (poly[j + 1] - poly[i + 1]) + poly[i]) c = !c; return c; };
     const choose = (list) => { sel = { list, b: all(list), dx: 0, dy: 0, m: 1 }; sel.o = [sel.b[0], sel.b[1]]; drawLive(); on.select && on.select(client()); };
