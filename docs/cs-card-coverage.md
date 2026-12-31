@@ -3,7 +3,7 @@
 Eduqas A level Computer Science, Component 2 first because it is the February mock. The lines are in our own words. Each id is a card in `play/`.
 J is recognise, Q is recall and K is use. When you add or remove a card, change its line here.
 
-Computer architecture and Networks have Learn screens and have been checked card by card (31 December 2026) against the paper breakdowns, examiner report notes and spec list in `docs/`. The original specification, papers and mark schemes are not in this repo, so they were not checked against those.
+Computer architecture, Networks and Data representation have Learn screens and have been checked card by card (31 December 2026) against the paper breakdowns, examiner report notes and spec list in `docs/`. The original specification, papers and mark schemes are not in this repo, so they were not checked against those.
 
 ## Question types
 
@@ -50,6 +50,24 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 | Transfer time, with 1024 for bytes and 1000 for bits | 4 | `cs-transfer` |
 | Upload time with an overhead for each file, then choose a provider and justify it | 6 + 2 | `cs-cloud-upload`, `cs-provider-justify` |
 
+### Data representation
+
+| Asked | Marks | Cards |
+|---|---|---|
+| Convert hexadecimal to 8 bit binary and add, showing carries | 4 | `cs-bin-add`, `cs-convert` |
+| Two's complement: demonstrate a sum, or add a negative hexadecimal number | 2 to 4 | `cs-twos-add`, `cs-twos-subtract` |
+| Describe how a two's complement number is made, with an example | 2 | `cs-twos-how`, `cs-neg-16` |
+| Read or write sign and magnitude | 1 | `cs-sign-magnitude`, `cs-sign-vs-twos` |
+| Add in hexadecimal, and say why it is used | 2 | `cs-hex-add`, `cs-why-hex` |
+| Multiply or divide with a shift, and what goes wrong when bits are lost | 1 to 2 | `cs-left-shift` |
+| Complete a table for an arithmetic shift right | 3 | `cs-arith-right`, `cs-logical-arith` |
+| Denary to floating point, and back | 3 to 4 | `cs-fp-encode`, `cs-fp-encode-neg`, `cs-fp-decode`, `cs-fp-decode-neg` |
+| The effect of changing how the bits are split | 2 | `cs-mantissa-exponent` |
+| Floating point against integer | 2 | `cs-float-tradeoff`, `cs-int-float` |
+| Why some numbers can't be stored exactly, with an example | 3 | `cs-not-exact` |
+| The closest value that can be stored, and its errors | 3 + 3 | `cs-nearest-stored`, `cs-trunc-round` |
+| Explain normalising, overflow, underflow, truncating and rounding | 2 to 3 | `cs-why-normalise`, `cs-overflow`, `cs-underflow`, `cs-trunc-vs-round` |
+
 ## Component 2
 
 ### 1 Hardware and communication
@@ -94,21 +112,21 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 
 | Spec line | Cards |
 |---|---|
-| Bit, byte and word | `cs-bit-byte-word` QK |
-| Binary and hexadecimal | `cs-why-hex` QK, `cs-hex-add` QK, `cs-bin-add` QK, `cs-convert` QK |
-| How characters and numbers are stored | `cs-types-storage` JQ, `cs-text-storage` QK, `cs-unicode` QK |
-| Character sets | `cs-unicode` QK, `cs-text-storage` QK |
+| Bit, byte and word | `cs-bit-byte-word` JQK |
+| Binary and hexadecimal | `cs-why-hex` JQK, `cs-hex-add` JQK, `cs-bin-add` JQK, `cs-convert` JQK |
+| How characters and numbers are stored | `cs-types-storage` JQ, `cs-text-storage` JQK, `cs-unicode` JQK |
+| Character sets | `cs-unicode` JQK, `cs-text-storage` JQK, `cs-charset-what` JQK |
 | Data types and choosing one | `cs-types-storage` JQ, `cs-type-choice` JK |
-| How much storage data needs | `cs-text-storage` QK, `cs-record-position` QK, `cs-types-storage` JQ |
-| Binary addition | `cs-bin-add` QK, `cs-twos-add` JQK |
-| Two’s complement, and sign and magnitude | `cs-twos-add` JQK, `cs-twos-subtract` QK, `cs-neg-16` QK, `cs-int-range` QK, `cs-sign-magnitude` QK, `cs-sign-vs-twos` QK |
-| What floating point is and when it is used | `cs-fixed-point` QK, `cs-fixed-float` QK, `cs-why-normalise` QK, `cs-is-normalised` Q, `cs-mantissa-exponent` QK |
-| Integer against floating point | `cs-int-float` QK, `cs-fixed-float` QK |
-| Converting between denary and floating point | `cs-fp-encode` JQK, `cs-fp-decode` JQK, `cs-fp-decode-neg` Q, `cs-fp-encode-neg` Q |
-| Truncation, rounding and accuracy | `cs-trunc-round` QK, `cs-trunc-vs-round` Q, `cs-nearest-stored` JQ, `cs-not-exact` QK |
-| Logical and arithmetic shifts | `cs-left-shift` QK, `cs-arith-right` QK, `cs-logical-arith` QK |
-| Shifts inside algorithms | `cs-bitmap-shift` JQK, `cs-shift-code` QK |
-| Overflow and underflow | `cs-overflow` QK, `cs-underflow` QK |
+| How much storage data needs | `cs-text-storage` JQK, `cs-record-position` QK, `cs-types-storage` JQ |
+| Binary addition | `cs-bin-add` JQK, `cs-twos-add` JQK |
+| Two’s complement, and sign and magnitude | `cs-twos-add` JQK, `cs-twos-subtract` JQK, `cs-neg-16` JQK, `cs-int-range` JQK, `cs-sign-magnitude` JQK, `cs-sign-vs-twos` JQK, `cs-twos-how` JQK |
+| What floating point is and when it is used | `cs-fixed-point` JQK, `cs-fixed-float` JQK, `cs-why-normalise` JQK, `cs-is-normalised` Q, `cs-mantissa-exponent` QK |
+| Integer against floating point | `cs-int-float` JQK, `cs-fixed-float` JQK, `cs-float-tradeoff` JQK |
+| Converting between denary and floating point | `cs-fp-encode` JQK, `cs-fp-decode` JQK, `cs-fp-decode-neg` JQ, `cs-fp-encode-neg` JQ |
+| Truncation, rounding and accuracy | `cs-trunc-round` JQK, `cs-trunc-vs-round` JQ, `cs-nearest-stored` JQ, `cs-not-exact` JQK |
+| Logical and arithmetic shifts | `cs-left-shift` JQK, `cs-arith-right` JQK, `cs-logical-arith` JQK |
+| Shifts inside algorithms | `cs-bitmap-shift` JQK, `cs-shift-code` JQK |
+| Overflow and underflow | `cs-overflow` JQK, `cs-underflow` JQK |
 
 ### 4 Organisation and structure of data
 
