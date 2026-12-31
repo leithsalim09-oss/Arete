@@ -5,7 +5,7 @@ const { open } = require('../play/page.js'), LIST = require('./cs-marking.json')
 (async () => {
   const errs = [], { b, p } = await open([], errs), out = await p.evaluate((list) => list.map(([id, lv, ci, pi, text, want]) => {
     const c = CARDS.find((x) => x.id === id); if (!c || !c[lv]) return { id, lv, bad: 'no such card or level' };
-    const q = PK.level(c, lv, ci).parts[pi], r = PK.KINDS.type.mark(q, { val: text });
+    const q = PK.level(c, lv, ci).parts[pi], r = PK.KINDS[q.kind].mark(q, { [q.kind === 'compare' ? 'v' : 'val']: text });
     return { id, lv, text, want, got: r.got, total: r.total, pts: r.pts.map((x) => x.text) };
   }), LIST);
   await b.close(); const bad = out.filter((r) => r.bad || r.got !== r.want);

@@ -3,7 +3,7 @@
 Eduqas A level Computer Science, Component 2 first because it is the February mock. The lines are in our own words. Each id is a card in `play/`.
 J is recognise, Q is recall and K is use. When you add or remove a card, change its line here.
 
-Computer architecture has Learn screens and has been checked card by card (31 December 2026) against the paper breakdowns, examiner report notes and spec list in `docs/`. The original specification, papers and mark schemes are not in this repo, so it was not checked against those.
+Computer architecture and Networks have Learn screens and have been checked card by card (31 December 2026) against the paper breakdowns, examiner report notes and spec list in `docs/`. The original specification, papers and mark schemes are not in this repo, so they were not checked against those.
 
 ## Question types
 
@@ -33,6 +33,23 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 | Recommend storage for a job and justify it | 3 | `cs-storage-justify`, `cs-drive-choice` |
 | QR codes: advantages, and other uses | 3 and 4 | `cs-qr`, `cs-qr-uses` |
 
+### Networks
+
+| Asked | Marks | Cards |
+|---|---|---|
+| Describe the functions of a switch, a router, a multiplexer | 3 each | `cs-kit-roles`, `cs-router-switch`, `cs-multiplexer` |
+| Why multiplexing is needed, its kinds, and a disadvantage | 2 to 6 | `cs-mux-why`, `cs-tdm-fdm`, `cs-mux-drawback` |
+| Describe serial and parallel transmission, with a use of each | 4 | `cs-serial-parallel` |
+| Simplex, half duplex and full duplex | 3 | `cs-duplex`, `cs-duplex-choose` |
+| How collisions happen and are dealt with, and why a ring avoids them | 3 to 4, 2 | `cs-csma`, `cs-ring`, `cs-wireless-protocol` |
+| The roles of TCP and IP, the handshake, and what happens to the packets | 2, 4 | `cs-tcp-ip-roles`, `cs-handshake`, `cs-tcp-file` |
+| Why protocols matter | from the 2023 report | `cs-protocol-what`, `cs-standards`, `cs-tcpip-use` |
+| Name a protocol or say what it does: HTTP, FTP, SMTP, IMAP, DHCP, UDP | 1 to 4 | `cs-name-protocol`, `cs-http-https`, `cs-ftp`, `cs-smtp-imap`, `cs-dhcp`, `cs-tcp-udp` |
+| Work out link costs, then the lowest cost route | 2 + 1, or 4 | `cs-link-costs`, `cs-cost-route` |
+| What makes one route better than another | 4 | `cs-route-factors`, `cs-routing-table` |
+| Transfer time, with 1024 for bytes and 1000 for bits | 4 | `cs-transfer` |
+| Upload time with an overhead for each file, then choose a provider and justify it | 6 + 2 | `cs-cloud-upload`, `cs-provider-justify` |
+
 ## Component 2
 
 ### 1 Hardware and communication
@@ -52,26 +69,26 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 | How suitable a voice system is | `cs-voice-proscons` JQ, `cs-voice-suit` K |
 | Comparing secondary storage devices | `cs-hdd-ssd` JQ, `cs-optical` QK, `cs-drive-choice` K, `cs-flash-card` JQK, `cs-why-secondary` JQK, `cs-storage-justify` JQ |
 | Fragmentation and defragmentation | `cs-defrag` JQK |
-| Networks and how they exchange data | `cs-lan-wan` QK, `cs-router-switch` JQK, `cs-switching` QK, `cs-packet` QK |
-| Why networking standards matter | `cs-standards` Q, `cs-tcpip-use` Q, `cs-why-layers` Q |
-| Protocols: HTTP, FTP, SMTP, IMAP, DHCP, TCP/IP, UDP and wireless | `cs-http-https` QK, `cs-ftp` Q, `cs-smtp-imap` JQK, `cs-dhcp` JQK, `cs-tcp-ip-roles` JQK, `cs-tcp-udp` JQK, `cs-tcpip-layers` JQK, `cs-wireless-protocol` JQK, `cs-name-protocol` JQ |
+| Networks and how they exchange data | `cs-lan-wan` JQK, `cs-router-switch` JQK, `cs-switching` JQK, `cs-packet` JQK, `cs-kit-roles` JQK |
+| Why networking standards matter | `cs-standards` JQ, `cs-tcpip-use` JQ, `cs-why-layers` JQ, `cs-protocol-what` JQK |
+| Protocols: HTTP, FTP, SMTP, IMAP, DHCP, TCP/IP, UDP and wireless | `cs-http-https` JQK, `cs-ftp` JQ, `cs-smtp-imap` JQK, `cs-dhcp` JQK, `cs-tcp-ip-roles` JQK, `cs-tcp-udp` JQK, `cs-tcpip-layers` JQK, `cs-wireless-protocol` JQK, `cs-name-protocol` JQ, `cs-tcp-file` JQK |
 | Handshaking | `cs-handshake` JQK, `cs-page-journey` JQK |
-| Uses that need portable devices to connect to a network | `cs-portable-uses` QK, `cs-usb-bluetooth` Q, `cs-byod-risks` Q |
-| Wireless hardware and technologies | `cs-wireless-kit` QK, `cs-wireless-choice` K, `cs-wireless-secure` QK, `cs-usb-bluetooth` Q |
+| Uses that need portable devices to connect to a network | `cs-portable-uses` JQK, `cs-usb-bluetooth` JQ, `cs-byod-risks` Q |
+| Wireless hardware and technologies | `cs-wireless-kit` JQK, `cs-wireless-choice` K, `cs-wireless-secure` JQK, `cs-usb-bluetooth` JQ |
 
 ### 2 Data transmission
 
 | Spec line | Cards |
 |---|---|
-| Serial and parallel transmission | `cs-serial-parallel` QK |
-| Simplex, half duplex and full duplex | `cs-duplex` JQ, `cs-duplex-choose` K |
-| Multiplexing and switching | `cs-multiplexer` QK, `cs-mux-drawback` Q, `cs-tdm-fdm` QK, `cs-switching` QK, `cs-router-switch` JQK |
-| What a packet holds | `cs-packet` QK |
-| Collisions, how they are found and dealt with | `cs-csma` JQK, `cs-ring` Q, `cs-wireless-protocol` JQK |
-| Routing | `cs-ip-mac` QK, `cs-router-switch` JQK, `cs-routing-table` QK |
-| Transfer rates | `cs-transfer` JQK, `cs-real-rate` Q, `cs-cloud-upload` JQK |
-| Lowest cost routes | `cs-cost-route` JQK, `cs-routing-table` QK |
-| The internet as a worldwide network | `cs-lan-wan` QK, `cs-dns` JQK, `cs-backbone` QK, `cs-page-journey` JQK |
+| Serial and parallel transmission | `cs-serial-parallel` JQK |
+| Simplex, half duplex and full duplex | `cs-duplex` JQK, `cs-duplex-choose` K |
+| Multiplexing and switching | `cs-multiplexer` JQK, `cs-mux-drawback` JQ, `cs-tdm-fdm` JQK, `cs-switching` JQK, `cs-router-switch` JQK, `cs-mux-why` JQ, `cs-kit-roles` JQK |
+| What a packet holds | `cs-packet` JQK |
+| Collisions, how they are found and dealt with | `cs-csma` JQK, `cs-ring` JQ, `cs-wireless-protocol` JQK |
+| Routing | `cs-ip-mac` JQK, `cs-router-switch` JQK, `cs-routing-table` JQK |
+| Transfer rates | `cs-transfer` JQK, `cs-real-rate` JQ, `cs-cloud-upload` JQK, `cs-provider-justify` JQ |
+| Lowest cost routes | `cs-cost-route` JQK, `cs-routing-table` JQK, `cs-link-costs` JQK, `cs-route-factors` JQK |
+| The internet as a worldwide network | `cs-lan-wan` JQK, `cs-dns` JQK, `cs-backbone` JQK, `cs-page-journey` JQK |
 
 ### 3 Data representation and data types
 
