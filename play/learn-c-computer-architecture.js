@@ -357,5 +357,53 @@ Object.assign(LEARN, {
   lines: ['An <b>output device</b> gives something to the user. It can be something to see, hear, touch or hold.',
     'To choose one, ask which sense the user has free, and whether they need to keep what comes out.'],
   eg: 'A smoke alarm makes a noise, because you might be asleep. A picture would be no use.',
-  ask: {q: 'A phone in your pocket has to tell you about a message without making a sound. What should it use?', options: ['Vibration', 'A ringtone', 'A brighter screen', 'A printer'], why: 'You can’t see it and it must be silent, so that leaves touch.'}}
+  ask: {q: 'A phone in your pocket has to tell you about a message without making a sound. What should it use?', options: ['Vibration', 'A ringtone', 'A brighter screen', 'A printer'], why: 'You can’t see it and it must be silent, so that leaves touch.'}},
+
+/* ---------- question types that had no card of their own ---------- */
+'cs-status-register': {
+  lines: ['Most registers hold one number. The <b>status register</b> is different: each of its bits is a separate yes or no, called a <b>flag</b>.',
+    'After each sum, the ALU sets the flags. One says “was that zero?” Another says “was that negative?” Later instructions can look.'],
+  eg: '<pre>            zero   negative\n6 − 2        0        0\n6 − 6        1        0\n6 − 9        0        1</pre>',
+  ask: {q: 'What in a car is most like the status register?', options: ['The row of warning lights', 'The steering wheel', 'The fuel tank', 'The engine'], why: 'Each light is on or off and tells you one thing about how the car is doing.'}},
+'cs-xor-trace': {
+  lines: ['<b>XOR</b> compares two bits. It gives 1 if they are different, and 0 if they are the same.',
+    'With a row of bits, do each column by itself. Nothing is carried over.'],
+  eg: '<pre>0 1 0 1\n0 0 1 1\n-------\n0 1 1 0</pre>',
+  ask: {q: 'A light on the stairs has a switch at the top and one at the bottom. It is on only when the switches are set differently. Both are now up. What is the light doing?', options: ['It is off', 'It is on', 'It is flashing'], why: 'The two are the same, so XOR gives 0.'}},
+'cs-parallel-rewrite': {
+  lines: ['Two lines can run at the same time if neither one uses a value that the other works out.',
+    'To make a chain of lines <b>independent</b>, write each one using only values you had at the start.'],
+  eg: '<pre>g = h + i\nk = g * 2     waits for g\nk = h * 2     does not wait</pre>',
+  ask: {q: 'Sam makes the sandwiches. Which job can Ali do without waiting for Sam?', options: ['Pour the drinks', 'Cut the sandwiches in half', 'Wrap the sandwiches', 'Taste a sandwich'], why: 'The other three all need something Sam has not finished.'}},
+'cs-speedup-discuss': {
+  lines: ['A <b>speed-up</b> of 3 means three times as fast. To read a table of them, look down a column, then across a row.',
+    'Down a column shows what more processors do. Across a row shows what changing the program does.',
+    'Then say why, and use numbers from the table.'],
+  eg: 'One wall takes 4 hours to paint and 1 hour to dry. More painters cut the 4. Nobody can cut the 1.',
+  ask: {q: 'Tips in a jar go 10, 18, 19, 19 as more staff are added. What is the best comment?', options: ['It rises at first and then hardly changes', 'It doubles every time', 'It falls as staff are added', 'It rises by the same amount each time'], why: 'Say the shape, then quote a number that shows it.'}},
+'cs-render-why': {
+  lines: ['A film is a long run of still pictures called <b>frames</b>. In an animated film, a computer has to draw every one.',
+    'Drawing a finished picture is called <b>rendering</b>. It has to work out how light falls on everything you can see.'],
+  eg: 'One frame may take an hour. A 90 minute film would keep a single computer busy for years.',
+  ask: {q: 'A class has to colour in 300 posters by tomorrow. What helps most?', options: ['Giving everybody a few posters each', 'Giving one person a better pen', 'Doing them in alphabetical order', 'Asking one person to start early'], why: 'Nobody has to wait for anybody else’s poster.'}},
+'cs-parallel-develop': {
+  lines: ['One cook follows a recipe from top to bottom. With four cooks, somebody has to plan who does what, and make sure two of them don’t salt the same soup.',
+    'Programs are the same. The parts may finish in a different order each time, so a fault can come and go.'],
+  eg: 'Two people edit the same shopping list on paper copies. Each adds one thing. Whichever copy is kept, one thing is missing.',
+  ask: {q: 'Your tap drips, but never when the plumber is there. Why is it hard to mend?', options: ['The plumber can’t see it go wrong', 'The tap is too cold', 'The plumber has too many tools', 'Taps can only be mended once'], why: 'Faults that come and go are the hardest kind.'}},
+'cs-why-secondary': {
+  lines: ['RAM is the desk you work at. <b>Secondary storage</b> is the cupboard: hard disks, solid state drives and discs.',
+    'You can’t work inside the cupboard, but it is roomy, and things are still there after you lock up and go home.'],
+  eg: 'Open a photo and it is copied from the drive into RAM. Close it and the one on the drive is still there.',
+  ask: {q: 'Your desk is cleared every night. Where should a half finished project go?', options: ['In the cupboard', 'On the desk', 'On somebody else’s desk'], why: 'Only the cupboard is left alone overnight.'}},
+'cs-storage-justify': {
+  lines: ['Some questions ask you to choose and then <b>justify</b>, which means give reasons for this job.',
+    'Name one kind of storage. Then take two facts from the question and say how your choice deals with each.'],
+  eg: '“I’d take a bike, because the path is too narrow for a car and there is nowhere to park.” One choice, two reasons from the situation.',
+  ask: {q: 'You choose boots for a walk over wet, rocky ground. Which reason would get the mark?', options: ['They grip on wet rock', 'They are nice boots', 'They were in the shop', 'Everybody wears boots'], why: 'It uses a fact from the question. The others would fit any walk.'}},
+'cs-qr-uses': {
+  lines: ['A QR code just holds text. What happens next depends on how the text begins.',
+    'If the phone sees it is a certain kind of thing, it offers to do the right job with it.'],
+  eg: 'Text that starts https: makes the phone offer to open a web page.',
+  ask: {q: 'A QR code has nothing in it but the words “Hello Sam”. What does the phone do?', options: ['Shows the words', 'Opens a website', 'Plays a sound', 'Says the code is broken'], why: 'It is plain text, so there is nothing to do but show it.'}},
 });
