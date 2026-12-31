@@ -2,7 +2,7 @@
    are for the February mock, 3 and 4 wait until after it), file, name, and the fronts of the old cards it replaces. */
 (function () {
   const A = window.A;
-  A.PLAY = { files: ["cards-cs-architecture.js","cards-cs-component-1-algorithms.js","cards-cs-component-1-data-and-logic.js","cards-cs-component-1-software.js","cards-cs-data.js","cards-cs-databases.js","cards-cs-hashing.js","cards-cs-networks.js","cards-cs-operating-systems.js","cards-cs-security.js","cards-econ-definitions-rest.js","cards-econ-definitions.js","cards-econ-mock-macro.js","cards-econ-mock-micro.js","cards-econ-rest.js","cards-first30.js","cards-maths-after-the-mock.js","cards-maths-algebra.js","cards-maths-calculus.js","cards-maths-lines.js","cards-maths-mechanics.js","cards-maths-questions-2.js","cards-maths-questions.js","cards-maths-stats.js","cards-maths-trig-and-exponentials.js","cards-maths-vectors-and-the-rest.js"], live: ["cs","econ","maths"], learn: ["c-computer-architecture","c-data-representation","c-networks","c-operating-systems"],
+  A.PLAY = { files: ["cards-cs-architecture.js","cards-cs-component-1-algorithms.js","cards-cs-component-1-data-and-logic.js","cards-cs-component-1-software.js","cards-cs-data.js","cards-cs-databases.js","cards-cs-hashing.js","cards-cs-networks.js","cards-cs-operating-systems.js","cards-cs-security.js","cards-econ-definitions-rest.js","cards-econ-definitions.js","cards-econ-mock-macro.js","cards-econ-mock-micro.js","cards-econ-rest.js","cards-first30.js","cards-maths-after-the-mock.js","cards-maths-algebra.js","cards-maths-calculus.js","cards-maths-lines.js","cards-maths-mechanics.js","cards-maths-questions-2.js","cards-maths-questions.js","cards-maths-stats.js","cards-maths-trig-and-exponentials.js","cards-maths-vectors-and-the-rest.js"], live: ["cs","econ","maths"], learn: ["c-computer-architecture","c-cyber-security","c-data-representation","c-networks","c-operating-systems"],
     cards: [
       ["cs-hash-purpose","cs","c-hash-tables",1,6,"What a hashing algorithm does",["describe the purpose of a hashing algorithm. [2]"]],
       ["cs-hash-ascii","cs","c-hash-tables",1,6,"Hash a word",["records are stored at position k = t mod 51, where t is the total of the ascii codes of the key: a = 65, b = 66 and so on.calculate k for the keys cab and xpq. [4]"]],
@@ -246,6 +246,7 @@
       ["cs-write-protect","cs","c-cyber-security",1,9,"Write protection",["explain how write-protection helps keep data secure. [2]"]],
       ["cs-firewall","cs","c-cyber-security",1,9,"How a firewall works",["describe how a firewall protects a company network. [3]"]],
       ["cs-sym-asym","cs","c-cyber-security",1,9,"Symmetric and asymmetric encryption",["compare symmetric and asymmetric cryptography. [6]"]],
+      ["cs-enc-proscons","cs","c-cyber-security",1,9,"Good and bad points of each encryption"],
       ["cs-sym-steps","cs","c-cyber-security",1,9,"Symmetric encryption, step by step",["describe the process of symmetric encryption. [4]"]],
       ["cs-sym-why","cs","c-cyber-security",1,9,"Why choose symmetric encryption?",["a bank encrypts its customer database with symmetric encryption. give reasons why symmetric encryption is used, with an example. [3]"]],
       ["cs-asym-steps","cs","c-cyber-security",1,9,"Asymmetric encryption: whose key?",["describe how asymmetric encryption allows a customer to send card details securely to an online shop. [4]"]],
@@ -259,6 +260,7 @@
       ["cs-password-hash","cs","c-cyber-security",1,9,"Storing passwords as hashes",["explain how hashing is used to store and check passwords. [3]"]],
       ["cs-xor-encrypt","cs","c-cyber-security",1,9,"Encryption with XOR"],
       ["cs-malware-entry","cs","c-cyber-security",1,9,"How malware gets in",["describe three ways in which malware can enter a computer system. [6]"]],
+      ["cs-malware-protect","cs","c-cyber-security",1,9,"Protecting a computer from malware"],
       ["cs-malware-types","cs","c-cyber-security",1,9,"Name the malware",["describe the following types of malware: virus, worm, trojan. [6]","describe ransomware and spyware. [4]"]],
       ["cs-phishing","cs","c-cyber-security",1,9,"Phishing",["describe phishing and two ways a company can protect its staff from it. [4]"]],
       ["cs-hats","cs","c-cyber-security",1,9,"White hat and black hat hackers",["explain the difference between white hat and black hat hacking. [4]"]],

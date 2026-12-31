@@ -101,6 +101,24 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 
 A plan card is marked out of 8 points. It checks that the content is there, not how well an essay is written.
 
+### Cyber security
+
+| Asked | Marks | Cards |
+|---|---|---|
+| Good and bad points of symmetric and asymmetric encryption, with a situation for each | 8 | `cs-enc-proscons`, `cs-sym-asym`, `cs-sym-why` |
+| Encrypt and decrypt with a power and MOD | 2 + 2 | `cs-mod-encrypt` |
+| Diffie-Hellman: the sums, then the purpose and process | 2 + 4 | `cs-dh-calc`, `cs-dh-process` |
+| Encrypt with XOR | 2 | `cs-xor-encrypt` |
+| Say what a cipher algorithm does | 3 | `cs-cipher-code` |
+| Explain one output of a cipher, with the wrap round | 3 | `cs-cipher-code`, `cs-caesar` |
+| Dangers of holding personal data | 4 | `cs-data-dangers` |
+| Malicious and accidental damage | 2 | `cs-malicious` |
+| Effects of cyber attacks, and measures | 9 | `cs-plan-attacks`, `cs-malware-protect`, `cs-attack-kinds` |
+| A security report for a business | 11 | `cs-plan-hotel`, `cs-clerical`, `cs-access-levels`, `cs-password-rules` |
+| Penetration testing and white hat hackers | part of 13 | `cs-pen-test`, `cs-hats` |
+
+Backup types and the backup essay have their own cards in Component 1: `cs-c1-backup-types` and `cs-c1-plan-backup`.
+
 ## Component 2
 
 ### 1 Hardware and communication
@@ -124,7 +142,7 @@ A plan card is marked out of 8 points. It checks that the content is there, not 
 | Why networking standards matter | `cs-standards` JQ, `cs-tcpip-use` JQ, `cs-why-layers` JQ, `cs-protocol-what` JQK |
 | Protocols: HTTP, FTP, SMTP, IMAP, DHCP, TCP/IP, UDP and wireless | `cs-http-https` JQK, `cs-ftp` JQ, `cs-smtp-imap` JQK, `cs-dhcp` JQK, `cs-tcp-ip-roles` JQK, `cs-tcp-udp` JQK, `cs-tcpip-layers` JQK, `cs-wireless-protocol` JQK, `cs-name-protocol` JQ, `cs-tcp-file` JQK |
 | Handshaking | `cs-handshake` JQK, `cs-page-journey` JQK |
-| Uses that need portable devices to connect to a network | `cs-portable-uses` JQK, `cs-usb-bluetooth` JQ, `cs-byod-risks` Q |
+| Uses that need portable devices to connect to a network | `cs-portable-uses` JQK, `cs-usb-bluetooth` JQ, `cs-byod-risks` JQ |
 | Wireless hardware and technologies | `cs-wireless-kit` JQK, `cs-wireless-choice` K, `cs-wireless-secure` JQK, `cs-usb-bluetooth` JQ |
 
 ### 2 Data transmission
@@ -248,20 +266,20 @@ A plan card is marked out of 8 points. It checks that the content is there, not 
 | Spec line | Cards |
 |---|---|
 | Integrity when data is updated online | `cs-lost-update` JQK, `cs-double-booking` Q |
-| Dangers of holding personal data | `cs-data-dangers` Q |
-| Clerical procedures, access levels, passwords and write protection | `cs-clerical` Q, `cs-access-levels` QK, `cs-password-rules` QK, `cs-two-factor` QK, `cs-write-protect` QK, `cs-firewall` QK |
-| Why cryptography is needed | `cs-crypto-why` QK, `cs-sym-why` Q, `cs-update-check` Q |
-| Cryptography techniques | `cs-sym-asym` JQK, `cs-sym-steps` JQ, `cs-asym-steps` JQK, `cs-digital-signature` JQK, `cs-dh-process` JQK, `cs-password-hash` JQK |
-| Following a cryptography algorithm | `cs-cipher-code` QK, `cs-caesar` QK, `cs-mod-encrypt` QK, `cs-dh-calc` QK, `cs-xor-encrypt` JQK |
+| Dangers of holding personal data | `cs-data-dangers` JQ |
+| Clerical procedures, access levels, passwords and write protection | `cs-clerical` JQ, `cs-access-levels` JQK, `cs-password-rules` JQK, `cs-two-factor` JQK, `cs-write-protect` JQK, `cs-firewall` JQK |
+| Why cryptography is needed | `cs-crypto-why` JQK, `cs-sym-why` JQ, `cs-update-check` JQ |
+| Cryptography techniques | `cs-sym-asym` JQK, `cs-enc-proscons` JQ, `cs-sym-steps` JQ, `cs-asym-steps` JQK, `cs-digital-signature` JQK, `cs-dh-process` JQK, `cs-password-hash` JQK |
+| Following a cryptography algorithm | `cs-cipher-code` JQK, `cs-caesar` JQK, `cs-mod-encrypt` JQK, `cs-dh-calc` JQK, `cs-xor-encrypt` JQK |
 | Comparing the strength of techniques | `cs-cipher-strength` JQK |
 | Biometrics and where they are used | `cs-biometrics` JQ |
-| Gains and drawbacks of biometrics | `cs-biometric-compare` QK, `cs-biometric-objections` Q |
+| Gains and drawbacks of biometrics | `cs-biometric-compare` JQK, `cs-biometric-objections` JQ |
 | Problems of capturing, storing and processing biometric data | `cs-biometric-steps` JQ, `cs-biometric-problems` JQK |
-| Threats | `cs-malicious` JQ, `cs-attack-kinds` JQK, `cs-phishing` QK |
-| Contingency planning | `cs-contingency` JQK, `cs-dr-options` JQK, `cs-backup-plan` Q |
+| Threats | `cs-malicious` JQ, `cs-attack-kinds` JQK, `cs-phishing` JQK |
+| Contingency planning | `cs-contingency` JQK, `cs-dr-options` JQK, `cs-backup-plan` JQ |
 | Malicious and accidental damage | `cs-malicious` JQ |
-| Malware and how it gets in | `cs-malware-types` JQK, `cs-malware-entry` QK, `cs-byod-risks` Q, `cs-byod-measures` JQ, `cs-plan-attacks` Q |
-| Black hat and white hat hacking, and penetration testing | `cs-hats` QK, `cs-pen-test` Q, `cs-plan-hotel` Q |
+| Malware and how it gets in | `cs-malware-types` JQK, `cs-malware-entry` JQK, `cs-malware-protect` JQK, `cs-byod-risks` JQ, `cs-byod-measures` JQ, `cs-plan-attacks` JQ |
+| Black hat and white hat hacking, and penetration testing | `cs-hats` JQK, `cs-pen-test` JQ, `cs-plan-hotel` JQ |
 
 ## Component 1
 
