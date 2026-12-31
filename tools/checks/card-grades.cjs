@@ -52,6 +52,9 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     const id = await page.evaluate(() => A.fc.topicCards('c-computer-architecture').find((c) => c.gr && c.gr.s === 3).id); await page.evaluate((x) => { const c = A.fc.all().find((y) => y.id === x); c.due = Date.now() - 1; A.render(); }, id);
     await page.click(`[data-id="${id}"]`); const f = page.frameLocator('#playbox iframe'); await f.locator('[data-idk]').click(); await f.locator('.next').waitFor(); assert.match(await f.locator('.next').textContent(), /loses its grade/);
     await f.locator('#nx').click(); await page.waitForTimeout(600); assert.equal(await page.evaluate((x) => A.cardGrade.of([A.fc.all().find((c) => c.id === x)])[x].g, id), '');
+    // a Learn screen is not an answer: the card stays new, with no grade, until its own question is marked
+    const nu = await page.evaluate(() => { location.hash = '#/cards/topic?id=c-computer-architecture'; return A.fc.topicCards('c-computer-architecture').find((c) => c.queue === 'new' && !c.reps).id; }), of = () => page.evaluate((x) => { const c = A.fc.all().find((y) => y.id === x); return [c.gr || null, A.cardGrade.of([c])[x]]; }, nu);
+    await page.waitForSelector(`.cards8 [data-id="${nu}"]`); await page.click(`.cards8 [data-id="${nu}"]`); await f.locator('.learn, [data-idk]').first().waitFor(); assert.ok(await f.locator('.learn').count(), 'Learn comes first'); assert.deepEqual(await of(), [null, { g: '', met: false }]);
     assert.deepEqual(errors, []); console.log('Card grade checks passed');
   } finally { await br.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

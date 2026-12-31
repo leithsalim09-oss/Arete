@@ -2,7 +2,7 @@
    study screen and calls PLAY.show with the card and what to do when it is marked. Nothing is saved from here. */
 (() => {
 'use strict';
-const {$, esc, suit, tex, shuffle, LNAME, TARGET, grade, has, lvUp, lvDown, short, dbHTML, isaHTML, KINDS, level, plotHTML} = PK;
+const {$, esc, suit, tex, shuffle, LNAME, TARGET, grade, has, lvUp, lvDown, short, dbHTML, isaHTML, KINDS, level, plotHTML, labelHTML} = PK;
 const stage = $('#stage'), top = $('#top'), GRADES = ['Again', 'Hard', 'Good', 'Easy'];
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let tick = 0;
@@ -20,7 +20,8 @@ const sum = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 
 async function current(file, pid, fix) {
   await load(file);
   const own = CARDS.find(c => c.id === pid); if (!own) throw new Error('No card called ' + pid + ' in ' + file);
-  const base = sum(JSON.stringify(own)), use = !!(fix && fix.card && fix.base === base);
+  // own.was: earlier wordings of this card whose fixes still count, so a change made to it here does not undo Leith's fix
+  const base = sum(JSON.stringify({...own, was: undefined})), use = !!(fix && fix.card && (fix.base === base || (own.was || []).includes(fix.base)));
   return {card: use ? fix.card : own, own, base, fixed: use};
 }
 // what may change in a fix. The id, subject, topic and name are the app's, so progress stays on the card
@@ -46,7 +47,10 @@ async function tryFix(file, pid, fix, sent, tests) {
   return bad.length ? {bad: bad.slice(0, 12)} : {card, base: now.base};
 }
 async function show(o) {
-  const c = await current(o.file, o.pid, o.fix), go = card => draw(card, card[o.lv] ? o.lv : card.start, o);
+  const c = await current(o.file, o.pid, o.fix);
+  if (o.learnFile) await load(o.learnFile).catch(e => console.error(e)); // no Learn screen is no reason to hold the card back
+  const deal = card => draw(card, card[o.lv] ? o.lv : o.lv === 'Q' && card.K ? 'K' : card.start, o);
+  const go = card => { if (o.first && LEARN[o.pid]) { const t = Date.now(); learn(card, o, () => { o.learnt(Date.now() - t); deal(card); }); } else deal(card); };
   if (!c.fixed) return go(c.card);
   try { go(c.card); } catch (e) { console.error(e); go(c.own); } // a fix can never stop a card from being played
 }
@@ -104,6 +108,41 @@ ${asked(L, parts)}
 
 MY ANSWER AND HOW IT WAS MARKED
 ${marking}${ROUGH.text() ? '\n\nMY ROUGH NOTES\n' + ROUGH.text() : ''}${L.why ? '\n\nWHY IT MATTERS\n' + bare(L.why) : ''}`;
+/* ---------- Learn: the idea, one example and one easy question, before the card asks anything. Nothing on it is kept, marked or timed.
+   It comes the first time a card is met, and again from "Learn it again" on a card you don't know (then `back` is true) ---------- */
+function learnHTML(L) {
+  return `<ul class="idea">${L.lines.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="eg"><p class="lab">${L.pic ? 'Picture it' : 'For example'}</p>${L.pic ? labelHTML(L.pic, {fill: [], ends: []}) : L.eg}</div>`;
+}
+function learn(card, o, done, back) {
+  const L = LEARN[card.id], el = document.createElement('div'), p = {kind: 'pick', options: L.ask.options, answer: 0, why: L.ask.why}, st = {};
+  if (!back) { bar({...o, clock: 0}); stage.innerHTML = ''; ROUGH.page(card.id + ':' + o.done, () => learnHTML(L)); ROUGH.over = () => []; inkbar.hidden = true; }
+  el.className = 'card learn' + (back ? ' fadein' : ' deal'); stage.append(el); window.scrollTo(0, 0);
+  const end = () => { el.remove(); done(); };
+  const face = (body, hint, left, right) => {
+    el.innerHTML = `<section class="face"><div class="cnr">L${suit(card.subj)}</div><div class="cnr br">L${suit(card.subj)}</div>
+      <p class="dn">${esc(card.topic)}<b>LEARN IT · NOT MARKED</b></p><h2 class="what">${esc(card.name)}</h2>${body}<div class="grow"></div>
+      <div class="foot"><span class="hint">${hint}</span>${left}${right}</div></section>`;
+    window.scrollTo(0, 0); const b = $('[data-on]', el); if (b && !b.disabled) b.focus({preventScroll: true});
+  };
+  const on = (q, f) => { const b = $(q, el); if (b) b.onclick = f; };
+  const read = () => {
+    face(learnHTML(L), 'Enter to go on', back ? '<button class="line2" data-skip>Back to the answer</button>' : '<button class="line2" data-skip>I know this already</button>', '<button class="ink" data-on>Try one</button>');
+    on('[data-skip]', end); on('[data-on]', ask);
+  };
+  const ask = () => {
+    st.val = null; st.changed = () => { $('[data-on]', el).disabled = false; };
+    face(`<div class="q">${L.ask.q}</div><div class="ans"></div>`, 'Enter to check', '<button class="line2" data-again>Read it again</button>', '<button class="ink" data-on disabled>Check</button>');
+    KINDS.pick.draw(p, $('.ans', el), st); on('[data-again]', read);
+    on('[data-on]', () => { if (st.val != null) told(); });
+  };
+  const told = () => {
+    face(`<div class="q">${L.ask.q}</div><p class="lab">${st.val === 0 ? 'That’s it' : 'Not quite'}</p>${KINDS.pick.mark(p, st).html}`, 'Enter to go on', '<button class="line2" data-again>Read it again</button>', `<button class="ink" data-on>${back ? 'Back to the answer' : 'Start the card'}</button>`);
+    on('[data-again]', read); on('[data-on]', end);
+  };
+  read();
+}
+
 function draw(card, lv, o) {
   bar(o);
   const L = level(card, lv, o.force, o.seen), parts = L.parts, states = parts.map(() => ({changed: () => upd()})), t0 = performance.now();
@@ -197,7 +236,7 @@ function draw(card, lv, o) {
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
         ${L.why ? `<p class="why ex">${tex(L.why)}</p>` : ''}
         <div class="next">${o.backIn(gi)}${o.graded ? o.graded(gi, top) : ''}${step}</div>
-        <div class="teach"><button data-turn>Turn it over</button><button data-copy>Copy card</button></div><p class="sent" role="status"></p>
+        <div class="teach">${(blank || g === 'Again') && LEARN[card.id] ? '<button data-learn>Learn it again</button>' : ''}<button data-turn>Turn it over</button><button data-copy>Copy card</button></div><p class="sent" role="status"></p>
         <div class="say">${got ? `<button data-help aria-pressed="${helped}">Claude helped me</button>` : ''}${got && !helped ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
           ${choosing ? `<div class="which"><p>Which mark should you not have?</p>${can.map((c, i) => `<button data-w="${i}">${tex(c.text)}</button>`).join('')}<button data-w="all">All of them</button></div>` : ''}
           <button data-v="bad" aria-pressed="${note.v === 'bad'}">Something wrong with this card?</button><input placeholder="What would you change?" aria-label="What would you change?" value="${esc(note.txt || '')}"${note.v ? '' : ' hidden'}><p class="told"${note.v ? '' : ' hidden'}>It is on the list for Chat. Tell Chat “fix my cards” when you are done.</p></div>
@@ -205,6 +244,9 @@ function draw(card, lv, o) {
         <div class="foot"><span class="hint">${ms.some(m => /appeal/.test(m.html)) ? 'Missed one you did say? Tap I said this.' : 'Enter for the next card'}</span><button class="ink" id="nx">Next card</button></div>`;
       back.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { states[[...back.querySelectorAll('.part')].indexOf(b.closest('.part'))].appeals.add(+b.dataset.ap); paint(); });
       $('[data-turn]', back).onclick = () => turn(true);
+      // the card waits behind the Learn screen as it is: its mark is already kept
+      const re = $('[data-learn]', back), mine0 = $('.card', stage);
+      if (re) re.onclick = () => { inkbar.hidden = true; mine0.hidden = true; learn(card, o, () => { mine0.hidden = false; wrote.look(); $('[data-learn]', back).focus({preventScroll: true}); }, true); };
       const words = () => lesson(card, L, parts, [...back.querySelectorAll(':scope > .part')].map(x => plain(x, true)).join('\n\n'), got, total);
       stage.querySelectorAll('[data-copy]').forEach(b => { b.onclick = async () => { const ok = await COPY.words(words()); COPY.say(b, ok ? 'Copied' : 'Not copied'); b.closest('.face').querySelector('.sent').textContent = ok ? 'Paste it into Claude to be taught this card.' : 'This card could not be copied. Turn it over and take a screenshot.'; }; });
       const drop = c => { const s = states[c.i]; if (c.id == null) s.none = true; else { (s.off = s.off || new Set()).add(c.id); s.appeals.delete(c.id); } };
@@ -233,7 +275,12 @@ function draw(card, lv, o) {
 /* keyboard: Enter checks and moves on, number keys pick */
 document.addEventListener('keydown', e => {
   if (!$('.card') || (e.target.closest && e.target.closest('.say, .top, .teach, [data-copy]'))) return;
-  const inText = /TEXTAREA|INPUT/.test(e.target.tagName);
+  const inText = /TEXTAREA|INPUT/.test(e.target.tagName), L = $('.card.learn');
+  if (L) { // the Learn screen has the keys while it is up
+    if (e.key === 'Enter') { if (e.target.closest && e.target.closest('.line2')) return; e.preventDefault(); const b = $('[data-on]', L); if (!b.disabled) b.click(); }
+    else if (/^[1-9]$/.test(e.key)) { const b = L.querySelectorAll('.opt')[+e.key - 1]; if (b) b.click(); }
+    return;
+  }
   if (e.key === 'Enter') {
     // in a written answer Enter checks it and Shift+Enter starts a new line; SQL needs Ctrl or Cmd+Enter
     if (e.target.tagName === 'TEXTAREA' && !(e.metaKey || e.ctrlKey) && (e.shiftKey || e.target.classList.contains('code'))) return;
@@ -252,5 +299,5 @@ document.addEventListener('keydown', e => {
   }
 });
 
-window.PLAY = {show, clear, load, draw, current, tryFix};
+window.PLAY = {show, clear, load, draw, learn, current, tryFix};
 })();
