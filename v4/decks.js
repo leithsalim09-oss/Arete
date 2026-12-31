@@ -7,6 +7,12 @@
   const redo = (attrs, l) => { const n = F.wrongIds(l).length; return n ? `<button class="ghost" data-act="fcRedo" ${attrs} data-mode="wrong">Redo the ones you missed (${n})</button>` : ''; };
   const when = (c) => { if (c.queue === 'suspended') return 'Suspended'; if (c.queue === 'new') return 'New'; if (/learn/.test(c.queue)) return 'Learning'; const d = Math.round((F.dayStart(c.due) - F.dayStart()) / A.DAY); return d <= 0 ? 'Due today' : d === 1 ? 'Back tomorrow' : `Back in ${d} days`; };
   let sid = '';
+  // the cards to play today in a topic, in order: the same ones its Play button deals
+  const todayIn = (s, id) => {
+    const set = V.topicSet(id); if (set.length) return set;
+    const now = Date.now(), held = A.playCards.holder(now), bur = F.buried(now), l = F.topicCards(id).filter((c) => c.queue !== 'suspended' && !held(c) && !bur.has(c.id)), n = F.counts(F.deckFor(s.id, id), now), by = (a, b) => a.due - b.due;
+    return l.filter((c) => /learn/.test(c.queue) && c.due < F.dayAdd(now, 1)).sort(by).concat(l.filter((c) => c.queue === 'review' && c.due <= now).sort(by).slice(0, n.review), F.newOrder(l.filter((c) => c.queue === 'new'), now).slice(0, n.new)).map((c) => c.id);
+  };
 
   A.acts.v4decks = (el) => { sid = el.dataset.s; A.render(); };
   A.routes['cards/all'] = {
@@ -31,12 +37,14 @@
       const s = at.subject, id = at.topic.id, l = F.topicCards(id), g = F.deckGrade(l), on = A.playCards.topicOn(s.id, id), partly = A.parts.partly(id), late = A.playCards.waiting(), set = V.topicSet(id).length, due = set || dueOf(F.deckFor(s.id, id));
       const ready = l.filter((c) => c.queue !== 'suspended' && !A.parts.short(c).length), aside = (A.state.cardsOld || []).filter((c) => c.topicId === id).length; sid = s.id;
       const state = (c) => { const w = A.parts.short(c); return w.length ? 'Waits for ' + w.map((x) => V.bare(x.name)).join(' and ') : (late(c) ? 'After the mock. ' : '') + when(c); };
-      const row = (c) => { const inner = `<span class="hw"><b>${esc(c.type === 'play' ? c.front : plain(c))}</b><small>${esc(state(c))}</small></span><span class="dn8">${c.type === 'play' ? 'Play' : 'Edit'}</span>`; return `<li>${c.type === 'play' ? `<button class="dk8" data-act="fcPlayOne" data-id="${esc(c.id)}" data-name="${esc(c.front)}">${inner}</button>` : `<a class="dk8" href="#/cards/edit?id=${enc(c.id)}">${inner}</a>`}</li>`; };
+      const G = A.cardGrade.of(l), live = l.filter((c) => c.queue !== 'suspended'), star = live.filter((c) => G[c.id].g === 'A*').length, short = live.length - star;
+      const todo = todayIn(s, id), at0 = new Map(todo.map((x, i) => [x, i])), now = l.filter((c) => at0.has(c.id)).sort((a, b) => at0.get(a.id) - at0.get(b.id)), later = l.filter((c) => !at0.has(c.id)).sort((a, b) => a.pos - b.pos);
+      const row = (c) => { const x = G[c.id], inner = `${V.rk(x.g)}<span class="hw"><b>${esc(c.type === 'play' ? c.front : plain(c))}</b><small>${esc((x.met && !x.g ? 'Not yet. ' : '') + state(c))}</small></span><span class="dn8">${c.type === 'play' ? 'Play' : 'Edit'}</span>`; return `<li>${c.type === 'play' ? `<button class="dk8" data-act="fcPlayOne" data-id="${esc(c.id)}" data-name="${esc(c.front)}">${inner}</button>` : `<a class="dk8" href="#/cards/edit?id=${enc(c.id)}">${inner}</a>`}</li>`; };
       return `<div class="felt"></div><div class="thist"><aside><p class="crumb">${esc(s.name)}<span>${esc(at.topic.group || '')}</span></p><h1>${esc(V.bare(at.topic.name))}</h1>
-          ${g ? `<dl><div><dt>Deck grade</dt><dd>${V.rk(g.g)}</dd></div><div><dt>Memorised</dt><dd>${g.mature}<i>/${g.total}</i></dd></div>${g.rec === null ? '' : `<div><dt>Recall</dt><dd>${g.rec}%</dd></div>`}</dl><p class="soft">${esc(g.next)}</p>` : ''}
+          ${g ? `<dl><div><dt>Deck grade</dt><dd>${V.rk(g.g)}</dd></div><div><dt>Cards at A*</dt><dd>${star}<i>/${live.length}</i></dd></div>${g.rec === null ? '' : `<div><dt>Recall</dt><dd>${g.rec}%</dd></div>`}</dl><p class="soft">${short ? `${V.plural(short, 'card')} still to get to A*. When they all are, you know the content.` : 'Every card is at A*. You know the content, so go and use it in questions.'}</p>` : ''}
           <p class="acts">${due ? `<button class="go" data-act="v4play" data-topic="${esc(id)}">${set ? `Play ${V.plural(set, 'card')}` : `Play today’s ${due}`}</button>` : ''}${ready.length ? `<button class="${due ? 'ghost' : 'go'}" data-act="fcRedo" data-topic="${esc(id)}" data-mode="all">Play all ${ready.length}</button>` : ''}${redo(`data-topic="${esc(id)}"`, ready)}${l.length ? `<button class="ghost" data-act="fcLearnt" data-topic="${esc(id)}" aria-pressed="${on}">${on ? 'Take it out of Today' : partly ? 'I’ve done the rest' : 'I’ve revised this'}</button>` : ''}</p>
           <p class="tl4"><a href="#/cards/manage">Add or edit cards</a>${aside ? `<a href="#/cards/old?t=${enc(id)}">${V.plural(aside, 'old card')} set aside</a>` : ''}</p></aside>
-        <section class="hlist decks8"><h2>${V.plural(l.length, 'card')}</h2>${l.length ? `<ol>${l.slice().sort((a, b) => a.pos - b.pos).map(row).join('')}</ol>` : '<p class="soft">No cards here yet.</p>'}</section></div>`;
+        <section class="hlist decks8 cards8">${now.length ? `<h2>Do these today <i>${now.length}</i></h2><ol class="now8">${now.map(row).join('')}</ol>` : ''}${later.length ? `<h2>${now.length ? 'The rest' : 'All cards'} <i>${later.length}</i></h2><ol>${later.map(row).join('')}</ol>` : ''}${l.length ? '<p class="soft key8"><b>B</b> full marks. <b>A</b> full marks on the card’s hardest question. <b>A*</b> full marks on it again after a week without seeing the card. A miss starts it again.</p>' : '<h2>0 cards</h2><p class="soft">No cards here yet.</p>'}</section></div>`;
     }
   };
 })();

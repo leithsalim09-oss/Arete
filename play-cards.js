@@ -98,7 +98,7 @@
       if (!c) { c = { id: idOf(d.pid), pid: d.pid, type: 'play', front: d.name, back: '', points: [], queue: 'new', due: 0, ivl: 0, ease: 0, reps: 0, lapses: 0, step: 0, html: false, _v: 2, created: now, mod: now }; st.cards.push(c); moved++; }
       Object.assign(c, { front: d.name, deck, subjectId: d.subj, topicId: d.topicId, tags, pos: d.pos });
       const p = olds[d.pid] && progress(olds[d.pid]);
-      if (p && p.sched > (c.sched || 0)) { delete c._was; Object.assign(c, p); }
+      if (p && p.sched > (c.sched || 0)) { delete c._was; delete c.gr; Object.assign(c, p); }
     });
     // three new Maths cards a day (Leith, Dec 2026); only a number nobody chose is changed
     const nb = (st.cardPrefs || {}).newBy; if (!st.mathsPace3) { st.mathsPace3 = 1; if (nb && nb.maths === 5) nb.maths = 3; }
@@ -200,8 +200,9 @@
         backIn: (g) => backIn(s, c, g, left),
         close: () => { PC.settle(); A.acts.fcClose(); },
         undo: () => F.undo(),
+        graded: (g, top) => A.cardGrade.say(c, g, top, s.cram && !PC.counts(c) ? 'cram' : c.queue),
         // marked: kept at once, so closing the app now does not lose the answer
-        marked: (r) => { s.pend = { id: c.id, g: r.g, lv: r.lv, seen, ms: r.ms, got: r.got, total: r.total }; s.flipped = true; F.keep(); },
+        marked: (r) => { s.pend = { id: c.id, g: r.g, lv: r.lv, seen, ms: r.ms, got: r.got, total: r.total, top: r.top }; s.flipped = true; F.keep(); },
         next: () => { if (PC.settle()) A.render(); },
         say: (n) => { const all = (A.state.cardNotes = A.state.cardNotes || {}); if (n.v || n.txt) all[c.pid] = Object.assign({ t: Date.now() }, n); else delete all[c.pid]; A.save(); A.cardFix.soon(); }
       });

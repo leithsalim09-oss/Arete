@@ -462,7 +462,7 @@
     return { cards: gone.length, images };
   };
 
-  F.fresh = (c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() }); delete c._was; delete c.lv; delete c.seen; };
+  F.fresh = (c) => { Object.assign(c, { queue: 'new', ivl: 0, ease: 0, step: 0, due: Date.now(), reps: 0, lapses: 0, mod: Date.now(), sched: Date.now() }); delete c._was; delete c.lv; delete c.seen; delete c.gr; };
   // Puts every card back to new and clears all review history. The cards, decks and images stay.
   F.resetAll = () => {
     const cards = F.all();
@@ -509,7 +509,9 @@
     const c = F.all().find((x) => x.id === s.cur);
     if (!c) return;
     const now = Date.now(), before = JSON.parse(JSON.stringify(c)), q = c.queue, play = c.type === 'play', re = (s.re = s.re || {});
-    const p = F.prefs(), cram = s.cram && !(play && A.playCards.counts(c)), undoRe = Object.assign({}, re), before0 = s.list.slice();
+    const cram = s.cram && !(play && A.playCards.counts(c));
+    c.gr = A.cardGrade.next(c, g, !!(play && s.played && s.played.top), cram ? 'cram' : q, now); // its own grade (card-grades.js)
+    const p = F.prefs(), undoRe = Object.assign({}, re), before0 = s.list.slice();
     if (s.cram && play && cram) { if (g === 0 && !re[c.id]) { re[c.id] = 1; s.list.push(c.id); } } // once more at the end, then it rests
     if (cram) {
       // Redo: the schedule is left alone, but a card you miss comes back later in this redo and is due tomorrow
@@ -672,7 +674,7 @@
    one device never undoes a review made on another. */
 (function () {
   const A = window.A;
-  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched', 'lv', 'seen', 'goes'];
+  const SCHED = ['queue', 'ivl', 'ease', 'step', 'due', 'reps', 'lapses', '_was', 'sched', 'lv', 'seen', 'goes', 'gr'];
   A.mergeCards = (a, b) => {
     a = a || {}; b = b || {};
     const del = Object.assign({}, a.cardDel || {}), bd = b.cardDel || {};

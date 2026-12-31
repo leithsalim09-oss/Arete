@@ -85,5 +85,8 @@
 /* every deck, and one topic's cards (v4/decks.js) */
 .hlist .dk8 { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:66px;padding:9px 6px;border-radius:10px;text-align:left } .hlist .dk8:hover { background:#ffffff0d }
 .decks8 li>div { grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 } .decks8 li>div .dk8 { grid-template-columns:44px minmax(0,1fr) auto }
+/* one topic's cards: each has its grade in front, and today's are lit */
+.cards8 .dk8 { grid-template-columns:40px minmax(0,1fr) auto } .cards8 h2 i { color:var(--soft);font:15px "DM Sans",sans-serif;letter-spacing:0;margin-left:8px } .cards8 ol+h2 { margin-top:34px }
+.cards8 .now8 { padding:0 10px;border-radius:16px;background:#f7d6cf14;box-shadow:inset 0 0 0 1px #f7d6cf55 } .key8 { margin:26px 0 0;line-height:1.5 } .key8 b { color:var(--hi);font-weight:600 }
 .decks8 .hw small { white-space:normal } .dn8 { font-size:15px;color:var(--pink);white-space:nowrap } .sc8 { padding:14px 10px;font-size:14px;color:var(--soft);white-space:nowrap } .sc8:hover { color:#fff;text-decoration:underline;text-underline-offset:4px }
 #v-decks .felt { position:fixed;z-index:-1 } #v-decks aside .seg { width:max-content;margin-top:22px } #v-decks aside .seg button { padding:0 14px } #v-decks aside .acts { margin:22px 0 14px }
