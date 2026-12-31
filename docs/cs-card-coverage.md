@@ -68,6 +68,39 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 | The closest value that can be stored, and its errors | 3 + 3 | `cs-nearest-stored`, `cs-trunc-round` |
 | Explain normalising, overflow, underflow, truncating and rounding | 2 to 3 | `cs-why-normalise`, `cs-overflow`, `cs-underflow`, `cs-trunc-vs-round` |
 
+### Operating systems
+
+| Asked | Marks | Cards |
+|---|---|---|
+| The purpose of an operating system | 9 | `cs-plan-os`, and one card for each job of the kernel |
+| Batch and real time transaction processing, with uses | 6 | `cs-modes-describe`, `cs-modes`, `cs-modes-choose` |
+| Real time control and real time transaction processing, with uses | 6 | `cs-modes-describe` |
+| How a stock system works in real time | 4 | `cs-stock-control` |
+| Multitasking against multiprogramming | 4 | `cs-multitasking` |
+| How multiprogramming works, using its terms | 4 | `cs-multiprog-how` |
+| What interrupts are, hardware and software examples, priorities | 7 | `cs-interrupt-why`, `cs-interrupt-types`, `cs-interrupt`, `cs-interrupt-priority` |
+| Two interrupts with different priorities during a task | 4 | `cs-interrupt-nested` |
+| Purpose and process of scheduling | 4 | `cs-cpu-scheduling` |
+| High-level scheduling with the three states, time slicing and polling | 7 | `cs-high-level-sched`, `cs-process-states`, `cs-time-slice-poll` |
+| A disadvantage of priority scheduling, and the cure | 4 | `cs-starve` |
+| Purpose of partitions, and fixed, variable and dynamic | 4 | `cs-partition-need`, `cs-partitions` |
+| Partitioning as an essay, with what goes wrong | 9 | `cs-plan-partition`, `cs-mem-fragmentation` |
+| Buffering, and why two buffers | 4 | `cs-buffer`, `cs-double-buffer` |
+| Virtual memory | 6 | `cs-virtual-memory` |
+| Robots: a use, gains for customers, problems for the firm | 6 | `cs-robots` |
+| CAD: the computer's role, and benefits | 2 to 3 | `cs-cad` |
+| Uses of animation outside entertainment | 4 | `cs-animation-uses` |
+| Features of an expert system | 5 | `cs-expert-limits`, `cs-expert-parts` |
+| Strengths and limits of an expert system in a setting | 4 | `cs-expert-limits`, `cs-expert-use` |
+| Safety critical: meaning, measures, fail-safe against fail-operational | 3 to 8 | `cs-safety-critical`, `cs-safety-measures`, `cs-fail-safe` |
+| An automated plant: how it runs and its security | 13 | `cs-plan-automated` |
+| How a search engine finds, indexes and ranks | 5 + 4 | `cs-search-engine` |
+| Email, forums and VoIP | 9 | `cs-email`, `cs-forum`, `cs-voip` |
+| Internet against intranet | 4 | `cs-intranet` |
+| An internet policy, or the effects of the internet | 9 | `cs-plan-policy`, `cs-plan-internet` |
+
+A plan card is marked out of 8 points. It checks that the content is there, not how well an essay is written.
+
 ## Component 2
 
 ### 1 Hardware and communication
@@ -178,37 +211,37 @@ school homework). Papers kept for timed practice are left out on purpose, so a t
 
 | Spec line | Cards |
 |---|---|
-| Managing devices, processes, memory protection and backing store | `cs-kernel-device` QK, `cs-kernel-process` JQ, `cs-kernel-memory` QK, `cs-kernel-store` QK |
-| The operating system as an interface | `cs-plan-os` Q, `cs-interfaces` Q |
-| Directories and file attributes | `cs-directories` QK |
-| Utility software | `cs-utilities` JK, `cs-utility-describe` Q |
+| Managing devices, processes, memory protection and backing store | `cs-kernel-device` JQK, `cs-kernel-process` JQ, `cs-kernel-memory` JQK, `cs-kernel-store` JQK |
+| The operating system as an interface | `cs-plan-os` JQ, `cs-interfaces` JQ |
+| Directories and file attributes | `cs-directories` JQK |
+| Utility software | `cs-utilities` JK, `cs-utility-describe` JQ |
 | Batch, real time control and real time transaction processing | `cs-modes` JQ, `cs-stock-control` JQ |
-| Which jobs suit each mode | `cs-modes-choose` K |
-| Batch, single user, multi-user, multitasking and multiprogramming systems | `cs-multitasking` Q, `cs-os-type` JK, `cs-embedded-os` QK |
-| Interfaces for a range of users and places | `cs-interfaces` Q, `cs-interface-choice` JK |
-| What causes interrupts | `cs-interrupt-types` JQ, `cs-interrupt-why` QK |
-| How interrupts are handled, and their priorities | `cs-interrupt` JQK, `cs-interrupt-nested` K, `cs-interrupt-priority` JQ |
-| Partitioning main memory | `cs-partitions` JQK, `cs-mem-fragmentation` QK, `cs-paging-seg` QK, `cs-virtual-memory` JQK, `cs-plan-partition` Q |
-| Data transfer and buffers | `cs-buffer` Q, `cs-spooling` JQ |
-| Buffering and double buffering | `cs-buffer` Q, `cs-double-buffer` JQ |
-| High-level scheduling, job priorities and allocating the processor and devices | `cs-high-level-sched` JQK, `cs-cpu-scheduling` QK, `cs-round-robin` QK, `cs-sjf` QK, `cs-mlfq` QK, `cs-starve` QK |
+| Which jobs suit each mode | `cs-modes-choose` JK, `cs-modes-describe` JQK |
+| Batch, single user, multi-user, multitasking and multiprogramming systems | `cs-multitasking` JQ, `cs-os-type` JK, `cs-embedded-os` JQK, `cs-multiprog-how` JQK |
+| Interfaces for a range of users and places | `cs-interfaces` JQ, `cs-interface-choice` JK |
+| What causes interrupts | `cs-interrupt-types` JQ, `cs-interrupt-why` JQK |
+| How interrupts are handled, and their priorities | `cs-interrupt` JQK, `cs-interrupt-nested` JK, `cs-interrupt-priority` JQ |
+| Partitioning main memory | `cs-partitions` JQK, `cs-mem-fragmentation` JQK, `cs-paging-seg` JQK, `cs-virtual-memory` JQK, `cs-partition-need` JQK, `cs-plan-partition` JQ |
+| Data transfer and buffers | `cs-buffer` JQ, `cs-spooling` JQ |
+| Buffering and double buffering | `cs-buffer` JQ, `cs-double-buffer` JQ |
+| High-level scheduling, job priorities and allocating the processor and devices | `cs-high-level-sched` JQK, `cs-cpu-scheduling` JQK, `cs-round-robin` JQK, `cs-sjf` JQK, `cs-mlfq` JQK, `cs-starve` JQK |
 | The three states of a process | `cs-process-states` JQ, `cs-name-state` JK |
-| Time slicing, polling and threading | `cs-time-slice-poll` Q, `cs-polling` Q, `cs-threading` QK, `cs-round-robin` QK |
+| Time slicing, polling and threading | `cs-time-slice-poll` JQ, `cs-polling` JQ, `cs-threading` JQK, `cs-round-robin` JQK |
 
 ### 7 The need for different types of software
 
 | Spec line | Cards |
 |---|---|
-| Open source, bespoke and off the shelf | `cs-open-source` QK, `cs-bespoke` QK |
-| Safety critical systems | `cs-safety-critical` Q, `cs-fail-safe` JQ |
-| Weather forecasting, CAD, robotics, graphics and animation | `cs-weather` JQK, `cs-supercomputer` QK, `cs-cad` Q, `cs-robots` Q, `cs-animation-uses` JQ |
+| Open source, bespoke and off the shelf | `cs-open-source` JQK, `cs-bespoke` JQK |
+| Safety critical systems | `cs-safety-critical` JQ, `cs-fail-safe` JQ, `cs-safety-measures` JQK |
+| Weather forecasting, CAD, robotics, graphics and animation | `cs-weather` JQK, `cs-supercomputer` JQK, `cs-cad` JQK, `cs-robots` JQK, `cs-animation-uses` JQK |
 | Control systems and automation | `cs-control-loop` JQ |
-| Gains and costs of automation | `cs-automation` Q |
-| What expert systems are for | `cs-expert-parts` JQK, `cs-expert-use` Q |
-| Their effect on professions and the community | `cs-expert-effects` QK |
+| Gains and costs of automation | `cs-automation` JQ, `cs-plan-automated` JQ |
+| What expert systems are for | `cs-expert-parts` JQK, `cs-expert-use` JQ, `cs-expert-limits` JQK |
+| Their effect on professions and the community | `cs-expert-effects` JQK |
 | Search engines | `cs-search-engine` JQK |
-| Common internet applications | `cs-email` Q, `cs-forum` Q, `cs-voip` QK, `cs-intranet` QK, `cs-online-shop` QK |
-| Effects of the internet | `cs-plan-internet` Q, `cs-plan-policy` Q, `cs-online-shop` QK |
+| Common internet applications | `cs-email` JQ, `cs-forum` JQ, `cs-voip` JQK, `cs-intranet` JQK, `cs-online-shop` JQK |
+| Effects of the internet | `cs-plan-internet` JQ, `cs-plan-policy` JQ, `cs-online-shop` JQK |
 
 ### 8 Data security and integrity
 
