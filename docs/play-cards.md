@@ -13,6 +13,7 @@ that still exist) is in `docs/flashcards.md`.
 - `play-cards.js`: puts the cards in the save, carries progress over, keeps the old cards, shows the card.
 - `play/index.html`, `card.js`, `card.css`, `kinds.js`, `engines.js`, `engines2.js`, `tables.js`: the page the card is on. It is laid over the
   study screen as a frame, because its styles and the app's share names. It saves nothing itself.
+- `card-grades.js`: the grade on every card (below).
 - `play/rough.js`: the rough notes beside the card (below). It uses the app's own pen, `v4/pen.js` and `v4/big.js`.
 - `play/test-card.js`: marks right and wrong answers to a card. `tools/play/check.js` runs it here, and the app runs it on a fix
   before using it.
@@ -65,6 +66,26 @@ nearly over. They are not zero on purpose: straight after reading the answer you
 - "Play the whole topic" on a topic page goes through every card in it. Cards that are new or due count; the others keep
   their dates, and one you miss comes back once at the end and again tomorrow.
 
+## A grade on every card
+
+Leith, 31 December 2026: "each card having a rating is good tho like b mdr", and A\* should be "full marks consistently" over time "not seeing the card".
+Every card in every subject has its own grade, on its topic's page (`#/cards/topic`) and in one line when it is marked. Code: `card-grades.js`.
+
+- **B**: full marks.
+- **A**: full marks on the hardest question the card has.
+- **A\***: full marks on that question again, after at least 7 days without seeing the card (`G.APART`).
+- Half marks take it down one. A miss takes the grade off, and it starts again.
+- Right answers straight after being shown the answer, or when a card is played early, never raise a grade. Playing early counts as seeing the card.
+- No letter: "New" if it has never been answered, "Not yet" if it has. There is no C, D or E.
+
+It is kept on the card as `gr: {s, t}` (grade 0 to 3, and when the card was last seen), so undo, reset and sync treat it like its dates. A card played
+before this has its grade worked out from the review log, on the low side where the log cannot say which question was asked.
+
+Nothing else reads it. Dates, the deck grade and the topic and subject ratings work as before. All A\* means the content is known, so never word it
+as "ready for the exam".
+
+The topic's page lists the cards to play today first, the same ones its Play button deals. Check: `node tools/checks/card-grades.cjs`.
+
 ## Learn
 
 The first time a Comp Sci card is met, a Learn screen comes before its first question: the idea in 2 or 3 lines, one example or
@@ -78,6 +99,7 @@ opens it from the marked side and goes back there.
 - A new card starts at `start`. A card studied before cards had levels starts at Q, so giving a card a J does not send it back.
 - Checks: `tools/checks/learn-stage.cjs` (the app), `tools/play/check.js` (the wording) and `tools/checks/cs-marking.cjs` (typed answers
   in other words, loose ones and copied questions).
+
 
 ## Copying a card
 

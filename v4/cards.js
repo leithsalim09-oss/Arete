@@ -97,7 +97,7 @@
           <p class="acts">${n ? `<button class="go" data-act="v4deal">${open && open.n && !open.cram ? 'Start again' : 'Deal today’s cards'}</button>` : `<button class="ghost" data-act="fcRedo" data-subject="${s.id}" data-mode="wrong">Redo the ones you missed</button>`}${open && open.n ? '<a class="ghost" href="#/cards/study">Carry on</a>' : ''}${wait ? `<button class="ghost" data-act="v4after" aria-pressed="${after}">${after ? 'Mock cards' : 'After the mock'}</button>` : ''}</p>
           ${S.length > 1 ? `<div class="seg" role="group" aria-label="Subject">${S.map((x) => `<button data-act="v4deckSub" data-s="${x.id}" aria-pressed="${x.id === sid}">${esc(x.name)}</button>`).join('')}</div>` : ''}
           <ul class="ckey7">${after ? '<li class="say7">These join Today once the February mocks are over.</li><li>Tap a topic to play it now.</li>' : `<li><i class="pk"></i>Face up, you know it</li><li><i class="pk down"></i>Face down, still to learn</li><li><i class="pk out"></i>Slid out, due today</li><li class="tip7">Tap a topic to play its cards</li>`}</ul>
-          <p class="tl4"><a href="#/cards/all">Every deck</a><a href="#/cards/manage">Add or edit cards</a></p></div>
+          <p class="tl4"><a href="#/cards/all">Every deck and card grades</a><a href="#/cards/manage">Add or edit cards</a></p></div>
         <div class="spreads7" id="spreads" style="--n:${Math.max(7, cols.length)}">${tableHtml()}</div><div class="peek7" id="peek" aria-hidden="true"></div>`;
     },
     mount() {
