@@ -43,8 +43,11 @@ After pulling a new version of `index.ts`, paste it into the function again and 
 ## What Claude can change
 - Questions, notes, lessons and flashcards, as before.
 - `mark_revised`: tick a topic, or the parts of it that are done. `set_test_topics`: pick what is on a school test. Areté checks both and does them (`claude-actions.js`), so merge and open the app before deploying the function. The Claude page lists every change.
+- `change_today`: put a topic on the Revise list off, for today or until a day, and add or swap in another (`R.change` in `revise.js`).
 - `card_progress` only reads: what was answered today, what is due, and what is missed most.
-- Nothing can change ratings, grades, marks or card progress. Leith agreed that limit on 28 December 2026.
+- `change_app`: tick today's share, set a day off, add, move or remove a school test, change or delete a Brain note, and undo.
+- `change_progress`: a topic's rating or grade, or its cards' progress. Leith allowed this on 31 December 2026 as long as Claude tells them first, so it needs their yes in `agreed`, says the old and new value, and can be undone. This replaces the limit of 28 December.
+- Nothing can change marks or answers already given, or the real exams.
 
 ## Keeping it safe
 - Anyone who has the address can read your Areté data and add questions to it. Do not share it or put it in the repo.
