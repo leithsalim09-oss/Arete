@@ -54,6 +54,21 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     assert.match(await take(JSON.stringify({ do: 'testTopics', exam: real.id, topics: [LAB] })), /real exam/); assert.match(await take('{"do":"constructor"}'), /does not know/); assert.ok(await take('not json')); assert.match(await take('{"do":"testTopics","exam":"jan","topics":["' + LAB + '"]}'), /Not topics/);
     assert.equal((await look()).jan.length, 2);
 
+    // today's list: swap, put off until a day, bring back
+    const DB = 'Databases and SQL', CA = 'Computer architecture', list = () => page.evaluate(() => A.revise.list().map((p) => A.topic(p.id).topic.name)), day = (d) => page.clock.setFixedTime(new Date(d + 'T15:00:00'));
+    await page.evaluate(() => { const e = A.state.exams.find((x) => x.subjectId === 'cs' && x.date === '2027-02-11'); if (!e) throw new Error('no CS mock'); });
+    if (!(await list()).includes(DB)) assert.match(await go('change_today', { on: DB }), /is on today/);
+    if ((await list()).includes(CA)) assert.match(await go('change_today', { off: CA }), /is off today/);
+    const was = await list(), n = was.length;
+    for (const bad of [{ off: DB, until: '2027-02-11' }, { off: DB, until: '2026-12-28' }, { off: DB, until: '2027-01-32' }, { off: DB, on: DB }]) { assert.match(await go('change_today', bad), /ERROR/); assert.deepEqual(await list(), was, 'an error changes nothing'); }
+    assert.match(await go('change_today', { off: 'Databases' }), /REFUSED/); assert.match(await go('change_today', {}), /REFUSED/);
+    assert.match(await go('change_today', { off: DB, until: '2027-01-04', on: CA }), /Databases and SQL is put off until 2027-01-04, and Computer architecture is on today/);
+    let l = await list(); assert.ok(l.includes(CA) && !l.includes(DB)); assert.equal(l.length, n, 'one in, one out');
+    for (const d of ['2026-12-29', '2027-01-01', '2027-01-03']) { await day(d); assert.ok(!(await list()).includes(DB), 'still off on ' + d); }
+    await day('2027-01-04'); l = await list(); assert.ok(l.includes(DB), 'back on its day'); assert.equal(await page.evaluate(() => A.topic(A.revise.list().find((p) => p.sid === 'cs').id).topic.name), DB, 'and first in its subject');
+    assert.deepEqual(await page.evaluate(() => A.state.revise.later), {});
+    await go('change_today', { off: DB, until: '2027-01-08' }); assert.ok(!(await list()).includes(DB)); assert.match(await go('change_today', { on: DB }), /is on today/); assert.ok((await list()).includes(DB), 'it can be brought back early');
+
     assert.equal(await safe(), before, 'ratings, grades, answers and card progress are untouched'); assert.deepEqual(errors, []);
     await page.evaluate(() => { location.hash = '#/claude'; }); await page.waitForFunction(() => /these parts are done/.test(document.body.innerText));
     console.log('Claude actions checks passed');

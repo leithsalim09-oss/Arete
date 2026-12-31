@@ -1,8 +1,9 @@
-/* Small things Claude can do in Areté when Leith asks: mark a topic or parts of it as revised, and pick a test's topics.
+/* Small things Claude can do in Areté when Leith asks: mark a topic or parts of it as revised, pick a test's topics, and change today's Revise list.
    The connector sends one as a note called "Action for Areté: <what>" whose body is JSON, and the inbox hands it here.
    Leith chose the limits on 28 Dec 2026: nothing here can touch ratings, grades, marks or card progress. A new action needs the same care.
      { "do": "revised", "topic": id, "parts": [names], "undo": true }   no parts means the whole topic; undo means not revised after all
      { "do": "testTopics", "exam": id, "topics": [ids] }                 school tests only, and it replaces the list
+     { "do": "today", "off": id, "until": "YYYY-MM-DD", "on": id }     off or on may be left out; no until means only today (R.change in revise.js)
    It uses the same functions as the buttons, so the plan for the day follows. The result goes in state.inboxLog, which the
    Claude page shows and the connector's arete_overview reads back. Check: node tools/checks/claude-actions.cjs */
 (function () {
@@ -36,7 +37,8 @@
       const bad = ids.filter((id) => !s || !s.topics.some((t) => t.id === id)); if (bad.length) throw new Error('Not topics of this subject: ' + bad.join(', '));
       e.topicIds = ids;
       return s.name + ' test on ' + e.date + ': ' + ids.length + (ids.length === 1 ? ' topic' : ' topics') + ' picked';
-    }
+    },
+    today(m) { return A.revise.change({ off: m.off, until: m.until, on: m.on }); }
   };
   // returns { title, error }. Nothing is changed when there is an error
   X.take = (body) => {

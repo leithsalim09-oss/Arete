@@ -22,6 +22,7 @@
     WEAK: 0.25,                                // the day before a test is all that test's when this much of it (by worth) is under BACK_READY
     LONGER: 1.5,                               // a test with few topics gets up to this much longer on each, the day before
     NEXT: 3,                                   // days: an exam this close may share the day before another one, and its cards do not wait
+    PUT_OFF: 21,                               // days: the longest Claude can put a topic off when asked
     REST_DAYS: 3,                              // the shortest wait before a revised topic is repeated because it is one of the weakest
     SOON: 60                                   // days: an exam this close has a plan you can fall behind on, and nothing that is not on one this close is listed
   };
@@ -143,7 +144,7 @@
   const CS = { 'Databases and SQL': 23, 'Operating systems': 19, 'Computer architecture': 17, 'Data representation': 14, Networks: 10, 'Cyber security': 10, 'Hash tables': 4 };
   const CARD = 2.5; // minutes to learn one new Comp Sci card, with its repeats
   R.today = () => A.dayKey(F.dayStart()); // from 4am, like the cards
-  const S = () => { const r = (A.state.revise = A.state.revise || {}); ['worked', 'off', 'ticked', 'back', 'plan', 'days'].forEach((k) => { r[k] = r[k] || {}; }); r.picks = r.picks || []; return r; };
+  const S = () => { const r = (A.state.revise = A.state.revise || {}); ['worked', 'off', 'ticked', 'back', 'plan', 'days', 'later'].forEach((k) => { r[k] = r[k] || {}; }); r.picks = r.picks || []; return r; };
 
   /* ---------- the app's data, in the planner's shape ---------- */
   const exams = (sid, today) => (A.state.exams || []).filter((e) => e.subjectId === sid && e.date && e.date >= today && !e.result).map((e) => {
@@ -179,7 +180,7 @@
     }).filter(Boolean);
     return { sid, today, exams: ex, topics, back, rest, next: soon.find((e) => e.ids.length), soon: close };
   };
-  const open = (x, r) => Object.assign({}, x, ['topics', 'back', 'rest'].reduce((o, k) => { o[k] = x[k].filter((t) => r.off[t.id] !== x.today && !r.picks.some((p) => p.id === t.id)); return o; }, {}));
+  const open = (x, r) => Object.assign({}, x, ['topics', 'back', 'rest'].reduce((o, k) => { o[k] = x[k].filter((t) => r.off[t.id] !== x.today && !(r.later[t.id] > x.today) && !r.picks.some((p) => p.id === t.id)); return o; }, {}));
 
   /* ---------- behind ---------- */
   const leftOn = (x, e) => x.topics.reduce((n, t) => n + (e.ids.includes(t.id) ? t.left : 0), 0);
@@ -228,6 +229,7 @@
       const undone = r.picks.filter((p, i) => !p.again && !added(p, i)).map((p) => p.id);
       r.over = [...new Set((r.over || []).concat(undone, Object.keys(r.skip || {})))].filter((id) => !r.ticked[id] && A.topic(id) && !PC.topicOn(A.topic(id).subject.id, id));
       r.ticked = {}; r.off = {}; r.skip = {};
+      Object.keys(r.later).forEach((id) => { if (!(r.later[id] > today)) delete r.later[id]; }); // its day has come
     }
     r.day = today; r.sig = g; r.picks = kept;
     const all = A.state.subjects.map((s) => input(s.id, today)); all.forEach(plans);
@@ -351,6 +353,42 @@
   // the coming mock or test whose topics are all revised, or null
   R.covered = (sid) => { const x = input(sid, R.today()); return x.soon.length && !x.topics.length ? x.soon[x.soon[0].test ? x.soon.length - 1 : 0] : null; };
   R.notToday = (id) => { const p = find(id), r = S(); if (!p) return; if (!p.again && !p.added) (r.skip = r.skip || {})[id] = 1; const i = r.picks.indexOf(p), x = (r.off[id] = R.today(), open(input(p.sid, R.today()), r)), t = order(x).list[0], b = p.again && backs(x.back, x.today, [p.sid], {})[0], k = p.again && !b && !t && weakest(x.rest)[0]; r.picks.splice(i, 1, ...(b ? [bring(b)] : k ? [bring(k, 1)] : t && !p.again ? [Object.assign(stamp(part(t, p.m), x), p.added ? { added: 1 } : {})] : [])); };
+  /* Leith asks Claude to change today's list (claude-actions.js). off: a topic to put off, until a day (YYYY-MM-DD) or only today.
+     on: the topic to do instead. With no on, the next topic takes its place, as with Not today. A topic put off comes first on its day.
+     Everything is checked before anything changes, and it throws what is wrong */
+  R.change = (m) => {
+    const today = R.today(), r = (R.list(), S()), name = (id) => A.topic(id).topic.name, sidOf = (id) => A.topic(id).subject.id;
+    [m.off, m.on].forEach((id) => { if (id !== undefined && !A.topic(id)) throw new Error('There is no topic ' + id); });
+    if (m.off === undefined && m.on === undefined) throw new Error('Say which topic to put off or to add');
+    if (m.off === m.on) throw new Error('That is the same topic twice');
+    if (m.until !== undefined && m.off === undefined) throw new Error('A date needs a topic to put off');
+    const p = m.off !== undefined && find(m.off), had = m.on !== undefined && find(m.on);
+    if (m.off !== undefined) {
+      if (p ? R.done(p) : PC.topicOn(sidOf(m.off), m.off)) throw new Error(name(m.off) + ' is already done');
+      if (!p && m.until === undefined) throw new Error(name(m.off) + ' is not on today’s list');
+    }
+    if (m.until !== undefined) {
+      const ok = /^\d{4}-\d\d-\d\d$/.test(m.until) && !isNaN(at(m.until)) && add(m.until, 0) === m.until; if (!ok) throw new Error('The date must be YYYY-MM-DD');
+      if (m.until <= today || gap(today, m.until) > CFG.PUT_OFF) throw new Error('The date must be from tomorrow to ' + add(today, CFG.PUT_OFF));
+      const e = exams(sidOf(m.off), today).filter((x) => x.ids.includes(m.off) && x.date > today).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+      if (e && m.until >= e.date) throw new Error(name(m.off) + ' is on the ' + e.name + ' on ' + e.date + ', so it cannot wait that long');
+    }
+    let pick = null;
+    if (m.on !== undefined && had && R.done(had)) throw new Error(name(m.on) + ' is already done today');
+    if (m.on !== undefined && !had) {
+      const x = input(sidOf(m.on), today), t = x.topics.find((z) => z.id === m.on), b = x.back.concat(x.rest).find((z) => z.id === m.on);
+      if (!t && !b) throw new Error(name(m.on) + ' is not on a coming exam or test');
+      pick = t ? Object.assign(stamp(part(t, p ? p.m : 60), x), { added: 1 }) : bring(b, b.late < 0);
+    }
+    if (m.off !== undefined) {
+      if (m.until !== undefined) r.later[m.off] = m.until;
+      if (p && m.on === undefined) R.notToday(m.off);
+      else if (p) { if (!p.again && !p.added) (r.skip = r.skip || {})[m.off] = 1; r.off[m.off] = today; r.picks.splice(r.picks.indexOf(p), 1, ...(pick ? [pick] : [])); }
+    }
+    if (m.on !== undefined) { delete r.later[m.on]; delete r.off[m.on]; if (r.skip) delete r.skip[m.on]; if (pick && !r.picks.includes(pick)) r.picks.push(pick); }
+    A.save();
+    return [m.off !== undefined && name(m.off) + (m.until ? ' is put off until ' + m.until : ' is off today’s list'), m.on !== undefined && name(m.on) + ' is on today’s list'].filter(Boolean).join(', and ');
+  };
   // today's cards of a topic you learn from cards: the ones due again, then today's share of new ones
   R.cards = (p, again, from) => {
     const l = F.topicCards(p.id), end = F.dayAdd(Date.now(), 1), t0 = F.dayStart(), mine = new Set(l.map((c) => c.id));
