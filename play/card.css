@@ -389,3 +389,15 @@ textarea.plan{min-height:250px}
 .inkbar button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#f6f4ef;font:600 15px 'DM Sans',system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .inkbar [aria-pressed=true]{background:#fff;color:#111}
 .rubs{cursor:cell}
+
+/* Learn: the idea before the first question (card.js) */
+.learn .what{font:460 clamp(26px,2.4vw,34px)/1.12 var(--head);letter-spacing:-.035em;margin-bottom:16px}
+.idea{list-style:none;display:grid;gap:12px;font-size:18px;line-height:1.5}
+.idea b{color:var(--wine);font-weight:600}
+.idea sup,.eg sup{line-height:0}
+.eg{margin-top:16px;padding:4px 18px 16px;border-radius:14px;background:#00000009;font-size:16.5px;line-height:1.5}
+.eg pre{white-space:pre;overflow-x:auto;background:#fffdf8;margin:2px 0 8px}
+.eg pre:last-child{margin-bottom:0}
+.eg .lbd{margin:4px auto 0}
+.lbd .bx.hot{fill:#6d1a1c14;stroke:var(--wine);stroke-width:2.2}
+@media(max-width:620px){.learn .foot .hint{display:none}.learn .foot{gap:8px}.learn .foot .line2{padding:0 14px}.learn .foot .ink{margin-left:auto;padding:0 18px}.idea{font-size:17px}}

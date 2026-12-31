@@ -149,6 +149,21 @@ Both axes run from 0 to 100.
 
 `plot: {x: [-5, 5], y: [-4, 4], curves: ['x^2-3', {f: '1/x', dash: true, from: 0.2, to: 4}], points: [[0, -3, 'A']], lines: [{x: 2, label: 'x = 2'}], xticks: [[3.1416, 'π']], yticks, grid: true, xname, yname}`. Functions: sin cos tan sec cosec cot asin acos atan exp ln sqrt abs, and pi and e. A point's label moves with two more numbers: `[0, -3, 'A', -8, 10]`. `shade: {f, from, to}` shades under a curve.
 
+## Learn screens
+
+`play/learn-<topic id>.js` holds one for each card of a Comp Sci topic, by card id. Add the file to `sw.js`, then run `build.js`.
+
+```js
+'cs-mar': {
+  lines: ['two or three short lines', 'with <b>new words</b> explained the first time they are used'],
+  eg: 'one worked example',        // or pic: {w, h, boxes, links}, a drawing as in a `label` part. hot: true colours a box
+  ask: {q: 'One easy question?', options: ['The right one first', 'Wrong', 'Wrong', 'Wrong'], why: 'One line.'}}
+```
+
+- Explain the idea. Do not reword the mark scheme.
+- The easy question must not answer the card. `check.js` refuses one that earns a mark on it, or has the same answer as a pick.
+- 72 words of lines at most, so the screen fits an iPad on its side without scrolling.
+
 ## Splitting the work
 
 New SQL tables go in the CS files with `Object.assign(TABLES, {…})`.
