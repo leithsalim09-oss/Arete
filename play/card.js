@@ -224,6 +224,7 @@ function draw(card, lv, o) {
       const ms = parts.map((p, i) => { const m = markOf(p, states[i]); return states[i].none ? {...m, got: 0, html: '<p class="note">You said you got this one wrong, so it scores 0.</p>' + m.html} : m; }), got = ms.reduce((s, m) => s + m.got, 0), total = ms.reduce((s, m) => s + m.total, 0);
       const g = helped ? 'Again' : grade(got, total, secs, target, ms.some(m => m.appealed)), gi = GRADES.indexOf(g);
       const nl = helped ? lv : g === 'Again' ? lvDown(lv, card) : gi > 1 ? lvUp(lv, card) : lv;
+      const top = lvUp(lv, card) === lv; // the hardest question this card has
       const head = blank ? 'Learn <i>this</i>' : got === total ? 'Full <i>marks</i>' : got === 0 ? 'Not <i>yet</i>' : `${got} of <i>${total}</i>`;
       const step = helped ? ' Do it on your own then, and it counts.' : nl === lv ? (lv === 'K' && got === total && has(card).length > 1 ? ` Top of the ladder, so it stays a <span class="lvl">K</span> with new cases.` : '') : gi ? ` Next time it is a <span class="lvl">${nl}</span>: ${LNAME[nl].toLowerCase()}.` : ` It will be one step easier, as a <span class="lvl">${nl}</span>.`;
       // the marks you can take off: each typed point on its own, any other part as a whole
@@ -234,7 +235,7 @@ function draw(card, lv, o) {
         <div class="verdict"><h2>${head}</h2><div class="chips"><span class="chip">${secs < 100 ? secs.toFixed(1) + ' s' : fmt(secs)}</span><span class="chip g" data-g="${g}">${helped ? 'With help' : g}</span></div></div>
         ${ms.map((m, i) => `<div class="part">${parts.length > 1 && parts[i].prompt ? `<p class="lab">${i + 1} · ${tex(short(parts[i].prompt))}</p>` : ''}${m.html}</div>`).join('')}
         ${L.why ? `<p class="why ex">${tex(L.why)}</p>` : ''}
-        <div class="next">${o.backIn(gi)}${step}</div>
+        <div class="next">${o.backIn(gi)}${o.graded ? o.graded(gi, top) : ''}${step}</div>
         <div class="teach">${(blank || g === 'Again') && LEARN[card.id] ? '<button data-learn>Learn it again</button>' : ''}<button data-turn>Turn it over</button><button data-copy>Copy card</button></div><p class="sent" role="status"></p>
         <div class="say">${got ? `<button data-help aria-pressed="${helped}">Claude helped me</button>` : ''}${got && !helped ? `<button data-off aria-expanded="${choosing}">I got this wrong</button>` : ''}${states.some(s => s.none || (s.off && s.off.size)) ? '<button data-on>Put my marks back</button>' : ''}
           ${choosing ? `<div class="which"><p>Which mark should you not have?</p>${can.map((c, i) => `<button data-w="${i}">${tex(c.text)}</button>`).join('')}<button data-w="all">All of them</button></div>` : ''}
@@ -261,7 +262,7 @@ function draw(card, lv, o) {
       inp.onchange = () => { note = {v: 'bad', txt: inp.value, lv}; tell(); };
       if (mine && note.v) tell(); // the mark changed after you commented
       $('#nx').onclick = () => { if (moved) return; moved = true; if (document.activeElement) document.activeElement.blur(); $('.card').classList.add('away'); setTimeout(o.next, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 260); };
-      o.marked({g: gi, lv: nl, got, total, ms: Math.round(secs * 1000)});
+      o.marked({g: gi, lv: nl, top, got, total, ms: Math.round(secs * 1000)});
       $('#undo').disabled = false; // undo now asks this card again
     };
     paint();
