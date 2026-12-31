@@ -37,10 +37,10 @@ window.A.cardOrder = {
     'distributed-db big-data unstructured warehouse-mining predictive plan-bigdata'
   ].join(' '),
   'c-data-representation': [
-    'bit-byte-word convert why-hex bin-add hex-add int-range sign-magnitude neg-16 sign-vs-twos twos-add twos-subtract overflow',
+    'bit-byte-word convert why-hex bin-add hex-add int-range sign-magnitude twos-how neg-16 sign-vs-twos twos-add twos-subtract overflow',
     'left-shift arith-right logical-arith bitmap-shift shift-code',
-    'fixed-point fp-decode fp-decode-neg fp-encode fp-encode-neg is-normalised why-normalise fixed-float int-float mantissa-exponent',
-    'not-exact nearest-stored trunc-vs-round trunc-round underflow types-storage type-choice unicode text-storage'
+    'fixed-point fp-decode fp-decode-neg fp-encode fp-encode-neg is-normalised why-normalise fixed-float int-float float-tradeoff mantissa-exponent',
+    'not-exact nearest-stored trunc-vs-round trunc-round underflow types-storage type-choice charset-what unicode text-storage'
   ].join(' '),
   'c-networks': [
     'serial-parallel duplex duplex-choose switching packet multiplexer mux-why tdm-fdm mux-drawback transfer real-rate cloud-upload provider-justify',

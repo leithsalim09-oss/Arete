@@ -19,7 +19,7 @@ const {open} = require('./page.js');
       const c = CARDS.find(x => x.id === id); if (!c || (only.length && !only.includes(id))) continue; n++;
       const s = LEARN[id], say = m => bad.push('Learn ' + id + ': ' + m), ask = s.ask, words = s.lines.map(plain).join(' ').split(' ').length;
       if (c.subj !== 'cs') say('only Comp Sci has Learn screens'); if (s.lines.length < 2 || s.lines.length > 3) say('needs 2 or 3 lines'); if (words > 72) say(words + ' words'); if (!s.eg === !s.pic) say('needs one example or one picture');
-      if (ask.options.length < 3 || ask.options.length > 4 || new Set(ask.options.map(low)).size !== ask.options.length) say('needs 3 or 4 different options'); if (!ask.why) say('no why');
+      if (ask.options.length < 3 || ask.options.length > 4 || new Set(ask.options.map(plain)).size !== ask.options.length) say('needs 3 or 4 different options'); if (!ask.why) say('no why');
       if (ask.options[0].length > 30 && ask.options[0].length > 1.6 * Math.max(...ask.options.slice(1).map(o => o.length))) say('the right option is much longer than the others');
       const right = low(ask.options[0]), all = [ask.q, ask.options[0], ask.why].map(plain).join('. ');
       for (const lv of ['J', 'Q', 'K']) if (c[lv]) (PK.casesOf(c[lv]) || [0]).forEach((_, i) => PK.level(c, lv, i).parts.forEach(q => {
