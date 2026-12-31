@@ -75,5 +75,5 @@ A fix is not used when the model answer does not get full marks, a wrong answer 
 
 - `card-fixes.js` writes the list, takes the fixes and shows both in Manage cards. `PLAY.tryFix` in `play/card.js` checks a fix with `play/test-card.js`, the same checks `tools/play/check.js` runs.
 - `state.cardNotes` holds the comments, `state.cardFixes` the fixes that are in use, each with the version before it in `was`, `state.cardFixBad` why one failed, and `state.cardFixIn` those still to be read.
-- A fix lies over the card in `play/cards-*.js` and remembers which wording it was made from (`base`). When that card is changed in the repo, the repo's version is used again. When you put fixes into the repo, copy the fixed card across.
+- A fix lies over the card in `play/cards-*.js` and remembers which wording it was made from (`base`). When that card is changed in the repo, the repo's version is used again. To change a Comp Sci card without undoing a fix Leith already has, put the hash of the old wording in the card's `was: ['…']`: a fix made from any wording listed there stays in use. The hash is `sum` in `play/card.js` of `JSON.stringify` of the card without `was`. `tools/checks/learn-stage.cjs` checks it. When you put fixes into the repo, copy the fixed card across.
 - `node tools/checks/card-fixes.cjs` plays the whole loop, from comment to connector to fixed card.

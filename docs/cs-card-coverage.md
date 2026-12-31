@@ -3,24 +3,54 @@
 Eduqas A level Computer Science, Component 2 first because it is the February mock. The lines are in our own words. Each id is a card in `play/`.
 J is recognise, Q is recall and K is use. When you add or remove a card, change its line here.
 
+Computer architecture has Learn screens and has been checked card by card (31 December 2026) against the paper breakdowns, examiner report notes and spec list in `docs/`. The original specification, papers and mark schemes are not in this repo, so it was not checked against those.
+
+## Question types
+
+What the papers ask, and the card that asks it the same way. The aim is full marks on every recall, describe and explain question, so that only the
+hard problem solving can lose any. Taken from the breakdowns in `docs/papers/cs/` (2019, 2020, 2021, 2023, the specimen, the 2026 report and the
+school homework). Papers kept for timed practice are left out on purpose, so a type that only they ask is not listed.
+
+### Computer architecture
+
+| Asked | Marks | Cards |
+|---|---|---|
+| Describe the fetch stage, or how an instruction is executed | 2 to 3 | `cs-fetch`, `cs-store-cycle`, `cs-branch-cycle` |
+| Name registers and give the role of each | 6 | `cs-pc`, `cs-mar`, `cs-mdr`, `cs-cir`, `cs-accumulator`, `cs-status-register` |
+| Trace registers, with a bitwise instruction | 4 | `cs-asm-regtrace`, `cs-xor-trace` |
+| Write an assembly program | 4 to 6 | `cs-asm-write`, `cs-asm-if`, `cs-asm-readings`, `cs-asm-validate`, `cs-asm-sequence`, `cs-asm-attempts`, `cs-asm-reg-loop`, `cs-asm-reg-count` |
+| Change a program to test something else | 2 | `cs-asm-change` |
+| Rewrite lines so they can run in parallel | 2 | `cs-parallel-rewrite` |
+| Work out a run time, or fill in a speed-up table | 2 to 3 | `cs-amdahl-time`, `cs-speedup` |
+| Discuss a speed-up table, or say why the gain is limited | 3 to 4 | `cs-speedup-discuss`, `cs-cores-limit` |
+| Why a job needs a lot of processing power | 2 | `cs-render-why`, `cs-gpu` |
+| Drawbacks of developing parallel software | 4 | `cs-parallel-develop` |
+| Discuss whether more processors help (essay) | 8 | `cs-modern-cpu-plan` for the points. A full essay is not a card |
+| How cache works | 4 | `cs-cache`, `cs-cache-size` |
+| Volatile memory | 2 | `cs-volatile` |
+| Magnetic against solid state, and how optical discs are read | 4 | `cs-hdd-ssd`, `cs-optical` |
+| Why secondary storage is needed | 3 | `cs-why-secondary` |
+| Recommend storage for a job and justify it | 3 | `cs-storage-justify`, `cs-drive-choice` |
+| QR codes: advantages, and other uses | 3 and 4 | `cs-qr`, `cs-qr-uses` |
+
 ## Component 2
 
 ### 1 Hardware and communication
 
 | Spec line | Cards |
 |---|---|
-| The main parts of a computer and how they communicate | `cs-alu` QK, `cs-cu` Q, `cs-pc` JQK, `cs-mar` QK, `cs-mdr` QK, `cs-cir` QK, `cs-accumulator` QK, `cs-buses` JQK, `cs-vn-diagram` JQ |
-| Von Neumann and other current architectures | `cs-vn-diagram` JQ, `cs-bottleneck` QK, `cs-harvard` QK, `cs-gpu` QK, `cs-cores` QK, `cs-wider-word` QK, `cs-clock-speed` QK |
-| Types of memory and caching | `cs-ram-rom` QK, `cs-memory-levels` JQK, `cs-cache` JQK, `cs-cache-size` Q, `cs-volatile` JQ, `cs-address-bits` QK |
-| Parallel processing and what limits it | `cs-cores-limit` Q, `cs-parallel-lines` K, `cs-gpu` QK, `cs-multicore-office` Q, `cs-modern-cpu-plan` JQ |
-| Run times before and after a program is made parallel | `cs-amdahl-time` JQK, `cs-speedup` JQK |
-| The fetch-execute cycle, with the registers and memory | `cs-fetch` JQK, `cs-fetch-trace` Q, `cs-store-cycle` JQK, `cs-branch-cycle` QK, `cs-pc` JQK, `cs-mar` QK, `cs-mdr` QK, `cs-cir` QK |
-| Writing and following simple assembly programs | `cs-asm-what` Q, `cs-asm-why` QK, `cs-asm-ldasta` QK, `cs-asm-branch` QK, `cs-asm-dat` QK, `cs-asm-mov` QK, `cs-asm-compare` QK, `cs-asm-countloop` JQK, `cs-asm-rogueloop` JQ, `cs-asm-trace` QK, `cs-asm-regtrace` QK, `cs-asm-change` K, `cs-asm-write` QK, `cs-asm-if` K, `cs-asm-readings` JK, `cs-asm-validate` K, `cs-asm-sequence` K, `cs-asm-attempts` K, `cs-asm-reg-loop` K, `cs-asm-reg-count` K |
-| Current input and output methods and devices | `cs-qr` Q, `cs-rfid` QK, `cs-touchscreen` QK, `cs-device-pick` K, `cs-output-pick` K |
-| How they are used and which suits a job | `cs-device-pick` K, `cs-output-pick` K, `cs-rfid` QK, `cs-touchscreen` QK |
-| Voice command, dictation and voice print | `cs-voice-kinds` JQ, `cs-voice-command` QK |
-| How suitable a voice system is | `cs-voice-proscons` Q, `cs-voice-suit` K |
-| Comparing secondary storage devices | `cs-hdd-ssd` Q, `cs-optical` QK, `cs-drive-choice` K, `cs-flash-card` QK |
+| The main parts of a computer and how they communicate | `cs-alu` QK, `cs-cu` Q, `cs-pc` JQK, `cs-mar` QK, `cs-mdr` QK, `cs-cir` QK, `cs-accumulator` QK, `cs-buses` JQK, `cs-vn-diagram` JQ, `cs-status-register` JQK |
+| Von Neumann and other current architectures | `cs-vn-diagram` JQ, `cs-bottleneck` JQK, `cs-harvard` JQK, `cs-gpu` JQK, `cs-cores` QK, `cs-wider-word` JQK, `cs-clock-speed` QK |
+| Types of memory and caching | `cs-ram-rom` JQK, `cs-memory-levels` JQK, `cs-cache` JQK, `cs-cache-size` Q, `cs-volatile` JQ, `cs-address-bits` JQK |
+| Parallel processing and what limits it | `cs-cores-limit` JQ, `cs-parallel-lines` K, `cs-gpu` JQK, `cs-multicore-office` Q, `cs-modern-cpu-plan` JQ, `cs-parallel-rewrite` JQ, `cs-render-why` JQK, `cs-parallel-develop` JQK |
+| Run times before and after a program is made parallel | `cs-amdahl-time` JQK, `cs-speedup` JQK, `cs-speedup-discuss` JQ |
+| The fetch-execute cycle, with the registers and memory | `cs-fetch` JQK, `cs-fetch-trace` JQ, `cs-store-cycle` JQK, `cs-branch-cycle` JQK, `cs-pc` JQK, `cs-mar` QK, `cs-mdr` QK, `cs-cir` QK |
+| Writing and following simple assembly programs | `cs-asm-what` JQ, `cs-asm-why` QK, `cs-asm-ldasta` JQK, `cs-asm-branch` QK, `cs-asm-dat` JQK, `cs-asm-mov` JQK, `cs-asm-compare` JQK, `cs-asm-countloop` JQK, `cs-asm-rogueloop` JQ, `cs-asm-trace` JQK, `cs-asm-regtrace` JQK, `cs-asm-change` K, `cs-asm-write` JQK, `cs-asm-if` JK, `cs-asm-readings` JK, `cs-asm-validate` JK, `cs-asm-sequence` JK, `cs-asm-attempts` JK, `cs-asm-reg-loop` JK, `cs-asm-reg-count` JK, `cs-xor-trace` JQK |
+| Current input and output methods and devices | `cs-qr` JQ, `cs-rfid` JQK, `cs-touchscreen` JQK, `cs-device-pick` K, `cs-output-pick` K, `cs-qr-uses` JQK |
+| How they are used and which suits a job | `cs-device-pick` K, `cs-output-pick` K, `cs-rfid` JQK, `cs-touchscreen` JQK |
+| Voice command, dictation and voice print | `cs-voice-kinds` JQ, `cs-voice-command` JQK |
+| How suitable a voice system is | `cs-voice-proscons` JQ, `cs-voice-suit` K |
+| Comparing secondary storage devices | `cs-hdd-ssd` JQ, `cs-optical` QK, `cs-drive-choice` K, `cs-flash-card` JQK, `cs-why-secondary` JQK, `cs-storage-justify` JQ |
 | Fragmentation and defragmentation | `cs-defrag` JQK |
 | Networks and how they exchange data | `cs-lan-wan` QK, `cs-router-switch` JQK, `cs-switching` QK, `cs-packet` QK |
 | Why networking standards matter | `cs-standards` Q, `cs-tcpip-use` Q, `cs-why-layers` Q |

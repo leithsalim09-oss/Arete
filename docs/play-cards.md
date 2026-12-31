@@ -7,6 +7,7 @@ that still exist) is in `docs/flashcards.md`.
 ## Files
 
 - `play/cards-*.js`: the cards, a few topics to a file. A file loads the first time one of its cards is played.
+- `play/learn-<topic id>.js`: the Learn screens for one Comp Sci topic (below).
 - `play-index.js`: made by `node tools/play/build.js`, never edited by hand. The name, topic, tier and old cards of every
   card, so the app knows them without loading the files. `LIVE` in `build.js` says which subjects are switched on.
 - `play-cards.js`: puts the cards in the save, carries progress over, keeps the old cards, shows the card.
@@ -63,6 +64,20 @@ nearly over. They are not zero on purpose: straight after reading the answer you
   Cards tab behind "After the mock". Switching on a topic that has only such cards brings it in early.
 - "Play the whole topic" on a topic page goes through every card in it. Cards that are new or due count; the others keep
   their dates, and one you miss comes back once at the end and again tomorrow.
+
+## Learn
+
+The first time a Comp Sci card is met, a Learn screen comes before its first question: the idea in 2 or 3 lines, one example or
+picture, and one easy question. "I know this already" skips it. After "I don't know this", or a mark of Again, "Learn it again"
+opens it from the marked side and goes back there.
+
+- It is shown when the card has no `reps`, so never on a card that has been answered. `met` in the study session stops it coming
+  twice in one sitting. Nothing about it is kept on the card, and ratings, grades, due dates and progress do not move.
+- A Card sprint's clock stops while it is up, and the card's own timer starts when the card is dealt.
+- `build.js` lists the topics that have one in `PLAY` as `learn`. If the file cannot be fetched, the card is played without it.
+- A new card starts at `start`. A card studied before cards had levels starts at Q, so giving a card a J does not send it back.
+- Checks: `tools/checks/learn-stage.cjs` (the app), `tools/play/check.js` (the wording) and `tools/checks/cs-marking.cjs` (typed answers
+  in other words, loose ones and copied questions).
 
 ## Copying a card
 

@@ -50,12 +50,18 @@ live.forEach((s) => {
   cards.filter((c) => c.subj === s).forEach((c) => (c.replaces || []).forEach((x) => { const k = key(x); if (!fronts.has(k)) stop(c.id + ' replaces a card that is not in cards/' + s + ': ' + x); used.add(k); }));
   old[s] = [...fronts].filter((k) => !used.has(k) && !waiting.has(k)); dropped += old[s].length;
 });
+// Learn screens: play/learn-<topic id>.js, one for a topic. Every id in one has to be a card of that topic
+box.LEARN = {}; const learn = fs.readdirSync(at('play')).filter((f) => /^learn-.*\.js$/.test(f)).sort().map((f) => {
+  const t = f.slice(6, -3), n = new Set(Object.keys(box.LEARN)); vm.runInContext(read('play/' + f), box, { filename: f });
+  Object.keys(box.LEARN).forEach((id) => { if (!n.has(id) && !cards.some((c) => c.id === id && subs[c.subj].topics[c.t].id === t)) stop(f + ': ' + id + ' is not a card in this topic'); });
+  return t;
+});
 const esc = (o) => JSON.stringify(o);
 const out = `/* Made by tools/play/build.js from play/cards-*.js. Do not edit by hand. Each card: id, subject, topic id, tier (1 and 2
    are for the February mock, 3 and 4 wait until after it), file, name, and the fronts of the old cards it replaces. */
 (function () {
   const A = window.A;
-  A.PLAY = { files: ${esc(files)}, live: ${esc(live)},
+  A.PLAY = { files: ${esc(files)}, live: ${esc(live)}, learn: ${esc(learn)},
     cards: [
 ${cards.map((c) => '      ' + esc([c.id, c.subj, subs[c.subj].topics[c.t].id, c.tier, c.file, c.name].concat((c.replaces || []).length ? [c.replaces.map(key)] : []))).join(',\n')}
     ],

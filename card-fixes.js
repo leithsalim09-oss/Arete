@@ -55,7 +55,7 @@
       const { card } = await page.current(d.file, k, X.of(k)), tt = A.topic(d.topicId);
       const text = `## ${d.name}\n\n- Card id: \`${k}\`\n- Topic: ${tt ? tt.subject.name + ', ' + tt.topic.name : d.subj}\n- Level: ${LEVEL[n.lv] || n.lv || 'not known'}\n- Leith's comment: ${n.txt || 'none, only the “Something wrong with this card?” button'}\n`
         + (n.asked ? `- Mark Areté gave: ${n.got} of ${n.total}\n\nWhat the card asked:\n${fence(n.asked)}\n\nWhat Leith answered, and how it was marked:\n${fence(n.result)}\n` : '- This comment is from before Areté kept answers, so the answer is not here.\n')
-        + `\nThe card as it is now:\n\`\`\`json\n${JSON.stringify(card)}\n\`\`\`\n`;
+        + `\nThe card as it is now:\n\`\`\`json\n${JSON.stringify({ ...card, was: undefined })}\n\`\`\`\n`;
       if (out.length && size + text.length > ROOM) { left++; continue; }
       size += text.length; out.push(text);
     }

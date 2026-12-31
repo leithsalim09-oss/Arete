@@ -195,8 +195,12 @@
       if (shown !== key) return;
       box.hidden = false;
       return page.show({
-        pid: c.pid, file: d.file, lv: c.lv, seen, left, done: s.n, deck: s.cram || '', again: /learn/.test(c.queue) || !!(s.re || {})[c.id], fix: A.cardFix.of(c.pid),
-        canUndo: s.undo.length > 0, clock: s.sprint ? s.start : 0, note: (A.state.cardNotes || {})[c.pid] || null,
+        pid: c.pid, file: d.file, lv: c.lv || (c.reps && d.subj === 'cs' ? 'Q' : undefined), seen, // a card studied before it had levels does not go back to J
+        // Learn comes once, before the first question on a card never answered (reps). `met` lives in the session, not on the card
+        first: !c.reps && !(s.met || {})[c.id], learnFile: (P.learn || []).includes(d.topicId) ? 'learn-' + d.topicId + '.js' : '',
+        learnt: (ms) => { (s.met = s.met || {})[c.id] = 1; if (s.sprint) s.start += ms; F.keep(); }, // a sprint's clock stops while you learn
+        left, done: s.n, deck: s.cram || '', again: /learn/.test(c.queue) || !!(s.re || {})[c.id], fix: A.cardFix.of(c.pid),
+        canUndo: s.undo.length > 0, get clock() { return s.sprint ? s.start : 0; }, note: (A.state.cardNotes || {})[c.pid] || null,
         backIn: (g) => backIn(s, c, g, left),
         close: () => { PC.settle(); A.acts.fcClose(); },
         undo: () => F.undo(),

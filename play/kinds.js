@@ -46,6 +46,7 @@ function wordHit(w, alt) {
     return [-1, 0, 1].some(k => lev(w.slice(0, p.length + k), p) <= tol(p.length));
   }
   if (w === alt) return true;
+  if (/^(and|the|are|for|but|not)$/.test(w)) return false; // never a misspelling: “and” used to count as “adding”
   const a = stem(w), b = stem(alt);
   return a === b || lev(a, b) <= tol(Math.max(alt.length, 4));
 }
@@ -739,7 +740,7 @@ function labelHTML(p, o) {   // o.fill[i] text in slot i, o.ends[i] [from, to], 
   const slot = (x, at, w, h, round) => { const i = slots.indexOf(x), v = o.fill[i], r = o.res && o.res[i]; return `<g class="sl${v != null ? ' full' : ''}${o.sel === i ? ' sel' : ''}${o.res ? (r ? ' y' : ' n') : ''}" data-s="${i}" ${o.res ? '' : 'tabindex="0" role="button"'} aria-label="${v != null ? esc(v) : 'Empty label ' + (i + 1)}">${round ? `<circle cx="${at[0] * S}" cy="${at[1] * S}" r="${w * S / 2}"/>` : `<rect x="${(at[0] - w / 2) * S}" y="${(at[1] - h / 2) * S}" width="${w * S}" height="${h * S}" rx="7"/>`}${v != null ? txt(v, at[0], at[1], w) : `<text class="qm" x="${at[0] * S}" y="${at[1] * S + 5}" text-anchor="middle">?</text>`}</g>`; };
   (p.boxes || []).filter(b => !b.frame).forEach(b => {
     if (b.slot != null) { g += slot(b, b.at, b.w, b.h, b.round); return; }
-    g += (b.plain ? '' : b.round ? `<circle class="bx" cx="${b.at[0] * S}" cy="${b.at[1] * S}" r="${b.w * S / 2}"/>` : `<rect class="bx" x="${(b.at[0] - b.w / 2) * S}" y="${(b.at[1] - b.h / 2) * S}" width="${b.w * S}" height="${b.h * S}" rx="6"/>`) + txt(b.text ?? '', b.at[0], b.at[1], b.w);
+    g += (b.plain ? '' : b.round ? `<circle class="bx" cx="${b.at[0] * S}" cy="${b.at[1] * S}" r="${b.w * S / 2}"/>` : `<rect class="bx${b.hot ? ' hot' : ''}" x="${(b.at[0] - b.w / 2) * S}" y="${(b.at[1] - b.h / 2) * S}" width="${b.w * S}" height="${b.h * S}" rx="6"/>`) + txt(b.text ?? '', b.at[0], b.at[1], b.w);
   });
   (p.links || []).filter(l => l.slot != null).forEach(l => { g += slot(l, l.slotAt || midOf(linkPath(p, l)), l.sw || 22, l.sh || 7); });
   return `<svg class="lbd" viewBox="0 0 ${W * S} ${H * S}" role="group" aria-label="Diagram"><defs><marker id="lh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker><marker id="ls" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z"/></marker></defs>${g}</svg>`;
@@ -878,5 +879,5 @@ const lvUp = (l, c) => LEVELS.slice(LEVELS.indexOf(l) + 1).find(x => c[x]) || l,
 const short = s => { s = String(s).split(/<br>|<pre>/)[0].replace(/\[\[\d+\]\]/g, '…').replace(/<[^>]+>/g, ''); return s.length > 90 && !s.includes('$') ? s.slice(0, s.lastIndexOf(' ', 88)) + '…' : s; };
 const stripTags = s => String(s).replace(/<[^>]+>/g, ' ').replace(/\$[^$]*\$/g, '…').replace(/\s+/g, ' ').trim();
 
-window.PK = {$, esc, suit, tex, shuffle, LEVELS, LNAME, TARGET, grade, has, lvUp, lvDown, short, dbHTML, isaHTML, svgOf, plotHTML, formula, outline, gapEnds, onX, onY, polyOf, slotsOf, endsOf, goes, grow, reach, KINDS, level, scene, judge, place, fill, casesOf, markPoint, gapHit};
+window.PK = {labelHTML, $, esc, suit, tex, shuffle, LEVELS, LNAME, TARGET, grade, has, lvUp, lvDown, short, dbHTML, isaHTML, svgOf, plotHTML, formula, outline, gapEnds, onX, onY, polyOf, slotsOf, endsOf, goes, grow, reach, KINDS, level, scene, judge, place, fill, casesOf, markPoint, gapHit};
 })();
