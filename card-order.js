@@ -49,9 +49,9 @@ window.A.cardOrder = {
     'name-protocol page-journey routing-table link-costs cost-route route-factors backbone'
   ].join(' '),
   'c-cyber-security': [
-    'data-dangers malicious attack-kinds malware-types malware-entry phishing hats pen-test access-levels password-rules two-factor',
+    'data-dangers malicious attack-kinds malware-types malware-entry malware-protect phishing hats pen-test access-levels password-rules two-factor',
     'firewall write-protect update-check clerical byod-risks byod-measures plan-attacks plan-hotel',
-    'crypto-why caesar cipher-code sym-asym sym-steps sym-why asym-steps digital-signature xor-encrypt mod-encrypt dh-process dh-calc',
+    'crypto-why caesar cipher-code sym-asym sym-steps sym-why enc-proscons asym-steps digital-signature xor-encrypt mod-encrypt dh-process dh-calc',
     'cipher-strength password-hash biometrics biometric-steps biometric-compare biometric-problems biometric-objections backup-plan',
     'dr-options contingency'
   ].join(' '),
