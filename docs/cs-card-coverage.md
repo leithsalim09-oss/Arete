@@ -119,6 +119,19 @@ A plan card is marked out of 8 points. It checks that the content is there, not 
 
 Backup types and the backup essay have their own cards in Component 1: `cs-c1-backup-types` and `cs-c1-plan-backup`.
 
+### Hash tables
+
+| Asked | Marks | Cards |
+|---|---|---|
+| Describe a hash table, with an example | 4 | `cs-c1-key-value`, `cs-hash-collision` |
+| Purpose of a hashing algorithm | 2 | `cs-hash-purpose` |
+| Work out where two keys go, using the codes in the question | 4 | `cs-hash-ascii` |
+| Two ways to store keys that clash | 2 | `cs-hash-collision`, `cs-hash-search` |
+| Why a hash does not suit a file, then a better one | 1 + 3 + 2 | `cs-hash-bad`, `cs-hash-better`, `cs-good-hash` |
+| Middle or last digits of a square | 2 + 2 | `cs-mid-square`, `cs-last-digits` |
+
+Direct access files, overflow areas and reorganising are in Databases and SQL.
+
 ## Component 2
 
 ### 1 Hardware and communication
@@ -192,8 +205,8 @@ Backup types and the backup essay have their own cards in Component 1: `cs-c1-ba
 | Sequential, indexed sequential and direct access | `cs-file-orgs` JQK, `cs-multi-index-why` Q, `cs-direct-file` Q, `cs-index-add` JQ |
 | Serial and sequential files | `cs-serial-seq` QK |
 | Writing algorithms to search and update sequential files | `cs-seq-search` JQ, `cs-seq-update` JQK |
-| What hashing is for | `cs-hash-purpose` Q, `cs-direct-file` Q, `cs-hash-ascii` QK, `cs-hash-search` JQK, `cs-hash-collision` QK |
-| Comparing hashing algorithms | `cs-hash-bad` Q, `cs-hash-better` QK, `cs-good-hash` QK, `cs-mid-square` QK, `cs-last-digits` Q |
+| What hashing is for | `cs-hash-purpose` JQ, `cs-direct-file` Q, `cs-hash-ascii` JQK, `cs-hash-search` JQK, `cs-hash-collision` JQK |
+| Comparing hashing algorithms | `cs-hash-bad` JQ, `cs-hash-better` JQK, `cs-good-hash` JQK, `cs-mid-square` JQK, `cs-last-digits` JQ |
 | Multi-level indexes | `cs-multi-index-why` Q, `cs-multi-index-trace` K, `cs-index-add` JQ |
 | Overflow areas and reorganising | `cs-overflow-area` QK, `cs-reorganise` Q |
 | Backups, generations of files and transaction logs | `cs-gfs` JQK, `cs-trans-log` Q, `cs-backup-archive` QK |
@@ -292,7 +305,7 @@ Backup types and the backup essay have their own cards in Component 1: `cs-c1-ba
 | Stacks and queues, with pointers and arrays | `cs-c1-stack-trace` QK, `cs-c1-push-pop` JQK, `cs-c1-stack-overflow` QK, `cs-c1-queue-trace` QK, `cs-c1-enqueue` JQK |
 | Linked lists, with pointers and arrays | `cs-c1-ll-node` JQ, `cs-c1-ll-insert` JK, `cs-c1-ll-delete` QK, `cs-c1-ll-array` QK, `cs-c1-ll-code` QK |
 | Trees, with pointers and arrays | `cs-c1-tree-build` QK, `cs-c1-tree-array` QK, `cs-c1-tree-delete` JQK, `cs-c1-tree-code` QK |
-| Hash tables | `cs-c1-key-value` QK, `cs-c1-hash-update` QK |
+| Hash tables | `cs-c1-key-value` JQK, `cs-c1-hash-update` JQK |
 | Choosing a structure | `cs-c1-pick-structure` JK, `cs-c1-stack-or-queue` JK |
 
 ### 2 Logical operations
