@@ -1,5 +1,5 @@
 // What Claude can change when Leith asks: revised topics and parts, and a test's topics. The real connector writes the message,
-// the real inbox takes it in, and ratings, grades and card progress must come out untouched.
+// the real inbox takes it in, and ratings, grades and card progress must come out untouched unless Leith said yes to that change.
 // node --experimental-strip-types tools/checks/claude-actions.cjs   (needs Playwright)
 const assert = require('node:assert/strict'), http = require('http'), fs = require('fs'), path = require('path');
 (async () => {
@@ -54,8 +54,42 @@ const assert = require('node:assert/strict'), http = require('http'), fs = requi
     assert.match(await take(JSON.stringify({ do: 'testTopics', exam: real.id, topics: [LAB] })), /real exam/); assert.match(await take('{"do":"constructor"}'), /does not know/); assert.ok(await take('not json')); assert.match(await take('{"do":"testTopics","exam":"jan","topics":["' + LAB + '"]}'), /Not topics/);
     assert.equal((await look()).jan.length, 2);
 
-    assert.equal(await safe(), before, 'ratings, grades, answers and card progress are untouched'); assert.deepEqual(errors, []);
-    await page.evaluate(() => { location.hash = '#/claude'; }); await page.waitForFunction(() => /these parts are done/.test(document.body.innerText));
+    // today's list: swap, put off until a day, bring back
+    const DB = 'Databases and SQL', CA = 'Computer architecture', list = () => page.evaluate(() => A.revise.list().map((p) => A.topic(p.id).topic.name)), day = (d) => page.clock.setFixedTime(new Date(d + 'T15:00:00'));
+    await page.evaluate(() => { const e = A.state.exams.find((x) => x.subjectId === 'cs' && x.date === '2027-02-11'); if (!e) throw new Error('no CS mock'); });
+    if (!(await list()).includes(DB)) assert.match(await go('change_today', { on: DB }), /is on today/);
+    if ((await list()).includes(CA)) assert.match(await go('change_today', { off: CA }), /is off today/);
+    const was = await list(), n = was.length;
+    for (const bad of [{ off: DB, until: '2027-02-11' }, { off: DB, until: '2026-12-28' }, { off: DB, until: '2027-01-32' }, { off: DB, on: DB }]) { assert.match(await go('change_today', bad), /ERROR/); assert.deepEqual(await list(), was, 'an error changes nothing'); }
+    assert.match(await go('change_today', { off: 'Databases' }), /REFUSED/); assert.match(await go('change_today', {}), /REFUSED/);
+    assert.match(await go('change_today', { off: DB, until: '2027-01-04', on: CA }), /Databases and SQL is put off until 2027-01-04, and Computer architecture is on today/);
+    let l = await list(); assert.ok(l.includes(CA) && !l.includes(DB)); assert.equal(l.length, n, 'one in, one out');
+    for (const d of ['2026-12-29', '2027-01-01', '2027-01-03']) { await day(d); assert.ok(!(await list()).includes(DB), 'still off on ' + d); }
+    await day('2027-01-04'); l = await list(); assert.ok(l.includes(DB), 'back on its day'); assert.equal(await page.evaluate(() => A.topic(A.revise.list().find((p) => p.sid === 'cs').id).topic.name), DB, 'and first in its subject');
+    assert.deepEqual(await page.evaluate(() => A.state.revise.later), {});
+    await go('change_today', { off: DB, until: '2027-01-08' }); assert.ok(!(await list()).includes(DB)); assert.match(await go('change_today', { on: DB }), /is on today/); assert.ok((await list()).includes(DB), 'it can be brought back early');
+
+    // tests, notes, day off and undo
+    const st = (f, x) => page.evaluate(f, x), P = '1.3.1 Circles';
+    assert.match(await go('change_app', { do: 'addTest', subject: 'maths', name: 'Circles test', date: '2027-01-29', topics: [P] }), /Circles test added/); assert.equal(await st(() => A.state.exams.filter((e) => e.date === '2027-01-29').length), 1);
+    assert.match(await go('change_app', { do: 'moveTest', subject: 'maths', date: '2027-01-29', newDate: '2027-01-30' }), /moved from 2027-01-29 to 2027-01-30/); assert.match(await go('change_app', { do: 'undo' }), /Put back/);
+    assert.match(await go('change_app', { do: 'removeTest', subject: 'maths', date: '2027-01-29' }), /removed/); await go('change_app', { do: 'undo' }); assert.equal(await st(() => A.state.exams.filter((e) => e.date === '2027-01-29').length), 1); await go('change_app', { do: 'undo' }); assert.equal(await st(() => A.state.exams.filter((e) => e.date === '2027-01-29').length), 0);
+    assert.match(await go('change_app', { do: 'removeTest', subject: 'maths', date: real.date }), /REFUSED/); assert.match(await take(JSON.stringify({ do: 'removeTest', exam: real.id })), /real exam/);
+    await st(() => { A.brain.create('Plan X', 'old'); }); await go('change_app', { do: 'editNote', title: 'Plan X', body: 'new' }); assert.equal(await st(() => A.brain.byTitle('Plan X').body), 'new'); await go('change_app', { do: 'deleteNote', title: 'Plan X' }); assert.ok(!(await st(() => !!A.brain.byTitle('Plan X')))); await go('change_app', { do: 'undo' }); await go('change_app', { do: 'undo' }); assert.equal(await st(() => A.brain.byTitle('Plan X').body), 'old');
+    assert.match(await go('change_app', { do: 'dayOff', off: true }), /day off/); assert.equal(await st(() => A.revise.dayOff()), true); assert.match(await go('change_app', { do: 'dayOff', off: false }), /school day/); assert.equal(await st(() => A.revise.dayOff()), false);
+    const one = await st(() => A.topic(A.revise.list().find((p) => !A.revise.done(p)).id).topic.name); assert.match(await go('change_app', { do: 'tick', topic: one }), /ticked/); assert.match(await go('change_app', { do: 'tick', topic: one, undo: true }), /not ticked/);
+    assert.equal(await safe(), before, 'none of that touched ratings, grades or cards');
+
+    // ratings, grades and cards: never without a yes, and undo puts them back
+    for (const x of [{ do: 'rating', to: 1600 }, { do: 'grade', to: 'A' }, { do: 'cards', to: 'new' }]) { assert.match(await go('change_progress', { ...x, topic: P }), /REFUSED/); assert.match(await take(JSON.stringify({ ...x, topic: await st((n) => A.state.subjects[0].topics.find((t) => t.name === n).id, P) })), /yes first/); }
+    assert.match(await go('change_progress', { do: 'rating', topic: P, to: 9999, agreed: 'yes' }), /ERROR/); assert.match(await go('change_progress', { do: 'grade', topic: P, to: 'C', agreed: 'yes' }), /ERROR/); assert.equal(await safe(), before);
+    const pid = await st((n) => A.state.subjects.flatMap((s) => s.topics).find((t) => t.name === n).id, P), both = () => page.evaluate((id) => JSON.stringify([A.state.ratings[id] || null, (A.state.climbs || {})[id] || null]), pid), had = await both();
+    assert.match(await go('change_progress', { do: 'rating', topic: P, to: 1600, agreed: 'yes do it' }), /from none to 1600/); assert.equal(await st((id) => Math.round(A.topicNow(id).q), pid), 1600);
+    assert.match(await go('change_progress', { do: 'grade', topic: P, to: 'B', agreed: 'yes do it' }), /from none to B/); assert.equal(await st((id) => A.topicGrade(id).g, pid), 'B'); await go('change_app', { do: 'undo' }); await go('change_app', { do: 'undo' }); assert.equal((JSON.parse(await both())[0] || {}).g || '', (JSON.parse(had)[0] || {}).g || ''); assert.equal(await st((id) => A.tstate(id).n, pid), 0);
+    const mono = () => st(() => { const c = A.state.cards.find((x) => x.pid === 'ec-monopsony'); return [c.queue, c.ivl, c.reps, c.ease]; }), m0 = await mono(), front = await st(() => A.state.cards.find((x) => x.pid === 'ec-monopsony').front);
+    for (const [to, q] of [['new', 'new'], ['off', 'suspended']]) { assert.doesNotMatch(await go('change_progress', { do: 'cards', topic: NAME, fronts: [front], to, agreed: 'yes' }), /ERROR|REFUSED/); assert.equal((await mono())[0], q); await go('change_app', { do: 'undo' }); assert.deepEqual(await mono(), m0); }
+    assert.deepEqual(errors, []);
+    await page.evaluate(() => { location.hash = '#/claude'; }); await page.waitForFunction(() => /Put back: /.test(document.body.innerText));
     console.log('Claude actions checks passed');
   } finally { await br.close(); srv.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
