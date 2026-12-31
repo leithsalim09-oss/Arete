@@ -143,8 +143,8 @@
   document.addEventListener('dragleave', () => { const s = $('.slot'); if (s) s.classList.remove('over'); });
   document.addEventListener('drop', (e) => { e.preventDefault(); const s = $('.slot'); if (s) s.classList.remove('over'); if (e.dataTransfer.types.includes('application/x-own')) return; take(e.dataTransfer); });
   const choose = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => i.files[0] && picture(i.files[0]); i.click(); };
-  // the ChatGPT logo at the top of a page
-  const gptPop = (at) => showPop('<h2>From ChatGPT</h2><div class="slot"><div class="box" id="box" contenteditable="true" inputmode="none" role="textbox" aria-label="Paste here" spellcheck="false"><b>Paste</b>A question, its marking or a screenshot</div><button id="pick">Picture</button><button id="typeit">Type it</button></div>', at, 'gpt');
+  // the Claude logo at the top of a page
+  const gptPop = (at) => showPop('<h2>From Claude</h2><div class="slot"><div class="box" id="box" contenteditable="true" inputmode="none" role="textbox" aria-label="Paste here" spellcheck="false"><b>Paste</b>A question, its marking or a screenshot</div><button id="pick">Picture</button><button id="typeit">Type it</button></div>', at, 'gpt');
   el.view.addEventListener('click', (e) => { const g = e.target.closest('.gpt'), k = e.target.closest('.score'); if (!g && !k) return; ink.go(e.target); if (g) { const shut = pop.kind === 'gpt'; closePop(); if (!shut) gptPop(g); } else if (ink.page.set || ink.page.mark.t || ink.page.mark.h) readMark(k); else markPop(k); });
   $('#pop').addEventListener('click', async (e) => {
     if (e.target.closest('#pick')) choose();
@@ -172,7 +172,7 @@
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); } catch (_) { ok = false; }
     let b; try { b = await blob; } catch (_) { toast('That page is too long to copy in one go. Lasso part of it and copy that.'); return; }
     URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(b); const k = $('#clip'); k.hidden = true; k.className = ok ? '' : 'big'; clearTimeout(clipWait);
-    k.innerHTML = `<img alt="Your writing as a picture" draggable="true"><p>${ok ? '<b>Copied</b>Paste it into ChatGPT, or drag this across.' : '<b>One more step</b>This browser blocked the copy. Press and hold the picture, then Copy, or drag it into ChatGPT.'}</p>${ok ? '' : `<div class="acts"><a class="ghost" id="keep" download="arete-page.png">Save picture</a><button class="ghost" id="shut">Close</button></div>`}`;
+    k.innerHTML = `<img alt="Your writing as a picture" draggable="true"><p>${ok ? '<b>Copied</b>Paste it into Claude, or drag this across.' : '<b>One more step</b>This browser blocked the copy. Press and hold the picture, then Copy, or drag it into Claude.'}</p>${ok ? '' : `<div class="acts"><a class="ghost" id="keep" download="arete-page.png">Save picture</a><button class="ghost" id="shut">Close</button></div>`}`;
     const im = $('img', k); im.src = clipUrl; im.ondragstart = (e) => { try { e.dataTransfer.setData('application/x-own', '1'); } catch (_) { /* fine */ } }; void k.offsetWidth; k.hidden = false;
     if (ok) { k.onclick = () => { k.hidden = true; }; clipWait = setTimeout(() => { k.hidden = true; }, 7000); } else { k.onclick = null; $('#shut').onclick = () => { k.hidden = true; }; $('#keep').href = clipUrl; }
   };
