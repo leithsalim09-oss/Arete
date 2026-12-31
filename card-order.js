@@ -17,12 +17,12 @@ window.A.cardOrder = {
     'output-pick'
   ].join(' '),
   'c-operating-systems': [
-    'kernel-process kernel-memory kernel-device kernel-store plan-os modes modes-choose stock-control multitasking embedded-os os-type',
+    'kernel-process kernel-memory kernel-device kernel-store plan-os modes modes-choose modes-describe stock-control multitasking multiprog-how embedded-os os-type',
     'interfaces interface-choice directories utilities utility-describe buffer double-buffer spooling open-source bespoke',
     'interrupt-why interrupt-types interrupt interrupt-priority interrupt-nested polling cpu-scheduling process-states name-state',
-    'time-slice-poll round-robin sjf mlfq starve high-level-sched threading partitions mem-fragmentation paging-seg virtual-memory',
+    'time-slice-poll round-robin sjf mlfq starve high-level-sched threading partition-need partitions mem-fragmentation paging-seg virtual-memory',
     'plan-partition',
-    'control-loop robots automation safety-critical fail-safe expert-parts expert-use expert-effects cad animation-uses supercomputer',
+    'control-loop robots automation plan-automated safety-critical safety-measures fail-safe expert-parts expert-use expert-limits expert-effects cad animation-uses supercomputer',
     'weather intranet search-engine email forum voip online-shop plan-internet plan-policy'
   ].join(' '),
   'c-databases-and-sql': [

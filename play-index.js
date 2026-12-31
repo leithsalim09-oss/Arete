@@ -2,7 +2,7 @@
    are for the February mock, 3 and 4 wait until after it), file, name, and the fronts of the old cards it replaces. */
 (function () {
   const A = window.A;
-  A.PLAY = { files: ["cards-cs-architecture.js","cards-cs-component-1-algorithms.js","cards-cs-component-1-data-and-logic.js","cards-cs-component-1-software.js","cards-cs-data.js","cards-cs-databases.js","cards-cs-hashing.js","cards-cs-networks.js","cards-cs-operating-systems.js","cards-cs-security.js","cards-econ-definitions-rest.js","cards-econ-definitions.js","cards-econ-mock-macro.js","cards-econ-mock-micro.js","cards-econ-rest.js","cards-first30.js","cards-maths-after-the-mock.js","cards-maths-algebra.js","cards-maths-calculus.js","cards-maths-lines.js","cards-maths-mechanics.js","cards-maths-questions-2.js","cards-maths-questions.js","cards-maths-stats.js","cards-maths-trig-and-exponentials.js","cards-maths-vectors-and-the-rest.js"], live: ["cs","econ","maths"], learn: ["c-computer-architecture","c-data-representation","c-networks"],
+  A.PLAY = { files: ["cards-cs-architecture.js","cards-cs-component-1-algorithms.js","cards-cs-component-1-data-and-logic.js","cards-cs-component-1-software.js","cards-cs-data.js","cards-cs-databases.js","cards-cs-hashing.js","cards-cs-networks.js","cards-cs-operating-systems.js","cards-cs-security.js","cards-econ-definitions-rest.js","cards-econ-definitions.js","cards-econ-mock-macro.js","cards-econ-mock-micro.js","cards-econ-rest.js","cards-first30.js","cards-maths-after-the-mock.js","cards-maths-algebra.js","cards-maths-calculus.js","cards-maths-lines.js","cards-maths-mechanics.js","cards-maths-questions-2.js","cards-maths-questions.js","cards-maths-stats.js","cards-maths-trig-and-exponentials.js","cards-maths-vectors-and-the-rest.js"], live: ["cs","econ","maths"], learn: ["c-computer-architecture","c-data-representation","c-networks","c-operating-systems"],
     cards: [
       ["cs-hash-purpose","cs","c-hash-tables",1,6,"What a hashing algorithm does",["describe the purpose of a hashing algorithm. [2]"]],
       ["cs-hash-ascii","cs","c-hash-tables",1,6,"Hash a word",["records are stored at position k = t mod 51, where t is the total of the ascii codes of the key: a = 65, b = 66 and so on.calculate k for the keys cab and xpq. [4]"]],
@@ -79,9 +79,11 @@
       ["cs-plan-os","cs","c-operating-systems",1,8,"Plan: the purpose of an operating system",["essay plan: discuss the purpose of an operating system in a personal computer. [9]recall the plan: tick each point you remembered."]],
       ["cs-modes","cs","c-operating-systems",1,8,"Three modes of operation",["describe the main features of batch processing and real time transaction processing, and identify an application suitable for each. [6]","describe real time control systems, giving an example. [3]"]],
       ["cs-modes-choose","cs","c-operating-systems",1,8,"Match the mode to the job",["describe the most suitable mode of operation for each of these applications: gas billing, traffic lights, theatre booking. [6]"]],
+      ["cs-modes-describe","cs","c-operating-systems",1,8,"Describe a mode of operation"],
       ["cs-stock-control","cs","c-operating-systems",1,8,"A stock system in real time",["a supermarket's stock control system uses real time transaction processing.explain how the stock control system would operate. [4]"]],
       ["cs-embedded-os","cs","c-operating-systems",1,8,"Embedded operating system",["describe an embedded operating system. [2]"]],
       ["cs-multitasking","cs","c-operating-systems",1,8,"Multitasking, multiprogramming and multi-user",["explain the terms multitasking and multiprogramming. [4]","describe multitasking and multi-user operating systems. [4]"]],
+      ["cs-multiprog-how","cs","c-operating-systems",1,8,"How multiprogramming works"],
       ["cs-os-type","cs","c-operating-systems",1,8,"Which type of operating system?"],
       ["cs-interrupt-types","cs","c-operating-systems",1,8,"Hardware and software interrupts",["describe how interrupts are used in a computer system, giving examples of hardware and software interrupts. [7]"]],
       ["cs-interrupt-why","cs","c-operating-systems",1,8,"What an interrupt is for"],
@@ -90,6 +92,7 @@
       ["cs-virtual-memory","cs","c-operating-systems",1,8,"Virtual memory",["explain how virtual memory works. [6]","explain how virtual memory is used and a problem it can cause. [3]"]],
       ["cs-mem-fragmentation","cs","c-operating-systems",1,8,"Internal and external fragmentation",["explain internal and external fragmentation of main memory. [4]"]],
       ["cs-partitions","cs","c-operating-systems",1,8,"Fixed, variable and dynamic partitions"],
+      ["cs-partition-need","cs","c-operating-systems",1,8,"What partitions are for, and the three types"],
       ["cs-paging-seg","cs","c-operating-systems",1,8,"Paging and segmentation",["compare paging and segmentation. [4]"]],
       ["cs-plan-partition","cs","c-operating-systems",1,8,"Plan: partitioning main memory",["essay plan: explain the need for partitioning of main memory, the different methods that can be used for partitioning and possible consequences associated with these methods. [9]recall the plan: tick each point you remembered."]],
       ["cs-buffer","cs","c-operating-systems",1,8,"Why buffers are used",["explain the purpose of a buffer. [3]"]],
@@ -290,6 +293,7 @@
       ["cs-open-source","cs","c-operating-systems",2,8,"Open source software",["a company is considering free to use open source software.describe two other advantages of open source software to the company. [4]"]],
       ["cs-bespoke","cs","c-operating-systems",2,8,"Bespoke and off the shelf",["compare bespoke and off the shelf software for a business. [4]"]],
       ["cs-safety-critical","cs","c-operating-systems",2,8,"Safety critical systems",["explain what is meant by a safety-critical system and how it is made reliable. [4]"]],
+      ["cs-safety-measures","cs","c-operating-systems",2,8,"How a dangerous system is kept safe"],
       ["cs-fail-safe","cs","c-operating-systems",2,8,"Fail-safe, fail-operational and fault tolerant"],
       ["cs-robots","cs","c-operating-systems",2,8,"Robots in a factory",["describe two problems for a company introducing robots into its factory. [2]","describe a use of robots in manufacturing. [2]","describe two advantages to customers of products made by robots. [2]"]],
       ["cs-cad","cs","c-operating-systems",2,8,"Computer aided design",["describe the benefits to an engineering company of using cad software. [3]"]],
@@ -297,6 +301,8 @@
       ["cs-animation-uses","cs","c-operating-systems",2,8,"Computer graphics and animation at work"],
       ["cs-control-loop","cs","c-operating-systems",2,8,"How a control system works"],
       ["cs-automation","cs","c-operating-systems",2,8,"Gains and costs of automation"],
+      ["cs-plan-automated","cs","c-operating-systems",2,8,"Plan: a factory run by computers"],
+      ["cs-expert-limits","cs","c-operating-systems",2,8,"Strengths and limits of an expert system"],
       ["cs-search-engine","cs","c-operating-systems",2,8,"How a search engine works",["crawling, indexing and ranking are the three primary functions of a search engine. describe the role of each. [6]"]],
       ["cs-email","cs","c-operating-systems",2,8,"Email",["an advertising agency uses email, forums and voip. describe the distinguishing characteristics of each. [9]"]],
       ["cs-forum","cs","c-operating-systems",2,8,"Online forums"],

@@ -135,8 +135,12 @@ CARDS.push(
     parts: [{kind: 'num', prompt: 'A user uploads a {s} MB video over a {r} Mbps link. Calculate the time taken to the nearest second. [5]', label: 'Time =', unit: 's', answer: '{ans}', tol: 0, near: '{n}', model: '{w}'}]}
 },
 {
-  id: 'cs-starve', replaces: ["describe a disadvantage of priority scheduling and explain how it may be overcome. [4]"], name: 'Starvation and ageing', subj: 'cs', topic: 'Operating systems', start: 'Q',
+  id: 'cs-starve', replaces: ["describe a disadvantage of priority scheduling and explain how it may be overcome. [4]"], name: 'Starvation and ageing', subj: 'cs', topic: 'Operating systems', start: 'J', was: ['oihn9v2854'],
   why: 'A 4 mark part in 2023: the problem with priority scheduling, and how to overcome it.',
+  J: {cases: [
+    {p0: {kind: 'pick', prompt: 'A hospital always sees the most urgent patient first, and urgent patients keep coming. Who might never be seen?', options: ['The one with a sore toe', 'The one with a heart attack', 'The one who came last', 'The one with a broken leg'], answer: 0, why: 'Someone more urgent always goes in front.'}},
+    {p0: {kind: 'pick', prompt: 'How could the hospital make sure that everyone is seen in the end?', options: ['Move people up as they wait', 'Send the urgent ones home', 'See the newest people first', 'Shut the doors at noon'], answer: 0, why: 'Wait long enough and you reach the top.'}}
+  ], parts: ['{p0}']},
   Q: [{kind: 'type', prompt: 'Describe a disadvantage of priority scheduling and how it can be overcome. [4]', points: [
       {text: 'Starvation: low priority processes may never run', ways: [[['starv*']], [['low*'], ['never', 'not', 'wait*', 'forever', 'indefinite*']]]},
       {text: 'Because higher priority processes keep arriving', ways: [[['high*'], ['arriv*', 'keep*', 'come*', 'coming', 'first', 'new', 'enter*', 'added', 'constant*', 'continu*', 'join*', 'always']]]},
