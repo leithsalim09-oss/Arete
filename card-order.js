@@ -8,12 +8,12 @@ window.A.cardOrder = {
     'c1-hash-update'
   ].join(' '),
   'c-computer-architecture': [
-    'vn-diagram cu alu pc mar mdr cir accumulator buses fetch fetch-trace store-cycle branch-cycle bottleneck harvard',
-    'ram-rom volatile address-bits memory-levels cache cache-size clock-speed wider-word cores multicore-office parallel-lines',
-    'cores-limit speedup amdahl-time gpu modern-cpu-plan',
+    'vn-diagram cu alu pc mar mdr cir accumulator status-register buses fetch fetch-trace store-cycle branch-cycle bottleneck harvard',
+    'ram-rom volatile address-bits memory-levels cache cache-size clock-speed wider-word cores multicore-office parallel-lines parallel-rewrite',
+    'cores-limit speedup amdahl-time speedup-discuss gpu render-why parallel-develop modern-cpu-plan',
     'asm-what asm-why asm-ldasta asm-dat asm-trace asm-write asm-branch asm-compare asm-if asm-countloop asm-rogueloop asm-sequence',
-    'asm-validate asm-attempts asm-readings asm-mov asm-regtrace asm-reg-count asm-reg-loop asm-change',
-    'hdd-ssd flash-card optical drive-choice defrag qr rfid touchscreen voice-kinds voice-command voice-proscons voice-suit device-pick',
+    'asm-validate asm-attempts asm-readings asm-mov asm-regtrace xor-trace asm-reg-count asm-reg-loop asm-change',
+    'why-secondary hdd-ssd flash-card optical drive-choice storage-justify defrag qr qr-uses rfid touchscreen voice-kinds voice-command voice-proscons voice-suit device-pick',
     'output-pick'
   ].join(' '),
   'c-operating-systems': [
