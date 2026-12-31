@@ -43,10 +43,10 @@ window.A.cardOrder = {
     'not-exact nearest-stored trunc-vs-round trunc-round underflow types-storage type-choice unicode text-storage'
   ].join(' '),
   'c-networks': [
-    'serial-parallel duplex duplex-choose switching packet multiplexer tdm-fdm mux-drawback transfer real-rate cloud-upload',
-    'router-switch csma ring wireless-kit wireless-protocol wireless-secure usb-bluetooth wireless-choice portable-uses',
-    'lan-wan standards tcpip-use tcp-ip-roles why-layers tcpip-layers handshake tcp-udp ip-mac dhcp dns http-https ftp smtp-imap',
-    'name-protocol page-journey routing-table cost-route backbone'
+    'serial-parallel duplex duplex-choose switching packet multiplexer mux-why tdm-fdm mux-drawback transfer real-rate cloud-upload provider-justify',
+    'router-switch kit-roles csma ring wireless-kit wireless-protocol wireless-secure usb-bluetooth wireless-choice portable-uses',
+    'lan-wan protocol-what standards tcpip-use tcp-ip-roles why-layers tcpip-layers handshake tcp-file tcp-udp ip-mac dhcp dns http-https ftp smtp-imap',
+    'name-protocol page-journey routing-table link-costs cost-route route-factors backbone'
   ].join(' '),
   'c-cyber-security': [
     'data-dangers malicious attack-kinds malware-types malware-entry phishing hats pen-test access-levels password-rules two-factor',
