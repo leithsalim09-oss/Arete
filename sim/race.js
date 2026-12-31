@@ -138,7 +138,7 @@
   const shown = () => (layout === 'page' && P && P.quali && P.stage === 'mark' ? (innerWidth > 1000 ? 'split' : 'race') : layout);
   const laid = () => { const v = shown(); document.body.classList.toggle('split', v !== 'race'); document.body.classList.toggle('full', v === 'page'); B.view(v); };
   const TOOL = { formulae: ['Formulas', 'sigma'], calculator: ['Calculator', 'calc'], rough: ['Rough paper', 'rough'] };
-  // the side bar (v4/side.js): what that exam allows, and ChatGPT. On the result there is only ChatGPT
+  // the side bar (v4/side.js): what that exam allows, and Claude. On the result there is only Claude
   const sideBar = (v) => { if (v === 'before' || v === 'results') window.SIDE.hide(); else window.SIDE.show(v === 'result' ? [] : ALLOW[P.sid].map((k) => [`data-win="${k}" aria-pressed="false"`, ...TOOL[k]])); };
   const views = () => `<div class="seg" role="group" aria-label="How the page is laid out">${[['page', 'Full page'], ['split', 'Split view'], ['race', 'With the race']].map(([v, t]) => `<button data-layout="${v}" aria-pressed="${layout === v}">${t}</button>`).join('')}</div>`;
   const track = (o) => `<header class="qtop"><button class="line" data-do="${P.quali ? 'home' : 'leave'}">Leave</button>${views()}<h1>${esc(o.title)}</h1><p id="mini" aria-hidden="true"></p>${o.steps || ''}</header>

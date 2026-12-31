@@ -29,7 +29,7 @@
   const here = () => NB.ink.page || {}, topic = (id) => Q.topic(id), layer = document.createElement('div'), dock = document.createElement('nav'), tab = document.createElement('button');
   layer.id = 'wins'; dock.id = 'dock'; dock.setAttribute('aria-label', 'Windows'); tab.id = 'untuck'; tab.setAttribute('aria-label', 'Show the bar'); tab.innerHTML = svg(I.right);
   dock.innerHTML = [['list', 'Videos', I.video], ['forms', 'Formulas', I.sigma], ['quest', 'Questions', I.q], ['pages', 'My pages', I.pages]].map(([k, n, i]) => `<button data-w="${k}" aria-label="${n}" aria-pressed="false">${svg(i)}<span>${n}</span></button>`).join('')
-    + `<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Open ChatGPT"><svg aria-hidden="true"><use href="#i-gpt"/></svg><span>ChatGPT</span></a><hr><button id="aside" aria-label="Tidy up: the page on the left, windows on the right" aria-pressed="false">${svg(I.side)}<span>Tidy up</span></button><button id="tuck" aria-label="Hide this bar">${svg(I.left)}<span>Hide</span></button>`;
+    + `<a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" aria-label="Open Claude"><svg aria-hidden="true"><use href="#i-claude"/></svg><span>Claude</span></a><hr><button id="aside" aria-label="Tidy up: the page on the left, windows on the right" aria-pressed="false">${svg(I.side)}<span>Tidy up</span></button><button id="tuck" aria-label="Hide this bar">${svg(I.left)}<span>Hide</span></button>`;
   body.append(layer, dock, tab);
   const tuck = (on, from) => { body.classList.toggle('tucked', on); dock.inert = on; pref.set('tucked', on); if (from) (on ? tab : $('#tuck')).focus({ preventScroll: true }); };
   tab.onclick = () => tuck(false, true); tuck(pref.get('tucked', false));
@@ -37,8 +37,8 @@
   // the app if it is on this device. A page can't ask whether it is, so if nothing took over there is a button for the website. Firefox swaps the page for an error if there is no app, so it gets the website
   $('a', dock).onclick = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || /Firefox\//.test(navigator.userAgent)) return; e.preventDefault(); const top = window.parent, web = e.currentTarget.href; let went = false; const gone = () => { went = true; };
-    top.addEventListener('blur', gone); window.addEventListener('blur', gone); document.addEventListener('visibilitychange', gone); top.location.href = 'chatgpt://chatgpt.com/';
-    setTimeout(() => { top.removeEventListener('blur', gone); window.removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone); if (!went) NB.toast('Did the ChatGPT app not open?', [['Use the website', () => window.open(web, '_blank', 'noopener')]], 9000); }, 1800);
+    top.addEventListener('blur', gone); window.addEventListener('blur', gone); document.addEventListener('visibilitychange', gone); top.location.href = 'claude://claude.ai/new';
+    setTimeout(() => { top.removeEventListener('blur', gone); window.removeEventListener('blur', gone); document.removeEventListener('visibilitychange', gone); if (!went) NB.toast('Did the Claude app not open?', [['Use the website', () => window.open(web, '_blank', 'noopener')]], 9000); }, 1800);
   };
 
   /* ---------- the windows ---------- */

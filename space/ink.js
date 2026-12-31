@@ -121,7 +121,7 @@
 
   /* ---------- the sheet ---------- */
   // on: { change, select, dress, turn, scroll, zoom, finger, tap2, tap3 }. dress(leaf) puts a page's question on its leaf; turn() says you have moved on to another page
-  const LEAF = '<article class="sheet"><div class="rule"></div><div class="q"></div><button class="gpt" data-free aria-label="Paste from ChatGPT" title="Paste from ChatGPT"><svg><use href="#i-gpt"/></svg></button><button class="score" data-free hidden></button></article><div class="tiles"></div>';
+  const LEAF = '<article class="sheet"><div class="rule"></div><div class="q"></div><button class="gpt" data-free aria-label="Paste from Claude" title="Paste from Claude"><svg><use href="#i-claude"/></svg></button><button class="score" data-free hidden></button></article><div class="tiles"></div>';
   window.Ink = function (el, on) {
     const { view, stack, live } = el, lx = live.getContext('2d'), wet = live.cloneNode(), wx = wet.getContext('2d'); // wet: the part of the stroke being written that won't change any more
     wet.id = 'wet'; live.before(wet);

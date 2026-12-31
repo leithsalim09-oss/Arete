@@ -25,11 +25,11 @@ const [w, h] = (process.argv[2] || '1180x820').split('x').map(Number); let bad =
     r = await find(f); x = r.x + r.w / 2; y = r.y + r.h / 2; await line(x, y, x + 80, y + 30); if (await count() !== n0 + 2) fail(name, 'did not write zoomed in'); if (!await inkAt(f, x + 40, y + 15)) fail(name, 'zoomed in, ink is not under the pen'); await shot(name + '-zoomed');
     const l0 = (await state(f)).left; await wait(500); await drag([[w / 2, h / 2]], [[w / 2 + 90, h / 2]]); const l1 = (await state(f)).left; if (l0 - l1 < 50) fail(name, 'zoomed in, a finger did not move it sideways', l0, l1); await f.click('.zm-pc'); await wait(80); if (Math.abs((await state(f)).k - s0.k) > 0.01) fail(name, 'did not go back to the usual size'); if (await count() !== n0 + 2) fail(name, 'writing lost while zooming');
   };
-  // the side bar: beside the paper, not over it, with ChatGPT; it hides, gives the room back and comes back; the app's link is tried first, then the website is offered
+  // the side bar: beside the paper, not over it, with Claude; it hides, gives the room back and comes back; the app's link is tried first, then the website is offered
   const side = async (f, name, view) => {
     const gap = () => f.evaluate((v) => { const a = document.querySelector('.sd').getBoundingClientRect(), b = document.querySelector(v).getBoundingClientRect(); return { over: a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top, off: a.left < 0 || a.right > innerWidth || a.bottom > innerHeight || a.top < 0, area: Math.round(b.width * b.height) }; }, view), a = await gap(); if (a.over || a.off) fail(name, 'the side bar is over the paper or off the screen', JSON.stringify(a));
     await f.click('.sd-hide'); await wait(500); if (await f.isVisible('.sd')) fail(name, 'the side bar did not hide'); if ((await gap()).area <= a.area) fail(name, 'hiding the side bar gave no room'); await f.click('.sd-tab'); await wait(500); if (!await f.isVisible('.sd a')) fail(name, 'the side bar did not come back');
-    const url = p.url(); await f.click('.sd a'); await f.waitForSelector('.sd-note a'); if (p.url() !== url || !/^https:\/\/chatgpt\.com\/$/.test(await f.getAttribute('.sd-note a', 'href'))) fail(name, 'ChatGPT');
+    const url = p.url(); await f.click('.sd a'); await f.waitForSelector('.sd-note a'); if (p.url() !== url || !/^https:\/\/claude\.ai\/new$/.test(await f.getAttribute('.sd-note a', 'href'))) fail(name, 'Claude');
   };
   await p.goto(`http://localhost:${server.address().port}/index.html`); await p.waitForFunction(() => window.A && A.state && A.state.questions.length > 1000);
 
